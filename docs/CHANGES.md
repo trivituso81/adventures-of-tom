@@ -91,6 +91,21 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialmenu4 (2026-12-05): the radial ability menu redrawn from your v3 mockup and cutouts
+
+Card c-radialmenu4. Tom (12:56, with his mockup gen-15 and battle-ui-cutouts-v3.zip): "i have a new battle ui design that id like you to implement, the mockup is attached as a reference and all the cut outs i think you need."
+
+- **Tiles.** Every move is your v3 tile: peach trim, cream name panel, navy cost block with the number and "Pep". The icon well takes the move's flavor colour (Racket purple, Razzle gold, Clobber red, Support green from your palette; Sizzle orange and Drench blue added in the same weight); a two-flavor move gets your split well with the gold divider. Icons are white in the well. The Basic is the gold-glow tile with the green +Pep block. A move that can't be used now (not enough Pep or any other reason) is your grey tile with grey words. Rank locks are grey tiles with a lock and "Unlocks at Rank N".
+- **Headers.** Each column's header is your navy nameplate with the tilted badge (the Vibe's own icon on it) and the gold Rank strip with navy stars and the Rank title.
+- **Back and Overpep.** Your two navy chips, under the outer column as in the mockup (left of the last tile when there is no room under it). The switch is drawn by the game (grey off, gold on). The turn title stays where you put it on 12-05 (left of the Main Vibe header, one step up), now in the header's lettering.
+- **Brackets.** Your beaded brackets: one left of each column and one, flipped, between the inner column and the member. Each is scaled whole to its column (the short one for up to 3 tiles), never stretched.
+- **The first menu** (Moves, Combo, Items, Guard, Escape) uses the same tiles with a navy well. The ability card (tap and hold) keeps its frame; its cost badge and name now use the v3 navy and lettering.
+- **Fonts.** Barlow Condensed 800 italic (headers, title) and Barlow Semi Condensed 700 italic (tile words), OFL, in `fonts/`.
+- **Graphics.** Your cutouts and mockup are kept in `art/raw/ui-radial-v3/`; `python3 tools/radial/bake_v3.py` tints and stacks them by your manifest into `art/ui/radial3/`. Purged: the first set's pills, arcs, stars and card badge (`art/ui/radial/pill-*`, `arc-*`, `star-*`, `card-badge`, their sources and cutting code in `tools/radial/cut_assets.py`) and the old layout reference picture.
+- **Not changed.** Only the radial menu (Battle Lab fights on the Duo unfolded sideways and desktop). The turn bar, monster bars, combo meter and party cards in the mockup are not part of this build: the zip had no pieces for them.
+- **Code.** `engine/b3-radial.js` (`b3rTile`, `b3rPill`, `b3rHead`, `b3rCmdPill`, `b3rBracket`, `b3rControls`, `b3rPlaceTitle`), `b3-radial.css`.
+- **Tests.** `python3 tools/radial_test.py`: R8 changed (Back under the outer column, a 44 px target with its margin), new R10 (v3 tiles, headers, chips, brackets, wells tinted per flavor, the Basic on the gold-glow tile); all pass at 951 x 648 and 1440 x 900. Looked at: Tom, Grace, Rose turns at both sizes, a member with no Minor Vibe, the first menu, the card. `python3 tools/smoke.py`.
+
 ## radialmenu3 (2026-12-05): radial menu: an Overpep switch on the Moves list, and the turn title one pill step higher
 
 Card c-radialmenu3. Tom (03:21): "In the ability screen, we also need a way to toggle over Pep". (03:22): "Move Tom's turn up as if it were parallel with another pill that was above the top pill on the right side. Do this on both initial menu and the abilities menu".

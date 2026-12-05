@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "next": "Building: the radial ability menu redrawn from Tom's v3 mockup (generation-15) with his traced cutouts: ability tiles (body, trim, icon slot or split, cost block, basic glow, disabled), Vibe header plates with badge, rank strip and stars, Back and Overpep chips, and the beaded brackets.",
+   "next": "Shipped radialmenu4: the radial ability menu is redrawn from your v3 mockup with your cutouts (tiles with flavor-coloured wells, navy Vibe headers with badge and Rank strip, Back and Overpep chips under the outer column, beaded brackets). Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -89,8 +89,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialmenu4: tools/radial/bake_v3.py bakes the v3 cutouts into art/ui/radial3/; engine/b3-radial.js and b3-radial.css draw them. tools/radial_test.py passes (R8 changed, new R10). Old pills, arcs, stars and card badge purged."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-cardlinkrule",
@@ -17298,10 +17303,10 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Each turn opens with the first menu as pills (Moves, Combo, Items, Guard, Escape); tap Moves. Look at: the turn title one pill step above the top of the right-hand column with Back and the Overpep switch under it (turn the switch on: the moves that can be Overpepped glow with their new cost, and one tap uses them Overpepped), the two curved columns (Minor Vibe outside, Main Vibe inside) with your new Vibe icons, and the pills. One tap on a move uses it; press and hold a move to open its card on its left (tap a monster first to choose who the move goes to). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu as tiles (Moves, Combo, Items, Guard, Escape); tap Moves. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with the badge and the gold Rank strip, Back and the Overpep chip under the outer column, the beaded brackets, and the turn title left of the Main Vibe header. One tap on a move uses it; press and hold a move to open its card on its left. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
-    "Each turn: look at the first menu as pills, then tap Moves.",
+    "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
     "Press and hold a move to see its card; one tap uses a move.",
     "Tap All good, or Something is wrong with what to change."
    ],
@@ -17321,6 +17326,10 @@
     {
      "d": "2026-12-05",
      "t": "radialmenu3: added the Overpep switch and the higher turn title to what to look at."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialmenu4: the menu is redrawn from your v3 mockup and cutouts; what to look at now is the new look, with Back and Overpep under the outer column."
     }
    ]
   },

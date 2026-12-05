@@ -7,7 +7,9 @@ the way Tom opens them (cfg.radial), for three turns each:
  R4 (radialmenu2) tap and hold opens the ability card directly left of the held pill, on the screen; one tap on a pill uses the move
  R7 (radialmenu2) the command menu is one column of pills (Moves, Combo, Items, Guard, Escape) with the turn title one pill step above its first pill; a tap on Moves opens the moves
  R8 (radialmenu3) the turn title is level with a pretend pill above the top of the inner column (above the header on the Moves list), ending left of the
-    header, and Back sits under it
+    header; (radialmenu4) Back and the Overpep switch are Tom's two chips under the outer column (or left of its last tile), Back at least 44 px wide with its
+    tap margin
+ R10 (radialmenu4) the tiles, headers, chips and brackets are Tom's v3 pieces (art/ui/radial3/), the well tinted per flavor, the Basic on the gold-glow tile
  R9 (radialmenu3) the Overpep switch: shown beside Back, a tap turns it on, the moves that can be Overpepped show their Overpep cost, and a tap on one uses it Overpepped
  R5 a fight started without cfg.radial (every older test) keeps the storybook list
  R6 no page errors; every graphic it asks for loads
@@ -78,10 +80,19 @@ with sync_playwright() as p:
         for turn in range(3):
             wait_turn(pg, f'{name} turn {turn}')
             v = pg.evaluate(LOOK); tag = f'{name} turn {turn} ({v["actor"]})'
-            tb = pg.evaluate("""()=>{ const R=e=>e&&e.getBoundingClientRect(); const t=R(document.querySelector('#b3-rad .tt span')),b=R(document.querySelector('#b3-rad .bk')),h=R(document.querySelector('#b3-rad .hdw')),n=R(document.querySelector('#b3-rad .hdw .ht b'));
-              return t&&b&&h&&n?{tr:t.right,ty:t.top+t.height/2,tb:t.bottom,hl:h.left,ht:h.top,tbar:document.getElementById('b3-turns').getBoundingClientRect().bottom,ny:n.top+n.height/2,bt:b.top,br:b.right,bh:b.height}:null; }""")
+            tb = pg.evaluate("""()=>{ const R=e=>e&&e.getBoundingClientRect(); const t=R(document.querySelector('#b3-rad .tt span')),b=R(document.querySelector('#b3-rad .ctl .bk')),h=R(document.querySelector('#b3-rad .hdw')),
+              rows=[...document.querySelectorAll('#b3-rad .rpw')].map(R),minX=Math.min(...rows.map(r=>r.left)),outer=rows.filter(r=>r.left<minX+40),last=outer.sort((a,b)=>a.bottom-b.bottom)[outer.length-1];
+              return t&&b&&h?{tr:t.right,ty:t.top+t.height/2,hl:h.left,ht:h.top,tbar:document.getElementById('b3-turns').getBoundingClientRect().bottom,bt:b.top,bl:b.left,br:b.right,bw:b.width,bh:b.height,lb:last.bottom,ll:last.left,lr:last.right,lt:last.top}:null; }""")
             check(bool(tb) and tb['tr'] <= tb['hl'] + 1 and (tb['ty'] < tb['ht'] or tb['ty'] <= tb['tbar'] + 40), f'{tag} R8: the turn title is above the Main Vibe header row, ending left of the header (radialmenu3) {tb}')
-            check(bool(tb) and tb['bt'] >= tb['tb'] - 1 and abs(tb['br'] - tb['tr']) < 3 and tb['bh'] >= 27, f'{tag} R8: Back sits under the title, right-aligned with it, 28 px tall')
+            check(bool(tb) and ((tb['bt'] >= tb['lb'] - 1 and tb['bl'] >= tb['ll'] - 60 and tb['br'] <= tb['lr'] + 6) or (tb['br'] <= tb['ll'] + 1 and tb['bt'] < tb['lb'] and tb['bt'] + tb['bh'] > tb['lt'])) and tb['bw'] + 8 >= 44,
+                  f'{tag} R8: Back sits under the outer column (or left of its last tile), a 44 px target with its margin (radialmenu4)')
+            r10 = pg.evaluate("""()=>{ const cs=e=>getComputedStyle(e); const tf=[...document.querySelectorAll('#b3-rad .rp[data-i] .tf')].map(e=>cs(e).backgroundImage);
+              const basic=B3.deck.findIndex(e=>e.grp==='basic'), bt=document.querySelector('#b3-rad .rp[data-i="'+basic+'"] .tf');
+              const w=[...document.querySelectorAll('#b3-rad .rp[data-i]:not(.off) .w1')].map(e=>e.style.getPropertyValue('--c'));
+              return {v3:tf.length>0&&tf.every(b=>b.includes('radial3/tile-')),basic:!!bt&&cs(bt).backgroundImage.includes('tile-basic'),wells:w,
+                head:[...document.querySelectorAll('#b3-rad .hd')].every(e=>cs(e).backgroundImage.includes('radial3/header')),brk:document.querySelectorAll('#b3-rad .brk').length,
+                chip:!!document.querySelector('#b3-rad .ctl .bk')&&cs(document.querySelector('#b3-rad .ctl .bk')).backgroundImage.includes('radial3/chip-back')}; }""")
+            check(r10['v3'] and r10['basic'] and r10['head'] and r10['chip'] and r10['brk'] >= 2 and all(c.strip().startswith('#') for c in r10['wells']), f'{tag} R10: Tom\'s v3 tiles, headers, chips and brackets, wells tinted per flavor {r10}')
             check(v['on'] and not v['listShown'], f'{tag} R1: the radial menu shows and the storybook list is hidden')
             got = sorted(x['i'] for x in v['pills'] if not x['lock']); want = sorted(m['i'] for m in v['moves'])
             check(got == want, f'{tag} R1: one pill per move of the Moves list ({len(got)} of {len(want)})')
@@ -100,8 +111,8 @@ with sync_playwright() as p:
             pg.screenshot(path=os.path.join(OUT, f'radial-{name}-t{turn}.png'))
             if turn == 0:
                 pg.evaluate("()=>{ B3.actor.pep=9; b3Render(); }"); pg.wait_for_timeout(250)
-                check(pg.locator('#b3-rad .ovt').count() == 1, f'{tag} R9: the Overpep switch is shown')
-                pg.click('#b3-rad .ovt'); pg.wait_for_timeout(300)
+                check(pg.locator('#b3-rad .ctl .ovt').count() == 1, f'{tag} R9: the Overpep switch is shown')
+                pg.click('#b3-rad .ctl .ovt'); pg.wait_for_timeout(300)
                 st = pg.evaluate("()=>({on:B3RAD.ov,glow:[...document.querySelectorAll('#b3-rad .rp.ovr')].map(p=>Number(p.dataset.i)),want:B3.deck.map((e,i)=>e.ov&&!e.ov.why?i:-1).filter(i=>i>=0),caps:[...document.querySelectorAll('#b3-rad .rp.ovr .cp b')].map(b=>b.textContent)})")
                 check(st['on'] and st['glow'] and sorted(st['glow']) == sorted(st['want']) and all(c.startswith('✦') for c in st['caps']), f'{tag} R9: switch on, the {len(st["want"])} moves that can be Overpepped show their Overpep cost {st["caps"]}')
                 pg.evaluate("()=>{ const o=window.b3Commit; window.__cm=[]; window.b3Commit=function(a,b){ window.__cm.push(a); window.b3Commit=o; return o.apply(this,arguments); }; }")

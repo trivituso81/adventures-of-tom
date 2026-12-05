@@ -1,0 +1,576 @@
+{
+  "version": 3,
+  "source": "Traced from approved mockup #gen-15 (2304x1856). 1x = mockup pixel scale; @2x provided.",
+  "convention": "Masks are pure white on transparent: tint by multiplying color. Shading layers: *-highlight white, *-shade black, *-drop-shadow black, all alpha-only.",
+  "tile_layer_order": [
+    "tile-drop-shadow",
+    "tile-basic-glow (basic attack only)",
+    "tile-trim",
+    "tile-body",
+    "tile-icon-slot OR tile-icon-split-a + tile-icon-split-b + tile-icon-split-divider",
+    "tile-cost",
+    "tile-highlight",
+    "tile-shade",
+    "icon + text"
+  ],
+  "tile": {
+    "canvas_1x": [
+      544,
+      147
+    ],
+    "slot_bbox": [
+      21,
+      20,
+      128,
+      122
+    ],
+    "body_bbox": [
+      112,
+      18,
+      428,
+      123
+    ],
+    "cost_bbox": [
+      406,
+      21,
+      514,
+      120
+    ],
+    "icon_center": [
+      74,
+      70
+    ],
+    "split_a_icon_center": [
+      60,
+      52
+    ],
+    "split_b_icon_center": [
+      87,
+      87
+    ],
+    "text_box": [
+      126,
+      26,
+      398,
+      115
+    ],
+    "cost_text_center": [
+      463,
+      72
+    ],
+    "row_pitch_1x": 135,
+    "skew_note": "Tiles lean right; left edge offset 20px over 117px height."
+  },
+  "header": {
+    "canvas_1x": [
+      655,
+      189
+    ],
+    "layer_order": [
+      "header-drop-shadow",
+      "rank-strip",
+      "rank-strip-trim",
+      "strip-highlight",
+      "strip-shade",
+      "plate-silhouette (optional)",
+      "plate-fill",
+      "plate-trim",
+      "plate-highlight",
+      "plate-shade",
+      "badge-fill",
+      "badge-outline",
+      "badge-highlight",
+      "badge-shade",
+      "text + stars + emblem"
+    ],
+    "title_text_box": [
+      190,
+      34,
+      610,
+      94
+    ],
+    "title_text_note": "Condensed bold italic, peach, slight right lean.",
+    "rank_text_box": [
+      335,
+      110,
+      520,
+      154
+    ],
+    "star_centers_1x": [
+      [
+        187,
+        131
+      ],
+      [
+        218,
+        131
+      ],
+      [
+        249,
+        131
+      ],
+      [
+        280,
+        131
+      ],
+      [
+        311,
+        131
+      ]
+    ],
+    "star_size_1x": 30,
+    "emblem_center": [
+      80,
+      92
+    ],
+    "emblem_rotation_deg": -12,
+    "emblem_max_1x": [
+      86,
+      100
+    ]
+  },
+  "controls": {
+    "canvas_1x": [
+      424,
+      118
+    ],
+    "note": "Both chips share one canvas so their pairing/gap is preserved. Toggle is drawn by the game.",
+    "back_icon_center": [
+      64,
+      56
+    ],
+    "overpep_label_box": [
+      144,
+      30,
+      270,
+      90
+    ],
+    "overpep_toggle_area": [
+      278,
+      28,
+      382,
+      88
+    ]
+  },
+  "brackets": {
+    "long_canvas_1x": [
+      185,
+      840
+    ],
+    "short_canvas_1x": [
+      120,
+      325
+    ],
+    "note": "Bows away from the tiles (opens toward them). Flip horizontally for the opposite side. Scale vertically only by small amounts; beads distort past ~15%."
+  },
+  "palette": {
+    "navy": "#2E3358",
+    "navy_trim_dark": "#1E2240",
+    "peach_trim": "#E9B48F",
+    "cream_body": "#F6E2CC",
+    "gold": "#D8A53F",
+    "gold_strip": "#E2A954",
+    "green_basic": "#3F8A3A",
+    "basic_trim_gold": "#E8B64A",
+    "racket_purple": "#9A45C2",
+    "razzle_gold": "#D19A2E",
+    "pet_peeve_red": "#B3261E",
+    "heal_green": "#6E9B2E",
+    "disabled_grey": "#A9A6A2",
+    "disabled_cost": "#8C8E98",
+    "bracket_gold": "#E6B98A",
+    "emblem_peach": "#F3C6A5"
+  },
+  "states": {
+    "normal": {
+      "tile-trim": "peach_trim",
+      "tile-body": "cream_body",
+      "tile-cost": "navy"
+    },
+    "basic_attack": {
+      "tile-basic-glow": "basic_trim_gold",
+      "tile-trim": "basic_trim_gold",
+      "tile-cost": "green_basic"
+    },
+    "disabled": {
+      "tile-trim": "disabled_grey",
+      "tile-body": "#C9C6C2",
+      "tile-icon-slot": "disabled_grey",
+      "tile-cost": "disabled_cost",
+      "all_text": "#7E7C79",
+      "note": "no red text in disabled state"
+    }
+  },
+  "pieces": {
+    "ability-tile": [
+      {
+        "file": "ability-tile/tile-drop-shadow@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Soft drop shadow. Draw first, under everything."
+      },
+      {
+        "file": "ability-tile/tile-silhouette@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Full tile outline incl. trim. Use for hit area or a single-fill tint."
+      },
+      {
+        "file": "ability-tile/tile-trim@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Outer border ring (peach/gold in mockup). Tint per state."
+      },
+      {
+        "file": "ability-tile/tile-body@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Center text panel."
+      },
+      {
+        "file": "ability-tile/tile-icon-slot@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Left icon block, single attribute. Tint with attribute color."
+      },
+      {
+        "file": "ability-tile/tile-icon-split-a@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Two attributes: upper-left half of icon block (attribute 1)."
+      },
+      {
+        "file": "ability-tile/tile-icon-split-b@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Two attributes: lower-right half of icon block (attribute 2)."
+      },
+      {
+        "file": "ability-tile/tile-icon-split-divider@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Thin diagonal line between split halves (tint gold)."
+      },
+      {
+        "file": "ability-tile/tile-cost@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Right cost block (navy; green for basic +Pep attack)."
+      },
+      {
+        "file": "ability-tile/tile-basic-glow@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Outer glow for the basic +Pep attack. Draw under tile-trim, tint gold."
+      },
+      {
+        "file": "ability-tile/tile-highlight@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "ability-tile/tile-shade@1x.png / @2x.png",
+        "size_1x": [
+          544,
+          147
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      }
+    ],
+    "vibe-header": [
+      {
+        "file": "vibe-header/header-drop-shadow@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Soft drop shadow. Draw first, under everything."
+      },
+      {
+        "file": "vibe-header/rank-strip@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Rank ribbon under the plate (gold). Draw BEFORE the plate so it tucks under."
+      },
+      {
+        "file": "vibe-header/rank-strip-trim@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Thin edge of the rank ribbon (darker gold)."
+      },
+      {
+        "file": "vibe-header/plate-silhouette@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Nameplate full shape."
+      },
+      {
+        "file": "vibe-header/plate-fill@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Nameplate inner panel (navy)."
+      },
+      {
+        "file": "vibe-header/plate-trim@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Nameplate border ring (peach)."
+      },
+      {
+        "file": "vibe-header/badge-silhouette@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Tilted emblem card overlapping the plate left end. Draw AFTER the plate."
+      },
+      {
+        "file": "vibe-header/badge-fill@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Badge inner face (peach). Emblem icon sits here."
+      },
+      {
+        "file": "vibe-header/badge-outline@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Badge outline ring (navy)."
+      },
+      {
+        "file": "vibe-header/plate-highlight@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "vibe-header/plate-shade@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      },
+      {
+        "file": "vibe-header/badge-highlight@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "vibe-header/badge-shade@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      },
+      {
+        "file": "vibe-header/strip-highlight@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "vibe-header/strip-shade@1x.png / @2x.png",
+        "size_1x": [
+          655,
+          189
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      }
+    ],
+    "stars": [
+      {
+        "file": "stars/star-solid@1x.png / @2x.png",
+        "size_1x": [
+          30,
+          30
+        ],
+        "desc": "Earned rank star. Tint navy on the gold strip."
+      },
+      {
+        "file": "stars/star-outline@1x.png / @2x.png",
+        "size_1x": [
+          30,
+          30
+        ],
+        "desc": "Empty rank slot outline. Tint navy at ~70% opacity."
+      }
+    ],
+    "controls": [
+      {
+        "file": "controls/back-drop-shadow@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Soft drop shadow. Draw first, under everything."
+      },
+      {
+        "file": "controls/back-chip-fill@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Back chip inner panel (navy)."
+      },
+      {
+        "file": "controls/back-chip-trim@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Back chip border ring (muted peach)."
+      },
+      {
+        "file": "controls/back-chip-highlight@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "controls/back-chip-shade@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      },
+      {
+        "file": "controls/overpep-drop-shadow@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Soft drop shadow. Draw first, under everything."
+      },
+      {
+        "file": "controls/overpep-chip-fill@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Overpep chip inner panel (navy)."
+      },
+      {
+        "file": "controls/overpep-chip-trim@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Overpep chip border ring (muted peach)."
+      },
+      {
+        "file": "controls/overpep-chip-highlight@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "controls/overpep-chip-shade@1x.png / @2x.png",
+        "size_1x": [
+          424,
+          118
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      }
+    ],
+    "ability-bracket": [
+      {
+        "file": "ability-bracket/bracket-long@1x.png / @2x.png",
+        "size_1x": [
+          185,
+          840
+        ],
+        "desc": "Curved beaded bracket for a 6-ability column (right side in mockup). Tint gold."
+      },
+      {
+        "file": "ability-bracket/bracket-long-highlight@1x.png / @2x.png",
+        "size_1x": [
+          185,
+          840
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "ability-bracket/bracket-long-shade@1x.png / @2x.png",
+        "size_1x": [
+          185,
+          840
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      },
+      {
+        "file": "ability-bracket/bracket-short@1x.png / @2x.png",
+        "size_1x": [
+          120,
+          325
+        ],
+        "desc": "Curved beaded bracket for a 2-ability column (left side in mockup). Tint gold."
+      },
+      {
+        "file": "ability-bracket/bracket-short-highlight@1x.png / @2x.png",
+        "size_1x": [
+          120,
+          325
+        ],
+        "desc": "Bevel light along top edges. Draw on top, normal/screen blend."
+      },
+      {
+        "file": "ability-bracket/bracket-short-shade@1x.png / @2x.png",
+        "size_1x": [
+          120,
+          325
+        ],
+        "desc": "Bevel dark along bottom edges. Draw on top, normal/multiply blend."
+      }
+    ]
+  }
+}

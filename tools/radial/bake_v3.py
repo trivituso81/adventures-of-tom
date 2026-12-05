@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""radialmenu4: bake Tom's v3 battle UI cutouts (art/raw/ui-radial-v3/, traced from his mockup gen-15, manifest.json) into the pictures the radial menu draws
+(art/ui/radial3/). The cutouts are white masks and alpha-only shading; this tints each mask with the manifest's palette and stacks them in the manifest's
+layer order. Pieces whose colour changes per move (the icon well of a tile) are kept as masks and tinted by the game (CSS mask-image).
+Run: python3 tools/radial/bake_v3.py   (1x sources: the mockup's pixel scale, about 2.9 times the size drawn on the Duo)."""
+import json, os
+from PIL import Image, ImageChops
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = os.path.join(ROOT, 'art', 'raw', 'ui-radial-v3')
+OUT = os.path.join(ROOT, 'art', 'ui', 'radial3')
+M = json.load(open(os.path.join(SRC, 'manifest.json')))
+P = M['palette']
+
+def ld(rel):
+    return Image.open(os.path.join(SRC, rel + '@1x.png')).convert('RGBA')
+
+def hexrgb(h):
+    h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+def tint(rel, color, alpha=1.0):
+    """A white mask filled with one colour (its alpha kept, times alpha)."""
+    im = ld(rel); a = im.getchannel('A')
+    if alpha != 1.0: a = a.point(lambda v: int(v * alpha))
+    out = Image.new('RGBA', im.size, hexrgb(color) + (0,)); out.putalpha(a); return out
+
+def shade(rel, rgb):
+    """An alpha-only shading layer (highlight white, shade and shadows black)."""
+    im = ld(rel); out = Image.new('RGBA', im.size, rgb + (0,)); out.putalpha(im.getchannel('A')); return out
+
+def stack(layers, size):
+    c = Image.new('RGBA', size, (0, 0, 0, 0))
+    for l in layers: c = Image.alpha_composite(c, l)
+    return c
+
+W, B = (255, 255, 255), (0, 0, 0)
+
+def save(im, name, crop=None):
+    if crop: im = im.crop(crop)
+    os.makedirs(OUT, exist_ok=True)
+    im.save(os.path.join(OUT, name + '.webp'), 'WEBP', quality=92, method=6)
+    return im.size
+
+def mask(rel, name):
+    """A mask the game tints itself: white with the cutout's alpha."""
+    return save(shade(rel, W), name)
+
+def main():
+    T = 'ability-tile/'; ts = tuple(M['tile']['canvas_1x'])
+    st = M['states']
+    # tile frames per state, without the icon well (the game tints and stacks the well, then the bevel on top: tile-top)
+    def base(state):
+        s = st[state]; L = [shade(T + 'tile-drop-shadow', B)]
+        if state == 'basic_attack': L.append(tint(T + 'tile-basic-glow', P['basic_trim_gold']))
+        trim = P[s['tile-trim']] if s['tile-trim'] in P else s['tile-trim']
+        body = s.get('tile-body', 'cream_body'); body = P[body] if body in P else body
+        cost = P[s['tile-cost']] if s['tile-cost'] in P else s['tile-cost']
+        L += [tint(T + 'tile-trim', trim), tint(T + 'tile-body', body), tint(T + 'tile-cost', cost)]
+        return stack(L, ts)
+    out = {}
+    out['tile-normal'] = save(base('normal'), 'tile-normal')
+    out['tile-basic'] = save(base('basic_attack'), 'tile-basic')
+    out['tile-disabled'] = save(base('disabled'), 'tile-disabled')
+    out['tile-top'] = save(stack([shade(T + 'tile-highlight', W), shade(T + 'tile-shade', B)], ts), 'tile-top')
+    for k in ('tile-icon-slot', 'tile-icon-split-a', 'tile-icon-split-b'):
+        out[k] = mask(T + k, k.replace('tile-icon-', 'well-'))
+    out['well-divider'] = save(tint(T + 'tile-icon-split-divider', P['gold']), 'well-divider')
+    # the Vibe header: everything but the words, stars and emblem, which the game draws
+    H = 'vibe-header/'; hs = tuple(M['header']['canvas_1x'])
+    gold = P['gold_strip']
+    def darker(h, f):
+        r, g, b = hexrgb(h); return '#%02x%02x%02x' % (int(r * f), int(g * f), int(b * f))
+    hdr = stack([shade(H + 'header-drop-shadow', B), tint(H + 'rank-strip-trim', darker(gold, .72)), tint(H + 'rank-strip', gold),
+                 shade(H + 'strip-highlight', W), shade(H + 'strip-shade', B),
+                 tint(H + 'plate-trim', P['peach_trim']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B),
+                 tint(H + 'badge-outline', P['navy']), tint(H + 'badge-fill', P['emblem_peach']), shade(H + 'badge-highlight', W), shade(H + 'badge-shade', B)], hs)
+    out['header'] = save(hdr, 'header')
+    out['star-on'] = save(tint('stars/star-solid', P['navy']), 'star-on')
+    out['star-off'] = save(tint('stars/star-outline', P['navy'], .7), 'star-off')
+    # Back and Overpep chips (one shared canvas in the cutouts; each saved cropped to its own box)
+    C = 'controls/'; cs = tuple(M['controls']['canvas_1x'])
+    trimc = '#C99A7C'   # "muted peach"
+    back = stack([shade(C + 'back-drop-shadow', B), tint(C + 'back-chip-trim', trimc), tint(C + 'back-chip-fill', P['navy']), shade(C + 'back-chip-highlight', W), shade(C + 'back-chip-shade', B)], cs)
+    ovp = stack([shade(C + 'overpep-drop-shadow', B), tint(C + 'overpep-chip-trim', trimc), tint(C + 'overpep-chip-fill', P['navy']), shade(C + 'overpep-chip-highlight', W), shade(C + 'overpep-chip-shade', B)], cs)
+    bb = ld(C + 'back-drop-shadow').getbbox(); ob = ld(C + 'overpep-drop-shadow').getbbox()
+    out['back'] = save(back, 'chip-back', bb); out['overpep'] = save(ovp, 'chip-overpep', ob)
+    out['_boxes'] = {'back': bb, 'overpep': ob}
+    # the beaded brackets (bow away from the tiles; the game flips them for the other side)
+    A = 'ability-bracket/'
+    for k in ('long', 'short'):
+        base_ = ld(A + 'bracket-' + k); sz = base_.size
+        im = stack([tint(A + 'bracket-' + k, P['bracket_gold']), shade(A + 'bracket-' + k + '-highlight', W), shade(A + 'bracket-' + k + '-shade', B)], sz)
+        bx = base_.getbbox(); out['bracket-' + k] = save(im, 'bracket-' + k, bx); out['_boxes']['bracket-' + k] = bx
+    print(json.dumps(out))
+
+if __name__ == '__main__':
+    main()
