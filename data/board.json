@@ -16851,6 +16851,37 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-radialmenu1",
+   "tag": "radialmenu1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial ability menu in the Battle Lab, built from Tom's graphics",
+   "next": "Build the new ability menu for Battle Lab fights on wide screens: two curved columns of pills beside the acting member (Minor Vibe outside, Main Vibe inside), each with a header badge, the turn title, the ability card on focus, cut from Tom's 12-05 graphics.",
+   "prompt": {
+    "what": "Build the radial ability menu for Battle Lab fights on wide screens from Tom's 12-05 graphics.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "high (a new screen designed and built in one session)",
+    "text": "Read CLAUDE.md, then card c-radialmenu1 in data/board.json. Build the radial ability menu from Tom's graphics in art/raw/ui-radial/ (cut by tools/radial/cut_assets.py). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"implement a new ability menu system laid out like the above\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, with a screenshot and 9 graphics): implement a new ability menu system laid out like the above, but using totally different graphics ... vertical radial layout ... minor vibe abilities on the outside and main vibe abilities on the inside, each with a header ... so i can view in battle lab. i approve full rep access for you to this work entirely now, no stops, no checks"
+    }
+   ]
   }
  ],
  "sessions": [
