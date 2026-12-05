@@ -18090,29 +18090,6 @@
    "changed": "2026-12-04"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
-  },
-  {
    "id": "t-guardfresh-paste",
    "lane": "tom",
    "col": "up",
@@ -18169,6 +18146,29 @@
     "text": "Read CLAUDE.md, claude/animation-studio.md sections 3 and 6, claude/studio/tom-guard-fresh.md, and the cards c-guardfresh1 and t-guardfresh-paste in data/board.json. Your first push is the commit board: start c-guardfresh2. Facts: Tom's guard in the game is his own arms-crossed upload (art/raw/clips/own-tom-guard-t1.mp4). The animator was asked (card t-guardfresh-paste) for job 1 tom-guard-pose.png (768x1344 after its free fit), job 2 tom-guard-rise.mp4 and job 3 tom-guard-lower.mp4 (720x1280, 24 fps, 56 pictures, flat #FF00FF, no ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet). Tom's start pictures are art/raw/studio/guard/tom-start.png (720x1280, feet row 1102) and tom-start-768x1344.png (feet row 1175). Rule from Tom (12-04 23:19): never remove artifacts by cutting pixels; make a fresh animation instead. The animator's reply with the links is in Tom's first message of this conversation, or in the note or answer on t-guardfresh-paste. Do: (1) download every link into art/raw/studio/guard/ under its file name; check the pose picture is 768x1344 with its feet within 2 rows of 1175, and each clip is 720x1280, 24 fps, 56 pictures; measure each clip's first and last picture against the pictures it was locked to. (2) Do NOT bake anything until you have looked at the feet of every frame of both clips and of the pose picture: crop the band from the knees to 40 rows below the soles, enlarge it 3x, make contact sheets, and look at every frame, including the space between the feet. If any patch, shadow, smear or tint of the floor is there, do not clean it: write what you saw with the frame numbers into the card history, add a Tom card (ask setup) with the same message changed in ONE place for a redo, make it block a copy of this card, and end without shipping (history line with the words ended without shipping). Two misses the same way is the stop-loss. (3) When clean, bake as the other eight were (rise clip, pose loop, lower clip joined at the best matching pair of pictures; see docs/CHANGES.md guardclips2 and the header of data/clips/amy-guard.js) with tools/clip-bake/bake_clip.py --kind guard --key soft into tom_guard (data/clips/tom-guard.js, art/clips/tom-guard.webp, a new ?v= tag), source art/raw/clips/studio-tom-guard-rise-lower-t1.mp4; own-tom-guard-t1.mp4 stays as a Battle Guide take source. Look at the baked sheet and at Tom's Defend in a bench fight in portrait and landscape. Then python3 -I tools/guardrise_test.py, python3 -I tools/video_only_test.py, python3 tools/smoke.py, and python3 tools/ship.py guardfresh2. Set after to t-guardclipsplay and rewrite its next so it names Tom's new boxing guard. Tell Tom with the two-line handoff and card links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "t-guardclipsplay"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
