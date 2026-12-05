@@ -2,6 +2,10 @@
 
 Card c-studioapi1 (rescue session). Tom's one tap on t-studioparity1 made the pilot's shove clip through the API. I extracted frames from both it and the chat's clip: same 768x1344, 24 fps, 56 frames; feet stay planted; first frame is A2 and last is B; mouth closed, hands empty. The API shove starts about a quarter second earlier and its chest badge hides once he turns; neither changes the move. `claude/animation-studio.md` section 7 now makes the API the route (the fal chat is a fallback only) with a dated line in section 11, and the batch 1 card c-studiobatch1 uses the board buttons. Docs and board only: the full game test was skipped under the Battle Guide rule. Nothing paid by this session.
 
+## studiopilot1r (2026-12-04): the pilot's line starts as Tom finishes the push
+
+Docs only, nothing paid (full test skipped). Tom: start the speech as soon as he pushes, and remove a shadow between his feet. The plan ends the shove at full reach (0.98 s) and starts the line there; the shadow was only in the preview's stand-in idle, not in the game's idle. Record: claude/studio/batch-00-pilot.md.
+
 ## studiopilot1q (2026-12-04): the pilot's bag covers Tom's near hand at full reach
 
 Docs only, nothing paid (full test skipped). Tom: closer, so most of the hand nearest the viewer is covered. The bag's back edge now reaches his wristwatch. Record: claude/studio/batch-00-pilot.md.

@@ -369,6 +369,12 @@ Tom (20:55), on preview 7: "you moved it down enough but still not close enough 
 
 Tom (21:17), on preview 8: "It needs to be a little bit closer so that at least most of his hand that's closest to the viewer is covered". The hand nearest the viewer at full reach is the wristwatch hand (fingers at x 150 to 235 of his frame, the watch at x 230 to 258, rows 620 to 660). Changed, free: the bag's back edge at hand height moves 50 px closer, to x 225, so that hand is covered up to the watch at full reach (checked on the frame at 0.91 s; only the heel of the hand by the watch shows). The edge now meets the tip of his front shoe, behind the bag. Preview 9 sent (`bagbash-preview-9.mp4`).
 
+Tom (21:24), on preview 9: "There's a shadow artifact between his feet before he raises his hands up. Can you get rid of it? Also, can we shift his speech forward so that he starts speaking sooner in the animation? Preferably as soon as he pushes". Done, free:
+- The shadow: a tan floor shadow between his shoes in Tom's idle video, which the preview's rough key kept. The game's baked idle (`tom_idle`, from own-tom-idle-t1.mp4) has none (checked on its first picture), so nothing changes in the game; the preview now takes his feet from the grey anchor, which matches the idle video exactly.
+- The line: the shove part now ends at full reach, shove t2 frame 24 (0.60 to 0.98, 19 frames, 2.08x), and the hold starts there, so the line starts at 0.98, right as the bag sets off (release 0.92). The hold frame is shove t2 frame 24 (arms 2 px short of B), and B_talk is that frame with the talk mouth (checked: the mouth sits right). The line has 0.98 to 4.35 (3.37 s) before the settle; it is planned at 2.6 s and a longer recording fits up to 0.26 s a syllable. The hit (1.30) lands while he talks.
+- Timeline now: brace 0.00 to 0.50, hold A2 to 0.60, shove 0.60 to 0.98 (release 0.92), line and hold 0.98 to 4.35 (hit 1.30, tumble to 1.70, fade to 2.10), settle 4.35 to 5.00.
+- Preview 10 sent (`bagbash-preview-10.mp4`).
+
 Reply 6: (waiting)
 
 
