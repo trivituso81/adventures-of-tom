@@ -14861,6 +14861,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiobatch1e: the retired clips card t-studiobatch1clips is really gone from the board"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1f: the held clips card has no button until the smug pictures are passed"
     }
    ]
   },
@@ -16600,7 +16604,7 @@
   {
    "id": "t-studiobatch1clips",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Batch 1 clips: waits for the smug faces",
@@ -16625,9 +16629,12 @@
     {
      "d": "2026-12-04",
      "t": "Held before any tap: Tom (22:12) wants the faces smugger, so the pictures are remade first (t-studiobatch1face). Button removed; it returns when the new pictures are passed."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: nothing was left for it to wait on."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "t-studiobatch1face",
@@ -16844,6 +16851,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T22:26:42-08:00",
+   "tags": [
+    "studiobatch1a",
+    "studiobatch1b",
+    "studiobatch1c",
+    "studiobatch1d",
+    "studiobatch1e",
+    "studiobatch1f"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics",
+    "t-studiobatch1clips"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
    "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
    "first": "2026-12-04T18:18:55-08:00",
@@ -16875,24 +16901,6 @@
     "c-guardclips",
     "c-guardclips2",
     "c-guardrise1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T22:20:39-08:00",
-   "tags": [
-    "studiobatch1a",
-    "studiobatch1b",
-    "studiobatch1c",
-    "studiobatch1d",
-    "studiobatch1e"
-   ],
-   "cards": [
-    "c-studiobatch1",
-    "t-studiobatch1pics",
-    "t-studiobatch1clips"
    ]
   },
   {
@@ -23126,8 +23134,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "e4686efa5cfe689fb9d06fdabf9bef7dfe61f885",
- "synced_at": "2026-12-05T06:25:56+00:00",
+ "synced": "82a059e3f6bceca97335d3ba7b88d759ae72ac6d",
+ "synced_at": "2026-12-05T06:26:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
