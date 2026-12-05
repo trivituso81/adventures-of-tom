@@ -17037,6 +17037,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEoyUuuvrxzCmPtfPP",
+   "title": "Fix Zone One Blockade: the suitcase in front, bigger, and staying",
+   "first": "2026-12-05T01:56:48-08:00",
+   "last": "2026-12-05T02:33:05-08:00",
+   "tags": [
+    "zoneonefix1",
+    "zonewall1"
+   ],
+   "cards": [
+    "c-zoneonefix1",
+    "c-zonewall1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDFJg8LPLmLX7nTKJq",
    "title": "Radial ability menu in the Battle Lab, built from Tom's graphics",
    "first": "2026-12-05T02:29:29-08:00",
@@ -17109,18 +17123,6 @@
     "t-flightcancelart",
     "b-board-flightcancelq",
     "c-flightcancel2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEoyUuuvrxzCmPtfPP",
-   "title": "Fix Zone One Blockade: the suitcase in front, bigger, and staying",
-   "first": "2026-12-05T01:56:48-08:00",
-   "last": "2026-12-05T01:57:24-08:00",
-   "tags": [
-    "zoneonefix1"
-   ],
-   "cards": [
-    "c-zoneonefix1"
    ]
   },
   {
@@ -23241,18 +23243,6 @@
    "cards": [
     "c-idea-tomgrace"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDqFMA8cHxvyppX5ur",
-   "title": "Pictures: xAI first, WAN after 2 misses, stop after 4",
-   "first": "2026-11-21T10:11:10-08:00",
-   "last": "2026-11-21T10:31:41-08:00",
-   "tags": [
-    "artfallback1"
-   ],
-   "cards": [
-    "c-artfallback"
-   ]
   }
  ],
  "seen": {
@@ -23402,8 +23392,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "de39b60f2987592987da066365bf04745349fe7c",
- "synced_at": "2026-12-05T10:29:43+00:00",
+ "synced": "287ca078106006acce192dbccd4f9b37067fb602",
+ "synced_at": "2026-12-05T10:33:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
