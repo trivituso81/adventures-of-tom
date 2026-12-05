@@ -3,7 +3,7 @@
 Run from the repo root:  python3 tools/music-library/test.py   (starts its own servers; screens go to tools/shots/music-*.png)
 keysecrets4: takes are made by the music-gen Action, not by the page. The test plays GitHub with tools/art-library/stub.py, plays the Action by running the
 real tools/music-library/musicgen.py against a local bare git remote (ElevenLabs is stub.py), and serves branch `musicgen` from a folder.
-Checks: the index loads and every chip row adds up to 39, search and filters, the page holds no ElevenLabs key and sends nothing to ElevenLabs, a missing GitHub
+Checks: the index loads and every chip row adds up to the track count, search and filters, the page holds no ElevenLabs key and sends nothing to ElevenLabs, a missing GitHub
 token explains itself, a make needs two taps (credit estimate shown) and commits data/music-requests.json ("music: make <id>"), the Action's refusal (a wrong
 key) is shown on the card, the request the stub saw (prompt plus the loop wording, length, instrumental), the take is kept and Used, a second take and Use / Built into the game / Delete switching, many at once (two at a time), Export music takes, and that the real game
 (index.html) picks the Used take through mcFetch while every other track still comes from music/. Both orientations are looked at."""
@@ -11,7 +11,12 @@ import os, sys, subprocess, time, json, asyncio, base64, tempfile, functools, ht
 from playwright.async_api import async_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SHOTS = os.path.join(ROOT, 'tools', 'shots'); os.makedirs(SHOTS, exist_ok=True)
-WEB, STUB, GHS, BRS = 8821, 8822, 8823, 8824
+def free_port():
+    import socket
+    with socket.socket() as k:
+        k.bind(('127.0.0.1', 0)); return k.getsockname()[1]
+# Free ports each run (the night run of 2026-12-05 died on a fixed port that was still taken).
+WEB, STUB, GHS, BRS = free_port(), free_port(), free_port(), free_port()
 TMP = tempfile.mkdtemp(prefix='musictest-'); SERVED = TMP + '/served'; os.makedirs(SERVED)
 REMOTE, WORK = TMP + '/remote.git', TMP + '/work'
 SEEN = set()
@@ -44,12 +49,23 @@ def ok(c, m):
 def log():
     import urllib.request
     return json.load(urllib.request.urlopen('http://127.0.0.1:%d/log' % STUB))
+IDX = json.load(open(os.path.join(ROOT, 'data', 'music-index.json')))['tracks']
+N = len(IDX)  # read from the index, so a new track does not break the counts
+N_CORE = sum(1 for t in IDX if t['group'] == 'Core')
+N_CORE_J = sum(1 for t in IDX if t['group'] == 'Core' and t['kind'] == 'jingle')
 async def main():
     web = subprocess.Popen([sys.executable, '-m', 'http.server', str(WEB)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     stub = subprocess.Popen([sys.executable, os.path.join(ROOT, 'tools', 'music-library', 'stub.py'), str(STUB)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     ghs = subprocess.Popen([sys.executable, os.path.join(ROOT, 'tools', 'art-library', 'stub.py'), str(GHS)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    srv = socketserver.TCPServer(('127.0.0.1', BRS), functools.partial(Cors, directory=SERVED)); threading.Thread(target=srv.serve_forever, daemon=True).start()
-    setup_remote(); time.sleep(3)
+    socketserver.TCPServer.allow_reuse_address = True
+    srv = None
+    try:
+        srv = socketserver.TCPServer(('127.0.0.1', BRS), functools.partial(Cors, directory=SERVED)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+        setup_remote(); time.sleep(3)
+    except BaseException:
+        web.terminate(); stub.terminate(); ghs.terminate()
+        if srv: srv.shutdown()
+        raise
     URL = 'http://localhost:%d/music.html?gh=http://127.0.0.1:%d&musicgen=http://127.0.0.1:%d&poll=1' % (WEB, GHS, BRS)
     try:
         import urllib.request
@@ -60,22 +76,22 @@ async def main():
             pg = await ctx.new_page(); errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto(URL); await pg.wait_for_selector('.card[data-id]')
-            ok(await pg.locator('.card[data-id]').count() == 39, '39 tracks listed')
+            ok(await pg.locator('.card[data-id]').count() == N, '%d tracks listed' % N)
             for g in ('fGroup', 'fKind', 'fUse'):
                 counts = await pg.eval_on_selector_all('#%s .chip:not(:first-of-type)' % g, 'els=>els.map(e=>+e.querySelector(".n").textContent)')
-                ok(sum(counts) == 39, '%s chip counts add up to 39 (%s)' % (g, counts))
+                ok(sum(counts) == N, '%s chip counts add up to %d (%s)' % (g, N, counts))
             kt = await pg.inner_text('#keys'); ok('no token' in kt and 'paste the ElevenLabs' not in kt, 'starts with no GitHub token and no ElevenLabs key box')
             # filters and search
             await pg.click('#fGroup .chip[data-v="Core"]')
-            ok(await pg.locator('.card[data-id]').count() == 6, 'Core shows 6 tracks')
+            ok(await pg.locator('.card[data-id]').count() == N_CORE, 'Core shows %d tracks' % N_CORE)
             await pg.click('#fKind .chip[data-v="jingle"]')
-            ok(await pg.locator('.card[data-id]').count() == 3, 'Core + Jingle shows 3 tracks (victory, defeat, levelup)')
+            ok(await pg.locator('.card[data-id]').count() == N_CORE_J, 'Core + Jingle shows %d tracks' % N_CORE_J)
             await pg.click('#fKind .chip[data-v="*"]'); await pg.click('#fGroup .chip[data-v="*"]')
             await pg.fill('#q', 'boiler'); ok(await pg.locator('.card[data-id]').count() == 1, 'search finds the Boiler Room')
             await pg.fill('#q', ''); await pg.click('#fUse .chip[data-v="Boss room"]')
             ok(await pg.locator('.card[data-id]').count() == 6, 'Boss room shows 6 tracks')
             await pg.click('#fUse .chip[data-v="*"]')
-            ok(await pg.locator('.card[data-id]').count() == 39, 'clearing the chips brings all 39 back')
+            ok(await pg.locator('.card[data-id]').count() == N, 'clearing the chips brings all %d back' % N)
             # token handling
             await pg.click('[data-make="town"]'); await pg.click('[data-make="town"]')
             await pg.wait_for_selector('#m-town.err:has-text("Paste the GitHub token")')
@@ -152,7 +168,7 @@ async def main():
             ok(sorted(x['model'] for x in log()[2:]) == ['music_v2', 'music_v2_5'], 'each remade card used its own model (row default v2.5, pier v2)')
             # show filters
             await pg.click('#fShow .chip[data-v="phone"]'); ok(await pg.locator('.card[data-id]').count() == 3, 'Re-made on this phone lists the 3 tracks with takes')
-            await pg.click('#fShow .chip[data-v="none"]'); ok(await pg.locator('.card[data-id]').count() == 36, 'No take on this phone lists the other 36')
+            await pg.click('#fShow .chip[data-v="none"]'); ok(await pg.locator('.card[data-id]').count() == N - 3, 'No take on this phone lists the other %d' % (N - 3))
             await pg.click('#fShow .chip[data-v="all"]')
             await pg.screenshot(path=os.path.join(SHOTS, 'music-portrait.png'))
             await pg.locator('.card[data-id="town"]').scroll_into_view_if_needed(); await pg.locator('.card[data-id="town"]').screenshot(path=os.path.join(SHOTS, 'music-card-portrait.png'))
@@ -185,7 +201,7 @@ async def main():
             c2 = await b.new_context(viewport={'width': 852, 'height': 393}); p2 = await c2.new_page(); e2 = []
             p2.on('pageerror', lambda e: e2.append(str(e)))
             await p2.goto(URL); await p2.wait_for_selector('.card[data-id]')
-            ok(await p2.locator('.card[data-id]').count() == 39, 'landscape lists 39 tracks')
+            ok(await p2.locator('.card[data-id]').count() == N, 'landscape lists %d tracks' % N)
             await p2.screenshot(path=os.path.join(SHOTS, 'music-landscape.png'))
             await p2.locator('.card[data-id]').first.scroll_into_view_if_needed(); await p2.screenshot(path=os.path.join(SHOTS, 'music-landscape-card.png'))
             ok(not e2, 'no page errors in landscape: %s' % e2)

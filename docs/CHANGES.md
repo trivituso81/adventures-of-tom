@@ -1,3 +1,18 @@
+## musicmerge4 (2026-12-05): Tom's new takes of The Square, Level Up, Victory and the Nine Scoops win are in the game
+
+Card c-musicmerge4. Tom sent his Music Library export (34 tracks, Dec 4) and did not know which were already in the game. Each track was decoded and compared with the live mp3 and with the loudness and peak recorded in `music/manifest.json` when it was merged.
+
+| Track | Result |
+|---|---|
+| town (The Square) | NEW: music_v2_5, 112 s take (was a 58 s v1 take). Its 3.3 s fade-out is cut, so it loops at 108.5 s. Seam measured with `seam.py town`: no level drop at the join. |
+| levelup | NEW: 4.1 s (was 5.8 s) |
+| victory | NEW: music_v2_5, 6.1 s (was 5.1 s). Tom's prompt now says 5 seconds: tracks.json prompt and length 5 follow it. |
+| ns_win | NEW: music_v2_5, 10.1 s (was 9.8 s) |
+| the other 30 | Same take as the game (peak level identical; hollow, a track the merge never trimmed, correlates 1.000 with the live file) |
+
+Merged with `merge-local.py --only=town,levelup,victory,ns_win` (-20 LUFS), `make-index.js` rewrote MC_TRACKS. tracks.json: town length 120 (what Tom asked for on the phone), victory length 5. Not in the export: icecream_truck (still not made, card t-icecream-sound), title, battle, admin, ns_frozen, ns_boss (unchanged).
+
+Also fixed `tools/music-library/test.py` (card c-nt-music-library-test): its counts were fixed at 39 tracks and icecream_truck made 40, so the counts now come from `data/music-index.json`; it used fixed ports and left its servers running when it crashed (the night run died on "Address already in use"), so it picks free ports and cleans up. 48 of 48 pass.
 ## v12bonds (2026-12-04): Battle spec v12.1 Stage E part c: the 45 Super Tag Team auras, and the Bonds are done
 
 Card c-v12bonds, part c of three and the last (`v12bondsa` and `v12bondsb` shipped, this one closes the card). Spec `claude/battle-spec-v12.1.md` 5.3 (the last column). Handoff `docs/handoff/v12bonds.md` (every call where the spec prints no number or an unclear one, the tests). Rules in `docs/BATTLE3.md` "What Stage E holds".

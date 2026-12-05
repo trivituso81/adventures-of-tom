@@ -15858,12 +15858,12 @@
    "id": "c-nt-music-library-test",
    "tag": "ntfix-music-library-test",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "fix": true,
    "fix_of": "night:music-library__test",
    "theme": "Tools",
    "title": "Fix the night test music-library/test",
-   "next": "The night test run found that music-library__test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Done in musicmerge4: the test counts come from the music index and it picks free ports.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
@@ -15874,6 +15874,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: music-library__test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Fixed in musicmerge4 (card c-musicmerge4): counts fixed at 39 broke when icecream_truck made 40, and fixed ports plus no cleanup on a crash gave Address already in use. 48 of 48 pass."
     }
    ],
    "prompt": {
@@ -15885,7 +15889,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-music-library-test in data/board.json with its history. Your first push is the commit board: start c-nt-music-library-test.\n\nThe night test run (tools/night/tests.json) found that the test music-library__test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/music-library/test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/music-library/test.py\", line 197, in (module)\n    asyncio.run(main())\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/music-library/test.py\", line 51, in main\n    srv = socketserver.TCPServer(('127.0.0.1', BRS), functools.partial(Cors, directory=SERVED)); threading.Thread(target=srv.serve_forever, daemon=True).start()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socketserver.py\", line 457, in __init__\n    self.server_bind()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socketserver.py\", line 478, in server_bind\n    self.socket.bind(self.server_address)\nOSError: [Errno 98] Address already in use\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-music-library-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-05"
   },
   {
    "id": "c-nt-pass1-preview-test",
@@ -18223,7 +18228,7 @@
    "col": "up",
    "theme": "Game Shell",
    "title": "Merge Tom's refreshed music takes",
-   "next": "Find which tracks in Tom's music export (Dec 4) are not in the game yet, merge them, test, push.",
+   "next": "Done: The Square, Level Up, Victory and the Nine Scoops win are Tom's new takes in the game; the other 30 tracks in his export were already in.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
@@ -18234,6 +18239,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom sent local-music-export (34 tracks): \"refreshed music file - not all are in the live game but im not sure which\". Card made by musicmerge4."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "musicmerge4: 4 of 34 tracks were new (town, levelup, victory, ns_win) and are merged; 30 matched the game. Also fixed music-library/test.py (card c-nt-music-library-test)."
     }
    ],
    "blocks": [],
@@ -18244,8 +18253,9 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: known merge steps in docs/MUSIC_LIBRARY.md section 4)",
     "effort": "medium (steps are known)",
-    "text": "Read CLAUDE.md, docs/MUSIC_LIBRARY.md section 4 and the card c-musicmerge4 in data/board.json. Your first push is the commit board: start c-musicmerge4. Tom's export is local-music-export.json attached to the conversation. Compare every track with the live mp3 (decode both and correlate; same peak level and loudness in music/manifest.json means the same take), merge only the tracks that differ with python3 -I tools/music-library/merge-local.py <export> music --only=<ids>, run node tools/music-library/make-index.js, listen-check each loop seam with tools/music-library/seam.py, run python3 tools/music-library/test.py and python3 tools/smoke.py, then ship with python3 tools/ship.py musicmerge4. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+    "text": "Read CLAUDE.md, docs/MUSIC_LIBRARY.md section 4 and the card c-musicmerge4 in data/board.json. Your first push is the commit board: start c-musicmerge4. Tom's export is local-music-export.json attached to the conversation. Compare every track with the live mp3 (decode both and correlate; same peak level and loudness in music/manifest.json means the same take), merge only the tracks that differ with python3 -I tools/music-library/merge-local.py the export file, the folder music, and --only= followed by the differing track ids, run node tools/music-library/make-index.js, listen-check each loop seam with tools/music-library/seam.py, run python3 tools/music-library/test.py and python3 tools/smoke.py, then ship with python3 tools/ship.py musicmerge4. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [

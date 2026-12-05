@@ -1,5 +1,5 @@
 {
- "made": "2026-12-01",
+ "made": "2026-12-05",
  "suffix": {
   "loop": "Instrumental only, no vocals. Composed to loop: steady energy from start to finish, no fade-out and no big final ending. Rich, detailed, modern production. Family-friendly adventure game score.",
   "jingle": "Instrumental only, no vocals. A short musical sting that starts immediately and ends cleanly on its final note. Rich, detailed, modern production. Family-friendly adventure game score."
@@ -50,12 +50,12 @@
    "name": "Victory",
    "kind": "jingle",
    "use": "Jingle",
-   "len": 12,
+   "len": 5,
    "where": "After a won fight",
-   "prompt": "Triumphant victory fanfare, twelve seconds. Bright trumpets and French horns, sparkling glockenspiel runs, a rolling timpani, rising to a joyful full-orchestra final chord that rings out and decays. Major key, celebratory, a little silly and very proud.",
+   "prompt": "Triumphant victory fanfare, 5 seconds. Bright trumpets and French horns, sparkling glockenspiel runs, a rolling timpani, rising to a joyful full-orchestra final chord that rings out and decays. Major key, celebratory, a little silly and very proud.",
    "auto": false,
-   "sec": 5.07,
-   "bytes": 61171
+   "sec": 6.06,
+   "bytes": 73083
   },
   {
    "id": "defeat",
@@ -80,8 +80,8 @@
    "where": "The level-up card after a fight",
    "prompt": "A bright level-up sting, four seconds. A quick rising glockenspiel and harp arpeggio with a sparkling bell on top, a small trumpet flourish and a warm final chord that rings and decays. Cheerful, proud, a little cheeky.",
    "auto": true,
-   "sec": 5.8,
-   "bytes": 69948
+   "sec": 4.05,
+   "bytes": 48946
   },
   {
    "id": "town",
@@ -89,12 +89,12 @@
    "name": "The Square",
    "kind": "loop",
    "use": "Area",
-   "len": 60,
+   "len": 120,
    "where": "The Square and the shops",
    "prompt": "Warm small-town folk tune at 96 BPM in G major, recorded live in one room by a small band with close microphones and a natural room sound. Fingerpicked nylon string guitar and a mellow clarinet play the same easy, hummable eight bar melody together, the clarinet sitting just above the guitar. Upright bass walks gently underneath and a soft brushed snare keeps a relaxed shuffle. The chords move every bar or two through G, E minor, C and D so the harmony keeps changing. Just these four instruments, full and warm, friendly and unhurried, a sunny afternoon feeling. The same melody comes back at the end and nothing new joins in. No piano, no flute, no glockenspiel, no accordion, no synthesizers, no electronic sounds.",
    "auto": false,
-   "sec": 58.33,
-   "bytes": 700335
+   "sec": 108.54,
+   "bytes": 1302823
   },
   {
    "id": "row",
@@ -496,8 +496,8 @@
    "where": "After beating Brain Freeze",
    "prompt": "A sweet victory fanfare, ten seconds. Bright trumpets, a glockenspiel run, a happy birthday-style flourish on strings, a rolling timpani and a joyful final chord that rings and decays. Warm, proud and a little silly, like a cake being carried into the room.",
    "auto": true,
-   "sec": 9.77,
-   "bytes": 117596
+   "sec": 10.08,
+   "bytes": 121357
   },
   {
    "id": "icecream_truck",
