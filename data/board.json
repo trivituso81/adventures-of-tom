@@ -14287,7 +14287,7 @@
    "changed": "2026-12-04",
    "blocks": [],
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukCyY9HpB9ME83PcenL",
+    "url": "https://claude.ai/code/session_01RXeukCyY9HpB9ME83PcenL",
     "opening": "pasted by Tom from the board"
    },
    "prompt": {
@@ -14325,6 +14325,10 @@
     {
      "d": "2026-12-04",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "t-studioparity1",
@@ -14700,6 +14704,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukCyY9HpB9ME83PcenL",
+   "title": "Studio by the API: one tap per step, no copy and paste",
+   "first": "2026-12-05T04:25:29Z",
+   "last": "2026-12-05T04:25:29Z",
+   "tags": [],
+   "cards": [
+    "c-studioapi1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFDqgQAeoEktDN3WSi",
    "title": "Build Command Center: Pipeline",
@@ -20983,8 +20997,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "a49d317120ea657b89a49075e2f465ee06a07f46",
- "synced_at": "2026-12-05T04:22:43+00:00",
+ "synced": "0dbf73beead0cd23ebf5fc471f94c06ae14e1c0f",
+ "synced_at": "2026-12-05T04:25:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
