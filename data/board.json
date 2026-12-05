@@ -61,7 +61,7 @@
    "id": "c-radialmenu4",
    "tag": "radialmenu4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "next": "Shipped radialmenu4: the radial ability menu is redrawn from your v3 mockup with your cutouts (tiles with flavor-coloured wells, navy Vibe headers with badge and Rank strip, Back and Overpep chips under the outer column, beaded brackets). Waiting on your look: card t-radialplay.",
@@ -93,9 +93,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialmenu4: tools/radial/bake_v3.py bakes the v3 cutouts into art/ui/radial3/; engine/b3-radial.js and b3-radial.css draw them. tools/radial_test.py passes (R8 changed, new R10). Old pills, arcs, stars and card badge purged."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialmenu4: the radial ability menu redrawn from your v3 mockup and cutouts"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-cardlinkrule",
@@ -18264,8 +18269,10 @@
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T13:00:14-08:00",
-   "tags": [],
+   "last": "2026-12-05T13:17:01-08:00",
+   "tags": [
+    "radialmenu4"
+   ],
    "cards": [
     "c-radialmenu4"
    ]
@@ -23512,104 +23519,6 @@
     "c-reports-8",
     "c-reports-9"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFNYZ6EPr9NbJWrwDh",
-   "title": "Night QA: the test browser plays your check cards",
-   "first": "2026-11-21T21:16:47Z",
-   "last": "2026-11-21T21:16:47Z",
-   "tags": [
-    "nightqa"
-   ],
-   "cards": [
-    "c-night-qa",
-    "c-nightqa"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGqv7tvjJ2KTKftdCj",
-   "title": "Milestone D: play chapters 6 to 10 on the new battle",
-   "first": "2026-11-21T20:12:47-08:00",
-   "last": "2026-11-21T21:14:06-08:00",
-   "tags": [],
-   "cards": [
-    "t-milestoned",
-    "c-boardwedge1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEq7wEWHRwaEWCX5vt",
-   "title": "Night cleanup: one bucket of cleanup every night",
-   "first": "2026-11-21T21:01:32Z",
-   "last": "2026-11-21T21:10:24Z",
-   "tags": [
-    "nightclean-1121"
-   ],
-   "cards": [
-    "c-night-clean"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGoS3M47tHQV8dfmdj",
-   "title": "Grump Hollow monsters sometimes slip past the boss fence",
-   "first": "2026-11-21T21:07:44Z",
-   "last": "2026-11-21T21:07:44Z",
-   "tags": [],
-   "cards": [
-    "c-hollowfence"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGeYWW1FGGdhn17azt",
-   "title": "Grump Hollow monsters sometimes slip past the boss fence",
-   "first": "2026-11-21T21:05:12Z",
-   "last": "2026-11-21T21:05:12Z",
-   "tags": [],
-   "cards": [
-    "c-hollowfence"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDZ2Y9kwX2fxKWoyyT",
-   "title": "Grump Hollow monsters sometimes slip past the boss fence",
-   "first": "2026-11-21T21:04:43Z",
-   "last": "2026-11-21T21:04:43Z",
-   "tags": [],
-   "cards": [
-    "c-hollowfence"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFXKPjn5bpjo2fv4HS",
-   "title": "Night QA: the test browser plays your check cards",
-   "first": "2026-11-21T21:04:25Z",
-   "last": "2026-11-21T21:04:25Z",
-   "tags": [],
-   "cards": [
-    "c-nightqa"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEGxg3wgwH87xzA4v5",
-   "title": "Night QA: the test browser plays your check cards",
-   "first": "2026-11-21T21:03:29Z",
-   "last": "2026-11-21T21:03:29Z",
-   "tags": [],
-   "cards": [
-    "c-nightqa"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFVkPGSFytGMTWkkwc",
-   "title": "Fix: Make Rose's Giddyup with Tom in it",
-   "first": "2026-11-21T20:39:51-08:00",
-   "last": "2026-11-21T21:01:16-08:00",
-   "tags": [
-    "fix-pairmove1-gen"
-   ],
-   "cards": [
-    "c-fix-pairmove1-gen"
-   ]
   }
  ],
  "seen": {
@@ -23761,8 +23670,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "0f18dacc6ed4639f826a77794e3ec8f613ef8d74",
- "synced_at": "2026-12-05T21:00:29+00:00",
+ "synced": "8ac584516de7073389fc3d9148283b7a12dab1e2",
+ "synced_at": "2026-12-05T21:17:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
