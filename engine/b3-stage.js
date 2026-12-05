@@ -8,7 +8,7 @@
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
-const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],hops:[],run:null,hits:0,guest:null,held:[]};
+const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],hops:[],run:null,hits:0,guest:null,held:[],rolls:[]};
 const B3G_KEEP=9000;   // ms an asset stays wanted after it was last asked for
 
 // The baked stage assets (data/stage/*.js, written by tools/clip-bake/bake_stage.py) call b3gDefine; those files load right after this one (index.html).
@@ -278,6 +278,11 @@ function b3gDo(a,ctx0,t0) {
     // cozyrosie2: a small heart the game draws (no picture) that floats from one point to another: Lamby Bop's pat sends one to whoever it heals.
     // rosepace1: three effects drawn in code, no pictures (the work order's $0 rule): ribbon (a glowing comet trail that arcs from one point to another: Sneaky Nose Boop's stolen speed), rings (concentric comic sound rings that
     // grow from a point: Supersonic Raspberry's waves) and poof (a puff of dust: Backup Lamby's hiding place).
+    // zoneone1 (Zone One Blockade): a prop that rolls along the ground line BEHIND the mover, drawn in the back layer (b3gDrawRolls) so it is never over a person. `rest` is where it stands, like an anchor
+    // ([rows left of the middle, rows above the feet], the middle is where the mover stands now, so a mover who ran forward carries it with him); `keys` are its moments, [{t: seconds after this step, x: pixels
+    // toward the front (the monsters), y: pixels up, rot: degrees (turning about the foot of the picture), a: alpha, ease: out, in, smooth or lin for the way TO this key}]. The picture's foot is the ground line.
+    case 'roll': { const asset=a.asset; if(!asset||!R.assets[asset]||!Array.isArray(a.keys)||a.keys.length<2) break;
+      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys:a.keys,t0:now,size:b3gSize(asset,R.assets[asset].size,ctx)}); break; }
     case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
     case 'rings': push({kind:'rings',at:b3gPt(a.on||a.from||'self_front',ctx),dur:a.dur||1,r:a.px||190,n:Math.max(1,Math.min(6,a.n||3)),color:a.color||'#ffb3d9'}); break;
     case 'poof': push({kind:'poof',at:b3gPt(a.on||'self',ctx),dur:a.dur||.7,r:a.px||46,color:a.color||'#eadfc7'}); break;
@@ -353,24 +358,24 @@ function b3gStandInFor(p) {
 const b3gLipLine=sp=>typeof B3LIP!=='undefined'&&sp&&sp.line&&B3LIP[sp.line]||null;
 function b3gPlan(R,head,env) {
   const src=head.src,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),TM=Object.assign({},msTiming(head),R.timing||{}),now=B3P.t;   // the assembly's own timing (approachSec, returnSec, gap) wins over the spec's
-  const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[];
+  const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[],fwd=!fm&&!onFoe&&TM.approach==='run'&&typeof TM.forward==='number'&&TM.forward>0?Math.min(120,TM.forward):0;
   let t=0,lastTarget=-1,there=false,CL0=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
   R.parts.forEach((p,i)=>{
     const baked=!!BCLIPS[p.clip],CLp=baked?(p.lipsync?b3cLip(BCLIPS[p.clip],p.lipsync,b3gLipLine(p.lipsync)):b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed)):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed; reservecard1: a part with lipsync is two still pictures that alternate while a line is said (b3cLip)
     if(!CL0) CL0=CLp;
     if(p.start!=null) t=Math.max(t,p.start);
-    const travel=!fm&&!stand&&p.at==='target'&&onFoe&&TM.approach!=='stay';
+    const travel=!fm&&!stand&&p.at==='target'&&(onFoe&&TM.approach!=='stay'||fwd>0);   // zoneone1: a move with no monster to run to (a ward on himself) runs fwd px toward the monsters when its timing says `forward`
     for(let pl=1;pl<=p.plays;pl++) {
       const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:(typeof p.pad==='number'?p.pad:.12);   // reservecard1: p.pad is the hold on the part's last picture, .12 s unless the move file says less (Reserve Card Flex: 0, so its seven states meet exactly)
-      let jx,jy; if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; } else if(!fm) { jx=home.cx; jy=home.base; }
+      let jx,jy; if(travel&&fwd>0) { jx=home.cx-fwd; jy=home.base; } else if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; } else if(!fm) { jx=home.cx; jy=home.base; }
       plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel});
       for(const m in (p.marks||{})) { const ms=b3gMarkMs({body:{marks:p.marks}},CLp,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
       if(travel) there=true;
       t+=T0+dur+pad+back;
     }
   });
-  return {marks,total:t,CL:CL0,plays,begin() {
+  return {marks,total:t+(typeof TM.tailSec==='number'&&TM.tailSec>0?Math.min(.5,TM.tailSec):0),CL:CL0,plays,begin() {   // zoneone1: timing.tailSec is the time on the idle video after the run home (the move's own end, so a move can be exactly its length)
     for(const q of plays) {
       const go=()=>{ if(q.stand) return;
         if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
@@ -428,7 +433,8 @@ function b3gPlay(R,env) {
   const pls=R.timing&&Array.isArray(R.timing.pills)&&R.timing.pills.length===2?R.timing.pills:null;   // whoopee1: timing.pills [after, each] shows the status pills of a hit after the damage, one at a time
   if(env.hits.length) env.hits.forEach((h,k)=>b3After(hitMoment(k),()=>{ mark(); run.hitK=k; run.look=R.timing||null; try { if(pls) b3gPills(h,pls); if(stg) b3gStagger(h,stg); reveal(); } finally { run.look=null; } }));   // sundaestack1: b3gHitLook reads which hit is showing
   else b3After(lateT,()=>{ mark(); for(const b of env.late) b3Show(b); });
-  const end=Math.max(O+dur+.1,lastEnd+.15,(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
+  const SE=R.timing&&typeof R.timing.settle==='number'?Math.max(0,Math.min(.15,R.timing.settle)):null;   // zoneone1: timing.settle is the time kept after the move's own end before it hands over (.1 and .15 when left out); a move that is exactly its length (Zone One Blockade, 5.00 s) says 0
+  const end=Math.max(O+dur+(SE==null?.1:SE),lastEnd+(SE==null?.15:SE),(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
   b3After(end,()=>{ run.end=B3P.t-run.t0; b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
   return true;
@@ -593,7 +599,7 @@ function b3gDrawEls(t) {
     const L=e.L,R=e.def.R,asset=L.asset; if(!asset||t<e.hideUntil) { if(L.do!=='glow') continue; }
     const key=e.key,vu=B3.view.u[key]; if(!vu) continue;
     const ctx={R,CL:b3gClipOf(R),src:key,carrier:key,tgts:[]};
-    let q=1,qx=0; const age=t-e.t0; if(L.enter) q=Math.min(1,age/(L.enter.dur||.4));
+    let q=1,qx=0; const age=t-e.t0-(L.enter&&L.enter.delay||0); if(!e.leaving&&age<0) continue; if(L.enter) q=Math.min(1,Math.max(0,age)/(L.enter.dur||.4));   // zoneone1: enter.delay waits that many seconds after the status landed before the thing comes in (the carry-on rolls away behind Tom first)
     let al=1; if(e.leaving) { const lq=(t-e.leaving.t0)/e.leaving.dur; al=1-lq; q=1; }
     if(L.do==='glow') { const s=b3Spot(key); gfx.save(); gfx.globalCompositeOperation='lighter'; gfx.globalAlpha=.35+.1*Math.sin(t*5); const g=gfx.createRadialGradient(s.x,s.y,4,s.x,s.y,b3gH(key)*.8); g.addColorStop(0,L.color||'#ffd27a'); g.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=g; gfx.fillRect(s.x-70,s.y-70,140,140); gfx.restore(); continue; }
     const ownP=b3gIsFoe(key)?B3.F.party.find(u=>u.id===String(asset).split('/')[0]):null,sz=b3gSize(asset,R.assets[asset].size,ownP?Object.assign({},ctx,{src:ownP.key}):ctx);   // cozyrosie3: a thing its owner left on a monster is drawn at the owner's scale, the size it had in flight
@@ -709,6 +715,25 @@ function b3gDrawGuest(t) {
     gfx.save(); gfx.globalAlpha=al; ellipse(g.x+ft.dx*g.sc,g.base-1,Math.max(ft.w*g.sc*.62,w*.3),5,'rgba(47,73,54,.34)'); drawSprite(fr,g.pal,Math.round(g.x-w/2),Math.round(g.base-h),g.sc,{flash:0}); gfx.restore(); }
   else if(P&&P.missing&&b3gPink()) b3gDrawPink({name:(g.D.name||'Guest')+': '+P.name,size:{w:g.H*.4,h:g.H}},g.x,g.base-g.H/2,0,1,al);
 }
-function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
+// zoneone1: the rolling props of step `roll`, in the back layer under the people. Between two keys the value moves by the later key's ease (out is a caster that slows to a stop).
+const B3G_ROLLEASE={out:q=>1-(1-q)*(1-q)*(1-q),in:q=>q*q*q,smooth:b3gEase,lin:q=>q};
+function b3gRollAt(keys,e) {
+  if(e<=keys[0].t) return keys[0]; const L=keys[keys.length-1]; if(e>=L.t) return L;
+  let i=0; while(i<keys.length-2&&e>=keys[i+1].t) i++;
+  const a=keys[i],b=keys[i+1],q=(e-a.t)/Math.max(.001,b.t-a.t),z=(B3G_ROLLEASE[b.ease]||b3gEase)(q),m=(k,d)=>(a[k]!=null?a[k]:d)+((b[k]!=null?b[k]:d)-(a[k]!=null?a[k]:d))*z;
+  return {x:m('x',0),y:m('y',0),rot:m('rot',0),a:m('a',1)};
+}
+function b3gDrawRolls(t) {
+  if(!B3G.rolls.length) return;
+  B3G.rolls=B3G.rolls.filter(r=>t-r.t0<=r.keys[r.keys.length-1].t+.05);
+  for(const r of B3G.rolls) {
+    const e=t-r.t0; if(e<0) continue; const h=b3gHomeOf(r.key),v=b3gRollAt(r.keys,e),sz=r.size;
+    const x=h.cx-r.rest[0]*h.sc*h.dir-(v.x||0)*h.dir,y=h.base-r.rest[1]*h.sc-(v.y||0);
+    gfx.save(); gfx.translate(x,y); if(v.rot) gfx.rotate((v.rot||0)*Math.PI/180);
+    if(!b3gDraw1(r.asset,0,-sz.h/2,sz,0,{alpha:v.a!=null?v.a:1})&&b3gPink()&&!B3G.A[r.asset]) b3gDrawPink({name:r.name,size:sz},0,-sz.h/2,0,1,v.a!=null?v.a:1);
+    gfx.restore();
+  }
+}
+function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }

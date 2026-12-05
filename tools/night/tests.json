@@ -69,6 +69,18 @@
    "minutes": 2
   },
   {
+   "id": "movebench_zoneone_test",
+   "cmd": "python3 -I tools/movebench/zoneone_test.py",
+   "group": "g1",
+   "minutes": 2
+  },
+  {
+   "id": "movebench_zoneone_pinhole_test",
+   "cmd": "python3 -I tools/movebench/zoneone_pinhole_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
    "id": "movebench_pinhole_test",
    "cmd": "python3 -I tools/movebench/pinhole_test.py",
    "group": "g1",

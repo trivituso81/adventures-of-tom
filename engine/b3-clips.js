@@ -79,7 +79,14 @@ function b3cSpeed(C,s) {
 // per 0.05 s, 1 where the voice is loud; the mouth follows it but never changes faster than `toggle`. A line with no baked clip yet (speech synthesis) has no envelope: the mouth opens and
 // closes on the fixed toggle for `sec` seconds. `hold` is how long the part lasts at least (the line's length when that is longer). Returns a view of the clip with the sequence in it
 // (the same pictures, `seq` the picture numbers, `ms` when each shows), cached on the clip. The mouth is closed at the end: the last entry of the sequence is always picture 0.
+// zoneone1 (card c-zoneone1): a line that is not baked yet (no envelope) can name the exact windows the mouth is open, `windows: [[from, to], ...]` seconds from the part's start (Zone One Blockade: Zone, One, on-, ly).
+// The mouth is closed everywhere else and at the end; a baked line's envelope, when there is one, wins over the windows.
+function b3cLipWin(W) {
+  const seq=[0],ms=[0]; for(const w of W) { const a=Math.round(w[0]*1000),b=Math.round(w[1]*1000); if(a<=0) seq[0]=1; else { seq.push(1); ms.push(a); } seq.push(0); ms.push(b); }
+  return {seq,ms,sec:ms[ms.length-1]/1000};
+}
 function b3cLipSeq(spec,line) {
+  if(!(line&&Array.isArray(line.env))&&Array.isArray(spec.windows)&&spec.windows.length) return b3cLipWin(spec.windows);
   const T=Math.max(.04,spec.toggle||.1),sec=Math.max(T,line&&line.sec||spec.sec||.5),env=line&&Array.isArray(line.env)?line.env:null,step=line&&line.step||.05;
   const seq=[],ms=[]; let open=false,t=0;
   const n=Math.ceil(sec/T-1e-6);

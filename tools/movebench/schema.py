@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof','roll']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt','family']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -188,6 +188,12 @@ def check_stage(st,path,C,E,W):
                 if 'face' in s and not(isinstance(s['face'],str) and re.match(r'^[a-z][a-z_]*$',s['face'])): E.append(q+'.face: an anchor name')
                 if 'speed' in s: _rng(s['speed'],0.25,4,q+'.speed',E) if isnum(s['speed']) else E.append(q+'.speed: a number')
                 if 'cut' in s and not isinstance(s['cut'],dict): E.append(q+'.cut: a cut like a part has')
+            if s.get('do')=='roll':   # zoneone1
+                kk=s.get('keys'); rs=s.get('rest')
+                if not(isinstance(kk,list) and 2<=len(kk)<=24 and all(isinstance(x,dict) and isnum(x.get('t')) and set(x)<={'t','x','y','rot','a','ease'} for x in kk) and all(kk[i]['t']<kk[i+1]['t'] for i in range(len(kk)-1))): E.append(q+'.keys: 2 to 24 moments {t, x, y, rot, a, ease} with t rising (seconds after this step)')
+                elif not all((x.get('ease') in (None,'out','in','smooth','lin')) and all(isnum(x[f]) for f in ('x','y','rot','a') if f in x) and (not('a' in x) or 0<=x['a']<=1) for x in kk): E.append(q+'.keys: ease is out, in, smooth or lin; a is 0 to 1; x, y and rot are numbers')
+                if not(isinstance(rs,list) and len(rs)==2 and all(isnum(x) and -60<=x<=120 for x in rs)): E.append(q+'.rest: [rows left of the middle, rows above the feet] of where the thing stands')
+                if not s.get('asset'): E.append(q+'.asset: a roll step needs the object that rolls')
             if s.get('do')=='sfx' and s.get('sfx') not in C['sounds']: E.append('%s.sfx: no sound named %r'%(q,s.get('sfx')))
             if s.get('asset'): refs.append((q,s['asset']))
     steps(st.get('steps',[]),path+'.steps')
@@ -216,6 +222,7 @@ def check_stage(st,path,C,E,W):
                 if 'at' in en and not at_ok(en['at']): E.append(q+'.enter.at: seconds, a mark name, {mark, plus} or {step, plus}')
                 if 'from' in en and en['from'] not in ('behind','above'): E.append(q+'.enter.from: behind or above')
                 if 'dur' in en: _rng(en['dur'],0.05,2,q+'.enter.dur',E)
+                if 'delay' in en: _rng(en['delay'],0,4,q+'.enter.delay',E)   # zoneone1
         th=l.get('then')
         if th is not None:
             if not isinstance(th,dict): E.append(q+'.then: must be an object')
@@ -275,10 +282,12 @@ def check_parts(parts,path,C,E,W):
         if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
         if 'lipsync' in p:
             lp=p['lipsync']
-            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
+            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
             else:
                 for k,lo,hi in (('sec',0.1,4),('hold',0.1,4),('toggle',0.04,0.5)):
                     if k in lp: _rng(lp[k],lo,hi,q+'.lipsync.'+k,E)
+                w=lp.get('windows')   # zoneone1: seconds from the part's start the mouth is open, for a line that is not baked yet
+                if 'windows' in lp and not(isinstance(w,list) and 1<=len(w)<=12 and all(isinstance(x,list) and len(x)==2 and isnum(x[0]) and isnum(x[1]) and 0<=x[0]<x[1]<=4 for x in w) and all(w[i][1]<=w[i+1][0] for i in range(len(w)-1))): E.append(q+'.lipsync.windows: up to 12 [from, to] pairs in seconds, in order, not overlapping')
         if 'smooth' in p and not isinstance(p['smooth'],bool): E.append(q+'.smooth: true or false (a free recut of the part\'s clip at every picture)')
         # partsflow1 (claude/parts-flow-plan.md section 4): the plan's words for the part, the pictures it starts and ends on and what to ask the video model for
         if 'action' in p and not(isinstance(p['action'],str) and 3<=len(p['action'])<=200): E.append(q+'.action: ONE action in plain words, 3 to 200 letters')
@@ -340,7 +349,10 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale','stagger','wrap','pills'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle'): E.append('%s: unknown field %s'%(p,k))
+            if 'forward' in t and not(isnum(t['forward']) and 4<=t['forward']<=120 and t.get('approach')=='run'): E.append(p+'.forward: 4 to 120 pixels, only with approach run (how far toward the monsters a move with no monster to run to goes)')   # zoneone1
+            if 'settle' in t and not(isnum(t['settle']) and 0<=t['settle']<=.15): E.append(p+'.settle: 0 to 0.15 seconds kept after the move before it hands over (zoneone1)')
+            if 'tailSec' in t and not(isnum(t['tailSec']) and 0<=t['tailSec']<=.5): E.append(p+'.tailSec: 0 to 0.5 seconds on the idle video after the run home')
             # lambyhug1 and whoopee1: stagger (seconds between monsters' shows of a hit), wrap (seconds held after the move before the next turn), pills ([after, each]: the status pills after the damage)
             if 'stagger' in t and not(isnum(t['stagger']) and 0<=t['stagger']<=.5): E.append(p+'.stagger: 0 to 0.5 seconds')
             if 'wrap' in t and not(isnum(t['wrap']) and 0<=t['wrap']<=1): E.append(p+'.wrap: 0 to 1 second')

@@ -38,6 +38,10 @@ picture). Frame numbers count the video's own frames from 0.
                   hand is not in the video). lime, white (prankster2b: Backup Lamby, bright white wool; not yet run on a video) and lamby (cozyrosie2: Rose's worn plush Lamby) are known; a new colour is a new rule in erase_thing.
   --detach        F0:F1: (ownclips1) in video frames F0 to F1 anything that is not the person and touches the left or right edge of the picture
                   is painted out before the cut (a stray object a video model drifted in from the side).
+  --blend         F:STILL.png:ALPHA[,F:STILL.png:ALPHA...] (zoneone1) after keying, video frame F is cross-faded with the keyed STILL (the same exact key; both are cut-outs,
+                  so the fade is made on picture and outline together, in premultiplied colour): the result is ALPHA of the still and 1-ALPHA of the frame. A fade
+                  that hides the join between a clip's last pictures and a still that follows it (Zone One Blockade: the palm block into its hold), baked into
+                  the pictures so no engine step is needed. Frame numbers are the video's own, as for --first and --last.
   --key           exact (reservecard1): the video is lossless with a flat background of exactly 255,0,255 and hard edges (Tom's own videos from the
                   bundle: .mov or .mkv, never H.264). A pixel is background only when it is exactly that colour, so nothing of the person can be taken
                   for background: soft is the default (a colour key with a tolerance and a rule for floor shadows, which also took the dark purple of
@@ -235,7 +239,7 @@ def main():
     ap.add_argument('--fig-rows', type=float, required=True); ap.add_argument('--speed', type=float, default=1)
     ap.add_argument('--k', type=int, default=4); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--stamp', default=''); ap.add_argument('--tag', default='clip0'); ap.add_argument('--quality', type=int, default=86); ap.add_argument('--sheet', default='')
-    ap.add_argument('--key', default='soft', choices=['soft', 'exact']); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default=''); ap.add_argument('--stand', default='')
+    ap.add_argument('--key', default='soft', choices=['soft', 'exact']); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default=''); ap.add_argument('--stand', default=''); ap.add_argument('--blend', default='')
     A = ap.parse_args()
     KEY = key_exact if A.key == 'exact' else key
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -260,11 +264,21 @@ def main():
     er_col, er_from = (A.erase.split(':')[0], int(A.erase.split(':')[1])) if A.erase else ('', 1 << 30)   # --erase: a thrown thing is painted out from that video frame on
     if A.erase and not (A.first < er_from <= A.last): sys.exit(f'--erase must start inside the clip: {A.erase}')
     dt = tuple(int(x) for x in A.detach.split(':')) if A.detach else (1 << 30, -1)
+    blends = {}
+    for part in (x for x in A.blend.split(',') if x):
+        bf, bp, ba = part.split(':'); blends[int(bf)] = (bp, float(ba))
     def prep(i):
         a = np.asarray(Image.open(files[i]).convert('RGB'))
         if i >= er_from: a = erase_thing(a, er_col)
         if dt[0] <= i <= dt[1]: a = detach_edge_specks(a)
-        return KEY(a)
+        k = KEY(a)
+        if i in blends:                          # --blend: cross-fade with a still, on the cut-outs (premultiplied, so the outline fades with the picture)
+            st = KEY(np.asarray(Image.open(blends[i][0]).convert('RGB'))); w = blends[i][1]
+            if st.shape != k.shape: sys.exit('--blend: the still is not the size of the video')
+            fa, fb = k[..., 3:4].astype(float) / 255 * (1 - w), st[..., 3:4].astype(float) / 255 * w
+            al = fa + fb; rgb = (k[..., :3] * fa + st[..., :3] * fb) / np.maximum(al, 1e-6)
+            k = np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), np.clip(al * 255, 0, 255).astype(np.uint8)])
+        return k
     keyed = [prep(i) for i in picks]
     # The standing pose (first kept frame) sets height, feet line and middle.
     ref = keyed[0]

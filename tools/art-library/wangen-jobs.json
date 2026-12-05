@@ -1651,26 +1651,6 @@
   },
   "why": "movestage2: stage asset of a staged move (claude/move-staging-plan.md section 5). Picture: Nano Banana 2.1 text to image, the prompt file word for word, 1:1."
  },
- "stage-tom-carryon": {
-  "rev": 1,
-  "kind": "image",
-  "endpoint": "google/nano-banana-2.1",
-  "est": 0.15,
-  "prompt_file": "tools/art-library/prompts/stage-tom-carryon-v1.txt",
-  "input": {
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "num_images": 1,
-   "output_format": "png"
-  },
-  "stage": {
-   "key": "tom/carryon",
-   "kind": "prop",
-   "bg": "magenta",
-   "px": 320
-  },
-  "why": "movestage2: stage asset of a staged move (claude/move-staging-plan.md section 5). Picture: Nano Banana 2.1 text to image, the prompt file word for word, 1:1."
- },
  "stage-tom-suitedoor": {
   "rev": 1,
   "kind": "image",
