@@ -15917,6 +15917,10 @@
     {
      "d": "2026-12-05",
      "t": "Shipped as suitedoor1: Tom's Suite Door Slide plays from his own videos, six parts in exactly 7.00 s, with the doors, the ding and the DO NOT DISTURB sign drawn by the game"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part suitedoor1a: the Battle Guide test no longer uses Suite Door Slide as its example of a move with a video (it is made of parts now); Grace's Soup-Dumpling Squeeze takes that role. A second session that wired the same move in parallel was dropped: main already had suitedoor1."
     }
    ],
    "after": "t-suitedoorplay",

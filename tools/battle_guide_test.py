@@ -117,7 +117,7 @@ SNAP = {}; _st = {'anims': {}, 'spent': 0.0}
 def prep(anim, n, gate, **kw):
     r = {'anim': anim, 'take': n, 'video': VID, 'prompt': 'the prompt of take %d' % n, 'promptRev': 1, 'route': 'xai' if anim.startswith('act:') else 'wan', 'cost': .07 if anim.startswith('act:') else .5}; r.update(kw)
     MT.process(r, _st, GD, BR, gate_fn=gate); SNAP[(anim, n)] = copy.deepcopy(_st['anims'][anim])
-prep('move:suite_door_slide', 1, g_ok); prep('move:suite_door_slide', 2, g_hold, note='He should smile and nod.')
+prep('move:suite_door_slide', 1, g_ok); prep('move:suite_door_slide', 2, g_hold, note='He should smile and nod.'); prep('move:soup_dumpling_squeeze', 1, g_ok)
 prep('act:skeeter:darting_bite', 1, g_ok)
 prep('move:starter_splash', 1, g_hold); prep('move:starter_splash', 2, g_hold)   # already stopped: two held takes with the same fault
 STATE = {'anims': {'move:starter_splash': copy.deepcopy(SNAP[('move:starter_splash', 2)])}, 'spent': 1.0}
@@ -359,7 +359,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     # notes become cards (phone size)
     cx = br.new_context(viewport={'width': 466, 'height': 657}, has_touch=True); pg = cx.new_page()
     pg.route('**/api.github.com/**', github)
-    ready(pg); pg.goto(URL + '#anims/move:suite_door_slide'); pg.wait_for_selector('#ntxt')
+    ready(pg); pg.goto(URL + '#anims/move:soup_dumpling_squeeze'); pg.wait_for_selector('#ntxt')
     pg.fill('#ntxt', 'no token test'); pg.click('#nsend'); pg.wait_for_timeout(400)
     check('no token: nothing saved and the page says why', not board['puts'] and 'token' in pg.locator('#nerr').inner_text().lower(), pg.locator('#nerr').inner_text())
     pg.evaluate("localStorage.setItem('aot-gh-token','x')"); pg.reload(); pg.wait_for_selector('#ntxt')
@@ -367,23 +367,23 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('empty note is not sent', not board['puts'])
     n0 = len(board['doc']['cards'])
     pg.fill('#ntxt', 'He flashes the pass twice. It should be one flash, then he tucks it away.'); pg.click('#nsend'); pg.wait_for_selector('#pcopy', timeout=20000)
-    cards = [c for c in board['doc']['cards'] if c.get('anim', {}).get('id') == 'move:suite_door_slide']
+    cards = [c for c in board['doc']['cards'] if c.get('anim', {}).get('id') == 'move:soup_dumpling_squeeze']
     check('a note makes one new Claude card', len(board['doc']['cards']) == n0 + 1 and len(cards) == 1, len(cards))
     c = cards[0] if cards else {}
     check('the card is complete', c.get('lane') == 'claude' and c.get('col') == 'up' and c.get('theme') == 'Battle Animations' and c.get('tag') and len(c.get('title', '')) <= 60
           and all(c.get('prompt', {}).get(k) for k in ('what', 'before', 'model', 'effort', 'text')), c)
     t = c.get('prompt', {}).get('text', '')
-    check('the prompt carries his words, the clip and the ending', 'one flash' in t and 'tom_suitedoor' in t and 'board: start ' + c.get('id', '?') in t and t.endswith('(add_repo).') and '<' not in t, t)
+    check('the prompt carries his words, the clip and the ending', 'one flash' in t and 'grace_squeeze' in t and 'board: start ' + c.get('id', '?') in t and t.endswith('(add_repo).') and '<' not in t, t)
     check('the prompt names Opus 5.5 medium', c.get('prompt', {}).get('model', '').startswith('Claude Opus 5.5') and c.get('prompt', {}).get('effort', '').startswith('medium'))
     ok, why = board_ok(); check('board_check accepts the board', ok, why)
     txt = pg.locator('#sheet').inner_text().lower()
     check('the sent screen has the five handoff items', all(k in txt for k in ('what the next session will do', 'before you paste', 'claude opus 5.5', 'medium', 'copy prompt')), txt[:300])
     pg.screenshot(path=os.path.join(out, 'battleguide-sent.png'))
-    pg.click('#bclose'); pg.goto(URL + '#anims/tom'); pg.wait_for_selector('#detail .anim')
+    pg.click('#bclose'); pg.goto(URL + '#anims/grace'); pg.wait_for_selector('#detail .anim')
     check('an open note shows as Waiting on Claude, with no separate NOTE OPEN badge', 'NOTE OPEN' not in pg.locator('#detail').inner_text())
-    pg.click('#detail [data-anim="move:suite_door_slide"]'); pg.wait_for_selector('#ntxt')
+    pg.click('#detail [data-anim="move:soup_dumpling_squeeze"]'); pg.wait_for_selector('#ntxt')
     pg.fill('#ntxt', 'Also the tag should clank.'); pg.click('#nsend'); pg.wait_for_selector('#pcopy', timeout=20000)
-    cards = [c for c in board['doc']['cards'] if c.get('anim', {}).get('id') == 'move:suite_door_slide']
+    cards = [c for c in board['doc']['cards'] if c.get('anim', {}).get('id') == 'move:soup_dumpling_squeeze']
     check('a second note joins the same card', len(cards) == 1 and len(cards[0].get('notes', [])) == 2 and 'clank' in cards[0]['prompt']['text'], len(cards))
     pg.click('#bclose')
     # a move with no video
@@ -394,21 +394,21 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.click('#bclose')
     # guidegen1b: a note is folded into the prompt, shown back with what changed, and kept or discarded
     pg.evaluate("localStorage.setItem('aot-gh-token','x')")
-    pg.goto(URL + '#anims/move:suite_door_slide'); pg.wait_for_selector('#gnote')
+    pg.goto(URL + '#anims/move:soup_dumpling_squeeze'); pg.wait_for_selector('#gnote')
     g_old = pg.locator('#gprompt').inner_text()
     check('a video: the box says What should change and the button Update the prompt', 'what should change' in pg.locator('#gen').inner_text().lower() and pg.locator('#gupd').inner_text().lower() == 'update the prompt')
     pg.click('#gupd'); check('an empty note is not sent', 'first' in pg.locator('#gerr').inner_text() and not reqs['puts'])
     pg.fill('#gnote', 'He should look at the viewer and smile.'); pg.click('#gupd'); pg.wait_for_selector('#gnew', timeout=20000)
     rq1 = reqs['doc']['requests'][-1]
-    check('the tap commits one request with the current prompt, his words and what kind it is', reqs['puts'] == ['guide: reconcile move:suite_door_slide'] and rq1['note'].startswith('He should look at the viewer') and rq1['prompt'] == g_old
-          and rq1['hasVideo'] is True and rq1['kind'] == 'family' and rq1['cap'] <= 0.5 and rq1['id'] == 'move:suite_door_slide' and rq1['at'], rq1)
+    check('the tap commits one request with the current prompt, his words and what kind it is', reqs['puts'] == ['guide: reconcile move:soup_dumpling_squeeze'] and rq1['note'].startswith('He should look at the viewer') and rq1['prompt'] == g_old
+          and rq1['hasVideo'] is True and rq1['kind'] == 'family' and rq1['cap'] <= 0.5 and rq1['id'] == 'move:soup_dumpling_squeeze' and rq1['at'], rq1)
     lines = pg.locator('#glines').inner_text()
     check('the page shows what was kept, what changed and what could not be used', all(k in lines for k in ('Kept:', 'Changed:', 'Could not use:')), lines)
     check('the new prompt is shown whole and changed only in MOTION', pg.locator('#gnew').input_value().startswith('IMAGE TO VIDEO REQUEST') and 'looking at the viewer' in pg.locator('#gnew').input_value() and R.check(g_old, pg.locator('#gnew').input_value(), ['MOTION']) == [])
     pg.screenshot(path=os.path.join(out, 'battleguide-reconcile.png'))
     pg.fill('#gnew', pg.locator('#gnew').input_value() + ' He does not blink.'); pg.click('#gkeep'); pg.wait_for_selector('#gkept')
     check('keeping the prompt shows the edited text as the one a video will use', 'He does not blink.' in pg.locator('#gprompt').inner_text() and pg.locator('#gedited').count() == 1)
-    pg.click('#bclose'); pg.reload(); pg.goto(URL + '#anims/move:suite_door_slide'); pg.wait_for_selector('#gprompt')
+    pg.click('#bclose'); pg.reload(); pg.goto(URL + '#anims/move:soup_dumpling_squeeze'); pg.wait_for_selector('#gprompt')
     check('a kept prompt is still there after a reload', 'He does not blink.' in pg.locator('#gprompt').inner_text() and pg.locator('#gedited').count() == 1)
     # guideedit1: the prompt can be edited by hand before anything is made
     check('guideedit1: the prompt has an Edit this prompt button and, after a kept change, Reset to original', pg.locator('#gedit').inner_text() == 'Edit this prompt' and pg.locator('#gedreset').count() == 1)
@@ -417,13 +417,13 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('guideedit1: the box opens with the prompt a video would use', pg.locator('#gedtext').input_value() == g_old)
     pg.fill('#gedtext', g_old + ' He nods once.'); pg.click('#gedsave')
     check('guideedit1: Save prompt shows the edited text, the changed line and Reset', 'He nods once.' in pg.locator('#gprompt').inner_text() and pg.locator('#gedited').count() == 1 and pg.locator('#gedreset').count() == 1 and pg.locator('#gedtext').count() == 0)
-    lp = pg.evaluate("workPrompt(ANIM_BY['move:suite_door_slide'])")
+    lp = pg.evaluate("workPrompt(ANIM_BY['move:soup_dumpling_squeeze'])")
     check('guideedit1: the prompt a new video is made from is the edited one', lp == g_old + ' He nods once.', lp[-60:])
     pg.click('#gedit'); pg.fill('#gedtext', g_old + ' Pixel art style.'); pg.click('#gedsave')
     check('guideedit1: words that pull toward pixel art are warned about, and only kept on a second tap', 'pixel art' in pg.locator('#gedwarn').inner_text().lower() and 'Pixel art style.' not in pg.locator('#gprompt').inner_text())
     pg.click('#gedsave'); check('guideedit1: a second tap keeps it', 'Pixel art style.' in pg.locator('#gprompt').inner_text())
     pg.click('#gedit'); pg.fill('#gedtext', g_old); pg.click('#gedsave')
-    check('guideedit1: saving the original text again clears the change', pg.locator('#gedited').count() == 0 and pg.evaluate("!(GW['move:suite_door_slide']&&GW['move:suite_door_slide'].prompt)"))   # a saved note of his stays; only the prompt change goes
+    check('guideedit1: saving the original text again clears the change', pg.locator('#gedited').count() == 0 and pg.evaluate("!(GW['move:soup_dumpling_squeeze']&&GW['move:soup_dumpling_squeeze'].prompt)"))   # a saved note of his stays; only the prompt change goes
     pg.click('#gedit'); pg.fill('#gedtext', '   '); pg.click('#gedsave')
     check('guideedit1: an empty prompt is refused', 'empty' in pg.locator('#gedwarn').inner_text().lower() and pg.locator('#gprompt').inner_text() == g_old)
     pg.click('#gedcancel')
@@ -451,6 +451,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     # ---- guideflow5: ONE reader and ONE writer of queue.json on the branch guideq (plan claude/guide-flow-plan.md sections 5 and 6, test T8: G1 to G12) ----
     pg.evaluate("localStorage.setItem('aot-gh-token','x')")
     LJ, CB, CT, WS, KC, TP, ZB, SD = 'move:suite_door_slide', 'move:cartridge_blow', 'move:controller_toss', 'move:winged_shell_lock_on', 'move:konami_code', 'move:tarmac_porsche_transfer', 'move:zone_one_blockade', 'move:starter_splash'
+    GV = 'move:soup_dumpling_squeeze'   # suitedoor1: the move that still has a plain video and a Wan job (Suite Door Slide, Lounge Pass Flex and Zone One Blockade are made of parts now); the sheet tests G4 and G6 open it, the queue-row tests keep using LJ as a row
     RIDS = {CB: 'a', CT: 'b', WS: 'w', KC: 'k', TP: 't', ZB: 'z', SD: 's', LJ: 'l', 'body:tom:idle': 'i', 'body:tom:guard': 'g', 'body:tom:hit': 'h'}
     def q_reset(): QS['doc'] = {'v': 1, 'items': {}}; QS['present'] = True; q_bump()
     def seed(rid, anim, **kw):
@@ -565,13 +566,13 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('G5 a second tab shows the same line', t2[0] == t1[0] and clock_ok(t2[1], 28, 90), t2)
     pg2.close()
     # ---- G4 and G6: lounge (it has a video): the line changes where it stands, the take plays when done arrives ----
-    pg.click('#detail [data-anim="%s"]' % LJ); pg.wait_for_selector('#gq [data-qa=make]'); pg.wait_for_function("PL.D&&PL.on", timeout=30000)
+    pg.goto(URL + '#anims/' + GV); pg.wait_for_selector('#gq [data-qa=make]'); pg.wait_for_function("PL.D&&PL.on", timeout=30000)
     pg.fill('#gnote', 'half typed note')
     pg.evaluate("window.__m={cv:document.getElementById('cv'),ta:document.getElementById('gnote'),sh:document.getElementById('sheet'),gq:document.getElementById('gq')};document.getElementById('sheet').scrollTop=60;window.__m.top=document.getElementById('sheet').scrollTop;window.__m.t0=PL.t")
     check('G4 the sheet has Make another ($0.50) for a move that already has a video (Suite Door Slide, the tall frame; reservecard1: Lounge Pass Flex was the wide-frame fixture and is now a move made of parts)', pg.locator('#gq [data-qa=make]').inner_text() == 'Make another ($0.50)', pg.locator('#gq [data-qa=make]').inner_text())
-    pg.click('#gq [data-qa=make]'); pg.wait_for_selector('#gq .qline[data-rid=v-move-suite-door-slide-t1]')
-    ROW = 'v-move-suite-door-slide-t1'
-    def same_nodes(): return pg.evaluate("(()=>{const m=window.__m;return document.getElementById('cv')===m.cv&&document.getElementById('gnote')===m.ta&&document.getElementById('sheet')===m.sh&&document.getElementById('gq')===m.gq&&m.ta.value==='half typed note'&&m.sh.scrollTop===m.top&&PL.on===true&&PL.a&&PL.a.id==='%s'})()" % LJ)
+    pg.click('#gq [data-qa=make]'); pg.wait_for_selector('#gq .qline[data-rid=v-move-soup-dumpling-squeeze-t1]')
+    ROW = 'v-move-soup-dumpling-squeeze-t1'
+    def same_nodes(): return pg.evaluate("(()=>{const m=window.__m;return document.getElementById('cv')===m.cv&&document.getElementById('gnote')===m.ta&&document.getElementById('sheet')===m.sh&&document.getElementById('gq')===m.gq&&m.ta.value==='half typed note'&&m.sh.scrollTop===m.top&&PL.on===true&&PL.a&&PL.a.id==='%s'})()" % GV)
     def line_now(): return pg.evaluate(LINES, '#gq').get(ROW)
     check('G4 queued line shows in the open sheet', line_now()[0].startswith('Queued.'), line_now())
     wset(ROW, state='making', since=iso(2)); pg.wait_for_function("document.querySelector('#gq .qline[data-state=making]')", timeout=20000)
@@ -581,7 +582,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     t_before = pg.evaluate("PL.t"); pg.wait_for_timeout(500); t_after = pg.evaluate("PL.t")
     check('G4 the clip in the sheet kept playing while the status changed', t_before != t_after or pg.evaluate("PL.on"))
     pg.screenshot(path=os.path.join(out, 'guideflow-checking-sheet.png'))
-    wset(ROW, state='done', result=take1(LJ, 1), cost=.5, since=iso(0)); pg.wait_for_selector('#gtakecard', timeout=30000)
+    wset(ROW, state='done', result=take1(GV, 1), cost=.5, since=iso(0)); pg.wait_for_selector('#gtakecard', timeout=30000)
     pg.wait_for_function("(()=>{const n=document.getElementById('cvn'),c=document.getElementById('cvc');const dr=x=>{if(!x||x.width<10)return false;const d=x.getContext('2d').getImageData(0,0,x.width,x.height).data;for(let i=3;i<d.length;i+=4)if(d[i]>0)return true;return false};return dr(n)&&dr(c)})()", timeout=60000)
     check('G6 the take plays beside the current video the moment its row is done (both canvases draw)', pg.locator('#cvn').count() == 1 and pg.locator('#cvc').count() == 1 and 'take 1' in pg.locator('#gtakecard').inner_text().lower() and same_nodes(), (pg.locator('#cvn').count(), pg.locator('#cvc').count(), pg.locator('#gtakecard').inner_text()[:60], pg.evaluate("(()=>{const m=window.__m;return [document.getElementById('cv')===m.cv,document.getElementById('gnote')===m.ta,document.getElementById('sheet')===m.sh,document.getElementById('gq')===m.gq,m.ta.value,m.sh.scrollTop,m.top,PL.on]})()")))
     check('G6 the line says "Ready. Watch it here." with Use this one, Make another ($0.50), Keep the old one', line_now()[0] == 'Ready. Watch it here.' and line_now()[2] == ['Use this one', 'Make another ($0.50)', 'Keep the old one'], line_now())
@@ -598,6 +599,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('G6 a row that was left is back to a Make another button and no status line', pg.locator('#gq [data-qa=make]').count() == 1 and pg.locator('#gq .qline[data-rid]').count() == 0)
     pg.click('#bclose')
     # ---- G8: Cancel ----
+    pg.goto(URL + '#anims/tom'); pg.wait_for_selector('#detail .anim')   # suitedoor1: G4 and G6 now open a Grace move
     pg.click('#detail [data-anim="%s"]' % WS); pg.wait_for_selector('#gq [data-qa=make]'); pg.click('#gq [data-qa=make]'); pg.wait_for_selector('#gq [data-qa=cancel]')
     QS['puts'].clear(); pg.click('#gq [data-qa=cancel]'); pg.wait_for_function("document.querySelector('#gq .qline[data-state=cancelled]')", timeout=20000)
     cr = [v for k, v in QS['doc']['items'].items() if 'winged-shell' in k][0]
