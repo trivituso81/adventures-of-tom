@@ -16,15 +16,78 @@ The fields (all required unless marked):
   polish      [{at, do: punch | impact | beat | slow | shake | takeover | paint | flash | dim | music, why}]   the kit steps of engine/b3-stage.js, each with its reason
   paid        [{what, est}]   everything that would cost money, with a dollar estimate (may be empty)
   status      draft | approved, and when approved: approved {by, when, words}
+  later       [{name, when, status, seconds, beats, things (optional), polish (optional)}]   REQUIRED when the move leaves something that acts later in the fight
+              (a counter: `answer:<move>` in data/guide-anims.json; a lasting piece with a `then`, such as a redirect, in data/moves/move-<id>.json).
+              One entry per later moment, timed from its trigger (0) to the end (2 s at most, it plays inside a monster's turn), with the same beat, thing and
+              polish rules as the move (Tom 2026-12-05 14:22: "ive noticed in the past that you forget to consider counter animations").
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); BEATS = os.path.join(ROOT, 'claude', 'studio', 'beats')
 LENGTH = {'basic': 4.0, 's1': 5.0, 's2': 5.0, 's3': 7.0, 's4': 7.0, 'cap': 10.0}   # claude/animation-studio.md section 4 (battle spec v12.1 section 2.8); a Capstone's 1 s banner comes before its 10 s
 SLOT = {'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
+LATER_MAX = 2.0   # seconds; a counter or redirect plays inside the monster's turn, so it stays short (my call, polishloop2r)
 KIT = ('punch', 'impact', 'beat', 'slow', 'shake', 'takeover', 'paint', 'flash', 'dim', 'music')
 DASH = chr(0x2014)
 def path_of(x): return x if os.path.exists(x) else os.path.join(BEATS, x.replace('move:', '') + '.json')
 def num(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
+def leaves_later(move):
+    """What the move leaves behind that acts later in the fight, from the game's own files: ['counter'], ['redirect'] or []."""
+    out = []
+    try:
+        A = json.load(open(os.path.join(ROOT, 'data', 'guide-anims.json'), encoding='utf-8')); A = A.get('anims', A)
+        if 'answer:' + move in A: out.append('counter')
+    except (OSError, ValueError): pass
+    try:
+        M = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-' + move.replace('_', '-') + '.json'), encoding='utf-8'))
+        for x in (((M.get('live') or {}).get('stage') or {}).get('lasting') or []):
+            if x.get('then') and x['then'].get('beat') != 'react' and 'redirect' not in out: out.append('redirect')
+    except (OSError, ValueError): pass
+    return out
+def check_beats(bs, L, where, E):
+    t = 0.0
+    for i, b in enumerate(bs):
+        w = '%s[%d]' % (where, i)
+        for k in ('n', 'name', 'sees', 'body'):
+            if b.get(k) in (None, '', []): E.append('%s: %s is missing' % (w, k))
+        if not (num(b.get('at')) and num(b.get('to')) and b['to'] > b['at']): E.append(w + ': at and to are seconds, to after at'); continue
+        if abs(b['at'] - t) > .011: E.append('%s: starts at %.2f but the beat before ends at %.2f (beats run end to end, no gap, no overlap)' % (w, b['at'], t))
+        t = b['to']
+        if b.get('body') not in ('clip', 'hold', 'game', 'none'): E.append(w + '.body: clip (a video of the person), hold (a held picture), game (the game moves the person or only things) or none')
+        if b.get('body') in ('clip', 'hold') and not b.get('face'): E.append(w + ': a person is in view, so the face is named (brows, eyes, mouth, where he looks)')
+        if len(str(b.get('sees', ''))) < 25: E.append(w + '.sees: what the audience sees, in a full sentence')
+    if bs and abs(t - L) > .011: E.append('%s: the beats end at %.2f s, it is %.2f s' % (where, t, L))
+def check_things(TT, L, B, where, E):
+    for i, T in enumerate(TT):
+        w = '%s[%d] %s' % (where, i, T.get('name', ''))
+        for k in ('name', 'made', 'layer', 'where', 'enters', 'leaves'):
+            if T.get(k) in (None, '', []): E.append('%s: %s is missing' % (w, k))
+        if T.get('made') not in ('have', 'picture', 'paint', 'words'): E.append(w + '.made: have (the picture exists), picture (a new Art Library picture, listed under paid), paint (a painted battle effect), words (storybook lettering)')
+        if T.get('layer') not in ('front', 'back'): E.append(w + '.layer: front (over the people) or back (behind them)')
+        if not (num(T.get('h')) and .05 <= T['h'] <= 6): E.append(w + '.h: its height as a share of the mover\'s standing height (0.05 to 6)')
+        elif T.get('key') and T['h'] < .5: E.append('%s: a thing the move is about is at least half the mover\'s height (h %.2f; rule E04)' % (w, T['h']))
+        if not (num(T.get('from')) and num(T.get('to')) and 0 <= T['from'] < T['to'] <= L + .011): E.append(w + ': from and to are seconds inside the move')
+        elif not T.get('flight') and T.get('made') != 'paint' and T['to'] - T['from'] < 1.0: E.append('%s: on screen %.2f s; a prop or set piece stays at least 1 s (rule E08), or mark it flight' % (w, T['to'] - T['from']))
+        if T.get('touch') and not (isinstance(T['touch'], dict) and T['touch'].get('hand') and num(T['touch'].get('at'))): E.append(w + '.touch: {hand, at} (which hand meets it, and the second of contact)')
+        if T.get('touch') and T.get('layer') != 'front': E.append(w + ': a thing the mover touches is drawn in front of him (rule E01)')
+        if T.get('made') == 'picture' and not any(T['name'].lower() in str(p.get('what', '')).lower() for p in B.get('paid') or []): E.append(w + ': a new picture is listed under paid with its estimate')
+def check_polish(PP, L, where, E):
+    for i, p in enumerate(PP):
+        w = '%s[%d]' % (where, i)
+        if p.get('do') not in KIT: E.append('%s.do: one of %s' % (w, ', '.join(KIT)))
+        if not (num(p.get('at')) and 0 <= p['at'] <= L): E.append(w + '.at: a second inside it')
+        if len(str(p.get('why', ''))) < 12: E.append(w + '.why: the reason in a few words (polish with no reason is noise)')
+def check_later(B, E):
+    need = leaves_later(B['move']); LL = B.get('later') or []
+    if need and not LL: E.append('later: the move leaves a %s in the fight (the game\'s files say so), so the sheet times it too (Tom 12-05 14:22)' % ' and a '.join(need))
+    for j, X in enumerate(LL):
+        w = 'later[%d] %s' % (j, X.get('name', ''))
+        for k in ('name', 'when', 'status', 'seconds', 'beats'):
+            if X.get(k) in (None, '', []): E.append('%s: %s is missing' % (w, k))
+        if not (num(X.get('seconds')) and 0 < X['seconds'] <= LATER_MAX + 1e-6): E.append('%s.seconds: from the trigger to the end, %.1f s at most (it plays inside a monster\'s turn)' % (w, LATER_MAX)); continue
+        if len(str(X.get('when', ''))) < 25: E.append(w + '.when: what sets it off, in a full sentence')
+        check_beats(X.get('beats') or [], X['seconds'], w + '.beats', E)
+        check_things(X.get('things') or [], X['seconds'], B, w + '.things', E)
+        check_polish(X.get('polish') or [], X['seconds'], w + '.polish', E)
 def check(B):
     E, W = [], []
     def need(o, keys, where):
@@ -38,16 +101,7 @@ def check(B):
     if not (num(B['seconds']) and abs(B['seconds'] - L) < 1e-6): E.append('seconds: a %s is %.1f s on screen, the sheet says %s (a target, not only a limit)' % (SLOT[slot], L, B['seconds']))
     if len(str(B['idea']).split()) > 32 or str(B['idea']).count('.') > 1: E.append('idea: one sentence a stranger could say (32 words at most)')
     # the beats, end to end
-    bs = B['beats']; t = 0.0
-    for i, b in enumerate(bs):
-        w = 'beats[%d]' % i; need(b, ('n', 'name', 'sees', 'body'), w)
-        if not (num(b.get('at')) and num(b.get('to')) and b['to'] > b['at']): E.append(w + ': at and to are seconds, to after at'); continue
-        if abs(b['at'] - t) > .011: E.append('%s: starts at %.2f but the beat before ends at %.2f (beats run end to end, no gap, no overlap)' % (w, b['at'], t))
-        t = b['to']
-        if b.get('body') not in ('clip', 'hold', 'game', 'none'): E.append(w + '.body: clip (a video of the person), hold (a held picture), game (the game moves the person or only things) or none')
-        if b.get('body') in ('clip', 'hold') and not b.get('face'): E.append(w + ': a person is in view, so the face is named (brows, eyes, mouth, where he looks)')
-        if len(str(b.get('sees', ''))) < 25: E.append(w + '.sees: what the audience sees, in a full sentence')
-    if bs and abs(t - L) > .011: E.append('the beats end at %.2f s, the move is %.1f s' % (t, L))
+    bs = B['beats']; check_beats(bs, L, 'beats', E)
     # the joke or the epic beat
     J = B['beat']; need(J, ('kind', 'what'), 'beat')
     if J.get('kind') not in ('joke', 'epic'): E.append('beat.kind: joke or epic')
@@ -68,24 +122,9 @@ def check(B):
         for p in B['polish']:
             if p.get('do') in ('beat', 'slow') and num(p.get('at')) and Ln['at'] - .011 <= p['at'] <= Ln['at'] + Ln['seconds'] + .011: E.append('polish: a %s at %.2f s is inside the spoken line (%.2f to %.2f); sound does not hold or slow, so the mouth would drift' % (p['do'], p['at'], Ln['at'], Ln['at'] + Ln['seconds']))
     if Ln.get('whose') == 'draft' and B['status'] == 'approved' and not (B.get('approved') or {}).get('line_ok'): E.append('line: a draft line on an approved sheet needs approved.line_ok true (Tom said yes to the words)')
-    # the things the game draws
-    for i, T in enumerate(B['things']):
-        w = 'things[%d] %s' % (i, T.get('name', '')); need(T, ('name', 'made', 'layer', 'where', 'enters', 'leaves'), w)
-        if T.get('made') not in ('have', 'picture', 'paint', 'words'): E.append(w + '.made: have (the picture exists), picture (a new Art Library picture, listed under paid), paint (a painted battle effect), words (storybook lettering)')
-        if T.get('layer') not in ('front', 'back'): E.append(w + '.layer: front (over the people) or back (behind them)')
-        if not (num(T.get('h')) and .05 <= T['h'] <= 6): E.append(w + '.h: its height as a share of the mover\'s standing height (0.05 to 6)')
-        elif T.get('key') and T['h'] < .5: E.append('%s: a thing the move is about is at least half the mover\'s height (h %.2f; rule E04)' % (w, T['h']))
-        if not (num(T.get('from')) and num(T.get('to')) and 0 <= T['from'] < T['to'] <= L + .011): E.append(w + ': from and to are seconds inside the move')
-        elif not T.get('flight') and T.get('made') != 'paint' and T['to'] - T['from'] < 1.0: E.append('%s: on screen %.2f s; a prop or set piece stays at least 1 s (rule E08), or mark it flight' % (w, T['to'] - T['from']))
-        if T.get('touch') and not (isinstance(T['touch'], dict) and T['touch'].get('hand') and num(T['touch'].get('at'))): E.append(w + '.touch: {hand, at} (which hand meets it, and the second of contact)')
-        if T.get('touch') and T.get('layer') != 'front': E.append(w + ': a thing the mover touches is drawn in front of him (rule E01)')
-        if T.get('made') == 'picture' and not any(T['name'].lower() in str(p.get('what', '')).lower() for p in B.get('paid') or []): E.append(w + ': a new picture is listed under paid with its estimate')
-    # the polish
-    for i, p in enumerate(B['polish']):
-        w = 'polish[%d]' % i
-        if p.get('do') not in KIT: E.append('%s.do: one of %s' % (w, ', '.join(KIT)))
-        if not (num(p.get('at')) and 0 <= p['at'] <= L): E.append(w + '.at: a second inside the move')
-        if len(str(p.get('why', ''))) < 12: E.append(w + '.why: the reason in a few words (polish with no reason is noise)')
+    # the things the game draws, and the polish
+    check_things(B['things'], L, B, 'things', E)
+    check_polish(B['polish'], L, 'polish', E)
     dos = [p.get('do') for p in B['polish']]
     if slot == 'cap':
         if 'takeover' not in dos: E.append('polish: a Capstone has a takeover (the fight\'s panels gone, the field alone on the dark screen; rule E25)')
@@ -93,6 +132,7 @@ def check(B):
     elif not any(d in dos for d in ('punch', 'impact', 'beat', 'shake')): W.append('no punch, impact, beat or shake: a hit usually has one at the contact (rule E31)')
     for i, p in enumerate(B.get('paid') or []):
         if not (p.get('what') and num(p.get('est')) and p['est'] >= 0): E.append('paid[%d]: what and est (dollars)' % i)
+    check_later(B, E)
     if B['status'] not in ('draft', 'approved'): E.append('status: draft or approved')
     if B['status'] == 'approved' and not all((B.get('approved') or {}).get(k) for k in ('by', 'when', 'words')): E.append('approved: by, when and Tom\'s words')
     return E, W
@@ -113,6 +153,12 @@ def words(B):
         for T in B['things']: o.append('| %s%s | %s (%.2f of %s) | %s, %s the people | %s to %s s: %s; %s |' % (T['name'], '' if T['made'] == 'have' else ' (new: %s)' % T['made'], tall(T['h']), T['h'], who, T['where'], 'in front of' if T['layer'] == 'front' else 'behind', sec(T['from']), sec(T['to']), T['enters'], T['leaves']))
     if B['polish']:
         o.append(''); o.append('Polish: ' + '; '.join('%s at %s s (%s)' % (p['do'], sec(p['at']), p['why']) for p in B['polish']) + '.')
+    for X in B.get('later') or []:
+        o.append(''); o.append('Later in the fight: %s (%s s). When: %s' % (X['name'], sec(X['seconds']), X['when'].rstrip('.') + '.'))
+        o.append(''); o.append('| Seconds | Beat | What you see | Face |'); o.append('|---|---|---|---|')
+        for b in X['beats']: o.append('| %s to %s | %s | %s | %s |' % (sec(b['at']), sec(b['to']), b['name'], b['sees'], b.get('face', '')))
+        if X.get('things'): o.append(''); o.append('It draws: ' + '; '.join(('the words "%s" in storybook lettering' % T['name'].rstrip('.') if T['made'] == 'words' else '%s, %s (%.2f of %s)' % (T['name'], tall(T['h']), T['h'], who)) + ', %s to %s s: %s; %s' % (sec(T['from']), sec(T['to']), T['enters'], T['leaves']) for T in X['things']) + '.')
+        if X.get('polish'): o.append(''); o.append('Polish: ' + '; '.join('%s at %s s (%s)' % (p['do'], sec(p['at']), p['why']) for p in X['polish']) + '.')
     paid = B.get('paid') or []
     o.append(''); o.append('Paid: ' + ('; '.join('%s about $%.2f' % (p['what'], p['est']) for p in paid) + '. Total about $%.2f. Nothing is made before you say go.' % sum(p['est'] for p in paid) if paid else 'nothing.'))
     return '\n'.join(o)

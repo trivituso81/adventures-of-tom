@@ -1097,14 +1097,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-05 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-05 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-05 |
-| studio/beats/gate_podium_mic_change.json | { |  |
+| studio/beats/gate_podium_mic_change.json | { | 2026-12-05 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-05 |
-| studio/beats/suite_door_slide.json | { |  |
-| studio/beats/tarmac_porsche_transfer.json | { |  |
-| studio/beats/zone_one_blockade.json | { |  |
+| studio/beats/suite_door_slide.json | { | 2026-12-05 |
+| studio/beats/tarmac_porsche_transfer.json | { | 2026-12-05 |
+| studio/beats/zone_one_blockade.json | { | 2026-12-05 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
-| studio/polish/lounge_pass_flex.json | { |  |
-| studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex |  |
+| studio/polish/lounge_pass_flex.json | { | 2026-12-05 |
+| studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-05 |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-05 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-05 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-05 |

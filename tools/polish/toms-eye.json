@@ -467,6 +467,18 @@
     "move": "batch 1",
     "words": "his face looks so unexpressive in most of these"
    }
+  },
+  {
+   "id": "E33",
+   "line": "L3",
+   "check": "sheet",
+   "rule": "A move that leaves something acting later in the fight (a counter, a redirect) has that later moment designed on its beat sheet, timed from its trigger, and recorded and scored like the move.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 14:22",
+    "move": "Baggage Blockade",
+    "words": "im a bit confused about blockade and if it has a counter. ive noticed in the past that you forget to consider counter animations"
+   }
   }
  ]
 }

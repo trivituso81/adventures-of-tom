@@ -4,31 +4,223 @@
  "who": "tom",
  "slot": "s3",
  "seconds": 7.0,
- "note": "Written by polishloop2a (2026-12-05) from the round 1 recording at 951 x 648 (tools/shots/polish/suite_door_slide/r1). Kept from Tom: the line Go away. (his baked take, said just before the doors close, Tom 12-04 21:15 and 21:23), the quick slam, the six parts and their 7.00 s. What the recording showed: nothing appears until the slam at 3.2 s; then four small dark panels (0.40 of Tom) pop up around Grace and Rose and read as boxes, not doors; DO NOT DISTURB is pixel lettering that floats above the field; from 3.5 to 6.5 s nothing new happens. The doors picture itself is a plain grey metal panel. Changed by this sheet: one big pair of hotel doors, seen open first and slammed shut in the monster's face, DO NOT DISTURB painted on a hanger, the monster bumping into the doors.",
+ "note": "Written by polishloop2a (2026-12-05) from the round 1 recording at 951 x 648 (tools/shots/polish/suite_door_slide/r1). Kept from Tom: the line Go away. (his baked take, said just before the doors close, Tom 12-04 21:15 and 21:23), the quick slam, the six parts and their 7.00 s. What the recording showed: nothing appears until the slam at 3.2 s; then four small dark panels (0.40 of Tom) pop up around Grace and Rose and read as boxes, not doors; DO NOT DISTURB is pixel lettering that floats above the field; from 3.5 to 6.5 s nothing new happens. The doors picture itself is a plain grey metal panel. Changed by this sheet: one big pair of hotel doors, seen open first and slammed shut in the monster's face, DO NOT DISTURB painted on a hanger, the monster bumping into the doors. Later in the fight (added by polishloop2r after Tom 12-05 14:22 asked about counters): the redirect, a hit aimed at a family member behind the doors landing on Tom. Today it plays as a blue flash on the family member, a small shake and the pixel words REDIRECTED TO TOM; this sheet puts the hit on the doors first and the number on Tom after (rule E07), and lets the hanger say it instead of pixel words (rule E12). No new picture beyond the doors and hanger already listed under paid.",
  "idea": "Tom flings his arms wide, says Go away, and slams a pair of tall hotel doors shut in the monster's face to shield the family beside him.",
- "beat": {"kind": "joke", "what": "The snooty Go away, then the hotel doors slam shut in the monster's face with a ding, and the monster bumps its nose on them", "setup_at": 1.3, "payoff_at": 3.25, "room": 0.8},
- "line": {"text": "Go away.", "whose": "tom", "at": 1.6, "seconds": 0.9, "pose": "arms still wide between the open doors, chin up, looking down his nose at the monster", "mouth": "the two hold pictures swapped on the three windows of your recorded take, ending closed before the clap", "late_why": "Tom's note (12-04): it is said just before the doors close, so the open doors and his wide arms come first"},
+ "beat": {
+  "kind": "joke",
+  "what": "The snooty Go away, then the hotel doors slam shut in the monster's face with a ding, and the monster bumps its nose on them",
+  "setup_at": 1.3,
+  "payoff_at": 3.25,
+  "room": 0.8
+ },
+ "line": {
+  "text": "Go away.",
+  "whose": "tom",
+  "at": 1.6,
+  "seconds": 0.9,
+  "pose": "arms still wide between the open doors, chin up, looking down his nose at the monster",
+  "mouth": "the two hold pictures swapped on the three windows of your recorded take, ending closed before the clap",
+  "late_why": "Tom's note (12-04): it is said just before the doors close, so the open doors and his wide arms come first"
+ },
  "beats": [
-  {"n": 1, "at": 0.0, "to": 1.3, "name": "Doors open", "sees": "Tom swings both arms out wide as two tall hotel doors slide in from both sides and stand open in front of him and the family member on each side of him, like a suite he is showing off.", "face": "chin up, eyes half closed, lips pressed in a snooty little smile", "body": "clip"},
-  {"n": 2, "at": 1.3, "to": 2.8, "name": "Go away", "sees": "He holds the pose between the open doors and says Go away, looking down his nose at the monster.", "face": "brows raised, eyes looking down at the monster, mouth moving on the words, then closed", "body": "hold"},
-  {"n": 3, "at": 2.8, "to": 3.25, "name": "The clap", "sees": "He claps both hands together in front of his chest and the doors swing shut fast.", "face": "eyes shut in a quick nod, lips pressed", "body": "clip"},
-  {"n": 4, "at": 3.25, "to": 4.05, "name": "Slam", "sees": "The doors bang shut with a jolt of the camera and a hotel ding, everything holds still for a moment, and the DO NOT DISTURB hanger on the handle swings.", "face": "hidden behind the shut doors", "body": "hold", "sound": "a bang and a hotel ding"},
-  {"n": 5, "at": 4.05, "to": 5.4, "name": "Turned away", "sees": "The monster leans in toward the doors and bounces back as if it bumped its nose, while the hanger swings to a stop and the doors stay shut.", "face": "hidden behind the shut doors", "body": "hold", "sound": "a soft bonk when the monster meets the doors"},
-  {"n": 6, "at": 5.4, "to": 6.3, "name": "Doors open", "sees": "The doors swing open again and Tom stands there with his hands still together, pleased with himself.", "face": "one eyebrow up, a smug closed smile, eyes on the monster", "body": "clip"},
-  {"n": 7, "at": 6.3, "to": 7.0, "name": "Back to standing", "sees": "He drops his arms into his standing pose with no jump as the doors slide away to both sides.", "face": "smug, mouth closed", "body": "clip"}
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 1.3,
+   "name": "Doors open",
+   "sees": "Tom swings both arms out wide as two tall hotel doors slide in from both sides and stand open in front of him and the family member on each side of him, like a suite he is showing off.",
+   "face": "chin up, eyes half closed, lips pressed in a snooty little smile",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 1.3,
+   "to": 2.8,
+   "name": "Go away",
+   "sees": "He holds the pose between the open doors and says Go away, looking down his nose at the monster.",
+   "face": "brows raised, eyes looking down at the monster, mouth moving on the words, then closed",
+   "body": "hold"
+  },
+  {
+   "n": 3,
+   "at": 2.8,
+   "to": 3.25,
+   "name": "The clap",
+   "sees": "He claps both hands together in front of his chest and the doors swing shut fast.",
+   "face": "eyes shut in a quick nod, lips pressed",
+   "body": "clip"
+  },
+  {
+   "n": 4,
+   "at": 3.25,
+   "to": 4.05,
+   "name": "Slam",
+   "sees": "The doors bang shut with a jolt of the camera and a hotel ding, everything holds still for a moment, and the DO NOT DISTURB hanger on the handle swings.",
+   "face": "hidden behind the shut doors",
+   "body": "hold",
+   "sound": "a bang and a hotel ding"
+  },
+  {
+   "n": 5,
+   "at": 4.05,
+   "to": 5.4,
+   "name": "Turned away",
+   "sees": "The monster leans in toward the doors and bounces back as if it bumped its nose, while the hanger swings to a stop and the doors stay shut.",
+   "face": "hidden behind the shut doors",
+   "body": "hold",
+   "sound": "a soft bonk when the monster meets the doors"
+  },
+  {
+   "n": 6,
+   "at": 5.4,
+   "to": 6.3,
+   "name": "Doors open",
+   "sees": "The doors swing open again and Tom stands there with his hands still together, pleased with himself.",
+   "face": "one eyebrow up, a smug closed smile, eyes on the monster",
+   "body": "clip"
+  },
+  {
+   "n": 7,
+   "at": 6.3,
+   "to": 7.0,
+   "name": "Back to standing",
+   "sees": "He drops his arms into his standing pose with no jump as the doors slide away to both sides.",
+   "face": "smug, mouth closed",
+   "body": "clip"
+  }
  ],
  "things": [
-  {"name": "the suite doors", "made": "picture", "h": 1.15, "layer": "front", "from": 0.2, "to": 6.95, "where": "a pair of tall wooden hotel doors standing on the grass right in front of Tom and the family member on each side of him, wide enough to cover the three, their bottom edge a little below his feet", "enters": "slide in from both sides and stand open, framing the three", "leaves": "slide away to both sides at the end; after the move the SUITE DOOR tag stays on each covered family member for the 2 turns, with no doors drawn", "key": true},
-  {"name": "the DO NOT DISTURB hanger", "made": "picture", "h": 0.2, "layer": "front", "from": 0.2, "to": 6.95, "where": "hanging from the handle of the left door, painted as part of the doors picture so its letters are painted, not drawn in code", "enters": "with the doors", "leaves": "with the doors"}
+  {
+   "name": "the suite doors",
+   "made": "picture",
+   "h": 1.15,
+   "layer": "front",
+   "from": 0.2,
+   "to": 6.95,
+   "where": "a pair of tall wooden hotel doors standing on the grass right in front of Tom and the family member on each side of him, wide enough to cover the three, their bottom edge a little below his feet",
+   "enters": "slide in from both sides and stand open, framing the three",
+   "leaves": "slide away to both sides at the end; after the move the SUITE DOOR tag stays on each covered family member for the 2 turns, with no doors drawn",
+   "key": true
+  },
+  {
+   "name": "the DO NOT DISTURB hanger",
+   "made": "picture",
+   "h": 0.2,
+   "layer": "front",
+   "from": 0.2,
+   "to": 6.95,
+   "where": "hanging from the handle of the left door, painted as part of the doors picture so its letters are painted, not drawn in code",
+   "enters": "with the doors",
+   "leaves": "with the doors"
+  }
  ],
  "polish": [
-  {"at": 3.25, "do": "punch", "why": "the payoff: the camera snaps in on the slammed doors"},
-  {"at": 3.25, "do": "shake", "why": "the doors bang shut, a hard jolt"},
-  {"at": 3.28, "do": "beat", "why": "a hold right after the bang, so the slam lands before the ding and the hanger swing"},
-  {"at": 4.45, "do": "shake", "why": "a small jolt when the monster bumps the doors"}
+  {
+   "at": 3.25,
+   "do": "punch",
+   "why": "the payoff: the camera snaps in on the slammed doors"
+  },
+  {
+   "at": 3.25,
+   "do": "shake",
+   "why": "the doors bang shut, a hard jolt"
+  },
+  {
+   "at": 3.28,
+   "do": "beat",
+   "why": "a hold right after the bang, so the slam lands before the ding and the hanger swing"
+  },
+  {
+   "at": 4.45,
+   "do": "shake",
+   "why": "a small jolt when the monster bumps the doors"
+  }
+ ],
+ "later": [
+  {
+   "name": "The doors take the hit",
+   "when": "A monster's hit aimed only at a family member standing behind the shut suite doors lands on Tom instead, 35% weaker, for the 2 turns the doors stand.",
+   "status": "suite_door",
+   "seconds": 2.0,
+   "beats": [
+    {
+     "n": 1,
+     "at": 0,
+     "to": 0.4,
+     "name": "Knock on the doors",
+     "sees": "The monster's attack goes for the family member and reaches the shut suite doors in front of them, not the family member.",
+     "body": "game"
+    },
+    {
+     "n": 2,
+     "at": 0.4,
+     "to": 0.7,
+     "name": "Doors jolt",
+     "sees": "On the contact the doors rattle in their frame with a hard thump and a jolt of the camera, and the family member behind them stays standing.",
+     "body": "game"
+    },
+    {
+     "n": 3,
+     "at": 0.7,
+     "to": 1.0,
+     "name": "Tom takes it",
+     "sees": "Tom flinches in his own hit video and the smaller number pops over him, not over the family member.",
+     "face": "brows pinched, eyes squeezed shut, mouth tight",
+     "body": "clip"
+    },
+    {
+     "n": 4,
+     "at": 1.0,
+     "to": 2.0,
+     "name": "Do not disturb",
+     "sees": "The DO NOT DISTURB hanger on the door handle swings hard and settles while Tom settles back into his standing pose.",
+     "face": "chin up, eyes half closed, lips pressed in a snooty little smile",
+     "body": "clip"
+    }
+   ],
+   "things": [
+    {
+     "name": "the suite doors",
+     "made": "picture",
+     "h": 1.15,
+     "layer": "front",
+     "from": 0,
+     "to": 2.0,
+     "where": "standing shut in front of the family member, as the move left them",
+     "enters": "already standing",
+     "leaves": "stay for the rest of the 2 turns"
+    },
+    {
+     "name": "the DO NOT DISTURB hanger",
+     "made": "picture",
+     "h": 0.2,
+     "layer": "front",
+     "from": 0,
+     "to": 2.0,
+     "where": "on the door handle",
+     "enters": "already hanging",
+     "leaves": "swings to a stop and stays"
+    }
+   ],
+   "polish": [
+    {
+     "at": 0.4,
+     "do": "impact",
+     "why": "the hit lands on the doors: a short stop so the doors read as the thing that was hit"
+    },
+    {
+     "at": 0.4,
+     "do": "shake",
+     "why": "the doors rattle, a small jolt"
+    }
+   ]
+  }
  ],
  "paid": [
-  {"what": "the suite doors and the DO NOT DISTURB hanger: one new picture of a pair of tall wooden hotel doors with a gold room number and the hanger on the handle", "est": 0.05}
+  {
+   "what": "the suite doors and the DO NOT DISTURB hanger: one new picture of a pair of tall wooden hotel doors with a gold room number and the hanger on the handle",
+   "est": 0.05
+  }
  ],
  "status": "draft"
 }

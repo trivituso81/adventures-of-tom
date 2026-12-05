@@ -1,3 +1,15 @@
+## polishloop2r (2026-12-05): Baggage Blockade's counter and Suite Door Slide's redirect added to their beat sheets, and every future beat sheet must time its counters
+
+Tom (14:22): "im a bit confused about blockade and if it has a counter. ive noticed in the past that you forget to consider counter animations". He was right: the polishloop2a sheets timed only the 5 s and 7 s casts and called the later moments "unchanged".
+
+- Fact: Baggage Blockade has a counter. For 2 turns, a monster that hits Tom with a melee or thrown attack gets the tan bag thrown back from the wall (Clobber damage, `zone_one` in data/b3-status.js). Today it plays as a 0.45 s flight to the monster and back, an 18 px knock and the pixel words PLEASE WAIT TO BE CALLED. Tom has no counter video (the Battle Guide's answer:zone_one_blockade was never made) and none is planned.
+- Fact: Suite Door Slide has a redirect: a hit aimed only at a family member behind the doors lands on Tom, 35% weaker. Today: a blue flash, a small shake and the pixel words REDIRECTED TO TOM.
+- `tools/polish/beatsheet.py`: a new part `later` (one entry per later moment: what sets it off, the status, 2 s at most, its own beats, things and polish), REQUIRED when the game's files show a counter (`answer:<move>` in data/guide-anims.json) or a redirect (a lasting piece with a `then` in the move file); `words` prints it as Later in the fight. Seven family moves have a counter today; the check catches each when its Vibe's sheets are written.
+- The two sheets: Bag thrown back (1.8 s: the hit, the bag flies all the way, the thump with an impact and a shake, only then the knock back, the bag lands back on the wall, storybook words instead of pixel words) and The doors take the hit (2 s: the attack reaches the doors, they rattle, then Tom flinches and the smaller number pops over him, the DO NOT DISTURB hanger swings). Free: no new picture or video.
+- Cards t-polish2-blockade and t-polish2-suitedoor show the new part at the end of their page; c-polishloop2's prompt tells Part B to make, record and score them (the recorder needs a flag that stages the monster's hit first).
+- Tom's eye: rule E33 on line L3. Process: claude/studio/polish-loop.md sections 3, 5 and 11.
+- Tests: beatsheet.py check on all five sheets, eye.py check, loop_test.py, board_check.py, board_test.py. The full game test was skipped: no file the game loads changed (tools, docs and the board only).
+
 ## polishloop2a (2026-12-05): the polish loop's first step on your four weak Frequent Fliers: a beat sheet for each to approve, and your favourite scored as the reference
 
 Card c-polishloop2, part A. Nothing paid, no move changed, no game file changed (the full game test is skipped: docs, board and notes only). One size only, 951 x 648 (Tom 12-05 11:36).

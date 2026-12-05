@@ -36,7 +36,7 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 |---|---|---|---|
 | L1 | Reads at a glance | With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet? | E19 |
 | L2 | The joke or the epic beat lands | Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after? | E18 |
-| L3 | Timing | Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length? | E06, E24 |
+| L3 | Timing | Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length? | E06, E24, E33 |
 | L4 | The line and the mouth | Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed? | E14, E15, E16, E17 |
 | L5 | The face | Does the face act at every pose, and does it read at 951 x 648? | E20, E32 |
 | L6 | The body | Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame? | E21, E22 |
@@ -83,6 +83,7 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 | E30 | L12 | Every move starts and ends on the standing idle, and no part jumps into the next: no pose snap, size pop, ghost limb or prop that teleports. | measured: the move's own test: joins at 0.95 in outline | Tom, 2026-12-04 17:18, Reserve Card Flex: "it looks awesome! im finally very happy with a result (the move he passed: seven states, every join planned)" |
 | E31 | L13 | A hit has weight the eye can see: one or more of a camera punch, a stop, a shake and a painted burst, on the frame of contact. The damage number and any words sit clear of each other and of the joke. | looked at on the frames | Tom, 2026-12-05 09:49, the whole Frequent Flier kit: "I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations" |
 | E32 | L5 | Faces and acting are settled in the pictures, in words, before a clip is paid for: brows, eyes, mouth and where he looks. | on the beat sheet | Tom, 2026-12-04 22:12, batch 1: "his face looks so unexpressive in most of these" |
+| E33 | L3 | A move that leaves something acting later in the fight (a counter, a redirect) has that later moment designed on its beat sheet, timed from its trigger, and recorded and scored like the move. | on the beat sheet | Tom, 2026-12-05 14:22, Baggage Blockade: "im a bit confused about blockade and if it has a counter. ive noticed in the past that you forget to consider counter animations" |
 <!-- eye:end -->
 
 ## 3. The beat sheet
@@ -99,6 +100,7 @@ One file per move, `claude/studio/beats/<move id>.json`, written before any paid
 | `polish` | Each kit step (section 6) with its second and its reason. | A step with no reason. A Capstone with no takeover. |
 | `paid` | Everything that would cost money, with a dollar estimate. | |
 | `status` | `draft`, then `approved` with who, when and Tom's words. | Approved without his words. |
+| `later` | Every moment the move leaves behind that acts later in the fight: a counter (`answer:<move>` in `data/guide-anims.json`) or a redirect (a lasting piece with a `then` in its move file). Each one names what sets it off and its status, and has its own beats, things and polish timed from the trigger (0) to the end, 2 s at most because it plays inside a monster's turn (rule E33; Tom 12-05 14:22). | A move whose game files show a counter or a redirect and no `later`. A later moment over 2 s. The same refusals as the move's own beats, things and polish. |
 
 How Tom approves it. One Tom card per move (ask `decide`, two choices: "Go (Recommended)" and "Change it: my note says how"), the page of `words` as the card's text, one line saying what a Go starts and what it does not pay for. His answer is written into `approved` on the sheet and into the card's history. A move whose design or line is Claude's draft gets its own card and waits for his words (CLAUDE.md, "Designing a move": one move at a time, wait for an explicit go). The cards of one Vibe are numbered "1 of 6" in their titles and sit first in For you.
 
@@ -124,7 +126,7 @@ For a move whose pictures and clips are baked. One round:
 
 | # | Step | Command | What comes out |
 |---|---|---|---|
-| 1 | Record | `python3 -I tools/polish/record.py <move> --round N --beats claude/studio/beats/<move>.json` | In `tools/shots/polish/<move>/rN/`: a real-time film per fight, strip pages (frames at even screen seconds, captioned, four to a page), one still per beat, sharp stills of every beat at the phone's own sharpness, and `report.json`. The command fails if a capture did not play in real time. |
+| 1 | Record | `python3 -I tools/polish/record.py <move> --round N --beats claude/studio/beats/<move>.json`; a move with a `later` on its sheet is also recorded at that moment (a monster's turn that sets it off while the status holds), and the critic scores it on the same card (the recorder cannot stage that turn yet: the first session that needs it adds it, polishloop2r) | In `tools/shots/polish/<move>/rN/`: a real-time film per fight, strip pages (frames at even screen seconds, captioned, four to a page), one still per beat, sharp stills of every beat at the phone's own sharpness, and `report.json`. The command fails if a capture did not play in real time. |
 | 2 | Measure | `python3 tools/polish/loop.py facts <move> --round N` | `facts.md`: flags by rule (code-drawn shapes, length against the slot, each thing's size against the sheet, seconds cut by the screen edge, seconds behind a panel, placeholders). |
 | 3 | Packet | `python3 tools/polish/loop.py packet <move> --round N` | Folder `packet`: the critic's brief, the sheet's page, the facts, the rules and a blank card. |
 | 4 | Critic | A separate agent, started fresh for this round (the Agent tool, general purpose; never the session itself and never an agent that saw an earlier round's reasoning). Its whole prompt: "Read `<packet>/brief.md` and do exactly what it says. Write the filled card to `<packet>/card-filled.json`. Reply with the path only." | One score out of 10 per line, each with the frame and second that shows it, a literal reason and, under the bar, a fix. The critic writes what it saw before it reads the sheet. |
@@ -248,6 +250,8 @@ What it means, plainly: the critic scored a move Tom likes under the bar. Either
 | The takeover on Tom's real Duo (its safe areas, the fold) | His first Capstone on a reel. |
 
 ## 11. Change log
+
+- 2026-12-05, polishloop2r (c-polishloop2): counters and redirects. Tom (14:22): "im a bit confused about blockade and if it has a counter. ive noticed in the past that you forget to consider counter animations". The beat sheet now has `later` (section 3), required when the game's files show a counter or a redirect; Baggage Blockade's bag thrown back and Suite Door Slide's doors taking the hit are timed on their sheets and cards; rule E33 in Tom's eye. Seven family moves have a counter today (Tom's Baggage Blockade and Hold On, It's Paused!; Grace's Bedazzle Gun Glue Trap; Rose's Backup Lamby Bait and Switch; Deedee's Wet Floor Hazard; Boppy's Nobody Gets Past Me! and It's Nothing, It's Fine Chomp); the check catches each when its Vibe is written.
 
 - 2026-12-05, polishloop2a (c-polishloop2): the reference. Reserve Card Flex recorded at 951 x 648 and scored by a fresh critic: 2 to 6, lowest 2 on L4, L7 and L11 (section 10). The bar stays 7 and is read against it. Beat sheets of the four weak moves written from their round 1 recordings (`claude/studio/beats/`).
 - 2026-12-05, polishloop1, scope (Tom 11:36, build board-polishduo): one screen size, 951 x 648. The recorder's default, the tests, the checklist's lines L5, L7 and L10 and rules E11, E20 and E28, and the dry run were all changed to it before this was first pushed.
