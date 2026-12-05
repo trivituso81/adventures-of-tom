@@ -13615,7 +13615,7 @@
    "url": "https://claude.ai/code/session_01RXeukGRs1J39kv6k6vcKQf",
    "title": "Fewer board-sync, art-gen and voice-index runs",
    "first": "2026-12-04T18:17:57-08:00",
-   "last": "2026-12-04T18:32:44-08:00",
+   "last": "2026-12-04T18:33:52-08:00",
    "tags": [
     "perftriggers1"
    ],
@@ -19991,8 +19991,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "a4cd690b5653c6abacab5ae561deaba11465cb9b",
- "synced_at": "2026-12-05T02:32:47+00:00",
+ "synced": "47b257ac51e1940832d14001b62b1c8b65fa352a",
+ "synced_at": "2026-12-05T02:34:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
