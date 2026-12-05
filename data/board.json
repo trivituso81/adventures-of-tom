@@ -16501,7 +16501,7 @@
    "id": "c-musicmerge5",
    "tag": "musicmerge5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Game Shell",
    "title": "Merge Tom's second music export (Dec 5)",
    "next": "Done: Battle and Boss are Tom's new takes in the game; the other 32 tracks in his export were already in.",
@@ -16523,6 +16523,10 @@
     {
      "d": "2026-12-05",
      "t": "musicmerge5: 2 of 34 tracks were new (battle, boss) and are merged; 32 matched the game."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as musicmerge5: Tom's new Battle and Boss music are in the game"
     }
    ],
    "blocks": [],
@@ -16535,7 +16539,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, docs/MUSIC_LIBRARY.md section 4 and the card c-musicmerge5 in data/board.json. Your first push is the commit board: start c-musicmerge5. Tom's export is the local-music-export JSON attached to the conversation. Compare every track with the live mp3 (same peak level and loudness as recorded in music/manifest.json, or a waveform correlation near 1, means the same take), merge only the tracks that differ with tools/music-library/merge-local.py and its --only option, run node tools/music-library/make-index.js, check each merged loop seam with tools/music-library/seam.py, run python3 -I tools/music-library/test.py and python3 tools/smoke.py, then ship with python3 tools/ship.py musicmerge5. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -16638,9 +16643,10 @@
    "url": "https://claude.ai/code/session_01RXeukEGpFAHZKXfPbzg4bw",
    "title": "Merge Tom's refreshed music takes",
    "first": "2026-12-04T23:56:22-08:00",
-   "last": "2026-12-05T00:53:24-08:00",
+   "last": "2026-12-05T00:58:53-08:00",
    "tags": [
-    "musicmerge4"
+    "musicmerge4",
+    "musicmerge5"
    ],
    "cards": [
     "c-musicmerge4",
@@ -23040,8 +23046,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "9dd3a2211aae2c331dd61a013060eec8fd5027e8",
- "synced_at": "2026-12-05T08:53:38+00:00",
+ "synced": "082909f40183c55a57fb0c820d26cfef8c6cc850",
+ "synced_at": "2026-12-05T08:59:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
