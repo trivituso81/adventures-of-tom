@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "move:overhead_bin_bag_bash",
+ "rev": 1,
+ "live": {
+  "stage": {
+   "steps": [
+    {
+     "at": 0.98,
+     "do": "say",
+     "kind": "bag_bash"
+    }
+   ]
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-04T21:40:00-08:00",
+   "by": "claude",
+   "what": "studiopilot1s: Tom's spoken line wired as a say step at 0.98 s (studio pilot plan), so it plays by speech synthesis and can be voiced; the assembly comes with c-studiowire1"
+  }
+ ]
+}

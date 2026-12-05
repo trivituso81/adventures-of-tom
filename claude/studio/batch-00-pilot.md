@@ -375,6 +375,12 @@ Tom (21:24), on preview 9: "There's a shadow artifact between his feet before he
 - Timeline now: brace 0.00 to 0.50, hold A2 to 0.60, shove 0.60 to 0.98 (release 0.92), line and hold 0.98 to 4.35 (hit 1.30, tumble to 1.70, fade to 2.10), settle 4.35 to 5.00.
 - Preview 10 sent (`bagbash-preview-10.mp4`).
 
+Tom (21:31): "All right, let's record the voice for it now so I can hear it altogether". Done (studiopilot1s, a game change):
+- `data/lines.js`: tom `bag_bash: ['Oops, I think I went over the weight limit again.']`.
+- `data/moves/move-overhead-bin-bag-bash.json` (new, rev 1): only a `say` step, kind `bag_bash`, at 0.98 s; every other field of the move keeps its default, so the move plays as before plus the line by speech synthesis. Checked in the bench's stub fight: `say('tom','bag_bash')` fires once, at about 1.0 s, no page error. `data/move-specs.js` rebundled.
+- The board's voice job (voiceboard1) makes dialogue lines only (`wanted()` skips battle lines), so the take is made in the Voice Library: Tom card t-bagbashvoice (ask voice, link `b|tom|...`), which also blocks c-studiowire1. A kept take plays on his phone at once; the session fetches it from branch `voicetake` for the preview.
+- `unused_voice.py`: checks 1, 2 and 5 at 0; checks 3 and 4 show one Rose line each, the same before this change.
+
 Reply 6: (waiting)
 
 
