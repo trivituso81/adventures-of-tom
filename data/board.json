@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-radialmenu6",
+   "tag": "radialmenu6",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: Tom's sticker Vibe emblems on the headers",
+   "next": "Building: Tom's 36 sticker Vibe emblems (cream body, navy detail) on the Vibe header badges of the Abilities menu; the 30 with a Vibe in the game now, Bobby's and Ilan's six kept for their kits.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Put Tom's sticker Vibe emblems on the radial menu's Vibe headers.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, then card c-radialmenu6 in data/board.json and engine/b3-radial.js. The emblems are in art/raw/ui-radial-v3/emblems/. Finish, run tools/radial_test.py and tools/smoke.py, ship radialmenu6. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"here are all the vibe icons for the abilities menu\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 14:10, with vibe-emblems-sticker.zip): here are all the vibe icons for the abilities menu"
+    }
+   ]
+  },
+  {
    "id": "c-turnhalo1",
    "tag": "turnhalo1",
    "lane": "claude",
