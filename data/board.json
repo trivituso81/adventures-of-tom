@@ -12471,29 +12471,6 @@
    "changed": "2026-12-04"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
-  },
-  {
    "id": "t-reservecardplay",
    "title": "Play Reserve Card Flex in the Battle Guide",
    "theme": "Battle Animations",
@@ -12769,6 +12746,29 @@
     "text": "Read CLAUDE.md and card c-studiolen1 in data/board.json. Your first push is the commit board: start c-studiolen1. The length table is claude/animation-studio.md section 4, from battle spec v12.1 section 2.8 and build rosepace1: Basic 4 s; Skill 1 and Skill 2 5 s; Skill 3 and Skill 4 7 s; Capstone a 1 s banner, then 10 s; targets as well as limits. The Battle Guide's planner still holds the 12-01 table: in tools/guidegen/plan.py LIMIT is basic 4, s1 5, s2 7, cap 10 with no s3 or s4, and SLOTW has no third or fourth skill. Change LIMIT to basic 4, s1 5, s2 5, s3 7, s4 7, cap 10, SLOTW to Basic, Skill 1, Skill 2, Skill 3, Skill 4, Capstone, and the rule text the drafter hands the model in the same file. Then grep for every other place the old table or the words first skill and second skill are written as the rule (battle-guide.html, data/movebench-words.json, tools/movebench/, tools/guidegen/, docs/BATTLE_GUIDE.md) and change them to the same table; in claude/parts-flow-plan.md section 5 add one dated line that points to claude/animation-studio.md section 4 and rewrite nothing else there. Before you change LIMIT, list every move with slot s2, s3 or s4 whose planned or measured length the new table turns yellow or stops turning yellow, and put that list in docs/CHANGES.md; change no move file and no clip. Rebuild data/guide-plans.json with the drafter only if python3 -I tools/guidegen/plan_test.py asks for it. Tests: python3 -I tools/guidegen/plan_test.py, python3 -I tools/movebench/build_test.py, python3 -I tools/movebench/assembly_test.py, python3 tools/rose_pace_test.py, python3 tools/battle_guide_test.py; the failures docs/CHANGES.md lists under reservecard1 and partsflow4 as already there are not yours, name any new one. Remove the sentence about card c-studiolen1 from the Lengths line of docs/MOVE_FILES.md. This is a Battle Guide push: skip python3 tools/smoke.py unless you touched a file the game loads through index.html. Nothing for Tom to judge: it is a fact you test yourself. Write the docs/CHANGES.md heading studiolen1 and run python3 tools/ship.py studiolen1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
