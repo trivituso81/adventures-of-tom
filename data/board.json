@@ -16749,6 +16749,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEoyUuuvrxzCmPtfPP",
+   "title": "Fix Zone One Blockade: the suitcase in front, bigger, and staying",
+   "first": "2026-12-05T01:56:48-08:00",
+   "last": "2026-12-05T01:57:24-08:00",
+   "tags": [
+    "zoneonefix1"
+   ],
+   "cards": [
+    "c-zoneonefix1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
    "title": "Wire Tom's Flight Canceled (7 s)",
    "first": "2026-12-05T00:49:20-08:00",
@@ -23139,8 +23151,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "dd29f7a1254c3c660e99b9f5b3c6dd06f25cb2bf",
- "synced_at": "2026-12-05T09:45:25+00:00",
+ "synced": "2b3b9b87f9148f1687da0aa7d786235f87e4e716",
+ "synced_at": "2026-12-05T09:57:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
