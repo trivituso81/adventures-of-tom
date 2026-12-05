@@ -14341,7 +14341,7 @@
    "id": "c-guardclips",
    "tag": "guardclips1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Check and bake the ten guard clips",
    "blocks": [],
@@ -14349,7 +14349,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
     "opening": "made by guardpics1"
    },
    "history": [
@@ -14364,6 +14364,14 @@
     {
      "d": "2026-12-04",
      "t": "Tom: \"we dont need hold animations because we can just loop the bit after the pose starts until the end of the animation.\" Built each guard as rise (video 0 to 20), the loop of the pose (20 to 48, played forward and back by the engine) and the lowering as the rise played backward; no hold or lowering clip was needed."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardclips1: Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB have a new Defend from the animator's clips"
     }
    ],
    "prompt": {
@@ -14376,7 +14384,8 @@
     "effort": "medium (the steps are known, the frames need a careful look)",
     "text": "Read CLAUDE.md, claude/animation-studio.md sections 5 and 6, and card c-guardclips in data/board.json. Your first push is the commit board: start c-guardclips. NAME stands for each person in the list. Tom pasted the animator's reply below. Download the ten clips by their links (amy, bobby, boppy, deedee, grace, ilan, justin, olivia, rose, tnb; file names NAME-guard-rise-v1.mp4). For every clip extract every frame, measure the foot row in every frame, the first frame against art/raw/studio/guard/NAME-start.png scaled to 768 wide, the last frame against art/raw/studio/guard/NAME-guard-pose.png, and look for any beige patch or shadow on the ground; write one literal description per clip (start, middle, end, face and hands) and then a line saying clean or flagged with the reason. Show Tom ONE contact sheet and wait for his go on any flagged clip. For the passed clips build the guard video as the rise, then the last 6 pictures back and forth for the hold, then the rise backward for the lowering, and bake it with python3 tools/clip-bake/bake_clip.py --kind guard --key soft (the clip is a lossy MP4 on magenta), into data/clips/NAME-guard.js and art/clips/NAME-guard.webp for amy, boppy, deedee, grace, justin, olivia, rose and tnb; keep the stamp line naming the source file; copy each source video into art/raw/clips/studio-NAME-guard-rise-t1.mp4 and delete the old guard video of that person from art/raw/clips/ when nothing references it. Bobby and Ilan have no party entry: keep their two files in art/raw/clips/ and wire nothing. Look at each baked sheet. Tests: python3 tools/smoke.py, python3 -I tools/video_only_test.py. Write docs/CHANGES.md heading ## guardclips1, create a Tom play card (ask play, where phone) that blocks nothing and is fyi, set after on c-guardclips to it, and ship with python3 tools/ship.py guardclips1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-guardclipsplay"
+   "after": "t-guardclipsplay",
+   "done": "2026-12-04"
   },
   {
    "id": "c-guardpics1",
@@ -14576,6 +14585,23 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T20:15:36-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow",
+    "guardpics1",
+    "guardclips1"
+   ],
+   "cards": [
+    "c-tomguardown1",
+    "c-guardpics1",
+    "c-guardclips"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
    "first": "2026-12-04T17:42:36-08:00",
@@ -14637,21 +14663,6 @@
    "tags": [],
    "cards": [
     "c-studioapi1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T19:48:01-08:00",
-   "tags": [
-    "tomguardown1",
-    "board-guardnoshadow",
-    "guardpics1"
-   ],
-   "cards": [
-    "c-tomguardown1",
-    "c-guardpics1"
    ]
   },
   {
@@ -20841,8 +20852,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "d5aa195dcf6ff5723c686d16215079b3e0d948b1",
- "synced_at": "2026-12-05T04:12:27+00:00",
+ "synced": "193499a5b35a07d7febbeeadf43c37ebb3a40a26",
+ "synced_at": "2026-12-05T04:15:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
