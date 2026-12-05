@@ -14094,7 +14094,7 @@
   },
   {
    "id": "t-guardnoshadow",
-   "title": "Ask the animator to redo the 10 guard clips with no ground shadow",
+   "title": "Ask the animator for 10 guard clips with no ground shadow",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
