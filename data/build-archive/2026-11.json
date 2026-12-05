@@ -1,4 +1,5 @@
 [
+{"tag":"b3proto","at":"2026-11-27T20:29:05-08:00","what":"A one-page fake fight to try the battle screen on the Duo: the moves list beside whoever acts, tap a row then Use, 1 or 5 monsters, three backgrounds, a Note button","card":"c-b3proto","theme":"Battle System"},
 {"tag":"movebench16","at":"2026-11-27T20:08:20-08:00","what":"The Move Workbench gets the wide monitor (Admin Dashboard layout Animations), and the old Move Lab is deleted","card":"c-movebench-16","theme":"Battle Animations"},
 {"tag":"board-b3proto-plan","at":"2026-11-27T19:48:19-08:00","what":"A plan and two cards for a lightweight battle screen prototype Tom can try before the full proposal","card":"b-board-b3proto-plan","theme":"Battle System","kind":"house"},
 {"tag":"movebench15","at":"2026-11-27T19:00:51-08:00","what":"The two Family Ruckus spends (Double Team, Full Family Ruckus) can have effects, stage steps, a freeze and a shake, set on the Workbench page","card":"c-movebench-15","theme":"Battle Animations"},
