@@ -16755,6 +16755,33 @@
       "why": "",
       "at": "2026-12-05T06:44:56Z",
       "charged": true
+     },
+     "12": {
+      "n": 12,
+      "name": "studio-tom-fcx-ahem",
+      "step": "clips",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab52b7f/H_pYy7F-CBu9S2Bo32kAU_minimax-h3.mp4",
+      "file": "results/batch-01/studio-tom-fcx-ahem.mp4",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "settings": {
+       "resolution": "768P",
+       "prompt_expansion_mode": "disabled",
+       "duration": 1.5,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.13,
+      "charge_basis": "estimate, $0.08: the higher of the planned unit price and fal's own ($0.08) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-05T06:45:07Z",
+      "charged": true
      }
     }
    },
