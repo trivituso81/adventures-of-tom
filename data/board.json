@@ -17233,46 +17233,6 @@
    "changed": "2026-12-05"
   },
   {
-   "id": "svc-art-bake",
-   "tag": "svc-art-bake-fix",
-   "service": "art-bake",
-   "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
-   "theme": "Tools",
-   "title": "art-bake failed",
-   "next": "The art-bake run failed: finished as failure. A session has to look at the run log and fix it.",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47511159850",
-   "prompt": {
-    "what": "Finds why the art-bake run failed and fixes it.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
-    "effort": "medium (steps are known)",
-    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as failure). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/47511159850, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "art-bake failed: finished as failure"
-    },
-    {
-     "d": "2026-12-05",
-     "t": "Board re-ran the failed job once."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05",
-   "reruns": 1,
-   "rerun_at": "2026-12-05T10:54:04+00:00"
-  },
-  {
    "id": "t-zonewallplay",
    "title": "Play Baggage Blockade in a fight",
    "theme": "Battle Animations",
@@ -17298,6 +17258,42 @@
     "fight": "new",
     "i": 2
    }
+  },
+  {
+   "id": "svc-art-bake",
+   "tag": "svc-art-bake-fix",
+   "service": "art-bake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Tools",
+   "title": "art-bake failed",
+   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47511159850",
+   "prompt": {
+    "what": "Finds why the art-bake run failed and fixes it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/47511159850, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "art-bake failed: finished as cancelled"
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "reruns": 1,
+   "rerun_at": "2026-12-05T10:54:04+00:00"
   }
  ],
  "sessions": [
