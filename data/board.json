@@ -11853,8 +11853,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 8,
-   "title": "Merge 8 new voice takes",
+   "count": 10,
+   "title": "Merge 10 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -11873,6 +11873,10 @@
     {
      "d": "2026-12-02",
      "t": "Added by board-sync: new files on branch takes."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "2 more take file(s) arrived."
     },
     {
      "d": "2026-12-04",
@@ -14828,6 +14832,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom (22:12): the faces are not smug enough. Clips card t-studiobatch1clips retired before any tap; nine pictures remade with a smug look (jobs 17 to 25, names end -t2); clip jobs 10 to 16 now point at the -t2 pictures. New Tom card t-studiobatch1face; the clips card comes back after he passes the new pictures."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1d: batch 1's nine pictures are remade with a smug look before any clip is made"
     }
    ]
   },
@@ -16715,6 +16723,23 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T22:17:53-08:00",
+   "tags": [
+    "studiobatch1a",
+    "studiobatch1b",
+    "studiobatch1c",
+    "studiobatch1d"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics",
+    "t-studiobatch1clips"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T21:14:27-08:00",
@@ -16727,22 +16752,6 @@
    ],
    "cards": [
     "c-stdposes11"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T22:11:03-08:00",
-   "tags": [
-    "studiobatch1a",
-    "studiobatch1b",
-    "studiobatch1c"
-   ],
-   "cards": [
-    "c-studiobatch1",
-    "t-studiobatch1pics",
-    "t-studiobatch1clips"
    ]
   },
   {
@@ -22987,11 +22996,13 @@
    "takes/20261205T043545-ikm/part-001.json",
    "takes/20261205T043545-ikm/state.json",
    "takes/20261205T061415-oe3/part-001.json",
-   "takes/20261205T061415-oe3/state.json"
+   "takes/20261205T061415-oe3/state.json",
+   "takes/20261205T061728-mlw/part-001.json",
+   "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "d82da2588b423527ea5a84b8f0a317125dcf0aaf",
- "synced_at": "2026-12-05T06:16:28+00:00",
+ "synced": "16d934ba8be624e3ce32660696372dce5c84cc10",
+ "synced_at": "2026-12-05T06:18:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
