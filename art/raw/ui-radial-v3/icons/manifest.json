@@ -1,0 +1,119 @@
+{
+  "version": 2,
+  "style": "white single-color glyphs on transparent; tint in engine",
+  "sizes": {
+    "1x": 64,
+    "2x": 128,
+    "master": 256
+  },
+  "padding": "8% of glyph's longest side on a square canvas, glyph centered",
+  "icons": {
+    "back": {
+      "files": [
+        "icon-back-master.png",
+        "icon-back@2x.png",
+        "icon-back@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#1F2A4A"
+    },
+    "chevron": {
+      "files": [
+        "icon-chevron-master.png",
+        "icon-chevron@2x.png",
+        "icon-chevron@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#1F2A4A"
+    },
+    "abilities": {
+      "files": [
+        "icon-abilities-master.png",
+        "icon-abilities@2x.png",
+        "icon-abilities@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#1F2A4A"
+    },
+    "combo": {
+      "files": [
+        "icon-combo-master.png",
+        "icon-combo@2x.png",
+        "icon-combo@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#1F2A4A"
+    },
+    "items": {
+      "files": [
+        "icon-items-master.png",
+        "icon-items@2x.png",
+        "icon-items@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#1F2A4A"
+    },
+    "guard": {
+      "files": [
+        "icon-guard-master.png",
+        "icon-guard@2x.png",
+        "icon-guard@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#1F2A4A"
+    },
+    "escape": {
+      "files": [
+        "icon-escape-master.png",
+        "icon-escape@2x.png",
+        "icon-escape@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#1F2A4A"
+    },
+    "racket": {
+      "files": [
+        "icon-racket-master.png",
+        "icon-racket@2x.png",
+        "icon-racket@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#7B3FB8"
+    },
+    "razzle": {
+      "files": [
+        "icon-razzle-master.png",
+        "icon-razzle@2x.png",
+        "icon-razzle@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#C9962B"
+    },
+    "burst": {
+      "files": [
+        "icon-burst-master.png",
+        "icon-burst@2x.png",
+        "icon-burst@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#B3261E"
+    },
+    "heart": {
+      "files": [
+        "icon-heart-master.png",
+        "icon-heart@2x.png",
+        "icon-heart@1x.png"
+      ],
+      "suggested_glyph_tint": "#F3E6C8",
+      "suggested_block": "#5E9A2E"
+    }
+  },
+  "palette": {
+    "cream_glyph": "#F3E6C8",
+    "navy_block": "#1F2A4A",
+    "racket_block": "#7B3FB8",
+    "razzle_block": "#C9962B",
+    "burst_block": "#B3261E",
+    "heart_block": "#5E9A2E"
+  }
+}

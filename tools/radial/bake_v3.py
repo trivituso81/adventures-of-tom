@@ -74,6 +74,16 @@ def main():
                  tint(H + 'plate-trim', P['peach_trim']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B),
                  tint(H + 'badge-outline', P['navy']), tint(H + 'badge-fill', P['emblem_peach']), shade(H + 'badge-highlight', W), shade(H + 'badge-shade', B)], hs)
     out['header'] = save(hdr, 'header')
+    # radialmenu5: the turn nameplate of the first menu (Tom's mockup): the same plate and badge with no Rank strip
+    turn = stack([shade(H + 'header-drop-shadow', B),
+                  tint(H + 'plate-trim', P['peach_trim']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B),
+                  tint(H + 'badge-outline', P['navy']), tint(H + 'badge-fill', P['emblem_peach']), shade(H + 'badge-highlight', W), shade(H + 'badge-shade', B)], hs)
+    # the drop shadow under the missing strip is cleared: keep shadow only near the plate and badge
+    sil = Image.alpha_composite(ld(H + 'plate-silhouette'), ld(H + 'badge-silhouette')).getchannel('A')
+    from PIL import ImageFilter
+    near = sil.filter(ImageFilter.MaxFilter(15))
+    r, g, b_, a = turn.split(); a = ImageChops.multiply(a, near); turn = Image.merge('RGBA', (r, g, b_, a))
+    out['header-turn'] = save(turn, 'header-turn')
     out['star-on'] = save(tint('stars/star-solid', P['navy']), 'star-on')
     out['star-off'] = save(tint('stars/star-outline', P['navy'], .7), 'star-off')
     # Back and Overpep chips (one shared canvas in the cutouts; each saved cropped to its own box)
@@ -92,5 +102,17 @@ def main():
         bx = base_.getbbox(); out['bracket-' + k] = save(im, 'bracket-' + k, bx); out['_boxes']['bracket-' + k] = bx
     print(json.dumps(out))
 
+
+# ---------------- radialmenu5: Tom's icons (ui-icons-v2: white glyphs on transparent, tinted here with his suggested cream) ----------------
+def icons():
+    """art/raw/ui-radial-v3/icons/icon-<name>@2x.png (128 px) tinted #F3E6C8 into art/ui/radial3/ic-<name>.webp."""
+    IM = json.load(open(os.path.join(SRC, 'icons', 'manifest.json')))
+    out = {}
+    for name, d in IM['icons'].items():
+        im = Image.open(os.path.join(SRC, 'icons', 'icon-' + name + '@2x.png')).convert('RGBA')
+        c = Image.new('RGBA', im.size, hexrgb(d.get('suggested_glyph_tint', '#F3E6C8')) + (0,)); c.putalpha(im.getchannel('A'))
+        out[name] = save(c, 'ic-' + name)
+    return out
+
 if __name__ == '__main__':
-    main()
+    main(); print(json.dumps(icons()))

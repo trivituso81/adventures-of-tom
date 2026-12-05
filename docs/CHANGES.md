@@ -91,6 +91,17 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialmenu5 (2026-12-05): the first battle menu in the v3 style, from your mockup and icons
+
+Card c-radialmenu5. Tom (13:44, with a mockup and an icon sheet): "now the first screen in the same style, here is a mockup and all the icon assets you should need"; (13:46, with ui-icons-v2.zip): "sorry here is the icon file you actually need".
+
+- **Turn nameplate.** The first menu opens under your navy nameplate (the v3 plate with no Rank strip): the member's portrait on the tilted badge and "<name>'s Turn!" on the plate. It replaces the floating turn title on this menu; the Abilities list keeps its title as before.
+- **Tiles.** Abilities, Combo, Items, Guard, Escape are the v3 tiles with your cream icons (wand, hands, briefcase, shield, exit) on the navy well and your chevron in the cost block. Moves reads "Abilities" here, as in the mockup (the word changed on this menu only). A command that can't be used now is the grey tile with its reason under the word ("Needs 50%.", "Can't run from a boss").
+- **Your icons elsewhere.** Your back arrow is on the Back chip; your megaphone, sparkle, burst and heart are now the icons on Racket, Razzle, Clobber and Support tiles. Sizzle, Drench and the heal cross have no icon in the zip and keep the first set's, drawn white.
+- **Graphics.** `art/raw/ui-radial-v3/icons/` (your zip's 2x files and manifest) and both mockups; `python3 tools/radial/bake_v3.py` tints the icons with your suggested cream into `art/ui/radial3/ic-*.webp` and bakes the strip-less plate `header-turn.webp`. Your first icon sheet (the picture) was not used: the zip replaced it.
+- **Code.** `engine/b3-radial.js` (`b3rTurnHead`, `b3rTileIcons`, `b3rCmdPill`), `b3-radial.css`.
+- **Tests.** `python3 tools/radial_test.py` R7 now checks the nameplate (portrait, "<name>'s Turn!") right above the first tile, no floating title, and Abilities; all pass at 951 x 648 and 1440 x 900. Looked at: Tom's and Grace's first menu and Abilities list at the Duo size. `python3 tools/smoke.py`.
+
 ## radialmenu4 (2026-12-05): the radial ability menu redrawn from your v3 mockup and cutouts
 
 Card c-radialmenu4. Tom (12:56, with his mockup gen-15 and battle-ui-cutouts-v3.zip): "i have a new battle ui design that id like you to implement, the mockup is attached as a reference and all the cut outs i think you need."

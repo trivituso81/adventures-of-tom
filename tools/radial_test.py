@@ -5,7 +5,8 @@ the way Tom opens them (cfg.radial), for three turns each:
  R2 the inner column holds the Main Vibe's moves, the outer column the Minor Vibe's picks (when there are any); each column has a header
  R3 no two pills overlap; every pill, header and the title are on the screen; no pill covers the acting member
  R4 (radialmenu2) tap and hold opens the ability card directly left of the held pill, on the screen; one tap on a pill uses the move
- R7 (radialmenu2) the command menu is one column of pills (Moves, Combo, Items, Guard, Escape) with the turn title one pill step above its first pill; a tap on Moves opens the moves
+ R7 (radialmenu2) the command menu is one column of pills (Moves, Combo, Items, Guard, Escape); (radialmenu5) under the turn nameplate with the member's portrait,
+    Moves reads Abilities; a tap on Moves opens the moves
  R8 (radialmenu3) the turn title is level with a pretend pill above the top of the inner column (above the header on the Moves list), ending left of the
     header; (radialmenu4) Back and the Overpep switch are Tom's two chips under the outer column (or left of its last tile), Back at least 44 px wide with its
     tap margin
@@ -48,15 +49,18 @@ LOOK = """()=>{
 
 CMDLOOK = """()=>{ const R=e=>{ const r=e.getBoundingClientRect(); return {x:r.left,y:r.top,w:r.width,h:r.height,r:r.right,b:r.bottom}; };
   return {menu:B3.menu,cmds:[...document.querySelectorAll('#b3-rad .rp.cmd')].map(p=>p.dataset.cmd),first:document.querySelector('#b3-rad .rp.cmd')?R(document.querySelector('#b3-rad .rp.cmd')):null,
-    title:document.querySelector('#b3-rad .tt span')?R(document.querySelector('#b3-rad .tt span')):null,list:getComputedStyle(document.getElementById('b3-list')).display!=='none'}; }"""
+    head:document.querySelector('#b3-rad .hd.turn .hn')?R(document.querySelector('#b3-rad .hd.turn .hn')):null,turn:(document.querySelector('#b3-rad .hd.turn .hn')||{}).textContent||'',
+    pf:!!document.querySelector('#b3-rad .hd.turn .pf img'),tt:!!document.querySelector('#b3-rad .tt'),ab:(document.querySelector('#b3-rad .rp.cmd[data-cmd=moves] .nm b')||{}).textContent,
+    list:getComputedStyle(document.getElementById('b3-list')).display!=='none'}; }"""
 
 def wait_turn(pg, tag=None):
     pg.wait_for_function("()=>B3.active&&battle.state==='command'&&B3.ui==='deck'&&B3.actor", timeout=90000); pg.wait_for_timeout(450)
     if tag and pg.evaluate("()=>B3.menu")=='cmd':
         c = pg.evaluate(CMDLOOK)
         check(c['cmds'] == ['moves', 'combo', 'items', 'guard', 'run'] and not c['list'], f'{tag} R7: the command menu is five pills in the radial style ({c["cmds"]})')
-        t, f = c['title'], c['first']
-        check(bool(t and f) and t['b'] <= f['y'] + 2 and t['r'] <= f['r'] and (f['y'] - (t['y'] + t['h'] / 2)) < 2.2 * f['h'], f'{tag} R7: the turn title sits one pill step above the first command pill (radialmenu3)')
+        t, f = c['head'], c['first']
+        check(bool(t and f) and t['b'] <= f['y'] + 6 and f['y'] - t['b'] < 30 and t['x'] < f['r'] and c['turn'].endswith("'s Turn!") and c['pf'] and not c['tt'] and c['ab'] == 'Abilities',
+              f'{tag} R7: the first menu has the turn nameplate (portrait, "<name>\'s Turn!") right above its first tile, no floating title, and reads Abilities (radialmenu5) {c["turn"]}')
         pg.click('#b3-rad .rp.cmd[data-cmd=moves]'); pg.wait_for_timeout(350)
         check(pg.evaluate("()=>B3.menu") == 'moves', f'{tag} R7: a tap on the Moves pill opens the moves')
         return

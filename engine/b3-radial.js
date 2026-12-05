@@ -22,7 +22,7 @@
 const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:76,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialmenu4';
+const B3R_V='radialmenu5';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
 const B3R3={S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,11,122,109],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
@@ -35,7 +35,7 @@ const B3R_FL={clobber:'fl-clobber',sizzle:'fl-sizzle',drench:'fl-drench',razzle:
 const B3R_TGT={foe:'One foe',ally:'One family member',family:'One family member',self:'Self',random_foes:'Random foes',all_foes:'All foes',ko_ally:'A knocked-out member',
   adjacent_allies:'The members beside',field:'The whole field',ally_pair:'Two family members',family_or_ko:'One family member',foe_row:'Enemy row',either:'Anyone',foe_front:'Front row',whole_family:'Whole family'};
 const B3R_W={main:'Main Vibe',minor:'Minor Vibe',any:'Anytime',locked:'Unlocks at Rank {n}',trig:'Triggers',on:'on',over:'Overpep Upgrade',overOn:'Overpep is ON',ovt:'Overpep',ovtOn:'Overpep on: the next move you tap gets +{n} Pep of power',ovtOff:'Overpep off',
-  tapUse:'Tap the move to use it',composure:'−{n} Composure',rec:'{n}t Rec'};
+  tapUse:'Tap the move to use it',turn:"{n}'s Turn!",abil:'Abilities',composure:'−{n} Composure',rec:'{n}t Rec'};
 
 const b3rSent=t=>{ t=String(t||''); t=t[0]?t[0].toUpperCase()+t.slice(1):t; return /[.!?]$/.test(t)?t:t+'.'; };
 const b3rImg=f=>B3R_ART+f+'.webp?v='+B3R_V;
@@ -43,6 +43,11 @@ const b3rHeals=S=>!!(S&&S.effects&&S.effects.some(e=>e.op==='heal'||e.op==='revi
 function b3rIcons(x) {
   const fl=x.S?x.S.flavor:[];
   return fl.map(f=>B3R_FL[f]==='fl-support'&&b3rHeals(x.S)?'fl-heal':B3R_FL[f]).filter(Boolean).slice(0,2);
+}
+// radialmenu5: the tile's own icons are Tom's cream glyphs (ui-icons-v2) where he made one; Sizzle, Drench and the heal cross keep the first set, drawn white
+const B3R_IC={racket:'racket',razzle:'razzle',clobber:'burst',support:'heart'};
+function b3rTileIcons(x) {
+  return b3rIcons(x).map((f,k)=>{ const fl=b3rFlavors(x)[k]; return f!=='fl-heal'&&B3R_IC[fl]?'<img class="cr" src="'+b3r3Img('ic-'+B3R_IC[fl])+'" alt="">':'<img src="'+b3rImg(f)+'" alt="">'; }).join('');
 }
 function b3rFlavors(x) { return (x.S?x.S.flavor:[]).filter(f=>B3R_FL[f]).slice(0,2); }
 // A v3 tile's painted layers (frame for its state, the icon well tinted per flavor, the bevel on top). The words sit over them.
@@ -67,7 +72,7 @@ function b3RadEl() {
 function b3RadHide() { const el=$('b3-rad'); if(el&&el.innerHTML) { el.innerHTML=''; el.className=''; } B3RAD.shownFor=null; B3RAD.peek=null; }
 // Every graphic of the menu is asked for once, when the menu is first made, so no pill or card is drawn before its picture has arrived.
 const B3R_FILES=['halo','card-frame','card-well','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
-const B3R3_FILES=['tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
+const B3R3_FILES=['header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','ic-racket','ic-razzle','ic-burst','ic-heart','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
 function b3rPreload() { B3RAD.pre=B3R_FILES.map(f=>{ const im=new Image(); im.src=b3rImg(f); return im; }).concat(B3R3_FILES.map(f=>{ const im=new Image(); im.src=b3r3Img(f); return im; })); }
 // Tap and hold: a press on a move pill that lasts B3RAD_HOLD ms (and does not slide away) opens its card; the click that follows that press is swallowed.
 function b3rWireHold(el) {
@@ -145,7 +150,7 @@ function b3rPill(r,have,af,pv,u) {
   const wells=state==='disabled'?b3rFlavors(x).map(()=>B3R_FC.off):b3rFlavors(x).map(f=>B3R_FC[f]);
   return '<div class="rp '+state+(ic.length<2?' one':' two')+(wk?' wkon':'')+(hi?' hi':'')+(state==='disabled'?' off':'')+(x.over?' ovon':'')+ovc+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'
     +b3rTile(state,wells.length?wells:[B3R_FC.off])
-    +'<span class="wl">'+ic.map(f=>'<img src="'+b3rImg(f)+'" alt="">').join('')+'</span>'
+    +'<span class="wl">'+b3rTileIcons(x)+'</span>'
     +'<span class="nm"><b>'+btEsc(x.name)+'</b>'+wk+'</span>'
     +'<span class="cp"><b>'+btEsc(c.n)+'</b>'+(c.word===''?'':'<i>'+btEsc(B3_FORECAST.pepWord)+'</i>')+'</span></div>';
 }
@@ -153,12 +158,20 @@ function b3rPill(r,have,af,pv,u) {
 // radialmenu4: the Vibe header is Tom's v3 plate (navy nameplate, peach trim, tilted badge, gold Rank strip). The game writes the Vibe's name, its icon on the
 // badge, the Rank stars and the Rank title.
 function b3rHead(h) {
+  if(h&&h.turn) return b3rTurnHead(h.u);
   if(!h||!h.v) return '';
   const art=blVibeArt(h.vid),max=(h.v.subtitles&&h.v.subtitles.length)||3,rk=Math.min(max,h.rank||1),sub=h.v.subtitles&&h.v.subtitles[rk-1];
   let st=''; for(let k=0;k<max;k++) st+='<img src="'+b3r3Img(k<rk?'star-on':'star-off')+'" alt="">';
   const nm=String(h.v.name||'');
   return '<div class="hd"><span class="va">'+(art?'<img src="'+art+'" alt="">':blStarArt)+'</span><b class="hn'+(nm.length>13?' long':'')+'">'+btEsc(nm)+'</b>'
     +'<span class="hs"><span class="st" title="Rank '+rk+'">'+st+'</span><i'+(String(sub||h.word).length>16?' class="long"':'')+'>'+btEsc(sub||h.word)+'</i></span></div>';
+}
+
+// radialmenu5 (Tom 12-05 13:44, his first-menu mockup): the first menu's header is the same plate with no Rank strip, the member's portrait on the badge
+// and "<name>'s Turn!" on the plate. It replaces the floating turn title on this menu.
+function b3rTurnHead(u) {
+  const img=btPortrait(u.id),t=bxW(B3R_W.turn,{n:u.name});
+  return '<div class="hd turn"><span class="pf">'+(img?'<img src="'+img+'" alt="">':'<b>'+btEsc(u.name.charAt(0))+'</b>')+'</span><b class="hn'+(t.length>12?' long':'')+'">'+btEsc(t)+'</b></div>';
 }
 
 // The ability card of the focused move (Tom's card picture): icons, name, Vibe and kind, target, cost, the move's words, a Detonation it would set off, Overpep.
@@ -190,12 +203,14 @@ function b3rCard(x,u,have,cols) {
 
 // The command menu as one column of pills (radialmenu2, Tom 12-05 03:04: "the initial menu ... should be done in the same style as the ability's page"):
 // the command's own icon in the well, its word, the reason under it when it cannot be used now, and a chevron in the cap.
+// radialmenu5: the first menu's icons are Tom's (ui-icons-v2); Moves reads Abilities as in his mockup (this menu only)
+const B3R_CMDIC={moves:'abilities',combo:'combo',items:'items',guard:'guard',run:'escape'};
 function b3rCmdPill(k,i) {
   const W=B3_FORECAST,st=b3CmdState(k),hi=B3.cmdSel===i&&B3.keys,rc=b3pOn()?(b3Rec()||null):null,recK=rc?(String(rc.skill).indexOf('ruckus:')===0?'combo':'moves'):null;
   const sub=!st.ok?'<i class="why">'+btEsc(b3rSent(st.why))+'</i>':recK===k?'<i class="why rec">'+btEsc(W.recTag)+'</i>':'';
-  return '<div class="rp one cmd k-'+k+' '+(st.ok?'normal':'disabled off')+(hi?' hi':'')+'" data-cmd="'+k+'" role="button"'+(st.ok?'':' aria-disabled="true"')+' aria-label="'+btEsc(W.cmd[k])+'">'
+  return '<div class="rp one cmd k-'+k+' '+(st.ok?'normal':'disabled off')+(hi?' hi':'')+'" data-cmd="'+k+'" role="button"'+(st.ok?'':' aria-disabled="true"')+' aria-label="'+btEsc(k==='moves'?B3R_W.abil:W.cmd[k])+'">'
     +b3rTile(st.ok?'normal':'disabled',[st.ok?B3R_FC.cmd:B3R_FC.off])
-    +'<span class="wl"><span class="ci">'+B3_CMD_ICON[k]+'</span></span><span class="nm"><b>'+btEsc(W.cmd[k])+'</b>'+sub+'</span><span class="cp"><b class="chev">›</b></span></div>';
+    +'<span class="wl"><img class="cr ci" src="'+b3r3Img('ic-'+B3R_CMDIC[k])+'" alt=""></span><span class="nm"><b>'+btEsc(k==='moves'?B3R_W.abil:W.cmd[k])+'</b>'+sub+'</span><span class="cp"><img class="cr chev" src="'+b3r3Img('ic-chevron')+'" alt=""></span></div>';
 }
 
 function b3RenderRadial(g) {
@@ -203,7 +218,7 @@ function b3RenderRadial(g) {
   const u=B3.actor,fa=b3StoryFamBoxes(g)[u.key]; if(!fa) { b3RadHide(); return; }
   const cmd=B3.menu==='cmd',fresh=B3RAD.shownFor!==u.key+(cmd?':cmd':':moves'); if(fresh) { B3RAD.peek=null; B3RAD.ov=false; }
   const v=B3.view&&B3.view.u[u.key],have=v?v.pep:u.pep,pv=B3.pvNow,os=cmd?null:b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[];
-  const cols=cmd?[{side:'inner',head:null,rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:b3rColumns(u),P=B3RAD;
+  const cols=cmd?[{side:'inner',head:{turn:true,u},rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:b3rColumns(u),P=B3RAD;
   const top=g.TB+P.TT+6,bottom=g.cards.y-8,cy=Math.max(top+P.HH+120,Math.min(bottom-120,fa.y+fa.h*.42));
   const xr0=fa.x-30;   // the inner column's right edge at the bow's middle
   let h='<div class="halo" style="left:'+(fa.cx-fa.w*1.05)+'px;top:'+(fa.feet-fa.w*.42)+'px;width:'+(fa.w*2.1)+'px;height:'+(fa.w*.84)+'px"></div>';
@@ -222,11 +237,11 @@ function b3RenderRadial(g) {
   lay.forEach((L,ci)=>{ h+=b3rBracket(L,false); if(ci===0) h+=b3rBracket(L,true,fa); });
   // headers and pills
   lay.forEach(L=>{ const f=L.rows[0];
-    if(L.C.head) h+='<div class="hdw" style="left:'+(f.x-30)+'px;top:'+(L.y0-P.HH)+'px">'+b3rHead(L.C.head)+'</div>';
+    if(L.C.head) h+='<div class="hdw" style="left:'+(f.x-30)+'px;top:'+(L.y0-(L.C.head.turn?P.HH-22:P.HH))+'px">'+b3rHead(L.C.head)+'</div>';   // the turn plate has no Rank strip, so it sits closer (radialmenu5)
     L.rows.forEach(o=>{ h+='<div class="rpw" style="left:'+o.x+'px;top:'+o.y+'px;width:'+P.PW+'px;height:'+P.PH+'px">'+(o.r.cmd?b3rCmdPill(o.r.cmd,o.r.ci):b3rPill(o.r,have,af,pv,u))+'</div>'; }); });
   // the turn title, left of the Main Vibe header and level with the Vibe's name (Tom 12-05 03:02); Back under it. Placed after render (b3rPlaceTitle).
   const ttl=bxW(B3_FORECAST.turnOf,{n:u.name});
-  h+='<div class="tt"><span data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</span></div>';
+  if(!cmd) h+='<div class="tt"><span data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</span></div>';   // radialmenu5: the first menu shows the turn on its header instead
   // radialmenu4: Back and the Overpep switch are Tom's two navy chips under the outer column (b3rControls); the switch shows once Overpep is open for a move on the list
   if(!cmd) h+=b3rControls(lay,P,g,B3.deck.some(x=>(!x.menu||x.menu==='moves')&&x.ov));
   // the ability card: after a tap and hold (or while the keys move the highlight), directly left of that move's pill
@@ -276,7 +291,7 @@ function b3rControls(lay,P,g,ovOpen) {
   if(y+ch>g.cards.y-6) { x=Math.min(...L.rows.map(o=>o.x))-cw-10; y=last.y+(P.PH-ch)/2; }
   const bx=B3R3.back,ox=B3R3.ovp;
   const back='<button type="button" class="bk" data-back="1" aria-label="'+btEsc(B3_FORECAST.back)+'" style="left:'+bx[0]*S+'px;top:'+bx[1]*S+'px;width:'+(bx[2]-bx[0])*S+'px;height:'+(bx[3]-bx[1])*S+'px">'
-    +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 11H14a5.5 5.5 0 0 1 0 11h-2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>';
+    +'<img class="cr" src="'+b3r3Img('ic-back')+'" alt=""></button>';
   const ov=ovOpen?'<button type="button" class="ovt'+(B3RAD.ov?' on':'')+'" data-ovt="1" aria-pressed="'+B3RAD.ov+'" title="'+btEsc(B3RAD.ov?bxW(B3R_W.ovtOn,{n:B3_RULES.overpep.pep}):B3R_W.ovtOff)+'" style="left:'+ox[0]*S+'px;top:'+ox[1]*S+'px;width:'+(ox[2]-ox[0])*S+'px;height:'+(ox[3]-ox[1])*S+'px">'
     +'<b>'+btEsc(B3R_W.ovt)+'</b><span class="sw"><i></i></span></button>':'';
   return '<div class="ctl'+(ovOpen?'':' solo')+'" style="left:'+(ovOpen?x:x+(cw-(bx[2])*S))+'px;top:'+y+'px;width:'+cw+'px;height:'+ch+'px">'+back+ov+'</div>';
