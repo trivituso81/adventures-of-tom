@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-radialmenu5",
+   "tag": "radialmenu5",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: first screen in the v3 style (Tom's mockup and icons)",
+   "next": "Building: the first menu (Abilities, Combo, Items, Guard, Escape) redrawn from Tom's mockup: a Tom's Turn! nameplate with the member's portrait on the badge, the v3 tiles with his cream icons on navy wells, chevrons in the cost blocks, brackets both sides. His icon sheet also gives the Back arrow and the flavor icons on the tiles.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Rebuild the radial first menu from Tom's mockup and icon sheet.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (the v3 pieces exist; the piece is small)",
+    "text": "Read CLAUDE.md, then card c-radialmenu5 in data/board.json and engine/b3-radial.js. Tom's mockup and icon sheet are in art/raw/ui-radial-v3/. Finish the first menu, run tools/radial_test.py and tools/smoke.py, ship radialmenu5. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"now the first screen in the same style, here is a mockup and all the icon assets you should need\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 13:44, with a mockup and an icon sheet): now the first screen in the same style, here is a mockup and all the icon assets you should need"
+    }
+   ]
+  },
+  {
    "id": "c-radialmenu4",
    "tag": "radialmenu4",
    "lane": "claude",
