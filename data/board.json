@@ -17215,7 +17215,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
     "opening": "pasted by Tom from the board"
    },
    "history": [
@@ -17231,6 +17231,10 @@
      "d": "2026-12-04",
      "t": "Tom copied the prompt to paste it into a new conversation.",
      "at": "2026-12-05T06:41:21.195Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -17302,6 +17306,16 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+   "title": "Make every character breathe and blink at the same rate",
+   "first": "2026-12-04T22:44:26-08:00",
+   "last": "2026-12-04T22:44:26-08:00",
+   "tags": [],
+   "cards": [
+    "c-idlerate1"
    ]
   },
   {
@@ -23599,8 +23613,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "e12630dc900587c41b40e3ad9bec58497e8804e9",
- "synced_at": "2026-12-05T06:44:16+00:00",
+ "synced": "8ee0733906e38cfe6ee19465932cb1181495899d",
+ "synced_at": "2026-12-05T06:44:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
