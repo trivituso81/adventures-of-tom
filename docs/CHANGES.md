@@ -1,3 +1,7 @@
+## ntfix-board-ux1-test (2026-12-05): the Being built chip on the board is 12px again
+
+The night test board_ux1_test failed A9 (text at least 12px): `.bld .bst` (the Being built, Your test and Shipped chips) was 11px since c-studiobatch1 (7260318). Raised to 12px in board.html; the test passes.
+
 ## guardfresh1 (2026-12-04): Tom's start pictures for a fresh guard are made, and the animator message is on a card
 
 Card c-guardfresh1 (Tom, 23:19: never remove artifacts by cutting pixels; make a fresh animation). `art/raw/studio/guard/tom-start.png` (720x1280) and `tom-start-768x1344.png` were made for free from the approved hero `art/clips/start/tom-hero.png`, in the same box as Tom's studio anchor and the other eight start pictures (feet row 1102, and 1175 in the 768 frame). One message for the fal animator (job 1 the pose picture, then the rise and lower clips, about $0.41; no ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet; #FF00FF, 24 fps, 56 pictures, 720x1280) is on Tom card t-guardfresh-paste, which blocks the bake card c-guardfresh2. Nothing is baked; no game file changed. Record: `claude/studio/tom-guard-fresh.md`.
