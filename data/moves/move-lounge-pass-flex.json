@@ -112,7 +112,7 @@
       }
      },
      "lipsync": {
-      "line": "tom|Reserved.",
+      "line": "tom|Do you take AmEx?",
       "sec": 0.6,
       "hold": 0.7,
       "toggle": 0.1

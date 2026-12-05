@@ -13473,7 +13473,7 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard2 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move and Play at 1x. Look at: the run in and the run home (slower now, about half a second each). Then tap All good, or Something is wrong and say which part. The Battle Guide will say the move is a little over the 4 second limit: that is from the slower run, say if you want it trimmed elsewhere.",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard2 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move and Play at 1x. Look at: the run in and the run home (slower now, about half a second each). Then tap All good, or Something is wrong and say which part. The Battle Guide will say the move is a little over the 4 second limit: that is from the slower run, say if you want it trimmed elsewhere. The spoken line is now \"Do you take AmEx?\" (a computer voice until it is recorded); the mouth moves for 0.7 s only until it is recorded.",
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04",
@@ -13481,6 +13481,10 @@
     {
      "d": "2026-12-04",
      "t": "Created by the reservecard2 session after Tom said the run was too fast."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom (6:17 pm): the line is now \"Do you take AmEx?\" (c-reservecard3)."
     }
    ]
   },
@@ -13561,6 +13565,26 @@
     {
      "d": "2026-12-04",
      "t": "Created by the zoneone1 session: the new spoken line of Zone One Blockade has no recording yet."
+    }
+   ]
+  },
+  {
+   "id": "c-reservecard3",
+   "tag": "reservecard3",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "title": "Reserve Card Flex: Tom says \"Do you take AmEx?\"",
+   "next": "Shipped as reservecard3: the spoken line is now \"Do you take AmEx?\" (speech synthesis until Tom records it).",
+   "blocks": [],
+   "after": "t-reservecard2play",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom (6:17 pm): \"instead of Reserve he should say \\\"Do you take AmEx?\\\"\". Line changed in data/lines.js and the move file; no recording existed for the old line."
     }
    ]
   }

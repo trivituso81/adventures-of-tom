@@ -354,7 +354,7 @@ function b3gStandInFor(p) {
   const dur=Math.round(p.budget/sp*1000),n=Math.max(2,Math.round(dur/1000*24)),ms=[]; for(let i=0;i<n;i++) ms.push(Math.min(i*1000/24,dur*.95));
   return B3G.stand[key]={id:null,dur,n,ms,standIn:true};
 }
-// reservecard1: the baked line a lip-sync part follows (data/lipsync.js, key 'tom|Reserved.'), or null: then the mouth uses the fixed toggle for the part's own `sec`.
+// reservecard1: the baked line a lip-sync part follows (data/lipsync.js, key 'tom|Do you take AmEx?'), or null: then the mouth uses the fixed toggle for the part's own `sec`.
 const b3gLipLine=sp=>typeof B3LIP!=='undefined'&&sp&&sp.line&&B3LIP[sp.line]||null;
 function b3gPlan(R,head,env) {
   const src=head.src,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),TM=Object.assign({},msTiming(head),R.timing||{}),now=B3P.t;   // the assembly's own timing (approachSec, returnSec, gap) wins over the spec's
