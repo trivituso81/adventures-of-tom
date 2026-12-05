@@ -13838,6 +13838,29 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "b-board-zoneone1",
+   "tag": "board-zoneone1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Game Shell",
+   "title": "Zone One Blockade card waits for Reserve Card Flex",
+   "next": "Done: Zone One Blockade card waits for Reserve Card Flex",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGeXu",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-zoneone1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -13870,13 +13893,16 @@
    "url": "https://claude.ai/code/session_01RXeukGeXu",
    "title": "Wire Tom's Zone One Blockade from his new video bundle",
    "first": "2026-12-04T16:13:09-08:00",
-   "last": "2026-12-04T16:20:05-08:00",
+   "last": "2026-12-04T16:22:19-08:00",
    "tags": [
-    "board-notenext1"
+    "board-notenext1",
+    "board-zoneone1"
    ],
    "cards": [
     "c-zoneone1",
-    "b-board-notenext1"
+    "b-board-notenext1",
+    "c-reservecard1",
+    "b-board-zoneone1"
    ]
   },
   {
@@ -20070,18 +20096,6 @@
    "cards": [
     "c-ch2build"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDt51R5Z1SbJNU4qdq",
-   "title": "Fix: Try GENERATE VIDEO on one clip",
-   "first": "2026-11-21T00:22:35Z",
-   "last": "2026-11-21T00:22:35Z",
-   "tags": [
-    "fix-keysecrets2-try-5"
-   ],
-   "cards": [
-    "c-fix-keysecrets2-try-5"
-   ]
   }
  ],
  "seen": {
@@ -20223,8 +20237,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "9120dd3270335aed1309f79302dd2b3e5964da74",
- "synced_at": "2026-12-05T00:21:02+00:00",
+ "synced": "bf8e7527fa9d8aac8a7463a3d0b1be2e30118eb1",
+ "synced_at": "2026-12-05T00:23:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
