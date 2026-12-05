@@ -12101,12 +12101,12 @@
    "col": "up",
    "ask": "play",
    "where": "phone",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says zoneone1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Zone One Blockade, press Whole move, Play at 1x, then tap the 1/2 button and play it again. Look at: (1) Tom runs in and stops with his guard up while the purple roller glides in behind his near fist; (2) the palm push lands with a small shake, a gold ZONE 1 shimmer and the roller bumping forward, and WARD UP (2T) shows while he holds the palm and says Zone One only (computer voice until you record it); (3) the palm to hold change: the hand should melt from the push into the held palm with no flicker, and the same when he lowers it; (4) the roller rolls away behind him, he drops the guard and runs home, and he lands on his idle with no jump; (5) the whole move feels like 5 seconds, not slow or rushed. To see it in a fight, tap See it in a fight on the same page. Then tap All good, or Something is wrong and say which part. Your answer opens the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1).",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says zoneonefix1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Zone One Blockade, press Whole move, Play at 1x, then play it again at 1/2. Look at: (1) Tom runs in, plants his feet and raises his fists while a gray hard-shell rolling carry-on suitcase slides in beside him, drawn flat in front of him; (2) he pushes one palm out like a stop sign: small shake, gold ZONE 1 shimmer, the suitcase gives a little bump; (3) he holds the palm, says Zone One on-ly (computer voice until you record it) and WARD UP (2T) shows; (4) he lowers the palm and fists and runs home, and the suitcase stays standing in front of the family for the 2 turns of the ward; (5) the whole move feels like 5 seconds. Then tap All good, or Something is wrong and say which part.",
    "blocks": [
     "c-studiopilot1"
    ],
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGeXu",
     "opening": "\"Okay, now I think I need a prompt for this one\""
@@ -12119,6 +12119,10 @@
     {
      "d": "2026-12-04",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (01:27, screen recording): \"doesnt look anything like it\". The card text had called the carry-on a purple paper roller behind his fist, which was wrong; rewritten to what the move plays."
     }
    ],
    "fyi": true
@@ -16641,6 +16645,34 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-zoneonefix1",
+   "tag": "zoneonefix1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "title": "Fix Zone One Blockade: the suitcase in front, bigger, and staying",
+   "next": "Built as zoneonefix1: the carry-on now stands flat in front of Tom (it was drawn behind him), is about 40 percent bigger (0.387 to 0.55), and stays through the whole move, then hands over to the ward's own carry-on beside Tom for the 2 turns. Tom's play card t-zoneoneplay is the next step.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEoyUuuvrxzCmPtfPP",
+    "opening": "\"i dont really understand the zone one animation\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (screen recording, 01:40): \"the suit case appears behind tom 3 dimensionally instead of 2d in front of him and it goes away right a way and it looks really small\". Fixed in the move file: roll step front true, object size 0.55, no roll-away, the ward carry-on enters in place at 4.19 s with no slide from behind."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as zoneonefix1: Zone One Blockade carry-on in front of Tom, bigger, and it stays"
+    }
+   ],
+   "after": "t-zoneoneplay",
+   "done": "2026-12-05"
   }
  ],
  "sessions": [

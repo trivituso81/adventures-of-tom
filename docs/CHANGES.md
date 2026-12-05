@@ -1,3 +1,13 @@
+## zoneonefix1 (2026-12-05): Zone One Blockade's carry-on stands flat in front of Tom, is bigger, and stays
+
+Card c-zoneonefix1. Tom (screen recording, 01:40): "the suit case appears behind tom 3 dimensionally instead of 2d in front of him and it goes away right a way and it looks really small". I reproduced it in the bench first: the roll step drew the suitcase in the back layer (behind Tom's legs), it was 0.387 of the stage height and rolled away at 3.5 s. Only the move file changed (`data/moves/move-zone-one-blockade.json`, then `bundle.py`); no engine, picture or clip changed and nothing was generated or spent.
+
+- **In front, flat:** the roll step has `front: true`, so it is drawn over Tom like the Bag Bash bag, not behind him.
+- **Bigger:** the object's `size.h` 0.387 to 0.55 (about 56 px high at Tom's scale instead of 40). The ward's own carry-on uses the same size.
+- **Stays:** the roll-away keys (3.0 to 3.65 s after the step) are gone. The roll holds until 3.6 s after the step (4.15 s into the move) and fades over 0.15 s while the ward's carry-on fades in at 4.19 s. `lasting[].enter.delay` is 1.9 and the slide in from behind (`enter.from`) is removed so it appears where it stands, in front of Tom's home spot, for the 2 turns of the ward.
+- **Looked at:** the bench play at 1.0, 1.7, 2.5, 3.9, 4.2, 4.4, 4.8 and 5.0 s, and a real fight (Tom's Zone One Blockade on the Pond Grump fight, portrait): the carry-on stays beside the family during the next turns. Not looked at: the Duo sideways layout of Tom's phone, and landscape.
+- **Tests:** `zoneone_test.py` and `zoneone_pinhole_test.py` pass; `bundle.py --check` and `board_check.py` pass. `spec_test.py` (28 failures), `lasting_test.py` (7) and `assembly_test.py` fail the same way with and without this change (counted before and after with the change stashed); none is about this move.
+- **Noticed, not changed:** the card c-zoneone1 and its notes called the carry-on a "purple paper roller" behind his fist. It is a gray hard-shell rolling carry-on with a purple tag (v12.1: "Plants hard-shell carry-on in front of formation"). The play card t-zoneoneplay is rewritten to say that.
 ## flightcancel1 (2026-12-05): Tom's Flight Canceled plays with its real podium and CANCELED board, seven seconds, ready for his phone
 
 Card c-flightcancel1 (parts a and b shipped earlier; this closes it). Tom (12-05 00:59): "i approved them", after All good on t-flightcancelart. The Art Library had not saved the approval (both entries were still draft), so flightcancel1b recorded it from branch artgen; I looked at both pictures first. Nothing was generated or spent.

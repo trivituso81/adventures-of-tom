@@ -39,9 +39,8 @@
      "side": "front",
      "enter": {
       "at": "hold.ward",
-      "from": "behind",
       "dur": 0.5,
-      "delay": 1.85
+      "delay": 1.9
      },
      "then": {
       "beat": "react",
@@ -80,7 +79,7 @@
      "kind": "prop",
      "bg": "magenta",
      "size": {
-      "h": 0.387
+      "h": 0.55
      },
      "video": "Tom's still 05 (own-tom-ffs1-roller-t1.png, tom-ff-skill1 bundle), keyed exact and cut by bake_stage.py"
     }
@@ -322,7 +321,7 @@
         "ease": "smooth"
        },
        {
-        "t": 3.0,
+        "t": 3.6,
         "x": 18,
         "y": 0,
         "rot": 0,
@@ -330,22 +329,15 @@
         "ease": "lin"
        },
        {
-        "t": 3.5,
-        "x": -84,
-        "y": 0,
-        "rot": 0,
-        "a": 1,
-        "ease": "smooth"
-       },
-       {
-        "t": 3.65,
-        "x": -96,
+        "t": 3.75,
+        "x": 18,
         "y": 0,
         "rot": 0,
         "a": 0,
         "ease": "lin"
        }
-      ]
+      ],
+      "front": true
      },
      {
       "at": "palm.impact",
@@ -418,9 +410,8 @@
       "side": "front",
       "enter": {
        "at": "hold.ward",
-       "from": "behind",
        "dur": 0.5,
-       "delay": 1.85
+       "delay": 1.9
       },
       "then": {
        "beat": "react",
@@ -459,7 +450,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.387
+       "h": 0.55
       },
       "video": "Tom's still 05 (own-tom-ffs1-roller-t1.png, tom-ff-skill1 bundle), keyed exact and cut by bake_stage.py"
      }
