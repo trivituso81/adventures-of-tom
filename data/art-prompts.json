@@ -35856,7 +35856,7 @@
    "stage": {
     "key": "tom/bagred",
     "kind": "prop",
-    "bg": "flat",
+    "bg": "magenta",
     "px": 384
    }
   },
