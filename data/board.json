@@ -18876,7 +18876,7 @@
    "id": "c-studioloop1",
    "tag": "studioloop1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio: the 3-step loop and three night tests",
    "next": "Done when live: Script Studio runs World-State Check, Writer in chunks of 3 or 4 conversations, then a fresh-context Checker, with the three required vault docs and the new linter rules; the three failing night tests pass.",
@@ -18896,6 +18896,10 @@
     {
      "d": "2026-12-05",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as studioloop1: Script Studio now writes a scene in three steps (World-State Check, Writer in chunks of 3 or 4 conversations, fresh-context Checker), and its three failing night tests are fixed"
     }
    ],
    "prompt": {
@@ -18918,7 +18922,8 @@
     "url": "https://claude.ai/code/cse_01RXeukEoH4nL6qh6uQarZjV",
     "prev": "https://claude.ai/code/session_01RXeukCjT4sDZHLoqpC3ZfL"
    },
-   "started_at": "2026-12-05T23:38:20+00:00"
+   "started_at": "2026-12-05T23:38:20+00:00",
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -18961,8 +18966,10 @@
    "url": "https://claude.ai/code/session_01RXeukCjT4sDZHLoqpC3ZfL",
    "title": "Script Studio: the 3-step loop and three night tests",
    "first": "2026-12-05T15:38:16-08:00",
-   "last": "2026-12-05T15:38:16-08:00",
-   "tags": [],
+   "last": "2026-12-05T15:39:12-08:00",
+   "tags": [
+    "studioloop1"
+   ],
    "cards": [
     "c-studioloop1"
    ]
@@ -24162,8 +24169,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "9e001e3fec527c2b864ba1d4623349858da8fb01",
- "synced_at": "2026-12-05T23:38:22+00:00",
+ "synced": "da103fedf1586414150044c6b2d54b3e772b06d4",
+ "synced_at": "2026-12-05T23:39:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
