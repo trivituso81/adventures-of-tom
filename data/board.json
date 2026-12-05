@@ -15973,7 +15973,7 @@
    "id": "c-flightcancel1",
    "tag": "flightcancel1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Flight Canceled (7 s)",
@@ -16037,9 +16037,14 @@
     {
      "d": "2026-12-05",
      "t": "Part shipped as flightcancel1b: the podium and the CANCELED board for Flight Canceled are approved and go to the art-bake Action"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as flightcancel1: Tom's Flight Canceled plays with its real podium and CANCELED board, seven seconds, ready for his phone"
     }
    ],
-   "after": "t-flightcancelplay"
+   "after": "t-flightcancelplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-milertransfer1",
@@ -16468,7 +16473,7 @@
   {
    "id": "t-flightcancelplay",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "play",
    "where": "phone",
@@ -16483,9 +16488,12 @@
     {
      "d": "2026-12-05",
      "t": "Created by the flightcancel1 session (card c-flightcancel1): Tom plays the new Flight Canceled once its podium and board pictures are in. Nothing else waits on this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Unblocked: Wire Tom's Flight Canceled (7 s) is done."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "b-board-flightcancelq",
@@ -16653,6 +16661,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
+   "title": "Wire Tom's Flight Canceled (7 s)",
+   "first": "2026-12-05T00:49:20-08:00",
+   "last": "2026-12-05T01:35:50-08:00",
+   "tags": [
+    "board-flightcancelq",
+    "flightcancel1b",
+    "flightcancel1"
+   ],
+   "cards": [
+    "c-flightcancel1",
+    "t-flightcancelart",
+    "b-board-flightcancelq"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFwpYhriqXMHbkMesr",
    "title": "Wire Tom's Suite Door Slide (7 s)",
    "first": "2026-12-04T23:35:56-08:00",
@@ -16664,21 +16688,6 @@
    ],
    "cards": [
     "c-suitedoor1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
-   "title": "Wire Tom's Flight Canceled (7 s)",
-   "first": "2026-12-05T00:49:20-08:00",
-   "last": "2026-12-05T01:02:33-08:00",
-   "tags": [
-    "board-flightcancelq",
-    "flightcancel1b"
-   ],
-   "cards": [
-    "c-flightcancel1",
-    "t-flightcancelart",
-    "b-board-flightcancelq"
    ]
   },
   {
@@ -22892,26 +22901,6 @@
    "cards": [
     "c-artfallback"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGXni2sQBnMMQmdLqu",
-   "title": "Battle Guide page for the Duo, with animation notes",
-   "first": "2026-11-21T07:31:48-08:00",
-   "last": "2026-11-21T09:26:53-08:00",
-   "tags": [
-    "battleguide1",
-    "board-guidevibe3",
-    "board-guideplanned",
-    "board-guidegen"
-   ],
-   "cards": [
-    "c-battleguide",
-    "c-battleguide2",
-    "b-board-guidevibe3",
-    "b-board-guideplanned",
-    "c-guidegen",
-    "b-board-guidegen"
-   ]
   }
  ],
  "seen": {
@@ -23061,8 +23050,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "5e2ed22d5c2e9e727ea6f851c0458d8a79c5be65",
- "synced_at": "2026-12-05T09:25:04+00:00",
+ "synced": "821a504f84b950244d942f572472cc2ad47bd0b1",
+ "synced_at": "2026-12-05T09:36:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
