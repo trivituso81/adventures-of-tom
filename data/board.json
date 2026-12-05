@@ -13918,7 +13918,7 @@
    "id": "c-perfaudit",
    "tag": "perfaudit1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Project Ops",
    "title": "Performance audit: saves, approvals, deploy, release tests",
    "next": "Measure the five slow paths, write claude/perf-audit.md with ranked fixes, add one card per fix. Audit only, nothing implemented.",
@@ -13926,13 +13926,17 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukExSDdaCZtHdLcLrxt",
     "opening": "\"i approve full repo access to do the following: what would be the best model and effort level to assess our system\""
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Tom: \"what would be the best model and effort level to assess our system, the repo, and the game architecture as well as our product development process to increase performance? i find that times to make changes in the admin app via APIs is very slow, saving art to github, approval flows, and especially deployment, and the overhead of full end to end testing every release\". Sized: Sonnet 5.5 xhigh (row C, xhigh: five interlocking systems where one missed interaction breaks cache tags, board rules or saves). Early numbers are in the prompt. Card added by build perfaudit0 (board only)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: end",
@@ -13945,6 +13949,29 @@
     "effort": "xhigh (many systems that touch each other: a missed interaction between ship.py, publish.yml, the service worker cache tags and board-sync means rework across the game)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perfaudit in data/board.json. Your first push is the commit board: start c-perfaudit. This is an AUDIT, not a build: change no game, tool or workflow file. Tom's complaint (2026-12-04): making changes in the admin app through the GitHub APIs is slow, saving art to GitHub is slow, approval flows are slow, deployment is slow, and a full end to end test of every release is heavy overhead. Measure first, with numbers from `gh api` run timings, git and the repo (the evidence already in hand: publish workflow median 138 s plus Pages deploy; checkout is 46 s of it; the repo is 3.7 GB with art/raw 2.6 GB; data/board.json is 1.12 MB, over the 1 MiB contents API limit, so the page falls back to the blob API; board-sync failed 17 of its last 41 runs; art-bake median 310 s then a publish; tools/smoke.py takes about 10 minutes; night-tests runs 303 test rows). Then trace each of the five slow paths end to end (admin save through the contents API; art save and approve through art-bake and publish; board and approval flows through board-sync; deploy through ship.py, publish.yml and the service worker cache tags; test overhead through smoke.py, tag_check.py and the night rows). For each path write: where the time goes in seconds, the cause, the fix, the expected saving, the risk to cache tags, board rules and saves, and the test that proves it. Also review the architecture for performance (script load order, 306 script tags, base64 voice in JS, repo size growth) but only as ranked findings. Rank everything by saving per hour of work. Write the report to claude/perf-audit.md in the repo (a table first, top-down, no em dashes), add one Claude card per recommended fix with its own full prompt, model and effort chosen by claude/handoff-rules.md, and one Tom decide card only for a choice that cannot be undone (for example moving art/raw out of git). Do not implement anything. Write the docs/CHANGES.md heading perfaudit1, run python3 tools/board_check.py and python3 tools/ship.py perfaudit1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "b-perfaudit0",
+   "tag": "perfaudit0",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Tools",
+   "title": "board only, a card for the performance audit of saves, approvals, deploy and release tests",
+   "next": "Done: board only, a card for the performance audit of saves, approvals, deploy and release tests",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExSDdaCZtHdLcLrxt",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as perfaudit0. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -13959,6 +13986,19 @@
    "cards": [
     "c-v12overpep",
     "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukExSDdaCZtHdLcLrxt",
+   "title": "Performance audit: saves, approvals, deploy, release tests",
+   "first": "2026-12-04T16:58:19-08:00",
+   "last": "2026-12-04T16:58:50-08:00",
+   "tags": [
+    "perfaudit0"
+   ],
+   "cards": [
+    "c-perfaudit",
+    "b-perfaudit0"
    ]
   },
   {
@@ -20263,8 +20303,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "b705847dd73d7ac607020e692ff133b0b4f00445",
- "synced_at": "2026-12-05T00:54:43+00:00",
+ "synced": "18091876489128ffa37ceedddd0a7e09a6e70872",
+ "synced_at": "2026-12-05T00:59:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
