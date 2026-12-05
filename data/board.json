@@ -14810,7 +14810,7 @@
     "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "pasted by Tom from the board"
    },
-   "after": "t-studiobatch1face",
+   "after": "t-studiobatch1clips",
    "prompt": {
     "what": "Makes the three remaining Frequent Flier moves of batch 1 by the studio steps through the API: plan page, pictures, clips, matte, hand-off. Tom approves the plan and taps one button per step.",
     "before": [
@@ -14881,6 +14881,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiobatch1g: the nine smug pictures of batch 1 were made, fitted and checked and are filed"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom passed the smug pictures (\"ok its good\"). Clips card t-studiobatch1clips is live again (7 clips, about $0.84, cap $1.25)."
     }
    ]
   },
@@ -16628,10 +16632,13 @@
    "col": "up",
    "theme": "Battle Animations",
    "ask": "setup",
-   "title": "Batch 1 clips: waits for the smug faces",
-   "next": "Nothing to tap yet. The seven clips are made after you pass the new smug pictures on t-studiobatch1face; then this card gets its Make the clips button back (about $0.84, at most $1.25).",
+   "title": "Batch 1 clips: make Tom's 7 Frequent Flier clips",
+   "next": "Tap the one button on this card, 'About $0.84: Make the clips (7 clips)', then tap it again to confirm (at most $1.25). The studio-gen Action makes the seven clips in about 10 minutes and closes this card by itself, then c-studiobatch1 checks every frame and builds one preview video per move for you to watch. Nothing to copy or paste.",
    "steps": [
-    "Do nothing on this card until c-studiobatch1 tells you the new pictures are checked."
+    "Open this card on the board and find the button 'About $0.84: Make the clips (7 clips)'.",
+    "Tap it once. It changes to 'Tap again to confirm: about $0.84, at most $1.25'.",
+    "Tap it again within 4 seconds. The button says 'Asked. Waiting for the job to start...' and then 'Making...'.",
+    "Nothing more. When the seven clips are made this card closes by itself and c-studiobatch1 checks them."
    ],
    "blocks": [
     "c-studiobatch1"
@@ -16640,7 +16647,7 @@
    "changed": "2026-12-04",
    "chat": {
     "url": "",
-    "opening": "Waits for the new pictures; nothing to do"
+    "opening": "Tap Make the clips on the card, twice"
    },
    "history": [
     {
@@ -16654,8 +16661,21 @@
     {
      "d": "2026-12-04",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom passed the smug pictures (22:41: \"ok its good\"). Button restored: seven clips, 1.5 s each, seed 1, first and last frame from the -t2 pictures."
     }
-   ]
+   ],
+   "studio": {
+    "batch": "batch-01",
+    "steps": [
+     "clips"
+    ],
+    "cap": 1.25,
+    "done_when_made": true,
+    "want": false
+   }
   },
   {
    "id": "t-studiobatch1face",

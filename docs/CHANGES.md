@@ -1,3 +1,7 @@
+## studiobatch1h (2026-12-04): Tom passed the smug pictures and the batch 1 clips button is back
+
+Card c-studiobatch1, part h. Tom (12-04 22:41): "ok its good". `t-studiobatch1clips` is in Up next again with its Make the clips button (jobs 10 to 16: seven H3 Max clips, 1.5 s each, seed 1, first and last frame from the `-t2` pictures, about $0.84, cap $1.25). Board only; nothing paid, nothing in the game changed.
+
 ## studiobatch1g (2026-12-04): the nine smug pictures of batch 1 were made, fitted and checked and are filed
 
 Card c-studiobatch1, part g. Tom tapped Make the pictures on t-studiobatch1face (jobs 17 to 25, $0.36 booked); all nine were made. Fitted like the first set (feet row 1102, legs and shoes copied from the source, talk pictures mouth-only) and looked at: every face now reads smug, poses unchanged, and all nine heads turn toward the camera. Filed as `art/raw/stage/studio-tom-<move>-<state>-t2.png`; record in `claude/studio/batch-01.md`. The clips card stays held until Tom passes them. Nothing paid beyond his tap, nothing in the game changed (full test skipped under the rule for pushes that change only the board, docs and raw sources).
