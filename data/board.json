@@ -12777,6 +12777,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1a: the studio pilot's plan for Overhead-Bin Bag Bash is written, waiting for Tom's go"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1b: Tom said go on the pilot plan with his line; the roller picture is in the repo and the picture message for fal is written"
     }
    ],
    "prompt": {
@@ -12996,7 +13000,7 @@
    "id": "c-perf-triggers1",
    "tag": "perftriggers1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "title": "Fewer board-sync, art-gen and voice-index runs",
    "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it removes the board-sync runs that do nothing and trims board-sync's checkout, so a card moves 30 to 60 seconds sooner.",
@@ -13004,7 +13008,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGRs1J39kv6k6vcKQf",
     "opening": "not started"
    },
    "history": [
@@ -13019,6 +13023,10 @@
     {
      "d": "2026-12-04",
      "t": "Unblocked: Board check: block only on what a run changed is done."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: c-perf-boardsize1",
@@ -13489,6 +13497,29 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGRs1J39kv6k6vcKQf",
+   "title": "Fewer board-sync, art-gen and voice-index runs",
+   "first": "2026-12-04T18:17:57-08:00",
+   "last": "2026-12-04T18:17:57-08:00",
+   "tags": [],
+   "cards": [
+    "c-perf-triggers1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T18:17:28-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCdbLeN9yh7GVvxtGw",
    "title": "Board check: block only on what a run changed",
    "first": "2026-12-04T17:45:00-08:00",
@@ -13499,18 +13530,6 @@
    ],
    "cards": [
     "c-perf-boardcheck1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T17:48:43-08:00",
-   "tags": [
-    "studiopilot1a"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -19830,8 +19849,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "bd0a5d3a81c86d6e6de1816e0e2446173d243b60",
- "synced_at": "2026-12-05T02:06:31+00:00",
+ "synced": "b3d9b4592b18631bc023f5be35ea4b104745b7f9",
+ "synced_at": "2026-12-05T02:18:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
