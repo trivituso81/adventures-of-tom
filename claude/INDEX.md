@@ -1098,10 +1098,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-05 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-05 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-05 |
-| studio/beats/overhead_bin_bag_bash.json | { |  |
+| studio/beats/overhead_bin_bag_bash.json | { | 2026-12-05 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
-| studio/polish/overhead_bin_bag_bash.json | { |  |
-| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash |  |
+| studio/polish/overhead_bin_bag_bash.json | { | 2026-12-05 |
+| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-05 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-05 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-05 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-05 |

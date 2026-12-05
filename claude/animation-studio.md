@@ -118,8 +118,8 @@ A batch is one character and at most one Vibe (6 moves). The steps of claude/stu
 | 4. Matte | Bria on the passed clips. Decodes, repairs, makes the hold and talk stills, writes the game's frames, runs the pinhole test. | Two taps. | about half the batch |
 | 5. Hand-off | Sources into the repo, the batch record (`claude/studio/batch-<nn>.md`), the ledger. | Nothing. | $0 |
 | 6. Wire | One move at a time (section 13): the move file from the animatic's draft, bake, the move's own test. | Nothing. | $0 |
-| 7. The critique loop | Per move: record in real time in real fights at three sizes, measure, a critic who has not seen the plan scores every line of Tom's eye, fix by the smallest free change, again, to a PASS (every line 7 or more) or a STOP (4 rounds, or no gain twice). Log in `claude/studio/polish/<move>.md`. | Nothing. | $0 |
-| 8. The reel | When the Vibe's moves have passed: one reel card. | Watches the Vibe once on his phone (BATTLE LAB > SOLO > REEL), scores each move, gives notes. | $0 |
+| 7. The critique loop | Per move: record in real time in real fights at 951 x 648 (the Duo unfolded sideways, the one size for now), measure, a critic who has not seen the plan scores every line of Tom's eye, fix by the smallest free change, again, to a PASS (every line 7 or more) or a STOP (4 rounds, or no gain twice). Log in `claude/studio/polish/<move>.md`. | Nothing. | $0 |
+| 8. The reel | When the Vibe's moves have passed: one reel card. | Watches the Vibe once on his Duo, unfolded and sideways (BATTLE LAB > SOLO > REEL), scores each move, gives notes. | $0 |
 | 9. His notes | Each note becomes a rule in Tom's eye the same day and a fix on its move, which goes round step 7 again. | | $0 |
 
 What changed from the first version, and why (postmortem claude/studio/retro-batch-01.md): Tom no longer judges pictures, clips and prop placement one by one (a critic does, against words he approved); what the game draws is staged and shown working before anything is paid (every Something is wrong on the Frequent Flier kit was about that); stage pictures are batch jobs; a move reaches him only finished, on a reel.

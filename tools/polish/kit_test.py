@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/polish/kit_test.py (polishloop1): the polish kit of engine/b3-stage.js (punch, impact, beat, slow, takeover, paint, a shake's curve and freq, storybook words).
 Part 1 plays Overweight Bag Bash in the Move Workbench's stub fight (clock stepped by hand, 1/60 s) with kit steps added to its move file in memory, and reads the engine every step.
-Part 2 plays the same patched move in a real Battle Lab fight at 390 x 844 and 844 x 390 and checks the takeover on the real screen (panels gone, field centred or barred, all back after).
+Part 2 plays the same patched move in a real Battle Lab fight at 951 x 648 (the Duo unfolded sideways, the one size the loop works at for now) and checks the takeover on the real screen (panels gone, two bars, all back after).
 Nothing is written to the repo but pictures in tools/shots/polish-kit/. Run (repo root): python3 -I tools/polish/kit_test.py"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, os.path.join(ROOT, 'tools', 'movebench'))
@@ -42,7 +42,7 @@ PROBE = """async ([id,kit,frames])=>{
 REAL = """([move,kit])=>{ const id='move:'+move,L=JSON.parse(JSON.stringify(msLive(id))); L.assembly.stage.steps=L.assembly.stage.steps.concat(kit); msSet(id,L);
   b3LabGo(0,Object.assign({party:['grace','tom','rose','deedee'],formation:null,foes:[{id:'bigone',row:'front'}],level:2,bg:'pond',award:null},b3LabFirstOpt({move}))); }"""
 STATE = """()=>{ const app=document.getElementById('b3-app'),st=document.querySelector('#b3-app .battle-stage'),r=e=>{ if(!e) return null; const b=e.getBoundingClientRect(); return [Math.round(b.x),Math.round(b.y),Math.round(b.width),Math.round(b.height)]; },op=id=>{ const e=document.getElementById(id); return e?Number(getComputedStyle(e).opacity):null; },bars=[...document.querySelectorAll('#b3x-take>i')].map(r);
-  const run=B3G.run; return {cls:app.className,stage:r(st),plate:op('b3-plate'),cards:op('b3-cards'),turns:op('b3-turns'),side:op('b3-side'),fx:op('b3-fx'),bars,take:!!B3X.take,mt:run?B3P.t-run.t0:null,end:run?run.end:null,vh:innerHeight}; }"""
+  const run=B3G.run; return {word:B3X.word||null,cls:app.className,stage:r(st),plate:op('b3-plate'),cards:op('b3-cards'),turns:op('b3-turns'),side:op('b3-side'),fx:op('b3-fx'),bars,take:!!B3X.take,mt:run?B3P.t-run.t0:null,end:run?run.end:null,vh:innerHeight}; }"""
 with sync_playwright() as pw:
     srv = golden.serve(); base = 'http://127.0.0.1:%d' % srv.server_address[1]
     br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, base)
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     pg.close()
     # ---- part 2: the takeover on the real screen
     real = {}
-    for (W, H, tag) in ((390, 844, 'port'), (844, 390, 'land')):
+    for (W, H, tag) in ((951, 648, 'duo'),):
         p2 = br.new_page(viewport={'width': W, 'height': H}); errs = []
         p2.on('pageerror', lambda e: errs.append(str(e)))
         p2.goto(base + '/index.html'); p2.wait_for_function("()=>typeof B3_LAB!=='undefined'&&typeof b3LabGo==='function'&&typeof msSet==='function'", timeout=120000); p2.wait_for_timeout(1200)
@@ -118,7 +118,9 @@ for tag, S in real.items():
         mid = du['stage'][1] + du['stage'][3] / 2
         check('T4 port: the field stands in the middle of the screen (its middle at %.0f of %d) with no bars' % (mid, du['vh']), abs(mid - du['vh'] / 2) <= 3 and all(x[3] == 0 for x in du['bars']), du)
     else:
-        check('T4 land: the field stays put and two bars of a tenth of its height (%s px) close it in at top and bottom' % [x[3] for x in du['bars']], du['stage'] == b4['stage'] and len(du['bars']) == 2 and all(abs(x[3] - round(du['stage'][3] * .1)) <= 1 for x in du['bars']) and du['bars'][0][1] == du['stage'][1] and abs(du['bars'][1][1] + du['bars'][1][3] - (du['stage'][1] + du['stage'][3])) <= 1, du)
+        check('T4 %s: the field stays put' % tag if False else 'T4 duo: the field stays put and two bars of a tenth of its height (%s px) close it in at top and bottom' % [x[3] for x in du['bars']], du['stage'] == b4['stage'] and len(du['bars']) == 2 and all(abs(x[3] - round(du['stage'][3] * .1)) <= 1 for x in du['bars']) and du['bars'][0][1] == du['stage'][1] and abs(du['bars'][1][1] + du['bars'][1][3] - (du['stage'][1] + du['stage'][3])) <= 1, du)
+    W_ = du.get('word') or {}
+    check('T6 %s: the storybook word is whole inside what the screen shows (the field is cut %.0f units each side here; the word spans %.0f to %.0f of %.0f to %.0f)' % (tag, W_.get('l', -1), W_.get('x', 0) - W_.get('half', 0), W_.get('x', 0) + W_.get('half', 0), W_.get('l', 0), W_.get('r', 0)), bool(W_) and W_['l'] > 5 and W_['x'] - W_['half'] >= W_['l'] - .5 and W_['x'] + W_['half'] <= W_['r'] + .5, W_)
     check('T5 %s: after the move everything is back (panels shown, field in place, no class left)' % tag, 'b3x-take' not in af['cls'] and 'b3x-out' not in af['cls'] and af['plate'] == 1 and af['cards'] == 1 and af['stage'] == b4['stage'] and not af['take'], af)
 print('pictures:', OUT)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

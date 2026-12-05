@@ -79,7 +79,7 @@ def facts(a):
     return out
 BRIEF = """# Critic's brief: {name} ({who}, {slotname}), round {round}
 
-You are judging one battle move of a family game, The Adventures of Tom, recorded playing in real time in real fights on a phone-sized screen. You did not build it and you have not seen how it was planned. Judge only what is on the frames. Be strict: a kind score costs the owner hours.
+You are judging one battle move of a family game, The Adventures of Tom, recorded playing in real time in real fights at 951 x 648 (a folding phone opened and held sideways: the only screen size that counts for now). You did not build it and you have not seen how it was planned. Judge only what is on the frames. Be strict: a kind score costs the owner hours.
 
 The look it must have: hand-painted, realistic caricatures (big head, slim body), warm light. The monsters stand on the left, the family on the right, facing left. {who} is the one acting.
 
@@ -90,7 +90,7 @@ Do these in order.
 3. Look at the other strips and at the sharp stills (they are the sharpest pictures; the strips are filmed at one pixel a point, so do not score softness from a strip).
 4. Fill `card.json`: for every line a `score` from 0 to 10 (whole numbers), the `frame` that shows it (a file name from the list below), the `second` on that frame's caption, `why` in one or two literal sentences (what is in the picture: where a thing is, how big, what the face does), and for any score under {bar} a `fix`: the smallest change that would raise it.
 
-How to score: 10 is a finished, polished animation you would ship. {bar} is good enough to show the owner. 5 is clearly unfinished. 2 is broken or embarrassing. A line you cannot judge from the frames scores 0 with `why` saying what is missing. Never raise a score because effort or money was spent, because a thing is small on a phone, or because the next beat hides it. Do not repeat the sheet's words as a finding: describe the frame.
+How to score: 10 is a finished, polished animation you would ship. {bar} is good enough to show the owner. 5 is clearly unfinished. 2 is broken or embarrassing. A line you cannot judge from the frames scores 0 with `why` saying what is missing. Never raise a score because effort or money was spent, because a thing is small on the screen, or because the next beat hides it. Do not repeat the sheet's words as a finding: describe the frame.
 
 The lines and the rules behind each are in `card.json` (the rules' full text is in `rules.md`).
 
@@ -102,7 +102,7 @@ def packet(a):
     if not os.path.exists(os.path.join(D, 'facts.md')): facts(a)
     P = os.path.join(D, 'packet'); os.makedirs(P, exist_ok=True); caps = [c for c in rep['captures'] if c.get('played')]
     if not caps: sys.exit('no capture played: record the move first')
-    full = [c for c in caps if c['tag'].startswith('390x844')] + [c for c in caps if c['tag'].startswith('844x390') and c['tag'].endswith('trio')]; full = full or caps[:1]; files = []
+    first = caps[0]['tag'].split('-')[0]; full = [c for c in caps if c['tag'].startswith(first)]; files = []   # every fight of the first size (951 x 648, the one size the loop judges) gets its whole strips
     for c in caps:
         if c in full: files += ['- %s: the whole move as frames, %s' % (os.path.basename(f), c['tag']) for f in c['strips']]
         files += ['- %s: sharp still at %.2f s, %s' % (os.path.basename(s['file']), s['at'], c['tag']) for s in c.get('sharp', [])]

@@ -830,11 +830,19 @@ function b3xDrawPaints(t,back) {
   for(const p of B3X.paints) { if(!!p.back!==!!back) continue; const u=(t-p.t0)/p.dur; if(u<0||u>=1) continue;
     try { if(vpDraw(gfx,p.fx,p.x,p.y,p.side,u,{tint:p.tint,rot:p.rot,flip:p.flip})&&B3X.tap) { gfx.save(); gfx.translate(p.x,p.y); b3xTap('paint:'+p.fx,{w:p.side,h:p.side},false); gfx.restore(); } } catch(e) {} }
 }
+// The part of the 576 x 324 field the screen really shows: where the field is wider or taller than its box the sides or the top are cut off (at 951 x 648 about 50 units each side), so
+// lettering is kept inside what is seen, not inside the whole field. A page with no battle screen (the Workbench preview) shows the whole field.
+function b3xView() {
+  try { const cv=document.getElementById('battle-canvas'),st=cv&&cv.parentNode; if(st) { const c=cv.getBoundingClientRect(),b=st.getBoundingClientRect();
+    if(c.width>4&&c.height>4&&b.width>4&&b.height>4) return {l:Math.max(0,(b.left-c.left)/c.width*576),r:Math.min(576,(b.right-c.left)/c.width*576),t:Math.max(0,(b.top-c.top)/c.height*324),b:Math.min(324,(b.bottom-c.top)/c.height*324)}; } } catch(e) {}
+  return {l:0,r:576,t:0,b:324};
+}
 // Storybook lettering for a words step (`style: story`): the Capstone banner's face and ink outline, popped in over 0.16 s, tilted a little, kept on the screen.
 function b3xStoryWord(w,e,life) {
   const px=10+w.sc*6,k=.5+.5*b3xBack(e/.16),al=e>life-.2?Math.max(0,(life-e)/.2):1;
-  gfx.save(); gfx.font='italic 900 '+px+'px Fraunces, Georgia, serif'; const half=gfx.measureText(w.text).width/2+6;
-  gfx.globalAlpha=al; gfx.translate(b3xClamp(w.x,Math.min(288,half),Math.max(288,576-half)),b3xClamp(w.y,px,324-px)); gfx.rotate(-.07); gfx.scale(k,k);
+  gfx.save(); gfx.font='italic 900 '+px+'px Fraunces, Georgia, serif'; const half=gfx.measureText(w.text).width/2+8,V=b3xView(),mid=(V.l+V.r)/2;
+  const x=b3xClamp(w.x,Math.min(mid,V.l+half),Math.max(mid,V.r-half)),y=b3xClamp(w.y,V.t+px,V.b-px); B3X.word={x,y,half,l:V.l,r:V.r};
+  gfx.globalAlpha=al; gfx.translate(x,y); gfx.rotate(-.07); gfx.scale(k,k);
   gfx.textAlign='center'; gfx.textBaseline='middle'; gfx.lineJoin='round'; gfx.strokeStyle='#3A2618'; gfx.lineWidth=Math.max(3,Math.round(px*.2)); gfx.strokeText(w.text,0,0); gfx.fillStyle=w.color; gfx.fillText(w.text,0,0);
   gfx.restore();
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """tools/polish/reel_test.py (polishloop1): the Solo REEL (engine/b3-lab.js b3LabSolo with reel, engine/b3-ui.js b3ReelTurn; claude/studio/polish-loop.md section 7).
-Opens index.html?go=reel&i=tom_flier at 390 x 844 at double battle speed and checks: R1 the fight is a Solo fight of Tom with the reel's six moves listed in the Vibe's order; R2 Tom plays
+Opens index.html?go=reel&i=tom_flier at 951 x 648 at double battle speed and checks: R1 the fight is a Solo fight of Tom with the reel's six moves listed in the Vibe's order; R2 Tom plays
 all six, in order, one a turn, with no turn left to the player in between; R3 after the sixth the list is empty and the fight is the player's (the deck opens); R4 no page error;
 R5 the Battle Lab's Solo list of Tom offers one REEL entry per Vibe. Run (repo root): python3 -I tools/polish/reel_test.py"""
 import os, sys, time
@@ -13,7 +13,7 @@ def check(n, ok, d=''):
     if not ok: fails.append(n)
 with sync_playwright() as pw:
     srv = golden.serve(); base = 'http://127.0.0.1:%d' % srv.server_address[1]
-    br = pw.chromium.launch(**golden.launch_kw()); pg = br.new_page(viewport={'width': 390, 'height': 844}); errs = []
+    br = pw.chromium.launch(**golden.launch_kw()); pg = br.new_page(viewport={'width': 951, 'height': 648}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(base + '/index.html?go=reel&i=tom_flier'); pg.wait_for_function("()=>typeof B3!=='undefined'&&B3.active&&B3.F", timeout=120000)
     want = pg.evaluate("()=>b3ReelMoves('tom_flier')"); names = pg.evaluate("(w)=>w.map(id=>B3_SKILLS[id].name)", want)

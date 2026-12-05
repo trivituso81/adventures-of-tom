@@ -44,13 +44,13 @@ def thing(**k):
     t = {'thing': 'tom/bagbash', 'placeholder': False, 'from': .15, 'to': 2.1, 'height_share_of_mover': 1.16, 'width_share_of_mover': .63, 'biggest_height_share': 1.28, 'height_on_screen_px': 96, 'seconds_cut_by_screen_edge': .3, 'worst_cut': 1, 'seconds_behind_a_panel': 0, 'worst_cover': 0, 'panel': None}; t.update(k); return t
 def cap(tag, **k):
     c = {'tag': tag, 'played': True, 'real_time': True, 'errors': [], 'on_screen_seconds': 5.02, 'frames_a_second': 55, 'mover_height_on_screen_px': 83, 'things': [thing()], 'strips': ['x/%s-strip-1.jpg' % tag], 'beats': [], 'sharp': []}; c.update(k); return c
-rep = {'move': 'overhead_bin_bag_bash', 'round': 1, 'animatic': False, 'spec': None, 'captures': [cap('390x844-big'), cap('844x390-trio', things=[thing(seconds_behind_a_panel=1.6, worst_cover=1.0, panel='b3-plate')]), cap('951x648-big', on_screen_seconds=5.6, things=[thing(height_share_of_mover=.4, placeholder=True)])]}
-json.dump(rep, open(os.path.join(D, 'report.json'), 'w')); open(os.path.join(D, '390x844-big-strip-1.jpg'), 'w').write('x')
+rep = {'move': 'overhead_bin_bag_bash', 'round': 1, 'animatic': False, 'spec': None, 'captures': [cap('951x648-big'), cap('951x648-trio', things=[thing(seconds_behind_a_panel=1.6, worst_cover=1.0, panel='b3-plate')]), cap('951x648-trio2', on_screen_seconds=5.6, things=[thing(height_share_of_mover=.4, placeholder=True)])]}
+json.dump(rep, open(os.path.join(D, 'report.json'), 'w')); open(os.path.join(D, '951x648-big-strip-1.jpg'), 'w').write('x')
 class A: pass
 a = A(); a.move = 'overhead_bin_bag_bash'; a.round = 1; a.dir = D; a.card = None; a.changed = None
 F = {}
 for o in loop.facts(a): F.setdefault(o['rule'], []).append(o)
-check('F1 a thing behind a panel for 1.6 s is flagged (E28) with the panel and the size', any(o['ok'] is False and 'b3-plate' in o['what'] and '844x390-trio' in o['what'] for o in F.get('E28', [])), F.get('E28'))
+check('F1 a thing behind a panel for 1.6 s is flagged (E28) with the panel and the size', any(o['ok'] is False and 'b3-plate' in o['what'] and '951x648-trio' in o['what'] for o in F.get('E28', [])), F.get('E28'))
 check('F2 a move 0.6 s over its slot is flagged (E24)', any(o['ok'] is False for o in F.get('E24', [])), F.get('E24'))
 check('F3 a placeholder in a finished move and a size far from the sheet are flagged (E11, E04)', any(o['ok'] is False and 'placeholder' in o['what'] for o in F.get('E11', [])) and any(o['ok'] is False and '0.40' in o['what'] for o in F.get('E04', [])), (F.get('E11'), F.get('E04')))
 check('F4 the real move file has no shape or pixel word drawn in code (E12 ok)', any(o['ok'] is True for o in F.get('E12', [])), F.get('E12'))
@@ -59,7 +59,7 @@ check('F5 the packet holds the brief, the sheet, the facts, the rules and a blan
 blank = json.load(open(os.path.join(P, 'card.json')))
 def card(scores, default=8):
     c = copy.deepcopy(blank); c['saw'] = 'A man shoves a huge suitcase into a monster and it falls on it.'
-    for l in c['lines']: l.update(score=scores.get(l['id'], default), frame='390x844-big-strip-1.jpg', second=1.3, why='The bag stands in front of his hands at the frame of contact.', fix='Move the bag 10 px closer to him.')
+    for l in c['lines']: l.update(score=scores.get(l['id'], default), frame='951x648-big-strip-1.jpg', second=1.3, why='The bag stands in front of his hands at the frame of contact.', fix='Move the bag 10 px closer to him.')
     p = os.path.join(tmp, 'card.json'); json.dump(c, open(p, 'w')); return p
 def run(rnd, scores, changed=None):
     a.round = rnd; a.card = card(scores); a.changed = changed; a.dir = D

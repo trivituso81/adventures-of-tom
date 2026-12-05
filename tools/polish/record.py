@@ -2,9 +2,10 @@
 """tools/polish/record.py (polishloop1): record one family move playing in REAL TIME in a REAL Battle Lab fight, at phone size, and cut what a critic needs to judge it.
 Process: claude/studio/polish-loop.md sections 4 (the animatic) and 5 (the critique loop).
 
-  python3 -I tools/polish/record.py <move id> [--round N] [--out DIR] [--sizes 390x844,844x390,951x648] [--fights big,trio]
+  python3 -I tools/polish/record.py <move id> [--round N] [--out DIR] [--sizes 951x648] [--fights big,trio]
                                     [--spec FILE] [--beats FILE] [--animatic] [--step SEC]
 
+The one size is 951 x 648, the iPhone Duo unfolded and held sideways (Tom 12-05 11:36: "i only need it to do iphone duo unfolded landscape viewport for now"); --sizes can name others, but the loop does not judge them for now.
 For every size and fight it starts the fight from the game's own Battle Lab entry (b3LabGo; the move's owner opens with the move, exactly like the Battle Guide's
 "See it in a fight"), films the real screen while the move plays (the browser's own screencast, each picture with its real time), and reads the fight's clock every frame.
 Nothing is stepped, sped up or seeked: a status the move starts, a hold, a slow motion and the panels all show as they do on the phone.
@@ -18,7 +19,7 @@ Nothing is stepped, sped up or seeked: a status the move starts, a hold, a slow 
 
 Writes into <out> (default tools/shots/polish/<move>/r<round>/):
   <size>-<fight>.mp4          the real-time film (no sound)
-  <size>-<fight>-strip-<p>.jpg the move as pages of frames at even clock steps, each with its second; phone-upright strips show the field band at twice its size
+  <size>-<fight>-strip-<p>.jpg the move as pages of frames at even screen-second steps, each with its second (two frames across, four to a page at 951 x 648)
   <size>-<fight>-beat-<n>.jpg one full-screen frame per beat (or per hit and stage step when no beat sheet is given), from the film
   <size>-<fight>-sharp-<n>.jpg the same beats as sharp stills (three device pixels a point, like the phone) from a second play; first size and fight only; --no-sharp skips it
   <size>-<fight>-beats-sheet.jpg the sharp stills' field on one small page (the picture loop.py score keeps in the repo beside the log)
@@ -165,7 +166,7 @@ def build(cap, tag, out, beats, step, animatic, log):
     # a page is at most 1560 px on its long side, so a reader that shrinks big pictures still sees every frame at the size it was laid out
     if upright: crop = (int(sx * dsf), int(max(0, sy) * dsf), int((sx + sw) * dsf), int((sy + sh) * dsf)); cols, cw = 2, 776; ch = int(sh * cw / sw)      # the field band, about twice its size on the phone
     elif VW <= 900: crop = None; cols, cw = 2, 776; ch = int(VH * cw / VW)
-    else: crop = None; cols, cw = 3, 516; ch = int(VH * cw / VW)
+    else: crop = None; cols, cw = 2, 776; ch = int(VH * cw / VW)   # the Duo sideways: the whole screen, two frames across so a face can be read
     cap_h = 26; per = cols * max(1, (1560 - 34) // (ch + cap_h + 6)); f1 = font(17); f2 = font(15)
     bt = {round(b['at'], 2): b for b in (beats or {}).get('beats', [])}; res['strips'] = []; pages = [times[i:i + per] for i in range(0, len(times), per)]
     for pn, chunk in enumerate(pages):
@@ -214,7 +215,7 @@ def build(cap, tag, out, beats, step, animatic, log):
 
 async def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('move'); ap.add_argument('--round', type=int, default=1); ap.add_argument('--out'); ap.add_argument('--sizes', default='390x844,844x390,951x648'); ap.add_argument('--fights', default='big,trio')
+    ap.add_argument('move'); ap.add_argument('--round', type=int, default=1); ap.add_argument('--out'); ap.add_argument('--sizes', default='951x648'); ap.add_argument('--fights', default='big,trio')
     ap.add_argument('--spec'); ap.add_argument('--beats'); ap.add_argument('--animatic', action='store_true'); ap.add_argument('--step', type=float); ap.add_argument('--no-sharp', action='store_true')
     a = ap.parse_args(); move = a.move.replace('move:', '')
     out = a.out or os.path.join(ROOT, 'tools', 'shots', 'polish', move, ('animatic' if a.animatic else 'r%d' % a.round)); os.makedirs(out, exist_ok=True)
