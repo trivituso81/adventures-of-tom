@@ -1,3 +1,7 @@
+## suitedoor1a (2026-12-05): the night manifest lists each test once
+
+Card c-suitedoor1, part a. suitedoor1 added manifest rows for `board_studio_test` and `studiogen_test`, which another push had added at the same moment; the merge kept both and `manifest_check.py` reported a duplicate id. The extra two rows are removed. Nothing the game loads changed, so the full `tools/smoke.py` was skipped under the rule for pushes of docs, board and tests; `python3 tools/night/manifest_check.py` passes.
+
 ## suitedoor1 (2026-12-05): Tom's Suite Door Slide plays from his own videos, six parts in exactly 7.00 s, with the doors, the ding and the DO NOT DISTURB sign drawn by the game
 
 Card c-suitedoor1 (the fourth move of the studio process, wired from batch 1). Nothing was generated or spent; every picture is from the batch's files in `art/raw/clips/`. The full `tools/smoke.py` ran (game files changed) and its screenshots were looked at: every check passed except the cache-tag bump, which ship.py does, and the night manifest, which listed two earlier tests (`board_studio_test`, `studiogen_test`) and now the two new ones too; all four rows are added and `manifest_check.py` passes. Not looked at on a phone yet: Tom's play card `t-suitedoorplay` is the next step.

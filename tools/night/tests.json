@@ -557,18 +557,6 @@
    "outdir": true
   },
   {
-   "id": "board_studio_test",
-   "cmd": "python3 -I tools/board_studio_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
-   "id": "art-library__studiogen_test",
-   "cmd": "python3 -I tools/art-library/studiogen_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
    "id": "movebench_suitedoor_pinhole_test",
    "cmd": "python3 -I tools/movebench/suitedoor_pinhole_test.py",
    "group": "g2",
