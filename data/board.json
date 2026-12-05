@@ -16091,6 +16091,11 @@
     {
      "d": "2026-12-05",
      "t": "Ended without shipping the move, on purpose: stage art comes first. Pushed board-milerpics1: four Art Library entries (stage-tom-porschefront, stage-tom-porscheopen, stage-tom-airstairs, stage-tom-redcarpet; prompts in tools/art-library/prompts/, the car pictures use art/raw/stage/tom-porsche.png as the reference; held in the move's draft, the live move is unchanged). The three-quarter front car is made because the side picture cannot read as driving toward the camera from the distance. Queued behind Tom's card t-milertransferpics. Nothing was generated or spent."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 02:44): \"Can you just continue this work here in this conversation and just make all of the assets you need via the services you want to do? I approve everything\". The same session continues: it starts the pictures job, approves the pictures that pass its own look, and builds the move.",
+     "at": "2026-12-05T10:45:39Z"
     }
    ],
    "waiting_on": "tom"
@@ -16988,8 +16993,25 @@
     {
      "d": "2026-12-05",
      "t": "Made by the c-milertransfer1 session (build board-milerpics1): the move's stage needs four new pictures (the car from the front, the car with its door open, the private stairs, the red carpet). They exist as Art Library entries only. Nothing was generated or spent."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 02:44): \"Can you just continue this work here in this conversation and just make all of the assets you need via the services you want to do? I approve everything\". The session started the pictures job with the button's own commit (4 pictures, about $0.18) and judges and approves them itself.",
+     "at": "2026-12-05T10:45:39Z"
     }
-   ]
+   ],
+   "gen": {
+    "want": true,
+    "at": "2026-12-05T10:45:39Z",
+    "ids": [
+     "stage-tom-porschefront",
+     "stage-tom-porscheopen",
+     "stage-tom-airstairs",
+     "stage-tom-redcarpet"
+    ],
+    "est": 0.18,
+    "mode": "review"
+   }
   },
   {
    "id": "b-board-milerpics1",
