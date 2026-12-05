@@ -17324,7 +17324,7 @@
    "id": "c-radialmenu3",
    "tag": "radialmenu3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: Overpep switch, title one step up",
    "next": "Shipped radialmenu3: an Overpep switch beside Back on the radial Moves list (on: the moves that can be Overpepped glow and show their Overpep cost, and one tap uses them Overpepped), and the turn title one pill step higher on both radial menus. Waiting on Tom's look: card t-radialplay.",
@@ -17360,9 +17360,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialmenu3 in engine/b3-radial.js and b3-radial.css (switch tap in engine/b3-deck.js). tools/radial_test.py passes (new R9, R7 and R8 updated)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialmenu3: radial menu: an Overpep switch on the Moves list, and the turn title one pill step higher"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "svc-voice-gen",
@@ -17475,10 +17480,11 @@
    "url": "https://claude.ai/code/session_01RXeukDFJg8LPLmLX7nTKJq",
    "title": "Radial ability menu in the Battle Lab (Tom's graphics)",
    "first": "2026-12-05T02:29:29-08:00",
-   "last": "2026-12-05T03:28:16-08:00",
+   "last": "2026-12-05T03:33:00-08:00",
    "tags": [
     "radialmenu1",
-    "radialmenu2"
+    "radialmenu2",
+    "radialmenu3"
    ],
    "cards": [
     "c-radialmenu1",
@@ -23809,8 +23815,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "603955eaade659044b164ff3b4e83bac42ac3801",
- "synced_at": "2026-12-05T11:28:44+00:00",
+ "synced": "69aaf9720e7e83b32e926f32fa57c83c977a513c",
+ "synced_at": "2026-12-05T11:33:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
