@@ -21805,7 +21805,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: beat sheets, then the polish loop",
-   "next": "Writing the six Gamer Geek beat sheets and one numbered decide card per move for Tom (polishloop6a). Nothing is paid and no game file changes in this step.",
+   "next": "Waits for your answers on the six Gamer Geek beat sheets, t-polish6-1 to t-polish6-6 (polishloop6a wrote them; nothing paid, no game file changed). Then: a Change it is rewritten onto a new card; each Go marks its sheet approved, sets its ledger row to sheet and starts the free animatic.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -21817,6 +21817,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"Start Tom's second Vibe, Gamer Geek (tom_gamer), through the polish loop. ... write the six beat sheets ... make one numbered Tom decide card per move (Go (Recommended) / Change it) ... Pay for nothing, change no game file, and stop after the six cards; Tom's Go starts the next step.\" New card (polishloop6), started by this conversation."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped work (polishloop6a): six beat sheets in claude/studio/beats/ (controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on with its counter, konami_code), each FAILS: []; six numbered decide cards t-polish6-1 to t-polish6-6 for Tom, Go or Change it. Every line is a draft. Pictures and clips for the whole Vibe come to about $7.29 on later priced cards. The ledger rows stay as they were until his Go."
     }
    ],
    "prompt": {
@@ -21827,7 +21831,8 @@
     "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
     "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
     "text": "Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, section 9 first), claude/animation-studio.md sections 2 to 8 and 13, claude/battle-spec-v12.1.md section 4.1 (Vibe 2: Gamer Geek), tools/polish/toms-eye.json, the worked example claude/studio/beats/overhead_bin_bag_bash.json, then card c-polishloop6 and the six Tom cards t-polish6-1 to t-polish6-6 in data/board.json (history, answer and note first). Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Controller Toss (controller_toss), Cartridge Blow (cartridge_blow), Strategy-Guide Bookmark (strategy_guide_bookmark), Four-Player Couch Co-Op (four_player_couch_co_op), \"Hold On, It's Paused!\" (winged_shell_lock_on, it has a counter) and Konami Code (konami_code); their beat sheets are claude/studio/beats/ plus the id plus .json. For every card Tom answered Change it: rewrite that sheet from his note (his words win; keep what he did not name), python3 tools/polish/beatsheet.py check until FAILS: [], put the new page on a new numbered decide card, and wait for his Go on it. For every Go: write his answer into the sheet's approved field (by, when, his words, line_ok true when the line was a draft), set the move's ledger row in claude/animation-studio.md section 8 to sheet, then polish-loop.md section 9 After his Go on a move: the draft move file, the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), loop.py facts, a fresh general-purpose critic on the animatic lines, the smallest free fix, again, until they pass or stop. Then ONE priced Tom card for the Vibe's pictures (the studio buttons of animation-studio.md section 7, price first). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6b and so on; polishloop6 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-polish6-1"
   },
   {
    "id": "t-svc-voice-gen",
@@ -21851,6 +21856,174 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-polish6-1",
+   "title": "Controller Toss: approve the beat sheet (1 of 6)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Controller Toss (Tom, Basic, 4 seconds)\n\nWhat you see: Tom gives a safety tip about the wrist strap, flings his giant controller into the monster, and it springs straight back into his hand.\nThe joke: He lectures everyone on the wrist strap like a safety notice, then uses the strap as a weapon: the controller bonks the monster and springs back into his hand while he does not even look. Setup at 0.15 s, payoff at 2.6 s, then 0.8 s of room.\nThe line: \"Always use the wrist strap.\" (MY DRAFT, yours to word), said from 0.15 s for about 1.6 s, holding the giant controller up at his chest in both hands, the strap looped round his wristwatch wrist and shown off like a flight attendant showing a seat belt. Mouth: mouth open and closed pictures of the held pose swapped on the syllables of the take, ending closed before the fling.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.5 | Strap on | Tom brings up a giant grey controller, half his height, in both hands, its strap looped round his wristwatch wrist, and starts the line. | brows level and serious, eyes on the audience, mouth opening on Always |\n| 0.5 to 1.85 | Safety first | He holds the controller at his chest with the strapped wrist turned out to the audience while he finishes the safety tip, like a flight attendant with a seat belt. | one eyebrow raised, eyes on the audience, mouth moving on the words, then closed |\n| 1.85 to 2.25 | The fling | He flings the controller out with his wristwatch arm in one sidearm throw; it leaves his hand at full reach and spins in a low arc toward the monster. | one eyebrow raised, eyes staying on the audience (he never looks at the throw), mouth closed |\n| 2.25 to 2.6 | Bonk | The controller bonks the monster at head height with a painted burst and a jolt, the damage number pops, and the controller springs straight back toward Tom. | one eyebrow raised, eyes still on the audience, mouth closed in a small smug smile |\n| 2.6 to 3.4 | Caught | The controller smacks back into his open hand and he closes his fingers on it without looking; the NEXT TARGET pill shows over the family member the monster will go for. | eyes on the audience, not on the controller, one eyebrow up, a closed smug smile |\n| 3.4 to 4 | Back to standing | He lowers the controller and puts it away into his standing pose, with no jump. | smug, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the giant controller in flight | waist high (0.50 of Tom) | leaves his wristwatch hand at the release frame at the same size and angle as the controller in the clip, flies in a low arc to the monster's head height, bonks it and flies straight back to the same hand, in front of the people | 2 to 2.6 s: at the release frame, taking over from the controller in the clip with no gap and no double; lands in his open hand at 2.6 s, drawn in front of the hand until the clip's own controller is in his fingers, then it is gone |\n| the bonk burst (new: paint) | waist high (0.40 of Tom) | on the monster at the point the controller hits, clear of the damage number, in front of the people | 2.25 to 2.6 s: pops on the frame of contact (clobber-impact); plays out and fades |\n\nPolish: shake at 2.25 s (a hard jolt on the bonk, the frame of contact); paint at 2.25 s (a painted burst instead of the engine's square burst (rule E36)); punch at 2.6 s (the payoff: the camera nudges in on Tom catching it without looking).\n\nPaid: 3 pictures of Tom (edits of his grey anchor): holding the giant controller at his chest in both hands, strap on the wristwatch wrist (closed mouth); the same with his mouth open; the follow-through of a sidearm fling, wristwatch hand open and empty, eyes still on the audience about $0.12; 3 clips of 1.5 s with their cut-outs: standing pose to the held controller (played backward to put it away); the fling, held controller to the empty follow-through; the catch, open hand back to the held controller about $1.08. Total about $1.20. Nothing is made before you say go.\n\nWhat your Go starts: Claude marks this sheet approved and plays the move with stand-ins in a real fight, fixing the staging for free until it passes. It pays for nothing: the pictures and clips above (about $1.20) come later on one priced card for the whole Vibe, for your two taps. Your answer unblocks card c-polishloop6.",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks the sheet approved, plays this plan with stand-ins in a real fight and fixes the staging for free until it passes. Nothing is paid on this tap; the pictures and clips (about $1.20) go on one priced card for the whole Vibe.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet and brings it back on a new card before anything else happens to this move."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop6a (card c-polishloop6): the beat sheet claude/studio/beats/controller_toss.json, a new design for Tom's Gamer Geek Vibe; it passes beatsheet.py check. The line is a draft for Tom to word."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-2",
+   "title": "Cartridge Blow: approve the beat sheet (2 of 6)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Cartridge Blow (Tom, Skill 1, 5 seconds)\n\nWhat you see: Tom swears blowing into a game cartridge works, gives his giant cartridge one blow, and a huge cloud of dust blasts across and engulfs the monster.\nThe joke: He insists the old cartridge-blowing trick always works, and one deadpan blow fires a ridiculous cloud of dust that flattens the monster. Setup at 0.15 s, payoff at 2.75 s, then 0.85 s of room.\nThe line: \"Trust me. This always works.\" (MY DRAFT, yours to word), said from 0.15 s for about 1.9 s, holding the giant cartridge up by his face with both hands, slot end at his mouth, eyes on the audience over the top of it. Mouth: mouth open and closed pictures of the held pose swapped on the syllables of the take, ending closed before he puffs his cheeks.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.6 | Cartridge up | Tom brings up a giant grey game cartridge, half his height, in both hands and sets its slot end at his mouth, already talking. | brows raised and certain, eyes on the audience over the top of the cartridge, mouth opening on Trust |\n| 0.6 to 2.15 | This always works | He holds the cartridge by his face and says it always works, glancing out at the audience over the top of it like a man who has done this a thousand times. | brows raised and certain, eyes on the audience over the cartridge, mouth moving on the words, then closed |\n| 2.15 to 2.75 | PFFFFT | He puffs his cheeks and gives the slot one big blow; a huge painted cloud of grey dust bursts out of the far end of the cartridge and billows across the field above the family's heads, with PFFFFT in storybook letters riding on it. | cheeks puffed round, eyes shut tight, brows up |\n| 2.75 to 3.6 | Dusted | The cloud swallows the monster with a jolt and a painted burst, the damage number pops, and the monster is knocked back a step while the dust drifts off it. | cheeks still puffed round, eyes shut tight, brows up, frozen mid-blow while the monster is engulfed |\n| 3.6 to 4.4 | Good as new | He lets his cheeks down and opens his eyes, back to holding the cartridge at his mouth, as pleased as if it is now cleaner than the day he bought it. | cheeks down, brows raised, eyes on the audience over the cartridge, a closed pleased smile |\n| 4.4 to 5 | Back to standing | He puts the cartridge away and settles into his standing pose, with no jump. | a small pleased smile, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the dust cloud (new: picture) | shoulder high (0.90 of Tom) | bursts from the far end of the cartridge at his face height and grows as it travels across the field, above the heads of the family in front of him, to cover the monster, in front of the people | 2.25 to 3.6 s: bursts out of the cartridge on the blow and rolls across in about half a second, growing; thins and drifts off the monster, fading by 3.6 s |\n| PFFFFT (new: words) | knee high (0.25 of Tom) | riding on the front of the dust cloud, fully on screen and clear of the turn bar, in front of the people | 2.2 to 3.4 s: pops in with the blow; fades with the cloud |\n| the dust burst on the monster (new: paint) | waist high (0.45 of Tom) | on the monster where the cloud hits, clear of the damage number, in front of the people | 2.75 to 3.2 s: pops on the frame the cloud arrives (clobber-impact, tinted dusty grey); plays out and fades |\n\nPolish: punch at 2.75 s (the payoff: the camera jolts in on the monster inside the cloud); shake at 2.75 s (a hard jolt as the dust hits); paint at 2.75 s (a painted burst on the contact frame (rule E36)).\n\nPaid: 3 pictures of Tom (edits of his grey anchor): holding the giant cartridge at his mouth, eyes on the audience over the top of it (closed mouth); the same with his mouth open; cheeks puffed, eyes shut, blowing into the slot about $0.12; 2 clips of 1.5 s with their cut-outs: standing pose to the cartridge at his mouth (played backward to put it away); the blow, held cartridge to puffed cheeks (played backward to lower it) about $0.72; the dust cloud: one painted picture of a big billowing cloud of grey game dust about $0.05. Total about $0.89. Nothing is made before you say go.\n\nWhat your Go starts: Claude marks this sheet approved and plays the move with stand-ins in a real fight, fixing the staging for free until it passes. It pays for nothing: the pictures and clips above (about $0.89) come later on one priced card for the whole Vibe, for your two taps. Your answer unblocks card c-polishloop6.",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks the sheet approved, plays this plan with stand-ins in a real fight and fixes the staging for free until it passes. Nothing is paid on this tap; the pictures and clips (about $0.89) go on one priced card for the whole Vibe.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet and brings it back on a new card before anything else happens to this move."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop6a (card c-polishloop6): the beat sheet claude/studio/beats/cartridge_blow.json, a new design for Tom's Gamer Geek Vibe; it passes beatsheet.py check. The line is a draft for Tom to word."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-3",
+   "title": "Strategy-Guide Bookmark: approve the beat sheet (3 of 6)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Strategy-Guide Bookmark (Tom, Skill 2, 5 seconds)\n\nWhat you see: Tom looks the monster up in a giant strategy guide, finds its weakness, and turns the page around so the highlighted page dazzles it.\nThe joke: He reads the monster its own weakness out of a strategy guide like homework, pauses, and on the word this flips the book round so the highlighted page blinds it. Setup at 0.15 s, payoff at 2.8 s, then 0.8 s of room.\nThe line: \"Page forty-seven. You're weak to... this.\" (MY DRAFT, yours to word), said from 0.15 s for about 2.9 s, holding the giant open guide in both hands and reading it, a finger running down the page. Mouth: mouth open and closed pictures of the reading pose, then of the turned book on this, swapped on the syllables of the take, ending closed at 3.05 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.6 | The guide | Tom opens a giant dog-eared strategy guide, half his height, stuck full of bookmarks, and starts reading out loud. | brows raised, eyes down on the page, mouth opening on Page |\n| 0.6 to 2.4 | Weak to | He reads with a finger running down the page, says the page number like a teacher, then slows down on You're weak to and lets it hang. | brows raised in concentration, eyes reading the page, then flicking up to the monster, mouth moving on the words |\n| 2.4 to 2.8 | The flip | He turns the open book round in both hands so its pages face the monster. | one eyebrow up, eyes on the monster, mouth closed on the pause |\n| 2.8 to 3.6 | This | On this, a blaze of highlighter-yellow sparkle flashes off the page onto the monster with a jolt, the number pops, and the monster reels with its eyes dazzled. | one eyebrow up, eyes on the monster, mouth saying this, then a closed smug smile |\n| 3.6 to 4.3 | Bookmarked | He turns the book back toward himself and reads on, as if that boss is ticked off and the next one is already on the page. | brows raised, eyes back on the page, mouth closed |\n| 4.3 to 5 | Back to standing | He shuts the guide away and settles into his standing pose, with no jump. | a small smug smile, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the highlighter glare (new: paint) | chest high (0.60 of Tom) | a flash from the open pages to the monster's face height, bursting over the monster, clear of the damage number and of the family in front of Tom, in front of the people | 2.8 to 3.5 s: flashes off the page on the word this (razzle-arc, tinted highlighter yellow); plays out and fades |\n\nPolish: punch at 2.8 s (the payoff: the camera snaps in on the dazzled monster); shake at 2.8 s (a short jolt on the contact frame); paint at 2.8 s (the painted glare burst instead of a code-drawn flash (rule E12)).\n\nPaid: 4 pictures of Tom (edits of his grey anchor): holding the giant open guide and reading it, a finger on the page (closed mouth); the same with his mouth open; the guide turned round to face the monster, held out in both hands (closed mouth); the same with his mouth open about $0.16; 2 clips of 1.5 s with their cut-outs: standing pose to the open guide (played backward to put it away); the flip, reading to the guide turned round (played backward to turn it back) about $0.72. Total about $0.88. Nothing is made before you say go.\n\nWhat your Go starts: Claude marks this sheet approved and plays the move with stand-ins in a real fight, fixing the staging for free until it passes. It pays for nothing: the pictures and clips above (about $0.88) come later on one priced card for the whole Vibe, for your two taps. Your answer unblocks card c-polishloop6.",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks the sheet approved, plays this plan with stand-ins in a real fight and fixes the staging for free until it passes. Nothing is paid on this tap; the pictures and clips (about $0.88) go on one priced card for the whole Vibe.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet and brings it back on a new card before anything else happens to this move."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop6a (card c-polishloop6): the beat sheet claude/studio/beats/strategy_guide_bookmark.json, a new design for Tom's Gamer Geek Vibe; it passes beatsheet.py check. The line is a draft for Tom to word."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-4",
+   "title": "Four-Player Couch Co-Op: approve the beat sheet (4 of 6)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Four-Player Couch Co-Op (Tom, Skill 3, 7 seconds)\n\nWhat you see: Tom slides a couch in behind the family, tosses everyone a spare controller, and on Probably the whole team's controllers blast the monster row.\nThe joke: He hands out spare controllers like a big brother at a sleepover, promises they're plugged in, and on the punch word Probably the controllers fire a rainbow blast across the monster row. Setup at 0.2 s, payoff at 3.4 s, then 1 s of room.\nThe line: \"Grab a controller. Yours is plugged in. Probably.\" (MY DRAFT, yours to word), said from 0.2 s for about 3.7 s, holding the stack of spare controllers, then with his hands free after the toss, eyes sliding toward the family on Yours is plugged in. Mouth: mouth open and closed pictures of each held pose swapped on the syllables of the take, ending closed at 3.9 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.7 | The couch | A big plaid living-room couch slides in behind the whole family while Tom brings up a stack of three spare controllers and starts Grab a controller. | brows up, eyes on the family, a host's easy smile, mouth opening on Grab |\n| 0.7 to 1.9 | Pass them down | He tosses the stack sideways down the line; three controllers fly out in three arcs, and each lands on the grass at a family member's feet with a bounce while PLAYER 2, PLAYER 3 and PLAYER 4 pop over them in storybook letters. | eyes following the controllers, brows up, mouth closed |\n| 1.9 to 3.4 | Plugged in | Hands free, he slides his eyes over to the family and says Yours is plugged in, then lets a tiny pause hang. | one eyebrow up, eyes sliding sideways to the family, mouth moving on the words, then a straight face |\n| 3.4 to 4.6 | Probably | On Probably he gives one slow thumbs-up and the three controllers on the grass rumble with pink rings while a rainbow sweep of purple sparkle pops across every monster in the row, one after the other, with a jolt and the numbers. | a deadpan face, brows level, eyes on the audience, mouth saying Probably, then closed |\n| 4.6 to 5.8 | Game over | The controllers fade off the grass, the PLAYER tags go, the couch slides away to the side, and the slowest family member moves up the turn bar. | brows level, eyes on the audience, a small closed smile, thumb still up |\n| 5.8 to 7 | Back to standing | He lowers the thumbs-up and settles into his standing pose in one move, with no jump. | a small closed smile, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the couch (new: picture) | shoulder high (0.80 of Tom) | a long plaid living-room couch standing on the grass behind the whole family, its seat about at their knees, wide enough to sit behind all four, behind the people | 0 to 5.8 s: slides in from the right edge with a soft bump; slides back out to the right |\n| three spare controllers | knee high (0.30 of Tom) | one on the grass at the feet of each of the other three family members, never in front of a face, in front of the people | 1 to 5 s: fly from his hand in three arcs and land at 1.3, 1.5 and 1.7 s with a bounce; fade off the grass by 5.0 s |\n| PLAYER 2, PLAYER 3, PLAYER 4 (new: words) | ankle high (0.18 of Tom) | one tag over each of the other three family members' heads, fully on screen and clear of the turn bar, in front of the people | 1.3 to 4.6 s: each pops in as its controller lands; fade with the controllers |\n| the controller rumble rings (new: paint) | knee high (0.30 of Tom) | on each spare controller on the grass, in front of the people | 3.4 to 4 s: pop on Probably (racket-rings); play out and fade |\n| the rainbow sweep (new: paint) | chest high (0.70 of Tom) | a burst on each monster of the row, from the nearest to the farthest, clear of the damage numbers, in front of the people | 3.5 to 4.4 s: pops on each monster a tenth of a second apart (razzle-arc, rainbow tint); plays out and fades |\n\nPolish: shake at 0.4 s (a soft bump as the couch stops); punch at 3.4 s (the payoff: the camera pushes in on the monster row as the sweep starts); shake at 3.5 s (a rumble that swells across the row with the sweep); paint at 3.5 s (painted bursts on every monster instead of code-drawn rings (rule E12)).\n\nPaid: 5 pictures of Tom (edits of his grey anchor): holding a stack of three spare controllers at his chest (closed mouth); the same with his mouth open; hands free after the toss, near hand out toward the family (closed mouth); the same with his mouth open; one slow deadpan thumbs-up about $0.20; 4 clips of 1.5 s with their cut-outs: standing pose to the stack of controllers; the toss, stack to empty hands; the thumbs-up; the thumbs-up down into his standing pose about $1.44; the couch: one painted picture of a long plaid living-room couch about $0.05. Total about $1.69. Nothing is made before you say go.\n\nWhat your Go starts: Claude marks this sheet approved and plays the move with stand-ins in a real fight, fixing the staging for free until it passes. It pays for nothing: the pictures and clips above (about $1.69) come later on one priced card for the whole Vibe, for your two taps. Your answer unblocks card c-polishloop6.",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks the sheet approved, plays this plan with stand-ins in a real fight and fixes the staging for free until it passes. Nothing is paid on this tap; the pictures and clips (about $1.69) go on one priced card for the whole Vibe.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet and brings it back on a new card before anything else happens to this move."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop6a (card c-polishloop6): the beat sheet claude/studio/beats/four_player_couch_co_op.json, a new design for Tom's Gamer Geek Vibe; it passes beatsheet.py check. The line is a draft for Tom to word."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-5",
+   "title": "\"Hold On, It's Paused!\": approve the beat sheet (5 of 6)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "\"Hold On, It's Paused!\" (Tom, Skill 4, 7 seconds)\n\nWhat you see: Tom presses START on a giant handheld and the monster freezes under a PAUSED sign while he tells everyone not to touch anything.\nThe joke: He pauses a real monster like a video game, and on the word paused it freezes mid-move under a big PAUSED sign. Setup at 0.15 s, payoff at 1.4 s, then 1 s of room.\nThe line: \"Hold on. It's paused. No touching.\" (MY DRAFT, yours to word), said from 0.15 s for about 3 s, holding the giant handheld up in both hands, thumb hovering over START, then pressed down, giving the monster a pointed look over the top of it on No touching. Mouth: mouth open and closed pictures of each held pose swapped on the syllables of the take, ending closed at 3.15 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.6 | Hold on | Tom brings up a giant grey handheld game, half his height, in both hands and says Hold on to the monster like it's dinner time. | brows raised, eyes on the monster, mouth opening on Hold |\n| 0.6 to 1.4 | Thumb on START | He lifts his thumb over the START button and lets it hover while he says It's. | brows up, eyes on the monster, mouth moving on the words |\n| 1.4 to 2.4 | Paused | On paused he jabs START: a chime ring pops on the monster, the hit lands, the monster freezes mid-move, the music cuts out, and a big painted PAUSED sign drops in and hangs above it with a clack. | chin up, eyes on the monster, mouth saying paused, then closed |\n| 2.4 to 3.4 | No touching | Thumb still pressed on START, he gives the frozen monster a pointed look over the top of the handheld as he says No touching. | one eyebrow raised, eyes on the monster, mouth moving on the words, then closed |\n| 3.4 to 5.2 | Frozen | Nothing moves: the monster stays frozen mid-move under the PAUSED sign as it swings to a stop, and Tom keeps his thumb on START, smug and in no hurry at all. | one eyebrow raised, eyes on the monster, a closed smug smile |\n| 5.2 to 6 | Sign up | He lifts his thumb off START; the PAUSED sign slides back up out of the screen, the music comes back and the monster's idle starts again, with the PAUSED pill on it until Tom's next turn. | one eyebrow raised, eyes on the monster, a closed smug smile |\n| 6 to 7 | Back to standing | He lowers the handheld and puts it away into his standing pose, with no jump. | smug, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the PAUSED sign (new: picture) | chest high (0.60 of Tom) | hanging in the air above the monster at a fixed height clear of its head (never on its body), fully on screen and clear of the turn bar, in front of the people | 1.4 to 6 s: drops in from above the screen on the word paused, swings once and clacks still; slides back up out of the screen at 5.2 s |\n| the pause chime ring (new: paint) | waist high (0.50 of Tom) | on the monster, clear of the damage number, in front of the people | 1.4 to 2 s: pops on the frame of the press (racket-rings); plays out and fades |\n\nPolish: punch at 1.4 s (the payoff: the camera snaps in on the frozen monster); shake at 1.4 s (a short jolt as the pause lands); music at 1.4 s (the fight's music cuts out like a real pause, and comes back at 5.2 s); dim at 1.45 s (the field dims a little while it is paused, and brightens at 5.2 s).\n\nLater in the fight: Unpaused (2.5 s). When: The paused monster starts an attack before Tom's next turn: the counter plays as it declares the attack, once, and the mark is used up.\nThe line: \"I said it's paused.\" (MY DRAFT, yours to word), said from 0.2 s for about 1.3 s, at his spot, the handheld snapped up in both hands, thumb on START. Mouth: the pressed pictures (closed and open) swapped on the syllables of the take, ending closed at 1.5 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.4 | Snap up | As the monster moves to attack, Tom at his spot snaps the giant handheld up and jabs START again. | brows down, eyes on the monster, mouth opening on I |\n| 0.4 to 1 | Static | The PAUSED sign drops back in over the monster and a crackling burst of rainbow TV static blasts it with a jolt and the number. | brows down, eyes on the monster, mouth moving on the words |\n| 1 to 2.5 | Told you | Tom finishes I said it's paused and lowers the handheld while the sign slides away, unimpressed. | one eyebrow up, eyes on the monster, mouth moving then closed in a flat line |\n\nIt draws: the PAUSED sign, chest high (0.60 of Tom), 0.4 to 2.4 s: drops in with a clack; slides up out of the screen at 1.8 s; the static burst, chest high (0.70 of Tom), 0.4 to 1.1 s: bursts on the press (razzle-arc, rainbow tint); plays out and fades.\n\nPolish: shake at 0.4 s (a hard jolt on the static blast); paint at 0.4 s (the painted static burst instead of the engine's square burst (rule E36)).\n\nPaid: 4 pictures of Tom (edits of his grey anchor): holding the giant handheld in both hands, thumb over START (closed mouth); the same with his mouth open; thumb pressed hard on START, chin up (closed mouth); the same with his mouth open about $0.16; 2 clips of 1.5 s with their cut-outs: standing pose to the held handheld (played backward to put it away); the press, thumb over START to pressed (played backward to let go; also the counter's press) about $0.72; the PAUSED sign: one painted picture of a classic grey game pause banner reading PAUSED about $0.05. Total about $0.93. Nothing is made before you say go.\n\nWhat your Go starts: Claude marks this sheet approved and plays the move with stand-ins in a real fight, fixing the staging for free until it passes. It pays for nothing: the pictures and clips above (about $0.93) come later on one priced card for the whole Vibe, for your two taps. Your answer unblocks card c-polishloop6.",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks the sheet approved, plays this plan with stand-ins in a real fight and fixes the staging for free until it passes. Nothing is paid on this tap; the pictures and clips (about $0.93) go on one priced card for the whole Vibe.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet and brings it back on a new card before anything else happens to this move."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop6a (card c-polishloop6): the beat sheet claude/studio/beats/winged_shell_lock_on.json, a new design for Tom's Gamer Geek Vibe; it passes beatsheet.py check. The line is a draft for Tom to word."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-6",
+   "title": "Konami Code: approve the beat sheet (6 of 6)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Konami Code (Tom, Capstone, 10 seconds, after the 1 second banner)\n\nWhat you see: Tom punches the Konami Code into his giant controller, each button pops up on screen, and a giant rainbow wave of game static sweeps every monster.\nThe big beat: After the last button of the famous cheat code and one breath of silence, the whole screen erupts in a rainbow wave that flattens every monster, and +30 LIVES pops over Tom. Setup at 0.8 s, payoff at 5 s, then 1 s of room.\nThe line: \"Up, up, down, down, left, right, left, right, B, A!\" (MY DRAFT, yours to word), said from 0.8 s for about 3.6 s, holding the giant controller up at his chest in both hands, thumbs on the buttons, leaning in like it's the last level. Mouth: mouth open and closed pictures of the leaning pose swapped on the syllables of the take, ending closed at 4.4 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.8 | Takeover | After the 1 second banner the fight's panels fade, black bars close in, the field goes dark with a blue TV glow, and Tom raises his giant controller in both hands. | brows down in focus, eyes locked on the monsters, mouth closed |\n| 0.8 to 4.6 | The code | He thumbs the code and says each button as he presses it, and with every word a big painted button icon pops into a row across the top of the screen: up, up, down, down, left, right, left, right, B, A. | brows down in total focus, eyes on the controller then the monsters, mouth moving on each word, closed after A |\n| 4.6 to 5 | Breath | Everything holds still for a breath, and the ten icons flash gold together. | brows down in focus, eyes on the monsters, mouth closed, still leaning in |\n| 5 to 7 | The wave | A giant rainbow wave of game static bursts out from Tom and rolls across the whole field over every monster: the screen flashes, the camera punches in, half a second goes slow, the ground rumbles and the numbers pop on every monster. | brows down in focus, eyes on the monsters, mouth closed, still leaning in over the controller |\n| 7 to 8.4 | +30 LIVES | As the wave fades, +30 LIVES pops over Tom in gold storybook letters and he straightens up with one slow, satisfied nod, lowering the controller a little. | chin up, one eyebrow up, eyes on the audience, a closed smug smile |\n| 8.4 to 9.4 | Return | The button icons fade, the bars open, the light comes back and the fight's panels return. | chin up, one eyebrow up, eyes on the audience, a closed smug smile |\n| 9.4 to 10 | Back to standing | He lowers the controller and puts it away into his standing pose behind a quick white flash, with no jump. | smug, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the ten button icons (new: picture) | knee high (0.25 of Tom) | a row across the top of the field inside the black bars, left to right in the order pressed, fully on screen, in front of the people | 0.9 to 9 s: each pops in on its word with a click; flash gold together at 4.6 s, then fade by 9.0 s |\n| the rainbow wave (new: picture) | taller than he is (1.60 of Tom) | bursts from Tom's controller and rolls left across the whole field, taller than the monsters, over every one of them, in front of the people | 5 to 7 s: bursts out on the payoff and crosses the field in about a second; breaks over the monsters and fades by 7.0 s |\n| +30 LIVES (new: words) | knee high (0.30 of Tom) | above Tom's head, fully on screen inside the bars, in front of the people | 7 to 8.6 s: pops in gold as the wave fades; fades with the icons |\n\nPolish: takeover at 0 s (a Capstone is a full-screen experience: the panels go and black bars close in after the banner (rule E25)); dim at 0 s (a dark living-room glow so the buttons and the wave stand out); music at 0 s (the fight's music drops under the takeover so every button click is heard); beat at 4.6 s (one breath of silence after the last button, before the wave (the line has ended)); impact at 5 s (the biggest hit of the move, once: two frames of negative as the wave breaks); punch at 5 s (the payoff: the camera punches in on the monsters under the wave); shake at 5 s (a rumble that swells and dies with the wave); slow at 5.05 s (one slow half second of the Capstone as the wave breaks (no line is spoken here)); takeover at 8.4 s (the takeover ends: the bars open and the panels return for a clean return); flash at 9.85 s (a 0.15 s white flash hides the last join into his standing pose).\n\nPaid: 4 pictures of Tom (edits of his grey anchor): holding the giant controller up at his chest, thumbs on the buttons, leaning in (closed mouth); the same with his mouth open; both thumbs pressed down, leaning in a little further; straightened up after a satisfied nod, controller lowered a little, chin up about $0.16; 4 clips of 1.5 s with their cut-outs: standing pose to the raised controller; thumbing the buttons, played forward and back through the code; the nod, leaning in to straightened up; straightened up down into his standing pose about $1.44; the ten button icons: one painted sheet of the controller's buttons (up, down, left, right, B, A) about $0.05; the rainbow wave: one painted picture of a wide wave of rainbow game static about $0.05. Total about $1.70. Nothing is made before you say go.\n\nWhat your Go starts: Claude marks this sheet approved and plays the move with stand-ins in a real fight, fixing the staging for free until it passes. It pays for nothing: the pictures and clips above (about $1.70) come later on one priced card for the whole Vibe, for your two taps. Your answer unblocks card c-polishloop6.",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks the sheet approved, plays this plan with stand-ins in a real fight and fixes the staging for free until it passes. Nothing is paid on this tap; the pictures and clips (about $1.70) go on one priced card for the whole Vibe.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet and brings it back on a new card before anything else happens to this move."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop6a (card c-polishloop6): the beat sheet claude/studio/beats/konami_code.json, a new design for Tom's Gamer Geek Vibe; it passes beatsheet.py check. The line is a draft for Tom to word."
+    }
+   ]
   }
  ],
  "sessions": [

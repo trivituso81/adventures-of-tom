@@ -1101,11 +1101,16 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-06 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-06 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-06 |
-| studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-06 |
-| studio/beats/gate_podium_mic_change.json | { | 2026-12-06 |
-| studio/beats/overhead_bin_bag_bash.json | { | 2026-12-06 |
-| studio/beats/suite_door_slide.json | { | 2026-12-06 |
-| studio/beats/tarmac_porsche_transfer.json | { | 2026-12-06 |
+| studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-05 |
+| studio/beats/cartridge_blow.json | { |  |
+| studio/beats/controller_toss.json | { |  |
+| studio/beats/four_player_couch_co_op.json | { |  |
+| studio/beats/gate_podium_mic_change.json | { | 2026-12-05 |
+| studio/beats/konami_code.json | { |  |
+| studio/beats/overhead_bin_bag_bash.json | { | 2026-12-05 |
+| studio/beats/strategy_guide_bookmark.json | { |  |
+| studio/beats/suite_door_slide.json | { | 2026-12-05 |
+| studio/beats/tarmac_porsche_transfer.json | { | 2026-12-05 |
 | studio/beats/victory-amy.json | { | 2026-12-05 |
 | studio/beats/victory-boppy.json | { | 2026-12-05 |
 | studio/beats/victory-deedee.json | { | 2026-12-05 |
@@ -1115,7 +1120,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/victory-rose.json | { | 2026-12-05 |
 | studio/beats/victory-tnb.json | { | 2026-12-05 |
 | studio/beats/victory-tom.json | { | 2026-12-05 |
-| studio/beats/zone_one_blockade.json | { | 2026-12-06 |
+| studio/beats/winged_shell_lock_on.json | { |  |
+| studio/beats/zone_one_blockade.json | { | 2026-12-05 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/gate_podium_mic_change.json | { | 2026-12-06 |
@@ -1123,15 +1129,15 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-06 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash-r4.jpg | ���� JFIF      �� C  | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
-| studio/polish/suite_door_slide-r4.jpg | ���� JFIF      �� C  | 2026-12-06 |
-| studio/polish/suite_door_slide.json | { | 2026-12-06 |
-| studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-06 |
-| studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
-| studio/polish/tarmac_porsche_transfer.json | { | 2026-12-06 |
-| studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-06 |
+| studio/polish/overhead_bin_bag_bash-r4.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/overhead_bin_bag_bash.json | { | 2026-12-05 |
+| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-05 |
+| studio/polish/suite_door_slide-r4.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/suite_door_slide.json | { | 2026-12-05 |
+| studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-05 |
+| studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/tarmac_porsche_transfer.json | { | 2026-12-05 |
+| studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-05 |
 | studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/zone_one_blockade.json | { | 2026-12-06 |
 | studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-06 |

@@ -1,0 +1,123 @@
+{
+ "move": "strategy_guide_bookmark",
+ "name": "Strategy-Guide Bookmark",
+ "who": "tom",
+ "slot": "s2",
+ "seconds": 5.0,
+ "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: light Razzle hit (it leaves Dazzled) and Walkthrough (20% less Defense, 2 turns). The glare is the painted razzle-arc effect tinted highlighter yellow.",
+ "idea": "Tom looks the monster up in a giant strategy guide, finds its weakness, and turns the page around so the highlighted page dazzles it.",
+ "beat": {
+  "kind": "joke",
+  "what": "He reads the monster its own weakness out of a strategy guide like homework, pauses, and on the word this flips the book round so the highlighted page blinds it",
+  "setup_at": 0.15,
+  "payoff_at": 2.8,
+  "room": 0.8
+ },
+ "line": {
+  "text": "Page forty-seven. You're weak to... this.",
+  "whose": "draft",
+  "at": 0.15,
+  "seconds": 2.9,
+  "pose": "holding the giant open guide in both hands and reading it, a finger running down the page",
+  "mouth": "mouth open and closed pictures of the reading pose, then of the turned book on this, swapped on the syllables of the take, ending closed at 3.05 s"
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.6,
+   "name": "The guide",
+   "sees": "Tom opens a giant dog-eared strategy guide, half his height, stuck full of bookmarks, and starts reading out loud.",
+   "face": "brows raised, eyes down on the page, mouth opening on Page",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 0.6,
+   "to": 2.4,
+   "name": "Weak to",
+   "sees": "He reads with a finger running down the page, says the page number like a teacher, then slows down on You're weak to and lets it hang.",
+   "face": "brows raised in concentration, eyes reading the page, then flicking up to the monster, mouth moving on the words",
+   "body": "hold"
+  },
+  {
+   "n": 3,
+   "at": 2.4,
+   "to": 2.8,
+   "name": "The flip",
+   "sees": "He turns the open book round in both hands so its pages face the monster.",
+   "face": "one eyebrow up, eyes on the monster, mouth closed on the pause",
+   "body": "clip"
+  },
+  {
+   "n": 4,
+   "at": 2.8,
+   "to": 3.6,
+   "name": "This",
+   "sees": "On this, a blaze of highlighter-yellow sparkle flashes off the page onto the monster with a jolt, the number pops, and the monster reels with its eyes dazzled.",
+   "face": "one eyebrow up, eyes on the monster, mouth saying this, then a closed smug smile",
+   "body": "hold",
+   "sound": "a bright zing"
+  },
+  {
+   "n": 5,
+   "at": 3.6,
+   "to": 4.3,
+   "name": "Bookmarked",
+   "sees": "He turns the book back toward himself and reads on, as if that boss is ticked off and the next one is already on the page.",
+   "face": "brows raised, eyes back on the page, mouth closed",
+   "body": "clip"
+  },
+  {
+   "n": 6,
+   "at": 4.3,
+   "to": 5.0,
+   "name": "Back to standing",
+   "sees": "He shuts the guide away and settles into his standing pose, with no jump.",
+   "face": "a small smug smile, mouth closed",
+   "body": "clip"
+  }
+ ],
+ "things": [
+  {
+   "name": "the highlighter glare",
+   "made": "paint",
+   "h": 0.6,
+   "layer": "front",
+   "from": 2.8,
+   "to": 3.5,
+   "where": "a flash from the open pages to the monster's face height, bursting over the monster, clear of the damage number and of the family in front of Tom",
+   "enters": "flashes off the page on the word this (razzle-arc, tinted highlighter yellow)",
+   "leaves": "plays out and fades",
+   "key": true
+  }
+ ],
+ "polish": [
+  {
+   "at": 2.8,
+   "do": "punch",
+   "why": "the payoff: the camera snaps in on the dazzled monster"
+  },
+  {
+   "at": 2.8,
+   "do": "shake",
+   "why": "a short jolt on the contact frame"
+  },
+  {
+   "at": 2.8,
+   "do": "paint",
+   "why": "the painted glare burst instead of a code-drawn flash (rule E12)"
+  }
+ ],
+ "paid": [
+  {
+   "what": "4 pictures of Tom (edits of his grey anchor): holding the giant open guide and reading it, a finger on the page (closed mouth); the same with his mouth open; the guide turned round to face the monster, held out in both hands (closed mouth); the same with his mouth open",
+   "est": 0.16
+  },
+  {
+   "what": "2 clips of 1.5 s with their cut-outs: standing pose to the open guide (played backward to put it away); the flip, reading to the guide turned round (played backward to turn it back)",
+   "est": 0.72
+  }
+ ],
+ "status": "draft"
+}

@@ -1,0 +1,234 @@
+{
+ "move": "winged_shell_lock_on",
+ "name": "\"Hold On, It's Paused!\"",
+ "who": "tom",
+ "slot": "s4",
+ "seconds": 7.0,
+ "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: standard Racket hit and the Paused mark (data/b3-status.js winged_shell): if the monster attacks before Tom's next turn, unpausing blasts it with a free heavy Razzle surge that takes 1 Composure pip; that is the counter under later. The PAUSED sign is a new painted picture (rule E38), shown on the move and on the counter, not for the whole mark (rule E40); the mark itself is the engine's pill (rule E35). The words No touching are a nod to his DEFEND line No touching, please.",
+ "idea": "Tom presses START on a giant handheld and the monster freezes under a PAUSED sign while he tells everyone not to touch anything.",
+ "beat": {
+  "kind": "joke",
+  "what": "He pauses a real monster like a video game, and on the word paused it freezes mid-move under a big PAUSED sign",
+  "setup_at": 0.15,
+  "payoff_at": 1.4,
+  "room": 1.0
+ },
+ "line": {
+  "text": "Hold on. It's paused. No touching.",
+  "whose": "draft",
+  "at": 0.15,
+  "seconds": 3.0,
+  "pose": "holding the giant handheld up in both hands, thumb hovering over START, then pressed down, giving the monster a pointed look over the top of it on No touching",
+  "mouth": "mouth open and closed pictures of each held pose swapped on the syllables of the take, ending closed at 3.15 s"
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.6,
+   "name": "Hold on",
+   "sees": "Tom brings up a giant grey handheld game, half his height, in both hands and says Hold on to the monster like it's dinner time.",
+   "face": "brows raised, eyes on the monster, mouth opening on Hold",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 0.6,
+   "to": 1.4,
+   "name": "Thumb on START",
+   "sees": "He lifts his thumb over the START button and lets it hover while he says It's.",
+   "face": "brows up, eyes on the monster, mouth moving on the words",
+   "body": "hold"
+  },
+  {
+   "n": 3,
+   "at": 1.4,
+   "to": 2.4,
+   "name": "Paused",
+   "sees": "On paused he jabs START: a chime ring pops on the monster, the hit lands, the monster freezes mid-move, the music cuts out, and a big painted PAUSED sign drops in and hangs above it with a clack.",
+   "face": "chin up, eyes on the monster, mouth saying paused, then closed",
+   "body": "clip",
+   "sound": "the classic pause chime"
+  },
+  {
+   "n": 4,
+   "at": 2.4,
+   "to": 3.4,
+   "name": "No touching",
+   "sees": "Thumb still pressed on START, he gives the frozen monster a pointed look over the top of the handheld as he says No touching.",
+   "face": "one eyebrow raised, eyes on the monster, mouth moving on the words, then closed",
+   "body": "hold"
+  },
+  {
+   "n": 5,
+   "at": 3.4,
+   "to": 5.2,
+   "name": "Frozen",
+   "sees": "Nothing moves: the monster stays frozen mid-move under the PAUSED sign as it swings to a stop, and Tom keeps his thumb on START, smug and in no hurry at all.",
+   "face": "one eyebrow raised, eyes on the monster, a closed smug smile",
+   "body": "hold"
+  },
+  {
+   "n": 6,
+   "at": 5.2,
+   "to": 6.0,
+   "name": "Sign up",
+   "sees": "He lifts his thumb off START; the PAUSED sign slides back up out of the screen, the music comes back and the monster's idle starts again, with the PAUSED pill on it until Tom's next turn.",
+   "face": "one eyebrow raised, eyes on the monster, a closed smug smile",
+   "body": "clip"
+  },
+  {
+   "n": 7,
+   "at": 6.0,
+   "to": 7.0,
+   "name": "Back to standing",
+   "sees": "He lowers the handheld and puts it away into his standing pose, with no jump.",
+   "face": "smug, mouth closed",
+   "body": "clip"
+  }
+ ],
+ "things": [
+  {
+   "name": "the PAUSED sign",
+   "made": "picture",
+   "h": 0.6,
+   "layer": "front",
+   "from": 1.4,
+   "to": 6.0,
+   "where": "hanging in the air above the monster at a fixed height clear of its head (never on its body), fully on screen and clear of the turn bar",
+   "enters": "drops in from above the screen on the word paused, swings once and clacks still",
+   "leaves": "slides back up out of the screen at 5.2 s",
+   "key": true
+  },
+  {
+   "name": "the pause chime ring",
+   "made": "paint",
+   "h": 0.5,
+   "layer": "front",
+   "from": 1.4,
+   "to": 2.0,
+   "where": "on the monster, clear of the damage number",
+   "enters": "pops on the frame of the press (racket-rings)",
+   "leaves": "plays out and fades"
+  }
+ ],
+ "polish": [
+  {
+   "at": 1.4,
+   "do": "punch",
+   "why": "the payoff: the camera snaps in on the frozen monster"
+  },
+  {
+   "at": 1.4,
+   "do": "shake",
+   "why": "a short jolt as the pause lands"
+  },
+  {
+   "at": 1.4,
+   "do": "music",
+   "why": "the fight's music cuts out like a real pause, and comes back at 5.2 s"
+  },
+  {
+   "at": 1.45,
+   "do": "dim",
+   "why": "the field dims a little while it is paused, and brightens at 5.2 s"
+  }
+ ],
+ "paid": [
+  {
+   "what": "4 pictures of Tom (edits of his grey anchor): holding the giant handheld in both hands, thumb over START (closed mouth); the same with his mouth open; thumb pressed hard on START, chin up (closed mouth); the same with his mouth open",
+   "est": 0.16
+  },
+  {
+   "what": "2 clips of 1.5 s with their cut-outs: standing pose to the held handheld (played backward to put it away); the press, thumb over START to pressed (played backward to let go; also the counter's press)",
+   "est": 0.72
+  },
+  {
+   "what": "the PAUSED sign: one painted picture of a classic grey game pause banner reading PAUSED",
+   "est": 0.05
+  }
+ ],
+ "later": [
+  {
+   "name": "Unpaused",
+   "when": "The paused monster starts an attack before Tom's next turn: the counter plays as it declares the attack, once, and the mark is used up.",
+   "status": "winged_shell",
+   "seconds": 2.5,
+   "line": {
+    "text": "I said it's paused.",
+    "whose": "draft",
+    "at": 0.2,
+    "seconds": 1.3,
+    "pose": "at his spot, the handheld snapped up in both hands, thumb on START",
+    "mouth": "the pressed pictures (closed and open) swapped on the syllables of the take, ending closed at 1.5 s"
+   },
+   "beats": [
+    {
+     "n": 1,
+     "at": 0.0,
+     "to": 0.4,
+     "name": "Snap up",
+     "sees": "As the monster moves to attack, Tom at his spot snaps the giant handheld up and jabs START again.",
+     "face": "brows down, eyes on the monster, mouth opening on I",
+     "body": "clip"
+    },
+    {
+     "n": 2,
+     "at": 0.4,
+     "to": 1.0,
+     "name": "Static",
+     "sees": "The PAUSED sign drops back in over the monster and a crackling burst of rainbow TV static blasts it with a jolt and the number.",
+     "face": "brows down, eyes on the monster, mouth moving on the words",
+     "body": "hold",
+     "sound": "a crackle of TV static"
+    },
+    {
+     "n": 3,
+     "at": 1.0,
+     "to": 2.5,
+     "name": "Told you",
+     "sees": "Tom finishes I said it's paused and lowers the handheld while the sign slides away, unimpressed.",
+     "face": "one eyebrow up, eyes on the monster, mouth moving then closed in a flat line",
+     "body": "hold"
+    }
+   ],
+   "things": [
+    {
+     "name": "the PAUSED sign",
+     "made": "have",
+     "h": 0.6,
+     "layer": "front",
+     "from": 0.4,
+     "to": 2.4,
+     "where": "above the monster at the same fixed height as in the move, clear of its head",
+     "enters": "drops in with a clack",
+     "leaves": "slides up out of the screen at 1.8 s"
+    },
+    {
+     "name": "the static burst",
+     "made": "paint",
+     "h": 0.7,
+     "layer": "front",
+     "from": 0.4,
+     "to": 1.1,
+     "where": "on the monster, clear of the damage number",
+     "enters": "bursts on the press (razzle-arc, rainbow tint)",
+     "leaves": "plays out and fades"
+    }
+   ],
+   "polish": [
+    {
+     "at": 0.4,
+     "do": "shake",
+     "why": "a hard jolt on the static blast"
+    },
+    {
+     "at": 0.4,
+     "do": "paint",
+     "why": "the painted static burst instead of the engine's square burst (rule E36)"
+    }
+   ]
+  }
+ ],
+ "status": "draft"
+}

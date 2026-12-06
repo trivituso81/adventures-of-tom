@@ -321,6 +321,8 @@ Findings, plainly: a flood key that reads the corner colour (`flatkey`) can leav
 
 ## 11. Change log
 
+- 2026-12-05, polishloop6a (c-polishloop6): Tom's second Vibe, Gamer Geek, starts by section 9. Six beat sheets written from battle spec v12.1 section 4.1 and the live rules (claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on with its counter Unpaused, konami_code), each FAILS: []. One look for the Vibe: every prop Tom holds is comically oversized, about half his height (rule E04). Every line is a draft for Tom to word. Six numbered decide cards t-polish6-1 to t-polish6-6; the ledger rows change to sheet only on his Go. Pictures and clips for the Vibe estimated at about $7.29; nothing was paid and no game file changed.
+
 - 2026-12-05 21:17, polishloop5c (c-polishloop5): Tom's notes after playing polishloop5b: E50 (the old suite doors back, the hanger kept), E51 (no step forward for Bag Bash and Blockade), E52 (Flight Canceled is the sound waves, no stamp); his words added to E30 (the car hand-off jump), E42 (still crossed arms) and E44 (the waves' timing).
 
 - 2026-12-05, polishloop5 (c-polishloop5): batch 2's clips checked by a fresh critic (2 pass, 4 remade from new pictures on t-polish5-fix); the car and staircase wired as object clips (a roll's keys may carry `ms`, `flip`; anchor `foes_floor`; bake_stage `magentaholes`); a counter's answer may carry `lipsync` (Baggage Blockade's smug pair); one more round on Million Miler Perk, Overweight Bag Bash and Suite Door Slide, all STOPPED (section 10).

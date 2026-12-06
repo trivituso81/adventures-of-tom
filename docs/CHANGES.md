@@ -1,3 +1,13 @@
+## polishloop6a (2026-12-05): Gamer Geek's six beat sheets, one card per move for Tom; nothing in the game changed
+
+Card c-polishloop6. Tom: "Start Tom's second Vibe, Gamer Geek (tom_gamer), through the polish loop ... write the six beat sheets ... make one numbered Tom decide card per move ... Pay for nothing, change no game file, and stop after the six cards".
+
+- **Beat sheets** (`claude/studio/beats/`, each `beatsheet.py check` FAILS: []): Controller Toss (the wrist-strap safety tip, the controller springs back into his hand without him looking), Cartridge Blow (Trust me. This always works., one blow, a huge dust cloud), Strategy-Guide Bookmark (Page forty-seven. You're weak to... this., the page turned round dazzles the monster), Four-Player Couch Co-Op (a couch behind the family, spare controllers tossed down the line, the blast on Probably), "Hold On, It's Paused!" (the monster freezes under a painted PAUSED sign on the word paused; its counter Unpaused, I said it's paused., is timed under `later`), Konami Code (the ten buttons pop up one per word, a breath, a rainbow wave, +30 LIVES).
+- **One look for the Vibe:** every prop Tom holds is comically oversized, about half his height (rule E04). The flying controller is the existing picture `tom/controller`; new pictures are the dust cloud, the couch, the PAUSED sign, the button icons and the wave.
+- **Lines:** all six are drafts (`whose: draft`), Konami Code's is the take already in the game. Tom words or approves each on its card.
+- **Board:** six decide cards t-polish6-1 to t-polish6-6 (Go (Recommended) / Change it), numbered 1 of 6 to 6 of 6, each blocking c-polishloop6. The ledger in `claude/animation-studio.md` section 8 is unchanged until his Go.
+- **Estimate:** pictures and clips for the whole Vibe about $7.29, on one priced card later. Nothing was paid; no game file changed, so the full game test was skipped (docs and board only).
+
 ## victoryswap1 (2026-12-05): the old victory videos become the level-up videos; nine new proud-stance victories planned; nothing in the game changed
 
 Card c-victoryswap. Tom (23:05): "i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character".

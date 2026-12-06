@@ -1,0 +1,180 @@
+{
+ "move": "four_player_couch_co_op",
+ "name": "Four-Player Couch Co-Op",
+ "who": "tom",
+ "slot": "s3",
+ "seconds": 7.0,
+ "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: a Razzle and Racket hit on a row, and the slowest other family member moves 15 ticks up the turn bar. The spare controllers are the game's controller picture drawn small; Tom keeps the giant pro one in the rest of the Vibe, everyone else gets a regular one. The couch is a new picture. Nobody but Tom is in a video: the family stand in their own idle.",
+ "idea": "Tom slides a couch in behind the family, tosses everyone a spare controller, and on Probably the whole team's controllers blast the monster row.",
+ "beat": {
+  "kind": "joke",
+  "what": "He hands out spare controllers like a big brother at a sleepover, promises they're plugged in, and on the punch word Probably the controllers fire a rainbow blast across the monster row",
+  "setup_at": 0.2,
+  "payoff_at": 3.4,
+  "room": 1.0
+ },
+ "line": {
+  "text": "Grab a controller. Yours is plugged in. Probably.",
+  "whose": "draft",
+  "at": 0.2,
+  "seconds": 3.7,
+  "pose": "holding the stack of spare controllers, then with his hands free after the toss, eyes sliding toward the family on Yours is plugged in",
+  "mouth": "mouth open and closed pictures of each held pose swapped on the syllables of the take, ending closed at 3.9 s"
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.7,
+   "name": "The couch",
+   "sees": "A big plaid living-room couch slides in behind the whole family while Tom brings up a stack of three spare controllers and starts Grab a controller.",
+   "face": "brows up, eyes on the family, a host's easy smile, mouth opening on Grab",
+   "body": "clip",
+   "sound": "a soft couch thump"
+  },
+  {
+   "n": 2,
+   "at": 0.7,
+   "to": 1.9,
+   "name": "Pass them down",
+   "sees": "He tosses the stack sideways down the line; three controllers fly out in three arcs, and each lands on the grass at a family member's feet with a bounce while PLAYER 2, PLAYER 3 and PLAYER 4 pop over them in storybook letters.",
+   "face": "eyes following the controllers, brows up, mouth closed",
+   "body": "clip",
+   "sound": "three little plastic clacks"
+  },
+  {
+   "n": 3,
+   "at": 1.9,
+   "to": 3.4,
+   "name": "Plugged in",
+   "sees": "Hands free, he slides his eyes over to the family and says Yours is plugged in, then lets a tiny pause hang.",
+   "face": "one eyebrow up, eyes sliding sideways to the family, mouth moving on the words, then a straight face",
+   "body": "hold"
+  },
+  {
+   "n": 4,
+   "at": 3.4,
+   "to": 4.6,
+   "name": "Probably",
+   "sees": "On Probably he gives one slow thumbs-up and the three controllers on the grass rumble with pink rings while a rainbow sweep of purple sparkle pops across every monster in the row, one after the other, with a jolt and the numbers.",
+   "face": "a deadpan face, brows level, eyes on the audience, mouth saying Probably, then closed",
+   "body": "clip",
+   "sound": "a controller rumble and a sweep of crackling static"
+  },
+  {
+   "n": 5,
+   "at": 4.6,
+   "to": 5.8,
+   "name": "Game over",
+   "sees": "The controllers fade off the grass, the PLAYER tags go, the couch slides away to the side, and the slowest family member moves up the turn bar.",
+   "face": "brows level, eyes on the audience, a small closed smile, thumb still up",
+   "body": "hold"
+  },
+  {
+   "n": 6,
+   "at": 5.8,
+   "to": 7.0,
+   "name": "Back to standing",
+   "sees": "He lowers the thumbs-up and settles into his standing pose in one move, with no jump.",
+   "face": "a small closed smile, mouth closed",
+   "body": "clip"
+  }
+ ],
+ "things": [
+  {
+   "name": "the couch",
+   "made": "picture",
+   "h": 0.8,
+   "layer": "back",
+   "from": 0.0,
+   "to": 5.8,
+   "where": "a long plaid living-room couch standing on the grass behind the whole family, its seat about at their knees, wide enough to sit behind all four",
+   "enters": "slides in from the right edge with a soft bump",
+   "leaves": "slides back out to the right",
+   "key": true
+  },
+  {
+   "name": "three spare controllers",
+   "asset": "tom/controller",
+   "made": "have",
+   "h": 0.3,
+   "layer": "front",
+   "from": 1.0,
+   "to": 5.0,
+   "where": "one on the grass at the feet of each of the other three family members, never in front of a face",
+   "enters": "fly from his hand in three arcs and land at 1.3, 1.5 and 1.7 s with a bounce",
+   "leaves": "fade off the grass by 5.0 s"
+  },
+  {
+   "name": "PLAYER 2, PLAYER 3, PLAYER 4",
+   "made": "words",
+   "h": 0.18,
+   "layer": "front",
+   "from": 1.3,
+   "to": 4.6,
+   "where": "one tag over each of the other three family members' heads, fully on screen and clear of the turn bar",
+   "enters": "each pops in as its controller lands",
+   "leaves": "fade with the controllers"
+  },
+  {
+   "name": "the controller rumble rings",
+   "made": "paint",
+   "h": 0.3,
+   "layer": "front",
+   "from": 3.4,
+   "to": 4.0,
+   "where": "on each spare controller on the grass",
+   "enters": "pop on Probably (racket-rings)",
+   "leaves": "play out and fade"
+  },
+  {
+   "name": "the rainbow sweep",
+   "made": "paint",
+   "h": 0.7,
+   "layer": "front",
+   "from": 3.5,
+   "to": 4.4,
+   "where": "a burst on each monster of the row, from the nearest to the farthest, clear of the damage numbers",
+   "enters": "pops on each monster a tenth of a second apart (razzle-arc, rainbow tint)",
+   "leaves": "plays out and fades",
+   "key": true
+  }
+ ],
+ "polish": [
+  {
+   "at": 0.4,
+   "do": "shake",
+   "why": "a soft bump as the couch stops"
+  },
+  {
+   "at": 3.4,
+   "do": "punch",
+   "why": "the payoff: the camera pushes in on the monster row as the sweep starts"
+  },
+  {
+   "at": 3.5,
+   "do": "shake",
+   "why": "a rumble that swells across the row with the sweep"
+  },
+  {
+   "at": 3.5,
+   "do": "paint",
+   "why": "painted bursts on every monster instead of code-drawn rings (rule E12)"
+  }
+ ],
+ "paid": [
+  {
+   "what": "5 pictures of Tom (edits of his grey anchor): holding a stack of three spare controllers at his chest (closed mouth); the same with his mouth open; hands free after the toss, near hand out toward the family (closed mouth); the same with his mouth open; one slow deadpan thumbs-up",
+   "est": 0.2
+  },
+  {
+   "what": "4 clips of 1.5 s with their cut-outs: standing pose to the stack of controllers; the toss, stack to empty hands; the thumbs-up; the thumbs-up down into his standing pose",
+   "est": 1.44
+  },
+  {
+   "what": "the couch: one painted picture of a long plaid living-room couch",
+   "est": 0.05
+  }
+ ],
+ "status": "draft"
+}

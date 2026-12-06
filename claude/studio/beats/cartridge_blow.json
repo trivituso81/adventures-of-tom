@@ -1,0 +1,150 @@
+{
+ "move": "cartridge_blow",
+ "name": "Cartridge Blow",
+ "who": "tom",
+ "slot": "s1",
+ "seconds": 5.0,
+ "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: standard Racket hit, 40% stronger if Tom took or blocked a hit since his last turn. The dust cloud is a new painted effect; PFFFFT is storybook lettering.",
+ "idea": "Tom swears blowing into a game cartridge works, gives his giant cartridge one blow, and a huge cloud of dust blasts across and engulfs the monster.",
+ "beat": {
+  "kind": "joke",
+  "what": "He insists the old cartridge-blowing trick always works, and one deadpan blow fires a ridiculous cloud of dust that flattens the monster",
+  "setup_at": 0.15,
+  "payoff_at": 2.75,
+  "room": 0.85
+ },
+ "line": {
+  "text": "Trust me. This always works.",
+  "whose": "draft",
+  "at": 0.15,
+  "seconds": 1.9,
+  "pose": "holding the giant cartridge up by his face with both hands, slot end at his mouth, eyes on the audience over the top of it",
+  "mouth": "mouth open and closed pictures of the held pose swapped on the syllables of the take, ending closed before he puffs his cheeks"
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.6,
+   "name": "Cartridge up",
+   "sees": "Tom brings up a giant grey game cartridge, half his height, in both hands and sets its slot end at his mouth, already talking.",
+   "face": "brows raised and certain, eyes on the audience over the top of the cartridge, mouth opening on Trust",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 0.6,
+   "to": 2.15,
+   "name": "This always works",
+   "sees": "He holds the cartridge by his face and says it always works, glancing out at the audience over the top of it like a man who has done this a thousand times.",
+   "face": "brows raised and certain, eyes on the audience over the cartridge, mouth moving on the words, then closed",
+   "body": "hold"
+  },
+  {
+   "n": 3,
+   "at": 2.15,
+   "to": 2.75,
+   "name": "PFFFFT",
+   "sees": "He puffs his cheeks and gives the slot one big blow; a huge painted cloud of grey dust bursts out of the far end of the cartridge and billows across the field above the family's heads, with PFFFFT in storybook letters riding on it.",
+   "face": "cheeks puffed round, eyes shut tight, brows up",
+   "body": "clip",
+   "sound": "a long PFFFFT of air"
+  },
+  {
+   "n": 4,
+   "at": 2.75,
+   "to": 3.6,
+   "name": "Dusted",
+   "sees": "The cloud swallows the monster with a jolt and a painted burst, the damage number pops, and the monster is knocked back a step while the dust drifts off it.",
+   "face": "cheeks still puffed round, eyes shut tight, brows up, frozen mid-blow while the monster is engulfed",
+   "body": "hold",
+   "sound": "a thump inside the cloud"
+  },
+  {
+   "n": 5,
+   "at": 3.6,
+   "to": 4.4,
+   "name": "Good as new",
+   "sees": "He lets his cheeks down and opens his eyes, back to holding the cartridge at his mouth, as pleased as if it is now cleaner than the day he bought it.",
+   "face": "cheeks down, brows raised, eyes on the audience over the cartridge, a closed pleased smile",
+   "body": "clip"
+  },
+  {
+   "n": 6,
+   "at": 4.4,
+   "to": 5.0,
+   "name": "Back to standing",
+   "sees": "He puts the cartridge away and settles into his standing pose, with no jump.",
+   "face": "a small pleased smile, mouth closed",
+   "body": "clip"
+  }
+ ],
+ "things": [
+  {
+   "name": "the dust cloud",
+   "made": "picture",
+   "h": 0.9,
+   "layer": "front",
+   "from": 2.25,
+   "to": 3.6,
+   "where": "bursts from the far end of the cartridge at his face height and grows as it travels across the field, above the heads of the family in front of him, to cover the monster",
+   "enters": "bursts out of the cartridge on the blow and rolls across in about half a second, growing",
+   "leaves": "thins and drifts off the monster, fading by 3.6 s",
+   "key": true
+  },
+  {
+   "name": "PFFFFT",
+   "made": "words",
+   "h": 0.25,
+   "layer": "front",
+   "from": 2.2,
+   "to": 3.4,
+   "where": "riding on the front of the dust cloud, fully on screen and clear of the turn bar",
+   "enters": "pops in with the blow",
+   "leaves": "fades with the cloud"
+  },
+  {
+   "name": "the dust burst on the monster",
+   "made": "paint",
+   "h": 0.45,
+   "layer": "front",
+   "from": 2.75,
+   "to": 3.2,
+   "where": "on the monster where the cloud hits, clear of the damage number",
+   "enters": "pops on the frame the cloud arrives (clobber-impact, tinted dusty grey)",
+   "leaves": "plays out and fades"
+  }
+ ],
+ "polish": [
+  {
+   "at": 2.75,
+   "do": "punch",
+   "why": "the payoff: the camera jolts in on the monster inside the cloud"
+  },
+  {
+   "at": 2.75,
+   "do": "shake",
+   "why": "a hard jolt as the dust hits"
+  },
+  {
+   "at": 2.75,
+   "do": "paint",
+   "why": "a painted burst on the contact frame (rule E36)"
+  }
+ ],
+ "paid": [
+  {
+   "what": "3 pictures of Tom (edits of his grey anchor): holding the giant cartridge at his mouth, eyes on the audience over the top of it (closed mouth); the same with his mouth open; cheeks puffed, eyes shut, blowing into the slot",
+   "est": 0.12
+  },
+  {
+   "what": "2 clips of 1.5 s with their cut-outs: standing pose to the cartridge at his mouth (played backward to put it away); the blow, held cartridge to puffed cheeks (played backward to lower it)",
+   "est": 0.72
+  },
+  {
+   "what": "the dust cloud: one painted picture of a big billowing cloud of grey game dust",
+   "est": 0.05
+  }
+ ],
+ "status": "draft"
+}
