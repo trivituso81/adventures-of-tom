@@ -2,13 +2,14 @@
  "about": "Written by tools/guidegen/manifest_crosswalk.py. The manifests give each move its motion text, timing, effects and sound hooks; the game gives its id. Style and negative prompt of the manifests are left out on purpose (pipeline lock).",
  "counts": {
   "manifestMoves": 123,
-  "matched": 121,
+  "matched": 120,
   "gameFamilyMoves": 181,
-  "gameMovesWithNoManifestEntry": 60,
+  "gameMovesWithNoManifestEntry": 61,
   "libraryAssets": 37,
-  "effectNamesUsed": 277
+  "effectNamesUsed": 276
  },
  "unmatched": [
+  "tom-ff-s1: Zone One Blockade",
   "univ-double-team: Tag Team",
   "univ-full-ruckus: Full Super Tag Team"
  ],
@@ -72,7 +73,8 @@
   "two_minute_warning_whistle",
   "velvet_cushion_claim",
   "work_lamp_floodlight_sweep",
-  "zip_tie_cable_bundle"
+  "zip_tie_cable_bundle",
+  "zone_one_blockade"
  ],
  "moves": [
   {
@@ -118,7 +120,7 @@
    "vibe": "Frequent Flier",
    "tier": "Skill 1",
    "name": "Zone One Blockade",
-   "moveId": "zone_one_blockade",
+   "moveId": null,
    "seconds": 3.3,
    "frames": 81,
    "beatsSec": [
@@ -140,9 +142,9 @@
    "counterClip": true,
    "check": {
     "inManifest": true,
-    "inGame": true,
-    "staged": true,
-    "clipWired": true,
+    "inGame": false,
+    "staged": false,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    }

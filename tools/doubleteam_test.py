@@ -168,7 +168,7 @@ with sync_playwright() as p:
         # a storybook (non-radial) fight keeps the storybook Combo list and its own gauge
         pg.evaluate("()=>{ b3LabReset(); b3Lab(0,{seed:7}); }"); pg.wait_for_function("()=>B3.active&&battle.state==='command'&&B3.ui==='deck'&&B3.actor", timeout=90000); pg.wait_for_timeout(400)
         gauge(pg, 60); pg.evaluate("()=>b3CmdPick('combo')"); pg.wait_for_timeout(400)
-        sb = pg.evaluate("()=>({menu:B3.menu,rad:document.getElementById('b3-rad')?document.getElementById('b3-rad').classList.contains('on'):false,list:getComputedStyle(document.getElementById('b3-list')).display!=='none')")
+        sb = pg.evaluate("()=>({menu:B3.menu,rad:document.getElementById('b3-rad')?document.getElementById('b3-rad').classList.contains('on'):false,list:getComputedStyle(document.getElementById('b3-list')).display!=='none'})")
         check(sb['menu'] == 'combo' and not sb['rad'] and sb['list'] , f'{name} D1: a fight without cfg.radial keeps the storybook Combo list ({sb})')
         check(not errs, f'{name}: no page errors {errs[:3]}')
         ctx.close()

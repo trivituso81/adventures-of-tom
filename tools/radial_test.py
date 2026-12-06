@@ -269,13 +269,13 @@ def items_checks(pg, name, w, h):
     pg.evaluate("()=>{ window.__cm=[]; const o=window.b3Commit; window.b3Commit=function(a,b){ window.__cm.push([a,b]); window.b3Commit=o; return o.apply(this,arguments); }; }")
     pg.keyboard.press('Enter'); pg.wait_for_timeout(350)
     check(pg.evaluate("()=>window.__cm.length") <= 1 and pg.evaluate("()=>B3.menu==='items'||window.__cm.length===1"), f'{name} R19: Enter uses the highlighted item')
-    # the Combo list keeps the storybook list
+    # the Double Team entry opens its own radial column (doubleteam1; engine/b3-radial-dt.js, tools/doubleteam_test.py); the storybook list stays hidden
     open_items(pg, None, .5)
     pg.click('#b3-rad .ctl .bk'); pg.wait_for_timeout(300)
     pg.evaluate("()=>{ B3.F.ruckus=100; b3Render(); }"); pg.wait_for_timeout(200)
     pg.evaluate("()=>b3CmdPick('combo')"); pg.wait_for_timeout(350)
     c = pg.evaluate("()=>({menu:B3.menu,rad:document.getElementById('b3-rad').className,list:getComputedStyle(document.getElementById('b3-list')).display!=='none'})")
-    check(c['menu'] == 'combo' and 'on' not in c['rad'].split() and c['list'], f'{name} R20: the Combo list keeps the storybook list {c}')
+    check(c['menu'] == 'combo' and 'on' in c['rad'].split() and 'dtm' in c['rad'].split() and not c['list'], f'{name} R20: Double Team opens its radial screen and the storybook list stays hidden {c}')
 
 
 with sync_playwright() as p:
