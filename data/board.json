@@ -25254,18 +25254,6 @@
    "cards": [
     "c-takes-e45d5a"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDeYfVUYU53oJvSeVf",
-   "title": "Make the smoke test pass again on main",
-   "first": "2026-11-22T02:18:26Z",
-   "last": "2026-11-22T02:19:00Z",
-   "tags": [
-    "smokefix2"
-   ],
-   "cards": [
-    "c-smokefix2"
-   ]
   }
  ],
  "seen": {
@@ -25419,8 +25407,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "02441e715bd648c47cc6de939817c932e620a313",
- "synced_at": "2026-12-06T02:16:15+00:00",
+ "synced": "70431b423d960467573f780eb5864eeef2816130",
+ "synced_at": "2026-12-06T02:20:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
