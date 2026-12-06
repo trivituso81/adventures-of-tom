@@ -21570,29 +21570,6 @@
    "changed": "2026-12-05"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "t-levelup-beats",
    "title": "Level-up beats: approve all nine in words",
    "theme": "Battle Animations",
@@ -21652,29 +21629,6 @@
    }
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47620904775",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "c-polishloop6",
    "tag": "polishloop6",
    "lane": "claude",
@@ -21705,6 +21659,29 @@
     "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
     "text": "Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, section 9 first), claude/animation-studio.md sections 2 to 8 and 13, claude/battle-spec-v12.1.md section 4.1 (Vibe 2: Gamer Geek), tools/polish/toms-eye.json, the worked example claude/studio/beats/overhead_bin_bag_bash.json, then card c-polishloop6 and the six Tom cards t-polish6-1 to t-polish6-6 in data/board.json (history, answer and note first). Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Controller Toss (controller_toss), Cartridge Blow (cartridge_blow), Strategy-Guide Bookmark (strategy_guide_bookmark), Four-Player Couch Co-Op (four_player_couch_co_op), \"Hold On, It's Paused!\" (winged_shell_lock_on, it has a counter) and Konami Code (konami_code); their beat sheets are claude/studio/beats/ plus the id plus .json. For every card Tom answered Change it: rewrite that sheet from his note (his words win; keep what he did not name), python3 tools/polish/beatsheet.py check until FAILS: [], put the new page on a new numbered decide card, and wait for his Go on it. For every Go: write his answer into the sheet's approved field (by, when, his words, line_ok true when the line was a draft), set the move's ledger row in claude/animation-studio.md section 8 to sheet, then polish-loop.md section 9 After his Go on a move: the draft move file, the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), loop.py facts, a fresh general-purpose critic on the animatic lines, the smallest free fix, again, until they pass or stop. Then ONE priced Tom card for the Vibe's pictures (the studio buttons of animation-studio.md section 7, price first). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6b and so on; polishloop6 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
