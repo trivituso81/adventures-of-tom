@@ -24357,7 +24357,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle: bosses keep the full-size enemy HP bar",
-   "next": "Undo hudbehind1d for bosses only: a boss's HP row goes back to the kit's size (.53) with the heart and chips beside the plate. Every other monster keeps the half-size row. Test on the Duo sideways in a boss fight and a three-monster fight, then Tom looks at it on card t-hudboss1-play.",
+   "next": "Built and tested as hudboss1 (tools/hudboss_test.py, tools/battlefix_test.py, smoke). Tom checks it on the card t-hudboss1-play.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -24373,6 +24373,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Built hudboss1: a boss's HP row is the kit size (.53) with the heart and chips beside the plate; every other monster keeps the half-size row. A boss row that would cover a helper moves sideways clear of it."
     }
    ],
    "after": "t-hudboss1-play",

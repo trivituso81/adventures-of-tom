@@ -595,7 +595,7 @@ function b3RenderPlates() {
 // under the monster with its top on the bottom of the ground shadow; a row that would overlap another moves down just clear of it. The row never grows: up to
 // 2 Pet Peeve chips and 1 status chip, everything else in one wide "+N" chip that opens a panel (B3.hudInfo) with the hidden ones' names and details.
 // Pieces: art/ui/enemyhud/ (tools/enemyhud/bake_enemyhud.py), padded 8 px (1x); chip glyphs are the effect icons tinted by a CSS mask.
-const EH={s:.27,body:[224,56],compact:{h:31,cutTop:32,cutBot:57},canvas:[240,72],fill:[20.5,199],pip:{x:19,step:22,step8:19,y:39,size:20,most:8},label:[213,39],heart:[249,28,32],chip0:269,chipTop:7,chip:42,wide:50,gap:6,stGap:12,showW:2,showS:1};
+const EH={s:.27,sBoss:.53,body:[224,56],compact:{h:31,cutTop:32,cutBot:57},canvas:[240,72],fill:[20.5,199],pip:{x:19,step:22,step8:19,y:39,size:20,most:8},label:[213,39],heart:[249,28,32],chip0:269,chipTop:7,chip:42,wide:50,gap:6,stGap:12,showW:2,showS:1};
 const EH_ST_GLYPH={toasty:'sizzle',drenched:'drench',dazzled:'razzle',razzle_weak:'razzle'};   // a status that belongs to a flavor shows that flavor's glyph; buffs and debuffs their own
 const EH_GLYPH_TINT={razzle:'#C49228',racket:'#7C54BE'};   // the kit's tints; the other flavors, buffs and debuffs use the effect kit's block colours (B3R_FX)
 const ehImg=f=>'art/ui/enemyhud/'+f+'.webp?v=enemyhud2';
@@ -609,7 +609,9 @@ function ehSplit(x) {
 function ehRow(x) {
   const C=EH.canvas,fr=x.max?Math.max(0,Math.min(1,x.hp/x.max)):0,F=EH.fill,Pp=EH.pip,T=ehSplit(x),K=EH.compact;
   // hudcompact1 (Tom 12-05 22:07): a monster with no Composure pips gets a frame with no pip row under the HP bar: the kit's plate cut between the bar and the pip row and closed with its own bottom edge (body 31 high instead of 56). Chips (42 high) are centred on it.
-  const slim=!x.maxPips,RH=slim?K.h:EH.body[1],py=0,hasCh=T.W.length||T.vs.length||T.hidden.length,chipTop=RH+2;   // hudcompact2 (Tom 12-06 01:24): the heart and chips sit in a row UNDER the plate, not beside it
+  const bs=!!x.boss,slim=!x.maxPips,hasCh=T.W.length||T.vs.length||T.hidden.length;
+  // hudcompact2 (Tom 12-06 01:24): the heart and chips sit in a row UNDER the plate, not beside it. hudboss1 (Tom 12-06 10:59: "keep it for all enemies except for bosses"): a boss keeps the kit's layout, the heart and chips BESIDE the plate (the pre-hudbehind1d code).
+  const RH=bs?(slim?(hasCh?Math.max(K.h,EH.chip):K.h):EH.body[1]):(slim?K.h:EH.body[1]),py=bs?(RH-(slim?K.h:EH.body[1]))/2:0,chipTop=bs?(slim?(RH-EH.chip)/2:EH.chipTop):RH+2;
   let h=slim?'<span class="ehcl" style="left:-8px;top:'+(py-8)+'px;width:'+C[0]+'px;height:'+K.cutTop+'px"><img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:0;top:0;width:'+C[0]+'px;height:'+C[1]+'px"></span>'
       +'<span class="ehcl" style="left:-8px;top:'+(py-8+K.cutTop)+'px;width:'+C[0]+'px;height:'+(C[1]-K.cutBot)+'px"><img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:0;top:'+(-K.cutBot)+'px;width:'+C[0]+'px;height:'+C[1]+'px"></span>'
     :'<img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:-8px;top:-8px;width:'+C[0]+'px;height:'+C[1]+'px">';
@@ -617,14 +619,15 @@ function ehRow(x) {
   if(x.maxPips) { const mx=x.maxPips,cur=x.flu?0:Math.min(mx,x.pips),step=mx<=6?Pp.step:Pp.step8;
     if(mx<=Pp.most) { h+='<span class="pips">'; for(let i=0;i<mx;i++) { const on=i<cur,c=Pp.x+step*i; h+='<img class="pip'+(on?'':' gone')+'" src="'+ehImg(on?'pip-on':'pip-off')+'" alt="" style="left:'+(c-Pp.size/2)+'px;top:'+(Pp.y-Pp.size/2)+'px;width:'+Pp.size+'px;height:'+Pp.size+'px">'; } h+='</span>'; }
     h+='<b class="ehl'+(cur===0?' brk':'')+'" style="left:'+EH.label[0]+'px;top:'+EH.label[1]+'px">'+cur+'/'+mx+'</b>'; }
-  const Ht=EH.heart; let cx=2,end=EH.body[0];
-  if(T.W.length) { h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:2px;top:'+(chipTop+(EH.chip-Ht[2])/2)+'px;width:'+Ht[2]+'px;height:'+Ht[2]+'px">'; end=2+Ht[2]; cx=end+EH.gap; }
+  const Ht=EH.heart; let cx=bs?EH.chip0:2,end=EH.body[0];
+  if(bs) { if(T.W.length) { h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:'+(Ht[0]-Ht[2]/2)+'px;top:'+(RH/2-Ht[2]/2)+'px;width:'+Ht[2]+'px;height:'+Ht[2]+'px">'; end=Ht[0]+Ht[2]/2; } else cx=EH.body[0]+EH.gap+4; }
+  else if(T.W.length) { h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:2px;top:'+(chipTop+(EH.chip-Ht[2])/2)+'px;width:'+Ht[2]+'px;height:'+Ht[2]+'px">'; end=2+Ht[2]; cx=end+EH.gap; }
   const chip=(glyph,name,col)=>{ const s='<span class="ehc" style="left:'+cx+'px;top:'+chipTop+'px"><img src="'+ehImg('chip')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.chip+16)+'px;height:'+(EH.chip+16)+'px">'
       +'<i class="g" title="'+btEsc(name)+'" style="background:'+col+';-webkit-mask-image:url('+b3r3Img('fx-'+glyph)+');mask-image:url('+b3r3Img('fx-'+glyph)+')"></i></span>'; end=cx+EH.chip; cx+=EH.chip+EH.gap; return s; };
   T.vw.forEach(f=>{ h+=chip(f,B3_FLAVORS[f].name,EH_GLYPH_TINT[f]||B3R_FX[f]); });
   T.vs.forEach((id,i)=>{ if(!i&&T.vw.length) cx+=EH.stGap-EH.gap; const gl=ehStGlyph(id); h+=chip(gl,B3_STATUS[id].name,EH_GLYPH_TINT[gl]||B3R_FX[gl]); });
   if(T.hidden.length) { h+='<span class="ehc wide" data-hudmore="'+x.key+'" role="button" aria-label="'+T.hidden.length+' more" style="left:'+cx+'px;top:'+chipTop+'px"><img src="'+ehImg('chip-wide')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.wide+16)+'px;height:'+(EH.chip+16)+'px"><b>+'+T.hidden.length+'</b></span>'; end=cx+EH.wide; }
-  return [h,Math.max(EH.body[0],end),hasCh?chipTop+EH.chip:RH];
+  return bs?[h,end,RH]:[h,Math.max(EH.body[0],end),hasCh?chipTop+EH.chip:RH];
 }
 function b3HudRows(g,live,pos,af,lookF) {
   if(!(B3.active&&battle.state==='command')) B3.hudInfo=null;
@@ -634,8 +637,13 @@ function b3HudRows(g,live,pos,af,lookF) {
   // hudbehind1e (Tom 12-06 01:26: "put it underneath each enemy, half overlapping and half to the left of the enemy"; before it: the cut of hudbehind1, the searches of 1b and 1c, which he
   // rejected because a bar could land in a different place on each monster): every row is under its own monster, its centre on the monster's left edge (the body's left side, 36% of
   // the box width from its centre), so half of the row is under the monster and half sticks out to the left. One rule, the same for every monster.
-  for(const r of rows) { const p=r.p; r.s=EH.s; r.w=r.w1*EH.s; r.h=r.h1*EH.s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,p.cx-p.w*.36-r.w/2)); r.t=r.top; }
+  for(const r of rows) { const p=r.p; r.s=r.x.boss?EH.sBoss:EH.s; r.w=r.w1*r.s; r.h=r.h1*r.s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,p.cx-p.w*.36-r.w/2)); r.t=r.top; }
   rows.sort((a,b)=>a.t-b.t); rows.forEach((r,i)=>{ for(let j=0;j<i;j++) { const o=rows[j]; if(r.l<o.l+o.w&&o.l<r.l+r.w&&r.t<o.t+o.h&&o.t<r.t+r.h) r.t=o.t+o.h+2; } });
+  // hudboss1: the boss's row is the kit's size, so it can reach another monster's body (a helper beside the boss). Only a boss row that does is moved: sideways to the first place under the boss
+  // that touches no monster's body (centred under the boss, then to its right); a row that clashes with nothing, and every other monster's row, stays where hudbehind1e put it.
+  const bodyHit=(l,t,w,h,me)=>live.some(o=>{ if(o===me) return false; const q=pos[o.key]; if(!q) return false; const bx=q.x+q.w*.14,bw=q.w*.72,by=q.y+q.h*.1; return l<bx+bw&&bx<l+w&&t<q.y+q.h&&by<t+h; });
+  for(const r of rows) if(r.x.boss&&bodyHit(r.l,r.t,r.w,r.h,r.x)) { const p=r.p;
+    for(const l0 of [p.cx-r.w/2,p.cx+p.w*.36-r.w/2,p.x+p.w-r.w]) { const l=Math.max(g.x0+4,Math.min(g.W-4-r.w,l0)); if(!bodyHit(l,r.t,r.w,r.h,r.x)) { r.l=l; break; } } }
   const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
   let h='';
   for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);

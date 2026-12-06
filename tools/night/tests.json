@@ -2027,6 +2027,7 @@
    "outdir": true
   },
   {"id": "battlefix_test", "cmd": "python3 -I tools/battlefix_test.py", "group": "g6", "minutes": 3},
+  {"id": "hudboss_test", "cmd": "python3 -I tools/hudboss_test.py", "group": "g6", "minutes": 3},
   {
    "id": "winitem_test",
    "cmd": "python3 -I tools/winitem_test.py",
