@@ -26105,17 +26105,6 @@
    "cards": [
     "c-wanstop-grace-cubepop-r4"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDLQ1SUuvYvgjga3AQ",
-   "title": "Fix the stopped video deedee-wetfloor",
-   "first": "2026-11-22T05:14:18Z",
-   "last": "2026-11-22T05:14:29Z",
-   "tags": [],
-   "cards": [
-    "c-wanstop-deedee-wetfloor-r10",
-    "t-wetfloor-check"
-   ]
   }
  ],
  "seen": {
@@ -26269,8 +26258,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "378e65670f02d40b9f96d6b6e040cd34678d3461",
- "synced_at": "2026-12-06T05:14:25+00:00",
+ "synced": "64ee43427428fb924a093f8d14ee2103061b33b5",
+ "synced_at": "2026-12-06T05:14:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
