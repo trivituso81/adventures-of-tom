@@ -19775,12 +19775,25 @@
      "pictures"
     ],
     "cap": 0.73,
-    "done_when_made": true
+    "done_when_made": true,
+    "want": {
+     "step": "pictures",
+     "at": "2026-12-06T02:05:03Z",
+     "n": 14,
+     "est": 0.56,
+     "max": 0.56,
+     "cap": 0.73
+    }
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by polishloop3 (card c-polishloop3): the first paid step of the Vibe batch Tom said Go to on t-polish2-vibe (12-05). Clips and matte come after the pictures are checked, each on its own priced card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom approved: Make the pictures (14 jobs, about $0.56, cap $0.73).",
+     "at": "2026-12-06T02:05:03.222Z"
     }
    ]
   },
