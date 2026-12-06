@@ -275,6 +275,19 @@ Findings for the process, plainly:
 | The critic reads faults the move file cannot fix as staging faults: a body that holds one pose, a face that does not change, a picture in another style. | Most of what is left on these four is pictures and clips, priced on one card for the Vibe. |
 | The recorder now films the later moment (`--later`) and found two engine limits: a `then` fires all its steps at once, and the intercept beat is the hit itself. | Both are engine cards, not move-file fixes. |
 
+**Tom's reel notes made free, round 2 of each move (c-polishloop3, build polishloop3a, 12-05, 951 x 648).** Every free fix of his notes of 16:37 (rules E35 to E48), then one critique round each with a fresh critic. The recorder now plays the reel's loadout (rule E48). All six STOPPED on the stop-loss: most lines under the bar are pictures and clips (batch 2, card t-polish3-pics).
+
+| Move | Round 1 lowest | Round 2 lowest | Lines that gained | What stopped it |
+|---|---|---|---|---|
+| Reserve Card Flex | 2 (L4, L7, L11) | 2 (L7) | L4 2 to 5, L10 3 to 6, L11 2 to 6 | The card is a tenth of his height (Tom's design; not changed without his word). |
+| Baggage Blockade | 2 (L4, L5) | 2 (L4, L5, L6) | the bags draw now | The shrug and smug pictures and clip (batch 2). |
+| Overweight Bag Bash | 5 (dry run) | 3 (L8, L9) | none | Its last second is still now that the arms come down earlier; the square burst at the hit; the bag over Grace in the real formation. |
+| Suite Door Slide | 3 (L8, L10) | 3 (L8, L10) | none | The doors read as cabinets, the right door stands at the screen's edge, the hanger is a picture (batch 2). |
+| Flight Canceled | 4 (L8) | 4 (L3, L8) | none | The rings start beside the microphone, everything clears at once at the end; the microphone pose and desk (batch 2). |
+| Million Miler Perk | 3 (L11, L12) | 4 (L11, L12) | L11, L12 3 to 4, L14 4 to 5 | The car is a still and he is not seen getting out (batch 2). |
+
+What his notes showed about the critic, plainly: three of his notes were faults the critic had also named (the code-drawn ball, the square burst, the mouth), and one was a fault no critic could see (the bags never drew in the reel because of a Fork), now caught by recording with the reel's loadout. The critic cannot hear: the loudspeaker sound and the voice-over are judged only by Tom.
+
 | Not proven yet | Who answers it |
 |---|---|
 | That a critic's 7 is Tom's 7 | The reference is done (above): the critic put Tom's favourite at 2 to 6, so the bar is read against it and every card says so; the bar is not moved. What answers it now is his first reel (section 7, last row). |
@@ -283,6 +296,8 @@ Findings for the process, plainly:
 | The takeover on Tom's real Duo (its safe areas, the fold) | His first Capstone on a reel. |
 
 ## 11. Change log
+
+- 2026-12-05, polishloop3a (c-polishloop3): Tom's reel notes made free on all six moves and one more critique round each, all STOPPED (section 10). New in the kit and engine: `words` style `pill` (rule E35), `timing.approach` `slide` (E37), the mover layer (`front: "mover"` on a roll, `layer: "mover"` on a lasting thing, E39), a lasting thing `on: "owner"` (E40), lasting things that match their status's Fork ids (E48), a voice played through a device (engine/speech.js `VOICE_FX`, E43), the Capstone banner in the turn label's look with a voice-over (E46). The recorder plays the reel's loadout. Batch 2's pictures are on t-polish3-pics.
 
 - 2026-12-05 16:37, Tom's first reel (Frequent Flier, card t-polish2-reel): notes on all six moves, no scores out of 10. Written into Tom's eye as E35 to E48 (E15 and E12 got his new words). The one fact his reel showed that no critic saw: the bags of Baggage Blockade never appear in the reel, because a Fork renames its status (zone_one_fa) and the recorder's Battle Lab fight has no Forks (rule E48, from Claude). The work is card c-polishloop3.
 

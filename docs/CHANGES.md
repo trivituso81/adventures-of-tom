@@ -1,3 +1,13 @@
+## polishloop3 (2026-12-05): the first paid step of your Go: 14 pictures for the Frequent Flier moves, one priced card (about $0.56)
+
+Card c-polishloop3. Tom said Go on t-polish2-vibe (12-05). The free part of his reel notes shipped as polishloop3a; this build writes the paid part's first step and nothing in the game changes.
+
+- **Batch 2, pictures** (`data/studio-requests.json` batch-02, card t-polish3-pics, Nano Banana edit, $0.04 each, 14 pictures, about $0.56, cap $0.73 with the 30 percent redo allowance): Tom's sheepish shrug and his smug face for the counter (each with a mouth-open copy), Tom holding a microphone with his eyebrows raised and no crossed arms (and its mouth-open copy), the red suitcase made whole, a classic hotel door, the DO NOT DISTURB hanger, the gate agent desk, the no-flying sign as a rubber stamp print, a normal airplane staircase with a red carpet (down and folded up), and Tom stepping out of the car (the last picture of the getting-out clip). Every picture is an edit of a picture already in the repo (Tom's grey idle anchor or the move's current stage picture), so nothing is drawn from text alone. `studiogen.py --check` passes.
+- **What comes after his two taps** (card c-polishloop4): the pictures checked by a fresh critic on one contact sheet, then the clips (the shrug, the microphone pose, the car through its whole part, the staircase) and their matte, each step on a priced card; then the moves wired and the polish loop run again.
+- **Voice:** t-polish2-voice now asks for four lines: the two Baggage Blockade lines, Million Miler Perks! and a new take of Your flight is canceled. Enjoy the terminal. with a laugh.
+- **Process notes:** claude/studio/polish-loop.md section 10 (round 2 of all six moves) and 11; the ledger in claude/animation-studio.md section 8.
+- **Tests:** `python3 tools/art-library/studiogen_test.py`, `python3 tools/board_studio_test.py`, `python3 tools/board_check.py`. Full game test skipped: no file the game loads changed.
+
 ## polishloop3a (2026-12-05): your reel notes made real for free on all six Frequent Flier moves; each went one more round of the polish loop
 
 Card c-polishloop3, Tom's reel notes of 12-05 16:37 (t-polish2-reel; rules E35 to E48 of Tom's eye). One build for the six moves, not one each: the fixes share the stage engine (engine/b3-stage.js), the recorder and the move tests, so they could not be shipped apart without each build carrying half of the others. One screen size, 951 x 648. Nothing paid.

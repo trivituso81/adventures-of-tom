@@ -505,6 +505,226 @@
      "max": 0.33
     }
    ]
+  },
+  "batch-02": {
+   "title": "Batch 2: Frequent Flier, Tom's reel notes (pictures first): the shrug and smug faces, the microphone pose, the red suitcase, hotel door, DO NOT DISTURB hanger, gate agent desk, rubber stamp, airplane staircase and Tom getting out of the car",
+   "card": "t-polish3-pics",
+   "cap": 0.73,
+   "jobs": [
+    {
+     "n": 1,
+     "step": "pictures",
+     "name": "studio-tom-bb-shrug",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "A small sheepish shrug: both shoulders raised a little, both forearms out to the sides at waist height with the palms turned up and open, elbows bent close to his body. Brows pinched up in the middle, eyes glancing toward the left edge, a lopsided guilty smile with lips closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 2,
+     "step": "pictures",
+     "name": "studio-tom-bb-shrugtalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 1
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 3,
+     "step": "pictures",
+     "name": "studio-tom-bb-smug",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both arms hang relaxed at his sides. Chin lifted a little, one brow raised, eyes half closed looking toward the left edge, a closed smug smile as if he has just won an argument. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 4,
+     "step": "pictures",
+     "name": "studio-tom-bb-smugtalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 3
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 5,
+     "step": "pictures",
+     "name": "studio-tom-fc-mic",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a black handheld microphone in the forward hand, the one without the wristwatch, the microphone just in front of his mouth, elbow bent. The wristwatch hand rests flat, palm down, at waist height in front of him as if on a counter. Both eyebrows raised high, eyes open looking toward the left edge, lips closed. His arms are not crossed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 6,
+     "step": "pictures",
+     "name": "studio-tom-fc-mictalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 5
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 7,
+     "step": "pictures",
+     "name": "studio-prop-redsuitcase",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-bagred.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same red hard-shell suitcase, whole and complete, standing upright: its whole body solid red from top to bottom, its handle and its wheels, nothing cut away or see-through. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 8,
+     "step": "pictures",
+     "name": "studio-prop-hoteldoor",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-suitedoor.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one tall classic hotel room door at the same size and position: warm dark wood with raised panels, a brass lever handle at the left side and a small brass number plate near the top. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 9,
+     "step": "pictures",
+     "name": "studio-prop-dndhanger",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with one classic hotel door hanger: a tall card with rounded corners and a round hole near the top for a door handle, bright red with the white words DO NOT DISTURB in bold letters. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 10,
+     "step": "pictures",
+     "name": "studio-prop-gatedesk",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-podium.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as an airport gate agent desk seen from the front: a waist-high counter with a light grey front panel and a dark top, a small computer screen and a short gooseneck microphone on the top. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 11,
+     "step": "pictures",
+     "name": "studio-prop-stampprint",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint the same no-flying sign (an airplane inside a circle with a slash) as a rubber stamp print: one red ink colour only, uneven ink with small gaps and speckles, slightly smudged edges and a thick stamped border, tilted a little. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 12,
+     "step": "pictures",
+     "name": "studio-prop-airstairs",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-airstairs.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as a normal airplane boarding staircase seen from the side: white metal stairs with a handrail on each side on a small wheeled base, with a red carpet running down the middle of the steps. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 13,
+     "step": "pictures",
+     "name": "studio-prop-airstairs-up",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 12
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same staircase with its stairs folded up, pointing up at a steep angle above the base. Nothing else changes. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 14,
+     "step": "pictures",
+     "name": "studio-prop-car-tomout",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-porscheopen.png"
+      },
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "The man of the second picture (the same face, clothes and size) steps out of the open rear door of this car: one foot on the ground in front of the door, one hand on the door frame, chin lifted, a confident smile. The car stays exactly as it is. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    }
+   ]
   }
  }
 }

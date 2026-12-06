@@ -19294,14 +19294,14 @@
   },
   {
    "id": "t-polish2-voice",
-   "title": "Record Tom's two Baggage Blockade lines",
+   "title": "Record Tom's four Frequent Flier lines",
    "theme": "Voice Clips",
    "lane": "tom",
    "col": "up",
    "ask": "voice",
-   "next": "ADMIN > VOICE LIBRARY: open the two lines with the buttons below and record them the way you recorded Go away and the others: I may have overpacked. (Baggage Blockade, said as one bag drops on each word, the biggest on overpacked) and See? This is why I pack extra. (its counter, smug, as if you have just won an argument about packing). Keep one take each and press Send my takes to Claude. Until then the game says them with the computer voice.\n\nTwo more lines come to this card with c-polishloop3: Million Miler Perks! (said while the Capstone banner shows) and your new take of Your flight is canceled. Enjoy the terminal. with a laugh at the end (the game puts the loudspeaker sound on it). Record all four together once they appear here.\n\nYour answer opens c-polishloop3 (the second rounds of these moves).",
+   "next": "ADMIN > VOICE LIBRARY: open the four lines with the buttons below and record them the way you recorded Go away and the others, keep one take each and press Send my takes to Claude. Until then the game says the new ones with the computer voice.\n\n| Line | Move | How |\n|---|---|---|\n| I may have overpacked. | Baggage Blockade | one bag drops on each word, the biggest on overpacked |\n| See? This is why I pack extra. | its counter | smug, as if you have just won an argument about packing |\n| Million Miler Perks! | Million Miler Perk, while the Capstone banner shows (1 s) | a proud announcement |\n| Your flight is canceled. Enjoy the terminal. | Flight Canceled, a new take | as before, Enjoy the terminal louder, and a laugh at the end; the game adds the loudspeaker sound and ends the move right after it |\n\nYour takes open c-polishloop4 (the second rounds of these moves with your voice).",
    "blocks": [
-    "c-polishloop3"
+    "c-polishloop4"
    ],
    "created": "2026-12-05",
    "changed": "2026-12-05",
@@ -19319,6 +19319,20 @@
       "b|tom|See? This is why I pack extra."
      ],
      "label": "See? This is why I pack extra."
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|tom|Million Miler Perks!"
+     ],
+     "label": "Million Miler Perks!"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|tom|Your flight is canceled. Enjoy the terminal."
+     ],
+     "label": "Your flight is canceled. Enjoy the terminal."
     }
    ],
    "chat": {
@@ -19333,6 +19347,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (16:37) asked for a voice-over on the Capstone banner and said he can update the Flight Canceled take with a laugh: both come to this card with c-polishloop3."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "polishloop3: Million Miler Perks! is in the game, said while the Capstone banner shows (computer voice until recorded), and the new take of Your flight is canceled. Enjoy the terminal. with a laugh is asked here; this card now opens c-polishloop4."
     }
    ]
   },
@@ -19344,11 +19362,11 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: Tom's reel notes, then second rounds",
-   "next": "Tom's reel notes of 12-05 16:37 are the work list (all in Tom's eye as E35 to E48). The free fixes start now; the paid parts wait for t-polish2-vibe and the takes for t-polish2-voice.",
+   "next": "Done (polishloop3a, polishloop3): every free fix of Tom's reel notes is in the game and each move went one more round of the critique loop; all six STOPPED on the stop-loss, and what is left is pictures and clips. The paid batch's first step (14 pictures, about $0.56) is on t-polish3-pics; c-polishloop4 checks them, makes the clips and matte through two more priced cards, wires the moves and runs the loop again.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
-   "after": "t-polish2-reel",
+   "after": "t-polish3-pics",
    "prompt": {
     "what": "Makes Tom's reel notes of 12-05 16:37 real on the six Frequent Flier moves: the free fixes first, then the paid batch through his priced card, then each move back through the polish loop to a PASS or a STOP.\nSpends only through Tom's priced taps.",
     "before": [
@@ -19376,6 +19394,14 @@
     {
      "d": "2026-12-05",
      "t": "Part shipped as polishloop3a: your reel notes made real for free on all six Frequent Flier moves; each went one more round of the polish loop"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Result (polishloop3a): free fixes of all six moves, one build because they share the stage engine. Reserve Card Flex: mouth moving while he says Do you take AmEx? (a lip-sync pair, the open mouth made in code from the card-up picture), no ribbon or puffs, a painted burst with the square burst off, NOT ON THE LIST as the status pill, 4.00 s. Baggage Blockade: a slide instead of the run; the bags now draw with Tom's Fork (a lasting thing matches its status's Fork ids) and the recorder plays the reel's Ranks and Forks. Overweight Bag Bash: arms down 1.0 s earlier. Suite Door Slide: the doors behind the family standing in front of Tom and standing until SUITE DOOR wears off; the font DO NOT DISTURB removed. Flight Canceled: the loudspeaker sound on his line (band-pass and echo, louder from Enjoy the terminal), slower and longer sound waves, the move ends right after terminal (6.1 s with today's take). Million-Miler Transfer is now Million Miler Perk: every Capstone banner has the turn label's look, its title level with the bust and fully on screen, and says Million Miler Perks! (computer voice until recorded)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Critique round 2 of each move (fresh critic each): all STOPPED on the stop-loss. Gains: Reserve Card L4 2 to 5, L10 3 to 6, L11 2 to 6; Million Miler L11, L12 3 to 4, L14 4 to 5. What is left is the paid pictures and clips (shrug, smug, microphone pose, doors, hanger, desk, stamp, staircase, car) and a few free fixes listed on c-polishloop4. Batch 2 pictures written (data/studio-requests.json batch-02): 14 pictures, about $0.56, cap $0.73, on t-polish3-pics."
     }
    ],
    "chat": {
@@ -19739,6 +19765,69 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-polish3-pics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Frequent Flier batch 2: make 14 pictures (about $0.56)",
+   "next": "Tap the one button on this card, 'Make the pictures (14 pictures)', then tap it again to confirm (at most $0.73). You said Go on t-polish2-vibe; this is its first step. The studio-gen Action makes the pictures in a few minutes and closes this card by itself, then c-polishloop4 checks them, writes the clips and matte steps (two more priced cards like this one), wires the moves and runs the loop again. Nothing to copy or paste.\n\n| Move | Pictures |\n|---|---|\n| Baggage Blockade | your sheepish shrug (mouth closed and open), your smug face for the counter (closed and open), the red suitcase made whole |\n| Suite Door Slide | a classic hotel door, the DO NOT DISTURB hanger |\n| Flight Canceled | you holding a microphone, eyebrows raised, no crossed arms (closed and open), the gate agent desk, the no-flying stamp as a rubber stamp print |\n| Million Miler Perk | a normal airplane staircase with a red carpet (down and folded up, for its clip), you stepping out of the car (the last picture of the getting-out clip) |",
+   "steps": [
+    "Open this card on the board and find the button 'Make the pictures (14 pictures)'.",
+    "Tap it once, then again within 4 seconds to confirm (about $0.56, at most $0.73).",
+    "Nothing more. When the pictures are made this card closes by itself and c-polishloop4 gets them checked."
+   ],
+   "blocks": [
+    "c-polishloop4"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "studio": {
+    "batch": "batch-02",
+    "steps": [
+     "pictures"
+    ],
+    "cap": 0.73,
+    "done_when_made": true
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop3 (card c-polishloop3): the first paid step of the Vibe batch Tom said Go to on t-polish2-vibe (12-05). Clips and matte come after the pictures are checked, each on its own priced card."
+    }
+   ]
+  },
+  {
+   "id": "c-polishloop4",
+   "tag": "polishloop4",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
+   "next": "Waits for t-polish3-pics (the 14 pictures). Then: check them, write the clips and matte steps on two priced cards, wire each move by section 13, and run the critique loop to PASS or STOP; Tom's takes (t-polish2-voice) when they come.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Finishes the Frequent Flier Vibe after Tom's reel notes: checks batch 2's pictures, writes the clips and matte steps as priced cards, wires the six moves with the new pictures and clips, and runs each move through the polish loop to a PASS or a STOP.\nSpends only through Tom's priced taps.",
+    "before": [
+     "Tap the two buttons on t-polish3-pics (14 pictures, about $0.56).",
+     "Optional: record the four lines on t-polish2-voice."
+    ],
+    "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
+    "effort": "high (six moves, a paid batch in three steps, wiring by section 13 and the critique loop; the steps are written)",
+    "text": "Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (sections 2, 5, 10 and 11 first), claude/animation-studio.md sections 5, 6, 7, 8 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json (E35 to E48 are Tom's reel notes of 12-05 16:37), the beat sheets in claude/studio/beats/ and their logs in claude/studio/polish/ (round 2 of each is the newest), docs/CHANGES.md polishloop3a and polishloop3, then cards c-polishloop4, c-polishloop3, t-polish2-reel (Tom's full note), t-polish3-pics and t-polish2-voice in data/board.json. Your first push is the commit board: start c-polishloop4. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. Step 1, the pictures: python3 -I tools/art-library/studiogen.py --pull --out tools/shots/polish/batch-02, download the 14 pictures of data/studio-requests.json batch-02, fit and region-paste the Tom poses (animation-studio.md section 6), and have a fresh general-purpose critic compare every face, pose and prop with its prompt and Tom's notes on one contact sheet; a picture under the bar gets one smaller change (raise its rev) on ONE priced card. Step 2, the clips and matte (only after the pictures pass): write them into batch-02 with studiocheck.estimate (H3 Max, first and last frame on two different pictures, physical motion words only): the shrug clip from the standing idle into the shrug (played backward for the shrug down), Tom from standing into the microphone pose (played backward at the end), the car through its whole part (arriving from the distance from tom-porschefront.png, the skid to a stop side-on into tom-porsche.png, and Tom getting out from tom-porscheopen.png to the picture of him stepping out), and the staircase swinging down from folded up to landed; then the matte of every clip; one Tom card with studio steps clips and matte (or two cards, one per step), price first, done_when_made. A session never runs a paid job. Step 3, wire each move by section 13 (bake from the lossless matte, talk copies for the mouth, stage objects with bake_stage.py) and keep everything polishloop3a made free: Reserve Card Flex as it is (its card is small; L7 needs Tom's word before the card changes size), Baggage Blockade's shrug in place of the idle stand-in and the counter's smug face, the red suitcase in place of the HEAVY roller; Suite Door Slide's hotel doors (both lasting doors and the rolls) and the DO NOT DISTURB hanger that attaches to the doors after they close and stays with them (rule E38), the right door's open stop inside the screen (round 2 L10: it stands at the right edge); Flight Canceled's gate agent desk in place of the podium, the microphone pose for the whole line (rule E42), the rings starting at the microphone (round 2 L8), the rubber stamp; Million Miler Perk's car as video through its whole part including Tom getting out, the staircase as a clip and the existing carpet sliding out to Tom after it lands (rule E47). Free fixes the round 2 critics found, to make when the pictures are in: Baggage Blockade's spot covers Grace (timing.forward), its counter's code ball and square burst (timing.spark false on the later moment), the counter's contact on the frame the bag touches; Million Miler's impact frame shows the monster as a flat cream silhouette and the stairs hang in the air over the small monsters. Overweight Bag Bash (round 2): its last second is still since the arms come down earlier (L3), and its hit shows the engine's square burst (rule E36: timing.spark false and a painted burst on the contact frame); his note of the reel stays. Tom's takes, when they arrive (t-polish2-voice): merge them, run tools/clip-bake/lipsync_env.py for each, and set Flight Canceled's length from the new take with its laugh (rule E44: the move ends right after it; the loudspeaker sound is played by engine/speech.js VOICE_FX and finds the louder part by itself). Then the critique loop of polish-loop.md section 5 on each move (record, --later for Baggage Blockade and Suite Door Slide, loop.py facts, packet, a fresh general-purpose critic every round, score with --changed, the smallest free change) to PASS or STOP, update the beat sheets (Tom's reel notes changed Flight Canceled's ending, Suite Door's doors and Overweight Bag Bash's hold), the ledger (animation-studio.md section 8) and polish-loop.md section 10, and write ONE reel card (ADMIN > BATTLE LAB > SOLO > TOM > REEL: FREQUENT FLIER, ask play, where phone) with each move's lowest line. Every note Tom gives goes into Tom's eye the same day. Tests: the tests of every file you touch, python3 -I tools/polish/kit_test.py, python3 -I tools/polish/reel_test.py, python3 -I tools/capbanner_test.py, python3 tools/art-library/studiogen_test.py, python3 tools/smoke.py when game data changed, python3 tools/board_check.py. Write a docs/CHANGES.md heading per build (polishloop4a and so on, the last one polishloop4), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop3 (card c-polishloop3): the rest of Tom's reel notes, which need the paid batch (he said Go on t-polish2-vibe)."
+    }
+   ]
   }
  ],
  "sessions": [
