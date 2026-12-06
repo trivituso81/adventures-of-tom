@@ -20755,6 +20755,10 @@
     {
      "d": "2026-12-05",
      "t": "polishloop5c: his notes made free and written into Tom's eye (E50, E51, E52; E30, E42, E44): the old suite doors back with the hanger, Flight Canceled without the stamp and built on six growing waves (boom at the end of terminal, 5.30 s), Bag Bash and Blockade at Tom's spot. The car hand-off fix is ready as a free end picture for the remade getting-out clip; the crossed arms wait for the remade microphone clip. Not recorded or scored."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop5c: your notes of 21:17: the old suite doors are back with the DO NOT DISTURB hanger, Flight Canceled is about the sound waves (no stamp), Bag Bash and Baggage Blockade stay at Tom's spot"
     }
    ],
    "chat": {
@@ -21332,6 +21336,21 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
+   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
+   "first": "2026-12-05T19:58:05-08:00",
+   "last": "2026-12-05T21:35:51-08:00",
+   "tags": [
+    "polishloop5a",
+    "polishloop5b",
+    "polishloop5c"
+   ],
+   "cards": [
+    "c-polishloop5",
+    "t-polish5-fix"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
    "title": "Script Studio: the 5-stage writing pipeline",
    "first": "2026-12-05T18:54:52-08:00",
@@ -21411,20 +21430,6 @@
     "c-idlerate1",
     "c-guardidlerate1",
     "c-guardidlerate2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
-   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "first": "2026-12-05T19:58:05-08:00",
-   "last": "2026-12-05T20:48:13-08:00",
-   "tags": [
-    "polishloop5a",
-    "polishloop5b"
-   ],
-   "cards": [
-    "c-polishloop5",
-    "t-polish5-fix"
    ]
   },
   {
@@ -26078,41 +26083,6 @@
     "c-menu4",
     "t-menu4play"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEfBtn2SmTzAcqk7uA",
-   "title": "Video History rebuilds itself after every video run",
-   "first": "2026-11-22T05:32:52Z",
-   "last": "2026-11-22T05:34:52Z",
-   "tags": [
-    "videohist2"
-   ],
-   "cards": [
-    "c-videohist-auto"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH6de9RdduXtZtnif5",
-   "title": "Fix the stopped video tom-blockade",
-   "first": "2026-11-22T05:17:58Z",
-   "last": "2026-11-22T05:20:11Z",
-   "tags": [
-    "wanstop-tom-blockade-r3"
-   ],
-   "cards": [
-    "c-wanstop-tom-blockade-r3",
-    "t-movefun-gen"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEJ9MnPb7xooquuzBC",
-   "title": "Fix the stopped video grace-cubepop",
-   "first": "2026-11-22T05:17:01Z",
-   "last": "2026-11-22T05:17:32Z",
-   "tags": [],
-   "cards": [
-    "c-wanstop-grace-cubepop-r4"
-   ]
   }
  ],
  "seen": {
@@ -26266,8 +26236,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "64ee43427428fb924a093f8d14ee2103061b33b5",
- "synced_at": "2026-12-06T05:14:38+00:00",
+ "synced": "dcc476fcbe0a96933767b641b437a0f859fd1ce2",
+ "synced_at": "2026-12-06T05:36:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
