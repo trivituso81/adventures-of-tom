@@ -20365,6 +20365,35 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-polishfix1",
+   "tag": "polishfix1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Frequent Flier: bag pile, doors back, arms down sooner",
+   "next": "Building now in this conversation.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: c-polishloop4",
+   "prompt": {
+    "what": "Tom's notes of 12-05 18:26 on three Frequent Flier moves, made free.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Opus 5.5 (row D)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The polish loop) and card c-polishfix1 in data/board.json. Tom (12-05 18:26): \"in baggage blocked the baggage stacks unnaturally. they should all be overlapping eachother anutrally. also i made a bad call before - the doors should not always be displayed after using suite door slide - we should revert to the previous behavior. but i like how when acharacter is hit the doors fade in/out - dont change this. i do like when they intially appear that they dont cover grace in front of him anymore though so keep that behavior. overweight bag bash, they need to come down like a second after the bag pushes forward, so much earlier. What about all the other feedback i provided? animations and art changes etc\" Baggage Blockade: the bags overlap in a natural pile. Suite Door Slide: the doors go away at the end of the move again, keep the mover layer and the fade on a hit. Overweight Bag Bash: arms down about a second after the bag leaves his hands. Tests of each move, smoke, ship with tag polishfix1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (18:26, in chat): in baggage blocked the baggage stacks unnaturally. they should all be overlapping eachother anutrally. also i made a bad call before - the doors should not always be displayed after using suite door slide - we should revert to the previous behavior. but i like how when acharacter is hit the doors fade in/out - dont change this. i do like when they intially appear that they dont cover grace in front of him anymore though so keep that behavior. overweight bag bash, they need to come down like a second after the bag pushes forward, so much earlier. What about all the other feedback i provided? animations and art changes etc"
+    }
+   ]
   }
  ],
  "sessions": [
