@@ -20783,6 +20783,33 @@
       "why": "",
       "at": "2026-12-06T03:54:51Z",
       "charged": true
+     },
+     "17": {
+      "n": 17,
+      "name": "studio-car-arrive",
+      "step": "clips",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab54942/sFm_fkRHwM5r30z1PZ2rG_minimax-h3.mp4",
+      "file": "results/batch-02/studio-car-arrive.mp4",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "settings": {
+       "resolution": "768P",
+       "prompt_expansion_mode": "disabled",
+       "duration": 2.0,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.1866,
+      "charge_basis": "estimate, $0.08: the higher of the planned unit price and fal's own ($0.08) times 2.333 s. fal reports no charge; fal billing has the real one.",
+      "secs": 2.333,
+      "w": 1152,
+      "h": 768,
+      "fps": 24.0,
+      "frames": 56,
+      "why": "",
+      "at": "2026-12-06T03:55:01Z",
+      "charged": true
      }
     }
    },
