@@ -19637,7 +19637,7 @@
   },
   {
    "id": "c-graceidle1",
-   "tag": "graceidle1",
+   "tag": "graceidle1b",
    "lane": "claude",
    "col": "done",
    "theme": "Battle Animations",
@@ -19673,6 +19673,10 @@
     {
      "d": "2026-12-05",
      "t": "Shipped as graceidle1: Grace's battle idle no longer looks jerky"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"now shes blinking super slwoly\". Cause: the blink plays at the same pace as her head sway (about 1.5 s). Speeding the blink frames only; tag graceidle1b."
     }
    ],
    "done": "2026-12-05"
