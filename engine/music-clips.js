@@ -172,24 +172,32 @@ function mcMoveMusic(id,on) {
 { const w=sfx.win,l=sfx.lose;
   sfx.win=function() { if(MC.lastWant==='ns_boss'&&mcJingle('ns_win')) return; if(mcJingle('victory')) return; return w.apply(this,arguments); };
   sfx.lose=function() { if(mcJingle('defeat')) return; return l.apply(this,arguments); }; }
-// Level-up on the victory card: the baked jingle plays once per card, after the victory jingle ends, instead of the synth chime.
-{ const lc=sfx.levelChime; MC.lvUntil=0;
+// Level-up on the victory card (levelup1, Tom 2026-12-05 22:39): the baked jingle plays once for each person who levelled (the card calls this at the start of that person's turn in its level-up sequence,
+// engine/feel.js b7ShowCard), in place of the synth chime. A jingle still playing is stopped first, so two never overlap. mcLevelLeft is how many seconds the baked jingle has left (0: none is playing, the synth chime
+// played or sound is off); mcLevelStop cuts it (a tap skips the sequence). A victory jingle still playing is waited for.
+{ const lc=sfx.levelChime; MC.lvSrc=null; MC.lvEnd=0;
   sfx.levelChime=function() {
-    const c=sound.ctx;
+    const c=sound.ctx; mcLevelStop();
     if(c&&battle.active&&MC.jingleDone&&music.on&&sound.enabled&&!document.hidden&&mcOk('levelup')) {
       const buf=mcBuf('levelup'),dest=mcChain();
       if(buf&&dest) {
-        if(c.currentTime<MC.lvUntil) return;
         const wait=MC.jingle?Math.max(0,MC.jingle.end-c.currentTime):0,t=c.currentTime+wait+.1;
         const src=c.createBufferSource(),g=c.createGain(); src.buffer=buf; src.connect(g); g.connect(dest); src.start(t);
-        src.onended=()=>{ try { g.disconnect(); } catch(e) {} };
-        MC.lvUntil=t+buf.duration;
+        src.onended=()=>{ try { g.disconnect(); } catch(e) {} if(MC.lvSrc===src) { MC.lvSrc=null; MC.lvEnd=0; } };
+        MC.lvSrc=src; MC.lvEnd=t+buf.duration;
         return;
       }
       mcLoad('levelup');
     }
     return lc.apply(this,arguments);
   }; }
+function mcLevelLeft() { const c=sound.ctx; return c&&MC.lvSrc&&MC.lvEnd?Math.max(0,MC.lvEnd-c.currentTime):0; }
+function mcLevelStop() { const s=MC.lvSrc; MC.lvSrc=null; MC.lvEnd=0; if(s) { try { s.stop(); } catch(e) {} } }
+// levelup1: seconds the victory jingle (or Brain Freeze's win jingle) has left, 0 when none plays: no jingle loaded, sound or music off, the page hidden. The victory card waits for it (engine/b3-ui.js b3WinWait).
+function mcJingleLeft() {
+  const c=sound.ctx,J=MC.jingle; if(!c||!J||J.move||!music.on||!sound.enabled||document.hidden) return 0;
+  return Math.max(0,J.end-c.currentTime);
+}
 
 // ---------- Tick ----------
 function clipTick() {
@@ -233,4 +241,4 @@ function clipTick() {
   return true;
 }
 
-if(window.__LE) Object.assign(window.__LE,{MC,MC_TRACKS,clipTick,clipWanted,mcMoveMusic});
+if(window.__LE) Object.assign(window.__LE,{MC,MC_TRACKS,clipTick,clipWanted,mcMoveMusic,mcLevelLeft,mcLevelStop,mcJingleLeft});

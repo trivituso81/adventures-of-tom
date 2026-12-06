@@ -50,3 +50,11 @@ Tom: "i think we should move all the current victory animations into the level u
 | D. Victory pilot (Tom, Arms Folded): picture, clip, matte, bake | Claude, card c-victory-pilot, with Tom's taps on a studio card | B and C |
 | E. Batches of three, then the last five, each with a grey anchor first | same | D plays right in a won fight |
 | F. Tom plays a real fight on the iPhone | Tom | A, B and D |
+
+## Built: part A (levelup1, 2026-12-05)
+
+| Step | State |
+|---|---|
+| A. Engine: gate on music, sequence, `levelup` state, stand-in, tests | Shipped as levelup1 (card c-levelup1). `b3WinWait` waits for the victory jingle; `b7ShowCard` runs the one-at-a-time sequence; `body:<owner>:levelup` is a standard state; a person with no video keeps the idle loop and the game-drawn glow |
+| Calls kept | One shared level-up jingle (`MC_TRACKS.levelup`, 4.1 s); a tap skips to the finished card; a turn with no jingle and no video lasts 1.8 s (`B3_LEVELUP_GLOW`) |
+| For c-levelup-swap | A baked clip registers as `body:<owner>:levelup` in `data/moves/` (spec `{body:{clip:<id>}}`); the sequence plays it once from its first picture and holds its last. Its length sets the turn when it is longer than the jingle. The backward lead-in from the victory stance (Tom's 12-05 23:05 change) is NOT built here: the turn starts straight on the levelup clip's first picture (`b3cMemberFrame`, engine/b3-clips.js). The test registers a stand-in with `msSet` (tools/levelup_test.py) |

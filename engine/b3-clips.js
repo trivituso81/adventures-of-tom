@@ -14,6 +14,7 @@ const B3C_KEEP=4500;   // ms a clip stays wanted after it was last asked for
 // PROOF: GRACE'S GUARD (VIDEO), engine/b3-lab.js). Only for that one fight.
 function b3cOver(owner) { const O=B3C.over; return O&&typeof B3!=='undefined'&&B3.active&&B3.F===O.F?O.map[owner]||null:null; }
 // The clip id for an owner (a family member's or a monster's id) in a state, or null.
+// levelup1: `levelup` is a standard state beside victory (B3_STD_STATES, data/b3-clips.js); body:<owner>:levelup has no spec until that person's video is made, so this answers null and the level-up turn keeps the idle loop and the glow.
 function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||msStateClip(owner,state); return id&&BCLIPS[id]?id:null; }
 // cutdraft1 (Tom 2026-11-30: "i should be able to preview something immediately after editing it"): a spec may cut a clip (`body.cut`, the recipe the Cut tab of the Battle Guide builds):
 //   {n, lo, hi, hit, parts:[{from,to,speed,hold,name,del}]}  n is how many pictures the clip had when the cut was made, lo and hi the first and last picture kept, parts cover 0..n-1 one after
@@ -256,6 +257,10 @@ function b3cMemberFrame(u,vu,t,B) {
   if(vu.ko) { const C=b3cGet(u.id,'ko',8000); if(!C) return null; return b3cOnce(C,B&&B.kind==='ko'?(t-B.t0)*1000:C.dur); }   // plays from the moment they went down, then holds its last picture
   if(B&&B.kind==='cs') { const C=B.C||BCLIPS[B.id]; b3cWant(B.id,3000); return C&&bclipReady(B.id)?b3cOnce(C,(t-B.t0)*1000):null; }
   if(B) return null;   // a painted pose or a path is playing
+  // levelup1: this person's turn in the level-up sequence: their level-up video plays once from its first picture and holds its last (it ends on the standing pose); with no such video, or until it is loaded, their idle loop.
+  if(B3P.lv&&B3P.lv.key===u.key) { const L=B3P.lv;
+    if(b3cOf(u.id,'levelup')) { const C=b3cGet(u.id,'levelup',9000); if(C) { if(L.at==null) L.at=t; L.clip=C.dur/1000; return b3cOnce(C,(t-L.at)*1000); } }
+    const I=b3cGet(u.id,'idle',9000); return I?bclipLoopFrame(I,t*1000+(B3C_IDLE_SET[u.id]?0:u.slot*700)):null; }
   if(B3P.cheer||B3P.cheerKey===u.key) { const C=b3cGet(u.id,'victory',9000); if(!C) return null; if(B3P.cheerAt==null) B3P.cheerAt=t; return b3cOnce(C,(t-B3P.cheerAt)*1000); }
   const guard=b3cGuarding(u)?b3cGet(u.id,'guard'):null;
   if(guard) return bclipLoopFrame(guard,t*1000+u.slot*700);

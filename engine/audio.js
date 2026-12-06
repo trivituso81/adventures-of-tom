@@ -137,7 +137,7 @@ function rebuildAudio() {
   const old=sound.ctx; if(!old) return;
   sound.stale=false; sound.bad=0; sound.lastT=null; sound.wasRunning=false;
   try { if(typeof music!=='undefined') { music.eng=null; music.cur=null; music.ducked=false; music.duckUntil=0; music.session=null; } } catch(e) {}
-  try { if(typeof MC!=='undefined') { MC.out=null; MC.duck=null; MC.cur=null; MC.old=[]; MC.ducked=false; MC.lastWant=undefined; MC.lvUntil=0; MC.loading.clear(); } } catch(e) {}
+  try { if(typeof MC!=='undefined') { MC.out=null; MC.duck=null; MC.cur=null; MC.old=[]; MC.ducked=false; MC.lastWant=undefined; MC.lvSrc=null; MC.lvEnd=0; MC.loading.clear(); } } catch(e) {}
   try { if(typeof DV!=='undefined') { DV.src=null; DV.playing=false; DV.token=(DV.token||0)+1; } } catch(e) {}
   sound.ctx=null;
   try { buildAudio(); } catch(e) { sound.ctx=null; return; }

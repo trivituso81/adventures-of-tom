@@ -21462,9 +21462,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Level-up sequence on the victory card",
-   "next": "Not started. Builds the engine side: the victory card waits for the victory music, then each person who levelled gets their level-up video and the level-up jingle, one at a time in party order. Plan: claude/levelup-plan.md.",
+   "next": "Shipped levelup1 (engine only, nothing was made): the victory card waits for the victory music; each person who levelled then takes one turn in party order with the level-up jingle and a glow the game draws (their levelup video once one exists, the idle loop until then); a tap skips to the finished card. Waiting on your look: card t-levelupplay. Next for Claude: c-levelup-swap (moves the nine victory videos into levelup).",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "blocks": [
     "c-levelup-swap"
    ],
@@ -21494,12 +21494,17 @@
     {
      "d": "2026-12-05",
      "t": "Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Nothing in this card changes: the levelup state, the sequence and the stand-in are still needed. The move of the victory videos into levelup is the next card, c-levelup-swap (victoryswap1)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Built levelup1 part A: card waits for the victory jingle, level-up sequence (one person at a time, one chime and one turn each, tap skips), levelup state with idle loop and glow when there is no video. levelup, battlefix and winitem tests and smoke pass; learnup and the Battle Guide test keep failures that also happen on the code before this change."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
     "opening": "pasted by Tom from the board"
-   }
+   },
+   "after": "t-levelupplay"
   },
   {
    "id": "c-levelup-beats",
@@ -22033,6 +22038,26 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-levelupplay",
+   "title": "Play a fight on your phone and judge the level-up turns",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open the game, RELOAD, and check the build chip top left says levelup1. Then win fights (CHAPTERS > Chapter 2 is a good place) until a row on the victory card says LEVEL UP!. With the sound on, look and listen for: (1) the family cheers and the victory music finishes BEFORE the card opens; (2) the bars fill together, then each person who levelled lights up on the card one at a time from the top, with a golden glow around them on the battle screen and the level-up music once for each; (3) nobody has a level-up video yet, so each person stands in their idle loop inside the glow, so judge whether the glow looks right; (4) tap the card in the middle of it: it should jump to the finished card and the music should stop. Report anything off with the REPORT tab.",
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Added by c-levelup1: the one look and listen check for the level-up sequence; every yes or no fact (order, one chime each, wait for the music, skip) is tested by the session."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -20,7 +20,7 @@ const BN_PARTY=4;
 const BN_STEP=1/60, BN_SEED=0x5eed11, BN_PICTURE=1/24;   // a replay steps 1/60 s; "one picture" is 1/24 s, the rate the clips were made at
 // The preview fight waits for a video as long as it takes (the game gives up after 2.5 s and plays the default motion; that would show a move that is not the move).
 if(typeof B3C!=='undefined') B3C.waitMax=12;
-const BN_STATES={family:['idle','guard','hit','dodge','ko','victory','run','cast','give'],foe:['idle','hit','die']};   // the body states the preview plays
+const BN_STATES={family:['idle','guard','hit','dodge','ko','victory','levelup','run','cast','give'],foe:['idle','hit','die']};   // the body states the preview plays
 
 // movebench3: the golden record (tools/movebench/golden.py). BNG.rec is set only while bngRun records one animation; the game never reads any of it.
 const BNG={rec:null};
@@ -235,6 +235,7 @@ function bnPlayState(P,done) {
   else if(st==='dodge') { after(.5,()=>b3Show({t:'miss',tgt:key,why:'dodge'})); len=2.4; }
   else if(st==='ko'||st==='die') { after(.5,()=>b3Show({t:'ko',tgt:key})); len=3.6; }
   else if(st==='victory') { after(.5,()=>{ B3P.cheerKey=key; B3P.cheerAt=null; }); len=4.6; }
+  else if(st==='levelup') { after(.4,()=>{ b3LvBegin(key,u.id,3.6); }); after(4.1,()=>{ b3LvEnd(); }); len=4.2; }   // levelup1: one person's turn in the victory card's level-up sequence: their level-up video, or the idle loop when they have none, in the glow
   else if(st==='run') {
     const f=F.foes.find(x=>!x.ko),home=b3PartyHome(u),z=f?b3Spot(f.key):{sx:140,sb:home.base},D=B3_BODY;
     const keys=[{t:0,x:home.cx,y:home.base,f:D.idle},{t:.05,x:home.cx,y:home.base,f:D.dash},{t:.9,x:z.sx-8,y:z.sb,f:D.dash},{t:1.3,x:z.sx-8,y:z.sb,f:D.dash},{t:1.35,x:z.sx-8,y:z.sb,f:D.dash},{t:2.3,x:home.cx,y:home.base,f:D.dash},{t:2.35,x:home.cx,y:home.base,f:D.idle}];
@@ -307,6 +308,7 @@ function bnSample() {
       else bnSeg('video','pose'+B.kind,B.kind==='hit'&&B.guard?'Braced hit':B.kind==='dodge'?'Dodge':'Default motion','default',t);
     }
     if(cheer&&BN.on&&BN.P&&BN.P.state==='victory') bnSeg('video','cheer','Victory','video',t);
+    if(B3P.lv&&B3P.lv.key===BN.sub&&BN.on&&BN.P&&BN.P.state==='levelup') bnSeg('video',b3cOf(B3P.lv.id,'levelup')?'levelup':'lvidle',b3cOf(B3P.lv.id,'levelup')?'Level up':'No video yet: standing video',b3cOf(B3P.lv.id,'levelup')?'video':'need',t);
     if(BN.P&&BN.P.state==='guard'&&B3P.body[BN.sub]==null&&b3cGuarding&&b3cGuarding(u)) bnSeg('video','guard','Guard up','video',t);
     if(typeof B3G!=='undefined'&&B3G.run&&B3G.run.noVideo&&B3P.t<B3G.run.t0+(B3G.run.len||0)) bnSeg('video','novideo','No video yet: standing video','need',t);
   } else if(u) { bnSampleFoe(BN.sub,'video','');

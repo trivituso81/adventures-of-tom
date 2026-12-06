@@ -319,27 +319,72 @@ function b7ShowCard(R,done) {
     '<div class="b7-foot"><span>'+btEsc(R.foot||'HEART '+R.heart+'%')+'</span><span class="b7-tap">Tap to continue</span></div></div>';
   c.hidden=false; b7CardPlace(c);
   const tile=c.querySelector('.b7-itile'); if(tile&&typeof pbItemIcon==='function') tile.replaceChildren(pbItemIcon(R.drop.id));
-  B7.card={done,t0:performance.now()};
-  // XP bars tick up; a level up fills the bar, chimes, then carries on from empty.
-  const T=B7.cardTimers;
+  B7.card={done,t0:performance.now(),seq:null};
+  // XP bars tick up together; a member who levels shows full.
+  const T=B7.cardTimers,n=R.members.length;
   R.members.forEach((m,i)=>{
     const row=c.querySelector('.b7-row[data-i="'+i+'"]'),bar=row.querySelector('.b7-xp i');
     T.push(setTimeout(()=>{ bar.style.transition='width .55s ease-out'; bar.style.width=(m.ups?100:pct(m.lvl1,m.xp1))+'%'; },250+i*120));
-    if(m.ups) T.push(setTimeout(()=>{
-      sfx.levelChime(); row.classList.add('lvup'); row.querySelector('.b7-lv').textContent='Lv '+m.lvl1; row.querySelector('.b7-up').hidden=false;
-      const s=row.querySelector('.b7-rw'); if(s) s.hidden=false;
-      bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth;
-      bar.style.transition='width .45s ease-out'; bar.style.width=pct(m.lvl1,m.xp1)+'%';
-    },900+i*220));
   });
-  // learnup1: after the bars, each new move pops in with the fanfare, one after another (the JRPG "learned" moment).
-  const learns=[...c.querySelectorAll('.b7-learn')],at=1500+R.members.length*220;
-  learns.forEach((el,k)=>T.push(setTimeout(()=>{ el.hidden=false; el.classList.add('pop'); if(k===0) sfx.fanfare(); },at+k*450)));
-  // winitem1: an item won is read on the card, so the card holds until the player taps (the old ITEM GAINED banner held too) and plays the item jingle.
-  // learnup1: a card that announces a new move holds too.
-  if(R.drop&&items[R.drop.id]) { if(typeof pbSound!=='undefined') T.push(setTimeout(()=>pbSound.item(),450)); }
-  else if(learns.length) {}
-  else T.push(setTimeout(()=>b7CloseCard(true),B7.auto?3000:6500));
+  const learns=[...c.querySelectorAll('.b7-learn')],lvl=R.members.map((m,i)=>m.ups?i:-1).filter(i=>i>=0);
+  // What follows the bars and the level-up sequence. With no level up it is the old timeline from the card's opening (learnup1: the bars, then each new move pops in with the fanfare, one after another;
+  // winitem1: an item won is read on the card, so the card holds until the player taps and plays the item jingle; a card that announces a new move holds too). After a level-up sequence (levelup1) the same
+  // things start when the sequence is done or skipped, not before: the auto close and the drop and learn holds never run while someone is still levelling.
+  const after=late=>{
+    const at=late?400:1500+n*220;
+    learns.forEach((el,k)=>T.push(setTimeout(()=>{ el.hidden=false; el.classList.add('pop'); if(k===0) sfx.fanfare(); },at+k*450)));
+    if(R.drop&&items[R.drop.id]) { if(typeof pbSound!=='undefined') T.push(setTimeout(()=>pbSound.item(),late?150:450)); }
+    else if(learns.length) {}
+    else T.push(setTimeout(()=>b7CloseCard(true),late?(B7.auto?1800:5000):(B7.auto?3000:6500)));
+  };
+  if(!lvl.length) { after(false); return; }
+  // levelup1 (Tom 12-05 22:39: "each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from
+  // top of party to bottom"): once the bars are in, each member with ups, in the card's order (the party's), takes a turn on their own: the row lights, Lv steps, the bar refills, their level-up video plays on the
+  // battle screen (when they have one: the idle loop and the game-drawn glow when not) and the level-up jingle plays. The next person starts when both have ended. One video and one jingle per person even for
+  // two levels (Lv steps through both). A tap skips to the finished card and stops the audio (b7CloseCard).
+  const S={k:-1,timer:0,turn:[],cur:null,over:false};
+  const clearTurn=()=>{ for(const t of S.turn) clearTimeout(t); S.turn=[]; clearTimeout(S.timer); S.timer=0; };
+  const finishRow=i=>{ const m=R.members[i],row=c.querySelector('.b7-row[data-i="'+i+'"]'),bar=row.querySelector('.b7-xp i');
+    row.classList.remove('lvnow'); row.classList.add('lvup'); row.querySelector('.b7-lv').textContent='Lv '+m.lvl1; row.querySelector('.b7-up').hidden=false;
+    const w=row.querySelector('.b7-rw'); if(w) w.hidden=false; bar.style.transition='none'; bar.style.width=pct(m.lvl1,m.xp1)+'%'; };
+  const finish=skipped=>{
+    if(S.over) return; S.over=true; clearTurn(); B7.card.seq=null;
+    if(typeof b3LvEnd==='function') b3LvEnd();
+    if(typeof mcLevelStop==='function') mcLevelStop();
+    if(skipped) for(const i of lvl) finishRow(i); else if(S.cur!=null) c.querySelector('.b7-row[data-i="'+S.cur+'"]').classList.remove('lvnow');
+    after(true);
+  };
+  B7.card.seq=()=>finish(true);
+  const turn=()=>{
+    if(S.over) return;
+    if(S.cur!=null) { const m0=R.members[S.cur]; c.querySelector('.b7-row[data-i="'+S.cur+'"]').classList.remove('lvnow'); c.querySelector('.b7-row[data-i="'+S.cur+'"] .b7-lv').textContent='Lv '+m0.lvl1; }
+    S.k++; if(S.k>=lvl.length) { finish(false); return; }
+    const i=S.cur=lvl[S.k],m=R.members[i],row=c.querySelector('.b7-row[data-i="'+i+'"]'),bar=row.querySelector('.b7-xp i'),lvEl=row.querySelector('.b7-lv'),t0=performance.now();
+    row.classList.add('lvup','lvnow'); row.querySelector('.b7-up').hidden=false; { const w=row.querySelector('.b7-rw'); if(w) w.hidden=false; }
+    // Lv steps up one at a time (two levels: both numbers show), the bar emptying and refilling at each
+    const step=q=>{ lvEl.textContent='Lv '+Math.min(m.lvl1,m.lvl0+q); bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth; bar.style.transition='width .45s ease-out'; bar.style.width=(q<m.ups?100:pct(m.lvl1,m.xp1))+'%'; };
+    for(let q=1;q<=m.ups;q++) { if(q===1) step(1); else S.turn.push(setTimeout(()=>step(q),(q-1)*700)); }
+    sfx.levelChime();   // once for this person (engine/music-clips.js: the baked jingle, the synth chime when it cannot play)
+    // their video on the battle screen: only a standing member of a Battle 3 fight (a knocked out member shows the knock-out, Battle 2 has no level-up videos)
+    const U=typeof B3!=='undefined'&&B3.active&&B3.F&&typeof b3LvBegin==='function'?B3.F.party.find(p=>p.id===m.id):null,vu=U&&B3.view&&B3.view.u[U.key];
+    const cid=U&&vu&&!vu.ko&&typeof b3cOf==='function'?b3cOf(m.id,'levelup'):null;
+    if(cid) b3cWant(cid,9000);
+    const song0=typeof mcLevelLeft==='function'?mcLevelLeft():0;
+    const L=U&&vu&&!vu.ko?b3LvBegin(U.key,m.id,song0||B3_LEVELUP_GLOW):null;
+    // The turn ends when the jingle has ended and the video has played to its end; with neither it lasts B3_LEVELUP_GLOW seconds; a video that never loads is given up on after 5 s, and no turn lasts past 14 s.
+    const poll=()=>{
+      if(S.over) return; const el=(performance.now()-t0)/1000,song=typeof mcLevelLeft==='function'?mcLevelLeft():0;
+      let clipDone=true;
+      if(cid) { if(L&&L.at!=null&&L.clip) { clipDone=B3P.t-L.at>=L.clip+.1; L.dur=Math.max(L.dur||0,el+Math.max(0,L.clip-(B3P.t-L.at)),el+song); } else clipDone=el>5; }
+      const quiet=!cid&&song0<=0;   // nothing to wait for but the glow
+      if(L&&!cid) L.dur=Math.max(song0,B3_LEVELUP_GLOW);
+      if((clipDone&&song<=0&&(!quiet||el>=B3_LEVELUP_GLOW))||el>14) { turn(); return; }
+      S.timer=setTimeout(poll,60);
+    };
+    S.timer=setTimeout(poll,120);
+  };
+  // the bars finish filling (the last starts at 250+(n-1)*120 and takes .55 s), then the first turn
+  T.push(setTimeout(turn,250+(n-1)*120+550+250));
 }
 // winitem1 (Tom 2026-12-01): "I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory
 // interstitial ... a new segment at the bottom that contains a picture of the item gained and again all the details". The ITEM GAINED banner's
@@ -357,6 +402,8 @@ function b7ItemSeg(drop) {
 function b7CloseCard(force) {
   if(!B7.card) return;
   if(!force&&performance.now()-B7.card.t0<400) return;
+  if(!force&&B7.card.seq) { B7.card.seq(); return; }   // levelup1: a tap during the level-up sequence skips to the finished card (the next tap closes it)
+  if(B7.card.seq) B7.card.seq();   // a forced close in the middle of the sequence (a fight reset): stop its audio and the battle screen's turn first
   const f=B7.card.done; B7.card=null;
   for(const t of B7.cardTimers) clearTimeout(t); B7.cardTimers=[];
   const c=$('b7-card'); if(c) c.hidden=true;

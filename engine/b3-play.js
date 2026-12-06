@@ -18,7 +18,7 @@
 // Every kind ends by calling reveal(), which shows the next hit's beats.
 
 const B3={active:false,F:null,cfg:null,view:null,ui:'busy',sel:0,opts:[],pending:null,actor:null,result:null,artWait:false,log:[]};
-const B3P={t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null};   // at: where each family member was last drawn (vfxfight1: library effects land there)
+const B3P={t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null,lv:null};   // at: where each family member was last drawn (vfxfight1: library effects land there)
 // How an enemy stands that is not in its art: flyers hover this many pixels off the ground.
 const B3_BOSS_SIZE=2.5;   // every boss is drawn 2.5 times the usual fit (Tom 2026-11-21, report r-20261121-180138-yorh: "all bosses should be HUGE, at least 2.5x larger")
 const B3_FOE_LOOK={skeeter:{hover:14},bigone:{size:2.5}};   // size: drawn this many times larger than the usual fit (Tom 2026-11-21: the Big One 2.5x)
@@ -45,7 +45,7 @@ function b3Update(dt) {
   B3P.fx=B3P.fx.filter(f=>B3P.t-f.t0<f.dur);
   if(B3P.flash&&B3P.t-B3P.flash.t0>=B3P.flash.dur) B3P.flash=null;
 }
-function b3PlayReset() { Object.assign(B3P,{t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null}); if(typeof coClear==='function') coClear(); if(typeof B3C!=='undefined') B3C.gs={}; if(typeof b3gReset==='function') b3gReset(); if(typeof b3vReset==='function') b3vReset(); }   // wanch1: guard clip state starts fresh with the fight's clock
+function b3PlayReset() { Object.assign(B3P,{t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null,lv:null}); if(typeof coClear==='function') coClear(); if(typeof B3C!=='undefined') B3C.gs={}; if(typeof b3gReset==='function') b3gReset(); if(typeof b3vReset==='function') b3vReset(); }   // wanch1: guard clip state starts fresh with the fight's clock
 
 // ---------- The view: what the screen shows right now ----------
 function b3ViewSync() {
@@ -583,7 +583,7 @@ function b3DrawMember(u,t) {
     b3KoDraw(u,sp,cx,base,t,A&&A.kind==='ko'?t-A.t0:9);
     return;
   }
-  const low=vu.hp/vu.maxHp<=B3_RULES.lowHp,cheer=B3P.cheer||B3P.cheerKey===u.key;   // cheerKey: a test cheers one fighter
+  const low=vu.hp/vu.maxHp<=B3_RULES.lowHp,cheer=B3P.cheer||B3P.cheerKey===u.key,lvOn=!!(B3P.lv&&B3P.lv.key===u.key&&!vu.ko);   // cheerKey: a test cheers one fighter; lvOn (levelup1): this person's turn in the victory card's level-up sequence
   if(A&&A.kind!=='ko'&&t-A.t0>=A.dur) delete B3P.body[u.key];
   const B=B3P.body[u.key];
   if(B&&B.kind==='away') return;   // pairmove1: drawn inside the partner's two-person video for now
@@ -603,6 +603,7 @@ function b3DrawMember(u,t) {
   else if(B&&B.kind==='hit'&&B.guard) { const e=t-B.t0; cx+=Math.round(7*Math.sin(Math.min(1,e/B.dur)*Math.PI)*(1-e/B.dur)*2); flash=e<.08; }   // braced in the guard video: pushed back half a step, feet sliding home
   else if(B&&B.kind==='hit') { fk=B3_BODY.hit; const e=t-B.t0; if(e<.25) cx+=rand(-4,4); flash=e<.08; }
   else if(B&&B.kind==='dodge') { const m=b3Slide(B3_DODGE,t-B.t0); fk=B3_BODY.windup; cx+=m.dx; hop=m.hop; }
+  else if(lvOn) { fk=B3_BODY.idle; hop=0; }   // levelup1: standing (the level-up video, or the idle loop when they have none) inside the glow, not the cheer hop
   else if(cheer) { fk=B3_BODY.victory; hop=Math.abs(Math.sin(t*6+u.slot))*16; }
   else if(low) fk=B3_BODY.low;
   // A clip, when one shows this state and is loaded: idle and guard loops, a hit, a dodge, a give or cast, the victory (engine/b3-clips.js).
@@ -617,6 +618,7 @@ function b3DrawMember(u,t) {
     CF=b3cStandIn(u,vu,t,reach,r0); fk=B3_BODY.idle; }
   if(VO&&!CF) return;
   const frame=CF||sp[fk]||sp.idle,w=frame[0].length*sp.scale,h=frame.length*sp.scale,ft=feetOf(frame);
+  if(lvOn) b3LvGlow(cx,base,h,t,false);
   if(!(typeof b3rHaloUnder==='function'&&b3rHaloUnder(u))) ellipse(cx+ft.dx*sp.scale,base-1,Math.max(ft.w*sp.scale*.62,w*.3),5,'rgba(47,73,54,.34)');   // radialfix4: no ground shadow over the turn halo
   if(typeof b3gHopOf==='function') hop+=b3gHopOf(u.key,t);   // sharesiesback2: a stage step's hop
   const x=Math.round(cx-w/2),y=Math.round(base-h-hop);
@@ -627,6 +629,29 @@ function b3DrawMember(u,t) {
   if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else drawSprite(frame,sp.pal,x,y,sp.scale,{flash});
+  if(lvOn) b3LvGlow(cx,base,h,t,true);
   activeKneelCut=0;
+}
+// levelup1 (Tom 2026-12-05 22:39): one family member's turn in the victory card's level-up sequence. b3LvBegin starts it (their level-up video plays from its first picture, or their idle loop shows when they have none),
+// b3LvEnd stops it; `dur` is how long their turn lasts, which the card's sequence keeps up to date. The glow is drawn by the game around them, never a picture and never in the video (CLAUDE.md "No painted poses in battle"):
+// a warm halo behind, then three rings rising off the ground and a few sparkles in front, fading in over .3 s and out over the last .45 s.
+function b3LvBegin(key,id,dur) { B3P.lv={key,id,t0:B3P.t,at:null,dur:dur||B3_LEVELUP_GLOW}; return B3P.lv; }
+function b3LvEnd() { B3P.lv=null; }
+function b3LvGlow(cx,base,h,t,front) {
+  const L=B3P.lv; if(!L) return;
+  const e=Math.max(0,t-L.t0),d=Math.max(.6,L.dur||B3_LEVELUP_GLOW),k=Math.min(1,e/.3,Math.max(0,(d-e)/.45)); if(k<=0) return;
+  gfx.save();
+  if(!front) {
+    const cy=base-h*.5,r=h*.95,g=gfx.createRadialGradient(cx,cy,r*.1,cx,cy,r);
+    g.addColorStop(0,'rgba(255,236,150,'+(.8*k)+')'); g.addColorStop(.55,'rgba(255,214,102,'+(.4*k)+')'); g.addColorStop(1,'rgba(255,214,102,0)');
+    gfx.fillStyle=g; gfx.fillRect(cx-r,cy-r,r*2,r*2);
+  } else {
+    gfx.lineWidth=2;
+    for(let i=0;i<3;i++) { const q=((e*.9+i/3)%1),a=(1-q)*k; gfx.globalAlpha=a*.85; gfx.strokeStyle='#fff1b0';
+      gfx.beginPath(); gfx.ellipse(cx,base-q*h*.95,h*.2+q*h*.06,h*.05,0,0,Math.PI*2); gfx.stroke(); }
+    for(let i=0;i<7;i++) { const q=((e*.6+i*.143)%1),a=Math.sin(q*Math.PI)*k,x=cx+Math.sin(i*2.4+e*1.5)*h*.28,y=base-q*h*1.05,r=2+((i*3)%3);
+      gfx.globalAlpha=a; gfx.fillStyle=i%2?'#fff':'#ffe27a'; gfx.fillRect(Math.round(x-r),Math.round(y-1),r*2,2); gfx.fillRect(Math.round(x-1),Math.round(y-r),2,r*2); }
+  }
+  gfx.restore();
 }
 // Nothing is drawn over a family member on the canvas (b3look): whose turn it is shows on the turn bar and their card; the aim ring and arrow are the scene's marks (engine/b3-book.js b3RenderMarks).
