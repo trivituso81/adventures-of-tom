@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-enemyhud1",
+   "tag": "enemyhud1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle: enemy HUD from Tom's kit",
+   "next": "Building: the enemy HUD row under each monster from Tom's enemy-hud-kit (HP plate with Composure segments and count, weakness heart and chips, status chips, +N with a details panel), wide screens first.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Build the enemy HUD from Tom's kit.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "high (a new HUD with layout rules across formations)",
+    "text": "Read CLAUDE.md, then card c-enemyhud1 in data/board.json and b3RenderPlates in engine/b3-book.js. The kit is in art/raw/ui-enemyhud/. Finish, run tools/radial_test.py, tools/b3_layout_test.py duo-unfolded and desktop, tools/smoke.py, ship enemyhud1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"Enemy HUD: implement from enemy-hud-kit.zip\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 19:22, with enemy-hud-kit.zip): Enemy HUD: implement from enemy-hud-kit.zip (use manifest.json for every number): one 72 px row centered under each enemy, plate top touching the ground shadow, never grows or wraps; plate layers with HP fill cropped x 17 to 165; Composure segments (150 - 4*(max-1))/max wide, filled gold or depleted navy, current/max label 30 px cream (red at 0); then heart (only with a weakness), weakness chips in the effect kit's block colours, 8 px gap, navy status chips, +N; at most 3 chips, +hidden replaces the last, tapping it opens a floating panel with the enemy's name, weaknesses, statuses and descriptions."
+    }
+   ]
+  },
+  {
    "id": "c-herocards1",
    "tag": "herocards1",
    "lane": "claude",
