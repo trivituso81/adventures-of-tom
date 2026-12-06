@@ -22066,6 +22066,30 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-hudbehind1",
+   "tag": "hudbehind1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle: enemy HP bars no longer cover monsters below them",
+   "next": "Tom (12-05 23:53): HP bars overlap monsters that sit below them, unless the player taps them to target. Fix in b3HudRows (engine/b3-book.js): a row that is not aimed is cut where a lower monster covers it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": "Fix the enemy HP rows (b3HudRows in engine/b3-book.js) so an untargeted row never draws over a monster that stands lower on screen; a targeted row stays on top. Test on the Duo sideways and push.",
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access to fix: hp bars overlapping monsters that sit below them\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added: Tom, \"hp bars overlapping monsters that sit below them (unless the player taps them to target)\"."
+    }
+   ],
+   "after": "t-battlefix1-play"
   }
  ],
  "sessions": [
