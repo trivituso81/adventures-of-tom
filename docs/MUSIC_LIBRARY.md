@@ -19,11 +19,11 @@ Title screen > ADMIN > MUSIC LIBRARY opens `music.html` inside the app (fifth en
 
 keysecrets4: the page holds no ElevenLabs key. New take and Remake commit `data/music-requests.json`; the `music-gen` Action (`tools/music-library/musicgen.py`, repo secret `ELEVENLABS_API_KEY`) makes the take and keeps it on branch `musicgen`; the page polls it and keeps the take in the browser. The page shows "token set" or "no token" for the GitHub token it needs to ask. The track id and where it plays cannot be edited on the page (ids are wired into `MC_TRACKS` and the map tables).
 
-## 2. The tracks (38 today, music/<id>.mp3)
+## 2. The tracks (41 today, music/<id>.mp3)
 
 | Group | Loops | Jingles |
 |---|---|---|
-| Core | title (30 s), battle (75 s), boss (90 s) | victory, defeat, levelup |
+| Core | title (30 s), battle (75 s), boss (75 s), epicboss (90 s) | victory, defeat, levelup |
 | Long Island | town, row, hollow, pier, reeds, sundial, schoolyard, school, cafetorium, stacks, readroom, moonclub, dome, terminal, gatezero (75 s) | |
 | Los Angeles | blvd, jpark, griffith, studio, backlot, stage7, stageset, oakpark, oak, crown, carbarn, boiler | |
 | Nine Scoops | ns_party, ns_hunt, ns_frozen, ns_boss (90 s) | ns_win |
@@ -94,3 +94,7 @@ ElevenLabs docs read on 2026-11-20: the Music API takes `model_id` music_v1, mus
 
 Not verified: a live call on any v2 model with Tom's key (the sandbox has none); the credit price of v2 and v2.5 (the page's estimate of 11 to 14 per second was measured on v1).
 
+
+## 9. Three fight tracks (`musicswap1`, 2026-12-06)
+
+`battle` plays in every regular fight (easy-going, whimsical), `boss` in every boss fight, `epicboss` only for the final boss (`MC_EPIC_BOSS` in engine/music-clips.js, foe ids, today The Collector). Brain Freeze keeps `ns_boss`. The checks read Battle 3 (`B3.F.foes`, role boss) as well as Battle 2. The one-time phone clean-up of picks and prompt edits for these slots is in engine/local-music.js (marker `aot-ml-slots`). Test: `python3 -I tools/music_swap_test.py`. Until Tom's new Battle take is merged, `music/battle.mp3` is the same file as `music/boss.mp3`.

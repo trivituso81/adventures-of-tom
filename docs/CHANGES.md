@@ -1,3 +1,20 @@
+## musicswap1 (2026-12-06): three fight tracks: easy-going Battle, Boss Battle, Epic Boss for the final boss
+
+Card c-musicswap1. Tom (12-06 00:30): "i think i want to change the current battle music to boss music and the current boss music to a new category which should be epic boss (maybe the final boss?). which means we need a new prompt for current battle music and i want it to be less intense, more easy going, but still good looping battle music for a whimsical game like AoT."
+
+| Track | Plays on | Take in the game now | Prompt |
+|---|---|---|---|
+| `battle` (Battle) | every regular fight | Tom's indie-rock take of 12-05, kept as a stand-in until the new take is merged (it is the same file as `boss`) | NEW, easy-going: 118 BPM, G major, walking acoustic bass, relaxed live kit with shaker, pizzicato strings, jangly acoustic guitar, glockenspiel and marimba melody, clarinet and flute answering, handclaps and a whistle hook, nothing aggressive, no big crescendos |
+| `boss` (Boss Battle) | every boss fight except the final boss | the old Battle take (music_v1, 71.6 s loop) | the prompt that made that take (indie-rock, 150 BPM, E minor), taken from `music/manifest.json` |
+| `epicboss` (Epic Boss, NEW id) | The Collector, chapter 20, the game's final boss | the old Boss take (music_v2_5, 86.4 s loop) | the prompt that made that take (swashbuckling symphonic rock, 156 BPM, D harmonic minor), from the manifest |
+
+- **Final boss is a one-line list:** `MC_EPIC_BOSS` in `engine/music-clips.js` holds foe ids (`['leviathan']`). Add an id to give another boss the epic track. The Part 1 finale (The Last Call, chapter 10) plays Boss Battle.
+- **Boss music now plays in Battle 3 fights.** `mcBossFight` and `mcNsBoss` only looked at Battle 2 (`B2.active`), and a Battle 3 fight never sets it, so a boss in the new battle played the regular Battle track and Brain Freeze never got `ns_boss`. `mcFoes()` now reads `B3.F.foes` (role `boss`) first, then Battle 2. This is why Tom will hear a difference at boss fights for the first time.
+- **Tom's phone.** A take picked for `battle` or `boss` in the Music Library on a phone, and a prompt edit saved for `battle`, `boss` or `epicboss`, would sit on the wrong track after the swap. `engine/local-music.js` drops those picks and edits once (marker `aot-ml-slots` = `musicswap1`; the takes stay listed, only the "In the game" picks and edits go) and `music.html` loads the same file, so the page and the game both start clean.
+- **Prompts in `tracks.json` are now the ones that made each take** (the 12-05 merge left the old prompts there). Em dashes in the indie-rock prompt became commas, because `make-index.js` refuses dashes.
+- **Not done:** the new Battle take. Making it costs ElevenLabs credits, so it is Tom's tap (card t-battlemusic-make); until then regular fights and boss fights play the same tune.
+- **Files:** `music/epicboss.mp3` (the old boss.mp3), `music/boss.mp3` (the old battle.mp3), `music/battle.mp3` unchanged, `music/manifest.json`, `tools/music-library/tracks.json`, `data/music-index.json` (41 tracks), `engine/music-clips.js`, `engine/local-music.js`, `music.html`.
+- **Tests:** `python3 -I tools/music_swap_test.py` (new, 24 checks: the lists and files, what the game asks for in eight fight cases, the phone clean-up), `python3 -I tools/music-library/test.py` (FAILS: []), `python3 -I tools/music_fight_test.py`, `python3 -I tools/admin_music_test.py`, `python3 tools/smoke.py`.
 ## linebudget12 (2026-12-06): Script Studio's Step Outline has a 1 to 2 line budget
 
 Card c-linebudget12. Tom: "in script studio, step outline step, there should be an option in the line budget drop-down box for 1-2 lines".

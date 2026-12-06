@@ -13931,7 +13931,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-ch14-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch14-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch14_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch14_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 14 is on Battle 3\nok   1 the family arrives at the Rivituso door and Boppy says halt\nok   2 Deedee on the porch: the amber scene plays\nFAIL 3gate: fight warden ended on Battle 3 and the victory card showed\nok   3gate: no Warmth bar, WARMTH or HEART on the fight screen \nok   3gate: Tom's Vibe Points paid (45 for a 30 VP fight: Main 30 plus Pocket half)\nok   3gate: tips for 'ch14' came from B3_STORY.tips and none showed twice (saw 3: ['You are hitting the gold arm', 'The armor has 8 Composure pi', 'Nothing pushes Boppy back on'])\n\nTIMEOUT after 720 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch14-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-ch17-b3-test",
@@ -21981,7 +21982,7 @@
    "col": "prog",
    "theme": "Game Shell",
    "title": "Music: new Epic Boss category, easy-going Battle",
-   "next": "In progress: swapping the tracks, wiring Epic Boss to the final boss, writing the new Battle prompt. Then you make the new Battle take in the Music Library.",
+   "next": "Shipped as musicswap1: Boss Battle (the old Battle tune), Epic Boss (the old Boss tune, final boss only) and a new easy-going Battle prompt are in. The new Battle take is yours to make (card t-battlemusic-make).",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "chat": {
@@ -21996,10 +21997,14 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "musicswap1: three fight tracks wired (battle, boss, epicboss = The Collector only); boss music now also plays in Battle 3 fights; the phone's old picks for battle and boss are cleared once. New Battle take waits on t-battlemusic-make."
     }
    ],
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-battlemusic-make",
    "prompt": {
     "what": "Re-categorizes the battle music: the current Battle take becomes Boss, the current Boss take becomes Epic Boss (final boss), and Battle gets a new easy-going prompt.",
     "before": [
@@ -22073,6 +22078,66 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "t-battlemusic-make",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Game Shell",
+   "ask": "setup",
+   "title": "Make the new easy-going Battle music",
+   "next": "1. Open ADMIN > MUSIC LIBRARY (or tap Open the Battle track on this card) and find the Battle card (the first Core loop after the Title Theme). It holds the new easy-going prompt: 118 BPM, bouncy bass, marimba and glockenspiel melody, clarinet and flute. 2. Press New take and confirm the price (a 75 second take is about 825 to 1,050 ElevenLabs credits; the page asks twice). 3. In about a minute the take appears: play it, and press Loop test to hear the seam. 4. If you like it, press Use. If not, edit the prompt on the card or press New take again. 5. With one take marked In the game, press Export music takes and keep the file local-music-export.json. 6. Tap I did this here, then paste the prompt of card c-musicmerge6 into a new conversation with that file attached. Until then regular fights and boss fights play the same tune (the old Battle take).",
+   "blocks": [
+    "c-musicmerge6"
+   ],
+   "links": [
+    {
+     "to": "music",
+     "ids": [
+      "battle"
+     ],
+     "label": "Open the Battle track"
+    }
+   ],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Created by musicswap1 (card c-musicswap1). Tom asked for a less intense, easy-going Battle track; the prompt is written, the take costs credits so it is your tap."
+    }
+   ]
+  },
+  {
+   "id": "c-musicmerge6",
+   "tag": "musicbattle1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Game Shell",
+   "night": false,
+   "title": "Merge Tom's new easy-going Battle take",
+   "next": "Waits on your new Battle take and export (card t-battlemusic-make). Then it puts the take in the game, checks the loop seam and hands you a card to hear it in a fight.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "prompt": {
+    "what": "Merges Tom's new easy-going Battle take into the game (replacing the stand-in) and pushes.",
+    "before": [
+     "Do the steps on card t-battlemusic-make: make and Use a take of the Battle track in the Music Library, press Export music takes, and tap I did this.",
+     "Start a new conversation, attach the file local-music-export.json to it, and paste the prompt below."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: known merge steps in docs/MUSIC_LIBRARY.md section 4)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, docs/MUSIC_LIBRARY.md sections 4 and 9, and the card c-musicmerge6 in data/board.json. Your first push is the commit \"board: start c-musicmerge6\". Tom's export is the local-music-export JSON attached to the conversation. Since musicswap1, music/battle.mp3 is a stand-in (the same file as music/boss.mp3) until Tom's new easy-going take is merged. 1. Run python3 -I tools/music-library/merge-local.py local-music-export.json music --analyze. The take to merge is the track battle only; its prompt must be the easy-going one in tools/music-library/tracks.json (118 BPM, G major), not the old indie-rock text. If the export has no battle take, or its battle prompt is the old one, stop, write \"ended without shipping\" with the reason and move this card back behind t-battlemusic-make. Any other track in the export that differs from the game is left alone and named in the reply. 2. Merge it with python3 -I tools/music-library/merge-local.py local-music-export.json music --only=battle, run node tools/music-library/make-index.js, and check the loop seam with python3 tools/music-library/seam.py battle (the fade-out cut and any level dip at the join, as musicmerge5 recorded). Check that music/battle.mp3 and music/boss.mp3 are now different files. 3. Run python3 -I tools/music-library/test.py, python3 -I tools/music_swap_test.py, python3 -I tools/music_fight_test.py and python3 tools/smoke.py, add the musicbattle1 heading to docs/CHANGES.md (one table row for battle: the take, its length, the seam), then ship with python3 tools/ship.py musicbattle1. End with one Tom card (id t-musicbattle-play, ask play, where phone because it needs sound; put its id in this card's `after`): play one regular fight and one boss fight and say whether the easy-going Battle feels right next to Boss Battle. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Created by musicswap1 (card c-musicswap1)."
+    }
+   ]
   }
  ],
  "sessions": [

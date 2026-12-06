@@ -6,7 +6,7 @@
 // clips are in charge (including silence). A track that fails to load is skipped and the synth covers for it.
 // MC_TRACKS: id -> [kind (l loop, j jingle), seconds]. node tools/music-library/make-index.js keeps it in step with music/manifest.json.
 // A take picked in the Music Library on this phone replaces the built-in mp3 for its track (engine/local-music.js, see mcFetch).
-const MC_TRACKS={"title":["l",30.1],"battle":["l",71.6],"boss":["l",86.4],"victory":["j",6.1],"defeat":["j",8.1],"levelup":["j",4.1],"town":["l",108.5],"row":["l",54],"hollow":["l",60.1],"pier":["l",57.6],"reeds":["l",57.1],"sundial":["l",56],"schoolyard":["l",60.1],"school":["l",58],"cafetorium":["l",60.1],"stacks":["l",53.3],"readroom":["l",57.4],"moonclub":["l",57.8],"dome":["l",58.3],"terminal":["l",57.3],"gatezero":["l",71.3],"blvd":["l",53],"jpark":["l",60.1],"griffith":["l",60.1],"studio":["l",56],"backlot":["l",60.1],"stage7":["l",60.1],"stageset":["l",58.4],"oakpark":["l",57.6],"oak":["l",57.6],"crown":["l",60.1],"carbarn":["l",60.1],"boiler":["l",60.1],"ns_party":["l",60.1],"ns_hunt":["l",60.1],"ns_frozen":["l",60.1],"ns_boss":["l",90.1],"ns_win":["j",10.1],"admin":["l",87]};
+const MC_TRACKS={"title":["l",30.1],"battle":["l",71.6],"boss":["l",71.6],"epicboss":["l",86.4],"victory":["j",6.1],"defeat":["j",8.1],"levelup":["j",4.1],"town":["l",108.5],"row":["l",54],"hollow":["l",60.1],"pier":["l",57.6],"reeds":["l",57.1],"sundial":["l",56],"schoolyard":["l",60.1],"school":["l",58],"cafetorium":["l",60.1],"stacks":["l",53.3],"readroom":["l",57.4],"moonclub":["l",57.8],"dome":["l",58.3],"terminal":["l",57.3],"gatezero":["l",71.3],"blvd":["l",53],"jpark":["l",60.1],"griffith":["l",60.1],"studio":["l",56],"backlot":["l",60.1],"stage7":["l",60.1],"stageset":["l",58.4],"oakpark":["l",57.6],"oak":["l",57.6],"crown":["l",60.1],"carbarn":["l",60.1],"boiler":["l",60.1],"ns_party":["l",60.1],"ns_hunt":["l",60.1],"ns_frozen":["l",60.1],"ns_boss":["l",90.1],"ns_win":["j",10.1],"admin":["l",87]};
 const MC={bufs:new Map(),loading:new Map(),failed:new Set(),cur:null,old:[],jingle:null,jingleDone:false,inBattle:false,
   duck:null,out:null,ducked:false,XF:2.5,MAXLOOPS:3,lastWant:undefined,log:[]};
 const MC_IN=Float32Array.from({length:64},(_,i)=>Math.sin(i/63*Math.PI/2)),MC_OUT=Float32Array.from({length:64},(_,i)=>Math.cos(i/63*Math.PI/2));
@@ -104,7 +104,7 @@ function mcFadeOut(v,fade) {
 function mcAreaTrack(m) {
   if(!m) return undefined;
   if(mcBonus()) { const t=mcNsArea(m); if(mcOk(t)) return t; }
-  if(MC_TRACKS[m.id]&&m.id!=='battle'&&m.id!=='boss') return m.id;
+  if(MC_TRACKS[m.id]&&m.id!=='battle'&&m.id!=='boss'&&m.id!=='epicboss') return m.id;
   const h=typeof houseById!=='undefined'?houseById[m.id]:null;
   if(h&&h.area&&MC_TRACKS[h.area]) return h.area;
   return undefined;
@@ -118,8 +118,13 @@ function mcNsArea(m) {
   if(m.id==='hollow'||(m.id==='town'&&flag('ns-goal'))) return 'ns_hunt';
   return 'ns_party';
 }
-function mcNsBoss() { try { return B2.active&&B2.foes.some(f=>f.boss==='brainfreeze'); } catch(e) { return false; } }
-function mcBossFight() { try { return B2.active&&B2.foes.some(f=>f.boss); } catch(e) { return false; } }
+// musicswap1 (Tom 12-06): three fight tracks. battle = every regular fight (easy-going), boss = every boss fight, epicboss = the final boss only
+// (MC_EPIC_BOSS, foe ids). Battle 3 fights never set B2.active, so the boss checks look at B3.F.foes (role 'boss') as well as Battle 2's B2.foes.
+const MC_EPIC_BOSS=['leviathan'];   // The Collector, chapter 20; add a foe id here to give another boss the epic track
+const mcFoes=()=>{ try { if(typeof B3!=='undefined'&&B3.active&&B3.F) return B3.F.foes.map(f=>({id:f.id,boss:!!(f.D&&f.D.role==='boss')})); if(B2.active) return B2.foes.map(f=>({id:f.id,boss:f.boss})); } catch(e) {} return []; };
+function mcNsBoss() { return mcFoes().some(f=>f.id==='brainfreeze'||f.boss==='brainfreeze'); }
+function mcBossFight() { return mcFoes().some(f=>f.boss); }
+function mcEpicBoss() { return mcFoes().some(f=>f.boss&&MC_EPIC_BOSS.includes(f.id)); }
 
 // Admin screens (Tom 2026-11-14): the ADMIN list, the Battle Lab list and its difficulty and solo pages under it, and the Welcome
 // layout editor play the calm 'admin' track instead of the title theme. The separate admin pages (Voice, Art and Music Libraries,
@@ -141,7 +146,7 @@ function clipWanted() {
   if(MC.jingle&&now<MC.jingle.end) return MC.jingle.id;
   if(battle.active) {
     if(MC.jingleDone) return null;                 // the fight is won or lost: stay quiet through the reward card
-    const id=mcBonus()&&mcNsBoss()&&mcOk('ns_boss')?'ns_boss':mcBossFight()&&mcOk('boss')?'boss':'battle';
+    const id=mcBonus()&&mcNsBoss()&&mcOk('ns_boss')?'ns_boss':mcEpicBoss()&&mcOk('epicboss')?'epicboss':mcBossFight()&&mcOk('boss')?'boss':'battle';
     return mcOk(id)?id:undefined;
   }
   // Title theme: the whole title screen (every menu) and the prompts it opens over the town (new game warning, load list,
@@ -214,10 +219,10 @@ function clipTick() {
     if(!mcBuf(want)) {
       mcLoad(want);
       // musicfight1: a fight never plays the welcome, admin or area track while its own track is still loading: the old track fades out at once (the battle track fades in when it is ready).
-      if(battle.active&&cur&&!cur.dead&&cur.id!=='battle'&&cur.id!=='boss'&&cur.id!=='ns_boss') { mcFadeOut(cur,.45); MC.cur=null; }
+      if(battle.active&&cur&&!cur.dead&&cur.id!=='battle'&&cur.id!=='boss'&&cur.id!=='epicboss'&&cur.id!=='ns_boss') { mcFadeOut(cur,.45); MC.cur=null; }
       if(!MC.loading.has(want)&&MC.failed.has(want)) return undefined; return true;
     }
-    const jingle=MC_TRACKS[want][0]==='j',fast=jingle||want==='battle'||want==='boss'||(cur&&(cur.id==='battle'||cur.id==='boss'));
+    const jingle=MC_TRACKS[want][0]==='j',fast=jingle||want==='battle'||want==='boss'||want==='epicboss'||(cur&&(cur.id==='battle'||cur.id==='boss'||cur.id==='epicboss'));
     const fade=jingle?.05:fast?.45:1.3;
     // Into or out of the admin track the old track leaves quickly, so the admin track is the only music heard.
     const adm=want==='admin'||(cur&&cur.id==='admin');

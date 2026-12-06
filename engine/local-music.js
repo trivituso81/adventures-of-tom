@@ -9,6 +9,19 @@
 // Loaded after engine/music-clips.js (mcFetch looks lmTake up when it runs).
 const LOCALMUSIC={use:new Map(),ready:false,error:null};
 
+// musicswap1 (Tom 12-06): the tracks battle and boss changed jobs (Boss Battle is the old Battle tune, Epic Boss is the old Boss tune, Battle is waiting for a new
+// easy-going take). A take Tom picked on this phone for battle or boss, and a prompt edit saved for battle, boss or epicboss, would now sit on the wrong track,
+// so the first time this phone runs this build they are dropped once (the takes themselves stay listed in the Music Library; only the picks and edits go).
+// Marker 'aot-ml-slots'. music.html loads this file too, so the page and the game both start clean. lmSlotsDone resolves when the clean-up is finished.
+const LM_SLOTS='musicswap1',LM_SLOT_IDS=['battle','boss','epicboss'];
+function lmSlotsCleanPrompts() {
+  try {
+    if(localStorage.getItem('aot-ml-slots')===LM_SLOTS) return;
+    for(const k of ['aot-ml-prompts','aot-ml-lens']) { const o=JSON.parse(localStorage.getItem(k)||'{}')||{}; let ch=false; for(const id of LM_SLOT_IDS) if(id in o) { delete o[id]; ch=true; } if(ch) localStorage.setItem(k,JSON.stringify(o)); }
+  } catch(e) {}
+}
+lmSlotsCleanPrompts();
+
 const lmDb=new Promise(res=>{
   try {
     const q=indexedDB.open('aot-music-library',1);
@@ -20,7 +33,18 @@ const lmDb=new Promise(res=>{
     q.onsuccess=()=>res(q.result);
   } catch(e) { LOCALMUSIC.error=String(e); res(null); }
 });
-const lmReady=lmDb.then(db=>new Promise(res=>{
+const lmSlotsDone=lmDb.then(db=>new Promise(res=>{
+  let done=false; try { done=localStorage.getItem('aot-ml-slots')===LM_SLOTS; } catch(e) {}
+  const mark=()=>{ try { localStorage.setItem('aot-ml-slots',LM_SLOTS); } catch(e) {} res(); };
+  if(done) return res();
+  if(!db||!db.objectStoreNames.contains('use')) return mark();
+  try {
+    const t=db.transaction('use','readwrite'),st=t.objectStore('use');
+    for(const id of ['battle','boss']) st.delete(id);
+    t.oncomplete=mark; t.onerror=mark; t.onabort=mark;
+  } catch(e) { mark(); }
+}));
+const lmReady=lmSlotsDone.then(()=>lmDb).then(db=>new Promise(res=>{
   if(!db||!db.objectStoreNames.contains('use')) { LOCALMUSIC.ready=true; return res(); }
   try {
     const q=db.transaction('use').objectStore('use').getAll();
