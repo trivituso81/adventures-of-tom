@@ -22542,6 +22542,38 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-rewritedir1",
+   "tag": "rewritedir1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio Stage 4: Rewrite Direction chips and note",
+   "next": "Build the Rewrite Direction bar in Stage 4, inject the character-filtered DIRECTOR REWRITE DIRECTION block into Draft Scene and Rewrite Unlocked Lines, show it in Inspect Payload, test, ship as rewritedir1.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+    "opening": "\"Add a `Rewrite Direction` bar with clickable sentiment/tone preset chips AND an optional freeform text box to Stage 4 (Script Draft)\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom asked: in tools/script-studio Stage 4 (Script Draft): add a Rewrite Direction bar with up to 3 tone chips (opposites swap), an optional note, Clear, a DIRECTOR REWRITE DIRECTION block with a mandatory Character-Filter Rule in the Draft and Rewrite payloads, shown in Inspect Payload, with tests. New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Adds the Rewrite Direction bar to Script Studio Stage 4.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: fully specified UI and prompt change)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-rewritedir1 in data/board.json. Your first push is the commit board: start c-rewritedir1. in tools/script-studio Stage 4 (Script Draft): add a Rewrite Direction bar with up to 3 tone chips (opposites swap), an optional note, Clear, a DIRECTOR REWRITE DIRECTION block with a mandatory Character-Filter Rule in the Draft and Rewrite payloads, shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as rewritedir1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
