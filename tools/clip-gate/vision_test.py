@@ -41,6 +41,7 @@ s = server({'STUB_NO': 'p_same'})
 try:
     out = os.path.join(tmp, 'v.json')
     rc, log = run(out, ['--runs', '2'])
+    if not os.path.exists(out): sys.exit('vision.py wrote no file (needs opencv-python-headless, numpy, pillow, scipy). Its output:\n' + log[-600:])
     d = json.load(open(out))
     check('exits 0', rc == 0, log[-300:])
     check('picks the cheapest image model that does not reason', d['model'] == 'grok-4.20-0309-non-reasoning', d['model'])

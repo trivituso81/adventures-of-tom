@@ -1,3 +1,7 @@
+## ntfix-clip-gate-vision-test (2026-12-06): the night test clip-gate/vision_test passes (it needs opencv, which the night run lacked); the test now says so instead of a bare FileNotFoundError (test-only)
+
+The 12-05 night run failed it in 1 s because `vision.py` died before writing its file; run here with opencv-python-headless installed, all 26 checks pass. No game file touched. `tools/smoke.py` skipped under the Battle Guide rule (test-only, tools/clip-gate).
+
 ## polishloop6b (2026-12-06): Gamer Geek's six sheets are your own now, their free stand-in pass stopped, and 37 pictures wait on one card
 
 Card c-polishloop6. Tom changed all six cards (t-polish6-1 to t-polish6-6), each note a full rewritten sheet ending "Please update the c-polishloop6 sheet with this version and run the free stand-in pass in a real fight", and answered (01:16) "it should all be animatiosn".
