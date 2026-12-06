@@ -24324,12 +24324,13 @@
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
-   "last": "2026-12-06T10:35:56-08:00",
+   "last": "2026-12-06T10:37:16-08:00",
    "tags": [
     "linebudget12",
     "rewritedir1",
     "deliverylens1",
-    "ssicon1"
+    "ssicon1",
+    "readcopy1"
    ],
    "cards": [
     "c-linebudget12",
@@ -29090,8 +29091,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "787d420a3bb66f538f2f265129955f3e5960006c",
- "synced_at": "2026-12-06T18:36:08+00:00",
+ "synced": "b1ae205b4179d56192997a35ff428a6598b1986c",
+ "synced_at": "2026-12-06T18:37:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
