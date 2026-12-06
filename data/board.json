@@ -20473,12 +20473,24 @@
     ],
     "cap": 0.95,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "pictures",
+     "at": "2026-12-06T03:17:41Z",
+     "n": 14,
+     "est": 0.56,
+     "max": 0.56,
+     "cap": 0.95
+    }
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by polishloop4a (card c-polishloop4): a fresh critic scored batch 2's 14 pictures (12 pass at 7 to 9; the folded staircase 2 and Tom getting out of the car 2). The staircase frame was made free; the car picture is job 14 at rev 2 (wide 3:2, the aviators); the five clips whose pictures passed are jobs 15 to 19."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom approved: Make the pictures (14 jobs, about $0.56, cap $0.95).",
+     "at": "2026-12-06T03:17:41.490Z"
     }
    ]
   },
