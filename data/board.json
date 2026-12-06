@@ -22479,6 +22479,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDqz1MJG2QG9geSEo8",
+   "title": "Gamer Geek: beat sheets, then the polish loop",
+   "first": "2026-12-05T23:04:32-08:00",
+   "last": "2026-12-06T01:12:53-08:00",
+   "tags": [
+    "polishloop6a"
+   ],
+   "cards": [
+    "c-polishloop6"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCX2wpjic5uNFsNbRz",
    "title": "Midjourney allowed for complicated images",
    "first": "2026-12-06T01:07:33-08:00",
@@ -22560,18 +22572,6 @@
    ],
    "cards": [
     "c-levelup1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDqz1MJG2QG9geSEo8",
-   "title": "Gamer Geek: beat sheets, then the polish loop",
-   "first": "2026-12-05T23:04:32-08:00",
-   "last": "2026-12-05T23:16:26-08:00",
-   "tags": [
-    "polishloop6a"
-   ],
-   "cards": [
-    "c-polishloop6"
    ]
   },
   {
@@ -27395,8 +27395,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "fee8a546504a58d8182c19cde05456ea4b262dd4",
- "synced_at": "2026-12-06T09:11:31+00:00",
+ "synced": "df6ec4d609f1d33a02c1775bbc4ed71f334a7a66",
+ "synced_at": "2026-12-06T09:13:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
