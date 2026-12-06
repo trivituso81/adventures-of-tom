@@ -11547,7 +11547,7 @@
    "id": "c-loungepass-purge",
    "tag": "loungepass-purge",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Remove the old Lounge Pass Flex video records",
    "next": "Delete the generation records of the replaced single Lounge Pass Flex video (Wan job tom-loungepass, its prompt files, the Art Library entry clip-tom-loungepass, its test fixtures) and show zero references. Not started.",
@@ -11555,7 +11555,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukDvbousQ8dxMzXP2yj",
     "opening": "unknown"
    },
    "history": [
@@ -11567,6 +11567,10 @@
      "d": "2026-12-06",
      "t": "Tom tapped START.",
      "at": "2026-12-06T18:01:30.162Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "after": "nothing for Tom: end",
@@ -11579,7 +11583,7 @@
     "effort": "medium (the list of what to remove is in the card)",
     "text": "Read CLAUDE.md and card c-loungepass-purge in data/board.json. Your first push is the commit board: start c-loungepass-purge. Build reservecard1 replaced Tom's single Lounge Pass Flex video (clip tom_loungepass) with a move made of parts and deleted data/clips/tom-loungepass.js and art/clips/tom-loungepass.webp, but kept the generation records because tests use them as fixtures. Purge them completely (standing rule Purge replaced files completely): the Wan job tom-loungepass in tools/art-library/wangen-jobs.json and its prompt files tools/art-library/prompts/wan-tom-loungepass-v*.txt, the Art Library entry clip-tom-loungepass (the loungepass row of tools/art-library/clip-prompts.js, its entry in data/art-prompts.json, the rejected take art/raw/clips/clip-tom-loungepass-v1.mp4 and the raw takes wan-tom-loungepass-v3.mp4 and wan-tom-loungepass-v8.mp4), the wide-frame job test tools/art-library/wideframe_test.py (swap its fixture or retire it with a line in docs/CHANGES.md), the fixtures in tools/art-library/clipgen_test.py, clip_lib_test.py, wangen_test.py, wanbulk_test.py, tools/battle_guide_test.py and tools/guidegen/build_map_test.py (switch them to another family move with a job, the way tools/guidegen/take_test.py now uses zone_one_blockade), the unmapped lists in tools/guidegen/build_map_test.py, the word loungepass in tools/clip-gate/vision.py, tools/guidegen/recipe.json and tools/guidegen/draft.py, and the old script tag version in index.html. Keep history logs (data/video-history.json, data/build-history.js, data/board-archive.json, docs/CHANGES.md). Then run node tools/guidegen/build_map.js, grep the repo (not claude/ and not the history logs) for loungepass and lounge-pass and confirm zero references, run python3 tools/art-library/artgen_lib_test.py and the tests you touched, and write the docs/CHANGES.md heading loungepass-purge. This is a Battle Guide and tools push, so skip python3 tools/smoke.py unless you touch a file the game loads through index.html. Run python3 tools/ship.py loungepass-purge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "start": true
+   "started_at": "2026-12-06T18:01:48+00:00"
   },
   {
    "id": "c-animstudio1",
@@ -11952,7 +11956,7 @@
    "id": "c-studiolen1",
    "tag": "studiolen1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Battle Guide planner: the locked move length table",
    "next": "The Battle Guide's planner still holds the 12-01 table (first skill 5 s, second skill 7 s, nothing for the third and fourth). A session changes it to the locked one: Basic 4, Skill 1 and 2 5, Skill 3 and 4 7, Capstone 1 s banner plus 10. Nothing for you to do; it starts by itself in the night shift.",
@@ -11960,7 +11964,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGxYUXmw2ZTdWtgr3K",
     "opening": "made by c-animstudio1"
    },
    "history": [
@@ -11972,6 +11976,10 @@
      "d": "2026-12-06",
      "t": "Tom tapped START.",
      "at": "2026-12-06T18:01:44.478Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -11984,7 +11992,7 @@
     "text": "Read CLAUDE.md and card c-studiolen1 in data/board.json. Your first push is the commit board: start c-studiolen1. The length table is claude/animation-studio.md section 4, from battle spec v12.1 section 2.8 and build rosepace1: Basic 4 s; Skill 1 and Skill 2 5 s; Skill 3 and Skill 4 7 s; Capstone a 1 s banner, then 10 s; targets as well as limits. The Battle Guide's planner still holds the 12-01 table: in tools/guidegen/plan.py LIMIT is basic 4, s1 5, s2 7, cap 10 with no s3 or s4, and SLOTW has no third or fourth skill. Change LIMIT to basic 4, s1 5, s2 5, s3 7, s4 7, cap 10, SLOTW to Basic, Skill 1, Skill 2, Skill 3, Skill 4, Capstone, and the rule text the drafter hands the model in the same file. Then grep for every other place the old table or the words first skill and second skill are written as the rule (battle-guide.html, data/movebench-words.json, tools/movebench/, tools/guidegen/, docs/BATTLE_GUIDE.md) and change them to the same table; in claude/parts-flow-plan.md section 5 add one dated line that points to claude/animation-studio.md section 4 and rewrite nothing else there. Before you change LIMIT, list every move with slot s2, s3 or s4 whose planned or measured length the new table turns yellow or stops turning yellow, and put that list in docs/CHANGES.md; change no move file and no clip. Rebuild data/guide-plans.json with the drafter only if python3 -I tools/guidegen/plan_test.py asks for it. Tests: python3 -I tools/guidegen/plan_test.py, python3 -I tools/movebench/build_test.py, python3 -I tools/movebench/assembly_test.py, python3 tools/rose_pace_test.py, python3 tools/battle_guide_test.py; the failures docs/CHANGES.md lists under reservecard1 and partsflow4 as already there are not yours, name any new one. Remove the sentence about card c-studiolen1 from the Lengths line of docs/MOVE_FILES.md. This is a Battle Guide push: skip python3 tools/smoke.py unless you touched a file the game loads through index.html. Nothing for Tom to judge: it is a fact you test yourself. Write the docs/CHANGES.md heading studiolen1 and run python3 tools/ship.py studiolen1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "start": true
+   "started_at": "2026-12-06T18:01:48+00:00"
   },
   {
    "id": "c-stdposes11",
@@ -27714,8 +27722,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "35cd5e4f84bc9c1714b017ffa215816ba0dc18cf",
- "synced_at": "2026-12-06T18:01:03+00:00",
+ "synced": "f29285b40163c876bf41bacc52bfc9d3e61315a1",
+ "synced_at": "2026-12-06T18:01:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
