@@ -22901,6 +22901,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
+   "first": "2026-12-06T00:36:31-08:00",
+   "last": "2026-12-06T01:52:47-08:00",
+   "tags": [
+    "linebudget12",
+    "rewritedir1"
+   ],
+   "cards": [
+    "c-linebudget12",
+    "c-rewritedir1",
+    "c-deliverylens1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
    "title": "Star Baker: beat sheets, then the polish loop",
    "first": "2026-12-06T01:38:21-08:00",
@@ -22910,20 +22925,6 @@
    ],
    "cards": [
     "c-polishloop7"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
-   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
-   "first": "2026-12-06T00:36:31-08:00",
-   "last": "2026-12-06T01:42:33-08:00",
-   "tags": [
-    "linebudget12",
-    "rewritedir1"
-   ],
-   "cards": [
-    "c-linebudget12",
-    "c-rewritedir1"
    ]
   },
   {
@@ -27838,8 +27839,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "cd000e6676cd928e82fa28fc76e857d174e6295a",
- "synced_at": "2026-12-06T09:48:52+00:00",
+ "synced": "ba6c2d5bcf16904e74fbbd9f5f5ff36a5053ea54",
+ "synced_at": "2026-12-06T09:52:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
