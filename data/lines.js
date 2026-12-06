@@ -118,3 +118,12 @@ for(const [k,v] of [
   ['lachlan_no_got','Got him. Got him. We\'re fine.'],['hurt','Christine would have a note about this.'],['low','Don\'t tell Christine.'],
   ['ko','Tell my followers I was right.'],['win','Put THAT on TikTok.']]) { (LINES.olivia=LINES.olivia||{})[k]=[v]; }
 (LINES.grace=LINES.grace||{}).foot_tap_tap=['Tap.'];
+
+// hitvoice1 (Tom 2026-12-05: "i want the characters to make a sound when getting hit like oof or ow or hey!"): the short sound a family member makes the
+// moment a hit lands on them in Battle 3 (b3Show's hit beat, engine/b3-play.js). Short on purpose: the longer quips stay under `hurt`. Words that already
+// have a baked clip (Ow!, OOF!, Owie!, Yip!, Yelp!) play it; the rest play the computer voice until Tom records them in the Voice Library.
+for(const [id,list] of [
+  ['tom',['OOF!','Ow!','Hey!']],['grace',['Ow!','Hey!','Ouch!']],['rose',['Owie!','Hey!','Ow!']],
+  ['deedee',['Oh!','Oof!','Hey!']],['boppy',['Agh!','Oof!','Hey!']],['amy',['Ow!','Hey!','Oof!']],
+  ['tnb',['Ow!','Hey!','Oof!']],['justin',['Oof.','Hey.','Ow.']],['olivia',['Ow!','Hey!','Oof!']],
+  ['nara',['Yip!','Yelp!']]]) { (LINES[id]=LINES[id]||{}).ouch=list; }

@@ -269,7 +269,7 @@ function moveOf(v,k){
 }
 const unresolved=new Map();
 for(const it of items){ if(it.t!=='b'||it.ty!=='b') continue;
-  const mv=[]; for(const k of it.k){ const r=moveOf(it.v,k); if(r){ if(!mv.some(x=>x[0]===r[0]&&x[1]===r[1])) mv.push(r); } else if(!/^(hurt|low|ko|win|attack|flashback|introshout|tombo[23]?|dc[123]|basic)$/.test(k)) unresolved.set(it.v+'.'+k,1); }
+  const mv=[]; for(const k of it.k){ const r=moveOf(it.v,k); if(r){ if(!mv.some(x=>x[0]===r[0]&&x[1]===r[1])) mv.push(r); } else if(!/^(hurt|ouch|low|ko|win|attack|flashback|introshout|tombo[23]?|dc[123]|basic)$/.test(k)) unresolved.set(it.v+'.'+k,1); }
   if(mv.length) it.mv=mv; }
 console.log('lines labelled with a move:',items.filter(x=>x.mv).length,'| kinds with no move found:',[...unresolved.keys()].join(' ')||'none');
 // Old voice (tools/voice-library/old-voice.js): a line of a recast voice whose baked clip is still the pre-recast audio gets ov:1.

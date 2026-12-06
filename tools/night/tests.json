@@ -54,6 +54,12 @@
    "minutes": 2
   },
   {
+   "id": "hitvoice_test",
+   "cmd": "python3 -I tools/hitvoice_test.py",
+   "group": "g2",
+   "minutes": 3
+  },
+  {
    "id": "idle_loop_test",
    "cmd": "python3 -I tools/idle_loop_test.py",
    "group": "g2",

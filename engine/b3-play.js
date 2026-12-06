@@ -126,6 +126,19 @@ function b3Say(text) {
   B3.say=text; if(B3.ui==='deck'&&battle.state==='command') B3.note=text;
 }
 const b3Name=key=>b3Unit(B3.F,key).name;
+// hitvoice1 (Tom 2026-12-05): a family member says a short Oof, Ow or Hey when a hit lands on them (their `ouch` lines, data/lines.js). Not when the hit knocks
+// them out (the ko line is theirs), not when a shield took the whole hit (no damage), and no more often than once per member every 2.5 s and once per 1.1 s for the whole
+// family, so a hit on all four does not become four voices at once. Muted sound is handled by say().
+function b3Ouch(b) {
+  try {
+    const u=b3Unit(B3.F,b.tgt),L=u&&typeof LINES!=='undefined'&&LINES[u.id];
+    if(!L||!L.ouch||!(b.dmg>0)||b.hp<=0) return;
+    const t=B3P.t,P=B3P.ouchAt||(B3P.ouchAt={});
+    if(P.any>t) for(const k in P) delete P[k];   // the fight clock went back to 0 (a new fight)
+    if(t-(P.any==null?-9:P.any)<1.1||t-(P[u.id]==null?-9:P[u.id])<2.5) return;
+    P.any=P[u.id]=t; say(u.id,'ouch',.1);
+  } catch(e) {}
+}
 
 // ---------- Showing one beat ----------
 function b3Show(b) {
@@ -145,7 +158,7 @@ function b3Show(b) {
     const quiet=(typeof b3hgNoSpark==='function'&&b3hgNoSpark())||(typeof b3wpNoSpark==='function'&&b3wpNoSpark());   // whoopee1 (and lambyhug1): the Group Hug's squash and fleece burst are its hit: no code burst, shake or white flash on the monster
     if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc||quiet?0:.28); a.flashUntil=own||quiet?0:now+.09; b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
-      else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); }
+      else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); b3Ouch(b); }
     if(!own&&!quiet) B3P.fx.push({kind:'burst',x:b3Spot(b.tgt).x,y:b3Spot(b.tgt).y,color:fl.color,t0:now,dur:.35});
   }
   else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }

@@ -19198,11 +19198,15 @@
     "url": "",
     "opening": "Tom: \"i want the characters to make a sound when getting hit like oof or ow or hey!, can you add entries for that in voice library and wire them up?\""
    },
-   "next": "Adds a short hit sound kind (ouch) for every family member in data/lines.js, plays one when a family member takes a hit in the new battle (Battle 3), and lists the lines in the Voice Library. Until Tom records them the computer voice says the new ones.",
+   "next": "Built in build hitvoice1: a family member now says a short Oof, Ow or Hey when a hit lands on them in the new battle (not when knocked out, not when a shield took the whole hit, throttled to one voice at a time). 29 lines for 10 characters; 6 already had recordings, the other 23 use the computer voice until Tom records them. Waits on Tom card t-hitvoice-take for the recordings.",
    "history": [
     {
      "d": "2026-12-05",
      "t": "Added by the session that builds it. Tom: \"i want the characters to make a sound when getting hit like oof or ow or hey!, can you add entries for that in voice library and wire them up?\""
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built hitvoice1: ouch lines in data/lines.js, b3Ouch in engine/b3-play.js, ouch kind in make-index.js, tools/hitvoice_test.py passes, full smoke passes."
     }
    ],
    "prompt": {
@@ -19213,7 +19217,8 @@
     "model": "Claude Sonnet 5.5 (row C: a small engine change whose steps are not written yet)",
     "effort": "medium (the piece is small)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-hitvoice1 in data/board.json. Your first push is the commit board: start c-hitvoice1. Add an ouch line kind per family member in data/lines.js, play one from b3Show's hit beat in engine/b3-play.js when a family member takes damage without being KO'd or braced (throttled), add ouch to the unresolved-kind regex in tools/voice-library/make-index.js, run python3 tools/clip-audit/unused_voice.py and the rebuild in tools/voice-library/rebuild.py, ship with python3 tools/ship.py hitvoice1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-hitvoice-take"
   },
   {
    "id": "t-svc-voice-gen",
@@ -19237,6 +19242,108 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-hitvoice-take",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Voice Clips",
+   "ask": "voice",
+   "fyi": true,
+   "title": "Record the 23 new hit sounds (Oof, Ow, Hey)",
+   "next": "ADMIN > VOICE LIBRARY: open each person with the buttons below (9 people, 23 lines, each a short sound like Oof! or Hey!; the direction with its tags is already in the script box). Make takes, keep one per line, then press Send my takes to Claude. Until then a hit on that person is voiced by the computer voice. Tom's Ow! and OOF!, Grace's Ow!, Rose's Owie! and Nara's two already have recordings and are not listed.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "links": [
+    {
+     "to": "voice",
+     "ids": [
+      "b|tom|Hey!"
+     ],
+     "label": "Tom (1)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|grace|Hey!",
+      "b|grace|Ouch!"
+     ],
+     "label": "Grace (2)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|rose|Hey!",
+      "b|rose|Ow!"
+     ],
+     "label": "Rose (2)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|amy|Ow!",
+      "b|amy|Hey!",
+      "b|amy|Oof!"
+     ],
+     "label": "Amy (3)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|deedee|Oh!",
+      "b|deedee|Oof!",
+      "b|deedee|Hey!"
+     ],
+     "label": "Deedee (3)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|boppy|Agh!",
+      "b|boppy|Oof!",
+      "b|boppy|Hey!"
+     ],
+     "label": "Boppy (3)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|tnb|Ow!",
+      "b|tnb|Hey!",
+      "b|tnb|Oof!"
+     ],
+     "label": "TNB (3)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|justin|Oof.",
+      "b|justin|Hey.",
+      "b|justin|Ow."
+     ],
+     "label": "Justin (3)"
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|olivia|Ow!",
+      "b|olivia|Hey!",
+      "b|olivia|Oof!"
+     ],
+     "label": "Olivia (3)"
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "started by c-hitvoice1"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by c-hitvoice1 (build hitvoice1)."
+    }
+   ]
   }
  ],
  "sessions": [

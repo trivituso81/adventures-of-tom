@@ -1,3 +1,12 @@
+## hitvoice1 (2026-12-05): the family says a short Oof, Ow or Hey when a hit lands on them in the new battle
+
+Tom (12-05): "i want the characters to make a sound when getting hit like oof or ow or hey!, can you add entries for that in voice library and wire them up?" Card c-hitvoice1.
+
+- **What was found (fact):** every character already had a `hurt` kind in `data/lines.js` (long quips such as "That was UNCALLED for!"), but only the old battle (Battle 2, `engine/battle2.js`) ever played it. Battle 3, which every chapter uses now, played a hit sound effect and the flinch and no voice.
+- **New lines:** a new kind `ouch` for Tom, Grace, Rose, Deedee, Boppy, Amy, TNB, Justin, Olivia and Nara, two or three words each (Tom: OOF! / Ow! / Hey!; Grace: Ow! / Hey! / Ouch!; Rose: Owie! / Hey! / Ow!; Justin: Oof. / Hey. / Ow., flat like him; Nara: Yip! / Yelp!). The words that already had a baked clip (Ow!, OOF!, Owie!, Yip!, Yelp!) play it; the other 23 play the computer voice until Tom records them. They are in the Voice Library under each voice (ADMIN > VOICE LIBRARY, Show > No clip yet), with a written direction each.
+- **Wiring:** `b3Ouch` in `engine/b3-play.js`, called from the hit beat for a family member. It says nothing when the hit does no damage (a shield took it all), when the hit knocks them out (their ko line is theirs) or when a monster is hit. Throttled: each member at most once every 2.5 s and the whole family at most once every 1.1 s, so a hit on all four is one voice and not four. Battle 2 is unchanged.
+- **Also changed:** `tools/voice-library/make-index.js` knows `ouch` as a kind with no move. Test: `python3 tools/hitvoice_test.py` (a real fight; ten characters have the lines, first hit plays, throttles hold, a monster hit, a knock-out and a zero-damage hit are silent, a new fight plays again). `python3 tools/clip-audit/unused_voice.py` reports nothing new.
+
 ## polishloop2 (2026-12-05): your four weak Frequent Fliers went through the polish loop for free; all four stopped at round 1 and what they still need is on one priced card
 
 Tom (12-05) said Go on all four beat sheets (t-polish2-blockade2, t-polish2-suitedoor, t-polish2-flightcancel, t-polish2-miler; 14:39 to 14:48, no notes). Card c-polishloop2, Part B. Nothing was paid.
