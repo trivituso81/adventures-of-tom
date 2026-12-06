@@ -103,6 +103,10 @@ def bodies_test():
     b = S.body_for(pj, S.urls_for(pj, recs))
     ok(b == {'aspect_ratio': '9:16', 'resolution': '1K', 'output_format': 'png', 'num_images': 1, 'prompt': 'Edit it.', 'seed': 7,
              'image_urls': [sg.raw_base() + '/art/raw/stage/a.png', 'https://v3b.fal.media/files/one.png']}, 'picture body is Nano Banana 2.1 edit at 1K, 9:16, PNG, 1 image, the seed: %s' % b)
+    b = S.body_for(dict(pj, aspect='3:2'), S.urls_for(pj, recs))
+    ok(b['aspect_ratio'] == '3:2' and b['resolution'] == '1K', 'a picture job with its own aspect sends that aspect, the rest locked: %s' % b)
+    bad = sc.check_batch('t', {'jobs': [dict(job(1, 'pictures', 'a', sources=[{'repo': 'art/raw/stage/a.png'}]), aspect='7:3'), dict(job(2, 'clips', 'c', first={'repo': 'art/raw/a.png'}, last={'repo': 'art/raw/b.png'}), aspect='3:2')]})
+    ok(sum('aspect is for a picture job only' in x for x in bad) == 2, 'an aspect outside fal\'s list, or on a clip, is refused: %s' % bad)
     cj = job(3, 'clips', 'c')
     recs = {'1': {'url': 'U1'}, '2': {'url': 'U2'}}
     b = S.body_for(cj, S.urls_for(cj, recs))

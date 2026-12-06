@@ -507,9 +507,9 @@
    ]
   },
   "batch-02": {
-   "title": "Batch 2: Frequent Flier, Tom's reel notes (pictures first): the shrug and smug faces, the microphone pose, the red suitcase, hotel door, DO NOT DISTURB hanger, gate agent desk, rubber stamp, airplane staircase and Tom getting out of the car",
+   "title": "Batch 2: Frequent Flier, Tom's reel notes: the shrug and smug faces, the microphone pose, the red suitcase, hotel door, DO NOT DISTURB hanger, gate agent desk, rubber stamp, airplane staircase and Tom getting out of the car; then their clips",
    "card": "t-polish3-pics",
-   "cap": 0.73,
+   "cap": 1.6,
    "jobs": [
     {
      "n": 1,
@@ -710,19 +710,105 @@
      "n": 14,
      "step": "pictures",
      "name": "studio-prop-car-tomout",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/tom-porscheopen.png"
+       "repo": "art/raw/stage/studio-clip-car-open.png"
       },
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "repo": "art/raw/stage/studio-tom-mmt-A-t2.png"
       }
      ],
      "seed": 1,
-     "prompt": "The man of the second picture (the same face, clothes and size) steps out of the open rear door of this car: one foot on the ground in front of the door, one hand on the door frame, chin lifted, a confident smile. The car stays exactly as it is. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "prompt": "The man of the second picture (the same face, aviator sunglasses, clothes and size) steps out of the open rear door of this car: one foot on the ground in front of the door, one hand on the door frame, chin lifted, a confident smile. The car stays exactly as it is, the whole car at the same size and position. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "aspect": "3:2"
+    },
+    {
+     "n": 15,
+     "step": "clips",
+     "name": "studio-tom-bb-shrugup",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-bb-shrug.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 0.9 s: his shoulders lift a little and both forearms come out to his sides at waist height, palms turning up and open, elbows close to his body, his brows pinch up and he glances toward the left edge with a lopsided guilty smile, into the pose of the final frame. 0.9 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 16,
+     "step": "clips",
+     "name": "studio-tom-fc-micup",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-fc-mic.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 0.9 s: the forward arm, the one without the wristwatch, bends and lifts a black handheld microphone up to just in front of his mouth, the wristwatch hand moves out flat, palm down, at waist height, and both eyebrows go up high, into the pose of the final frame. 0.9 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 17,
+     "step": "clips",
+     "name": "studio-car-arrive",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-clip-car-far.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-clip-car-side.png"
+     },
+     "duration": 2.0,
+     "seed": 1,
+     "prompt": "Locked camera, flat bright magenta background, silent. 0.0 to 1.2 s: the black car drives toward the viewer from far away, growing larger, its wheels turning. 1.2 to 1.7 s: it swings round sideways and skids to a stop side-on, facing left, its body rocking once on its wheels, into the final frame. 1.7 to 2.0 s: it holds still in the exact final frame. Nobody is in view and nothing else appears.",
+     "est": 0.16,
+     "max": 0.22
+    },
+    {
+     "n": 18,
+     "step": "clips",
+     "name": "studio-car-dooropen",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-clip-car-side.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-clip-car-open.png"
+     },
+     "duration": 1.0,
+     "seed": 1,
+     "prompt": "Locked camera, flat bright magenta background, silent. The car does not move. 0.0 to 0.2 s: it holds still. 0.2 to 0.7 s: the rear door nearest the viewer swings open outward on its hinges, into the final frame. 0.7 to 1.0 s: it holds still in the exact final frame. Nobody is in view and nothing else appears.",
+     "est": 0.08,
+     "max": 0.14
+    },
+    {
+     "n": 19,
+     "step": "clips",
+     "name": "studio-airstairs-land",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-clip-airstairs-up.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-clip-airstairs-down.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat bright magenta background, silent. 0.0 to 0.2 s: the staircase holds still, tipped up on its front end with its rear wheels in the air. 0.2 to 0.8 s: the whole staircase swings down on its front end and its rear wheels slam onto the ground, it bounces once, into the final frame. 0.8 to 1.5 s: it holds still in the exact final frame. Nobody is in view and nothing else appears.",
+     "est": 0.12,
+     "max": 0.18
     }
    ]
   }

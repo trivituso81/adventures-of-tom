@@ -1098,6 +1098,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-05 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-05 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-05 |
+| studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) |  |
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-05 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-05 |
 | studio/beats/suite_door_slide.json | { | 2026-12-05 |

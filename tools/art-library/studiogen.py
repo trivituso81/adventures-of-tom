@@ -15,7 +15,8 @@ earlier step was checked (a step's button shows only when the file holds jobs of
             first and last frame (two different pictures). H3 Max has no audio switch and no aspect setting: the clip follows the first picture.
   matte     Bria Video Background Removal (bria/video/background-removal), background Transparent, WebM VP9 (alpha), no audio. source: a clip job or a repo mp4.
 A source is {"repo": "art/raw/..."} (the public raw link on main) or {"job": n} (that job's output, n lower than this job). These settings are fixed in
-this file (LOCKED); a job can change only its words, sources, seed, duration, name and rev.
+this file (LOCKED); a job can change only its words, sources, seed, duration, name and rev, and a picture job its `aspect` (polishloop4: one of
+fal's ratios, for a stage picture that must keep its source's shape, such as the last frame of a clip whose first frame is wide).
 
 A run does the jobs of one step in number order, each once. A job already done at its rev is never made again; a job that fal accepted and then failed
 is held until the rev is raised (a session looks at it first, so nothing is paid twice by accident); a job fal turned down before taking it is tried
@@ -198,7 +199,9 @@ class Studio:
 
     def body_for(self, j, urls):
         s = j['step']
-        if s == 'pictures': b = dict(LOCKED[s], prompt=j['prompt'], image_urls=[urls['source %d' % (i + 1)] for i in range(len(j['sources']))], seed=j.get('seed', 1))
+        if s == 'pictures':
+            b = dict(LOCKED[s], prompt=j['prompt'], image_urls=[urls['source %d' % (i + 1)] for i in range(len(j['sources']))], seed=j.get('seed', 1))
+            if j.get('aspect') in ASPECTS: b['aspect_ratio'] = j['aspect']
         elif s == 'clips': b = dict(LOCKED[s], prompt=j['prompt'], image_url=urls['first'], end_image_url=urls['last'], duration=float(j['duration']), seed=j.get('seed', 1))
         else: b = dict(LOCKED[s], video_url=urls['source'])
         return b

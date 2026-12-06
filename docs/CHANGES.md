@@ -1,3 +1,13 @@
+## polishloop4a (2026-12-05): batch 2's 14 pictures checked (12 pass), the folded staircase made free, and one card for 5 clips and 1 picture again (about $0.64)
+
+Card c-polishloop4. Nothing in the game changed in this push; the moves are wired when the clips are made and checked (c-polishloop5).
+
+- **Pictures checked (fact):** the 14 pictures of t-polish3-pics pulled, Tom's six fitted on the grey anchor with a region paste (new `tools/clip-bake/studio_fit.py`: shift 0,0, feet row 1102, legs identical to the anchor, mouth-open copies differ only inside the mouth box), and scored by a fresh critic on two contact pages: shrug 8, smug 7, microphone 8, the three mouth copies 9, suitcase 7, hotel door 8, hanger 7, gate desk 7, stamp 9, staircase 7. Two failed at 2: the folded staircase was the landed one again, and Tom getting out of the car came back tall and cropped. Record: claude/studio/batch-02.md.
+- **The two failures, one change each:** the folded staircase is made free from the landed picture (the same pixels tipped up 15 degrees on its front end, the critic's own fix); the car picture is made again at rev 2 in the car's wide shape (3:2) with the aviator Tom of the next part. New: a picture job may name its aspect (`aspect`, one of fal's ratios; `studiocheck.py`, `studiogen.py`, test in `studiogen_test.py`).
+- **Card t-polish4-make (about $0.64, at most $0.94):** that picture and five clips: the shrug, the microphone lift, the car arriving and skidding to a stop side-on, the rear door opening, the staircase slamming down. The car frames are the move's three car pictures put on one wide canvas (the side car scaled to sit exactly on the open-door car). The car, door and staircase clips are on magenta and are cut out free; only the shrug and microphone clips need Bria (next card).
+- **Voice (fact):** your takes of I may have overpacked. and See? This is why I pack extra. were already merged (voiceouch1205); their mouth envelopes are now in data/lipsync.js. t-polish2-voice asks only for the new Flight Canceled take.
+- **Tests:** `studiogen_test.py`, `board_studio_test.py`, `studiogen.py --check`, `lipsync_env.py --check`, `board_check.py`. `tools/smoke.py` (data/lipsync.js is loaded by the game; the two new entries are read only once a move part names those lines).
+
 ## polishfix1 (2026-12-05): the bags pile up naturally, Suite Door's doors go away after the move again, and Overweight Bag Bash's arms come down a second after the push
 
 Card c-polishfix1, Tom (18:26): three notes, made free. Rule E49 added to Tom's eye, E40 and E41 rewritten with his words.

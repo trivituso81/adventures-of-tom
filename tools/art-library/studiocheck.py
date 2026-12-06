@@ -11,6 +11,7 @@ CLIP_EXTRA = .7   # H3 Max may run up to about 0.7 s longer than asked
 NAME = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*$')
 PIC_EXT, VID_EXT = ('.png', '.jpg', '.jpeg', '.webp'), ('.mp4', '.mov', '.webm')
 REQ_FILE = 'data/studio-requests.json'
+ASPECTS = ('21:9', '16:9', '3:2', '4:3', '5:4', '1:1', '4:5', '3:4', '2:3', '9:16')   # polishloop4: a picture job may name its own aspect (fal's list); 9:16 when it names none
 
 
 # ---- the request file: shape, estimates, order
@@ -56,6 +57,7 @@ def check_batch(bid, b):
             p = j.get('prompt')
             if not isinstance(p, str) or not p.strip(): bad.append('%s: the prompt is empty' % w)
             elif '\u2014' in p: bad.append('%s: the prompt has an em dash' % w)
+        if 'aspect' in j and (step != 'pictures' or j['aspect'] not in ASPECTS): bad.append('%s: aspect is for a picture job only, one of %s' % (w, ', '.join(ASPECTS)))
         if step == 'pictures' and not (isinstance(j.get('sources'), list) and 1 <= len(j['sources']) <= 14): bad.append('%s: sources is a list of 1 to 14 pictures' % w)
         if step == 'clips':
             if not (isinstance(j.get('duration'), (int, float)) and not isinstance(j.get('duration'), bool) and 1 <= j['duration'] <= 15): bad.append('%s: duration is a number of seconds from 1 to 15' % w)

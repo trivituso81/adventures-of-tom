@@ -3,5 +3,7 @@
 // One entry for each baked line whose mouth follows its loudness: B3LIP["<voice>|<line>"]={sec, step, env} (env: 1 where the voice is loud, one per `step` seconds).
 const B3LIP={};
 B3LIP["tom|Do you take AmEx?"]={"sec":1.68,"step":0.05,"env":[0,0,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1]};
+B3LIP["tom|I may have overpacked."]={"sec":2.08,"step":0.05,"env":[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,0,1]};
 B3LIP["tom|Oops, I think I went over the weight limit again."]={"sec":2.96,"step":0.05,"env":[0,1,1,1,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1]};
+B3LIP["tom|See? This is why I pack extra."]={"sec":2.64,"step":0.05,"env":[0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0,1]};
 B3LIP["tom|Your flight is canceled. Enjoy the terminal."]={"sec":3.76,"step":0.05,"env":[0,0,0,0,1,1,1,1,0,0,0,1,1,1,1,0,1,0,0,1,1,0,0,0,1,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1]};
