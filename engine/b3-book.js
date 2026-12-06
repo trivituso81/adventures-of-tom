@@ -639,7 +639,14 @@ function b3HudRows(g,live,pos,af,lookF) {
   const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
   let h='';
   for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);
-    h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
+    // hudbehind1 (Tom 12-05 23:53: "hp bars overlapping monsters that sit below them (unless the player taps them to target)"): an untargeted row goes behind a monster that stands lower
+    // on screen (its feet are lower): the part of the row inside that monster's body (the middle 72% of its width, below the top tenth) is cut away. A targeted row stays whole, on top.
+    let clip=''; if(!tgt) { const holes=[];
+      for(const o of rows) { if(o===r||o.p.feet<=r.p.feet+2) continue; const q=o.p,x0=q.cx-q.w*.36,x1=q.cx+q.w*.36,y0=q.y+q.h*.1,y1=q.feet;
+        const a=Math.max(x0,r.l),b=Math.min(x1,r.l+r.w),c=Math.max(y0,r.t),d=Math.min(y1,r.t+r.h); if(a<b&&c<d) holes.push([a-r.l,c-r.t,b-r.l,d-r.t]); }
+      if(holes.length) clip=';clip-path:polygon(evenodd,-400px -400px,'+(r.w+400).toFixed(1)+'px -400px,'+(r.w+400).toFixed(1)+'px '+(r.h+400).toFixed(1)+'px,-400px '+(r.h+400).toFixed(1)+'px,-400px -400px'
+        +holes.map(k=>',-400px -400px,'+k[0].toFixed(1)+'px '+k[1].toFixed(1)+'px,'+k[2].toFixed(1)+'px '+k[1].toFixed(1)+'px,'+k[2].toFixed(1)+'px '+k[3].toFixed(1)+'px,'+k[0].toFixed(1)+'px '+k[3].toFixed(1)+'px,'+k[0].toFixed(1)+'px '+k[1].toFixed(1)+'px').join('')+')'; }
+    h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px'+clip+'">'
       +'<div class="ehs" style="width:'+r.w1+'px;height:'+r.h1+'px;transform:scale('+r.s+')">'+r.html+'</div>'
       +(r.x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(r.x.wind.name)+'</b></span>':'')+'</div>'; }
   const I=B3.hudInfo&&rows.find(r=>r.x.key===B3.hudInfo); if(I) h+=ehPanel(I,g);

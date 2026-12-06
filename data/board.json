@@ -22088,14 +22088,22 @@
    "id": "c-hudbehind1",
    "tag": "hudbehind1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
-   "next": "Tom (12-05 23:53): HP bars overlap monsters that sit below them, unless the player taps them to target. Fix in b3HudRows (engine/b3-book.js): a row that is not aimed is cut where a lower monster covers it.",
+   "next": "Shipped hudbehind1: an untargeted enemy HP row is cut where a lower monster covers it; a tapped row stays on top. Look at it in a fight with three stacked monsters: card t-battlefix1-play.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
-   "prompt": "Fix the enemy HP rows (b3HudRows in engine/b3-book.js) so an untargeted row never draws over a monster that stands lower on screen; a targeted row stays on top. Test on the Duo sideways and push.",
+   "prompt": {
+    "what": "Enemy HP rows stop covering monsters that stand below them.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (small layout fix)",
+    "effort": "medium (one function, tested on the Duo)",
+    "text": "Read CLAUDE.md, then card c-hudbehind1 in data/board.json and b3HudRows in engine/b3-book.js. An untargeted HP row must not draw over a monster that stands lower on screen; a targeted row stays on top. Run tools/b3_layout_test.py duo-unfolded, ship hudbehind1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
    "chat": {
     "url": "",
     "opening": "\"i approve repo access to fix: hp bars overlapping monsters that sit below them\""
@@ -22104,6 +22112,10 @@
     {
      "d": "2026-12-05",
      "t": "Added: Tom, \"hp bars overlapping monsters that sit below them (unless the player taps them to target)\"."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped hudbehind1 (build). Checked on the Duo in fights 21, 62 and 63."
     }
    ],
    "after": "t-battlefix1-play"
