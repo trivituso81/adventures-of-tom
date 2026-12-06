@@ -20229,6 +20229,10 @@
     {
      "d": "2026-12-05",
      "t": "polishloop4a: batch 2's 14 pictures fitted (Tom's six on the grey anchor, region paste, feet row 1102) and scored by a fresh critic: 12 pass (7 to 9), 2 fail (the folded staircase is the landed one again; Tom getting out of the car is tall and cropped, not the car's wide shape). Staircase frame made free; car picture again at rev 2 (a picture job may now name its aspect); five clips written on t-polish4-make. Tom's takes of I may have overpacked. and See? This is why I pack extra. were already merged (voiceouch1205): their mouth envelopes are written."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop4a: batch 2's 14 pictures checked (12 pass), the folded staircase made free, and one card for 5 clips and 1 picture again (about $0.64)"
     }
    ],
    "chat": {
@@ -20520,6 +20524,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
+   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
+   "first": "2026-12-05T18:46:10-08:00",
+   "last": "2026-12-05T19:02:50-08:00",
+   "tags": [
+    "polishloop4a"
+   ],
+   "cards": [
+    "c-polishloop4"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
    "title": "Script Studio: the 5-stage writing pipeline",
    "first": "2026-12-05T18:54:52-08:00",
@@ -20527,16 +20543,6 @@
    "tags": [],
    "cards": [
     "c-studiopipe1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
-   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
-   "first": "2026-12-05T18:46:10-08:00",
-   "last": "2026-12-05T18:46:10-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop4"
    ]
   },
   {
@@ -25562,8 +25568,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "8d6073b2e2ed084b3dc9cc386120577f17b64545",
- "synced_at": "2026-12-06T02:55:10+00:00",
+ "synced": "be64e251b31d64a33fc5a5a0a30341ff55e7558a",
+ "synced_at": "2026-12-06T03:03:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
