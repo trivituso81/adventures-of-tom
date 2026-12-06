@@ -22396,11 +22396,11 @@
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
-   "next": "Part a shipped (pickmeup1a, a5518de): a shared move can open a Lab fight and the free animatic runs; it plays 4.98 s on both fights. Open from the frames: the fallen member lies under Tom's legs so the sparkle's path is short and hard to read, and the flash washes the whole field. Next: fix the staging for free (a clearer sparkle path), then ONE priced Tom card for the Tom pilot (2 pictures, one 3 s clip, the sparkle picture, about 0.62 dollars). The other 8 keep their give video.",
+   "next": "Part a shipped (pickmeup1a, a5518de): a shared move can open a Lab fight and the free animatic runs; it plays 4.98 s on both fights. Open from the frames: the fallen member lies under Tom's legs so the sparkle's path is short and hard to read, and the flash washes the whole field. Next: fix the staging for free (a clearer sparkle path), then ONE priced Tom card for the Tom pilot (2 pictures, one 3 s clip, the sparkle picture, about 0.62 dollars). The other 8 keep their give video. Rescue (2026-12-06): staging fix is taste work, so START NEXT on Opus 5.5 medium; Sonnet rescue did not change files.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22428,6 +22428,10 @@
     {
      "d": "2026-12-06",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Rescue outcome START NEXT: the open work (clearer sparkle path, critic on the animatic, then ONE priced Tom card) is staging judged by taste, so it goes to an Opus session, not a Sonnet rescue. Nothing changed in the game; nothing paid."
     }
    ],
    "prompt": {
@@ -22446,8 +22450,7 @@
     "why": "Quiet: the conversation may have stopped",
     "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
     "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
-   },
-   "started_at": "2026-12-06T18:00:58+00:00"
+   }
   },
   {
    "id": "c-midjourney1",
