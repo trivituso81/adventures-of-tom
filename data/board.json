@@ -26100,18 +26100,6 @@
    "cards": [
     "c-movefun-fix"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGNmigviVcDA5SnDgw",
-   "title": "New menu: Bag and System",
-   "first": "2026-11-22T04:53:09Z",
-   "last": "2026-11-22T04:54:05Z",
-   "tags": [
-    "menu3"
-   ],
-   "cards": [
-    "c-menu3"
-   ]
   }
  ],
  "seen": {
@@ -26265,8 +26253,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "92c39c36ca528f505f241a0c1d5dc0b11e022452",
- "synced_at": "2026-12-06T04:51:15+00:00",
+ "synced": "cb38db06f0e463e14ed8cbf6a8da394aff36e154",
+ "synced_at": "2026-12-06T04:56:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
