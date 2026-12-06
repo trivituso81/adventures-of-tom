@@ -61,7 +61,7 @@
    "id": "c-radialfix4",
    "tag": "radialfix4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: halo cut-out, Escape reason, small right arc",
@@ -108,9 +108,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialfix4; tools/radial_test.py passes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialfix4: the halo shows whole, a short Escape reason, the small arc on the right, a smaller Back arrow and Overpep word"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialfix3",
@@ -19219,7 +19224,7 @@
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T16:08:15-08:00",
+   "last": "2026-12-05T16:16:22-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
@@ -19228,7 +19233,8 @@
     "radialmenu7",
     "radialfix1",
     "radialfix2",
-    "radialfix3"
+    "radialfix3",
+    "radialfix4"
    ],
    "cards": [
     "c-radialmenu4",
@@ -24220,24 +24226,6 @@
     "c-b3look",
     "c-battleux3"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGPiHCnDNj4Gev2nEd",
-   "title": "Battle screen: the new menu's look, and only what is needed",
-   "first": "2026-11-22T00:09:49-08:00",
-   "last": "2026-11-22T00:09:49-08:00",
-   "tags": [],
-   "cards": [
-    "c-b3look"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCX9PonpzyjcthPHog",
-   "title": "board: restore battle stages 16 and 19 to 23 (board-b3restore)",
-   "first": "2026-11-22T00:09:26-08:00",
-   "last": "2026-11-22T00:09:26-08:00",
-   "tags": [],
-   "cards": []
   }
  ],
  "seen": {
@@ -24389,8 +24377,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "993016b02b72c9b15517453bff2b190f55a0a447",
- "synced_at": "2026-12-06T00:08:28+00:00",
+ "synced": "f06625d5d6c57f1159aedd908b4fa82b2b190882",
+ "synced_at": "2026-12-06T00:16:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
