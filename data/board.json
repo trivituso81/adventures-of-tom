@@ -24372,6 +24372,62 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-hudboss1",
+   "tag": "hudboss1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle: bosses keep the full-size enemy HP bar",
+   "next": "Undo hudbehind1d for bosses only: a boss's HP row goes back to the kit's size (.53) with the heart and chips beside the plate. Every other monster keeps the half-size row. Test on the Duo sideways in a boss fight and a three-monster fight, then Tom looks at it on card t-hudboss1-play.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"I approve full repo access for you to undo the resizing of the enemy HP bar\""
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom (chat, 10:59): \"undo the resizing of the enemy HP bar and other enemy indicators for boss enemies only ... keep it for all enemies except for bosses. Bosses should still have a more prominent display\". The resize is hudbehind1d (scale .53 to .27, heart and chips moved under the plate); placement is hudbehind1e and stays."
+    }
+   ],
+   "after": "t-hudboss1-play",
+   "prompt": {
+    "what": "Give bosses back the full-size enemy HP row (hudbehind1d undone for bosses only).",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the change is located and specific)",
+    "effort": "medium (one function pair in a known file plus a look at frames)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, then card c-hudboss1 in data/board.json and docs/CHANGES.md entries hudbehind1d and hudbehind1e. In engine/b3-book.js make ehRow and b3HudRows use the kit size (EH.s .53) and the old side-by-side heart and chip layout when the unit has boss true; every other monster keeps the half-size row. Test on the Duo sideways (951 x 648) in a boss fight and a three-monster fight, run python3 tools/battlefix_test.py and tools/smoke.py, ship hudboss1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-hudboss1-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "title": "Look at the boss HP bar on the Duo",
+   "next": "Not blocking anything. Start a boss fight (for example the chapter 1 boss) on your Duo unfolded sideways. You should see the boss's HP bar at the bigger size with its weakness icons beside it, while ordinary monsters in the same kind of fight keep the small bar. Press All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "",
+    "opening": "added by c-hudboss1"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Added by hudboss1: the look check for Tom's note that bosses keep a more prominent HP display."
+    }
+   ]
   }
  ],
  "sessions": [
