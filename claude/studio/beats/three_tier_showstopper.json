@@ -1,0 +1,219 @@
+{
+ "move": "three_tier_showstopper",
+ "name": "Three-Tier Showstopper Cake",
+ "who": "tom",
+ "slot": "cap",
+ "seconds": 10.0,
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: heals the whole family, clears their bad effects, and gives each the Sparklers status (their next hit adds Sizzle). No hit. The cake is the painted cake-cart picture already in the game (art/vfx/cake-cart.webp: pink, cream and blue tiers with sugar flowers and three lit sparklers on a brass cart). Before the 10 s, the 1 s banner in the turn label's look with Tom's voice-over Three-Tier Showstopper! (rule E46, a draft line). One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
+ "idea": "A towering sparkler cake rolls onto the dark stage, erupts in golden fireworks, and Tom sends a slice flying to every family member.",
+ "beat": {
+  "kind": "epic",
+  "what": "The showstopper: a cake taller than Tom rolls into the spotlight and its sparklers erupt in a fountain of golden fireworks across the whole dark screen, then a slice flies to everyone",
+  "setup_at": 1.2,
+  "payoff_at": 3.2,
+  "room": 1.8
+ },
+ "line": {
+  "text": "Cake for everyone!",
+  "whose": "draft",
+  "at": 5.05,
+  "seconds": 1.3,
+  "pose": "both arms open wide at waist height, palms up, like a host presenting the cake",
+  "mouth": "mouth open and closed pictures of the presenting pose swapped on the syllables of the take, ending closed at 6.35 s",
+  "late_why": "The line names what flies on its words: the slices leave the cake as he calls it. He is heard from the start in the banner's voice-over (rule E46)."
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 1.2,
+   "name": "Lights down",
+   "body": "clip",
+   "sound": "the Capstone sting",
+   "sees": "The fight's panels fade and black bars close in, the field dims to a warm spotlight on Tom, and he opens both arms wide at waist height, palms up, like a host about to present something.",
+   "face": "eyes huge and sparkling, brows high, a giant closed-mouth grin"
+  },
+  {
+   "n": 2,
+   "at": 1.2,
+   "to": 3.2,
+   "name": "Rolling in",
+   "body": "hold",
+   "sound": "brass wheels rumbling",
+   "sees": "A towering three-tier cake on a brass cart, pink, cream and blue with sugar flowers and three sparklers fizzing on top, rolls in from the edge of the screen and stops in the open ground between the family and the monsters with a rumble at 2.6 s.",
+   "face": "eyes huge and sparkling, brows high, a giant closed-mouth grin"
+  },
+  {
+   "n": 3,
+   "at": 3.2,
+   "to": 5.0,
+   "name": "Showstopper",
+   "body": "hold",
+   "sound": "a whoosh of fireworks and a cheer in the music",
+   "sees": "The sparklers erupt: a fountain of golden sparkler fireworks bursts up from the cake and rains across the whole dark screen, and the moment hangs for half a second in slow motion.",
+   "face": "eyes huge and sparkling, brows high, a giant closed-mouth grin"
+  },
+  {
+   "n": 4,
+   "at": 5.0,
+   "to": 7.4,
+   "name": "Cake for everyone",
+   "body": "hold",
+   "sound": "a soft plop and a chime for each slice",
+   "sees": "Tom calls out Cake for everyone! and a slice flies off the cake in a golden arc to each family member in turn; each lands with a heal glow, washes their bad effects away and leaves a SPARKLERS pill (their next hit adds Sizzle).",
+   "face": "eyes huge and sparkling, brows high, mouth wide open on the words, then a giant closed grin"
+  },
+  {
+   "n": 5,
+   "at": 7.4,
+   "to": 8.8,
+   "name": "Star Baker",
+   "body": "clip",
+   "sound": "a fanfare",
+   "sees": "STAR BAKER! pops up in big gold storybook letters above Tom and he takes a deep, happy bow.",
+   "face": "eyes squeezed shut with joy, brows high, a huge closed-mouth grin"
+  },
+  {
+   "n": 6,
+   "at": 8.8,
+   "to": 10.0,
+   "name": "Return",
+   "body": "clip",
+   "sees": "He straightens up from the bow into his standing pose as the cake rolls away, the letters fade, the black bars open and the fight's panels come back.",
+   "face": "beaming, mouth closed"
+  }
+ ],
+ "things": [
+  {
+   "name": "the three-tier cake on its brass cart",
+   "asset": "cake-cart",
+   "made": "have",
+   "h": 1.4,
+   "layer": "back",
+   "from": 1.2,
+   "to": 9.6,
+   "key": true,
+   "where": "in the open ground between the family and the monsters, wheels on the grass, fully on screen at 951 x 648 and clear of everyone (rule E27)",
+   "enters": "rolls in from the edge of the screen along the open ground and stops with a bump at 2.6 s",
+   "leaves": "rolls back out the way it came, 8.8 to 9.6 s"
+  },
+  {
+   "name": "the spotlight",
+   "made": "paint",
+   "h": 2.0,
+   "layer": "back",
+   "from": 0.0,
+   "to": 9.6,
+   "where": "a warm beam on Tom, widening to take in the cake when it stops",
+   "enters": "fades up with the takeover (spotlight-beams)",
+   "leaves": "fades with the return"
+  },
+  {
+   "name": "the sparkler fireworks",
+   "made": "paint",
+   "h": 2.5,
+   "layer": "front",
+   "from": 3.2,
+   "to": 5.0,
+   "where": "bursting up from the cake's sparklers and raining across the whole dark field, clear of the black bars",
+   "enters": "erupts at 3.2 s (detonation-pops, tinted gold)",
+   "leaves": "the last sparks drift down and fade"
+  },
+  {
+   "name": "the cake slices",
+   "made": "picture",
+   "h": 0.3,
+   "layer": "front",
+   "from": 5.3,
+   "to": 6.9,
+   "flight": true,
+   "where": "one per family member, each arcing from the cake to that family member in turn (5.3, 5.6, 5.9 s and on)",
+   "enters": "lifts off the cake on the words",
+   "leaves": "bursts into that family member's heal glow on landing"
+  },
+  {
+   "name": "the heal glows",
+   "made": "paint",
+   "h": 0.9,
+   "layer": "front",
+   "from": 5.6,
+   "to": 7.2,
+   "where": "around each family member as their slice lands",
+   "enters": "rises on landing (heal-cleanse)",
+   "leaves": "plays out and fades"
+  },
+  {
+   "name": "STAR BAKER!",
+   "made": "words",
+   "h": 0.3,
+   "layer": "front",
+   "from": 7.4,
+   "to": 9.4,
+   "where": "above Tom in big gold storybook letters, fully on screen and clear of the top black bar",
+   "enters": "pops in on the bow",
+   "leaves": "fades with the return"
+  }
+ ],
+ "polish": [
+  {
+   "at": 0.0,
+   "do": "takeover",
+   "why": "a Capstone is a full-screen experience: panels gone, black bars, the field alone (rule E25)"
+  },
+  {
+   "at": 0.0,
+   "do": "music",
+   "why": "the Capstone sting under the takeover"
+  },
+  {
+   "at": 2.6,
+   "do": "shake",
+   "why": "the cake's heavy rumble as it rolls to a stop"
+  },
+  {
+   "at": 3.2,
+   "do": "punch",
+   "why": "the payoff: the camera pushes in on the cake as it erupts (inside the takeover)"
+  },
+  {
+   "at": 3.2,
+   "do": "impact",
+   "why": "one white frame on the eruption, the biggest moment of the move"
+  },
+  {
+   "at": 3.3,
+   "do": "slow",
+   "why": "the eruption hangs for half a second, well before the line"
+  },
+  {
+   "at": 3.2,
+   "do": "paint",
+   "why": "the fireworks are a painted effect, nothing drawn in code (rule E12)"
+  },
+  {
+   "at": 5.6,
+   "do": "paint",
+   "why": "each slice lands as a painted heal glow"
+  },
+  {
+   "at": 9.6,
+   "do": "takeover",
+   "why": "end: the bars open and the fight's panels come back for a clean return"
+  }
+ ],
+ "paid": [
+  {
+   "what": "3 pictures of Tom (edits of his grey anchor): both arms open wide at waist height, palms up, presenting (sparkling eyes, giant grin, mouth closed); the same with his mouth open; a deep happy bow (eyes squeezed shut with joy)",
+   "est": 0.12
+  },
+  {
+   "what": "3 clips of 1.5 s with their cut-outs: standing pose to the presenting pose; the presenting pose into the bow; the bow back up to standing",
+   "est": 1.08
+  },
+  {
+   "what": "the cake slices: one painted picture of a single slice of the three-tier cake, pink, cream and blue layers with a sugar flower",
+   "est": 0.05
+  }
+ ],
+ "status": "draft"
+}

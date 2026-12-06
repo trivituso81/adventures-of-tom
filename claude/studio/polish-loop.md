@@ -323,6 +323,8 @@ Findings, plainly: a flood key that reads the corner colour (`flatkey`) can leav
 
 ## 11. Change log
 
+- 2026-12-06, polishloop7a (c-polishloop7): Tom's third Vibe, Star Baker, starts by section 9. Six beat sheets written in the shape of Tom's Gamer Geek rewrites (claude/studio/sheet-lessons.md: action first, the line after the hit, real bright props held at the chest and brought out from behind his back, every body movement a clip by E53, never smug), each FAILS: []. Every line is a draft. Six numbered decide cards t-polish7-1 to t-polish7-6; the ledger rows change to sheet only on his Go. Pictures and clips for the Vibe estimated at about $6.21; nothing was paid and no game file changed.
+
 - 2026-12-05, polishloop6a (c-polishloop6): Tom's second Vibe, Gamer Geek, starts by section 9. Six beat sheets written from battle spec v12.1 section 4.1 and the live rules (claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on with its counter Unpaused, konami_code), each FAILS: []. One look for the Vibe: every prop Tom holds is comically oversized, about half his height (rule E04). Every line is a draft for Tom to word. Six numbered decide cards t-polish6-1 to t-polish6-6; the ledger rows change to sheet only on his Go. Pictures and clips for the Vibe estimated at about $7.29; nothing was paid and no game file changed.
 
 - 2026-12-05 21:17, polishloop5c (c-polishloop5): Tom's notes after playing polishloop5b: E50 (the old suite doors back, the hanger kept), E51 (no step forward for Bag Bash and Blockade), E52 (Flight Canceled is the sound waves, no stamp); his words added to E30 (the car hand-off jump), E42 (still crossed arms) and E44 (the waves' timing).

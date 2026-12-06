@@ -1,3 +1,11 @@
+## polishloop7a (2026-12-06): Star Baker's six beat sheets, one card per move for Tom; nothing in the game changed
+
+Card c-polishloop7. Tom: "Start Tom's third Vibe, Star Baker (tom_baker), through the polish loop ... write the Star Baker sheets in that shape: every body movement is a video clip, and his rewrites show what he wants changed from a first draft." Nothing was made or paid for, and no game file changed.
+
+- **Sheets:** six beat sheets in `claude/studio/beats/` (starter_splash, sheet_pan_bribe with its Sugar Kick later moment, proofing_drawer_warmth, pastry_torch_creme_brulee, five_hundred_degree_boule, three_tier_showstopper), each `beatsheet.py check` FAILS: []. Every line is a draft for Tom to word.
+- **Shape:** written from what Tom's Gamer Geek rewrites changed (new note `claude/studio/sheet-lessons.md`): action first, the line after the hit or landing its last word on it, few beats, real and bright oversized props held at the chest and brought out from behind his back (so no clip makes a prop appear from nothing), every body movement a clip (Tom's eye E53), faces warm and never smug. The capstone uses the painted cake-cart picture already in the game.
+- **Cards:** six numbered decide cards t-polish7-1 to t-polish7-6 (Go or Change it), each with its sheet's page. Pictures and clips for the whole Vibe come to about $6.21 on a later priced card. The ledger rows stay not started until his Go.
+- **Tests:** `python3 tools/polish/eye.py check` and `python3 tools/board_check.py` pass. The full game test was skipped: no game file changed.
 ## rewritedir1 (2026-12-06): Script Studio Stage 4 has a Rewrite Direction bar
 
 Card c-rewritedir1. Tom asked for tone chips and an optional note on Stage 4 (Script Draft) that steer Draft Scene and Rewrite Unlocked Lines.

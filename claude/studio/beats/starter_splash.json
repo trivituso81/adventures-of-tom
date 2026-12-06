@@ -1,0 +1,123 @@
+{
+ "move": "starter_splash",
+ "name": "Starter Splash",
+ "who": "tom",
+ "slot": "basic",
+ "seconds": 4.0,
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: on a monster a light Drench hit (it leaves Drenched); on a family member every buff and regen they wear lasts 1 turn longer (target either). The starter is Bready Mercury, the name in the spec. One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
+ "idea": "Tom flings his giant jar of sourdough starter, one huge bubbly glob splats the monster, and he apologizes for it like an overexcited pet.",
+ "beat": {
+  "kind": "joke",
+  "what": "His sourdough starter is so lively that one giant glob leaps out of the jar and splats the monster, and Tom apologizes for it the way you apologize for a dog that jumped on a guest",
+  "setup_at": 0.85,
+  "payoff_at": 1.3,
+  "room": 0.5
+ },
+ "line": {
+  "text": "Sorry. He's very active today.",
+  "whose": "draft",
+  "at": 1.5,
+  "seconds": 1.9,
+  "pose": "still holding the jar out at full reach in both hands after the fling, leaning forward a little",
+  "mouth": "mouth open and closed pictures of the held fling pose swapped on the syllables of the take, ending closed at 3.4 s",
+  "late_why": "The line is the apology for what just happened, so it comes after the splat (Tom's rewrites put the reaction line after the hit: Controller Toss, Cartridge Blow)."
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.5,
+   "name": "Jar out",
+   "body": "clip",
+   "sees": "Tom swings a giant glass jar of bubbly cream-coloured sourdough starter out from behind his back into both hands at his chest, tilted toward the monster so its orange rubber band and masking-tape label BREADY MERCURY show.",
+   "face": "brows up, eyes shining on the jar, a closed-mouth proud grin"
+  },
+  {
+   "n": 2,
+   "at": 0.5,
+   "to": 1.3,
+   "name": "Fling",
+   "body": "clip",
+   "sound": "a wet glug and a whoosh",
+   "sees": "He swings the jar forward with both arms; at full reach (0.85 s) one enormous wobbly glob of starter leaps out of the jar's mouth and arcs over the family toward the monster.",
+   "face": "eyes wide, brows shot up, mouth a round surprised O at how much came out"
+  },
+  {
+   "n": 3,
+   "at": 1.3,
+   "to": 3.5,
+   "name": "Splat",
+   "body": "hold",
+   "sound": "a big wet splat",
+   "sees": "The glob splats over the monster in a creamy painted splash with a jolt and the damage number, and the monster is Drenched; Tom, still holding the jar out, says Sorry. He's very active today. (Aimed at a family member, the glob splats at their feet instead, never on them, and their buffs glow as each lasts a turn longer.)",
+   "face": "brows up and pinched together, eyes wide on the monster, an apologetic grimace grin, mouth moving on the words, then closed"
+  },
+  {
+   "n": 4,
+   "at": 3.5,
+   "to": 4.0,
+   "name": "Back to standing",
+   "body": "clip",
+   "sees": "He pulls the jar back to his chest and tucks it behind his back into his standing pose, with no jump (the fling and the entry clips played backward).",
+   "face": "a sheepish closed-mouth smile"
+  }
+ ],
+ "things": [
+  {
+   "name": "the starter glob",
+   "made": "picture",
+   "h": 0.5,
+   "layer": "front",
+   "from": 0.85,
+   "to": 1.3,
+   "key": true,
+   "flight": true,
+   "where": "leaves the jar's mouth at the release frame and arcs at shoulder height, over the heads of the family in front of him, to the middle of the monster",
+   "enters": "at the release frame, out of the jar's mouth (the clip itself shows no starter leaving the jar)",
+   "leaves": "bursts into the splash on the frame of contact at 1.3 s"
+  },
+  {
+   "name": "the starter splash",
+   "made": "paint",
+   "h": 0.6,
+   "layer": "front",
+   "from": 1.3,
+   "to": 2.0,
+   "where": "on the monster where the glob lands (at a family member's feet when the target is family), clear of the damage number",
+   "enters": "pops on the frame of contact (drench-splash, tinted creamy beige)",
+   "leaves": "plays out and fades"
+  }
+ ],
+ "polish": [
+  {
+   "at": 1.3,
+   "do": "shake",
+   "why": "a hard jolt on the splat, the frame of contact"
+  },
+  {
+   "at": 1.3,
+   "do": "paint",
+   "why": "a painted creamy splash instead of the engine's square burst (rule E36)"
+  },
+  {
+   "at": 1.3,
+   "do": "punch",
+   "why": "the payoff: the camera nudges in on the splat"
+  }
+ ],
+ "paid": [
+  {
+   "what": "3 pictures of Tom (edits of his grey anchor): the giant starter jar held at his chest in both hands, tilted toward the monster (proud grin, mouth closed); the follow-through of the fling, arms out at full reach with the jar tipped forward (apologetic grimace, mouth closed); the same with his mouth open",
+   "est": 0.12
+  },
+  {
+   "what": "2 clips of 1.5 s with their cut-outs: standing pose to the jar at his chest, brought out from behind his back (played backward to put it away); the fling, jar at his chest to arms out at full reach (played backward to bring it back)",
+   "est": 0.72
+  },
+  {
+   "what": "the starter glob: one painted picture of a big wobbly glob of bubbly cream-coloured sourdough starter",
+   "est": 0.05
+  }
+ ],
+ "status": "draft"
+}

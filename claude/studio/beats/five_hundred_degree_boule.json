@@ -1,0 +1,177 @@
+{
+ "move": "five_hundred_degree_boule",
+ "name": "Five-Hundred-Degree Boule",
+ "who": "tom",
+ "slot": "s4",
+ "seconds": 7.0,
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: a standard Sizzle hit on every monster (it leaves Toasty), then every family member gets a golden-crust shield of 10% Max HP for each Oven Temp Stage. A set piece (type 3): the Dutch oven is drawn by the game in front of him; its lid hands over to the lid in his clip at 0.7 s (hidden behind the drawn pot until then) and back at 6.2 s, which the animatic proves first. One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
+ "idea": "Tom lifts the lid off a roaring Dutch oven, the heat blasts every monster, and he gets misty-eyed over his perfect loaf.",
+ "beat": {
+  "kind": "joke",
+  "what": "A five-hundred-degree blast flattens every monster and Tom does not even notice: he only has eyes for his loaf, and gets misty over it",
+  "setup_at": 1.2,
+  "payoff_at": 2.4,
+  "room": 0.6
+ },
+ "line": {
+  "text": "Oh... that's a good loaf.",
+  "whose": "draft",
+  "at": 2.45,
+  "seconds": 1.4,
+  "pose": "leaning back holding the heavy red lid off to the side at his chest, gazing down at the bread",
+  "mouth": "mouth open and closed pictures of the lid-off pose swapped on the syllables of the take, ending closed at 3.85 s",
+  "late_why": "The joke is his tender pride after the blast, so the line follows the heat wave (Tom's rewrites put the reaction line after the hit)."
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.7,
+   "name": "Pot in",
+   "body": "clip",
+   "sound": "a heavy iron clunk",
+   "sees": "A giant bright red cast-iron Dutch oven, lid on and wisps of heat curling off it, slides in along the grass and lands in front of Tom with a heavy clunk, and he bends to grip the lid's knob with both hands.",
+   "face": "brows up, eyes soft and shining on the pot, a closed-mouth wobbly proud smile"
+  },
+  {
+   "n": 2,
+   "at": 0.7,
+   "to": 1.2,
+   "name": "Lid off",
+   "body": "clip",
+   "sound": "a heavy lid scraping off",
+   "sees": "He heaves the lid off and leans back holding it out to the side; a golden glow and a blast of heat pour out of the pot, which now shows a perfect golden boule inside.",
+   "face": "brows tilted up in the middle, eyes soft and shining on the bread, a wobbly proud smile, mouth closed"
+  },
+  {
+   "n": 3,
+   "at": 1.2,
+   "to": 2.4,
+   "name": "Heat wave",
+   "body": "hold",
+   "sound": "a roaring blast of heat",
+   "sees": "A huge wall of shimmering orange heat rolls out of the pot across the whole field and hits every monster at 1.4 s with a white flash, a swelling rumble and the damage numbers, leaving them all Toasty; Tom never looks up from the bread.",
+   "face": "brows tilted up in the middle, eyes soft and shining on the bread, a wobbly proud smile, mouth closed"
+  },
+  {
+   "n": 4,
+   "at": 2.4,
+   "to": 4.0,
+   "name": "Good loaf",
+   "body": "hold",
+   "sees": "The boule glows and steam curls up from it while Tom, still holding the lid, gazes down and says Oh... that's a good loaf.",
+   "face": "brows tilted up in the middle, eyes soft and shining on the bread, mouth moving on the words in a wobbly proud smile, then closed"
+  },
+  {
+   "n": 5,
+   "at": 4.0,
+   "to": 5.4,
+   "name": "Golden crust",
+   "body": "hold",
+   "sound": "a crust crackling, once per family member",
+   "sees": "A golden glow travels out of the pot to each family member in turn (4.0, 4.3, 4.6 s and on) and a shining golden-crust shield forms around each, with a SHIELD pill.",
+   "face": "brows tilted up in the middle, eyes soft and shining on the bread, a closed-mouth proud smile"
+  },
+  {
+   "n": 6,
+   "at": 5.4,
+   "to": 6.2,
+   "name": "Lid on",
+   "body": "clip",
+   "sound": "the lid clanking back on",
+   "sees": "He sets the lid back on the pot (the lid-off clip played backward) and the glow goes out.",
+   "face": "brows up, eyes soft and shining on the pot, a closed-mouth wobbly proud smile"
+  },
+  {
+   "n": 7,
+   "at": 6.2,
+   "to": 7.0,
+   "name": "Back to standing",
+   "body": "clip",
+   "sees": "He straightens up from the lid into his standing pose, with no jump (the entry clip played backward), as the pot slides back out.",
+   "face": "a content closed-mouth smile"
+  }
+ ],
+ "things": [
+  {
+   "name": "the giant Dutch oven",
+   "made": "picture",
+   "h": 0.6,
+   "layer": "front",
+   "from": 0.0,
+   "to": 7.0,
+   "key": true,
+   "where": "on the grass in front of Tom at his spot, in the mover layer (in front of Tom, behind any family member standing in front of him, rules E39 and E51); lid on, its knob under his hands at 0.7 s; lid off with the golden boule glowing inside from 0.7 to 6.2 s (two pictures)",
+   "enters": "slides in along the grass and lands with a heavy clunk at 0.45 s",
+   "leaves": "with its lid back on, slides back out the way it came, 6.4 to 7.0 s",
+   "touch": {
+    "hand": "both hands",
+    "at": 0.7
+   }
+  },
+  {
+   "name": "the heat wave",
+   "made": "paint",
+   "h": 1.2,
+   "layer": "front",
+   "from": 1.2,
+   "to": 2.4,
+   "where": "rolls out of the pot across the whole field over every monster, clear of the damage numbers",
+   "enters": "bursts out of the pot at 1.2 s (sizzle-wave, very big)",
+   "leaves": "thins and fades as it passes the monsters"
+  },
+  {
+   "name": "the golden-crust shields",
+   "made": "paint",
+   "h": 1.0,
+   "layer": "front",
+   "from": 4.0,
+   "to": 5.4,
+   "where": "around each family member in turn",
+   "enters": "a golden glow travels from the pot and the shield forms (shield-ward, tinted gold)",
+   "leaves": "fades into the shield shown on each card"
+  }
+ ],
+ "polish": [
+  {
+   "at": 1.2,
+   "do": "shake",
+   "why": "the heat rolls out: a swelling rumble"
+  },
+  {
+   "at": 1.4,
+   "do": "impact",
+   "why": "the one big hit of the move: two white frames as the wave reaches every monster"
+  },
+  {
+   "at": 1.4,
+   "do": "paint",
+   "why": "the wave is a painted effect, not the square burst (rule E36)"
+  },
+  {
+   "at": 2.4,
+   "do": "punch",
+   "why": "the payoff: a quick nudge in on his face as he sees the loaf"
+  },
+  {
+   "at": 4.0,
+   "do": "paint",
+   "why": "the shields form as painted golden crusts, nothing drawn in code (rule E12)"
+  }
+ ],
+ "paid": [
+  {
+   "what": "3 pictures of Tom (edits of his grey anchor): bent forward with both hands gripping the knob of a heavy bright red pot lid at waist height (wobbly proud smile, mouth closed); leaning back holding that lid off to the side at his chest, gazing down, brows tilted up in the middle (mouth closed); the same with his mouth open",
+   "est": 0.12
+  },
+  {
+   "what": "2 clips of 1.5 s with their cut-outs: standing pose to bent forward gripping the lid (played backward to straighten up); lifting the lid off, bent forward to leaning back with the lid at his side (played backward to set it back on)",
+   "est": 0.72
+  },
+  {
+   "what": "the giant Dutch oven: two painted pictures of a big bright red cast-iron Dutch oven, one with its lid on, one open with a perfect golden boule glowing inside",
+   "est": 0.1
+  }
+ ],
+ "status": "draft"
+}

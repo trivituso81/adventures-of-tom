@@ -1104,14 +1104,20 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-06 |
 | studio/beats/cartridge_blow.json | { | 2026-12-06 |
 | studio/beats/controller_toss.json | { | 2026-12-06 |
+| studio/beats/five_hundred_degree_boule.json | { |  |
 | studio/beats/four_player_couch_co_op.json | { | 2026-12-06 |
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-06 |
 | studio/beats/konami_code.json | { | 2026-12-06 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-06 |
+| studio/beats/pastry_torch_creme_brulee.json | { |  |
 | studio/beats/pick_me_up.json | { | 2026-12-06 |
+| studio/beats/proofing_drawer_warmth.json | { |  |
+| studio/beats/sheet_pan_bribe.json | { |  |
+| studio/beats/starter_splash.json | { |  |
 | studio/beats/strategy_guide_bookmark.json | { | 2026-12-06 |
 | studio/beats/suite_door_slide.json | { | 2026-12-06 |
 | studio/beats/tarmac_porsche_transfer.json | { | 2026-12-06 |
+| studio/beats/three_tier_showstopper.json | { |  |
 | studio/beats/victory-amy.json | { | 2026-12-06 |
 | studio/beats/victory-boppy.json | { | 2026-12-06 |
 | studio/beats/victory-deedee.json | { | 2026-12-06 |
@@ -1145,6 +1151,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-06 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-06 |
+| studio/sheet-lessons.md | What Tom changes in a first-draft beat sheet (polishloop7a, 2026-12-06) | 2026-12-06 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-06 |
 
 ## tom
