@@ -21067,13 +21067,17 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFZFjbfQqBjzQXNSpT",
     "opening": "\"implement the new Double Team gauge (replaces the COMBO bar and the Tag Team / Super Tag Team buttons)\""
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Tom (chat, 19:58, with combo-gauge-kit.zip, a mockup and a preview video): implement the new Double Team gauge (replaces the COMBO bar and the Tag Team / Super Tag Team buttons). A shared resource indicator, not a second command menu; activation stays in the battle menu; below 50 outlined, 50 to 99 READY, 100 Super READY, CHARGED when the next unit in turn order is not family; spending relocks; manifest.json is the source of truth for every number."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "t-radialplay",
@@ -21089,6 +21093,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukFZFjbfQqBjzQXNSpT",
+   "title": "Battle screen: the Double Team gauge",
+   "first": "2026-12-05T20:03:28-08:00",
+   "last": "2026-12-05T20:03:28-08:00",
+   "tags": [],
+   "cards": [
+    "c-combogauge1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
@@ -26125,8 +26139,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "dbc9076fa37d97d988edbe794302f6f34341337d",
- "synced_at": "2026-12-06T03:58:18+00:00",
+ "synced": "3b336f1d654ff281f2602492fe93c24e52ccff3b",
+ "synced_at": "2026-12-06T04:03:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
