@@ -1,3 +1,6 @@
+## ntfix-ch13-b3-test (2026-12-06): Enter and the gamepad A button close a victory card that holds for an item or a new move
+
+Night test `ch13_b3_test` failed (night of 2026-12-05): the Drill Worm fight was won and the victory card showed (Pocket Loupe drop), but nothing closed it. Cause: winitem1 and learnup1 made a card with an item or a new move wait for a tap instead of closing itself after about 6 s, and in Battle 3 `b3A` (Enter, Space, gamepad A) did nothing while the card was up, so only a touch could close it. The test, which plays with Enter, sat on the card until its 810 s limit. Fix: `b3A` in `engine/b3-deck.js` closes the card first (`b7CloseCard`), the same as a tap. The test is unchanged and now passes in 7 min 24 s. Smoke test run.
 ## ntfix-ch11-b3-test (2026-12-06): the night test ch11_b3_test is given the time it needs
 
 Card c-nt-ch11-b3-test. The night run of 2026-12-05 stopped `ch11_b3_test` at its 990 s limit (11 declared minutes x 1.5) and the fights it had not reached showed as FAIL. Run alone here, `python3 -I tools/ch11_b3_test.py` passes every check (FAILS [], 7 min 10 s), so no game commit broke it: the test is slow on the night runner. Declared minutes 11 to 16 in `tools/night/tests.json` (limit 24 min; group g2 is 158 of 180). The test was changed, not the game.
