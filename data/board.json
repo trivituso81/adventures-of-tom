@@ -22322,7 +22322,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
-   "next": "Draft move file written and valid (claude/studio/drafts/pick_me_up.draft.json). The free animatic cannot run yet: the recorder (tools/polish/record.py) and the Lab's first-turn setup (engine/b3-lab.js b3LabFirstOpt, b3LabFirst) assume a move belongs to one Vibe, and Pick-Me-Up is shared by everyone (vibe null), so the recorder stops with 'reading owner'. Next: teach the recorder and the Lab a shared move (owner Tom, a fallen ally set up, the move offered first). That touches a game file, so it needs the full smoke test and its own build. Then run the animatic and put the one priced Tom card up.",
+   "next": "Part a shipped (pickmeup1a, a5518de): a shared move can open a Lab fight and the free animatic runs; it plays 4.98 s on both fights. Open from the frames: the fallen member lies under Tom's legs so the sparkle's path is short and hard to read, and the flash washes the whole field. Next: fix the staging for free (a clearer sparkle path), then ONE priced Tom card for the Tom pilot (2 pictures, one 3 s clip, the sparkle picture, about 0.62 dollars). The other 8 keep their give video.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22342,6 +22342,10 @@
     {
      "d": "2026-12-06",
      "t": "Part shipped as pickmeup1a: a shared move like Pick-Me-Up can open a Lab fight, and its free animatic runs"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Open after pickmeup1a: no separate critic has scored the animatic; the fallen member lies under Tom's legs so the sparkle path is short; the flash washes the field. Nothing paid."
     }
    ],
    "prompt": {
