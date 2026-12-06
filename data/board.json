@@ -23216,6 +23216,31 @@
       "why": "",
       "at": "2026-12-06T18:12:47Z",
       "charged": true
+     },
+     "10": {
+      "n": 10,
+      "name": "studio-tom-sg-B",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab55d5e/UUsPk0fdbrrNGfB_CrcoH_4SN1Hie5.png",
+      "file": "results/batch-03/studio-tom-sg-B.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-06T18:13:08Z",
+      "charged": true
      }
     }
    },
