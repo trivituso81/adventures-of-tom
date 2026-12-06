@@ -16,6 +16,23 @@
    "script": "[deep voice, thick New York accent, gruff grandpa, animated] Agh!",
    "at": 1796518189063,
    "rid": "r1796518189063-d2v"
+  },
+  {
+   "kind": "tts",
+   "line": "b|boppy|Oof!",
+   "voice_id": "QzTKubutNn9TjrB7Xb2Q",
+   "fallback_ids": [],
+   "text": "[deep voice, thick New York accent, gruff grandpa, shocked] Oof!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 1,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[deep voice, thick New York accent, gruff grandpa, shocked] Oof!",
+   "at": 1796518199721,
+   "rid": "r1796518199721-e0l"
   }
  ],
  "cancel": []
