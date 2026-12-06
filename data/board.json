@@ -3445,13 +3445,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukFpvJZURqT4pCRcbji",
+    "url": "",
     "opening": "not started"
    },
    "nightly": true,
@@ -3529,6 +3529,10 @@
     {
      "d": "2026-12-05",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
    "prompt": {
@@ -3543,8 +3547,7 @@
    "last_run": {
     "date": "2026-12-01",
     "build": ""
-   },
-   "started_at": "2026-12-06T07:03:11+00:00"
+   }
   },
   {
    "id": "c-night-qa",
@@ -8135,63 +8138,6 @@
    "done": "2026-12-04"
   },
   {
-   "id": "c-pizzavibe",
-   "tag": "pizzavibe",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle System",
-   "night": false,
-   "title": "Build TNB's pizza Vibe: new names and four video prompts",
-   "next": "Retired: it built the Set B names of claude/pizzavibe-build.md, which Tom's 6-move Pizza King replaced on 12-03 (claude/battle-spec-v12.1.md section 4.5). Stage A (card c-v12kits) does the rename.",
-   "blocks": [],
-   "created": "2026-11-30",
-   "changed": "2026-12-03",
-   "prompt": {
-    "what": "Carries out the written build file: renames TNB's Scream King Vibe to Pizza King, puts in the Set B names and descriptions, saves the four video prompts, and adds your card to make the four videos. Makes no videos. No effect or number changes.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: every word and step is written in claude/pizzavibe-build.md, tests catch mistakes)",
-    "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md and card c-pizzavibe in data/board.json, then carry out claude/pizzavibe-build.md step by step, in order. Copy every name, description and prompt exactly as written there; do not reword or add to them. Your first push is the commit board: start c-pizzavibe. Run every test in its section 6 and follow its Stop rules. Ship build pizzavibe. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-30",
-     "t": "Added by c-pizza-plan. Waits on t-pizza-pick."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Set B in claude/pizza-vibe-proposals.md is now the funnier version (board-pizzafunny). Build from the file as it stands."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Answer from \"Pick TNB's pizza Vibe set\": Set B, funnier version (Tom in the chat, 16:55: \"no idea how these animations will actually work in the game, but OK\"). His doubt is answered in the proposals file, section How each move is put together: the video is only TNB's own motion; the monster's side, the cheese and the tug are effects."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Tom (20:24): \"let's plan the instructions that a lesser model can then execute\". claude/pizzavibe-build.md written with every name, description and video prompt in full (the four motions pass draft.check_motion). Card resized from Opus 5.5 medium to Sonnet 5.5 medium, row B (build board-pizzabuildplan)."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Tom (08:25): \"Crust issues doesn't match the nomenclature of vibe names\". Every Vibe name is a title for the person (Scream King, Star Baker, Home Cook, Candy Crusher). The Vibe name is now Slice King in claude/pizzavibe-build.md and claude/pizza-vibe-proposals.md (build board-pizzaname). Nothing else changed."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Tom (08:35) on Slice King: \"I think it's too vague. It needs to be more pizza specific. Slice could be a slice of pie or a slice of anything\". The Vibe name is now Pizza King (build board-pizzaname2). Two motions in claude/pizzavibe-build.md now name the holding hand as near hand and far hand, by the rule of 12-01 00:38."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Tom (11:31) chose to workshop each ability, duration and sub-animations first. Card c-pizzaworkshop goes before this build; its prompt is rewritten when the workshop ships."
-    },
-    {
-     "d": "2026-12-03",
-     "t": "Retired: it built the Set B names of claude/pizzavibe-build.md, which Tom's 6-move Pizza King replaced on 12-03 (claude/battle-spec-v12.1.md section 4.5). Stage A (card c-v12kits) does the rename."
-    }
-   ],
-   "done": "2026-12-03"
-  },
-  {
    "id": "c-gracestage",
    "tag": "gracestage1",
    "lane": "claude",
@@ -8787,52 +8733,6 @@
    ],
    "after": "t-lambyplay",
    "done": "2026-12-01"
-  },
-  {
-   "id": "c-pizzaworkshop",
-   "tag": "pizzaworkshop",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle System",
-   "night": false,
-   "title": "Workshop TNB's four pizza abilities: timing and parts",
-   "next": "Retired: Tom (12-03 15:14) locked his own 6-move Pizza King in the battle spec, \"superseding card c-pizzaworkshop\". The moves are in claude/battle-spec-v12.1.md section 4.5; Stage A (card c-v12kits) renames the Vibe; each move's animation is made later in the Battle Guide's Build tab.",
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-03",
-   "after": "nothing for Tom: c-pizzavibe",
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "Tom (11:31): \"id like to instead workshop each ability, their dureations, and their sub animations - give me the prompt, model and effort level to start this\". New card; c-pizzavibe waits on it so the build uses the agreed timings."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Started: workshop in chat, Still Counts as Dinner first (session https://claude.ai/code/session_01RXeukEgT3rujEUysMPuCcd)."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-12-03",
-     "t": "Retired: Tom (12-03 15:14) locked his own 6-move Pizza King in the battle spec, \"superseding card c-pizzaworkshop\". The moves are in claude/battle-spec-v12.1.md section 4.5; Stage A (card c-v12kits) renames the Vibe; each move's animation is made later in the Battle Guide's Build tab."
-    }
-   ],
-   "prompt": {
-    "what": "A working conversation with you: for each of the four abilities it proposes the whole move beat by beat (seconds, TNB's video versus what the game draws), you change it, and when all four are agreed it writes them down and updates the build file. No game change, no video.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Opus 5.5 (row D: the beats, timings and jokes are judged by your taste, and a miss costs you video money later)",
-    "effort": "medium (one conversation over four known moves; the rules it applies are written)",
-    "text": "Read CLAUDE.md and card c-pizzaworkshop in data/board.json, then claude/pizza-vibe-proposals.md, claude/pizzavibe-build.md and the four spec files named in its section 3.6. Workshop TNB's four Pizza King abilities with Tom, one at a time, in this order: Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, Compliments of the Chef. For each one, first put a proposal in the chat: the whole move beat by beat with seconds, the length of the body clip, which parts are the video of TNB and which parts the game draws (the thing in his hand, anything thrown, stretched or served, cheese, grease, glow, splat, bow, hit flash), what the monster does, and the total length. Follow CLAUDE.md sections \"A move is a timeline of parts\" and \"A thing that leaves the hand is drawn by the game\", and the hand and prop rules of 2026-12-01 00:38. Tom changes it in chat; change only what he names, one change at a time, and say what was kept. Ask one short question at a time, never a list of options. When all four are agreed, write them to claude/pizza-workshop.md, update the four video motions and sections 3, 3.6 and 4 of claude/pizzavibe-build.md to match (python3 tools/guidegen/draft.py check_motion must still pass for every motion), rewrite the next and prompt of card c-pizzavibe, add the file to claude/INDEX.md with python3 tools/claude_index.py, and ship build pizzaworkshop (docs and board only, so skip tools/smoke.py). Change no game code, no effect, no number and no id. Make no video and no picture run. Your first push is the commit board: start c-pizzaworkshop. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEgT3rujEUysMPuCcd",
-    "opening": "unknown"
-   },
-   "done": "2026-12-03"
   },
   {
    "id": "t-partsflow2-pictures",
@@ -10660,48 +10560,6 @@
    "changed": "2026-12-05"
   },
   {
-   "id": "c-battlespec12a",
-   "tag": "battlespec12a",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle System",
-   "night": false,
-   "title": "Battle spec v12.1: lock spec with producer overrides",
-   "next": "Shipped as battlespec12a: claude/battle-spec-v12.1.md is the locked battle spec (Tom's v12.1 with his five overrides, checked against the live kit, gear and Tombo data), and claude/battle-spec-v12-assessment.md is saved beside it. Nothing in the game changed. Next: card c-v12kits (Stage A).",
-   "blocks": [],
-   "created": "2026-12-03",
-   "changed": "2026-12-03",
-   "history": [
-    {
-     "d": "2026-12-03",
-     "t": "New card. Tom (12-03 15:14): \"Write claude/battle-spec-v12.1.md in the repo reconciling the attached v12.1 spec against live repo IDs and rules, enforcing these 5 explicit Producer overrides where we push back on the assessment\" (defer all bestiary work; keep his 6-move Pizza King and all 28 Dec 3 ability edits; two-layer combo visuals; keep all 45 pairs with fast-tracked chapter 9+ bonds; chapter gates in code with script-rewrite hooks). \"Build nothing in game code yet.\""
-    },
-    {
-     "d": "2026-12-03",
-     "t": "Wrote and pushed the spec. Corrections the live data forced are its section 0.3 (19 rows: live Candy Crusher names, the recorded skins Pick the Rhubarb and Sleepover at Tom's, 7 gear ids that do not exist, Sugar-Cube Pop at its live 4 Pep, live Capstone tiers). Calls Tom can overrule are its section 0.4. Cards c-pizzaworkshop and c-pizzavibe retired; Stage A is card c-v12kits."
-    },
-    {
-     "d": "2026-12-03",
-     "t": "Shipped as battlespec12a: Battle spec v12.1 is locked as a written spec (Tom's five overrides kept); nothing in the game changed"
-    }
-   ],
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFkcMGzeq427b98yMw",
-    "opening": "\"v12 of the battle system will require a lot of revisions. assess and flag any potential issues\""
-   },
-   "prompt": {
-    "what": "Writes claude/battle-spec-v12.1.md: Tom's v12.1 battle spec checked against the live kit, gear and Tombo data, with his five overrides kept. Saves the assessment beside it. Changes nothing in the game.",
-    "before": [
-     "Nothing to do first. This card is being worked in the conversation linked on it."
-    ],
-    "model": "Claude Fable 5.2 (row E, condition 2: the battle rules are a foundation the rest of the game is built on)",
-    "effort": "high (a rules spec across 180 moves and 45 pairs, checked against the built data)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/battle-build.md and docs/BATTLE3.md, then card c-battlespec12a in data/board.json. Finish claude/battle-spec-v12.1.md as the card's history describes: Tom's v12.1 battle spec reconciled against the live ids in data/b3-kit-*.js, data/party.js and data/b3-tombo-skins.js, keeping his five overrides. Build nothing in game code. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "after": "nothing for Tom: c-v12kits",
-   "done": "2026-12-03"
-  },
-  {
    "id": "c-v12kits",
    "tag": "v12kits",
    "lane": "claude",
@@ -10806,52 +10664,6 @@
    "done": "2026-12-04"
   },
   {
-   "id": "c-effortfit1",
-   "tag": "effortfit1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Project Ops",
-   "night": false,
-   "title": "Choose effort by fit, not a ban on xhigh and max",
-   "next": "Shipped as effortfit1: claude/handoff-rules.md Step 3 and Step 4 now pick every effort level by fit (xhigh and max included), and the board's New card sizing and its test match. Nothing for Tom.",
-   "blocks": [],
-   "created": "2026-12-03",
-   "changed": "2026-12-03",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEDdW3uKyrtuEe4R4r",
-    "opening": "\"Why doesn't this project ever use extra or max effort level?\""
-   },
-   "history": [
-    {
-     "d": "2026-12-03",
-     "t": "New card. Tom (12-03 15:36): \"But that's wrong. It should only be recommended when it's appropriate, right? Like the when it's used has to make sense for each effort level based on what these effort levels were designed for and the types of tasks they were defined for.\" Then (15:37): \"You have my full approval to make this change permanently going forward. And I want you to implement it right now.\""
-    },
-    {
-     "d": "2026-12-03",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-12-03",
-     "t": "Wrote and pushed the rule (repo and Project mirror), sizeIdea, NC_EFFORTS and the SIZES test. All 18 size checks pass; two older failures in the same test are unchanged (see docs/CHANGES.md effortfit1)."
-    },
-    {
-     "d": "2026-12-03",
-     "t": "Shipped as effortfit1: Every effort level, xhigh and max included, is now chosen by what the task needs; the old ban is gone"
-    }
-   ],
-   "prompt": {
-    "what": "Replaces the rule that bans xhigh and max with a fit test for every effort level, in claude/handoff-rules.md and in the board's New card sizing.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the table was written out with Tom and approved; tests catch mistakes)",
-    "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-effortfit1 in data/board.json. Your first push is the commit board: start c-effortfit1. Replace Step 3 (the effort table), Step 4 and the Step 6 example of claude/handoff-rules.md with the fit-based table in this card's next step and history, in the repo and in the Project mirror, then change sizeIdea and NC_EFFORTS in board.html and SIZES in tools/board_newcard_test.py in the same push, and run python3 tools/board_newcard_test.py and python3 tools/board_check.py. Push build effortfit1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "after": "nothing for Tom: end",
-   "done": "2026-12-03"
-  },
-  {
    "id": "c-ch1redraft",
    "tag": "ch1redraft",
    "title": "Try a new chapter 1 script from the three new documents",
@@ -10899,29 +10711,6 @@
     "text": "Write a new draft of the chapter 1 script of The Adventures of Tom, from scratch, as a trial of three new planning documents. Do not build it into the game and do not change claude/story-ch01.md or any file in engine/ or data/ (except the board card). Chapter 1 is built, Tom has played it and he cut and reworded about 20 of its lines himself; that locked chapter stays the live one until Tom decides otherwise. Your file is a candidate he can compare with it.\n\nBOARD: your card is c-ch1redraft (Claude lane, tag ch1redraft, Opus 5.5, effort high). If it already exists on main, use it and do not make a second one. Your first push is the commit \"board: start c-ch1redraft\".\n\nREAD FIRST (repo): CLAUDE.md; claude/story-next.md; claude/story-method-v2.md; claude/story-line-rules.md (rules 1 to 16 and \"The red pen pass\"); claude/tom-line-edits.md (his 20 chapter 1 edits are the humor guide, read them before writing a single joke); claude/voice-tag-style.md; claude/story-benchmark.md; claude/story-engine-capabilities.md; claude/story-thread.md (canon, it wins over everything else); claude/story-ch02-pitches.md (the pitch format); claude/story-ch02-draft4.md and claude/story-ch09-draft1.md if present (the format and tone to match); claude/voice-studio.md. Then the three new documents, which Tom wrote with an outside AI: claude/ch1-redraft-playbook.md (micro-scene structure: about 15 to 18 triggers of 4 to 8 lines, six thresholds, the four-beat volley, pair table), claude/ch1-redraft-blueprint.md (the five layers, the 85/15 braided episode rule, lock tiers) and claude/ch1-redraft-core-story.md (the emotional pillars and the upgrades: two-directional FOMO, Tom's three seconds of temptation is for chapter 18, the phone photo ritual, Boppy's first slowing flicker, Grace's list, TNB's Kintsugi gold, Rule of Twos as the moral spine). Treat those three as proposals from outside the project: story-thread.md and the line rules win wherever they disagree, and a claim about what a file contains is checked against the file before you rely on it. Read claude/story-ch01.md ONLY for events, places, the boss and what is built. Never reuse, reword or lightly adapt any of its dialogue.\n\nVoice Studio (the humor engine): read the live database with the artifact tools, slug 5b10727d-815c-473e-9bd4-38498079edde, collections voices and pairs plus the doc config/global. Use every speaker's sliders, signature moves, running bits, never/always rules and pair rules. TNB is written at Energy 3 (the database still says 1).\n\nSTEPS\n1. Write claude/story-ch01-pitches.md as a table like the chapter 2 pitches: the six thresholds of the playbook mapped to this chapter's real map, about 15 triggers, what happens, the one funny thing in each, which Core Story seed (if any) the trigger plants, and a \"what I am deliberately not doing\" list. Chapter 1 plants only what chapter 1 can honestly plant: Tom's two coasts, one private flicker for Boppy, Grace's list, the Rule of Twos. It does not carry chapter 18's temptation scene.\n2. Write the dialogue with the method v2 loop: at least 3 candidates per exchange, each joke built from a named move's mechanism plus this scene's own content (never copy an approved sample or a line from story-ch01.md). Then a SEPARATE reviewer agent with fresh context scores every candidate against line rules 1 to 16, the speaker's Never rules, the benchmark and Tom's edits. Rewrite rejected slots until they pass.\n3. Apply the line rules and Tom's edits WHILE writing, but do NOT run a separate red pen pass. Length: follow the playbook's 4 to 8 lines per trigger, and report the final line count next to the locked chapter 1 count. Where the playbook's length and Tom's cutting lessons pull apart, write the playbook length and list in the file the lines you would cut first, so Tom can see both.\n4. Assemble claude/story-ch01-draft3.md in the format of story-ch02-draft4.md: status header, what happens, what the family knows at the end, scenes with action lines and dialogue, delivery notes, voice scripts tagged by claude/voice-tag-style.md, a facts table. Action lines use only what claude/story-engine-capabilities.md allows; anything else is tagged NEW ART with its cost. Add a section \"Compared with locked chapter 1\": what the draft keeps, drops, adds and why, in a short table.\n5. End the file with a carry list for chapter 2, and a line on whether chapter 2's opening still fits.\n6. Add the docs/CHANGES.md heading, then python3 tools/ship.py ch1redraft. Add one Tom card (fyi, ask script) naming claude/story-ch01-draft3.md and the comparison section; run python3 tools/board_check.py. Set the card's `after` to that Tom card.\n\nTom may be present but is not required: make every call yourself and record each one in your file. PUSH: other sessions push at the same time; ship.py fetches and rebases. Never push conflict markers. END: write the result onto your card, then tell Tom in two lines what you did and which file to read. No em dashes anywhere. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "done": "2026-12-03"
-  },
-  {
-   "id": "b-board-ch1redraft",
-   "tag": "board-ch1redraft",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-12-03",
-   "theme": "Story and Dialogue",
-   "title": "A card for a trial chapter 1 script, and the three new story documents saved in the repo",
-   "next": "Done: A card for a trial chapter 1 script, and the three new story documents saved in the repo",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukG9fgR4mQ9dj4rUd7q",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-12-03",
-     "t": "Shipped as board-ch1redraft. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-03",
-   "changed": "2026-12-03"
   },
   {
    "id": "t-ch1redraft-read",
@@ -14002,7 +13791,7 @@
    "id": "c-nt-ch11-b3-test",
    "tag": "ntfix-ch11-b3-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:ch11_b3_test",
    "theme": "Tools",
@@ -14011,13 +13800,17 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukEZN9aCe5itZSJHkQN",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: ch11_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -14044,7 +13837,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukEcgLSLbTczGcdHGkx",
     "opening": "not started"
    },
    "history": [
@@ -14055,6 +13848,10 @@
     {
      "d": "2026-12-06",
      "t": "Session started (scheduled run)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -14082,7 +13879,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGAWHpr8YVMN12jynb",
     "opening": "not started"
    },
    "history": [
@@ -14093,6 +13890,10 @@
     {
      "d": "2026-12-06",
      "t": "Session started (scheduled fix run)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -14110,22 +13911,26 @@
    "id": "c-nt-ch17-b3-test",
    "tag": "ntfix-ch17-b3-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:ch17_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch17_b3_test",
    "next": "The night test run found that ch17_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukHGE6q6CKLGDrcYnAj",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: ch17_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -14143,22 +13948,30 @@
    "id": "c-nt-ch18-b3-test",
    "tag": "ntfix-ch18-b3-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:ch18_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch18_b3_test",
    "next": "The night test run found that ch18_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukHEywpNFcXgkE2vxNJ",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: ch18_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -14170,7 +13983,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-ch18-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch18-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch18_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch18_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 18 is on Battle 3\nok   starts in the Vault with Tom, Grace, Rose and Amy out front and TNB and Nara on the bench\nFAIL chapter 18 is on Battle 3 and the switch says so at the Vault\nok   1 the ride up: chapter 18 begins on floor 60 (the Loom Chamber scene starts by itself when the ride ends)\nFAIL 2fight: fight vance ended on Battle 3 and the victory card showed\nok   2fight: no Warmth bar, WARMTH or HEART on the fight screen \nFAIL 2fight: Tom's Vibe Points paid (0 for a 90 VP fight: Main 90 plus Pocket half)\nok   2fight: tips for 'ch18' came from B3_STORY.tips and none showed twice (saw 4: ['The Studio Rig has 8 Composu', 'Backdrop Wall: the rig takes', 'Spotlight Lock aims the ligh', 'Big Flash is charging (!!). '])\n\nTIMEOUT after 720 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch18-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-06T08:05:49+00:00"
   },
   {
    "id": "c-nt-ch19-b3-test",
@@ -22088,12 +21902,12 @@
    "id": "c-hudbehind1",
    "tag": "hudbehind1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
    "next": "Shipped hudbehind1: an untargeted enemy HP row is cut where a lower monster covers it; a tapped row stays on top. Look at it in a fight with three stacked monsters: card t-battlefix1-play.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "blocks": [],
    "prompt": {
     "what": "Enemy HP rows stop covering monsters that stand below them.",
@@ -22105,7 +21919,7 @@
     "text": "Read CLAUDE.md, then card c-hudbehind1 in data/board.json and b3HudRows in engine/b3-book.js. An untargeted HP row must not draw over a monster that stands lower on screen; a targeted row stays on top. Run tools/b3_layout_test.py duo-unfolded, ship hudbehind1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
     "opening": "\"i approve repo access to fix: hp bars overlapping monsters that sit below them\""
    },
    "history": [
@@ -22116,12 +21930,73 @@
     {
      "d": "2026-12-05",
      "t": "Shipped hudbehind1 (build). Checked on the Duo in fights 21, 62 and 63."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as hudbehind1: an enemy's HP bar no longer covers the monster standing below it"
     }
    ],
-   "after": "t-battlefix1-play"
+   "after": "t-battlefix1-play",
+   "done": "2026-12-06"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukHGE6q6CKLGDrcYnAj",
+   "title": "Fix the night test ch17_b3_test",
+   "first": "2026-12-06T08:00:59Z",
+   "last": "2026-12-06T08:00:59Z",
+   "tags": [],
+   "cards": [
+    "c-nt-ch17-b3-test"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGAWHpr8YVMN12jynb",
+   "title": "Fix the night test ch14_b3_test",
+   "first": "2026-12-06T07:59:49Z",
+   "last": "2026-12-06T07:59:49Z",
+   "tags": [],
+   "cards": [
+    "c-nt-ch14-b3-test"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEcgLSLbTczGcdHGkx",
+   "title": "Fix the night test ch13_b3_test",
+   "first": "2026-12-06T07:58:30Z",
+   "last": "2026-12-06T07:58:30Z",
+   "tags": [],
+   "cards": [
+    "c-nt-ch13-b3-test"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEZN9aCe5itZSJHkQN",
+   "title": "Fix the night test ch11_b3_test",
+   "first": "2026-12-06T07:57:15Z",
+   "last": "2026-12-06T07:57:15Z",
+   "tags": [],
+   "cards": [
+    "c-nt-ch11-b3-test"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
+   "title": "Battle: enemy HP bars no longer cover monsters below them",
+   "first": "2026-12-05T23:55:29-08:00",
+   "last": "2026-12-06T00:05:27-08:00",
+   "tags": [
+    "hudbehind1"
+   ],
+   "cards": [
+    "c-hudbehind1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
    "title": "Level-up sequence on the victory card",
@@ -26825,18 +26700,6 @@
     "c-reports-13",
     "t-reports13-ch2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGMmwSkPv2k98xFQGb",
-   "title": "Fix: Play the whole new menu on the Duo and iPhone",
-   "first": "2026-11-22T08:03:13Z",
-   "last": "2026-11-22T08:03:54Z",
-   "tags": [
-    "fix-menu4play-3"
-   ],
-   "cards": [
-    "c-fix-menu4play-3"
-   ]
   }
  ],
  "seen": {
@@ -26990,8 +26853,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "107793967f475ae671d4041451a308031effbe8e",
- "synced_at": "2026-12-06T07:21:42+00:00",
+ "synced": "b7bf2c8f1d3d1f4000ead054326563f4d75348e2",
+ "synced_at": "2026-12-06T08:05:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -27219,6 +27082,11 @@
      "id": "c-night-clean",
      "at": "2026-12-06T07:03:11+00:00",
      "kind": "standing"
+    },
+    {
+     "id": "c-nt-ch18-b3-test",
+     "at": "2026-12-06T08:05:49+00:00",
+     "kind": "fix"
     }
    ]
   },

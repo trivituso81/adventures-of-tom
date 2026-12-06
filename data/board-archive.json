@@ -16546,6 +16546,81 @@
      "t": "Done by the board: you approved stage-rose-cushion3q, stage-rose-cushionflat, stage-rose-tubaburst in the Art Library."
     }
    ]
+  },
+  {
+   "id": "b-board-ch1redraft",
+   "title": "A card for a trial chapter 1 script, and the three new story documents saved in the repo",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-ch1redraft",
+   "done": "2026-12-03",
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "Shipped as board-ch1redraft. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-battlespec12a",
+   "title": "Battle spec v12.1: lock spec with producer overrides",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "battlespec12a",
+   "done": "2026-12-03",
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "Shipped as battlespec12a: Battle spec v12.1 is locked as a written spec (Tom's five overrides kept); nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-effortfit1",
+   "title": "Choose effort by fit, not a ban on xhigh and max",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "effortfit1",
+   "done": "2026-12-03",
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "Shipped as effortfit1: Every effort level, xhigh and max included, is now chosen by what the task needs; the old ban is gone"
+    }
+   ]
+  },
+  {
+   "id": "c-pizzavibe",
+   "title": "Build TNB's pizza Vibe: new names and four video prompts",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "pizzavibe",
+   "done": "2026-12-03",
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "Retired: it built the Set B names of claude/pizzavibe-build.md, which Tom's 6-move Pizza King replaced on 12-03 (claude/battle-spec-v12.1.md section 4.5). Stage A (card c-v12kits) does the rename."
+    }
+   ]
+  },
+  {
+   "id": "c-pizzaworkshop",
+   "title": "Workshop TNB's four pizza abilities: timing and parts",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "pizzaworkshop",
+   "done": "2026-12-03",
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "Retired: Tom (12-03 15:14) locked his own 6-move Pizza King in the battle spec, \"superseding card c-pizzaworkshop\". The moves are in claude/battle-spec-v12.1.md section 4.5; Stage A (card c-v12kits) renames the Vibe; each move's animation is made later in the Battle Guide's Build tab."
+    }
+   ]
   }
  ]
 }
