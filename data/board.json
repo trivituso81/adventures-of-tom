@@ -19245,7 +19245,11 @@
      "d": "2026-12-05",
      "t": "Tom (16:37) played the reel and gave notes on all six moves (on t-polish2-reel). Prompt rewritten with his notes as the work list and three facts checked in the game: the bags never appear because the reel's fork renames the status (zone_one_fa), Reserve Card's purple ball is a code-drawn ribbon and the squares are the engine's default hit burst, and its mouth pictures exist. The free fixes no longer wait for his cards."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-hitvoice1",
@@ -19413,6 +19417,29 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "b-board-polishreel",
+   "tag": "board-polishreel",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-05",
+   "theme": "Game Shell",
+   "title": "your Frequent Flier reel notes are on the checklist and on the next card; three of your questions answered from the game",
+   "next": "Done: your Frequent Flier reel notes are on the checklist and on the next card; three of your questions answered from the game",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-polishreel. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
@@ -19426,6 +19453,21 @@
    ],
    "cards": [
     "c-flightcancel2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
+   "first": "2026-12-05T14:51:15-08:00",
+   "last": "2026-12-05T16:43:02-08:00",
+   "tags": [
+    "polishloop2",
+    "board-polishreel"
+   ],
+   "cards": [
+    "c-polishloop2",
+    "c-polishloop3",
+    "b-board-polishreel"
    ]
   },
   {
@@ -19455,18 +19497,6 @@
     "c-radialfix3",
     "c-radialfix4",
     "c-radialfix5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
-   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "first": "2026-12-05T14:51:15-08:00",
-   "last": "2026-12-05T16:03:49-08:00",
-   "tags": [
-    "polishloop2"
-   ],
-   "cards": [
-    "c-polishloop2"
    ]
   },
   {
@@ -24562,8 +24592,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "3f210266f1bae8630aed0599eb99ad05de0a834a",
- "synced_at": "2026-12-06T00:41:23+00:00",
+ "synced": "676863d8f07d45b3209e1076e60804698c50326f",
+ "synced_at": "2026-12-06T00:43:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
