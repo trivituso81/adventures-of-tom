@@ -22,10 +22,10 @@
 const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:84,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialfix4';
+const B3R_V='radialfix5';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
-const B3R3={stars:5,S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,4,122,118],ovp:[115,4,420,118],long:[91,830],short:[62,310],side:[110,420]};
+const B3R3={stars:5,S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,4,122,118],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
 // The well's colour per flavor (manifest palette: racket purple, razzle gold, the red of Clobber, the green of Support; Sizzle and Drench added in the same weight)
 const B3R_FC={cmd:'#2E3358',off:'#A9A6A2'};   // the command well and the grey well (the flavor wells are B3R_FX, radialmenu7)
 const B3R_LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
@@ -100,7 +100,7 @@ function b3rDrawHalo(t) {
 }
 // Every graphic of the menu is asked for once, when the menu is first made, so no pill or card is drawn before its picture has arrived.
 const B3R_FILES=['card-frame','card-well','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
-const B3R3_FILES=['bracket-side','tile-glow','plate','strip','header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','fx-clobber','fx-sizzle','fx-drench','fx-razzle','fx-racket','fx-heal','fx-buffs','fx-debuffs','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
+const B3R3_FILES=['tile-glow','plate','strip','header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','fx-clobber','fx-sizzle','fx-drench','fx-razzle','fx-racket','fx-heal','fx-buffs','fx-debuffs','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
 function b3rPreload() { B3RAD.pre=B3R_FILES.map(f=>{ const im=new Image(); im.src=b3rImg(f); return im; }).concat(B3R3_FILES.map(f=>{ const im=new Image(); im.src=b3r3Img(f); return im; })); }
 // Tap and hold: a press on a move pill that lasts B3RAD_HOLD ms (and does not slide away) opens its card; the click that follows that press is swallowed.
 function b3rWireHold(el) {
@@ -171,9 +171,10 @@ function b3rPill(r,have,af,pv,u) {
   const wk=peeve?'<i class="wk">'+btEsc(B3_FORECAST.weak)+' '+bcHeart+' '+B3_RULES.peeve+'x</i>':'';
   // radialmenu4: a move that can't be used now (not enough Pep or any other reason) is the grey tile of Tom's mockup; the Basic is the gold-glow tile with the green cost
   const off=!!why,basic=c.cls==='green';
-  // radialmenu3: with the Overpep switch on, a move that can be Overpepped shows ✦ and its Overpep cost; one that cannot shows its plain cost, faded
+  // radialmenu3: with the Overpep switch on, a move that can be Overpepped shows ✦ and its Overpep cost; one that cannot shows its plain cost, unchanged
   let ovc='',ovOk=false;
-  if(B3RAD.ov) { if(x.ov&&(!x.ov.why||x.over)) { c.n='✦'+x.ov.cost; c.word=null; ovc=' ovr'; ovOk=true; } else ovc=' ovno'; }
+  // radialfix5 (Tom 12-05 16:42: "dont make the tile translucent if the ability is not overpepped, its enough to have the pepped abilities glowing"): only the glow marks them
+  if(B3RAD.ov&&x.ov&&(!x.ov.why||x.over)) { c.n='✦'+x.ov.cost; c.word=null; ovc=' ovr'; ovOk=true; }
   const state=off&&!ovOk?'disabled':basic?'basic':'normal';
   const fx=b3rFx(x),wells=fx.map(f=>state==='disabled'?B3R_FC.off:B3R_FX[f]);
   return '<div class="rp '+state+(fx.length<2?' one':' two')+(wk?' wkon':'')+(hi?' hi':'')+(state==='disabled'?' off':'')+(x.over?' ovon':'')+ovc+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'
@@ -299,10 +300,10 @@ function b3rBracket(L,right,fa) {
   const xs=L.rows.map(o=>o.x),ends=Math.max(xs[0],xs[n-1]);
   let x;
   if(!right) x=Math.min(...xs)-ww*.55;   // the bulge sits a little left of the column's farthest-out tile; the tips reach the end tiles
-  else {   // radialfix4 (Tom 12-05 16:06: "the radial right facing the character line needs to be swapped for the smaller one"): his short arc, two thirds of the
-    // column's height, centred on it, flipped like the long one was, just right of the farthest tile end
-    const sh=hh*.66,sw=B3R3.side[0]*sh/B3R3.side[1];
-    return '<img class="brk flip" src="'+b3r3Img('bracket-side')+'" alt="" style="left:'+(Math.max(...L.rows.map(o=>o.x))+B3RAD.PW+2)+'px;top:'+(L.y0-5+(hh-sh)/2)+'px;width:'+sw+'px;height:'+sh+'px">';
+  else {   // radialfix5 (Tom 12-05 16:40: "it doesnt match the other 2 radials ... replace it with one of those, invert it and shrink it"): the kit's short bracket,
+    // flipped, at a third of the column's height (half the radialfix4 arc), centred on the column, just right of the farthest tile end
+    const sh=hh*.33,sw=B3R3.short[0]*sh/B3R3.short[1];
+    return '<img class="brk flip" src="'+b3r3Img('bracket-short')+'" alt="" style="left:'+(Math.max(...L.rows.map(o=>o.x))+B3RAD.PW+2)+'px;top:'+(L.y0-5+(hh-sh)/2)+'px;width:'+sw+'px;height:'+sh+'px">';
   }
   return '<img class="brk'+(right?' flip':'')+'" src="'+b3r3Img('bracket-'+k)+'" alt="" style="left:'+x+'px;top:'+(L.y0-5)+'px;width:'+ww+'px;height:'+hh+'px">';
 }

@@ -188,14 +188,5 @@ def effects():
     return out
 
 
-# ---------------- radialfix4: the small arc for the right side (between the inner column and the member), from Tom's rings-and-arcs picture ----------------
-def side_arc():
-    """art/raw/ui-radial-v3/rings-and-arcs.png: the far-right short arc, cut by its own outline (faint background alpha under 40 dropped) into
-    art/ui/radial3/bracket-side.webp. Drawn flipped like the long bracket it replaces."""
-    im = Image.open(os.path.join(SRC, 'rings-and-arcs.png')).convert('RGBA').crop((1550, 60, 1900, 640))
-    a = im.getchannel('A').point(lambda v: 0 if v < 40 else v); im.putalpha(a)
-    im = im.crop(a.getbbox()); im = im.resize((round(im.width * 420 / im.height), 420), Image.LANCZOS)
-    return save(im, 'bracket-side')
-
 if __name__ == '__main__':
-    main(); print(json.dumps(icons())); print(turn_halo()); print('emblems', emblems()); print(json.dumps(effects())); print(side_arc())
+    main(); print(json.dumps(icons())); print(turn_halo()); print('emblems', emblems()); print(json.dumps(effects()))

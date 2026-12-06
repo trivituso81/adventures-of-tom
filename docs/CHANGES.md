@@ -164,6 +164,15 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialfix5 (2026-12-05): the right arc is the kit's short bracket, flipped, at half the size
+
+Card c-radialfix5. Tom (16:40): "you made the small radial twice as large as it needs to be. and it doesnt match the other 2 radials ... can we replace it with one of those, invert it and shrink it to the size i want?"
+
+- The arc between the inner column and the member is now the kit's short bracket (the same piece and gold as the left brackets), flipped, a third of the column's height (half the radialfix4 arc), centred on the column, on both menus.
+- **Overpep on (Tom 16:42):** "dont make the tile translucent if the ability is not overpepped, its enough to have the pepped abilities glowing": a move that cannot be Overpepped no longer fades while the switch is on; only the glow marks the ones that will be (the `ovno` fade is deleted).
+- **Purged.** The separate arc (`art/ui/radial3/bracket-side.webp`, its source picture `rings-and-arcs.png`, `side_arc` in `tools/radial/bake_v3.py`).
+- **Tests.** `python3 tools/radial_test.py` passes at 951 x 648 and 1440 x 900; looked at both menus at the Duo size. `python3 tools/smoke.py`.
+
 ## radialfix4 (2026-12-05): the halo shows whole, a short Escape reason, the small arc on the right, a smaller Back arrow and Overpep word
 
 Card c-radialfix4. Tom (16:06 and 16:08), each note and what changed:

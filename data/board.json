@@ -65,7 +65,7 @@
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: right arc from the kit, half size",
-   "next": "Swapping the right arc for the kit's short bracket, flipped, at half the size.",
+   "next": "Shipped radialfix5: the right arc is the kit's short bracket, flipped, at half the size; with Overpep on, moves that can't be Overpepped stay solid (only the glowing ones change). Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -96,8 +96,17 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 16:42): when overpep is on, dont make the tile translucent if the ability is not overpepped, its enough to have the pepped abilities glowing"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialfix5; tools/radial_test.py passes."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-radialfix4",
@@ -17828,6 +17837,10 @@
     {
      "d": "2026-12-05",
      "t": "radialfix4: halo, Escape reason, right arc, Back arrow and Overpep word fixed; look again."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialfix5: the right arc is now the kit bracket at half size."
     }
    ]
   },
