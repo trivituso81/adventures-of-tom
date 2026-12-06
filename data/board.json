@@ -22121,6 +22121,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
+   "first": "2026-12-06T00:36:31-08:00",
+   "last": "2026-12-06T00:36:31-08:00",
+   "tags": [],
+   "cards": [
+    "c-linebudget12"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFfpNqRjcBHv2mAmm3",
    "title": "Music: new Epic Boss category, easy-going Battle",
    "first": "2026-12-06T00:34:59-08:00",
@@ -26998,8 +27008,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "ca5f082d836a473f2c748e0e27cdad94e5cd180f",
- "synced_at": "2026-12-06T08:35:19+00:00",
+ "synced": "718e34e1890477bd458fa562d224a2c79b9da23a",
+ "synced_at": "2026-12-06T08:36:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
