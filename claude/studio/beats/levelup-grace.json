@@ -1,0 +1,71 @@
+{
+ "move": "levelup-grace",
+ "name": "Like and Subscribe",
+ "who": "grace",
+ "slot": "levelup",
+ "seconds": 3.5,
+ "note": "Written by levelupbeats1 (2026-12-05) for card c-levelup-beats from Tom 12-05 22:39 and claude/levelup-plan.md. One action, silent, body only, standing idle to standing idle. Body plan: clip out from the idle anchor to one peak picture that runs on and settles into the payoff hold (beats 1 and 2, 2.10 s), then clip back from the peak picture to the idle anchor (beat 3, 1.40 s). No hold picture, no mouth picture, no props. The glow, sparkles and rings are drawn by the level-up sequence of card c-levelup1 and the shared level-up jingle plays.",
+ "idea": "Grace puts a hand on her hip and gives the audience a big bossy thumbs-up.",
+ "beat": {
+  "kind": "joke",
+  "what": "Grace ends her level up like one of her own videos: a big bossy thumbs-up to the audience",
+  "setup_at": 0.0,
+  "payoff_at": 1.2,
+  "room": 0.9
+ },
+ "line": null,
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 1.2,
+   "name": "Thumbs-up",
+   "sees": "From her standing idle pose, Grace plants her far hand on her hip and pushes her near hand forward at chest height in a big thumbs-up toward the viewer, leaning in a little.",
+   "face": "brows popping up, eyes wide on the viewer, a big closed-lip grin",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 1.2,
+   "to": 2.1,
+   "name": "Subscribe",
+   "sees": "She holds the thumbs-up and the hand on her hip like the end of one of her videos, chin up.",
+   "face": "brows up, eyes locked on the viewer, a big bossy closed-lip grin",
+   "body": "clip"
+  },
+  {
+   "n": 3,
+   "at": 2.1,
+   "to": 3.5,
+   "name": "Back to standing",
+   "sees": "Her near hand comes down, her far hand leaves her hip, and she settles into her standing idle pose with no jump.",
+   "face": "the grin softening to a smile, mouth closed, eyes forward",
+   "body": "clip"
+  }
+ ],
+ "things": [],
+ "polish": [],
+ "paid": [
+  {
+   "what": "the grey idle anchor (@Grace_Idle_Grey, an edit of the approved hero onto flat grey, 720x1280)",
+   "est": 0.04
+  },
+  {
+   "what": "one peak picture (an edit of the idle anchor: the payoff pose and face)",
+   "est": 0.04
+  },
+  {
+   "what": "clip out, idle to peak, 2.1 s",
+   "est": 0.17
+  },
+  {
+   "what": "clip back, peak to idle, 1.5 s asked (made about 1.62 s)",
+   "est": 0.13
+  },
+  {
+   "what": "cut-out (matte) of both clips",
+   "est": 0.52
+  }
+ ],
+ "status": "draft"
+}

@@ -34,9 +34,9 @@ Owner: Claude. Cards: c-levelup1 (engine), c-levelup-beats (what each person doe
 | Step | Who | Needs |
 |---|---|---|
 | A. Engine: gate on music, sequence, `levelup` state, stand-in, tests | Claude, card c-levelup1 | Nothing from Tom |
-| B. Beat sheets for nine people and a plan page | Claude, card c-levelup-beats | Nothing from Tom |
-| C. Tom approves the beats in words | Tom | B |
-| D. Pilot (Tom): pictures, clip, matte, cut, wire | Claude with Tom's pastes to the fal chat | C |
+| B. Beat sheets for nine people and a plan page | Claude, card c-levelup-beats: done (levelupbeats1): `claude/studio/beats/levelup-<name>.json`, pilot page `claude/levelup-pilot-tom.md` | Nothing from Tom |
+| C. Tom approves the beats in words | Tom, card t-levelup-beats | B |
+| D. Pilot (Tom, Brush It Off): pictures, clips, matte, bake, wire | Claude, card c-levelup-pilot, with Tom's taps on a studio card (the API route, studio section 7) | C |
 | E. Batches of three, then the last three | same | D plays right in the game (needs A) |
 | F. Tom plays a real fight on the iPhone | Tom | A and D |
 

@@ -1,3 +1,13 @@
+## levelupbeats1 (2026-12-05): nine level-up beats in words and a priced pilot plan; nothing in the game changed
+
+Card c-levelup-beats (Tom 22:39: "each character who levels up will perform a level up animation while their level up music plays ... the animations will need to be produced").
+
+- **Beats:** one sheet per person, `claude/studio/beats/levelup-<name>.json`: Tom Brush It Off, Grace Like and Subscribe, Rose Happy Wiggle, Deedee Flour Off, Boppy This Big, TNB Hang Loose, Amy Strong Arm, Justin Let's Go, Olivia Still Got It. Each is one action, 3 to 4 s, silent, body only, standing idle to standing idle, faces named, hands named near and far, and avoids the person's victory pose and their kit's moves (Rose's BOOOOO! is a move, so hers is a wiggle).
+- **Checker:** `tools/polish/beatsheet.py` has a slot `levelup` (3 to 4 s, no line, no things, idle in the first and last beat, near hand and far hand, no left or right); tests B4 to B6 in `tools/polish/loop_test.py`.
+- **Pilot plan:** `claude/levelup-pilot-tom.md`: one picture, two clips, two cut-outs on the studio API route, about $0.89, cap $1.20. Nothing was paid.
+- **Board:** t-levelup-beats (Tom, decide, the nine beats in one table) blocks c-levelup-pilot (Claude, Opus 5.5 medium). Ledger rows added to claude/animation-studio.md section 8.
+- **Not done:** no picture, clip or game file; the full game test was skipped (docs and Battle Guide tools only, CLAUDE.md "Battle Guide pushes skip the full game test").
+
 ## board-levelup (2026-12-05): two new cards and a plan for level-up animations on the victory card; nothing in the game changed
 
 Tom (22:39): "when the party defeats all enemys, the part should do their existing victory animation while the victory music plays. once both are complete and the victory modal displays ... each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from top of party to bottom. the animations will need to be produced". Plan: `claude/levelup-plan.md`.

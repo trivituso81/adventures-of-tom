@@ -825,6 +825,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | damage-balance.md | Damage balance review (25 Oct 2026, artifact v255) | 2026-12-06 |
 | dashboard-plan.md | Admin Dashboard plan (board-dashboard, 2026-11-21) | 2026-11-21 |
 | dc-objects-spec.md | Director's Cut object sheets: spec (item 4, 2026-11-09) | 2026-11-09 |
+| doubleteam1-notes.md | doubleteam1: the Double Team screen in the radial menu (card c-doubleteam1, Tom 2026-12-05) | 2026-12-05 |
 | emotions.md | Emotions (Tom 2026-11-05 23:43) | 2026-11-05 |
 | enemy-sheets.md | Enemy animation sheets: what Tom sends and what to do with it (2026-10-29) | 2026-10-29 |
 | family-lab-feedback.md | Family Move Lab feedback, ROUND 2 (Tom, 27 Oct 2026, 3pm): BUILD THESE NEXT | 2026-12-06 |
@@ -846,6 +847,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | kit-recipe.md | Recipe: build one character's Option 3 Primary kit (phases 3c, 3d, 4) | 2026-12-06 |
 | la-areas-qc-2026-11-05.md | Los Angeles area paintings: check of the six approved Library pictures (2026-11-05) | 2026-11-05 |
 | lamby-lover-make-sheet.md | Rose's Lamby Lover moves: make-it-yourself sheet (Tom's go, 2026-12-01 15:16) | 2026-12-01 |
+| levelup-pilot-tom.md | Level-up pilot: Tom, Brush It Off (plan, 2026-12-05, levelupbeats1) | 2026-12-05 |
+| levelup-plan.md | Level-up animations: assessment and plan (2026-12-05) | 2026-12-05 |
 | menuux-plan.md | Main menu redesign: the proposal (menuux-plan, 2026-11-21) | 2026-11-21 |
 | missing-baker-tools.md | Missing Baker tools (built 2026-10-27, rebuilt against game v332 the same evening) | 2026-10-27 |
 | move-fun-review.md | Move fun review (movefun1, 2026-11-21) | 2026-11-21 |
@@ -1100,29 +1103,38 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-06 |
 | studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-05 |
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-05 |
+| studio/beats/levelup-amy.json | { |  |
+| studio/beats/levelup-boppy.json | { |  |
+| studio/beats/levelup-deedee.json | { |  |
+| studio/beats/levelup-grace.json | { |  |
+| studio/beats/levelup-justin.json | { |  |
+| studio/beats/levelup-olivia.json | { |  |
+| studio/beats/levelup-rose.json | { |  |
+| studio/beats/levelup-tnb.json | { |  |
+| studio/beats/levelup-tom.json | { |  |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-05 |
 | studio/beats/suite_door_slide.json | { | 2026-12-05 |
-| studio/beats/tarmac_porsche_transfer.json | { | 2026-12-05 |
+| studio/beats/tarmac_porsche_transfer.json | { | 2026-12-06 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-05 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
-| studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-05 |
-| studio/polish/gate_podium_mic_change.json | { | 2026-12-05 |
-| studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-05 |
+| studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/gate_podium_mic_change.json | { | 2026-12-06 |
+| studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-06 |
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-06 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash-r4.jpg | ���� JFIF      �� C  | 2026-12-05 |
-| studio/polish/overhead_bin_bag_bash.json | { | 2026-12-05 |
-| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-05 |
-| studio/polish/suite_door_slide-r4.jpg | ���� JFIF      �� C  | 2026-12-05 |
-| studio/polish/suite_door_slide.json | { | 2026-12-05 |
-| studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-05 |
-| studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-05 |
-| studio/polish/tarmac_porsche_transfer.json | { | 2026-12-05 |
-| studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-05 |
-| studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-05 |
-| studio/polish/zone_one_blockade.json | { | 2026-12-05 |
-| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-05 |
+| studio/polish/overhead_bin_bag_bash-r4.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
+| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
+| studio/polish/suite_door_slide-r4.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/suite_door_slide.json | { | 2026-12-06 |
+| studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-06 |
+| studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/tarmac_porsche_transfer.json | { | 2026-12-06 |
+| studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-06 |
+| studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/zone_one_blockade.json | { | 2026-12-06 |
+| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-06 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-06 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-06 |

@@ -21494,7 +21494,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Level-up beats for nine people and a plan page",
-   "next": "Not started. Writes one short level-up beat per person from canon, in the beat sheet format, plus one plan page for the pilot. Ends with a Tom card to approve the beats in words. Plan: claude/levelup-plan.md.",
+   "next": "Shipped as levelupbeats1: nine level-up beat sheets (claude/studio/beats/levelup-*.json, new beatsheet.py slot levelup) and the Tom pilot plan claude/levelup-pilot-tom.md. Next: Tom approves the beats on t-levelup-beats, which starts c-levelup-pilot.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -21520,12 +21520,17 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "levelupbeats1: wrote the nine sheets (Tom Brush It Off, Grace Like and Subscribe, Rose Happy Wiggle, Deedee Flour Off, Boppy This Big, TNB Hang Loose, Amy Strong Arm, Justin Let's Go, Olivia Still Got It), each checked; added slot levelup to tools/polish/beatsheet.py with tests B4 to B6 in loop_test.py; wrote claude/levelup-pilot-tom.md (about $0.89, cap $1.20, nothing paid); added t-levelup-beats (decide) blocking c-levelup-pilot."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFu3MbrFWV5J553WYi",
     "opening": "pasted by Tom from the board"
-   }
+   },
+   "after": "t-levelup-beats"
   },
   {
    "id": "b-board-levelup",
@@ -21572,6 +21577,61 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-levelup-beats",
+   "title": "Level-up beats: approve all nine in words",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Approve the nine level-up beats in words. Each is one action, silent, body only, from the standing idle pose back to it. The game draws the glow, sparkles and rings and plays the level-up jingle. Hands are named near (closest to you) and far.\n\n| Who | Beat | Length | The action | The payoff (held) | Face at the payoff | First try |\n|---|---|---|---|---|---|---|\n| Tom | Brush It Off | 3.5 s | Tom lifts his far hand across his chest and brushes his near shoulder twice with the backs of his fingers, while his near hand (the one with the wristwatch) stays relaxed at his side. | He stops with his far hand resting lightly at his near collarbone, chin up, and holds it as if leveling up was nothing. | one brow raised, eyes half closed looking toward the monsters, lips pressed in a dry smug smile | $0.89 |\n| Grace | Like and Subscribe | 3.5 s | Grace plants her far hand on her hip and pushes her near hand forward at chest height in a big thumbs-up toward the viewer, leaning in a little. | She holds the thumbs-up and the hand on her hip like the end of one of her videos, chin up. | brows up, eyes locked on the viewer, a big bossy closed-lip grin | $0.90 |\n| Rose | Happy Wiggle | 3.5 s | Rose scrunches her shoulders up to her ears, balls her near hand and far hand into fists side by side under her chin, bends her knees and wiggles her whole body side to side. | She freezes mid-wiggle with both fists still under her chin and her shoulders up, bursting with glee. | eyes squeezed shut in happy crescents, cheeks puffed, a huge closed-mouth grin | $0.93 |\n| Deedee | Flour Off | 3.5 s | Deedee brings both hands together in front of her waist and brushes her near hand across her far hand twice, palm against palm, like dusting off flour after baking. | She opens both hands palms up at waist height and gives one firm little nod, done and ready for more. | brows lifted, eyes crinkled and bright toward the monsters, a warm, firm closed smile | $0.93 |\n| Boppy | This Big | 4 s | Boppy holds his near hand and far hand up in front of his chest, palms facing each other a fish apart, then slowly slides them wider and wider apart. | He stops with his hands as wide as his arms go at chest height, elbows bent, never above his shoulders, and leans back proudly. | brows high, eyes wide with pride, a big closed grin under his mustache | $1.01 |\n| TNB | Hang Loose | 3 s | TNB raises his near hand to chest height in a slow, easy shaka, thumb and little finger out, and gives it one lazy wag, while his far hand stays loose at his side. | He holds the shaka with one slow half nod, totally unbothered. | eyelids half down, brows soft, a lopsided closed smile, eyes toward the viewer | $0.82 |\n| Amy | Strong Arm | 3.5 s | Amy plants her far hand on her hip, makes a fist with her near hand and curls that arm up into a strong-arm flex, fist at shoulder height, elbow out at chest height. | She holds the flex with her far hand on her hip and her chin up, daring anyone to beat her. | brows down, eyes locked on the monsters, a fierce closed-lip competitive grin | $0.90 |\n| Justin | Let's Go | 3.5 s | Justin clenches his near hand and far hand into fists and yanks them down hard to his tool belt, elbows tucked, like his team just scored on TV. | He holds both fists at his belt while a rare wide grin breaks through his serious face. | brows lifting, eyes crinkled, a rare wide closed grin, jaw still set | $0.90 |\n| Olivia | Still Got It | 3.5 s | Olivia drops her near hand and far hand to her hips, turns her wrists in small fast circles as if turning a jump rope, and does two light hops on the spot, landing on the same spot. | She lands and holds, wrists still at her hips, chin up, as if no one could ever beat her. | one brow raised, eyes bright toward the viewer, a big confident closed smile | $0.93 |\n\nTotal first try for all nine: about $8.21 (each person but Tom also needs a grey idle anchor picture, included). Nothing is paid on this tap. A Go starts card c-levelup-pilot. Full sheets: claude/studio/beats/levelup-<name>.json. Pilot plan (Tom first, about $0.89, cap $1.20): claude/levelup-pilot-tom.md.",
+   "choices": [
+    "Go on all nine (Recommended)",
+    "Change some: my note says which"
+   ],
+   "leads": [
+    "Claude starts the Tom pilot (card c-levelup-pilot): it writes the five jobs and puts one studio card in For you with the price first (about $0.89, cap $1.20). Nothing is paid on this tap.",
+    "Nothing is made. Write which beats to change and how in the note; Claude rewrites those sheets and brings this card back."
+   ],
+   "blocks": [
+    "c-levelup-pilot"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by levelupbeats1 (card c-levelup-beats): nine level-up beat sheets in claude/studio/beats/levelup-*.json, each passes beatsheet.py check (new slot levelup: 3 to 4 s, silent, body only, idle to idle, near and far hands)."
+    }
+   ]
+  },
+  {
+   "id": "c-levelup-pilot",
+   "tag": "leveluppilot1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Level-up pilot: Tom, Brush It Off",
+   "next": "Starts after Tom's Go on t-levelup-beats. Writes the five studio jobs of claude/levelup-pilot-tom.md (one picture, two clips, two cut-outs) and one Tom studio card, price first; after each of his taps checks the frames, then bakes and wires Tom's levelup state.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "waiting_on": "tom",
+   "chat": {
+    "url": "",
+    "opening": "created by c-levelup-beats"
+   },
+   "prompt": {
+    "what": "Tom's level-up video (Brush It Off, 3.5 s, silent) made by the studio route from his approved beat sheet, checked frame by frame, baked and wired as his levelup state.",
+    "before": [
+     "Tom chose Go on card t-levelup-beats (read his note and answer there first; a change note means rewrite those sheets, not the pilot)."
+    ],
+    "model": "Claude Opus 5.5 (row D: faces and poses judged by eye against the sheet)",
+    "effort": "medium (the plan page is written; the work is checking frames)",
+    "text": "Read CLAUDE.md, claude/levelup-plan.md, claude/levelup-pilot-tom.md, claude/animation-studio.md (sections 3, 5, 6, 7 and 13), docs/STUDIO_API.md, claude/studio/beats/levelup-tom.json and cards c-levelup-pilot and t-levelup-beats in data/board.json (Tom's answer and note are on t-levelup-beats). Your first push is the commit board: start c-levelup-pilot. Write jobs 1 to 5 of the plan page into data/studio-requests.json (est and max from studiocheck.estimate, cap 1.20), add one Tom studio card (ask setup, studio steps pictures, clips, matte, done_when_made) that blocks this card, run python3 tools/art-library/studiogen.py --check and push. Never run a paid job yourself. After each of Tom's taps pull the results (studiogen.py --pull), check them by section 6 (describe the frames literally first, then a verdict), and only then move to the next step. After the cut-outs: bake Tom's levelup state with tools/clip-bake/bake_clip.py --key exact, measure the joins with his idle video, wire it to the levelup state of card c-levelup1 (if that card has not shipped, bake and wait on it), record a real win with Tom levelling at 951 x 648 and look at the frames. Add the ledger row, a docs/CHANGES.md entry and one Tom watch card. Ship with tag leveluppilot1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

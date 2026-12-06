@@ -20,11 +20,14 @@ The fields (all required unless marked):
               (a counter: `answer:<move>` in data/guide-anims.json; a lasting piece with a `then`, such as a redirect, in data/moves/move-<id>.json).
               One entry per later moment, timed from its trigger (0) to the end (2 s at most, it plays inside a monster's turn; 3.5 s with a spoken line), with the same beat, thing and
               polish rules as the move (Tom 2026-12-05 14:22: "ive noticed in the past that you forget to consider counter animations").
+  slot levelup (levelupbeats1, card c-levelup-beats; Tom 12-05 22:39, claude/levelup-plan.md): a person's level-up beat on the victory card. seconds 3 to 4 (not a fixed length),
+              silent (line null or left out), body only (things [], polish may be []: the glow, sparkles and rings are drawn by the game's level-up sequence for everyone),
+              one action that starts and ends on the standing idle pose (the first and last beats say idle), hands named near hand and far hand (CLAUDE.md Clip pictures).
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); BEATS = os.path.join(ROOT, 'claude', 'studio', 'beats')
 LENGTH = {'basic': 4.0, 's1': 5.0, 's2': 5.0, 's3': 7.0, 's4': 7.0, 'cap': 10.0}   # claude/animation-studio.md section 4 (battle spec v12.1 section 2.8); a Capstone's 1 s banner comes before its 10 s
-SLOT = {'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
+SLOT = {'levelup': 'Level up', 'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
 LATER_MAX = 2.0   # seconds; a counter or redirect plays inside the monster's turn, so it stays short (my call, polishloop2r)
 LATER_MAX_LINE = 3.5   # with a spoken line (Tom 12-05 14:36 gave Baggage Blockade's counter one; 8 syllables at 0.3 s plus the hit; my call, polishloop2s)
 KIT = ('punch', 'impact', 'beat', 'slow', 'shake', 'takeover', 'paint', 'flash', 'dim', 'music')
@@ -104,6 +107,7 @@ def check(B):
     def need(o, keys, where):
         for k in keys:
             if o.get(k) in (None, '', []): E.append('%s: %s is missing' % (where, k))
+    if B.get('slot') == 'levelup': return check_levelup(B)
     need(B, ('move', 'name', 'who', 'slot', 'seconds', 'idea', 'beat', 'line', 'beats', 'things', 'polish', 'status'), 'sheet')
     if E: return E, W
     if DASH in json.dumps(B, ensure_ascii=False): E.append('an em dash in the sheet (Tom reads this text)')
@@ -147,11 +151,50 @@ def check(B):
     if B['status'] not in ('draft', 'approved'): E.append('status: draft or approved')
     if B['status'] == 'approved' and not all((B.get('approved') or {}).get(k) for k in ('by', 'when', 'words')): E.append('approved: by, when and Tom\'s words')
     return E, W
+LEVELUP = (3.0, 4.0)   # seconds on screen; the shared level-up jingle is 4.1 s (claude/levelup-plan.md)
+def check_levelup(B):
+    """A level-up beat: one action, 3 to 4 s, silent, body only, idle to idle, hands named near and far."""
+    E, W = [], []
+    for k in ('move', 'name', 'who', 'seconds', 'idea', 'beat', 'beats', 'status'):
+        if B.get(k) in (None, '', []): E.append('sheet: %s is missing' % k)
+    if E: return E, W
+    if DASH in json.dumps(B, ensure_ascii=False): E.append('an em dash in the sheet (Tom reads this text)')
+    L = B['seconds']
+    if not (num(L) and LEVELUP[0] - 1e-6 <= L <= LEVELUP[1] + 1e-6): E.append('seconds: a level-up beat is 3 to 4 s on screen, the sheet says %s' % L); return E, W
+    if B.get('line'): E.append('line: a level-up beat is silent (line null); the level-up jingle is the sound')
+    if B.get('things'): E.append('things: a level-up beat is body only; the glow, sparkles and rings are the game\'s, and no prop leaves the hand')
+    if len(str(B['idea']).split()) > 32 or str(B['idea']).count('.') > 1: E.append('idea: one sentence a stranger could say (32 words at most)')
+    bs = B['beats']; check_beats(bs, L, 'beats', E)
+    if bs:
+        if 'idle' not in str(bs[0].get('sees', '')).lower(): E.append('beats[0].sees: it starts on the standing idle pose, say so')
+        if 'idle' not in str(bs[-1].get('sees', '')).lower(): E.append('beats[-1].sees: it ends on the standing idle pose, say so')
+        if any(b.get('body') not in ('clip', 'hold') for b in bs): E.append('beats: a level-up beat is the body only (clip or hold), the game moves nothing')
+        txt = ' '.join(str(b.get('sees', '')) for b in bs).lower()
+        if 'near hand' not in txt or 'far hand' not in txt: E.append('beats: name both hands by position, near hand and far hand, and say what each does (CLAUDE.md Clip pictures)')
+        for side in ('left', 'right'):
+            if (' %s ' % side) in ' %s ' % txt.replace(',', ' ').replace('.', ' '): E.append('beats: no left or right (the family faces left), use near and far')
+        if sum(1 for b in bs if b.get('body') == 'clip') > 3: W.append('more than three clip beats: is it still one action?')
+    J = B['beat']
+    if J.get('kind') not in ('joke', 'epic'): E.append('beat.kind: joke or epic')
+    if not J.get('what'): E.append('beat: what is missing')
+    if not (num(J.get('setup_at')) and num(J.get('payoff_at')) and 0 <= J['setup_at'] < J['payoff_at'] <= L): E.append('beat: setup_at comes before payoff_at, both inside the move')
+    elif not (num(J.get('room')) and J['room'] >= .3): E.append('beat.room: 0.3 s or more after the payoff')
+    else:
+        late = [b for b in bs if num(b.get('at')) and J['payoff_at'] + .011 < b['at'] < J['payoff_at'] + J['room'] - .011]
+        if late: E.append('beat.room: beat %s starts inside the room after the payoff' % late[0].get('n'))
+        if not any(num(b.get('at')) and abs(b['at'] - J['payoff_at']) < .011 for b in bs): E.append('beat.payoff_at (%.2f): the payoff is the start of a beat' % J['payoff_at'])
+    check_polish(B.get('polish') or [], L, 'polish', E)
+    for i, p in enumerate(B.get('paid') or []):
+        if not (p.get('what') and num(p.get('est')) and p['est'] >= 0): E.append('paid[%d]: what and est (dollars)' % i)
+    if B['status'] not in ('draft', 'approved'): E.append('status: draft or approved')
+    if B['status'] == 'approved' and not all((B.get('approved') or {}).get(k) for k in ('by', 'when', 'words')): E.append('approved: by, when and Tom\'s words')
+    return E, W
 def tall(h):
     for lim, w in ((.2, 'ankle high'), (.35, 'knee high'), (.55, 'waist high'), (.75, 'chest high'), (.95, 'shoulder high'), (1.1, 'as tall as he is'), (1.6, 'taller than he is'), (9, 'towering over him')):
         if h <= lim: return w
 def sec(x): return ('%.2f' % x).rstrip('0').rstrip('.')
 def words(B):
+    if B['slot'] == 'levelup': return words_levelup(B)
     L = LENGTH[B['slot']]; J = B['beat']; Ln = B['line']; who = B['who'].capitalize(); o = []
     o.append('%s (%s, %s, %s seconds%s)' % (B['name'], who, SLOT[B['slot']], ('%g' % L), ', after the 1 second banner' if B['slot'] == 'cap' else ''))
     o.append(''); o.append('What you see: ' + B['idea'])
@@ -174,6 +217,15 @@ def words(B):
         if X.get('polish'): o.append(''); o.append('Polish: ' + '; '.join('%s at %s s (%s)' % (p['do'], sec(p['at']), p['why']) for p in X['polish']) + '.')
     paid = B.get('paid') or []
     o.append(''); o.append('Paid: ' + ('; '.join('%s about $%.2f' % (p['what'], p['est']) for p in paid) + '. Total about $%.2f. Nothing is made before you say go.' % sum(p['est'] for p in paid) if paid else 'nothing.'))
+    return '\n'.join(o)
+def words_levelup(B):
+    J = B['beat']; o = ['%s (%s, level up, %s seconds, silent)' % (B['name'], B['who'].upper() if B['who'] == 'tnb' else B['who'].capitalize(), sec(B['seconds'])), '', 'What you see: ' + B['idea']]
+    o.append('The %s: %s Setup at %s s, payoff at %s s, then %s s of room.' % ('joke' if J['kind'] == 'joke' else 'big beat', J['what'].rstrip('.') + '.', sec(J['setup_at']), sec(J['payoff_at']), sec(J['room'])))
+    o.append(''); o.append('| Seconds | Beat | What you see | Face |'); o.append('|---|---|---|---|')
+    for b in B['beats']: o.append('| %s to %s | %s | %s | %s |' % (sec(b['at']), sec(b['to']), b['name'], b['sees'], b.get('face', '')))
+    o.append(''); o.append('The game draws the glow, sparkles and rings and plays the level-up jingle; the video is the body only.')
+    paid = B.get('paid') or []
+    o.append('Paid: ' + ('; '.join('%s about $%.2f' % (p['what'], p['est']) for p in paid) + '. Total about $%.2f. Nothing is made before you say go.' % sum(p['est'] for p in paid) if paid else 'nothing.'))
     return '\n'.join(o)
 def main():
     if len(sys.argv) < 3 or sys.argv[1] not in ('check', 'words'): sys.exit(__doc__)
