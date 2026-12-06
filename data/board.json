@@ -13796,7 +13796,7 @@
    "fix_of": "night:ch11_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch11_b3_test",
-   "next": "The night test run found that ch11_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Retired: the failure was a 990 s timeout on the night runner, not a code break; the test passes (6 min 40 s).",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
@@ -13823,6 +13823,10 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as ntfix-ch11-b3-test: the night test ch11_b3_test is given the time it needs"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Retired by the fix session: ran python3 -I tools/ch11_b3_test.py on main, every check passed (FAILS []), 6m40s. The night failure ended in TIMEOUT after 990 s with fails that cascade from a slow fight, so it was a slow night runner, not a regression. No game change, no build."
     }
    ],
    "prompt": {
