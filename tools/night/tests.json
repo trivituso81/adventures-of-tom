@@ -2028,6 +2028,12 @@
    "minutes": 2
   },
   {
+   "id": "radialstory_test",
+   "cmd": "python3 -I tools/radialstory_test.py",
+   "group": "g1",
+   "minutes": 3
+  },
+  {
    "id": "doubleteam_test",
    "cmd": "python3 -I tools/doubleteam_test.py",
    "group": "g1",
