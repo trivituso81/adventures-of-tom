@@ -5,6 +5,10 @@ Card c-studioclaude55fix1. Tom: "Fix the Anthropic API adapter ... fully compati
 ## midjourney1 (2026-12-06): Midjourney may be used for complicated images, approved through the Art Library
 
 Card c-midjourney1. Tom: "i will lift that rule for more complicated images we should use midjourney which i think also supports videos?" CLAUDE.md section "Images only in the Art Library" now has the exception, and `claude/canon-addendum.md` has the dated line. The Acedata MCP connector (Midjourney) is connected in Claude and has image and video tools; no picture or video was made and no game file changed. Docs only.
+## hudbehind1b (2026-12-06): an enemy's HP bar moves beside its monster, or shrinks, instead of being cut
+
+Tom (12-06 01:15): "that doesnt look good. any more elegant solution? id consider shrinking and moving these indicators". hudbehind1 cut the bar where a lower monster covered it, which left slivers. Now (`b3HudRows`, engine/b3-book.js) a bar never lies on another monster's body: it tries under its own monster, then beside it at its feet (right, then left), at full size, then at .42 and .34 of it; a bar that clashes with nothing keeps its place and size. A tapped bar uses the same place, so it does not jump. Checked on the Duo sideways (951 x 648) in fights 21, 62 and 63 (three stacked monsters): no bar covers a monster and nothing is cut.
+
 ## ntfix-ch19-b3-test (2026-12-06): the chapter 19 test knows chapter 20 is on Battle 3 (test-only)
 
 Card c-nt-ch19-b3-test. The night test `ch19_b3_test` failed its first check because it asserted `!b3sChapterOn(20)`, but chapter 20 is on Battle 3 now: the test was out of date, the clause is removed. The two Dead Letter fight failures and the timeout in the night log came from the victory card not closing on Enter (fixed by `b3A` in ntfix-ch13-b3-test) and from Tom's Vibes being at the master total (fixed in `tools/b3_chapter_lib.py` by ntfix-ch18-b3-test). Run on main: 0 fails, both fights won on Battle 3.

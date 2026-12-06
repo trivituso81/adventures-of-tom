@@ -22052,12 +22052,12 @@
   },
   {
    "id": "c-hudbehind1",
-   "tag": "hudbehind1",
+   "tag": "hudbehind1b",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
-   "next": "Shipped hudbehind1: an untargeted enemy HP row is cut where a lower monster covers it; a tapped row stays on top. Look at it in a fight with three stacked monsters: card t-battlefix1-play.",
+   "next": "Reworked as hudbehind1b: a bar that would land on a monster below moves beside its own monster at its feet, or shrinks, instead of being cut. Look at it in a three-monster fight: card t-battlefix1-play.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22090,10 +22090,13 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as hudbehind1: an enemy's HP bar no longer covers the monster standing below it"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"that doesnt look good. any more elegant solution? id consider shrinking and moving these indicators\". Replaced the cut with move and shrink (hudbehind1b)."
     }
    ],
-   "after": "t-battlefix1-play",
-   "done": "2026-12-06"
+   "after": "t-battlefix1-play"
   },
   {
    "id": "c-musicswap1",

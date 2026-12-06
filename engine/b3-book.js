@@ -632,21 +632,20 @@ function b3HudRows(g,live,pos,af,lookF) {
   const cvk=B3SB.cv?B3SB.cv.k/g.z:1,rows=[];
   for(const x of live) { const p=pos[x.key]; if(!p) continue; const R=ehRow(x),Pf=B3P.foe[x.key],ry=Pf?Math.max(4,(Pf.sc||1)*2)*cvk:6;
     rows.push({x,p,html:R[0],w1:R[1],h1:R[2],top:p.ground+ry}); }
-  const lay=s=>{ for(const r of rows) { r.s=s; r.w=r.w1*s; r.h=r.h1*s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,r.p.cx-r.w/2)); r.t=r.top; } };
-  const clash=()=>rows.some((a,i)=>rows.some((b,j)=>j>i&&a.l<b.l+b.w&&b.l<a.l+a.w&&a.t<b.t+b.h&&b.t<a.t+a.h));
-  lay(EH.s);
+  // hudbehind1b (Tom 12-06 01:15: the hard cut of hudbehind1 "doesn't look good. any more elegant solution? id consider shrinking and moving these indicators"): a row never lies on another
+  // monster's body (the middle 72% of its width, below its top tenth). Each row tries, in this order, until one is clear: under its own monster; beside it at its feet, right then left;
+  // each at the kit's size (.53), then smaller (.42, .34). Rows that clash with nothing keep the old place and size.
+  const bodyHit=(r,l,t,w,h)=>rows.some(o=>{ if(o===r) return false; const q=o.p,x0=q.cx-q.w*.36,x1=q.cx+q.w*.36,y0=q.y+q.h*.1,y1=q.feet; return l<x1&&x0<l+w&&t<y1&&y0<t+h; });
+  const spot=r=>{ const p=r.p,fit=(l,w)=>l>=g.x0+4&&l+w<=g.W-4;
+    for(const s of [EH.s,.42,.34]) { const w=r.w1*s,h=r.h1*s,ul=Math.max(g.x0+4,Math.min(g.W-4-w,p.cx-w/2)),ft=p.feet-h-2;
+      for(const [l,t] of [[ul,r.top],[p.cx+p.w*.36+3,ft],[p.cx-p.w*.36-3-w,ft]]) if(fit(l,w)&&!bodyHit(r,l,t,w,h)) return {s,l,t}; }
+    const s=.34,w=r.w1*s; return {s,l:Math.max(g.x0+4,Math.min(g.W-4-w,p.cx-w/2)),t:r.top}; };
+  for(const r of rows) { const o=spot(r); r.s=o.s; r.w=r.w1*o.s; r.h=r.h1*o.s; r.l=o.l; r.t=o.t; }
   rows.sort((a,b)=>a.t-b.t); rows.forEach((r,i)=>{ for(let j=0;j<i;j++) { const o=rows[j]; if(r.l<o.l+o.w&&o.l<r.l+r.w&&r.t<o.t+o.h&&o.t<r.t+r.h) r.t=o.t+o.h+2; } });
   const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
   let h='';
   for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);
-    // hudbehind1 (Tom 12-05 23:53: "hp bars overlapping monsters that sit below them (unless the player taps them to target)"): an untargeted row goes behind a monster that stands lower
-    // on screen (its feet are lower): the part of the row inside that monster's body (the middle 72% of its width, below the top tenth) is cut away. A targeted row stays whole, on top.
-    let clip=''; if(!tgt) { const holes=[];
-      for(const o of rows) { if(o===r||o.p.feet<=r.p.feet+2) continue; const q=o.p,x0=q.cx-q.w*.36,x1=q.cx+q.w*.36,y0=q.y+q.h*.1,y1=q.feet;
-        const a=Math.max(x0,r.l),b=Math.min(x1,r.l+r.w),c=Math.max(y0,r.t),d=Math.min(y1,r.t+r.h); if(a<b&&c<d) holes.push([a-r.l,c-r.t,b-r.l,d-r.t]); }
-      if(holes.length) clip=';clip-path:polygon(evenodd,-400px -400px,'+(r.w+400).toFixed(1)+'px -400px,'+(r.w+400).toFixed(1)+'px '+(r.h+400).toFixed(1)+'px,-400px '+(r.h+400).toFixed(1)+'px,-400px -400px'
-        +holes.map(k=>',-400px -400px,'+k[0].toFixed(1)+'px '+k[1].toFixed(1)+'px,'+k[2].toFixed(1)+'px '+k[1].toFixed(1)+'px,'+k[2].toFixed(1)+'px '+k[3].toFixed(1)+'px,'+k[0].toFixed(1)+'px '+k[3].toFixed(1)+'px,'+k[0].toFixed(1)+'px '+k[1].toFixed(1)+'px').join('')+')'; }
-    h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px'+clip+'">'
+    h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
       +'<div class="ehs" style="width:'+r.w1+'px;height:'+r.h1+'px;transform:scale('+r.s+')">'+r.html+'</div>'
       +(r.x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(r.x.wind.name)+'</b></span>':'')+'</div>'; }
   const I=B3.hudInfo&&rows.find(r=>r.x.key===B3.hudInfo); if(I) h+=ehPanel(I,g);
