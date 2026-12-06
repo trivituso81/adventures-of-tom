@@ -22020,6 +22020,38 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-linebudget12",
+   "tag": "linebudget12",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
+   "next": "Add a 1 to 2 option to the Line Budget drop-down in Stage 2 (Step Outline), wire it through the Writer prompt, the 5A check and the Stage 2 prompt, rebuild script-studio/, test, ship as linebudget12.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+    "opening": "\"in script studio, step outline step, there should be an option in the line budget drop-down box for 1-2 lines\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"in script studio, step outline step, there should be an option in the line budget drop-down box for 1-2 lines\". New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Adds a 1 to 2 line option to the Step Outline Line Budget drop-down.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: a small, fully specified change)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-linebudget12 in data/board.json. Your first push is the commit board: start c-linebudget12. In tools/script-studio add a budget key short (1 to 2 lines) to BUDGETS, the Stage 2 Line Budget drop-down, the Stage 2 prompt text; rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as linebudget12. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
