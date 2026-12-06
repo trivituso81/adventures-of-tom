@@ -21963,29 +21963,6 @@
    "done": "2026-12-06"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-musicswap1",
    "tag": "musicswap1",
    "lane": "claude",
@@ -22020,6 +21997,29 @@
     "effort": "high (a new category across the track list, the engine and Tom's phone-stored takes, one session holds it)",
     "text": "Read CLAUDE.md and the card c-musicswap1 in data/board.json. Your first push is the commit \"board: start c-musicswap1\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
