@@ -1004,7 +1004,7 @@
    ],
    "after": "nothing for Tom: c-bcc5",
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-06",
    "chat": {
     "url": "",
     "opening": "created by c-bcc1"
@@ -1017,6 +1017,11 @@
     {
      "d": "2026-12-04",
      "t": "Unblocked: Build Command Center: Pipeline is done."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom tapped START.",
+     "at": "2026-12-06T18:00:43.163Z"
     }
    ],
    "prompt": {
@@ -1027,7 +1032,8 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/40-testing-inbox.md and card c-bcc4 in data/board.json. Your first push is the commit board: start c-bcc4. Build tag bcc4, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc4. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "start": true
   },
   {
    "id": "c-bcc5",
