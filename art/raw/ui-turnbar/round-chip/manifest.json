@@ -1,0 +1,64 @@
+{
+  "name": "round-chip",
+  "description": "Slanted 'Round N' divider chip for the turn order bar. Sits between the last face of this round and the first face of the next.",
+  "canvas_1x": [
+    115,
+    79
+  ],
+  "scales": [
+    1,
+    2,
+    4
+  ],
+  "chip_1x": {
+    "width": 88,
+    "height": 64,
+    "slant_px": 15,
+    "corner_radius": 6,
+    "border": 2,
+    "shadow_padding": 6
+  },
+  "layers_bottom_to_top": [
+    {
+      "file": "round-chip-shadow@Nx.png",
+      "tint": "#000000"
+    },
+    {
+      "file": "round-chip-body@Nx.png",
+      "tint": "#2F3A68",
+      "opacity": 0.92
+    },
+    {
+      "file": "round-chip-border@Nx.png",
+      "tint": "#C9A47A"
+    }
+  ],
+  "alternatives": {
+    "round-chip-full@Nx.png": "one white mask of the whole chip",
+    "round-chip-colored@Nx.png": "pre-colored, no text",
+    "round-chip.svg": "vector, pre-colored with shadow"
+  },
+  "text": {
+    "lines": [
+      {
+        "text": "Round",
+        "size_1x": 17,
+        "center_1x": [
+          57.5,
+          29.0
+        ]
+      },
+      {
+        "text": "{N}",
+        "size_1x": 24,
+        "center_1x": [
+          57.5,
+          52.1
+        ]
+      }
+    ],
+    "color": "#F3E6C8",
+    "font": "same condensed bold italic as the vibe header names",
+    "note": "game draws all text; italic only, don't rotate"
+  }
+}

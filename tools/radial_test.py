@@ -118,7 +118,7 @@ with sync_playwright() as p:
                 check(pg.locator('#b3-rad .ctl .ovt').count() == 1, f'{tag} R9: the Overpep switch is shown')
                 pg.click('#b3-rad .ctl .ovt'); pg.wait_for_timeout(300)
                 st = pg.evaluate("()=>({on:B3RAD.ov,glow:[...document.querySelectorAll('#b3-rad .rp.ovr')].map(p=>Number(p.dataset.i)),want:B3.deck.map((e,i)=>e.ov&&!e.ov.why?i:-1).filter(i=>i>=0),caps:[...document.querySelectorAll('#b3-rad .rp.ovr .cp b')].map(b=>b.textContent)})")
-                check(st['on'] and st['glow'] and sorted(st['glow']) == sorted(st['want']) and all(c.startswith('✦') for c in st['caps']), f'{tag} R9: switch on, the {len(st["want"])} moves that can be Overpepped show their Overpep cost {st["caps"]}')
+                check(st['on'] and st['glow'] and sorted(st['glow']) == sorted(st['want']) and all(c.isdigit() for c in st['caps']), f'{tag} R9: switch on, the {len(st["want"])} moves that can be Overpepped show their Overpep cost, no ✦ (turnbar1) {st["caps"]}')
                 pg.evaluate("()=>{ const o=window.b3Commit; window.__cm=[]; window.b3Commit=function(a,b){ window.__cm.push(a); window.b3Commit=o; return o.apply(this,arguments); }; }")
                 pg.click(f'#b3-rad .rp[data-i="{st["want"][0]}"]'); pg.wait_for_timeout(300)
                 cm = pg.evaluate("()=>window.__cm")

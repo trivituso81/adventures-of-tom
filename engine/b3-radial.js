@@ -22,7 +22,7 @@
 const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:84,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialfix5';
+const B3R_V='turnbar1';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
 const B3R3={stars:5,S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,4,122,118],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
@@ -174,7 +174,8 @@ function b3rPill(r,have,af,pv,u) {
   // radialmenu3: with the Overpep switch on, a move that can be Overpepped shows ✦ and its Overpep cost; one that cannot shows its plain cost, unchanged
   let ovc='',ovOk=false;
   // radialfix5 (Tom 12-05 16:42: "dont make the tile translucent if the ability is not overpepped, its enough to have the pepped abilities glowing"): only the glow marks them
-  if(B3RAD.ov&&x.ov&&(!x.ov.why||x.over)) { c.n='✦'+x.ov.cost; c.word=null; ovc=' ovr'; ovOk=true; }
+  // turnbar1 (Tom 12-05 17:29: "remove the character prefacing the pep amount and put a soft glow around the pep amount (only for abilities whose pep is affected)")
+  if(B3RAD.ov&&x.ov&&(!x.ov.why||x.over)) { c.n=String(x.ov.cost); ovc=' ovr'; ovOk=true; }
   const state=off&&!ovOk?'disabled':basic?'basic':'normal';
   const fx=b3rFx(x),wells=fx.map(f=>state==='disabled'?B3R_FC.off:B3R_FX[f]);
   return '<div class="rp '+state+(fx.length<2?' one':' two')+(wk?' wkon':'')+(hi?' hi':'')+(state==='disabled'?' off':'')+(x.over?' ovon':'')+ovc+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'

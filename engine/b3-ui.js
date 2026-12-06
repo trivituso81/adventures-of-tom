@@ -225,7 +225,9 @@ function b3RenderBar(moved) {
   let list;
   // A free Skill does not move anyone: the bar is the plain forecast, with the family member who is picking shown first.
   if(B3.active&&battle.state==='command'&&B3.actor&&B3.ui!=='done'&&b3Granted()===B3.actor) list=[{k:B3.actor.key,now:true,div:0,ghost:false},...b3Forecast(B3.F,8,{}).map(e=>({k:e.u.key,now:false,div:e.div,ghost:false}))];
-  else if(B3.active&&battle.state==='command'&&B3.actor&&B3.ui!=='done'&&B3.pvNow&&B3.pvNow.P&&B3.pvNow.P.bar.length) {
+  let pvTrail=false;   // turnbar1: the chevron trail shows only while a move is highlighted (Tom's kit: "Shown only while a move is highlighted")
+  if(list) {}
+  else if(B3.active&&battle.state==='command'&&B3.actor&&B3.ui!=='done'&&B3.pvNow&&B3.pvNow.P&&B3.pvNow.P.bar.length) { pvTrail=true;
     // What the highlighted move would really do to the bar: the actor now, then the bar as it stands after the move (the actor's next turn is the ghost).
     let g=false; list=[{k:B3.actor.key,now:true,div:0,ghost:false},...B3.pvNow.P.bar.map(e=>{ const gh=!g&&e.k===B3.actor.key; if(gh) g=true; return {k:e.k,now:false,div:e.div,ghost:gh}; })];
   }
@@ -251,7 +253,7 @@ function b3RenderBar(moved) {
   const was={}; box.querySelectorAll('.bt-tk[data-k]').forEach(el=>{ was[el.dataset.k]=[el.offsetLeft,el.offsetTop]; });
   const paint=()=>{ const seen={};
   box.innerHTML='<i class="fr f-scroll"></i>'+toks.map(e=>{
-    if(e.r) return '<i class="rnd b3-div" title="'+B3_FORECAST.round+' '+e.r+' starts here">'+B3_FORECAST.round+'<b>'+e.r+'</b></i>';
+    if(e.r) return '<i class="rnd b3-div" title="'+B3_FORECAST.round+' '+e.r+' starts here"><span>'+B3_FORECAST.round+'</span><b>'+e.r+'</b></i>';   // turnbar1: Tom's navy Round chip
     const u=b3Unit(B3.F,e.k),n=seen[e.k]=(seen[e.k]||0)+1,key=e.k+'#'+n,foe=u.side==='foe';
     const flus=foe&&n===1&&((B3.view.u[e.k]||{}).st||[]).includes('flustered');
     const pm=n===1&&B3.pvNow&&B3.pvNow.P&&battle.state==='command'?B3.pvNow.moved[e.k]:null;
@@ -259,13 +261,14 @@ function b3RenderBar(moved) {
     const cls='tf bt-tk '+(foe?'foe':'pty')+(now?' now':'')+(e.ghost?' ghost':'')+(moved===e.k&&n===1?' b3-moved':'')+(pm?' b3-pvm':'')+(flus?' b3-flus':'');
     const img=foe?btThumb(u.D&&u.D.art||u.id):btPortrait(u.id);
     const badge=pm?'<i class="bt-int b3-pvb" title="'+(pm.kind==='push'?'Pushed back ':'Pulled forward ')+pm.n+' ticks">'+(pm.kind==='push'?'▶':'◀')+'</i>':flus?'<i class="bt-int b3-brk" title="Flustered">BREAK</i>':foe&&n===1&&B3.view.charge[e.k]?'<i class="bt-int all" title="Winding up '+btEsc(B3.view.charge[e.k])+'">!</i>':'';
-    return (e.ghost?'<i class="dash"></i>':'')+
+    return (e.ghost&&pvTrail?'<i class="chv"></i>':'')+
       '<div class="'+cls+'" data-k="'+key+'" title="'+btEsc(u.name)+'">'+(img?'<img alt="" src="'+img+'">':'<span>'+btEsc(u.name.charAt(0))+'</span>')+(u.letter?'<b>'+u.letter+'</b>':'')+badge+'</div>';
   }).join('');
   if(g) Object.assign(box.style,{left:g.turns.x+'px',top:g.turns.y+'px',height:g.turns.h+'px',width:wide?g.turns.w+'px':'auto',maxWidth:g.turns.w+'px'}); };
   paint();
+  b3FillChevrons(box);
   // short and upright screens: the tools hang at the right end, so the bar has only the room up to them; a face that does not fit is left off (the landing face and the one who is up stay)
-  if(g&&!wide) for(let guard=0;guard<12&&box.scrollWidth>Math.min(box.clientWidth,g.turns.w)+1&&box.scrollWidth>g.turns.w&&toks.length>2;guard++) { const gx=toks.findIndex(x=>x.ghost); let drop=-1; for(let j=toks.length-1;j>0;j--) { if(!toks[j].ghost&&!toks[j].r&&!badged(toks[j])) { drop=j; break; } } if(drop<=0) break; toks.splice(drop,1); while(toks.length&&toks[toks.length-1].r) toks.pop(); paint(); }
+  if(g&&!wide) for(let guard=0;guard<12&&box.scrollWidth>Math.min(box.clientWidth,g.turns.w)+1&&box.scrollWidth>g.turns.w&&toks.length>2;guard++) { const gx=toks.findIndex(x=>x.ghost); let drop=-1; for(let j=toks.length-1;j>0;j--) { if(!toks[j].ghost&&!toks[j].r&&!badged(toks[j])) { drop=j; break; } } if(drop<=0) break; toks.splice(drop,1); while(toks.length&&toks[toks.length-1].r) toks.pop(); paint(); b3FillChevrons(box); }
   box.querySelectorAll('.bt-tk[data-k]').forEach(el=>{
     const p=was[el.dataset.k]; if(!p) return;
     const dx=p[0]-el.offsetLeft,dy=p[1]-el.offsetTop; if(Math.abs(dx)<1&&Math.abs(dy)<1) return;
@@ -296,6 +299,14 @@ function b3DoSkip() {
   b3Play(c.beats,()=>{ if(B3.active) b3Finish(); });
 }
 
+// turnbar1 (Tom 12-05 17:14): the move-preview trail is Tom's gold chevron, repeated to fill the gap before the landing face (step 14.4 px, the kit's 18 at .8),
+// fading in left to right (opacity .4 to 1, the kit's suggestion).
+function b3FillChevrons(box) {
+  const c=box&&box.querySelector('.chv'); if(!c) return;
+  const n=Math.max(1,Math.floor((c.clientWidth+4.8)/14.4)); let h='';
+  for(let i=0;i<n;i++) h+='<img src="art/ui/turnbar/chevron.webp?v=turnbar1" alt="" style="opacity:'+(n>1?(.4+.6*i/(n-1)).toFixed(2):1)+'">';
+  c.innerHTML=h;
+}
 // ---------- Exit (Battle Lab), Win now and speed, at the right end of the turn bar (words in index.html match B3_FORECAST) ----------
 function b3SyncTools() {
   const T=$('b3-tools'); if(!T) return;

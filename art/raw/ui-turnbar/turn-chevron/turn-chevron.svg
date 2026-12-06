@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28">
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D896"/><stop offset="1" stop-color="#B88E3E"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B86C"/><stop offset="1" stop-color="#9E7A34"/></linearGradient>
+<filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.9"/></filter></defs>
+<g transform="translate(0,1)" opacity="0.45" filter="url(#s)" fill="#1F160A"><polygon points="3.00,2.00 5.60,2.00 15.00,13.00 5.60,24.00 3.00,24.00 12.40,13.00"/><polygon points="7.60,2.00 10.20,2.00 19.60,13.00 10.20,24.00 7.60,24.00 17.00,13.00"/></g>
+<polygon points="3.00,2.00 5.60,2.00 15.00,13.00 5.60,24.00 3.00,24.00 12.40,13.00" fill="url(#b)"/><polygon points="7.60,2.00 10.20,2.00 19.60,13.00 10.20,24.00 7.60,24.00 17.00,13.00" fill="url(#f)"/></svg>

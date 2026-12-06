@@ -29,13 +29,7 @@
 #b3-turns .tf .bt-int{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--s-coral);color:#fff;font:800 13px/20px var(--s-text);text-align:center;border:1.5px solid #fff;padding:0 4px;box-shadow:none;font-style:normal}
 #b3-turns .tf .bt-int.b3-brk{background:#e7a019;font-size:12.5px;letter-spacing:-.4px;padding:0 4px;right:-10px}
 #b3-turns .tf .bt-int.b3-pvb{background:var(--s-gold);color:var(--s-ink);font-size:12.5px;padding:0 3px}
-#b3-turns .rnd{flex:none;align-self:flex-start;width:39px;height:56px;margin:5px 0 0;padding-top:7px;background:url(art/ui/battle/ribbon.webp) center/100% 100% no-repeat;color:#fbe9cf;font:600 12.5px/1.05 var(--s-text);text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));font-style:normal}
-#b3-turns .rnd b{display:block;font:700 20px/1.05 var(--s-text);position:static;color:#fbe9cf;text-shadow:none}
 /* the Round divider on a wide screen: warm parchment with brass edges, the red pennant is gone (mock build b3storyu, callouts.css) */
-.sb-wide #b3-turns .rnd{background:linear-gradient(#f8efd6,#e4d2a4);border:1.5px solid #b98a2e;border-top-width:3px;border-radius:2px;color:#4a2d14;height:50px;padding-top:6px;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.sb-wide #b3-turns .rnd b{color:inherit}
-#b3-turns .dash{flex:1 1 24px;min-width:22px;height:0;border-top:2.5px dashed #6a4a2a;position:relative;margin:0 7px}
-#b3-turns .dash:after{content:"";position:absolute;right:-2px;top:-7.5px;width:9px;height:9px;border-right:2.5px solid #6a4a2a;border-top:2.5px solid #6a4a2a;transform:rotate(45deg)}
 .sb-short #b3-turns,.sb-up #b3-turns{gap:5px;padding:0 24px 0 18px}
 .sb-short #b3-turns .tf,.sb-up #b3-turns .tf{width:28px;height:28px;border-width:2px}
 .sb-short #b3-turns .tf.now,.sb-short #b3-turns .tf.ghost,.sb-up #b3-turns .tf.now,.sb-up #b3-turns .tf.ghost{width:38px;height:38px}
@@ -43,8 +37,7 @@
 #b3-tools{position:absolute;display:flex;gap:10px;align-items:flex-start;z-index:24}
 #b3-tools[hidden]{display:none}
 #b3-tools [hidden]{display:none}
-#b3-tools .tb{position:relative;min-width:44px;height:52px;padding:17px 0 0;display:flex;justify-content:center;align-items:flex-start;color:#3d2817;cursor:pointer;font:inherit;background:none;border:0;margin:0}
-#b3-tools .tb .str{position:absolute;left:50%;top:0;width:18px;height:18.5px;margin-left:-9px;background:url(art/ui/battle/string.webp) center top/100% 100% no-repeat}
+#b3-tools .tb{position:relative;min-width:44px;height:47px;padding:0;display:flex;justify-content:center;align-items:flex-start;color:#F3E6C8;cursor:pointer;font:inherit;background:none;border:0;margin:0}
 #b3-tools .tgf{position:relative;height:28px;min-width:34px;padding:0 9px;display:flex;align-items:center;justify-content:center}
 #b3-tools .tgf .fr{inset:-2px}
 #b3-tools .tgf b{display:flex;align-items:center;gap:7px;font:700 13.5px/1 var(--s-text);white-space:nowrap}
@@ -636,7 +629,6 @@
 #b3-run .rbt .hi,#b3-run .rbt button:hover{box-shadow:0 0 0 3px #fff6d0,0 0 0 5px #6b4518}
 #b3-list .sec.itc .bdg b{letter-spacing:-.3px;transform:scaleX(.86)}   /* battlecmd1: REVIVE fits the 56 px tag */
 /* rosepace1: the Battle Lab's move-length pill beside the speed button */
-#b3-tools #b3-clock{align-self:center;margin-top:18px;padding:2px 8px;border-radius:9px;background:rgba(251,242,216,.92);border:1.5px solid #8a6218;color:#3d2817;font:800 11px/1.3 var(--s-text);white-space:nowrap}
 #b3-tools #b3-clock[hidden]{display:none}
 
 /* v12overpep (spec 2.3 and 2.7): the Overpep pill. Above Use on the scroll (wide screens) and at the foot of the open line (the other screens); never shown in Rose Mode. */
@@ -645,3 +637,21 @@
 #b3-list .ovp.on{background:linear-gradient(#ffd96a,#e49a24);color:#3a2410;box-shadow:inset 0 1px 0 #fff0b0,0 0 0 2px #fff6cf}
 #b3-list .ovp.no{opacity:.6}
 #b3-list .dsc .ovp{display:flex;margin:6px auto 0}
+
+/* turnbar1 (Tom 12-05 17:14, his turn-bar-kit): the Round chip, the chevron trail and the top-right control chips, all from art/ui/turnbar/
+   (tools/turnbar/bake_turnbar.py), lettering in the Vibe header's condensed bold italic cream (b3-radial.css loads the font). */
+#b3-turns .rnd{flex:none;align-self:center;position:relative;width:89.7px;height:61.6px;margin:0 -9px;background:url(art/ui/turnbar/round.webp?v=turnbar1) 0 0/100% 100% no-repeat;font-style:normal;color:#F3E6C8;text-shadow:0 1px 1px rgba(0,0,0,.45)}
+#b3-turns .rnd span{position:absolute;left:0;right:0;top:15px;text-align:center;font:800 italic 13.3px/1 'Barlow Condensed','Arial Narrow',sans-serif}
+#b3-turns .rnd b{position:absolute;left:0;right:0;top:28px;text-align:center;font:800 italic 19px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:inherit}
+#b3-turns .chv{flex:1 1 24px;min-width:19px;height:22px;display:flex;justify-content:flex-end;align-items:center;margin:0 4px;overflow:hidden}
+#b3-turns .chv img{flex:none;width:19.2px;height:22.4px;margin-left:-4.8px}
+#b3-turns .chv img:first-child{margin-left:0}
+/* the control chip: 76 x 47 canvas at 1x (chip 56 x 32 with its shadow), a 3-slice so a longer word (Win now, a two-part clock) widens it; 6 px between chips */
+#b3-tools{gap:0;margin-top:4px}
+#b3-tools .tgf{height:47px;min-width:76px;box-sizing:border-box;padding:0 2px 3px;display:flex;align-items:center;justify-content:center;border-style:solid;border-width:0 20px;border-image:url(art/ui/turnbar/chip.webp?v=turnbar1) 0 40 fill / 0 20px stretch}
+#b3-tools .tgf .fr{display:none}
+#b3-tools .tgf b{font:800 italic 17px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#F3E6C8;text-shadow:0 1px 1px rgba(0,0,0,.45);gap:0}
+#b3-tools .tb+.tb,#b3-tools .tb+#b3-clock,#b3-tools #b3-clock+.tb{margin-left:-14px}
+#b3-tools .tb.on .tgf b{color:#F2D896}
+#b3-tools .tb.on .tgf{filter:drop-shadow(0 0 4px rgba(232,182,74,.8))}
+#b3-tools #b3-clock{order:-1;align-self:flex-start;margin:0 -14px 0 0;height:47px;min-width:76px;box-sizing:border-box;padding:0 2px 3px;display:flex;align-items:center;justify-content:center;border:solid transparent;border-width:0 20px;border-image:url(art/ui/turnbar/chip.webp?v=turnbar1) 0 40 fill / 0 20px stretch;border-radius:0;background:none;color:#F3E6C8;font:800 italic 17px/1 'Barlow Condensed','Arial Narrow',sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);white-space:nowrap}

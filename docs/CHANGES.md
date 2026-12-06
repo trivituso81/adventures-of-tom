@@ -184,6 +184,18 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## turnbar1 (2026-12-05): the turn bar's Round chip, gold chevron trail and top-right chips from your kit; Overpep costs glow with no ✦
+
+Card c-turnbar1. Tom (17:14, with two mockups and turn-bar-kit.zip, sent twice; the newer zip is used): "replacing the Turn button and arrow icons with the attached images, also using the attached to replace the time, speed, and exit in the top right. following the same styling rules as with the battle menu". Faces keep their size and spacing, as he said.
+
+- **Round chip.** The Round marker is your navy slanted chip with "Round" and the number in the Vibe header's condensed bold italic cream (`round.webp`), on every screen size; the old paper ribbon is deleted (`art/ui/battle/ribbon.webp`).
+- **Chevron trail.** The dashed arrow is replaced by your gold double chevron, repeated to fill the gap before the landing face (19 x 22 px each, 14.4 px apart), fading in left to right. As your kit says, it shows only while a move is highlighted (holding a move, or the keys); otherwise the landing face follows the faces as in your plain-order mockup.
+- **Top-right chips.** The move timer, 1x speed, Win now and Exit are your navy control chips (`chip.webp`, widened when a word is longer), cream lettering, 6 px apart, timer first as in the mockup; 2x lights up gold. The hanging strings are deleted (`art/ui/battle/string.webp`).
+- **Overpep costs (17:29).** "remove the character prefecing the pep amount and put a soft glow around the pep amount (only for abilities whose pep is affected)": with the Overpep switch on, a move that will be Overpepped shows its new cost with no ✦, and the number and "Pep" glow softly.
+- **Graphics.** `art/raw/ui-turnbar/` (the kit's 4x pieces, manifests, SVGs, both mockups); `python3 tools/turnbar/bake_turnbar.py` writes `art/ui/turnbar/`.
+- **Code.** `b3RenderTurns`, `b3FillChevrons` in `engine/b3-ui.js`; `b3-book.css` (turnbar1 section); `index.html` (strings out of the tool buttons); `engine/b3-radial.js` and `b3-radial.css` (the Overpep cost).
+- **Tests.** `python3 tools/radial_test.py` (R9 now checks no ✦), `python3 tools/b3_layout_test.py duo-unfolded`, `python3 tools/smoke.py` pass. `python3 tools/b3_golden_test.py` stops with a page error that happens the same way without this build (not caused by it). Looked at the bar with and without a highlighted move at the Duo size.
+
 ## radialfix5 (2026-12-05): the right arc is the kit's short bracket, flipped, at half the size
 
 Card c-radialfix5. Tom (16:40): "you made the small radial twice as large as it needs to be. and it doesnt match the other 2 radials ... can we replace it with one of those, invert it and shrink it to the size i want?"

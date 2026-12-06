@@ -1,0 +1,44 @@
+{
+  "piece": "turn-chevron",
+  "use": "Move-preview trail between the turn order and the ghost portrait. Shown only while a move is highlighted.",
+  "size_1x": [
+    24,
+    28
+  ],
+  "scales": [
+    1,
+    2,
+    4
+  ],
+  "layers_bottom_to_top": [
+    {
+      "file": "turn-chevron-shadow",
+      "tint": "#1F160A",
+      "opacity": 1.0,
+      "note": "alpha is pre-softened (max ~45%); draw at full opacity"
+    },
+    {
+      "file": "turn-chevron-back",
+      "tint_gradient_top_bottom": [
+        "#D9B86C",
+        "#9E7A34"
+      ]
+    },
+    {
+      "file": "turn-chevron-front",
+      "tint_gradient_top_bottom": [
+        "#F2D896",
+        "#B88E3E"
+      ]
+    }
+  ],
+  "ready_made": "turn-chevron-colored@Nx.png or turn-chevron.svg",
+  "trail_layout": {
+    "count": "repeat to fill the gap, about 6-8 in the mockup",
+    "step_1x_px": 18,
+    "vertical_align": "center on the portrait row centerline",
+    "optional_animation": "stagger opacity 0.4 to 1.0 left to right, or a slow left-to-right shimmer"
+  },
+  "point_left": "mirror horizontally if a trail ever needs to point left",
+  "shape": "double-line chevron: two thin parallel strokes, back stroke slightly darker"
+}

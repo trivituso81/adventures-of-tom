@@ -1301,8 +1301,8 @@ html.landscape:not(.tablet):not(.duo) #battle.v2 .b2-x{font-size:17px}html.lands
   <canvas id="world" tabindex="0" aria-label="Town game. Use arrow keys to move and Enter to interact."></canvas>
   <div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark" aria-hidden="true">&#10047;</div><div class="boot-title">THE ADVENTURES OF TOM</div><div class="boot-bar" aria-hidden="true"><i></i></div><div class="boot-msg boot-wait">Loading the town...</div><div class="boot-msg boot-slow">Still going. It is a big download, hang tight.</div><div class="boot-msg boot-err">Something got stuck. Check your connection, then try again.</div><a id="boot-retry" class="boot-btn" href="#">TRY AGAIN</a></div></div>
 <link rel="stylesheet" href="b3-deck.css?v=polishloop1">
-<link rel="stylesheet" href="b3-book.css?v=v12bondsa">
-<link rel="stylesheet" href="b3-radial.css?v=radialfix5">
+<link rel="stylesheet" href="b3-book.css?v=turnbar1">
+<link rel="stylesheet" href="b3-radial.css?v=turnbar1">
   <header id="hud">
     <div class="progress" aria-label="Buildings visited"><div id="visitCount">0 / 10</div><div class="progress-label">DOORS</div></div>
     <div id="hud-btns"><div class="brand"><div class="brand-mark" aria-hidden="true">!</div><div class="brand-copy"><span id="eyebrow" hidden></span><span id="area-name" hidden></span><div class="eyebrow" id="qt-eyebrow">CHAPTER</div><div class="qt-text" id="qt-text">Look around. The story will find you.</div><div class="qt-pips" id="qt-pips"></div><div class="qt-area" id="qt-area"></div><div id="objective" hidden></div></div><span class="brand-chev" aria-hidden="true">&#9662;</span></div><button id="menu-button" type="button" aria-label="Open character menu">&#9776;</button><button id="save-hud" class="rotate-btn" type="button" aria-label="Save game">&#128190;</button></div>
@@ -1346,7 +1346,7 @@ html.landscape:not(.tablet):not(.duo) #battle.v2 .b2-x{font-size:17px}html.lands
   <!-- Battle 3 (engine/b3-ui.js, engine/b3-deck.js, b3-deck.css): one grid, laid out by container size. Battle 2 never shows these parts: #b3-app is display:contents until #battle gets v3. -->
   <div id="b3-app">
     <div id="b3-bar" hidden><div id="b3-turns"></div>
-      <div id="b3-tools" hidden><button type="button" class="tb" id="b3-speed" data-tool="speed" aria-label="Battle speed"><i class="str"></i><span class="tgf"><i class="fr f-tag"></i><b>1x</b></span></button><button type="button" class="tb" id="b3-skip" data-tool="skip" aria-label="Win this fight now" hidden><i class="str"></i><span class="tgf"><i class="fr f-tag"></i><b>Win now</b></span></button><button type="button" class="tb" id="b3-exit" data-tool="exit" aria-label="Exit to the Battle Lab list" hidden><i class="str"></i><span class="tgf"><i class="fr f-tag"></i><b>Exit</b></span></button></div><div id="b3-marks" aria-hidden="true"></div><div id="b3-strips"></div><div id="b3-plate"></div><div id="b3-combo"></div><div id="b3-cards"></div><div id="b3-end" class="pn" role="dialog" aria-label="Fight over"></div><div id="b3-run" class="pn" role="dialog" aria-label="Run away?"></div><div id="b3-sheet" class="pn" role="dialog" aria-label="All details" hidden></div><div id="b3-fx" aria-hidden="true"></div><div id="b3-co" aria-hidden="true"></div></div>
+      <div id="b3-tools" hidden><button type="button" class="tb" id="b3-speed" data-tool="speed" aria-label="Battle speed"><span class="tgf"><i class="fr f-tag"></i><b>1x</b></span></button><button type="button" class="tb" id="b3-skip" data-tool="skip" aria-label="Win this fight now" hidden><span class="tgf"><i class="fr f-tag"></i><b>Win now</b></span></button><button type="button" class="tb" id="b3-exit" data-tool="exit" aria-label="Exit to the Battle Lab list" hidden><span class="tgf"><i class="fr f-tag"></i><b>Exit</b></span></button></div><div id="b3-marks" aria-hidden="true"></div><div id="b3-strips"></div><div id="b3-plate"></div><div id="b3-combo"></div><div id="b3-cards"></div><div id="b3-end" class="pn" role="dialog" aria-label="Fight over"></div><div id="b3-run" class="pn" role="dialog" aria-label="Run away?"></div><div id="b3-sheet" class="pn" role="dialog" aria-label="All details" hidden></div><div id="b3-fx" aria-hidden="true"></div><div id="b3-co" aria-hidden="true"></div></div>
     <div class="battle-stage"><div class="b2-ribbon" id="b2-ribbon" hidden></div><canvas id="battle-canvas" width="1152" height="648"></canvas></div>
     <div id="b3-side"><div id="b3-lw"><div id="b3-list"></div></div></div>
     <div id="b3-msg" class="sr-only" aria-live="polite"></div>
@@ -2097,11 +2097,11 @@ html.landscape:not(.tablet):not(.duo) #battle.v2 .b2-x{font-size:17px}html.lands
 <script src="engine/b3-skins.js?v=v12bondsa"></script>
 <script src="engine/b3-book.js?v=radialmenu2"></script>
 <script src="engine/b3-play.js?v=hitvoice1a"></script>
-<script src="engine/b3-ui.js?v=polishloop1"></script>
+<script src="engine/b3-ui.js?v=turnbar1"></script>
 <script src="engine/b3-repick.js?v=b3port5"></script>
 <script src="engine/b3-deck.js?v=radialmenu3"></script>
 <script src="engine/b3-command.js?v=v12overpep"></script>
-<script src="engine/b3-radial.js?v=radialfix5"></script>
+<script src="engine/b3-radial.js?v=turnbar1"></script>
 <script src="engine/b3-pictures.js?v=v12pins"></script>
 <script src="engine/b3-lab.js?v=polishloop1"></script>
 <script src="engine/b3-menu.js?v=v12pins"></script>

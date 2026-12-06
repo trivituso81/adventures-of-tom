@@ -1,0 +1,56 @@
+{
+  "name": "control-chip",
+  "description": "Small slanted button for the top-right controls (timer, speed, Exit). One shape for all three; place them in a row with 6px gaps at 1x.",
+  "canvas_1x": [
+    76,
+    47
+  ],
+  "scales": [
+    1,
+    2,
+    4
+  ],
+  "chip_1x": {
+    "width": 56,
+    "height": 32,
+    "slant_px": 8,
+    "corner_radius": 5,
+    "border": 2,
+    "shadow_padding": 6
+  },
+  "layers_bottom_to_top": [
+    {
+      "file": "control-chip-shadow@Nx.png",
+      "tint": "#000000"
+    },
+    {
+      "file": "control-chip-body@Nx.png",
+      "tint": "#2F3A68",
+      "opacity": 0.92
+    },
+    {
+      "file": "control-chip-border@Nx.png",
+      "tint": "#C9A47A"
+    }
+  ],
+  "alternatives": {
+    "control-chip-full@Nx.png": "one white mask of the whole chip",
+    "control-chip-colored@Nx.png": "pre-colored, no text",
+    "control-chip.svg": "vector, pre-colored with shadow"
+  },
+  "text": {
+    "lines": [
+      {
+        "text": "5.6s / 1x / Exit",
+        "size_1x": 17,
+        "center_1x": [
+          38.0,
+          22.6
+        ]
+      }
+    ],
+    "color": "#F3E6C8",
+    "font": "same condensed bold italic as the vibe header names",
+    "note": "game draws all text; italic only, don't rotate"
+  }
+}
