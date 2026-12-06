@@ -22749,7 +22749,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio Stage 4: comp routing and Delivery Lens",
-   "next": "Add the always-on sentiment-to-comp routing and Cadence-Not-Impersonation Rule to the Stage 4 prompt, the per-line Delivery Lens selector (used by Rewrite Unlocked Lines), swap in the new Character-Filter Rule wording, show it all in Inspect Payload, test, ship as deliverylens1.",
+   "next": "Shipped as deliverylens1. Stage 4 always routes each line's delivery through the speaker's comps (Cadence-Not-Impersonation Rule), every dialogue line has a Delivery Lens (Auto, 10 archetypes, Custom) used by Rewrite Unlocked Lines, and Inspect Payload shows it all. Tested with a mocked model only. Nothing for Tom.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22762,6 +22762,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom asked (attached brief): in tools/script-studio Stage 4: automatic sentiment-to-comp delivery routing with a Cadence-Not-Impersonation Rule (default), a per-line Delivery Lens selector (Auto, 10 archetype presets, Custom) used by Rewrite Unlocked Lines, the new Character-Filter Rule wording on the scene Rewrite Direction bar (already shipped as rewritedir1), everything shown in Inspect Payload, with tests. Feature 3 of the brief is c-rewritedir1, already shipped. New card; started."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as deliverylens1: Script Studio Stage 4 comp routing and per-line Delivery Lens."
     }
    ],
    "prompt": {

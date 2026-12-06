@@ -390,7 +390,7 @@ console.log('\n# 5b. Stage 4 Rewrite Direction (chips, opposites, character-filt
   const dir = { pills: ['funnier', 'sad', 'urgent'], note: 'Only Tom is stressed here; cut the pottery joke.' };
   const withDir = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sk, dials: C.DEFAULT_DIALS, bannedWords: [], direction: dir });
   check(withDir.sections[0].key === 'direction' && withDir.prompt.includes('DIRECTOR REWRITE DIRECTION (top priority steering)'), 'the direction block is the first section of the payload');
-  check(withDir.prompt.includes(D.CHARACTER_FILTER_RULE) && D.CHARACTER_FILTER_RULE.startsWith('NEVER apply these emotional or tonal directions generically or uniformly across speakers.'), 'the mandatory Character-Filter Rule is in the payload, word for word');
+  check(withDir.prompt.includes(D.CHARACTER_FILTER_RULE) && D.CHARACTER_FILTER_RULE.startsWith('NEVER apply scene-level tone or sentiment chips uniformly across speakers.'), 'the mandatory Character-Filter Rule is in the payload, word for word');
   check(withDir.sections[0].text.indexOf(D.CHARACTER_FILTER_RULE) === 0, 'the Character-Filter Rule is at the top of the direction block');
   check(['Funnier: Sharpen the comedic beat', 'Sad / Tender: Let quiet emotional weight land', 'Urgent / Tense: Raise stakes and immediacy'].every((t) => withDir.prompt.includes(t)) && !withDir.prompt.includes('Drier: Dial down'), 'each active chip becomes its scene-level intent; inactive chips are not sent');
   check(withDir.prompt.includes('Only Tom is stressed here; cut the pottery joke.'), 'the custom note is sent');
@@ -404,6 +404,46 @@ console.log('\n# 5b. Stage 4 Rewrite Direction (chips, opposites, character-filt
   const lp = RUN.scenePayload({ vaultDocs: docs, chapter: locked, sceneKey: sk, dials: C.DEFAULT_DIALS, bannedWords: [], direction: dir });
   const rw = PR.buildRewritePrompt({ payload: lp, scene: locked.scenes[0] });
   check(rw.includes('DIRECTOR REWRITE DIRECTION') && rw.includes(D.CHARACTER_FILTER_RULE) && rw.includes('L1 [LOCKED]') && rw.includes('Never return a patch for it'), 'Rewrite Unlocked Lines carries the direction and still protects locked lines');
+}
+
+// ---------------------------------------------------------------------------
+console.log('\n# 5c. Stage 4 delivery: sentiment-to-comp routing and the per-line Delivery Lens');
+{
+  const LN = await lib('lens.js');
+  const D = await lib('direction.js');
+  check(LN.LENS_PRESETS.map((x) => x.label).join('|') === 'David Rose|Larry David|Leslie Knope|Deborah Vance|Selina Meyer|Ava Coleman|April Ludgate|Ron Swanson|Phil Dunphy|Lucille Bluth', 'ten archetype presets, in the briefed order');
+  check(LN.parseLens('') === null && LN.parseLens(undefined) === null && LN.lensSelectValue('') === 'auto', 'Auto is the default: no lens, no instruction');
+  check(LN.parseLens('preset:rose').label === 'David Rose' && LN.parseLens('preset:nope') === null && LN.lensSelectValue('preset:ron') === 'ron', 'a preset is read back; an unknown one is Auto');
+  check(LN.parseLens('custom:  tired   NY deli regular ').text === 'tired NY deli regular' && LN.parseLens('custom:   ') === null && LN.lensSelectValue('custom:') === 'custom', 'a custom type is cleaned; an empty one is Auto');
+  check(LN.parseLens('custom:' + 'x'.repeat(300)).text.length === LN.LENS_CUSTOM_MAX, 'a custom type is capped');
+  check(LN.CADENCE_RULE.startsWith("Adopt ONLY the reference archetype's delivery mechanics") && LN.CADENCE_RULE.includes('TNB uses zero exclamation marks and zero ALL-CAPS') && LN.CADENCE_RULE.endsWith('NEVER use the reference character\'s catchphrases or write a literal impersonation.'), 'the Cadence-Not-Impersonation Rule, word for word');
+  check(['Larry David cadence', 'David Rose cadence', 'April Ludgate or Ron Swanson cadence', 'Leslie Knope cadence', 'Deborah Vance cadence'].every((t) => LN.ROUTING_RULE.includes(t)), 'the routing rule lists the five sentiment-to-comp examples');
+
+  const docs = realDocs();
+  const base = fullChapter(2);
+  let ch = base;
+  const sc0 = ch.scenes[0];
+  ch = { ...ch, scenes: ch.scenes.map((x, i) => (i === 0 ? { ...x, lines: [{ ...x.lines[0], lens: 'preset:rose' }, { ...x.lines[1], lens: 'custom:tired NY deli regular' }, { ...line('Tom', 'Third line, left on Auto.'), lens: '' }] } : x)) };
+  const pay = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sc0.id, dials: C.DEFAULT_DIALS, bannedWords: [] });
+  check(pay.prompt.includes('DELIVERY ROUTING (sentiment to comp, automatic default for every line):') && pay.prompt.includes(LN.ROUTING_RULE) && pay.prompt.includes('CADENCE-NOT-IMPERSONATION RULE: ' + LN.CADENCE_RULE), 'every Stage 4 payload carries the routing rule and the Cadence-Not-Impersonation Rule, no chip needed');
+  check(pay.routing.rule === LN.ROUTING_RULE && pay.routing.cadence === LN.CADENCE_RULE && pay.sections.map((x) => x.key).join() === 'ledger,summary,tail,speakers,dials,facts', 'the payload reports the rules for Inspect Payload and adds no extra part');
+  check(pay.lenses.length === 2 && pay.lenses[0].lineNumber === 1 && pay.lenses[0].label === 'David Rose' && pay.lenses[1].kind === 'custom' && pay.lenses[1].text === 'tired NY deli regular', 'the payload lists the per-line lens overrides (Auto lines are not listed)');
+  check(!pay.prompt.includes('PER-LINE DELIVERY LENS OVERRIDES'), 'Draft Scene itself carries no per-line overrides (the lines do not exist yet)');
+  const rw = PR.buildRewritePrompt({ payload: pay, scene: ch.scenes[0] });
+  check(rw.includes('PER-LINE DELIVERY LENS OVERRIDES (open lines only)') && rw.includes('- L1 (') && rw.includes('the David Rose archetype (clipped, exasperated precision)') && rw.includes('this delivery type: "tired NY deli regular"') && !rw.includes('- L3 ('), 'Rewrite Unlocked Lines names each non-Auto line with its archetype or custom type, and skips Auto lines');
+  check(rw.includes("Keep the scene's plot beat and this speaker's identity") && rw.includes('Apply it under the Cadence-Not-Impersonation Rule') && rw.split('CADENCE-NOT-IMPERSONATION RULE:').length >= 3, 'each override keeps the beat and identity and points at the Cadence rule');
+  const lockedCh = { ...ch, scenes: ch.scenes.map((x, i) => (i === 0 ? { ...x, lines: x.lines.map((l, j) => (j === 0 ? { ...l, locked: true } : l)) } : x)) };
+  const lp = RUN.scenePayload({ vaultDocs: docs, chapter: lockedCh, sceneKey: sc0.id, dials: C.DEFAULT_DIALS, bannedWords: [] });
+  const lrw = PR.buildRewritePrompt({ payload: lp, scene: lockedCh.scenes[0] });
+  check(lp.lenses.length === 1 && lp.lenses[0].lineNumber === 2 && !lrw.includes('- L1 (') && lrw.includes('L1 [LOCKED]'), 'a locked line never gets a lens instruction and stays marked LOCKED');
+  const none = RUN.scenePayload({ vaultDocs: docs, chapter: base, sceneKey: sc0.id, dials: C.DEFAULT_DIALS, bannedWords: [] });
+  check(none.lenses.length === 0 && !PR.buildRewritePrompt({ payload: none, scene: base.scenes[0] }).includes('PER-LINE DELIVERY LENS'), 'all-Auto scene: no lens section at all');
+  const both = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sc0.id, dials: C.DEFAULT_DIALS, bannedWords: [], direction: { pills: ['funnier'], note: '' } });
+  const brw = PR.buildRewritePrompt({ payload: both, scene: ch.scenes[0] });
+  check(brw.includes(D.CHARACTER_FILTER_RULE) && brw.includes('PER-LINE DELIVERY LENS OVERRIDES') && D.CHARACTER_FILTER_RULE.startsWith("NEVER apply scene-level tone or sentiment chips uniformly across speakers."), 'the new Character-Filter Rule and the lens overrides ride together');
+  check(both.tokens < C.PAYLOAD_TOKEN_TARGET && both.prompt.includes('Never more than 4.') && !/—/.test(LN.ROUTING_RULE + LN.CADENCE_RULE + D.CHARACTER_FILTER_RULE), `locks, the line budget and the 115 character rule are still sent, no em dashes in the rules, ${both.tokens} tokens`);
+  check(P.applyLinePatches(ch, sc0.id, [{ lineNumber: 2, speaker: 'TNB', mood: 'none', text: 'New words.' }]).scenes[0].lines[1].lens === 'custom:tired NY deli regular', 'a rewrite keeps the line\'s Delivery Lens');
+  check(L.lintScene([line('TNB', 'Wow!'), line('Tom', 'x'.repeat(120))], [], {}).map((e) => e.code).join().includes('TNB_BANG') && L.lintScene([line('Tom', 'x'.repeat(120))], [], {}).some((e) => /LONG/.test(e.code)), 'Pass 5A still flags a TNB "!" and a line over 115 characters whatever the lens');
 }
 
 // ---------------------------------------------------------------------------

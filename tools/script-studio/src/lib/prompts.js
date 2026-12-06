@@ -24,6 +24,7 @@ import {
 } from './constants.js';
 import { approxTokens } from './util.js';
 import { worldFacts, comedyProfile, canonProfile, globalComedyNotes, pairNotes } from './vault.js';
+import { ROUTING_RULE, CADENCE_RULE, lensOverrides, buildLensText } from './lens.js';
 import { buildDirectionText, directionActive, DIRECTION_PRESETS, CHARACTER_FILTER_RULE } from './direction.js';
 import { ledgerOf, budgetOf, roomLabel, speakersOf, beatBullets, beatJoins, isProtectedLine, hasEx } from './pipeline.js';
 
@@ -343,6 +344,9 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const head = [
     `[STAGE 4: SCRIPT DRAFT] You are the dialogue writer of ${GAME}. Write the spoken lines of ONE video-game micro-scene from the locked ledger row and functional summary below.`,
     ...rules,
+    'DELIVERY ROUTING (sentiment to comp, automatic default for every line):',
+    ROUTING_RULE,
+    `CADENCE-NOT-IMPERSONATION RULE: ${CADENCE_RULE}`,
     'OUTPUT FORMAT (plain text, one spoken line per row, nothing else):',
     '  SPEAKER (emotion): the line',
     `  The emotion is optional and is ONE of: ${EMOTIONS.join(', ')}.`,
@@ -401,7 +405,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const dirInfo = directionActive(direction)
     ? { pills: (direction.pills || []).map((id) => DIRECTION_PRESETS.find((p) => p.id === id)?.label).filter(Boolean), note: String(direction.note || '').trim(), filterRule: CHARACTER_FILTER_RULE }
     : null;
-  return { prompt, tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET, direction: dirInfo };
+  return { prompt, tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET, direction: dirInfo, routing: { rule: ROUTING_RULE, cadence: CADENCE_RULE }, lenses: lensOverrides(scene.lines, isProtectedLine) };
 }
 
 export const PATCH_SCHEMA = {
@@ -444,6 +448,7 @@ export function buildRewritePrompt({ payload, scene, issues = null }) {
     '',
     block('CURRENT LINES', numberedLines(scene.lines, { marks: true })),
     '',
+    ...(lensOverrides(scene.lines, isProtectedLine).length ? [block('PER-LINE DELIVERY LENS OVERRIDES (open lines only)', buildLensText(lensOverrides(scene.lines, isProtectedLine))), ''] : []),
     '----- THE SCENE BRIEF (unchanged) -----',
     payload.prompt.replace(/\nWrite the spoken lines now\.$/, ''),
     '',

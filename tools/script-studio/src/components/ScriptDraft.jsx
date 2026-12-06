@@ -21,6 +21,7 @@ import {
   allowLineException,
 } from '../lib/pipeline.js';
 import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
+import { LENS_PRESETS, LENS_CUSTOM_MAX, lensSelectValue, presetLens, customLens } from '../lib/lens.js';
 import { DIRECTION_PRESETS, DIRECTION_MAX, emptyDirection, directionActive, toggleDirectionPill } from '../lib/direction.js';
 
 // Each scene's Rewrite Direction lives here, so it survives a stage switch until the director presses Clear.
@@ -295,6 +296,50 @@ export default function ScriptDraft({ ctx }) {
                           ))}
                         </optgroup>
                       </select>
+                      {isDialogue && (
+                        <>
+                          <select
+                            value={lensSelectValue(line.lens)}
+                            disabled={frozen}
+                            onChange={(e) => {
+                              const v = e.target.value;
+                              updateLine(line.id, { lens: v === 'auto' ? '' : v === 'custom' ? customLens(String(line.lens || '').startsWith('custom:') ? String(line.lens).slice(7) : '') : presetLens(v) });
+                            }}
+                            aria-label="Delivery Lens"
+                            title="Delivery Lens: reshape this line's delivery. Used by Rewrite Unlocked Lines."
+                            data-testid="line-lens"
+                            className={`${INPUT} !w-auto !py-1 !text-xs ${line.lens ? '!border-indigo-400/60 !text-indigo-200' : ''}`}
+                          >
+                            <option value="auto">Auto (Character Default)</option>
+                            <optgroup label="Archetypes">
+                              {LENS_PRESETS.map((p) => (
+                                <option key={p.id} value={p.id}>
+                                  {p.label} ({p.desc})
+                                </option>
+                              ))}
+                            </optgroup>
+                            <option value="custom">Custom...</option>
+                          </select>
+                          {lensSelectValue(line.lens) === 'custom' && (
+                            <input
+                              type="text"
+                              value={String(line.lens || '').slice(7)}
+                              maxLength={LENS_CUSTOM_MAX}
+                              disabled={frozen}
+                              onChange={(e) => updateLine(line.id, { lens: customLens(e.target.value) })}
+                              placeholder="e.g., tired NY deli regular"
+                              aria-label="Custom delivery type"
+                              data-testid="line-lens-custom"
+                              className={`${INPUT} !w-48 !py-1 !text-xs`}
+                            />
+                          )}
+                          {line.lens && (
+                            <button type="button" disabled={frozen} onClick={() => updateLine(line.id, { lens: '' })} title="Reset the Delivery Lens to Auto" aria-label="Reset Delivery Lens to Auto" data-testid="line-lens-reset" className="px-1.5 py-0.5 rounded-md text-[11px] text-slate-400 border border-slate-800 hover:text-slate-200">
+                              Auto
+                            </button>
+                          )}
+                        </>
+                      )}
                       <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded ${!isDialogue ? 'text-slate-400 bg-slate-800' : len <= MAX_LINE_CHARS ? 'text-emerald-300 bg-emerald-500/15' : 'text-rose-300 bg-rose-500/15'}`} data-testid="char-count">
                         {len} / {MAX_LINE_CHARS}
                       </span>
@@ -482,6 +527,23 @@ export default function ScriptDraft({ ctx }) {
               <strong data-testid="payload-tokens">{payload.ok.tokens.toLocaleString()}</strong> tokens of a {PAYLOAD_TOKEN_TARGET.toLocaleString()} target
               {payload.ok.trimmed && ' · speaker profiles trimmed to fit'}
               {payload.ok.overTarget && ' · over target: shorten Hard World-State Facts or the cast of this scene'}
+            </div>
+            <div className="rounded-lg border border-violet-500/40 bg-violet-950/20 px-3 py-2 text-xs text-violet-100 space-y-1" data-testid="payload-routing">
+              <div className="font-semibold">Sentiment-to-Comp routing (always on)</div>
+              <div className="whitespace-pre-wrap text-[11px] text-violet-200/90" data-testid="payload-routing-rule">{payload.ok.routing.rule}</div>
+              <div className="text-[11px] text-violet-200/90" data-testid="payload-cadence">Cadence-Not-Impersonation Rule: {payload.ok.routing.cadence}</div>
+              <div className="font-semibold pt-1">Per-line Delivery Lens overrides (sent with Rewrite Unlocked Lines, open lines only)</div>
+              {payload.ok.lenses.length ? (
+                <ul className="text-[11px] space-y-0.5" data-testid="payload-lenses">
+                  {payload.ok.lenses.map((o) => (
+                    <li key={o.lineNumber} data-testid="payload-lens">
+                      L{o.lineNumber} ({o.speaker || 'speaker'}): {o.kind === 'preset' ? `${o.label} (${o.desc})` : `Custom: ${o.text}`}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="text-[11px] text-violet-200/80" data-testid="payload-lenses-none">None. Every line uses Auto (Character Default).</div>
+              )}
             </div>
             {payload.ok.direction && (
               <div className="rounded-lg border border-indigo-500/40 bg-indigo-950/20 px-3 py-2 text-xs text-indigo-100 space-y-1" data-testid="payload-direction">

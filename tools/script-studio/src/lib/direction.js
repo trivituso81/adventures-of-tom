@@ -16,7 +16,7 @@ export const DIRECTION_PRESETS = [
 ];
 
 export const CHARACTER_FILTER_RULE =
-  "NEVER apply these emotional or tonal directions generically or uniformly across speakers. Interpret each direction strictly through each present speaker's individual personality, voice rules, and comedic style from their `canon-and-characters.md` and `comedy-bible.md` profiles. Different characters in the same room must express the same emotional shift in ways true to their own wiring (for example, TNB expresses playfulness or urgency with dry, calm restraint and zero exclamation marks, while Tom expresses warmth through teasing care, and Rose expresses excitement openly). Never break character voice or character-specific locks to satisfy a tone chip.";
+  "NEVER apply scene-level tone or sentiment chips uniformly across speakers. Filter every direction strictly through each present speaker's individual personality, voice rules, and comedic comps from `canon-and-characters.md` and `comedy-bible.md`. Different characters in the same room must express the same shift in ways true to their own wiring, and never break character locks to satisfy a tone chip.";
 
 const byId = (id) => DIRECTION_PRESETS.find((p) => p.id === id);
 
