@@ -78,13 +78,17 @@
     "text": "Read CLAUDE.md, then card c-enemyhud1 in data/board.json and b3RenderPlates in engine/b3-book.js. The kit is in art/raw/ui-enemyhud/. Finish, run tools/radial_test.py, tools/b3_layout_test.py duo-unfolded and desktop, tools/smoke.py, ship enemyhud1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
     "opening": "\"Enemy HUD: implement from enemy-hud-kit.zip\""
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Tom (chat, 19:22, with enemy-hud-kit.zip): Enemy HUD: implement from enemy-hud-kit.zip (use manifest.json for every number): one 72 px row centered under each enemy, plate top touching the ground shadow, never grows or wraps; plate layers with HP fill cropped x 17 to 165; Composure segments (150 - 4*(max-1))/max wide, filled gold or depleted navy, current/max label 30 px cream (red at 0); then heart (only with a weakness), weakness chips in the effect kit's block colours, 8 px gap, navy status chips, +N; at most 3 chips, +hidden replaces the last, tapping it opens a floating panel with the enemy's name, weaknesses, statuses and descriptions."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -20660,6 +20664,43 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "first": "2026-12-05T13:00:14-08:00",
+   "last": "2026-12-05T19:27:26-08:00",
+   "tags": [
+    "radialmenu4",
+    "radialmenu5",
+    "turnhalo1",
+    "radialmenu6",
+    "radialmenu7",
+    "radialfix1",
+    "radialfix2",
+    "radialfix3",
+    "radialfix4",
+    "radialfix5",
+    "turnbar1",
+    "turnbar2",
+    "herocards1"
+   ],
+   "cards": [
+    "c-radialmenu4",
+    "c-radialmenu5",
+    "c-turnhalo1",
+    "c-radialmenu6",
+    "c-radialmenu7",
+    "c-radialfix1",
+    "c-radialfix2",
+    "c-radialfix3",
+    "c-radialfix4",
+    "c-radialfix5",
+    "c-turnbar1",
+    "c-turnbar2",
+    "c-herocards1",
+    "c-enemyhud1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
    "title": "Make every character breathe and blink at the same rate",
    "first": "2026-12-04T22:44:26-08:00",
@@ -20723,42 +20764,6 @@
     "c-polishloop3",
     "c-capvictory1",
     "c-polishfix1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
-   "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T18:16:00-08:00",
-   "tags": [
-    "radialmenu4",
-    "radialmenu5",
-    "turnhalo1",
-    "radialmenu6",
-    "radialmenu7",
-    "radialfix1",
-    "radialfix2",
-    "radialfix3",
-    "radialfix4",
-    "radialfix5",
-    "turnbar1",
-    "turnbar2",
-    "herocards1"
-   ],
-   "cards": [
-    "c-radialmenu4",
-    "c-radialmenu5",
-    "c-turnhalo1",
-    "c-radialmenu6",
-    "c-radialmenu7",
-    "c-radialfix1",
-    "c-radialfix2",
-    "c-radialfix3",
-    "c-radialfix4",
-    "c-radialfix5",
-    "c-turnbar1",
-    "c-turnbar2",
-    "c-herocards1"
    ]
   },
   {
@@ -25506,18 +25511,6 @@
    "cards": [
     "c-guideuse-fix"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDo96i5kV2kcXWqV96",
-   "title": "Battle Guide: one Plan view of every battle animation",
-   "first": "2026-11-22T03:20:56Z",
-   "last": "2026-11-22T03:27:36Z",
-   "tags": [
-    "animplan1"
-   ],
-   "cards": [
-    "c-animplan"
-   ]
   }
  ],
  "seen": {
@@ -25671,8 +25664,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "b81bc0e9ef57e57941e2c8cf015584d1f9671436",
- "synced_at": "2026-12-06T03:16:57+00:00",
+ "synced": "e6185d8573d91e42035f2fc568efb20f82daea52",
+ "synced_at": "2026-12-06T03:27:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
