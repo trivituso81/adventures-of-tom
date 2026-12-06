@@ -21260,7 +21260,7 @@
    "id": "c-guardidlerate2",
    "tag": "guardidlerate2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom's guard idle: no body jump after the blink",
@@ -21273,6 +21273,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (20:34): \"ah nevermind again! its on his guard idle right after he blinks\" (the body jump after Tom's blink in the held guard)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as guardidlerate2: Tom's guard idle blinks while he breathes out, so his body no longer jumps after the blink"
     }
    ],
    "prompt": {
@@ -21283,10 +21287,31 @@
     "model": "Claude Sonnet 5.5",
     "effort": "medium",
     "text": "Read CLAUDE.md, card c-guardidlerate2 in data/board.json and docs/CHANGES.md guardidlerate2. For the person Tom names, pick blink moments on the exhale of the breath (low seam cost in tools/idle_loop.py candidates, tolerance 1.4,1.2 or looser, keeping the blink starts at least 85 ms from everyone else's in tools/idle_schedule_guard.json), then IDLE_MODE=guard python3 -I tools/idle_loop.py build and install that person only, and run python3 -I tools/idle_loop_test.py and python3 tools/guardidle_test.py. Nothing generated or paid. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+    "opening": "unknown"
+   },
+   "done": "2026-12-05"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+   "title": "Make every character breathe and blink at the same rate",
+   "first": "2026-12-04T22:44:26-08:00",
+   "last": "2026-12-05T20:49:37-08:00",
+   "tags": [
+    "idlerate1",
+    "guardidlerate1",
+    "guardidlerate2"
+   ],
+   "cards": [
+    "c-idlerate1",
+    "c-guardidlerate1",
+    "c-guardidlerate2"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
@@ -21397,20 +21422,6 @@
    ],
    "cards": [
     "c-polishloop4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
-   "title": "Make every character breathe and blink at the same rate",
-   "first": "2026-12-04T22:44:26-08:00",
-   "last": "2026-12-05T19:16:36-08:00",
-   "tags": [
-    "idlerate1",
-    "guardidlerate1"
-   ],
-   "cards": [
-    "c-idlerate1",
-    "c-guardidlerate1"
    ]
   },
   {
@@ -26262,8 +26273,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c9360dd720e24f1515ad25317941bc47bd42f229",
- "synced_at": "2026-12-06T04:48:29+00:00",
+ "synced": "d8d4e470009a770fad3d9d2489c0458dc822d734",
+ "synced_at": "2026-12-06T04:49:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
