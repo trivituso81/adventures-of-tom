@@ -26004,26 +26004,6 @@
    "cards": [
     "c-wanstop-deedee-wetfloor-r8"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGJ4hsYbUcsAbWr9xh",
-   "title": "Use this one saves the video but does not put it in the game",
-   "first": "2026-11-22T04:12:17Z",
-   "last": "2026-11-22T04:12:17Z",
-   "tags": [],
-   "cards": [
-    "c-guideuse-fix"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDmoyN2PKf5j8SUR1z",
-   "title": "Use this one now writes its build heading",
-   "first": "2026-11-22T04:10:52Z",
-   "last": "2026-11-22T04:10:52Z",
-   "tags": [
-    "guideusefix2"
-   ],
-   "cards": []
   }
  ],
  "seen": {
@@ -26177,8 +26157,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "104a9585cb463deab49484785d7768d5f75f7f60",
- "synced_at": "2026-12-06T04:10:04+00:00",
+ "synced": "59ea2fd748debbe881a83f290fb5d1233ba4ecac",
+ "synced_at": "2026-12-06T04:14:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
