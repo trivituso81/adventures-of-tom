@@ -20707,7 +20707,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
     "opening": "pasted by Tom from the board"
-   }
+   },
+   "quiet": true
   },
   {
    "id": "t-guardidlerate1-look",
@@ -27722,116 +27723,6 @@
     "c-wanstop-tom-rose-giddyup-r1",
     "t-pairmove1-gen"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGbBbiNr5YrfZBPanw",
-   "title": "Vibes page: smaller figure, loadout cards, abilities panel",
-   "first": "2026-11-22T13:16:22-08:00",
-   "last": "2026-11-22T13:29:26-08:00",
-   "tags": [
-    "vibelayout1"
-   ],
-   "cards": [
-    "c-vibelayout1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEw6MQskmRVRAiFVBm",
-   "title": "no daily limit on battle videos",
-   "first": "2026-11-22T13:10:42-08:00",
-   "last": "2026-11-22T13:10:42-08:00",
-   "tags": [
-    "wannoday1"
-   ],
-   "cards": []
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE8rGGnCeamLccpvwH",
-   "title": "Menu book: both pages the same width, crease in the center",
-   "first": "2026-11-22T12:57:48-08:00",
-   "last": "2026-11-22T12:57:48-08:00",
-   "tags": [
-    "menucrease1"
-   ],
-   "cards": [
-    "c-menucrease"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD6Akpm4xQwBbn5y8k",
-   "title": "board only: six cards for the night jobs (night shift, night tests, nightly cleanup, night QA, the 13 failing tests, nightly refactoring)",
-   "first": "2026-11-21T11:27:11-08:00",
-   "last": "2026-11-22T12:50:27-08:00",
-   "tags": [
-    "board-night",
-    "standingfix"
-   ],
-   "cards": [
-    "b-board-night",
-    "c-nightshift",
-    "c-nighttests",
-    "c-standingfix"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFbF2rd3BZypUr39Xq",
-   "title": "Board sync was stuck: the check step crashed because the GitHub runner has no numpy",
-   "first": "2026-11-22T12:31:28-08:00",
-   "last": "2026-11-22T12:31:28-08:00",
-   "tags": [
-    "board-numpy"
-   ],
-   "cards": [
-    "b-board-numpy"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzdyyko1LdjZ5BAsFW",
-   "title": "Amy's start picture and the Make it crash",
-   "first": "2026-11-22T12:29:42-08:00",
-   "last": "2026-11-22T12:29:42-08:00",
-   "tags": [
-    "startpics6"
-   ],
-   "cards": [
-    "c-startpics6"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGUVmRr6pvVzqxDWeZ",
-   "title": "Battle stage 22: Part 2 bestiary, Traits and Quirks",
-   "first": "2026-11-22T10:47:41-08:00",
-   "last": "2026-11-22T12:17:35-08:00",
-   "tags": [
-    "b3s22a",
-    "b3s22"
-   ],
-   "cards": [
-    "c-b3s22"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzdyko1LdjjZ5BAsFW",
-   "title": "Standard pose animations listed for Amy and the other five",
-   "first": "2026-11-22T12:03:58-08:00",
-   "last": "2026-11-22T12:03:58-08:00",
-   "tags": [],
-   "cards": [
-    "c-startpics2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGJeg44Umrbtk8QCjH",
-   "title": "Replace every leftover crisp with apple muffins",
-   "first": "2026-11-22T11:13:34-08:00",
-   "last": "2026-11-22T11:34:15-08:00",
-   "tags": [
-    "crispfix1"
-   ],
-   "cards": [
-    "c-crispfix",
-    "t-crispvoices"
-   ]
   }
  ],
  "seen": {
@@ -27985,8 +27876,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "e496f9d339e39b1dd5346d9e7cc2ad3e13227d10",
- "synced_at": "2026-12-06T10:55:22+00:00",
+ "synced": "8e08f85c3acebd88e3e0dd97d7be5c1a7db52e23",
+ "synced_at": "2026-12-06T13:33:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
