@@ -20276,6 +20276,10 @@
     {
      "d": "2026-12-05",
      "t": "Part shipped as polishloop4a: batch 2's 14 pictures checked (12 pass), the folded staircase made free, and one card for 5 clips and 1 picture again (about $0.64)"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop4b: one card for the 6 clips (about $0.72); the car picture came back right; the board no longer prices a picture made on an earlier card"
     }
    ],
    "chat": {
@@ -20722,6 +20726,19 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
+   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
+   "first": "2026-12-05T18:46:10-08:00",
+   "last": "2026-12-05T19:35:19-08:00",
+   "tags": [
+    "polishloop4a",
+    "polishloop4b"
+   ],
+   "cards": [
+    "c-polishloop4"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -20783,18 +20800,6 @@
    ],
    "cards": [
     "c-graceidle1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
-   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
-   "first": "2026-12-05T18:46:10-08:00",
-   "last": "2026-12-05T19:02:50-08:00",
-   "tags": [
-    "polishloop4a"
-   ],
-   "cards": [
-    "c-polishloop4"
    ]
   },
   {
@@ -25722,8 +25727,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "e6185d8573d91e42035f2fc568efb20f82daea52",
- "synced_at": "2026-12-06T03:27:41+00:00",
+ "synced": "54665c52b26147b704efeab5b0d81a9442f35d20",
+ "synced_at": "2026-12-06T03:35:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
