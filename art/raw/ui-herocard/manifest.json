@@ -1,0 +1,108 @@
+{
+  "name": "Hero card kit (4-card party row)",
+  "units": "1x pixels; multiply by 2 or 4 for @2x/@4x",
+  "canvas": {
+    "width": 157,
+    "height": 105,
+    "note": "Every card layer shares this canvas. Stack at the same origin."
+  },
+  "card_rect": {
+    "x": 14,
+    "y": 16,
+    "w": 129,
+    "h": 75,
+    "corner_radius": 3.5
+  },
+  "row_layout": "4 cards, identical size. In the mockup cards sit about 14px apart (1x) along the bottom edge. Only the active hero uses the selected variant.",
+  "slots": {
+    "portrait": {
+      "center": [
+        33,
+        29.5
+      ],
+      "radius": 22.9,
+      "note": "Clip the character face with layers/portrait-mask, draw ring on top. Portrait overhangs the card's top-left corner on purpose."
+    },
+    "name": {
+      "x": 64,
+      "y_top": 21,
+      "y_bottom": 40,
+      "align": "left",
+      "style": "bold italic, ~15px at 1x, color #2A2547"
+    },
+    "hp_text": {
+      "right_x": 133.5,
+      "y_top": 45,
+      "y_bottom": 57,
+      "align": "right",
+      "style": "regular ~11px at 1x, color #3A2A20, format '<n> HP'"
+    },
+    "hp_bar": {
+      "x0": 23,
+      "y0": 64,
+      "x1": 134.5,
+      "y1": 69.5,
+      "note": "Draw hp-fill clipped horizontally to x0 + (x1-x0)*hp/maxHp."
+    },
+    "pep_label": {
+      "x": 23,
+      "y_center": 77,
+      "style": "bold ~9px at 1x, color #3A1F10"
+    },
+    "pep_pips": {
+      "first_center": [
+        55.3,
+        77
+      ],
+      "pitch_x": 7.9,
+      "count_shown_in_mockup": 11,
+      "asset": "pep-pip-filled / pep-pip-empty (8x8 canvas at 1x, centered)"
+    }
+  },
+  "layer_order_normal": [
+    "shadow",
+    "trim (tint card silhouette = full plate)",
+    "body",
+    "shade",
+    "highlight",
+    "bevel",
+    "hp-track",
+    "hp-outline",
+    "hp-fill (clipped)",
+    "portrait (clipped by portrait-mask)",
+    "portrait-ring",
+    "portrait-ring-outline",
+    "text + pips"
+  ],
+  "layer_order_selected": "Same, with glow-selected at the very bottom and selected tints.",
+  "layers": {
+    "shadow": "#000000 @35%",
+    "glow-selected": "#FFD86A @85%, selected only",
+    "trim": "use the outer card silhouette: draw trim color first, body on top (layers/trim is the 0.8px ring if you prefer stroke-only)",
+    "body": "normal top #F8EED6 / bottom #ECDCB6, selected top #FFF7DA / bottom #F6E0A4. Flat tint #F2E5C6 (normal) or #FBEBC0 (selected) works if no gradient",
+    "shade": "#B8975F @25% (bottom-weighted gradient alpha, gives the body depth when tinted flat)",
+    "highlight": "#FFF7E2 @90%",
+    "bevel": "#CDB487 @60%",
+    "trim_color": {
+      "normal": "#A8875A",
+      "selected": "#D6A23A"
+    },
+    "portrait-ring": {
+      "normal": "#C98A4B",
+      "selected": "#DDAE57"
+    },
+    "portrait-ring-outline": "#4E2C14",
+    "hp-track": "#383A5A",
+    "hp-outline": "#252040",
+    "hp-fill": "#6FAE62",
+    "pep-pip": {
+      "filled": "#E2B24E fill, #8C6420 edge",
+      "empty": "#CBC6B6 fill, #9C9686 edge"
+    }
+  },
+  "folders": {
+    "color": "pre-colored ready-to-use PNGs (+ SVG plates without glow detail differences: SVG glow uses a blur filter)",
+    "layers": "white tintable layers on transparent background"
+  },
+  "not_included": "Text, character portraits and pip counts are drawn by the game. No Pep tab: removed by design."
+}

@@ -219,6 +219,19 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## herocards1 (2026-12-05): the party cards at the bottom right, from your hero card kit
+
+Card c-herocards1. Tom (18:03, with a mockup, a kit preview and hero-card-kit.zip, sent twice; the two zips differ only in where the first Pep pip sits, and the one matching his preview is used): "next is cleanup for the cards in the bottom right corner. you may shrink the combo bar as needed to achieve this results (example is iphone duo unfolded landscape)".
+
+- **The cards.** On the wide screens (Duo unfolded sideways, desktop) each member is your card: four of the same size, 12 px apart, right-aligned, the face in its ring over the card's top-left corner, the name in condensed bold italic navy, "<n> HP" at the right, the HP bar (green over navy), "Pep" and one pip per Pep (gold filled, grey empty). The member who is up gets your glowing card; the old raised card, the triangle and the Pep tab under it are gone (your kit: "No Pep tab: removed by design"). Drawn at .85 of the kit's 1x, so the cards are as tall as before.
+- **Kept.** A move's Pep preview on the pips (striped for Pep it spends, green for Pep it gains), the gold edge on a member you are aiming at, Marked, Next target, knocked out, statuses with Details on.
+- **Combo bar.** Not changed: the four cards fit beside it at the Duo size.
+- **Text sizes.** HP and Pep use 12.5 px (your rule for phone text); the kit's 11 px and 9 px would be smaller.
+- **Graphics.** `art/raw/ui-herocard/` (the kit's 2x layers, ready-made pieces, manifest, the mockup and preview as JPG); `python3 tools/herocard/bake_herocard.py` tints and stacks them into `art/ui/herocard/`.
+- **Purged.** The old wide-screen card styles (raised card, triangle, Pep tab).
+- **Code.** `b3RenderCards` in `engine/b3-book.js`, `b3-book.css` (herocards1 section). The upright and short screens keep their cards.
+- **Tests.** `python3 tools/radial_test.py`, `python3 tools/b3_layout_test.py duo-unfolded` and `desktop`, `python3 tools/smoke.py` pass. Looked at the Duo and desktop sizes. (`tools/b3_golden_test.py` was already failing before this build.)
+
 ## turnbar2 (2026-12-05): the turn order floats with no scroll, gold orbs like the mockup, the landing orb faded whole
 
 Card c-turnbar2. Tom (17:52): "i intended for you to remove the scroll behind the turn order and just leave the orbs floating. the orb style should be changed to match the mockup. also the dotted line around the orb looks wack - just make the entire orb faded like in the mockup instead".

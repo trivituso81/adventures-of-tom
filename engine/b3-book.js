@@ -505,14 +505,29 @@ function b3RenderCards() {
     if(mk&&!wide) chips.push('<span class="sc bad st mk">'+W.marked+'</span>'); if(nx) chips.push('<span class="sc bad st nx">'+W.nextTarget+'</span>'); if(ko) chips.push('<span class="sc bad">'+W.knockedOut+'</span>');
     const fc=aim&&P?bcFcMem(P,u,det):[],back=det&&!g.short&&u.row==='back',ctr=v.ctr?'<b class="ctr" title="'+btEsc(u.counterInfo[u.badge].name)+' '+v.ctr+'">'+v.ctr+'</b>':'';
     const sts=ko?'':b3ViewIcons(u.key).slice(0,mk||nx?2:3).map(id=>bcStChip(id,'st')).join('');   // a Mark or a Next target takes the third icon's place: a card never shows more than 3
-    h+='<div class="pc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'+(now&&wide?'<i class="tri"></i>':'')+(mk&&wide?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
+    // herocards1 (Tom 12-05 18:03, his hero card kit): on the wide screen each member is the kit's card (plate, HP fill clipped to the HP share, the face in its ring
+    // over the top-left corner, name, HP, Pep pips); the one who is up gets the glowing plate. No Pep tab (the kit: "No Pep tab: removed by design").
+    if(wide) { const r=v.maxHp?Math.max(0,Math.min(1,v.hp/v.maxHp)):0,st=now?'selected':'normal';
+      let pips=''; if(!ko) for(let k=0;k<max;k++) pips+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+'"></i>';
+      h+='<div class="pc hc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'
+        +'<i class="hcp '+st+'"></i><span class="hpw'+(r<=B3_RULES.lowHp?' low':'')+'" style="width:'+(94.78*r).toFixed(2)+'px"><i></i></span>'
+        +'<div class="f">'+bxFace(u)+'</div><i class="hcr '+st+'"></i>'+ctr
+        +(mk?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
+        +'<div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'
+        +'<div class="ht">'+(det?Math.max(0,v.hp)+'/'+v.maxHp:Math.max(0,v.hp)+' HP')+(v.sh&&!ko?'<span class="sh"> +'+v.sh+'</span>':'')+'</div>'
+        +(ko?'':'<div class="p"><b>'+W.pepWord+'</b><span class="pp2">'+pips+'</span></div>')
+        +(sts?'<div class="sts dx">'+sts+'</div>':'')+(chips.length?'<div class="ch">'+chips.join('')+'</div>':'')
+        +(fc.length?'<div class="fc2">'+fc.slice(0,2).map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join(' ')+'</div>':'')+'</div>';
+      return; }
+    h+='<div class="pc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'+(mk&&wide?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
       +'<div class="f">'+bxFace(u)+ctr+'</div><div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'
       +'<div class="ht">'+(det?Math.max(0,v.hp)+'/'+v.maxHp:Math.max(0,v.hp)+' HP')+(v.sh&&!ko?'<span class="sh"> +'+v.sh+'</span>':'')+'</div>'+bcHpBar(v.hp,v.maxHp)+p
       +(sts?'<div class="sts dx">'+sts+'</div>':'')+(chips.length?'<div class="ch">'+chips.join('')+'</div>':'')
       +(fc.length?'<div class="fc2">'+fc.slice(0,2).map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join(' ')+'</div>':'')+pf+'</div>';
   });
   el.innerHTML=h; bcPlace(el,g.cards);
-  if(wide) { el.style.height='auto'; el.style.top='auto'; el.style.bottom=(g.H-g.cards.y-g.cards.h)+'px'; } else el.style.bottom='auto';
+  // herocards1: the kit's four cards, 109.65 px wide (the kit's 129 at .85) and 12 px apart, right-aligned 14 px from the screen edge, bottoms on the old line
+  if(wide) { const n=B3.F.party.length,ww=n*109.65+(n-1)*12; el.style.width=ww+'px'; el.style.left=(g.W-14-ww)+'px'; el.style.height='auto'; el.style.top='auto'; el.style.bottom=(g.H-g.cards.y-g.cards.h)+'px'; } else el.style.bottom='auto';
 }
 
 // ---------- the Combo bar (R13's neighbour; the gauge, the medallion, the Tag Team and Super Tag Team marks) ----------

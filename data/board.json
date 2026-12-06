@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle: party cards from Tom's hero card kit",
-   "next": "Building: the four party cards at the bottom right redrawn from Tom's hero card kit (same size cards, portrait overhanging the top-left, name, HP, HP bar, Pep pips, a glowing card for the member who is up, no Pep tab), Duo unfolded sideways first.",
+   "next": "Shipped herocards1: the party cards are your hero cards on the wide screens (glowing card for who is up, no Pep tab); the combo bar did not need to shrink. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -89,8 +89,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built herocards1; radial, layout (duo, desktop) and smoke tests pass."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-turnbar2",
@@ -17919,7 +17924,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
@@ -17990,6 +17995,10 @@
     {
      "d": "2026-12-05",
      "t": "turnbar2: the turn order floats with gold orbs; look again."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "herocards1: the party cards use your hero card kit; look at them too."
     }
    ]
   },

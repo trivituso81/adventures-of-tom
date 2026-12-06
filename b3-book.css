@@ -316,8 +316,6 @@
 #b3-app .pc .p{grid-column:1/3;display:flex;gap:4px;align-items:center;font:700 12.5px/1.15 var(--s-text);white-space:nowrap}
 #b3-app .pc .sts{grid-column:1/3;display:flex;gap:3px;flex-wrap:wrap}
 #b3-app .pp2{display:inline-flex;gap:1.5px}
-#b3-app.sb-wide .pc .pp2{gap:1px}
-#b3-app.sb-wide .pc .pp2 i{width:5.5px;height:5.5px}
 #b3-app .pp2 i{width:6px;height:6px;border-radius:50%;background:rgba(43,26,16,.14);border:1px solid rgba(43,26,16,.3)}
 #b3-app .pp2 i.on{background:radial-gradient(circle at 38% 32%,#ffe9a0,#c98f1c);border-color:#5a3d14}
 #b3-app .pp2 i.spend{background:repeating-linear-gradient(45deg,#5a3d14 0 1.5px,#e8d8b4 1.5px 3px);border-color:#5a3d14}
@@ -355,19 +353,6 @@
 #b3-app.sb-short .pc .pp2,#b3-app.sb-up .pc .pp2{gap:1px}
 #b3-app.sb-short .pc .pp2 i,#b3-app.sb-up .pc .pp2 i{width:4px;height:9px;border-radius:1.5px}
 #b3-app.sb-two #b3-cards{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
-#b3-app.sb-wide #b3-cards{gap:5px;align-items:flex-end}
-#b3-app.sb-wide .pc{flex:1 1 0;height:64px;padding:3px 6px 4px 7px;grid-template-columns:30px minmax(0,1fr);column-gap:4px;row-gap:0;align-content:start}
-#b3-app.sb-wide .pc .f{width:38px;height:38px;margin:-10px 0 0 -10px}
-#b3-app.sb-wide .pc .n{font:800 15.5px/1.1 var(--s-text)}
-#b3-app.sb-wide .pc .ht{font:500 14px/1.05 var(--s-text)}
-#b3-app.sb-wide .pc>.hp{grid-column:1/3;height:6px;margin-top:3px}
-#b3-app.sb-wide .pc .p{grid-column:1/3;font-size:13px;line-height:13px;margin-top:0}
-#b3-app.sb-wide .pc.now{flex:0 0 110px;height:78px;transform:none;padding:6px 7px 4px 6px;grid-template-columns:36px minmax(0,1fr);border:2px solid #e2b246;background:linear-gradient(#fff6d6,#f6e2a8);box-shadow:0 0 12px 4px rgba(255,205,80,.75),inset 0 0 0 1.5px #fff2c0,0 2px 5px rgba(30,15,5,.5)}
-#b3-app.sb-wide .pc.now .f{width:35px;height:35px;margin:0}
-#b3-app.sb-wide .pc.now .p{margin-top:1px}
-#b3-app.sb-wide .pc.now .n,#b3-app.sb-wide .pc.now .ht{justify-self:center;color:#8a5a1c}
-#b3-app.sb-wide .pc .tri{position:absolute;left:50%;top:-4px;margin-left:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #c99a3c;filter:drop-shadow(0 1px 0 #5a3a10)}
-#b3-app.sb-wide .pc .pf{bottom:-16px;padding:0 13px;background:linear-gradient(#6a4a58,#4a2e3e);border-color:#d9b25a;line-height:16px}
 #b3-app .fp{position:absolute;display:flex;align-items:center;gap:3px;height:19px;padding:0 5px 0 2px;box-sizing:border-box;border-radius:9px;background:linear-gradient(#fbf2d8,#ecd9a8);border:1.5px solid #8a6218;box-shadow:0 0 0 1px #e9c873 inset,0 1px 2px rgba(30,15,5,.45);white-space:nowrap;cursor:pointer}
 #b3-app .fp .lt{flex:none;width:15px;height:15px;border-radius:50%;background:#4a2d14;color:#ffe9a8;font:800 12.5px/15px var(--s-text);text-align:center}
 #b3-app .fp .hp{flex:1 1 auto;min-width:26px;height:6px}
@@ -659,3 +644,32 @@
 #b3-turns .tf.now{border-width:4px;box-shadow:0 0 0 1px rgba(60,38,12,.75),0 0 10px 3px rgba(255,214,120,.75),0 3px 6px rgba(0,0,0,.45)}
 #b3-turns .tf.ghost{border-width:4px;outline:none;opacity:.5;filter:saturate(.75)}
 #b3-turns .tf b{text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+
+/* herocards1 (Tom 12-05 18:03, his hero card kit, art/ui/herocard/ from tools/herocard/bake_herocard.py): the wide screen's party cards. All in design px at .85 of
+   the kit's 1x: the card is 109.65 x 63.75 (the .pc box); the kit's 157 x 105 canvas (plate, ring, HP fill) is drawn from -11.9, -13.6; slots from the manifest. */
+#b3-app.sb-wide #b3-cards{gap:12px;align-items:flex-end;justify-content:flex-end}
+#b3-app.sb-wide .pc.hc{flex:0 0 109.65px;width:109.65px;height:63.75px;display:block;padding:0;background:none;border:0;border-radius:3px;box-shadow:none;transform:none}
+#b3-app .pc.hc>.hcp,#b3-app .pc.hc>.hcr{position:absolute;left:-11.9px;top:-13.6px;width:133.45px;height:89.25px;background:url(art/ui/herocard/plate-normal.webp?v=herocards1) 0 0/100% 100% no-repeat;pointer-events:none}
+#b3-app .pc.hc>.hcp.selected{background-image:url(art/ui/herocard/plate-selected.webp?v=herocards1)}
+#b3-app .pc.hc>.hcr{background-image:url(art/ui/herocard/ring-normal.webp?v=herocards1);z-index:2}
+#b3-app .pc.hc>.hcr.selected{background-image:url(art/ui/herocard/ring-selected.webp?v=herocards1)}
+#b3-app .pc.hc .hpw{position:absolute;left:7.65px;top:40.8px;height:4.68px;overflow:hidden;pointer-events:none}
+#b3-app .pc.hc .hpw i{position:absolute;left:-19.55px;top:-54.4px;width:133.45px;height:89.25px;background:url(art/ui/herocard/hp-fill.webp?v=herocards1) 0 0/100% 100% no-repeat}
+#b3-app .pc.hc .hpw.low i{filter:hue-rotate(-95deg) saturate(1.4)}
+#b3-app .pc.hc .f{position:absolute;left:-3.3px;top:-8px;width:39px;height:39px;margin:0;border:0;border-radius:50%;box-shadow:none;overflow:hidden;background:#f3e6c3;z-index:1}
+#b3-app .pc.hc .n{position:absolute;left:42.5px;right:4px;top:4px;height:16px;display:flex;align-items:center;gap:4px;font:700 italic 16px/1 'Barlow Semi Condensed','Arial Narrow',sans-serif;color:#2A2547;white-space:nowrap;overflow:hidden}
+#b3-app .pc.hc .n em{font:700 italic 12.5px/1 'Barlow Semi Condensed','Arial Narrow',sans-serif;color:#5a4a6a}
+#b3-app .pc.hc .ht{position:absolute;right:8px;top:23.5px;font:500 12.5px/1 var(--s-text);color:#3A2A20;white-space:nowrap}
+#b3-app .pc.hc .p{position:absolute;left:7.65px;right:4px;top:45.5px;height:12.5px;display:flex;align-items:center;gap:0;font:700 12.5px/1 var(--s-text);color:#3A1F10}
+#b3-app .pc.hc .p b{width:24px;flex:none;font-weight:700}
+#b3-app .pc.hc .pp2{display:flex;gap:0}
+#b3-app .pc.hc .pp2 i{flex:none;width:5.6px;height:5.6px;margin-right:1.1px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#E2E0D8,#CBC6B6);border:.8px solid #9C9686}
+#b3-app .pc.hc .pp2 i.on{background:radial-gradient(circle at 38% 32%,#F6D485,#E2B24E);border-color:#8C6420}
+#b3-app .pc.hc .pp2 i.spend{background:repeating-linear-gradient(45deg,#8C6420 0 1.3px,#F3E3BC 1.3px 2.6px);border-color:#8C6420}
+#b3-app .pc.hc .pp2 i.gain{background:radial-gradient(circle at 38% 32%,#c9f5b0,#3f9a4c);border-color:#1f5a29;box-shadow:0 0 3px 1px #9be28a}
+#b3-app .pc.hc.aim>.hcp{filter:drop-shadow(0 0 3px #f0bb3c) drop-shadow(0 0 2px #f0bb3c)}
+#b3-app .pc.hc.ko>.hcp{filter:grayscale(.6) brightness(.95)}
+#b3-app .pc.hc.ko .f img{filter:grayscale(1)}
+#b3-app .pc.hc.ko .n{color:#5d5040}
+#b3-app .pc.hc .ctr{z-index:3}
+#b3-app .pc.hc .seal{z-index:3}
