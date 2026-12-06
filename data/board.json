@@ -24268,7 +24268,11 @@
      "d": "2026-12-06",
      "t": "Made by polishloop6c (card c-polishloop6): the critic scored 24 of 37 pictures under 7; 24 jobs at rev 2, one change each."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-polish6-check2",
@@ -24335,7 +24339,11 @@
      "d": "2026-12-06",
      "t": "Made by polishloop6c (card c-polishloop6): the 22 clips of the six sheets' paid lists, jobs 38 to 59 of batch-03."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-pausehold1",
@@ -24472,6 +24480,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
+   "title": "Gamer Geek: beat sheets, then the polish loop",
+   "first": "2026-12-06T10:14:59-08:00",
+   "last": "2026-12-06T10:50:58-08:00",
+   "tags": [
+    "polishloop6c"
+   ],
+   "cards": [
+    "c-polishloop6",
+    "t-polish6-clips",
+    "t-polish6-redo"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGWqQZyPh7L5p8VLc3",
    "title": "Fix: Look at the new Capstone banners",
    "first": "2026-12-06T10:10:34-08:00",
@@ -24514,16 +24536,6 @@
    "cards": [
     "c-polishloop5",
     "t-polish5-fix"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
-   "title": "Gamer Geek: beat sheets, then the polish loop",
-   "first": "2026-12-06T10:14:59-08:00",
-   "last": "2026-12-06T10:14:59-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop6"
    ]
   },
   {
@@ -29244,8 +29256,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "cbad6756795a2b5d3dfeefe3e08930dab4500db9",
- "synced_at": "2026-12-06T18:39:22+00:00",
+ "synced": "faa2e8af2c79d5412ec37a0b31676e9a68467730",
+ "synced_at": "2026-12-06T18:51:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
