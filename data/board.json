@@ -22515,6 +22515,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDqz1MJG2QG9geSEo8",
+   "title": "Gamer Geek: beat sheets, then the polish loop",
+   "first": "2026-12-05T23:04:32-08:00",
+   "last": "2026-12-06T01:16:38-08:00",
+   "tags": [
+    "polishloop6a"
+   ],
+   "cards": [
+    "c-polishloop6"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
    "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
    "first": "2026-12-06T00:50:02-08:00",
@@ -22525,18 +22537,6 @@
    "cards": [
     "c-studioproviders1",
     "c-studioclaude55fix1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDqz1MJG2QG9geSEo8",
-   "title": "Gamer Geek: beat sheets, then the polish loop",
-   "first": "2026-12-05T23:04:32-08:00",
-   "last": "2026-12-06T01:12:53-08:00",
-   "tags": [
-    "polishloop6a"
-   ],
-   "cards": [
-    "c-polishloop6"
    ]
   },
   {
@@ -27432,8 +27432,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "ed8a01c03e759ea9a678e3fd61ee16f91a1a679c",
- "synced_at": "2026-12-06T09:13:21+00:00",
+ "synced": "8d877e7400a3096780507d7dad5d0983a5813277",
+ "synced_at": "2026-12-06T09:16:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
