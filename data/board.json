@@ -21531,9 +21531,44 @@
     "url": "",
     "opening": "\"i approve full repo access to assess this need and next steps: i want to introduce level up animations.\""
    }
+  },
+  {
+   "id": "b-board-levelup",
+   "tag": "board-levelup",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-05",
+   "theme": "Battle Animations",
+   "title": "two new cards and a plan for level-up animations on the victory card; nothing in the game changed",
+   "next": "Done: two new cards and a plan for level-up animations on the victory card; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDyNzqDDzcjzsF1TMb",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-levelup. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDyNzqDDzcjzsF1TMb",
+   "title": "two new cards and a plan for level-up animations on the victory card; nothing in the game changed",
+   "first": "2026-12-05T22:44:04-08:00",
+   "last": "2026-12-05T22:44:40-08:00",
+   "tags": [
+    "board-levelup"
+   ],
+   "cards": [
+    "b-board-levelup"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEUJ453hVnbjWx2YVg",
    "title": "Radial battle menu in every regular-game fight",
@@ -26222,19 +26257,6 @@
    "cards": [
     "c-fix-menu4play-2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHEiKeVH4vFayFQNtG",
-   "title": "Battle screen: the new menu's look, and only what is needed",
-   "first": "2026-11-22T00:46:30-08:00",
-   "last": "2026-11-22T06:43:55-08:00",
-   "tags": [
-    "b3look",
-    "b3looka"
-   ],
-   "cards": [
-    "c-b3look"
-   ]
   }
  ],
  "seen": {
@@ -26388,8 +26410,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "593edd56648111ed85f7e0cd981a0b9133881a6d",
- "synced_at": "2026-12-06T06:42:54+00:00",
+ "synced": "0708d71a67ce3470e8208c2c2b9380a00322256d",
+ "synced_at": "2026-12-06T06:44:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
