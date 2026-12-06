@@ -305,6 +305,12 @@
    "minutes": 1
   },
   {
+   "id": "script_studio_providers_e2e_test",
+   "cmd": "python3 -I tools/script-studio/providers_e2e_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
    "id": "script_studio_io_test",
    "cmd": "python3 -I tools/script-studio/io_test.py",
    "group": "g1",

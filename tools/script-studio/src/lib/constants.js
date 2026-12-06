@@ -34,6 +34,29 @@ export const MODEL_PRESETS = [
   { id: 'custom', label: 'Custom Model ID...' },
 ];
 
+// Other vendors. The vendor of a model is read from its id (see providerOf in providers.js).
+export const ANTHROPIC_PRESETS = [
+  { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (Balanced)' },
+  { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (Strong)' },
+  { id: 'claude-fable-5-2', label: 'Claude Fable 5.2 (Top tier)' },
+  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (Fast / Budget)' },
+];
+
+export const OPENAI_PRESETS = [
+  { id: 'gpt-4o', label: 'GPT-4o' },
+  { id: 'gpt-4.1', label: 'GPT-4.1' },
+  { id: 'gpt-4.1-mini', label: 'GPT-4.1 mini (Fast / Budget)' },
+  { id: 'o3-mini', label: 'o3-mini (Reasoning)' },
+];
+
+// The two model selectors show these groups, Gemini first; Custom Model ID stays last and ungrouped.
+export const MODEL_GROUPS = [
+  { label: 'Gemini', models: MODEL_PRESETS.filter((m) => m.id !== 'custom') },
+  { label: 'Anthropic (Claude)', models: ANTHROPIC_PRESETS },
+  { label: 'OpenAI (ChatGPT)', models: OPENAI_PRESETS },
+];
+export const CUSTOM_MODEL_OPTION = MODEL_PRESETS.find((m) => m.id === 'custom');
+
 export const VALID_MOODS = [
   'happy',
   'loving',

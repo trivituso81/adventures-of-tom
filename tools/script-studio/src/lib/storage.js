@@ -30,6 +30,8 @@ export function createInitialState() {
     activeSceneId: '',
     settings: {
       apiKey: '',
+      anthropicKey: '',
+      openaiKey: '',
       genModelPreset: 'gemini-4-neon',
       genCarbonMigrated: true,
       genNeonLeanMigrated: true,
@@ -75,12 +77,16 @@ export function normalizeChaptersOnLoad(chapters) {
   );
 }
 
-// Turn any saved or imported project object into a current state. `keepApiKey` is the key already in this browser.
-export function hydrateState(parsed, keepApiKey = '') {
+// Turn any saved or imported project object into a current state. `keep` is the key already in this browser: the Gemini
+// key as a string, or an object { apiKey, anthropicKey, openaiKey }.
+export function hydrateState(parsed, keep = '') {
+  const keepKeys = typeof keep === 'string' ? { apiKey: keep } : keep || {};
   const base = createInitialState();
   const settings = { ...base.settings, ...migrateModelSettings(parsed?.settings) };
   settings.dials = { ...DEFAULT_DIALS, ...(parsed?.settings?.dials || {}) };
-  if (!settings.apiKey && keepApiKey) settings.apiKey = keepApiKey;
+  for (const f of ['apiKey', 'anthropicKey', 'openaiKey']) {
+    if (!settings[f] && keepKeys[f]) settings[f] = keepKeys[f];
+  }
   const chapters = normalizeChaptersOnLoad(parsed?.chapters || base.chapters);
   return {
     ...base,

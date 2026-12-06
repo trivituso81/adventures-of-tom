@@ -22146,7 +22146,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
-   "next": "Add Anthropic and OpenAI as model providers in Script Studio: two optional key boxes, grouped model dropdowns for the Writer and the Planner/Audit model, per-provider Test Connection, a browser-safe adapter for Stages 1 to 5 and the audits, tests for routing and missing keys. Ship as studioproviders1.",
+   "next": "Shipped as studioproviders1. Script Studio has two optional key boxes (Anthropic, OpenAI), grouped Gemini, Claude and GPT model dropdowns for the Writer and the Planner and Audit model, and a Test Connection that reports each provider in use. Every stage and both audits go through one adapter; tested against mocks, not a real key. Nothing for Tom.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22159,6 +22159,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom: \"Add Anthropic (Claude) and OpenAI (ChatGPT) API support alongside Gemini in tools/script-studio so the user is not locked to Google AI Studio credits.\" New card; started."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as studioproviders1: Script Studio can use Claude and ChatGPT models next to Gemini."
     }
    ],
    "prompt": {

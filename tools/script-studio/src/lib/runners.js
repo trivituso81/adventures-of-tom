@@ -2,7 +2,7 @@
 // named error when something is missing (Zero Silent Skips). A runner returns data; the caller applies it to the newest state.
 
 import { STAGES, RECRUITABLE, isTransitText } from './constants.js';
-import { callGeminiJSON, callGeminiText } from './gemini.js';
+import { callModelJSON, callModelText } from './providers.js';
 import { requireMandatoryDocs, requirePlayableMaps, worldFacts } from './vault.js';
 import { parsePlainDraftToLines } from './formats.js';
 import { lintScene } from './lint.js';
@@ -78,7 +78,7 @@ export async function runBreak({ api, vaultDocs, chapters, chapter }) {
   requireInput(chapter.purpose, 'Chapter Arc Goal', 'Type the chapter\'s arc goal at the top of Stage 1.');
   const prior = requirePrior(chapters, chapter);
   const prompt = buildBreakPrompt({ chapter, prior, facts: worldFacts(vaultDocs) });
-  const r = await callGeminiJSON({ apiKey: api.apiKey, modelId: api.auditModelId, prompt, schema: BEATS_SCHEMA, temperature: 0.5 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: BEATS_SCHEMA, temperature: 0.5 });
   const all = (r.beats || []).map(tidyBeat).filter((b) => b.header || b.bullets.length);
   const beats = all.filter((b) => !isTransitText(`${b.header} ${b.bullets.join(' ')}`));
   if (!beats.length) throw new Error('The model returned no usable beat cards. Nothing was changed.');
@@ -115,7 +115,7 @@ export async function runOutline({ api, vaultDocs, chapters, chapter }) {
   if (!beats.length) throw new Error(`Stopped. ${stageName('break')} has no beat cards.`);
   const prior = requirePrior(chapters, chapter);
   const prompt = buildOutlinePrompt({ chapter, prior, maps, facts: worldFacts(vaultDocs) });
-  const r = await callGeminiJSON({ apiKey: api.apiKey, modelId: api.auditModelId, prompt, schema: OUTLINE_SCHEMA, temperature: 0.3 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: OUTLINE_SCHEMA, temperature: 0.3 });
   let rows = Array.isArray(r.rows) ? r.rows : [];
   if (rows.length !== beats.length) {
     throw new Error(`The model returned ${rows.length} rows for ${beats.length} beat cards (one beat is one row). Nothing was changed. Press Generate Outline again.`);
@@ -136,7 +136,7 @@ export async function runRow({ api, vaultDocs, chapter, sceneKey }) {
   if (!beat) throw new Error(`Stopped. ${scene.sceneId} has no beat card. Restore its beat first.`);
   const states = chainStates(chapter, priorOf(chapter));
   const prompt = buildRowPrompt({ chapter, sceneIndex: index, beat, state: states[index], nextScene: chapter.scenes[index + 1], maps, facts: worldFacts(vaultDocs) });
-  const row = await callGeminiJSON({ apiKey: api.apiKey, modelId: api.auditModelId, prompt, schema: ROW_SCHEMA, temperature: 0.3 });
+  const row = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: ROW_SCHEMA, temperature: 0.3 });
   return { beatId: beat.id, row: fixMapId(row || {}, maps), maps };
 }
 
@@ -157,7 +157,7 @@ export async function runSummaries({ api, vaultDocs, chapter, only = null }) {
   if (!chapter.scenes.length) throw new Error(`Stopped. ${stageName('outline')} has no scene rows.`);
   const states = chainStates(chapter, priorOf(chapter));
   const prompt = buildFunctionalPrompt({ chapter, states, only });
-  const r = await callGeminiJSON({ apiKey: api.apiKey, modelId: api.auditModelId, prompt, schema: SUMMARIES_SCHEMA, temperature: 0.2 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: SUMMARIES_SCHEMA, temperature: 0.2 });
   const byNum = new Map((r.summaries || []).map((s) => [Number(s.sceneNumber), cleanSummary(s.summary)]));
   const wanted = chapter.scenes.map((sc, i) => ({ sc, n: i + 1 })).filter(({ sc }) => !only || only.includes(sc.id));
   const missing = wanted.filter(({ n }) => !byNum.get(n));
@@ -193,7 +193,7 @@ export async function runDraft({ api, vaultDocs, chapter, sceneKey, dials, banne
   const { scene } = requireSceneReady(chapter, sceneKey);
   if (scene.draftLocked) throw new Error(`Stopped. ${scene.sceneId} is locked. Unlock the scene to draft it again.`);
   const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords });
-  const text = await callGeminiText({ apiKey: api.apiKey, modelId: api.genModelId, prompt: payload.prompt, temperature: 0.75 });
+  const text = await callModelText({ api, modelId: api.genModelId, prompt: payload.prompt, temperature: 0.75 });
   const parsed = parsePlainDraftToLines(text);
   const lines = parsed.filter((l) => l.type === 'dialogue' && String(l.speaker || '').toLowerCase() !== 'narrator');
   if (!lines.length) throw new Error(`The model returned no spoken lines for ${scene.sceneId}. Nothing was changed.`);
@@ -208,7 +208,7 @@ export async function runRewrite({ api, vaultDocs, chapter, sceneKey, dials, ban
   if (scene.lines.every((l) => isProtectedLine(l))) throw new Error(`Stopped. Every line of ${scene.sceneId} is locked. Unlock the lines that may change.`);
   const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords });
   const prompt = buildRewritePrompt({ payload, scene, issues });
-  const r = await callGeminiJSON({ apiKey: api.apiKey, modelId: api.genModelId, prompt, schema: PATCH_SCHEMA, temperature: 0.7 });
+  const r = await callModelJSON({ api, modelId: api.genModelId, prompt, schema: PATCH_SCHEMA, temperature: 0.7 });
   const patches = (r.patches || [])
     .map((p) => ({ ...p, lineNumber: Number(p.lineNumber) }))
     .filter((p) => p.lineNumber >= 1 && p.lineNumber <= scene.lines.length && !isProtectedLine(scene.lines[p.lineNumber - 1]));
@@ -236,7 +236,7 @@ export async function runAudit({ api, vaultDocs, chapter, sceneKey }) {
   const { scene, index } = requireLockedScene(chapter, sceneKey);
   const states = chainStates(chapter, priorOf(chapter));
   const prompt = buildAuditPrompt({ scene, state: states[index], facts: worldFacts(vaultDocs), exceptions: exceptionNotes(chapter, scene) });
-  const r = await callGeminiJSON({ apiKey: api.apiKey, modelId: api.auditModelId, prompt, schema: SCENE_AUDIT_SCHEMA, temperature: 0.2 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: SCENE_AUDIT_SCHEMA, temperature: 0.2 });
   const issues = (r.issues || [])
     .filter((x) => AUDIT_MODES.includes(x.mode) && String(x.problem || '').trim())
     .map((x) => ({ lineNumber: Math.max(0, Math.min(scene.lines.length, Number(x.lineNumber) || 0)), mode: x.mode, problem: String(x.problem).trim(), fix: String(x.fix || '').trim() }));
@@ -261,7 +261,7 @@ export async function runPunchUp({ api, vaultDocs, chapter, sceneKey, bannedWord
   requireGate(chapter, 'polish');
   const { scene } = requireLockedScene(chapter, sceneKey);
   const prompt = buildPunchPrompt({ vaultDocs, scene });
-  const r = await callGeminiJSON({ apiKey: api.apiKey, modelId: api.genModelId, prompt, schema: PUNCH_SCHEMA, temperature: 0.8 });
+  const r = await callModelJSON({ api, modelId: api.genModelId, prompt, schema: PUNCH_SCHEMA, temperature: 0.8 });
   const got = Array.isArray(r.lines) ? r.lines : [];
   if (got.length !== scene.lines.length) {
     throw new Error(`The punch-up returned ${got.length} lines for ${scene.lines.length}. The line count must stay the same. The draft was not changed.`);

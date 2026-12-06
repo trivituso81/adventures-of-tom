@@ -4,7 +4,7 @@ React + Tailwind + lucide-react, built with Vite into `script-studio/` (committe
 
 - Rebuild after changing the app: `cd tools/script-studio && npm install && npm run build`, then commit `script-studio/`. (The `build-script-studio` Action also rebuilds on a push to `tools/script-studio/`.)
 - The seven reference docs live in `script-studio/reference-vault/` and are fetched at runtime, so editing a `.md` there needs no rebuild. `python3 tools/script-studio/sync_vault.py` refreshes them from `claude/`, `docs/` and `data/script-index.json`. `world-state-facts.md` is a straight copy of `claude/world-state-facts.md` (edit it there).
-- The Gemini key is typed into API Settings and kept in the browser only; it is never in the repo or the build.
+- The keys (Gemini, and the optional Anthropic and OpenAI keys) are typed into API Settings and kept in the browser only; they are never in the repo, the build or a project export.
 
 ## The 5-stage gated pipeline (studiopipe1, Tom 2026-12-05)
 
@@ -18,7 +18,7 @@ A chapter is written top down in five stages. Each stage has its own screen; the
 | 4 Script Draft | Focused Scene Room | Spoken dialogue, one scene on screen at a time. | One scene's micro-context (below) | Writer, 0.75 |
 | 5 Polish & QA | 5A, 5B, 5C sub-tabs | 5A Mechanical Check (code only). 5B Logic & Continuity Audit. 5C Comedy & Warmth Punch-Up (optional). | 5B: the scene's ledger row, its lines, Hard World-State Facts. 5C: the lines and the comedy-bible profiles of the speakers present. | 5B Planner 0.2, 5C Writer 0.8 |
 
-Planner is the "Planner and Audit Model" of API Settings (default Gemini 4 Carbon); Writer is the "Writer Model" (default Gemini 4 Neon).
+Planner is the "Planner and Audit Model" of API Settings (default Gemini 4 Carbon); Writer is the "Writer Model" (default Gemini 4 Neon). Each can be any Gemini, Claude or GPT model, chosen separately (see Model providers).
 
 ### Rules the code enforces
 
@@ -63,7 +63,8 @@ Two kinds of rule. **Engine and canon locks** are hard red errors and can never 
 - **Read Mode**: screenplay view, Current Scene or Full Chapter, a QA pill per scene (mechanical errors and audit findings); click a line to edit it in Stage 4.
 - **Import / Export**: project JSON in and out (the API key is left out), script exports as Workshop paste-back, Markdown, TSV or JSON, and Paste a Script or Workshop Packet.
 - **Audits**: the Chapter Coherence Audit and the Cross-Chapter Tie-In Audit (whole-chapter story checks, unchanged).
-- **API Settings**: key, the two model selectors, the global comedy dials, banned words (click a word to switch it off for the open chapter).
+- **API Settings**: the Gemini key and the two optional keys (Anthropic, OpenAI), the two model selectors (grouped Gemini, Anthropic and OpenAI), Test Connection (one status line per provider the two selectors use), the global comedy dials, banned words (click a word to switch it off for the open chapter).
+- **Model providers** (`src/lib/providers.js`): every Stage 1 to 5 call and both Chapter Audits go through `callModelJSON` or `callModelText`, which read the vendor from the model id (`claude-*` Anthropic, `gpt-*` / `chatgpt-*` / `o1` to `o4` OpenAI, anything else Gemini), take that vendor's key, and stop with a named `Missing ... API Key` error before any request when it is empty. Anthropic is called straight from the browser with `x-api-key`, `anthropic-version: 2023-06-01` and `anthropic-dangerous-direct-browser-access: true`, the stage schema forced through one tool. OpenAI uses `/v1/chat/completions` with a `json_schema` response format (no temperature for the o-series). The stage schemas stay in one dialect and are converted (`toJsonSchema`). Prompts, micro-context payloads, token estimates and the checks after each call are the same for all three.
 
 ### Older project files
 
@@ -80,17 +81,18 @@ A project saved by an older Script Studio (scenes with `mandatoryBeats`, `bluepr
 | `src/lib/runners.js` | The model calls; each checks the gate and the mandatory sources first |
 | `src/lib/vault.js` | Hosted docs, mandatory sources, the speaker and map extracts |
 | `src/lib/lint.js` | The linter and the 5A Mechanical Check |
-| `src/lib/storage.js`, `formats.js`, `gemini.js`, `audits.js`, `constants.js`, `util.js` | Saved state and upgrade, parsers and exports, the API layer, chapter audit schemas |
+| `src/lib/storage.js`, `formats.js`, `gemini.js`, `providers.js`, `audits.js`, `constants.js`, `util.js` | Saved state and upgrade, parsers and exports, the Gemini call, the provider adapter (Gemini, Anthropic, OpenAI), chapter audit schemas |
 
 ## Tests (Gemini is mocked; the browser tests need playwright and chromium)
 
 | Command | Checks |
 |---|---|
-| `node tools/script-studio/pipeline_test.mjs` | Pure rules: gating, non-destructive Out of Sync, state chaining, the hard stop for each of the 3 mandatory docs at every stage, Stage 4 payload isolation on the real vault, every 5A rule (no minimum length), index cards, Party Join, Split, Allow Exception (each guardrail blocks, is allowed, reaches the Writer and the Logic Checker, and Undo), the upgrade of text-only cards, old project files |
+| `node tools/script-studio/pipeline_test.mjs` | Pure rules (and section 12, provider routing: each stage to the vendor and model of its role, the exact Anthropic and OpenAI requests, missing keys, vendor errors, Test Connection): gating, non-destructive Out of Sync, state chaining, the hard stop for each of the 3 mandatory docs at every stage, Stage 4 payload isolation on the real vault, every 5A rule (no minimum length), index cards, Party Join, Split, Allow Exception (each guardrail blocks, is allowed, reaches the Writer and the Logic Checker, and Undo), the upgrade of text-only cards, old project files |
 | `python3 -I tools/script-studio/pipeline_e2e_test.py` | The page: shell and pills, gating, the named error and zero requests when a mandatory doc is missing, all five stages, index cards, the Party Join picker, Split, the Scene Cards of Stage 2, the Allow Exception flow from Stage 1 to 5B, the payload drawer, 5A to 5C, Out of Sync end to end |
 | `python3 -I tools/script-studio/io_test.py` | An old project file imports with every line; Workshop, Markdown, TSV and JSON exports; paste a packet; API Settings |
 | `python3 -I tools/script-studio/read_test.py` | Read Mode and manual line editing on an old save |
 | `python3 -I tools/script-studio/audit_test.py` | Chapter Audits and the model selectors on an old save |
 | `python3 -I tools/script-studio/e2e_test.py` | The Reference Library |
+| `python3 -I tools/script-studio/providers_e2e_test.py` | The two key boxes, the grouped selectors, Test Connection per provider (missing key, vendor error), a Claude-planned Stage 1, keys left out of exports |
 
-All six run in the night shift (`tools/night/tests.json`).
+All seven run in the night shift (`tools/night/tests.json`).

@@ -36,14 +36,16 @@ import {
 import {
   CORE_VAULT_DOCS,
   MANDATORY_DOCS,
-  MODEL_PRESETS,
+  MODEL_GROUPS,
+  CUSTOM_MODEL_OPTION,
   QUICK_CAST,
   STAGES,
   DEFAULT_DIALS,
 } from './lib/constants.js';
 import { uid, approxTokens, copyTextSafe, downloadFile } from './lib/util.js';
 import { fetchHostedDocs, mergeHostedDefaults, resetCoreToHosted, extractPlayableMaps } from './lib/vault.js';
-import { getActiveModelId, callGeminiJSON } from './lib/gemini.js';
+import { getActiveModelId } from './lib/gemini.js';
+import { callModelJSON, testConnections, missingKeys, PROVIDERS } from './lib/providers.js';
 import { hydrateState, loadStateSafe, saveStateSafe } from './lib/storage.js';
 import { parseWorkshopText, branchLabel, numberedScript, formatWorkshopScene, formatMarkdownScene, formatTsvRows } from './lib/formats.js';
 import { mechanicalCheck } from './lib/lint.js';
@@ -90,7 +92,7 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [showApiKey, setShowApiKey] = useState(false);
   const [newBannedWord, setNewBannedWord] = useState('');
-  const [testConnState, setTestConnState] = useState({ status: 'idle', message: '' });
+  const [testConnState, setTestConnState] = useState({ status: 'idle', message: '', results: [] });
   const [pasteModalOpen, setPasteModalOpen] = useState(false);
   const [pasteText, setPasteText] = useState('');
   const [confirmModal, setConfirmModal] = useState(null);
@@ -197,6 +199,8 @@ export default function App() {
   const genModelId = getActiveModelId(state.settings.genModelPreset, state.settings.genCustomModel);
   const auditModelId = getActiveModelId(state.settings.auditModelPreset, state.settings.auditCustomModel);
   const dials = state.settings.dials || DEFAULT_DIALS;
+  const api = { apiKey: state.settings.apiKey, anthropicKey: state.settings.anthropicKey, openaiKey: state.settings.openaiKey, genModelId, auditModelId };
+  const keyGaps = missingKeys(api);
 
   // What the pipeline screens read on every render (all worked out in code, nothing stored).
   const playableMaps = useMemo(() => extractPlayableMaps(state.vaultDocs), [state.vaultDocs]);
@@ -248,7 +252,7 @@ export default function App() {
     status,
     dials,
     bannedWords: activeBannedWords,
-    api: { apiKey: state.settings.apiKey, genModelId, auditModelId },
+    api,
     busy: Boolean(loadingStatus),
     activeSceneId: activeScene?.id || '',
     highlight,
@@ -284,9 +288,9 @@ export default function App() {
   // ==========================================================================
 
   const handleExportProjectJSON = () => {
-    const safeExport = { ...state, settings: { ...state.settings, apiKey: '' }, exportedAt: new Date().toISOString() };
+    const safeExport = { ...state, settings: { ...state.settings, apiKey: '', anthropicKey: '', openaiKey: '' }, exportedAt: new Date().toISOString() };
     downloadFile(`aot-script-studio-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(safeExport, null, 2), 'application/json');
-    showToast('Project JSON exported (API key excluded).');
+    showToast('Project JSON exported (API keys excluded).');
   };
 
   // Older project files load too: hydrateState gives every chapter a pipeline and keeps every scene and line.
@@ -300,7 +304,7 @@ export default function App() {
         if (!Array.isArray(parsed.chapters) || !Array.isArray(parsed.vaultDocs)) {
           throw new Error('Invalid AoT Script Studio project file.');
         }
-        setState((prev) => hydrateState(parsed, prev.settings.apiKey));
+        setState((prev) => hydrateState(parsed, { apiKey: prev.settings.apiKey, anthropicKey: prev.settings.anthropicKey, openaiKey: prev.settings.openaiKey }));
         // A file with empty or missing core docs gets the hosted ones, so the mandatory sources are never left blank.
         fetchHostedDocs().then(({ docs }) => {
           if (Object.keys(docs).length > 0) setState((prev) => ({ ...prev, vaultDocs: mergeHostedDefaults(prev.vaultDocs, docs) }));
@@ -451,25 +455,10 @@ export default function App() {
   // ==========================================================================
 
   const handleTestConnection = async () => {
-    setTestConnState({ status: 'loading', message: 'Testing connection...' });
-    const t0 = Date.now();
-    try {
-      await callGeminiJSON({
-        apiKey: state.settings.apiKey,
-        modelId: genModelId,
-        prompt: 'Return JSON {"ok": true, "message": "connected"}',
-        schema: {
-          type: 'OBJECT',
-          properties: { ok: { type: 'BOOLEAN' }, message: { type: 'STRING' } },
-          required: ['ok'],
-        },
-        temperature: 0,
-      });
-      const ms = Date.now() - t0;
-      setTestConnState({ status: 'success', message: `Connected to ${genModelId} (${ms}ms).` });
-    } catch (err) {
-      setTestConnState({ status: 'error', message: err.message || 'Connection failed.' });
-    }
+    setTestConnState({ status: 'loading', message: 'Testing connection...', results: [] });
+    const results = await testConnections(api);
+    const bad = results.filter((r) => !r.ok).length;
+    setTestConnState({ status: bad ? 'error' : 'success', message: bad ? `${bad} of ${results.length} failed.` : 'All active providers connected.', results });
   };
 
   // ==========================================================================
@@ -532,8 +521,8 @@ export default function App() {
       ].join('\n');
 
       setLoadingStatus(`Running Cross-Chapter Tie-In Audit with ${auditModelId}...`);
-      const raw = await callGeminiJSON({
-        apiKey: state.settings.apiKey,
+      const raw = await callModelJSON({
+        api,
         modelId: auditModelId,
         prompt,
         schema: TRAJECTORY_AUDIT_SCHEMA,
@@ -599,8 +588,8 @@ export default function App() {
       ].join('\n');
 
       setLoadingStatus(`Running Chapter Coherence Audit with ${auditModelId}...`);
-      const raw = await callGeminiJSON({
-        apiKey: state.settings.apiKey,
+      const raw = await callModelJSON({
+        api,
         modelId: auditModelId,
         prompt,
         schema: STORYLINE_AUDIT_SCHEMA,
@@ -675,7 +664,7 @@ export default function App() {
 
   const exportOutput = useMemo(() => {
     if (exportFormat === 'json') {
-      return JSON.stringify({ ...state, settings: { ...state.settings, apiKey: '' } }, null, 2);
+      return JSON.stringify({ ...state, settings: { ...state.settings, apiKey: '', anthropicKey: '', openaiKey: '' } }, null, 2);
     }
 
     const targetScenes =
@@ -814,7 +803,7 @@ export default function App() {
               data-testid="nav-settings"
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap text-slate-400 hover:text-slate-100 transition"
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${state.settings.apiKey ? (testConnState.status === 'success' ? 'bg-emerald-400' : 'bg-amber-400') : 'bg-rose-400'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${!keyGaps.length ? (testConnState.status === 'success' ? 'bg-emerald-400' : 'bg-amber-400') : 'bg-rose-400'}`} />
               <Settings className="w-3.5 h-3.5" />
               <span className="hidden md:inline">API Settings</span>
             </button>
@@ -889,9 +878,9 @@ export default function App() {
         {/* ================================================================ */}
         {view === 'pipeline' && activeChapter && (
           <>
-            {!state.settings.apiKey && (
+            {keyGaps.length > 0 && (
               <p className="mb-4 text-[11px] text-slate-400" data-testid="key-hint">
-                No Gemini API key yet. Open <button type="button" className="text-indigo-300 underline" onClick={() => setSettingsOpen(true)}>API Settings</button> to add one. Everything typed by hand works without it.
+                No {keyGaps.map((k) => PROVIDERS[k].label).join(' or ')} API key yet for the selected model. Open <button type="button" className="text-indigo-300 underline" onClick={() => setSettingsOpen(true)}>API Settings</button> to add one. Everything typed by hand works without it.
               </p>
             )}
             {activeChapter.pipeline.legacy && !activeChapter.pipeline.approved.break && (
@@ -1702,6 +1691,32 @@ export default function App() {
                 </div>
               </div>
 
+              {[
+                ['anthropicKey', 'Anthropic API Key (Claude)', 'sk-ant-...', 'anthropic-key'],
+                ['openaiKey', 'OpenAI API Key (ChatGPT)', 'sk-...', 'openai-key'],
+              ].map(([field, label, ph, tid]) => (
+                <div key={field}>
+                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1.5">
+                    {label} <span className="normal-case tracking-normal text-slate-500">(optional)</span>
+                  </label>
+                  <input
+                    type={showApiKey ? 'text' : 'password'}
+                    value={state.settings[field] || ''}
+                    data-testid={tid}
+                    onChange={(e) =>
+                      setState((prev) => ({
+                        ...prev,
+                        settings: { ...prev.settings, [field]: e.target.value },
+                      }))
+                    }
+                    placeholder={ph}
+                    autoComplete="off"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+              ))}
+              <p className="text-[11px] text-slate-500 -mt-3">Keys stay in this browser only. Each model below can use a different provider.</p>
+
               <div className="space-y-2">
                 <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">
                   Writer Model (Stage 4 drafts, rewrites and 5C punch-up)
@@ -1716,11 +1731,16 @@ export default function App() {
                   }
                   className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
                 >
-                  {MODEL_PRESETS.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
+                  {MODEL_GROUPS.map((g) => (
+                    <optgroup key={g.label} label={g.label}>
+                      {g.models.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.label}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
+                  <option value={CUSTOM_MODEL_OPTION.id}>{CUSTOM_MODEL_OPTION.label}</option>
                 </select>
                 {state.settings.genModelPreset === 'custom' && (
                   <input
@@ -1732,7 +1752,7 @@ export default function App() {
                         settings: { ...prev.settings, genCustomModel: e.target.value },
                       }))
                     }
-                    placeholder="Enter exact Gemini model ID"
+                    placeholder="Exact model ID (Gemini, claude-..., gpt-... or o3...)"
                     className="w-full bg-slate-950 border border-indigo-500/50 rounded-lg px-3 py-2 text-xs font-mono text-indigo-200 focus:outline-none"
                   />
                 )}
@@ -1752,11 +1772,16 @@ export default function App() {
                   }
                   className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
                 >
-                  {MODEL_PRESETS.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
+                  {MODEL_GROUPS.map((g) => (
+                    <optgroup key={g.label} label={g.label}>
+                      {g.models.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.label}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
+                  <option value={CUSTOM_MODEL_OPTION.id}>{CUSTOM_MODEL_OPTION.label}</option>
                 </select>
                 {state.settings.auditModelPreset === 'custom' && (
                   <input
@@ -1768,7 +1793,7 @@ export default function App() {
                         settings: { ...prev.settings, auditCustomModel: e.target.value },
                       }))
                     }
-                    placeholder="Enter exact Gemini audit model ID"
+                    placeholder="Exact audit model ID (Gemini, claude-..., gpt-... or o3...)"
                     className="w-full bg-slate-950 border border-violet-500/50 rounded-lg px-3 py-2 text-xs font-mono text-violet-200 focus:outline-none"
                   />
                 )}
@@ -1777,6 +1802,7 @@ export default function App() {
               <div className="flex items-center justify-between gap-3 pt-1">
                 <button
                   onClick={handleTestConnection}
+                  data-testid="test-connection"
                   disabled={testConnState.status === 'loading'}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white transition"
                 >
@@ -1788,19 +1814,25 @@ export default function App() {
                   Test Connection
                 </button>
                 {testConnState.status !== 'idle' && (
-                  <span
-                    className={`text-xs flex-1 text-right ${
-                      testConnState.status === 'success'
-                        ? 'text-emerald-400'
-                        : testConnState.status === 'error'
-                        ? 'text-rose-400'
-                        : 'text-slate-400'
-                    }`}
-                  >
-                    {testConnState.message}
+                  <span className="text-xs flex-1 text-right text-slate-400" data-testid="test-conn-summary">
+                    {testConnState.status === 'loading' ? testConnState.message : ''}
                   </span>
                 )}
               </div>
+              {testConnState.results.length > 0 && (
+                <ul className="space-y-1" data-testid="test-conn-results">
+                  {testConnState.results.map((r) => (
+                    <li
+                      key={`${r.provider}-${r.modelId}`}
+                      data-testid={`test-conn-${r.provider}`}
+                      className={`text-xs ${r.ok ? 'text-emerald-400' : 'text-rose-400'}`}
+                    >
+                      {r.ok ? '' : 'Failed: '}
+                      {r.message}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <div className="pt-4 border-t border-slate-800 space-y-2.5" data-testid="dials">
                 <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Global Comedy Dials</label>

@@ -13,6 +13,7 @@ const L = await lib('lint.js');
 const S = await lib('storage.js');
 const RUN = await lib('runners.js');
 const C = await lib('constants.js');
+const PRV = await lib('providers.js');
 
 let fails = 0;
 function check(ok, msg) {
@@ -540,6 +541,138 @@ console.log('\n# 7. Older project files still load');
   const by = (n) => merged.find((d) => d.name === n).content;
   check(by('workshop-and-map-spec.md') === 'NEW SPEC' && by('world-state-facts.md') === 'NEW FACTS', 'an untouched hosted copy follows the hosted file');
   check(by('comedy-bible.md') === 'my edit' && by('story-thread.md') === 'UPLOADED', 'an edited doc and an uploaded doc are never overwritten');
+}
+
+// ---------------------------------------------------------------------------
+console.log('\n# 12. Providers: routing by model, browser-safe calls, missing keys');
+{
+  const docs = realDocs();
+  const calls = [];
+  // One fake fetch for all three vendors. `reply` is what the model "says"; the vendor's own envelope is built here.
+  const fake = (reply, { fail = null } = {}) => {
+    calls.length = 0;
+    globalThis.fetch = async (url, init) => {
+      const body = JSON.parse(init.body);
+      calls.push({ url: String(url), headers: init.headers, body });
+      const u = String(url);
+      if (fail) return { ok: false, status: fail.status || 401, statusText: 'Unauthorized', json: async () => ({ error: { message: fail.message } }) };
+      const text = typeof reply === 'string' ? reply : JSON.stringify(reply);
+      if (u.includes('api.anthropic.com')) {
+        const tooled = Boolean(body.tools) && typeof reply !== 'string';
+        return { ok: true, json: async () => ({ content: tooled ? [{ type: 'tool_use', name: 'return_json', input: reply }] : [{ type: 'text', text }], stop_reason: 'end_turn' }) };
+      }
+      if (u.includes('api.openai.com')) return { ok: true, json: async () => ({ choices: [{ message: { content: text }, finish_reason: 'stop' }] }) };
+      return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) };
+    };
+  };
+  const realFetch = globalThis.fetch;
+
+  check(PRV.providerOf('claude-sonnet-5-5') === 'anthropic' && PRV.providerOf('claude-fable-5-2') === 'anthropic', 'claude-* models route to Anthropic');
+  check(['gpt-4o', 'gpt-4.1', 'o3-mini', 'chatgpt-4o-latest'].every((m) => PRV.providerOf(m) === 'openai'), 'gpt-*, o3-mini and chatgpt-* models route to OpenAI');
+  check(['gemini-4-neon', 'gemini-2.5-flash', 'something-custom', ''].every((m) => PRV.providerOf(m) === 'gemini'), 'every other id (and an empty one) stays on Gemini');
+  const presetIds = C.MODEL_GROUPS.flatMap((g) => g.models.map((m) => [g.label, m.id]));
+  check(C.MODEL_GROUPS.map((g) => g.label).join('|') === 'Gemini|Anthropic (Claude)|OpenAI (ChatGPT)' && presetIds.every(([g, id]) => PRV.providerOf(id) === ({ Gemini: 'gemini', 'Anthropic (Claude)': 'anthropic', 'OpenAI (ChatGPT)': 'openai' })[g]), 'every preset sits in the group of the vendor its id routes to');
+  check(C.MODEL_GROUPS[0].models.map((m) => m.id).slice(0, 3).join() === 'gemini-4-neon,gemini-4-carbon,gemini-4-hydrogen' && !presetIds.some(([, id]) => id === 'custom'), 'Gemini presets keep their order, Custom Model ID stays outside the groups');
+
+  // --- missing keys: a plain named error and NO request
+  fake({});
+  const noKeys = { apiKey: '', anthropicKey: '', openaiKey: '', genModelId: 'claude-sonnet-5-5', auditModelId: 'gpt-4o' };
+  const fullCh = fullChapter(3);
+  await throws(() => RUN.runBreak({ api: noKeys, vaultDocs: docs, chapters: [chapterWith(3)], chapter: chapterWith(3) }), /Missing OpenAI API Key\. Click API Settings/, 'Stage 1 on an OpenAI planner with no OpenAI key');
+  await throws(() => RUN.runDraft({ api: noKeys, vaultDocs: docs, chapter: fullCh, sceneKey: fullCh.scenes[0].id, dials: {}, bannedWords: [] }), /Missing Anthropic API Key\. Click API Settings/, 'Stage 4 on a Claude writer with no Anthropic key');
+  await throws(() => RUN.runDraft({ api: { ...noKeys, genModelId: 'gemini-4-neon' }, vaultDocs: docs, chapter: fullCh, sceneKey: fullCh.scenes[0].id, dials: {}, bannedWords: [] }), /Missing Gemini API Key\. Click API Settings/, 'Stage 4 on a Gemini writer with no Gemini key (unchanged message)');
+  await throws(() => PRV.callModelJSON({ api: { apiKey: 'g', anthropicKey: '   ' }, modelId: 'claude-haiku-5-5', prompt: 'x', schema: { type: 'OBJECT' } }), /Missing Anthropic API Key/, 'a blank (spaces only) key counts as missing');
+  check(calls.length === 0, 'no request was made in any missing-key stop');
+  check(PRV.missingKeys({ apiKey: 'g', genModelId: 'claude-opus-5-5', auditModelId: 'gemini-4-carbon' }).join() === 'anthropic' && PRV.missingKeys({ apiKey: 'g', anthropicKey: 'a', genModelId: 'claude-opus-5-5', auditModelId: 'gemini-4-carbon' }).length === 0, 'the key hint lists only the providers that the two selected models use');
+
+  // --- every stage routes to the vendor and the model of its role
+  const keys = { apiKey: 'G-KEY', anthropicKey: 'A-KEY', openaiKey: 'O-KEY' };
+  const ch1 = chapterWith(3);
+  const ch2 = P.applyOutline(P.approveStage(chapterWith(3), 'break'), [row(1), row(2, { mapId: 'jpark' }), row(3, { mapId: 'jpark' })], maps);
+  const ch3 = P.approveStage(ch2, 'outline');
+  const ch5 = fullChapter(3);
+  const locked = ch5.scenes.reduce((c, sc) => P.setSceneLock(c, sc.id, true), ch5);
+  const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
+  const stages = [
+    ['Stage 1 beats', 'audit', { beats: [{ header: 'Loft', bullets: ['Tom arrives.'], joins: [] }] }, (api) => RUN.runBreak({ api, vaultDocs: docs, chapters: [ch1], chapter: ch1 }), (r) => r.beats[0].header === 'Loft'],
+    ['Stage 2 outline', 'audit', { rows: rep(3, (i) => row(i)) }, (api) => RUN.runOutline({ api, vaultDocs: docs, chapters: [ch2], chapter: P.approveStage(chapterWith(3), 'break') }), (r) => r.rows.length === 3],
+    ['Stage 2 one row', 'audit', row(1, { title: 'Redo' }), (api) => RUN.runRow({ api, vaultDocs: docs, chapter: ch2, sceneKey: ch2.scenes[0].id }), (r) => r.row.title === 'Redo'],
+    ['Stage 3 summaries', 'audit', { summaries: rep(3, (i) => ({ sceneNumber: i, summary: `Summary ${i}.` })) }, (api) => RUN.runSummaries({ api, vaultDocs: docs, chapter: ch3 }), (r) => r.summaries.length === 3],
+    ['Stage 4 draft (text)', 'gen', 'Tom: [none] "Is the sky supposed to be purple?"\nTNB: [none] "Since Tuesday."', (api) => RUN.runDraft({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.lines.length === 2],
+    ['Stage 4 rewrite', 'gen', { patches: [{ lineNumber: 1, speaker: 'Tom', mood: 'none', text: 'Purple again?' }] }, (api) => RUN.runRewrite({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.patches.length === 1],
+    ['Stage 5B audit', 'audit', { issues: [] }, (api) => RUN.runAudit({ api, vaultDocs: docs, chapter: locked, sceneKey: locked.scenes[0].id }), (r) => Array.isArray(r.issues)],
+    ['Stage 5C punch-up', 'gen', { lines: [{ lineNumber: 1, mood: 'none', text: 'Purple again?' }, { lineNumber: 2, mood: 'none', text: 'Since Tuesday.' }] }, (api) => RUN.runPunchUp({ api, vaultDocs: docs, chapter: locked, sceneKey: locked.scenes[0].id, bannedWords: [] }), (r) => r.lines.length === 2],
+  ];
+  for (const [name, role, reply, run, ok] of stages) {
+    for (const [vendor, genId, auditId, host] of [['Anthropic', 'claude-opus-5-5', 'claude-haiku-5-5', 'api.anthropic.com/v1/messages'], ['OpenAI', 'gpt-4.1', 'gpt-4o', 'api.openai.com/v1/chat/completions'], ['Gemini', 'gemini-4-neon', 'gemini-4-carbon', 'generativelanguage.googleapis.com']]) {
+      fake(reply);
+      const r = await run({ ...keys, genModelId: genId, auditModelId: auditId });
+      const want = role === 'gen' ? genId : auditId;
+      const c = calls[0];
+      const model = vendor === 'Gemini' ? c.url.split('/models/')[1].split(':')[0] : c.body.model;
+      check(calls.length === 1 && c.url.includes(host) && model === want && ok(r), `${name}: ${vendor} ${role === 'gen' ? 'Writer' : 'Planner'} model ${want} goes to ${host.split('/')[0]} and the answer is read`);
+    }
+  }
+
+  // --- the exact requests
+  fake({ ok: true });
+  await PRV.callModelJSON({ api: keys, modelId: 'claude-sonnet-5-5', prompt: 'Return JSON', schema: { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' }, list: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['ok'] }, temperature: 1.4 });
+  let a = calls[0];
+  check(a.url === 'https://api.anthropic.com/v1/messages' && a.headers['x-api-key'] === 'A-KEY' && a.headers['anthropic-version'] === '2023-06-01' && a.headers['anthropic-dangerous-direct-browser-access'] === 'true', 'Anthropic: endpoint, x-api-key, anthropic-version and the direct-browser-access header');
+  check(a.body.max_tokens > 0 && a.body.temperature === 1 && a.body.messages[0].role === 'user' && a.body.tool_choice.name === 'return_json' && a.body.tools[0].input_schema.type === 'object' && a.body.tools[0].input_schema.properties.ok.type === 'boolean' && a.body.tools[0].input_schema.properties.list.items.type === 'string' && a.body.tools[0].input_schema.required[0] === 'ok', 'Anthropic: max_tokens, temperature capped at 1, and the stage schema forced as one tool with plain JSON Schema types');
+  check(!a.headers.Authorization && !JSON.stringify(a.body).includes('G-KEY'), 'Anthropic: no other key is sent');
+
+  fake({ ok: true });
+  await PRV.callModelJSON({ api: keys, modelId: 'gpt-4o', prompt: 'Return JSON', schema: { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' } }, required: ['ok'] }, temperature: 0.3 });
+  let o = calls[0];
+  check(o.url === 'https://api.openai.com/v1/chat/completions' && o.headers.Authorization === 'Bearer O-KEY' && o.body.model === 'gpt-4o' && o.body.temperature === 0.3, 'OpenAI: /v1/chat/completions, Bearer key, model and temperature');
+  check(o.body.response_format.type === 'json_schema' && o.body.response_format.json_schema.schema.type === 'object' && o.body.response_format.json_schema.schema.properties.ok.type === 'boolean', 'OpenAI: structured output with the stage schema in plain JSON Schema');
+  fake({ ok: true });
+  await PRV.callModelJSON({ api: keys, modelId: 'o3-mini', prompt: 'Return JSON', schema: { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' } } }, temperature: 0.3 });
+  check(!('temperature' in calls[0].body), 'OpenAI o-series: temperature is left out (those models reject it)');
+  fake('Tom: hi');
+  await PRV.callModelText({ api: keys, modelId: 'gpt-4.1', prompt: 'Write a scene', temperature: 0.75 });
+  check(!calls[0].body.response_format && calls[0].body.messages[0].content === 'Write a scene', 'OpenAI text calls (Stage 4 drafts) use no JSON mode');
+  fake('{"ok": true}');
+  const bare = await PRV.callModelJSON({ api: keys, modelId: 'gpt-4o', prompt: 'Give the answer', schema: null, temperature: 0 });
+  check(bare.ok === true && calls[0].body.response_format.type === 'json_object' && /JSON/.test(calls[0].body.messages[0].content), 'OpenAI JSON mode without a schema still says JSON in the prompt');
+
+  // --- the replies and their errors
+  fake('```json\n{"ok": true}\n```');
+  check((await PRV.callModelJSON({ api: keys, modelId: 'claude-sonnet-5-5', prompt: 'x', schema: null })).ok === true, 'a fenced JSON reply is read (Anthropic, no schema)');
+  fake({}, { fail: { status: 401, message: 'invalid x-api-key' } });
+  await throws(() => PRV.callModelJSON({ api: keys, modelId: 'claude-sonnet-5-5', prompt: 'x', schema: { type: 'OBJECT' } }), /^Anthropic API Error \(claude-sonnet-5-5\): invalid x-api-key/, 'an Anthropic error carries the vendor, the model and its message');
+  await throws(() => PRV.callModelJSON({ api: keys, modelId: 'gpt-4o', prompt: 'x', schema: { type: 'OBJECT' } }), /^OpenAI API Error \(gpt-4o\): invalid x-api-key/, 'an OpenAI error carries the vendor, the model and its message');
+  await throws(() => PRV.callModelText({ api: keys, modelId: 'gemini-4-neon', prompt: 'x' }), /^Gemini API Error \(gemini-4-neon\): invalid x-api-key/, 'a Gemini error is unchanged');
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ content: [], stop_reason: 'max_tokens' }) });
+  await throws(() => PRV.callModelJSON({ api: keys, modelId: 'claude-sonnet-5-5', prompt: 'x', schema: { type: 'OBJECT' } }), /Anthropic returned no JSON \(stop_reason: max_tokens\)/, 'an empty Anthropic reply is named');
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ choices: [{ message: { content: null, refusal: 'no' }, finish_reason: 'stop' }] }) });
+  await throws(() => PRV.callModelText({ api: keys, modelId: 'gpt-4o', prompt: 'x' }), /OpenAI returned no text \(refusal: no\)/, 'an OpenAI refusal is named');
+
+  // --- Test Connection: one line per provider in use
+  fake({ ok: true });
+  let res = await PRV.testConnections({ ...keys, genModelId: 'claude-sonnet-5-5', auditModelId: 'gpt-4o' });
+  check(res.length === 2 && res.every((r) => r.ok) && res.map((r) => r.provider).join() === 'anthropic,openai' && calls.length === 2, 'Test Connection tests the Writer provider and the Planner provider, one call each');
+  check(/Anthropic \(Claude\): connected to claude-sonnet-5-5 for Writer/.test(res[0].message) && /OpenAI \(ChatGPT\): connected to gpt-4o for Planner and Audit/.test(res[1].message), 'each status line names its provider, model and role');
+  fake({ ok: true });
+  res = await PRV.testConnections({ ...keys, genModelId: 'gpt-4o', auditModelId: 'gpt-4o' });
+  check(res.length === 1 && res[0].roles.join() === 'Writer,Planner and Audit' && calls.length === 1, 'one model used for both roles is tested once');
+  fake({ ok: true });
+  res = await PRV.testConnections({ ...keys, genModelId: 'gpt-4o', auditModelId: 'gpt-4.1' });
+  check(res.length === 2 && res.every((r) => r.provider === 'openai'), 'two models of one provider are each tested');
+  fake({ ok: true });
+  res = await PRV.testConnections({ apiKey: 'G', anthropicKey: '', openaiKey: 'O', genModelId: 'claude-opus-5-5', auditModelId: 'gemini-4-carbon' });
+  check(res.length === 2 && !res[0].ok && /Missing Anthropic API Key/.test(res[0].message) && res[1].ok && calls.length === 1, 'a provider with no key fails by name without a request; the other provider still connects');
+  fake({}, { fail: { message: 'Incorrect API key provided' } });
+  res = await PRV.testConnections({ ...keys, genModelId: 'gpt-4o', auditModelId: 'claude-haiku-5-5' });
+  check(res.every((r) => !r.ok) && /OpenAI API Error \(gpt-4o\): Incorrect API key/.test(res[0].message) && /Anthropic API Error \(claude-haiku-5-5\)/.test(res[1].message), 'a failed test reports the vendor error per provider');
+
+  // --- the keys live in the browser only
+  const hyd = S.hydrateState({ chapters: [], vaultDocs: [], settings: { apiKey: '', anthropicKey: '', openaiKey: '' } }, { apiKey: 'G', anthropicKey: 'A', openaiKey: 'O' });
+  check(hyd.settings.apiKey === 'G' && hyd.settings.anthropicKey === 'A' && hyd.settings.openaiKey === 'O', 'importing a project keeps all three keys already in this browser');
+  const fresh = S.createInitialState().settings;
+  check(fresh.anthropicKey === '' && fresh.openaiKey === '' && fresh.genModelPreset === 'gemini-4-neon' && fresh.auditModelPreset === 'gemini-4-carbon', 'new keys start empty and the defaults stay Gemini');
+  globalThis.fetch = realFetch;
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
