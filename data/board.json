@@ -22122,29 +22122,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-studioproviders1",
    "tag": "studioproviders1",
    "lane": "claude",
@@ -22175,6 +22152,29 @@
     "effort": "high (a new layer touching settings, every stage runner and the tests)",
     "text": "Read CLAUDE.md and the card c-studioproviders1 in data/board.json. Your first push is the commit board: start c-studioproviders1. Build provider adapters in tools/script-studio/src/lib/providers.js, rebuild script-studio/ with npm run build, run the three Script Studio tests, ship as studioproviders1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
