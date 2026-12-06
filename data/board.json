@@ -24245,6 +24245,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFYgkfzNsQRjqZaVtj",
+   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
+   "first": "2026-12-06T10:14:52-08:00",
+   "last": "2026-12-06T10:30:05-08:00",
+   "tags": [
+    "polishloop5d"
+   ],
+   "cards": [
+    "c-polishloop5",
+    "t-polish5-fix"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
@@ -24270,16 +24283,6 @@
    "tags": [],
    "cards": [
     "c-polishloop6"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFYgkfzNsQRjqZaVtj",
-   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "first": "2026-12-06T10:14:52-08:00",
-   "last": "2026-12-06T10:14:52-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop5"
    ]
   },
   {
@@ -29010,8 +29013,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "b12e0655758c725765646d0bf53df70bd6f31e4a",
- "synced_at": "2026-12-06T18:28:06+00:00",
+ "synced": "66ddd1020317d2a6f2b8e96f0d0f019069cbf57c",
+ "synced_at": "2026-12-06T18:30:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
