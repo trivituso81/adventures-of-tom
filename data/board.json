@@ -24155,29 +24155,6 @@
    "done": "2026-12-06"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-readcopy1",
    "tag": "readcopy1",
    "lane": "claude",
@@ -24209,6 +24186,29 @@
     "text": "Read CLAUDE.md and the card c-deliverylens1 in data/board.json. Your first push is the commit board: start c-deliverylens1. in tools/script-studio Stage 4: automatic sentiment-to-comp delivery routing with a Cadence-Not-Impersonation Rule (default), a per-line Delivery Lens selector (Auto, 10 archetype presets, Custom) used by Rewrite Unlocked Lines, the new Character-Filter Rule wording on the scene Rewrite Direction bar (already shipped as rewritedir1), everything shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as deliverylens1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "done": "2026-12-06"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
