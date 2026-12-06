@@ -11,6 +11,10 @@ Card c-polishloop6. Tom changed all six cards (t-polish6-1 to t-polish6-6), each
 - **Pictures:** batch-03 in `data/studio-requests.json`, 29 pictures of Tom and 8 things the game draws, $0.04 each (about $1.48, cap $1.63), on Tom card t-polish6-pics. Clips and cut-outs (22, about $7.92) come on the next card after the pictures are checked. Nothing was paid.
 - Tests: `beatsheet.py check` on all six, `eye.py check`, `loop_test.py`, `kit_test.py`, `board_check.py`, `studiogen.py --check`, `board_studio_test.py`, `smoke.py` (only the tag bump left, done by ship.py).
 
+## ntfix-closeup-ch4-story-test (2026-12-06): fixed the out-of-date chapter 4 close-up story test (a party banner after the chapter jump held the scene; the test now dismisses it). No game change.
+
+The test failed at 'reveal opens' because the jump to chapter 4 raises a party banner that holds every scene until dismissed (`partyBannerHeld`). The settle loop in `tools/closeup_ch4_story_test.py` now waits for it too. All three screen sizes pass.
+
 ## polishloop7b (2026-12-06): Star Baker's six beat sheets rewritten from Tom's notes and approved; next is the free staging pass
 
 Card c-polishloop7. Tom (02:01, one note for all six): "Hold the current Star Baker beat sheets until you apply this golden rule and the targeted fixes below, then go ahead with the free stand-in staging pass across all 6 moves (still $0 paid spend until the Vibe card)." Nothing was made or paid for, and no game file changed.

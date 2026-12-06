@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b2Start'); pg.wait_for_timeout(1500)
         pg.evaluate("()=>{ splash.active=false; document.getElementById('splash').hidden=true; window.__LE.chapterJump(4); }"); pg.wait_for_timeout(2000)
         for k in range(300):
-            if pg.evaluate("()=>!intro.active&&!dialog.active&&!transition"): break
+            if pg.evaluate("()=>!intro.active&&!dialog.active&&!transition&&!partyBannerHeld()"): break
             pg.keyboard.press('Enter'); pg.wait_for_timeout(90)
         check(name+': op registered',pg.evaluate("()=>typeof SCENE_OPS.ch4Reveal==='function'"))
         for which in ("visitor","coin","crew","phone"):
