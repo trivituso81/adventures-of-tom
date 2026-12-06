@@ -9284,7 +9284,7 @@
   {
    "id": "t-icf-play",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -9292,7 +9292,7 @@
    "next": "On your phone open the game, press RELOAD on the title screen and check the build chip says icfcount1 or a later name. Then ADMIN > BATTLE LAB > NEW 6: THE BIG ONE, play to Rose's turn and use Ice Cream Fling; then NEW 3: POND GRUMP AND MUDLING. Look at: the banner (1.5 s, with its new sound), the line starting as her mouth opens, the coloured scoops on her cone, the scoop pictures launching, dropping and stacking on the monster, the counts beside the monster growing with each scoop, the cone slam and ...and the cone!, and that it ends without a hang. Tap All good, or Something is wrong and say what you saw.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-06",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
     "opening": "\"ok i approved the images in the art library\""
@@ -9301,8 +9301,14 @@
     {
      "d": "2026-12-01",
      "t": "Made by icfcut1 (card c-icfcut)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good.",
+     "at": "2026-12-06T18:05:52.855Z"
     }
-   ]
+   ],
+   "done": "2026-12-06"
   },
   {
    "id": "t-lambyplay",
