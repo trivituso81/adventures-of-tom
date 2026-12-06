@@ -26250,18 +26250,6 @@
    "cards": [
     "c-guidestuck1"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFwddsN31hvgFthCzE",
-   "title": "Fix: Play the whole new menu on the Duo and iPhone",
-   "first": "2026-11-22T06:46:23Z",
-   "last": "2026-11-22T06:48:05Z",
-   "tags": [
-    "fix-menu4play-2"
-   ],
-   "cards": [
-    "c-fix-menu4play-2"
-   ]
   }
  ],
  "seen": {
@@ -26415,8 +26403,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "0708d71a67ce3470e8208c2c2b9380a00322256d",
- "synced_at": "2026-12-06T06:44:55+00:00",
+ "synced": "0e64a55c5cb1ec8c6a756ac7d7aeef336d645e14",
+ "synced_at": "2026-12-06T06:50:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
