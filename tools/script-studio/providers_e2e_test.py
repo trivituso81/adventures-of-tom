@@ -28,7 +28,7 @@ class Vendors:
         body = json.loads(r.post_data); self.anthropic.append({'headers': r.headers, 'body': body})
         prompt = body['messages'][0]['content']
         out = self.beats() if prompt.startswith('[STAGE 1: STORY BREAK]') else {'ok': True, 'message': 'connected'}
-        route.fulfill(status=200, headers=CORS, content_type='application/json', body=json.dumps({'content': [{'type': 'tool_use', 'name': 'return_json', 'input': out}], 'stop_reason': 'tool_use'}))
+        route.fulfill(status=200, headers=CORS, content_type='application/json', body=json.dumps({'content': [{'type': 'text', 'text': json.dumps(out)}], 'stop_reason': 'end_turn'}))
     def openai_route(self, route):
         r = route.request
         if r.method == 'OPTIONS': return route.fulfill(status=204, headers=CORS)
@@ -121,7 +121,7 @@ with sync_playwright() as p:
     T('prior-toggle').click(); T('prior-location').fill('The Square'); T('prior-party').fill('Tom')
     T('generate-beats').click(); pg.wait_for_selector('[data-testid=beat-card]', timeout=15000)
     req = v.anthropic[0]['body']
-    check(len(v.anthropic) == 1 and req['model'] == 'claude-sonnet-5-5' and req['messages'][0]['content'].startswith('[STAGE 1: STORY BREAK]') and req['tool_choice']['name'] == 'return_json' and req['tools'][0]['input_schema']['properties']['beats']['type'] == 'array', 'Stage 1 goes to Claude on the Planner model with the beat schema as a forced tool')
+    check(len(v.anthropic) == 1 and req['model'] == 'claude-sonnet-5-5' and req['messages'][0]['content'].startswith('[STAGE 1: STORY BREAK]') and 'tool_choice' not in req and 'tools' not in req and 'temperature' not in req and req['output_config']['format']['type'] == 'json_schema' and req['output_config']['format']['schema']['properties']['beats']['type'] == 'array', 'Stage 1 goes to Claude on the Planner model with the beat schema as structured output, no forced tool, no temperature')
     check(T('beat-card').count() == 1 and 'Tom reaches the loft' in ' '.join(T('beat-card').first.locator('input, textarea').evaluate_all('e => e.map(x => x.value)')) and not v.gemini and not v.openai, 'the Claude answer becomes a beat card; nothing went to Google or OpenAI')
 
     # keys never leave in an export

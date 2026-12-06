@@ -14,6 +14,7 @@ const S = await lib('storage.js');
 const RUN = await lib('runners.js');
 const C = await lib('constants.js');
 const PRV = await lib('providers.js');
+const AU = await lib('audits.js');
 
 let fails = 0;
 function check(ok, msg) {
@@ -558,8 +559,7 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
       if (fail) return { ok: false, status: fail.status || 401, statusText: 'Unauthorized', json: async () => ({ error: { message: fail.message } }) };
       const text = typeof reply === 'string' ? reply : JSON.stringify(reply);
       if (u.includes('api.anthropic.com')) {
-        const tooled = Boolean(body.tools) && typeof reply !== 'string';
-        return { ok: true, json: async () => ({ content: tooled ? [{ type: 'tool_use', name: 'return_json', input: reply }] : [{ type: 'text', text }], stop_reason: 'end_turn' }) };
+        return { ok: true, json: async () => ({ content: [{ type: 'text', text }], stop_reason: 'end_turn' }) };
       }
       if (u.includes('api.openai.com')) return { ok: true, json: async () => ({ choices: [{ message: { content: text }, finish_reason: 'stop' }] }) };
       return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) };
@@ -619,7 +619,10 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
   await PRV.callModelJSON({ api: keys, modelId: 'claude-sonnet-5-5', prompt: 'Return JSON', schema: { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' }, list: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['ok'] }, temperature: 1.4 });
   let a = calls[0];
   check(a.url === 'https://api.anthropic.com/v1/messages' && a.headers['x-api-key'] === 'A-KEY' && a.headers['anthropic-version'] === '2023-06-01' && a.headers['anthropic-dangerous-direct-browser-access'] === 'true', 'Anthropic: endpoint, x-api-key, anthropic-version and the direct-browser-access header');
-  check(a.body.max_tokens > 0 && a.body.temperature === 1 && a.body.messages[0].role === 'user' && a.body.tool_choice.name === 'return_json' && a.body.tools[0].input_schema.type === 'object' && a.body.tools[0].input_schema.properties.ok.type === 'boolean' && a.body.tools[0].input_schema.properties.list.items.type === 'string' && a.body.tools[0].input_schema.required[0] === 'ok', 'Anthropic: max_tokens, temperature capped at 1, and the stage schema forced as one tool with plain JSON Schema types');
+  check(a.body.model === 'claude-sonnet-5-5' && a.body.max_tokens > 0 && a.body.messages[0].role === 'user' && a.body.output_config.format.type === 'json_schema', 'Anthropic: model, max_tokens, and the stage schema sent as output_config.format json_schema');
+  const sch = a.body.output_config.format.schema;
+  check(sch.type === 'object' && sch.additionalProperties === false && sch.properties.ok.type === 'boolean' && sch.properties.list.items.type === 'string' && sch.required[0] === 'ok', 'Anthropic: the schema is plain JSON Schema with the object closed');
+  check(!('tools' in a.body) && !('tool_choice' in a.body) && !('temperature' in a.body) && !('top_p' in a.body) && !('top_k' in a.body) && !('thinking' in a.body), 'Anthropic 5.5: no tools, tool_choice, temperature, top_p, top_k or thinking even though a temperature was asked for')
   check(!a.headers.Authorization && !JSON.stringify(a.body).includes('G-KEY'), 'Anthropic: no other key is sent');
 
   fake({ ok: true });
@@ -636,6 +639,32 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
   fake('{"ok": true}');
   const bare = await PRV.callModelJSON({ api: keys, modelId: 'gpt-4o', prompt: 'Give the answer', schema: null, temperature: 0 });
   check(bare.ok === true && calls[0].body.response_format.type === 'json_object' && /JSON/.test(calls[0].body.messages[0].content), 'OpenAI JSON mode without a schema still says JSON in the prompt');
+
+  // --- the Anthropic request builder: valid for Claude 5.5 and Fable, never a forced tool
+  const SCHEMAS = { BEATS: PR.BEATS_SCHEMA, OUTLINE: PR.OUTLINE_SCHEMA, ROW: PR.ROW_SCHEMA, SUMMARIES: PR.SUMMARIES_SCHEMA, PATCH: PR.PATCH_SCHEMA, SCENE_AUDIT: PR.SCENE_AUDIT_SCHEMA, PUNCH: PR.PUNCH_SCHEMA, STORYLINE: AU.STORYLINE_AUDIT_SCHEMA, TRAJECTORY: AU.TRAJECTORY_AUDIT_SCHEMA };
+  const MODELS55 = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-fable-5-2'];
+  const BAD = ['tools', 'tool_choice', 'temperature', 'top_p', 'top_k', 'thinking', 'budget_tokens'];
+  const objectsClosed = (n) => (!n || typeof n !== 'object' ? true : Array.isArray(n) ? n.every(objectsClosed) : (n.type !== 'object' || n.additionalProperties === false) && Object.values(n).every(objectsClosed));
+  const FORBIDDEN = ['oneOf', 'allOf', 'not', '$ref', 'minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf', 'minLength', 'maxLength', 'minItems', 'maxItems', 'pattern'];
+  const hasKey = (n, keys) => (!n || typeof n !== 'object' ? false : Array.isArray(n) ? n.some((x) => hasKey(x, keys)) : Object.keys(n).some((k) => keys.includes(k)) || Object.values(n).some((x) => hasKey(x, keys)));
+  for (const model of MODELS55) {
+    for (const [name, schema] of Object.entries(SCHEMAS)) {
+      const req = PRV.buildAnthropicRequest({ modelId: model, prompt: 'Return JSON', schema, temperature: 0.7 });
+      const fmt = req.output_config?.format;
+      check(BAD.every((k) => !(k in req)) && req.tool_choice?.type !== 'tool' && req.tool_choice?.type !== 'any' && !req.messages.some((m) => m.role === 'assistant') && fmt?.type === 'json_schema' && objectsClosed(fmt.schema) && !hasKey(fmt.schema, FORBIDDEN) && fmt.schema.type === 'object', `${model} ${name}: structured output, no tools, no sampling parameters, every object closed, no unsupported keyword`);
+    }
+    const txt = PRV.buildAnthropicRequest({ modelId: model, prompt: 'Write a scene', temperature: 0.75, json: false });
+    check(BAD.every((k) => !(k in txt)) && !txt.output_config && !txt.system && txt.messages.length === 1, `${model}: a text call (Stage 4 draft) carries only the model, max_tokens and the prompt`);
+  }
+  check(PRV.buildAnthropicRequest({ modelId: 'claude-opus-5-5', prompt: 'x', schema: SCHEMAS.PATCH, effort: 'high' }).output_config.effort === 'high' && !('effort' in (PRV.buildAnthropicRequest({ modelId: 'claude-opus-5-5', prompt: 'x', schema: SCHEMAS.PATCH }).output_config || {})), 'effort goes in output_config.effort and only when asked for');
+  const legacy = PRV.buildAnthropicRequest({ modelId: 'claude-sonnet-4-5', prompt: 'x', schema: SCHEMAS.PATCH, temperature: 1.4 });
+  check(legacy.temperature === 1 && !('tool_choice' in legacy) && !('tools' in legacy), 'an older Claude id keeps its temperature (capped at 1), and still never gets a tool');
+  const messy = PRV.toAnthropicSchema({ type: 'OBJECT', properties: { n: { type: 'INTEGER', minimum: 1, maximum: 9 }, s: { type: 'STRING', minLength: 2, enum: ['a', 'b'] }, l: { type: 'ARRAY', minItems: 2, items: { type: 'OBJECT', properties: { x: { type: 'STRING' } } } } } });
+  check(messy.properties.n.minimum === undefined && messy.properties.n.maximum === undefined && messy.properties.s.minLength === undefined && messy.properties.s.enum.join() === 'a,b' && messy.properties.l.minItems === undefined && messy.properties.l.items.additionalProperties === false && messy.additionalProperties === false, 'numeric, length and size constraints are stripped, enums kept, nested objects closed');
+  for (const [why, schema] of [['oneOf', { type: 'OBJECT', properties: { a: { oneOf: [{ type: 'STRING' }, { type: 'INTEGER' }] } } }], ['a dynamic object with no named properties', { type: 'OBJECT' }], ['a $ref', { type: 'OBJECT', properties: { a: { $ref: '#/x' } } }]]) {
+    const req = PRV.buildAnthropicRequest({ modelId: 'claude-fable-5-2', prompt: 'x', schema, temperature: 0.2 });
+    check(!req.output_config && /valid JSON value only/.test(req.system) && BAD.every((k) => !(k in req)), `${why}: falls back to strict JSON in text, still no tools or temperature`);
+  }
 
   // --- the replies and their errors
   fake('```json\n{"ok": true}\n```');

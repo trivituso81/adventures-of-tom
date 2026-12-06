@@ -75,6 +75,67 @@ async function readJson(res) {
 // Anthropic (direct browser access)
 // ---------------------------------------------------------------------------
 
+// Claude 5.5 and later, and the Fable and Mythos tiers, reject temperature, top_p, top_k, assistant prefill and
+// thinking settings with a 400. Older Claude ids keep temperature. None of the others is ever sent.
+export function anthropicSamplingAllowed(modelId) {
+  const id = String(modelId || '').trim().toLowerCase();
+  if (/fable|mythos/.test(id)) return false;
+  const major = id.match(/(\d+)/);
+  return !(major && Number(major[1]) >= 5);
+}
+
+// Structured outputs take a subset of JSON Schema: every object closed with additionalProperties:false, and no numeric,
+// string-length or array-size constraints, oneOf, allOf, not or $ref. A schema outside that subset (or an object with no
+// named properties, a dynamic shape) returns null and the call falls back to JSON in plain text.
+const SCHEMA_DROP = new Set(['minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf', 'minLength', 'maxLength', 'pattern', 'format', 'minItems', 'maxItems', 'uniqueItems', 'default', 'propertyOrdering', 'nullable']);
+const SCHEMA_REFUSE = ['oneOf', 'allOf', 'not', '$ref', 'patternProperties'];
+
+export function toAnthropicSchema(schema) {
+  const walk = (node) => {
+    if (Array.isArray(node)) return node.map(walk);
+    if (!node || typeof node !== 'object') return node;
+    if (SCHEMA_REFUSE.some((k) => k in node)) throw new Error('unsupported');
+    const out = {};
+    for (const [k, v] of Object.entries(node)) {
+      if (SCHEMA_DROP.has(k)) continue;
+      if (k === 'properties' && v && typeof v === 'object') out.properties = Object.fromEntries(Object.entries(v).map(([name, sub]) => [name, walk(sub)]));
+      else if (k === 'items' || k === 'anyOf') out[k] = walk(v);
+      else out[k] = v;
+    }
+    if (out.type === 'object') {
+      if (!out.properties || !Object.keys(out.properties).length) throw new Error('unsupported');
+      out.additionalProperties = false;
+    }
+    return out;
+  };
+  try {
+    const out = walk(toJsonSchema(schema));
+    return out && out.type === 'object' ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+const JSON_ONLY = 'Reply with one valid JSON value only. No prose, no code fences.';
+
+// The one place an Anthropic request body is made (and the one the tests read). Never a tool or a tool_choice: a forced
+// tool is rejected by Claude 5.5 and Fable, so JSON comes from output_config.format, or from the prompt when the shape
+// cannot be expressed as a closed schema. `effort` ('low' | 'medium' | 'high') is the only reasoning control, and is
+// sent only when a caller asks for it.
+export function buildAnthropicRequest({ modelId, prompt, schema = null, temperature, effort = null, json = true }) {
+  const body = { model: String(modelId).trim(), max_tokens: ANTHROPIC_MAX_TOKENS, messages: [{ role: 'user', content: prompt }] };
+  if (typeof temperature === 'number' && anthropicSamplingAllowed(modelId)) body.temperature = Math.max(0, Math.min(1, temperature));
+  const config = {};
+  if (json) {
+    const closed = schema ? toAnthropicSchema(schema) : null;
+    if (closed) config.format = { type: 'json_schema', schema: closed };
+    else body.system = schema ? `${JSON_ONLY} It must match this JSON Schema: ${JSON.stringify(toJsonSchema(schema))}` : JSON_ONLY;
+  }
+  if (effort) config.effort = effort;
+  if (Object.keys(config).length) body.output_config = config;
+  return body;
+}
+
 async function anthropicRequest({ apiKey, modelId, body }) {
   const res = await fetch(ANTHROPIC_ENDPOINT, {
     method: 'POST',
@@ -84,7 +145,7 @@ async function anthropicRequest({ apiKey, modelId, body }) {
       'anthropic-version': ANTHROPIC_VERSION,
       'anthropic-dangerous-direct-browser-access': 'true',
     },
-    body: JSON.stringify({ model: modelId.trim(), max_tokens: ANTHROPIC_MAX_TOKENS, ...body }),
+    body: JSON.stringify(body),
   });
   const data = await readJson(res);
   if (!res.ok) {
@@ -93,29 +154,22 @@ async function anthropicRequest({ apiKey, modelId, body }) {
   return data;
 }
 
-const clampTemp = (t) => (typeof t === 'number' ? { temperature: Math.max(0, Math.min(1, t)) } : {});
+const anthropicText = (data) => (Array.isArray(data?.content) ? data.content : []).filter((b) => b.type === 'text').map((b) => b.text || '').join('').trim();
 
-export async function callAnthropicJSON({ apiKey, modelId, prompt, schema, temperature = 0.7 }) {
-  // Structured output: the answer is forced through one tool whose input schema is the stage's schema.
-  const body = { messages: [{ role: 'user', content: prompt }], ...clampTemp(temperature) };
-  if (schema) {
-    body.tools = [{ name: 'return_json', description: 'Return the answer as structured JSON that matches the schema.', input_schema: toJsonSchema(schema) }];
-    body.tool_choice = { type: 'tool', name: 'return_json' };
-  } else {
-    body.system = 'Reply with one valid JSON value only. No prose, no code fences.';
-  }
-  const data = await anthropicRequest({ apiKey, modelId, body });
-  const blocks = Array.isArray(data?.content) ? data.content : [];
-  const tool = blocks.find((b) => b.type === 'tool_use' && b.input && typeof b.input === 'object');
-  if (tool) return tool.input;
-  const text = blocks.filter((b) => b.type === 'text').map((b) => b.text || '').join('').trim();
+export async function callAnthropicJSON({ apiKey, modelId, prompt, schema, temperature, effort }) {
+  const data = await anthropicRequest({ apiKey, modelId, body: buildAnthropicRequest({ modelId, prompt, schema, temperature, effort }) });
+  const text = anthropicText(data);
   if (!text) throw new Error(`Anthropic returned no JSON (stop_reason: ${data?.stop_reason || 'Empty response'}).`);
-  return parseJsonLoose(text);
+  try {
+    return parseJsonLoose(text);
+  } catch {
+    throw new Error(`Anthropic returned JSON that could not be read (stop_reason: ${data?.stop_reason || 'unknown'}).`);
+  }
 }
 
-export async function callAnthropicText({ apiKey, modelId, prompt, temperature }) {
-  const data = await anthropicRequest({ apiKey, modelId, body: { messages: [{ role: 'user', content: prompt }], ...clampTemp(temperature) } });
-  const text = (Array.isArray(data?.content) ? data.content : []).filter((b) => b.type === 'text').map((b) => b.text || '').join('').trim();
+export async function callAnthropicText({ apiKey, modelId, prompt, temperature, effort }) {
+  const data = await anthropicRequest({ apiKey, modelId, body: buildAnthropicRequest({ modelId, prompt, temperature, effort, json: false }) });
+  const text = anthropicText(data);
   if (!text) throw new Error(`Anthropic returned no text (stop_reason: ${data?.stop_reason || 'Empty response'}).`);
   return text;
 }
@@ -171,22 +225,22 @@ export async function callOpenAIText({ apiKey, modelId, prompt, temperature }) {
 // The adapter the runners and the audits call
 // ---------------------------------------------------------------------------
 
-export async function callModelJSON({ api, modelId, prompt, schema, temperature }) {
+export async function callModelJSON({ api, modelId, prompt, schema, temperature, effort }) {
   const provider = providerOf(modelId);
   requireKey(api, provider);
   requireModel(modelId, provider);
   const args = { apiKey: keyFor(api, provider), modelId, prompt, schema, temperature };
-  if (provider === 'anthropic') return callAnthropicJSON(args);
+  if (provider === 'anthropic') return callAnthropicJSON({ ...args, effort });
   if (provider === 'openai') return callOpenAIJSON(args);
   return callGeminiJSON(args);
 }
 
-export async function callModelText({ api, modelId, prompt, temperature }) {
+export async function callModelText({ api, modelId, prompt, temperature, effort }) {
   const provider = providerOf(modelId);
   requireKey(api, provider);
   requireModel(modelId, provider);
   const args = { apiKey: keyFor(api, provider), modelId, prompt, temperature };
-  if (provider === 'anthropic') return callAnthropicText(args);
+  if (provider === 'anthropic') return callAnthropicText({ ...args, effort });
   if (provider === 'openai') return callOpenAIText(args);
   return callGeminiText(args);
 }

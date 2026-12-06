@@ -22363,7 +22363,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: Claude adapter fixes for 5.5 and Fable",
-   "next": "Fix the Anthropic calls in Script Studio for Claude 5.5 and Fable: no forced tool_choice (use output_config json_schema structured outputs, with a JSON-in-text fallback), no temperature, top_p or top_k on 5.5+ models, a request-builder unit test, Test Connection checked. Ship as studioclaude55fix1.",
+   "next": "Shipped as studioclaude55fix1: structured outputs, no forced tool, no sampling parameters on 5.5+ and Fable, builder unit test.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
