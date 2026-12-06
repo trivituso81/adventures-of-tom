@@ -14200,7 +14200,7 @@
    "id": "c-nt-closeup-ch2-test",
    "tag": "ntfix-closeup-ch2-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:closeup_ch2_test",
    "theme": "Tools",
@@ -14209,7 +14209,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukDkHT9bKmMtacdXnJk",
+    "url": "https://claude.ai/code/session_01RXeukDkHT9bKmMtacdXnJk",
     "opening": "not started"
    },
    "history": [
@@ -14225,6 +14225,14 @@
     {
      "d": "2026-12-06",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-closeup-ch2-test: the chapter 2 close-up test dismisses the party join banner before it plays its scene (test only, no game change)"
     }
    ],
    "prompt": {
@@ -14237,7 +14245,8 @@
     "text": "Read CLAUDE.md and the card c-nt-closeup-ch2-test in data/board.json with its history. Your first push is the commit board: start c-nt-closeup-ch2-test.\n\nThe night test run (tools/night/tests.json) found that the test closeup_ch2_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/closeup_ch2_test.py\n\nLast lines of its output:\nok   portrait: op registered\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/closeup_ch2_test.py\", line 33, in (module)\n    ok=pg.wait_for_function(\"()=)closeup.active&&closeup.reveal&&!dialog.active\",timeout=6000) is not None\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 21268, in wait_for_function\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-closeup-ch2-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-06T18:03:19+00:00"
+   "started_at": "2026-12-06T18:03:19+00:00",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-closeup-ch4-story-test",
@@ -22588,7 +22597,7 @@
    "changed": "2026-12-06",
    "blocks": [],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGrizTyha13tECTfS7",
+    "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
     "opening": "\"Start Tom's third Vibe, Star Baker (tom_baker), through the polish loop.\""
    },
    "history": [
@@ -22627,6 +22636,10 @@
     {
      "d": "2026-12-06",
      "t": "Rescue (Sonnet) read the card and commits: nothing after polishloop7b shipped, the staging pass had not begun. Chose START NEXT: it is Opus taste work, so the card goes back to Up next with its full prompt unchanged."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
     },
     {
      "d": "2026-12-06",
@@ -23313,6 +23326,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDkHT9bKmMtacdXnJk",
+   "title": "Fix the night test closeup_ch2_test",
+   "first": "2026-12-06T18:12:59Z",
+   "last": "2026-12-06T18:12:59Z",
+   "tags": [
+    "ntfix-closeup-ch2-test"
+   ],
+   "cards": [
+    "c-nt-closeup-ch2-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG44bJnVafgm3rSkT7",
    "title": "Fix the night test sfx_test",
    "first": "2026-12-06T18:08:15Z",
@@ -23371,6 +23396,16 @@
    "title": "Star Baker: beat sheets, then the polish loop",
    "first": "2026-12-06T18:02:06Z",
    "last": "2026-12-06T18:02:06Z",
+   "tags": [],
+   "cards": [
+    "c-polishloop7"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
+   "title": "Star Baker: beat sheets, then the polish loop",
+   "first": "2026-12-06T10:12:50-08:00",
+   "last": "2026-12-06T10:12:50-08:00",
    "tags": [],
    "cards": [
     "c-polishloop7"
@@ -28110,8 +28145,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "bf054ecf032148ea94f062e37578c9a8f35a2aa3",
- "synced_at": "2026-12-06T18:10:58+00:00",
+ "synced": "2b877d4fe185279818075a9534c47b8efe7054b0",
+ "synced_at": "2026-12-06T18:13:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
