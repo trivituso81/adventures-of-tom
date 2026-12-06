@@ -17974,10 +17974,11 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Also look at the enemy HUD under each monster (NEW 6 shows one big monster, NEW 22 three). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Back out and tap Double Team on the first menu (it opens once the Charge gauge holds 50 percent). Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Also look at the enemy HUD under each monster (NEW 6 shows one big monster, NEW 22 three). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
+    "Tap Double Team on the first menu to see the pair header and the two tiles; hold a tile to see its card.",
     "Press and hold a move to see its card; one tap uses a move.",
     "Tap All good, or Something is wrong with what to change."
    ],
@@ -20961,6 +20962,38 @@
     {
      "d": "2026-12-05",
      "t": "Tom (chat, 19:40): Add the Items screen to the radial battle menu in the Battle Lab. Two curved columns, Heal and Boost and Throw, in the Abilities style; one tap uses, hold for the card; the Combo list stays as it is."
+    }
+   ],
+   "after": "t-radialplay"
+  },
+  {
+   "id": "c-doubleteam1",
+   "tag": "doubleteam1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: Double Team screen",
+   "next": "Building: the first menu's Double Team entry as one radial column (pair header with both portraits, Bond rank and title, two move tiles: Double Team 50% and Super Double Team 100%), tap to use, tap and hold for the card; the Combo, Tag Team and Family Ruckus words become Double Team everywhere a player sees them. Then tests, 7 screenshots at 951 x 648 and desktop, and the ship.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Build the Double Team screen in the Battle Lab radial menu and rename the player-facing Combo and Tag Team words.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is approved but no code is written)",
+    "effort": "high (a new screen built in one session across the radial menu, the deck, the aim step and the shared ruckus name)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, then card c-doubleteam1 in data/board.json, engine/b3-radial.js, engine/b3-command.js, engine/b3-ruckus.js and section 5 of claude/battle-spec-v12.1.md. Double Team is one radial column in the first menu's style (pair header, two tiles: Double Team 50% and Super Double Team 100%), Battle Lab and wide screens only; rules, charge, costs and damage do not change. Run tools/battlecmd_test.py, the radial tests, node tools/b3-sim.js check and tools/smoke.py, ship doubleteam1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDjGwGM45bXdacRVrc",
+    "opening": "\"Build the Double Team menu in the Battle Lab radial menu.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 19:53): Build the Double Team menu in the Battle Lab radial menu. One radial column in the first menu's style with a pair header and two tiles (Double Team 50%, Super Double Team 100%); one tap uses, hold for the card; no player sees Combo, Tag Team or Family Ruckus."
     }
    ],
    "after": "t-radialplay"
