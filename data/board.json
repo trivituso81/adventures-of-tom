@@ -21345,6 +21345,37 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-radialstory1",
+   "tag": "radialstory1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial battle menu in every regular-game fight",
+   "next": "Turn the radial battle menu on for every story fight (map monsters, bosses, scripted fights) on wide screens, as the Battle Lab has it. Test, look at frames, ship as radialstory1.",
+   "prompt": {
+    "what": "Make every regular-game battle use the radial battle menu now finalized in the Battle Lab (wide screens: Duo unfolded sideways, desktop).",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: steps not written, small change across a few engine files)",
+    "effort": "medium (the gate is known: cfg.lab and cfg.radial in engine/b3-radial.js and b3-radial-dt.js)",
+    "text": "Read data/board.json and claude/handoff-rules.md, then work card c-radialstory1 (first push: board: start c-radialstory1). Make the radial menu show in story fights as it does in Battle Lab fights. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEUJ453hVnbjWx2YVg",
+    "opening": "\"i approve repo access for you to: update all battles in the regular game with the new battle menu ui\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (21:59): i approve repo access for you to: update all battles in the regular game with the new battle menu ui we've been finalizing in the battle lab"
+    }
+   ]
   }
  ],
  "sessions": [
