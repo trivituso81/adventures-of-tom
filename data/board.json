@@ -19597,7 +19597,7 @@
    "id": "c-scriptcaps1",
    "tag": "scriptcaps1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio: micro-scene caps, dialogue only, no transit",
    "next": "Done when live: Script Studio caps scenes at 6 spoken lines (8 once per chapter on the turning-point scene), bans narrator and action lines, skips in-transit scenes in Auto-Fill, Blueprint and Writer, and its Checker fails a draft that breaks any of these.",
@@ -19609,6 +19609,10 @@
     {
      "d": "2026-12-05",
      "t": "New card. Tom (12-05 17:21): patch Script Studio App.jsx with the v2 micro-scene rules: hard line caps, no narrator or action cutscenes, no in-transit scenes, Checker and chunk draft enforce the caps."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as scriptcaps1: Script Studio writes short video-game micro-scenes: line caps, dialogue only, no transit scenes, and a stricter Checker"
     }
    ],
    "chat": {
@@ -19623,10 +19627,23 @@
     "model": "Claude Sonnet 5.5",
     "effort": "medium (a surgical patch with tests)",
     "text": "Read CLAUDE.md and the card c-scriptcaps1 in data/board.json. Your first push is the commit board: start c-scriptcaps1. In tools/script-studio/src/App.jsx the scene line caps (6, and 8 once per chapter), the narrator and action ban, the transit skip and the Checker rules are in place; change them only on Tom's say, run npm run build in tools/script-studio, then python3 -I tools/script-studio/qa_test.py, epnote_test.py, audit_test.py, e2e_test.py and read_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDYBgFvEyprV6Jbq47",
+   "title": "Script Studio: micro-scene caps, dialogue only, no transit",
+   "first": "2026-12-05T17:33:13-08:00",
+   "last": "2026-12-05T17:33:42-08:00",
+   "tags": [
+    "scriptcaps1"
+   ],
+   "cards": [
+    "c-scriptcaps1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
@@ -24567,43 +24584,6 @@
    "cards": [
     "c-boppy-bigfish"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCcuQnfnZVh5HBEm78",
-   "title": "Fix the report backlog (1 open)",
-   "first": "2026-11-22T01:30:22Z",
-   "last": "2026-11-22T01:30:22Z",
-   "tags": [
-    "reports-2026-11-22b"
-   ],
-   "cards": [
-    "c-reports-11",
-    "c-reports-12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzkghj5rCZRHTUQAf",
-   "title": "Night cleanup: one bucket of cleanup every night",
-   "first": "2026-11-21T23:22:54Z",
-   "last": "2026-11-22T01:25:48Z",
-   "tags": [
-    "night"
-   ],
-   "cards": [
-    "c-night-clean"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEZdH8UYYeG9RP9wsa",
-   "title": "Fix the report backlog (1 open)",
-   "first": "2026-11-22T01:16:43Z",
-   "last": "2026-11-22T01:22:41Z",
-   "tags": [
-    "reports-2026-11-22"
-   ],
-   "cards": [
-    "c-reports-11"
-   ]
   }
  ],
  "seen": {
@@ -24757,8 +24737,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "94e834cf536320511a1e0a2c4a30c1f3cd6304a4",
- "synced_at": "2026-12-06T01:17:34+00:00",
+ "synced": "94ef663864f494d007fd6c9139aeacd6ab4dcef4",
+ "synced_at": "2026-12-06T01:33:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
