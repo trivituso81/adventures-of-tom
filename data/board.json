@@ -61,7 +61,7 @@
    "id": "c-enemyhud1",
    "tag": "enemyhud1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: enemy HUD from Tom's kit",
    "next": "Shipped enemyhud1: your enemy HUD row under every monster on the wide screens (plate, Composure, heart, Pet Peeve and status chips, +N with its panel). Waiting on your look: card t-radialplay.",
@@ -93,9 +93,14 @@
     {
      "d": "2026-12-05",
      "t": "Built enemyhud1; radial (new R11), layout (duo, desktop) and smoke pass. enemy-hud-mockup-v2.png was not in the zip."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as enemyhud1: the enemy HUD from your kit, one row under every monster"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-herocards1",
@@ -20748,6 +20753,44 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "first": "2026-12-05T13:00:14-08:00",
+   "last": "2026-12-05T19:45:02-08:00",
+   "tags": [
+    "radialmenu4",
+    "radialmenu5",
+    "turnhalo1",
+    "radialmenu6",
+    "radialmenu7",
+    "radialfix1",
+    "radialfix2",
+    "radialfix3",
+    "radialfix4",
+    "radialfix5",
+    "turnbar1",
+    "turnbar2",
+    "herocards1",
+    "enemyhud1"
+   ],
+   "cards": [
+    "c-radialmenu4",
+    "c-radialmenu5",
+    "c-turnhalo1",
+    "c-radialmenu6",
+    "c-radialmenu7",
+    "c-radialfix1",
+    "c-radialfix2",
+    "c-radialfix3",
+    "c-radialfix4",
+    "c-radialfix5",
+    "c-turnbar1",
+    "c-turnbar2",
+    "c-herocards1",
+    "c-enemyhud1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGhvAEnhTnMbvZS58e",
    "title": "Radial menu: Items screen",
    "first": "2026-12-05T19:43:34-08:00",
@@ -20768,43 +20811,6 @@
    ],
    "cards": [
     "c-polishloop4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
-   "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T19:27:26-08:00",
-   "tags": [
-    "radialmenu4",
-    "radialmenu5",
-    "turnhalo1",
-    "radialmenu6",
-    "radialmenu7",
-    "radialfix1",
-    "radialfix2",
-    "radialfix3",
-    "radialfix4",
-    "radialfix5",
-    "turnbar1",
-    "turnbar2",
-    "herocards1"
-   ],
-   "cards": [
-    "c-radialmenu4",
-    "c-radialmenu5",
-    "c-turnhalo1",
-    "c-radialmenu6",
-    "c-radialmenu7",
-    "c-radialfix1",
-    "c-radialfix2",
-    "c-radialfix3",
-    "c-radialfix4",
-    "c-radialfix5",
-    "c-turnbar1",
-    "c-turnbar2",
-    "c-herocards1",
-    "c-enemyhud1"
    ]
   },
   {
@@ -25759,8 +25765,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "a8add0b912a598c609a55001773d87c551070ec7",
- "synced_at": "2026-12-06T03:43:51+00:00",
+ "synced": "850680ddcabe5ffa6e85f785d8b02a7eb1b749bd",
+ "synced_at": "2026-12-06T03:45:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
