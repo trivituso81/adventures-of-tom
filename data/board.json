@@ -19560,6 +19560,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
+   "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
+   "first": "2026-12-05T11:11:06-08:00",
+   "last": "2026-12-05T16:54:57-08:00",
+   "tags": [
+    "voicemerge1205"
+   ],
+   "cards": [
+    "c-voicemerge-1205",
+    "c-voiceouch-1205"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -19693,18 +19706,6 @@
    "cards": [
     "c-geminiff1",
     "c-geminiff2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
-   "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
-   "first": "2026-12-05T11:11:06-08:00",
-   "last": "2026-12-05T11:15:55-08:00",
-   "tags": [
-    "voicemerge1205"
-   ],
-   "cards": [
-    "c-voicemerge-1205"
    ]
   },
   {
@@ -24686,8 +24687,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "bbdd6a150dcdf62cce8e42d310186a205eeb02e4",
- "synced_at": "2026-12-06T00:53:57+00:00",
+ "synced": "e0f3d6fb42def8a5f4f4304bd4e1f5f79c962b8a",
+ "synced_at": "2026-12-06T00:55:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
