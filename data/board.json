@@ -21220,6 +21220,29 @@
     "effort": "medium (the piece is small)",
     "text": "Read CLAUDE.md, the card c-studiopipe2 in data/board.json and tools/script-studio/README.md. Your first push is the commit board: start c-studiopipe2. Finish the three Stage 1 fixes in the card's history, run npm install and npm run build in tools/script-studio, then node tools/script-studio/pipeline_test.mjs and python3 -I on pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py and e2e_test.py in tools/script-studio, and ship with python3 tools/ship.py studiopipe2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47609638424",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
