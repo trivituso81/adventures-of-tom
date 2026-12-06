@@ -1,39 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|justin|Hey.",
-   "voice_id": "Pp9gl3BrnVq62dIWU2sx",
-   "fallback_ids": [],
-   "text": "[thick New York accent, shocked] Hey!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.8,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[thick New York accent, shocked] Hey!",
-   "at": 1796518053195,
-   "rid": "r1796518053195-62r"
-  },
-  {
-   "kind": "tts",
-   "line": "b|tom|See? This is why I pack extra.",
-   "voice_id": "cjVigY5qzO86Huf0OWal",
-   "fallback_ids": [],
-   "text": "[bragging, fast] See? This is why I pack extra.",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[bragging, fast] See? This is why I pack extra.",
-   "at": 1796518083441,
-   "rid": "r1796518083441-sec"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
