@@ -61,7 +61,7 @@
    "id": "c-enemyhud2",
    "tag": "enemyhud2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: enemy HUD v2 (storybook style)",
    "next": "Shipped enemyhud2: the enemy HUD from your kit v2 under every monster (cream plate, round pips, cracked heart, round chips, +N with its panel); v1 is deleted. Waiting on your look: card t-radialplay.",
@@ -93,9 +93,14 @@
     {
      "d": "2026-12-05",
      "t": "Built enemyhud2; radial, layout (duo, desktop) and smoke pass."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as enemyhud2: the enemy HUD rebuilt from your kit v2 (storybook style, matching the hero cards)"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-enemyhud1",
@@ -21283,6 +21288,46 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "first": "2026-12-05T13:00:14-08:00",
+   "last": "2026-12-05T20:51:01-08:00",
+   "tags": [
+    "radialmenu4",
+    "radialmenu5",
+    "turnhalo1",
+    "radialmenu6",
+    "radialmenu7",
+    "radialfix1",
+    "radialfix2",
+    "radialfix3",
+    "radialfix4",
+    "radialfix5",
+    "turnbar1",
+    "turnbar2",
+    "herocards1",
+    "enemyhud1",
+    "enemyhud2"
+   ],
+   "cards": [
+    "c-radialmenu4",
+    "c-radialmenu5",
+    "c-turnhalo1",
+    "c-radialmenu6",
+    "c-radialmenu7",
+    "c-radialfix1",
+    "c-radialfix2",
+    "c-radialfix3",
+    "c-radialfix4",
+    "c-radialfix5",
+    "c-turnbar1",
+    "c-turnbar2",
+    "c-herocards1",
+    "c-enemyhud1",
+    "c-enemyhud2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
    "title": "Make every character breathe and blink at the same rate",
    "first": "2026-12-04T22:44:26-08:00",
@@ -21323,45 +21368,6 @@
    "cards": [
     "c-studiopipe1",
     "c-studiopipe2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
-   "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T20:34:31-08:00",
-   "tags": [
-    "radialmenu4",
-    "radialmenu5",
-    "turnhalo1",
-    "radialmenu6",
-    "radialmenu7",
-    "radialfix1",
-    "radialfix2",
-    "radialfix3",
-    "radialfix4",
-    "radialfix5",
-    "turnbar1",
-    "turnbar2",
-    "herocards1",
-    "enemyhud1"
-   ],
-   "cards": [
-    "c-radialmenu4",
-    "c-radialmenu5",
-    "c-turnhalo1",
-    "c-radialmenu6",
-    "c-radialmenu7",
-    "c-radialfix1",
-    "c-radialfix2",
-    "c-radialfix3",
-    "c-radialfix4",
-    "c-radialfix5",
-    "c-turnbar1",
-    "c-turnbar2",
-    "c-herocards1",
-    "c-enemyhud1",
-    "c-enemyhud2"
    ]
   },
   {
@@ -26259,8 +26265,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "d8d4e470009a770fad3d9d2489c0458dc822d734",
- "synced_at": "2026-12-06T04:49:52+00:00",
+ "synced": "92c39c36ca528f505f241a0c1d5dc0b11e022452",
+ "synced_at": "2026-12-06T04:51:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
