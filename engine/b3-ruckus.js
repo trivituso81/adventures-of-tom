@@ -39,7 +39,7 @@ function b3RuckusMix(F,c,a,t,fl,hot) {
 }
 
 // ---------- The spends ----------
-const b3RuckusName=kind=>kind==='full'?'Super Tag Team':'Tag Team';   // the kind the player sees beside the pair's title (b3look: Tom's words of 11-22, the menu's)
+const b3RuckusName=kind=>kind==='full'?'Super Double Team':'Double Team';   // the kind the player sees beside the pair's title; the one source of the two names (doubleteam1, Tom 12-05: reverses the 12-04 Tag Team names)
 const b3RuckusCost=kind=>kind==='full'?B3_RULES.ruckus.full:B3_RULES.ruckus.doubleTeam;
 // The choices a Tag Team may take: a move aimed at a monster or a family member (Baby-Wipe Swipe) is only ever used on a monster here.
 const b3RkOpts=(F,x,S)=>b3Options(F,x,S).filter(o=>!o.no&&!(S.target==='either'&&o.ally));
@@ -60,7 +60,7 @@ function b3RuckusPlan(F,u,kind) {
     no=why=>Object.assign({ok:false,why,kind,cost,parts:[],foeOpts:[]},prow?{partner:pp,row:prow,rank:b3BondOf(F,u,pp),title:b3BondTitle(prow,b3BondOf(F,u,pp))}:null);
   if(F.over||!b3Alive(u)||u.side!=='party') return no('Only the family can use the '+b3RuckusName(kind)+'.');
   if(F.grant) return no('A free Skill is waiting. Take it first.');
-  if(F.ruckus<cost) return no('The Combos gauge is at '+F.ruckus+'%. '+b3RuckusName(kind)+' needs '+cost+'%.');
+  if(F.ruckus<cost) return no('The Double Team gauge is at '+F.ruckus+'%. '+b3RuckusName(kind)+' needs '+cost+'%.');
   const partner=b3TurnOrder(F).find(x=>x!==u);
   if(!partner||partner.side!=='party') return no('A monster is up next. '+b3RuckusName(kind)+' needs a family member next on the turn bar.');
   const row=b3BondRow(u.id,partner.id); if(!row) return no(u.name+' and '+partner.name+' have no Bond.');

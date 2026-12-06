@@ -26,13 +26,13 @@ const B3_STORY={
       {id:'skills',who:'grace',text:'▶ SKILLS cost Pep and hit harder. Tap the i beside a Skill to read what it does before you use it.'},
       {id:'peeve',who:'rose',text:'Tap a Mudling (or press I) to see what it can’t stand. A move of that flavor hits it where it hurts.'},
       {id:'support',who:'deedee',text:'Deedee’s support Skills heal and shield. Spend a little Pep on them before somebody gets low.',when:(F,u)=>F.party.some(p=>p.hp<p.maxHp*.75)},
-      {id:'ruckus',who:'*',text:'The RUCKUS bar (◀) fills as the family fights. At 50% two people can team up: a Tag Team.',when:(F)=>(F.ruckus||0)>=40}
+      {id:'ruckus',who:'*',text:'The Double Team bar fills as the family fights. At 50% two people can team up: Double Team.',when:(F)=>(F.ruckus||0)>=40}
     ],
     bigone:[
       {id:'pips',who:'*',text:'The Big One has 6 Composure pips. A move of a flavor it hates, Razzle or Racket, breaks one. At zero it is Flustered: it loses its turn’s plan and takes extra damage.'},
       {id:'crown',who:'*',text:'Deedee’s muffin tin is its crown: 15% more Attack and a little healing each turn. A Skill that strips a buff knocks it off.',when:(F)=>b3Live(F,'foe').some(f=>f.id==='bigone')},
       {id:'glare',who:'*',text:'It glared at someone. That person gets bitten on its next turn. Heal or shield them before it lands.',when:(F)=>F.foes.some(f=>f.mark)},
-      {id:'ruckusb',who:'*',text:'At 50% on the Combos gauge, two people can Tag Team. At 100% it’s a Super Tag Team: free Skills for both.',when:(F)=>(F.ruckus||0)>=50}
+      {id:'ruckusb',who:'*',text:'At 50% on the Double Team gauge, two people can use Double Team. At 100% it’s a Super Double Team: free Skills for both.',when:(F)=>(F.ruckus||0)>=50}
     ],
     // ---- Chapter 2 (stage 17a): Tom, TNB and Nara in Los Angeles. A fight's tips are keyed by the `tut` name its scene step uses. ----
     ch2lawn:[
@@ -335,7 +335,7 @@ const NS_CHARGING=(F,id)=>F.foes.some(f=>f.charge&&(!id||f.id===id));
 B3_STORY.tips.nsGremlin=[
   {id:'peeve',who:'tom',text:'Tom’s turn. Sprinkle Gremlins can’t stand Sizzle or Drench. Tap one (or press I) to check, then use a Skill of that flavor.'},
   {id:'spray',who:'grace',text:'A gremlin’s Sprinkle Spray hits everyone and dazzles them. Keep somebody’s Pep up and heal whoever drops low.',when:(F)=>F.party.some(p=>p.hp<p.maxHp*.7)},
-  {id:'ruckus',who:'*',text:'The RUCKUS bar (◀) fills as the family fights. At 50% two people can team up: a Tag Team.',when:(F)=>(F.ruckus||0)>=40}
+  {id:'ruckus',who:'*',text:'The Double Team bar fills as the family fights. At 50% two people can team up: Double Team.',when:(F)=>(F.ruckus||0)>=40}
 ];
 B3_STORY.tips.nsSlug=[
   {id:'elite',who:'tom',text:'The Slushie Slug is an Elite: 4 Composure pips. It can’t stand Sizzle or Razzle and shrugs off Drench, so skip Drench.'},

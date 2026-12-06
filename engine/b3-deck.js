@@ -96,6 +96,7 @@ const b3AimOpt=()=>{ const e=b3Entry(); return e?(e.opts.find(o=>o.key===B3.aimK
 // Everyone the aim is on, for the picture's marker (engine/b3-play.js b3Draw): the keys of the aimed option's units.
 function b3AimUnits() {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||B3.look) return [];
+  const all=typeof b3dtAimAll==='function'?b3dtAimAll():null; if(all) return all;   // doubleteam1: Super Double Team marks every monster
   const o=b3AimOpt(); return o?o.units.map(u=>u.key):[];
 }
 function b3AimStep(d) {
@@ -206,6 +207,7 @@ function b3Back() {
 // I and the pad's Y: the full list for the monster on the plate, else for the member whose turn it is.
 function b3IKey() {
   if(B3.sheet) { b3Back(); return; }
+  if(typeof b3dtDetails==='function'&&b3dtDetails()) return;   // doubleteam1: in the Double Team column the details key shows the tile's card
   if(B3.ui==='deck'&&B3.actor) b3OpenSheet(B3.look||B3.actor.key);
 }
 

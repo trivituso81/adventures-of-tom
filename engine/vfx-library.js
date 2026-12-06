@@ -499,7 +499,7 @@ function vlGym(g,x,y,u,z,p){ p=vlP(p,{mode:'gym_pyro',composureCap:4}); const H=
     g.fillStyle='#fefce8'; g.strokeStyle='#92400e'; g.lineWidth=2.4; g.beginPath(); g.moveTo(0,-20); g.quadraticCurveTo(-18,-30,-34,-22); g.lineTo(-34,16); g.quadraticCurveTo(-18,8,0,18); g.quadraticCurveTo(18,8,34,16); g.lineTo(34,-22); g.quadraticCurveTo(18,-30,0,-20); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0,-20); g.lineTo(0,18); g.stroke();   // the open storybook
     g.fillStyle='#ef4444'; g.strokeStyle='#7f1d1d'; g.beginPath(); g.moveTo(0,-4); g.bezierCurveTo(-14,-18,-26,-2,0,14); g.bezierCurveTo(26,-2,14,-18,0,-4); g.closePath(); g.fill(); g.stroke();   // a heart
     for(let i=0;i<cap;i++){ const o=i-(cap-1)/2; g.fillStyle='#fde047'; g.strokeStyle='#92400e'; g.lineWidth=2; vlStar(g,o*21,-86+Math.abs(o)*5,10,4.2,5,0); g.fill(); g.stroke(); } g.restore();   // composureCap stars
-    vlText(g,'SUPER TAG TEAM',cx,cy+90*s,17*z/1.8,'#fef3c7','#312e81'); }
+    vlText(g,b3RuckusName('full').toUpperCase(),cx,cy+90*s,14*z/1.8,'#fef3c7','#312e81'); }
   else { const ru=vlEase(vlClamp(u/.3,0,1)), by=VL_HT*.58; vpObject(g,'gym-bleachers',VL_W*.5,by+20*z+(1-ru)*60*z,VL_W*.8,{alpha:a*ru});   // the painted neon gym bleachers with the crest (art/vfx/gym-bleachers.webp, vfxpaint3) rise at the back
     if(u>.22){ for(const fx of [VL_W*.16,VL_W*.84]) vpDraw(g,'gym-pyro',fx,by-40*z,190*z,vlClamp((u-.22)/.6,0,1),{alpha:a}); }   // pyro: painted firework bursts either side (art/vfx/gym-pyro.webp)
   }

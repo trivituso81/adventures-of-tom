@@ -75,7 +75,7 @@ function b3rTile(state,wells) {
 // Wanted on this render? (b3RenderList asks before drawing its own list.)
 function b3RadWant(g) {
   if(!g||g.mode!=='wide'||!B3SB.on||!B3.F||!B3.cfg||!B3.cfg.lab||!B3.cfg.radial) return false;
-  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.actor||(B3.menu!=='moves'&&B3.menu!=='cmd'&&B3.menu!=='items')) return false;
+  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.actor||(B3.menu!=='moves'&&B3.menu!=='cmd'&&B3.menu!=='items'&&B3.menu!=='combo')) return false;
   if(b3Granted()===B3.actor) return false;   // a free Skill's list keeps the storybook list
   try { if(localStorage.getItem('aot-b3-radial')==='off') return false; } catch(e) {}
   return true;
@@ -148,6 +148,7 @@ function b3RadPeek(i) {
 }
 // One tap on a move pill: use it. Aimed at the monster tapped before, when the move can reach it.
 function b3RadTap(i) {
+  if(B3.menu==='combo') return b3dtTap(i);   // doubleteam1
   if(B3.menu==='items') { b3RadItemTap(i); return; }
   if(B3RAD.swallow) { B3RAD.swallow=false; return; }
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
@@ -428,6 +429,7 @@ function b3rCmdPill(k,i) {
 }
 
 function b3RenderRadial(g) {
+  if(B3.menu==='combo') return b3RenderDT(g);   // doubleteam1: engine/b3-radial-dt.js
   const el=b3RadEl(); if(!el) return;
   const u=B3.actor,fa=b3StoryFamBoxes(g)[u.key]; if(!fa) { b3RadHide(); return; }
   const cmd=B3.menu==='cmd',its=B3.menu==='items',mkey=u.key+(cmd?':cmd':its?':items':':moves'),fresh=B3RAD.shownFor!==mkey;

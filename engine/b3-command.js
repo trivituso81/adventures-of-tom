@@ -92,6 +92,7 @@ function b3CmdState(k) {
 const b3MenuOpen=()=>B3.active&&battle.state==='command'&&B3.ui==='deck'&&!!B3.actor;
 function b3CmdPick(k) {
   if(!b3MenuOpen()||B3.menu!=='cmd') return;
+  if(k==='combo'&&typeof b3dtOpen==='function'&&b3dtOpen()) return;   // doubleteam1: the radial menu's Double Team screen opens whatever the gauge says (a tile that cannot be used is inspected)
   const st=b3CmdState(k); if(!st.ok) { b3Nope(st.why); return; }
   B3.cmdSel=B3_CMD.indexOf(k);
   if(k==='guard') { const S=b3GuardSkill(); B3.say=B3.actor.name+' guards.'; b3Sfx('select'); b3Commit(S.id,B3.actor.key); return; }

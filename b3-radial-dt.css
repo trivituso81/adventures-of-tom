@@ -1,0 +1,82 @@
+/* b3-radial-dt.css: the Double Team screen of the radial menu (engine/b3-radial-dt.js, card c-doubleteam1). All sizes are design pixels of #b3-bar.
+   A tile is the Abilities tile art drawn at .55 of the mockup's pixels (the Abilities tile is .39): the visible tile (the .rp box) is 283 x 68, the art layers
+   299.2 x 80.85 starting 6.05 px right and 4.95 px down of the box. Regions (box pixels): the flavor well 4..66, the words 68..212, the Charge cap 223..273. */
+#b3-rad .rp.dt{--dt-ink:#1E2240;--dt-soft:#5B4A3B;--dt-gold:#E2AB4C}
+#b3-rad .rp.dt>i{left:-6.05px;top:-4.95px;width:299.2px;height:80.85px}
+#b3-rad .rp.dt>.gl{display:block;opacity:.5}
+#b3-rad .rp.dt.sup>.gl{opacity:1}
+#b3-rad .rp.dt.off>.gl{display:none}
+/* the gold edge: Double Team a warm one, Super Double Team a richer one with a wider glow */
+#b3-rad .rp.dt.on{filter:drop-shadow(0 0 2px rgba(226,171,76,.95)) drop-shadow(0 0 5px rgba(226,171,76,.45))}
+#b3-rad .rp.dt.on.sup{filter:drop-shadow(0 0 2.5px #E8B64A) drop-shadow(0 0 7px rgba(255,205,96,.8)) drop-shadow(0 0 12px rgba(255,214,120,.4))}
+#b3-rad .rp.dt.on.hi{filter:drop-shadow(0 0 5px #ffe3b0) drop-shadow(0 0 3px #E8B64A) drop-shadow(0 0 9px rgba(255,205,96,.7))}
+#b3-rad .rp.dt.off{filter:none}
+#b3-rad .rp.dt.off.hi{filter:drop-shadow(0 0 4px #ffe3b0) drop-shadow(0 0 2px #e9b48f)}
+#b3-rad .rp.dt .hands{position:absolute;left:138px;top:6px;width:56px;height:56px;opacity:.2;pointer-events:none;filter:sepia(1) saturate(4) hue-rotate(-12deg) brightness(.85)}
+#b3-rad .rp.dt.off .hands{opacity:.12;filter:grayscale(1)}
+#b3-rad .rp.dt.off .rays{opacity:.4}
+#b3-rad .rp.dt .rays{position:absolute;left:0;top:0;width:283px;height:68px;pointer-events:none;overflow:visible}
+/* the flavor well: the two halves in resolution order with a drawn arrow between them */
+#b3-rad .rp.dt .wl.dtw{left:0;top:0;width:70px;height:68px}
+#b3-rad .rp.dt .wl img.cr{width:21px;height:21px;filter:drop-shadow(0 1px 0 rgba(20,20,40,.4))}
+#b3-rad .rp.dt .wl img.cr:first-of-type{left:8px;top:7px}
+#b3-rad .rp.dt .wl img.cr:last-of-type{left:40px;top:37px}
+#b3-rad .rp.dt .wl img.cr.one{left:20px;top:19px;width:30px;height:30px}
+#b3-rad .rp.dt .wl .ar{position:absolute;left:25px;top:25px;width:20px;height:14px;transform:rotate(45deg);filter:drop-shadow(0 1px 0 rgba(20,20,40,.45))}
+#b3-rad .rp.dt.off .wl img.cr{opacity:.85}
+/* the words */
+#b3-rad .rp.dt .nm{left:69px;top:3px;width:145px;height:62px}
+#b3-rad .rp.dt .nm b{padding:0;font:700 italic 17px/1.08 var(--r3-cond);color:var(--dt-ink);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+#b3-rad .rp.dt .nm i{display:block;font-style:normal;font-family:var(--r3-cond);letter-spacing:-.05px}
+#b3-rad .rp.dt .nm i.dsc{font-weight:700;font-size:12.5px;line-height:1.12;color:var(--dt-soft)}
+#b3-rad .rp.dt .nm i.ef{margin-top:1px;font-weight:600;font-size:12px;line-height:1.1;color:#2E3358;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#b3-rad .rp.dt .nm i.why{margin-top:1px;font-weight:700;font-size:12.5px;line-height:1.1;color:var(--r3-red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#b3-rad .rp.dt.off .nm b{color:#3D3B45}
+#b3-rad .rp.dt.off .nm i.dsc{color:#4A4852}
+#b3-rad .rp.dt.off .nm i.ef{color:#4A4852;-webkit-line-clamp:1}
+#b3-rad .rp.dt.off .nm i.why{color:#8E1B14}
+/* the Charge cost */
+#b3-rad .rp.dt .cp{left:222px;top:5px;width:52px;height:58px}
+#b3-rad .rp.dt .cp b{font:900 19px/.95 var(--s-disp);letter-spacing:-.2px}
+#b3-rad .rp.dt .cp i{margin-top:2px;font:800 10.5px/1 var(--s-disp);font-style:normal;letter-spacing:.2px}
+#b3-rad .rp.dt.sup .cp b{font-size:16.5px;color:#FFE9A8;text-shadow:0 0 5px rgba(255,205,96,.85),0 1px 1px rgba(10,12,30,.6)}
+#b3-rad .rp.dt.off .cp{color:#E4E2E6}
+#b3-rad .rp.dt.flash{animation:b3dt-flash .9s ease-out 1}
+@keyframes b3dt-flash{0%{filter:brightness(1.9) drop-shadow(0 0 16px #fff4b8) drop-shadow(0 0 6px #ffd96e)}60%{filter:brightness(1.25) drop-shadow(0 0 9px rgba(255,226,140,.85))}100%{filter:none}}
+#b3-rad .dtn{padding:3px 9px 4px;box-sizing:border-box;border-radius:7px;background:#F6E2CC;color:#8E1B14;font:700 italic 12.5px/1.15 var(--r3-cond);box-shadow:0 0 0 2px #E9B48F,0 1px 3px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+
+/* the pair header: the first menu's nameplate with two portrait frames (the badge's cream and navy), both names, and in the gold strip the Bond stars and the title */
+#b3-rad .hd.pair .pfs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#b3-rad .hd.pair .pf{position:absolute;top:5px;width:31px;height:35px;box-sizing:border-box;border:2.5px solid #2E3358;border-radius:6px;background:#F6E2CC;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 3px rgba(10,12,30,.5)}
+#b3-rad .hd.pair .pf:nth-child(1){left:5px;transform:rotate(-9deg)}
+#b3-rad .hd.pair .pf:nth-child(2){left:38px;transform:rotate(5deg)}
+#b3-rad .hd.pair .pf img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#b3-rad .hd.pair .pf b{font:800 italic 22px/1 var(--r3-disp);color:#2E3358}
+#b3-rad .hd.pair .hn{left:76px;top:8px;width:162px;height:30px;font-size:23px}
+#b3-rad .hd.pair .hn.sm{font-size:19px}
+#b3-rad .hd.pair .hn.xs{font-size:16px}
+#b3-rad .hd.pair .hsx{left:20px;top:39px;max-width:246px;padding-right:10px}
+#b3-rad .hd.pair .hsx i{font-size:12.5px;letter-spacing:-.1px}
+#b3-rad .hd.pair .hsx i.sm{font-size:11.5px}
+#b3-rad .hd.pair .hsx i.xs{font-size:10.5px;letter-spacing:-.2px}
+#b3-rad .hd.pair .hsx.none{min-width:0}
+#b3-rad .hd.pair .hsx.none i{padding:0 4px}
+
+/* the card: wider than an Abilities card (the sections need the room); long cards scroll */
+#b3-rad .dtcw{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#b3-rad .dtc{padding:3px 5px 3px}
+#b3-rad .dtc .cwl img{width:19px;height:19px}
+#b3-rad .dtc .cwl{width:48px}
+#b3-rad .dtc .cn i{font-size:12px}
+#b3-rad .dtc .cd{font-size:11px;line-height:1.15}
+#b3-rad .dtc .cs{margin-top:2px;padding:1px 6px 2px;border-radius:7px;background:rgba(246,226,203,.55);box-shadow:inset 0 0 0 1px rgba(142,100,40,.35)}
+#b3-rad .dtc .cs h4{margin:0;font:800 11px/1.1 var(--s-disp);letter-spacing:.5px;text-transform:uppercase;color:#8d6a22}
+#b3-rad .dtc .cs ul{margin:0;padding:0 0 0 11px}
+#b3-rad .dtc .cs li{letter-spacing:-.1px}
+#b3-rad .dtc .cs li{margin:0;font:500 11px/1.13 var(--s-text);color:#3b220f}
+#b3-rad .dtc .cs li b{font:800 11px/1.13 var(--s-disp);color:#2f1806}
+#b3-rad .dtc .rtap{margin-top:3px;font-size:11.5px}
+#b3-rad .dtc .cdv{margin:2px 0 1px}
+
+/* the first menu's Double Team pill: the word is longer than Moves or Guard, so it is smaller */
+#b3-rad .rp.cmd.k-combo .nm b{font-size:19px;white-space:nowrap}

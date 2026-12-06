@@ -1,7 +1,7 @@
 # tools/battlecmd_test.py: the battle command menu (battlecmd1, Tom 2026-12-02; claude/battlecmd-plan.md).
 # Plays Battle Lab fights and checks, in the real game:
-#   C1  a turn opens on the five ribbons (Moves, Combo, Items, Guard, Escape) with "<Name>'s turn!", nothing highlighted, no move row shown
-#   C2  Combo is greyed with "Needs 50%" below 50%, opens the Combo list at 50% or more; a Combo bar mark opens the Combo list too
+#   C1  a turn opens on the five ribbons (Moves, Double Team, Items, Guard, Escape) with "<Name>'s turn!", nothing highlighted, no move row shown
+#   C2  Double Team is greyed with "Needs 50%" below 50%, opens the Double Team list at 50% or more; a Double Team bar mark opens it too
 #   C3  Moves opens the move list (no Combo or item rows in it), Back and Esc return to the ribbons
 #   C4  Items lists the Lab bag by kind with counts; a heal on a hurt member heals that many HP, takes one from the bag and ends the turn
 #   C5  an item that would do nothing is greyed with the reason (everyone full: Heal; nobody knocked out: Revive)

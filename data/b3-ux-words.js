@@ -65,7 +65,7 @@ const B3_FORECAST={
   frontRow:'Front',
   none:'None',
   pepWord:'Pep',
-  combos:'Combos',
+  combos:'Double Team',   // doubleteam1: the gauge's name (it was Combos)
   turns:'Turns',
   round:'Round',
   withP:'With {p}',
@@ -73,9 +73,9 @@ const B3_FORECAST={
   details:'Details',
   exit:'Exit',
   winNow:'Win now',
-  group:{ruckus:'Combos',main:'Primary',pocket:'Secondary',any:'Anyone'},
+  group:{ruckus:'Double Team',main:'Primary',pocket:'Secondary',any:'Anyone'},
   free:'Free',
-  badge:{basic:'Basic',combo:'Combo',any:'Anyone',free:'Free'},   // the badges on the list's wooden spine (card c-b3port2)
+  badge:{basic:'Basic',combo:'Double Team',any:'Anyone',free:'Free'},   // the badges on the list's wooden spine (card c-b3port2)
   weak:'Weak!',
   keysHint:'Up and down: move. Left and right: aim. Enter: use.',
   moreBelow:'More below',

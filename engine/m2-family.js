@@ -73,9 +73,9 @@ const m2Outs=()=>extras().filter(x=>canLeave(x)&&!(typeof benchNever==='function
 
 function m2RuckusFoot() {
   const p=m2RuckusPct();
-  return '<div class="m2-foot"><div class="m2-ruck-box"><div class="m2-ruck-head"><b>Combos</b><span><b>'+p+'%</b></span></div>'+
-    '<div class="m2-gauge" role="img" aria-label="Combos '+p+' percent. Tag Team at 50, Super Tag Team at 100"><i style="width:'+p+'%"></i><u class="m50"></u><u class="m100"></u></div>'+
-    '<div class="m2-marks"><span style="left:calc(50% - 38px)">Tag Team</span><span style="right:0">Super Tag Team</span></div></div></div>';
+  return '<div class="m2-foot"><div class="m2-ruck-box"><div class="m2-ruck-head"><b>'+b3RuckusName('double')+'</b><span><b>'+p+'%</b></span></div>'+
+    '<div class="m2-gauge" role="img" aria-label="'+b3RuckusName('double')+' '+p+' percent. '+b3RuckusName('double')+' at 50, '+b3RuckusName('full')+' at 100"><i style="width:'+p+'%"></i><u class="m50"></u><u class="m100"></u></div>'+
+    '<div class="m2-marks"><span style="left:calc(50% - 38px)">'+b3RuckusName('double')+'</span><span style="right:0">'+b3RuckusName('full')+'</span></div></div></div>';
 }
 
 function m2FamilyBody(d) {
