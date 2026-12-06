@@ -22443,29 +22443,6 @@
    "done": "2026-12-06"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-levelup2",
    "tag": "levelup2",
    "lane": "claude",
@@ -22497,6 +22474,29 @@
     "effort": "medium (the change is one wait removed and one added; the levelup test covers it)",
     "text": "Read CLAUDE.md and card c-levelup2 in data/board.json. Tom (12-06 01:18): \"the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet\". In engine/b3-ui.js b3WinWait stop waiting for mcJingleLeft; in engine/feel.js b7ShowCard make the first level-up turn wait for the victory jingle to end (at most 12 s) so the level-up video and jingle start together. Run python3 tools/levelup_test.py, battlefix_test, winitem_test and smoke. Ship with tag levelup2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
@@ -22602,6 +22602,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
+   "title": "Level-up sequence on the victory card",
+   "first": "2026-12-05T22:52:49-08:00",
+   "last": "2026-12-06T01:31:38-08:00",
+   "tags": [
+    "levelup1"
+   ],
+   "cards": [
+    "c-levelup1",
+    "c-levelup2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
    "title": "Pick-Me-Up: animatic and staging for the pilot",
    "first": "2026-12-06T00:53:59-08:00",
@@ -22690,18 +22703,6 @@
    ],
    "cards": [
     "c-linebudget12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
-   "title": "Level-up sequence on the victory card",
-   "first": "2026-12-05T22:52:49-08:00",
-   "last": "2026-12-05T23:21:28-08:00",
-   "tags": [
-    "levelup1"
-   ],
-   "cards": [
-    "c-levelup1"
    ]
   },
   {
@@ -27525,8 +27526,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "d75edabf3ddfef06226925190d46715b0be82baa",
- "synced_at": "2026-12-06T09:30:52+00:00",
+ "synced": "3944caf2cde6f37fe1dd109ea4398596aaf60172",
+ "synced_at": "2026-12-06T09:31:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
