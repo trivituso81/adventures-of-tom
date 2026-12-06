@@ -24,6 +24,7 @@ import {
 } from './constants.js';
 import { approxTokens } from './util.js';
 import { worldFacts, comedyProfile, canonProfile, globalComedyNotes, pairNotes } from './vault.js';
+import { buildDirectionText, directionActive, DIRECTION_PRESETS, CHARACTER_FILTER_RULE } from './direction.js';
 import { ledgerOf, budgetOf, roomLabel, speakersOf, beatBullets, beatJoins, isProtectedLine, hasEx } from './pipeline.js';
 
 const GAME = 'the family comedy JRPG "The Adventures of Tom"';
@@ -336,7 +337,7 @@ function writerRules({ scene, bannedWords, exceptions = [] }) {
 }
 
 // Build the exact text sent for one scene. `prevTail` is the last two spoken lines of the scene before it.
-export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail = [], dials, bannedWords = [], exceptions = [] }) {
+export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail = [], dials, bannedWords = [], exceptions = [], direction = null }) {
   const speakers = speakersOf(scene);
   const rules = writerRules({ scene, bannedWords, exceptions });
   const head = [
@@ -347,7 +348,9 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
     `  The emotion is optional and is ONE of: ${EMOTIONS.join(', ')}.`,
   ].join('\n');
 
+  const directionText = buildDirectionText(direction);
   const fixed = [
+    ...(directionText ? [{ key: 'direction', title: 'DIRECTOR REWRITE DIRECTION (top priority steering)', text: directionText }] : []),
     { key: 'ledger', title: 'SCENE LEDGER ROW (locked, Stage 2)', text: formatLedgerRow(scene, state) },
     { key: 'summary', title: 'FUNCTIONAL SUMMARY (locked, Stage 3)', text: scene.summary || '' },
     ...(exceptions.length ? [{ key: 'exceptions', title: 'APPROVED EXCEPTIONS (honor these, never undo them)', text: exceptions.map((x) => `- ${x}`).join('\n') }] : []),
@@ -383,6 +386,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
 
   const at = (key) => fixed.filter((f) => f.key === key);
   const sections = [
+    ...at('direction'),
     ...at('ledger'),
     ...at('summary'),
     ...at('exceptions'),
@@ -394,7 +398,10 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
 
   const prompt = [head, '', ...sections.flatMap((s) => [block(s.title, s.text), '']), 'Write the spoken lines now.'].join('\n');
   const tokens = approxTokens(prompt);
-  return { prompt, tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET };
+  const dirInfo = directionActive(direction)
+    ? { pills: (direction.pills || []).map((id) => DIRECTION_PRESETS.find((p) => p.id === id)?.label).filter(Boolean), note: String(direction.note || '').trim(), filterRule: CHARACTER_FILTER_RULE }
+    : null;
+  return { prompt, tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET, direction: dirInfo };
 }
 
 export const PATCH_SCHEMA = {

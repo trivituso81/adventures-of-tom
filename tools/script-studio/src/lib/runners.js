@@ -172,10 +172,10 @@ export async function runSummaries({ api, vaultDocs, chapter, only = null }) {
 // ---------------------------------------------------------------------------
 
 // The exact micro-context for one scene (also what Inspect Payload shows). Never the whole Vault.
-export function scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords }) {
+export function scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction = null }) {
   const { scene, index } = findScene(chapter, sceneKey);
   const states = chainStates(chapter, priorOf(chapter));
-  return buildScenePayload({ vaultDocs, chapter, scene, state: states[index], prevTail: previousTail(chapter, sceneKey), dials, bannedWords, exceptions: exceptionNotes(chapter, scene) });
+  return buildScenePayload({ vaultDocs, chapter, scene, state: states[index], prevTail: previousTail(chapter, sceneKey), dials, bannedWords, exceptions: exceptionNotes(chapter, scene), direction });
 }
 
 function requireSceneReady(chapter, sceneKey) {
@@ -187,12 +187,12 @@ function requireSceneReady(chapter, sceneKey) {
   return { scene, index };
 }
 
-export async function runDraft({ api, vaultDocs, chapter, sceneKey, dials, bannedWords }) {
+export async function runDraft({ api, vaultDocs, chapter, sceneKey, dials, bannedWords, direction = null }) {
   requireMandatoryDocs(vaultDocs);
   requireGate(chapter, 'draft');
   const { scene } = requireSceneReady(chapter, sceneKey);
   if (scene.draftLocked) throw new Error(`Stopped. ${scene.sceneId} is locked. Unlock the scene to draft it again.`);
-  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords });
+  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction });
   const text = await callModelText({ api, modelId: api.genModelId, prompt: payload.prompt, temperature: 0.75 });
   const parsed = parsePlainDraftToLines(text);
   const lines = parsed.filter((l) => l.type === 'dialogue' && String(l.speaker || '').toLowerCase() !== 'narrator');
@@ -200,13 +200,13 @@ export async function runDraft({ api, vaultDocs, chapter, sceneKey, dials, banne
   return { lines, dropped: parsed.length - lines.length, payload };
 }
 
-export async function runRewrite({ api, vaultDocs, chapter, sceneKey, dials, bannedWords, issues = null }) {
+export async function runRewrite({ api, vaultDocs, chapter, sceneKey, dials, bannedWords, issues = null, direction = null }) {
   requireMandatoryDocs(vaultDocs);
   requireGate(chapter, 'draft');
   const { scene } = requireSceneReady(chapter, sceneKey);
   if (!scene.lines.length) throw new Error(`Stopped. ${scene.sceneId} has no lines to rewrite.`);
   if (scene.lines.every((l) => isProtectedLine(l))) throw new Error(`Stopped. Every line of ${scene.sceneId} is locked. Unlock the lines that may change.`);
-  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords });
+  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction });
   const prompt = buildRewritePrompt({ payload, scene, issues });
   const r = await callModelJSON({ api, modelId: api.genModelId, prompt, schema: PATCH_SCHEMA, temperature: 0.7 });
   const patches = (r.patches || [])

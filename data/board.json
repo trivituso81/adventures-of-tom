@@ -22527,7 +22527,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio Stage 4: Rewrite Direction chips and note",
-   "next": "Build the Rewrite Direction bar in Stage 4, inject the character-filtered DIRECTOR REWRITE DIRECTION block into Draft Scene and Rewrite Unlocked Lines, show it in Inspect Payload, test, ship as rewritedir1.",
+   "next": "Shipped as rewritedir1. Stage 4 has the Rewrite Direction bar (chips, note, Clear) and the character-filtered DIRECTOR REWRITE DIRECTION block in Draft and Rewrite, shown in Inspect Payload. Tested with a mocked model only. Nothing for Tom.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22540,6 +22540,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom asked: in tools/script-studio Stage 4 (Script Draft): add a Rewrite Direction bar with up to 3 tone chips (opposites swap), an optional note, Clear, a DIRECTOR REWRITE DIRECTION block with a mandatory Character-Filter Rule in the Draft and Rewrite payloads, shown in Inspect Payload, with tests. New card; started."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as rewritedir1: Script Studio Stage 4 has a Rewrite Direction bar."
     }
    ],
    "prompt": {

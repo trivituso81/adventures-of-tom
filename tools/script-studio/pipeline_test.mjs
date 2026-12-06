@@ -359,6 +359,54 @@ console.log('\n# 5. Stage 4 micro-context payload (no full-vault dump)');
 }
 
 // ---------------------------------------------------------------------------
+console.log('\n# 5b. Stage 4 Rewrite Direction (chips, opposites, character-filtered payload)');
+{
+  const D = await lib('direction.js');
+  check(D.DIRECTION_PRESETS.length === 9 && D.DIRECTION_MAX === 3, 'nine preset chips and a limit of 3 at once');
+  const labels = D.DIRECTION_PRESETS.map((x) => x.label).join('|');
+  check(labels === 'Funnier|Drier|Snappier|Warmer|Happy / Playful|Sad / Tender|Urgent / Tense|More Natural|Less On-the-Nose', 'the chips, in order');
+  let r = D.toggleDirectionPill([], 'funnier');
+  r = D.toggleDirectionPill(r.pills, 'drier');
+  r = D.toggleDirectionPill(r.pills, 'warmer');
+  check(r.pills.join() === 'funnier,drier,warmer' && !r.blocked, 'three chips can be on at once');
+  const four = D.toggleDirectionPill(r.pills, 'snappier');
+  check(four.blocked && four.pills.join() === 'funnier,drier,warmer', 'a fourth chip is refused and nothing changes');
+  const off = D.toggleDirectionPill(r.pills, 'drier');
+  check(off.pills.join() === 'funnier,warmer' && !off.blocked, 'clicking a chip again turns it off');
+  const swap = D.toggleDirectionPill(['happy', 'funnier'], 'sad');
+  check(swap.pills.join() === 'funnier,sad' && !swap.blocked, 'Sad / Tender turns off its opposite Happy / Playful');
+  const swap2 = D.toggleDirectionPill(['sad'], 'happy');
+  check(swap2.pills.join() === 'happy', 'Happy / Playful turns off Sad / Tender');
+  const swapFull = D.toggleDirectionPill(['funnier', 'drier', 'happy'], 'sad');
+  check(!swapFull.blocked && swapFull.pills.join() === 'funnier,drier,sad', 'swapping an opposite works even with 3 chips on');
+  check(D.toggleDirectionPill(['funnier'], 'nonsense').pills.join() === 'funnier', 'an unknown chip is ignored');
+  check(!D.directionActive(D.emptyDirection()) && D.buildDirectionText(D.emptyDirection()) === '' && D.directionActive({ pills: [], note: '  x ' }) && !D.directionActive({ pills: [], note: '   ' }), 'nothing active means no block; a note alone is enough');
+
+  const docs = realDocs();
+  let ch = fullChapter(2);
+  const sk = ch.scenes[0].id;
+  const none = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sk, dials: C.DEFAULT_DIALS, bannedWords: [] });
+  check(!none.prompt.includes('DIRECTOR REWRITE DIRECTION') && !none.sections.some((x) => x.key === 'direction') && none.direction === null, 'no direction: the payload is unchanged');
+  const dir = { pills: ['funnier', 'sad', 'urgent'], note: 'Only Tom is stressed here; cut the pottery joke.' };
+  const withDir = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sk, dials: C.DEFAULT_DIALS, bannedWords: [], direction: dir });
+  check(withDir.sections[0].key === 'direction' && withDir.prompt.includes('DIRECTOR REWRITE DIRECTION (top priority steering)'), 'the direction block is the first section of the payload');
+  check(withDir.prompt.includes(D.CHARACTER_FILTER_RULE) && D.CHARACTER_FILTER_RULE.startsWith('NEVER apply these emotional or tonal directions generically or uniformly across speakers.'), 'the mandatory Character-Filter Rule is in the payload, word for word');
+  check(withDir.sections[0].text.indexOf(D.CHARACTER_FILTER_RULE) === 0, 'the Character-Filter Rule is at the top of the direction block');
+  check(['Funnier: Sharpen the comedic beat', 'Sad / Tender: Let quiet emotional weight land', 'Urgent / Tense: Raise stakes and immediacy'].every((t) => withDir.prompt.includes(t)) && !withDir.prompt.includes('Drier: Dial down'), 'each active chip becomes its scene-level intent; inactive chips are not sent');
+  check(withDir.prompt.includes('Only Tom is stressed here; cut the pottery joke.'), 'the custom note is sent');
+  check(/never overrides locked lines, the line budget, canon facts/.test(withDir.prompt) && /Never more than 4\./.test(withDir.prompt) && withDir.prompt.includes('### 2.1 Tom') && withDir.prompt.includes('comedy-bible.md:'), 'locks, the line budget and the speaker profiles are still in the payload');
+  check(withDir.direction.pills.join() === 'Funnier,Sad / Tender,Urgent / Tense' && withDir.direction.note === dir.note && withDir.direction.filterRule === D.CHARACTER_FILTER_RULE, 'the payload reports the active chips, the note and the filter rule for Inspect Payload');
+  check(withDir.tokens < C.PAYLOAD_TOKEN_TARGET, `a scene with a direction still sends ${withDir.tokens} tokens (under the target)`);
+  const noteOnly = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sk, dials: C.DEFAULT_DIALS, bannedWords: [], direction: { pills: [], note: 'Make Rose louder.' } });
+  check(noteOnly.prompt.includes('Make Rose louder.') && !noteOnly.prompt.includes('DIRECTION:\n'), 'a note with no chips is sent alone');
+  let locked = ch;
+  locked = { ...locked, scenes: locked.scenes.map((x, i) => (i === 0 ? { ...x, lines: x.lines.map((l, j) => (j === 0 ? { ...l, locked: true } : l)) } : x)) };
+  const lp = RUN.scenePayload({ vaultDocs: docs, chapter: locked, sceneKey: sk, dials: C.DEFAULT_DIALS, bannedWords: [], direction: dir });
+  const rw = PR.buildRewritePrompt({ payload: lp, scene: locked.scenes[0] });
+  check(rw.includes('DIRECTOR REWRITE DIRECTION') && rw.includes(D.CHARACTER_FILTER_RULE) && rw.includes('L1 [LOCKED]') && rw.includes('Never return a patch for it'), 'Rewrite Unlocked Lines carries the direction and still protects locked lines');
+}
+
+// ---------------------------------------------------------------------------
 console.log('\n# 6. Stage 5A mechanical rules (code only)');
 {
   const codes = (lines, opts) => L.lintScene(lines, [], opts).map((e) => e.code);

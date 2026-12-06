@@ -1,3 +1,12 @@
+## rewritedir1 (2026-12-06): Script Studio Stage 4 has a Rewrite Direction bar
+
+Card c-rewritedir1. Tom asked for tone chips and an optional note on Stage 4 (Script Draft) that steer Draft Scene and Rewrite Unlocked Lines.
+
+- **The bar.** Above the scene action bar: nine chips (Funnier, Drier, Snappier, Warmer, Happy / Playful, Sad / Tender, Urgent / Tense, More Natural, Less On-the-Nose), up to 3 on at once (a fourth is refused with a hint), Happy / Playful and Sad / Tender turn each other off. Below it a one-line `Custom note (optional)` box with the placeholder "e.g., Only Tom is stressed here; cut the pottery joke." and a Clear button that resets both. Each scene keeps its own chips and note until Clear (kept in the page, not saved in the project file).
+- **What is sent.** With any chip or note on, Draft Scene, Draft Next 3 (each scene's own direction) and Rewrite Unlocked Lines add a first section, `DIRECTOR REWRITE DIRECTION (top priority steering)`: the mandatory Character-Filter Rule word for word, a line saying locked lines, the line budget, canon facts and every writer rule still win, one concise intent per active chip, and the note. Nothing is added when nothing is active, so existing payloads are unchanged. Code: `tools/script-studio/src/lib/direction.js`, wired in `prompts.js` (`buildScenePayload`), `runners.js`, `ScriptDraft.jsx`.
+- **Inspect Payload** shows a Director Rewrite Direction panel (chips, note, the Character-Filter Rule) above the part list, and the direction is the first part.
+- **Tests.** `node tools/script-studio/pipeline_test.mjs` section 5b (chip limit, opposites, the rule word for word, locks and budget still in the payload, rewrite prompt still protects locked lines) and `python3 -I tools/script-studio/pipeline_e2e_test.py` (clicking chips, the limit hint, opposite swap, per-scene memory, the drawer, the rewrite call, Clear) pass. `script-studio/` rebuilt. The model was mocked: no real Gemini call was made, so whether the wording changes the lines is not yet judged. Full game test skipped (Script Studio only).
+
 ## levelup2 (2026-12-06): the victory card opens when the victory animations end, not when the victory music ends
 
 Card c-levelup2, feedback on c-levelup1. Tom (12-06 01:18): "the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet". Engine only, nothing was made or paid for.

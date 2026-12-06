@@ -21,6 +21,10 @@ import {
   allowLineException,
 } from '../lib/pipeline.js';
 import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
+import { DIRECTION_PRESETS, DIRECTION_MAX, emptyDirection, directionActive, toggleDirectionPill } from '../lib/direction.js';
+
+// Each scene's Rewrite Direction lives here, so it survives a stage switch until the director presses Clear.
+const DIRECTIONS = new Map();
 
 const DOT = {
   empty: ['Empty', 'bg-slate-600'],
@@ -37,6 +41,14 @@ export default function ScriptDraft({ ctx }) {
   const scene = scenes[activeIdx] || null;
   const rep = scene ? sync[activeIdx] : null;
   const [payloadOpen, setPayloadOpen] = useState(false);
+  const [dirTick, setDirTick] = useState(0);
+  const [dirHint, setDirHint] = useState('');
+  const dirOf = (key) => DIRECTIONS.get(key) || emptyDirection();
+  const setDir = (key, d) => {
+    if (directionActive(d)) DIRECTIONS.set(key, d);
+    else DIRECTIONS.delete(key);
+    setDirTick((n) => n + 1);
+  };
 
   useEffect(() => {
     if (scene && ctx.activeSceneId !== scene.id) ctx.setActiveSceneId(scene.id);
@@ -45,11 +57,11 @@ export default function ScriptDraft({ ctx }) {
   const payload = useMemo(() => {
     if (!payloadOpen || !scene) return null;
     try {
-      return { ok: scenePayload({ vaultDocs: ctx.vaultDocs, chapter, sceneKey: scene.id, dials: ctx.dials, bannedWords }) };
+      return { ok: scenePayload({ vaultDocs: ctx.vaultDocs, chapter, sceneKey: scene.id, dials: ctx.dials, bannedWords, direction: dirOf(scene.id) }) };
     } catch (err) {
       return { error: err.message };
     }
-  }, [payloadOpen, scene, chapter, ctx.vaultDocs, ctx.dials, bannedWords]);
+  }, [payloadOpen, scene, chapter, ctx.vaultDocs, ctx.dials, bannedWords, dirTick]);
 
   if (!scene) {
     return (
@@ -87,7 +99,7 @@ export default function ScriptDraft({ ctx }) {
 
   const draftOne = async (sceneKey) => {
     const st = ctx.getState();
-    const r = await runDraft({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey, dials: ctx.dials, bannedWords });
+    const r = await runDraft({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey, dials: ctx.dials, bannedWords, direction: dirOf(sceneKey) });
     ctx.apply((ch) => applyDraft(ch, sceneKey, r.lines));
     return r;
   };
@@ -114,7 +126,7 @@ export default function ScriptDraft({ ctx }) {
   const rewrite = () =>
     ctx.run(`Stage 4: rewriting the unlocked lines of ${scene.sceneId}...`, async () => {
       const st = ctx.getState();
-      const r = await runRewrite({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey: scene.id, dials: ctx.dials, bannedWords });
+      const r = await runRewrite({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey: scene.id, dials: ctx.dials, bannedWords, direction: dirOf(scene.id) });
       ctx.apply((ch) => markDraftSynced(applyLinePatches(ch, scene.id, r.patches), scene.id));
       ctx.toast(`Rewrote ${r.patches.length} unlocked line${r.patches.length === 1 ? '' : 's'}. Locked lines were not touched.`);
     });
@@ -356,6 +368,71 @@ export default function ScriptDraft({ ctx }) {
             </div>
           </details>
 
+          {/* Rewrite Direction: tone chips and a note that steer Draft Scene and Rewrite Unlocked Lines */}
+          {(() => {
+            const dir = dirOf(scene.id);
+            return (
+              <div className="bg-slate-900/40 border border-slate-800 rounded-xl px-4 py-3 space-y-2" data-testid="rewrite-direction">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Rewrite Direction</span>
+                  <span className="flex items-center gap-3 text-[11px] text-slate-500">
+                    <span data-testid="dir-count">{dir.pills.length} of {DIRECTION_MAX} chips</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDirHint('');
+                        setDir(scene.id, emptyDirection());
+                      }}
+                      disabled={!directionActive(dir)}
+                      className="px-2 py-0.5 rounded-md border border-slate-800 text-slate-400 hover:text-slate-200 disabled:opacity-40"
+                      data-testid="dir-clear"
+                    >
+                      Clear
+                    </button>
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Rewrite Direction chips">
+                  {DIRECTION_PRESETS.map((p) => {
+                    const on = dir.pills.includes(p.id);
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        aria-pressed={on}
+                        title={p.intent}
+                        data-testid="dir-pill"
+                        data-pill={p.id}
+                        onClick={() => {
+                          const r = toggleDirectionPill(dir.pills, p.id);
+                          setDirHint(r.blocked ? `Up to ${DIRECTION_MAX} chips at once. Turn one off first.` : '');
+                          setDir(scene.id, { ...dir, pills: r.pills });
+                        }}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${on ? 'bg-indigo-500/20 text-indigo-200 border-indigo-400/60' : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'}`}
+                      >
+                        {p.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {dirHint && (
+                  <p className="text-[11px] text-amber-300" data-testid="dir-hint">
+                    {dirHint}
+                  </p>
+                )}
+                <input
+                  type="text"
+                  value={dir.note}
+                  onChange={(e) => setDir(scene.id, { ...dir, note: e.target.value })}
+                  aria-label="Custom note (optional)"
+                  placeholder="e.g., Only Tom is stressed here; cut the pottery joke."
+                  className={INPUT}
+                  data-testid="dir-note"
+                />
+                <p className="text-[11px] text-slate-500">Custom note (optional). Each chip is read through every speaker's own voice. Locked lines and the line budget still win.</p>
+              </div>
+            );
+          })()}
+
           {/* Scene action bar */}
           <div className="sticky bottom-0 z-20 -mx-1 px-1 py-3 bg-slate-950/95 backdrop-blur border-t border-slate-800 flex flex-wrap items-center justify-between gap-2" data-testid="scene-action-bar">
             <div className="flex flex-wrap items-center gap-2">
@@ -406,6 +483,14 @@ export default function ScriptDraft({ ctx }) {
               {payload.ok.trimmed && ' · speaker profiles trimmed to fit'}
               {payload.ok.overTarget && ' · over target: shorten Hard World-State Facts or the cast of this scene'}
             </div>
+            {payload.ok.direction && (
+              <div className="rounded-lg border border-indigo-500/40 bg-indigo-950/20 px-3 py-2 text-xs text-indigo-100 space-y-1" data-testid="payload-direction">
+                <div className="font-semibold">Director Rewrite Direction (sent first, top priority)</div>
+                <div data-testid="payload-direction-pills">Chips: {payload.ok.direction.pills.length ? payload.ok.direction.pills.join(', ') : '(none)'}</div>
+                {payload.ok.direction.note && <div data-testid="payload-direction-note">Custom note: {payload.ok.direction.note}</div>}
+                <div className="text-[11px] text-indigo-200/80" data-testid="payload-direction-filter">Character-Filter Rule: {payload.ok.direction.filterRule}</div>
+              </div>
+            )}
             <ul className="text-xs text-slate-300 space-y-1" data-testid="payload-sections">
               <li className="flex justify-between">
                 <span>Writer rules</span>
