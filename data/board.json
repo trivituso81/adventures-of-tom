@@ -22297,6 +22297,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
+   "title": "pick_me_up: draft beat sheet (not approved, nothing paid)",
+   "first": "2026-12-06T00:53:59-08:00",
+   "last": "2026-12-06T00:53:59-08:00",
+   "tags": [
+    "pick_me_up"
+   ],
+   "cards": []
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
    "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
    "first": "2026-12-06T00:50:02-08:00",
@@ -27198,8 +27208,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "8ad01897fff89bffcd5bf65080c0f80e3d8d2a47",
- "synced_at": "2026-12-06T08:52:28+00:00",
+ "synced": "9b852533a307646022f4b2d7333751c13ec1e0db",
+ "synced_at": "2026-12-06T08:54:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
