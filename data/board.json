@@ -22052,12 +22052,12 @@
   },
   {
    "id": "c-hudbehind1",
-   "tag": "hudbehind1b",
+   "tag": "hudbehind1c",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
-   "next": "Reworked as hudbehind1b: a bar that would land on a monster below moves beside its own monster at its feet, or shrinks, instead of being cut. Look at it in a three-monster fight: card t-battlefix1-play.",
+   "next": "Reworked as hudbehind1c: every enemy HP bar in a fight sits in the same place and size (beside its monster at the feet when monsters stack, under it otherwise). Look at it in a three-monster fight: card t-battlefix1-play.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22098,10 +22098,13 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as hudbehind1b: an enemy's HP bar moves beside its monster, or shrinks, instead of being cut"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"if that means each monster it could be in a different spot i hate that solution\". One shared place and size for every bar of the fight (hudbehind1c)."
     }
    ],
-   "after": "t-battlefix1-play",
-   "done": "2026-12-06"
+   "after": "t-battlefix1-play"
   },
   {
    "id": "c-musicswap1",
