@@ -20712,7 +20712,7 @@
     "c-polishloop5"
    ],
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "studio": {
     "batch": "batch-02",
     "steps": [
@@ -20722,12 +20722,25 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "clips",
-     "at": "2026-12-06T03:54:32Z",
+     "at": "2026-12-06T03:55:49Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47605530150",
-     "n": 6,
-     "est": 0.72
+     "made": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.8366,
+     "cap": 1.1
     },
     "jobs": {
      "15": {
@@ -20908,9 +20921,17 @@
      "d": "2026-12-05",
      "t": "Tom did this.",
      "at": "2026-12-06T03:53:57.517Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Studio run, make the clips: made 6 jobs (15, 16, 17, 18, 19, 20). Booked about $0.84 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ],
-   "done": "2026-12-05"
+   "done": "2026-12-06"
   },
   {
    "id": "c-radialitems1",
