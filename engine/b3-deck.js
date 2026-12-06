@@ -223,6 +223,7 @@ function b3Dir(d) {
 }
 function b3A() {
   if(!B3.active) return;
+  if(typeof B7!=='undefined'&&B7.card) { b7CloseCard(); return; }   // the story victory card: A or Enter skips the level-up sequence, then closes it (the card also closes on a tap)
   if(B3.ui==='done') { b3Continue(); return; }
   if(battle.state!=='command'||B3.ui!=='deck') return;
   if(B3.sheet) b3Back(); else if(!b3CmdA()) b3Use();

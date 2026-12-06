@@ -1,3 +1,7 @@
+## ntfix-ch14-b3-test (2026-12-06): A or Enter now closes the story victory card on Battle 3
+
+Card c-nt-ch14-b3-test (night test `ch14_b3_test` failed, as did ch11 and ch13). Cause: in a Battle 3 story fight, `b3A` (engine/b3-deck.js) sent A and Enter to `b3Continue`, which does nothing while the victory card is up, so only a tap (or the card's own timer, which a card with an item or a new move never runs) closed it; the test presses Enter and waited out its 900 steps. Fix: `b3A` first closes the card (`b7CloseCard`: the first press skips the level-up sequence, the next closes). Reproduced and checked with `python3 -I tools/ch14_b3_test.py` (all ok).
+
 ## levelup1 (2026-12-05): the victory card waits for the music, then each person who levelled takes a turn with the level-up jingle
 
 Card c-levelup1, part A of `claude/levelup-plan.md`. Tom (12-05 22:39): "when the party defeats all enemys, the part should do their existing victory animation while the victory music plays. once both are complete and the victory modal displays concurrently showing the xp results, each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from top of party to bottom. the animations will need to be produced". No level-up video exists yet for anyone (that is part D of the plan); nothing was paid for and no animation was made.
