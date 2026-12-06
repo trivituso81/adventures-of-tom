@@ -78,6 +78,22 @@ BOARD3=copy.deepcopy(BOARD2)
 for c in BOARD3['cards']:
     if c['id']=='t-foo-play': c['changed']='2026-11-01'
 BOARD3['cards']+=[{'id':'t-x%d'%i,'title':'Play extra %d'%i,'lane':'tom','col':'up','ask':'play','next':'Look.','changed':d} for i,d in ((1,'2026-12-03'),(2,'2026-12-04'),(3,'2026-12-02'))]
+# B20 board (bcc4): one open Tom card of each ask; one Claude card hands to two of them (after is a list); one feature has an older shipped build and a newer one; a long acceptance text; a card with history.
+LONG='Step one: open the gold marker screen. '*24
+BOARD4={'cards':[
+ {'id':'c-feat','title':'Feature alpha','theme':'Tools','lane':'claude','col':'done','tag':'alpha-1','done':'2026-12-03','after':['t-p','t-pic']},
+ {'id':'c-feat2','title':'Feature beta','theme':'Tools','lane':'claude','col':'done','tag':'beta-1','done':'2026-12-01','after':'t-anim'},
+ {'id':'c-feat2b','title':'Feature beta fix','theme':'Tools','lane':'claude','col':'done','tag':'beta-2','done':'2026-12-04','after':'t-anim'},
+ {'id':'t-p','title':'Play alpha','lane':'tom','col':'up','ask':'play','next':LONG,'changed':'2026-12-05','history':[{'d':'2026-12-02','t':'Earlier outcome: the gold line was too thin.'},{'d':'2026-12-04','t':'Fixed in alpha-1.'}]},
+ {'id':'t-pic','title':'Pictures alpha','lane':'tom','col':'up','ask':'pictures','next':'Look at the pictures.','changed':'2026-12-04'},
+ {'id':'t-anim','title':'Animation beta','lane':'tom','col':'up','ask':'animations','next':'Watch the clip.','changed':'2026-12-03'},
+ {'id':'t-v','title':'Voice take','lane':'tom','col':'up','ask':'voice','next':'Listen.','changed':'2026-12-02'},
+ {'id':'t-s','title':'Script lines','lane':'tom','col':'up','ask':'script','next':'Read.','changed':'2026-12-02'},
+ {'id':'t-set','title':'Set up the key','lane':'tom','col':'up','ask':'setup','next':'Do it.','changed':'2026-12-02'},
+ {'id':'t-dec','title':'Pick a plan','lane':'tom','col':'up','ask':'decide','next':'Choose.','choices':['a','b','c'],'changed':'2026-12-02'},
+ {'id':'t-wait','title':'Waiting on Claude','lane':'tom','col':'wait','ask':'play','next':'hidden'},
+ {'id':'t-park','title':'Parked test','lane':'tom','col':'up','ask':'play','next':'hidden','backlog':{'at':'2026-11-19'}},
+]}
 NOTESTS={'cards':[c for c in BOARD2['cards'] if c['lane']!='tom']}
 GH={'pushed':(200,HIST),'runs':(200,json.dumps({'workflow_runs':[{'status':'completed','conclusion':'success','updated_at':at(0,11,0)}]})),'board':(200,json.dumps(BOARD))}
 def arch_route(r):
@@ -144,7 +160,7 @@ with sync_playwright() as pw:
         need(pg.eval_on_selector_all('.bl-views button',"els=>els.every(e=>e.offsetHeight>=44&&e.dataset.act==='view'&&e.hasAttribute('aria-pressed'))"), f'{layout} B18: each tab is a 44 px button with aria-pressed')
         sec=sections(pg)
         need(list(sec)==['NEEDS YOUR ATTENTION','PIPELINE','ACTIVE BUILDS','LATEST RELEASES'], f'{layout} B18: Overview has its four sections in order ({list(sec)})')
-        need(sec['NEEDS YOUR ATTENTION']['count']=='1 waiting on your test' and sec['NEEDS YOUR ATTENTION']['rows']==['t-foo-play'] and '1 in total' in sec['NEEDS YOUR ATTENTION']['text'], f'{layout} B18: Needs your attention counts with its scope and says 1 in total ({sec["NEEDS YOUR ATTENTION"]})')
+        need(sec['NEEDS YOUR ATTENTION']['count']=='1 waiting on you' and sec['NEEDS YOUR ATTENTION']['rows']==['t-foo-play'] and '1 in total' in sec['NEEDS YOUR ATTENTION']['text'], f'{layout} B18: Needs your attention counts with its scope and says 1 in total ({sec["NEEDS YOUR ATTENTION"]})')
         need(pg.eval_on_selector_all('.bl-ctr',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")==['0 building now','0 queued','0 publishing'], f'{layout} B18: the pipeline counters carry their scope words')
         need(sec['ACTIVE BUILDS']['rows']==[] and 'Nothing is being built right now.' in sec['ACTIVE BUILDS']['text'] and sec['ACTIVE BUILDS']['count']=='0 building now', f'{layout} B18: Active builds says so when nothing is being built ({sec["ACTIVE BUILDS"]})')
         need(sec['LATEST RELEASES']['rows']==['gem-x','fix-foo-3',MINE,'fix-foo','plainbuild'] and sec['LATEST RELEASES']['count']=='5 newest live builds', f'{layout} B18: Latest releases are the 5 newest non-housekeeping live builds, a flat list that does not fold tries ({sec["LATEST RELEASES"]})')
@@ -388,9 +404,9 @@ with sync_playwright() as pw:
         GH['pushed']=(200,HIST_PUSHED); GH['board']=(200,json.dumps(BOARD2)); reopen(pg,'pipeline')
         gh=pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
         need(gh==['PUBLISHING NOW 1 ▾ 1 pushed, not on the site yet','BEING BUILT 4 ▾ 4 cards in progress','QUEUED 2 ▸ 2 cards up next','FAILED OR BLOCKED 2 ▾ 2 need attention'], f'{layout} B10/B19: Pipeline has four groups with counts and scope words, Queued closed, Failed or blocked open ({gh})')
-        need(pg.inner_text('.bl-views [data-view="pipeline"]').replace('\n',' ')=='Pipeline 5' and pg.inner_text('.bl-views [data-view="tests"]').replace('\n',' ')=='My Tests 2', f'{layout} B10: the badges count building plus publishing on Pipeline and your tests on My Tests ({pg.inner_text(".bl-views")!r})')
+        need(pg.inner_text('.bl-views [data-view="pipeline"]').replace('\n',' ')=='Pipeline 5' and pg.inner_text('.bl-views [data-view="tests"]').replace('\n',' ')=='My Tests 3', f'{layout} B10: the badges count building plus publishing on Pipeline and your tests on My Tests ({pg.inner_text(".bl-views")!r})')
         rows=pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.map(e=>(e.getAttribute('href')||e.dataset.tag)+'|'+e.innerText.replace(/\\s+/g,' ').trim())")
-        need(len(rows)==1+3 and rows[0].startswith('pub-new|') and 'pushed' in rows[0] and 'usually live' not in rows[0] and '%' not in rows[0], f'{layout} B10: publishing row and three building rows with "N more" ({len(rows)} rows)')
+        need(len(rows)==1+3+2 and rows[0].startswith('pub-new|') and 'pushed' in rows[0] and 'usually live' not in rows[0] and '%' not in rows[0], f'{layout} B10: publishing row and three building rows with "N more" ({len(rows)} rows)')
         need(rows[1].startswith('board.html?card=c-b4|') and 'build4' in rows[1] and 'started 9:14 AM' in rows[1], f'{layout} B10: a building row names the card, build and start time ({rows[1]!r})')
         need(any('more' in b for b in pg.eval_on_selector_all('.bl-more',"els=>els.map(e=>e.innerText)")), f'{layout} B10: more than three rows show N more')
         PILLS="els=>els.map(e=>(e.querySelector('.bl-chips .bl-chip')||{}).innerText+':'+e.querySelector('.bl-name').className.replace('bl-chip bl-name ',''))"
@@ -416,10 +432,11 @@ with sync_playwright() as pw:
         tab(pg,'tests')
         gh2=pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
         rows=pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.map(e=>(e.getAttribute('href')||e.dataset.tag)+'|'+e.innerText.replace(/\\s+/g,' ').trim())")
-        need(gh2==['WAITING ON YOUR TEST 2 ▾'] and len(rows)==2, f'{layout} B10: My Tests is the old Waiting on your test group with its two rows ({gh2}, {len(rows)} rows)')
-        need(any('fix-foo-3' in t and 'reload first' in t for t in rows) and any(MINE in t and 'on this phone' in t for t in rows) and not any('t-decide' in t for t in rows), f'{layout} B10: test rows say reload first or on this phone, a decide card is left out ({rows})')
-        wp=pg.eval_on_selector_all('.bl-list .bl-row',PILLS)
-        need(pills_ok(wp), f'{layout} B16: My Tests pills match their status chip ({wp})')
+        trows=pg.eval_on_selector_all('.bl-list .bl-trow',"els=>els.map(e=>e.dataset.card+'|'+e.innerText.replace(/\\s+/g,' ').trim())")
+        need(gh2==['FIX FOO, TRY TWO 1 ▾','CARD THAT HANDS TO THE PICTURES TEST 1 ▾','OTHER 1 ▾'] and len(trows)==3, f'{layout} B10/B20: My Tests is one group per feature, Other last, with its three rows ({gh2}, {len(trows)} rows)')
+        need(any('fix-foo-3' in t and 'reload first' in t for t in trows) and any(MINE in t and 'on this phone' in t for t in trows) and any(t.startswith('t-decide|') and 'build not named yet' in t for t in trows), f'{layout} B10: test rows say reload first or on this phone, a decide card is a row ({trows})')
+        wp=pg.eval_on_selector_all('.bl-list .bl-trow',"els=>els.map(e=>e.querySelector('.bl-name').className.replace('bl-chip bl-name ',''))")
+        need(wp==['test','test','queue'], f'{layout} B16: My Tests pills are test when the build is named, queue when it is not ({wp})')
         need(not small(pg), f'{layout} B1: My Tests is 44 px or more ({small(pg)})')
         pg.screenshot(path=f'{OUT}/{layout}-14b-tests.png')
         # B18-2 and B18-3: the Overview counts equal the rows listed under them (invariant I7), with their scope words, and Needs your attention puts the play test
@@ -430,17 +447,40 @@ with sync_playwright() as pw:
         need(ctr==['4 building now','2 queued','1 publishing'] and [n_of(gh,'BEING BUILT'),n_of(gh,'QUEUED'),n_of(gh,'PUBLISHING NOW')]==[4,2,1], f'{layout} B18: the Overview counters equal the Pipeline groups ({ctr} vs {gh})')
         need(len(sec['ACTIVE BUILDS']['rows'])==4 and sec['ACTIVE BUILDS']['count']=='4 building now' and sec['ACTIVE BUILDS']['rows'][0]=='c-b4', f'{layout} B18: Active builds lists the Being built rows with their count ({sec["ACTIVE BUILDS"]})')
         nt=sec['NEEDS YOUR ATTENTION']
-        need(nt['count']=='2 waiting on your test' and nt['rows']==['t-foo-play','t-test2'] and '2 in total' in nt['text'] and n_of(gh2,'WAITING ON YOUR TEST')==2, f'{layout} B18: Needs your attention equals My Tests and says 2 in total ({nt})')
+        need(nt['count']=='3 waiting on you' and nt['rows']==['t-foo-play','t-test2','t-decide'] and '3 in total' in nt['text'] and len(trows)==3, f'{layout} B18: Needs your attention equals My Tests and says 2 in total ({nt})')
         pg.screenshot(path=f'{OUT}/{layout}-14c-overview-board.png')
         GH['board']=(200,json.dumps(BOARD3)); reopen(pg); sec=sections(pg); nt=sec['NEEDS YOUR ATTENTION']
-        need(nt['rows']==['t-foo-play','t-x2','t-x1'] and nt['count']=='5 waiting on your test' and '5 in total' in nt['text'], f'{layout} B18: at most 3 rows, the play test of this phone first although it is the oldest change, then newest change ({nt})')
+        need(nt['rows']==['t-foo-play','t-x2','t-x1'] and nt['count']=='6 waiting on you' and '6 in total' in nt['text'], f'{layout} B18: at most 3 rows, the play test of this phone first although it is the oldest change, then newest change ({nt})')
         pg.screenshot(path=f'{OUT}/{layout}-14d-overview-many.png')
         pg.tap('.bl-list .bl-more[data-view="tests"]'); pg.wait_for_timeout(250)
-        need(pressed(pg)==['tests'] and n_of(pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())"),'WAITING ON YOUR TEST')==5, f'{layout} B18: the N in total button opens My Tests, whose count is 5')
-        pg.tap('.bl-more'); pg.wait_for_timeout(200)
-        need(pg.locator('.bl-list a.bl-row').count()==5, f'{layout} B18: My Tests lists all 5 rows')
+        need(pressed(pg)==['tests'] and pg.locator('.bl-list .bl-trow').count()==6 and pg.inner_text('.bl-views [data-view="tests"]').replace('\n',' ')=='My Tests 6', f'{layout} B18: the N in total button opens My Tests, whose count is 6')
+        # B20 (bcc4, plan claude/build-command-center/40-testing-inbox.md): My Tests is an inbox, grouped by feature, typed in words, one Open card link per row
+        GH['board']=(200,json.dumps(BOARD4)); reopen(pg,'tests')
+        g20=pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
+        rw=lambda i: pg.inner_text(f'.bl-trow[data-card="{i}"]').replace('\n',' ')
+        lab=pg.evaluate("()=>Object.fromEntries([...document.querySelectorAll('.bl-trow')].map(e=>[e.dataset.card,e.querySelector('.bl-thead .bl-chip:not(.bl-name)').innerText]))")
+        need(lab=={'t-p':'Gameplay test','t-pic':'Visual review','t-anim':'Visual review','t-v':'Asset or input request','t-s':'Asset or input request','t-set':'Asset or input request','t-dec':'Approval'}, f'{layout} B20: one card of each ask shows its type label ({lab})')
+        need(g20[0].startswith('FEATURE ALPHA 2 ') and pg.evaluate("()=>[...document.querySelectorAll('.bl-trow')].filter(e=>e.previousElementSibling&&e.parentElement===document.querySelector('.bl-trow[data-card=t-p]').parentElement).length")>=0 and pg.eval_on_selector_all('.bl-trow',"els=>els.map(e=>e.dataset.card).slice(0,2)")==['t-p','t-pic'], f'{layout} B20: two Tom cards handed to by one Claude card are one group with its title ({g20})')
+        need(g20==['FEATURE ALPHA 2 ▾','FEATURE BETA FIX 1 ▾','OTHER 4 ▾'] and 't-wait' not in str(lab) and 't-park' not in str(lab), f'{layout} B20: groups newest change first, Other last, a card waiting on Claude and a parked card are not listed ({g20})')
+        c20=pg.evaluate("()=>buildCounts()")
+        need(c20['tests']==7 and pg.inner_text('.bl-views [data-view="tests"]').replace('\n',' ')=='My Tests 7', f'{layout} B20: the decide card counts in the tab badge and in the Overview total ({c20["tests"]})')
+        hr=pg.eval_on_selector_all('.bl-trow a.bl-open',"els=>els.map(e=>[e.getAttribute('href'),e.offsetHeight])")
+        need(len(hr)==7 and all(h[0]=='board.html?card='+i and h[1]>=44 for h,i in zip(hr,pg.eval_on_selector_all('.bl-trow',"els=>els.map(e=>e.dataset.card)"))) and not small(pg), f'{layout} B20: each row has an Open card link to its own card, 44 px or more ({hr}, small {small(pg)})')
+        need('alpha-1' in rw('t-p') and 'build not named yet' in rw('t-v') and 'choices' in rw('t-dec') and '3 choices' in rw('t-dec'), f'{layout} B20: a row shows its build pill (or build not named yet) and a decide card its choice count')
+        cl=pg.evaluate("()=>{ const e=document.querySelector('.bl-trow[data-card=t-p] .bl-acc'); return {lc:getComputedStyle(e).webkitLineClamp, cut:e.scrollHeight>e.clientHeight+1, h:e.clientHeight}; }")
+        need(cl['lc']=='3' and cl['cut'], f'{layout} B20: a long acceptance text is cut to 3 lines ({cl})')
+        need(pg.locator('.bl-trow[data-card=t-pic] .bl-acc').count()==1 and pg.locator('.bl-trow[data-card=t-pic] [data-act=more]').count()==0, f'{layout} B20: a short text has no Show more')
+        pg.screenshot(path=f'{OUT}/{layout}-16-mytests-inbox.png')
+        pg.tap('.bl-trow[data-card=t-p] [data-act=more]'); pg.wait_for_timeout(200)
+        cl2=pg.evaluate("()=>{ const e=document.querySelector('.bl-trow[data-card=t-p] .bl-acc'); return {cut:e.scrollHeight>e.clientHeight+1, h:e.clientHeight}; }")
+        need(not cl2['cut'] and cl2['h']>cl['h'] and 'Show less' in rw('t-p'), f'{layout} B20: Show more reveals the rest ({cl} then {cl2})')
+        need('Earlier outcome' not in rw('t-p') and 'History (2)' in rw('t-p'), f'{layout} B20: History is a toggle, closed at first')
+        pg.tap('.bl-trow[data-card=t-p] [data-act=group]'); pg.wait_for_timeout(200)
+        need('Earlier outcome: the gold line was too thin.' in rw('t-p') and '2026-12-02' in rw('t-p') and pg.locator('.bl-trow[data-card=t-pic] .bl-hist').count()==0, f'{layout} B20: History lists the date and text of the earlier outcomes')
+        need('latest build for this feature: beta-2, earlier beta-1 still listed' in rw('t-anim') and 'beta-2' in rw('t-anim'), f'{layout} B20: an older build stays listed when a newer build of the feature exists ({rw("t-anim")})')
+        pg.screenshot(path=f'{OUT}/{layout}-17-mytests-open.png')
         GH['board']=(200,json.dumps(NOTESTS)); reopen(pg); sec=sections(pg)
-        need('Nothing needs you right now.' in sec['NEEDS YOUR ATTENTION']['text'] and sec['NEEDS YOUR ATTENTION']['count']=='0 waiting on your test' and pg.locator('.bl-list .bl-more[data-view="tests"]').count()==0, f'{layout} B18: with no test waiting it says Nothing needs you right now ({sec["NEEDS YOUR ATTENTION"]})')
+        need('Nothing needs you right now.' in sec['NEEDS YOUR ATTENTION']['text'] and sec['NEEDS YOUR ATTENTION']['count']=='0 waiting on you' and pg.locator('.bl-list .bl-more[data-view="tests"]').count()==0, f'{layout} B18: with no test waiting it says Nothing needs you right now ({sec["NEEDS YOUR ATTENTION"]})')
         pg.screenshot(path=f'{OUT}/{layout}-14e-overview-nothing.png')
         GH['board']=(200,json.dumps(BOARD2)); reopen(pg)
         pg.evaluate("()=>{ BUILDLOG.board=null; BUILDLOG.boardState='busy'; buildRefresh(); }"); sec=sections(pg)

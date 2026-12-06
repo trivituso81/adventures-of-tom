@@ -21,7 +21,7 @@ const BUILDLOG={open:false,fresh:null,el:null,q:'',days:null,tries:{},sheet:null
   view:'overview',prevView:null,prevTop:0,fsheet:false,f:{theme:[],status:[],house:false},gh:'idle',pushed:null,fail:null,boardState:'idle',checkedAt:0,busy:0,updatedAt:0,gopen:{},gmore:{},memo:null,page:false,arch:null,archState:'idle',amonths:{},adays:{},
   sync:{okAt:0,failAt:0,fail:false},polledAt:0,freshSig:'',sig:null,changed:{}};
 const BUILD_REPO='trivituso81/adventures-of-tom', BUILD_THEMES=['Story and Dialogue','Tools','Voice Clips','Game Shell','Battle System','Battle Animations','Areas','Characters','Project Ops','No theme'];
-const BUILD_ASKS=['play','pictures','animations','voice','script'];   // the Tom cards that are a test or a look
+const BUILD_ASKS=['play','pictures','animations','voice','script','decide','setup'];   // the Tom cards that are a test or a look
 
 // The live list (what the site serves) is buildRows. The list the screen shows is buildAllRows: the builds pushed to main that the site does
 // not have yet (PUBLISHING) on top of it. A memo keeps one render from sorting 500 rows for every row; every change of data clears it.
@@ -317,9 +317,13 @@ function buildStarted(c) {
   if(!at) { const h=(c.history||[]).filter(x=>x.at&&/start/i.test(x.t||'')); if(h.length) at=h[h.length-1].at; }
   return buildWhen(at);
 }
+function buildHands(x,id) { return x.lane==='claude'&&x.tag&&(Array.isArray(x.after)?x.after.includes(id):x.after===id); }   // a Claude card hands to a Tom card by `after` (one id, or a list of ids)
+function buildHanders(c) {   // the Claude cards that hand to a Tom card, shipped ones oldest first
+  const mk=BUILDLOG.board.cards.filter(x=>buildHands(x,c.id));
+  return mk.filter(x=>x.col==='done').sort((a,b)=>String(a.done||'').localeCompare(String(b.done||''))).concat(mk.filter(x=>x.col!=='done'));
+}
 function buildTomBuild(c) {   // the build a Tom card is about: the tag of the newest shipped Claude card that hands to it (same rule as board.html buildOf), else its own build
-  const b=BUILDLOG.board, mk=b.cards.filter(x=>x.after===c.id&&x.tag&&x.lane==='claude');
-  const sh=mk.filter(x=>x.col==='done').sort((a,b)=>String(a.done||'').localeCompare(String(b.done||'')));
+  const mk=buildHanders(c), sh=mk.filter(x=>x.col==='done');
   if(sh.length) return sh[sh.length-1].tag;
   return c.build||(mk.length?mk[mk.length-1].tag:'');
 }
@@ -333,7 +337,7 @@ function buildCounts() {
   const c={building:buildBoardCards('built').length,queued:buildBoardCards('queued').length,blocked:blocked,publishing:m.pub.size,failed:(BUILDLOG.fail?1:0)+blocked,tests:buildBoardCards('test').length,boardReady:ready};
   c.needsYou=c.tests;
   c.scope={building:'building now',queued:'queued',publishing:pushed?'publishing':'publishing, from the GitHub list (not read)',
-    failed:'need attention (a failed publish and cards that wait)',blocked:'cards that wait',tests:'waiting on your test',needsYou:'waiting on your test'};
+    failed:'need attention (a failed publish and cards that wait)',blocked:'cards that wait',tests:'waiting on you',needsYou:'waiting on you'};
   return c;
 }
 function buildWorksCount() { const c=buildCounts(); return c.publishing+c.building+c.tests; }
@@ -379,7 +383,7 @@ function buildTestWhere(c) {
   const tag=buildTomBuild(c), e=tag?buildEntry(tag):null, s=e?buildStat(e):null;
   return {tag,where:!tag?'build not named yet':!e?'build not found':s.pub?'still publishing':s.newer?'reload first':'on this phone'};
 }
-function buildTestRow(c) { const w=buildTestWhere(c); return buildCardRow(c,w.tag,[w.where],['test','YOUR TEST']); }
+function buildTestRow(c) { const w=buildTestWhere(c); return buildCardRow(c,w.tag,[w.where],['test',buildTypeLabel(c).toUpperCase()]); }
 function buildTestCards() { return buildBoardCards('test').sort((x,y)=>String(y.changed||'').localeCompare(String(x.changed||''))); }   // My Tests order: newest change first
 // Needs your attention: a play test whose build is on this phone first (it can be tried now), then the rest by newest change.
 function buildAttentionCards() {
@@ -394,9 +398,35 @@ function buildWorksHtml() {   // Pipeline
   return h+buildWorksGroup('built','Being built',buildBuiltRows(),true,{scope:'cards in progress'})+buildWorksGroup('queued','Queued',buildQueuedRows(),false,{scope:'cards up next',limit:5,all:true})+
     buildWorksGroup('failed','Failed or blocked',fr,fr.length>0,{scope:'need attention'});
 }
+// bcc4 (D10, D11): My Tests is an inbox of the open Tom cards, grouped by the feature (the Claude card that hands to the card), each typed in words.
+// The only action is one link to the card on the board, where All good and Something is wrong live (I3: this file never writes).
+const BUILD_TYPES={play:'Gameplay test',pictures:'Visual review',animations:'Visual review',voice:'Asset or input request',script:'Asset or input request',setup:'Asset or input request',decide:'Approval'};
+function buildTypeLabel(c) { return BUILD_TYPES[c.ask]||'Request'; }
+function buildFeature(c) {   // the group of a Tom card: the Claude card that hands to it (newest shipped, else the last), or Other
+  const mk=buildHanders(c), sh=mk.filter(x=>x.col==='done'), f=sh.length?sh[sh.length-1]:mk[mk.length-1];
+  return f?{key:f.id,title:f.title||f.id}:{key:'other',title:'Other'};
+}
+function buildTestGroups() {   // [{key,title,cards}]: groups newest change first (Other last); a play test whose build is on this phone first inside a group, then newest change
+  const gs={}, order=[], first=c=>c.ask==='play'&&buildTestWhere(c).where==='on this phone'?1:0, chg=c=>String(c.changed||'');
+  for(const c of buildTestCards()) { const f=buildFeature(c); if(!gs[f.key]) { gs[f.key]={key:f.key,title:f.title,cards:[]}; order.push(f.key); } gs[f.key].cards.push(c); }
+  const out=order.map(k=>gs[k]); for(const g of out) g.cards.sort((x,y)=>first(y)-first(x)||chg(y).localeCompare(chg(x)));
+  const top=g=>g.cards.reduce((m,c)=>chg(c)>m?chg(c):m,'');
+  return out.sort((x,y)=>(x.key==='other')-(y.key==='other')||top(y).localeCompare(top(x)));
+}
+function buildTestFullRow(c) {
+  const w=buildTestWhere(c), id=c.id, acc=String(c.next||''), long=acc.length>130, ex=!!BUILDLOG.gmore['a:'+id], hs=(c.history||[]).filter(x=>x&&x.t), ho=!!BUILDLOG.gopen['h:'+id];
+  const hands=buildHanders(c).filter(x=>x.col==='done'), last=hands.length?hands[hands.length-1].tag:'', older=hands.slice(0,-1).map(x=>x.tag).filter(t=>t&&t!==last);
+  const meta=[w.where].concat(c.ask==='decide'&&Array.isArray(c.choices)?[c.choices.length+' choices']:[],older.length?['latest build for this feature: '+last+', earlier '+older.join(', ')+' still listed']:[],c.changed?['changed '+c.changed]:[]);
+  let h='<div class="bl-trow" data-card="'+buildEsc(id)+'"><div class="bl-thead">'+buildNamePill(w.tag||'build not named yet',w.tag?'test':'queue')+'<span class="bl-chips"><span class="bl-chip test">'+buildEsc(buildTypeLabel(c))+'</span></span></div>';
+  h+='<span class="bl-what">'+buildEsc(c.title||id)+'</span><span class="bl-meta">'+meta.map(buildEsc).join(' &middot; ')+'</span>';
+  if(acc) h+='<div class="bl-acc'+(ex?' open':'')+'">'+buildEsc(acc)+'</div>'+(long?'<button type="button" class="bl-tbtn" data-act="more" data-g="a:'+buildEsc(id)+'">'+(ex?'Show less':'Show more')+'</button>':'');
+  if(hs.length) h+='<button type="button" class="bl-tbtn" data-act="group" data-g="h:'+buildEsc(id)+'" aria-expanded="'+ho+'">History ('+hs.length+') '+(ho?'&#9662;':'&#9656;')+'</button>'+(ho?'<ul class="bl-hist">'+hs.map(x=>'<li><b>'+buildEsc(x.d||'')+'</b> '+buildEsc(x.t)+'</li>').join('')+'</ul>':'');
+  return h+'<a class="bl-open" href="board.html?card='+encodeURIComponent(id)+'">Open card &#9656;</a></div>';
+}
 function buildTestsHtml() {   // My Tests
   if(!BUILDLOG.board) return buildBoardMsg();
-  return buildWorksGroup('test','Waiting on your test',buildTestCards().map(buildTestRow),true);
+  const gs=buildTestGroups(); if(!gs.length) return '<div class="bl-empty small">Nothing is waiting on you.</div>';
+  return gs.map(g=>buildWorksGroup('f:'+g.key,g.title,g.cards.map(buildTestFullRow),true,{limit:999})).join('');
 }
 // Overview (bcc2): what needs Tom, the pipeline in three numbers, what is being built, the newest live builds. Sections (a) to (c) come from the board.
 function buildSec(title,count) { return '<div class="bl-sech"><span>'+buildEsc(title.toUpperCase())+'</span>'+(count?'<span class="bl-dc">'+buildEsc(count)+'</span>':'')+'</div>'; }
@@ -423,7 +453,7 @@ function buildCardInfo(r) {   // {card, tom} from data/board.json: the card of t
   const b=BUILDLOG.board; if(!b||!r||!r.card) return null;
   const card=b.cards.find(c=>c.id===r.card); if(!card) return null;
   const tom=typeof card.after==='string'?b.cards.find(c=>c.id===card.after):null;
-  const asks=['play','pictures','animations','voice','script'];
+  const asks=['play','pictures','animations','voice','script'];   // the sheet's YOUR TEST chip keeps to a test or a look
   return {card,tom:tom&&tom.col!=='done'&&tom.col!=='wait'&&!tom.backlog&&asks.includes(tom.ask)?tom:null};
 }
 function buildStatusSentence(r) {
@@ -592,7 +622,7 @@ function buildAct(t) {
   else if(act==='archload') buildArchiveLoad(true);
   else if(act==='month') { const m=t.dataset.month, cur=BUILDLOG.amonths[m]==null?m===BUILDLOG.newestMonth:BUILDLOG.amonths[m]; BUILDLOG.amonths[m]=!cur; buildRenderList(); }
   else if(act==='aday') { BUILDLOG.adays[t.dataset.day]=!BUILDLOG.adays[t.dataset.day]; buildRenderList(); }
-  else if(act==='group') { const k=t.dataset.g, cur=BUILDLOG.gopen[k]==null?(k!=='queued'):BUILDLOG.gopen[k]; BUILDLOG.gopen[k]=!cur; buildRenderList(); }
+  else if(act==='group') { const k=t.dataset.g, cur=BUILDLOG.gopen[k]==null?(k!=='queued'&&k.slice(0,2)!=='h:'):BUILDLOG.gopen[k]; BUILDLOG.gopen[k]=!cur; buildRenderList(); }
   else if(act==='more') { BUILDLOG.gmore[t.dataset.g]=!BUILDLOG.gmore[t.dataset.g]; buildRenderList(); }
   else if(act==='filters') { BUILDLOG.fsheet=true; buildFiltersRender(); }
   else if(act==='fclose') { BUILDLOG.fsheet=false; buildFiltersRender(); }

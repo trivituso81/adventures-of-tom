@@ -36,4 +36,4 @@ As P1 with `## bcc4`.
 Grouping by `after` leaves most cards in Other on the real board (check `data/board.json`; if more than half, stop and report the counts).
 
 ## Built notes
-(not built yet)
+Built as bcc4 (2026-12-06). Done as written, with these calls: Other is listed last (not by `changed`); `after` on a Claude card may be a list so one Claude card can hand to two Tom cards (the board only writes a string today); the detail sheet keeps its own test-or-look list; Overview rows show the type label as the chip. The real board has 70 open Tom cards, 5 under Other. B9 and B10 wording and counts updated, B20 added to `tools/buildlog_test.py`.
