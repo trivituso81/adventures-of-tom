@@ -20276,7 +20276,7 @@
    "id": "c-voicemerge-miler1",
    "tag": "voicemerge-miler1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Voice Clips",
    "night": false,
    "title": "Merge Tom's take of Million Miler Perks!",
@@ -20302,8 +20302,13 @@
     {
      "d": "2026-12-05",
      "t": "Added by the session that merges it. Tom sent his Voice Library export with one take, Million Miler Perks!. Chat link not captured."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as voicemerge-miler1: Tom's take of Million Miler Perks! is in the game"
     }
-   ]
+   ],
+   "done": "2026-12-05"
   }
  ],
  "sessions": [
@@ -25361,8 +25366,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "6b8994e03f25b10e26b29596dccd6c771c6081c4",
- "synced_at": "2026-12-06T02:11:45+00:00",
+ "synced": "48778bf772ad028f89c801d91d2d97af5783e668",
+ "synced_at": "2026-12-06T02:13:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
