@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|tnb|Hey!",
-   "voice_id": "QPmHuIriDGOvu1d9U7wn",
-   "fallback_ids": [],
-   "text": "[mellow, laid-back, low-key, shocked] Hey!",
-   "model": "eleven_v4",
-   "stability": 0.6,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[mellow, laid-back, low-key, shocked] Hey!",
-   "at": 1796518219768,
-   "rid": "r1796518219768-z1t"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
