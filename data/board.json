@@ -14724,6 +14724,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: room_scale_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "The night test run: room_scale_test passes again on main (2026-12-06)."
     }
    ],
    "prompt": {
@@ -19262,6 +19266,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: buildlog_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47559499693"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "The night test run: buildlog_test passes again on main (2026-12-06)."
     }
    ],
    "prompt": {
@@ -24602,6 +24610,204 @@
     "text": "Read CLAUDE.md and the card c-deliverylens1 in data/board.json. Your first push is the commit board: start c-deliverylens1. in tools/script-studio Stage 4: automatic sentiment-to-comp delivery routing with a Cadence-Not-Impersonation Rule (default), a per-line Delivery Lens selector (Auto, 10 archetype presets, Custom) used by Rewrite Unlocked Lines, the new Character-Filter Rule wording on the scene Rewrite Direction bar (already shipped as rewritedir1), everything shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as deliverylens1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "done": "2026-12-06"
+  },
+  {
+   "id": "c-nt-art-library-keysecrets-test",
+   "tag": "ntfix-art-library-keysecrets-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:art-library__keysecrets_test",
+   "theme": "Tools",
+   "title": "Fix the night test art-library/keysecrets_test",
+   "next": "The night test run found that art-library__keysecrets_test newly fails (2026-12-06). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Made by the night test run: art-library__keysecrets_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test art-library__keysecrets_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-art-library-keysecrets-test in data/board.json with its history. Your first push is the commit board: start c-nt-art-library-keysecrets-test.\n\nThe night test run (tools/night/tests.json) found that the test art-library__keysecrets_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/art-library/keysecrets_test.py\n\nLast lines of its output:\nn Tom\nPASS nothing is pending any more\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/art-library/keysecrets_test.py\", line 112, in (module)\n    asyncio.run(main())\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/art-library/keysecrets_test.py\", line 82, in main\n    await pg.wait_for_function(\"(id)=)/Asked/.test((MSG[id]||{}).text||'')\", arg=B, timeout=10000)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py\", line 21150, in wait_for_function\n    await self._impl_obj.wait_for_function(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-art-library-keysecrets-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-guardwin-test",
+   "tag": "ntfix-guardwin-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:guardwin_test",
+   "theme": "Tools",
+   "title": "Fix the night test guardwin_test",
+   "next": "The night test run found that guardwin_test newly fails (2026-12-06). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Made by the night test run: guardwin_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test guardwin_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-guardwin-test in data/board.json with its history. Your first push is the commit board: start c-nt-guardwin-test.\n\nThe night test run (tools/night/tests.json) found that the test guardwin_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/guardwin_test.py\n\nLast lines of its output:\nFAILS: ['no guard+victory clips for tom: []']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-guardwin-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-movebench-milertransfer-test",
+   "tag": "ntfix-movebench-milertransfer-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:movebench_milertransfer_test",
+   "theme": "Tools",
+   "title": "Fix the night test movebench_milertransfer_test",
+   "next": "The night test run found that movebench_milertransfer_test newly fails (2026-12-06). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Made by the night test run: movebench_milertransfer_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test movebench_milertransfer_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-movebench-milertransfer-test in data/board.json with its history. Your first push is the commit board: start c-nt-movebench-milertransfer-test.\n\nThe night test run (tools/night/tests.json) found that the test movebench_milertransfer_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/movebench/milertransfer_test.py\n\nLast lines of its output:\ns id, slot, pep, flavor, power, hits, target and effects\nok   the display name is Million Miler Perk (polishloop3a, Tom 12-05 16:37)\nok   the old 'Widebody' is gone from the game files\nok   the old 'tom_porsche' is gone from the game files\nok   the old 'tom-porsche.js?v=clip' is gone from the game files\nok   the old 'tom/runwaylights' is gone from the game files\nok   the old 'tom/glare' is gone from the game files\nok   the old 'tom/jetwash' is gone from the game files\nok   the old 'Marshal Wands' is gone from the game files\nok   the old 'marshal wands' is gone from the game files\nok   the old file data/clips/tom-porsche.js is deleted\nok   the old file art/clips/tom-porsche.webp is deleted\nok   the old file data/stage/tom-runwaylights.js is deleted\nok   the old file art/stage/tom-runwaylights.webp is deleted\nok   the move id and file name are unchanged\nok   tom_mmt_out has 29 pictures and runs 1625 ms\nsize tom_mmt_out: 409 KB on disk, 6.6 MB decoded in a fight (packed picture 2168x798)\nok   tom_mmt_out is under 700 KB on disk and under 24 MB decoded (the Flight Canceled clips: 370 to 408 KB, 5.8 to 6.8 MB)\nok   tom_mmt_talk has 2 pictures and runs 83 ms\nsize tom_mmt_talk: 30 KB on disk, 0.5 MB decoded in a fight (packed picture 152x798)\nok   tom_mmt_talk is under 700 KB on disk and under 24 MB decoded (the Flight Canceled clips: 370 to 408 KB, 5.8 to 6.8 MB)\nok   tom_mmt_lower has 29 pictures and runs 1625 ms\nsize tom_mmt_lower: 407 KB on disk, 6.5 MB decoded in a fight (packed picture 2134x798)\nok   tom_mmt_lower is under 700 KB on disk and under 24 MB decoded (the Flight Canceled clips: 370 to 408 KB, 5.8 to 6.8 MB)\nFAILS: ['tom mmt out plays 5.02 to 6.05 (is 5.550 to 6.566)', 'tom mmt talk plays 6.05 to 8.95 (is 6.583 to 9.450)', 'tom mmt lower plays 8.95 to 9.75 (is 9.466 to 10.250)', 'the banner is 1.0 s (B3G_CAPBANNER.dur)', 'the engine runs the banner and the move in 10.75 s of clock (len 11.283, the bench adds one 1/60 s tick)', 'one hit beat at 3.60 s on the move clock and none before it (the car arrives with no hit)', 'the hit lands at 3.60 s (hit 4.116 s)', 'freeze on the stairs hit, 3.60 s', 'impact on the stairs hit, 3.60 s', 'punch on the stairs hit, 3.60 s', 'shake on the stairs hit, 3.60 s', 'foe on the stairs hit, 3.60 s', 'the line is said at 6.37 s of clock (6.62 on screen)', 'the monsters turn on Tom at 8.25 s of clock (8.5 on screen): the status shows, they lunge, he glows', 'the dim goes out at 8.95 s and the white flash is at 9.60 s']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-movebench-milertransfer-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-radial-test",
+   "tag": "ntfix-radial-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:radial_test",
+   "theme": "Tools",
+   "title": "Fix the night test radial_test",
+   "next": "The night test run found that radial_test newly fails (2026-12-06). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Made by the night test run: radial_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test radial_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-radial-test in data/board.json with its history. Your first push is the commit board: start c-nt-radial-test.\n\nThe night test run (tools/night/tests.json) found that the test radial_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/radial_test.py\n\nLast lines of its output:\n\nok   desktop lab bag R16: the down key moves the highlight through every pill and the column scrolls so it is whole on screen\nok   desktop lab bag R17: tap and hold opens the item card and uses nothing\nok   desktop lab bag R17: the card is on the screen and directly left of the held pill (card right 374, pill left 391)\nok   desktop lab bag R17: the card says how many are in the bag and what the item does (Water BalloonDamage2 in the bag64dmgThrown with love and terrible aim. Never misses, someh)\nok   desktop big bag R11: Items opens as the radial screen and the storybook list is hidden (on in itm)\nok   desktop big bag R11: a label opens each group in the Heal column (['Pep'])\nok   desktop big bag R11: the groups stand in the approved order (['Heal one', 'Heal everyone', 'Wake up', 'Pep', 'Team boost', 'Damage', 'Weaken'])\nok   desktop big bag R14: heals smallest first, Pep and damage biggest first, Wake up and Weaken by name [('Heal one', [24, 32, 32, 40, 48, 48, 56, 56, 60, 60, 64, 64, 64, 72, 72, 80, 96, 140, 200, 280]), ('Heal everyone', [40, 48, 64, 70, 100, 140]), ('Wake up', [0, 0]), ('Pep', [6, 4, 4, 3, 3, 3, 3, 3, 3, 3, 2]), ('Team boost', [0]), ('Damage', [240, 190, 150, 150, 120, 90, 80, 76, 72, 64]), ('Weaken', [0, 0, 0])]\nok   desktop big bag R12: header plates read Boost and Throw (outer) and Heal (inner), the Items icon on the badge, no Vibe emblem or stars [('Heal', False, 0), ('Boost and Throw', False, 0)]\nok   desktop big bag R11: every bag item is one pill, scrolling shows them all (53 of 53)\nok   desktop big bag R13: every word on the screen is at least 12.5 px (12.5)\nok   desktop big bag R13: every pill is at least 44 px tall\nok   desktop big bag R15: no two rows overlap []\nok   desktop big bag R15: every row, header and Back is on the screen\nok   desktop big bag R15: no pill covers the acting member\nok   desktop big bag R13: every graphic loads []\nok   desktop big bag R13: a usable pill says x(count) under its name, a greyed one says why there instead ([])\nok   desktop big bag R13: the cap holds the amount (['+24HP', '+32HP', '+32HP', '+40HP', '+48HP', '+48HP'])\nok   desktop big bag R18: no Overpep switch on the Items screen\nok   desktop big bag R16: a column that does not fit scrolls (max [1136, 1003])\nok   desktop big bag R16: at the top only the down chevron shows\nok   desktop big bag R16: dragging a column up scrolls it (0 to 69) and uses no item []\nok   desktop big bag R16: dragging down scrolls back (69 to 0)\nTIMEOUT after 180 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-radial-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-script-studio-read-test",
+   "tag": "ntfix-script-studio-read-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:script_studio_read_test",
+   "theme": "Tools",
+   "title": "Fix the night test script_studio_read_test",
+   "next": "The night test run found that script_studio_read_test newly fails (2026-12-06). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Made by the night test run: script_studio_read_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test script_studio_read_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-script-studio-read-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-read-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_read_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/script-studio/read_test.py\n\nLast lines of its output:\n/2026 20:58:21] \"GET /script-studio/reference-vault/world-state-facts.md HTTP/1.1\" 200 -\n127.0.0.1 - - [06/Dec/2026 20:58:21] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/read_test.py\", line 55, in (module)\n    pg.get_by_role('button', name='Full Chapter').click(); pg.wait_for_timeout(300)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 11045, in click\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/locator.py\", line 222, in click\n    return await self._frame.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 587, in click\n    return await self._channel.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Full Chapter\") resolved to 2 elements:\n    1) (button class=\"px-3 py-1 rounded-md font-medium transition text-slate-400 hover:text-slate-100\")Full Chapter(/button) aka get_by_role(\"button\", name=\"Full Chapter\", exact=True)\n    2) (button type=\"button\" data-testid=\"copy-chapter-script\" class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition disabled:opacity-40 bg-indigo-600 border-indigo-500 text-white hover:bg-indigo-500\")…(/button) aka get_by_test_id(\"copy-chapter-script\")\n\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Full Chapter\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-read-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-whoopee-test",
+   "tag": "ntfix-whoopee-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:whoopee_test",
+   "theme": "Tools",
+   "title": "Fix the night test whoopee_test",
+   "next": "The night test run found that whoopee_test newly fails (2026-12-06). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Made by the night test run: whoopee_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test whoopee_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-whoopee-test in data/board.json with its history. Your first push is the commit board: start c-nt-whoopee-test.\n\nThe night test run (tools/night/tests.json) found that the test whoopee_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/whoopee_test.py\n\nLast lines of its output:\nfter another ([7.133, 7.366])\nok   new2 portrait: no arcade words ([])\nok   new2 portrait: no white flash\nok   new2 portrait: no code burst on a monster at the blast\nok   new2 portrait: the monsters lift before they sit (-13.947 px)\nok   new2 portrait: the monsters sit-pancake at the blast (sx 1.34)\nok   new2 portrait: f0 wears Embarrassed only (['embarrassed'])\nok   new2 portrait: f1 wears Embarrassed only (['jitterflight', 'embarrassed'])\nok   new2 landscape: it is Rose's turn\nok   new2 landscape: the move is on Rose's deck\nnew2 landscape videos and pictures ready 1253 ms after the first tap\nnew2 landscape move started -16.683 s after Use; next turn at 11.583 s game clock, 11.571 s wall clock; err None\nnew2 landscape the next turn beat shows at [11.533] s\nFAIL new2 landscape: the next turn starts 10.6 to 11.4 s after Use, the 1.0 s banner plus the 10.0 s move ([11.533])\nFAIL new2 landscape: the next family member can choose 10.6 to 11.45 s after Use (11.583)\nok   new2 landscape: Act 1 zoom about 1.34 (1.34)\nok   new2 landscape: Act 2 zoom about 1.22 (1.22)\nok   new2 landscape: the cushion slides right to left (from x 340 to x 99)\nok   new2 landscape: the cushion launches at the push, 1.5 s to 3 s before the hit (2.733)\nok   new2 landscape: it stops under the monsters (x 99 inside [13.237927528393726, 182.2443093564089])\nok   new2 landscape: the damage shows within the hit moment ([6.983, 7.133], hit 6.983)\nok   new2 landscape: every status pill shows within a second after the hit ([(7.166, 'status', 'embarrassed'), (7.4, 'status', 'embarrassed')])\nok   new2 landscape: the pills come one after another ([7.166, 7.4])\nok   new2 landscape: no arcade words ([])\nok   new2 landscape: no white flash\nok   new2 landscape: no code burst on a monster at the blast\nok   new2 landscape: the monsters lift before they sit (-13.949 px)\nok   new2 landscape: the monsters sit-pancake at the blast (sx 1.34)\nok   new2 landscape: f0 wears Embarrassed only (['embarrassed'])\nok   new2 landscape: f1 wears Embarrassed only (['jitterflight', 'embarrassed'])\nok   no page errors: []\nFAILS: ['new2 portrait: the next turn starts 10.6 to 11.4 s after Use, the 1.0 s banner plus the 10.0 s move ([11.5])', 'new2 portrait: the next family member can choose 10.6 to 11.45 s after Use (11.566)', 'new2 landscape: the next turn starts 10.6 to 11.4 s after Use, the 1.0 s banner plus the 10.0 s move ([11.533])', 'new2 landscape: the next family member can choose 10.6 to 11.45 s after Use (11.583)']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-whoopee-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
