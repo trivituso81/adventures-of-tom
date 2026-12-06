@@ -61,7 +61,7 @@
    "id": "c-turnbar2",
    "tag": "turnbar2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "fix": true,
    "title": "Turn bar: no scroll, mockup orbs, faded landing orb",
@@ -100,9 +100,14 @@
     {
      "d": "2026-12-05",
      "t": "Built turnbar2; tests pass."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as turnbar2: the turn order floats with no scroll, gold orbs like the mockup, the landing orb faded whole"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-turnbar1",
@@ -19800,23 +19805,10 @@
  ],
  "sessions": [
   {
-   "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
-   "title": "Frequent Flier: Tom's reel notes, then second rounds",
-   "first": "2026-12-05T16:57:59-08:00",
-   "last": "2026-12-05T17:57:53-08:00",
-   "tags": [
-    "polishloop3a",
-    "polishloop3"
-   ],
-   "cards": [
-    "c-polishloop3"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T17:53:10-08:00",
+   "last": "2026-12-05T18:00:48-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
@@ -19828,7 +19820,8 @@
     "radialfix3",
     "radialfix4",
     "radialfix5",
-    "turnbar1"
+    "turnbar1",
+    "turnbar2"
    ],
    "cards": [
     "c-radialmenu4",
@@ -19843,6 +19836,19 @@
     "c-radialfix5",
     "c-turnbar1",
     "c-turnbar2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
+   "title": "Frequent Flier: Tom's reel notes, then second rounds",
+   "first": "2026-12-05T16:57:59-08:00",
+   "last": "2026-12-05T17:57:53-08:00",
+   "tags": [
+    "polishloop3a",
+    "polishloop3"
+   ],
+   "cards": [
+    "c-polishloop3"
    ]
   },
   {
@@ -24887,8 +24893,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "cceb7d46959e059b0b140048bf2e51e77ff91588",
- "synced_at": "2026-12-06T01:58:06+00:00",
+ "synced": "8b3430f6035b90c2416d9f79722f6cc7e0851c54",
+ "synced_at": "2026-12-06T02:01:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
