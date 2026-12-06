@@ -1,3 +1,7 @@
+## ntfix-closeup-ch2-test (2026-12-06): the chapter 2 close-up test dismisses the party join banner before it plays its scene (test only, no game change)
+
+Night test closeup_ch2_test failed with "Timeout 6000ms" waiting for the coin reveal. Cause: after chapterJump(2) a party join banner holds every scene until dismissed (bannerhold1), so the test scene never started. The test's setup loop now presses Enter until `partyBannerHeld()` is false as well. The game is unchanged. Full game test skipped (test file only); `python3 -I tools/closeup_ch2_test.py` passes in portrait, landscape and Duo.
+
 ## ntfix-sfx-test (2026-12-06): the night test run installs the Python package `requests`, which the sound maker (sfxgen) imports (workflow only, no game change)
 
 The night test sfx_test S8 failed on the runner with "No module named 'requests'" (the runner image has no `requests` for the isolated `python3 -I` run). `.github/workflows/night-tests.yml` now installs it with the other test packages. The test passes locally up to the browser check, which needs playwright. Fixed the workflow, not the test; nothing in the game changed.
