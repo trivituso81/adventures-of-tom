@@ -1,4 +1,7 @@
 [
+{"tag":"idlereplay1","at":"2026-11-28T21:52:35-08:00","what":"One exact replay of Tom's approved idle request is ready to make from the board, and the stray \"his mouth stays closed\" is gone","card":"c-idlereplay","theme":"Battle Animations"},
+{"tag":"guardfast1","at":"2026-11-28T21:43:03-08:00","what":"Every guard comes up and goes down twice as fast","card":"c-guardfast","theme":"Battle Animations"},
+{"tag":"trimall1","at":"2026-11-28T21:38:44-08:00","what":"The other body videos start at their first movement (broken, see trimall2)","card":"b-trimall1","theme":"Game Shell"},
 {"tag":"hittrim1","at":"2026-11-28T21:25:38-08:00","what":"Tom, TNB and Rose start their hit reaction at the flinch","card":"c-hittrim","theme":"Battle Animations"},
 {"tag":"movespec-46227354657","at":"2026-11-29T05:05:36+00:00","what":"1 animation finished in the Move Workbench is now in the game","card":"b-movespec-46227354657","theme":"Battle Animations"},
 {"tag":"movespec-46227123603","at":"2026-11-29T05:02:06+00:00","what":"2 animations finished in the Move Workbench are now in the game","card":"b-movespec-46227123603","theme":"Battle Animations"},
