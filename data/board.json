@@ -21467,6 +21467,70 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-levelup1",
+   "tag": "levelup1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Level-up sequence on the victory card",
+   "next": "Not started. Builds the engine side: the victory card waits for the victory music, then each person who levelled gets their level-up video and the level-up jingle, one at a time in party order. Plan: claude/levelup-plan.md.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "The victory card waits for the victory jingle, then each person who levelled plays a level-up video with the level-up jingle, one at a time, top of party to bottom. The new state works with no video yet.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: steps not written, crosses engine files)",
+    "effort": "high (large and uncertain, nothing written to follow, one session holds it; no save format touched)",
+    "text": "Read CLAUDE.md, claude/levelup-plan.md and card c-levelup1 in data/board.json. Tom (12-05 22:39): \"when the party defeats all enemys, the part should do their existing victory animation while the victory music plays. once both are complete and the victory modal displays concurrently showing the xp results, each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from top of party to bottom. the animations will need to be produced\". Build part A of the plan: (1) b3WinWait in engine/b3-ui.js also waits for the victory jingle to end (MC.jingle.end in engine/music-clips.js; no wait when sound is off or no jingle is loaded); (2) b7ShowCard in engine/feel.js runs the level-up sequence: XP bars fill together, then each member with ups in party order, one at a time, lights the row, steps Lv, refills the bar, plays that member's levelup clip on the battle screen and the levelup jingle, and the next starts when both end (one animation and one jingle per person even for two levels; sfx.levelChime in music-clips.js must play once per person, not once per card); a tap during the sequence skips to the finished card and stops its audio; the auto close and the drop and learn holds start only after the sequence; (3) register a standard state levelup beside victory (b3cOf, the Battle Guide state tables, data/b3-clips.js) so a person with no levelup video keeps the idle loop, gets a game-drawn glow and the jingle, and the sequence lasts the jingle length; no painted stills (CLAUDE.md No painted poses in battle); (4) tests at 951 x 648 with frames of a three-level-up fight, a no-video fight and a sound-off fight, plus python3 tools/battlefix_test.py, python3 -I tools/learnup_test.py, python3 -I tools/winitem_test.py and smoke. Ship with tag levelup1, and in the same push add a Tom play card for the phone check. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created from Tom's request in chat (12-05 22:39). Not started."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve full repo access to assess this need and next steps: i want to introduce level up animations.\""
+   }
+  },
+  {
+   "id": "c-levelup-beats",
+   "tag": "levelupbeats1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Level-up beats for nine people and a plan page",
+   "next": "Not started. Writes one short level-up beat per person from canon, in the beat sheet format, plus one plan page for the pilot. Ends with a Tom card to approve the beats in words. Plan: claude/levelup-plan.md.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "One level-up beat per family member in words (nine people), timed to a 3 to 4 second silent clip that starts and ends on the idle pose, and one plan page for a pilot of Tom.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Opus 5.5 (row D: each person's humor and character, judged by taste)",
+    "effort": "medium (the beat sheet format is written; nine short sheets)",
+    "text": "Read CLAUDE.md, claude/levelup-plan.md, claude/animation-studio.md, claude/studio/polish-loop.md, docs/CANON.md, claude/studio/beats/ (the format) and card c-levelup-beats in data/board.json. Tom (12-05 22:39): \"when the party defeats all enemys, the part should do their existing victory animation while the victory music plays. once both are complete and the victory modal displays concurrently showing the xp results, each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from top of party to bottom. the animations will need to be produced\". Write one file per person named claude/studio/beats/levelup-tom.json, levelup-grace.json and so on, for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia: one level-up beat each, from that person's real interests and personality, one action, 3 to 4 seconds, silent, body only, starting and ending on the standing idle pose, no props that leave the hand, every glow or sparkle left to the game, faces named directly, hands named near and far (CLAUDE.md Clip pictures). Check with python3 tools/polish/beatsheet.py check. Write a one page plan for the Tom pilot (pictures and clip steps from claude/animation-studio.md, the price shown first, nothing paid). Push, and add one Tom card of ask decide that lists the nine beats in a dense table for approval in words and blocks the next Claude card (the pilot). Ship with tag levelupbeats1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created from Tom's request in chat (12-05 22:39). Not started."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve full repo access to assess this need and next steps: i want to introduce level up animations.\""
+   }
   }
  ],
  "sessions": [

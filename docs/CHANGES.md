@@ -1,3 +1,10 @@
+## board-levelup (2026-12-05): two new cards and a plan for level-up animations on the victory card; nothing in the game changed
+
+Tom (22:39): "when the party defeats all enemys, the part should do their existing victory animation while the victory music plays. once both are complete and the victory modal displays ... each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from top of party to bottom. the animations will need to be produced". Plan: `claude/levelup-plan.md`.
+
+- **Found:** the party already plays its victory video and the card already waits for it (victorywait1), but not for the 6.1 s victory jingle; a level up today is one shared chime and a badge, no character animation, all rows at once; there is no level-up video for anyone.
+- **New cards:** c-levelup1 (engine: wait for the music, one-at-a-time sequence in party order, a `levelup` state that works with no video yet; Sonnet 5.5, high) and c-levelup-beats (a beat per person for nine people and a pilot plan page, then a Tom card to approve in words; Opus 5.5, medium). They can run at the same time.
+- **Not done:** no game file changed, nothing was paid for, no animation was made.
 ## radialstory1 (2026-12-05): the radial battle menu in every regular-game fight
 
 Card c-radialstory1 (Tom 12-05 21:59: "update all battles in the regular game with the new battle menu ui we've been finalizing in the battle lab"). The radial menu (first menu, Abilities, Items, Double Team) was gated on `cfg.lab`, so only Battle Lab fights showed it. Every regular-game fight is a Battle 3 story fight (chapters 1 to 21 all route to it; battle 2 is reached only by the Old switch and the demo), so those now carry `cfg.radial` too.
