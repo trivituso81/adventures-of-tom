@@ -21650,6 +21650,29 @@
     "effort": "medium (the plan page is written; the work is checking frames)",
     "text": "Read CLAUDE.md, claude/levelup-plan.md, claude/levelup-pilot-tom.md, claude/animation-studio.md (sections 3, 5, 6, 7 and 13), docs/STUDIO_API.md, claude/studio/beats/levelup-tom.json and cards c-levelup-pilot and t-levelup-beats in data/board.json (Tom's answer and note are on t-levelup-beats). Your first push is the commit board: start c-levelup-pilot. Write jobs 1 to 5 of the plan page into data/studio-requests.json (est and max from studiocheck.estimate, cap 1.20), add one Tom studio card (ask setup, studio steps pictures, clips, matte, done_when_made) that blocks this card, run python3 tools/art-library/studiogen.py --check and push. Never run a paid job yourself. After each of Tom's taps pull the results (studiogen.py --pull), check them by section 6 (describe the frames literally first, then a verdict), and only then move to the next step. After the cut-outs: bake Tom's levelup state with tools/clip-bake/bake_clip.py --key exact, measure the joins with his idle video, wire it to the levelup state of card c-levelup1 (if that card has not shipped, bake and wait on it), record a real win with Tom levelling at 951 x 648 and look at the frames. Add the ledger row, a docs/CHANGES.md entry and one Tom watch card. Ship with tag leveluppilot1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47620904775",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
