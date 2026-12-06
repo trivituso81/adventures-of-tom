@@ -19754,7 +19754,7 @@
   {
    "id": "t-polish3-pics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Frequent Flier batch 2: make 14 pictures (about $0.56)",
@@ -19794,8 +19794,14 @@
      "d": "2026-12-05",
      "t": "Tom approved: Make the pictures (14 jobs, about $0.56, cap $0.73).",
      "at": "2026-12-06T02:05:03.222Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom did this.",
+     "at": "2026-12-06T02:05:11.158Z"
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "c-polishloop4",
