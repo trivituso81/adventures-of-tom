@@ -22172,52 +22172,6 @@
    }
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47630106946",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
@@ -22249,6 +22203,29 @@
     "text": "Read CLAUDE.md (the section The polish loop and the section A move is a timeline of parts), claude/studio/polish-loop.md (section 9 first), claude/animation-studio.md sections 2 to 8, tools/polish/toms-eye.json, the approved sheet claude/studio/beats/pick_me_up.json and the file data/moves/move-pick-me-up.json, then card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. No two people ever touch in a video: the sparkle is the thing that crosses, drawn by the game. Pilot on Tom only; the other family members keep their give video. Write the draft move file, run the animatic (python3 -I tools/polish/record.py pick_me_up --animatic with the draft spec and the beat sheet) at 951 x 648 only, loop.py facts, a fresh critic on the animatic lines, the smallest free fix, again until they pass or the loop stops. Then add ONE priced Tom card for the Tom pilot with the price first. Pay for nothing yourself. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
