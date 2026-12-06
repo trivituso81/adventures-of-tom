@@ -22489,29 +22489,6 @@
    "done": "2026-12-06"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-polishloop7",
    "tag": "polishloop7",
    "lane": "claude",
@@ -22542,6 +22519,29 @@
     "effort": "high (six moves designed from scratch; the steps are written, the designs are not)",
     "text": "Start Tom's third Vibe, Star Baker (tom_baker), through the polish loop. Read claude/studio/polish-loop.md and claude/animation-studio.md first, run python3 tools/polish/eye.py check, and read the Star Baker rows of the ledger (animation-studio.md section 8) and claude/battle-spec-v12.1.md section 4 (Vibe 3). Then read how Tom changed the Gamer Geek sheets (card c-polishloop6 history, the cards t-polish6-1 to t-polish6-6, and claude/studio/beats/) and write the Star Baker sheets in that shape: every body movement is a video clip, and his rewrites show what he wants changed from a first draft. Per polish-loop.md section 9, A Vibe starts: write the six beat sheets in claude/studio/beats/, run python3 tools/polish/beatsheet.py check on each until it prints FAILS: [], and make one numbered Tom decide card per move (Go (Recommended) / Change it) with the page of words as its text. Your first push is the commit board: start c-polishloop7. Pay for nothing, change no game file, and stop after the six cards. Update the ledger rows to sheet only after his Go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
