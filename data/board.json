@@ -20423,6 +20423,37 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-studiopipe1",
+   "tag": "studiopipe1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "title": "Script Studio: the 5-stage writing pipeline",
+   "next": "Rebuild Script Studio around five gated stages (Story Break, Step Outline, Functional Pass, Script Draft, Polish and QA) with a small per-scene Writer payload. The Vault, Read Mode, import and export, API settings and old save files keep working.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "New card. Tom (12-05 18:52): \"Upgrade tools/script-studio ... to adopt the industry-standard 5-stage top-down TV/JRPG writing pipeline with a clean, focused multi-stage UX for all chapters.\" Keep the Vault, Read Mode, line editing, import and export, API settings and old saves; replace the all-in-one drafting screen, Auto-Fill from Story Thread and the 83k-token Writer call."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
+    "opening": "\"i approve repo access for: Upgrade tools/script-studio in trivituso81/adventures-of-tom to adopt the industry-standard 5-stage top-down TV/JRPG writing pipeline\""
+   },
+   "prompt": {
+    "what": "Rebuilds Script Studio (tools/script-studio) around the 5-stage gated pipeline in Tom's spec of 12-05 18:52. Being done in the session that made this card; kept for the record.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: steps not written, a tool rebuilt from a spec)",
+    "effort": "high (a new tool design built in one session)",
+    "text": "Read CLAUDE.md and the card c-studiopipe1 in data/board.json. Your first push is the commit board: start c-studiopipe1. Finish the 5-stage pipeline of Script Studio by the card's history and tools/script-studio/README.md: run npm install and npm run build in tools/script-studio, then every test listed in that README, fix what fails, and ship with python3 tools/ship.py studiopipe1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
