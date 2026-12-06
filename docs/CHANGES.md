@@ -1,3 +1,14 @@
+## perfartbake1 (2026-12-06): the art bake checks out only what it needs and waits for the approval record by polling
+
+Card c-perf-artbake1 (audit claude/perf-audit.md 3.2). `.github/workflows/art-bake.yml` no longer clones the whole history (`fetch-depth: 0`, 171 s of a 303 s run) and no longer sleeps a fixed 25 s.
+
+- **Checkout:** depth 1, sparse non-cone tree `/*` minus `art/raw`, `data/voice`, `claude` (the same idea as publish.yml). Least history needed: the push's before commit and HEAD, two trees (`tag_check.py` runs with `TAG_BASE=HEAD` and reads only HEAD).
+- **Wait:** `tools/art-library/bake_checkout.py wait` fetches main once a second until every art/raw file of the push is named in `data/art-prompts.json`, ceiling 25 s (worst case as before, usual case about 6 s).
+- **Sparse add:** `bake_checkout.py sparse` adds the changed art/raw files, the newest approved file of every clip, stage and start-picture entry (the catch-up passes read them, 62 MB) and the video a clip json names. A changed file that is missing afterwards stops the job loudly.
+- **Push retry:** fetches depth 100 so the rebase has a common commit.
+- Not changed: what is baked, the cache tags, publish.yml. Cancelled-run and conflict problems are c-perf-artbake2.
+- Tests: `python3 tools/art-library/bake_checkout_test.py` (A1 to A7), `bake_test.py`, `tag_check.py`, `workflow_check_test.py`. The full game test was skipped under the rule for pushes that change only tools, workflows, docs and the board.
+
 ## polishloop6b (2026-12-06): Gamer Geek's six sheets are your own now, their free stand-in pass stopped, and 37 pictures wait on one card
 
 Card c-polishloop6. Tom changed all six cards (t-polish6-1 to t-polish6-6), each note a full rewritten sheet ending "Please update the c-polishloop6 sheet with this version and run the free stand-in pass in a real fight", and answered (01:16) "it should all be animatiosn".

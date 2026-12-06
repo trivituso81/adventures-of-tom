@@ -12220,10 +12220,10 @@
    "id": "c-perf-artbake1",
    "tag": "perfartbake1",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Tools",
    "title": "Art bake: shallow checkout, poll instead of sleeping",
-   "next": "Ready to start: open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium and paste this card's prompt. It cuts the time from a picture approved in the Art Library to the baked picture in the game from about 303 seconds to about 135.",
+   "next": "Built and tested on branch claude/magical-planck-l11cdv, not on main. Next: merge that branch to main with python3 tools/ship.py perfartbake1, then run art-bake by hand and read its steps with python3 -I claude/perf-audit-measure.py steps art-bake.yml 3 (checkout under 40 s, total about 135 s).",
    "blocks": [
     "c-perf-artbake2"
    ],
@@ -12246,6 +12246,11 @@
     {
      "d": "2026-12-06",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Built (ended without shipping to main): art-bake.yml now checks out depth 1 with a sparse tree and polls for the approval record (25 s ceiling); helper tools/art-library/bake_checkout.py, test bake_checkout_test.py A1 to A7 pass; one real bake (prop-vibe-olivia-news) in a full and a sparse checkout gave identical files (only the build time in data/build-history.js differs). Before: checkout 171 s, sleep 26 s, run 303 s (audit). After: NOT measured, needs the pushed workflow on main. The session pushed to its claude/ branch, not main, so the hand run of art-bake and ship.py are still to do.",
+     "at": "2026-12-06T19:00:00Z"
     }
    ],
    "after": "nothing for Tom: c-perf-artbake2",
@@ -12258,8 +12263,7 @@
     "model": "Claude Sonnet 5.5 (row B: the changes are written in the audit; the tag check and the proof tell you if the checkout is too small)",
     "effort": "medium (the steps are known: one checkout change, one wait loop, each proved)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-artbake1 in data/board.json, then section 3.2 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-artbake1. Evidence (median of 8 successful art-bake runs, 303 seconds in all): checkout 171 s because .github/workflows/art-bake.yml uses fetch-depth 0 on a repo GitHub reports as 12.2 GB, install of the bake tools 9 s, a fixed sleep 25 for the approval record 26 s, bake and bump 38 s, tag check 16 s, commit and push 2 s. The two commits of one approval (the picture, then the record in data/art-prompts.json) are a median 4.0 s apart, 5 s at most (n=33). publish.yml gets the 851 MB site in 48 s with a depth 1 sparse checkout, so a partial checkout is proven to work on this repo. Do, one change at a time. (1) First read what the job really needs: which paths tools/art-library/art_bake.py reads and writes for a real recent push (grep open and glob calls, run it in a scratch checkout), and what tools/tag_check.py and tools/art-library/bump_tags.py need from git (they read history: say in one line the least history they need, probably the push's before commit and HEAD, not every commit). (2) Replace fetch-depth 0 with that history and a sparse non-cone checkout of exactly those paths. (3) Replace sleep 25 with a loop that fetches main once a second until the record commit for the approved picture is there, with the same 25 second ceiling, so the worst case equals today and the usual case is about 6 seconds. Prove it: python3 tools/art-library/bake_test.py, python3 tools/tag_check.py, python3 tools/workflow_check_test.py; bake one recent approved entry with the job's new checkout rules in a scratch directory and compare every output file byte for byte with a full-checkout bake; then, after the push, start art-bake by hand (workflow_dispatch, it is not a paid job) and read its steps with python3 -I claude/perf-audit-measure.py steps art-bake.yml 3: checkout under 40 s, total about 135 s (estimate). If a bake needs a file the partial checkout left out it must fail loudly, never bake the wrong thing. Do not change what is baked or the cache tags; the publish workflow stays as it is. Not in this card: the cancelled-run and conflict problems (card c-perf-artbake2). Finish: write the docs/CHANGES.md heading \"## perfartbake1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfartbake1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-12-06T18:02:09+00:00"
+   }
   },
   {
    "id": "c-perf-nightfix1",

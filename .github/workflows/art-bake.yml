@@ -32,9 +32,17 @@ jobs:
     # clipgen2: the clip-gen Action starts this job by hand (workflow_dispatch) after it pushed the approved clips with its own token
     if: github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]'
     steps:
+      # perfartbake1: depth 1 and a sparse tree (the way publish.yml does it) instead of the whole 12 GB history. The least history the job
+      # needs is the push's before commit and HEAD (tools/art-library/bake_checkout.py); tag_check compares with HEAD.
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/art/raw/
+            !/data/voice/
+            !/claude/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -46,14 +54,17 @@ jobs:
           if ls art/raw/clips >/dev/null 2>&1 && ! command -v ffmpeg >/dev/null; then pip install imageio-ffmpeg && sudo ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg && ffmpeg -version | head -1; fi
       # APPROVE makes two commits: the file (this starts the job), then the approval record in data/art-prompts.json a few
       # seconds later. The bake needs the record (and a clip needs its marks), so wait and move to the newest main first.
+      # APPROVE makes two commits: the file (this starts the job), then the approval record in data/art-prompts.json a few
+      # seconds later. The bake needs the record (and a clip needs its marks): poll for it (25 s ceiling, as the old fixed sleep),
+      # move to the newest main, then add the art/raw files the bake may read to the sparse tree.
       - name: Wait for the approval record
-        run: |
-          sleep 25
-          git fetch origin main && git checkout -B main origin/main
+        run: python3 tools/art-library/bake_checkout.py wait --before "${{ github.event.before }}" --ceiling 25
+      - name: Add the art/raw files the bake reads
+        run: python3 tools/art-library/bake_checkout.py sparse --before "${{ github.event.before }}" --files "${{ github.event.inputs.files }}"
       - name: Bake approved pictures and bump tags
         run: |
           BEFORE="${{ github.event.before }}"
-          if [ -z "$BEFORE" ]; then BEFORE=HEAD~1; fi
+          if [ -z "$BEFORE" ] || [ -z "${BEFORE//0/}" ]; then BEFORE=HEAD~1; fi
           if [ -n "${{ github.event.inputs.files }}" ]; then python3 tools/art-library/art_bake.py --files "${{ github.event.inputs.files }}"; else python3 tools/art-library/art_bake.py --before "$BEFORE"; fi
       - name: Tag check
         run: python3 tools/tag_check.py
@@ -67,7 +78,7 @@ jobs:
           git add -A
           git commit -m "art-bake: baked approved Art Library pictures, cache tags moved [skip ci]"
           for i in 1 2 3; do
-            git fetch origin main
+            git fetch --no-tags --depth=100 origin main
             git rebase origin/main && git push origin HEAD:main && exit 0
             git rebase --abort || true
             sleep 5
