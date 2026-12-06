@@ -20351,7 +20351,7 @@
    "id": "c-polishfix1",
    "tag": "polishfix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: bag pile, doors back, arms down sooner",
@@ -20377,12 +20377,17 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishfix1: the bags pile up naturally, Suite Door's doors go away after the move again, and Overweight Bag Bash's arms come down a second after the push"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -20413,11 +20418,12 @@
    "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
    "title": "Frequent Flier: Tom's reel notes, then second rounds",
    "first": "2026-12-05T16:57:59-08:00",
-   "last": "2026-12-05T18:38:25-08:00",
+   "last": "2026-12-05T18:42:19-08:00",
    "tags": [
     "polishloop3a",
     "polishloop3",
-    "capvictory1"
+    "capvictory1",
+    "polishfix1"
    ],
    "cards": [
     "c-polishloop3",
@@ -25431,8 +25437,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "2d4cce3d30b6a39fed0ed74b729ebd82223580b8",
- "synced_at": "2026-12-06T02:38:39+00:00",
+ "synced": "1022f4fc192642d5d5ab49d10ae0e8e94d014b99",
+ "synced_at": "2026-12-06T02:42:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
