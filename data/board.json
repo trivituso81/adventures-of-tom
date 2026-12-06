@@ -58,6 +58,44 @@
  ],
  "cards": [
   {
+   "id": "c-radialfix5",
+   "tag": "radialfix5",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "fix": true,
+   "title": "Radial menu: right arc from the kit, half size",
+   "next": "Swapping the right arc for the kit's short bracket, flipped, at half the size.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "reports": [
+    {
+     "d": "2026-12-05",
+     "t": "you made the small radial twice as large as it needs to be. and it doesnt match the other 2 radials (theres a 3rd in abilities screen) - can we replace it with one of those, invert it and shrink it to the size i want?"
+    }
+   ],
+   "prompt": {
+    "what": "Swap the radial menu's right arc for the kit bracket at half size.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, tests catch mistakes)",
+    "effort": "low (one known edit)",
+    "text": "Read CLAUDE.md, then card c-radialfix5 in data/board.json and b3rBracket in engine/b3-radial.js. Make the change, run tools/radial_test.py and tools/smoke.py, ship radialfix5. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"you made the small radial twice as large as it needs to be\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 16:40): you made the small radial twice as large as it needs to be. and it doesnt match the other 2 radials (theres a 3rd in abilities screen) - can we replace it with one of those, invert it and shrink it to the size i want?"
+    }
+   ]
+  },
+  {
    "id": "c-radialfix4",
    "tag": "radialfix4",
    "lane": "claude",
