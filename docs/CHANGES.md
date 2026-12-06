@@ -1,3 +1,11 @@
+## 2026-12-06 (7): Art Library bake, stage-tom-podium, stage-tom-noflying, stage-tom-bagred (`artbake1857`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-tom-podium: stage object `tom/podium` baked from art/raw/props/stage-tom-podium-v1.png. tom/podium prop pictures 1 box px 152 384 sheet (154, 386) in memory mb 0.24 kb 12
+- stage-tom-noflying: stage object `tom/noflying` baked from art/raw/props/stage-tom-noflying-v1.png. tom/noflying prop pictures 1 box px 379 384 sheet (381, 386) in memory mb 0.59 kb 84
+- stage-tom-bagred: stage object `tom/bagred` baked from art/raw/props/stage-tom-bagred-v2.png. tom/bagred prop pictures 1 box px 216 384 sheet (218, 386) in memory mb 0.34 kb 41
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## polishloop4 (2026-12-05): hotel doors with a DO NOT DISTURB hanger, the gate agent desk, the rubber stamp and the red suitcase are in the game; Bag Bash and Blockade's counter have painted hits
 
 Card c-polishloop4. Batch 2's still pictures wired free; the body clips wait on t-polish4-clips. One screen size, 951 x 648.
