@@ -22510,6 +22510,38 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-polishloop7",
+   "tag": "polishloop7",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Star Baker: beat sheets, then the polish loop",
+   "next": "In progress: writing the six Star Baker beat sheets in the shape of Tom's Gamer Geek rewrites (every body movement a clip), then one numbered decide card per move for Tom. Nothing paid, no game file changed.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
+    "opening": "\"Start Tom's third Vibe, Star Baker (tom_baker), through the polish loop.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"Start Tom's third Vibe, Star Baker (tom_baker), through the polish loop ... write the Star Baker sheets in that shape: every body movement is a video clip, and his rewrites show what he wants changed from a first draft ... make one numbered Tom decide card per move (Go (Recommended) / Change it) ... Pay for nothing, change no game file, and stop after the six cards; Tom's Go starts the next step.\" New card (polishloop7), started by this conversation."
+    }
+   ],
+   "prompt": {
+    "what": "Writes Tom's third Vibe (Star Baker) as six beat sheets shaped like his Gamer Geek rewrites, and one numbered decide card per move.\nSpends nothing and changes no game file.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
+    "effort": "high (six moves designed from scratch; the steps are written, the designs are not)",
+    "text": "Start Tom's third Vibe, Star Baker (tom_baker), through the polish loop. Read claude/studio/polish-loop.md and claude/animation-studio.md first, run python3 tools/polish/eye.py check, and read the Star Baker rows of the ledger (animation-studio.md section 8) and claude/battle-spec-v12.1.md section 4 (Vibe 3). Then read how Tom changed the Gamer Geek sheets (card c-polishloop6 history, the cards t-polish6-1 to t-polish6-6, and claude/studio/beats/) and write the Star Baker sheets in that shape: every body movement is a video clip, and his rewrites show what he wants changed from a first draft. Per polish-loop.md section 9, A Vibe starts: write the six beat sheets in claude/studio/beats/, run python3 tools/polish/beatsheet.py check on each until it prints FAILS: [], and make one numbered Tom decide card per move (Go (Recommended) / Change it) with the page of words as its text. Your first push is the commit board: start c-polishloop7. Pay for nothing, change no game file, and stop after the six cards. Update the ledger rows to sheet only after his Go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
