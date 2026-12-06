@@ -14002,7 +14002,7 @@
    "id": "c-nt-ch11-b3-test",
    "tag": "ntfix-ch11-b3-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:ch11_b3_test",
    "theme": "Tools",
@@ -14011,13 +14011,17 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "",
-    "opening": "not started"
+    "url": "https://claude.ai/code/session_01RXeukEdQEXYbT1gNpqz4N5",
+    "opening": "started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: ch11_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Session started."
     }
    ],
    "prompt": {
@@ -14029,7 +14033,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-ch11-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch11-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch11_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch11_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 11 is on Battle 3\nok   1 the house, Flight Zero and Gate 00 play\nok   Amy joined the party on the plane\nok   2 the concourse\nok   map monsters of the concourse are in the world (Lost Luggage, Red-Eye, the Standby Sprite, FINAL CALL)\nFAIL 3stby: fight standbysprite+redeye ended on Battle 3 and the victory card showed\nok   3stby: no Warmth bar, WARMTH or HEART on the fight screen \nok   3stby: Tom's Vibe Points paid (15 for a 10 VP fight: Main 10 plus Pocket half)\nok   3stby: tips for 'ch11a' came from B3_STORY.tips and none showed twice (saw 2: ['The Standby Sprite is an Eli', 'Seat Seventeen slows whoever'])\nFAIL 3 the Standby Sprite (Elite, Battle 3)\nok   the Standby Sprite fight had its Elite: Standby Sprite in Front, Red-Eye in Back\nFAIL 4 TNB and Nara arrive\nok   the Sleepover toast names the skin and the Full Super Tag Team, not HEART\nFAIL TNB and Nara waited on the bench\nFAIL bench swap works with the kits (TNB in, then back)\n\nTIMEOUT after 990 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch11-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-06"
   },
   {
    "id": "c-nt-ch13-b3-test",
