@@ -22044,7 +22044,7 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "next": "Open the game, RELOAD, and check the build chip top left says levelup1. Then win fights (CHAPTERS > Chapter 2 is a good place) until a row on the victory card says LEVEL UP!. With the sound on, look and listen for: (1) the family cheers and the victory music finishes BEFORE the card opens; (2) the bars fill together, then each person who levelled lights up on the card one at a time from the top, with a golden glow around them on the battle screen and the level-up music once for each; (3) nobody has a level-up video yet, so each person stands in their idle loop inside the glow, so judge whether the glow looks right; (4) tap the card in the middle of it: it should jump to the finished card and the music should stop. Report anything off with the REPORT tab.",
+   "next": "Open the game, RELOAD, and check the build chip top left says levelup2. Then win fights (CHAPTERS > Chapter 2 is a good place) until a row on the victory card says LEVEL UP!. With the sound on, look and listen for: (1) the family cheers and the card opens as soon as their victory animations end, while the victory music is still playing; then, when that music ends, the first person who levelled starts their turn; (2) the bars fill together, then each person who levelled lights up on the card one at a time from the top, with a golden glow around them on the battle screen and the level-up music once for each; (3) nobody has a level-up video yet, so each person stands in their idle loop inside the glow, so judge whether the glow looks right; (4) tap the card in the middle of it: it should jump to the finished card and the music should stop. Report anything off with the REPORT tab.",
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06",
@@ -22052,6 +22052,10 @@
     {
      "d": "2026-12-06",
      "t": "Added by c-levelup1: the one look and listen check for the level-up sequence; every yes or no fact (order, one chime each, wait for the music, skip) is tested by the session."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Rewritten by c-levelup2 (Tom 01:18): the card no longer waits for the victory music; the first level-up turn does."
     }
    ]
   },
@@ -22460,6 +22464,39 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-levelup2",
+   "tag": "levelup2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Victory card opens when victory animations end",
+   "next": "In progress: b3WinWait stops waiting for the victory jingle; the first level-up turn waits for it instead, so the level-up video and jingle start together after the victory music.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom (12-06 01:18) \"the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet\". Feedback on c-levelup1 (shipped as levelup1), so this is a small follow-up card."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
+    "opening": "Tom's reply in the levelup1 conversation"
+   },
+   "after": "t-levelupplay",
+   "prompt": {
+    "what": "The victory card opens as soon as the victory videos have played; the victory jingle may still be playing under it.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: two engine files)",
+    "effort": "medium (the change is one wait removed and one added; the levelup test covers it)",
+    "text": "Read CLAUDE.md and card c-levelup2 in data/board.json. Tom (12-06 01:18): \"the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet\". In engine/b3-ui.js b3WinWait stop waiting for mcJingleLeft; in engine/feel.js b7ShowCard make the first level-up turn wait for the victory jingle to end (at most 12 s) so the level-up video and jingle start together. Run python3 tools/levelup_test.py, battlefix_test, winitem_test and smoke. Ship with tag levelup2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
