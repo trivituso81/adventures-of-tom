@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-enemyhud2",
+   "tag": "enemyhud2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle: enemy HUD v2 (storybook style)",
+   "next": "Rebuilding the enemy HUD from Tom's kit v2 (cream plate and round chips matching the hero cards), replacing v1 completely.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Rebuild the enemy HUD from Tom's kit v2.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (v1's layout code exists; new numbers and pieces)",
+    "text": "Read CLAUDE.md, then card c-enemyhud2 in data/board.json and ehRow in engine/b3-book.js. The kit is in art/raw/ui-enemyhud/. Finish, run tools/radial_test.py, tools/b3_layout_test.py duo-unfolded and desktop, tools/smoke.py, ship enemyhud2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"sorry but i didnt like that style and decided to change it\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 20:33, with enemy-hud-kit-v2.zip): sorry but i didnt like that style and decided to change it"
+    }
+   ]
+  },
+  {
    "id": "c-enemyhud1",
    "tag": "enemyhud1",
    "lane": "claude",
