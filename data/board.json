@@ -12149,7 +12149,7 @@
    "id": "c-perf-artbake1",
    "tag": "perfartbake1",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Tools",
    "title": "Art bake: shallow checkout, poll instead of sleeping",
    "next": "Ready to start: open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium and paste this card's prompt. It cuts the time from a picture approved in the Art Library to the baked picture in the game from about 303 seconds to about 135.",
@@ -12159,7 +12159,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-06",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukEZoCEJ115JXojWEmS",
+    "url": "",
     "opening": "not started"
    },
    "history": [
@@ -12175,6 +12175,10 @@
     {
      "d": "2026-12-06",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
    "after": "nothing for Tom: c-perf-artbake2",
@@ -12187,8 +12191,7 @@
     "model": "Claude Sonnet 5.5 (row B: the changes are written in the audit; the tag check and the proof tell you if the checkout is too small)",
     "effort": "medium (the steps are known: one checkout change, one wait loop, each proved)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-artbake1 in data/board.json, then section 3.2 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-artbake1. Evidence (median of 8 successful art-bake runs, 303 seconds in all): checkout 171 s because .github/workflows/art-bake.yml uses fetch-depth 0 on a repo GitHub reports as 12.2 GB, install of the bake tools 9 s, a fixed sleep 25 for the approval record 26 s, bake and bump 38 s, tag check 16 s, commit and push 2 s. The two commits of one approval (the picture, then the record in data/art-prompts.json) are a median 4.0 s apart, 5 s at most (n=33). publish.yml gets the 851 MB site in 48 s with a depth 1 sparse checkout, so a partial checkout is proven to work on this repo. Do, one change at a time. (1) First read what the job really needs: which paths tools/art-library/art_bake.py reads and writes for a real recent push (grep open and glob calls, run it in a scratch checkout), and what tools/tag_check.py and tools/art-library/bump_tags.py need from git (they read history: say in one line the least history they need, probably the push's before commit and HEAD, not every commit). (2) Replace fetch-depth 0 with that history and a sparse non-cone checkout of exactly those paths. (3) Replace sleep 25 with a loop that fetches main once a second until the record commit for the approved picture is there, with the same 25 second ceiling, so the worst case equals today and the usual case is about 6 seconds. Prove it: python3 tools/art-library/bake_test.py, python3 tools/tag_check.py, python3 tools/workflow_check_test.py; bake one recent approved entry with the job's new checkout rules in a scratch directory and compare every output file byte for byte with a full-checkout bake; then, after the push, start art-bake by hand (workflow_dispatch, it is not a paid job) and read its steps with python3 -I claude/perf-audit-measure.py steps art-bake.yml 3: checkout under 40 s, total about 135 s (estimate). If a bake needs a file the partial checkout left out it must fail loudly, never bake the wrong thing. Do not change what is baked or the cache tags; the publish workflow stays as it is. Not in this card: the cancelled-run and conflict problems (card c-perf-artbake2). Finish: write the docs/CHANGES.md heading \"## perfartbake1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfartbake1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-12-06T18:02:09+00:00"
+   }
   },
   {
    "id": "c-perf-nightfix1",
@@ -21732,7 +21735,7 @@
    "id": "c-levelup-swap",
    "tag": "levelupswap1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Move the nine victory videos to level-up",
@@ -21743,7 +21746,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukEBj9ihBo4cXjiWQp1",
+    "url": "https://claude.ai/code/session_01RXeukEBj9ihBo4cXjiWQp1",
     "opening": "created by c-victoryswap"
    },
    "history": [
@@ -21767,6 +21770,14 @@
     {
      "d": "2026-12-06",
      "t": "Work finished; shipping as levelupswap1."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as levelupswap1: the nine old victory videos are the level-up videos now, and victory falls back to them"
     }
    ],
    "prompt": {
@@ -21779,21 +21790,21 @@
     "text": "Read CLAUDE.md, claude/levelup-plan.md (section \"Tom's change\") and card c-levelup-swap in data/board.json. Tom (12-05 23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Your first push is the commit board: start c-levelup-swap. For Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia: (1) the baked victory clip becomes the levelup clip: rename data/clips/tom-victory.js and art/clips/tom-victory.webp to tom-levelup, the clip id tom_victory to tom_levelup, and the same for each of the nine, and every reference (index.html script tags, data/move-specs.js, the Battle Guide state tables, tools/capbanner_test.py, the bclip registration), keep the raw sources in art/raw/clips; (2) in the level-up sequence of c-levelup1, a person who is holding their victory video first plays it backward to the idle, then plays their levelup clip once and holds its last picture; the next person starts when the clip and the jingle have both ended; (3) until a person has a new victory clip, their victory state and the Capstone banner picture (capvictory1) use their levelup clip; write this as one small fallback that names the people still waiting, so the session that bakes the ninth new victory deletes it. Grep for the old ids and confirm zero references. Run python3 tools/smoke.py, the tests c-levelup1 added and python3 tools/capbanner_test.py, record a won fight with two people levelling at 951 x 648 and look at the frames. Ship with tag levelupswap1; after is \"nothing for Tom: c-victory-pilot\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "started_at": "2026-12-06T18:10:56+00:00",
-   "after": "nothing for Tom: c-victory-pilot"
+   "after": "nothing for Tom: c-victory-pilot",
+   "done": "2026-12-06"
   },
   {
    "id": "c-victory-pilot",
    "tag": "victorypilot1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Victory pilot: Tom, Arms Folded",
-   "waiting_on": "tom",
    "next": "Starts after Tom's Go on t-victory-stances and after c-levelup-swap ships. Writes the three studio jobs of claude/victory-pilot-tom.md and one Tom studio card, price first; after each of his taps checks the frames, then bakes Tom's new victory.",
    "blocks": [],
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
     "url": "",
     "opening": "created by c-victoryswap"
@@ -21802,6 +21813,14 @@
     {
      "d": "2026-12-05",
      "t": "Created by victoryswap1 from Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\"."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Unblocked: New victory stances: approve all nine in words, Move the nine victory videos to level-up is done."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Answer from \"New victory stances: approve all nine in words\": Go on all nine"
     }
    ],
    "prompt": {
@@ -24157,6 +24176,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukEBj9ihBo4cXjiWQp1",
+   "title": "Move the nine victory videos to level-up",
+   "first": "2026-12-06T18:32:07Z",
+   "last": "2026-12-06T18:32:33Z",
+   "tags": [
+    "levelupswap1"
+   ],
+   "cards": [
+    "c-levelup-swap"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukCq7PZAuoMzdBAi17T",
    "title": "Fix the night test dashboard_test",
@@ -29018,8 +29049,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "66ddd1020317d2a6f2b8e96f0d0f019069cbf57c",
- "synced_at": "2026-12-06T18:30:24+00:00",
+ "synced": "386a933eef495a4e6d4aa9dc697ee8e13e52df34",
+ "synced_at": "2026-12-06T18:32:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
