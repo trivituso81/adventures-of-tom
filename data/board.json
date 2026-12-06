@@ -22563,7 +22563,7 @@
    "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
    "title": "Pick-Me-Up: animatic and staging for the pilot",
    "first": "2026-12-06T00:53:59-08:00",
-   "last": "2026-12-06T01:29:51-08:00",
+   "last": "2026-12-06T01:30:40-08:00",
    "tags": [
     "pick_me_up",
     "pickmeup1a"
@@ -27483,8 +27483,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "a5518de3cbe1ec96241d6e928ff870fbbfb3d943",
- "synced_at": "2026-12-06T09:30:07+00:00",
+ "synced": "d75edabf3ddfef06226925190d46715b0be82baa",
+ "synced_at": "2026-12-06T09:30:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
