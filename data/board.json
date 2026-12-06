@@ -21693,7 +21693,7 @@
    "id": "c-levelup-swap",
    "tag": "levelupswap1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Move the nine victory videos to level-up",
@@ -21704,7 +21704,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukEBj9ihBo4cXjiWQp1",
     "opening": "created by c-victoryswap"
    },
    "history": [
@@ -21720,6 +21720,10 @@
      "d": "2026-12-06",
      "t": "Tom tapped START.",
      "at": "2026-12-06T18:10:52.018Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -21731,7 +21735,7 @@
     "effort": "medium (the steps are known; tests catch mistakes)",
     "text": "Read CLAUDE.md, claude/levelup-plan.md (section \"Tom's change\") and card c-levelup-swap in data/board.json. Tom (12-05 23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Your first push is the commit board: start c-levelup-swap. For Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia: (1) the baked victory clip becomes the levelup clip: rename data/clips/tom-victory.js and art/clips/tom-victory.webp to tom-levelup, the clip id tom_victory to tom_levelup, and the same for each of the nine, and every reference (index.html script tags, data/move-specs.js, the Battle Guide state tables, tools/capbanner_test.py, the bclip registration), keep the raw sources in art/raw/clips; (2) in the level-up sequence of c-levelup1, a person who is holding their victory video first plays it backward to the idle, then plays their levelup clip once and holds its last picture; the next person starts when the clip and the jingle have both ended; (3) until a person has a new victory clip, their victory state and the Capstone banner picture (capvictory1) use their levelup clip; write this as one small fallback that names the people still waiting, so the session that bakes the ninth new victory deletes it. Grep for the old ids and confirm zero references. Run python3 tools/smoke.py, the tests c-levelup1 added and python3 tools/capbanner_test.py, record a won fight with two people levelling at 951 x 648 and look at the frames. Ship with tag levelupswap1; after is \"nothing for Tom: c-victory-pilot\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "start": true
+   "started_at": "2026-12-06T18:10:56+00:00"
   },
   {
    "id": "c-victory-pilot",
@@ -23119,7 +23123,7 @@
     }
    ],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGWqQZyPh7L5p8VLc3",
     "opening": "pasted by Tom from the board"
    },
    "history": [
@@ -23141,6 +23145,10 @@
     {
      "d": "2026-12-06",
      "t": "Session started: banner length 1 s to 1.5 s."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -23241,6 +23249,16 @@
    "tags": [],
    "cards": [
     "c-polishloop7"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGWqQZyPh7L5p8VLc3",
+   "title": "Fix: Look at the new Capstone banners",
+   "first": "2026-12-06T10:10:34-08:00",
+   "last": "2026-12-06T10:10:34-08:00",
+   "tags": [],
+   "cards": [
+    "c-fix-capbanner-look"
    ]
   },
   {
@@ -27967,8 +27985,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "afea5ccbe0644ed5c1f24b71e0673a32866c7776",
- "synced_at": "2026-12-06T18:09:01+00:00",
+ "synced": "bf054ecf032148ea94f062e37578c9a8f35a2aa3",
+ "synced_at": "2026-12-06T18:10:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
