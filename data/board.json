@@ -994,7 +994,7 @@
    "id": "c-bcc4",
    "tag": "bcc4",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Game Shell",
    "night": false,
    "title": "Build Command Center: My Tests inbox",
@@ -1006,7 +1006,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGnymMZcFq9qRv64Yk",
     "opening": "created by c-bcc1"
    },
    "history": [
@@ -1022,6 +1022,10 @@
      "d": "2026-12-06",
      "t": "Tom tapped START.",
      "at": "2026-12-06T18:00:43.163Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -1033,7 +1037,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/40-testing-inbox.md and card c-bcc4 in data/board.json. Your first push is the commit board: start c-bcc4. Build tag bcc4, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc4. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "start": true
+   "started_at": "2026-12-06T18:00:58+00:00"
   },
   {
    "id": "c-bcc5",
@@ -21875,7 +21879,8 @@
     "effort": "high (37 pictures checked, 22 clip prompts written from the sheets)",
     "text": "Card c-polishloop6, Gamer Geek, after t-polish6-pics. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures), claude/studio/polish-loop.md (sections 9 and 10 first: the six animatics STOPPED and why), claude/animation-studio.md sections 3, 5, 6, 7 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, the six sheets claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on, konami_code (.json) and their drafts in claude/studio/drafts/. Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size, 951 x 648. Pull batch-03 with python3 -I tools/art-library/studiogen.py --pull, fit and region-paste each picture of Tom to the anchor (tools/clip-bake/studio_fit.py), crop and bake the 8 stage pictures (crop to solid pixels before bake_stage.py), then have a fresh general-purpose critic score every face and pose against its sheet's words on one contact sheet (Gamer Geek is joyful, geeky, earnest and childlike, never smug, rule E54; a prop never covers his mouth, E61; the START button and the highlighted page face the viewer, E62; big caricature faces, E55). Pictures under the bar go on ONE priced redo card, smallest change each. Then write the clips of the six sheets' paid lists as batch-03 clip jobs (a held prop arrives behind a 0.1 s flash on picture S, rule E58; no part faster than about 4 times, rule E57: lengthen a fast part inside Tom's timings and say which) (physical motion only, hands named by the wristwatch, 1.5 s, first and last picture locked and different) and ONE priced Tom card for them, price first. Wire the stage pictures into the drafts and run one more animatic round on each move only if a picture changes what the critic could not see. Before Hold On is wired, two engine changes are needed (polish-loop.md section 10, limits 4 and 5: a monster held on one picture for the pause, and the counter's own stage steps on the move's answer); write them as their own card if they are not done here. Pay for nothing yourself. Every note Tom gives goes into Tom's eye the same day. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, python3 tools/art-library/studiogen.py --check, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6c and so on), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish6-pics"
+   "after": "t-polish6-pics",
+   "quiet": true
   },
   {
    "id": "t-polish6-1",
@@ -22394,7 +22399,7 @@
    "changed": "2026-12-06",
    "blocks": [],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
+    "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
     "opening": "\"we need to figure out how to animate the Pick Me Up move.\""
    },
    "history": [
@@ -22413,6 +22418,10 @@
     {
      "d": "2026-12-06",
      "t": "Open after pickmeup1a: no separate critic has scored the animatic; the fallen member lies under Tom's legs so the sparkle path is short; the flash washes the field. Nothing paid."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
    "prompt": {
@@ -22424,7 +22433,15 @@
     "effort": "medium (one move, steps are written in claude/studio/polish-loop.md section 9)",
     "text": "Read CLAUDE.md (the section The polish loop and the section A move is a timeline of parts), claude/studio/polish-loop.md (section 9 first), claude/animation-studio.md sections 2 to 8, tools/polish/toms-eye.json, the approved sheet claude/studio/beats/pick_me_up.json and the file data/moves/move-pick-me-up.json, then card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. No two people ever touch in a video: the sparkle is the thing that crosses, drawn by the game. Pilot on Tom only; the other family members keep their give video. Write the draft move file, run the animatic (python3 -I tools/polish/record.py pick_me_up --animatic with the draft spec and the beat sheet) at 951 x 648 only, loop.py facts, a fresh critic on the animatic lines, the smallest free fix, again until they pass or the loop stops. Then add ONE priced Tom card for the Tom pilot with the price first. Pay for nothing yourself. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "rescue": {
+    "at": "2026-12-06T18:00:58+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
+    "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
+   },
+   "started_at": "2026-12-06T18:00:58+00:00"
   },
   {
    "id": "c-midjourney1",
@@ -22551,7 +22568,7 @@
    "changed": "2026-12-06",
    "blocks": [],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
+    "url": "https://claude.ai/code/cse_01RXeukGrizTyha13tECTfS7",
     "opening": "\"Start Tom's third Vibe, Star Baker (tom_baker), through the polish loop.\""
    },
    "history": [
@@ -22582,6 +22599,10 @@
     {
      "d": "2026-12-06",
      "t": "Part shipped as polishloop7b: Star Baker's six beat sheets rewritten from Tom's notes and approved; next is the free staging pass"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
    "prompt": {
@@ -22593,7 +22614,15 @@
     "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
     "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: c-polishloop7"
+   "after": "nothing for Tom: c-polishloop7",
+   "rescue": {
+    "at": "2026-12-06T18:00:58+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukGrizTyha13tECTfS7",
+    "prev": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2"
+   },
+   "started_at": "2026-12-06T18:00:58+00:00"
   },
   {
    "id": "c-rewritedir1",
@@ -27543,192 +27572,6 @@
     "c-movestage-build",
     "t-movestage-lab"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCtazS4wFWEhCS3KaM",
-   "title": "Plan a Battle Guide animation flow that works",
-   "first": "2026-11-22T14:40:47-08:00",
-   "last": "2026-11-22T17:57:21-08:00",
-   "tags": [
-    "guideflow-plan"
-   ],
-   "cards": [
-    "c-guideflow-plan",
-    "c-guideflow-1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGetLbtaFRaRwmppxP",
-   "title": "Battle stage 22: chapter 14 on Battle 3",
-   "first": "2026-11-22T16:36:12-08:00",
-   "last": "2026-11-22T17:48:19-08:00",
-   "tags": [
-    "b3s22ch14"
-   ],
-   "cards": [
-    "c-b3s22ch14",
-    "c-b3s22ch15",
-    "t-b3s22ch14"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGbrHbR5tTUJoJwwSg",
-   "title": "Last night: what the night shift did",
-   "first": "2026-11-22T17:08:41Z",
-   "last": "2026-11-22T17:09:06Z",
-   "tags": [
-    "t-lastnight"
-   ],
-   "cards": [
-    "t-lastnight"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGpS5QYVaShemAAdNg",
-   "title": "Night QA: the test browser plays your check cards",
-   "first": "2026-11-22T17:04:41Z",
-   "last": "2026-11-22T17:04:41Z",
-   "tags": [
-    "night"
-   ],
-   "cards": [
-    "c-night-qa"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDUC51Qv6M77RXaRYL",
-   "title": "Battle stage 22: chapter 13 on Battle 3",
-   "first": "2026-11-22T14:15:21-08:00",
-   "last": "2026-11-22T16:26:28-08:00",
-   "tags": [
-    "b3s22ch13"
-   ],
-   "cards": [
-    "c-b3s22ch13"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEERNUaCXrLX69rTMS",
-   "title": "Add the scene marks and remove the proposal page",
-   "first": "2026-11-22T14:34:53Z",
-   "last": "2026-11-22T15:07:54Z",
-   "tags": [
-    "battleux3"
-   ],
-   "cards": [
-    "c-battleux3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFaCXixwyNJTmYPr4J",
-   "title": "Fix: Play the whole new menu on the Duo and iPhone",
-   "first": "2026-11-22T14:37:47Z",
-   "last": "2026-11-22T14:55:46Z",
-   "tags": [
-    "fix-menu4play-4"
-   ],
-   "cards": [
-    "c-fix-menu4play-4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXHrg4LAc6cfGD2xR",
-   "title": "Sal listens with a feeling frame, not the bad picture",
-   "first": "2026-11-22T14:34:40-08:00",
-   "last": "2026-11-22T14:47:37-08:00",
-   "tags": [
-    "salslisten1"
-   ],
-   "cards": [
-    "c-sal-listen-swap"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDMncH1LTwaSPHWkpA",
-   "title": "Grace's squishy reveal: caption in the storybook font",
-   "first": "2026-11-22T14:34:30-08:00",
-   "last": "2026-11-22T14:38:58-08:00",
-   "tags": [
-    "squishyfont1"
-   ],
-   "cards": [
-    "c-squishyfont1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzdyko1LdjZ5BAsFW",
-   "title": "Start pictures for the rest of the cast",
-   "first": "2026-11-22T06:57:31-08:00",
-   "last": "2026-11-22T14:34:04-08:00",
-   "tags": [
-    "startpics1",
-    "startpics2",
-    "startpics3",
-    "startpics4",
-    "startpics5",
-    "startpics7",
-    "guide",
-    "startpics8",
-    "wannoday1",
-    "repair",
-    "startpic",
-    "startpics9",
-    "startpics10",
-    "startpics11",
-    "startpics12",
-    "startpics12b"
-   ],
-   "cards": [
-    "c-startpics",
-    "c-startpics2",
-    "c-startpics3",
-    "c-startpics4",
-    "c-startpics5",
-    "c-startpics7",
-    "c-startpics8",
-    "b-wannoday1",
-    "c-startpics9",
-    "c-startpics10",
-    "c-startpics11",
-    "c-startpics12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCjKd1ryfcKrFkGvnE",
-   "title": "Battle system stage 20: Character Level by shared XP",
-   "first": "2026-11-22T14:26:23Z",
-   "last": "2026-11-22T14:33:00Z",
-   "tags": [
-    "b3s20"
-   ],
-   "cards": [
-    "c-b3s20"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFspS715bzf1Xr8DqW",
-   "title": "Fix the stopped video tom-blockade",
-   "first": "2026-11-22T14:26:53Z",
-   "last": "2026-11-22T14:29:00Z",
-   "tags": [
-    "wanstop-tom-blockade-r4"
-   ],
-   "cards": [
-    "c-wanstop-tom-blockade-r4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDKRyWfnM5DgpkTYMR",
-   "title": "Fix the stopped video tom-rose-giddyup",
-   "first": "2026-11-22T14:25:27Z",
-   "last": "2026-11-22T14:25:28Z",
-   "tags": [
-    "wanstop-tom-rose-giddyup-r1"
-   ],
-   "cards": [
-    "c-wanstop-tom-rose-giddyup-r1",
-    "t-pairmove1-gen"
-   ]
   }
  ],
  "seen": {
@@ -27882,8 +27725,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "8e08f85c3acebd88e3e0dd97d7be5c1a7db52e23",
- "synced_at": "2026-12-06T13:33:06+00:00",
+ "synced": "35cd5e4f84bc9c1714b017ffa215816ba0dc18cf",
+ "synced_at": "2026-12-06T18:01:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
