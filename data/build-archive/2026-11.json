@@ -1,4 +1,5 @@
 [
+{"tag":"guideuse-46235339115","at":"2026-11-29T06:55:13+00:00","what":"Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide","card":"b-guideuse-46235339115","theme":"Battle System"},
 {"tag":"guideuse-46234390540","at":"2026-11-29T06:44:05+00:00","what":"Getting hit (grace), Dodge (grace), Knocked out (grace), Victory (grace) now plays a video chosen in the Battle Guide","card":"b-guideuse-46234390540","theme":"Battle System"},
 {"tag":"board-guiderule","at":"2026-11-28T22:35:57-08:00","what":"Battle Guide pushes skip the full game test","kind":"house","card":"b-board-guiderule","theme":"Battle System"},
 {"tag":"vfxpaint1","at":"2026-11-28T22:31:23-08:00","what":"Plan for painted move effects and four proof pictures to generate","card":"c-vfxpaint1","theme":"Battle Animations"},
