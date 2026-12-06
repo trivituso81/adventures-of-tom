@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle: enemy HUD from Tom's kit",
-   "next": "Building: the enemy HUD row under each monster from Tom's enemy-hud-kit (HP plate with Composure segments and count, weakness heart and chips, status chips, +N with a details panel), wide screens first.",
+   "next": "Shipped enemyhud1: your enemy HUD row under every monster on the wide screens (plate, Composure, heart, Pet Peeve and status chips, +N with its panel). Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -89,8 +89,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built enemyhud1; radial (new R11), layout (duo, desktop) and smoke pass. enemy-hud-mockup-v2.png was not in the zip."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-herocards1",
@@ -17964,7 +17969,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change. Also tap Items on the first menu: the bag is now two radial columns (Heal; Boost and Throw) in the same style; one tap uses an item, press and hold a pill for its card.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Also look at the enemy HUD under each monster (NEW 6 shows one big monster, NEW 22 three). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
@@ -18043,6 +18048,10 @@
     {
      "d": "2026-12-05",
      "t": "radialitems1: the Items list of the first menu is radial too; look at it with the rest."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "enemyhud1: the enemy HUD under each monster; look at it too."
     }
    ]
   },

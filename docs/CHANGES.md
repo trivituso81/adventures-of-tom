@@ -259,6 +259,21 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## enemyhud1 (2026-12-05): the enemy HUD from your kit, one row under every monster
+
+Card c-enemyhud1. Tom (19:22, with enemy-hud-kit.zip): "Enemy HUD: implement from enemy-hud-kit.zip (use manifest.json for every number)".
+
+- **One row per monster** on the wide screens (Duo unfolded sideways, desktop): drawn in the kit's 1x units and scaled to .5 (.42 when two rows would overlap, the smallest that keeps the 30 px words at 12.5 px), centred under the monster with the plate's top on the bottom of its ground shadow. A row that would still overlap another moves down just clear of it, and no row sits on the Combo bar. The row never grows or wraps.
+- **Plate:** shadow, body 94%, highlight 13%, HP track, HP fill and its highlight cropped to the HP share between x 17 and 165, border, every colour and opacity from the manifest; every picture placed 8 px up and left for its padding.
+- **Composure:** `max` segments, each (150 - 4*(max-1))/max wide with 4 px gaps, the kit's segment stretched to that width; filled gold with the highlight, depleted navy with the outline; "current/max" at (203, 45), condensed italic 30 px cream with a 1 px dark stroke. At 0 (Flustered) every segment is depleted and the count turns red. A monster with no Composure shows the HP bar only.
+- **Beside the plate:** the weakness heart (only with a Pet Peeve), one chip per Pet Peeve in the effect kit's block colour, an 8 px gap, navy status chips, chips 52 px apart, cream 28 px glyphs from the effect icons (a status shows its flavor's glyph for Toasty, Drenched, Dazzled; buffs and debuffs their own). With no Pet Peeve the chips start 8 px after the plate.
+- **+N:** at most 4 chips, as in your default example (3 chips and "+2"): with more than 4 things to show, the 4th becomes "+{hidden}". Tapping it opens a panel over the battle with the monster's name, its Pet Peeves and statuses and what each does; a tap on the panel closes it. The row does not change.
+- **Replaced on the wide screens:** the pinned boss plate, the info under a single monster and the brass foot pills (code, styles and `bcBossOf` purged). The charging banner now sits over the monster's row. The upright and short screens keep their plates.
+- **Not in the zip:** `enemy-hud-mockup-v2.png` (only the four example pictures were there; those were the reference).
+- **Graphics.** `art/raw/ui-enemyhud/` (the kit's 2x files and manifest); `python3 tools/enemyhud/bake_enemyhud.py` writes `art/ui/enemyhud/`.
+- **Code.** `ehRow`, `b3HudRows`, `ehPanel`, `EH` in `engine/b3-book.js`; the +N and panel taps in `engine/b3-deck.js`; `b3-book.css` (enemyhud1 section).
+- **Tests.** `python3 tools/radial_test.py` new R11 (a row under every monster, on screen, at most 4 chips, no overlaps), `python3 tools/b3_layout_test.py duo-unfolded` and `desktop`, `python3 tools/smoke.py` pass. Looked at one monster (with 4 statuses, the +3 panel, and Flustered), two monsters side by side, and three stacked (NEW 22) at the Duo size.
+
 ## herocards1 (2026-12-05): the party cards at the bottom right, from your hero card kit
 
 Card c-herocards1. Tom (18:03, with a mockup, a kit preview and hero-card-kit.zip, sent twice; the two zips differ only in where the first Pep pip sits, and the one matching his preview is used): "next is cleanup for the cards in the bottom right corner. you may shrink the combo bar as needed to achieve this results (example is iphone duo unfolded landscape)".

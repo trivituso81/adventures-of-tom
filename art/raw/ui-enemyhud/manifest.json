@@ -1,0 +1,201 @@
+{
+  "name": "Enemy HUD kit",
+  "units": "1x pixels; multiply all coordinates by 2 or 4 for @2x/@4x files",
+  "padding_note": "Every PNG has 8px of transparent padding on all sides (for shadow and stroke). Positions below are in the unpadded design space; subtract 8 when placing a padded PNG's top-left.",
+  "row": {
+    "height": 72,
+    "vertical_center_y": 36,
+    "anchor": "Place the row so the top of the plate just touches the bottom of the enemy's ground shadow, horizontally centered under the enemy.",
+    "order": [
+      "plate (HP + Composure)",
+      "weakness heart",
+      "weakness chips",
+      "8px gap",
+      "status chips",
+      "+N chip"
+    ],
+    "plate_x": 0,
+    "heart_center_x": 258,
+    "first_chip_x": 274,
+    "chip_step": 52,
+    "group_gap": 8,
+    "chip_top_y": 13
+  },
+  "plate": {
+    "size": [
+      240,
+      72
+    ],
+    "shape": "parallelogram, x2 y4 w236 h64, slant 12",
+    "layers_bottom_to_top": [
+      [
+        "plate-shadow",
+        "#000000",
+        "opacity as baked (55%)"
+      ],
+      [
+        "plate-body",
+        "#1F2A4A",
+        "opacity 94%"
+      ],
+      [
+        "plate-highlight",
+        "#FFFFFF",
+        "opacity 13%"
+      ],
+      [
+        "plate-hp-track",
+        "#0E1428"
+      ],
+      [
+        "plate-hp-fill",
+        "#54B252",
+        "crop width to current HP fraction from the left edge x=17..165"
+      ],
+      [
+        "plate-hp-fill-highlight",
+        "#AAE196",
+        "crop same as fill"
+      ],
+      [
+        "plate-border",
+        "#D9A93F"
+      ]
+    ],
+    "composure": {
+      "area": {
+        "x": 12,
+        "y": 36,
+        "width": 150,
+        "height": 18
+      },
+      "gap": 4,
+      "segment_width_formula": "(150 - 4*(max-1)) / max",
+      "segment_file_width_for_max_6": 21.67,
+      "filled": [
+        [
+          "composure-segment-body",
+          "#F2C14E"
+        ],
+        [
+          "composure-segment-highlight",
+          "#FFE8A0"
+        ]
+      ],
+      "depleted": [
+        [
+          "composure-segment-body",
+          "#2E3A5C"
+        ],
+        [
+          "composure-segment-outline",
+          "#786840"
+        ]
+      ],
+      "note": "Segment PNGs are drawn for max 6. For other maximums, stretch the segment horizontally to the formula width, or draw a parallelogram with slant 4."
+    },
+    "label": {
+      "text": "{current}/{max}",
+      "center": [
+        203,
+        45
+      ],
+      "font": "game condensed italic (preview uses a stand-in)",
+      "size_px": 30,
+      "color": "#F3E6C8",
+      "broken_color": "#E86050",
+      "stroke": "1px #0A0E1E"
+    }
+  },
+  "chip": {
+    "size": [
+      48,
+      46
+    ],
+    "shape": "parallelogram slant 6",
+    "layers_bottom_to_top": [
+      [
+        "chip-shadow",
+        "#000000"
+      ],
+      [
+        "chip-body",
+        "per type"
+      ],
+      [
+        "chip-highlight",
+        "#FFFFFF",
+        "opacity 13%"
+      ],
+      [
+        "chip-border",
+        "#D9A93F"
+      ]
+    ],
+    "body_tints": {
+      "razzle": "#CDA034",
+      "racket": "#7C52C4",
+      "status": "#1F2A4A",
+      "plus_n": "#1F2A4A"
+    },
+    "precolored": [
+      "chip-razzle-colored",
+      "chip-racket-colored",
+      "chip-navy-colored"
+    ],
+    "glyph_center": [
+      24,
+      23
+    ],
+    "glyph_size": 28,
+    "glyph_tint": "#F3E6C8",
+    "plus_n_label": {
+      "text": "+{hidden_count}",
+      "size_px": 30,
+      "color": "#F3E6C8",
+      "center": [
+        24,
+        23
+      ]
+    }
+  },
+  "icons": {
+    "icon-razzle": {
+      "size": 28,
+      "tint": "#F3E6C8"
+    },
+    "icon-racket": {
+      "size": 28,
+      "tint": "#F3E6C8"
+    },
+    "icon-crown": {
+      "size": [
+        32,
+        28
+      ],
+      "tint": "#F2C14E",
+      "note": "example status glyph"
+    },
+    "icon-weakness-heart": {
+      "size": 24,
+      "tint": "#CE3434",
+      "precolored": "icon-weakness-heart-colored (with dark outline)"
+    }
+  },
+  "behavior": {
+    "plus_n": "Show +N when attributes exceed the visible slots; tapping it opens a separate details panel. The HUD never grows.",
+    "weakness_heart": "Show only when the enemy has at least one weakness.",
+    "broken": "At 0 Composure, all segments use depleted tint and the label turns red."
+  },
+  "examples": [
+    "example-hud-default@1x.png",
+    "example-hud-broken@1x.png",
+    "example-hud-no-extras@1x.png",
+    "example-hud-weakness-only@1x.png"
+  ],
+  "game_draws": [
+    "all text",
+    "enemy name in the details panel",
+    "status and attribute descriptions"
+  ]
+}

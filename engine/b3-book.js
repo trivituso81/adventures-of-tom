@@ -98,7 +98,7 @@ function b3StoryGeo(RW,RH,sf) {
        It may cover the members further left; it never covers the acting member. (This replaces the shared steps of 11-30.) */
     if(B3.F&&B3.actor) { const fa=b3StoryFamBoxes(g)[B3.actor.key],home=g.bar.x+g.bar.w;
       if(fa) { const right=Math.max(home,fa.x-24); g.bar.x=right-g.bar.w; g.act={x:fa.x,y:fa.y+fa.h*.34}; } }
-    g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
+    g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;
     return g;
   }
@@ -552,7 +552,6 @@ function bcFoePos(g) {
     out[f.key]={x:cx-w/2,y:feet-h,w,h,cx,feet,ground:feet+hv,back:f.row==='back'}; }
   return out;
 }
-const bcBossOf=all=>all.find(x=>!x.out&&(x.boss||x.maxPips>=4))||null;
 const bcOnBody=p=>p.h>=190&&p.w>=190;
 
 // ---------- the monsters' plates: info under one monster, the pinned plate, small plates, foot pills (R15 replaced by R24) ----------
@@ -566,6 +565,7 @@ function b3RenderPlates() {
   box.innerHTML=''; pl.className=''; pl.style.display='none'; pl.removeAttribute('data-foe');
   if(over||B3.ui==='repick') return;
   const many=all.length>1,fcOf=x=>af.includes(x)?bcFcFoe(P,x):null;
+  if(g.mode==='wide') { box.innerHTML=b3HudRows(g,live,pos,af,lookF); return; }   // enemyhud1: Tom's enemy HUD under every monster (b3HudRows)
   // small plates (short sideways screens, and the upright one has none: g.strips)
   let h='';
   if(g.strips&&many&&g.mode!=='wide') for(const x of live) { const p=pos[x.key]; if(!p) continue; const main=pf===x&&af.length<=1; if(main) continue;
@@ -574,57 +574,97 @@ function b3RenderPlates() {
     const pe=g.short||all.length>=4?'':'<div class="ln">'+x.peeves.map(bcFlChip).join('')+'</div>';
     h+='<div class="ms pn'+(tgt?' aimd':'')+'" data-foe="'+x.key+'" style="left:'+Math.max(g.x0,p.cx-w/2)+'px;top:'+(p.ground+3)+'px;width:'+w+'px"><div class="nm"><span class="lt">'+bcLetter(x)+'</span><span class="nt">'+btEsc(x.name)+'</span></div>'+hpLine+pe
       +(x.st.length&&det&&!g.short?'<div class="ln">'+x.st.map(bcStChip).join('')+'</div>':'')+'</div>'; }
-  if(g.mode==='wide'&&many) {   // foot pills (H1): a brass pill 8 px under every monster that has no full plate
-    h=''; const boss=bcBossOf(all),lim=g.sxL(310);
-    for(const x of live) { if(x===boss) continue; const p=pos[x.key]; if(!p) continue;
-      const tgt=af.includes(x)||(lookF&&lookF.key===x.key),named=(af.length===1&&af[0]===x)||(lookF&&lookF.key===x.key);
-      const pv=x.peeves.slice(0,x.row==='back'?1:2).map(k=>'<i class="pvi">'+blFlIcon(k)+'</i>').join(''),w=named?null:(p.back?90:78),xx=named?null:Math.max(g.x0+4,Math.min(lim-(w||0),p.cx-(w||0)/2));
-      h+='<div class="fp'+(tgt?' aimd':'')+(named?' nmd':'')+(p.back?' bk':'')+(x.wind?' chg':'')+'" data-foe="'+x.key+'" data-cx="'+p.cx+'" style="'+(named?'left:'+p.cx+'px;transform:translateX(-50%)':'left:'+xx+'px;width:'+w+'px')+';top:'+(p.feet+10)+'px">'
-        +(x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(x.wind.name)+'</b></span>':'')+'<span class="lt">'+bcLetter(x)+'</span>'+(p.back?'<b class="bkt">Back</b>':'')+(named?'<span class="fn">'+btEsc(x.name)+'</span>':'')+bcHpBar(x.hp,x.max)+pv+'</div>'; }
-  }
   box.innerHTML=h;
-  if(g.mode==='wide'&&many) { const lim=g.sxL(310); for(const q of box.querySelectorAll('.fp.nmd')) { const hw=q.offsetWidth/2,cx=+q.dataset.cx; q.style.left=Math.max(g.x0+4+hw,Math.min(lim-hw,cx))+'px'; } }
   // the big plate
   const k=e&&af.length>1?(/random/.test((e.S&&e.S.target)||'')?'random':'all'):null;
-  if(k&&g.mode!=='wide') {
+  if(k) {
     const cs=af.map(x=>bcFcFoe(P,x)||{dmg:0,peeve:false}),ds=cs.map(c=>c.dmg),lo=Math.min(...ds),hi=Math.max(...ds),np=cs.filter(c=>c.peeve).length;
     pl.style.display=''; pl.className='pl'; pl.innerHTML=blFR('f-plate')+'<div class="top wide2"><span>'+(k==='all'?'Every monster':'Random monsters')+'</span></div><div class="rw">'+(g.mode==='up'?'Each monster shows its own damage.':'Each small plate shows its own damage.')+'</div>'
       +'<div class="rw">'+(np?'<span class="sc gold">Pet Peeve on '+np+' of '+af.length+'</span>':'')+'</div><div class="fcr">'+bcRingHtml(lo===hi?lo:lo+'–'+hi,'each',lo===hi?'':' rng')+'</div>';
     bcPlacePlate(pl,g); return; }
-  const pin=g.mode==='wide'&&many,f=pin?bcBossOf(all):pf; if(!f) return;
+  const f=pf; if(!f) return;
   const p=pos[f.key]; if(!p) return;
   const c=af.length===1&&af[0]===f?bcFcFoe(P,f):null,body=c&&bcOnBody(p),pv=f.peeves;
   pl.style.display='';
-  if(g.mode==='wide'&&live.length===1&&(!c||body)) {   // the 11-29 comp: no plate under one monster; its HP bar, Composure coins and Pet Peeves sit on the ground
-    const pr=f.maxPips?(f.flu?'<span class="sc bad">Flustered: takes 35% more</span>':bcPips(f.maxPips,f.pips,c?c.pips:0)):'';
-    const pvh=pv.length?bcHeart+'<span class="mw">'+W.peeves+'</span>'+pv.map(x=>'<span class="mf">'+blFlIcon(x)+'<span class="mw">'+btEsc(B3_FLAVORS[x].name)+'</span></span>').join(''):'<span class="mw">'+W.noPeeves+'</span>';
-    pl.className='mi'; pl.dataset.foe=f.key;
-    pl.innerHTML=(f.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(f.wind.name)+'</b></span>':'')+'<div class="mhp">'+bcHpBar(f.hp,f.max)+(det?'<b>'+f.hp+' / '+f.max+' HP</b>':'')+'</div><div class="mrw">'+pr+f.st.map(bcStChip).join('')+'</div>'
-      +'<div class="mrw pv">'+pvh+f.resists.map(r=>'<span class="sc bad">'+bxW(W.resist,{flavor:B3_FLAVORS[r].name})+'</span>').join('')+'</div>';
-    Object.assign(pl.style,{left:g.mi.x+'px',top:g.mi.y+'px',width:g.mi.w+'px',height:'auto'}); return; }
   const back=f.row==='back'&&many?'<span class="sc">'+W.backRow+'</span>':'',hpTxt=f.hp+(det?' / '+f.max:'')+' HP';
   let s=blFR('f-plate')+'<span class="crest">'+bcCrest+'<b>'+bcLetter(f)+'</b></span><div class="top"><span>'+btEsc(f.name)+'</span>'+back+'</div><div class="hl">'+bcHpBar(f.hp,f.max)+'<b>'+hpTxt+'</b></div>';
   const pipRow=f.maxPips?(f.flu?'<span class="sc bad">Flustered: takes 35% more</span>':'<span class="plb">Composure</span>'+bcPips(f.maxPips,f.pips,c?c.pips:0)):'';
-  if(g.mode==='wide') { s+='<div class="rw">'+pipRow+'</div>'; if(f.st.length) s+='<div class="rw">'+f.st.map(bcStChip).join('')+'</div>'; }
-  else s+='<div class="rw">'+pipRow+f.st.map(bcStChip).join('')+'</div>';
+  s+='<div class="rw">'+pipRow+f.st.map(bcStChip).join('')+'</div>';
   s+='<div class="rw"><span class="plb">'+(pv.length?W.peeves+':':W.noPeeves)+'</span>'+pv.map(bcFlChip).join('')+f.resists.map(r=>'<span class="sc bad">'+bxW(W.resist,{flavor:B3_FLAVORS[r].name})+'</span>').join('')+'</div>';
   if(c&&!body&&(c.dmg||c.cancel||c.push)) { s+='<div class="fcr">'+bcRingHtml(c.dmg,'damage')+'</div>'; const tags=bcFcTags(P,f,c,false,det); if(tags.length) s+='<div class="fcl">'+tags.map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join('')+'</div>'; }
   if(lookF&&lookF===f&&e&&!af.includes(f)) s+='<div class="note">'+(B3.lookNo||W.noAim)+'. Tap here for '+W.fullList+'.</div>';
-  if(pin&&f.wind) s+='<span class="pen">!! CHARGING: <b>'+btEsc(f.wind.name)+'</b></span>';
-  pl.className='pl'+(c&&!body?' hasfc':'')+(pin?' pin':''); pl.dataset.foe=f.key; pl.innerHTML=s; bcPlacePlate(pl,g);
-  if(!pin) bcNudge(pl,box);
+  pl.className='pl'+(c&&!body?' hasfc':''); pl.dataset.foe=f.key; pl.innerHTML=s; bcPlacePlate(pl,g);
+  bcNudge(pl,box);
+}
+// enemyhud1 (Tom 12-05 19:22, his enemy-hud-kit, "use manifest.json for every number"): one row under each monster, drawn in the kit's 1x units inside a box scaled
+// by EH.s (.5; .42 when two rows would overlap, the smallest that keeps the 30 px words at 12.5 px or more), centred under the monster with the plate's top on
+// the bottom of its ground shadow; a row that still overlaps another moves down just clear of it. The row never grows: at most 4 chips, and with more than 4
+// things to show the 4th becomes "+N", which opens a panel (B3.hudInfo) with the monster's name, Pet Peeves and statuses and what each one does.
+// Pieces: art/ui/enemyhud/ (tools/enemyhud/bake_enemyhud.py), every file padded 8 px (1x), so each is placed 8 px up and left; glyphs are the effect icons.
+const EH={s:.5,sMin:.42,plate:[240,72],fill:[17,165],comp:{x:12,y:36,w:150,h:18,gap:4,file:21.67},label:[203,45],heart:258,chip0:274,step:52,gap:8,chipTop:13,chip:[48,46],glyph:[24,23,28],chips:4};
+const EH_ST_GLYPH={toasty:'sizzle',drenched:'drench',dazzled:'razzle',razzle_weak:'razzle'};   // a status that belongs to a flavor shows that flavor's glyph; buffs and debuffs their own
+const ehImg=f=>'art/ui/enemyhud/'+f+'.webp?v=enemyhud1';
+function ehStGlyph(id) { const S=B3_STATUS[id]; return EH_ST_GLYPH[id]||(S&&(S.kind==='buff'||S.kind==='stance')?'buffs':'debuffs'); }
+// One monster's row in 1x units: [html, width]
+function ehRow(x) {
+  const P=EH.plate,fr=x.max?Math.max(0,Math.min(1,x.hp/x.max)):0,F=EH.fill,C=EH.comp;
+  let h='<img class="ehp" src="'+ehImg('plate-base')+'" alt="" style="left:-8px;top:-8px;width:'+(P[0]+16)+'px;height:'+(P[1]+16)+'px">'
+    +'<span class="ehf" style="left:'+F[0]+'px;width:'+((F[1]-F[0])*fr).toFixed(2)+'px"><img src="'+ehImg('plate-fill')+'" alt="" style="left:'+(-8-F[0])+'px;width:'+(P[0]+16)+'px;height:'+(P[1]+16)+'px"></span>';
+  if(x.maxPips) { const mx=x.maxPips,cur=x.flu?0:Math.min(mx,x.pips),w=(C.w-C.gap*(mx-1))/mx,fx=w/C.file;
+    h+='<span class="pips">'; for(let i=0;i<mx;i++) { const on=i<cur,sx=C.x+i*(w+C.gap); h+='<img class="pip'+(on?'':' gone')+'" src="'+ehImg(on?'seg-on':'seg-off')+'" alt="" style="left:'+(sx-8*fx).toFixed(2)+'px;top:'+(C.y-8)+'px;width:'+((C.file+16)*fx).toFixed(2)+'px;height:'+(C.h+16)+'px">'; }
+    h+='</span><b class="ehl'+(cur===0?' brk':'')+'" style="left:'+EH.label[0]+'px;top:'+EH.label[1]+'px">'+cur+'/'+mx+'</b>'; }
+  h+='<img class="ehp" src="'+ehImg('plate-border')+'" alt="" style="left:-8px;top:-8px;width:'+(P[0]+16)+'px;height:'+(P[1]+16)+'px">';
+  const W=x.peeves.filter(f=>B3R_FX[f]),S=x.st.filter(id=>B3_STATUS[id]),items=W.map(f=>({w:f})).concat(S.map(id=>({st:id})));
+  let vis=items; if(items.length>EH.chips) vis=items.slice(0,EH.chips-1).concat([{more:items.length-(EH.chips-1)}]);
+  let cx=W.length?EH.chip0:P[0]+EH.gap,end=P[0],prevW=false;
+  if(W.length) h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:'+(EH.heart-12-8)+'px;top:'+(P[1]/2-12-8)+'px;width:40px;height:40px">';
+  vis.forEach((it,i)=>{ if(i&&prevW&&!it.w) cx+=EH.gap;
+    const tint=it.w||'navy',G=EH.glyph;
+    h+='<span class="ehc'+(it.more?' more':'')+'" style="left:'+cx+'px;top:'+EH.chipTop+'px"'+(it.more?' data-hudmore="'+x.key+'" role="button" aria-label="'+it.more+' more"':'')+'><img src="'+ehImg('chip-'+tint)+'" alt="" style="left:-8px;top:-8px;width:'+(EH.chip[0]+16)+'px;height:'+(EH.chip[1]+16)+'px">'
+      +(it.more?'<b>+'+it.more+'</b>':'<img class="g" src="'+b3r3Img('fx-'+(it.w||ehStGlyph(it.st)))+'" alt="" title="'+btEsc(it.w?B3_FLAVORS[it.w].name:B3_STATUS[it.st].name)+'" style="left:'+(G[0]-G[2]/2)+'px;top:'+(G[1]-G[2]/2)+'px;width:'+G[2]+'px;height:'+G[2]+'px">')+'</span>';
+    end=cx+EH.chip[0]; prevW=!!it.w; cx+=EH.step; });
+  if(!vis.length&&W.length) end=EH.heart+12;
+  return [h,end];
+}
+function b3HudRows(g,live,pos,af,lookF) {
+  if(!(B3.active&&battle.state==='command')) B3.hudInfo=null;
+  const cvk=B3SB.cv?B3SB.cv.k/g.z:1,rows=[];
+  for(const x of live) { const p=pos[x.key]; if(!p) continue; const R=ehRow(x),Pf=B3P.foe[x.key],ry=Pf?Math.max(4,(Pf.sc||1)*2)*cvk:6;
+    rows.push({x,p,html:R[0],w1:R[1],top:p.ground+ry}); }
+  const lay=s=>{ for(const r of rows) { r.s=s; r.w=r.w1*s; r.h=EH.plate[1]*s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,r.p.cx-r.w/2)); r.t=r.top; } };
+  const clash=()=>rows.some((a,i)=>rows.some((b,j)=>j>i&&a.l<b.l+b.w&&b.l<a.l+a.w&&a.t<b.t+b.h&&b.t<a.t+a.h));
+  lay(EH.s); if(clash()) lay(EH.sMin);
+  rows.sort((a,b)=>a.t-b.t); rows.forEach((r,i)=>{ for(let j=0;j<i;j++) { const o=rows[j]; if(r.l<o.l+o.w&&o.l<r.l+r.w&&r.t<o.t+o.h&&o.t<r.t+r.h) r.t=o.t+o.h+2; } });
+  const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
+  let h='';
+  for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);
+    h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
+      +'<div class="ehs" style="width:'+r.w1+'px;height:'+EH.plate[1]+'px;transform:scale('+r.s+')">'+r.html+'</div>'
+      +(r.x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(r.x.wind.name)+'</b></span>':'')+'</div>'; }
+  const I=B3.hudInfo&&rows.find(r=>r.x.key===B3.hudInfo); if(I) h+=ehPanel(I,g);
+  return h;
+}
+// the +N panel: floats above the battle, never changes the row; a tap anywhere on it closes it
+function ehPanel(r,g) {
+  const x=r.x,W=B3_FORECAST,ic=f=>'<img src="'+b3r3Img('fx-'+f)+'" alt="">',pw=270;
+  let h='<div class="ehpn" data-hudpanel="1" role="dialog" aria-label="'+btEsc(x.name)+'" style="left:'+Math.max(g.x0+4,Math.min(g.W-4-pw,r.p.cx-pw/2)).toFixed(1)+'px;width:'+pw+'px;top:'+(r.t-6).toFixed(1)+'px;max-height:'+Math.max(120,r.t-6-g.TB-4).toFixed(0)+'px;overflow-y:auto;transform:translateY(-100%)">'
+    +'<div class="ehn">'+btEsc(x.name)+'<b class="ehx" aria-label="Close">×</b></div>';
+  const pv=x.peeves.filter(f=>B3R_FX[f]);
+  h+='<div class="ehg">'+btEsc(pv.length?W.peeves:W.noPeeves)+'</div>'+pv.map(f=>'<div class="ehi"><i class="w" style="background:'+B3R_FX[f]+'">'+ic(f)+'</i><span><b>'+btEsc(B3_FLAVORS[f].name)+'</b>Takes '+B3_RULES.peeve+'x damage from '+btEsc(B3_FLAVORS[f].name)+' moves.</span></div>').join('');
+  const st=x.st.filter(id=>B3_STATUS[id]);
+  if(st.length) h+='<div class="ehg">Statuses</div>'+st.map(id=>'<div class="ehi"><i>'+ic(ehStGlyph(id))+'</i><span><b>'+btEsc(B3_STATUS[id].name)+'</b>'+btEsc(B3_STATUS[id].desc||'')+'</span></div>').join('');
+  return h+'</div>';
 }
 function bcPlacePlate(el,g) {
   const r=g.plate; el.style.left=r.x+'px'; el.style.width=r.w+'px'; el.style.height='auto'; el.style.top='0px'; const hh=el.offsetHeight,pos=bcFoePos(g),live=B3.F.foes.filter(f=>b3Alive(f)&&pos[f.key]);
   if(g.short) { el.style.top=Math.max(g.y0+g.TB+4,r.bottom-hh)+'px'; return; }
   if(g.up) { el.style.top=r.y+'px'; el.style.height=r.h+'px'; return; }
-  if(g.mode==='wide'&&B3.F.foes.length>1) { el.style.left=g.turns.x+'px'; el.style.top=(g.turns.y+g.turns.h+8)+'px'; return; }   // the boss's plate has its own lane under the turn bar
   const hit=Object.values(pos).some(p=>p.x<r.x+r.w&&p.x+p.w>r.x&&p.ground+50>r.y)&&live.length>1;
   el.style.top=(hit?g.turns.y+g.turns.h+10:Math.min(r.y,g.H-6-hh,g.combo.y-8-hh))+'px';
 }
 // the big plate keeps its place; a small plate that would lie under it moves up, clear of it, onto its own monster's feet
 function bcNudge(pl,box) {
-  const g=B3SB.g; if(!pl||pl.style.display==='none'||!pl.offsetHeight||(g&&g.mode==='wide')) return;
+  if(!pl||pl.style.display==='none'||!pl.offsetHeight) return;
   const L=pl.offsetLeft,T=pl.offsetTop,R=L+pl.offsetWidth,B=T+pl.offsetHeight;
   for(const m of box.querySelectorAll('.ms')) { const l=m.offsetLeft,t=m.offsetTop; if(l<R&&l+m.offsetWidth>L&&t<B&&t+m.offsetHeight>T) m.style.top=(T-3-m.offsetHeight)+'px'; }
 }

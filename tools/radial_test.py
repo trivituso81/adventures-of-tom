@@ -9,6 +9,7 @@ the way Tom opens them (cfg.radial), for three turns each:
     Moves reads Abilities; a tap on Moves opens the moves
  R8 (radialfix1) no floating turn title, 5 star slots on every Rank ribbon; (radialmenu4) Back and the Overpep switch are Tom's two chips under the outer column (or left of its last tile), Back at least 44 px wide with its
     tap margin
+ R11 (enemyhud1) one enemy HUD row per monster, on screen, at most 4 chips, rows never overlap
  R10 (radialmenu4) the tiles, headers, chips and brackets are Tom's v3 pieces (art/ui/radial3/), the well tinted per flavor, the Basic on the gold-glow tile
  R9 (radialmenu3) the Overpep switch: shown beside Back, a tap turns it on, the moves that can be Overpepped show their Overpep cost, and a tap on one uses it Overpepped
  R5 a fight started without cfg.radial (every older test) keeps the storybook list
@@ -96,6 +97,11 @@ with sync_playwright() as p:
                 head:[...document.querySelectorAll('#b3-rad .hd .hpl')].length>0&&[...document.querySelectorAll('#b3-rad .hd .hpl')].every(e=>/radial3\/(plate|header)/.test(cs(e).backgroundImage)),brk:document.querySelectorAll('#b3-rad .brk').length,
                 chip:!!document.querySelector('#b3-rad .ctl .bk')&&cs(document.querySelector('#b3-rad .ctl .bk')).backgroundImage.includes('radial3/chip-back')}; }""")
             check(bool(tb) and tb['stars'] and all(n == 5 for n in tb['stars']), f'{tag} R8: every Rank ribbon has 5 star slots (radialfix1) {tb and tb["stars"]}')
+            r11 = pg.evaluate("""()=>{ const R=e=>e.getBoundingClientRect(),rows=[...document.querySelectorAll('#b3-strips .eh')].map(e=>({k:e.dataset.foe,r:R(e),chips:e.querySelectorAll('.ehc').length})),
+              live=B3.F.foes.filter(f=>b3Alive(f)).map(f=>f.key),W=innerWidth,H=innerHeight;
+              const over=rows.some((a,i)=>rows.some((b,j)=>j>i&&a.r.left<b.r.right&&b.r.left<a.r.right&&a.r.top<b.r.bottom&&b.r.top<a.r.bottom));
+              return {n:rows.length,live:live.length,all:live.every(k=>rows.some(r=>r.k===k)),inside:rows.every(r=>r.r.left>=0&&r.r.right<=W&&r.r.bottom<=H),chips:Math.max(0,...rows.map(r=>r.chips)),over}; }""")
+            check(r11['all'] and r11['inside'] and r11['chips'] <= 4 and not r11['over'], f'{tag} R11: one enemy HUD row under every monster, on screen, at most 4 chips, no two rows overlapping (enemyhud1) {r11}')
             check(r10['v3'] and r10['basic'] and r10['head'] and r10['chip'] and r10['brk'] >= 2 and all(c.strip().startswith('#') for c in r10['wells']), f'{tag} R10: Tom\'s v3 tiles, headers, chips and brackets, wells tinted per flavor {r10}')
             check(v['on'] and not v['listShown'], f'{tag} R1: the radial menu shows and the storybook list is hidden')
             got = sorted(x['i'] for x in v['pills'] if not x['lock']); want = sorted(m['i'] for m in v['moves'])
