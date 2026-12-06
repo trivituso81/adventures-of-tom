@@ -58,3 +58,8 @@ Tom: "i think we should move all the current victory animations into the level u
 | A. Engine: gate on music, sequence, `levelup` state, stand-in, tests | Shipped as levelup1 (card c-levelup1). `b3WinWait` waits for the victory jingle; `b7ShowCard` runs the one-at-a-time sequence; `body:<owner>:levelup` is a standard state; a person with no video keeps the idle loop and the game-drawn glow |
 | Calls kept | One shared level-up jingle (`MC_TRACKS.levelup`, 4.1 s); a tap skips to the finished card; a turn with no jingle and no video lasts 1.8 s (`B3_LEVELUP_GLOW`) |
 | For c-levelup-swap | A baked clip registers as `body:<owner>:levelup` in `data/moves/` (spec `{body:{clip:<id>}}`); the sequence plays it once from its first picture and holds its last. Its length sets the turn when it is longer than the jingle. The backward lead-in from the victory stance (Tom's 12-05 23:05 change) is NOT built here: the turn starts straight on the levelup clip's first picture (`b3cMemberFrame`, engine/b3-clips.js). The test registers a stand-in with `msSet` (tools/levelup_test.py) |
+
+
+### levelup2 (2026-12-06): Tom 01:18, "the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet"
+
+The card no longer waits for the victory jingle (`b3WinWait`). The first level-up turn waits for it (`b7ShowCard`, at most 12 s), so the level-up video and jingle still start together after the victory music. Part A's line "b3WinWait also waits for the victory jingle" is replaced by this.

@@ -209,8 +209,8 @@ function b3Finish() {
 }
 // victorywait1 (Tom 12-05 22:07: "the victory modal should only be displayed once the characters have finished their victory animations"): the card opens when the longest victory video of
 // a standing member has played once (b3cOnce holds its last picture). A video that is not loaded yet is waited for up to 5 s; with no victory video at all the hop plays for 1.2 s.
-// levelup1 (Tom 12-05 22:39: "once both are complete and the victory modal displays"): it also waits for the victory jingle to end (mcJingleLeft, engine/music-clips.js; 0 with sound or music off or no jingle loaded,
-// so nothing is waited for then). The whole wait is capped at 9.5 s.
+// levelup2 (Tom 12-06 01:18: "the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet"): the card does NOT wait for the victory
+// jingle (levelup1 did). It keeps playing under the card; the level-up sequence (b7ShowCard, engine/feel.js) is what waits for it to end before the first person's turn.
 function b3WinWait(go) {
   const t0=performance.now(); let fired=false;
   const fire=()=>{ if(!fired) { fired=true; go(); } };
@@ -221,8 +221,7 @@ function b3WinWait(go) {
       const C=b3cGet(m.id,'victory',9000); if(!C) { pending=true; continue; } need=Math.max(need,C.dur/1000); }
     const el=performance.now()-t0,started=B3P.cheerAt!=null;
     const videoDone=(started&&B3P.t-B3P.cheerAt>=need+.15&&!pending)||el>(pending?5000:8000)||(!started&&!pending&&el>1200);
-    const song=typeof mcJingleLeft==='function'?mcJingleLeft():0;
-    if((videoDone&&song<=0)||el>9500) fire(); else setTimeout(tick,80);
+    if(videoDone) fire(); else setTimeout(tick,80);
   };
   tick();
 }

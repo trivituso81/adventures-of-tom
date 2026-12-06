@@ -25,15 +25,16 @@ def check(name,ok,extra=''):
     if not ok: fails.append(name)
 def real(es): return [e for e in es if 'AudioContext' not in e and 'autoplay' not in e.lower() and 'Failed to load resource' not in e]
 
-SAMPLER="""()=>{ window.__L={log:[],chimes:[],cardAt:null,jl:null,k:'',sawJingle:false,stops:0};
+SAMPLER="""()=>{ window.__L={log:[],chimes:[],cardAt:null,jl:null,jt:null,k:'',sawJingle:false,stops:0};
   const o=sfx.levelChime; sfx.levelChime=function(){ __L.chimes.push(performance.now()); return o.apply(this,arguments); };
   const st=mcLevelStop; mcLevelStop=function(){ if(MC.lvSrc) __L.stops++; return st.apply(this,arguments); };
   setInterval(()=>{ const c=document.getElementById('b7-card'),vis=!!c&&!c.hidden,rows=vis?[...c.querySelectorAll('.b7-row')]:[];
     const now=rows.map((r,i)=>r.classList.contains('lvnow')?i:-1).filter(i=>i>=0);
     const L=B3P.lv,o={t:performance.now(),vis,now,n:now.length,lv:rows.map(r=>r.querySelector('.b7-lv').textContent),id:L?L.id:null,key:L?L.key:null,clip:!!(L&&L.at!=null),
       ups:rows.map(r=>!r.querySelector('.b7-up').hidden),song:mcLevelLeft()};
-    const k=JSON.stringify([o.vis,o.now,o.lv,o.id,o.ups]); if(k!==__L.k){ __L.k=k; __L.log.push(o); }
+    const k=JSON.stringify([o.vis,o.now,o.lv,o.id,o.ups,o.clip]); if(k!==__L.k){ __L.k=k; __L.log.push(o); }
     if(typeof B3!=='undefined'&&B3.active&&B3.F&&B3.F.over==='win'&&MC.jingle&&!MC.jingle.move) __L.sawJingle=true;
+    if(now.length===1&&__L.jt==null) __L.jt=mcJingleLeft();
     if(vis&&__L.cardAt==null){ __L.cardAt=performance.now(); __L.jl=mcJingleLeft(); } },30); }"""
 
 def start(br,tag,sound_on,videos):
@@ -118,7 +119,8 @@ with sync_playwright() as pw:
         pg,info,mem,want,L,T=r; d=common('three',info,mem,want,L,T,True); J=info['jingle']
         print('  three turn lengths',[round(x,2) for x in d],'jingle',J,'card at jingle left',L['jl'],flush=True)
         check('three: the victory jingle played (sound on)',L['sawJingle'])
-        check('three: the card opened only after the victory jingle ended',L['jl'] is not None and L['jl']<=0.08,L['jl'])
+        check('three: the card did not wait for the victory music (it was still playing when the card opened)',L['jl'] is not None and L['jl']>0.3,L['jl'])
+        check('three: the first level-up turn started only after the victory jingle ended',L['jt'] is not None and L['jt']<=0.15,L['jt'])
         check('three: every turn lasts at least the level-up jingle',all(x>=J-0.15 for x in d),d)
         check('three: the two with a video had it on the battle screen (video started)',sum(1 for e in L['log'] if e['clip'])>=2)
         check('three: the one with no video still has a full turn (idle loop and glow)',len(d)==3 and d[2]>=J-0.15 and d[2]<=J+1.2,d)
@@ -139,7 +141,8 @@ with sync_playwright() as pw:
         pg,info,mem,want,L,T=r; d=common('novideo',info,mem,want,L,T,True); J=info['jingle']
         print('  novideo turn lengths',[round(x,2) for x in d],flush=True)
         check('novideo: each turn lasts the level-up jingle (and no longer than it plus a moment)',all(J-0.15<=x<=J+1.2 for x in d),d)
-        check('novideo: the card opened only after the victory jingle ended',L['jl'] is not None and L['jl']<=0.08,L['jl'])
+        check('novideo: the card did not wait for the victory music',L['jl'] is not None and L['jl']>0.3,L['jl'])
+        check('novideo: the first level-up turn started only after the victory jingle ended',L['jt'] is not None and L['jt']<=0.15,L['jt'])
         check('novideo: nobody had a level-up video, so none started',not any(e['clip'] for e in L['log']))
         pg.close()
     # --- soundoff

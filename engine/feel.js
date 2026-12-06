@@ -383,8 +383,14 @@ function b7ShowCard(R,done) {
     };
     S.timer=setTimeout(poll,120);
   };
-  // the bars finish filling (the last starts at 250+(n-1)*120 and takes .55 s), then the first turn
-  T.push(setTimeout(turn,250+(n-1)*120+550+250));
+  // the bars finish filling (the last starts at 250+(n-1)*120 and takes .55 s), then the first turn. levelup2 (Tom 12-06 01:18): the card opens as soon as the victory videos are over, so the victory jingle
+  // may still be playing; the first turn waits for it to end (mcJingleLeft: 0 with sound off or no jingle), at most 12 s, so the level-up video and jingle start together after the victory music.
+  T.push(setTimeout(()=>{
+    const t1=performance.now(),lead=()=>{ if(S.over) return;
+      if((typeof mcJingleLeft==='function'?mcJingleLeft():0)>0&&performance.now()-t1<12000) { S.timer=setTimeout(lead,80); return; }
+      turn(); };
+    lead();
+  },250+(n-1)*120+550+250));
 }
 // winitem1 (Tom 2026-12-01): "I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory
 // interstitial ... a new segment at the bottom that contains a picture of the item gained and again all the details". The ITEM GAINED banner's

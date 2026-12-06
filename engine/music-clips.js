@@ -179,7 +179,7 @@ function mcMoveMusic(id,on) {
   sfx.lose=function() { if(mcJingle('defeat')) return; return l.apply(this,arguments); }; }
 // Level-up on the victory card (levelup1, Tom 2026-12-05 22:39): the baked jingle plays once for each person who levelled (the card calls this at the start of that person's turn in its level-up sequence,
 // engine/feel.js b7ShowCard), in place of the synth chime. A jingle still playing is stopped first, so two never overlap. mcLevelLeft is how many seconds the baked jingle has left (0: none is playing, the synth chime
-// played or sound is off); mcLevelStop cuts it (a tap skips the sequence). A victory jingle still playing is waited for.
+// played or sound is off); mcLevelStop cuts it (a tap skips the sequence). A victory jingle still playing is waited for (levelup2: the card's first turn waits for it, so the wait here is normally 0).
 { const lc=sfx.levelChime; MC.lvSrc=null; MC.lvEnd=0;
   sfx.levelChime=function() {
     const c=sound.ctx; mcLevelStop();
@@ -198,7 +198,7 @@ function mcMoveMusic(id,on) {
   }; }
 function mcLevelLeft() { const c=sound.ctx; return c&&MC.lvSrc&&MC.lvEnd?Math.max(0,MC.lvEnd-c.currentTime):0; }
 function mcLevelStop() { const s=MC.lvSrc; MC.lvSrc=null; MC.lvEnd=0; if(s) { try { s.stop(); } catch(e) {} } }
-// levelup1: seconds the victory jingle (or Brain Freeze's win jingle) has left, 0 when none plays: no jingle loaded, sound or music off, the page hidden. The victory card waits for it (engine/b3-ui.js b3WinWait).
+// levelup1: seconds the victory jingle (or Brain Freeze's win jingle) has left, 0 when none plays: no jingle loaded, sound or music off, the page hidden. levelup2 (Tom 12-06 01:18): the victory card does not wait for it; the first level-up turn does (engine/feel.js b7ShowCard).
 function mcJingleLeft() {
   const c=sound.ctx,J=MC.jingle; if(!c||!J||J.move||!music.on||!sound.enabled||document.hidden) return 0;
   return Math.max(0,J.end-c.currentTime);
