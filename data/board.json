@@ -22524,7 +22524,7 @@
    "id": "c-rewritedir1",
    "tag": "rewritedir1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio Stage 4: Rewrite Direction chips and note",
    "next": "Shipped as rewritedir1. Stage 4 has the Rewrite Direction bar (chips, note, Clear) and the character-filtered DIRECTOR REWRITE DIRECTION block in Draft and Rewrite, shown in Inspect Payload. Tested with a mocked model only. Nothing for Tom.",
@@ -22544,6 +22544,10 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as rewritedir1: Script Studio Stage 4 has a Rewrite Direction bar."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as rewritedir1: Script Studio Stage 4 has a Rewrite Direction bar"
     }
    ],
    "prompt": {
@@ -22554,7 +22558,8 @@
     "model": "Claude Sonnet 5.5 (row B: fully specified UI and prompt change)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-rewritedir1 in data/board.json. Your first push is the commit board: start c-rewritedir1. in tools/script-studio Stage 4 (Script Draft): add a Rewrite Direction bar with up to 3 tone chips (opposites swap), an optional note, Clear, a DIRECTOR REWRITE DIRECTION block with a mandatory Character-Filter Rule in the Draft and Rewrite payloads, shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as rewritedir1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-06"
   },
   {
    "id": "t-svc-voice-gen",
@@ -22686,9 +22691,10 @@
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
-   "last": "2026-12-06T01:40:53-08:00",
+   "last": "2026-12-06T01:42:33-08:00",
    "tags": [
-    "linebudget12"
+    "linebudget12",
+    "rewritedir1"
    ],
    "cards": [
     "c-linebudget12",
@@ -27629,8 +27635,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "452a8dfa3d8fcc6dab4fecc1e2694ea99bfb5525",
- "synced_at": "2026-12-06T09:41:10+00:00",
+ "synced": "0d3c9af2b2d3401ec18c01e158ae4455ff70ee23",
+ "synced_at": "2026-12-06T09:42:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
