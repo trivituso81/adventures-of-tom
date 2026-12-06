@@ -556,24 +556,24 @@
    "id": "E40",
    "line": "L10",
    "check": "looked",
-   "rule": "A set piece that stands for a status stays on screen until the status wears off.",
+   "rule": "A set piece that stands for a status shows when it is used and when the status acts (the doors fade in and out when a covered family member is hit); it does not stand on screen for the whole status.",
    "source": {
     "who": "Tom",
-    "when": "2026-12-05 16:37",
+    "when": "2026-12-05 18:26 (replaces his note of 16:37)",
     "move": "Suite Door Slide",
-    "words": "the doors should not go away until the attriute \"suite door\" wears off"
+    "words": "i made a bad call before - the doors should not always be displayed after using suite door slide - we should revert to the previous behavior. but i like how when acharacter is hit the doors fade in/out - dont change this. i do like when they intially appear that they dont cover grace in front of him anymore though so keep that behavior. (16:37, now replaced: the doors should not go away until the attriute \"suite door\" wears off)"
    }
   },
   {
    "id": "E41",
    "line": "L3",
    "check": "looked",
-   "rule": "After the payoff a pose is let go within its room: no pose held on while nothing else happens.",
+   "rule": "After the payoff a pose is let go within its room: a pushed-out pose comes down about a second after the thing leaves the hands, never held on while nothing else happens.",
    "source": {
     "who": "Tom",
     "when": "2026-12-05 16:37",
     "move": "Overweight Bag Bash",
-    "words": "he needs to take his arms down at least a full second earlier"
+    "words": "he needs to take his arms down at least a full second earlier (and 2026-12-05 18:26: \"overweight bag bash, they need to come down like a second after the bag pushes forward, so much earlier\")"
    }
   },
   {
@@ -658,6 +658,18 @@
     "when": "2026-12-05 16:37",
     "move": "Baggage Blockade",
     "words": "Tom 12-05 16:37 on the reel: \"the baggage never appears\". Checked: in the reel the status is zone_one_fa (the Gate Agent fork), the bags wait for zone_one, so they never draw; the recorder's Battle Lab fight has no forks."
+   }
+  },
+  {
+   "id": "E49",
+   "line": "L8",
+   "check": "looked",
+   "rule": "Things in a pile overlap each other the way a real pile does: each rests on or against the next, the back ones partly hidden, none floating in the air or spaced apart in a row.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 18:26",
+    "move": "Baggage Blockade",
+    "words": "in baggage blocked the baggage stacks unnaturally. they should all be overlapping eachother anutrally."
    }
   }
  ]

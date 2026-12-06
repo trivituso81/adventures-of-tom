@@ -228,8 +228,8 @@
    "stage": {
     "anchors": {
      "wall_top": [
-      137,
-      70
+      118,
+      43
      ]
     },
     "steps": [
@@ -314,52 +314,10 @@
       "while": "zone_one",
       "on": "self",
       "do": "place",
-      "asset": "tom/bagduffel",
-      "side": "front",
-      "offset": [
-       147,
-       0
-      ],
-      "enter": {
-       "at": 0.85,
-       "from": "above",
-       "dur": 0.3,
-       "delay": 0.05
-      },
-      "exit": {
-       "do": "fade",
-       "dur": 0.35
-      }
-     },
-     {
-      "while": "zone_one",
-      "on": "self",
-      "do": "place",
-      "asset": "tom/bagbash",
-      "side": "front",
-      "offset": [
-       90,
-       0
-      ],
-      "enter": {
-       "at": 0.85,
-       "from": "above",
-       "dur": 0.3,
-       "delay": 0.35
-      },
-      "exit": {
-       "do": "fade",
-       "dur": 0.35
-      }
-     },
-     {
-      "while": "zone_one",
-      "on": "self",
-      "do": "place",
       "asset": "tom/carryon",
       "side": "front",
       "offset": [
-       46,
+       52,
        0
       ],
       "enter": {
@@ -377,11 +335,53 @@
       "while": "zone_one",
       "on": "self",
       "do": "place",
+      "asset": "tom/bagbash",
+      "side": "front",
+      "offset": [
+       78,
+       0
+      ],
+      "enter": {
+       "at": 0.85,
+       "from": "above",
+       "dur": 0.3,
+       "delay": 0.35
+      },
+      "exit": {
+       "do": "fade",
+       "dur": 0.35
+      }
+     },
+     {
+      "while": "zone_one",
+      "on": "self",
+      "do": "place",
+      "asset": "tom/bagduffel",
+      "side": "front",
+      "offset": [
+       118,
+       -6
+      ],
+      "enter": {
+       "at": 0.85,
+       "from": "above",
+       "dur": 0.3,
+       "delay": 0.05
+      },
+      "exit": {
+       "do": "fade",
+       "dur": 0.35
+      }
+     },
+     {
+      "while": "zone_one",
+      "on": "self",
+      "do": "place",
       "asset": "tom/bagtan",
       "side": "front",
       "offset": [
-       140,
-       50
+       116,
+       22
       ],
       "enter": {
        "at": 0.85,

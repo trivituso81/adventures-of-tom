@@ -120,7 +120,9 @@ function b3cTalk(C,T,spec,line,offset) {
 }
 function b3cLip(C,spec,line) {
   if(!C||C.standIn||C.n<2) return C;
-  const L=b3cLipFrom(b3cLipSeq(spec,line),spec.skip),dur=Math.max(Math.round((spec.hold||0)*1000),Math.round(L.sec*1000)),ms=L.ms.slice();
+  let L=b3cLipFrom(b3cLipSeq(spec,line),spec.skip); const dur=spec.trim===true?Math.round((spec.hold||0)*1000):Math.max(Math.round((spec.hold||0)*1000),Math.round(L.sec*1000));
+  if(spec.trim===true) { const k=L.ms.findIndex(m=>m>=dur); if(k>0) L={seq:L.seq.slice(0,k),ms:L.ms.slice(0,k),sec:dur/1000}; }   // polishfix1: `trim` ends the part at `hold` while the line goes on (the next part carries the mouth on: Overweight Bag Bash's arms come down mid-line)
+  const ms=L.ms.slice();
   return Object.assign({},C,{n:L.seq.length,ms,frames:L.seq.map(i=>C.frames[i]),dur,seq:L.seq,pmap:null,lip:true,_sp:null,_tr:null,_rev:null,impact:null,rise:null,lower:null});
 }
 // Where a picture number of the clip (a named moment's `pic`, a sound's `at`) is in the clip the game plays: the same number for a clip that was not cut.

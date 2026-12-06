@@ -1,3 +1,16 @@
+## polishfix1 (2026-12-05): the bags pile up naturally, Suite Door's doors go away after the move again, and Overweight Bag Bash's arms come down a second after the push
+
+Card c-polishfix1, Tom (18:26): three notes, made free. Rule E49 added to Tom's eye, E40 and E41 rewritten with his words.
+
+| Move | His words | What changed |
+|---|---|---|
+| Baggage Blockade | "the baggage stacks unnaturally. they should all be overlapping eachother anutrally" | The four bags now overlap as one pile, drawn back to front: the carry-on, the HEAVY roller in front of it, the blue duffel in front of that, and the tan weekender lying on the blue duffel and leaning on the roller (it used to sit on the duffel's handles, looking like it floated). Each bag still drops on its own word; the counter's throw starts from the tan bag's new place. Checked on a still at 951 x 648. |
+| Suite Door Slide | "the doors should not always be displayed after using suite door slide - we should revert to the previous behavior. but i like how when acharacter is hit the doors fade in/out - dont change this. i do like when they intially appear that they dont cover grace in front of him anymore though so keep that behavior." | The doors slide away and fade at the end of the move again; the doors that stood for the whole status are gone, and so is the engine option made for them (a lasting thing at the owner). Kept: the doors drawn behind the family standing in front of Tom, and the doors fading in and out when a covered family member is hit. |
+| Overweight Bag Bash | "they need to come down like a second after the bag pushes forward, so much earlier" | The bag leaves his hands at 0.92 s; his arms come down from 1.95 s (were 3.35 s). He is still talking then, so the mouth keeps moving: the arms-down clip has a mouth-open copy (the mouth tracked picture by picture and opened in code, `tom_ffs2_settle_talk`), and he says the last words standing (`tom_ffs2_stand`, a closed and open pair). Then his idle to 5.00 s. New: a lip-sync part may end before its line does (`lipsync.trim`). |
+
+- **Not done here:** no critique round for these three (they are your direct notes; c-polishloop4 runs the loop on every move with the new pictures). The paid notes (pictures and clips) wait on t-polish3-pics.
+- **Tests:** `zoneone_test.py`, `suitedoor_test.py`, `bagbash_test.py` (updated; all pass), `tools/polish/eye.py check`, `tools/smoke.py`, `board_check.py`. `spec_test.py` fails as before for these moves (its golden records are older than the move files).
+
 ## capvictory1 (2026-12-05): every Capstone banner plays its character's victory video, close up like the old still, and holds the last picture
 
 Card c-capvictory1. Tom (18:08): "in the banner, for every single character, replace the current static image with the new victory animation, cropped exactly like the static image is (close up) the character will perform the animation fully and it will end on the last frame of the animation and stay there."

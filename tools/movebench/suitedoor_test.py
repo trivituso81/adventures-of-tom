@@ -63,7 +63,7 @@ for d in ('punch', 'shake', 'sfx'): check('%s is at the slam, 3.25 s' % d, any(a
 AS = spec['live']['assembly']['stage']
 check('no DO NOT DISTURB in a font any more (rule E38: the painted hanger comes with the paid batch), and no words at all in the move', not any(a == 'words' for a, x in st) and not [x for x in AS['steps'] if x['do'] == 'words'] and not [y for l in AS['lasting'] for y in (l.get('then') or {}).get('also', []) if y.get('do') == 'words'], sorted(st))
 check('the doors are drawn in the mover layer, so the family standing in front of Tom cover them (rule E39)', all(x.get('front') == 'mover' for x in AS['steps'] if x.get('id') in ('doorL', 'doorR')))
-check('the doors end the move standing open at Tom (no fade) and two lasting doors stand at Tom while anyone holds SUITE DOOR (rule E40)', all(x['keys'][-1]['a'] == 1 for x in AS['steps'] if x.get('id') in ('doorL', 'doorR')) and len([l for l in AS['lasting'] if l.get('on') == 'owner' and l.get('do') == 'place' and l.get('asset') == 'tom/suitedoor' and l.get('layer') == 'mover']) == 2)
+check('the doors slide away and fade at the end of the move (Tom 12-05 18:26: not always displayed after the move), and no lasting doors at Tom', all(x['keys'][-1]['a'] == 0 for x in AS['steps'] if x.get('id') in ('doorL', 'doorR')) and not [l for l in AS['lasting'] if l.get('do') == 'place'])
 check('the SUITE DOOR status lands at 6.3 s, as the doors leave', any(a == 'status' and abs(x - 6.31) <= .03 for a, x in st), sorted(st))
 check('the slam beat is the mark slam.close at 3.241 s', abs(g['run']['marks']['slam.close'] - 3.241) <= .005, g['run']['marks'])
 check('the stage has no motion step (no run, no hop)', not any(s['do'] in ('run', 'hop', 'move') for s in g['stage']), g['stage'])

@@ -11086,38 +11086,25 @@
   },
   "move:suite_door_slide": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "setpiece_delta_one_pod_doors",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1800,
-     "src": "p0",
-     "t": 1.434,
-     "tgts": 1
-    }
-   ],
-   "end": 3.75,
+   "effects": [],
+   "end": 7.4,
    "faults": [],
    "finished": true,
-   "hit": 1.434,
+   "hit": 0.667,
    "hold": [],
    "id": "move:suite_door_slide",
    "kind": "move",
-   "len": 3.15,
+   "len": 6.8,
    "loaded": true,
    "run": {
-    "budget": 4.5,
-    "hitAt": 1.417,
+    "budget": 7,
+    "hitAt": 0.65,
     "marks": {
-     "close": 1.417,
-     "nod": 1.75,
-     "open": 0.583
+     "open.go": 0,
+     "shut.go": 3.25,
+     "slam.close": 3.241,
+     "slam.go": 2.8,
+     "talk.say": 1.6
     },
     "noVideo": false
    },
@@ -11127,50 +11114,234 @@
      "t": 0
     },
     {
+     "name": "whoosh",
+     "t": 0.233
+    },
+    {
+     "name": "thud",
+     "t": 3.283
+    },
+    {
      "name": "ding",
-     "t": 1.45
+     "t": 3.333
+    },
+    {
+     "name": "bump",
+     "t": 4.233
+    },
+    {
+     "name": "whoosh",
+     "t": 5.183
+    },
+    {
+     "name": "whoosh",
+     "t": 6.083
     }
    ],
    "stage": [
+    {
+     "amp": null,
+     "do": "roll",
+     "dur": null,
+     "id": "doorL",
+     "sfx": null,
+     "t": 0.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "roll",
+     "dur": null,
+     "id": "doorR",
+     "sfx": null,
+     "t": 0.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 0.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.633,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "punch",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.283,
+     "text": null
+    },
+    {
+     "amp": 6,
+     "do": "shake",
+     "dur": 0.25,
+     "id": null,
+     "sfx": null,
+     "t": 3.283,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "thud",
+     "t": 3.283,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "beat",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.3,
+     "text": null
+    },
     {
      "amp": null,
      "do": "sfx",
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 1.45,
+     "t": 3.333,
      "text": null
     },
     {
      "amp": null,
-     "do": "words",
+     "do": "foe",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.783,
-     "text": "DO NOT DISTURB"
+     "t": 3.983,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.16,
+     "id": null,
+     "sfx": null,
+     "t": 4.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "bump",
+     "t": 4.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 5.183,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 6.083,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "status",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.333,
+     "text": null
     }
    ],
    "ticks": [
     {
-     "name": "open",
-     "t": 0.6
+     "name": "open.go",
+     "t": 0.017
     },
     {
-     "name": "close",
-     "t": 1.434
+     "name": "talk.say",
+     "t": 1.617
     },
     {
-     "name": "nod",
-     "t": 1.767
+     "name": "slam.go",
+     "t": 2.817
+    },
+    {
+     "name": "slam.close",
+     "t": 3.258
+    },
+    {
+     "name": "shut.go",
+     "t": 3.267
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 2.383,
+     "b": 1.3,
      "k": "video",
-     "label": "tom suitedoor"
+     "label": "tom sds open"
+    },
+    {
+     "a": 1.317,
+     "b": 2.817,
+     "k": "video",
+     "label": "tom sds talk"
+    },
+    {
+     "a": 2.833,
+     "b": 3.267,
+     "k": "video",
+     "label": "tom sds slide"
+    },
+    {
+     "a": 3.283,
+     "b": 5.167,
+     "k": "video",
+     "label": "tom sds holdb"
+    },
+    {
+     "a": 5.183,
+     "b": 6.067,
+     "k": "video",
+     "label": "tom sds slide"
+    },
+    {
+     "a": 6.083,
+     "b": 6.783,
+     "k": "video",
+     "label": "tom sds open"
     }
    ],
    "wind": []

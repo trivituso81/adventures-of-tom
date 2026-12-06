@@ -24,7 +24,7 @@ ID = 'move:overhead_bin_bag_bash'
 LINE = 'tom|Oops, I think I went over the weight limit again.'
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-overhead-bin-bag-bash.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; T = A['timing']; by = {p['id']: p for p in parts}
-check('five parts in order: brace, shove, hold, settle, stand (polishloop3c: arms down a second earlier, then his idle)', [p['id'] for p in parts] == ['brace', 'shove', 'hold', 'settle', 'stand'], [p['id'] for p in parts])
+check('six parts in order: brace, shove, hold, settle, standtalk, stand (polishfix1: arms down a second after the push, the line finished standing, then his idle)', [p['id'] for p in parts] == ['brace', 'shove', 'hold', 'settle', 'standtalk', 'stand'], [p['id'] for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
 with sync_playwright() as pw:
@@ -43,15 +43,15 @@ for p in P['parts']:
     s = t; t += p['dur'] + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3), round(s + p['dur'], 3)))
 total = t + (0 if stay else tm['returnSec']) + (tm.get('tailSec') or 0)
 check('no run in and no run home (approach stay, no tail)', T['approach'] == 'stay' and not T.get('tailSec') and stay, tm)
-want = [('brace', 0.0, .60, .50), ('shove', .60, .98, .98), ('hold', .98, 3.35, 3.35), ('settle', 3.35, 4.00, 4.00), ('stand', 4.00, 5.00, 5.00)]   # polishloop3c (rule E41, Tom 12-05 16:37: "he needs to take his arms down at least a full second earlier")
+want = [('brace', 0.0, .60, .50), ('shove', .60, .98, .98), ('hold', .98, 1.95, 1.95), ('settle', 1.95, 2.60, 2.60), ('standtalk', 2.60, 2.95, 2.95), ('stand', 2.95, 5.00, 5.00)]   # polishfix1 (Tom 12-05 18:26: "they need to come down like a second after the bag pushes forward")   # polishloop3c (rule E41, Tom 12-05 16:37: "he needs to take his arms down at least a full second earlier")
 for (pid, s, e, ee), (wid, ws, we, wee) in zip(plan, want):
     check('part %s runs %.2f to %.2f and ends its pictures at %.2f (is %.3f to %.3f, pictures end %.3f)' % (wid, ws, we, wee, s, e, ee), pid == wid and abs(s - ws) <= .02 and abs(e - we) <= .02 and abs(ee - wee) <= .02, (pid, s, e, ee))
-check('the five parts add up to 5.000 s (plus or minus 0.01): %.4f' % total, abs(total - 5.0) <= .01, total)
-check('his arms come down at least a full second earlier than before (settle starts at 3.35, was 4.35)', abs(plan[3][1] - 3.35) <= .02, plan[3])
+check('the six parts add up to 5.000 s (plus or minus 0.01): %.4f' % total, abs(total - 5.0) <= .01, total)
+check('his arms come down about a second after the bag leaves his hands (release 0.92 s, settle from 1.95 s)', abs(plan[3][1] - 1.95) <= .02, plan[3])
 # S2 the engine's play
 segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]        # the bench starts its clock 1/60 s in
-check('the real play has five video segments', len(segs) == 5, [s[0] for s in segs])
-exp = [(0, .60), (.60, .98), (.98, 3.35), (3.35, 4.0), (4.0, 5.0)]
+check('the real play has six video segments', len(segs) == 6, [s[0] for s in segs])
+exp = [(0, .60), (.60, .98), (.98, 1.95), (1.95, 2.60), (2.60, 2.95), (2.95, 5.0)]
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
 check('the engine says the move runs 5.0 s (len %.3f, limit 5 s plus the 0.05 s of the bench start)' % g['len'], abs(g['len'] - 5.0) <= .06, g['len'])
 check('the hit lands at 1.30 s (is %s)' % g.get('hit'), g.get('hit') is not None and abs(g['hit'] - 1.30) <= .04, g.get('hit'))
@@ -65,7 +65,10 @@ check('the timing says one hit at 1.3 s', T['hits'] == [1.3], T)
 L = by['hold']['lipsync']
 check('the hold lips the line and starts 0.83 s into it (0.98 - 0.15)', L['line'] == LINE and abs(L['skip'] - (0.98 - 0.15)) < 1e-9, L)
 hp = [p for p in P['parts'] if p['id'] == 'hold'][0]
-check('the hold ends closed (picture 0) and opens the mouth at least once', hp['seq'][-1] == 0 and 1 in hp['seq'], hp['seq'])
+check('the hold opens the mouth and is trimmed at its 0.97 s while the line goes on (the settle carries the mouth on)', 1 in hp['seq'] and by['hold']['lipsync'].get('trim') is True, hp['seq'])
+sp = [p for p in P['parts'] if p['id'] == 'settle'][0]; stp = [p for p in P['parts'] if p['id'] == 'standtalk'][0]
+check('the settle swaps to its mouth-open copy while the line is loud (polishfix1)', bool(sp['tk']) and sp['tk']['talk'], sp['tk'])
+check('the standing pair finishes the line and ends closed', stp['seq'] and stp['seq'][-1] == 0 and 1 in stp['seq'], stp['seq'])
 for pid in ('brace', 'shove'):
     tp = by[pid]['talk']; pp = [p for p in P['parts'] if p['id'] == pid][0]
     check('%s talks: the same line, from 0.15 s, mouth-open copy %s' % (pid, tp['clip']), tp['line'] == LINE and abs(tp['at'] - .15) < 1e-9 and tp['clip'] == by[pid]['clip'] + '_talk', tp)

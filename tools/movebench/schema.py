@@ -251,7 +251,7 @@ def check_stage(st,path,C,E,W):
         if not isinstance(l,dict) or not isinstance(l.get('while'),str): E.append(q+': needs a while'); continue
         if l.get('asset'): refs.append((q,l['asset']))
         # movebench11: the parts of a lasting thing (the page writes these; the engine reads them in engine/b3-stage.js)
-        if l.get('on') not in (None,'self','carrier','owner'): E.append(q+'.on: self, carrier or owner (polishloop3d: one thing at the move\'s owner while anyone holds the status)')
+        if l.get('on') not in (None,'self','carrier'): E.append(q+'.on: self or carrier')
         if 'layer' in l and l['layer']!='mover': E.append(q+'.layer: mover (drawn right after its unit, so family standing in front cover it; polishloop3d)')
         if l.get('do') not in LASTING_DO: E.append('%s.do: %r is not one of %s'%(q,l.get('do'),LASTING_DO))
         elif l['do']!='glow' and not l.get('asset'): E.append(q+'.asset: a thing that stands, floats or closes in needs an object')
@@ -327,7 +327,7 @@ def check_parts(parts,path,C,E,W):
         if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
         if 'lipsync' in p:
             lp=p['lipsync']
-            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
+            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip','trim'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
             else:
                 for k,lo,hi in (('sec',0.1,4),('hold',0.1,4),('toggle',0.04,0.5),('skip',0,4)):
                     if k in lp: _rng(lp[k],lo,hi,q+'.lipsync.'+k,E)

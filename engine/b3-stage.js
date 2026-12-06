@@ -494,8 +494,6 @@ const b3gIsStatus=(sid,base)=>sid===base||(typeof sid==='string'&&!!base&&sid.st
 function b3gCarriers(def) {
   const F=B3.F,V=B3.view,out=[];
   for(const u of F.units) { const vu=V.u[u.key]; if(vu&&!vu.ko&&vu.st.some(x=>b3gIsStatus(x,def.L.while))) out.push(u.key); }
-  if(def.L.on==='owner') {   // polishloop3d (rule E40): one thing at the move's owner for as long as anyone holds its status (Suite Door Slide's doors stand at Tom until SUITE DOOR wears off on the family he covers)
-    const S=B3_SKILLS[def.id],V0=S&&B3_VIBES[S.vibe],own=V0&&F.party.find(u=>u.id===V0.owner&&V.u[u.key]&&!V.u[u.key].ko); return out.length&&own?[own.key]:[]; }
   return out;
 }
 function b3gReconcile(t) {

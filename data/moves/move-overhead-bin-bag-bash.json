@@ -57,17 +57,18 @@
     {
      "id": "hold",
      "clip": "tom_ffs2_hold",
-     "budget": 2.37,
+     "budget": 0.97,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "tom|Oops, I think I went over the weight limit again.",
       "sec": 3.0,
-      "hold": 2.37,
+      "hold": 0.97,
       "toggle": 0.1,
-      "skip": 0.83
+      "skip": 0.83,
+      "trim": true
      },
-     "action": "He holds the shoved pose and finishes saying the line; the mouth follows his voice and ends closed. Arms come down right after the line (Tom 12-05 16:37: a full second earlier)."
+     "action": "He holds the shoved pose about a second after the bag leaves his hands (Tom 12-05 18:26), saying the line; the mouth follows his voice."
     },
     {
      "id": "settle",
@@ -76,18 +77,40 @@
      "at": "home",
      "speed": 1.4108,
      "pad": 0,
-     "action": "His arms come down to his sides and he straightens up, back to his standing pose."
+     "action": "His arms come down to his sides and he straightens up while he finishes the line, back to his standing pose.",
+     "talk": {
+      "clip": "tom_ffs2_settle_talk",
+      "line": "tom|Oops, I think I went over the weight limit again.",
+      "at": 0.15,
+      "sec": 3,
+      "toggle": 0.1
+     }
+    },
+    {
+     "id": "standtalk",
+     "clip": "tom_ffs2_stand",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Oops, I think I went over the weight limit again.",
+      "sec": 3.0,
+      "hold": 0.1,
+      "toggle": 0.1,
+      "skip": 2.45
+     },
+     "action": "He stands and says the last words of the line; the mouth ends closed."
     },
     {
      "id": "stand",
      "clip": "tom_idle",
-     "budget": 1.0,
+     "budget": 2.05,
      "at": "home",
      "pad": 0,
      "cut": {
       "n": 301,
       "lo": 0,
-      "hi": 13,
+      "hi": 30,
       "parts": [
        {
         "from": 0,
@@ -97,8 +120,8 @@
        }
       ]
      },
-     "action": "He stands at ease on his idle video for the last second, arms down (rule E41).",
-     "speed": 1.039
+     "action": "He stands at ease on his idle video for the rest of the move, arms down (rule E41).",
+     "speed": 0.959
     }
    ],
    "timing": {

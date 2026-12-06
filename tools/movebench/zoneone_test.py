@@ -48,7 +48,9 @@ st = S['steps']
 check('the line is said at 1.05 s, as the first bag starts to fall', [(x['at'], x['kind']) for x in st if x['do'] == 'say'] == [(1.05, 'overpacked')])
 # S5
 bags = S['lasting']; want = [('tom/bagduffel', .05, .5), ('tom/bagbash', .35, .75), ('tom/carryon', .65, .6), ('tom/bagtan', 1.2, .55)]
-got = [(b['asset'], b['enter']['delay'], S['objects'][b['asset']]['size']['h']) for b in bags]
+got = sorted([(b['asset'], b['enter']['delay'], S['objects'][b['asset']]['size']['h']) for b in bags], key=lambda x: x[1])   # polishfix1: the list is in drawing order (a natural pile, back to front); the drop order is by delay
+pile = {b['asset']: b['offset'] for b in bags}
+check('the bags overlap in a pile (rule E49, Tom 12-05 18:26): back to front carry-on, HEAVY roller, blue duffel, then the tan weekender lying on the blue one', [b['asset'] for b in bags] == ['tom/carryon', 'tom/bagbash', 'tom/bagduffel', 'tom/bagtan'] and pile['tom/bagtan'][1] > 0 and pile['tom/bagbash'][0] - pile['tom/carryon'][0] < 38 and pile['tom/bagduffel'][0] - pile['tom/bagbash'][0] < 58, pile)
 check('four bags drop from above, one on each word (I, may, have, overpacked), at the sheet\'s sizes', got == want and all(b['enter']['from'] == 'above' and b['enter']['at'] == .85 and b['enter']['dur'] == .3 for b in bags), got)
 th = [b for b in bags if b.get('then')]
 check('only the tan weekender carries the counter: from the top of the wall to the attacker and back, a knock, a jolt and his line', len(th) == 1 and th[0]['asset'] == 'tom/bagtan' and th[0]['then']['do'] == 'fly' and th[0]['then']['from'] == 'wall_top' and th[0]['then']['to'] == 'attacker' and th[0]['then']['back'] == {'to': 'wall_top'} and [a['do'] for a in th[0]['then']['also']] == ['foe', 'shake', 'sfx', 'say'] and th[0]['then']['also'][3]['kind'] == 'pack_extra', th[0].get('then') if th else None)

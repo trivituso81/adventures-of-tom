@@ -302,11 +302,11 @@
        },
        {
         "t": 6.45,
-        "x": 85.0,
+        "x": 125.0,
         "y": 0,
         "rot": 0,
-        "a": 1,
-        "ease": "lin"
+        "a": 0,
+        "ease": "in"
        }
       ]
      },
@@ -394,11 +394,11 @@
        },
        {
         "t": 6.45,
-        "x": -80.0,
+        "x": -120.0,
         "y": 0,
         "rot": 0,
-        "a": 1,
-        "ease": "lin"
+        "a": 0,
+        "ease": "in"
        }
       ]
      },
@@ -515,36 +515,6 @@
          "sfx": "thud"
         }
        ]
-      }
-     },
-     {
-      "while": "suite_door",
-      "on": "owner",
-      "do": "place",
-      "asset": "tom/suitedoor",
-      "layer": "mover",
-      "offset": [
-       47,
-       -9
-      ],
-      "exit": {
-       "do": "fade",
-       "dur": 0.35
-      }
-     },
-     {
-      "while": "suite_door",
-      "on": "owner",
-      "do": "place",
-      "asset": "tom/suitedoor",
-      "layer": "mover",
-      "offset": [
-       -118,
-       -9
-      ],
-      "exit": {
-       "do": "fade",
-       "dur": 0.35
       }
      }
     ],
