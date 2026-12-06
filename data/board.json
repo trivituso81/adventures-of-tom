@@ -10350,8 +10350,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 12,
-   "title": "Merge 12 new voice takes",
+   "count": 14,
+   "title": "Merge 14 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -10385,6 +10385,10 @@
     },
     {
      "d": "2026-12-04",
+     "t": "2 more take file(s) arrived."
+    },
+    {
+     "d": "2026-12-05",
      "t": "2 more take file(s) arrived."
     },
     {
@@ -19429,7 +19433,7 @@
    "id": "c-graceidle1",
    "tag": "graceidle1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Fix Grace's jerky battle idle loop",
@@ -19459,8 +19463,13 @@
     {
      "d": "2026-12-05",
      "t": "Rebuilt Grace's idle loop as graceidle1; checked by measured picture jumps and idle_loop_test."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as graceidle1: Grace's battle idle no longer looks jerky"
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -19503,8 +19512,10 @@
    "url": "https://claude.ai/code/session_01RXeukDTzAxcBftQsHvXQnr",
    "title": "Fix Grace's jerky battle idle loop",
    "first": "2026-12-05T16:44:50-08:00",
-   "last": "2026-12-05T16:44:50-08:00",
-   "tags": [],
+   "last": "2026-12-05T16:52:53-08:00",
+   "tags": [
+    "graceidle1"
+   ],
    "cards": [
     "c-graceidle1"
    ]
@@ -24618,11 +24629,13 @@
    "takes/20261205T061728-mlw/part-001.json",
    "takes/20261205T061728-mlw/state.json",
    "takes/20261205T190611-53h/part-001.json",
-   "takes/20261205T190611-53h/state.json"
+   "takes/20261205T190611-53h/state.json",
+   "takes/20261206T005227-0fs/part-001.json",
+   "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "4ebda3f329651e9c7108849e3642cf3dd9ba8c0a",
- "synced_at": "2026-12-06T00:50:34+00:00",
+ "synced": "df12c07b99a93d8d37fda1a003bb6f4a2d2b7c2e",
+ "synced_at": "2026-12-06T00:53:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
