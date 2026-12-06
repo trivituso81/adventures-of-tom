@@ -21744,7 +21744,7 @@
    "id": "c-polishloop6",
    "tag": "polishloop6",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: beat sheets, then the polish loop",
@@ -21753,7 +21753,7 @@
    "changed": "2026-12-06",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukEL4hQ8dAc4Z4EpEdR",
     "opening": "pasted by Tom from the board"
    },
    "history": [
@@ -21853,6 +21853,10 @@
     {
      "d": "2026-12-06",
      "t": "Star Baker's rule E58 (02:01, no clip makes a big prop appear or vanish) came after these sheets, which brought each prop out from standing in a clip (E53). My call: a 0.1 s white flash puts the prop in his hand while he stands in his idle pose (one picture S per move, five in all) and the clip only raises it; the put-away is the same in reverse. Sheets updated; E57 (no part faster than about 4 times) is checked when the clips are written."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as polishloop6b: Gamer Geek's six sheets are your own now, their free stand-in pass stopped, and 37 pictures wait on one card"
     }
    ],
    "prompt": {
@@ -21864,8 +21868,7 @@
     "effort": "high (37 pictures checked, 22 clip prompts written from the sheets)",
     "text": "Card c-polishloop6, Gamer Geek, after t-polish6-pics. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures), claude/studio/polish-loop.md (sections 9 and 10 first: the six animatics STOPPED and why), claude/animation-studio.md sections 3, 5, 6, 7 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, the six sheets claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on, konami_code (.json) and their drafts in claude/studio/drafts/. Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size, 951 x 648. Pull batch-03 with python3 -I tools/art-library/studiogen.py --pull, fit and region-paste each picture of Tom to the anchor (tools/clip-bake/studio_fit.py), crop and bake the 8 stage pictures (crop to solid pixels before bake_stage.py), then have a fresh general-purpose critic score every face and pose against its sheet's words on one contact sheet (Gamer Geek is joyful, geeky, earnest and childlike, never smug, rule E54; a prop never covers his mouth, E61; the START button and the highlighted page face the viewer, E62; big caricature faces, E55). Pictures under the bar go on ONE priced redo card, smallest change each. Then write the clips of the six sheets' paid lists as batch-03 clip jobs (a held prop arrives behind a 0.1 s flash on picture S, rule E58; no part faster than about 4 times, rule E57: lengthen a fast part inside Tom's timings and say which) (physical motion only, hands named by the wristwatch, 1.5 s, first and last picture locked and different) and ONE priced Tom card for them, price first. Wire the stage pictures into the drafts and run one more animatic round on each move only if a picture changes what the critic could not see. Before Hold On is wired, two engine changes are needed (polish-loop.md section 10, limits 4 and 5: a monster held on one picture for the pause, and the counter's own stage steps on the move's answer); write them as their own card if they are not done here. Pay for nothing yourself. Every note Tom gives goes into Tom's eye the same day. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, python3 tools/art-library/studiogen.py --check, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6c and so on), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish6-pics",
-   "waiting_on": "tom"
+   "after": "t-polish6-pics"
   },
   {
    "id": "t-polish6-1",
@@ -22954,7 +22957,11 @@
      "d": "2026-12-06",
      "t": "Created by polishloop6b (card c-polishloop6): batch-03 in data/studio-requests.json, 29 pictures of Tom from his six approved Gamer Geek sheets and 8 stage pictures, $0.04 each."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEL4hQ8dAc4Z4EpEdR",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
@@ -23074,6 +23081,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEL4hQ8dAc4Z4EpEdR",
+   "title": "Gamer Geek: beat sheets, then the polish loop",
+   "first": "2026-12-06T01:33:55-08:00",
+   "last": "2026-12-06T02:55:06-08:00",
+   "tags": [
+    "polishloop6b"
+   ],
+   "cards": [
+    "c-polishloop6",
+    "t-polish6-pics"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
    "title": "Star Baker: beat sheets, then the polish loop",
    "first": "2026-12-06T01:38:21-08:00",
@@ -23114,16 +23134,6 @@
    "cards": [
     "c-levelup1",
     "c-levelup2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEL4hQ8dAc4Z4EpEdR",
-   "title": "Gamer Geek: beat sheets, then the polish loop",
-   "first": "2026-12-06T01:33:55-08:00",
-   "last": "2026-12-06T01:33:55-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop6"
    ]
   },
   {
@@ -27822,30 +27832,6 @@
     "c-crispfix",
     "t-crispvoices"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDgeg1TQUp7kzdFksg",
-   "title": "Moves in three layers: body video, stage, set piece",
-   "first": "2026-11-22T10:06:14-08:00",
-   "last": "2026-11-22T10:43:31-08:00",
-   "tags": [
-    "movestage1"
-   ],
-   "cards": [
-    "c-movestage"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGCwdEYmep2ZkkJjUm",
-   "title": "Battle stage 21: Vibe Mastery, Casual Mode, Vibe save",
-   "first": "2026-11-22T09:06:02-08:00",
-   "last": "2026-11-22T10:15:35-08:00",
-   "tags": [
-    "b3s21"
-   ],
-   "cards": [
-    "c-b3s21"
-   ]
   }
  ],
  "seen": {
@@ -27999,8 +27985,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "7c159d5ae4c74a0734546d29e0356665f93ff1f5",
- "synced_at": "2026-12-06T10:09:59+00:00",
+ "synced": "e496f9d339e39b1dd5346d9e7cc2ad3e13227d10",
+ "synced_at": "2026-12-06T10:55:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
