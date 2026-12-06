@@ -24455,6 +24455,28 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-gracefit1",
+   "tag": "gracefit1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Grace changes size when she guards (guard and guard idle baked too big)",
+   "next": "Found: Grace's guard clip is drawn 8.8 percent bigger than her idle and her guard idle 4.7 percent bigger (baked at 99 rows, her idle is 90); her hit clip matches her idle. Fixing by re-baking both at 90 rows from the same videos.",
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukH97EA4TGYHz3Rz4A1",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: Grace resizes going from idle to guard, guard idle or hit; he could not tell which. Measured: guard +8.8 percent, guard idle +4.7 percent, hit -1 percent against idle."
+    }
+   ]
   }
  ],
  "sessions": [
