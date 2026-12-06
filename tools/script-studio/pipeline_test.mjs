@@ -792,5 +792,47 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
   globalThis.fetch = realFetch;
 }
 
+// ---------------------------------------------------------------------------
+console.log('\n# 5d. Read view documents and Copy text (Stages 1 to 5, Read Mode)');
+{
+  const RT = await lib('readtext.js');
+  const D = await lib('direction.js');
+  let ch = fullChapter(2);
+  ch = { ...ch, label: 'Chapter 2', title: 'Smog Day', purpose: 'Tom finds the smog source.' };
+  ch = P.updateBeat(ch, ch.pipeline.beats[0].id, { header: 'Purple sky', bullets: ['Tom notices the sky.', 'TNB shrugs.'], joins: ['Grace'] });
+  ch = { ...ch, scenes: ch.scenes.map((x, i) => (i === 0 ? { ...x, title: 'Purple Sky', location: 'Park', lines: [{ ...x.lines[0], mood: 'neutral', lens: 'preset:rose', locked: true }, { ...x.lines[1], lens: '' }, { id: 'a1', type: 'action', speaker: '', text: 'A bus passes.', mood: 'none', flags: [] }] } : x)) };
+  const t1 = RT.toText(RT.stage1Doc([ch], ch));
+  check(t1.startsWith('# Chapter 2: Smog Day (Story Break)') && t1.includes('Prior Chapter Ending State:') && t1.includes('Chapter Arc Goal:\nTom finds the smog source.') && t1.includes('**1. Purple sky**\n- Tom notices the sky.\n- TNB shrugs.\n[Join: Grace]'), 'Stage 1 copy: prior state, arc goal, numbered bold beat headers, bullets, [Join: ...]');
+  check(!/<|\bundefined\b/.test(t1), 'Stage 1 copy has no markup or undefined');
+  const t1x = RT.toText(RT.stage1Doc([ch], P.allowBeatException(ch, ch.pipeline.beats[0].id, 'MULTI_JOIN', true)));
+  check(t1x.includes('(Approved exception: Multiple party joins on one card)'), 'Stage 1 copy names an approved exception');
+  const t2 = RT.toText(RT.stage2Doc(ch));
+  check(t2.includes('1. ') && t2.includes('Purple Sky') && t2.includes('(Park)') && /Cast: .* \| Joins: .* \| Line Budget: \d+ to \d+ lines/.test(t2) && t2.includes('State Carried Out:'), 'Stage 2 copy: numbered scene id and title with the room, one quiet metadata line, state carried out');
+  const t3 = RT.toText(RT.stage3Doc(ch));
+  check(t3.includes('1. Park: Purple Sky\nScene ') && t3.split('\n').filter((x) => /^\d+\. /.test(x)).length === 2, 'Stage 3 copy: numbered room and title, then the one-sentence summary, every scene in order');
+  const sc = ch.scenes[0];
+  const t4 = RT.toText(RT.sceneScript(sc, 1));
+  check(t4.includes('TOM (neutral): ') && t4.includes('[Lens: David Rose]') && t4.includes('TNB: It') && t4.includes('[ACTION] A bus passes.') && !t4.includes('locked'), 'Stage 4 Copy Scene: SPEAKER (emotion): text, lens only when not Auto, action lines tagged');
+  check(!RT.toText(RT.sceneScript({ ...sc, lines: [sc.lines[1]] }, 1)).includes('[Lens'), 'an Auto line shows no lens');
+  check(RT.lineBlock(sc.lines[0]).locked === true, 'a locked line is marked locked for the screen');
+  const tc = RT.toText(RT.chapterScript(ch));
+  check(tc.startsWith('# Chapter 2: Smog Day') && tc.indexOf('1. ') < tc.indexOf('2. '), 'Copy Chapter: every scene in order');
+  const dir = { pills: ['funnier', 'drier'], note: 'Only Tom is stressed here.' };
+  const cx = RT.toText(RT.sceneContextDoc(ch, sc, dir));
+  check(cx.includes('Plan (Stages 2 and 3):') && cx.includes('Beat: Story moment 1') && cx.includes('Tone: Funnier, Drier') && cx.includes('Note: Only Tom is stressed here.') && cx.includes('L1 (Tom): David Rose') && cx.indexOf('Plan (Stages 2 and 3)') < cx.indexOf('Dialogue:') && cx.includes('TOM (neutral):'), 'Copy Scene + Context: plan, direction, lenses and dialogue in one block');
+  const cn = RT.toText(RT.sceneContextDoc(ch, ch.scenes[1], D.emptyDirection()));
+  check(cn.includes('None set.') && cn.includes('All lines on Auto'), 'Copy Scene + Context says so when no direction or lens is set');
+  const mech = [{ sceneKey: sc.id, lineIndex: 0, speaker: 'Tom', message: 'Too long.' }];
+  const t5a = RT.toText(RT.stage5Doc(ch, 'a', mech, P.linesSig));
+  check(t5a.includes('(5A Mechanical Check)') && t5a.includes('L1 (Tom): Too long.') && RT.toText(RT.stage5Doc(ch, 'a', [], P.linesSig)).includes('No mechanical errors.'), 'Stage 5A copy: errors by scene, or a clean line');
+  let au = P.applyAudit(ch, sc.id, [{ lineNumber: 2, mode: 'continuity', problem: 'TNB knows too much.', fix: 'Cut it.' }]);
+  const t5b = RT.toText(RT.stage5Doc(au, 'b', [], P.linesSig));
+  check(t5b.includes('Audit: 1 flag.') && t5b.includes('L2 (continuity): TNB knows too much. Suggested fix: Cut it.') && t5b.includes('Lines:') && t5b.includes('Not audited yet.'), 'Stage 5B copy: flags with the scene lines, unaudited scenes say so');
+  let pu = P.setPunchUp(ch, sc.id, [{ text: 'Purple. Sure.', mood: 'neutral' }, { text: sc.lines[1].text, mood: 'none' }, { text: 'A bus passes.' }]);
+  const t5c = RT.toText(RT.stage5Doc(pu, 'c', [], P.linesSig));
+  check(t5c.includes('L1 before:') && t5c.includes('L1 after:') && t5c.includes('TOM (neutral): Purple. Sure.') && !t5c.includes('L2 before'), 'Stage 5C copy: before and after for changed lines only');
+  check(RT.toText(RT.stage5Doc(ch, 'c', [], P.linesSig)).includes('No punch-up to compare yet.'), 'Stage 5C copy with no punch-up says so');
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

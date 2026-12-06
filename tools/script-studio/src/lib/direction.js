@@ -1,6 +1,9 @@
 // Stage 4 Rewrite Direction: preset tone chips plus an optional note, steering one scene's Draft or Rewrite.
 // Pure functions only (the screen keeps the state). Locked lines, line budgets, canon and 5A rules always win.
 
+// Each scene's Rewrite Direction lives here (keyed by scene id), so it survives a stage switch until the director presses Clear.
+export const DIRECTIONS = new Map();
+
 export const DIRECTION_MAX = 3;
 
 export const DIRECTION_PRESETS = [

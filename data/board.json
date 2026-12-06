@@ -24161,7 +24161,7 @@
    "col": "done",
    "theme": "Tools",
    "title": "Script Studio: Edit or Read toggle and Copy buttons",
-   "next": "Add the Edit | Read toggle and Copy buttons to Stages 1 to 5 and Read Mode, with formatter tests; ship as readcopy1. Nothing for Tom after.",
+   "next": "Shipped as readcopy1. Every Script Studio stage has Edit | Read and Copy; Read Mode has Copy Full Chapter Script. Nothing for Tom.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -24174,6 +24174,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom asked (mid-session): clean Edit | Read toggle and one-click Copy buttons on all 5 stages and Read Mode in tools/script-studio, plain-text formatters with unit tests, push and confirm live. New card; started."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as readcopy1: Edit | Read toggle and Copy buttons."
     }
    ],
    "prompt": {

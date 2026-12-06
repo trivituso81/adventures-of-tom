@@ -65,6 +65,9 @@ import FunctionalPass from './components/FunctionalPass.jsx';
 import ScriptDraft from './components/ScriptDraft.jsx';
 import PolishQA from './components/PolishQA.jsx';
 
+import StageWorkspace, { CopyBtn } from './components/StageRead.jsx';
+import { toText, chapterScript } from './lib/readtext.js';
+
 const STAGE_VIEW = { break: StoryBreak, outline: StepOutline, functional: FunctionalPass, draft: ScriptDraft, polish: PolishQA };
 
 export default function App() {
@@ -84,6 +87,7 @@ export default function App() {
   const [docViewMode, setDocViewMode] = useState('preview'); // preview | edit
   const [showNewDocInput, setShowNewDocInput] = useState(false);
   const [newDocName, setNewDocName] = useState('');
+  const [stageMode, setStageMode] = useState('edit'); // Edit | Read for Stages 1 to 5
   const [highlight, setHighlight] = useState(null); // { sceneId, idx }: the line Read Mode or an audit jumped to
   const [readScope, setReadScope] = useState('scene'); // scene | chapter
   const [readQaOpen, setReadQaOpen] = useState({});
@@ -888,7 +892,9 @@ export default function App() {
                 This chapter came from an older save. Every scene and line is kept (see Stage 4 and Read Mode). Each old scene is one beat card here: review and approve Stages 1 to 3 to generate again.
               </p>
             )}
-            <StageView ctx={ctx} />
+            <StageWorkspace stage={stage} ctx={ctx} mode={stageMode} setMode={setStageMode}>
+              <StageView ctx={ctx} />
+            </StageWorkspace>
           </>
         )}
 
@@ -1136,7 +1142,7 @@ export default function App() {
           const sceneIdx = activeChapter.scenes.findIndex((sc) => sc.id === activeScene?.id);
           return (
             <div className="max-w-2xl mx-auto" data-testid="read-view">
-              <div className="flex items-center justify-between gap-2 mb-6 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs">
                 <div className="inline-flex bg-slate-900 p-0.5 rounded-lg border border-slate-800">
                   {[['scene', 'Current Scene'], ['chapter', 'Full Chapter']].map(([id, label]) => (
                     <button
@@ -1148,6 +1154,7 @@ export default function App() {
                     </button>
                   ))}
                 </div>
+                <CopyBtn label="Copy Full Chapter Script" testId="copy-chapter-script" primary ctx={ctx} text={() => toText(chapterScript(activeChapter))} />
                 {readScope === 'scene' && activeChapter.scenes.length > 1 && (
                   <div className="inline-flex items-center gap-1 text-slate-400">
                     <button

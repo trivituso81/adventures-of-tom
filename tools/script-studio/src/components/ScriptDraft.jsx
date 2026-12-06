@@ -22,10 +22,7 @@ import {
 } from '../lib/pipeline.js';
 import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
 import { LENS_PRESETS, LENS_CUSTOM_MAX, lensSelectValue, presetLens, customLens } from '../lib/lens.js';
-import { DIRECTION_PRESETS, DIRECTION_MAX, emptyDirection, directionActive, toggleDirectionPill } from '../lib/direction.js';
-
-// Each scene's Rewrite Direction lives here, so it survives a stage switch until the director presses Clear.
-const DIRECTIONS = new Map();
+import { DIRECTIONS, DIRECTION_PRESETS, DIRECTION_MAX, emptyDirection, directionActive, toggleDirectionPill } from '../lib/direction.js';
 
 const DOT = {
   empty: ['Empty', 'bg-slate-600'],

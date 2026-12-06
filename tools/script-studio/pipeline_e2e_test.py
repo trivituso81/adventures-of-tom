@@ -495,6 +495,45 @@ with sync_playwright() as p:
     T('state-drawer').locator('button[aria-label=Close]').click(); T('approve-outline').click(); pg.wait_for_timeout(200)
     check(len(saved(pg)['chapters'][1]['pipeline']['beats']) == 15 and pills(pg)[:3] == ['approved', 'approved', 'approved'], 'Restore its beat card puts everything back in step: %s' % pills(pg))
 
+    # ------------------------------------------------------------------ Edit | Read toggle and Copy on every stage
+    pg.evaluate("() => { window.__copied = []; navigator.clipboard.writeText = (t) => { window.__copied.push(t); return Promise.resolve(); }; }")
+    def copied(): return pg.evaluate('() => window.__copied[window.__copied.length - 1] || ""')
+    def no_forms(): return pg.evaluate("() => document.querySelectorAll('[data-testid=read-doc] input, [data-testid=read-doc] select, [data-testid=read-doc] textarea, [data-testid=read-doc] button').length") == 0
+    for st, mark in (('break', 'Chapter Arc Goal'), ('outline', 'State Carried Out'), ('functional', 'Tom and TNB settle what scene')):
+        T('step-' + st).click(); pg.wait_for_timeout(150)
+        check(T('mode-edit').count() == 1 and T('stage-' + st).count() == 1, 'Stage %s opens in Edit with the toggle at the top' % st)
+        T('mode-read').click(); pg.wait_for_timeout(150)
+        check(T('read-doc').count() == 1 and T('stage-' + st).count() == 0 and no_forms() and mark.lower() in T('read-doc').inner_text().lower(), 'Stage %s Read: a plain document with no inputs, dropdowns or buttons' % st)
+        check(pg.evaluate("() => getComputedStyle(document.querySelector('[data-testid=read-doc]')).userSelect") != 'none', 'Stage %s Read text can be selected' % st)
+        T('copy-text').click(); pg.wait_for_timeout(150)
+        check(mark in copied() and T('copy-text').inner_text().strip() == 'Copied!', 'Stage %s Copy Text copies the document and says Copied!' % st)
+        T('mode-edit').click(); pg.wait_for_timeout(100)
+    T('step-draft').click(); T('mode-read').click(); pg.wait_for_timeout(150)
+    check(T('scope-scene').count() == 1 and T('copy-scene').inner_text().strip() == 'Copy Scene' and T('copy-context').count() == 1 and T('line-card').count() == 0 and no_forms(), 'Stage 4 Read: scope toggle, Copy Scene and Copy Scene + Context, no line cards')
+    T('copy-scene').click(); pg.wait_for_timeout(150)
+    check(re.search(r'^TOM( \(\w+\))?: ', copied(), re.M) is not None and 'Plan (Stages 2 and 3)' not in copied(), 'Copy Scene copies clean screenplay lines')
+    T('copy-context').click(); pg.wait_for_timeout(150)
+    check('Plan (Stages 2 and 3):' in copied() and 'Rewrite Direction:' in copied() and 'Dialogue:' in copied(), 'Copy Scene + Context copies plan, direction, lenses and dialogue')
+    pg.screenshot(path=SHOTS + '/studio-4-read.png')
+    T('scope-chapter').click(); pg.wait_for_timeout(150)
+    pg.wait_for_timeout(2100)
+    check(T('copy-scene').inner_text().strip() == 'Copy Chapter' and T('read-doc-line').count() > 6, 'Full Chapter scope shows every scene and the button says Copy Chapter')
+    T('copy-scene').click(); pg.wait_for_timeout(150)
+    check(copied().count('ch2_s') >= 15, 'Copy Chapter copies every scene')
+    T('mode-edit').click(); pg.wait_for_timeout(100)
+    if pills(pg)[4] != 'locked':
+        T('step-polish').click(); T('mode-read').click(); pg.wait_for_timeout(150)
+        check(T('sub-a').count() == 1 and T('read-doc').count() == 1 , 'Stage 5 Read shows 5A, 5B and 5C')
+        for sub in ('a', 'b', 'c'):
+            T('sub-' + sub).click(); pg.wait_for_timeout(100); T('copy-text').click(); pg.wait_for_timeout(100)
+            check(('5' + sub.upper()) in copied(), 'Stage 5%s Copy Text copies that QA report' % sub.upper())
+        T('mode-edit').click(); pg.wait_for_timeout(100)
+    T('nav-read').click(); pg.wait_for_timeout(200)
+    check(T('copy-chapter-script').count() == 1, 'Read Mode has Copy Full Chapter Script')
+    T('copy-chapter-script').click(); pg.wait_for_timeout(150)
+    check(copied().startswith('# ') and copied().count('ch2_s') >= 15, 'Copy Full Chapter Script copies the whole chapter script')
+    T('nav-read').click(); pg.wait_for_timeout(150)
+
     # ------------------------------------------------------------------ it is all saved
     pg.reload(); pg.wait_for_timeout(1200)
     check(pills(pg)[:3] == ['approved', 'approved', 'approved'] and T('beat-card').count() == 15, 'a reload keeps the stages, the beats and the approvals')
