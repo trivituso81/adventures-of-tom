@@ -19643,7 +19643,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Fix Grace's jerky battle idle loop",
-   "next": "Grace's idle rebuilt from her upload's own pictures in order (no reversing, no splice, all pictures): biggest picture jump 12.5 against 23, average 7.9 against 9.4. Blinks every 5.0 s, slow blink. Shipped as graceidle1.",
+   "next": "Shipped graceidle1 (loop from her upload's own pictures) and graceidle1b (blink sped to 0.5 s). Blink every 3.9 s; a blink under 0.25 s needs a new idle video.",
    "prompt": {
     "what": "Rebuild Grace's battle idle so it breathes calmly with no head swing or jump.",
     "before": [
@@ -19677,6 +19677,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"now shes blinking super slwoly\". Cause: the blink plays at the same pace as her head sway (about 1.5 s). Speeding the blink frames only; tag graceidle1b."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped graceidle1b: blink 0.5 s instead of 1.5 s."
     }
    ],
    "done": "2026-12-05"

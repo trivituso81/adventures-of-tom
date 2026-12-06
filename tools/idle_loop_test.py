@@ -21,6 +21,7 @@ def check(ok, what):
 
 sch = json.load(open(os.path.join(ROOT, 'tools', 'idle_schedule.json')))
 LOOP = 20000
+LEN = {'grace': 15740}   # graceidle1b: Grace's loop is her upload's own pictures in order, four blinks in 15.74 s (a blink every 3.9 s)
 allon = []
 for p in PEOPLE:
     s = sch['people'][p]; on = sorted(t for t, k in s['ev']); allon += [(t, p) for t in on]
@@ -32,10 +33,10 @@ allon.sort(); close = min(((allon[(i + 1) % len(allon)][0] - allon[i][0]) % LOOP
 check(close >= 150, 'L1 the two closest blink starts of anyone are %d ms apart (at least 150)' % close)
 for p in PEOPLE:
     sq = json.load(open(os.path.join(ROOT, 'tools', 'idle_loop', p + '.json')))
-    check(len(sq['frames']) == len(sq['ms']) and min(sq['ms']) > 0 and sum(sq['ms']) == LOOP, 'L2 %s: sequence of %d pictures adds up to %d ms' % (p, len(sq['frames']), sum(sq['ms'])))
+    check(len(sq['frames']) == len(sq['ms']) and min(sq['ms']) > 0 and sum(sq['ms']) == LEN.get(p, LOOP), 'L2 %s: sequence of %d pictures adds up to %d ms' % (p, len(sq['frames']), sum(sq['ms'])))
     js = open(os.path.join(ROOT, 'data', 'clips', p + '-idle.js'), encoding='utf-8').read()
     d = json.loads(js[js.index('{', js.index('bclipDefine')):js.rindex('}') + 1])
-    check(d['dur'] == LOOP and d.get('wrap') == 1 and d['n'] == len(sq['frames']) and '(--seq)' in js, 'L3 %s: installed idle is the %d-picture forward-only 20 s loop' % (p, d['n']))
+    check(d['dur'] == LEN.get(p, LOOP) and d.get('wrap') == 1 and d['n'] == len(sq['frames']) and '(--seq)' in js, 'L3 %s: installed idle is the %d-picture forward-only 20 s loop' % (p, d['n']))
 b3 = open(os.path.join(ROOT, 'engine', 'b3-clips.js'), encoding='utf-8').read(); cl = open(os.path.join(ROOT, 'engine', 'clips.js'), encoding='utf-8').read()
 check(all(re.search(r'B3C_IDLE_SET=\{[^}]*\b%s:1' % p, b3) for p in PEOPLE) and 'B3C_IDLE_SET[u.id]?0:u.slot*700' in b3, 'L4 the nine idles play with no party slot shift')
 check('shown[key]' in cl, 'L4 repeated pictures of a loop share one frame (engine/clips.js)')

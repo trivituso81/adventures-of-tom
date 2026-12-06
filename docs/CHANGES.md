@@ -1339,3 +1339,11 @@ Card c-graceidle1. Tom (12-05): "graces battle idle animation is looping in a st
 - **Fix:** the loop is now the video's own pictures in their real order, every picture, no reversing and no splice: the sway that ends in the blink, then the return sway, four times, 20 s in all (`tools/idle_loop/grace.json`, baked with `bake_clip.py --seq`; 68 distinct pictures, 15.6 MB in memory against about 7 MB before). Measured the same way: biggest jump 12.5, average 7.9, seam 5.9.
 - **Changed from the idlerate1 rule (fact):** Grace blinks every 5.0 s exactly, a slow blink of about 1.5 s (the upload's own blink, not sped up), and the sway is one cycle per 2.5 s. The other eight idles are untouched. `tools/idle_loop.py` still rebuilds the other eight; do not run it for Grace.
 - Tests: `python3 -I tools/idle_loop_test.py` passes; smoke run before the push.
+
+## graceidle1b (2026-12-05): Grace's blink is quick again
+
+Card c-graceidle1. Tom (12-05 19:08): "now shes blinking super slwoly".
+
+- **Cause (fact):** graceidle1 played every picture at the same pace, so her blink (21 pictures of her video) took about 1.5 s.
+- **Fix:** only the 21 blink pictures play faster (24 ms each, a blink of 0.5 s); the sway pictures keep 73 ms. Same pictures, same order, so nothing jumps. The head turn that happens during the blink now happens in that half second. A blink comes every 3.9 s, the loop is 15.74 s (`tools/idle_loop_test.py` allows that length for Grace only).
+- **Not done:** a blink under 0.25 s, because her upload's head turn happens at the same time as the blink and would whip. That needs a new idle video from her start picture.
