@@ -24081,7 +24081,7 @@
    "id": "c-ssicon1",
    "tag": "ssicon1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio favicon and home screen icon",
    "next": "Shipped as ssicon1. Script Studio has its own favicon and home screen icon. Nothing for Tom.",
@@ -24101,6 +24101,10 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as ssicon1: Script Studio favicon and iPhone home screen icon."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ssicon1: Script Studio has its own favicon and iPhone home screen icon"
     }
    ],
    "prompt": {
@@ -24111,7 +24115,8 @@
     "model": "Claude Sonnet 5.5 (row B: fully specified prompt and UI change)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-deliverylens1 in data/board.json. Your first push is the commit board: start c-deliverylens1. in tools/script-studio Stage 4: automatic sentiment-to-comp delivery routing with a Cadence-Not-Impersonation Rule (default), a per-line Delivery Lens selector (Auto, 10 archetype presets, Custom) used by Rewrite Unlocked Lines, the new Character-Filter Rule wording on the scene Rewrite Direction bar (already shipped as rewritedir1), everything shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as deliverylens1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-06"
   },
   {
    "id": "t-svc-voice-gen",
@@ -24234,11 +24239,12 @@
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
-   "last": "2026-12-06T10:15:30-08:00",
+   "last": "2026-12-06T10:27:52-08:00",
    "tags": [
     "linebudget12",
     "rewritedir1",
-    "deliverylens1"
+    "deliverylens1",
+    "ssicon1"
    ],
    "cards": [
     "c-linebudget12",
@@ -28995,8 +29001,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "3886cdf5f480aad093dbb7cdc12215dfe8f8c8ed",
- "synced_at": "2026-12-06T18:27:06+00:00",
+ "synced": "b12e0655758c725765646d0bf53df70bd6f31e4a",
+ "synced_at": "2026-12-06T18:28:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
