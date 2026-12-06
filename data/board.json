@@ -22647,6 +22647,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
+   "title": "Star Baker: beat sheets, then the polish loop",
+   "first": "2026-12-06T01:38:21-08:00",
+   "last": "2026-12-06T01:38:21-08:00",
+   "tags": [],
+   "cards": [
+    "c-polishloop7"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
    "title": "Level-up sequence on the victory card",
    "first": "2026-12-05T22:52:49-08:00",
@@ -27582,8 +27592,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "e058948a8a7e5a83b65f2ca00f1430bfcee093c3",
- "synced_at": "2026-12-06T09:35:47+00:00",
+ "synced": "fdeb9ff5c30f0459bae270cd8d6f3f2c5040dd03",
+ "synced_at": "2026-12-06T09:38:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
