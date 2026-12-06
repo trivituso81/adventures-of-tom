@@ -1,3 +1,7 @@
+## ntfix-ch17-b3-test (2026-12-06): the Battle 3 chapter tests tap the victory card instead of pressing Enter (test fix, no game change)
+
+Card c-nt-ch17-b3-test (night test ch17_b3_test). Cause: winitem1 made a victory card that shows a won item wait for a tap on the card; a Battle 3 fight sets `battle.state='command'` at its end, so Enter is no tap there, and the shared helper `win()` in `tools/b3_chapter_lib.py` pressed Enter forever (the Curator fight has no item and closed by its timer; the Brass Desk Weight drops Airplane Pretzels and never closed, so the test ran into its time limit). The test was out of date, the game is right: `win()` now clicks the card (as a player taps it) and presses Enter. The same helper serves the other chapter tests of Battle 3, so their item drops are covered too. Checked: a probe of two stairs fights in a row (Curator, then Brass Desk Weight) now ends both; the full ch17 test is run again.
+
 ## studioproviders1 (2026-12-06): Script Studio can write with Claude and ChatGPT as well as Gemini
 
 Card c-studioproviders1. Tom: "Add Anthropic (Claude) and OpenAI (ChatGPT) API support alongside Gemini in `tools/script-studio` so the user is not locked to Google AI Studio credits."
