@@ -22523,7 +22523,7 @@
    "id": "c-polishloop7",
    "tag": "polishloop7",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
@@ -22559,6 +22559,10 @@
     {
      "d": "2026-12-06",
      "t": "Part shipped work (polishloop7b): all six sheets rewritten from his note and marked approved (line_ok: he kept five draft lines and picked Don't rush the rise. for Proofing-Drawer Warmth); Tom's eye E55 to E60 added and E19 got his sound-off words; ledger rows set to sheet. Two calls made: Sheet-Pan Bribe keeps its third clip because his 0.25 s blend back to standing would move his body in code, which his own rule E53 forbids (+$0.36, his word overrules it); the Capstone drops its third clip by playing the bow and reveal clips backward, all clips, no blend. Proofing-Drawer Warmth gains the rising dough balls picture (+$0.05). Vibe estimate about $5.85 (his figure $5.44 plus those two). The staging pass is the next session's (this conversation had run long)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as polishloop7b: Star Baker's six beat sheets rewritten from Tom's notes and approved; next is the free staging pass"
     }
    ],
    "prompt": {
@@ -23028,6 +23032,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
+   "title": "Star Baker: beat sheets, then the polish loop",
+   "first": "2026-12-06T01:38:21-08:00",
+   "last": "2026-12-06T02:09:40-08:00",
+   "tags": [
+    "polishloop7a",
+    "polishloop7b"
+   ],
+   "cards": [
+    "c-polishloop7"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
@@ -23041,18 +23058,6 @@
     "c-linebudget12",
     "c-rewritedir1",
     "c-deliverylens1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
-   "title": "Star Baker: beat sheets, then the polish loop",
-   "first": "2026-12-06T01:38:21-08:00",
-   "last": "2026-12-06T01:48:38-08:00",
-   "tags": [
-    "polishloop7a"
-   ],
-   "cards": [
-    "c-polishloop7"
    ]
   },
   {
@@ -27952,8 +27957,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "621b7ac5da1630994cb97de209603ab8c91d1053",
- "synced_at": "2026-12-06T10:08:22+00:00",
+ "synced": "7c159d5ae4c74a0734546d29e0356665f93ff1f5",
+ "synced_at": "2026-12-06T10:09:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
