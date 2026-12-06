@@ -24,6 +24,8 @@ check('chapter 20 is on Battle 3 and there is no chapter left that is off',pg.ev
 pg.evaluate("()=>{ const o=currentMap.objects.find(o=>o.kind==='glelev'); player.x=o.x+1; player.y=o.y+o.h; player.facing='up'; player.move=null; pressAction(); }"); pg.wait_for_timeout(400)
 pg.keyboard.press('Enter')
 check('1 the ride up: the Stillness Core',adv("()=>currentMap.id==='stillcore'&&flag('ch20-open')===true&&!intro.active",300)); pg.wait_for_timeout(600); snap('1core')
+# the NEW QUEST banner holds the game (arrow keys are swallowed) until a player taps it away; do that before the doors
+adv("()=>!partyBannerHeld()",40)
 for who in ['tom','grace','rose','amy','deedee','boppy','tnb','nara']:
     pg.evaluate(f"()=>{{ const o=currentMap.objects.find(o=>o.who==='{who}'); player.x=o.x+1; player.y=o.y+o.h; player.facing='up'; player.move=null; placeFollowers(); pressAction(); }}"); pg.wait_for_timeout(300)
     idx=pg.evaluate(f"()=>CH20_DOORS['{who}'].opts.findIndex(o=>o.ok)")
@@ -31,8 +33,8 @@ for who in ['tom','grace','rose','amy','deedee','boppy','tnb','nara']:
     for k in range(12):
         pg.keyboard.press('Enter'); pg.wait_for_timeout(120)
         if pg.evaluate(f"()=>flag('door-{who}')===true"): break
-    adv(f"()=>flag('door-{who}')===true&&!intro.active&&!dialog.active",80)
-adv("()=>!intro.active&&!dialog.active",40)
+    adv(f"()=>flag('door-{who}')===true&&!intro.active&&!dialog.active&&!partyBannerHeld()",120)   # a quest banner can follow each door
+adv("()=>!intro.active&&!dialog.active&&!partyBannerHeld()",60)
 check('2 all eight doors open and the Engine lift is ready',pg.evaluate("()=>ch20Doors()===8&&!!flag('ch20-core')")); snap('2core-open')
 check('Tom, Grace, Rose and Amy are still out front with the bench behind them (the four the picker offers)',pg.evaluate("()=>party.length===4&&['tom','grace','rose','amy'].every(i=>party.some(p=>p.id===i))&&['deedee','boppy','tnb','nara'].every(i=>STORY.bench.includes(i))"))
 xp0=pg.evaluate("()=>({deedee:memberById('deedee').wins||0,boppy:memberById('boppy').wins||0,tnb:memberById('tnb').wins||0,nara:memberById('nara').wins||0,tom:memberById('tom').wins||0})")

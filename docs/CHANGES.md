@@ -1,3 +1,7 @@
+## ntfix-ch20-b3-test (2026-12-06): the chapter 20 test dismisses the quest banners before it picks door answers (test-only)
+
+Card c-nt-ch20-b3-test. The night test `ch20_b3_test` failed at the eight doors. Cause: chapter 20 now shows a NEW QUEST banner on reaching the Stillness Core, and a quest banner after each door; a banner holds the game and swallows arrow keys, so the test's ArrowDown never reached the answer list, it picked the first (wrong) answer at every door, the Engine lift never opened and the Collector fight never ran. The test was out of date, the game is right: the test now taps banners away (`partyBannerHeld`) before the doors and after each one. Run on main: 28 ok, 0 fails, the Collector won on Battle 3. The full smoke was skipped (test-only change, no game file touched).
+
 ## deliverylens1 (2026-12-06): Script Studio Stage 4 routes each line's delivery through the speaker's comps, with a per-line Delivery Lens
 
 Card c-deliverylens1. Tom's brief (attached) asked for four connected parts; part 3, the scene Rewrite Direction bar, already shipped as rewritedir1, so only its rule wording changed here.

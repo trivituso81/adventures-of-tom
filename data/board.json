@@ -14091,7 +14091,7 @@
    "fix_of": "night:ch20_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch20_b3_test",
-   "next": "The night test run found that ch20_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Fix pushed as ntfix-ch20-b3-test; the night run confirms.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
@@ -14114,6 +14114,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Fixed: the test did not dismiss the quest banners that hold the game at the Core and after each door; test-only. Build ntfix-ch20-b3-test."
     }
    ],
    "prompt": {
