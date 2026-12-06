@@ -26565,19 +26565,6 @@
    "cards": [
     "c-fix-menu4play-3"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCuaGvB32C87NhKN8e",
-   "title": "Battle Guide videos stuck at CHECKING all night",
-   "first": "2026-11-22T06:58:22-08:00",
-   "last": "2026-11-22T07:13:03-08:00",
-   "tags": [
-    "guidestuck1",
-    "wan"
-   ],
-   "cards": [
-    "c-guidestuck1"
-   ]
   }
  ],
  "seen": {
@@ -26731,8 +26718,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "46b4aa17ad75efaf8c04a5ab6c4cca9aba8bcbf1",
- "synced_at": "2026-12-06T07:11:59+00:00",
+ "synced": "469e99038ec43ad4870f972cd4ce08e12bad78ba",
+ "synced_at": "2026-12-06T07:14:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
