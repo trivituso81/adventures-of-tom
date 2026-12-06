@@ -221,7 +221,7 @@
     "who": "Tom",
     "when": "2026-12-05 01:42 (and 2026-11-28)",
     "move": "Flight Canceled",
-    "words": "the sound effect looks amateur and probably needs custom graphic (11-28: why do the sfx on moves look so bad)"
+    "words": "the sound effect looks amateur and probably needs custom graphic (11-28: why do the sfx on moves look so bad) (and 2026-12-05 16:37, Reserve Card Flex on the reel: \"why does a purple and white ball shoot out?\")"
    }
   },
   {
@@ -257,7 +257,7 @@
     "who": "Tom",
     "when": "2026-12-04 22:35",
     "move": "Overweight Bag Bash",
-    "words": "his mouth needs to start moving as soon as he says oops"
+    "words": "his mouth needs to start moving as soon as he says oops (and 2026-12-05 16:37, Reserve Card Flex on the reel: \"his mouth should be moving at the moment he talks\")"
    }
   },
   {
@@ -490,6 +490,174 @@
     "when": "2026-12-05 14:36",
     "move": "Baggage Blockade",
     "words": "Main animation: I may have overpacked. One bag drops on each word, with the biggest bag slamming down on overpacked ... Remove the gate-agent palm gesture and replace it with a sheepish shrug or similarly understated gesture"
+   }
+  },
+  {
+   "id": "E35",
+   "line": "L11",
+   "check": "looked",
+   "rule": "A status a move puts on a monster (NOT ON THE LIST and the like) shows in the same pill style as a status on a family member (EYES ON ME), never as floating lettering.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Reserve Card Flex",
+    "words": "\"not on the list\" and any other attribute like that needs to appear in the same pill style as when one is applied to a party member (eg eyes on me)"
+   }
+  },
+  {
+   "id": "E36",
+   "line": "L13",
+   "check": "looked",
+   "rule": "The hit burst of a family move is a painted effect; the engine's default burst of small squares is turned off (timing.spark false).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Reserve Card Flex",
+    "words": "why is the hit damage a bunch of squares instead of a higher quality animation?"
+   }
+  },
+  {
+   "id": "E37",
+   "line": "L12",
+   "check": "looked",
+   "rule": "For a short step forward the character slides there; the run video is only for a real trip across the field.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Baggage Blockade",
+    "words": "for short moves forward like with this ability, do not use the run animation, just have the character slide forward"
+   }
+  },
+  {
+   "id": "E38",
+   "line": "L11",
+   "check": "looked",
+   "rule": "A sign the joke needs (DO NOT DISTURB) is a painted picture of the classic sign that comically attaches to the prop, never lettering in a font.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Suite Door Slide",
+    "words": "we need to create an image of a classic do not disturb sign that comically attaches to the doors after they close and remove the current font do not disturb"
+   }
+  },
+  {
+   "id": "E39",
+   "line": "L9",
+   "check": "looked",
+   "rule": "A set piece never covers a family member standing in front of it (anyone lower in the party order than the mover): it is drawn behind them.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Suite Door Slide",
+    "words": "the doors should not cover any party members that are standing in front of it (ie anyone lower in the party order than tom)"
+   }
+  },
+  {
+   "id": "E40",
+   "line": "L10",
+   "check": "looked",
+   "rule": "A set piece that stands for a status stays on screen until the status wears off.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Suite Door Slide",
+    "words": "the doors should not go away until the attriute \"suite door\" wears off"
+   }
+  },
+  {
+   "id": "E41",
+   "line": "L3",
+   "check": "looked",
+   "rule": "After the payoff a pose is let go within its room: no pose held on while nothing else happens.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Overweight Bag Bash",
+    "words": "he needs to take his arms down at least a full second earlier"
+   }
+  },
+  {
+   "id": "E42",
+   "line": "L6",
+   "check": "looked",
+   "rule": "The set piece is the real thing the joke names (a gate agent desk, not a lectern) and the pose fits the role for the whole line (holding the microphone, eyebrows raised while he talks, no crossed arms).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Flight Canceled",
+    "words": "it shouldnt be speech podium but rather the gate agent desk. he should be holding a microphone and in that pose the whole time while rasing eyebrows and talking, he should not have his arms crossed"
+   }
+  },
+  {
+   "id": "E43",
+   "line": "L4",
+   "check": "looked",
+   "rule": "A line said through a device sounds like that device (a loudspeaker effect on the voice), with the punch words louder and echoing, and a laugh after it when the joke wants one.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Flight Canceled",
+    "words": "i loudspeaker effect should be applied to his voice for this clip. \"enjoy the terminal\" should be louder and echo-ey and he should laugh at the end (i can update clip)"
+   }
+  },
+  {
+   "id": "E44",
+   "line": "L3",
+   "check": "looked",
+   "rule": "An effect that carries the line (sound waves) moves slowly enough to follow, and the move ends right after the last word is said.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Flight Canceled",
+    "words": "the sound wave animation should take longer and thus the soundwaves should move a bit slower. the animation shouldnt finish until tom directly after tom finshes saying the terminal"
+   }
+  },
+  {
+   "id": "E45",
+   "line": "L11",
+   "check": "looked",
+   "rule": "A stamp on a monster looks like a rubber stamp print: inked, uneven, one colour.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Flight Canceled",
+    "words": "the no airplane image on the enemy must be done to look more like a rubber stamp print"
+   }
+  },
+  {
+   "id": "E46",
+   "line": "L14",
+   "check": "looked",
+   "rule": "The Capstone banner matches the battle screen's turn label (its colours and fonts), says its title in a voice-over while it shows, and its slogan sits level with the portrait and fully on screen at 951 x 648.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Million-Miler Transfer",
+    "words": "change the style to match the look of the \"Tom's turn\" label in the battle ui (ie use similar colors and fonts). needs a voice-over while the banner displays where Tom says Million Miller Perks! the slogan needs to be shited so its horizontally aligned with tom / the characters portrait, as its cut off in iphone duo unfolded landscape"
+   }
+  },
+  {
+   "id": "E47",
+   "line": "L12",
+   "check": "looked",
+   "rule": "A set piece that moves on its own (a car, a staircase) is animated through its whole part, not a still picture slid around; a real thing looks like the real thing (a normal airplane staircase with a red carpet on it), and a game-drawn piece follows it (the carpet slides out to Tom after the stairs land).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 16:37",
+    "move": "Million-Miler Transfer",
+    "words": "the car needs to be an animation not a static image, all the way through its entire animation as well as when Tom exits it. same with the stairs, they need to annimate and look like a normal airplane starcase just with a red carpet on it. and once it lands then you can slide the existing carpet animation out to Tom"
+   }
+  },
+  {
+   "id": "E48",
+   "line": "L10",
+   "check": "looked",
+   "rule": "A move is recorded in the setup the reel plays (the family member's real Ranks and Forks): a Fork renames the move's status, and a thing tied to the old name never shows.",
+   "source": {
+    "who": "Claude",
+    "when": "2026-12-05 16:37",
+    "move": "Baggage Blockade",
+    "words": "Tom 12-05 16:37 on the reel: \"the baggage never appears\". Checked: in the reel the status is zone_one_fa (the Gate Agent fork), the bags wait for zone_one, so they never draw; the recorder's Battle Lab fight has no forks."
    }
   }
  ]

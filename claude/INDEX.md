@@ -1104,22 +1104,22 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/tarmac_porsche_transfer.json | { | 2026-12-05 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-05 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
-| studio/polish/gate_podium_mic_change-r1.jpg | ���� JFIF      �� C  |  |
-| studio/polish/gate_podium_mic_change.json | { |  |
-| studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change |  |
+| studio/polish/gate_podium_mic_change-r1.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/gate_podium_mic_change.json | { | 2026-12-05 |
+| studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-05 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-05 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-05 |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-05 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-05 |
-| studio/polish/suite_door_slide-r1.jpg | ���� JFIF      �� C  |  |
-| studio/polish/suite_door_slide.json | { |  |
-| studio/polish/suite_door_slide.md | Polish log: suite_door_slide |  |
-| studio/polish/tarmac_porsche_transfer-r1.jpg | ���� JFIF      �� C  |  |
-| studio/polish/tarmac_porsche_transfer.json | { |  |
-| studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer |  |
-| studio/polish/zone_one_blockade-r1.jpg | ���� JFIF      �� C  |  |
-| studio/polish/zone_one_blockade.json | { |  |
-| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade |  |
+| studio/polish/suite_door_slide-r1.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/suite_door_slide.json | { | 2026-12-05 |
+| studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-05 |
+| studio/polish/tarmac_porsche_transfer-r1.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/tarmac_porsche_transfer.json | { | 2026-12-05 |
+| studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-05 |
+| studio/polish/zone_one_blockade-r1.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/zone_one_blockade.json | { | 2026-12-05 |
+| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-05 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-05 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-05 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-05 |

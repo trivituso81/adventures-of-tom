@@ -1,3 +1,11 @@
+## board-polishreel (2026-12-05): your Frequent Flier reel notes are on the checklist and on the next card; three of your questions answered from the game
+
+Tom (16:37) played the reel (t-polish2-reel) and gave notes on all six moves. Nothing in the game changed in this push.
+
+- **Tom's eye:** 14 new rules E35 to E48 from his notes (pill-style words on monsters, a painted hit instead of squares, a slide for a short step, a painted DO NOT DISTURB hanger, set pieces behind the family in front and standing until the status ends, a pose let go after the payoff, the gate agent desk and microphone pose, a loudspeaker voice, slower sound waves and an end right after the last word, a rubber stamp print, the Capstone banner matching the turn label with a voice-over, animated car and stairs), and one from Claude (E48: record in the reel's setup, because a Fork renames a status). E15 and E12 carry his repeated words. Tables rewritten in claude/studio/polish-loop.md.
+- **Checked in the game (fact):** the bags never appear in the reel because Tom's status there is zone_one_fa (the Gate Agent fork) while the bags wait for zone_one; Reserve Card Flex's purple and white ball is its ribbon step (a comet drawn in code) and the squares are the engine's default hit burst; its mouth pictures exist (tom_ffb_talk), so the mouth is a free fix.
+- **Board:** t-polish2-reel done with his note; c-polishloop3 rewritten with his notes as the work list and moved to Up next (the free fixes no longer wait); t-polish2-vibe rewritten (about $3.70 with the redo allowance: the hanger, the gate agent desk, the microphone pose, the rubber stamp, the car and stairs as video; the doors question settled by his note); t-polish2-voice says two more lines will join it.
+
 ## hitvoice1 (2026-12-05): the family says a short Oof, Ow or Hey when a hit lands on them in the new battle
 
 Tom (12-05): "i want the characters to make a sound when getting hit like oof or ow or hey!, can you add entries for that in voice library and wire them up?" Card c-hitvoice1.
