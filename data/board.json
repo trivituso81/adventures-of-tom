@@ -21979,7 +21979,7 @@
    "id": "c-musicswap1",
    "tag": "musicswap1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Game Shell",
    "title": "Music: new Epic Boss category, easy-going Battle",
    "next": "Shipped as musicswap1: Boss Battle (the old Battle tune), Epic Boss (the old Boss tune, final boss only) and a new easy-going Battle prompt are in. The new Battle take is yours to make (card t-battlemusic-make).",
@@ -22001,6 +22001,10 @@
     {
      "d": "2026-12-06",
      "t": "musicswap1: three fight tracks wired (battle, boss, epicboss = The Collector only); boss music now also plays in Battle 3 fights; the phone's old picks for battle and boss are cleared once. New Battle take waits on t-battlemusic-make."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as musicswap1: three fight tracks: easy-going Battle, Boss Battle, Epic Boss for the final boss"
     }
    ],
    "blocks": [],
@@ -22013,7 +22017,8 @@
     "model": "Claude Sonnet 5.5 (row C: steps not written, the music wiring has to be found and changed)",
     "effort": "high (a new category across the track list, the engine and Tom's phone-stored takes, one session holds it)",
     "text": "Read CLAUDE.md and the card c-musicswap1 in data/board.json. Your first push is the commit \"board: start c-musicswap1\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-06"
   },
   {
    "id": "c-linebudget12",
@@ -22207,6 +22212,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFfpNqRjcBHv2mAmm3",
+   "title": "Music: new Epic Boss category, easy-going Battle",
+   "first": "2026-12-06T00:34:59-08:00",
+   "last": "2026-12-06T00:42:57-08:00",
+   "tags": [
+    "musicswap1"
+   ],
+   "cards": [
+    "c-musicswap1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
@@ -22216,16 +22233,6 @@
    ],
    "cards": [
     "c-linebudget12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFfpNqRjcBHv2mAmm3",
-   "title": "Music: new Epic Boss category, easy-going Battle",
-   "first": "2026-12-06T00:34:59-08:00",
-   "last": "2026-12-06T00:34:59-08:00",
-   "tags": [],
-   "cards": [
-    "c-musicswap1"
    ]
   },
   {
@@ -27096,8 +27103,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "60ba6049e8b227f63de29db92ab208e2c98ebc1f",
- "synced_at": "2026-12-06T08:40:44+00:00",
+ "synced": "347b124aa4cba9208c3f05f74e96f48d470516fc",
+ "synced_at": "2026-12-06T08:43:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
