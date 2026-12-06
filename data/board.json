@@ -14923,7 +14923,7 @@
    "id": "c-nt-sfx-test",
    "tag": "ntfix-sfx-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:sfx_test",
    "theme": "Tools",
@@ -14932,7 +14932,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukG44bJnVafgm3rSkT7",
     "opening": "not started"
    },
    "history": [
@@ -14944,6 +14944,10 @@
      "d": "2026-12-06",
      "t": "Tom tapped START.",
      "at": "2026-12-06T18:03:30.794Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -14956,7 +14960,7 @@
     "text": "Read CLAUDE.md and the card c-nt-sfx-test in data/board.json with its history. Your first push is the commit board: start c-nt-sfx-test.\n\nThe night test run (tools/night/tests.json) found that the test sfx_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/sfx_test.py\n\nLast lines of its output:\nok   S1 every registered sound is also a synthesized sound of the sfx table (the fallback, and a name move files accept) []\nok   S2 every voice cue names a registered sound and a time\nok   S3 the raspberry cue is keyed to the exact words of Rose's raspberry line\nok   S4 the whoopee blast plays the whoopeeFart sound\nok   S5 index.html loads the registry and the cues before the engine file, after speech.js\nok   S6 a dry run sends nothing and writes nothing g a loud, wet raspberry with lips and tongue: a short, \n04:13:24 sfxgen: dry run: nothing was sent, nothing was changed\n\nok   S7 over the cap of seconds: nothing is sent\nFAIL S8 a run makes both files, asks for the registry's length and influence, and commits raspberry with lips and tongue: a short, \n04:13:25 sfxgen: FAILED whoopeeFart No module named 'requests'\n04:13:25 sfxgen: FAILED raspberry No module named 'requests'\n04:13:25 sfxgen: nothing was made\n\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/sfx_test.py\", line 61, in (module)\n    man = json.load(open(os.path.join(tmp, 'sfx', 'manifest.json')))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp69_mbzo_/sfx/manifest.json'\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-sfx-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "start": true
+   "started_at": "2026-12-06T18:03:48+00:00"
   },
   {
    "id": "c-nt-stacks-test",
@@ -27796,8 +27800,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "076c1305bf3a6d2366dbaf473d18e99adcc89e7f",
- "synced_at": "2026-12-06T18:03:20+00:00",
+ "synced": "3ca9305d6fabc79046b84cfef1dcb9929cfa5e99",
+ "synced_at": "2026-12-06T18:03:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
