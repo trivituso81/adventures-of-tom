@@ -22585,11 +22585,11 @@
    "id": "c-polishloop7",
    "tag": "polishloop7",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
-   "next": "Up next: the free stand-in staging pass (animatic) of all six Star Baker moves. Tom approved all six sheets in one note (12-06 02:01) once his fixes were applied; polishloop7b applied them, added his notes to Tom's eye as E55 to E60 and set the ledger rows to sheet. Nothing paid.",
+   "next": "Rescue chose START NEXT: the free stand-in staging pass (animatic) of all six approved Star Baker moves is taste work (Opus 5.5 high) and nothing of it was started. Paste or start the card's prompt in a fresh Opus session. Nothing paid.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22629,6 +22629,10 @@
     {
      "d": "2026-12-06",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Rescue (Sonnet) read the card and commits: nothing after polishloop7b shipped, the staging pass had not begun. Chose START NEXT: it is Opus taste work, so the card goes back to Up next with its full prompt unchanged."
     }
    ],
    "prompt": {
