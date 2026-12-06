@@ -1,3 +1,6 @@
+## midjourney1 (2026-12-06): Midjourney may be used for complicated images, approved through the Art Library
+
+Card c-midjourney1. Tom: "i will lift that rule for more complicated images we should use midjourney which i think also supports videos?" CLAUDE.md section "Images only in the Art Library" now has the exception, and `claude/canon-addendum.md` has the dated line. The Acedata MCP connector (Midjourney) is connected in Claude and has image and video tools; no picture or video was made and no game file changed. Docs only.
 ## ntfix-ch19-b3-test (2026-12-06): the chapter 19 test knows chapter 20 is on Battle 3 (test-only)
 
 Card c-nt-ch19-b3-test. The night test `ch19_b3_test` failed its first check because it asserted `!b3sChapterOn(20)`, but chapter 20 is on Battle 3 now: the test was out of date, the clause is removed. The two Dead Letter fight failures and the timeout in the night log came from the victory card not closing on Enter (fixed by `b3A` in ntfix-ch13-b3-test) and from Tom's Vibes being at the master total (fixed in `tools/b3_chapter_lib.py` by ntfix-ch18-b3-test). Run on main: 0 fails, both fights won on Battle 3.

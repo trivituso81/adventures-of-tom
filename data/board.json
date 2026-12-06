@@ -22274,6 +22274,43 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-midjourney1",
+   "tag": "midjourney1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Project Ops",
+   "title": "Midjourney allowed for complicated images",
+   "next": "Shipped as midjourney1. The Art Library only rule now has an exception for complicated images (Midjourney through the Acedata connector, still approved in the Art Library, only when Tom names what to make). Midjourney video is not part of battle animation yet. Nothing for Tom.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCX2wpjic5uNFsNbRz",
+    "opening": "\"ive added elevenlabs, buzzy, and midjourney connectors to claude. can i use them directly with this project\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"i will lift that rule for more complicated images we should use midjourney which i think also supports videos?\" New card; rule recorded in CLAUDE.md and canon-addendum."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as midjourney1: Midjourney allowed for complicated images."
+    }
+   ],
+   "prompt": {
+    "what": "Records that Midjourney may be used for complicated images.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Haiku 5.5 (row A: nothing in the game changes)",
+    "effort": "low (one known edit)",
+    "text": "Done in the session that made this card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "done": "2026-12-06"
   }
  ],
  "sessions": [
