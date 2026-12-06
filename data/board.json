@@ -10082,7 +10082,7 @@
    "ask": "animations",
    "fyi": true,
    "title": "Look at the new Capstone banners",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations and open Konami Code (Tom), Regional Championship Freestyle (Olivia, a long name on two lines) and “Don’t Leave Me!” Meltdown (Nara). Each preview opens with the slanted banner: the person's face and shoulders on the left, the move's name in big lettering, the banner sound, for exactly 1 s, then the move. Tap All good, or Something is wrong and say what you saw (the face picture, the name, the length).",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations and open Konami Code (Tom), Regional Championship Freestyle (Olivia) and “Don’t Leave Me!” Meltdown (Nara). Each preview opens with the slanted banner, which now stays up for 1.5 seconds (it was 1 second) before the move starts. Watch how long it stays. Tap All good, or Something is wrong and say what you saw.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-06",
@@ -10099,6 +10099,10 @@
      "d": "2026-12-06",
      "t": "Tom: something is wrong: They need to stay for 1.5 seconds they go away too fast Sent to Claude as card c-fix-capbanner-look; this card waits on it and comes back to you when the fix ships.",
      "at": "2026-12-06T18:06:23.441Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "fix-capbanner-look: every Capstone banner now stays 1.5 s (was 1 s), Rose's included. Look again at the three previews."
     }
    ],
    "waiting_on": "claude"
@@ -24100,6 +24104,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped fix-capbanner-look: B3G_CAPBANNER.dur 1 to 1.5 s; capbanner_test, rose_pace_test, lambyhug_test updated; no pencil reports were open."
     }
    ],
    "prompt": {

@@ -96,7 +96,7 @@ Targets, not only limits (Tom 12-01: "of course i want it to feel bigger"). Meas
 | Basic | 4.0 s |
 | Skill 1 and Skill 2 | 5.0 s |
 | Skill 3 and Skill 4 | 7.0 s |
-| Capstone | 1.0 s banner, then 10.0 s |
+| Capstone | 1.5 s banner (fix-capbanner-look, Tom 12-06), then 10.0 s |
 | A move that spans two turns | the length for each turn's part |
 
 Source: battle spec v12.1 section 2.8 (locked 12-03, "extended to four Core Skills by Tom's v12.1") and build rosepace1 (Tom's work order of 12-02: "Capstones 1.0 s banner + 10.0 s"). Gemini's Blueprint table (Skill 2 at 7 s) is wrong, and it disagrees with Gemini's own move list. CLAUDE.md said "first skill 5, second skill 7" because it was written on 12-01, when a Vibe had two skills; it is corrected in this push. The Battle Guide's planner still holds the old table (`tools/guidegen/plan.py`: s2 is 7, no s3 or s4); card c-studiolen1 fixes it.

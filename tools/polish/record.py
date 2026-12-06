@@ -158,7 +158,7 @@ def build(cap, tag, out, beats, step, animatic, log):
     F = cap['facts']; run = F['run']; tr = F['tr']; frames = cap['frames']; res = {'tag': tag, 'errors': cap['errs'][:6]}
     if not run or run.get('end') is None or not frames:
         res['played'] = False; return res
-    t0 = run['t0']; lead = 1.0 if F.get('banner') else 0.25; tail = .45
+    t0 = run['t0']; B_ = F.get('banner'); lead = (float(B_.get('dur', 1.5)) if isinstance(B_, dict) else 1.5) if B_ else 0.25; tail = .45   # fix-capbanner-look: lead is the Capstone banner's own length (1.5 s)
     mine = [r for r in tr if r[2] is not None]; real = mine[-1][0] - mine[0][0] if mine else 0
     endr = next((r for r in mine if r[3]), mine[-1]); wall = endr[5] - mine[0][5]; real_len = endr[0] - mine[0][0]
     fps = len([r for r in mine if r[0] <= endr[0]]) / max(.01, real_len)

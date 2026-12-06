@@ -93,7 +93,7 @@ def run(pg, fid, rot, label):
         if pg.evaluate("()=>window.__next!=null") and k >= len(SHOTS): break
         pg.wait_for_timeout(30)
     pg.wait_for_function("()=>window.__next!=null", timeout=20000)
-    R = pg.evaluate("()=>window.__R"); nxt = pg.evaluate("()=>[window.__next,window.__err||null]"); off = 0   # rosepace1: times are read from the Use press (the 1.0 s banner is part of them)
+    R = pg.evaluate("()=>window.__R"); nxt = pg.evaluate("()=>[window.__next,window.__err||null]"); off = pg.evaluate("()=>B3G_CAPBANNER.dur") - 1.0   # rosepace1: times are read from the Use press with a 1.0 s banner in them; fix-capbanner-look made the banner 1.5 s, so the extra half second comes off
     for q in R: q['t'] = round(q['t'] - off, 3)
     nxt[0] = None if nxt[0] is None else round(nxt[0] - off, 3)
     sheet(frames, 5, os.path.join(OUT, 'lambyhug-%s.png' % label.split()[-1]))

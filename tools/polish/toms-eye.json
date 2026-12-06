@@ -362,7 +362,7 @@
    "line": "L3",
    "check": "measured",
    "tool": "record.py: on_screen_seconds",
-   "rule": "The move fills its length: Basic 4 s, Skill 1 and 2 5 s, Skill 3 and 4 7 s, Capstone the 1 s banner then 10 s. A target, not only a limit.",
+   "rule": "The move fills its length: Basic 4 s, Skill 1 and 2 5 s, Skill 3 and 4 7 s, Capstone the 1.5 s banner then 10 s. A target, not only a limit.",
    "source": {
     "who": "Tom",
     "when": "2026-12-01 11:17 to 11:19",
@@ -374,7 +374,7 @@
    "id": "E25",
    "line": "L14",
    "check": "looked",
-   "rule": "A Capstone is a full-screen experience: the 1 s banner, the battle dimmed or its panels gone, music, flashes, then a clean return. It is epic.",
+   "rule": "A Capstone is a full-screen experience: the 1.5 s banner, the battle dimmed or its panels gone, music, flashes, then a clean return. It is epic.",
    "source": {
     "who": "Tom",
     "when": "2026-12-01, 2026-12-02 and 2026-12-05 09:49",
@@ -839,6 +839,19 @@
     "move": "\"Hold On, It's Paused!\"",
     "words": "do not have him lift his thumb to \"unpause\" the monster, so the counter makes logical sense"
    }
+  },
+  {
+   "id": "E64",
+   "line": "L3",
+   "check": "measured",
+   "rule": "Every Capstone banner shows for exactly 1.5 s before the move (it was 1 s, too fast to read).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 10:06",
+    "move": "every Capstone",
+    "words": "They need to stay for 1.5 seconds they go away too fast"
+   },
+   "tool": "capbanner_test.py C0, C1"
   }
  ]
 }

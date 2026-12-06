@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rose_pace_test.py (rosepace1, Tom's Rose 12-ability work order 2026-12-02): plays each of Rose's twelve moves in a real Battle 3 fight (Battle Lab), in Chrome, at 1x, and checks
   1. the move's measured length (the Battle Lab clock pill: confirming press to the next turn, on the battle clock) is inside the work order's target, a Capstone's banner and animation apart;
-  2. a Capstone's banner is Rose's: the text reads ROSE / <Move Name>, it lasts 1.0 s, and it is drawn on its own top canvas (#b3-top) whose z-index is above the callout layer;
+  2. a Capstone's banner is Rose's: the text reads ROSE / <Move Name>, it lasts 1.5 s (fix-capbanner-look), and it is drawn on its own top canvas (#b3-top) whose z-index is above the callout layer;
   3. no damage number, stamp, pill or parchment word overlaps a Winding up banner or the Turn Scroll at any sampled frame;
   4. no game fault.
 It also writes a frame strip per move to OUT (default /tmp/rose_pace) for a look.
@@ -23,9 +23,9 @@ MOVES = {
     'giddyup_tata_launch':             ('Chocolate Sharesies', 'Ability 2', 7.0, .30, 0),
     'sofa_cushion_citadel':            ('Fort Lamby', 'Ability 2', 7.0, .30, 0),
     'backup_lamby_bait_and_switch':    ('Backup-Lamby Bait & Switch (turn 1)', 'Ability 2', 3.0, .25, 0),
-    'double_lamby_return_cart_blitz':  ('Ice Cream Fling', 'Capstone', 10.0, .40, 1.0),
-    'kingdom_of_ten_thousand_blankets': ('Lamby Group Hug', 'Capstone', 10.0, .40, 1.0),
-    'mega_whoopee_cushion_trap':       ('Mega Whoopee-Cushion Trap', 'Capstone', 10.0, .40, 1.0),
+    'double_lamby_return_cart_blitz':  ('Ice Cream Fling', 'Capstone', 10.0, .40, 1.5),
+    'kingdom_of_ten_thousand_blankets': ('Lamby Group Hug', 'Capstone', 10.0, .40, 1.5),
+    'mega_whoopee_cushion_trap':       ('Mega Whoopee-Cushion Trap', 'Capstone', 10.0, .40, 1.5),
 }
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

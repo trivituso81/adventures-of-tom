@@ -26,7 +26,7 @@ The fields (all required unless marked):
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); BEATS = os.path.join(ROOT, 'claude', 'studio', 'beats')
-LENGTH = {'basic': 4.0, 's1': 5.0, 's2': 5.0, 's3': 7.0, 's4': 7.0, 'cap': 10.0}   # claude/animation-studio.md section 4 (battle spec v12.1 section 2.8); a Capstone's 1 s banner comes before its 10 s
+LENGTH = {'basic': 4.0, 's1': 5.0, 's2': 5.0, 's3': 7.0, 's4': 7.0, 'cap': 10.0}   # claude/animation-studio.md section 4 (battle spec v12.1 section 2.8); a Capstone's 1.5 s banner comes before its 10 s
 SLOT = {'victory': 'Victory', 'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
 LATER_MAX = 2.0   # seconds; a counter or redirect plays inside the monster's turn, so it stays short (my call, polishloop2r)
 LATER_MAX_LINE = 3.5   # with a spoken line (Tom 12-05 14:36 gave Baggage Blockade's counter one; 8 syllables at 0.3 s plus the hit; my call, polishloop2s)
@@ -192,7 +192,7 @@ def sec(x): return ('%.2f' % x).rstrip('0').rstrip('.')
 def words(B):
     if B['slot'] == 'victory': return words_victory(B)
     L = LENGTH[B['slot']]; J = B['beat']; Ln = B['line']; who = B['who'].capitalize(); o = []
-    o.append('%s (%s, %s, %s seconds%s)' % (B['name'], who, SLOT[B['slot']], ('%g' % L), ', after the 1 second banner' if B['slot'] == 'cap' else ''))
+    o.append('%s (%s, %s, %s seconds%s)' % (B['name'], who, SLOT[B['slot']], ('%g' % L), ', after the 1.5 second banner' if B['slot'] == 'cap' else ''))
     o.append(''); o.append('What you see: ' + B['idea'])
     o.append('The %s: %s Setup at %s s, payoff at %s s, then %s s of room.' % ('joke' if J['kind'] == 'joke' else 'big beat', J['what'].rstrip('.') + '.', sec(J['setup_at']), sec(J['payoff_at']), sec(J['room'])))
     o.append('The line: "%s" (%s), said from %s s for about %s s, %s. Mouth: %s.' % (Ln['text'], 'your wording' if Ln['whose'] == 'tom' else 'MY DRAFT, yours to word', sec(Ln['at']), sec(Ln['seconds']), Ln['pose'], Ln['mouth']))

@@ -1,3 +1,13 @@
+## fix-capbanner-look (2026-12-06): every Capstone banner now stays on screen for 1.5 seconds (was 1 second)
+
+Card c-fix-capbanner-look, from Tom's report on t-capbanner-look: "They need to stay for 1.5 seconds they go away too fast".
+
+- **What changed:** `B3G_CAPBANNER.dur` in `engine/b3-stage.js` is 1.5 (was 1). That one number sets the banner for every family Capstone, Rose's three included (they use the same banner since rosepace1), in fights and in the Battle Guide preview. The move starts when the banner has gone, so every Capstone now runs 1.5 s banner plus its 10 s. The slide in (0.22 s) and fade out (last 0.2 s) are unchanged, so the banner is fully on screen for about 1.1 s instead of 0.6 s.
+- **The victory video in the bust** now plays out over 1.2 s (0.8 of the banner, as before) and holds its last picture to the end.
+- **Kept:** the band, the bust, the lettering, the banner sound, the voice-over, the move's own 10 s.
+- **Tom's eye:** new rule E64 (L3), and E24 and E25 now say 1.5 s. CLAUDE.md "Designing a move" and the length tables (`claude/animation-studio.md` section 4, `docs/MOVE_FILES.md`) say 1.5 s.
+- **Tests:** `python3 -I tools/capbanner_test.py` FAILS: [] (new C0: the length is 1.5 s; C1: for all 27 non-Rose Capstones, Konami Code, Regional Championship Freestyle and "Don't Leave Me!" Meltdown among them, the banner sound at 0 s and the move's first beat between 1.5 and 1.6 s; C6: each victory video ends by 1.20 s). `tools/rose_pace_test.py` and `tools/lambyhug_test.py` count the 1.5 s banner. Measured inside the page on the Konami Code preview at 951 x 648, frame by frame: the banner is fully up from 0.2 s to 1.4 s and gone at 1.5 s. Looked at the frames of all three moves in landscape (951 x 648) and portrait (390 x 844).
+- Seen, not changed (not in Tom's report): in the 951 x 648 Battle Guide preview the last letter of REGIONAL CHAMPIONSHIP touches the right edge.
 ## readcopy1 (2026-12-06): Script Studio has an Edit | Read view and one-click Copy buttons on every stage
 
 Card c-readcopy1. Tom: a clean Edit | Read toggle and Copy buttons on all 5 stages and Read Mode, so he can read a stage without form boxes and paste clean text into other chats without screenshots.

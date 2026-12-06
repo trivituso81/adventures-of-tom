@@ -703,9 +703,9 @@ function b3gDrawCutinList(t,list) {
   }
 }
 // capbanner1 (Tom 2026-12-02: "All capstones should have a banner like roses ice cream fling"): every family Capstone opens with the Ice Cream Fling cut-in (the same band, storybook
-// lettering and banner sound) for exactly 1 s (capbanner2, Tom 12-02: "each banner should be displayed for 1 second, no more no less"), with the mover's bust (<id>/bust, cut from their approved Hero picture by tools/clip-bake/make_bust.py) and the move's name. The move itself starts
+// lettering and banner sound) for exactly 1.5 s (capbanner2 set 1 s, Tom 12-02: "each banner should be displayed for 1 second, no more no less"; fix-capbanner-look, Tom 12-06: "They need to stay for 1.5 seconds they go away too fast"), with the mover's bust (<id>/bust, cut from their approved Hero picture by tools/clip-bake/make_bust.py) and the move's name. The move itself starts
 // when the banner has gone (b3PlayMove in engine/b3-play.js waits for it). A move whose own stage already has a cut-in (Ice Cream Fling, Lamby Group Hug) keeps its own, and Rose's are left to her own cards.
-const B3G_CAPBANNER={dur:1,color:'#FFF6D6',h:182,skip:[],title:{rose:'ROSE / '},bust:{rose:'rose/proud'}};
+const B3G_CAPBANNER={dur:1.5,color:'#FFF6D6',h:182,skip:[],title:{rose:'ROSE / '},bust:{rose:'rose/proud'}};
 // polishloop3f (rule E46, Tom 12-05 16:37 on Million Miler Perk: "change the style to match the look of the "Tom's turn" label in the battle ui (ie use similar colors and fonts). needs a voice-over while the banner displays
 // where Tom says Million Miller Perks! the slogan needs to be shited so its horizontally aligned with tom / the characters portrait, as its cut off in iphone duo unfolded landscape"): every Capstone banner the engine adds
 // has the turn label's look (the radial menu's header plate: navy #2E3358 band, cream #F6E2CC edge, Barlow Condensed 800 italic cream lettering with a navy shadow); the title stands level with the bust and inside
@@ -727,8 +727,8 @@ function b3gCapBanner(head) {
 const b3gCapBannerReady=CB=>{ const A=B3G.A[CB.asset]; B3C.need.set('stage_'+A.fk,performance.now()+B3G_KEEP); const V=b3gVictoryOf(CB.asset); if(V) b3cWant(V.cid,B3G_KEEP); return !!A.atlas.ready; };   // capvictory1: the victory video is asked for here and when the Capstone is highlighted (b3gWarmMove); the banner never waits for it (the still bust shows until it has loaded)
 // capvictory1 (Tom 12-05 18:08: "in the banner, for every single character, replace the current static image with the new victory animation, cropped exactly like the static image is (close up) the character will perform the
 // animation fully and it will end on the last frame of the animation and stay there"): a story cut-in (every Capstone banner the engine adds, and Rose's own) shows its owner's victory video in place of the still bust,
-// cut the way tools/clip-bake/make_bust.py cuts the Hero picture (from a little above the hair down to CUT of the standing figure, the first picture of the video), turned to face the words. The banner is still exactly
-// 1 s (capbanner2), so a video longer than 0.8 s of it plays faster to finish at 0.8 s and holds its last picture to the end.
+// cut the way tools/clip-bake/make_bust.py cuts the Hero picture (from a little above the hair down to CUT of the standing figure, the first picture of the video), turned to face the words. The banner is exactly
+// 1.5 s (fix-capbanner-look), so a video longer than 1.2 s (0.8 of the banner) plays faster to finish at 1.2 s and holds its last picture to the end.
 const B3G_CAPCUT={tom:.56,grace:.55,amy:.54,boppy:.57,deedee:.54,justin:.55,olivia:.53,tnb:.55,nara:.62,rose:.55};
 function b3gVictoryOf(asset) { const id=String(asset||'').split('/')[0],cid=typeof b3cOf==='function'?b3cOf(id,'victory'):null; return cid?{id,cid,C:BCLIPS[cid]}:null; }
 function b3gVictoryCrop(V) {
