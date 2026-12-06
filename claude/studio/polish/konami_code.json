@@ -153,6 +153,82 @@
      "fix": "Shift '+30 LIVES' about 70 px right so it starts past the A icon, and finish the icons' fade by 8.8 s, before the bars open."
     }
    ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-06 10:47",
+   "changed": "batch-03's floor controller and six button icons baked and drawn in place of the pink boxes, one icon per word (polishloop6c)",
+   "saw": "After a KONAMI CODE banner the fight goes dark behind black bars, a giant grey game controller lies on the grass between the family and the monster, Tom stands on it while eight arrow icons and then a red B and A pop in one at a time across the top, a gold glow bursts at his foot, a pink box marked Rainbow wave covers the monster as the camera punches in and damage numbers and DAZZLED appear, then gold +30 LIVES appears above Tom and the screen brightens back to the fight. Tom's poses: 'standing, arms down' (the same still in every frame, at home and on the controller; the hop, balance and victory poses exist only as pink labels on his chest).",
+   "scores": {
+    "L1": 7,
+    "L2": 6,
+    "L3": 6,
+    "L7": 6,
+    "L8": 4,
+    "L9": 8,
+    "L10": 5
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L8, L10 under the bar two rounds running with no gain (L2 6 then 6, L3 6 then 6, L8 4 then 4, L10 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "The full row of up, up, down, down, left, right, left, right with B and A under it sits across the top and a giant controller with its D-pad and B and A pads turned to the viewer lies under Tom, so anyone who knows games reads 'Tom enters the Konami code' and then sees a wave hit the monster. What does not read is the hopping from pad to pad: his figure barely shifts (about 25 px between hops) and never stands on the D-pad.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.6,
+     "why": "The setup (ten icons filling in one by one) and the payoff at 5 s (camera punch, numbers, DAZZLED) are there, with +30 LIVES and about 2 s of room after. But the gold flash before the payoff is only a gold ball around Tom's shoe at 4.6 to 5.0 s: the ten icons stay silver and red and the controller stays grey, and the wave box then appears over the monster without coming off the controller, so nothing ties the code to the hit.",
+     "fix": "At 4.6 s flash all ten icons and the controller gold together (the step the sheet names) and start the wave at the controller's left end so it visibly leaves the controller at 5 s."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-trio-strip-6.jpg",
+     "second": 10.0,
+     "why": "Dim at 0 s, controller in by 0.9 s, one icon per 0.37 s hop ending with A at 4.62 s, wave at 5.1 s and +30 LIVES at about 7.1 s all land on their seconds, and the move fills 10.02 s. But the return is late: in the three-monster fight the last frame at 10.00 s still shows Tom standing on the controller in mid-field with the panels already back and no white flash (the controller is drawn to 10.04 s, past the move's end); in the big-monster fight it clears only at about 9.97 s, not 9.85 s. Also at 0.90 s Tom's figure is already on the controller while the 'hop onto pad' box is still at his home spot.",
+     "fix": "Move the white flash that clears the controller and puts Tom home to 9.70 s, so it has finished before 10.0 s in both fights."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.6,
+     "why": "The icons (58 px), +30 LIVES and the 1.6x wave box read well. The controller is about 225 px long, roughly Tom's 233 px height, and reads as a big controller, but its D-pad is about 37 px across and the B and A pads about 25 px, each smaller than one of Tom's shoes, so 'hopping from button to button' cannot read: his two feet cover the B, A and the space around them at once.",
+     "fix": "Scale the controller up about 1.4x (about 315 px long at 951 x 648, which still fits in the open grass between the monster and Grace) so each pad is at least a shoe wide."
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 7.0,
+     "why": "The controller lies flat on open grass clear of everyone and Tom's shoes rest on it. But the wave box sits still from 5.5 to 7.0 s (it never rolls from the controller to the monsters) and covers only the right 60 percent of the big monster, leaving its tail, arm and lure outside; in the three-monster fight the mosquito swarm at the far left is outside the box at every frame. During all eight arrow hops Tom and the gold pad lights are on the blank middle of the controller, right of the D-pad, not on the arrows.",
+     "fix": "Start the wave box at the controller's left end at 5.1 s and slide it left over 1 s until it spans from the left screen edge to the controller, so it passes over every monster."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.9,
+     "why": "The controller is drawn under Tom with both shoes on top of it and it is clear of Grace, Rose and Deedee, so it never covers a family member; the pad lights ring his shoe in front of it and the wave and icons are in front of everything, as planned. Only layering fault seen: +30 LIVES is drawn over the lower part of the A icon from 7 s on.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.51,
+     "why": "Every icon, the controller and +30 LIVES stay on screen for seconds (all ten icons are drawn, so the 'never drawn' flag is a naming mismatch, not a missing thing). But during the camera punch at 5.5 to 6.0 s the whole top row of arrows is cut in half by the top black bar, from 7.0 to 9.0 s the '+' of +30 LIVES covers the lower half of the A icon, and the up and down icons sit under the returning turn bar for 0.67 s as the panels come back (measured 44 to 58 percent).",
+     "fix": "Draw the icon rows in screen space so the punch does not zoom them under the bar, and move +30 LIVES down about 40 px so it sits between the B and A row and Tom's head without touching A."
+    }
+   ]
   }
  ]
 }

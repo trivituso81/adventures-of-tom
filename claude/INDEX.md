@@ -1102,6 +1102,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-06 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-06 |
 | studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-06 |
+| studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) |  |
 | studio/beats/cartridge_blow.json | { | 2026-12-06 |
 | studio/beats/controller_toss.json | { | 2026-12-06 |
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-06 |
@@ -1151,12 +1152,12 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-06 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash-r5.jpg | ���� JFIF      �� C  |  |
+| studio/polish/overhead_bin_bag_bash-r5.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
 | studio/polish/strategy_guide_bookmark.json | { | 2026-12-06 |
 | studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark | 2026-12-06 |
-| studio/polish/suite_door_slide-r5.jpg | ���� JFIF      �� C  |  |
+| studio/polish/suite_door_slide-r5.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/suite_door_slide.json | { | 2026-12-06 |
 | studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |

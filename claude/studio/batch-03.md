@@ -1,0 +1,132 @@
+# Batch 3: Gamer Geek, Tom's own six sheets (12-06)
+
+Cards: t-polish6-pics (37 pictures, made 2026-12-06 18:08 to 18:25 UTC, $1.48 booked, run 47683354631), c-polishloop6 (this record, build polishloop6c), t-polish6-redo (24 pictures again), c-polish6-check2 (their check), t-polish6-clips (22 clips), c-pausehold1 (two engine changes for Hold On). Jobs: `data/studio-requests.json` batch-03. Process: claude/animation-studio.md sections 5 to 7, claude/studio/polish-loop.md.
+
+## Pictures (jobs 1 to 37, Nano Banana 2.1 edit, 1K, seed 1)
+
+Pulled with `studiogen.py --pull --batch batch-03 --out tools/shots/polish/batch-03/pull`. Every picture of Tom came back 768x1376.
+
+**Fit (free).** `studio_fit.py pose <raw> art/raw/stage/studio-tom-idle-grey.png <out>`: shift 0,0 for all, feet row 1102 (the anchor's). The standing pictures with a prop low at his side (ct-S, cb-S, sg-S, cc-S, ho-S) use `--from 1060`: with the default 900 the leg lock cut the prop off at row 900 (the handheld showed the legs through it). The two Konami hop pictures change the legs, so they were fitted on the head band with no leg lock (scratch script, same region paste): the standing near foot lands on row 1090, the anchor's own near-foot row. Then a ghost cleanup: pixels within 16 of #808080 that touch the frame edge, above row 900, become flat 128 (the region paste carried pale smudges of the raw background around the hips; 1,868 to 17,283 pixels a picture; the jeans, 30 off grey, are untouched). Then `studio_fit.py talk` for every mouth picture onto its cleaned base (0 pixels differ outside each mouth box; ho-Aopen's box takes in the brows, a shout).
+
+Filed: the passing pictures as `art/raw/stage/studio-tom-<id>.png` (the paths the clip jobs read), the 22 remade ones as `studio-tom-<id>-r1.png` (the record and the source of their own edit), the 8 raw props as `studio-prop-<name>.png`.
+
+**Props, cropped and baked (free).** Each cropped to its solid pixels (corner colour, flood distance 70, 6 px margin; the magenta backgrounds have a gradient of up to 50 between corners) and baked with `bake_stage.py --kind prop --bg flatkey --tag polishloop6c` (couch and wave at `--px 640`). The button icons are one picture of three: baked as `tom/konamiup`, `tom/konamib`, `tom/konamia` (`--part n --of 3`), and the arrow turned 180, 90 and -90 degrees free as `tom/konamidown`, `tom/konamileft`, `tom/konamiright` (the engine's pop step cannot turn a picture). A magenta fringe on the rims (pixels within 3 px of the edge with red and blue over green by 40) was made transparent; not on the controller (it cut its purple strap) or the wave (real magenta strands). Registered in index.html: dustcloud, couch, partystar, pausedsign, floorpad and the six icons. The controller and the wave failed the critic and are not baked into the game; they are remade on t-polish6-redo.
+
+**Critic** (a fresh general-purpose agent; brief, pages, `scores.json` and `notes.md` in `tools/shots/polish/batch-03/critic/`; it described each picture before scoring):
+
+| id | Score | What it saw (start) | Smallest fix |
+|---|---|---|---|
+| ct-S | 6 | Head 3/4 left, level brows, eyes looking left, mouth closed with a slight downturn; wristwatch hand (picture right) holds a chunky red pad (D-pad, four round buttons, no  | Scale the red controller up to half his height. |
+| ct-A | 3 | Head 3/4 left, brows knit, eyes turned to picture RIGHT (away from the monster), mouth closed frown; the WRISTWATCH is on the picture-left arm, whose open hand is raised; | Put the wristwatch back on the picture-right arm, the one holding the controller, as in ref-idle. |
+| ct-B | 5 | Head 3/4 left, brows shot high, eyes huge and round looking left, mouth wide open in shock; the arm stretched forward-left at head height with an open empty hand wears th | Swap arms: the picture-right (watch) arm reaches forward-left with the open hand, the other arm hangs down. |
+| ct-Bclosed | 5 | Same as ct-B with the mouth closed in a tight line; only the mouth area differs (pixel check); a faint grey ghost smudge sits left of the chin; inherits ct-B's watch on t | Remake as a mouth-only edit of the corrected ct-B. |
+| prop-switchpad | 4 | A chunky bright red Pro-style pad with two grey analog sticks and small buttons; a thin GREY cord leaves its top and a grey loop hangs below; it does not match ct-S's red | Repaint as ct-S's controller: red, D-pad plus four round buttons, no sticks, red loop strap. |
+| cb-S | 6 | Head 3/4 left, calm brows, eyes left, small closed smile; both hands hold a grey NES-style cartridge upright low in front, painted label to the viewer; watch on picture r | Scale the cartridge up to half his height. |
+| cb-R | 5 | Head 3/4 left, brows knit, eyes turned to picture right, mouth closed frown; both hands hold the cartridge sideways at chest, label at the left end, the ribbed slot end p | Flip the cartridge end to end so the ribbed slot end points left at the monster. |
+| cb-P | 3 | Head 3/4 left, brows knit DOWN (not up), eyes squeezed shut, one cheek puffed, lips puckered blowing; the cartridge stays at chest exactly as in cb-R, nowhere near his mo | Raise the cartridge so its slot end sits at his puckered lips. |
+| cb-D | 8 | Head 3/4 left, brows pinched, eyes in a hard squint, mouth closed grimace; cartridge held sideways at chest just below the chin, mouth and chin fully clear; watch on pict |  |
+| cb-Dtalk | 7 | cb-D with the mouth open in a cough; only the mouth area changed (pixel check); a faint light streak left of the chin. |  |
+| prop-dustcloud | 8 | A big billowing grey cumulus cloud, soft sketchy shading, on pink. |  |
+| sg-S | 5 | Head 3/4 left, calm brows, eyes left, small closed smile; a shut guide with neon tabs and GUIDE on the spine tucked under the picture-right (watch) arm at his hip; guide  | Scale the guide up to two thirds of his height. |
+| sg-A | 7 | Head 3/4 left, chin a little forward, near brow knit and far brow raised (one brow high, moderate), eyes wide looking down at the book, mouth closed frown; a huge thick p |  |
+| sg-Atalk | 7 | sg-A with the mouth open mid-word; only the mouth area changed (pixel check). |  |
+| sg-B | 4 | Head and body unchanged from sg-A (no quarter turn), brows arched high, eyes wide looking DOWN at the book (not at the monster), big toothy grin; the guide is in the same | Turn the open guide so its inside spread (map and yellow block) faces the viewer, held out to the left. |
+| sg-Bopen | 4 | sg-B with a huge open triumphant grin; only the mouth area changed; inherits sg-B's cover-forward book. | Remake as a mouth-only edit of the corrected sg-B. |
+| cc-S | 5 | Head 3/4 left, level brows, eyes left, mouth closed slight frown; both hands hold a small grey NES-style controller low at the waist; controller about a fifth of his heig | Scale the controller up to half his height. |
+| cc-A | 6 | Head 3/4 left, brows high, eyes wide, huge toothy grin with teeth together; both hands hold a chunky grey controller at chest (held, not lifted up); controller about a fi | Scale the controller up to half his height. |
+| cc-Atalk | 6 | cc-A with the mouth open mid-shout; only the mouth area changed (pixel check); inherits the small controller. | Remake as a mouth-only edit of the corrected cc-A. |
+| cc-B | 6 | Slight hunch, brows knit hard, eyes wide looking to picture right (not down at the controller), teeth clenched; both hands grip the controller at chest seen from its top  | Tip the controller face up toward the viewer so the thumbs read on the buttons. |
+| cc-B2 | 3 | Face, hunch and hands are the same as cc-B; the thumbs sit in the same places (close-up check), so no different button press reads. | Move both thumbs onto clearly different buttons from cc-B. |
+| cc-C | 7 | Head 3/4 left, brows high, eyes wide, huge toothy grin; both arms up, picture-left hand holds the grey controller high, picture-right (watch) hand a raised fist; controll |  |
+| cc-Ctalk | 7 | cc-C with the mouth open shouting; only the mouth area changed (pixel check). |  |
+| prop-couch | 9 | A long brown leather three-seat couch, square arms, tapered wooden legs, clean mid-century lines. |  |
+| prop-partystar | 9 | A big five-point gold star, faceted, with white sparkle glints. |  |
+| ho-S | 5 | Head 3/4 left, level brows, eyes left, mouth closed; watch hand holds a giant grey Game Boy-style handheld low at his side, face to the viewer with screen, D-pad and two  | Give the handheld ho-A's design: the single chunky red START button with its label. |
+| ho-A | 6 | Head 3/4 left, near brow knit and far brow up (not both shot high), eyes wide, small closed frown; watch hand holds the handheld up, turned three quarters to the left, ch | Raise both brows high for urgent alarm. |
+| ho-Aopen | 5 | Brows now pulled DOWN in a hard furrow, eyes wide, mouth a wide square scream; changes span brows to chin; reads furious rather than a frantic, earnest kid. | Keep the brows shot up high instead of furrowed down. |
+| ho-B | 3 | Head 3/4 left, brows raised, eyes wide looking down at the handheld, small closed mouth; handheld in the same place as ho-A; the raised hand is gone and NO hand touches t | Put the other hand flat, pressing down on the red START button. |
+| ho-Btalk | 3 | ho-B with the mouth open; only the mouth area changed (pixel check); inherits the missing slam. | Remake as a mouth-only edit of the corrected ho-B. |
+| prop-pausedsign | 9 | A rounded dark-grey banner with a white outline and bold white PAUSED, on magenta. |  |
+| kc-A | 4 | Head tilted left and down, brows relaxed, eyes HALF-LIDDED looking down, closed-mouth smirk; standing on the near foot, far leg lifted behind, both arms straight out, emp | Open the eyes wide with a big toothy geeky grin. |
+| kc-A2 | 4 | Same half-lidded smirk as kc-A; standing knee bent more, far leg still lifted; arms at the same height as kc-A (not tipped). | Use kc-A's corrected wide-eyed grin on this picture. |
+| kc-B | 9 | Head 3/4 left, brows high, eyes wide and bright, huge open beaming grin; both arms up and out with fists; watch on picture right. |  |
+| prop-floorpad | 7 | A flat grey NES-style controller slab seen three quarters from above, raised D-pad at left, B and A round pads at right, clearly separated; B and A small next to the D-pa |  |
+| prop-konamiicons | 9 | Three round painted buttons: grey with a white up arrow, red B, red A. |  |
+| prop-staticwave | 6 | A curling wave of crayon-like rainbow strands on pink; reads as a rainbow wave, but there is no TV-static grain or snow in it. | Add fine black-and-white static speckle through the rainbow bands. |
+
+Across the batch (its notes, short): the watch moved to the other arm in the Controller Toss wind-up and follow-through; the controller is three different objects (ct-S a pad, ct-A a remote, the prop a pad with sticks); ho-S's handheld is not ho-A's; most props are under half his height in at least one picture (E04); four action pictures repeat their base pose (cb-P, sg-B, ho-B, cc-B2); the Konami balance has half-closed eyes and a smirk (E54, E55); every mouth picture changes only the mouth.
+
+## The redo (t-polish6-redo, jobs at rev 2, one change each, $0.96)
+
+My calls, one line each:
+- Kept under the bar: cb-S (6) and cb-R (5). The critic wanted the cartridge bigger in the standing picture and turned round in the chest picture; cb-D (8) and cb-Dtalk (7) passed with the same cartridge the same way round, so changing two of the four would make it grow or flip in the middle of the move. The dust is drawn by the game from his mouth toward the monster either way.
+- Redone though they passed: cc-C (7) and cc-Ctalk (7). The controller is made twice as big in every other Couch Co-Op picture, so the victory pose must hold the same size or it would shrink in the pop clip.
+- A job may only take its source from an earlier job, so the Controller Toss chain runs from the wind-up: ct-A is made from the standing picture (the controller twice as big, the watch kept on its wrist), and the standing picture, the follow-through and the thrown controller are made from it.
+- Edits of a picture that was nearly right take the fitted r1 picture itself as the source, so everything the fix does not name stays the same pixels.
+
+| Job | Name | Source | Prompt (start) |
+|---|---|---|---|
+| 1 | studio-tom-ct-A | art/raw/stage/studio-tom-ct-S-r1.png | He swings the same red controller, now twice as big, about half his height, up and back over the shoulder of the wristwatch arm, gripping it by one end like a sword handle, ready to slash; the wristwa |
+| 2 | studio-tom-ct-B | job 1 | The same man just after a big sword swing: the wristwatch arm stretched forward toward the left edge and up at head height, that hand open and empty, the controller gone. The forward arm, the one with |
+| 3 | studio-tom-ct-Bclosed | job 2 | Mouth closed, lips together. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow. |
+| 5 | studio-tom-cb-P | job 4 | He lifts the same cartridge up to his face, still sideways in both hands, until its long top edge is right at his puckered lips, and blows hard across it: cheeks puffed out round, eyes shut tight, bro |
+| 10 | studio-tom-sg-B | job 8 | He has turned his body a quarter toward the left edge and holds the same open guide out toward the left edge in both hands at chest height, the open book turned all the way round so the viewer sees th |
+| 11 | studio-tom-sg-Bopen | job 10 | Mouth wide open in a huge triumphant grin, as if shouting. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow. |
+| 12 | studio-tom-cc-A | art/raw/stage/studio-tom-cc-A-r1.png | The controller he holds is twice as big, about half his height, the same design, still held up in front of his chest in both hands. Nothing else changes. His legs, feet, clothes, pose and the flat gre |
+| 13 | studio-tom-cc-Atalk | job 12 | Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow. |
+| 14 | studio-tom-cc-B | art/raw/stage/studio-tom-cc-B-r1.png | The controller he holds is twice as big, about half his height, the same design, and tipped face up toward the viewer so both his thumbs show pressing its buttons. Nothing else changes. His legs, feet |
+| 15 | studio-tom-cc-B2 | job 14 | His two thumbs move onto different buttons of the same controller: one thumb now presses the cross pad, the other a different round button than before, and his shoulders sit a little lower. Nothing el |
+| 16 | studio-tom-cc-C | art/raw/stage/studio-tom-cc-C-r1.png | The controller in his raised hand is twice as big, about half his height, the same design. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, wi |
+| 17 | studio-tom-cc-Ctalk | job 16 | Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow. |
+| 18 | studio-tom-ho-A | art/raw/stage/studio-tom-ho-A-r1.png | Both his eyebrows shoot up high on his forehead. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow. |
+| 19 | studio-tom-ho-Aopen | job 18 | Mouth wide open in a frantic shout, both eyebrows still shot up high. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow. |
+| 20 | studio-tom-ho-B | job 18 | The other hand, the one without the wristwatch, comes down and presses its palm flat onto the round red START button on the handheld's face, and he leans a little over the handheld toward the left edg |
+| 21 | studio-tom-ho-Btalk | job 20 | Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow. |
+| 22 | studio-tom-kc-A | art/raw/stage/studio-tom-kc-A-r1.png | His eyes open wide and bright, his brows lift, and his small smile becomes a big wide geeky grin showing his teeth. Nothing else changes. His legs, feet, clothes, pose and the flat grey background sta |
+| 23 | studio-tom-kc-A2 | job 22 | The landing of a hop: the same standing leg, its knee bent a little more, the far leg still lifted, both arms out to the sides tipped slightly. Nothing else changes. His clothes and the flat grey back |
+| 25 | studio-prop-switchpad | job 1 | Show only the red controller he holds, with its loose dangling wrist strap, alone and whole, the same design and colour, large and centred. No man, no hands. Plain flat bright magenta background (#FF0 |
+| 32 | studio-prop-staticwave | art/raw/stage/studio-prop-staticwave.png | Add fine black-and-white TV static speckle all through the rainbow bands of the wave. Nothing else changes. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other obj |
+| 33 | studio-tom-ct-S | job 1 | He lowers the same controller to hang by one end from the same hand at his side, its loose wrist strap dangling, the other arm relaxed; a calm face looking toward the left edge, mouth closed. His legs |
+| 35 | studio-tom-sg-S | art/raw/stage/studio-tom-sg-S-r1.png | The guide he holds is twice as big, about two thirds of his height, the same design with its neon tabs and GUIDE lettering, still shut and held upright against his side in the same hand. Nothing else  |
+| 36 | studio-tom-cc-S | job 12 | He lowers the same controller to just in front of his belt, held in both hands, arms relaxed; a calm face looking toward the left edge, mouth closed. His legs, feet, clothes and the flat grey backgrou |
+| 37 | studio-tom-ho-S | job 18 | He lowers the same handheld to hang at his side in the wristwatch hand, its red START button facing the viewer, the other arm relaxed; a calm face looking toward the left edge, mouth closed. His legs, |
+
+## The clips (t-polish6-clips, jobs 38 to 59, H3 Max, 768P, seed 1, 1.5 s, $2.64, at most $3.96)
+
+Every movement of his body in the six sheets' paid lists (rule E53): 22 clips. Each goes from one checked picture to another (first and last locked and different), prompt in the approved shape (locked camera, flat grey, feet planted unless he hops, timed beats, physical motion only, hands named by the wristwatch, ends settling into the exact final frame). A held prop is put in his hand by the 0.1 s flash on picture S (rule E58), so no clip makes one appear; the slip clip ends on the follow-through with the mouth closed (the hold then swaps the mouth on it, rule E56). The 13 sources that are remade on t-polish6-redo are read from their final paths, which do not exist until c-polish6-check2 files them, so an early tap sends nothing (the runner's preflight stops on a missing repo source).
+
+Speed (rule E57: no part faster than about 4 times; a clip is made 1.625 s long). Lengthened inside Tom's seconds: Cartridge Blow's raise 0.3 to 0.5 s (his sheet's own beat), the guide's pivot 0.40 to 0.45 s (from the silent pause before it), Couch Co-Op's raise, hunch and pop 0.3 to 0.4 s each (so the first 0.25 s of Mario Party! and the first 0.3 s of I'm the Party Star! are said while the clip still plays, mouth closed), Hold On's slam 0.25 to 0.4 s (starting at 0.8 s, so it still lands on It's paused! at 1.2 s), the Konami hop onto the controller 0.3 to 0.4 s (starting at 0.5 s as the controller lands). The ten Konami hops stay at his 0.37 s a word, 4.4 times: each word is one play, forward and backward in turn, and his timing has no room to give. The counter Unpaused uses the slam clip once in 0.4 s (its flash puts him straight into the hand-up picture) and the down clip after the line.
+
+| Job | Clip | First | Last | Plan |
+|---|---|---|---|---|
+| 38 | ct-up | ct-S | ct-A | on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s) |
+| 39 | ct-slip | ct-A | ct-Bclosed | on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s) |
+| 40 | ct-down | ct-Bclosed | idle-grey | on screen 0.90 s at its slowest play, about 1.8 times (made 1.625 s) |
+| 41 | cb-up | cb-S | cb-R | on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s) |
+| 42 | cb-blow | cb-R | cb-P | on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s) |
+| 43 | cb-lower | cb-P | cb-D | on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s) |
+| 44 | cb-down | cb-D | cb-S | on screen 0.70 s at its slowest play, about 2.3 times (made 1.625 s) |
+| 45 | sg-up | sg-S | sg-A | on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s) |
+| 46 | sg-pivot | sg-A | sg-B | on screen 0.45 s at its slowest play, about 3.6 times (made 1.625 s) |
+| 47 | sg-stow | sg-B | sg-S | on screen 1.10 s at its slowest play, about 1.5 times (made 1.625 s) |
+| 48 | cc-up | cc-S | cc-A | on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s) |
+| 49 | cc-drop | cc-A | cc-B | on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s) |
+| 50 | cc-mash | cc-B | cc-B2 | on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s) |
+| 51 | cc-pop | cc-B | cc-C | on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s) |
+| 52 | cc-down | cc-C | cc-S | on screen 0.70 s at its slowest play, about 2.3 times (made 1.625 s) |
+| 53 | ho-up | ho-S | ho-A | on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s) |
+| 54 | ho-slam | ho-A | ho-B | on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s) |
+| 55 | ho-down | ho-B | ho-S | on screen 1.20 s at its slowest play, about 1.4 times (made 1.625 s) |
+| 56 | kc-hopon | idle-grey | kc-A | on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s) |
+| 57 | kc-hop | kc-A | kc-A2 | on screen 0.37 s at its slowest play, about 4.4 times (made 1.625 s) |
+| 58 | kc-win | kc-A | kc-B | on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s) |
+| 59 | kc-down | kc-B | idle-grey | on screen 1.05 s at its slowest play, about 1.5 times (made 1.625 s) |
+
+## Open, noticed and not fixed here
+
+- The Konami line is said over the hops, which are moving clips; a mouth there needs a talk copy of the hop clip or a Konami talk picture, and neither is in the paid list. Decide when the move is wired.
+- Faint smudges beside the chin on three mouth pictures (critic note 9): cleaned on the remake; invisible at 200 px.
+
+## Animatic round 3 with the stage pictures (polishloop6c)
+
+Couch Co-Op and Konami Code were filmed again with the real couch, Party Star, floor controller and button icons (`record.py --animatic`, one capture each was not real time on the test machine and was filmed again twice; no page errors), each scored by a fresh critic (logs `claude/studio/polish/four_player_couch_co_op.md` and `konami_code.md`, animatic 3). Both STOPPED by the stop-loss, as expected with no body pictures or clips on screen; the layer lines the pink boxes broke now pass (Couch Co-Op L9 3 to 7, Konami L9 3 to 8, Konami L1 to 7). Free stage fixes the critics named, for the wiring session (one at a time, after the clips are in): Couch Co-Op, the couch slides out from 5.4 s and is gone by 6.2 s, the star fades by 5.6 s, the 3.4 s punch aims at the monster row so PARTY STAR! and Deedee stay in frame, a third burst on the fly swarm and each burst clear of its number, SENSORY OVERLOAD! away from the star. Konami, the floor controller about 1.4 times bigger (a pad as wide as a shoe), the hop lights on the arrows, the wave rolling from the controller over every monster, the icon rows clear of the camera punch and the turn bar, +30 LIVES about 40 px lower, the closing flash at 9.70 s.

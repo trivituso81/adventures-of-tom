@@ -274,7 +274,7 @@
      {
       "at": 1.2,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamiup",
       "on": "screen_center",
       "dx": -150,
       "dy": -104,
@@ -303,7 +303,7 @@
      {
       "at": 1.57,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamiup",
       "on": "screen_center",
       "dx": -107,
       "dy": -104,
@@ -332,7 +332,7 @@
      {
       "at": 1.94,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamidown",
       "on": "screen_center",
       "dx": -64,
       "dy": -104,
@@ -361,7 +361,7 @@
      {
       "at": 2.31,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamidown",
       "on": "screen_center",
       "dx": -21,
       "dy": -104,
@@ -390,7 +390,7 @@
      {
       "at": 2.68,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamileft",
       "on": "screen_center",
       "dx": 21,
       "dy": -104,
@@ -419,7 +419,7 @@
      {
       "at": 3.05,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamiright",
       "on": "screen_center",
       "dx": 64,
       "dy": -104,
@@ -448,7 +448,7 @@
      {
       "at": 3.42,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamileft",
       "on": "screen_center",
       "dx": 107,
       "dy": -104,
@@ -477,7 +477,7 @@
      {
       "at": 3.79,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamiright",
       "on": "screen_center",
       "dx": 150,
       "dy": -104,
@@ -506,7 +506,7 @@
      {
       "at": 4.16,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamib",
       "on": "screen_center",
       "dx": -24,
       "dy": -68,
@@ -535,7 +535,7 @@
      {
       "at": 4.53,
       "do": "pop",
-      "asset": "tom/konamiicons",
+      "asset": "tom/konamia",
       "on": "screen_center",
       "dx": 24,
       "dy": -68,
@@ -797,16 +797,6 @@
       "words": "a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
       "entry": "stage-tom-floorpad"
      },
-     "tom/konamiicons": {
-      "name": "Button icons",
-      "kind": "prop",
-      "bg": "alpha",
-      "size": {
-       "h": 0.25
-      },
-      "words": "a painted sheet of game controller buttons: one arrow, B and A",
-      "entry": "stage-tom-konamiicons"
-     },
      "tom/staticwave": {
       "name": "Rainbow wave",
       "kind": "prop",
@@ -960,6 +950,66 @@
        "h": 0.4
       },
       "entry": "animatic-pose-15"
+     },
+     "tom/konamiup": {
+      "name": "Arrow up icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow up",
+      "entry": "stage-tom-konamiup"
+     },
+     "tom/konamidown": {
+      "name": "Arrow down icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow down",
+      "entry": "stage-tom-konamidown"
+     },
+     "tom/konamileft": {
+      "name": "Arrow left icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow left",
+      "entry": "stage-tom-konamileft"
+     },
+     "tom/konamiright": {
+      "name": "Arrow right icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow right",
+      "entry": "stage-tom-konamiright"
+     },
+     "tom/konamib": {
+      "name": "B button icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: b button",
+      "entry": "stage-tom-konamib"
+     },
+     "tom/konamia": {
+      "name": "A button icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: a button",
+      "entry": "stage-tom-konamia"
      }
     },
     "anchors": {
@@ -1073,7 +1123,7 @@
     {
      "at": 1.2,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamiup",
      "on": "screen_center",
      "dx": -150,
      "dy": -104,
@@ -1102,7 +1152,7 @@
     {
      "at": 1.57,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamiup",
      "on": "screen_center",
      "dx": -107,
      "dy": -104,
@@ -1131,7 +1181,7 @@
     {
      "at": 1.94,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamidown",
      "on": "screen_center",
      "dx": -64,
      "dy": -104,
@@ -1160,7 +1210,7 @@
     {
      "at": 2.31,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamidown",
      "on": "screen_center",
      "dx": -21,
      "dy": -104,
@@ -1189,7 +1239,7 @@
     {
      "at": 2.68,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamileft",
      "on": "screen_center",
      "dx": 21,
      "dy": -104,
@@ -1218,7 +1268,7 @@
     {
      "at": 3.05,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamiright",
      "on": "screen_center",
      "dx": 64,
      "dy": -104,
@@ -1247,7 +1297,7 @@
     {
      "at": 3.42,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamileft",
      "on": "screen_center",
      "dx": 107,
      "dy": -104,
@@ -1276,7 +1326,7 @@
     {
      "at": 3.79,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamiright",
      "on": "screen_center",
      "dx": 150,
      "dy": -104,
@@ -1305,7 +1355,7 @@
     {
      "at": 4.16,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamib",
      "on": "screen_center",
      "dx": -24,
      "dy": -68,
@@ -1334,7 +1384,7 @@
     {
      "at": 4.53,
      "do": "pop",
-     "asset": "tom/konamiicons",
+     "asset": "tom/konamia",
      "on": "screen_center",
      "dx": 24,
      "dy": -68,
@@ -1596,16 +1646,6 @@
      "words": "a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
      "entry": "stage-tom-floorpad"
     },
-    "tom/konamiicons": {
-     "name": "Button icons",
-     "kind": "prop",
-     "bg": "alpha",
-     "size": {
-      "h": 0.25
-     },
-     "words": "a painted sheet of game controller buttons: one arrow, B and A",
-     "entry": "stage-tom-konamiicons"
-    },
     "tom/staticwave": {
      "name": "Rainbow wave",
      "kind": "prop",
@@ -1759,6 +1799,66 @@
       "h": 0.4
      },
      "entry": "animatic-pose-15"
+    },
+    "tom/konamiup": {
+     "name": "Arrow up icon",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25
+     },
+     "words": "a painted round game button icon: arrow up",
+     "entry": "stage-tom-konamiup"
+    },
+    "tom/konamidown": {
+     "name": "Arrow down icon",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25
+     },
+     "words": "a painted round game button icon: arrow down",
+     "entry": "stage-tom-konamidown"
+    },
+    "tom/konamileft": {
+     "name": "Arrow left icon",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25
+     },
+     "words": "a painted round game button icon: arrow left",
+     "entry": "stage-tom-konamileft"
+    },
+    "tom/konamiright": {
+     "name": "Arrow right icon",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25
+     },
+     "words": "a painted round game button icon: arrow right",
+     "entry": "stage-tom-konamiright"
+    },
+    "tom/konamib": {
+     "name": "B button icon",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25
+     },
+     "words": "a painted round game button icon: b button",
+     "entry": "stage-tom-konamib"
+    },
+    "tom/konamia": {
+     "name": "A button icon",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25
+     },
+     "words": "a painted round game button icon: a button",
+     "entry": "stage-tom-konamia"
     }
    },
    "anchors": {

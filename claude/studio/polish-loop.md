@@ -344,6 +344,15 @@ What it shows, plainly: Tom's spot note and the clear-of-Grace fix of polishloop
 | "Hold On, It's Paused!" | 2 (L10) | 2 (L10) | the sign drops from above | The monster cannot be held still (limit 4); the counter cannot be staged (limit 5): the engine's default counter plays (a code ball, a white flash, squares). |
 | Konami Code | 4 (L8) | 3 (L9) | the hops land on the controller | The floor controller's stand-in is square and drawn over his legs (limit 2); the gold flash at 4.6 s lights his feet, not the icons; +30 LIVES sits on the A icon. |
 
+**Gamer Geek's pictures made and checked (c-polishloop6, build polishloop6c, 2026-12-06, 951 x 648).** 37 pictures on t-polish6-pics ($1.48 booked), fitted to the anchor, the 8 stage pictures cropped and baked, a fresh critic on one contact sheet: 13 pass, 24 are made again with one change each on t-polish6-redo (claude/studio/batch-03.md). The 22 clips are written (t-polish6-clips, after c-polish6-check2). One more animatic round on the two moves whose stand-ins hid the staging (limit 2: a pink box is square and drawn in front), with the real couch, star, floor controller and button icons:
+
+| Move | Round 2 lowest | Round 3 lowest | Lines that gained | What stopped it |
+|---|---|---|---|---|
+| Four-Player Couch Co-Op | 3 (L9) | 4 (L1, L2) | L9 3 to 7 (the couch stands behind all four), L8 4 to 6 | No controller or pose on screen until the pictures and clips; free, at wiring: the couch out by 6.2 s and the star by 5.6 s, the 3.4 s punch aimed at the monster row, a burst on the fly swarm, SENSORY OVERLOAD! clear of the star. |
+| Konami Code | 3 (L9) | 4 (L8) | L1 to 7 (the code reads), L9 3 to 8 (the controller under him, clear of the family) | The wave is still a pink box; free, at wiring: the controller about 1.4 times bigger so a pad is a shoe wide, the hops land on the arrows, the wave rolls from the controller over every monster, the icon rows drawn clear of the punch and the bars, +30 LIVES 40 px lower, the closing flash at 9.70 s. |
+
+The other four were not filmed again: their new pictures change nothing a stand-in hid (Controller Toss's and the wave's pictures failed the critic; Cartridge Blow's cloud and Hold On's sign are planned in front, where a stand-in already showed their size and place, and Hold On waits on limits 4 and 5, now card c-pausehold1).
+
 Engine and tool limits found, plainly:
 
 | # | Limit | State |
@@ -351,8 +360,8 @@ Engine and tool limits found, plainly:
 | 1 | The first frame that draws a painted effect decoded the sheet (and made a tinted copy) on the spot, stalling the page 0.1 to 0.25 s, so a payoff landed late in a real fight. | Fixed (engine/vfx-paint.js: decoded and tinted before it counts as ready; b3xBegin asks for the tints). |
 | 2 | A pink stand-in is a square drawn in front of the people, whatever the planned shape and layer. | Open. A wide or back-layer set piece reads wrong on an animatic (couch, floor controller). |
 | 3 | A `words` step stands still; it cannot ride a flying thing. | Open (a `follow` on words). |
-| 4 | A monster cannot be held on one picture for seconds (the pause): its hit reaction and idle play on. | Open (an engine hold, before Hold On is wired). |
-| 5 | A mark on a monster leaves the fight's view before its react beat plays, so a lasting piece's `then` never answers; the engine's default counter plays. | Open (the counter's stage steps on the move's `answer`, played by b3gAnswer). |
+| 4 | A monster cannot be held on one picture for seconds (the pause): its hit reaction and idle play on. | Open: card c-pausehold1 (before Hold On is wired). |
+| 5 | A mark on a monster leaves the fight's view before its react beat plays, so a lasting piece's `then` never answers; the engine's default counter plays. | Open: card c-pausehold1 (the counter's stage steps on the move's `answer`, played by b3gAnswer). |
 | 6 | `loop.py facts` matches a pink box to the sheet by the first 18 letters of its object name. | Open (object names kept to 18 letters in the drafts). |
 
 | Not proven yet | Who answers it |
@@ -364,6 +373,7 @@ Engine and tool limits found, plainly:
 
 ## 11. Change log
 
+- 2026-12-06, polishloop6c (c-polishloop6): Gamer Geek's 37 pictures fitted, the stage pictures baked (couch, Party Star, PAUSED sign, dust cloud, floor controller, six button icons; the controller and the wave remade), a fresh critic: 13 pass, 24 on t-polish6-redo with one change each; the 22 clips written on t-polish6-clips (no part faster than about 4 times; five quick parts lengthened inside Tom's seconds); animatic round 3 of Couch Co-Op and Konami Code with the real pictures (the layer lines passed, both STOPPED on what needs his pictures and clips plus free stage fixes written for wiring); engine limits 4 and 5 are card c-pausehold1. Batch record claude/studio/batch-03.md. No new note from Tom.
 - 2026-12-06, polishloop6b (c-polishloop6): Tom's six rewritten Gamer Geek notes are the approved sheets (his timings, lines, faces and sizes; every body movement a clip by rule E53, no smug face by rule E54); his new notes are rules E61 to E63 (a prop never covers the mouth, the working part of a prop faces the viewer, nothing in a move undoes what it leaves behind) and his words on big caricature faces went into E55; two animatic rounds a move, all six STOPPED (section 10); one engine fix (painted effects decoded before use); a held prop arrives behind a 0.1 s flash so no clip makes it appear (rule E58, written the same night from Star Baker); the Vibe's 37 pictures on one priced card, t-polish6-pics. The stop-loss findings of section 10's first four held again: with the body and props only in unmade pictures, the critic scores the staging lines low on every move.
 - 2026-12-06 02:01, polishloop7b (c-polishloop7): Tom's one note on all six Star Baker sheets (from his review by another AI) applied and the sheets approved. New rules E55 (big exaggerated faces, never half-closed eyes or smug in a video prompt), E56 (mouth ovals pixel-locked on the closed picture), E57 (backward clips keep a sane pace), E58 (no prop appears, vanishes or is handed between a game picture and a clip), E59 (a game piece reacts to a quick touch, never follows a held hand), E60 (no long frozen pose; time the clip to peak on its beat); his sound-off words added to E19. His 0.25 s blend back to standing on Sheet-Pan Bribe was not applied (it breaks E53).
 

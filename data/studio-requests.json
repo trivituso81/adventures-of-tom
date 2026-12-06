@@ -901,7 +901,7 @@
    ]
   },
   "batch-03": {
-   "title": "Batch 3: Tom's Gamer Geek, all six moves (Tom's own sheets): the 29 pictures of Tom and the 8 things the game draws; clips and cut-outs come after these are checked",
+   "title": "Batch 3: Tom's Gamer Geek, all six moves (Tom's own sheets): 29 pictures of Tom and 8 things the game draws (24 made again at rev 2 after the critic), then the 22 clips",
    "card": "t-polish6-pics",
    "cap": 1.63,
    "jobs": [
@@ -909,37 +909,39 @@
      "n": 1,
      "step": "pictures",
      "name": "studio-tom-ct-A",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "repo": "art/raw/stage/studio-tom-ct-S-r1.png"
       }
      ],
      "seed": 1,
-     "prompt": "He holds a chunky bright red game controller, half his height, with a loose dangling wrist strap, in the wristwatch hand by one end like a sword handle, pulled back over the trailing shoulder ready to slash. The forward arm, the one without the wristwatch, is raised in front of him for balance. Brows knit, eyes focused toward the left edge, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "He swings the same red controller, now twice as big, about half his height, up and back over the shoulder of the wristwatch arm, gripping it by one end like a sword handle, ready to slash; the wristwatch stays on that same wrist. The other arm is raised in front of him for balance. Brows knit, eyes focused toward the left edge, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 1"
     },
     {
      "n": 2,
      "step": "pictures",
      "name": "studio-tom-ct-B",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 1
       }
      ],
      "seed": 1,
-     "prompt": "The same man just after a big sword swing: the wristwatch arm stretched forward toward the left edge and up at head height, that hand open and empty, the controller gone. The forward arm, the one without the wristwatch, hangs at his side. Eyes wide, brows high, mouth wide open in shock. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "The same man just after a big sword swing: the wristwatch arm stretched forward toward the left edge and up at head height, that hand open and empty, the controller gone. The forward arm, the one without the wristwatch, hangs at his side. The wristwatch stays on the same wrist as in the picture. Eyes wide, brows high, mouth wide open in shock. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 2"
     },
     {
      "n": 3,
      "step": "pictures",
      "name": "studio-tom-ct-Bclosed",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 2
@@ -948,7 +950,8 @@
      "seed": 1,
      "prompt": "Mouth closed, lips together. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 3"
     },
     {
      "n": 4,
@@ -969,16 +972,17 @@
      "n": 5,
      "step": "pictures",
      "name": "studio-tom-cb-P",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 4
       }
      ],
      "seed": 1,
-     "prompt": "He has raised the same cartridge sideways to his mouth in both hands and blows hard across its slot: cheeks puffed out round, eyes shut tight, brows raised. The slot end still points toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "He lifts the same cartridge up to his face, still sideways in both hands, until its long top edge is right at his puckered lips, and blows hard across it: cheeks puffed out round, eyes shut tight, brows raised. The slot end still points toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 5"
     },
     {
      "n": 6,
@@ -1044,22 +1048,23 @@
      "n": 10,
      "step": "pictures",
      "name": "studio-tom-sg-B",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 8
       }
      ],
      "seed": 1,
-     "prompt": "He has turned his body a quarter toward the left edge and holds the same open guide out toward the left edge in both hands at chest height, its open pages now facing the left edge and the viewer: a pixel-grid dungeon map and one glowing neon-yellow highlighted block on the spread. Head turned to the left edge, eyes wide, one brow arched very high, a big toothy grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "He has turned his body a quarter toward the left edge and holds the same open guide out toward the left edge in both hands at chest height, the open book turned all the way round so the viewer sees the inside of its open pages, not its cover: a pixel-grid dungeon map and one glowing neon-yellow highlighted block on the spread. Head turned to the left edge, eyes wide, one brow arched very high, a big toothy grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 10"
     },
     {
      "n": 11,
      "step": "pictures",
      "name": "studio-tom-sg-Bopen",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 10
@@ -1068,28 +1073,30 @@
      "seed": 1,
      "prompt": "Mouth wide open in a huge triumphant grin, as if shouting. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 11"
     },
     {
      "n": 12,
      "step": "pictures",
      "name": "studio-tom-cc-A",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "repo": "art/raw/stage/studio-tom-cc-A-r1.png"
       }
      ],
      "seed": 1,
-     "prompt": "He holds one chunky oversized game controller up in front of his chest in both hands, thumbs on the buttons. Wide hyped eyes, brows high, a big wide grin with lips together. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "The controller he holds is twice as big, about half his height, the same design, still held up in front of his chest in both hands. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 12"
     },
     {
      "n": 13,
      "step": "pictures",
      "name": "studio-tom-cc-Atalk",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 12
@@ -1098,58 +1105,62 @@
      "seed": 1,
      "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 13"
     },
     {
      "n": 14,
      "step": "pictures",
      "name": "studio-tom-cc-B",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "job": 12
+       "repo": "art/raw/stage/studio-tom-cc-B-r1.png"
       }
      ],
      "seed": 1,
-     "prompt": "He hunches forward over the same controller, elbows in, both thumbs pressing the buttons hard. Eyes wide and fixed on the controller, brows knit hard, teeth clenched. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "The controller he holds is twice as big, about half his height, the same design, and tipped face up toward the viewer so both his thumbs show pressing its buttons. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 14"
     },
     {
      "n": 15,
      "step": "pictures",
      "name": "studio-tom-cc-B2",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 14
       }
      ],
      "seed": 1,
-     "prompt": "Both thumbs now press down on different buttons of the same controller and his shoulders sit a little lower. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "His two thumbs move onto different buttons of the same controller: one thumb now presses the cross pad, the other a different round button than before, and his shoulders sit a little lower. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 15"
     },
     {
      "n": 16,
      "step": "pictures",
      "name": "studio-tom-cc-C",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "job": 14
+       "repo": "art/raw/stage/studio-tom-cc-C-r1.png"
       }
      ],
      "seed": 1,
-     "prompt": "He springs up into an over-the-top victory pose: chest out, both arms out wide in a V at shoulder height, the controller held high in the wristwatch hand, the other hand a fist. A huge triumphant grin with lips together, eyes wide, brows cranked high. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "The controller in his raised hand is twice as big, about half his height, the same design. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 16"
     },
     {
      "n": 17,
      "step": "pictures",
      "name": "studio-tom-cc-Ctalk",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 16
@@ -1158,58 +1169,62 @@
      "seed": 1,
      "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 17"
     },
     {
      "n": 18,
      "step": "pictures",
      "name": "studio-tom-ho-A",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "repo": "art/raw/stage/studio-tom-ho-A-r1.png"
       }
      ],
      "seed": 1,
-     "prompt": "He holds a giant grey retro handheld game console, half his height, up in front of his chest in the wristwatch hand, turned three quarters toward the left edge and the viewer so its screen and one chunky round red START button show clearly. The forward hand, the one without the wristwatch, is raised high above the START button, palm down, ready to slam it. Urgent wide eyes, brows shot up high, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "Both his eyebrows shoot up high on his forehead. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 18"
     },
     {
      "n": 19,
      "step": "pictures",
      "name": "studio-tom-ho-Aopen",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 18
       }
      ],
      "seed": 1,
-     "prompt": "Mouth wide open in a frantic shout. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "Mouth wide open in a frantic shout, both eyebrows still shot up high. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 19"
     },
     {
      "n": 20,
      "step": "pictures",
      "name": "studio-tom-ho-B",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 18
       }
      ],
      "seed": 1,
-     "prompt": "The forward hand, the one without the wristwatch, is slammed flat on the red START button, and he leans a little over the handheld toward the left edge. Earnest wide eyes fixed toward the left edge, brows raised, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "The other hand, the one without the wristwatch, comes down and presses its palm flat onto the round red START button on the handheld's face, and he leans a little over the handheld toward the left edge. Earnest wide eyes fixed toward the left edge, brows raised, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 20"
     },
     {
      "n": 21,
      "step": "pictures",
      "name": "studio-tom-ho-Btalk",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 20
@@ -1218,28 +1233,30 @@
      "seed": 1,
      "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 21"
     },
     {
      "n": 22,
      "step": "pictures",
      "name": "studio-tom-kc-A",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "repo": "art/raw/stage/studio-tom-kc-A-r1.png"
       }
      ],
      "seed": 1,
-     "prompt": "He balances playfully on one foot: the leg nearer the viewer stands, the far leg is lifted with the knee bent, and both arms stretch out to the sides at shoulder height for balance. A concentrated geeky grin with lips together, eyes looking down at his feet. His clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "His eyes open wide and bright, his brows lift, and his small smile becomes a big wide geeky grin showing his teeth. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 22"
     },
     {
      "n": 23,
      "step": "pictures",
      "name": "studio-tom-kc-A2",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
        "job": 22
@@ -1248,7 +1265,8 @@
      "seed": 1,
      "prompt": "The landing of a hop: the same standing leg, its knee bent a little more, the far leg still lifted, both arms out to the sides tipped slightly. Nothing else changes. His clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 23"
     },
     {
      "n": 24,
@@ -1269,16 +1287,17 @@
      "n": 25,
      "step": "pictures",
      "name": "studio-prop-switchpad",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/tom-controller.png"
+       "job": 1
       }
      ],
      "seed": 1,
-     "prompt": "Repaint this as one chunky bright red Switch game controller with two grips, a round grey button pad and a short grey stick, and a loose black wrist strap dangling from its top edge, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "prompt": "Show only the red controller he holds, with its loose dangling wrist strap, alone and whole, the same design and colour, large and centred. No man, no hands. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 25"
     },
     {
      "n": 26,
@@ -1380,32 +1399,34 @@
      "n": 32,
      "step": "pictures",
      "name": "studio-prop-staticwave",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/tom-noflying.png"
+       "repo": "art/raw/stage/studio-prop-staticwave.png"
       }
      ],
      "seed": 1,
-     "prompt": "Replace the picture with one wide wave of rainbow TV static: a tall curling wave made of crackling rainbow-coloured static and sparkles, wider than tall, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "prompt": "Add fine black-and-white TV static speckle all through the rainbow bands of the wave. Nothing else changes. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
      "aspect": "3:2",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 32"
     },
     {
      "n": 33,
      "step": "pictures",
      "name": "studio-tom-ct-S",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "job": 1
       }
      ],
      "seed": 1,
-     "prompt": "He holds a chunky bright red game controller, half his height, with a loose dangling wrist strap, by one end in the wristwatch hand, hanging down at his side. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "He lowers the same controller to hang by one end from the same hand at his side, its loose wrist strap dangling, the other arm relaxed; a calm face looking toward the left edge, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 33"
     },
     {
      "n": 34,
@@ -1426,46 +1447,445 @@
      "n": 35,
      "step": "pictures",
      "name": "studio-tom-sg-S",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "repo": "art/raw/stage/studio-tom-sg-S-r1.png"
       }
      ],
      "seed": 1,
-     "prompt": "He holds a massive, thick paperback strategy guide, two thirds his height, shut, upright against his side in the wristwatch hand, bristling with neon pink, green and yellow sticky tabs, chunky GUIDE lettering on its cover. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "The guide he holds is twice as big, about two thirds of his height, the same design with its neon tabs and GUIDE lettering, still shut and held upright against his side in the same hand. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 35"
     },
     {
      "n": 36,
      "step": "pictures",
      "name": "studio-tom-cc-S",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "job": 12
       }
      ],
      "seed": 1,
-     "prompt": "He holds one chunky oversized game controller low in front of his belt in both hands. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "He lowers the same controller to just in front of his belt, held in both hands, arms relaxed; a calm face looking toward the left edge, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 36"
     },
     {
      "n": 37,
      "step": "pictures",
      "name": "studio-tom-ho-S",
-     "rev": 1,
+     "rev": 2,
      "sources": [
       {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+       "job": 18
       }
      ],
      "seed": 1,
-     "prompt": "He holds a giant grey retro handheld game console, half his height, low at his side in the wristwatch hand, its red START button showing. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "He lowers the same handheld to hang at his side in the wristwatch hand, its red START button facing the viewer, the other arm relaxed; a calm face looking toward the left edge, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
-     "max": 0.04
+     "max": 0.04,
+     "redo": "critic 37"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-ct-up",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ct-S.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ct-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch arm swings the red controller up and back over that shoulder, gripping it by one end like a sword handle, while the other arm rises in front of him, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 38,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-ct-slip",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ct-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ct-Bclosed.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch arm swings forward in one big sword slash toward the left edge; at full reach, with that arm stretched forward at head height, the red controller slips out of the open hand and flies away off the left edge of the frame, spinning, and the other arm drops to his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 39,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-ct-down",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ct-Bclosed.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the empty wristwatch arm lowers to his side and his body settles back into standing, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 40,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.90 s at its slowest play, about 1.8 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cb-up",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cb-S.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cb-R.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lift the grey cartridge from in front of his thighs up to his chest, turning it sideways, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 41,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cb-blow",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cb-R.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cb-P.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands raise the cartridge to his lips, his cheeks puff out round and his eyes squeeze shut as he blows across it, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Lips pressed together the whole time.",
+     "n": 42,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cb-lower",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cb-P.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cb-D.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his cheeks go flat, both hands lower the cartridge to just under his chin, and his eyes narrow to a squint, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 43,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cb-down",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cb-D.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cb-S.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lower the cartridge to in front of his thighs and his face relaxes, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 44,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.70 s at its slowest play, about 2.3 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-sg-up",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-sg-S.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-sg-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand lifts the shut guide up to his chest, both hands open it wide, and a finger of the other hand points down onto the page, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 45,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-sg-pivot",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-sg-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-sg-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his body turns a quarter toward the left edge and both arms swing the open guide out toward the left edge, turning it so its open pages face the viewer, and his head snaps toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 46,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.45 s at its slowest play, about 3.6 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-sg-stow",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-sg-B.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-sg-S.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he turns back, both hands close the guide, and the wristwatch hand lowers it upright to his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 47,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 1.10 s at its slowest play, about 1.5 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cc-up",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cc-S.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cc-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lift the controller from in front of his belt up in front of his chest, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 48,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cc-drop",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cc-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cc-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he hunches forward over the controller, elbows tucking in, both thumbs going onto its buttons, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 49,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cc-mash",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cc-B.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cc-B2.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both thumbs press the controller's buttons quickly four times, his shoulders jiggling, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 50,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cc-pop",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cc-B.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cc-C.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he springs up tall and both arms shoot up into a wide V, the controller raised high in one hand, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 51,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-cc-down",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-cc-C.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-cc-S.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms come down and both hands lower the controller to in front of his belt, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 52,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.70 s at its slowest play, about 2.3 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-ho-up",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ho-S.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ho-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand lifts the handheld up in front of his chest, turned three quarters toward the viewer, and the other hand shoots up high above it, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 53,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-ho-slam",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ho-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ho-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the raised hand slams straight down onto the red START button, palm flat, as he leans a little over the handheld toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 54,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-ho-down",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ho-B.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ho-S.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the hand lifts off the button and the wristwatch hand lowers the handheld to hang at his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 55,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 1.20 s at its slowest play, about 1.4 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-kc-hopon",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-kc-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he hops up off both feet and lands on the same spot on the foot nearer the viewer, the far leg lifting with its knee bent and both arms swinging out to the sides, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 56,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-kc-hop",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-kc-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-kc-A2.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he makes one small hop on the same standing foot and lands on the same spot, the standing knee bending a little more and both arms tipping, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "n": 57,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.37 s at its slowest play, about 4.4 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-kc-win",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-kc-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-kc-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the lifted foot comes down beside the other foot and both arms shoot up into a wide V with closed fists, and his face opens into the big grin of the final frame, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still.",
+     "n": 58,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s)"
+    },
+    {
+     "step": "clips",
+     "name": "studio-tom-kc-down",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-kc-B.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms come down to his sides, his grin closes and he settles into standing, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still.",
+     "n": 59,
+     "est": 0.12,
+     "max": 0.18,
+     "plan": "on screen 1.05 s at its slowest play, about 1.5 times (made 1.625 s)"
     }
    ]
   }
