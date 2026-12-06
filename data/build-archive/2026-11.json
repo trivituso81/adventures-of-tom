@@ -1,4 +1,5 @@
 [
+{"tag":"board-idlehist","at":"2026-11-28T17:06:23-08:00","what":"The idle history page has take 7 and a correction","kind":"house","card":"b-board-idlehist","theme":"Voice Clips"},
 {"tag":"wideroom1","at":"2026-11-29T01:00:33+00:00","what":"The video job now reads a move's wide frame setting","card":"c-wideroom","theme":"Battle Animations"},
 {"tag":"tapfeel1","at":"2026-11-28T16:44:02-08:00","what":"Battle Guide buttons answer a tap at once, and a finished take is saved in seconds instead of four minutes","card":"c-tapfeel","theme":"Battle Animations"},
 {"tag":"loungehold1","at":"2026-11-28T23:52:08+00:00","what":"The Lounge Pass Flex prompt no longer says the card is swatted down","card":"c-loungehold","theme":"Battle Animations"},
