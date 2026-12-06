@@ -21651,7 +21651,7 @@
    "id": "c-victoryswap",
    "tag": "victoryswap1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Victory videos become level-ups; new proud victories",
@@ -21675,6 +21675,10 @@
     {
      "d": "2026-12-05",
      "t": "victoryswap1: purged the nine invented level-up sheets and claude/levelup-pilot-tom.md; retired t-levelup-beats and c-levelup-pilot; wrote nine victory sheets (Tom Arms Folded, Grace Hands on Hips, Rose Puffed Up, Deedee Proud Mom, Boppy Thumbs in Pockets, TNB Hands in Pockets, Amy Fists on Hips, Justin Thumbs in the Belt, Olivia Arms Folded); beatsheet.py slot levelup replaced by slot victory (tests B4 to B6); claude/victory-pilot-tom.md; cards t-victory-stances, c-levelup-swap, c-victory-pilot; c-levelup1 now blocks c-levelup-swap."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as victoryswap1: the old victory videos become the level-up videos; nine new proud-stance victories planned; nothing in the game changed"
     }
    ],
    "prompt": {
@@ -21686,7 +21690,8 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/levelup-plan.md and card c-victoryswap in data/board.json. Tom (12-05 23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-victory-stances"
+   "after": "t-victory-stances",
+   "done": "2026-12-05"
   },
   {
    "id": "t-victory-stances",
@@ -21846,9 +21851,10 @@
    "url": "https://claude.ai/code/session_01RXeukFu3MbrFWV5J553WYi",
    "title": "Level-up beats for nine people and a plan page",
    "first": "2026-12-05T22:53:58-08:00",
-   "last": "2026-12-05T23:06:42-08:00",
+   "last": "2026-12-05T23:11:44-08:00",
    "tags": [
-    "levelupbeats1"
+    "levelupbeats1",
+    "victoryswap1"
    ],
    "cards": [
     "c-levelup-beats",
@@ -26718,8 +26724,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "68895b571e9c11dfb0b786892d71360be429d00e",
- "synced_at": "2026-12-06T07:06:53+00:00",
+ "synced": "46b4aa17ad75efaf8c04a5ab6c4cca9aba8bcbf1",
+ "synced_at": "2026-12-06T07:11:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
