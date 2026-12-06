@@ -14073,7 +14073,7 @@
    "id": "c-nt-ch14-b3-test",
    "tag": "ntfix-ch14-b3-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:ch14_b3_test",
    "theme": "Tools",
@@ -14089,6 +14089,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: ch14_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Session started (scheduled fix run)."
     }
    ],
    "prompt": {
