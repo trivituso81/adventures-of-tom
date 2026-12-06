@@ -23590,6 +23590,23 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
+   "first": "2026-12-06T00:36:31-08:00",
+   "last": "2026-12-06T10:15:30-08:00",
+   "tags": [
+    "linebudget12",
+    "rewritedir1",
+    "deliverylens1"
+   ],
+   "cards": [
+    "c-linebudget12",
+    "c-rewritedir1",
+    "c-deliverylens1",
+    "c-ssicon1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
    "title": "Gamer Geek: beat sheets, then the polish loop",
    "first": "2026-12-06T10:14:59-08:00",
@@ -23768,22 +23785,6 @@
    ],
    "cards": [
     "c-polishloop7"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
-   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
-   "first": "2026-12-06T00:36:31-08:00",
-   "last": "2026-12-06T01:55:44-08:00",
-   "tags": [
-    "linebudget12",
-    "rewritedir1",
-    "deliverylens1"
-   ],
-   "cards": [
-    "c-linebudget12",
-    "c-rewritedir1",
-    "c-deliverylens1"
    ]
   },
   {
@@ -28353,8 +28354,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "0cff9698e8beb7f1587c13ca58f8aac30544c410",
- "synced_at": "2026-12-06T18:15:08+00:00",
+ "synced": "987da92148cd6890dfd301b859d1d0e1426e0eec",
+ "synced_at": "2026-12-06T18:15:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
