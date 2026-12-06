@@ -9406,7 +9406,7 @@
   {
    "id": "t-sharesies-play2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Play Chocolate Sharesies again: smoke, distance, POWER UP!",
@@ -9414,7 +9414,7 @@
    "blocks": [],
    "fyi": true,
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-06",
    "chat": {
     "url": "",
     "opening": "added by sharesiesbake"
@@ -9423,8 +9423,14 @@
     {
      "d": "2026-12-01",
      "t": "Made by sharesiessmoke from Tom's notes (12-01 18:18, and the work order he pasted, answered: keep Ms. Cathy)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good.",
+     "at": "2026-12-06T18:05:55.404Z"
     }
-   ]
+   ],
+   "done": "2026-12-06"
   },
   {
    "id": "c-prankster2",
