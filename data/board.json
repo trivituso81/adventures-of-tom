@@ -22052,12 +22052,12 @@
   },
   {
    "id": "c-hudbehind1",
-   "tag": "hudbehind1c",
+   "tag": "hudbehind1d",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
-   "next": "Reworked as hudbehind1c: every enemy HP bar in a fight sits in the same place and size (beside its monster at the feet when monsters stack, under it otherwise). Look at it in a three-monster fight: card t-battlefix1-play.",
+   "next": "Reworked as hudbehind1d: the enemy HP row is half the size, and the weakness and status icons sit in a row under the HP bar. Look at it in a three-monster fight: card t-battlefix1-play.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22106,10 +22106,13 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as hudbehind1c: every enemy HP bar in a fight sits in the same place"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"if you halve the size of all the elements and bring them closer together and maybe stack the weaknesses under the hp bar it might work?\". Half size (.53 to .27), icons in a row under the plate (hudbehind1d)."
     }
    ],
-   "after": "t-battlefix1-play",
-   "done": "2026-12-06"
+   "after": "t-battlefix1-play"
   },
   {
    "id": "c-musicswap1",
