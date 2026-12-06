@@ -21122,7 +21122,7 @@
    "id": "c-combogauge1",
    "tag": "combogauge1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen: the Double Team gauge",
    "next": "Built: the Double Team gauge (build combogauge1) replaces the Combo bar, medallion and Tag Team buttons; use stays in the battle menu. Tom looks at it on t-radialplay.",
@@ -21145,6 +21145,10 @@
     {
      "d": "2026-12-05",
      "t": "Built and tested: four states, crossings, spending and CHARGED all pass (combogauge_test G1 to G8); the battle menu Combo entry says \"Monster is next\" when CHARGED. Pushed as combogauge1; nothing for Tom beyond looking at it on t-radialplay."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as combogauge1: the Double Team gauge replaces the Combo bar, the round percentage medallion and the Tag Team / Super Tag Team buttons"
     }
    ],
    "after": "t-radialplay",
@@ -21156,7 +21160,8 @@
     "model": "Claude Sonnet 5.5 (row C: a build whose steps are not written, across the battle screen's drawing, rules reads and tests)",
     "effort": "high (one new component worked out in one session: states, animation timing and a transition director)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, then card c-combogauge1 in data/board.json and the kit's README-for-claude.md and manifest.json (art/raw/ui-combogauge/). Build the Double Team gauge in engine/b3-gauge.js from the layers with the manifest's fill formula, play the effects-only animations on top, draw the text above everything, remove the old COMBO bar, medallion and Tag Team / Super Tag Team chips (use stays in the battle menu), use the move names the game uses (b3RuckusName). Run python3 tools/combogauge_test.py, python3 tools/radial_test.py, python3 tools/b3_layout_test.py duo-unfolded, node tools/b3-sim.js check and python3 tools/smoke.py, then ship combogauge1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-polish5-fix",
@@ -21296,6 +21301,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukFZFjbfQqBjzQXNSpT",
+   "title": "Battle screen: the Double Team gauge",
+   "first": "2026-12-05T20:03:28-08:00",
+   "last": "2026-12-05T21:04:59-08:00",
+   "tags": [
+    "combogauge1"
+   ],
+   "cards": [
+    "c-combogauge1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -21388,16 +21405,6 @@
    ],
    "cards": [
     "c-radialitems1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFZFjbfQqBjzQXNSpT",
-   "title": "Battle screen: the Double Team gauge",
-   "first": "2026-12-05T20:03:28-08:00",
-   "last": "2026-12-05T20:03:28-08:00",
-   "tags": [],
-   "cards": [
-    "c-combogauge1"
    ]
   },
   {
@@ -26085,29 +26092,6 @@
     "c-wanstop-deedee-wetfloor-r10",
     "t-wetfloor-check"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF62Nh7RYtFLs69cED",
-   "title": "Remake the flat move videos Tom picked",
-   "first": "2026-11-22T04:55:59Z",
-   "last": "2026-11-22T04:57:05Z",
-   "tags": [
-    "movefun2"
-   ],
-   "cards": [
-    "c-movefun-fix",
-    "t-movefun-gen"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDYivdPsYXjec2AAAJ",
-   "title": "Remake the flat move videos Tom picked",
-   "first": "2026-11-22T04:56:08Z",
-   "last": "2026-11-22T04:56:08Z",
-   "tags": [],
-   "cards": [
-    "c-movefun-fix"
-   ]
   }
  ],
  "seen": {
@@ -26261,8 +26245,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "cb38db06f0e463e14ed8cbf6a8da394aff36e154",
- "synced_at": "2026-12-06T04:56:02+00:00",
+ "synced": "6fd1070c46793e34a08af7227d6dbf227fcec8fc",
+ "synced_at": "2026-12-06T05:05:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
