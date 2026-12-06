@@ -21967,6 +21967,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEZN9aCe5itZSJHkQN",
+   "title": "Fix the night test ch11_b3_test",
+   "first": "2026-12-06T07:57:15Z",
+   "last": "2026-12-06T08:11:23Z",
+   "tags": [],
+   "cards": [
+    "c-nt-ch11-b3-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHGjrRCLkhei6uJo4B",
    "title": "Fix the night test ch11_b3_test",
    "first": "2026-12-06T08:06:57Z",
@@ -22017,16 +22027,6 @@
    "tags": [],
    "cards": [
     "c-nt-ch13-b3-test"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEZN9aCe5itZSJHkQN",
-   "title": "Fix the night test ch11_b3_test",
-   "first": "2026-12-06T07:57:15Z",
-   "last": "2026-12-06T07:57:15Z",
-   "tags": [],
-   "cards": [
-    "c-nt-ch11-b3-test"
    ]
   },
   {
@@ -26897,8 +26897,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "6f80d7df84b0228a1a9d417e5462a3a63437951b",
- "synced_at": "2026-12-06T08:07:43+00:00",
+ "synced": "6b34d151e8d78f8ab6d15adac96acdc8e1a5ce56",
+ "synced_at": "2026-12-06T08:11:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
