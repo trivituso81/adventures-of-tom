@@ -20428,7 +20428,7 @@
    "id": "c-studiopipe1",
    "tag": "studiopipe1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: the 5-stage writing pipeline",
    "next": "Rebuild Script Studio around five gated stages (Story Break, Step Outline, Functional Pass, Script Draft, Polish and QA) with a small per-scene Writer payload. The Vault, Read Mode, import and export, API settings and old save files keep working.",
@@ -20439,6 +20439,10 @@
     {
      "d": "2026-12-05",
      "t": "New card. Tom (12-05 18:52): \"Upgrade tools/script-studio ... to adopt the industry-standard 5-stage top-down TV/JRPG writing pipeline with a clean, focused multi-stage UX for all chapters.\" Keep the Vault, Read Mode, line editing, import and export, API settings and old saves; replace the all-in-one drafting screen, Auto-Fill from Story Thread and the 83k-token Writer call."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
@@ -20457,6 +20461,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
+   "title": "Script Studio: the 5-stage writing pipeline",
+   "first": "2026-12-05T18:54:52-08:00",
+   "last": "2026-12-05T18:54:52-08:00",
+   "tags": [],
+   "cards": [
+    "c-studiopipe1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
    "title": "Frequent Flier batch 2: clips, matte, wire, loop",
@@ -25490,8 +25504,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "f3910fe64d4aec8489b93481437f098e378ee9e3",
- "synced_at": "2026-12-06T02:46:22+00:00",
+ "synced": "8d6073b2e2ed084b3dc9cc386120577f17b64545",
+ "synced_at": "2026-12-06T02:55:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
