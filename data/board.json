@@ -20464,7 +20464,7 @@
     "c-polishloop5"
    ],
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "studio": {
     "batch": "batch-02",
     "steps": [
@@ -20475,12 +20475,34 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "pictures",
-     "at": "2026-12-06T03:18:11Z",
+     "at": "2026-12-06T03:18:42Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47602508581",
-     "n": 1,
-     "est": 0.04
+     "made": [
+      14
+     ],
+     "already": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.04,
+     "cap": 0.95
     },
     "jobs": {
      "14": {
@@ -20524,6 +20546,10 @@
      "d": "2026-12-05",
      "t": "Tom did this.",
      "at": "2026-12-06T03:17:49.279Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Studio run, make the pictures: made 1 job (14); 13 already made. Booked about $0.04 (an estimate: fal reports no charge)."
     }
    ],
    "done": "2026-12-05"
