@@ -520,6 +520,136 @@
      "fix": ""
     }
    ]
+  },
+  {
+   "round": 5,
+   "when": "2026-12-06 10:28",
+   "changed": "Tom's note of 12-05 21:17: no step forward, he shoves from his own spot; the bag in the mover layer (polishloop5c)",
+   "saw": "A huge grey suitcase with a yellow HEAVY tag drops in next to Tom, he pushes it with both arms, it slides across the grass into the blue fish monster, which flinches and takes 24 damage, then the case falls over on its side at the fish's feet and fades away while Tom stands there. Tom's poses: standing idle relaxed; one-hand talking gesture; hand on chin; both arms pushing; back to idle.",
+   "scores": {
+    "L1": 7,
+    "L2": 5,
+    "L3": 6,
+    "L4": 5,
+    "L5": 4,
+    "L6": 5,
+    "L7": 7,
+    "L8": 3,
+    "L9": 3,
+    "L10": 5,
+    "L11": 7,
+    "L12": 6,
+    "L13": 6
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L5, L8, L10, L12 under the bar two rounds running with no gain (L2 6 then 5, L3 6 then 6, L5 6 then 4, L8 5 then 3, L10 6 then 5, L12 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.75,
+     "why": "The tall HEAVY suitcase is tilted into the fish's belly with a glow and a 24, and Tom stands at the right with both arms straight out, so 'he shoved a heavy bag into the monster' reads in one look. What doesn't come across is the oops: nothing on Tom's face or body says he got it wrong.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.0,
+     "why": "By 3.00 the fish is back in its normal pose, eyes open and holding its lure, while the suitcase lies on its side in front of it. The hit happened at 1.3 to 2.0 s and is undone straight away. Nothing gets flattened, and from 2.5 to 4.0 s Tom just stands in idle, so the room after the payoff is empty.",
+     "fix": "Tip the suitcase onto the fish's body instead of in front of it. Keep the fish's eyes-shut hit face under it until the case fades at about 3.65 s, so the flattening is the picture that fills the room after the hit."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.5,
+     "why": "Tom's arms are down by 2.49 and he stands in the plain idle from then to 5.00. The fish is back to idle by 3.00. The suitcase stays at full strength until 3.75 and fades between 4.00 and 4.25, not at 3.65. The drop (0.38 to 0.50), the slide starting at full reach (about 1.0), and the arrival at the fish's near edge (1.30) are on time.",
+     "fix": "Start the suitcase fade at 3.65 s as planned, and hold the fish's hit reaction until then, so the last 2.5 s is not a still frame with nothing happening."
+    },
+    {
+     "id": "L4",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.8,
+     "why": "At 0.80 Tom has one hand at his chin and his mouth is closed, in the middle of the line. Frame by frame, the mouth first opens at about 0.5 s (not 0.15) and stays shut from about 0.8 to 1.2 s during the wind-up. It is open again from 1.3 s and closed by about 3.1 s. The line is said over a talking gesture and a chin touch, never with his hands on the bag.",
+     "fix": "Run the mouth-open swap from 0.15 s and through the 0.8 to 1.2 s wind-up, so the mouth moves from the first word to the last."
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "Tom's face is small and plain: brows level, eyes looking left at normal size, mouth a little open. Before the push and from 2.5 s on he has the same mild idle face with a faint closed smile. The push frames (1.3 to 2.1) have wide eyes and an open shout, and that's the only acting. The one-eyebrow-up 'oops' face is not in any frame.",
+     "fix": "Put a big caricature expression into the brace picture and the hold picture (one brow high, wide eyes on the bag, a big open 'oops' mouth) in place of the idle face."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.8,
+     "why": "At 0.80, just before the shove, Tom has one hand at his chin, which reads as 'thinking', not bracing on the bag. In the push (sharp still 1.30), both straight arms and open hands sit right across Grace's face, so it looks like he is pushing her. Tom looks the same in every frame and the push pose reads at once.",
+     "fix": "Replace the hand-on-chin moment (0.7 to 0.9 s) with both palms on the back of the suitcase. Angle or lower the push so his hands stop short of Grace's face."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "Standing beside Tom, the suitcase is about 1.16 of his height counting the handle, with its body up to his shoulder. The HEAVY tag reads easily at 951 x 648. It is clearly a big suitcase but not absurdly big for the joke.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-trio-strip-2.jpg",
+     "second": 1.49,
+     "why": "In the three-monster fight the painted burst and the 26 land on the upper mudling at 1.49, while the suitcase is still upright beside the lower mudling, a row below and to the right. By 1.75 the case has fallen onto the lower mudling, which was never hit. Against the big fish, the case does reach the fish's near edge at 1.30. Tom's near hand only brushes the case's edge at about 0.85 s before release.",
+     "fix": "Aim the slide at the target monster's feet (the upper mudling in the trio), so the case travels to the monster that shows the hit and falls onto that one."
+    },
+    {
+     "id": "L9",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "The suitcase is drawn in front of Grace, who stands beside Tom. From about 0.40 to 0.90 s it hides all of her except the top of her hair and part of one eye.",
+     "fix": "Draw the suitcase behind Grace (her layer above the case) while it stands at Tom's spot."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 1.97,
+     "why": "In the trio fight the fallen suitcase covers almost all of the lower mudling from about 1.9 to 4.0 s, leaving only a bit of its side visible. That monster can't be seen at all for two seconds. In the big fight the case lies across the fish's feet and stays clear of the panels. It fades out instead of popping off.",
+     "fix": "Make the fallen case land on the hit monster's feet only (see L8) and stop clear of the other monsters."
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The suitcase, tag and burst are all painted pictures, with no shapes or text drawn in code. But the case has no contact shadow standing or lying, so the fallen case looks pasted onto the grass. Its cool grey, grainy shading is a step away from the warm painted figures.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.02,
+     "why": "The recording's frame just before 0.02 has Tom in a crouched fists-up stance, and at 0.02 he is in the idle: a one-frame pose and size snap at the start. Inside the move the joins are clean: the arms come down through in-between frames from 2.3 to 2.46, and he ends on the idle at 5.00. The suitcase stops at the fish at 1.30, slides back right about 20 px by 1.52, then tips over as one rigid picture.",
+     "fix": "Start the move from the ready stance through a clip into the idle (or have the engine settle to idle before the first frame), so the opening has no snap."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.75,
+     "why": "The case reaches the fish's edge at 1.30 and a tiny 24 appears by its mouth, but the painted burst only shows from 1.45 to 1.88, as a soft pale glow half hidden behind the tilted case. At 2.00 the large 24 sits over the fish's open mouth. In the trio the orange burst is strong but lands on a different monster from the case.",
+     "fix": "Start the painted burst on the contact frame (1.30) at the point where the case meets the monster, in front of the case, not behind it."
+    }
+   ]
   }
  ]
 }

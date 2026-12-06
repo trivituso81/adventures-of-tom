@@ -1,3 +1,16 @@
+## polishloop5d (2026-12-06): Suite Door Slide and Overweight Bag Bash went round again after your notes of 21:17 (both stopped at 3); the clips, cut-outs and the rest wait for your two taps on t-polish5-fix
+
+Card c-polishloop5. Fact: t-polish5-fix's buttons were not tapped, so jobs 21 to 24 (the microphone-in-hand picture, the far car, Tom seated behind the open door, the shrug cut-out) are not made (studiogen --pull, 10:15). Steps 1 to 3 of the card (check the pictures, the rev 2 clips card, the car rebake, wiring the shrug and microphone, round 4 of Baggage Blockade and Flight Canceled, Million Miler Perk's round, the reel card) wait for them. Tom's new take of Your flight is canceled. Enjoy the terminal. with a laugh did not arrive (no new take on the takes branch since 12-05 16:52; t-polish2-voice was closed with All good), so the current take stays.
+
+What was done, free: the round after Tom's notes of 12-05 21:17 (polish-loop.md section 7) on the two moves that did not wait on a clip. Each recorded in real fights at 951 x 648 (big and trio, Suite Door with its later moment), measured, and scored by a fresh general-purpose critic.
+
+| Move | Round 4 lowest | Round 5 lowest | Verdict | What has to change |
+|---|---|---|---|---|
+| Suite Door Slide (the old doors back) | 4 (L2) | 3 (L9) | STOP, stop-loss | The shut doors and the later door are drawn over Grace and half of Tom's face; the monster never reacts to the slam. Next: the doors' depth between Tom and Grace, and a monster flinch on the slam. |
+| Overweight Bag Bash (at his spot) | 5 (L8) | 3 (L8, L9) | STOP, stop-loss | At his spot the bag stands in front of Grace again (L9 7 to 3); in the trio the burst lands on one monster and the bag falls on another. Next: the bag behind Grace while it stands, the slide aimed at the hit monster. |
+
+No game file changed (logs, notes and the board only), so smoke.py was not run. Tests: eye.py check, loop_test.py, board_check.py.
+
 ## ssicon1 (2026-12-06): Script Studio has its own favicon and iPhone home screen icon
 
 Card c-ssicon1. Tom: "I want Scripps Studio to have its own favicon. That also will be an icon image when saving it to from Safari to my iPhone home screen". A lavender script page with a gold speech bubble, in the admin icons' flat style and background (`tools/make_scriptstudio_icon.py`). The 32 px favicon and the 180 px home screen icon live in `tools/script-studio/public/` and are copied into `script-studio/` by the build; `tools/script-studio/index.html` links both (with `?v=ssicon1`) and sets the home screen name to Script Studio. A phone that already saved the page keeps its old icon: remove it and Add to Home Screen again. Full game test skipped (Script Studio only).

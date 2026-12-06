@@ -323,6 +323,15 @@ Findings, plainly: a flood key that reads the corner colour (`flatkey`) can leav
 | Suite Door Slide | r3: 4 (L12) | r4: 4 (L2) | L12 4 to 5 | STOP at round 4. The open right door is behind Tom, the doors close over 0.17 s; left: the monster never reacts (a support move cannot move it), the later door covers Tom's face, the end pose snaps (batch 1 clips). |
 | Baggage Blockade, Flight Canceled | r3 | not recorded | | Their free fixes are made (his spot clear of Grace, the counter's smug mouth; the rings start on the boom). Their round 4 waits for the shrug cut-out and the remade microphone clip (t-polish5-fix, then one clips card). |
 
+**Round 5 after Tom's notes of 21:17 (c-polishloop5, build polishloop5d, 2026-12-06, 951 x 648).** His notes sent two moves round again (section 7); each was recorded in real fights and scored by a fresh critic. Both are STOP on the stop-loss.
+
+| Move | Round 4 lowest | Round 5 lowest | Lines that gained | What went wrong, and what has to change |
+|---|---|---|---|---|
+| Suite Door Slide | 4 (L2) | 3 (L9) | none (L4 7, L7 8, L11 7 hold) | The old grey doors read as plain slabs; the shut doors cover Grace while Rose and Deedee stand in front, and the later door covers Grace and half of Tom's face (L9 3). The monster never reacts to the slam (L1 4, L2 4). Has to change: the doors' depth between Tom and Grace in both the move and the later moment, and a monster flinch on the slam (an engine nudge, which a support move cannot do yet). |
+| Overweight Bag Bash | 5 (L8) | 3 (L8, L9) | none (L1, L7, L11 at 7) | With no step forward (his note), the bag stands at his spot in front of Grace again (L9 7 to 3), and in the trio fight the burst lands on one monster while the bag falls on another (L8 3). Has to change: the bag drawn behind Grace while it stands at his spot, and the slide aimed at the hit monster's feet. Free, but the loop does not try a third time; it goes with the next round after the clips. |
+
+What it shows, plainly: Tom's spot note and the clear-of-Grace fix of polishloop5b pull against each other for a thing that starts at his spot; the answer is a layer (behind Grace), not a position.
+
 **Gamer Geek, Tom's own sheets through the animatic (c-polishloop6, build polishloop6b, 2026-12-06, 951 x 648).** Tom rewrote all six sheets on his decide cards (12-05 23:56 to 12-06 01:11) and answered that every movement of his body is a clip (rule E53). His notes became the approved sheets (no new decide cards). Each move: a draft move file in `claude/studio/drafts/<move>.draft.json`, two animatic rounds, a fresh critic each round, one free change between. New in the drafts: a labelled pink box at his hand for each planned picture or clip (the engine's body stand-in is his idle video, so a critic saw no pose at all in round 1 of Controller Toss). All six STOPPED on the stop-loss; nothing was paid.
 
 | Move | Round 1 lowest | Round 2 lowest | The one change | What stopped it (not free, or not this move file) |

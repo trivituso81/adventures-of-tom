@@ -20690,11 +20690,11 @@
    "id": "c-polishloop5",
    "tag": "polishloop5",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "next": "Waits for t-polish5-fix (3 pictures and the shrug cut-out, about $0.35). Then: check the pictures, one card for the 4 clips again (the getting-out clip now ends on Tom standing at the door, so no jump) and the microphone cut-out, wire the shrug and the microphone, the last rounds, one reel card.",
+   "next": "Waits for t-polish5-fix: its two buttons were not tapped (3 pictures and the shrug cut-out, about $0.35). Then: check the pictures, one card for the 4 clips again (rev 2) and the microphone cut-out, rebake the car, wire the shrug and the microphone, round 4 of Baggage Blockade and Flight Canceled, one round of Million Miler Perk, one reel card. Suite Door Slide and Overweight Bag Bash had their round after Tom's notes (polishloop5d, both STOP at 3): next time they go round, try the layer fixes the critic named (Suite Door's doors and Bag Bash's bag behind Grace; Bag Bash's slide aimed at the hit monster).",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "blocks": [],
@@ -20753,12 +20753,21 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "polishloop5d: t-polish5-fix had not been tapped (jobs 21 to 24 not made), so steps 1 to 3 wait. Tom's 21:17 notes sent Suite Door Slide and Overweight Bag Bash round again: r5 recorded at 951 x 648, each scored by a fresh critic, both STOP (Suite Door lowest 3: L9, the doors cover Grace and the later door Tom's face, the monster never reacts; Bag Bash lowest 3: L9, at his spot the bag stands in front of Grace again, and L8, in the trio the bag falls on a monster that was not hit). Tom's take of Your flight is canceled with a laugh did not arrive (t-polish2-voice closed with all good), so the current take stays. Ended without shipping the card's main steps: back to waiting on t-polish5-fix."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as polishloop5d: Suite Door Slide and Overweight Bag Bash went round again after your notes of 21:17 (both stopped at 3); the clips, cut-outs and the rest wait for your two taps on t-polish5-fix"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFYgkfzNsQRjqZaVtj",
     "opening": "pasted by Tom from the board"
-   }
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "t-guardidlerate1-look",

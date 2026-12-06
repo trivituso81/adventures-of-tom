@@ -98,3 +98,8 @@ Purged: `tom/porsche`, `tom/porschefront`, `tom/porscheopen`, `tom/airstairs`, a
 | Suite doors | `tom/suitedoor` (the Art Library picture of 12-04) restored byte for byte from git; `tom/hoteldoor`, `tom/hoteldoorm` purged (sources stay in art/raw). Job 8's hotel door is no longer used. |
 | Rubber stamp | `tom/stampprint` purged: Flight Canceled has no stamp (rule E52). Job 11 is no longer used. |
 | Getting out of the car | Free end picture `studio-clip-car-tomstand.png`: `studio-clip-car-openb.png` with Tom's step-out clip's first picture (`studio-tom-mmt-A-t2.png`, cut from the flat grey) pasted standing at the open door, 1/0.83 of the car's height (so with the car drawn at h 1.0 Tom is his own size and the car is as big as today). Clip 20 rev 2 goes from job 23 (Tom seated) to it; job 23's size reference is now this picture. |
+
+## Round 5 after Tom's notes (polishloop5d, 2026-12-06)
+
+t-polish5-fix (jobs 21 to 24) had not been tapped: jobs 21 to 24 are not made, so the pictures, the four rev 2 clips, the microphone cut-out and the car rebake wait. Suite Door Slide r5 STOP (lowest 3, L9) and Overweight Bag Bash r5 STOP (lowest 3, L8 and L9); details in claude/studio/polish-loop.md section 10 and the two logs.
+

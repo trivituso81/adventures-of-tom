@@ -1129,41 +1129,41 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/victory-tom.json | { | 2026-12-06 |
 | studio/beats/winged_shell_lock_on.json | { | 2026-12-06 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-06 |
-| studio/drafts/cartridge_blow.draft.json | { |  |
-| studio/drafts/controller_toss.draft.json | { |  |
-| studio/drafts/four_player_couch_co_op.draft.json | { |  |
-| studio/drafts/konami_code.draft.json | { |  |
+| studio/drafts/cartridge_blow.draft.json | { | 2026-12-06 |
+| studio/drafts/controller_toss.draft.json | { | 2026-12-06 |
+| studio/drafts/four_player_couch_co_op.draft.json | { | 2026-12-06 |
+| studio/drafts/konami_code.draft.json | { | 2026-12-06 |
 | studio/drafts/pick_me_up.draft.json | { | 2026-12-06 |
-| studio/drafts/strategy_guide_bookmark.draft.json | { |  |
-| studio/drafts/winged_shell_lock_on.draft.json | { |  |
+| studio/drafts/strategy_guide_bookmark.draft.json | { | 2026-12-06 |
+| studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-06 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
-| studio/polish/cartridge_blow.json | { |  |
-| studio/polish/cartridge_blow.md | Polish log: cartridge_blow |  |
-| studio/polish/controller_toss.json | { |  |
-| studio/polish/controller_toss.md | Polish log: controller_toss |  |
-| studio/polish/four_player_couch_co_op.json | { |  |
-| studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op |  |
+| studio/polish/cartridge_blow.json | { | 2026-12-06 |
+| studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-06 |
+| studio/polish/controller_toss.json | { | 2026-12-06 |
+| studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-06 |
+| studio/polish/four_player_couch_co_op.json | { | 2026-12-06 |
+| studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op | 2026-12-06 |
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/gate_podium_mic_change.json | { | 2026-12-06 |
 | studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-06 |
-| studio/polish/konami_code.json | { |  |
-| studio/polish/konami_code.md | Polish log: konami_code |  |
+| studio/polish/konami_code.json | { | 2026-12-06 |
+| studio/polish/konami_code.md | Polish log: konami_code | 2026-12-06 |
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-06 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash-r4.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/overhead_bin_bag_bash-r5.jpg | ���� JFIF      �� C  |  |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
-| studio/polish/strategy_guide_bookmark.json | { |  |
-| studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark |  |
-| studio/polish/suite_door_slide-r4.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/strategy_guide_bookmark.json | { | 2026-12-06 |
+| studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark | 2026-12-06 |
+| studio/polish/suite_door_slide-r5.jpg | ���� JFIF      �� C  |  |
 | studio/polish/suite_door_slide.json | { | 2026-12-06 |
 | studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-06 |
-| studio/polish/winged_shell_lock_on.json | { |  |
-| studio/polish/winged_shell_lock_on.md | Polish log: winged_shell_lock_on |  |
+| studio/polish/winged_shell_lock_on.json | { | 2026-12-06 |
+| studio/polish/winged_shell_lock_on.md | Polish log: winged_shell_lock_on | 2026-12-06 |
 | studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/zone_one_blockade.json | { | 2026-12-06 |
 | studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-06 |
