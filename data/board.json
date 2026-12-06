@@ -22007,29 +22007,6 @@
    }
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-linebudget12",
    "tag": "linebudget12",
    "lane": "claude",
@@ -22060,6 +22037,29 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-linebudget12 in data/board.json. Your first push is the commit board: start c-linebudget12. In tools/script-studio add a budget key short (1 to 2 lines) to BUDGETS, the Stage 2 Line Budget drop-down, the Stage 2 prompt text; rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as linebudget12. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
