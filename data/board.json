@@ -22188,7 +22188,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
-   "next": "Tom approved the beat sheet on 12-06 (claude/studio/beats/pick_me_up.json: his lines for Tom, Deedee, TNB and Boppy; the rest are my drafts). Now: the draft move file, the free animatic (the sparkle from the helper's hand to the fallen ally, the flash covering the KO to idle swap, the ally's hop), then ONE priced Tom card for the Tom pilot (2 pictures, one 3 s clip, the sparkle picture, about 0.62 dollars). The other 8 keep their give video until the pilot is approved.",
+   "next": "Draft move file written and valid (claude/studio/drafts/pick_me_up.draft.json). The free animatic cannot run yet: the recorder (tools/polish/record.py) and the Lab's first-turn setup (engine/b3-lab.js b3LabFirstOpt, b3LabFirst) assume a move belongs to one Vibe, and Pick-Me-Up is shared by everyone (vibe null), so the recorder stops with 'reading owner'. Next: teach the recorder and the Lab a shared move (owner Tom, a fallen ally set up, the move offered first). That touches a game file, so it needs the full smoke test and its own build. Then run the animatic and put the one priced Tom card up.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22200,6 +22200,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom: \"we need to figure out how to animate the Pick Me Up move\". After three rejected plans he gave the shape: \"each player could have its own phrase unique to their personality, a short phrase, and the animations can be a quick 3 second gentle expression and hand held outward, a sparkling magic moves from the characters hand to fallen player. the fallen player gets up quick.\" Lines: Deedee \"Rise and shine\", TNB \"Are you OK?\", Boppy \"You look how I feel\", Tom \"You've got this!\". Then: \"go\". Beat sheet pickmeup1 part a pushed as 8e34fb5. New card, started by this conversation."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part a: Tom said go; sheet marked approved; draft move file written and schema-valid. The animatic did not run: the recorder crashes on a move with no Vibe (Pick-Me-Up is shared). Nothing paid, no game file changed."
     }
    ],
    "prompt": {
