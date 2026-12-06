@@ -19184,29 +19184,6 @@
    "waiting_on": "tom"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "c-hitvoice1",
    "tag": "hitvoice1",
    "lane": "claude",
@@ -19237,6 +19214,29 @@
     "effort": "medium (the piece is small)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-hitvoice1 in data/board.json. Your first push is the commit board: start c-hitvoice1. Add an ouch line kind per family member in data/lines.js, play one from b3Show's hit beat in engine/b3-play.js when a family member takes damage without being KO'd or braced (throttled), add ouch to the unresolved-kind regex in tools/voice-library/make-index.js, run python3 tools/clip-audit/unused_voice.py and the rebuild in tools/voice-library/rebuild.py, ship with python3 tools/ship.py hitvoice1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
