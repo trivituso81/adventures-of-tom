@@ -20647,7 +20647,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "next": "Working now in this conversation: checking batch 2's six clips, then the matte card, wiring the three moves, the polish loop.",
+   "next": "Working now in this conversation: the clips are checked (shrug and staircase pass, four remade from new pictures on t-polish5-fix); wiring the moves and the polish loop.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -20674,6 +20674,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "polishloop5a: a fresh critic scored the six clips of t-polish4-clips: shrug 7, staircase 7 (pass); microphone 4, car arriving 4, door 5, getting out 6 (each a picture fault). The open door is repainted black for free; three new pictures and the shrug cut-out are on t-polish5-fix."
     }
    ],
    "chat": {
@@ -21090,6 +21094,41 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-polish5-fix",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Frequent Flier: 3 pictures and 1 cut-out (about $0.35)",
+   "next": "Tap 'Make the pictures (3 pictures)' and confirm, then tap 'Cut out the clips (1 clip)' and confirm (about $0.35 together, at most $0.45). Do not press I did this: the card closes by itself when everything is made. Then c-polishloop5 checks the pictures and writes the four clips again on one more card.\n\nA fresh critic scored the six clips: the shrug (7) and the staircase (7) pass. Four missed on one thing each, all caused by a picture, not the motion:\n\n| Clip | Score | What went wrong | The one change |\n|---|---|---|---|\n| You lifting the microphone | 4 | the microphone appears out of nothing at your hip and bends while it rises | a picture with the microphone already in your hand at your side |\n| The car arriving | 4 | its paint turns from smooth to sketchy and the TOM card pops in, because the far and side pictures are in two styles | a far picture made from the side picture, same style and card |\n| The rear door opening | 5 | the door turns bronze before it swings | the open door repainted black (done free) |\n| You getting out of the car | 6 | you fade in out of the empty seat | a picture of you sitting inside, behind the open door |\n\nThe cut-out is the shrug clip (Baggage Blockade), which passed.",
+   "steps": [
+    "Open this card and tap 'Make the pictures (3 pictures)', then again within 4 seconds to confirm.",
+    "Tap 'Cut out the clips (1 clip)', then again within 4 seconds to confirm.",
+    "Nothing more (no I did this). The card closes by itself when both are made."
+   ],
+   "blocks": [
+    "c-polishloop5"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "studio": {
+    "batch": "batch-02",
+    "steps": [
+     "pictures",
+     "matte"
+    ],
+    "cap": 0.5,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop5a (card c-polishloop5): a fresh critic scored batch 2's six clips (shrug 7, staircase 7 pass; microphone 4, car arriving 4, door 5, getting out 6). Pictures 21 to 23 fix the four misses; job 24 cuts out the shrug."
+    }
+   ]
   }
  ],
  "sessions": [

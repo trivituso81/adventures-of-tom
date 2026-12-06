@@ -1,3 +1,28 @@
+## polishloop5a (2026-12-05): batch 2's six clips checked by a fresh critic (shrug and staircase pass), the open car door repainted black free, and one card for 3 pictures and the shrug cut-out (about $0.35)
+
+Card c-polishloop5. Clips pulled with `studiogen.py --pull --out tools/shots/polish/batch-02`, every frame extracted (`tools/shots/polish/batch-02/clips/`), measured (first and last frame against their pictures, the foot or wheel row, motion per frame) and looked at with 3x crops; then a fresh general-purpose critic scored them on one contact sheet against batch-02.md's words (`tools/shots/polish/batch-02/clipcritic/`).
+
+| # | Clip | Made | Critic | What the frames show (checked by me) |
+|---|---|---|---|---|
+| 15 | shrug up | 1.625 s, 39 pictures, feet on row 1163 to 1164 throughout | 7 | One sheepish shrug, a blink on the way up, ends on the shrug picture (2.5 percent of pixels differ). Passes. |
+| 16 | microphone up | 1.625 s, 39 | 4 | The microphone appears out of nothing at his hip (0.29 s) and bends while it swings up (0.42 to 0.46 s). |
+| 17 | car arrives | 2.33 s, 56 | 4 | Arrives and turns side-on cleanly, but the paint turns from smooth to hatched and the TOM card pops in at 0.75 s: the far and side pictures are in two styles. No skid. |
+| 18 | rear door opens | 1.625 s, 39 | 5 | The door turns bronze while still shut (0.5 to 0.6 s), then swings. |
+| 19 | staircase lands | 1.625 s, 39 | 7 | One swing down onto its wheels, one small bounce (12 px), holds. Passes. |
+| 20 | Tom gets out | 1.625 s, 39 | 6 | He fades in out of the empty seat (0.17 to 0.33 s), then steps out cleanly onto the last picture. |
+
+What was done (one change per miss, each a picture):
+
+| Miss | Change | Paid |
+|---|---|---|
+| 18, the bronze door | The open door of `studio-clip-car-open.png` and `studio-clip-car-tomout.png` repainted to the car's black (the door's own shading kept, Tom's pixels untouched): `studio-clip-car-openb.png`, `studio-clip-car-tomoutb.png`. | $0 |
+| 16 | Job 21: the microphone already in the no-watch hand, hanging at his thigh (below the desk top). | $0.04 |
+| 17 | Job 22: the far car made from the side picture, same hatched style and TOM card, at the old far picture's angle. | $0.04 |
+| 20 (and 18's end) | Job 23: Tom sitting inside behind the open black door, so he is there when the door opens and does not fade in. | $0.04 |
+| Step 2 | Job 24: the Bria cut-out of the shrug clip (1.625 s). The microphone's cut-out waits for its new clip. | about $0.23 |
+
+Card t-polish5-fix (about $0.35, at most $0.45, cap $0.50). Nothing was paid by the session. The clips of 16, 17, 18 and 20 are written again (rev 2) after the pictures pass. Tom's take of Your flight is canceled. Enjoy the terminal. with a laugh has not arrived (the newest takes are from 16:52), so Flight Canceled keeps today's take.
+
 ## 2026-12-06 (7): Art Library bake, stage-tom-podium, stage-tom-noflying, stage-tom-bagred (`artbake1857`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

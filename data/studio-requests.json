@@ -826,6 +826,77 @@
      "prompt": "Locked camera, flat bright magenta background, silent. The car does not move. 0.0 to 0.2 s: the car holds still with its rear door open and nobody in view. 0.2 to 1.0 s: the man in aviator sunglasses steps out of the open rear door, one foot reaching down to the ground in front of the door, one hand on the door frame, his chin lifting with a confident smile, into the final frame. 1.0 to 1.5 s: he holds still in the exact final frame.",
      "est": 0.12,
      "max": 0.18
+    },
+    {
+     "n": 21,
+     "step": "pictures",
+     "name": "studio-tom-fc-micdown",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      },
+      {
+       "repo": "art/raw/stage/studio-tom-fc-mic.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds the black handheld microphone of the second picture in the forward hand, the one without the wristwatch: that arm hangs straight down at his side and the microphone points down beside his thigh. Everything else stays exactly as in the first picture: his face, his other arm, legs, feet, clothes and the flat grey background, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 22,
+     "step": "pictures",
+     "name": "studio-prop-car-front2",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-clip-car-side.png"
+      },
+      {
+       "repo": "art/raw/stage/studio-clip-car-far.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same black car as the first picture, in the same hatched painted style, with the same white TOM card in its rear window, now seen from the same three-quarter front angle as the car in the second picture: its front toward the viewer and to the left, headlights on. The whole car fills the picture. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04,
+     "aspect": "3:2"
+    },
+    {
+     "n": 23,
+     "step": "pictures",
+     "name": "studio-prop-car-tomseated",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-clip-car-openb.png"
+      },
+      {
+       "repo": "art/raw/stage/studio-tom-mmt-A-t2.png"
+      },
+      {
+       "repo": "art/raw/stage/studio-clip-car-tomoutb.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "The man of the second picture (the same face, aviator sunglasses and clothes, the same size as the man in the third picture) sits on the rear seat of this car, seen through the open rear door, turned toward the viewer and partly hidden behind the door's edge, chin up with a confident smile, about to step out. The car and its door stay exactly as they are, the whole car at the same size and position. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04,
+     "aspect": "3:2"
+    },
+    {
+     "n": 24,
+     "step": "matte",
+     "name": "studio-tom-bb-shrugup-matte",
+     "rev": 1,
+     "source": {
+      "job": 15
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
     }
    ]
   }
