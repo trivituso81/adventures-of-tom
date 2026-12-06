@@ -20251,7 +20251,7 @@
    "id": "c-polishloop4",
    "tag": "polishloop4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier batch 2: clips, matte, wire, loop",
@@ -20302,12 +20302,17 @@
     {
      "d": "2026-12-05",
      "t": "polishloop4: the stage pictures wired (hotel doors and hanger, gate agent desk, rubber stamp, red suitcase), Bag Bash and Blockade's counter with painted hits; round 3 of four moves, all STOPPED (lowest 2 to 4: mostly the body clips). Clips on t-polish4-clips; checking, cut-outs, wiring and the reel on c-polishloop5."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishloop4: hotel doors with a DO NOT DISTURB hanger, the gate agent desk, the rubber stamp and the red suitcase are in the game; Bag Bash and Blockade's counter have painted hits"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "c-capvictory1",
@@ -20797,6 +20802,20 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
+   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
+   "first": "2026-12-05T18:46:10-08:00",
+   "last": "2026-12-05T19:48:50-08:00",
+   "tags": [
+    "polishloop4a",
+    "polishloop4b",
+    "polishloop4"
+   ],
+   "cards": [
+    "c-polishloop4"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
    "title": "Script Studio: the 5-stage writing pipeline",
    "first": "2026-12-05T18:54:52-08:00",
@@ -20854,19 +20873,6 @@
    "tags": [],
    "cards": [
     "c-radialitems1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
-   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
-   "first": "2026-12-05T18:46:10-08:00",
-   "last": "2026-12-05T19:35:19-08:00",
-   "tags": [
-    "polishloop4a",
-    "polishloop4b"
-   ],
-   "cards": [
-    "c-polishloop4"
    ]
   },
   {
@@ -25811,8 +25817,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "b6cb3ff28d675711532afe36a1600093846e1379",
- "synced_at": "2026-12-06T03:46:22+00:00",
+ "synced": "8ea661dbb8702757d596239c5d96f639ccc4be52",
+ "synced_at": "2026-12-06T03:49:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
