@@ -24565,6 +24565,43 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-studiocloud1",
+   "tag": "studiocloud1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Tools",
+   "title": "Script Studio: cloud copy that syncs by itself",
+   "next": "Shipped as studiocloud1. Script Studio pulls the cloud copy on open, saves edits a few seconds after they stop, and never overwrites newer cloud progress without asking. Nothing for Tom except having the GitHub token on each device (Art Library Setup).",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+    "opening": "\"I do want some way that's not a manual process for me to maybe just pull from the latest script information from the repo and put it inside of my script studio and to be able to push it back, and then I want there to be checks for if I'm gonna be overriding progress\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom asked: seamless save and load of Script Studio progress through the repo, no manual process, with checks so a phone save never overwrites progress it has not seen; no conflict reconciling for now. New card; started."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as studiocloud1."
+    }
+   ],
+   "prompt": {
+    "what": "Cloud copy of the Script Studio project on the studio branch, synced automatically.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: fully specified prompt and UI change)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-deliverylens1 in data/board.json. Your first push is the commit board: start c-deliverylens1. in tools/script-studio Stage 4: automatic sentiment-to-comp delivery routing with a Cadence-Not-Impersonation Rule (default), a per-line Delivery Lens selector (Auto, 10 archetype presets, Custom) used by Rewrite Unlocked Lines, the new Character-Filter Rule wording on the scene Rewrite Direction bar (already shipped as rewritedir1), everything shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as deliverylens1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "done": "2026-12-06"
   }
  ],
  "sessions": [

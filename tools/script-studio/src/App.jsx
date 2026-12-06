@@ -65,6 +65,8 @@ import FunctionalPass from './components/FunctionalPass.jsx';
 import ScriptDraft from './components/ScriptDraft.jsx';
 import PolishQA from './components/PolishQA.jsx';
 
+import { PUSH_DELAY_MS, snapshotOf, hashOf, isFresh, loadCloud, saveCloud, deviceName, readRemote, writeRemote, decideOnOpen, statusText } from './lib/cloudsync.js';
+import { normalizeChaptersOnLoad } from './lib/storage.js';
 import StageWorkspace, { CopyBtn } from './components/StageRead.jsx';
 import { toText, chapterScript } from './lib/readtext.js';
 
@@ -117,6 +119,110 @@ export default function App() {
   useEffect(() => {
     saveStateSafe(state);
   }, [state]);
+
+  // ==========================================================================
+  // CLOUD COPY: pulled when the page opens, saved a few seconds after edits stop, never over progress this browser has not seen
+  // ==========================================================================
+  const [cloudStatus, setCloudStatus] = useState(() => (loadCloud().token ? 'checking' : 'off'));
+  const [cloudWhen, setCloudWhen] = useState(() => loadCloud().base?.savedAt || '');
+  const [cloudClash, setCloudClash] = useState(null);
+  const cloudBusy = useRef(false);
+  const cloudReady = useRef(false);
+  const snapHash = useMemo(() => hashOf(JSON.stringify(snapshotOf(state))), [state.chapters, state.auditReports, state.activeChapterId]);
+
+  const applyRemote = (remote) => {
+    const cur = stateRef.current;
+    const chapters = normalizeChaptersOnLoad(remote.project.chapters || cur.chapters);
+    const next = { ...cur, chapters, auditReports: { trajectory: remote.project.auditReports?.trajectory || {}, storyline: remote.project.auditReports?.storyline || {} }, activeChapterId: chapters.some((c) => c.id === remote.project.activeChapterId) ? remote.project.activeChapterId : chapters[0]?.id || cur.activeChapterId };
+    setState(() => next);
+    saveCloud({ base: { sha: remote.sha, savedAt: remote.savedAt, device: remote.device }, syncedHash: hashOf(JSON.stringify(snapshotOf(next))), changedAt: '' });
+    setCloudWhen(remote.savedAt);
+    setCloudClash(null);
+    setCloudStatus('saved');
+  };
+
+  const cloudPush = async (overSha = null) => {
+    const c = loadCloud();
+    if (!c.token || cloudBusy.current) return;
+    cloudBusy.current = true;
+    setCloudStatus('saving');
+    try {
+      const snap = snapshotOf(stateRef.current);
+      const r = await writeRemote(c, snap, overSha !== null ? overSha : c.base?.sha || '', deviceName());
+      if (r.conflict) {
+        const remote = await readRemote(c);
+        if (remote && (overSha === null ? remote.sha !== c.base?.sha : false)) {
+          setCloudClash(remote);
+          setCloudStatus('conflict');
+        } else if (remote && overSha === null) {
+          setCloudStatus('error');
+        } else {
+          setCloudStatus('error');
+        }
+      } else {
+        saveCloud({ base: { sha: r.sha, savedAt: r.savedAt, device: deviceName() }, syncedHash: hashOf(JSON.stringify(snap)), changedAt: '' });
+        setCloudWhen(r.savedAt);
+        setCloudClash(null);
+        setCloudStatus('saved');
+      }
+    } catch (e) {
+      setCloudStatus('error');
+    } finally {
+      cloudBusy.current = false;
+    }
+  };
+
+  // On open: compare with the cloud copy and pull, push or stop.
+  useEffect(() => {
+    const c = loadCloud();
+    if (!c.token) return undefined;
+    let cancelled = false;
+    (async () => {
+      try {
+        const remote = await readRemote(c);
+        if (cancelled) return;
+        const fresh = isFresh(stateRef.current);
+        const dirty = hashOf(JSON.stringify(snapshotOf(stateRef.current))) !== c.syncedHash;
+        const act = decideOnOpen({ remote, base: c.base, dirty, fresh });
+        if (act === 'pull') {
+          applyRemote(remote);
+          showToast(`Loaded the script from the cloud (saved ${new Date(remote.savedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} on ${remote.device}).`);
+        } else if (act === 'conflict') {
+          setCloudClash(remote);
+          setCloudStatus('conflict');
+        } else if (act === 'push') {
+          cloudReady.current = true;
+          await cloudPush(remote ? remote.sha : '');
+        } else {
+          setCloudStatus(remote ? 'saved' : 'idle');
+        }
+      } catch {
+        if (!cancelled) setCloudStatus('error');
+      } finally {
+        cloudReady.current = true;
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // After edits stop for a few seconds, save. Paused while a clash waits for a choice.
+  useEffect(() => {
+    const c = loadCloud();
+    if (!c.token || !cloudReady.current || cloudStatus === 'conflict' || cloudStatus === 'checking') return undefined;
+    if (snapHash === c.syncedHash || isFresh(stateRef.current)) return undefined;
+    saveCloud({ changedAt: c.changedAt || new Date().toISOString() });
+    const t = window.setTimeout(() => cloudPush(), cloudStatus === 'error' ? 30000 : PUSH_DELAY_MS);
+    return () => window.clearTimeout(t);
+  }, [snapHash, cloudStatus]);
+
+  const useCloudCopy = () => {
+    downloadFile(`aot-script-studio-before-cloud-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ ...stateRef.current, settings: { ...stateRef.current.settings, apiKey: '', anthropicKey: '', openaiKey: '' } }, null, 2), 'application/json');
+    applyRemote(cloudClash);
+    showToast('Loaded the cloud copy. This browser\'s copy was downloaded first as a backup file.');
+  };
+  const keepMyCopy = () => cloudPush(cloudClash?.sha || '');
 
   // Load the seven hosted reference docs on startup (the merge keeps every local edit and upload).
   useEffect(() => {
@@ -782,6 +888,14 @@ export default function App() {
               ))}
             </select>
           </div>
+          <span
+            data-testid="cloud-chip"
+            data-status={cloudStatus}
+            title={cloudStatus === 'off' ? 'Open ADMIN > Art Library > Setup and save the GitHub token once on this device. Script Studio then syncs by itself.' : cloudStatus === 'conflict' ? 'The cloud has progress this browser has not seen.' : 'Your script is kept in the cloud on the studio branch of the repo.'}
+            className={`hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium border ${cloudStatus === 'conflict' ? 'text-amber-300 border-amber-500/50 bg-amber-500/10' : cloudStatus === 'error' ? 'text-rose-300 border-rose-500/40' : cloudStatus === 'saved' ? 'text-emerald-300 border-emerald-500/30' : 'text-slate-400 border-slate-800'}`}
+          >
+            {statusText(cloudStatus, cloudWhen) || 'Cloud: ready'}
+          </span>
           <nav className="flex items-center gap-0.5 shrink-0" aria-label="Utilities">
             {NAV.map((n) => {
               const Icon = n.icon;
@@ -880,6 +994,18 @@ export default function App() {
         {/* ================================================================ */}
         {/* THE ACTIVE STAGE (the whole workspace belongs to it)             */}
         {/* ================================================================ */}
+        {cloudClash && (
+          <div className="mb-4 rounded-xl border border-amber-500/50 bg-amber-950/30 px-4 py-3 text-sm text-amber-100" data-testid="cloud-clash">
+            <p className="font-semibold">The cloud has progress this browser has not seen. Nothing was overwritten.</p>
+            <p className="mt-1 text-xs text-amber-200/80">
+              Cloud copy: saved {new Date(cloudClash.savedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} on {cloudClash.device || 'another device'}. This browser: {loadCloud().changedAt ? `last changed ${new Date(loadCloud().changedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : 'has its own unsaved work'}.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button type="button" onClick={useCloudCopy} data-testid="cloud-use" className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500">Use the cloud copy (this browser's copy downloads first)</button>
+              <button type="button" onClick={keepMyCopy} data-testid="cloud-keep" className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-500/50 text-amber-100 hover:bg-amber-500/10">Keep this browser's copy and replace the cloud</button>
+            </div>
+          </div>
+        )}
         {view === 'pipeline' && activeChapter && (
           <>
             {keyGaps.length > 0 && (

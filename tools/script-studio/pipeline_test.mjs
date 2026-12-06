@@ -834,5 +834,62 @@ console.log('\n# 5d. Read view documents and Copy text (Stages 1 to 5, Read Mode
   check(RT.toText(RT.stage5Doc(ch, 'c', [], P.linesSig)).includes('No punch-up to compare yet.'), 'Stage 5C copy with no punch-up says so');
 }
 
+// ---------------------------------------------------------------------------
+console.log('\n# 5e. Cloud copy: pull on open, push after edits, never over progress this browser has not seen');
+{
+  const CS = await lib('cloudsync.js');
+  const files = new Map(); // branch -> sha of main, and the one project file
+  const gh = { branch: false, file: null, puts: 0, big: false };
+  const j = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
+  const fakeFetch = async (url, o = {}) => {
+    const m = o.method || 'GET';
+    if (url.includes('/git/ref/heads/studio')) return gh.branch ? j(200, { object: { sha: 'b1' } }) : j(404, {});
+    if (url.includes('/git/ref/heads/main')) return j(200, { object: { sha: 'm1' } });
+    if (url.endsWith('/git/refs') && m === 'POST') { gh.branch = true; return j(201, {}); }
+    if (url.includes('/git/blobs/')) return j(200, { content: gh.file.content });
+    if (url.includes('/contents/') && m === 'GET') {
+      if (!gh.branch || !gh.file) return j(404, {});
+      return j(200, { sha: gh.file.sha, content: gh.big ? '' : gh.file.content });
+    }
+    if (url.includes('/contents/') && m === 'PUT') {
+      const b = JSON.parse(o.body);
+      if (b.branch !== 'studio') return j(422, { message: 'wrong branch' });
+      if ((gh.file && b.sha !== gh.file.sha) || (!gh.file && b.sha)) return j(409, { message: 'sha mismatch' });
+      gh.puts++;
+      gh.file = { sha: 'sha' + gh.puts, content: b.content };
+      return j(200, { content: { sha: gh.file.sha } });
+    }
+    return j(500, {});
+  };
+  const cfg = { token: 'tok', repo: 'o/r' };
+  const proj = (t) => ({ schema: 1, chapters: [{ id: 'ch1', scenes: [{ lines: [{ text: t }] }] }], auditReports: {}, activeChapterId: 'ch1' });
+  check((await CS.readRemote(cfg, fakeFetch)) === null, 'no cloud copy yet reads as null (no branch, no file)');
+  const w1 = await CS.writeRemote(cfg, proj('héllo \u2014 wörld'), '', 'Mac Chrome', fakeFetch);
+  check(gh.branch && w1.sha === 'sha1' && gh.puts === 1, 'the first save makes the studio branch from main and writes one file, never touching main');
+  const r1 = await CS.readRemote(cfg, fakeFetch);
+  check(r1.sha === 'sha1' && r1.device === 'Mac Chrome' && r1.project.chapters[0].scenes[0].lines[0].text === 'héllo \u2014 wörld', 'a save reads back exactly, including accents and dashes');
+  const w2 = await CS.writeRemote(cfg, proj('two'), 'sha1', 'Mac Chrome', fakeFetch);
+  check(w2.sha === 'sha2', 'a save on top of the copy this browser last saw goes through');
+  const stale = await CS.writeRemote(cfg, proj('phone'), 'sha1', 'iPhone Safari', fakeFetch);
+  check(stale.conflict === true && gh.puts === 2, 'a save on top of an older copy is refused (conflict) and writes nothing');
+  gh.big = true;
+  check((await CS.readRemote(cfg, fakeFetch)).project.chapters[0].scenes[0].lines[0].text === 'two', 'a file over 1 MiB (GitHub sends no content) is read through the blob');
+  gh.big = false;
+  const bad = async () => j(401, { message: 'Bad credentials' });
+  let msg = '';
+  try { await CS.readRemote(cfg, bad); } catch (e) { msg = e.message; }
+  check(/refused the token/.test(msg), 'a bad token says so in plain words');
+  const D = CS.decideOnOpen;
+  const rem = { sha: 'x' };
+  check(D({ remote: null, base: null, dirty: true, fresh: true }) === 'none' && D({ remote: null, base: null, dirty: true, fresh: false }) === 'push', 'no cloud copy: a new browser does nothing, a browser with work saves it');
+  check(D({ remote: rem, base: null, dirty: false, fresh: true }) === 'pull', 'a new browser pulls the cloud copy');
+  check(D({ remote: rem, base: { sha: 'old' }, dirty: false, fresh: false }) === 'pull', 'cloud is newer and nothing here changed: pull');
+  check(D({ remote: rem, base: { sha: 'old' }, dirty: true, fresh: false }) === 'conflict' && D({ remote: rem, base: null, dirty: true, fresh: false }) === 'conflict', 'cloud is newer and this browser has its own edits (or its own never-synced work): stop and ask, no merge');
+  check(D({ remote: rem, base: { sha: 'x' }, dirty: true, fresh: false }) === 'push' && D({ remote: rem, base: { sha: 'x' }, dirty: false, fresh: false }) === 'none', 'cloud is the copy this browser last saw: push edits, or do nothing');
+  check(CS.isFresh({ chapters: [{ scenes: [], pipeline: { beats: [] }, purpose: '' }] }) === true && CS.isFresh({ chapters: [{ scenes: [{}], pipeline: { beats: [] } }] }) === false, 'a browser with no written work counts as fresh');
+  check(CS.hashOf('a') !== CS.hashOf('b') && CS.hashOf('abc') === CS.hashOf('abc'), 'the change hash is stable and differs for different text');
+  check(CS.CLOUD.branch === 'studio' && CS.CLOUD.branch !== 'main', 'the cloud copy lives on the studio branch, not main');
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);
