@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|justin|Ow.",
-   "voice_id": "Pp9gl3BrnVq62dIWU2sx",
-   "fallback_ids": [],
-   "text": "[thick New York accent, shocked] Ow!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.8,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[thick New York accent, shocked] Ow!",
-   "at": 1796518114947,
-   "rid": "r1796518114947-v7x"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
