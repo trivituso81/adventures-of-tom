@@ -22331,13 +22331,15 @@
   },
   {
    "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
-   "title": "pick_me_up: draft beat sheet (not approved, nothing paid)",
+   "title": "Pick-Me-Up: animatic and staging for the pilot",
    "first": "2026-12-06T00:53:59-08:00",
-   "last": "2026-12-06T00:56:15-08:00",
+   "last": "2026-12-06T00:58:20-08:00",
    "tags": [
     "pick_me_up"
    ],
-   "cards": []
+   "cards": [
+    "c-pickmeup1"
+   ]
   },
   {
    "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
@@ -27241,8 +27243,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "8e34fb57c28df549a8f66e6970696f1ca4277f8b",
- "synced_at": "2026-12-06T08:56:31+00:00",
+ "synced": "b6f9d2aba04b5aa051d181c2359b849ffb41a4d4",
+ "synced_at": "2026-12-06T08:58:39+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
