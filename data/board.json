@@ -13811,6 +13811,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Passes alone in 7 min 10 s; the night limit of 990 s was too short. Declared minutes raised to 16."
     }
    ],
    "prompt": {
@@ -21891,13 +21895,13 @@
    "changed": "2026-12-06",
    "blocks": [],
    "prompt": {
-    "what": "Enemy HP rows stop covering monsters that stand below them.",
+    "what": "Fixes enemy HP bars drawing over monsters below them.",
     "before": [
      "Nothing to do first."
     ],
-    "model": "Claude Sonnet 5.5 (small layout fix)",
-    "effort": "medium (one function, tested on the Duo)",
-    "text": "Read CLAUDE.md, then card c-hudbehind1 in data/board.json and b3HudRows in engine/b3-book.js. An untargeted HP row must not draw over a monster that stands lower on screen; a targeted row stays on top. Run tools/b3_layout_test.py duo-unfolded, ship hudbehind1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium (steps are known)",
+    "text": "Fix the enemy HP rows (b3HudRows in engine/b3-book.js) so an untargeted row never draws over a monster that stands lower on screen; a targeted row stays on top. Test on the Duo sideways and push.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
