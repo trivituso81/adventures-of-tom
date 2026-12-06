@@ -118,5 +118,11 @@
    "est": 0.04
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 00:57",
+  "words": "go",
+  "line_ok": true
+ }
 }

@@ -22216,6 +22216,39 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-pickmeup1",
+   "tag": "pickmeup1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Pick-Me-Up: animatic and staging for the pilot",
+   "next": "Tom approved the beat sheet on 12-06 (claude/studio/beats/pick_me_up.json: his lines for Tom, Deedee, TNB and Boppy; the rest are my drafts). Now: the draft move file, the free animatic (the sparkle from the helper's hand to the fallen ally, the flash covering the KO to idle swap, the ally's hop), then ONE priced Tom card for the Tom pilot (2 pictures, one 3 s clip, the sparkle picture, about 0.62 dollars). The other 8 keep their give video until the pilot is approved.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
+    "opening": "\"we need to figure out how to animate the Pick Me Up move.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"we need to figure out how to animate the Pick Me Up move\". After three rejected plans he gave the shape: \"each player could have its own phrase unique to their personality, a short phrase, and the animations can be a quick 3 second gentle expression and hand held outward, a sparkling magic moves from the characters hand to fallen player. the fallen player gets up quick.\" Lines: Deedee \"Rise and shine\", TNB \"Are you OK?\", Boppy \"You look how I feel\", Tom \"You've got this!\". Then: \"go\". Beat sheet pickmeup1 part a pushed as 8e34fb5. New card, started by this conversation."
+    }
+   ],
+   "prompt": {
+    "what": "Stages Pick-Me-Up from its approved beat sheet: draft move file, the free animatic and its free fixes, then one priced Tom card for the Tom pilot. Spends nothing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: staging and timing that Tom judges by taste)",
+    "effort": "medium (one move, steps are written in claude/studio/polish-loop.md section 9)",
+    "text": "Read CLAUDE.md (the section The polish loop and the section A move is a timeline of parts), claude/studio/polish-loop.md (section 9 first), claude/animation-studio.md sections 2 to 8, tools/polish/toms-eye.json, the approved sheet claude/studio/beats/pick_me_up.json and the file data/moves/move-pick-me-up.json, then card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. No two people ever touch in a video: the sparkle is the thing that crosses, drawn by the game. Pilot on Tom only; the other family members keep their give video. Write the draft move file, run the animatic (python3 -I tools/polish/record.py pick_me_up --animatic with the draft spec and the beat sheet) at 951 x 648 only, loop.py facts, a fresh critic on the animatic lines, the smallest free fix, again until they pass or the loop stops. Then add ONE priced Tom card for the Tom pilot with the price first. Pay for nothing yourself. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
