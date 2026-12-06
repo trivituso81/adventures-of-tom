@@ -52,6 +52,9 @@ with sync_playwright() as pw:
     check('doors closed: no exit at (27,8) or (28,8)',pg.evaluate("()=>!worlds.school.portals.has('27,8')&&!worlds.school.portals.has('28,8')&&worlds.school.solid[8*30+27]===1"))
     pg.evaluate("()=>{ setFlag('ch5-clocks'); storyWorld(); }"); pg.wait_for_timeout(400)
     check('clocks set: both door tiles are exits',pg.evaluate("()=>worlds.school.portals.has('27,8')&&worlds.school.portals.has('28,8')&&worlds.school.solid[8*30+27]===0&&worlds.school.solid[8*30+28]===0&&!worlds.school.objects.some(o=>o.cafdoors)"))
+    for i in range(40):  # a NEW QUEST banner holds the arrow keys until it is tapped away
+        if not pg.evaluate("()=>partyBannerHeld()"): break
+        pg.keyboard.press('Enter'); pg.wait_for_timeout(120)
     stand(pg,28,9,'up'); shot(pg,'cafe-door')
     pg.keyboard.down('ArrowUp'); pg.wait_for_timeout(900); pg.keyboard.up('ArrowUp'); pg.wait_for_timeout(1800)
     check('walking up into the doors leads to the Cafetorium',pg.evaluate("()=>currentMap.id==='cafetorium'")); shot(pg,'cafe-in')

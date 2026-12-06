@@ -1,3 +1,7 @@
+## ntfix-ch5-school-test (2026-12-06): the chapter 5 school test dismisses the quest banner before it walks into the Cafetorium doors (test-only)
+
+Card c-nt-ch5-school-test. The night test `ch5_school_test` failed at "walking up into the doors leads to the Cafetorium". Cause: a NEW QUEST banner is held on screen (`partyBannerHeld()` true) when the walk starts, and it swallows the arrow keys; the game is fine. Same cause as ntfix-ch20-b3-test. The test now taps the banner away before the walk. No game file changed.
+
 ## ntfix-ch20-b3-test (2026-12-06): the chapter 20 test dismisses the quest banners before it picks door answers (test-only)
 
 Card c-nt-ch20-b3-test. The night test `ch20_b3_test` failed at the eight doors. Cause: chapter 20 now shows a NEW QUEST banner on reaching the Stillness Core, and a quest banner after each door; a banner holds the game and swallows arrow keys, so the test's ArrowDown never reached the answer list, it picked the first (wrong) answer at every door, the Engine lift never opened and the Collector fight never ran. The test was out of date, the game is right: the test now taps banners away (`partyBannerHeld`) before the doors and after each one. Run on main: 28 ok, 0 fails, the Collector won on Battle 3. The full smoke was skipped (test-only change, no game file touched).

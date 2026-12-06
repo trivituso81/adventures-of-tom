@@ -14146,7 +14146,7 @@
    "fix_of": "night:ch5_school_test",
    "theme": "Tools",
    "title": "Fix the night test ch5_school_test",
-   "next": "The night test run found that ch5_school_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Shipped as ntfix-ch5-school-test: test-only fix (quest banner held the arrow keys).",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
@@ -14169,6 +14169,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Cause: NEW QUEST banner held the keys before the Cafetorium walk. Test now dismisses it. Game unchanged."
     }
    ],
    "prompt": {
