@@ -21629,6 +21629,38 @@
    }
   },
   {
+   "id": "c-victoryswap",
+   "tag": "victoryswap1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Old victory videos become the level-up videos; new proud-stance victories planned",
+   "next": "In progress (this conversation): retires the nine invented level-up beats, writes nine proud-stance victory sheets and a Tom pilot plan, and a follow-up card that moves the victory clips into the levelup state after c-levelup1 ships.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "Tom in chat 12-05 23:05"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created from Tom in chat (23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\""
+    }
+   ],
+   "prompt": {
+    "what": "Move the current victory videos into the level-up state and redo victory as generic proud stances.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Opus 5.5 (row D: taste)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/levelup-plan.md and card c-victoryswap in data/board.json. Tom (12-05 23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
    "id": "c-polishloop6",
    "tag": "polishloop6",
    "lane": "claude",
