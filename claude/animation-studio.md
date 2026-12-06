@@ -201,19 +201,19 @@ Tom, Star Baker (Vibe 3):
 | Skill 4 | Five-Hundred-Degree Boule (`five_hundred_degree_boule`) | 7.0 | 3 | not started |
 | Capstone | Three-Tier Showstopper Cake (`three_tier_showstopper`) | 1 + 10 | 4 | not started |
 
-Level-up beats (all nine people, slot levelup: 3 to 4 s, silent, body only, idle to idle; claude/levelup-plan.md, beat sheets `claude/studio/beats/levelup-<name>.json`, pilot page claude/levelup-pilot-tom.md):
+Victory videos (redone, Tom 12-05 23:05: the old victory videos become the level-up videos, card c-levelup-swap; the new ones are generic proud stances, slot victory: 1.5 to 3 s, silent, body only, idle into a held stance; claude/levelup-plan.md, sheets `claude/studio/beats/victory-<name>.json`, pilot page claude/victory-pilot-tom.md). This is the one standard pose this file makes; the others stay Tom's uploads.
 
-| Who | Beat | Length | State |
+| Who | Stance | Length | State |
 |---|---|---|---|
-| Tom | Brush It Off | 3.5 | sheet written 12-05 (levelupbeats1), waits for Tom's Go on t-levelup-beats; the pilot (c-levelup-pilot) |
-| Grace | Like and Subscribe | 3.5 | sheet written, no grey anchor yet |
-| Rose | Happy Wiggle | 3.5 | sheet written, no grey anchor yet |
-| Deedee | Flour Off | 3.5 | sheet written, no grey anchor yet |
-| Boppy | This Big | 4.0 | sheet written, no grey anchor yet |
-| TNB | Hang Loose | 3.0 | sheet written, no grey anchor yet |
-| Amy | Strong Arm | 3.5 | sheet written, no grey anchor yet |
-| Justin | Let's Go | 3.5 | sheet written, no grey anchor yet |
-| Olivia | Still Got It | 3.5 | sheet written, no grey anchor yet |
+| Tom | Arms Folded | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; the pilot (c-victory-pilot) |
+| Grace | Hands on Hips | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Rose | Puffed Up | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Deedee | Proud Mom | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Boppy | Thumbs in Pockets | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| TNB | Hands in Pockets | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Amy | Fists on Hips | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Justin | Thumbs in the Belt | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Olivia | Arms Folded | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
 
 Tom's combo pieces (3 body clips with no prop, 3 object pictures, the shoulder ride with Rose): not started, after his three Vibes.
 

@@ -1,0 +1,58 @@
+{
+ "move": "victory-grace",
+ "name": "Hands on Hips",
+ "who": "grace",
+ "slot": "victory",
+ "seconds": 2.0,
+ "note": "Written by victoryswap1 (2026-12-05) for card c-victoryswap. Tom (23:05): \"move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". One clip from the idle anchor to one stance picture; it settles into the stance and holds (the game holds its last picture). Different from this person's old victory video, which becomes their level-up video.",
+ "idea": "Grace plants both fists on her hips and stands tall with a proud grin.",
+ "beat": {
+  "kind": "epic",
+  "what": "the proud stance, held",
+  "setup_at": 0.0,
+  "payoff_at": 1.2,
+  "room": 0.8
+ },
+ "line": null,
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 1.2,
+   "name": "Into the stance",
+   "sees": "From her standing idle pose, Grace plants her near hand and far hand in fists on her hips, elbows out, and lifts her chin.",
+   "face": "brows up, eyes bright, a big closed-lip grin spreading",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 1.2,
+   "to": 2.0,
+   "name": "Proud",
+   "sees": "She holds the hands-on-hips stance, chin up, standing tall and still.",
+   "face": "brows up, eyes bright toward the viewer, a big proud closed-lip grin",
+   "body": "clip"
+  }
+ ],
+ "things": [],
+ "polish": [],
+ "paid": [
+  {
+   "what": "the grey idle anchor (@Grace_Idle_Grey, an edit of the approved hero onto flat grey, 720x1280)",
+   "est": 0.04
+  },
+  {
+   "what": "one stance picture (an edit of the idle anchor: the proud stance and face)",
+   "est": 0.04
+  },
+  {
+   "what": "one clip, idle to stance, 2.0 s",
+   "est": 0.16
+  },
+  {
+   "what": "cut-out (matte) of the clip",
+   "est": 0.28
+  }
+ ],
+ "status": "draft"
+}

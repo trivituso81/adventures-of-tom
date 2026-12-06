@@ -29,15 +29,24 @@ Owner: Claude. Cards: c-levelup1 (engine), c-levelup-beats (what each person doe
 | Clip length 3 to 4 s | The jingle is 4.1 s, so each person's turn is about 4.2 s whatever the clip length |
 | Pilot person: Tom | He is the height and head baseline, and his standard clips are the reference the other eight were sized from |
 
+## Tom's change (12-05 23:05): the old victory videos are the level-up videos
+
+Tom: "i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character". This replaces item 4 above and the nine invented level-up beats (written by levelupbeats1, purged by victoryswap1). Card c-victoryswap.
+
+| Piece | Now |
+|---|---|
+| Level-up video | Each person's current victory video (Tom's uploads: Tom thumbs-up, Grace jump with arms out, Rose hugging her Lambies, Deedee clasped hands laughing, Boppy rock-on hands, TNB head-tilt smile, Amy flex, Justin arms crossed, Olivia hands on hips), renamed to the `levelup` state. Nothing is paid. Card c-levelup-swap, after c-levelup1 ships. |
+| How a level-up plays | The person is holding their victory stance, so first their victory video plays backward to the idle (free), then the level-up video plays once and holds its last picture. The next person starts when the video and the jingle have both ended. |
+| Until a new victory is baked | The victory state (and the Capstone banner picture, capvictory1) falls back to the person's levelup clip, so nothing goes blank; the fallback is deleted when the ninth new victory is baked. |
+| New victory video | One generic proud stance per person, one clip from the idle into the stance, 2.0 s, held. Sheets `claude/studio/beats/victory-<name>.json` (slot `victory` in `tools/polish/beatsheet.py`), one Tom card t-victory-stances to approve all nine in words, pilot page `claude/victory-pilot-tom.md` (about $0.48, cap $0.70). |
+
 ## Order of work
 
 | Step | Who | Needs |
 |---|---|---|
 | A. Engine: gate on music, sequence, `levelup` state, stand-in, tests | Claude, card c-levelup1 | Nothing from Tom |
-| B. Beat sheets for nine people and a plan page | Claude, card c-levelup-beats: done (levelupbeats1): `claude/studio/beats/levelup-<name>.json`, pilot page `claude/levelup-pilot-tom.md` | Nothing from Tom |
-| C. Tom approves the beats in words | Tom, card t-levelup-beats | B |
-| D. Pilot (Tom, Brush It Off): pictures, clips, matte, bake, wire | Claude, card c-levelup-pilot, with Tom's taps on a studio card (the API route, studio section 7) | C |
-| E. Batches of three, then the last three | same | D plays right in the game (needs A) |
-| F. Tom plays a real fight on the iPhone | Tom | A and D |
-
-A and B are independent and can run in two conversations at once.
+| B. Move the nine victory videos to `levelup`, the backward lead-in, the victory fallback | Claude, card c-levelup-swap | A |
+| C. Tom approves the nine proud stances in words | Tom, card t-victory-stances | Nothing |
+| D. Victory pilot (Tom, Arms Folded): picture, clip, matte, bake | Claude, card c-victory-pilot, with Tom's taps on a studio card | B and C |
+| E. Batches of three, then the last five, each with a grey anchor first | same | D plays right in a won fight |
+| F. Tom plays a real fight on the iPhone | Tom | A, B and D |

@@ -38,19 +38,19 @@ cases = {
 }
 for name, (f, need) in cases.items():
     er = broken(f); check('B3 refused: %s' % name, any(need in x for x in er), er)
-# a level-up beat (levelupbeats1): 3 to 4 s, silent, body only, idle to idle, near and far hands
+# a victory video (victoryswap1): 1.5 to 3 s, silent, body only, idle into a held proud stance, near and far hands
 for who in ('tom', 'grace', 'rose', 'deedee', 'boppy', 'tnb', 'amy', 'justin', 'olivia'):
-    U = json.load(open(os.path.join(beatsheet.BEATS, 'levelup-%s.json' % who), encoding='utf-8')); e, w = beatsheet.check(U)
-    check('B4 the level-up beat of %s passes' % who, e == [], e)
-U = json.load(open(os.path.join(beatsheet.BEATS, 'levelup-tom.json'), encoding='utf-8'))
+    U = json.load(open(os.path.join(beatsheet.BEATS, 'victory-%s.json' % who), encoding='utf-8')); e, w = beatsheet.check(U)
+    check('B4 the victory sheet of %s passes' % who, e == [], e)
+U = json.load(open(os.path.join(beatsheet.BEATS, 'victory-tom.json'), encoding='utf-8'))
 check('B5 its page for Tom names every beat, says silent, and has no em dash', all(b['name'] in beatsheet.words(U) for b in U['beats']) and 'silent' in beatsheet.words(U) and chr(0x2014) not in beatsheet.words(U))
 def ubroken(f):
     b = copy.deepcopy(U); f(b); return beatsheet.check(b)[0]
 ucases = {
-    'a level-up beat of 5 s': (lambda b: (b.update(seconds=5.0), b['beats'][-1].update(to=5.0)), '3 to 4 s'),
-    'a spoken line': (lambda b: b.update(line={'text': 'Level up.', 'whose': 'draft'}), 'silent'),
+    'a victory video of 5 s': (lambda b: (b.update(seconds=5.0), b['beats'][-1].update(to=5.0)), '1.5 to 3 s'),
+    'a spoken line': (lambda b: b.update(line={'text': 'We won.', 'whose': 'draft'}), 'silent'),
     'a prop the game draws': (lambda b: b.update(things=[{'name': 'a cup'}]), 'body only'),
-    'no idle at the end': (lambda b: b['beats'][-1].update(sees='His far hand drops back to his side and he stands there happily.'), 'ends on the standing idle'),
+    'no held stance at the end': (lambda b: b['beats'][-1].update(sees='He drops his arms and goes back to standing as before.'), 'held'),
     'hands by left and right': (lambda b: b['beats'][0].update(sees=b['beats'][0]['sees'].replace('far hand', 'right hand')), 'no left or right'),
 }
 for name, (f, need) in ucases.items():
