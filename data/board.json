@@ -19372,6 +19372,10 @@
     {
      "d": "2026-12-05",
      "t": "Started (16:54): this conversation claimed the card. Tom said Go on t-polish2-vibe (00:45 UTC), so the paid steps go to his priced studio buttons after the free builds."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop3a: your reel notes made real for free on all six Frequent Flier moves; each went one more round of the polish loop"
     }
    ],
    "chat": {
@@ -19716,6 +19720,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
+   "title": "Frequent Flier: Tom's reel notes, then second rounds",
+   "first": "2026-12-05T16:57:59-08:00",
+   "last": "2026-12-05T17:54:44-08:00",
+   "tags": [
+    "polishloop3a"
+   ],
+   "cards": [
+    "c-polishloop3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -19784,16 +19800,6 @@
    "cards": [
     "c-voicemerge-1205",
     "c-voiceouch-1205"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
-   "title": "Frequent Flier: Tom's reel notes, then second rounds",
-   "first": "2026-12-05T16:57:59-08:00",
-   "last": "2026-12-05T16:57:59-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop3"
    ]
   },
   {
@@ -24822,8 +24828,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "26b85189bf893b27ba1cff1f3c2beb5a0baf2d36",
- "synced_at": "2026-12-06T01:53:26+00:00",
+ "synced": "80efdb5c67b04abd7427dbd07b02a20c8ac71029",
+ "synced_at": "2026-12-06T01:55:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
