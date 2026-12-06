@@ -22025,6 +22025,26 @@
    ]
   },
   {
+   "id": "t-levelupplay",
+   "title": "Play a fight on your phone and judge the level-up turns",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open the game, RELOAD, and check the build chip top left says levelup1. Then win fights (CHAPTERS > Chapter 2 is a good place) until a row on the victory card says LEVEL UP!. With the sound on, look and listen for: (1) the family cheers and the victory music finishes BEFORE the card opens; (2) the bars fill together, then each person who levelled lights up on the card one at a time from the top, with a golden glow around them on the battle screen and the level-up music once for each; (3) nobody has a level-up video yet, so each person stands in their idle loop inside the glow, so judge whether the glow looks right; (4) tap the card in the middle of it: it should jump to the finished card and the music should stop. Report anything off with the REPORT tab.",
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Added by c-levelup1: the one look and listen check for the level-up sequence; every yes or no fact (order, one chime each, wait for the music, skip) is tested by the session."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -22046,26 +22066,6 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
-  },
-  {
-   "id": "t-levelupplay",
-   "title": "Play a fight on your phone and judge the level-up turns",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "ask": "play",
-   "where": "phone",
-   "fyi": true,
-   "next": "Open the game, RELOAD, and check the build chip top left says levelup1. Then win fights (CHAPTERS > Chapter 2 is a good place) until a row on the victory card says LEVEL UP!. With the sound on, look and listen for: (1) the family cheers and the victory music finishes BEFORE the card opens; (2) the bars fill together, then each person who levelled lights up on the card one at a time from the top, with a golden glow around them on the battle screen and the level-up music once for each; (3) nobody has a level-up video yet, so each person stands in their idle loop inside the glow, so judge whether the glow looks right; (4) tap the card in the middle of it: it should jump to the finished card and the music should stop. Report anything off with the REPORT tab.",
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06",
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "Added by c-levelup1: the one look and listen check for the level-up sequence; every yes or no fact (order, one chime each, wait for the music, skip) is tested by the session."
-    }
-   ]
   }
  ],
  "sessions": [
