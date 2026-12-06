@@ -24414,7 +24414,7 @@
    "id": "c-gracefit1",
    "tag": "gracefit1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Grace changes size when she guards",
    "next": "Built: Grace's guard and guard idle re-baked at her idle height; hit was already right. Waiting on your look: card t-gracefit1-play.",
@@ -24439,6 +24439,10 @@
     {
      "d": "2026-12-06",
      "t": "Built and pushed as gracefit1: re-baked at 90 rows (was 99); tools/clip_size_test.py added to smoke."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as gracefit1: Grace is the same size in her idle, guard, guard idle and hit"
     }
    ],
    "prompt": {
@@ -24450,7 +24454,8 @@
     "effort": "medium (the cause and the fix are known)",
     "text": "Read CLAUDE.md and card c-gracefit1 in data/board.json. Your first push is the commit board: start c-gracefit1. Grace changes size in battle between her idle and her guard, guard idle or hit. Measured on frame 0 of each clip in data/clips: idle 91 rows tall, hit 90, dodge 90, run 90, but grace-guard 99 and grace-guardidle 95.2 (4 px per row), so the guard is 8.8 percent too big. Cause: guardclips2 (2026-12-04) and guardidle1 (2026-12-05) baked every guard at --fig-rows 99 (tools/idle_loop.py GCUT), but only Tom, TNB, Amy and Deedee stand about 99 rows in their idle; Grace's idle is 90 (data/battle-size.js, kidsize1). Fix: re-bake with tools/clip-bake/bake_clip.py. grace-guard: art/raw/clips/studio-grace-guard-rise-lower-t1.mp4 --first 0 --last 75 --step 2 --kind guard --rise-end 20 --lower-start 58 --fps 24 --fig-rows 90 --k 4 --tag gracefit1. grace-guardidle: art/raw/studio/guard/grace-guard-idle.mp4 --seq tools/idle_loop_guard/grace.json --first 0 --last 68 --kind loop --fig-rows 90 --fps 24 --k 4 --stand art/raw/clips/studio-grace-guard-rise-lower-t1.mp4:0 --tag gracefit1 (run both in a scratch copy first and check that --fig-rows 99 reproduces the committed files exactly). Then run python3 -I tools/guardidle_test.py, tools/guardrise_test.py, tools/smoke.py, and look at Grace idle, guard, guard idle and hit in a Battle 3 fight in portrait and landscape. Same fault, not fixed here: Rose (idle 84 rows, guard 99) and Boppy."
    },
-   "after": "t-gracefit1-play"
+   "after": "t-gracefit1-play",
+   "done": "2026-12-06"
   },
   {
    "id": "t-svc-voice-gen",
@@ -24622,8 +24627,10 @@
    "url": "https://claude.ai/code/session_01RXeukH97EA4TGYHz3Rz4A1",
    "title": "Grace changes size when she guards",
    "first": "2026-12-06T11:08:33-08:00",
-   "last": "2026-12-06T11:08:51-08:00",
-   "tags": [],
+   "last": "2026-12-06T11:22:11-08:00",
+   "tags": [
+    "gracefit1"
+   ],
    "cards": [
     "c-gracefit1"
    ]
@@ -29246,22 +29253,6 @@
     "c-b3s22ch15",
     "t-b3s22ch15"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHG6QtbCtw8Kjp1tPx",
-   "title": "Build the move stage and Move Lab for Tom's eight moves",
-   "first": "2026-11-22T10:55:40-08:00",
-   "last": "2026-11-22T19:11:50-08:00",
-   "tags": [
-    "movestage2a",
-    "movestage2b",
-    "movestage2c",
-    "movestage2d"
-   ],
-   "cards": [
-    "c-movestage-build",
-    "t-movestage-lab"
-   ]
   }
  ],
  "seen": {
@@ -29415,8 +29406,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c5f6ba4d09bf6602a149eabb983938675537bee3",
- "synced_at": "2026-12-06T19:09:13+00:00",
+ "synced": "7039a1544e05efb354decc5bf2642ed78260540b",
+ "synced_at": "2026-12-06T19:22:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
