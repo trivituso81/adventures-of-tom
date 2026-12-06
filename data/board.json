@@ -21076,7 +21076,7 @@
    "id": "c-doubleteam1",
    "tag": "doubleteam1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: Double Team screen",
    "next": "Shipped as build doubleteam1: Double Team opens as one radial column (pair header, two tiles), the player-facing words are Double Team and Super Double Team. Tom checks it on the card t-radialplay.",
@@ -21104,9 +21104,14 @@
     {
      "d": "2026-12-05",
      "t": "doubleteam1: Double Team screen built and tested (45 pairs x 3 Bond ranks x 2 orders fit at 951 x 648); canon line added; the shared gauge of combogauge1 is used as it is."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as doubleteam1: Double Team screen in the radial menu"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "t-studiopipe-try",
@@ -21344,6 +21349,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDjGwGM45bXdacRVrc",
+   "title": "Radial menu: Double Team screen",
+   "first": "2026-12-05T19:56:39-08:00",
+   "last": "2026-12-05T21:57:01-08:00",
+   "tags": [
+    "doubleteam1"
+   ],
+   "cards": [
+    "c-doubleteam1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
    "first": "2026-12-05T19:58:05-08:00",
@@ -21450,16 +21467,6 @@
    ],
    "cards": [
     "c-radialitems1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDjGwGM45bXdacRVrc",
-   "title": "Radial menu: Double Team screen",
-   "first": "2026-12-05T19:56:39-08:00",
-   "last": "2026-12-05T19:56:39-08:00",
-   "tags": [],
-   "cards": [
-    "c-doubleteam1"
    ]
   },
   {
@@ -26078,19 +26085,6 @@
    "cards": [
     "c-boardwedge1"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF1DfGbAG25aJ43rw9",
-   "title": "New menu: switch it on and remove the old one",
-   "first": "2026-11-22T04:59:14Z",
-   "last": "2026-11-22T05:51:04Z",
-   "tags": [
-    "menu4"
-   ],
-   "cards": [
-    "c-menu4",
-    "t-menu4play"
-   ]
   }
  ],
  "seen": {
@@ -26244,8 +26238,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "dcc476fcbe0a96933767b641b437a0f859fd1ce2",
- "synced_at": "2026-12-06T05:36:14+00:00",
+ "synced": "8040e3d94c31f0c8296455508ff228664112915d",
+ "synced_at": "2026-12-06T05:57:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
