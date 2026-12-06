@@ -20678,6 +20678,10 @@
     {
      "d": "2026-12-05",
      "t": "polishloop5a: a fresh critic scored the six clips of t-polish4-clips: shrug 7, staircase 7 (pass); microphone 4, car arriving 4, door 5, getting out 6 (each a picture fault). The open door is repainted black for free; three new pictures and the shrug cut-out are on t-polish5-fix."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop5a: batch 2's six clips checked by a fresh critic (shrug and staircase pass), the open car door repainted black free, and one card for 3 pictures and the shrug cut-out (about $0.35)"
     }
    ],
    "chat": {
@@ -21128,10 +21132,27 @@
      "d": "2026-12-05",
      "t": "Made by polishloop5a (card c-polishloop5): a fresh critic scored batch 2's six clips (shrug 7, staircase 7 pass; microphone 4, car arriving 4, door 5, getting out 6). Pictures 21 to 23 fix the four misses; job 24 cuts out the shrug."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
+   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
+   "first": "2026-12-05T19:58:05-08:00",
+   "last": "2026-12-05T20:09:50-08:00",
+   "tags": [
+    "polishloop5a"
+   ],
+   "cards": [
+    "c-polishloop5",
+    "t-polish5-fix"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFZFjbfQqBjzQXNSpT",
    "title": "Battle screen: the Double Team gauge",
@@ -21140,16 +21161,6 @@
    "tags": [],
    "cards": [
     "c-combogauge1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
-   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "first": "2026-12-05T19:58:05-08:00",
-   "last": "2026-12-05T19:58:05-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop5"
    ]
   },
   {
@@ -26013,18 +26024,6 @@
     "guideusefix2"
    ],
    "cards": []
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGTffP8zkoKc28LKNd",
-   "title": "Use this one saves the video but does not put it in the game",
-   "first": "2026-11-22T04:08:58Z",
-   "last": "2026-11-22T04:08:58Z",
-   "tags": [
-    "guideusefix1"
-   ],
-   "cards": [
-    "c-guideuse-fix"
-   ]
   }
  ],
  "seen": {
@@ -26178,8 +26177,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "3b336f1d654ff281f2602492fe93c24e52ccff3b",
- "synced_at": "2026-12-06T04:03:44+00:00",
+ "synced": "104a9585cb463deab49484785d7768d5f75f7f60",
+ "synced_at": "2026-12-06T04:10:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
