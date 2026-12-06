@@ -24479,18 +24479,6 @@
     "t-boppy-bigfish-cap",
     "t-boppy-bigfish-cap2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFbFnUQ85w1PAoP34G",
-   "title": "Night QA: the test browser plays your check cards",
-   "first": "2026-11-21T22:12:22Z",
-   "last": "2026-11-22T00:47:47Z",
-   "tags": [
-    "night"
-   ],
-   "cards": [
-    "c-night-qa"
-   ]
   }
  ],
  "seen": {
@@ -24642,8 +24630,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "461fc67864d23ed77547a5aa7f83dc03bb1217ef",
- "synced_at": "2026-12-06T00:45:04+00:00",
+ "synced": "3b2f769239fc4baf2c033a1476b75268556f63da",
+ "synced_at": "2026-12-06T00:47:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
