@@ -22971,7 +22971,7 @@
   {
    "id": "t-polish6-pics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Gamer Geek: make 37 pictures (about $1.48)",
@@ -22995,12 +22995,56 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "pictures",
-     "at": "2026-12-06T18:08:50Z",
+     "at": "2026-12-06T18:25:09Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47683354631",
-     "n": 37,
-     "est": 1.48
+     "made": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 1.48,
+     "cap": 1.63
     },
     "jobs": {
      "1": {
@@ -23939,12 +23983,21 @@
      "d": "2026-12-06",
      "t": "Tom approved: Make the pictures (37 jobs, about $1.48, cap $1.63).",
      "at": "2026-12-06T18:08:09.455Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Studio run, make the pictures: made 37 jobs (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37). Booked about $1.48 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEL4hQ8dAc4Z4EpEdR",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-06"
   },
   {
    "id": "c-fix-capbanner-look",
