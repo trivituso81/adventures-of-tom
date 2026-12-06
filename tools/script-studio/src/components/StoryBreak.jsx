@@ -1,7 +1,8 @@
 // Stage 1: Story Break (Beat Card Board). Chronological plot sequence only: no locations, no dialogue, no formatting controls.
 import React, { useState } from 'react';
-import { Sparkles, Plus, Trash2, Lock, Unlock, ChevronDown, ChevronRight, GripVertical, ArrowUp, ArrowDown, RotateCcw, AlertTriangle, BookOpen } from 'lucide-react';
-import { Btn, ActionBar, AutoText, GateBanner, EmptyState, INPUT, Field } from './ui.jsx';
+import { Sparkles, Plus, Trash2, Lock, Unlock, ChevronDown, ChevronRight, GripVertical, ArrowUp, ArrowDown, RotateCcw, AlertTriangle, AlertCircle, BookOpen, Scissors, X, UserPlus } from 'lucide-react';
+import { Btn, ActionBar, AutoText, GateBanner, EmptyState, INPUT, Field, ExceptionNote, ExceptionPill } from './ui.jsx';
+import { RECRUITABLE, EXCEPTIONS, BEAT_BULLETS_MAX } from '../lib/constants.js';
 import {
   effectivePrior,
   setPrior,
@@ -11,6 +12,10 @@ import {
   updateBeat,
   moveBeat,
   deleteBeat,
+  splitBeat,
+  beatJoins,
+  hasEx,
+  allowBeatException,
   approveStage,
   unlockStage,
   validateBreak,
@@ -39,8 +44,8 @@ export default function StoryBreak({ ctx }) {
       ctx.run('Stage 1: breaking the chapter into beat cards...', async () => {
         const st = ctx.getState();
         const r = await runBreak({ api: ctx.api, vaultDocs: st.vaultDocs, chapters: st.chapters, chapter: ctx.getChapter() });
-        ctx.apply((ch) => setBeats(ch, r.texts));
-        ctx.toast(`${r.texts.length} beat cards.${r.droppedTransit ? ` Removed ${r.droppedTransit} in-transit beat${r.droppedTransit === 1 ? '' : 's'}.` : ''}`);
+        ctx.apply((ch) => setBeats(ch, r.beats));
+        ctx.toast(`${r.beats.length} beat cards.${r.droppedTransit ? ` Removed ${r.droppedTransit} in-transit beat${r.droppedTransit === 1 ? '' : 's'}.` : ''}`);
       });
     if (p.beats.length) {
       ctx.confirm({
@@ -141,7 +146,13 @@ export default function StoryBreak({ ctx }) {
       ) : (
         <ol className="space-y-2" data-testid="beat-list">
           {p.beats.map((b, i) => {
-            const warns = beatWarnings(b.text);
+            const notes = beatWarnings(b);
+            const hard = notes.filter((w) => w.level === 'error');
+            const soft = notes.filter((w) => w.level === 'warn');
+            const allow = notes.filter((w) => w.level === 'allow');
+            const joins = beatJoins(b);
+            const bullets = b.bullets && b.bullets.length ? b.bullets : [''];
+            const setBullet = (bi, v) => ctx.apply((ch) => updateBeat(ch, b.id, { bullets: bullets.map((x, xi) => (xi === bi ? v : x)) }));
             return (
               <li
                 key={b.id}
@@ -157,34 +168,119 @@ export default function StoryBreak({ ctx }) {
                   setDragId(null);
                   setOverId(null);
                 }}
-                className={`group flex items-start gap-2 rounded-xl border p-3 transition ${
-                  overId === b.id && dragId && dragId !== b.id ? 'border-indigo-400 bg-indigo-950/30' : warns.length ? 'border-amber-500/40 bg-slate-900/70' : 'border-slate-800 bg-slate-900/60'
+                className={`group flex flex-wrap items-start gap-2 rounded-xl border p-3 transition ${
+                  overId === b.id && dragId && dragId !== b.id
+                    ? 'border-indigo-400 bg-indigo-950/30'
+                    : hard.length
+                    ? 'border-rose-500/40 bg-slate-900/70'
+                    : allow.length || soft.length
+                    ? 'border-amber-500/40 bg-slate-900/70'
+                    : 'border-slate-800 bg-slate-900/60'
                 } ${dragId === b.id ? 'opacity-50' : ''}`}
               >
                 {!approved && <GripVertical className="w-4 h-4 mt-2 text-slate-600 cursor-grab shrink-0" />}
                 <span className="mt-1.5 w-7 shrink-0 text-center font-mono text-xs font-bold text-indigo-300">{i + 1}</span>
-                <div className="flex-1 min-w-0">
-                  <AutoText
-                    value={b.text}
-                    onChange={(v) => ctx.apply((ch) => updateBeat(ch, b.id, v))}
-                    disabled={approved}
-                    placeholder="One story moment: what happens and what changes."
-                    className="!border-transparent !bg-transparent focus:!border-indigo-400 focus:!bg-slate-950 !px-2 !py-1"
-                    data-testid="beat-text"
-                  />
-                  {warns.map((w, wi) => (
-                    <p key={wi} className="mt-1 flex items-start gap-1 text-[11px] text-amber-300">
-                      <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" /> {w}
+                <div className="flex-1 min-w-[12rem] space-y-1">
+                  {/* Header (bold) and the Party Join picker */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      type="text"
+                      value={b.header || ''}
+                      disabled={approved}
+                      onChange={(e) => ctx.apply((ch) => updateBeat(ch, b.id, { header: e.target.value }))}
+                      placeholder="Header, 3 to 6 words"
+                      aria-label="Header"
+                      data-testid="beat-header"
+                      className="flex-1 min-w-[10rem] bg-transparent border border-transparent rounded-md px-2 py-1 text-sm font-bold text-white placeholder:font-normal placeholder:text-slate-600 focus:outline-none focus:border-indigo-400 focus:bg-slate-950 disabled:opacity-90"
+                    />
+                    <div className="flex flex-wrap items-center gap-1" data-testid="beat-join" title="Party Join: who joins the party on this card">
+                      <UserPlus className="w-3 h-3 text-slate-500" />
+                      {joins.length === 0 && <span className="text-[10px] px-2 py-0.5 rounded-full border border-slate-700 text-slate-500" data-testid="beat-join-none">Party Join: None</span>}
+                      {joins.map((n) => (
+                        <span key={n} className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-200" data-testid="beat-join-chip">
+                          {n}
+                          {!approved && (
+                            <button type="button" aria-label={`Remove ${n}`} onClick={() => ctx.apply((ch) => updateBeat(ch, b.id, { joins: joins.filter((x) => x !== n) }))} className="hover:text-white" data-testid="beat-join-remove">
+                              <X className="w-2.5 h-2.5" />
+                            </button>
+                          )}
+                        </span>
+                      ))}
+                      {!approved && (
+                        <select
+                          value=""
+                          onChange={(e) => e.target.value && ctx.apply((ch) => updateBeat(ch, b.id, { joins: [...joins, e.target.value] }))}
+                          aria-label="Add a party join"
+                          data-testid="beat-join-add"
+                          className="bg-slate-950 border border-slate-700 rounded-full pl-1.5 pr-0.5 py-0.5 text-[10px] text-slate-400 focus:outline-none focus:border-indigo-400 w-[4.2rem]"
+                        >
+                          <option value="">+ Join</option>
+                          {RECRUITABLE.filter((n) => !joins.includes(n)).map((n) => (
+                            <option key={n} value={n}>
+                              {n}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* 1 to 2 terse bullets */}
+                  <ul className="space-y-0.5">
+                    {bullets.map((x, bi) => (
+                      <li key={bi} className="flex items-start gap-1.5">
+                        <span className="mt-1.5 text-indigo-400 select-none">•</span>
+                        <AutoText
+                          value={x}
+                          onChange={(v) => setBullet(bi, v)}
+                          disabled={approved}
+                          placeholder="One terse bullet: what happens and what changes (about 20 words at most)."
+                          className="!border-transparent !bg-transparent focus:!border-indigo-400 focus:!bg-slate-950 !px-2 !py-1 !text-[13px] !text-slate-300"
+                          data-testid="beat-bullet"
+                        />
+                        {!approved && bullets.length > 1 && (
+                          <button type="button" title="Remove this bullet" onClick={() => ctx.apply((ch) => updateBeat(ch, b.id, { bullets: bullets.filter((_, xi) => xi !== bi) }))} className="mt-1 p-1 text-slate-600 hover:text-rose-400" data-testid="beat-bullet-remove">
+                            <X className="w-3 h-3" />
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  {!approved && bullets.length < BEAT_BULLETS_MAX && (
+                    <button type="button" onClick={() => ctx.apply((ch) => updateBeat(ch, b.id, { bullets: [...bullets, ''] }))} className="block ml-5 text-[10px] text-slate-500 hover:text-indigo-300" data-testid="beat-bullet-add">
+                      + second bullet
+                    </button>
+                  )}
+
+                  {hard.map((w, wi) => (
+                    <p key={`h${wi}`} className="flex items-start gap-1 text-[11px] text-rose-300" data-testid="beat-error" data-code={w.code}>
+                      <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" /> {w.message}
+                    </p>
+                  ))}
+                  {allow.map((w, wi) => (
+                    <ExceptionNote key={`a${wi}`} message={w.message} onAllow={() => ctx.apply((ch) => allowBeatException(ch, b.id, w.ex, true))} />
+                  ))}
+                  {joins.length > 1 && hasEx(b, 'MULTI_JOIN') && (
+                    <div>
+                      <ExceptionPill label={EXCEPTIONS.MULTI_JOIN} onUndo={approved ? undefined : () => ctx.apply((ch) => allowBeatException(ch, b.id, 'MULTI_JOIN', false))} />
+                    </div>
+                  )}
+                  {soft.map((w, wi) => (
+                    <p key={`s${wi}`} className="flex items-start gap-1 text-[11px] text-amber-300" data-testid="beat-warning" data-code={w.code}>
+                      <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" /> {w.message}
                     </p>
                   ))}
                 </div>
                 {!approved && (
-                  <div className="flex items-center gap-0.5 opacity-60 group-hover:opacity-100">
+                  <div className="ml-auto flex items-center gap-0.5 opacity-60 group-hover:opacity-100">
                     <button type="button" title="Move up" disabled={i === 0} onClick={() => ctx.apply((ch) => moveBeat(ch, b.id, i - 1))} className="p-1 text-slate-400 hover:text-white disabled:opacity-20" data-testid="beat-up">
                       <ArrowUp className="w-3.5 h-3.5" />
                     </button>
                     <button type="button" title="Move down" disabled={i === p.beats.length - 1} onClick={() => ctx.apply((ch) => moveBeat(ch, b.id, i + 1))} className="p-1 text-slate-400 hover:text-white disabled:opacity-20" data-testid="beat-down">
                       <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button type="button" title="Split this card into two" onClick={() => ctx.apply((ch) => splitBeat(ch, b.id))} className="inline-flex items-center gap-1 px-1.5 py-1 rounded text-[10px] font-semibold text-slate-400 hover:text-indigo-300" data-testid="beat-split">
+                      <Scissors className="w-3.5 h-3.5" /> Split
                     </button>
                     <button type="button" title="Add a card below" onClick={() => ctx.apply((ch) => addBeat(ch, b.id))} className="p-1 text-slate-400 hover:text-indigo-300" data-testid="beat-add-below">
                       <Plus className="w-3.5 h-3.5" />

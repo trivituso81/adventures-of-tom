@@ -50,6 +50,8 @@ function chapterWith(n = 3) {
   ch = P.setBeats(ch, Array.from({ length: n }, (_, i) => `Story moment ${i + 1}.`));
   return ch;
 }
+const card = (header, bullets, joins = []) => ({ header, bullets: Array.isArray(bullets) ? bullets : [bullets], joins });
+const setJoins = (ch, i, joins) => P.updateBeat(ch, ch.pipeline.beats[i].id, { joins });
 function fullChapter(n = 3) {
   let ch = P.approveStage(chapterWith(n), 'break');
   ch = P.applyOutline(ch, Array.from({ length: n }, (_, i) => row(i + 1, i === 1 ? { mapId: 'jpark' } : {})), maps);
@@ -107,12 +109,15 @@ console.log('\n# 2. Non-destructive unlock and Out of Sync');
   let st = P.stageStatus(P.approveStage(ch, 'break'));
   check(st.outline === 'outofsync' && st.functional === 'outofsync' && st.draft === 'outofsync', 'the stage pills show Out of Sync');
   check(!P.generateGate(P.approveStage(ch, 'break'), 'functional').ok, 'a stage downstream of an Out of Sync stage cannot generate');
-  ch = P.updateBeat(ch, beat2.id, beat2.text);
+  ch = P.updateBeat(ch, beat2.id, { bullets: beat2.bullets });
   check(P.syncReport(ch).every((r) => r.draft === 'drafted'), 'putting the beat back the way it was clears the flag (it is worked out, not stored)');
   ch = P.updateBeat(ch, beat2.id, 'A different story moment.');
   ch = P.markRowSynced(ch, ch.scenes[1].id);
   rep = P.syncReport(ch);
-  check(rep[1].ledger === 'ok' && rep[1].summary === 'ok' && rep[1].draft === 'drafted', 'reviewing the row and marking it up to date clears the scene downstream');
+  check(rep[1].ledger === 'ok' && P.ledgerOf(ch.scenes[1]).singleBeat === P.beatText(ch.pipeline.beats[1]), 'marking the row up to date takes the card\'s new words as its Single Beat');
+  check(rep[1].summary === 'stale' && rep[1].draft === 'stale' && rep[0].summary === 'ok', 'the summary and draft written for the old beat still wait for a look');
+  ch = P.markDraftSynced(P.markSummarySynced(ch, ch.scenes[1].id), ch.scenes[1].id);
+  check(P.syncReport(ch).every((r) => r.draft === 'drafted' && r.summary === 'ok'), 'marking them up to date clears the scene');
 
   // an edit in Stage 2 flags Stage 3 and 4 of that scene only
   ch = P.editRow(ch, ch.scenes[2].id, { singleBeat: 'Something else entirely.' }, maps);
@@ -129,8 +134,19 @@ console.log('\n# 2. Non-destructive unlock and Out of Sync');
   ch = P.deleteBeat(ch, ch.pipeline.beats[2].id);
   check(ch.scenes.length === 3 && ch.scenes[2].lines.length === lines3 && P.syncReport(ch)[2].ledger === 'orphan', 'deleting a beat card keeps its drafted scene (shown Out of Sync)');
   check(P.validateOutline(ch, maps).errors.some((e) => /beat card was deleted/.test(e)), 'the orphan row blocks Stage 2 approval until the user decides');
+  const gone = P.ledgerOf(ch.scenes[2]).singleBeat;
   ch = P.restoreBeatFor(ch, ch.scenes[2].id);
   check(ch.pipeline.beats.length === 3 && P.syncReport(ch)[2].ledger === 'ok', 'Restore beat card brings it back');
+  check(ch.pipeline.beats[2].bullets[0] === gone, 'a hand-written Single Beat with no header comes back as the bullet, under the scene title');
+  {
+    let r = P.ensurePipeline({ id: 'r', number: 3, scenes: [] });
+    r = P.setBeats(r, [{ header: 'Leash handoff', bullets: ['Olivia hands Tom the leash.'], joins: ['Nara'] }]);
+    r = P.applyRow(r, r.pipeline.beats[0].id, { title: 'The Leash', who: [{ name: 'Tom', why: 'Player.' }] });
+    r = { ...r, scenes: r.scenes.map((x) => ({ ...x, lines: [{ id: 'x1', type: 'dialogue', speaker: 'Tom', mood: 'none', text: "I'm holding a leash now." }] })) };
+    r = P.restoreBeatFor(P.deleteBeat(r, r.pipeline.beats[0].id), r.scenes[0].id);
+    const b = r.pipeline.beats[0];
+    check(b.header === 'Leash handoff' && b.bullets.length === 1 && b.bullets[0] === 'Olivia hands Tom the leash.' && b.joins[0] === 'Nara' && P.syncReport(r)[0].ledger === 'ok', `a restored card gets its own header, bullet and join back, not the header twice (${JSON.stringify(b.header)} / ${JSON.stringify(b.bullets)})`);
+  }
 
   // Generate Beats over drafted scenes
   const regen = P.setBeats(ch, ['New 1.', 'New 2.']);
@@ -151,12 +167,15 @@ console.log('\n# 2. Non-destructive unlock and Out of Sync');
 // ---------------------------------------------------------------------------
 console.log('\n# 3. State chaining, wayfinding, turning point, 1 to 1');
 {
-  let ch = P.approveStage(chapterWith(4), 'break');
+  let ch = setJoins(setJoins(chapterWith(4), 0, ['TNB']), 2, ['Nara']);
+  ch = P.approveStage(ch, 'break');
   ch = P.applyOutline(
     ch,
-    [row(1, { join: 'TNB' }), row(2, { mapId: 'jpark', budget: 'turning' }), row(3, { mapId: 'jpark', budget: 'turning', join: 'Nara', wayfinding: 'Head to the park' }), row(4, { mapId: 'tomhouse', leaves: ['TNB'] })],
+    [row(1, { join: 'Olivia', singleBeat: 'The model made this up.' }), row(2, { mapId: 'jpark', budget: 'turning' }), row(3, { mapId: 'jpark', budget: 'turning', wayfinding: 'Head to the park' }), row(4, { mapId: 'tomhouse', leaves: ['TNB'] })],
     maps
   );
+  check(P.ledgerOf(ch.scenes[0]).joins.join() === 'TNB' && P.ledgerOf(ch.scenes[1]).joins.length === 0, 'a row\'s Join is the card\'s Party Join, never what the model wrote');
+  check(P.ledgerOf(ch.scenes[0]).singleBeat === P.beatText(ch.pipeline.beats[0]), 'a row\'s Single Beat is the card\'s own words, never what the model wrote');
   const st = P.chainStates(ch, P.priorOf(ch));
   check(st[0].in.location === 'The Square' && st[0].in.party.join() === 'Tom', 'row 1 carries in the Prior Chapter Ending State');
   check(JSON.stringify(st[0].out) === JSON.stringify(st[1].in) && JSON.stringify(st[2].out) === JSON.stringify(st[3].in), "row N's State Carried Out is row N+1's State Carried In");
@@ -168,17 +187,70 @@ console.log('\n# 3. State chaining, wayfinding, turning point, 1 to 1');
   check(/tomhouse/.test(P.ledgerOf(ch.scenes[2]).wayfinding), 'a wrong destination is replaced by the real next map');
   check(ch.scenes.filter((s) => s.turningPoint).length === 1 && ch.scenes[1].turningPoint && P.budgetOf(ch.scenes[2]).max === 6, 'at most one Chapter Turning Point: the second 7 to 8 budget drops to 5 to 6');
   ch = P.setTurningPoint(ch, ch.scenes[3].id, true);
-  check(ch.scenes.filter((s) => s.turningPoint).length === 1 && ch.scenes[3].turningPoint && P.budgetOf(ch.scenes[1]).max === 6 && P.budgetOf(ch.scenes[3]).max === 8, 'switching the toggle on for one row switches it off everywhere else');
+  let vo = P.validateOutline(ch, maps);
+  check(ch.scenes.filter((s) => s.turningPoint).length === 2 && vo.byScene[ch.scenes[3].id].some((e) => e.ex && e.ex.code === 'EXTRA_TURNING') && !vo.byScene[ch.scenes[1].id], 'a second Chapter Turning Point is refused at approval, on the second row, as an overridable guardrail');
+  ch = P.allowSceneException(ch, ch.scenes[3].id, 'EXTRA_TURNING');
+  check(!P.validateOutline(ch, maps).errors.some((e) => /Turning Point/.test(e)) && P.budgetOf(ch.scenes[3]).max === 8, 'Allow Exception on that row lets the second turning point through');
+  ch = P.setTurningPoint(ch, ch.scenes[3].id, false);
+  check(!P.hasEx(ch.scenes[3], 'EXTRA_TURNING') && P.budgetOf(ch.scenes[3]).max === 6, 'switching the toggle off drops the exception with it');
   ch = P.editRow(ch, ch.scenes[0].id, { budget: 'turning' }, maps);
   check(P.budgetOf(ch.scenes[0]).max === 6 && P.validateOutline(ch, maps).errors.some((e) => /Turning Point toggle/.test(e)), '7 to 8 without the toggle is refused');
-  ch = P.editRow(ch, ch.scenes[0].id, { budget: 'standard', mapId: 'nowhere', join: 'TNB and Olivia' }, maps);
+  ch = P.editRow(ch, ch.scenes[0].id, { budget: 'standard', mapId: 'nowhere', join: 'Olivia' }, maps);
   const errs = P.validateOutline(ch, maps).errors.join(' | ');
   check(/not a playable map ID/.test(errs), 'a map id outside the playable map list blocks approval');
-  check(/more than one character/.test(errs), 'two joins in one row block approval');
+  check(P.ledgerOf(ch.scenes[0]).joins.join() === 'TNB', 'Join cannot be edited on the row: it belongs to the card');
+
+  // Party Join: a field on the card, synced to the row, with an overridable guardrail for 2 or more
+  ch = P.editRow(ch, ch.scenes[0].id, { mapId: 'lofts' }, maps);
+  const sigBefore = ch.scenes[1].ledgerSig;
+  ch = setJoins(ch, 1, ['Olivia', 'Bobby']);
+  check(P.ledgerOf(ch.scenes[1]).joins.join() === 'Olivia,Bobby' && ch.scenes[1].ledgerSig === sigBefore && P.syncReport(ch)[1].ledger === 'stale', 'a card\'s Party Join is written onto its row at once, and the row asks for a look');
+  check(P.chainStates(ch, P.priorOf(ch))[2].in.party.join() === 'Tom,TNB,Olivia,Bobby', 'every join of the card enters the party carried forward');
+  check(P.beatWarnings(ch.pipeline.beats[1]).some((w) => w.level === 'allow' && w.ex === 'MULTI_JOIN' && w.message === 'Multiple party joins on one card.'), '2 joins: the overridable warning "Multiple party joins on one card."');
+  check(P.validateBreak(ch).errors.some((e) => /Beat 2: Multiple party joins/.test(e)), 'it blocks Stage 1 approval until it is allowed');
+  ch = P.markRowSynced(ch, ch.scenes[1].id);
+  check(P.validateOutline(ch, maps).byScene[ch.scenes[1].id].some((e) => e.ex && e.ex.code === 'MULTI_JOIN' && e.ex.scope === 'beat'), 'and Stage 2 approval, on that row');
+  ch = P.allowBeatException(ch, ch.pipeline.beats[1].id, 'MULTI_JOIN');
+  check(!P.validateBreak(ch).errors.some((e) => /Multiple party joins/.test(e)) && !(P.validateOutline(ch, maps).byScene[ch.scenes[1].id] || []).some((e) => e.ex) && P.beatWarnings(ch.pipeline.beats[1]).length === 0, 'Allow Exception clears it in Stage 1 and Stage 2');
+  check(P.exceptionNotes(ch, ch.scenes[1]).some((n) => /Olivia and Bobby all join the party/.test(n)), 'the approved exception becomes a note for the Writer and the Checker');
+  ch = P.allowBeatException(ch, ch.pipeline.beats[1].id, 'MULTI_JOIN', false);
+  check(P.validateBreak(ch).errors.some((e) => /Multiple party joins/.test(e)), 'Undo brings the warning back');
+  ch = P.allowBeatException(ch, ch.pipeline.beats[1].id, 'MULTI_JOIN');
+  ch = setJoins(ch, 1, ['Olivia']);
+  check(!P.hasEx(ch.pipeline.beats[1], 'MULTI_JOIN') && P.beatWarnings(ch.pipeline.beats[1]).length === 0, 'back to 1 join: no warning, and the exception is dropped');
   let two = P.addBeat(ch, null, 'A new beat.');
   check(P.beatsWithoutRow(two).length === 1 && P.validateOutline(two, maps).errors.some((e) => /no scene row/.test(e)), 'a beat without a row blocks approval (one beat is one row)');
-  check(P.validateBreak(P.setBeats(chapterWith(1), ['Tom and Grace meet. Olivia joins and Bobby joins the party.'])).errors.some((e) => /Two party joins/.test(e)), 'two joins on one beat card block Stage 1 approval');
-  check(P.validateBreak(P.setBeats(chapterWith(1), ['A flight attendant hands Tom a drink.'])).errors.some((e) => /In-transit/.test(e)), 'an in-transit beat blocks Stage 1 approval');
+  const names = P.setBeats(chapterWith(1), [card('Everyone piles in', 'Olivia, TNB, Grace and Rose join Tom on the porch and recruit Bobby to carry the cooler.')]);
+  check(P.beatWarnings(names.pipeline.beats[0]).length === 0 && P.validateBreak(names).errors.length === 0, 'naming several characters in the prose flags nothing (no name counting)');
+  check(P.validateBreak(P.setBeats(chapterWith(1), [card('Drink service', 'A flight attendant hands Tom a drink.')])).errors.some((e) => /In-transit/.test(e)), 'an in-transit beat blocks Stage 1 approval');
+
+  // index-card format
+  const fmt = (c) => P.beatWarnings(P.makeBeat(c)).map((w) => `${w.level}:${w.code}`).join();
+  check(fmt(card('Smog on the street', ['Tom finds purple smog.', 'TNB shrugs it off.'])) === '', 'a header and 2 terse bullets pass');
+  check(fmt(card('', 'Tom finds purple smog.')) === 'error:NO_HEADER' && fmt(card('Smog', [])) === 'error:NO_BULLET', 'a card needs a header and at least one bullet');
+  check(fmt(card('Smog', ['a', 'b', 'c'])) === 'error:TOO_MANY', 'more than 2 bullets is an error that points at Split');
+  check(fmt(card('This header runs on for far too many words', 'ok')) === 'warn:LONG_HEADER', 'a header over 6 words is called out');
+  check(fmt(card('Smog', Array.from({ length: 24 }, () => 'word').join(' '))) === 'warn:LONG_BULLET', 'a bullet over 20 words is called out');
+  check(fmt(card('Mr. Washington yells', 'Mr. Washington blames Tom for the roses. Ms. Cathy agrees.')) === '', 'abbreviations and two short sentences are not flagged');
+  const made = P.setBeats(chapterWith(1), [card('Loft', ['Tom arrives.'], ['TNB'])]);
+  check(made.pipeline.beats[0].header === 'Loft' && made.pipeline.beats[0].bullets.join() === 'Tom arrives.' && made.pipeline.beats[0].joins.join() === 'TNB', 'Generate Beats stores header, bullets and joins');
+
+  // Split
+  let sp = P.approveStage(P.setBeats(chapterWith(1), [card('Loft and smog', 'Tom arrives at the loft and TNB shows him the purple haze over the street.', ['TNB', 'Nara'])]), 'break');
+  sp = P.allowBeatException(sp, sp.pipeline.beats[0].id, 'MULTI_JOIN');
+  sp = P.applyOutline(sp, [row(1)], maps);
+  sp = P.applyDraft(sp, sp.scenes[0].id, [line('Tom', 'Hi.')]);
+  const keptId = sp.pipeline.beats[0].id;
+  sp = P.splitBeat(sp, keptId);
+  const [b1, b2] = sp.pipeline.beats;
+  check(sp.pipeline.beats.length === 2 && b1.id === keptId && b1.bullets.join() === 'Tom arrives at the loft' && b2.bullets.join() === 'TNB shows him the purple haze over the street.', 'Split cuts a one-bullet card in two near the middle: ' + JSON.stringify([b1.bullets, b2.bullets]));
+  check(b1.header === 'Loft and smog' && b2.header === 'TNB shows him the purple haze', 'the first card keeps its header, the new card gets one from its own bullet');
+  check(b1.joins.join() === 'TNB' && b2.joins.join() === 'Nara' && !P.hasEx(b1, 'MULTI_JOIN'), 'a card with 2 joins hands the second to the new card');
+  check(sp.scenes.length === 1 && sp.scenes[0].beatId === keptId && sp.scenes[0].lines.length === 1 && P.beatsWithoutRow(sp).length === 1 && P.syncReport(sp)[0].ledger === 'stale', 'the scene and its lines stay with the first card; the new card has no scene yet');
+  const dense = P.setBeats(chapterWith(1), [card('Dense', ['One.', 'Two.', 'Three.'])]);
+  const halves = P.splitBeat(dense, dense.pipeline.beats[0].id).pipeline.beats;
+  check(halves.length === 2 && halves[0].bullets.join('|') === 'One.|Two.' && halves[1].bullets.join('|') === 'Three.', 'a card with several bullets hands its second half to the new card');
+  check(P.cutText('Mr. Washington yells about his roses. Tom apologizes anyway.')[0] === 'Mr. Washington yells about his roses.', 'the cut does not break at "Mr."');
   check(P.validateBreak(chapterWith(3)).warnings.some((w) => /target is 14 to 18/.test(w)), 'a beat count outside 14 to 18 is called out');
 }
 
@@ -228,7 +300,7 @@ console.log('\n# 4. Zero silent skips: mandatory sources and required inputs');
   await throws(() => RUN.runOutline({ api, vaultDocs: docs, chapters: [ch], chapter: P.approveStage(ch, 'break') }), /returned 1 rows for 3 beat cards/, 'an outline with the wrong number of rows is refused whole');
   globalThis.fetch = async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ beats: [{ text: 'Tom reaches the loft.' }, { text: 'On the airplane the flight attendant waves.' }] }) }] } }] }) });
   const br = await RUN.runBreak({ api, vaultDocs: docs, chapters: [ch], chapter: ch });
-  check(br.texts.length === 1 && br.droppedTransit === 1, 'in-transit beats are stripped in code and counted');
+  check(br.beats.length === 1 && br.droppedTransit === 1 && br.beats[0].bullets[0] === 'Tom reaches the loft.', 'in-transit beats are stripped in code and counted; an old-style text reply still becomes a card');
 }
 
 // ---------------------------------------------------------------------------
@@ -236,7 +308,7 @@ console.log('\n# 5. Stage 4 micro-context payload (no full-vault dump)');
 {
   const docs = realDocs();
   const vaultTokens = docs.reduce((n, d) => n + Math.ceil(d.content.length / 4), 0);
-  let ch = P.approveStage(chapterWith(2), 'break');
+  let ch = P.approveStage(setJoins(chapterWith(2), 1, ['Grace']), 'break');
   const cast = ['Tom', 'TNB', 'Grace', 'Rose', 'Deedee', 'Boppy'];
   ch = P.applyOutline(ch, [row(1), row(2, { who: cast.map((n) => ({ name: n, why: 'They came along.' })), join: 'Grace', mapId: 'jpark', wayfinding: 'Head to tomhouse' })], maps);
   ch = P.approveStage(ch, 'outline');
@@ -324,6 +396,68 @@ console.log('\n# 6. Stage 5A mechanical rules (code only)');
 }
 
 // ---------------------------------------------------------------------------
+console.log('\n# 6b. Allow Exception: creative guardrails are overridable, engine and canon locks are not');
+{
+  const long = (n) => Array.from({ length: n }, (_, i) => line(i % 2 ? 'TNB' : 'Tom', `Line ${i}.`));
+  let ch = fullChapter(3);
+  const [s0, s1, s2] = ch.scenes.map((x) => x.id);
+  const act = { ...line('', 'Tom squints at the hill.'), type: 'action', id: 'act1' };
+  const nar = { ...line('Narrator', 'Later that day.'), id: 'nar1' };
+  const set = (c, key, lines) => ({ ...c, scenes: c.scenes.map((x) => (x.id === key ? { ...x, lines } : x)) });
+  ch = set(ch, s0, [line('Tom', 'Hi.'), act, line('TNB', 'Hey.'), nar]);
+  ch = set(ch, s1, long(5));
+  ch = set(ch, s2, [{ ...line('TNB', 'That is HUGE!'), id: 'tnb1' }, { ...line('Nara', 'Woof.'), id: 'nara1' }, { ...line('Tom', 'x'.repeat(120) + ' —'), id: 'long1' }]);
+  let m = L.mechanicalCheck(ch, []);
+  const of = (code) => m.filter((e) => e.code === code);
+  check(of('ACTION_BAN')[0].ex === 'ACTION_LINE' && of('ACTION_BAN')[0].exScope === 'line' && of('NARRATOR_BAN')[0].ex === 'ACTION_LINE', 'manual action and narrator lines are overridable (on the line)');
+  check(of('LINE_BUDGET')[0].ex === 'LINE_BUDGET' && of('LINE_BUDGET')[0].exScope === 'scene', 'over the scene line budget is overridable (on the scene)');
+  check(['LONG', 'EM_DASH', 'NARA_SPEAKS', 'TNB_BANG', 'TNB_CAPS'].every((c) => of(c).length === 1 && of(c)[0].ex === null), 'over 115 characters, em dash, Nara speaking, TNB "!" and ALL-CAPS are hard locks with no override');
+  const hardBefore = m.filter((e) => !e.ex).length;
+  ch = P.allowLineException(ch, s0, 'act1', 'ACTION_LINE');
+  ch = P.allowLineException(ch, s0, 'nar1', 'ACTION_LINE');
+  ch = P.allowSceneException(ch, s1, 'LINE_BUDGET');
+  m = L.mechanicalCheck(ch, []);
+  check(m.every((e) => !e.ex) && m.length === hardBefore, 'approved exceptions no longer block 5A; the hard locks all remain');
+  ch = P.allowLineException(ch, s2, 'tnb1', 'ACTION_LINE');
+  ch = P.allowSceneException(ch, s2, 'LINE_BUDGET');
+  check(L.mechanicalCheck(ch, []).length === hardBefore, 'allowing something on a hard-lock line changes nothing: a hard lock cannot be overridden');
+  check(P.approvedExceptions(ch).filter((x) => x.sceneKey !== s2).length === 3, 'the approved exceptions are listed for Undo');
+
+  // nine lines (over the absolute cap) and a second 7 to 8 scene
+  let caps = fullChapter(3);
+  caps = set(caps, caps.scenes[0].id, long(9));
+  check(L.mechanicalCheck(caps, []).some((e) => e.code === 'LINE_CAP_HARD' && e.ex === 'LINE_BUDGET') && L.mechanicalCheck(P.allowSceneException(caps, caps.scenes[0].id, 'LINE_BUDGET'), []).length === 0, 'the 8-line cap is a line-budget guardrail too');
+  let twoLong = fullChapter(3);
+  twoLong = P.setTurningPoint(P.setTurningPoint(twoLong, twoLong.scenes[0].id, true), twoLong.scenes[1].id, true);
+  twoLong = set(set(twoLong, twoLong.scenes[0].id, long(8)), twoLong.scenes[1].id, long(7));
+  const m2 = L.mechanicalCheck(twoLong, []);
+  check(m2.length === 1 && m2[0].code === 'SECOND_LONG_SCENE' && m2[0].ex === 'EXTRA_TURNING', 'a second 7 to 8 line scene is an overridable guardrail');
+  twoLong = P.allowSceneException(twoLong, twoLong.scenes[1].id, 'EXTRA_TURNING');
+  check(L.mechanicalCheck(twoLong, []).length === 0 && !P.validateOutline(twoLong, maps).errors.some((e) => /Turning Point/.test(e)), 'allowed once on the scene, it clears in 5A and in Stage 2');
+
+  // the Writer and the Checker are told, and code protects the approved lines
+  const docs = realDocs();
+  const pay = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: s0, dials: C.DEFAULT_DIALS, bannedWords: [] });
+  check(pay.sections.some((x) => x.key === 'exceptions') && /APPROVED EXCEPTIONS/.test(pay.prompt) && /L2 is an action line written by hand and approved\. Keep it exactly as it is\./.test(pay.prompt) && /L4 is a narrator line/.test(pay.prompt), 'Stage 4 payload carries the approved exceptions of the scene');
+  check(/Honor every one of them\. Never undo, cut or "fix" one\./.test(pay.prompt), 'the Writer is told to honor them');
+  const pay1 = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: s1, dials: C.DEFAULT_DIALS, bannedWords: [] });
+  check(/APPROVED EXCEPTION to run over it \(it has 5\)\. Never cut lines to fit the budget\./.test(pay1.prompt) && /runs 5 spoken lines, over its 2 to 4 line budget/.test(pay1.prompt) && !/Never more than 4\./.test(pay1.prompt), 'an approved line-budget exception replaces the hard budget rule in the Writer prompt');
+  const fc = fullChapter(2);
+  const clean = RUN.scenePayload({ vaultDocs: docs, chapter: fc, sceneKey: fc.scenes[0].id, dials: C.DEFAULT_DIALS, bannedWords: [] });
+  check(!/APPROVED EXCEPTIONS/.test(clean.prompt) && !clean.sections.some((x) => x.key === 'exceptions'), 'a scene with no exception sends no exception block');
+  const sc0 = ch.scenes[0];
+  const audit = PR.buildAuditPrompt({ scene: sc0, state: P.chainStates(ch, P.priorOf(ch))[0], facts: 'facts', exceptions: P.exceptionNotes(ch, sc0) });
+  check(/NEVER report an approved exception as a problem/.test(audit) && /=== APPROVED EXCEPTIONS ===/.test(audit) && /L4 is a narrator line/.test(audit), 'Stage 5B is told never to flag an approved exception');
+  const rw = PR.buildRewritePrompt({ payload: pay, scene: sc0 });
+  check(/L2 \[LOCKED: APPROVED EXCEPTION\]/.test(rw) && /L1 \[OPEN\]/.test(rw) && /L4 \[LOCKED: APPROVED EXCEPTION\]/.test(rw), 'a rewrite marks approved lines as locked');
+  const after = P.applyLinePatches(ch, s0, [{ lineNumber: 1, speaker: 'Tom', mood: 'none', text: 'Hello there.' }, { lineNumber: 2, speaker: 'Tom', mood: 'none', text: 'REVERTED' }, { lineNumber: 4, speaker: 'Tom', mood: 'none', text: '' }]);
+  const texts = after.scenes[0].lines.map((x) => x.text);
+  check(texts.join('|') === 'Hello there.|Tom squints at the hill.|Hey.|Later that day.', 'code never lets a rewrite change or delete an approved line: ' + texts.join('|'));
+  check(P.hasEx(after.scenes[0].lines[1], 'ACTION_LINE'), 'the approval stays on the line through a rewrite');
+  check(P.syncReport(P.allowSceneException(fc, fc.scenes[0].id, 'LINE_BUDGET')).every((r) => r.draft === 'drafted'), 'approving an exception never makes anything Out of Sync');
+}
+
+// ---------------------------------------------------------------------------
 console.log('\n# 7. Older project files still load');
 {
   const oldScene = (i, lines) => ({
@@ -340,7 +474,7 @@ console.log('\n# 7. Older project files still load');
   const ch = st.chapters[0];
   check(ch.scenes.length === 2 && ch.scenes[0].lines.length === 2 && ch.scenes[0].lines[1].text === 'He waves.', 'every old scene and line is kept');
   check(ch.scenes[0].lines[0].text === 'Tata is here.', 'the Tata spelling fix still runs');
-  check(ch.pipeline.beats.length === 2 && ch.scenes[0].beatId === ch.pipeline.beats[0].id && ch.pipeline.beats[0].text === 'Old beat 1 second part', 'each old scene becomes one beat card and one row');
+  check(ch.pipeline.beats.length === 2 && ch.scenes[0].beatId === ch.pipeline.beats[0].id && ch.pipeline.beats[0].header === 'Old 1' && ch.pipeline.beats[0].bullets.join('|') === 'Old beat 1|second part', 'each old scene becomes one beat card (title as header, its beats as bullets) and one row');
   check(P.speakersOf(ch.scenes[0]).join() === 'Tom,Grace' && P.ledgerOf(ch.scenes[0]).wayfinding === 'Walk to the pond' && ch.scenes[0].mapId === 'town', 'the old scene fields fill the row');
   check(P.budgetOf(ch.scenes[1]).max === 8 && P.budgetOf(ch.scenes[0]).max === 6, 'old line counts become budgets (8 only on the flagged turning point)');
   const rep = P.syncReport(ch);
@@ -353,6 +487,35 @@ console.log('\n# 7. Older project files still load');
   check(JSON.stringify(again.chapters[0].pipeline.beats) === JSON.stringify(ch.pipeline.beats) && again.chapters[0].scenes[0].draftSig === ch.scenes[0].draftSig, 'loading a current save changes nothing (the upgrade runs once)');
   const edited = P.updateBeat(ch, ch.pipeline.beats[0].id, 'A rewritten beat.');
   check(P.syncReport(edited)[0].draft === 'stale' && edited.scenes[0].lines.length === 2, 'after the upgrade, an upstream edit flags the old dialogue Out of Sync and keeps it');
+  // a save from the first pipeline build (cards held one `text`, rows held one `join`)
+  // Build a finished chapter, then write it down the way the first build saved it. The summary and draft signatures are
+  // left exactly as they are: they must still match after the upgrade.
+  let v1 = P.approveStage(setJoins(chapterWith(3), 0, ['TNB']), 'break');
+  v1 = P.approveStage(P.applyOutline(v1, [row(1), row(2, { mapId: 'jpark' }), row(3, { mapId: 'jpark' })], maps), 'outline');
+  const oldText = (i) => `Old paragraph card ${i + 1}. It runs on for a second sentence.`;
+  v1 = { ...v1, scenes: v1.scenes.map((sc, i) => ({ ...sc, ledger: { ...sc.ledger, singleBeat: `Beat ${i + 1} lands.` } })) };
+  for (const sc of v1.scenes) v1 = P.applySummary(v1, sc.id, 'A summary.');
+  v1 = P.approveStage(v1, 'functional');
+  for (const sc of v1.scenes) v1 = P.applyDraft(v1, sc.id, [line('Tom', 'Hi.'), line('TNB', 'Hey.')]);
+  const oldSig = (t) => P.sig(String(t).replace(/\s+/g, ' ').trim());
+  const v1Old = {
+    ...v1,
+    pipeline: { ...v1.pipeline, beats: v1.pipeline.beats.map((b, i) => ({ id: b.id, text: oldText(i) })) },
+    scenes: v1.scenes.map((sc, i) => {
+      const { joins, ...rest } = sc.ledger;
+      return { ...sc, ledger: { ...rest, join: joins[0] || 'None' }, ledgerSig: oldSig(oldText(i)) };
+    }),
+  };
+  const up = S.normalizeChaptersOnLoad([JSON.parse(JSON.stringify(v1Old))])[0];
+  const ub = up.pipeline.beats[0];
+  check(ub.header === 'Scene 1' && ub.bullets.join() === 'Old paragraph card 1. It runs on for a second sentence.' && ub.joins.join() === 'TNB' && ub.text === undefined, 'an older paragraph card becomes a header (its scene title) and one bullet, and keeps its row\'s join');
+  check(P.syncReport(up).every((r) => r.ledger === 'ok') && up.scenes[0].ledger.join === undefined && up.scenes[0].ledger.joins.join() === 'TNB', 'its row stays in step (nothing turns Out of Sync because of the upgrade)');
+  check(P.syncReport(up).every((r) => r.summary === 'ok' && r.draft === 'drafted'), 'summaries and drafts stay in step too');
+  check(P.stageStatus(up).functional === 'approved' && P.stageStatus(up).outline === 'approved', 'and the approvals stand');
+  const ups = P.splitBeat(up, ub.id).pipeline.beats;
+  check(ups[0].bullets.join() === 'Old paragraph card 1.' && ups[1].bullets.join() === 'It runs on for a second sentence.', 'Split takes a migrated paragraph card apart at the sentence');
+  check(JSON.stringify(S.normalizeChaptersOnLoad([JSON.parse(JSON.stringify(up))])[0].pipeline.beats) === JSON.stringify(up.pipeline.beats), 'the card upgrade runs once');
+
   const fresh = S.createInitialState();
   check(fresh.chapters.length === 21 && fresh.chapters.every((c) => c.pipeline && c.pipeline.beats.length === 0), 'a new project has 21 chapters, each with an empty pipeline');
 

@@ -2,9 +2,22 @@
 //   5A Mechanical Check (code only, instant), 5B Logic & Continuity Audit (fresh context), 5C Comedy & Warmth Punch-Up (optional).
 import React, { useState } from 'react';
 import { CheckCircle2, ShieldCheck, Wand2, Sparkles, Check, X, Lock, AlertCircle } from 'lucide-react';
-import { Btn, GateBanner, EmptyState, AutoText, INPUT } from './ui.jsx';
-import { MAX_LINE_CHARS } from '../lib/constants.js';
-import { roomLabel, generateGate, applyAudit, applyLinePatches, markDraftSynced, setPunchUp, acceptPunchUp, linesSig } from '../lib/pipeline.js';
+import { Btn, GateBanner, EmptyState, AutoText, INPUT, ExceptionPill } from './ui.jsx';
+import { MAX_LINE_CHARS, EXCEPTIONS } from '../lib/constants.js';
+import {
+  roomLabel,
+  generateGate,
+  applyAudit,
+  applyLinePatches,
+  markDraftSynced,
+  setPunchUp,
+  acceptPunchUp,
+  linesSig,
+  approvedExceptions,
+  allowBeatException,
+  allowSceneException,
+  allowLineException,
+} from '../lib/pipeline.js';
 import { runAudit, runRewrite, runPunchUp } from '../lib/runners.js';
 
 const SUBS = [
@@ -71,16 +84,42 @@ function ReadLines({ lines, flagged = new Set() }) {
 // ---------------------------------------------------------------------------
 // 5A: Mechanical Check. Zero AI. Only scenes with hard errors are listed.
 // ---------------------------------------------------------------------------
+// The approved exceptions of the chapter, each with Undo. They are not errors and block nothing.
+function ApprovedList({ ctx }) {
+  const list = approvedExceptions(ctx.chapter);
+  if (!list.length) return null;
+  const undo = (x) =>
+    ctx.apply((ch) =>
+      x.scope === 'beat' ? allowBeatException(ch, x.beatId, x.code, false) : x.scope === 'scene' ? allowSceneException(ch, x.sceneKey, x.code, false) : allowLineException(ch, x.sceneKey, x.lineId, x.code, false)
+    );
+  return (
+    <section className="max-w-3xl mx-auto rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 space-y-2" data-testid="approved-exceptions">
+      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Approved exceptions ({list.length}): not counted as errors</p>
+      <ul className="space-y-1.5">
+        {list.map((x, i) => (
+          <li key={i} className="flex flex-wrap items-center gap-2 text-xs text-slate-300" data-testid="approved-exception">
+            <span className="font-mono text-[10px] text-indigo-300">{x.where}</span>
+            <ExceptionPill label={EXCEPTIONS[x.code] || x.code} onUndo={() => undo(x)} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Mechanical({ ctx }) {
   const { chapter, mech } = ctx;
   if (mech.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-10 text-center space-y-2" data-testid="all-clear">
-        <CheckCircle2 className="w-10 h-10 mx-auto text-emerald-400" />
-        <p className="text-base font-bold text-emerald-200">All Clear</p>
-        <p className="text-xs text-emerald-200/70">
-          Every drafted line passes the mechanical rules: {MAX_LINE_CHARS} characters or fewer, no em dashes, no narrator or action boxes, no speaker twice in a row, TNB and Nara rules, and the scene line caps.
-        </p>
+      <div className="space-y-4">
+        <div className="max-w-2xl mx-auto bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-10 text-center space-y-2" data-testid="all-clear">
+          <CheckCircle2 className="w-10 h-10 mx-auto text-emerald-400" />
+          <p className="text-base font-bold text-emerald-200">All Clear</p>
+          <p className="text-xs text-emerald-200/70">
+            Every drafted line passes the mechanical rules: {MAX_LINE_CHARS} characters or fewer, no em dashes, no narrator or action boxes, no speaker twice in a row, TNB and Nara rules, and the scene line caps.
+          </p>
+        </div>
+        <ApprovedList ctx={ctx} />
       </div>
     );
   }
@@ -93,12 +132,13 @@ function Mechanical({ ctx }) {
   }
   const editLine = (sceneKey, lineId, patch) =>
     ctx.apply((ch) => ({ ...ch, scenes: ch.scenes.map((s) => (s.id === sceneKey ? { ...s, lines: s.lines.map((l) => (l.id === lineId ? { ...l, ...patch } : l)) } : s)) }));
+  const allow = (e) => ctx.apply((ch) => (e.exScope === 'line' ? allowLineException(ch, e.sceneKey, e.lineId, e.ex, true) : allowSceneException(ch, e.sceneKey, e.ex, true)));
   const removeLine = (sceneKey, lineId) => ctx.apply((ch) => ({ ...ch, scenes: ch.scenes.map((s) => (s.id === sceneKey ? { ...s, lines: s.lines.filter((l) => l.id !== lineId) } : s)) }));
 
   return (
     <div className="max-w-3xl mx-auto space-y-4" data-testid="mech-list">
       <p className="text-xs text-slate-400">
-        <strong className="text-rose-300" data-testid="mech-count">{mech.length}</strong> hard error{mech.length === 1 ? '' : 's'} in {groups.length} scene{groups.length === 1 ? '' : 's'}. Fix each line here; the list updates as you type.
+        <strong className="text-rose-300" data-testid="mech-count">{mech.length}</strong> to clear in {groups.length} scene{groups.length === 1 ? '' : 's'}. Fix each line here; the list updates as you type. Red is an engine or canon lock. Yellow is a creative guardrail you may allow.
       </p>
       {groups.map((g) => {
         const scene = chapter.scenes.find((s) => s.id === g.sceneKey);
@@ -115,7 +155,7 @@ function Mechanical({ ctx }) {
               const line = scene.lines[idx];
               if (!line) return null;
               return (
-                <div key={lineId} className="rounded-lg border border-rose-500/30 bg-slate-950/60 p-3 space-y-2" data-testid="mech-line">
+                <div key={lineId} className={`rounded-lg border bg-slate-950/60 p-3 space-y-2 ${errs.every((e) => e.ex) ? 'border-amber-500/40' : 'border-rose-500/30'}`} data-testid="mech-line">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300">L{idx + 1}</span>
                     <input className={`${INPUT} !w-28 !py-1 !text-xs font-semibold`} value={line.speaker} onChange={(e) => editLine(g.sceneKey, lineId, { speaker: e.target.value })} aria-label="Speaker" data-testid="mech-speaker" />
@@ -130,8 +170,13 @@ function Mechanical({ ctx }) {
                   <AutoText value={line.text} onChange={(v) => editLine(g.sceneKey, lineId, { text: v })} data-testid="mech-text" />
                   <ul className="space-y-0.5">
                     {errs.map((e, i) => (
-                      <li key={i} className="flex items-start gap-1.5 text-[11px] text-rose-300" data-testid="mech-error" data-code={e.code}>
-                        <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" /> {e.message}
+                      <li key={i} className={`flex flex-wrap items-start gap-1.5 text-[11px] ${e.ex ? 'text-amber-300' : 'text-rose-300'}`} data-testid="mech-error" data-code={e.code} data-overridable={Boolean(e.ex)}>
+                        <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" /> <span className="flex-1 min-w-[12rem]">{e.message}</span>
+                        {e.ex && (
+                          <button type="button" onClick={() => allow(e)} className="shrink-0 px-2 py-0.5 rounded-md border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 font-semibold text-amber-100" data-testid="allow-exception">
+                            Allow Exception
+                          </button>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -141,6 +186,7 @@ function Mechanical({ ctx }) {
           </section>
         );
       })}
+      <ApprovedList ctx={ctx} />
     </div>
   );
 }

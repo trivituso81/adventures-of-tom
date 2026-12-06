@@ -24,12 +24,14 @@ export function lintLine(line, activeBannedWords) {
   if (speakerLower === 'narrator') {
     warnings.push({
       code: 'NARRATOR_BAN',
+      ex: 'ACTION_LINE',
       severity: 'error',
       message: 'Narrator lines are banned (spoken dialogue only). Delete this line and let a spoken line carry the beat',
     });
   } else if (type === 'action') {
     warnings.push({
       code: 'ACTION_BAN',
+      ex: 'ACTION_LINE',
       severity: 'error',
       message:
         speakerLower === 'nara'
@@ -149,11 +151,14 @@ export function lintLine(line, activeBannedWords) {
   return warnings;
 }
 
-// Deterministic linter for a whole generated scene. Returns [{ lineIndex (0-based), speaker, code, message }].
+// Deterministic linter for a whole generated scene. Returns [{ lineIndex (0-based), speaker, code, message, ex }].
+// `ex` is set on a creative guardrail the user may override (Allow Exception): 'ACTION_LINE' on a narrator or action line
+// (approved on the line), 'LINE_BUDGET' and 'EXTRA_TURNING' on the line caps (approved on the scene). Engine and canon
+// locks (over 115 characters, em dashes, Nara speaking, TNB "!" or ALL-CAPS) never carry one.
 export function lintScene(lines, activeBannedWords, opts = {}) {
   const errors = [];
-  const push = (idx, line, code, message) =>
-    errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message });
+  const push = (idx, line, code, message, ex = null) =>
+    errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message, ex });
 
   const banned = [...new Set([...(activeBannedWords || []), ...DEPRECATED_TERMS])]
     .map((w) => w.trim())
@@ -235,7 +240,7 @@ export function lintScene(lines, activeBannedWords, opts = {}) {
         w.severity === 'error' &&
         ['LONG', 'NARA_SPEAKS', 'MOOD_COMBO', 'MOOD_INVALID', 'TATA', 'NARRATOR_BAN', 'ACTION_BAN'].includes(w.code)
       ) {
-        push(idx, line, w.code, w.message);
+        push(idx, line, w.code, w.message, w.ex || null);
       }
     }
   });
@@ -250,14 +255,14 @@ export function lintScene(lines, activeBannedWords, opts = {}) {
   const budgetMax = Number(opts.budgetMax) || BUDGETS.standard.max;
   if (spokenCount > LINE_CAP_CEILING) {
     const at = spokenIdx[LINE_CAP_CEILING];
-    push(at, lines[at], 'LINE_CAP_HARD', `Scene has ${spokenCount} spoken lines. No scene may go above ${LINE_CAP_CEILING}. Cut from this line down.`);
+    push(at, lines[at], 'LINE_CAP_HARD', `Scene has ${spokenCount} spoken lines. No scene goes above ${LINE_CAP_CEILING}. Cut from this line down.`, 'LINE_BUDGET');
   } else if (spokenCount > budgetMax) {
     const at = spokenIdx[budgetMax];
-    push(at, lines[at], 'LINE_BUDGET', `Scene has ${spokenCount} spoken lines and its Line Budget is ${budgetMax}. Cut from this line down, or raise the budget in Stage 2.`);
+    push(at, lines[at], 'LINE_BUDGET', `Scene has ${spokenCount} spoken lines and its Line Budget is ${budgetMax}. Cut from this line down, or raise the budget in Stage 2.`, 'LINE_BUDGET');
   }
   if (spokenCount >= BUDGETS.turning.min && spokenCount <= LINE_CAP_CEILING && opts.extraLong) {
     const at = spokenIdx[BUDGETS.major.max];
-    push(at, lines[at], 'SECOND_LONG_SCENE', `Scene has ${spokenCount} spoken lines, but another scene in this chapter already runs 7 to 8. Only one scene per chapter may. Cut to ${BUDGETS.major.max} or fewer.`);
+    push(at, lines[at], 'SECOND_LONG_SCENE', `Scene has ${spokenCount} spoken lines, but another scene in this chapter already runs 7 to 8. Only one scene per chapter may. Cut to ${BUDGETS.major.max} or fewer.`, 'EXTRA_TURNING');
   }
 
   return errors;
@@ -276,6 +281,9 @@ export function sceneBudgetMax(scene) {
   return b.max;
 }
 
+const allowed = (obj, code) => Boolean(obj && obj.exceptions && obj.exceptions[code]);
+
+// An error with an approved exception is left out: it no longer blocks Stage 5A (or anything else).
 export function mechanicalCheck(chapter, activeBannedWords) {
   const out = [];
   let longSeen = false;
@@ -287,15 +295,20 @@ export function mechanicalCheck(chapter, activeBannedWords) {
     const errors = lintScene(lines, activeBannedWords, { budgetMax: sceneBudgetMax(scene), extraLong: isLong && longSeen });
     if (isLong) longSeen = true;
     for (const e of errors) {
+      const line = lines[e.lineIndex];
+      const scope = e.ex === 'ACTION_LINE' ? 'line' : e.ex ? 'scene' : null;
+      if (scope && allowed(scope === 'line' ? line : scene, e.ex)) continue;
       out.push({
         sceneKey: scene.id,
         sceneId: scene.sceneId,
         title: scene.title,
-        lineId: lines[e.lineIndex]?.id || '',
+        lineId: line?.id || '',
         lineIndex: e.lineIndex,
         speaker: e.speaker,
         code: e.code,
         message: e.message,
+        ex: e.ex || null,
+        exScope: scope,
       });
     }
   }

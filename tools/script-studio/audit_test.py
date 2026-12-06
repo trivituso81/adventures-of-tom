@@ -51,13 +51,13 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_context(viewport={'width': 1280, 'height': 1000}).new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route('**/generativelanguage.googleapis.com/**', handler)
-    pg.goto(URL)
     # an old save that still names gemini-2.5-pro, plus a stale old-format report that must not crash
     seed = {'activeChapterId': 'ch1', 'activeSceneId': 's1', 'chapters': chapters(),
             'settings': {'apiKey': 'k', 'genModelPreset': 'gemini-2.5-pro', 'auditModelPreset': 'gemini-2.5-pro'},
             'auditReports': {'trajectory': {'ch1': {'overallStatus': 'PASS', 'summary': 'old'}}, 'storyline': {'ch1': {'overallStatus': 'PASS', 'summary': 'old'}}}}
-    pg.evaluate('s => localStorage.setItem("aot_script_studio_state_v2", JSON.stringify(s))', seed)
-    pg.reload(); pg.wait_for_timeout(1200)
+    # seeded before the page's own scripts run (set behind a running page, the app's own save can win the race)
+    pg.add_init_script("if(!sessionStorage.getItem('__s')){localStorage.setItem('aot_script_studio_state_v2', %s);sessionStorage.setItem('__s','1')}" % json.dumps(json.dumps(seed)))
+    pg.goto(URL); pg.wait_for_timeout(1200)
     pg.get_by_test_id('nav-settings').click(); pg.wait_for_timeout(300)
     sels = pg.locator('select')
     vals = []
@@ -73,11 +73,11 @@ with sync_playwright() as p:
     check(pg.get_by_role('button', name='Chapter Coherence Audit').count() == 1 and pg.get_by_role('button', name='Cross-Chapter Tie-In Audit').count() == 1, 'buttons renamed')
     check(pg.get_by_text('Nothing to fix').count() == 0, 'old-format stored report is ignored without a crash')
 
-    pg.get_by_role('button', name='Chapter Coherence Audit').click(); pg.wait_for_timeout(1500)
+    pg.get_by_role('button', name='Chapter Coherence Audit').click(); pg.wait_for_function('() => document.querySelector("main").innerText.includes("Chapter Coherence Report Card")', timeout=15000); pg.wait_for_timeout(300)
     s = [r for r in reqs if r[0] == 'story'][0]
     check(s[1].get('temperature') == 0.2 and s[3] == 'gemini-4-carbon', 'storyline: temp 0.2 on the Audit model (carbon)')
     check('=== story-thread.md ===' in s[2] and '=== canon-and-characters.md ===' in s[2], 'storyline sends story-thread and canon')
-    check('Orange cube appears' in s[2] and 'Coin found' in s[2] and 'Cube grows' not in s[2] and 'SINGLE BEAT: Orange cube appears' in s[2], 'storyline sends only the active chapter scene rows (built from the old save)')
+    check('Orange cube appears' in s[2] and 'Coin found' in s[2] and 'Cube grows' not in s[2] and 'SINGLE BEAT: ch1_s1: Orange cube appears' in s[2], 'storyline sends only the active chapter scene rows (built from the old save)')
     check('comedy-bible' not in s[2], 'storyline leaves out other docs')
     txt = pg.locator('main').inner_text()
     check('Chapter Coherence Report Card' in txt and '6/10' in txt, 'report card shows the 1-10 score')

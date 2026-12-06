@@ -48,7 +48,7 @@ with sync_playwright() as p:
     st = json.loads(pg.evaluate("localStorage.getItem('%s')" % KEY)); ch = st['chapters'][0]
     check('5 lines kept' in T('toast').inner_text(), 'importing an old project file reports the lines kept: %s' % T('toast').inner_text())
     check([len(s['lines']) for s in ch['scenes']] == [3, 2] and ch['scenes'][0]['lines'][2]['text'] == "That wasn't food. Sit.", 'every old scene and line is there')
-    check(len(ch['pipeline']['beats']) == 2 and ch['scenes'][0]['beatId'] == ch['pipeline']['beats'][0]['id'] and ch['pipeline']['beats'][0]['text'] == 'Deedee hands Tom a muffin', 'each old scene became one beat card and one scene row')
+    check(len(ch['pipeline']['beats']) == 2 and ch['scenes'][0]['beatId'] == ch['pipeline']['beats'][0]['id'] and ch['pipeline']['beats'][0].get('bullets') == ['Deedee hands Tom a muffin'] and ch['pipeline']['beats'][0].get('header') and 'text' not in ch['pipeline']['beats'][0], 'each old scene became one beat card and one scene row')
     check(ch['scenes'][0]['ledger']['wayfinding'] == 'Walk to the pond' and [w['name'] for w in ch['scenes'][0]['ledger']['who']] == ['Deedee', 'Tom'], 'old speakers and segue fill the row')
     check(st['settings']['apiKey'] == 'my-key' and st['settings']['bannedWords'] == ['amber', 'camera'], 'the browser keeps its API key; the file\'s settings load')
     check(sum(1 for d in st['vaultDocs'] if d['content'].strip()) == 7, 'the file had an empty Reference Library: the 7 hosted docs fill it at once')

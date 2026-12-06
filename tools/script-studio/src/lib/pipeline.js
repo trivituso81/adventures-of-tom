@@ -8,7 +8,7 @@
 // (`ledgerSig`, `summarySig`, `draftSig`, `audit.sig`). When the upstream input changes, the signature no longer
 // matches and that scene (and only that scene) shows Out of Sync downstream. Nothing is ever deleted by an upstream edit.
 
-import { BUDGETS, STAGES, isTransitText, QUICK_CAST } from './constants.js';
+import { BUDGETS, STAGES, isTransitText, BEAT_HEADER_WORDS, BEAT_BULLETS_MAX, BEAT_BULLET_WORDS } from './constants.js';
 import { uid } from './util.js';
 
 export const PIPELINE_VERSION = 1;
@@ -80,7 +80,7 @@ export function emptyPipeline() {
 }
 
 export function emptyLedger() {
-  return { who: [], singleBeat: '', join: 'None', budget: 'standard', wayfinding: '', newFacts: [], leaves: [] };
+  return { who: [], singleBeat: '', joins: [], budget: 'standard', wayfinding: '', newFacts: [], leaves: [] };
 }
 
 export function ledgerOf(scene) {
@@ -88,7 +88,7 @@ export function ledgerOf(scene) {
   return {
     who: Array.isArray(l.who) ? l.who.map((w) => ({ name: norm(w?.name), why: norm(w?.why) })).filter((w) => w.name) : [],
     singleBeat: String(l.singleBeat || ''),
-    join: norm(l.join) || 'None',
+    joins: normJoins(l.joins !== undefined ? l.joins : l.join),
     budget: BUDGETS[l.budget] ? l.budget : 'standard',
     wayfinding: String(l.wayfinding || ''),
     newFacts: splitLines(l.newFacts),
@@ -139,6 +139,120 @@ export function budgetOf(scene) {
 }
 
 // ---------------------------------------------------------------------------
+// Beat cards (Stage 1). A card is an index card: a short header, 1 to 2 terse bullets, and a Party Join list.
+// ---------------------------------------------------------------------------
+
+const wordsOf = (t) => norm(t).split(' ').filter(Boolean);
+
+// Names from a list or from the old single `join` text ("None" is nobody).
+export function normJoins(v) {
+  const list = Array.isArray(v) ? v : String(v || '').split(/,|&|\+|\band\b/i);
+  return uniqNames(list.map((x) => norm(x)).filter((x) => x && !/^(none|no one|nobody|n\/a|-)$/i.test(x)));
+}
+
+// A short header cut from a line of prose (used only when an older card or scene has no header of its own).
+export function headerFrom(text, max = BEAT_HEADER_WORDS) {
+  const first = String(text || '').split(/[.;:!?]/)[0];
+  return wordsOf(first).slice(0, max).join(' ').replace(/[,\s]+$/, '');
+}
+
+export function beatBullets(beat) {
+  return (Array.isArray(beat?.bullets) ? beat.bullets : []).map(norm).filter(Boolean);
+}
+
+export function beatJoins(beat) {
+  return normJoins(beat?.joins);
+}
+
+// The card as one line of text (for prompts and for a row made by hand).
+export function beatText(beat) {
+  return [norm(beat?.header), beatBullets(beat).join(' ')].filter(Boolean).join(': ');
+}
+
+export function makeBeat(init = {}, id = null) {
+  const src = typeof init === 'string' ? { bullets: init ? [init] : [], header: headerFrom(init) } : init || {};
+  return {
+    id: id || src.id || uid('beat'),
+    header: String(src.header || ''),
+    bullets: Array.isArray(src.bullets) ? src.bullets.map((x) => String(x || '')) : [],
+    joins: normJoins(src.joins),
+    exceptions: { ...(src.exceptions || {}) },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Approved exceptions. A creative guardrail (see EXCEPTIONS) can be overridden with one click; the approval is stored
+// on the card, the scene or the line it is about, and can be undone.
+// ---------------------------------------------------------------------------
+
+export function hasEx(obj, code) {
+  return Boolean(obj && obj.exceptions && obj.exceptions[code]);
+}
+
+function setEx(obj, code, on) {
+  const exceptions = { ...(obj.exceptions || {}) };
+  if (on) exceptions[code] = new Date().toISOString();
+  else delete exceptions[code];
+  return { ...obj, exceptions };
+}
+
+export function allowBeatException(chapter, beatId, code, on = true) {
+  return { ...chapter, pipeline: { ...chapter.pipeline, beats: chapter.pipeline.beats.map((b) => (b.id === beatId ? setEx(b, code, on) : b)) } };
+}
+
+export function allowSceneException(chapter, sceneKey, code, on = true) {
+  return { ...chapter, scenes: chapter.scenes.map((s) => (s.id === sceneKey ? setEx(s, code, on) : s)) };
+}
+
+export function allowLineException(chapter, sceneKey, lineId, code, on = true) {
+  return { ...chapter, scenes: chapter.scenes.map((s) => (s.id === sceneKey ? { ...s, lines: s.lines.map((l) => (l.id === lineId ? setEx(l, code, on) : l)) } : s)) };
+}
+
+// A line the AI must leave alone: locked by the user, or a hand-written action or narrator line with an approved exception.
+export function isProtectedLine(line) {
+  return Boolean(line?.locked) || hasEx(line, 'ACTION_LINE');
+}
+
+// The approved exceptions of one scene, as plain sentences for the Writer (Stage 4) and the Logic Checker (Stage 5B).
+export function exceptionNotes(chapter, scene) {
+  const notes = [];
+  const beat = (chapter?.pipeline?.beats || []).find((b) => b.id === scene?.beatId);
+  const l = ledgerOf(scene);
+  if (l.joins.length > 1 && hasEx(beat, 'MULTI_JOIN')) notes.push(`${l.joins.join(' and ')} all join the party in this one scene. More than one join here is approved.`);
+  const count = (scene?.lines || []).filter((x) => (x.type || 'dialogue') === 'dialogue').length;
+  const b = budgetOf(scene);
+  if (hasEx(scene, 'LINE_BUDGET')) {
+    notes.push(
+      count > b.max
+        ? `This scene runs ${count} spoken lines, over its ${b.min} to ${b.max} line budget. That length is approved: keep it, never cut lines to fit the budget.`
+        : `This scene may run over its ${b.min} to ${b.max} line budget when it needs to. That is approved.`
+    );
+  }
+  if (hasEx(scene, 'EXTRA_TURNING')) notes.push('This scene is an approved extra turning point: it may run 7 to 8 spoken lines although another scene of the chapter already does.');
+  (scene?.lines || []).forEach((ln, i) => {
+    if (!hasEx(ln, 'ACTION_LINE')) return;
+    const kind = String(ln.speaker || '').trim().toLowerCase() === 'narrator' ? 'narrator' : 'action';
+    notes.push(`L${i + 1} is ${kind === 'action' ? 'an action' : 'a narrator'} line written by hand and approved. Keep it exactly as it is.`);
+  });
+  return notes;
+}
+
+// Every approved exception of a chapter, for the list with Undo in Stage 5A.
+export function approvedExceptions(chapter) {
+  const out = [];
+  (chapter?.pipeline?.beats || []).forEach((b, i) => {
+    for (const code of Object.keys(b.exceptions || {})) out.push({ scope: 'beat', code, beatId: b.id, where: `Beat ${i + 1}${norm(b.header) ? `: ${norm(b.header)}` : ''}` });
+  });
+  for (const sc of chapter?.scenes || []) {
+    for (const code of Object.keys(sc.exceptions || {})) out.push({ scope: 'scene', code, sceneKey: sc.id, where: `${sc.sceneId}${sc.title ? `: ${sc.title}` : ''}` });
+    (sc.lines || []).forEach((ln, i) => {
+      for (const code of Object.keys(ln.exceptions || {})) out.push({ scope: 'line', code, sceneKey: sc.id, lineId: ln.id, where: `${sc.sceneId} L${i + 1}` });
+    });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // Upgrade of older saves (chapters that have scenes but no pipeline)
 // ---------------------------------------------------------------------------
 
@@ -149,9 +263,10 @@ function legacyBudget(sc) {
   return sc?.turningPoint ? 'turning' : 'major';
 }
 
-function legacyBeatText(sc) {
-  const beats = (sc.mandatoryBeats || []).map(norm).filter(Boolean);
-  return beats.join(' ') || norm(sc.title) || norm(sc.sceneId);
+function legacyBeat(sc) {
+  const bullets = (sc.mandatoryBeats || []).map(norm).filter(Boolean);
+  const title = norm(sc.title) || norm(sc.sceneId);
+  return makeBeat({ header: wordsOf(title).slice(0, BEAT_HEADER_WORDS).join(' ') || headerFrom(bullets[0]), bullets: bullets.length ? bullets : [title] });
 }
 
 // Idempotent. Old project files load with every scene and every line kept; each old scene becomes one Beat Card and one row.
@@ -165,17 +280,36 @@ export function ensurePipeline(chapter) {
       ...emptyPipeline(),
       ...chapter.pipeline,
       prior: { ...emptyPrior(), ...(chapter.pipeline.prior || {}) },
-      beats: (chapter.pipeline.beats || []).map((b) => ({ id: b.id || uid('beat'), text: String(b.text || '') })),
       approved: { break: false, outline: false, functional: false, ...(chapter.pipeline.approved || {}) },
     };
-    scenes = scenesIn.map((sc) => ({ ...newScene({ ...chapter, scenes: [] }, null), ...sc, ledger: { ...emptyLedger(), ...(sc.ledger || {}) } }));
+    // Cards saved before the index-card format held one `text`. Such a card becomes a header and one bullet (Split takes
+    // it apart in one click), keeps its row's join, and its row stays in step (the signature is stamped again).
+    const restamp = new Map();
+    pipeline.beats = (chapter.pipeline.beats || []).map((b) => {
+      if (b.header !== undefined || b.bullets !== undefined) return makeBeat(b, b.id || uid('beat'));
+      const text = String(b.text || '');
+      const row = scenesIn.find((sc) => sc.beatId === b.id);
+      const title = norm(row?.title);
+      const nb = makeBeat(
+        { header: title ? wordsOf(title).slice(0, BEAT_HEADER_WORDS).join(' ') : headerFrom(text), bullets: norm(text) ? [norm(text)] : [], joins: normJoins(row?.ledger?.joins !== undefined ? row.ledger.joins : row?.ledger?.join) },
+        b.id || uid('beat')
+      );
+      restamp.set(nb.id, [sig(norm(text)), ledgerInputSig(nb)]);
+      return nb;
+    });
+    scenes = scenesIn.map((sc) => {
+      const { join: oldJoin, ...rest } = sc.ledger || {};
+      const ledger = { ...emptyLedger(), ...rest, joins: normJoins(rest.joins !== undefined ? rest.joins : oldJoin) };
+      const re = restamp.get(sc.beatId);
+      return { ...newScene({ ...chapter, scenes: [] }, null), ...sc, ledger, ledgerSig: re && sc.ledgerSig === re[0] ? re[1] : sc.ledgerSig || '' };
+    });
   } else {
     pipeline = emptyPipeline();
     pipeline.legacy = scenesIn.length > 0;
     const first = scenesIn[0];
     if (first?.knowledgeGate) pipeline.prior.known = String(first.knowledgeGate);
     scenes = scenesIn.map((sc) => {
-      const beat = { id: uid('beat'), text: legacyBeatText(sc) };
+      const beat = legacyBeat(sc);
       pipeline.beats.push(beat);
       return {
         ...newScene({ ...chapter, scenes: [] }, beat),
@@ -184,7 +318,7 @@ export function ensurePipeline(chapter) {
         ledger: {
           ...emptyLedger(),
           who: (sc.requiredSpeakers || []).map((n) => ({ name: norm(n), why: '' })).filter((w) => w.name),
-          singleBeat: beat.text,
+          singleBeat: beatText(beat),
           budget: legacyBudget(sc),
           wayfinding: norm(sc.physicalSegue),
         },
@@ -234,14 +368,13 @@ export function roomLabel(scene) {
 }
 
 // Row N's State Carried Out is Row N+1's State Carried In, worked out in code every time:
-//   location = the row's own Map Room; party = party in, plus the row's Join, minus who leaves; known = known in plus the row's new facts.
+//   location = the row's own Map Room; party = party in, plus the row's Party Join, minus who leaves; known = known in plus the row's new facts.
 export function chainStates(chapter, prior) {
   let cur = priorToState(prior || priorOf(chapter));
   return (chapter?.scenes || []).map((sc) => {
     const l = ledgerOf(sc);
     const stateIn = { location: cur.location, party: [...cur.party], known: [...cur.known] };
-    const join = l.join && !/^none$/i.test(l.join) ? [l.join] : [];
-    const party = uniqNames([...stateIn.party, ...join]).filter((p) => !l.leaves.some((x) => sameName(x, p)));
+    const party = uniqNames([...stateIn.party, ...l.joins]).filter((p) => !l.leaves.some((x) => sameName(x, p)));
     const known = [...stateIn.known];
     for (const f of l.newFacts) if (!known.some((k) => sameName(k, f))) known.push(f);
     const stateOut = { location: roomLabel(sc) || stateIn.location, party, known };
@@ -301,7 +434,7 @@ export function effectivePrior(chapters, chapter) {
 // ---------------------------------------------------------------------------
 
 export function ledgerInputSig(beat) {
-  return beat ? sig(norm(beat.text)) : '';
+  return beat ? sig({ h: norm(beat.header), b: beatBullets(beat), j: beatJoins(beat).map((x) => x.toLowerCase()) }) : '';
 }
 
 function ledgerCore(scene) {
@@ -310,7 +443,7 @@ function ledgerCore(scene) {
     map: norm(scene?.mapId),
     who: l.who.map((w) => [w.name.toLowerCase(), w.why]),
     beat: norm(l.singleBeat),
-    join: l.join.toLowerCase(),
+    join: l.joins.length ? l.joins.map((x) => x.toLowerCase()).join(', ') : 'none',
     budget: budgetOf(scene).max,
     way: norm(l.wayfinding),
     facts: l.newFacts,
@@ -444,18 +577,29 @@ export function generateGate(chapter, stageId) {
 // Checks run in code before a stage can be approved
 // ---------------------------------------------------------------------------
 
-const JOIN_WORD_RE = /\b(joins?|joining|recruit(?:s|ed|ing)?|signs? on|teams? up)\b/i;
-
-export function beatWarnings(text, cast = QUICK_CAST) {
-  const w = [];
-  const t = String(text || '');
-  if (isTransitText(t)) w.push('In-transit filler (plane, flight attendant, airport terminal or cab ride). Fold it into a playable moment.');
-  if (/["“”]/.test(t)) w.push('Looks like dialogue. A beat card says what happens, never what is said.');
-  if (JOIN_WORD_RE.test(t)) {
-    const names = cast.filter((n) => !/^tom$/i.test(n) && new RegExp(`\\b${n}\\b`, 'i').test(t));
-    if (names.length >= 2) w.push(`Two party joins on one card (${names.join(', ')}). Give each join its own card.`);
+// What is wrong with one beat card. `level` is 'error' (blocks approval), 'allow' (a creative guardrail: blocks until the
+// user presses Allow Exception) or 'warn' (a hint). Nothing here guesses joins from names in the prose: Party Join is a field.
+export function beatWarnings(beat) {
+  const out = [];
+  const header = norm(beat?.header);
+  const bullets = beatBullets(beat);
+  const joins = beatJoins(beat);
+  const all = `${header} ${bullets.join(' ')}`;
+  if (!header && !bullets.length) out.push({ level: 'error', code: 'EMPTY', message: 'This card is empty.' });
+  else {
+    if (!header) out.push({ level: 'error', code: 'NO_HEADER', message: `Give this card a short header (3 to ${BEAT_HEADER_WORDS} words).` });
+    if (!bullets.length) out.push({ level: 'error', code: 'NO_BULLET', message: 'Add one terse bullet saying what happens.' });
   }
-  return w;
+  if (bullets.length > BEAT_BULLETS_MAX) out.push({ level: 'error', code: 'TOO_MANY', message: `${bullets.length} bullets on one card. A card holds 1 or ${BEAT_BULLETS_MAX}: press Split.` });
+  if (isTransitText(all)) out.push({ level: 'error', code: 'TRANSIT', message: 'In-transit filler (plane, flight attendant, airport terminal or cab ride). Fold it into a playable moment.' });
+  if (joins.length > 1 && !hasEx(beat, 'MULTI_JOIN')) out.push({ level: 'allow', code: 'MULTI_JOIN', ex: 'MULTI_JOIN', message: 'Multiple party joins on one card.' });
+  if (wordsOf(header).length > BEAT_HEADER_WORDS) out.push({ level: 'warn', code: 'LONG_HEADER', message: `Header is ${wordsOf(header).length} words. Aim for 3 to ${BEAT_HEADER_WORDS}.` });
+  bullets.forEach((b, i) => {
+    const n = wordsOf(b).length;
+    if (n > BEAT_BULLET_WORDS) out.push({ level: 'warn', code: 'LONG_BULLET', message: `Bullet ${i + 1} is ${n} words. Keep a bullet to about ${BEAT_BULLET_WORDS}, or press Split.` });
+  });
+  if (/["“”]/.test(all)) out.push({ level: 'warn', code: 'QUOTES', message: 'Looks like dialogue. A beat card says what happens, never what is said.' });
+  return out;
 }
 
 export function validateBreak(chapter) {
@@ -464,25 +608,27 @@ export function validateBreak(chapter) {
   const warnings = [];
   if (!beats.length) errors.push('There are no beat cards yet.');
   beats.forEach((b, i) => {
-    if (!norm(b.text)) errors.push(`Beat ${i + 1} is empty.`);
-    for (const w of beatWarnings(b.text)) {
-      if (/^In-transit/.test(w) || /^Two party joins/.test(w)) errors.push(`Beat ${i + 1}: ${w}`);
-      else warnings.push(`Beat ${i + 1}: ${w}`);
+    for (const w of beatWarnings(b)) {
+      if (w.level === 'error') errors.push(`Beat ${i + 1}: ${w.message}`);
+      else if (w.level === 'allow') errors.push(`Beat ${i + 1}: ${w.message} Press Allow Exception on the card, or keep one join.`);
+      else warnings.push(`Beat ${i + 1}: ${w.message}`);
     }
   });
   if (beats.length && (beats.length < 14 || beats.length > 18)) warnings.push(`This chapter has ${beats.length} beat cards. The target is 14 to 18.`);
   return { errors, warnings };
 }
 
-// Per-row problems, keyed by scene id, plus chapter-wide ones. `maps` is the playable map list ([{ id, name }]).
+// Per-row problems, keyed by scene id ([{ msg, ex }]; `ex` names the exception that would allow it), plus chapter-wide ones.
+// `maps` is the playable map list ([{ id, name }]).
 export function validateOutline(chapter, maps) {
   const errors = [];
   const byScene = {};
-  const add = (sc, msg) => {
-    (byScene[sc.id] = byScene[sc.id] || []).push(msg);
-    errors.push(`${sc.sceneId}: ${msg}`);
+  const add = (sc, msg, ex = null) => {
+    (byScene[sc.id] = byScene[sc.id] || []).push({ msg, ex });
+    errors.push(`${sc.sceneId}: ${msg}${ex ? ' Press Allow Exception, or change it.' : ''}`);
   };
   const scenes = chapter?.scenes || [];
+  const beatById = new Map((chapter?.pipeline?.beats || []).map((b) => [b.id, b]));
   const mapIds = new Set((maps || []).map((m) => m.id));
   const missing = beatsWithoutRow(chapter);
   if (!scenes.length) errors.push('There are no scene rows yet.');
@@ -506,13 +652,15 @@ export function validateOutline(chapter, maps) {
       if (!w.why) add(sc, `${w.name} has no reason for being there.`);
     });
     if (!norm(l.singleBeat)) add(sc, 'Single Beat is empty.');
-    if (/,|\band\b|&|\+/i.test(l.join)) add(sc, 'Join names more than one character. One row, at most one join.');
+    if (l.joins.length > 1 && !hasEx(beatById.get(sc.beatId), 'MULTI_JOIN')) add(sc, `Multiple party joins on one card (${l.joins.join(', ')}).`, { scope: 'beat', code: 'MULTI_JOIN', beatId: sc.beatId });
     if (!norm(l.wayfinding)) add(sc, 'Wayfinding is empty.');
     if (isTransitText(`${sc.title} ${l.singleBeat}`)) add(sc, 'In-transit filler is banned.');
-    if (l.budget === 'turning' && sc.turningPoint) turning++;
     if (l.budget === 'turning' && !sc.turningPoint) add(sc, 'A 7 to 8 line budget needs the Chapter Turning Point toggle.');
+    if (l.budget === 'turning' && sc.turningPoint) {
+      turning++;
+      if (turning > 1 && !hasEx(sc, 'EXTRA_TURNING')) add(sc, 'More than one Chapter Turning Point. Only one scene per chapter runs 7 to 8 lines.', { scope: 'scene', code: 'EXTRA_TURNING', sceneKey: sc.id });
+    }
   });
-  if (turning > 1) errors.push('More than one scene is the Chapter Turning Point. Only one may run 7 to 8 lines.');
   return { errors, byScene };
 }
 
@@ -574,28 +722,120 @@ export function resetPriorToAuto(chapter) {
   return withPipeline(chapter, { prior: { ...priorOf(chapter), edited: false } });
 }
 
-// Replace the whole beat list (Generate Beats). A card keeps its place's id, so a row that already exists stays linked to
-// the card at its position and simply shows Out of Sync. Rows with drafted lines are never dropped.
-export function setBeats(chapter, texts) {
-  const old = chapter.pipeline.beats;
-  const beats = texts
-    .map(norm)
-    .filter(Boolean)
-    .map((text, i) => ({ id: old[i]?.id || uid('beat'), text }));
-  const keep = new Set(beats.map((b) => b.id));
-  const scenes = chapter.scenes.filter((sc) => keep.has(sc.beatId) || (sc.lines || []).length > 0);
-  return { ...withPipeline(chapter, { beats }), scenes };
+// A card's Party Join is the one source of a row's Join: every change of a card's joins is written onto its row at once.
+function syncJoins(chapter) {
+  const byId = new Map(chapter.pipeline.beats.map((b) => [b.id, b]));
+  let changed = false;
+  const scenes = chapter.scenes.map((sc) => {
+    const beat = byId.get(sc.beatId);
+    if (!beat) return sc;
+    const want = beatJoins(beat);
+    const have = ledgerOf(sc).joins;
+    if (want.join('|') === have.join('|') && sc.ledger && sc.ledger.join === undefined) return sc;
+    changed = true;
+    const ledger = { ...emptyLedger(), ...(sc.ledger || {}), joins: want };
+    delete ledger.join;
+    return { ...sc, ledger };
+  });
+  return changed ? { ...chapter, scenes } : chapter;
 }
 
-export function addBeat(chapter, afterId = null, text = '') {
+// Replace the whole beat list (Generate Beats). A card keeps its place's id, so a row that already exists stays linked to
+// the card at its position and simply shows Out of Sync. Rows with drafted lines are never dropped.
+export function setBeats(chapter, list) {
+  const old = chapter.pipeline.beats;
+  const beats = list
+    .map((x) => makeBeat(x, 'tmp'))
+    .filter((b) => norm(b.header) || beatBullets(b).length)
+    .map((b, i) => ({ ...b, id: old[i]?.id || uid('beat') }));
+  const keep = new Set(beats.map((b) => b.id));
+  const scenes = chapter.scenes.filter((sc) => keep.has(sc.beatId) || (sc.lines || []).length > 0);
+  return syncJoins({ ...withPipeline(chapter, { beats }), scenes });
+}
+
+export function addBeat(chapter, afterId = null, init = {}) {
   const beats = [...chapter.pipeline.beats];
   const at = afterId ? beats.findIndex((b) => b.id === afterId) + 1 : beats.length;
-  beats.splice(at, 0, { id: uid('beat'), text });
+  beats.splice(at, 0, makeBeat(init));
   return orderScenes(withPipeline(chapter, { beats }));
 }
 
-export function updateBeat(chapter, beatId, text) {
-  return withPipeline(chapter, { beats: chapter.pipeline.beats.map((b) => (b.id === beatId ? { ...b, text } : b)) });
+// Change a card: { header, bullets, joins }. (A plain string replaces the bullets with that one line.)
+export function updateBeat(chapter, beatId, patch) {
+  const p = typeof patch === 'string' ? { bullets: [patch] } : patch || {};
+  const beats = chapter.pipeline.beats.map((b) => {
+    if (b.id !== beatId) return b;
+    let nb = { ...b };
+    if ('header' in p) nb.header = String(p.header || '');
+    if ('bullets' in p) nb.bullets = (p.bullets || []).map((x) => String(x || ''));
+    if ('joins' in p) {
+      nb.joins = normJoins(p.joins);
+      if (nb.joins.length < 2) nb = setEx(nb, 'MULTI_JOIN', false);
+    }
+    return nb;
+  });
+  return syncJoins(withPipeline(chapter, { beats }));
+}
+
+const ABBREV = /\b(Mr|Mrs|Ms|Dr|St|vs|Jr|Sr)$/;
+
+// Cut one line of prose into two halves at the most natural point near its middle.
+export function cutText(text) {
+  const t = norm(text);
+  const mid = t.length / 2;
+  const best = (list) => (list.length ? list.reduce((a, b) => (Math.abs(a.at - mid) <= Math.abs(b.at - mid) ? a : b)) : null);
+  const find = (re, drop) => {
+    const out = [];
+    let m;
+    while ((m = re.exec(t))) {
+      const left = t.slice(0, m.index + (drop ? 0 : m[1].length));
+      if (!left.trim() || ABBREV.test(left.replace(/[.!?]$/, ''))) continue;
+      out.push({ at: m.index, left, right: t.slice(m.index + m[0].length) });
+    }
+    return out.filter((c) => c.right.trim());
+  };
+  const pick =
+    best(find(/([.!?])\s+(?=[A-Z"“])/g, false)) ||
+    best(find(/(;)\s+/g, true)) ||
+    best(find(/(,)?\s+(?:and then|then|and|but|so)\s+/g, true)) ||
+    best(find(/(,)\s+/g, true));
+  if (pick) {
+    const right = pick.right.trim();
+    return [pick.left.trim().replace(/[,;]$/, ''), right.charAt(0).toUpperCase() + right.slice(1)];
+  }
+  const words = t.split(' ');
+  if (words.length < 2) return [t, ''];
+  const k = Math.ceil(words.length / 2);
+  return [words.slice(0, k).join(' '), words.slice(k).join(' ')];
+}
+
+// Split: one dense card becomes two, in place. A card with 2 or more bullets hands its second half to the new card; a
+// card with one bullet is cut near the middle. The row (and any drafted lines) stays with the first card; the second card
+// is new and has no row yet. A card with several joins keeps the first and hands the rest to the new card.
+export function splitBeat(chapter, beatId) {
+  const beats = [...chapter.pipeline.beats];
+  const at = beats.findIndex((b) => b.id === beatId);
+  if (at < 0) return chapter;
+  const b = beats[at];
+  const bullets = beatBullets(b);
+  let first = bullets;
+  let second = [];
+  if (bullets.length >= 2) {
+    const k = Math.ceil(bullets.length / 2);
+    first = bullets.slice(0, k);
+    second = bullets.slice(k);
+  } else if (bullets.length === 1) {
+    const [x, y] = cutText(bullets[0]);
+    first = [x];
+    second = y ? [y] : [];
+  }
+  const joins = beatJoins(b);
+  let a = { ...b, bullets: first, joins: joins.length > 1 ? joins.slice(0, 1) : joins };
+  if (a.joins.length < 2) a = setEx(a, 'MULTI_JOIN', false);
+  const header = norm(b.header);
+  const nb = makeBeat({ header: headerFrom(second[0]) || (header ? `${header} (2)` : ''), bullets: second, joins: joins.length > 1 ? joins.slice(1) : [] });
+  beats.splice(at, 1, a, nb);
+  return syncJoins(orderScenes(withPipeline(chapter, { beats })));
 }
 
 export function moveBeat(chapter, beatId, toIndex) {
@@ -614,12 +854,23 @@ export function deleteBeat(chapter, beatId) {
   return { ...withPipeline(chapter, { beats }), scenes };
 }
 
-// An orphan row gets its beat card back (made from the row's Single Beat), at the row's place.
+// An orphan row gets its beat card back (made from the row's title, Single Beat and joins), at the row's place.
 export function restoreBeatFor(chapter, sceneKey) {
   const idx = chapter.scenes.findIndex((s) => s.id === sceneKey);
   if (idx < 0) return chapter;
   const sc = chapter.scenes[idx];
-  const beat = { id: uid('beat'), text: norm(ledgerOf(sc).singleBeat) || norm(sc.title) || sc.sceneId };
+  const l = ledgerOf(sc);
+  const title = norm(sc.title) || sc.sceneId;
+  // A row's Single Beat is its card's words as "Header: bullets" (beatText), so the card comes back in the same shape.
+  const single = norm(l.singleBeat);
+  const cut = single.indexOf(': ');
+  const head = cut > 0 ? single.slice(0, cut) : '';
+  const keep = head && wordsOf(head).length <= BEAT_HEADER_WORDS && single.slice(cut + 2).trim();
+  const beat = makeBeat(
+    keep
+      ? { header: head, bullets: [single.slice(cut + 2).trim()], joins: l.joins }
+      : { header: wordsOf(title).slice(0, BEAT_HEADER_WORDS).join(' '), bullets: [single || title], joins: l.joins }
+  );
   const beats = [...chapter.pipeline.beats];
   const prevWithBeat = [...chapter.scenes.slice(0, idx)].reverse().find((s) => beats.some((b) => b.id === s.beatId));
   const at = prevWithBeat ? beats.findIndex((b) => b.id === prevWithBeat.beatId) + 1 : 0;
@@ -644,14 +895,11 @@ function cleanRow(row) {
   const who = (Array.isArray(row.who) ? row.who : [])
     .map((w) => ({ name: norm(w?.name), why: norm(w?.why) }))
     .filter((w) => w.name);
-  let join = norm(row.join);
-  if (!join || /^(none|no one|nobody|n\/a|-)$/i.test(join)) join = 'None';
   return {
     title: norm(row.title),
     mapId: norm(row.mapId).replace(/^`|`$/g, ''),
     who,
     singleBeat: norm(row.singleBeat),
-    join,
     budget: BUDGETS[row.budget] ? row.budget : 'standard',
     wayfinding: norm(row.wayfinding) || 'Stay in current area',
     newFacts: splitLines(row.newFacts),
@@ -660,6 +908,8 @@ function cleanRow(row) {
 }
 
 // Write one AI or hand-made row onto a beat's scene (the scene is made when the beat has none). Lines are never touched.
+// Two things always come straight from the beat card, never from the model: the Single Beat (the card's own words) and
+// the Join (the card's Party Join).
 export function applyRow(chapter, beatId, row, maps) {
   const beat = chapter.pipeline.beats.find((b) => b.id === beatId);
   if (!beat) return chapter;
@@ -673,10 +923,10 @@ export function applyRow(chapter, beatId, row, maps) {
   }
   return mapScenes(next, sc.id, (s) => ({
     ...s,
-    title: r.title || s.title,
+    title: r.title || s.title || norm(beat.header),
     mapId: r.mapId,
     location: mapName || (r.mapId === s.mapId ? s.location : ''),
-    ledger: { who: r.who, singleBeat: r.singleBeat, join: r.join, budget: r.budget, wayfinding: r.wayfinding, newFacts: r.newFacts, leaves: r.leaves },
+    ledger: { who: r.who, singleBeat: beatText(beat) || r.singleBeat, joins: beatJoins(beat), budget: r.budget, wayfinding: r.wayfinding, newFacts: r.newFacts, leaves: r.leaves },
     ledgerSig: ledgerInputSig(beat),
   }));
 }
@@ -716,7 +966,7 @@ export function editRow(chapter, sceneKey, patch, maps) {
       out.location = (maps || []).find((m) => m.id === out.mapId)?.name || '';
     }
     const lp = {};
-    for (const k of ['who', 'singleBeat', 'join', 'budget', 'wayfinding', 'newFacts', 'leaves']) if (k in patch) lp[k] = patch[k];
+    for (const k of ['who', 'singleBeat', 'budget', 'wayfinding', 'newFacts', 'leaves']) if (k in patch) lp[k] = patch[k];
     if (Object.keys(lp).length) out.ledger = { ...emptyLedger(), ...(s.ledger || {}), ...lp };
     return out;
   });
@@ -724,27 +974,24 @@ export function editRow(chapter, sceneKey, patch, maps) {
   return next;
 }
 
-// The one Chapter Turning Point: switching it on for a row switches it off everywhere else.
+// The Chapter Turning Point toggle of a row (7 to 8 lines). A second one in the chapter is a creative guardrail: it is
+// refused at approval until the user allows the exception on that row.
 export function setTurningPoint(chapter, sceneKey, on) {
-  return {
-    ...chapter,
-    scenes: chapter.scenes.map((s) => {
-      if (s.id === sceneKey) {
-        const l = { ...emptyLedger(), ...(s.ledger || {}) };
-        return { ...s, turningPoint: on, ledger: { ...l, budget: on ? 'turning' : l.budget === 'turning' ? 'major' : l.budget } };
-      }
-      if (on && s.turningPoint) {
-        const l = { ...emptyLedger(), ...(s.ledger || {}) };
-        return { ...s, turningPoint: false, ledger: { ...l, budget: l.budget === 'turning' ? 'major' : l.budget } };
-      }
-      return s;
-    }),
-  };
+  return mapScenes(chapter, sceneKey, (s) => {
+    const l = { ...emptyLedger(), ...(s.ledger || {}) };
+    const out = { ...s, turningPoint: on, ledger: { ...l, budget: on ? 'turning' : l.budget === 'turning' ? 'major' : l.budget } };
+    return on ? out : setEx(out, 'EXTRA_TURNING', false);
+  });
 }
 
+// "The row still fits": stamp it with its beat card as the card is now, and take the card's words as the Single Beat.
 export function markRowSynced(chapter, sceneKey) {
   const beatById = new Map(chapter.pipeline.beats.map((b) => [b.id, b]));
-  return mapScenes(chapter, sceneKey, (s) => ({ ...s, ledgerSig: ledgerInputSig(beatById.get(s.beatId)) }));
+  return mapScenes(chapter, sceneKey, (s) => {
+    const beat = beatById.get(s.beatId);
+    if (!beat) return s;
+    return { ...s, ledger: { ...emptyLedger(), ...(s.ledger || {}), singleBeat: beatText(beat) || s.ledger?.singleBeat || '', joins: beatJoins(beat) }, ledgerSig: ledgerInputSig(beat) };
+  });
 }
 
 function stateInOf(chapter, sceneKey) {
@@ -790,7 +1037,7 @@ export function applyLinePatches(chapter, sceneKey, patches, label = 'Before Rew
     const lines = [];
     s.lines.forEach((ln, i) => {
       const p = byNum.get(i + 1);
-      if (!p || ln.locked) return lines.push(ln);
+      if (!p || isProtectedLine(ln)) return lines.push(ln);
       const text = norm(p.text);
       if (!text) return undefined;
       return lines.push({ ...ln, speaker: norm(p.speaker) || ln.speaker, mood: p.mood || ln.mood || 'none', text });

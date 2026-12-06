@@ -2,11 +2,24 @@
 // The Writer never gets the whole Vault: each call carries one scene's micro-context (see buildScenePayload).
 import React, { useState, useMemo, useEffect } from 'react';
 import { Sparkles, Lock, Unlock, RefreshCw, Plus, Trash2, Search, ChevronRight, Check, FastForward } from 'lucide-react';
-import { Btn, Drawer, GateBanner, EmptyState, AutoText, INPUT } from './ui.jsx';
-import { VALID_MOODS, VALID_POSES, MAX_LINE_CHARS, PAYLOAD_TOKEN_TARGET } from '../lib/constants.js';
+import { Btn, Drawer, GateBanner, EmptyState, AutoText, INPUT, ExceptionNote, ExceptionPill } from './ui.jsx';
+import { VALID_MOODS, VALID_POSES, MAX_LINE_CHARS, PAYLOAD_TOKEN_TARGET, EXCEPTIONS } from '../lib/constants.js';
 import { uid } from '../lib/util.js';
 import { lintLine, spokenCount } from '../lib/lint.js';
-import { roomLabel, budgetOf, speakersOf, generateGate, applyDraft, applyLinePatches, markDraftSynced, setSceneLock } from '../lib/pipeline.js';
+import {
+  roomLabel,
+  budgetOf,
+  speakersOf,
+  generateGate,
+  applyDraft,
+  applyLinePatches,
+  markDraftSynced,
+  setSceneLock,
+  hasEx,
+  isProtectedLine,
+  allowSceneException,
+  allowLineException,
+} from '../lib/pipeline.js';
 import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
 
 const DOT = {
@@ -51,11 +64,11 @@ export default function ScriptDraft({ ctx }) {
   const count = spokenCount(scene);
   const locked = Boolean(scene.draftLocked);
   const upstreamOk = rep.ledger === 'ok' && rep.summary === 'ok';
-  const anyLineLocked = scene.lines.some((l) => l.locked);
+  const anyLineLocked = scene.lines.some((l) => isProtectedLine(l));
 
   const editScene = (fn) => ctx.apply((ch) => ({ ...ch, scenes: ch.scenes.map((s) => (s.id === scene.id ? fn(s) : s)) }));
   const updateLine = (lineId, patch) => editScene((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lineId ? { ...l, ...patch } : l)) }));
-  const addLine = (afterIdx) =>
+  const addLine = (afterIdx, type = 'dialogue') =>
     ctx.apply((ch) => {
       const wasEmpty = (ch.scenes.find((s) => s.id === scene.id)?.lines || []).length === 0;
       const next = {
@@ -65,7 +78,7 @@ export default function ScriptDraft({ ctx }) {
           const lines = [...s.lines];
           const prev = lines[afterIdx];
           const who = speakersOf(s).find((n) => n.toLowerCase() !== String(prev?.speaker || '').toLowerCase()) || speakersOf(s)[0] || 'Tom';
-          lines.splice(afterIdx + 1, 0, { id: uid('line'), type: 'dialogue', speaker: who, mood: 'none', text: '', locked: false, flags: [], customNote: '' });
+          lines.splice(afterIdx + 1, 0, { id: uid('line'), type, speaker: type === 'action' ? '' : who, mood: 'none', text: '', locked: false, flags: [], customNote: '' });
           return { ...s, lines };
         }),
       };
@@ -168,7 +181,7 @@ export default function ScriptDraft({ ctx }) {
               </span>
               <span className="flex-1" />
               <span
-                className={`text-[11px] font-mono px-2 py-0.5 rounded ${count > budget.max ? 'bg-rose-500/15 text-rose-300' : 'bg-slate-800 text-slate-300'}`}
+                className={`text-[11px] font-mono px-2 py-0.5 rounded ${count > budget.max ? (hasEx(scene, 'LINE_BUDGET') ? 'bg-slate-800 text-amber-200' : 'bg-amber-500/15 text-amber-300') : 'bg-slate-800 text-slate-300'}`}
                 data-testid="budget-counter"
               >
                 {count} of {budget.max} lines
@@ -181,6 +194,19 @@ export default function ScriptDraft({ ctx }) {
               {scene.summary || 'No functional summary yet (Stage 3).'}
             </p>
           </header>
+
+          {count > budget.max && !hasEx(scene, 'LINE_BUDGET') && (
+            <ExceptionNote
+              message={`${count} spoken lines on a ${budget.min} to ${budget.max} line budget. Cut lines, raise the budget in Stage 2, or allow it for this scene.`}
+              onAllow={() => ctx.apply((ch) => allowSceneException(ch, scene.id, 'LINE_BUDGET', true))}
+            />
+          )}
+          {(hasEx(scene, 'LINE_BUDGET') || hasEx(scene, 'EXTRA_TURNING')) && (
+            <div className="flex flex-wrap gap-2" data-testid="scene-exceptions">
+              {hasEx(scene, 'LINE_BUDGET') && <ExceptionPill label={EXCEPTIONS.LINE_BUDGET} onUndo={() => ctx.apply((ch) => allowSceneException(ch, scene.id, 'LINE_BUDGET', false))} />}
+              {hasEx(scene, 'EXTRA_TURNING') && <ExceptionPill label={EXCEPTIONS.EXTRA_TURNING} onUndo={() => ctx.apply((ch) => allowSceneException(ch, scene.id, 'EXTRA_TURNING', false))} />}
+            </div>
+          )}
 
           {rep.draft === 'stale' && (
             <div className="rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2" data-testid="draft-outofsync">
@@ -206,7 +232,10 @@ export default function ScriptDraft({ ctx }) {
               {scene.lines.map((line, idx) => {
                 const isDialogue = (line.type || 'dialogue') === 'dialogue';
                 const len = (line.text || '').length;
-                const warnings = lintLine(line, bannedWords).filter((w) => w.severity === 'error');
+                const all = lintLine(line, bannedWords).filter((w) => w.severity === 'error');
+                const warnings = all.filter((w) => !w.ex);
+                const guard = all.find((w) => w.ex);
+                const guardOk = guard && hasEx(line, guard.ex);
                 const hot = ctx.highlight && ctx.highlight.sceneId === scene.id && ctx.highlight.idx === idx;
                 const frozen = locked || line.locked;
                 return (
@@ -218,7 +247,7 @@ export default function ScriptDraft({ ctx }) {
                   >
                     <div className="flex flex-wrap items-center gap-1.5 mb-2">
                       <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300">L{idx + 1}</span>
-                      {!isDialogue && <span className="text-[10px] uppercase px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300">{line.type}</span>}
+                      {!isDialogue && <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded ${guardOk ? 'bg-slate-800 text-slate-300' : 'bg-amber-500/15 text-amber-300'}`}>{line.type}</span>}
                       <input
                         type="text"
                         list="aot-cast-datalist"
@@ -281,7 +310,15 @@ export default function ScriptDraft({ ctx }) {
                         </>
                       )}
                     </div>
-                    <AutoText value={line.text} onChange={(v) => updateLine(line.id, { text: v })} disabled={frozen} placeholder="What they say" data-testid="line-text" />
+                    <AutoText value={line.text} onChange={(v) => updateLine(line.id, { text: v })} disabled={frozen} placeholder={isDialogue ? 'What they say' : 'What happens (a hand-written action line)'} data-testid="line-text" />
+                    {guard && !guardOk && (
+                      <ExceptionNote className="mt-2" message={guard.message} onAllow={() => ctx.apply((ch) => allowLineException(ch, scene.id, line.id, guard.ex, true))} />
+                    )}
+                    {guardOk && (
+                      <div className="mt-2">
+                        <ExceptionPill label={EXCEPTIONS[guard.ex]} onUndo={() => ctx.apply((ch) => allowLineException(ch, scene.id, line.id, guard.ex, false))} />
+                      </div>
+                    )}
                     {warnings.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {warnings.map((w, wi) => (
@@ -298,9 +335,14 @@ export default function ScriptDraft({ ctx }) {
           )}
 
           {!locked && (
-            <button type="button" onClick={() => addLine(scene.lines.length - 1)} className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-indigo-300" data-testid="add-line">
-              <Plus className="w-3 h-3" /> Add a line by hand
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              <button type="button" onClick={() => addLine(scene.lines.length - 1)} className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-indigo-300" data-testid="add-line">
+                <Plus className="w-3 h-3" /> Add a line by hand
+              </button>
+              <button type="button" onClick={() => addLine(scene.lines.length - 1, 'action')} className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-amber-300" data-testid="add-action-line" title="Action and narrator lines are a guardrail: the line asks for Allow Exception">
+                <Plus className="w-3 h-3" /> Add an action line by hand
+              </button>
+            </div>
           )}
 
           {/* Optional, manual-only field. Generation never reads it and never fills it. */}
@@ -323,7 +365,7 @@ export default function ScriptDraft({ ctx }) {
                 disabled={busy || !gate.ok || locked || anyLineLocked}
                 onClick={draftScene}
                 data-testid="draft-scene"
-                title={gate.reason || (locked ? 'Unlock the scene first' : anyLineLocked ? 'Some lines are locked: use Rewrite Unlocked Lines' : '')}
+                title={gate.reason || (locked ? 'Unlock the scene first' : anyLineLocked ? 'Some lines are locked or are approved exceptions: use Rewrite Unlocked Lines' : '')}
               >
                 Draft Scene
               </Btn>

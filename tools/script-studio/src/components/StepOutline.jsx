@@ -1,12 +1,18 @@
 // Stage 2: Step Outline (Scene & State Ledger). Map assignments, physical staging, party joins and line budgets.
-// One Beat Card = one Scene Row = one Playable Map Room.
+// One Beat Card = one Scene Row = one Playable Map Room. The rows are a vertical stack of Scene Cards (header bar,
+// full-width beat bullets, wayfinding footer); clicking a card opens the State Drawer.
 import React, { useState } from 'react';
-import { Sparkles, Lock, Unlock, RefreshCw, Plus, Trash2, ArrowRight, Check, AlertTriangle, Star } from 'lucide-react';
-import { Btn, ActionBar, Drawer, Field, AutoText, GateBanner, EmptyState, INPUT } from './ui.jsx';
-import { BUDGETS, QUICK_CAST } from '../lib/constants.js';
+import { Sparkles, Lock, Unlock, RefreshCw, Plus, Trash2, ArrowRight, Check, Star, MapPin, Users, UserPlus } from 'lucide-react';
+import { Btn, ActionBar, Drawer, Field, AutoText, GateBanner, EmptyState, INPUT, ExceptionNote, ExceptionPill } from './ui.jsx';
+import { BUDGETS, EXCEPTIONS } from '../lib/constants.js';
 import {
   ledgerOf,
   budgetOf,
+  beatBullets,
+  beatText,
+  hasEx,
+  allowBeatException,
+  allowSceneException,
   beatsWithoutRow,
   validateOutline,
   generateGate,
@@ -131,7 +137,10 @@ export default function StepOutline({ ctx }) {
   const edit = (patch) => ctx.apply((ch) => editRow(ch, open.id, patch, maps));
   const l = open ? ledgerOf(open) : null;
   const rawWho = open?.ledger?.who || [];
-  const castOptions = [...new Set([...QUICK_CAST.filter((n) => n !== 'Tom'), 'Amy', 'Michael', 'Lachlan', 'Isla', 'Bobby', 'Ilan'])];
+  const beatById = new Map(p.beats.map((b) => [b.id, b]));
+  const flat = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+  const allowEx = (ex) => ctx.apply((ch) => (ex.scope === 'beat' ? allowBeatException(ch, ex.beatId, ex.code, true) : allowSceneException(ch, ex.sceneKey, ex.code, true)));
+  const PILL = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] whitespace-nowrap';
 
   return (
     <div className="space-y-4" data-testid="stage-outline">
@@ -140,98 +149,139 @@ export default function StepOutline({ ctx }) {
       {chapter.scenes.length === 0 && missing.length === 0 ? (
         <EmptyState title="No scene rows yet">Approve the Story Break in Stage 1 first. Each beat card becomes one row here.</EmptyState>
       ) : (
-        <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-x-auto">
-          <table className="w-full text-left text-xs" data-testid="ledger-table">
-            <thead className="bg-slate-900 text-[10px] uppercase tracking-wider text-slate-400">
-              <tr>
-                <th className="px-3 py-2.5 w-[15%]">Scene</th>
-                <th className="px-3 py-2.5 w-[13%]">Map Room</th>
-                <th className="px-3 py-2.5 w-[24%]">Who & Why</th>
-                <th className="px-3 py-2.5 w-[22%]">Single Beat</th>
-                <th className="px-3 py-2.5 w-[7%]">Join</th>
-                <th className="px-3 py-2.5 w-[7%]">Line Budget</th>
-                <th className="px-3 py-2.5 w-[12%]">Wayfinding</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/80">
-              {chapter.scenes.map((sc, i) => {
-                const row = ledgerOf(sc);
-                const b = budgetOf(sc);
-                const rep = sync[i];
-                const stale = rep.ledger === 'stale' || rep.ledger === 'orphan';
-                const errs = check.byScene[sc.id] || [];
-                return (
-                  <tr
-                    key={sc.id}
-                    onClick={() => setOpenId(sc.id)}
-                    data-testid="ledger-row"
-                    data-sync={rep.ledger}
-                    className={`cursor-pointer align-top hover:bg-slate-800/50 ${openId === sc.id ? 'bg-slate-800/60' : ''} ${stale ? 'bg-amber-950/20' : ''}`}
-                  >
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[10px] text-indigo-300">{sc.sceneId}</span>
-                        {stale && <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300" data-testid="row-outofsync">Out of Sync</span>}
-                        {!stale && errs.length > 0 && <AlertTriangle className="w-3 h-3 text-rose-400" data-testid="row-error" />}
-                      </div>
-                      <div className="text-slate-100 font-medium mt-0.5">{sc.title || <span className="text-slate-500">Untitled</span>}</div>
-                    </td>
-                    <td className="px-3 py-2.5">
+        <div className="space-y-2.5" data-testid="scene-cards">
+          {chapter.scenes.map((sc, i) => {
+            const row = ledgerOf(sc);
+            const b = budgetOf(sc);
+            const rep = sync[i];
+            const beat = beatById.get(sc.beatId);
+            const stale = rep.ledger === 'stale' || rep.ledger === 'orphan';
+            const errs = check.byScene[sc.id] || [];
+            const hard = errs.filter((e) => !e.ex).length;
+            const needAllow = errs.filter((e) => e.ex).length;
+            const turning = Boolean(sc.turningPoint) && row.budget === 'turning';
+            const way = flat(row.wayfinding);
+            const moving = way && !/^stay in current area$/i.test(way);
+            // The body is the beat card's own bullets; a Single Beat rewritten by hand in the drawer shows instead.
+            const single = flat(row.singleBeat);
+            const bullets = beat && (!single || single === flat(beatText(beat))) ? beatBullets(beat) : single ? [single] : [];
+            const approvedEx = (row.joins.length > 1 && hasEx(beat, 'MULTI_JOIN')) || hasEx(sc, 'EXTRA_TURNING');
+            return (
+              <article
+                key={sc.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setOpenId(sc.id)}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setOpenId(sc.id)}
+                data-testid="ledger-row"
+                data-sync={rep.ledger}
+                className={`cursor-pointer rounded-xl border transition hover:border-indigo-500/60 focus:outline-none focus:border-indigo-400 ${
+                  openId === sc.id ? 'border-indigo-500/70 bg-slate-900' : stale ? 'border-amber-500/40 bg-amber-950/10' : hard ? 'border-rose-500/30 bg-slate-900/60' : 'border-slate-800 bg-slate-900/60'
+                }`}
+              >
+                {/* Zone 1: compact header bar */}
+                <header className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 pt-2.5 pb-1.5" data-testid="card-header">
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
+                    <span className="font-mono text-[10px] text-indigo-300 shrink-0">{sc.sceneId}</span>
+                    <h3 className="text-sm font-bold text-white truncate" data-testid="row-title">{sc.title || 'Untitled'}</h3>
+                    {stale ? (
+                      <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300" data-testid="row-outofsync">Out of Sync</span>
+                    ) : hard ? (
+                      <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300" data-testid="row-error">{hard} to fix</span>
+                    ) : needAllow ? (
+                      <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300" data-testid="row-needs-exception">Needs a decision</span>
+                    ) : approvedEx ? (
+                      <span className="shrink-0 text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-400" data-testid="row-exception">Exception Approved</span>
+                    ) : null}
+                  </div>
+                  <div className="flex flex-wrap items-center justify-end gap-1.5">
+                    <span className={`${PILL} ${sc.mapId ? 'border-slate-700 bg-slate-950/60 text-slate-300' : 'border-slate-800 text-slate-600'}`} data-testid="row-map" title="Map Room">
+                      <MapPin className="w-3 h-3 text-slate-500" />
                       {sc.mapId ? (
                         <>
-                          <div className="font-mono text-[11px] text-slate-200" data-testid="row-map">{sc.mapId}</div>
-                          <div className="text-slate-400">{sc.location}</div>
+                          <span className="font-mono text-slate-200">{sc.mapId}</span>
+                          {sc.location && <span className="text-slate-400">{sc.location}</span>}
                         </>
                       ) : (
-                        <span className="text-slate-500">Not set</span>
+                        'No map room'
                       )}
-                    </td>
-                    <td className="px-3 py-2.5 text-slate-300">
-                      {row.who.length ? (
-                        row.who.map((w, wi) => (
-                          <div key={wi}>
-                            <span className="font-semibold text-slate-100">{w.name}</span>
-                            {w.why && <span className="text-slate-400">: {w.why}</span>}
-                          </div>
-                        ))
-                      ) : (
-                        <span className="text-slate-500">Nobody yet</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2.5 text-slate-300">{row.singleBeat || <span className="text-slate-500">Not set</span>}</td>
-                    <td className="px-3 py-2.5" data-testid="row-join">{/^none$/i.test(row.join) ? <span className="text-slate-500">None</span> : <span className="text-emerald-300 font-semibold">{row.join}</span>}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap" data-testid="row-budget">
-                      {b.min} to {b.max}
-                      {sc.turningPoint && <Star className="inline w-3 h-3 ml-1 text-amber-300" />}
-                    </td>
-                    <td className="px-3 py-2.5 text-slate-300" data-testid="row-wayfinding">{row.wayfinding || <span className="text-slate-500">Not set</span>}</td>
-                  </tr>
-                );
-              })}
-              {missing.map((b) => (
-                <tr key={b.id} className="bg-slate-950/40" data-testid="ledger-missing">
-                  <td className="px-3 py-2.5 text-amber-300 font-medium" colSpan={2}>
-                    Beat {beatIndex.get(b.id) + 1} has no row yet
-                  </td>
-                  <td className="px-3 py-2.5 text-slate-400" colSpan={4}>
-                    {b.text}
-                  </td>
-                  <td className="px-3 py-2.5">
-                    {canEdit && p.approved.break && (
-                      <button
-                        type="button"
-                        className="inline-flex items-center gap-1 text-[11px] text-indigo-300 hover:text-indigo-200"
-                        onClick={() => ctx.apply((ch) => applyRow(ch, b.id, { singleBeat: b.text, wayfinding: 'Stay in current area' }, maps))}
-                        data-testid="add-row"
-                      >
-                        <Plus className="w-3 h-3" /> Add row by hand
-                      </button>
+                    </span>
+                    <span className={`${PILL} ${row.who.length ? 'border-slate-700 bg-slate-950/60 text-slate-300' : 'border-slate-800 text-slate-600'}`} data-testid="row-cast" title="Cast">
+                      <Users className="w-3 h-3 text-slate-500" />
+                      {row.who.length ? row.who.map((w) => w.name).join(', ') : 'Nobody yet'}
+                    </span>
+                    <span
+                      className={`${PILL} ${turning ? 'border-amber-400/60 bg-amber-500/15 text-amber-200 font-semibold' : 'border-slate-700 bg-slate-950/60 text-slate-300'}`}
+                      data-testid="row-budget"
+                      data-turning={turning}
+                      title={turning ? 'Chapter Turning Point' : 'Line Budget'}
+                    >
+                      {turning && <Star className="w-3 h-3" />}
+                      {turning ? 'Turning Point · ' : ''}
+                      {b.min} to {b.max} lines
+                    </span>
+                    {row.joins.length > 0 && (
+                      <span className={`${PILL} border-emerald-500/40 bg-emerald-500/15 text-emerald-200 font-semibold`} data-testid="row-join" title="Party Join">
+                        <UserPlus className="w-3 h-3" />
+                        {row.joins.join(', ')}
+                      </span>
                     )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </div>
+                </header>
+
+                {/* Zone 2: the beat, full width, at a comfortable reading measure */}
+                <div className="px-4 pb-3" data-testid="row-beat">
+                  {bullets.length ? (
+                    <ul className="max-w-[72ch] space-y-0.5 text-[13px] leading-relaxed text-slate-300">
+                      {bullets.map((x, bi) => (
+                        <li key={bi} className="flex gap-2">
+                          <span className="text-indigo-400 select-none">•</span>
+                          <span>{x}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-[13px] text-slate-600">No beat yet.</p>
+                  )}
+                </div>
+
+                {/* Zone 3: wayfinding, only when the player moves */}
+                {moving && (
+                  <footer className="flex items-center gap-2 px-4 py-1.5 border-t border-slate-800/70 bg-slate-950/40 rounded-b-xl text-[11px] text-slate-400" data-testid="row-wayfinding">
+                    <ArrowRight className="w-3 h-3 text-slate-500 shrink-0" />
+                    <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-500">Wayfinding</span>
+                    <span className="truncate">{way}</span>
+                  </footer>
+                )}
+              </article>
+            );
+          })}
+          {missing.map((b) => (
+            <article key={b.id} className="rounded-xl border border-dashed border-amber-500/40 bg-slate-950/40" data-testid="ledger-missing">
+              <header className="flex flex-wrap items-center gap-2 px-4 pt-2.5 pb-1.5">
+                <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Beat {beatIndex.get(b.id) + 1} has no scene yet</span>
+                <h3 className="text-sm font-bold text-slate-300 truncate flex-1">{b.header || 'No header'}</h3>
+                {canEdit && p.approved.break && (
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[11px] text-indigo-300 hover:text-indigo-200"
+                    onClick={() => ctx.apply((ch) => applyRow(ch, b.id, { title: b.header, wayfinding: 'Stay in current area' }, maps))}
+                    data-testid="add-row"
+                  >
+                    <Plus className="w-3 h-3" /> Add scene by hand
+                  </button>
+                )}
+              </header>
+              <ul className="px-4 pb-3 max-w-[72ch] space-y-0.5 text-[13px] text-slate-500">
+                {beatBullets(b).map((x, bi) => (
+                  <li key={bi} className="flex gap-2">
+                    <span className="select-none">•</span>
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       )}
 
@@ -342,21 +392,13 @@ export default function StepOutline({ ctx }) {
               </div>
             </Field>
 
-            <Field label="Single Beat" hint="At most one primary story beat.">
+            <Field label="Single Beat" hint="The beat card's own words (Stage 1). Reword it here only when this scene needs it said differently.">
               <AutoText value={open.ledger?.singleBeat || ''} onChange={(v) => edit({ singleBeat: v })} minRows={2} disabled={!canEdit} data-testid="edit-beat" />
             </Field>
 
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Join" hint="None, or at most one recruitable character.">
-                <select className={INPUT} value={l.join} disabled={!canEdit} onChange={(e) => edit({ join: e.target.value })} data-testid="edit-join">
-                  <option value="None">None</option>
-                  {!castOptions.includes(l.join) && !/^none$/i.test(l.join) && <option value={l.join}>{l.join}</option>}
-                  {castOptions.map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
+              <Field label="Party Join" hint="Set on the beat card in Stage 1. It shows here as soon as it changes there.">
+                <div className={`${INPUT} min-h-[2.4rem] opacity-80`} data-testid="edit-join">{l.joins.join(', ') || 'None'}</div>
               </Field>
               <Field label="Line Budget">
                 <select
@@ -383,7 +425,7 @@ export default function StepOutline({ ctx }) {
                 data-testid="turning-point"
               />
               <span>
-                <strong className="text-amber-300">Chapter Turning Point</strong>: this scene may run 7 to 8 lines. Only one scene per chapter; switching it on here switches it off everywhere else.
+                <strong className="text-amber-300">Chapter Turning Point</strong>: this scene may run 7 to 8 lines. One scene per chapter; a second one needs Allow Exception.
               </span>
             </label>
 
@@ -399,13 +441,26 @@ export default function StepOutline({ ctx }) {
               <input className={INPUT} value={(open.ledger?.leaves || []).join(', ')} disabled={!canEdit} onChange={(e) => edit({ leaves: e.target.value.split(',').map((x) => x.replace(/^\s+/, '')) })} data-testid="edit-leaves" />
             </Field>
 
-            {(check.byScene[open.id] || []).length > 0 && (
+            {(check.byScene[open.id] || []).filter((e) => !e.ex).length > 0 && (
               <ul className="rounded-lg border border-rose-500/30 bg-rose-950/20 p-3 text-xs text-rose-200 list-disc pl-6 space-y-0.5" data-testid="row-errors">
-                {check.byScene[open.id].map((e, i) => (
-                  <li key={i}>{e}</li>
-                ))}
+                {check.byScene[open.id]
+                  .filter((e) => !e.ex)
+                  .map((e, i) => (
+                    <li key={i}>{e.msg}</li>
+                  ))}
               </ul>
             )}
+            {(check.byScene[open.id] || [])
+              .filter((e) => e.ex)
+              .map((e, i) => (
+                <ExceptionNote key={i} message={e.msg} onAllow={() => allowEx(e.ex)} />
+              ))}
+            <div className="flex flex-wrap gap-2">
+              {l.joins.length > 1 && hasEx(beatById.get(open.beatId), 'MULTI_JOIN') && (
+                <ExceptionPill label={EXCEPTIONS.MULTI_JOIN} onUndo={() => ctx.apply((ch) => allowBeatException(ch, open.beatId, 'MULTI_JOIN', false))} />
+              )}
+              {hasEx(open, 'EXTRA_TURNING') && <ExceptionPill label={EXCEPTIONS.EXTRA_TURNING} onUndo={() => ctx.apply((ch) => allowSceneException(ch, open.id, 'EXTRA_TURNING', false))} />}
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
               <Btn kind="primary" icon={RefreshCw} disabled={busy || !gate.ok || openRep.ledger === 'orphan'} onClick={() => regenRow(open.id)} data-testid="regenerate-row" title={gate.reason}>

@@ -64,6 +64,23 @@ export const QUICK_CAST = [
   'Justin',
 ];
 
+// Who can join the party (the Party Join picker of a beat card).
+export const RECRUITABLE = ['TNB', 'Grace', 'Rose', 'Amy', 'Deedee', 'Boppy', 'Nara', 'Justin', 'Olivia', 'Michael', 'Lachlan', 'Isla', 'Bobby', 'Ilan'];
+
+// Creative guardrails the user may override with Allow Exception. Engine and canon locks (over 115 characters, em dashes,
+// Nara speaking, TNB "!" or ALL-CAPS) are never in this list: they stay hard errors.
+export const EXCEPTIONS = {
+  MULTI_JOIN: 'Multiple party joins on one card',
+  LINE_BUDGET: 'Over the scene line budget',
+  EXTRA_TURNING: 'More than one turning point in the chapter',
+  ACTION_LINE: 'Manual action or narrator line',
+};
+
+// Stage 1 index-card format.
+export const BEAT_HEADER_WORDS = 6;
+export const BEAT_BULLETS_MAX = 2;
+export const BEAT_BULLET_WORDS = 20;
+
 export const DEFAULT_BANNED_WORDS = ['amber', 'rhubarb crisp', 'camera'];
 
 // Global comedy dials (0 to 10). They ride along in every Stage 4 and Stage 5C payload as four short lines.

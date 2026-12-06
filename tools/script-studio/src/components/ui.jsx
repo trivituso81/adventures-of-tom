@@ -174,9 +174,22 @@ export function AutoText({ value, onChange, className = '', minRows = 1, ...prop
   const ref = React.useRef(null);
   React.useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    el.style.height = 'auto';
-    el.style.height = `${el.scrollHeight + 2}px`;
+    if (!el) return undefined;
+    const fit = () => {
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight + 2}px`;
+    };
+    fit();
+    // The text wraps again when the box gets narrower or wider (a phone turned, a card whose buttons wrap), so fit again.
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    let w = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === w) return;
+      w = el.clientWidth;
+      fit();
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [value]);
   return <textarea ref={ref} rows={minRows} value={value} onChange={(e) => onChange(e.target.value)} className={`${INPUT} resize-none leading-relaxed ${className}`} {...props} />;
 }
@@ -197,5 +210,53 @@ export function EmptyState({ title, children }) {
       <p className="text-sm font-medium text-slate-300">{title}</p>
       <div className="text-xs text-slate-500 max-w-md mx-auto">{children}</div>
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Allow Exception: a creative guardrail shows as a yellow warning with one button. Once allowed it becomes a quiet pill
+// with Undo. (Engine and canon locks are red errors and never get this button.)
+// ---------------------------------------------------------------------------
+export function ExceptionNote({ message, onAllow, disabled = false, className = '' }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-200 ${className}`} data-testid="exception-note">
+      <AlertTriangle className="w-3 h-3 shrink-0" />
+      <span className="flex-1 min-w-[10rem]">{message}</span>
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={(e) => {
+          e.stopPropagation();
+          onAllow();
+        }}
+        className="shrink-0 px-2 py-0.5 rounded-md border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 font-semibold text-amber-100 disabled:opacity-40"
+        data-testid="allow-exception"
+      >
+        Allow Exception
+      </button>
+    </div>
+  );
+}
+
+export function ExceptionPill({ label = '', onUndo, className = '' }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-slate-600 bg-slate-800/70 text-[10px] text-slate-300 ${className}`} data-testid="exception-pill" title={label}>
+      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+      Exception Approved
+      {label && <span className="text-slate-500">· {label}</span>}
+      {onUndo && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onUndo();
+          }}
+          className="underline text-slate-400 hover:text-white"
+          data-testid="undo-exception"
+        >
+          Undo
+        </button>
+      )}
+    </span>
   );
 }

@@ -12,8 +12,8 @@ A chapter is written top down in five stages. Each stage has its own screen; the
 
 | Stage | Screen | What it holds | The model sees ONLY | Model, temp |
 |---|---|---|---|---|
-| 1 Story Break | Beat Card Board | 14 to 18 numbered beat cards, one story moment each. No locations, no dialogue. The collapsible strip `Prior Chapter Ending State` and the `Chapter Arc Goal` are its inputs. | Prior Chapter Ending State, Chapter Arc Goal, Hard World-State Facts | Planner, 0.5 |
-| 2 Step Outline | Scene & State Ledger | One row per beat: Scene, Map Room, Who & Why, Single Beat, Join, Line Budget, Wayfinding. Click a row for the State Drawer. | The locked beat cards, the playable map list, Hard World-State Facts | Planner, 0.3 |
+| 1 Story Break | Beat Card Board | 14 to 18 numbered index cards, one story moment each: a bold header of 3 to 6 words, 1 or 2 terse bullets, a Party Join picker, a Split button. No paragraphs, no locations, no dialogue. The collapsible strip `Prior Chapter Ending State` and the `Chapter Arc Goal` are its inputs. | Prior Chapter Ending State, Chapter Arc Goal, Hard World-State Facts | Planner, 0.5 |
+| 2 Step Outline | Scene & State Ledger | One Scene Card per beat, stacked top to bottom: a header bar (Scene ID, bold title, status pill; pills for Map Room, cast, Line Budget and, when someone joins, Party Join), the beat's bullets across the full width, and a Wayfinding footer when the player moves maps. Click a card for the State Drawer. | The locked beat cards, the playable map list, Hard World-State Facts | Planner, 0.3 |
 | 3 Functional Pass | Pacing Reader | One plain sentence per scene: what the conversation accomplishes. | The locked ledger | Planner, 0.2 |
 | 4 Script Draft | Focused Scene Room | Spoken dialogue, one scene on screen at a time. | One scene's micro-context (below) | Writer, 0.75 |
 | 5 Polish & QA | 5A, 5B, 5C sub-tabs | 5A Mechanical Check (code only). 5B Logic & Continuity Audit. 5C Comedy & Warmth Punch-Up (optional). | 5B: the scene's ledger row, its lines, Hard World-State Facts. 5C: the lines and the comedy-bible profiles of the speakers present. | 5B Planner 0.2, 5C Writer 0.8 |
@@ -22,17 +22,40 @@ Planner is the "Planner and Audit Model" of API Settings (default Gemini 4 Carbo
 
 ### Rules the code enforces
 
-- **One Beat Card = one Scene Row = one Playable Map Room.** A scene points at its beat (`scene.beatId`); the scenes always follow the beat order. Approval of Stage 2 is refused while a beat has no row, a row has no beat, a Map Room is not an id of the playable map list, a row has two joins, or more than one row is the Chapter Turning Point.
+- **One Beat Card = one Scene Row = one Playable Map Room.** A scene points at its beat (`scene.beatId`); the scenes always follow the beat order. Approval of Stage 2 is refused while a beat has no row, a row has no beat, a Map Room is not an id of the playable map list, a card has two or more joins that are not allowed (below), or a second row is the Chapter Turning Point and is not allowed (below).
 - **Gating.** A stage cannot call the model until every stage above it is approved, locked and in step (`generateGate`). Stages 1 to 3 are approved as a whole (`Approve & Lock ...`); Stage 4 is approved scene by scene (`Lock Scene`); Stage 5 works on locked scenes only. An approved stage is read-only until `Unlock to Edit`.
 - **Non-destructive unlock, Out of Sync.** Unlocking and editing never deletes a drafted line. Out of Sync is worked out, never stored: each stage stamps a signature of the upstream input it was made from (`ledgerSig`, `summarySig`, `draftSig`, `audit.sig`); when the input changes, only that scene shows Out of Sync downstream. Clear it by regenerating that one item, or by reviewing it and pressing "mark up to date". With rows or summaries already written, `Generate Outline` and `Generate Summaries` rewrite only the ones that are missing or Out of Sync. Deleting a beat whose scene has lines keeps the scene as an orphan row until the user restores the beat or deletes the row.
 - **State chaining.** Row N's State Carried Out is Row N+1's State Carried In, computed every time (`chainStates`): location is the row's own Map Room, the party is the party in plus the row's Join minus who leaves, the known facts are the facts in plus the row's new facts. Row 1 carries in the Prior Chapter Ending State, which follows the previous chapter's final locked scene until the user types their own. Wayfinding is corrected in code when the next row sits on another map.
 - **Zero silent skips.** `canon-and-characters.md`, `comedy-bible.md` and Hard World-State Facts (`world-state-facts.md`) are mandatory. Every runner calls `requireMandatoryDocs` first: one that is missing, empty or switched off stops the run with an error that names it, before any model call. The same goes for an empty Chapter Arc Goal, an empty prior state (chapters after the first), a missing playable map list, a row or summary that is missing or out of date.
 - **Stage 4 micro-context** (`buildScenePayload`, target under 5,000 tokens; `Inspect Payload` shows the exact text and count). It holds only: the scene's locked ledger row and functional summary; the last 2 spoken lines of the scene before it; the comedy-bible section and the canon rows of the speakers in the scene, plus the pair rows when both people are present; the global comedy dials (four dial lines from API Settings plus The Brief and The Voice Sheet); the Hard World-State Facts note. Speaker profiles are trimmed to fit. The Vault (about 86,000 tokens) is never sent. The `Custom Animation Note` of a scene is typed by hand and never sent or written by the model.
 - **Writer rules.** Spoken dialogue only, the scene's Line Budget, one thought per line, no speaker twice in a row, the wayfinding cue when the row moves maps. Lines the model writes that are not spoken dialogue are dropped and counted in the toast.
-- **Line Budgets.** 2 to 4 (default), 5 to 6 (major or boss beat), 7 to 8 only on the row with the `Chapter Turning Point` toggle, and the toggle can be on for one row per chapter.
+- **Line Budgets.** 2 to 4 (default), 5 to 6 (major or boss beat), 7 to 8 only on a row with the `Chapter Turning Point` toggle. One row per chapter; a second one needs Allow Exception.
 - **5A Mechanical Check** (`mechanicalCheck`, `lintScene`, `lintLine`; zero AI): 115 characters or fewer (there is no minimum); zero em dashes; zero narrator lines and zero action or cutscene boxes (Nara's sounds included); no two lines in a row from the same speaker; TNB no `!` and no ALL-CAPS words; Nara never speaks; over the scene's Line Budget or over 8 lines; a second scene with 7 to 8 lines in the chapter. Also kept from before: contractions (a clause-final "it is" passes), banned and deprecated words, "Tata", "Rosie", mood tags. Lines are fixed inline until the list reads All Clear.
-- **5B** audits five failure modes only: Physical, Repeat, NonSequitur, Join, Wayfinding. `Fix Flagged Issues` rewrites unlocked lines only (the model returns patches by line number; a locked line is never changed, in code).
+- **5B** audits five failure modes only: Physical, Repeat, NonSequitur, Join, Wayfinding. `Fix Flagged Issues` rewrites unlocked lines only (the model returns patches by line number; a locked line and an approved action or narrator line are never changed, in code).
 - **5C** never overwrites: the punched-up version waits beside the draft for `Accept Punch-Up` or `Keep Original`. A punch-up that changes the line count, a speaker or breaks a 5A rule is refused in code.
+
+### Index cards, Party Join, Split (studiopipe2, Tom 2026-12-05)
+
+- **A beat card is an index card**, never a paragraph: `{id, header, bullets[], joins[], exceptions{}}`. `Generate Beats` asks for a header of 3 to 6 words and 1 or 2 bullets of at most 20 words (`BEATS_SCHEMA`, the INDEX-CARD FORMAT rule of `buildBreakPrompt`). More than 2 bullets is an error that points at Split; a header over 6 words or a bullet over 20 words is a hint that does not block.
+- **Party Join is a field, not a guess.** Each card has a multi-select Party Join picker (default None, names from `RECRUITABLE`). The old warning that counted character names in the card's prose is deleted: a card may name anyone. The card's joins are written to its Stage 2 row at once (`updateBeat`, `syncJoins`); the drawer shows Party Join read-only, and a join the model writes on a row is ignored. One join: no warning. Two or more: the overridable warning "Multiple party joins on one card".
+- **A row's Single Beat is the card's own words** ("Header: bullets", `beatText`). The model no longer writes it; a hand edit in the drawer still wins for that row.
+- **Split** (the scissors beside the move and delete icons): one click turns a card into two (`splitBeat`). Two bullets become one card each; one bullet is cut at a sentence end, then a semicolon, then and/then/but/so, then a comma, else the middle word (`cutText`). The first card keeps its id, header and scene; with several joins the first card keeps the first and the new card gets the rest.
+- **Older saves**: a text-only card becomes a card with the linked scene's title as header and its text as the one bullet; the row's old `join` becomes `joins`; nothing downstream turns Out of Sync (`ensurePipeline`).
+
+### Allow Exception (studiopipe2)
+
+Two kinds of rule. **Engine and canon locks** are hard red errors and can never be allowed: over 115 characters, em dashes, Nara speaking, TNB `!` or ALL-CAPS, and the other 5A rules not listed below. **Creative guardrails** carry an `Allow Exception` button (`ExceptionNote`), and once allowed show an `Exception Approved` pill with `Undo` (`ExceptionPill`):
+
+| Code (`EXCEPTIONS`) | Guardrail | Stored on | Where the button shows |
+|---|---|---|---|
+| `MULTI_JOIN` | two or more party joins on one card | the beat card | the card (Stage 1), the row's drawer (Stage 2) |
+| `EXTRA_TURNING` | a second Chapter Turning Point (the later row in order) | the scene | the row's drawer (Stage 2), 5A |
+| `LINE_BUDGET` | a scene over its Line Budget or over 8 lines | the scene | the scene header (Stage 4), 5A |
+| `ACTION_LINE` | an action or narrator line written by hand (`+ Action line`) | the line | the line card (Stage 4), 5A |
+
+- Until it is allowed, a guardrail blocks like before (approval of Stage 1 or 2, the 5A list). Once allowed it blocks nothing: `validateBreak`, `validateOutline` and `mechanicalCheck` skip it. Export was never blocked and is not now.
+- The approval travels to the model: `exceptionNotes(chapter, scene)` writes each one as a plain sentence into the Stage 4 payload (section APPROVED EXCEPTIONS, and the LINE BUDGET rule itself is replaced) and into the 5B audit prompt ("NEVER report an approved exception as a problem"). In a rewrite or fix an approved action or narrator line is marked `[LOCKED: APPROVED EXCEPTION]` and code refuses any change to it (`isProtectedLine`).
+- 5A lists every approved exception of the chapter with Undo (`approvedExceptions`). An exception that no longer applies is dropped (one join left, the Turning Point switched off).
 
 ### Kept utilities (top bar, right)
 
@@ -63,8 +86,8 @@ A project saved by an older Script Studio (scenes with `mandatoryBeats`, `bluepr
 
 | Command | Checks |
 |---|---|
-| `node tools/script-studio/pipeline_test.mjs` | Pure rules: gating, non-destructive Out of Sync, state chaining, the hard stop for each of the 3 mandatory docs at every stage, Stage 4 payload isolation on the real vault, every 5A rule (no minimum length, max 1 turning point per chapter), old project files |
-| `python3 -I tools/script-studio/pipeline_e2e_test.py` | The page: shell and pills, gating, the named error and zero requests when a mandatory doc is missing, all five stages, the payload drawer, 5A to 5C, Out of Sync end to end |
+| `node tools/script-studio/pipeline_test.mjs` | Pure rules: gating, non-destructive Out of Sync, state chaining, the hard stop for each of the 3 mandatory docs at every stage, Stage 4 payload isolation on the real vault, every 5A rule (no minimum length), index cards, Party Join, Split, Allow Exception (each guardrail blocks, is allowed, reaches the Writer and the Logic Checker, and Undo), the upgrade of text-only cards, old project files |
+| `python3 -I tools/script-studio/pipeline_e2e_test.py` | The page: shell and pills, gating, the named error and zero requests when a mandatory doc is missing, all five stages, index cards, the Party Join picker, Split, the Scene Cards of Stage 2, the Allow Exception flow from Stage 1 to 5B, the payload drawer, 5A to 5C, Out of Sync end to end |
 | `python3 -I tools/script-studio/io_test.py` | An old project file imports with every line; Workshop, Markdown, TSV and JSON exports; paste a packet; API Settings |
 | `python3 -I tools/script-studio/read_test.py` | Read Mode and manual line editing on an old save |
 | `python3 -I tools/script-studio/audit_test.py` | Chapter Audits and the model selectors on an old save |

@@ -17,10 +17,14 @@ import {
   AI_COMEDY_CLICHES,
   MAX_LINE_CHARS,
   PAYLOAD_TOKEN_TARGET,
+  BEAT_HEADER_WORDS,
+  BEAT_BULLETS_MAX,
+  BEAT_BULLET_WORDS,
+  RECRUITABLE,
 } from './constants.js';
 import { approxTokens } from './util.js';
 import { worldFacts, comedyProfile, canonProfile, globalComedyNotes, pairNotes } from './vault.js';
-import { ledgerOf, budgetOf, roomLabel, speakersOf } from './pipeline.js';
+import { ledgerOf, budgetOf, roomLabel, speakersOf, beatBullets, beatJoins, isProtectedLine, hasEx } from './pipeline.js';
 
 const GAME = 'the family comedy JRPG "The Adventures of Tom"';
 const EMOTIONS = ALL_MOOD_POSE_OPTIONS.filter((x) => x !== 'none');
@@ -70,7 +74,7 @@ export function formatLedgerRow(scene, state, { knownMax = 1800 } = {}) {
     `MAP ROOM: ${roomLabel(scene) || '(not set)'}`,
     `WHO & WHY:\n${l.who.length ? l.who.map((w) => `  - ${w.name}: ${w.why || '(no reason given)'}`).join('\n') : '  (nobody listed)'}`,
     `SINGLE BEAT: ${l.singleBeat || '(not set)'}`,
-    `JOIN: ${l.join}`,
+    `JOIN: ${l.joins.join(', ') || 'None'}`,
     `LINE BUDGET: ${b.min} to ${b.max} spoken lines`,
     `WAYFINDING: ${l.wayfinding || '(not set)'}`,
   ];
@@ -91,7 +95,7 @@ export function numberedLines(lines, { marks = false } = {}) {
   return (lines || [])
     .map((l, i) => {
       const mood = l.mood && l.mood !== 'none' ? ` (${l.mood})` : '';
-      const mark = marks ? (l.locked ? ' [LOCKED]' : ' [OPEN]') : '';
+      const mark = marks ? (isProtectedLine(l) ? (l.locked ? ' [LOCKED]' : ' [LOCKED: APPROVED EXCEPTION]') : ' [OPEN]') : '';
       const kind = (l.type || 'dialogue') === 'dialogue' ? '' : ` [${l.type}]`;
       return `L${i + 1}${mark}${kind} ${l.speaker}${mood}: ${l.text}`;
     })
@@ -104,7 +108,20 @@ export function numberedLines(lines, { marks = false } = {}) {
 
 export const BEATS_SCHEMA = {
   type: 'OBJECT',
-  properties: { beats: { type: 'ARRAY', items: { type: 'OBJECT', properties: { text: { type: 'STRING' } }, required: ['text'] } } },
+  properties: {
+    beats: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          header: { type: 'STRING' },
+          bullets: { type: 'ARRAY', items: { type: 'STRING' } },
+          joins: { type: 'ARRAY', items: { type: 'STRING' } },
+        },
+        required: ['header', 'bullets', 'joins'],
+      },
+    },
+  },
   required: ['beats'],
 };
 
@@ -112,13 +129,13 @@ export function buildBreakPrompt({ chapter, prior, facts }) {
   return [
     `[STAGE 1: STORY BREAK] You are the story editor in the writers' room of ${GAME}. Break ONE chapter into beat cards. This is the plot sequence only.`,
     'RULES:',
-    '- Write 14 to 18 numbered beat cards in strict chronological order.',
+    '- Write 14 to 18 beat cards in strict chronological order.',
     '- One card is ONE single story moment (atomic). If a card needs "and then", it is two cards.',
-    '- Each card is one or two plain sentences saying what happens and what changes.',
+    `- INDEX-CARD FORMAT, every card: a header of 3 to ${BEAT_HEADER_WORDS} words (a short title, no full stop) and 1 or ${BEAT_BULLETS_MAX} terse bullets of at most ${BEAT_BULLET_WORDS} words each, saying what happens and what changes. NEVER a paragraph, never more than one sentence in a bullet.`,
     '- ZERO dialogue, ZERO jokes, ZERO camera or action directions. No quotation marks.',
     '- Do not assign maps or rooms. A place is named only when it is the story fact itself (for example the handoff).',
     '- IN-TRANSIT BAN: no airplane, flight-attendant, airport-terminal or routine cab-ride beats. Fold any emotional beat from travel into an active, playable moment at the destination.',
-    '- NO CLUMPED JOINS: never put two recruitable party-member introductions or joins on the same card. Each join gets its own card.',
+    `- joins: the recruitable party members who JOIN THE PARTY on this card, from this list: ${RECRUITABLE.join(', ')}. An empty list on most cards. Someone who is only mentioned or present does not join. NO CLUMPED JOINS: at most one name per card; each join gets its own card.`,
     '- HANDOFF CONTINUITY: Beat 1 starts at the destination or hook in PRIOR CHAPTER ENDING STATE (if the last chapter ended with a text telling Tom to come to the loft, Beat 1 begins at the loft). Nobody re-learns an ALREADY-REVEALED fact.',
     '- The HARD WORLD-STATE FACTS are locks. Never write a beat that breaks one.',
     '',
@@ -130,7 +147,17 @@ export function buildBreakPrompt({ chapter, prior, facts }) {
     '',
     block('HARD WORLD-STATE FACTS', facts),
     '',
-    'Return strict JSON only: {"beats":[{"text":"..."}]}.',
+    'Return strict JSON only: {"beats":[{"header":"...","bullets":["..."],"joins":[]}]}.',
+  ].join('\n');
+}
+
+// A beat card as the later stages read it.
+export function formatBeat(beat, n = null) {
+  const joins = beatJoins(beat);
+  return [
+    `${n ? `${n}. ` : ''}${String(beat.header || '').trim() || '(no header)'}`,
+    ...beatBullets(beat).map((x) => `   - ${x}`),
+    `   PARTY JOIN: ${joins.join(', ') || 'None'}`,
   ].join('\n');
 }
 
@@ -146,14 +173,12 @@ const ROW_PROPS = {
     type: 'ARRAY',
     items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, why: { type: 'STRING' } }, required: ['name', 'why'] },
   },
-  singleBeat: { type: 'STRING' },
-  join: { type: 'STRING' },
   budget: { type: 'STRING', enum: Object.keys(BUDGETS) },
   wayfinding: { type: 'STRING' },
   newFacts: { type: 'ARRAY', items: { type: 'STRING' } },
   leaves: { type: 'ARRAY', items: { type: 'STRING' } },
 };
-const ROW_REQUIRED = ['beatNumber', 'title', 'mapId', 'who', 'singleBeat', 'join', 'budget', 'wayfinding', 'newFacts'];
+const ROW_REQUIRED = ['beatNumber', 'title', 'mapId', 'who', 'budget', 'wayfinding', 'newFacts'];
 
 export const OUTLINE_SCHEMA = {
   type: 'OBJECT',
@@ -170,12 +195,11 @@ export function formatMapList(maps, chapterNumber) {
 }
 
 const ROW_RULES = [
-  '- STRICT 1 TO 1 TO 1: one Beat Card is one Scene Row is one Playable Map Room. Never merge two beats, two locations or two joins into one row, and never skip a beat.',
+  '- STRICT 1 TO 1 TO 1: one Beat Card is one Scene Row is one Playable Map Room. Never merge two beats or two locations into one row, and never skip a beat.',
   '- title: a short plain scene title.',
   '- mapId: the EXACT id of one map from PLAYABLE MAPS (the id column, copied letter for letter). Nothing that is not in the list.',
   '- who: EVERY character on screen, each with the concrete, logical reason they are there. Honor the relationship links in the world-state facts (Olivia deals with Tom, never with TNB while Tom is away).',
-  '- singleBeat: the ONE primary story beat of the row, in one sentence. Zero dialogue.',
-  '- join: "None", or the name of AT MOST ONE recruitable character who joins the party in this row.',
+  '- The beat itself and its PARTY JOIN are already set on the card (Stage 1). Do not restate or change them. Anyone under PARTY JOIN must be in "who", with the reason they are there to join.',
   '- budget: "standard" (2 to 4 spoken lines, the default for most rows), "major" (5 to 6, only for a major or boss beat), or "turning" (7 to 8, AT MOST ONE row in the whole chapter: the Chapter Turning Point).',
   '- wayfinding: the next playable destination when the player moves to another map after this row, or exactly "Stay in current area".',
   '- newFacts: the facts this row establishes on screen (short plain statements; an empty list when it establishes none). Never list a fact that is already known.',
@@ -196,7 +220,7 @@ export function buildOutlinePrompt({ chapter, prior, maps, facts }) {
     '',
     block('STATE CARRIED INTO ROW 1 (PRIOR CHAPTER ENDING STATE)', formatPrior(prior)),
     '',
-    block('LOCKED BEAT CARDS (STAGE 1)', beats.map((b, i) => `${i + 1}. ${b.text}`).join('\n')),
+    block('LOCKED BEAT CARDS (STAGE 1)', beats.map((b, i) => formatBeat(b, i + 1)).join('\n')),
     '',
     block('PLAYABLE MAPS (id | room name | region)', formatMapList(maps, chapter.number)),
     '',
@@ -214,7 +238,7 @@ export function buildRowPrompt({ chapter, sceneIndex, beat, state, nextScene, ma
     '',
     `CHAPTER: ${chapter.label}. This is row ${sceneIndex + 1} of ${chapter.scenes.length}; use beatNumber ${sceneIndex + 1}.`,
     '',
-    block('BEAT CARD', beat.text),
+    block('BEAT CARD', formatBeat(beat)),
     '',
     block('STATE CARRIED IN (from the row before)', formatState('STATE', state.in)),
     '',
@@ -279,16 +303,20 @@ export function dialsText(dials) {
   ].join('\n');
 }
 
-function writerRules({ scene, bannedWords }) {
+function writerRules({ scene, bannedWords, exceptions = [] }) {
   const l = ledgerOf(scene);
   const b = budgetOf(scene);
   const moving = !/^stay in current area$/i.test(l.wayfinding.trim()) && l.wayfinding.trim();
-  const joins = l.join && !/^none$/i.test(l.join);
+  const joins = l.joins;
+  const count = (scene.lines || []).filter((x) => (x.type || 'dialogue') === 'dialogue').length;
+  const overBudget = hasEx(scene, 'LINE_BUDGET');
   const never = [...new Set([...(bannedWords || []), ...DEPRECATED_TERMS, ...AI_COMEDY_CLICHES])];
   return [
     'WRITER RULES:',
     '- Spoken dialogue lines ONLY. Zero narrator lines, zero action or cutscene boxes, zero stage directions.',
-    `- LINE BUDGET: write between ${b.min} and ${b.max} spoken lines. Never more than ${b.max}.`,
+    overBudget
+      ? `- LINE BUDGET: the budget is ${b.min} to ${b.max} spoken lines, and this scene has an APPROVED EXCEPTION to run over it${count > b.max ? ` (it has ${count})` : ''}. Never cut lines to fit the budget.`
+      : `- LINE BUDGET: write between ${b.min} and ${b.max} spoken lines. Never more than ${b.max}.`,
     '- ONE natural conversational thought per line. Never write a "smashed conversation" that crams two or three unrelated topics into one maxed-out line. If a line needs "and also", cut one half.',
     '- Each line answers the line before it. Never two lines in a row from the same speaker.',
     '- Only the people in WHO & WHY may speak. Nara never speaks.',
@@ -297,7 +325,10 @@ function writerRules({ scene, bannedWords }) {
     moving
       ? `- WAYFINDING: the player moves next. One line gives a natural spoken cue that sends them toward "${l.wayfinding.trim()}" (said the way a person would say it, never a map id or a menu label).`
       : '- WAYFINDING: the player stays in this area. Do not send them anywhere.',
-    joins ? `- JOIN: ${l.join} joins the party in this scene. Make that clear in what is said. Nobody else joins.` : '- JOIN: nobody joins the party in this scene.',
+    joins.length
+      ? `- JOIN: ${joins.join(' and ')} ${joins.length === 1 ? 'joins' : 'join'} the party in this scene. Make that clear in what is said. Nobody else joins.`
+      : '- JOIN: nobody joins the party in this scene.',
+    ...(exceptions.length ? ['- APPROVED EXCEPTIONS: the director approved the exceptions listed below. Honor every one of them. Never undo, cut or "fix" one.'] : []),
     `- Every line is ${MAX_LINE_CHARS} characters or fewer. Zero em dashes. TNB never uses "!" or ALL-CAPS words. The girls call Tom "Tata".`,
     `- Never use: ${never.join(', ')}. Never "Rosie" alone.`,
     '- The HARD WORLD-STATE FACTS are locks. Obey every line.',
@@ -305,9 +336,9 @@ function writerRules({ scene, bannedWords }) {
 }
 
 // Build the exact text sent for one scene. `prevTail` is the last two spoken lines of the scene before it.
-export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail = [], dials, bannedWords = [] }) {
+export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail = [], dials, bannedWords = [], exceptions = [] }) {
   const speakers = speakersOf(scene);
-  const rules = writerRules({ scene, bannedWords });
+  const rules = writerRules({ scene, bannedWords, exceptions });
   const head = [
     `[STAGE 4: SCRIPT DRAFT] You are the dialogue writer of ${GAME}. Write the spoken lines of ONE video-game micro-scene from the locked ledger row and functional summary below.`,
     ...rules,
@@ -319,6 +350,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const fixed = [
     { key: 'ledger', title: 'SCENE LEDGER ROW (locked, Stage 2)', text: formatLedgerRow(scene, state) },
     { key: 'summary', title: 'FUNCTIONAL SUMMARY (locked, Stage 3)', text: scene.summary || '' },
+    ...(exceptions.length ? [{ key: 'exceptions', title: 'APPROVED EXCEPTIONS (honor these, never undo them)', text: exceptions.map((x) => `- ${x}`).join('\n') }] : []),
     {
       key: 'tail',
       title: 'LAST 2 SPOKEN LINES OF THE PREVIOUS SCENE (for flow only, never repeat them)',
@@ -349,13 +381,15 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
     .join('\n\n');
   const speakerText = [profiles || '(Nobody is listed in Who & Why.)', pairs && `--- PAIRS PRESENT ---\n${pairs}`].filter(Boolean).join('\n\n');
 
+  const at = (key) => fixed.filter((f) => f.key === key);
   const sections = [
-    fixed[0],
-    fixed[1],
-    fixed[2],
+    ...at('ledger'),
+    ...at('summary'),
+    ...at('exceptions'),
+    ...at('tail'),
     { key: 'speakers', title: 'SPEAKER PROFILES (only the people in this scene)', text: speakerText },
-    fixed[3],
-    fixed[4],
+    ...at('dials'),
+    ...at('facts'),
   ].map((s) => ({ ...s, tokens: approxTokens(s.text) }));
 
   const prompt = [head, '', ...sections.flatMap((s) => [block(s.title, s.text), '']), 'Write the spoken lines now.'].join('\n');
@@ -385,7 +419,7 @@ export const PATCH_SCHEMA = {
 
 // Rewrite Unlocked Lines (Stage 4) and Fix Flagged Issues (Stage 5B): the same micro-context, plus the current lines.
 export function buildRewritePrompt({ payload, scene, issues = null }) {
-  const open = scene.lines.map((l, i) => (l.locked ? null : i + 1)).filter(Boolean);
+  const open = scene.lines.map((l, i) => (isProtectedLine(l) ? null : i + 1)).filter(Boolean);
   const task = issues
     ? [
         '[STAGE 5B: FIX FLAGGED ISSUES] The logic and continuity audit flagged the issues below. Fix them by rewriting ONLY lines marked [OPEN].',
@@ -395,7 +429,7 @@ export function buildRewritePrompt({ payload, scene, issues = null }) {
   return [
     ...task,
     'REWRITE RULES:',
-    '- A line marked [LOCKED] is final. Never return a patch for it, and make the [OPEN] lines fit around it.',
+    '- A line marked [LOCKED] is final (locked by the director, or a hand-written line with an approved exception). Never return a patch for it, and make the [OPEN] lines fit around it.',
     `- Return one patch for each [OPEN] line you change: its lineNumber (${open.length ? open.map((n) => `L${n}`).join(', ') : 'none are open'}), speaker, mood and new text.`,
     '- To delete an [OPEN] line, return its patch with an empty text. You cannot add lines.',
     '- The speaker of a line may only change when the audit says the wrong person is speaking.',
@@ -436,22 +470,26 @@ export const SCENE_AUDIT_SCHEMA = {
   required: ['issues'],
 };
 
-export function buildAuditPrompt({ scene, state, facts }) {
+export function buildAuditPrompt({ scene, state, facts, exceptions = [] }) {
   return [
     `[STAGE 5B: LOGIC AND CONTINUITY AUDIT] You are a continuity auditor for ${GAME}. You did not write this scene and you have no history with it. Judge only what is on this page.`,
     'Audit ONLY these five failure modes:',
     '1. Physical: a physical or living-arrangement contradiction with the ledger row, the state carried in or the HARD WORLD-STATE FACTS (who lives where, who is in the room, who owns or carries what).',
     '2. Repeat: information already in ALREADY KNOWN FACTS that is told again as if it were news.',
     '3. NonSequitur: a line that does not follow from the line before it, or one line that smashes two or three unrelated topics together.',
-    '4. Join: clumped character joins (more than the one join in the row), a join the row does not have, or a speaker who is not in WHO & WHY (or a needed speaker who is missing).',
+    '4. Join: clumped character joins (more joins than the row lists under JOIN), a join the row does not have, or a speaker who is not in WHO & WHY (or a needed speaker who is missing).',
     '5. Wayfinding: the row sends the player to another map and no line gives a natural spoken cue for it.',
     'Do NOT report line length, punctuation, contractions, banned words, the line count or whether a joke is funny. Code checks the mechanical rules.',
+    ...(exceptions.length
+      ? ['The director approved the exceptions under APPROVED EXCEPTIONS. Treat each one as correct: NEVER report an approved exception as a problem and never suggest undoing it.']
+      : []),
     'For each problem give lineNumber (the L number; 0 when it is about the whole scene), the mode, what is wrong and a concrete fix. Return an empty list when the scene is clean.',
     '',
     block('SCENE LEDGER ROW (Stage 2)', formatLedgerRow(scene, state)),
     '',
     block('DRAFTED LINES', numberedLines(scene.lines)),
     '',
+    ...(exceptions.length ? [block('APPROVED EXCEPTIONS', exceptions.map((x) => `- ${x}`).join('\n')), ''] : []),
     block('HARD WORLD-STATE FACTS', facts),
     '',
     'Return strict JSON only: {"issues":[...]}.',

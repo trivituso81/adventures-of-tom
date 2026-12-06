@@ -21096,12 +21096,13 @@
    "col": "up",
    "ask": "script",
    "fyi": true,
-   "next": "Open ADMIN > Script Studio (https://trivituso81.github.io/adventures-of-tom/script-studio/). Pick a chapter at the top left, type its Chapter Arc Goal, press Generate Beats, then work left to right through the five tabs, approving each stage. If the dot beside API Settings is red, paste your Gemini key there first. Press All good, or Something is wrong and say which stage and what you saw.",
+   "next": "Open ADMIN > Script Studio (https://trivituso81.github.io/adventures-of-tom/script-studio/). Pick a chapter at the top left, type its Chapter Arc Goal, press Generate Beats, then work left to right through the five tabs, approving each stage. New in studiopipe2: beat cards are a bold header plus 1 or 2 bullets with a Party Join picker and a Split button, Stage 2 is a stack of Scene Cards, and a yellow warning with Allow Exception can be overridden in one click. If the dot beside API Settings is red, paste your Gemini key there first. Press All good, or Something is wrong and say which stage and what you saw.",
    "steps": [
     "Open ADMIN > Script Studio (https://trivituso81.github.io/adventures-of-tom/script-studio/). If the dot beside API Settings (top right) is red, open it and paste your Gemini key.",
-    "Pick a chapter in the dropdown at the top left. In 1. Story Break, open Prior Chapter Ending State and fill it in (any chapter after the first needs Tom's ending location and the party), type the Chapter Arc Goal, press Generate Beats, edit the cards, then Approve & Lock Story Break.",
-    "2. Step Outline: Generate Outline, click a row to see its State Drawer, fix what is wrong, Approve & Lock Step Outline. 3. Functional Pass: Generate Summaries, read the chapter top to bottom, Approve & Lock Functional Pass.",
-    "4. Script Draft: Draft Next 3, edit lines, Lock Scene on each scene you like. Inspect Payload shows exactly what was sent. 5. Polish & QA: 5A lists hard errors, 5B Run Audit, 5C Punch-Up Scene.",
+    "Pick a chapter in the dropdown at the top left. In 1. Story Break, open Prior Chapter Ending State and fill it in (any chapter after the first needs Tom's ending location and the party), type the Chapter Arc Goal, press Generate Beats. Each card should be a bold header of 3 to 6 words and 1 or 2 short bullets, never a paragraph.",
+    "On a card, pick who joins in Party Join (+ Join). Pick two on one card: a yellow warning appears; press Allow Exception and it becomes an Exception Approved pill with Undo. Press Split (the scissors) on a dense card to make two. Then Approve & Lock Story Break.",
+    "2. Step Outline: Generate Outline. You should see a stack of Scene Cards (title and pills on top, the beat bullets under them, a Wayfinding line only when the player moves maps). Click a card to open its drawer, fix what is wrong, Approve & Lock Step Outline. 3. Functional Pass: Generate Summaries, read the chapter top to bottom, Approve & Lock Functional Pass.",
+    "4. Script Draft: Draft Next 3, edit lines, Lock Scene on each scene you like. A scene over its line budget shows Allow Exception. Inspect Payload shows exactly what was sent. 5. Polish & QA: 5A lists hard errors in red and overridable ones in yellow, 5B Run Audit, 5C Punch-Up Scene.",
     "Press All good, or Something is wrong and say which stage and what you saw. Your old chapters are still there: see 4. Script Draft and Read Mode."
    ],
    "blocks": [],
@@ -21115,6 +21116,10 @@
     {
      "d": "2026-12-05",
      "t": "New card from c-studiopipe1 (build studiopipe1). No real Gemini call was made in the build session, so this first real chapter is the test of the prompts. Nothing waits on it."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Updated by c-studiopipe2 (build studiopipe2): the steps now cover index cards, Party Join, Split, Allow Exception and the Stage 2 Scene Cards. Still no real Gemini call in a session, so whether Gemini keeps to the card format shows here."
     }
    ]
   },
@@ -21208,8 +21213,8 @@
    "lane": "claude",
    "col": "prog",
    "theme": "Tools",
-   "title": "Script Studio Stage 1: terse cards, Party Join field, Split",
-   "next": "Three fixes to the Story Break board: every beat card is a short bold header plus 1 to 2 terse bullets, a Party Join dropdown replaces the name-count warning and feeds Stage 2's Join column, and a Split button turns one dense card into two.",
+   "title": "Script Studio: index cards, exceptions, Scene Cards",
+   "next": "Shipped as studiopipe2. Stage 1 beat cards are a bold header plus 1 or 2 terse bullets, each with a Party Join picker (any number of names) and a Split button. Four creative guardrails (multiple party joins, over the line budget, a second Chapter Turning Point, a hand-written action or narrator line) have Allow Exception with an Exception Approved pill and Undo; the Writer and the Logic Checker are told. Stage 2 is a stack of Scene Cards; a click opens the same drawer. Nothing was tested against the real Gemini API: that is on the card Write one chapter in the new Script Studio.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -21221,6 +21226,18 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 20:44) replaced the request: \"Make 4 small UX/logic upgrades to `tools/script-studio` so Stage 1 cards are scannable and creative rules support explicit director overrides\": terse index cards; \"Add a compact multi-select `Party Join` tag picker on each Stage 1 beat card (default `None`), synced directly to Stage 2's `Join` column\"; \"Add a one-click `Allow Exception` button on each overridable warning\" (multiple party joins, line-budget caps, more than 1 turning point, manual action or narrator lines), stored with an `Exception Approved` pill and `Undo`, passed to the Stage 4 and 5B prompts, never blocking 5A or Export; a one-click Split."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 20:47) added: \"Replace the 7-column table in Stage 2 (Step Outline) of `tools/script-studio` with a scannable vertical stack of horizontal Scene Cards, keeping the existing slide-out Side Panel Drawer intact when a card is clicked\": header bar with pills, full-width body with the beat bullets, a Wayfinding footer."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built and tested with a stand-in for Gemini: 198 rule checks (node tools/script-studio/pipeline_test.mjs), 158 checks in the page (pipeline_e2e_test.py), plus io_test, read_test, audit_test and e2e_test. Decisions made: a row's Single Beat is the card's own words (the model no longer writes it); Party Join is read-only in the Stage 2 drawer; the Turning Point toggle no longer switches the other row off, the later row needs the exception; engine and canon rules stay hard errors. Details: docs/CHANGES.md studiopipe2 and tools/script-studio/README.md."
     }
    ],
    "chat": {
@@ -21228,14 +21245,15 @@
     "opening": "\"Make 3 small UX/logic fixes to Stage 1 (Story Break) in tools/script-studio\""
    },
    "prompt": {
-    "what": "Three small fixes to Stage 1 of Script Studio (tools/script-studio). Being done in the session that made this card; kept for the record.",
+    "what": "Stage 1 index cards, the Party Join picker, Split, Allow Exception and the Stage 2 Scene Cards of Script Studio (tools/script-studio). Done in the session that made this card; kept for the record.",
     "before": [
      "Nothing to do first."
     ],
     "model": "Claude Sonnet 5.5 (row C: a small build, steps not written)",
     "effort": "medium (the piece is small)",
-    "text": "Read CLAUDE.md, the card c-studiopipe2 in data/board.json and tools/script-studio/README.md. Your first push is the commit board: start c-studiopipe2. Finish the three Stage 1 fixes in the card's history, run npm install and npm run build in tools/script-studio, then node tools/script-studio/pipeline_test.mjs and python3 -I on pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py and e2e_test.py in tools/script-studio, and ship with python3 tools/ship.py studiopipe2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+    "text": "Read CLAUDE.md, the card c-studiopipe2 in data/board.json and tools/script-studio/README.md (sections \"Index cards, Party Join, Split\" and \"Allow Exception\"). Your first push is the commit board: start c-studiopipe2. These parts are built; change them only on Tom's say. After any change run npm install and npm run build in tools/script-studio, then node tools/script-studio/pipeline_test.mjs and python3 -I on pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py and e2e_test.py in tools/script-studio, one at a time, and ship with python3 tools/ship.py and a new build name. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-studiopipe-try"
   },
   {
    "id": "c-guardidlerate2",

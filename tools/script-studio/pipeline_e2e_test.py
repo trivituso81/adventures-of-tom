@@ -30,9 +30,9 @@ class Mock:
         self.reqs.append({'prompt': prompt, 'model': model, 'gc': body['generationConfig']})
         def ok(t): route.fulfill(status=200, content_type='application/json', body=json.dumps({'candidates': [{'content': {'parts': [{'text': t}]}}]}))
         if prompt.startswith('[STAGE 1: STORY BREAK]'):
-            beats = [{'text': 'Tom arrives at the loft and TNB shows him the purple haze over the street.'}]
-            beats += [{'text': 'Story moment number %d happens and something changes.' % i} for i in range(2, 16)]
-            beats += [{'text': 'On the airplane a flight attendant offers Tom a drink.'}]
+            beats = [{'header': 'Tom reaches the loft', 'bullets': ['Tom arrives at the loft and TNB shows him the purple haze over the street.'], 'joins': ['tnb']}]
+            beats += [{'header': 'Story moment %d' % i, 'bullets': ['Story moment number %d happens and something changes.' % i], 'joins': []} for i in range(2, 16)]
+            beats += [{'header': 'Drink service', 'bullets': ['On the airplane a flight attendant offers Tom a drink.'], 'joins': []}]
             ok(json.dumps({'beats': beats}))
         elif prompt.startswith('[STAGE 2: STEP OUTLINE]'):
             n = int(re.search(r'Return exactly (\d+) rows', prompt).group(1))
@@ -50,7 +50,7 @@ class Mock:
         elif prompt.startswith('[STAGE 4: REWRITE UNLOCKED LINES]') or prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
             cur = prompt.split('=== CURRENT LINES ===')[1].split('=== END CURRENT LINES ===')[0]
             opens = re.findall(r'^L(\d+) \[OPEN\] ([^:(]+)', cur, re.M)
-            locked = re.findall(r'^L(\d+) \[LOCKED\]', cur, re.M)
+            locked = re.findall(r'^L(\d+) \[LOCKED', cur, re.M)
             patches = [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': 'none', 'text': 'Rewritten line %s, fresh and short.' % n} for n, sp in opens]
             patches += [{'lineNumber': int(n), 'speaker': 'Tom', 'mood': 'none', 'text': 'THE MODEL TRIED TO CHANGE A LOCKED LINE'} for n in locked]
             ok(json.dumps({'patches': patches}))
@@ -68,7 +68,7 @@ class Mock:
     def row(self, i):
         return {'beatNumber': i + 1, 'title': 'Scene %d' % (i + 1), 'mapId': MAPS[(i // 3) % len(MAPS)],
                 'who': [{'name': 'Tom', 'why': 'He is the player.'}, {'name': 'TNB', 'why': 'He lives here and texted Tom.'}],
-                'singleBeat': 'Beat %d lands.' % (i + 1), 'join': 'TNB' if i == 0 else 'None',
+                'singleBeat': 'MODEL-WRITTEN BEAT %d' % (i + 1), 'join': 'Olivia' if i == 2 else 'None',
                 'budget': 'turning' if i in (4, 9) else ('major' if i == 7 else 'standard'),
                 'wayfinding': 'Stay in current area', 'newFacts': ['Fact %d is now known.' % (i + 1)], 'leaves': []}
 
@@ -142,36 +142,87 @@ with sync_playwright() as p:
     check(T('beat-card').count() == 15 and 'Removed 1 in-transit beat' in toast(pg), 'Generate Beats: 15 cards, the airplane beat stripped (%s)' % toast(pg))
     check('TNB texted Tom to come to the loft' in s1 and 'Long Island, The Square' in s1 and 'purple smog on his street' in s1 and 'Tom and TNB do NOT live together' in s1, 'Stage 1 sends the prior ending state, the arc goal and the world-state facts')
     check('14 to 18' in s1 and 'IN-TRANSIT BAN' in s1 and 'NO CLUMPED JOINS' in s1 and 'HANDOFF CONTINUITY' in s1 and 'ZERO dialogue' in s1, 'Stage 1 rules are in the prompt')
+    check('INDEX-CARD FORMAT' in s1 and 'a header of 3 to 6 words' in s1 and '1 or 2 terse bullets of at most 20 words' in s1 and 'NEVER a paragraph' in s1, 'Stage 1 asks for index cards: a 3 to 6 word header and 1 to 2 terse bullets')
+    heads = [h.input_value() for h in T('beat-header').all()]
+    check(len(heads) == 15 and heads[0] == 'Tom reaches the loft' and all(heads) and T('beat-bullet').count() == 15, 'every card shows a bold header and its bullet (no paragraphs)')
+    check('font-bold' in T('beat-header').first.get_attribute('class'), 'the header is bold')
+    c0 = T('beat-card').nth(0); c1 = T('beat-card').nth(1)
+    check(c0.get_by_test_id('beat-join-chip').all_inner_texts() == ['TNB'] and c1.get_by_test_id('beat-join-none').count() == 1, 'Party Join: the card shows who joins (TNB on card 1), None by default')
     check('### 2.1 Tom' not in s1 and 'PLAYABLE MAPS' not in s1 and len(s1) < 8000, 'Stage 1 sends no vault dump (%d chars)' % len(s1))
     T('beat-card').nth(2).drag_to(T('beat-card').nth(0), source_position={'x': 14, 'y': 22}, target_position={'x': 300, 'y': 20}); pg.wait_for_timeout(250)
-    dragged = T('beat-text').nth(0).input_value()
+    dragged = T('beat-bullet').nth(0).input_value()
     check('number 3' in dragged, 'cards reorder by drag and drop: %s' % dragged[:40])
     T('beat-down').nth(0).click(); T('beat-down').nth(1).click(); pg.wait_for_timeout(150)
-    check('loft' in T('beat-text').nth(0).input_value() and 'number 3' in T('beat-text').nth(2).input_value(), 'and by the arrows')
-    T('beat-text').nth(1).fill('Tom and TNB walk the block and find the smog is thickest by the lemon tree.')
-    T('add-beat').click(); T('beat-text').nth(15).fill('A last beat added by hand.')
+    check('loft' in T('beat-bullet').nth(0).input_value() and 'number 3' in T('beat-bullet').nth(2).input_value(), 'and by the arrows')
+    T('beat-bullet').nth(1).fill('Tom and TNB walk the block and find the smog is thickest by the lemon tree.')
+    T('add-beat').click(); T('beat-header').nth(15).fill('A last card'); T('beat-bullet').nth(15).fill('A last beat added by hand.')
     check(T('beat-card').count() == 16, '+ Add Beat adds a card')
     T('beat-up').nth(15).click(); pg.wait_for_timeout(150)
-    check(T('beat-text').nth(14).input_value() == 'A last beat added by hand.', 'cards reorder')
+    check(T('beat-bullet').nth(14).input_value() == 'A last beat added by hand.', 'cards reorder')
     T('beat-delete').nth(14).click(); pg.wait_for_timeout(150)
     check(T('beat-card').count() == 15, 'cards delete')
+
+    # names in the prose never raise a join warning; Party Join is a field
+    c2 = T('beat-card').nth(2)
+    c2.get_by_test_id('beat-bullet').fill('Olivia, TNB, Grace and Rose all join Tom on the porch and recruit Bobby to carry the cooler.'); pg.wait_for_timeout(150)
+    check(c2.get_by_test_id('beat-warning').count() == 0 and c2.get_by_test_id('beat-error').count() == 0 and c2.get_by_test_id('exception-note').count() == 0, 'a card that only mentions several characters shows no warning')
+    c2.get_by_test_id('beat-bullet').fill('Story moment number 3 happens and something changes.')
+    c11 = T('beat-card').nth(11)
+    c11.get_by_test_id('beat-join-add').select_option('Olivia'); pg.wait_for_timeout(100)
+    check(c11.get_by_test_id('beat-join-chip').all_inner_texts() == ['Olivia'] and c11.get_by_test_id('exception-note').count() == 0, 'selecting 1 character in Party Join shows no warning')
+    c11.get_by_test_id('beat-join-add').select_option('Bobby'); pg.wait_for_timeout(100)
+    note = c11.get_by_test_id('exception-note')
+    check(note.count() == 1 and 'Multiple party joins on one card' in note.inner_text() and 'amber' in note.get_attribute('class'), 'selecting 2 triggers the yellow warning "Multiple party joins on one card"')
+    T('approve-break').click(); pg.wait_for_timeout(200)
+    check('Beat 12: Multiple party joins on one card' in error(pg) and pills(pg)[0] == 'progress', 'until it is allowed, the warning blocks approval: ' + error(pg)[:100])
+    c11.get_by_test_id('allow-exception').click(); pg.wait_for_timeout(150)
+    check(c11.get_by_test_id('exception-note').count() == 0 and 'Exception Approved' in c11.get_by_test_id('exception-pill').inner_text(), 'Allow Exception: one click, the warning becomes an Exception Approved pill')
+    c11.get_by_test_id('undo-exception').click(); pg.wait_for_timeout(150)
+    check(c11.get_by_test_id('exception-note').count() == 1 and c11.get_by_test_id('exception-pill').count() == 0, 'Undo brings the warning back')
+    c11.get_by_test_id('allow-exception').click(); pg.wait_for_timeout(150)
+
+    # Split: one dense card becomes two in one click
+    c14 = T('beat-card').nth(14)
+    c14.get_by_test_id('beat-header').fill('Leash handoff'); c14.get_by_test_id('beat-bullet').fill('Tom knocks on the door and Olivia hands him the leash before he can say hello.')
+    c14.get_by_test_id('beat-split').click(); pg.wait_for_timeout(200)
+    check(T('beat-card').count() == 16 and T('beat-bullet').nth(14).input_value() == 'Tom knocks on the door' and T('beat-bullet').nth(15).input_value() == 'Olivia hands him the leash before he can say hello.', 'Split: one click turns a dense card into two (%r / %r)' % (T('beat-bullet').nth(14).input_value(), T('beat-bullet').nth(15).input_value()))
+    check(T('beat-header').nth(14).input_value() == 'Leash handoff' and T('beat-header').nth(15).input_value() != '', 'both halves have a header')
+    box_s = T('beat-split').nth(14).bounding_box(); box_d = T('beat-delete').nth(14).bounding_box(); box_u = T('beat-up').nth(14).bounding_box()
+    check(box_u['x'] < box_s['x'] < box_d['x'] and abs(box_s['y'] - box_d['y']) < 12, 'the Split button sits with the move and delete icons')
+    T('beat-delete').nth(15).click(); pg.wait_for_timeout(150)
+    T('beat-bullet').nth(14).fill('Story moment number 15 happens and something changes.')
     pg.screenshot(path=SHOTS + '/studio-1-break.png')
     T('approve-break').click(); pg.wait_for_timeout(250)
-    check(pills(pg)[:2] == ['approved', 'progress'] and T('beat-text').first.is_disabled() and T('generate-beats').is_disabled(), 'Approve & Lock Story Break: pill Approved, cards locked, Stage 2 opens')
+    check(pills(pg)[:2] == ['approved', 'progress'] and T('beat-bullet').first.is_disabled() and T('generate-beats').is_disabled(), 'Approve & Lock Story Break: pill Approved, cards locked, Stage 2 opens: ' + error(pg)[:80])
 
     # ------------------------------------------------------------------ Stage 2
     T('step-outline').click(); pg.wait_for_timeout(200)
     T('generate-outline').click(); idle(pg)
     s2 = m.of('[STAGE 2: STEP OUTLINE]')[0]['prompt']
     check(T('ledger-row').count() == 15 and T('ledger-missing').count() == 0, 'Generate Outline: 15 rows for 15 beats (1 to 1)')
-    heads = [h.strip().upper() for h in T('ledger-table').locator('th').all_inner_texts()]
-    check(heads == ['SCENE', 'MAP ROOM', 'WHO & WHY', 'SINGLE BEAT', 'JOIN', 'LINE BUDGET', 'WAYFINDING'], 'the table shows only the 7 essential columns')
+    check(pg.locator('[data-testid=stage-outline] table').count() == 0 and T('scene-cards').count() == 1, 'Stage 2 is a vertical stack of Scene Cards, not a table')
+    r0 = T('ledger-row').nth(0); r1 = T('ledger-row').nth(1); r2 = T('ledger-row').nth(2)
+    hb = r0.get_by_test_id('card-header').bounding_box(); bb = r0.get_by_test_id('row-beat').bounding_box(); cb = r0.bounding_box()
+    check(hb['y'] < bb['y'] and bb['width'] > cb['width'] * 0.9, 'a card has a header bar on top and a full-width body under it')
+    check('ch2_s1' in r0.get_by_test_id('card-header').inner_text() and 'font-bold' in r0.get_by_test_id('row-title').get_attribute('class') and r0.get_by_test_id('row-title').inner_text() == 'Scene 1', 'header left: Scene ID and the bold Scene Title')
+    check('lofts' in r0.get_by_test_id('row-map').inner_text() and "TNB's Loft" in r0.get_by_test_id('row-map').inner_text() and r0.get_by_test_id('row-cast').inner_text().strip() == 'Tom, TNB' and r0.get_by_test_id('row-budget').inner_text().strip() == '2 to 4 lines', 'header right: pills for Map Room, Cast names and Line Budget')
+    tb = r0.get_by_test_id('row-title').bounding_box(); mb = r0.get_by_test_id('row-map').bounding_box()
+    check(tb['x'] < mb['x'], 'title on the left, metadata pills on the right')
+    check(r0.get_by_test_id('row-join').inner_text().strip() == 'TNB' and r1.get_by_test_id('row-join').count() == 0, 'the Party Join pill shows only when someone joins')
+    check(r2.get_by_test_id('row-join').count() == 0 and T('ledger-row').nth(11).get_by_test_id('row-join').inner_text().strip() == 'Olivia, Bobby', 'the Join comes from the beat card (the model wrote Olivia on row 3; it is ignored)')
+    check(T('ledger-row').nth(11).get_by_test_id('row-exception').count() == 1, 'the card with the approved multi-join shows Exception Approved')
+    body = r1.get_by_test_id('row-beat')
+    check('thickest by the lemon tree' in body.inner_text() and 'MODEL-WRITTEN' not in T('scene-cards').inner_text() and body.locator('li').count() == 1, 'the body is the beat card\'s own terse bullets')
+    check(body.locator('ul').evaluate('e => getComputedStyle(e).maxWidth') != 'none' and body.locator('ul').bounding_box()['width'] > 420, 'the bullets get a comfortable reading measure')
+    check(r0.get_by_test_id('row-wayfinding').count() == 0 and 'jpark' in r2.get_by_test_id('row-wayfinding').inner_text() and r2.get_by_test_id('row-wayfinding').bounding_box()['y'] > r2.get_by_test_id('row-beat').bounding_box()['y'], 'the Wayfinding footer shows only when the player moves maps')
+    t5 = T('ledger-row').nth(4).get_by_test_id('row-budget')
+    check(t5.get_attribute('data-turning') == 'true' and 'Turning Point' in t5.inner_text() and 'amber' in t5.get_attribute('class') and 'amber' not in r0.get_by_test_id('row-budget').get_attribute('class'), 'an active Turning Point gets a distinct badge')
     check('`' not in s2 and 'lofts | TNB\'s Loft | Los Angeles | used by this chapter' in s2 and 'thickest by the lemon tree' in s2 and 'Tom and TNB do NOT live together' in s2, 'Stage 2 sends the locked beats, the playable map list and the world-state facts')
     check('### 2.1 Tom' not in s2 and 'The Brief' not in s2, 'Stage 2 sends no comedy bible or canon')
     way = T('row-wayfinding').all_inner_texts()
-    check(way[0] == 'Stay in current area' and 'jpark' in way[2] and 'tomhouse' in way[5], 'wayfinding is chained in code to the next row\'s map: %s' % way[:6])
+    check(len(way) == 4 and 'jpark' in way[0] and 'tomhouse' in way[1], 'wayfinding is chained in code to the next row\'s map: %s' % way[:2])
     bud = [x.strip() for x in T('row-budget').all_inner_texts()]
-    check(bud[4].startswith('7 to 8') and bud[9] == '5 to 6' and bud[7] == '5 to 6' and bud[0] == '2 to 4', 'budgets: one 7 to 8 turning point, the second one lowered to 5 to 6')
+    check('7 to 8' in bud[4] and bud[9] == '5 to 6 lines' and bud[7] == '5 to 6 lines' and bud[0] == '2 to 4 lines', 'budgets: one 7 to 8 turning point, the second one the model asked for lowered to 5 to 6')
     T('ledger-row').nth(3).click(); pg.wait_for_timeout(300)
     check(T('state-drawer').count() == 1, 'clicking a row opens the State Drawer')
     check("lofts (TNB's Loft)" in T('state-in-location').inner_text() and 'jpark (Jefferson Park)' in T('state-out-location').inner_text(), 'drawer: location carried in from row 3, carried out from row 4')
@@ -181,15 +232,24 @@ with sync_playwright() as p:
     pg.screenshot(path=SHOTS + '/studio-2-drawer.png')
     T('regenerate-row').click(); idle(pg)
     check(len(m.of('[STAGE 2: REGENERATE ROW]')) == 1 and 'Regenerated 4' in T('ledger-row').nth(3).inner_text(), 'Regenerate Row rewrites that row only')
-    T('edit-map').select_option('nowhere') if False else None
-    T('edit-join').select_option('Olivia'); pg.wait_for_timeout(150)
-    check('Olivia' in T('state-out-party').inner_text(), 'a hand edit of Join updates State Carried Out at once')
-    T('edit-join').select_option('None')
+    check(T('edit-join').inner_text().strip() == 'None' and T('edit-join').evaluate('e => e.tagName') == 'DIV', 'the drawer shows Party Join read-only (it is set on the beat card)')
+    for tid in ('edit-who', 'edit-facts', 'edit-leaves', 'edit-beat', 'edit-map', 'state-in', 'state-out'):
+        check(T(tid).count() == 1, 'the drawer still has ' + tid)
     T('turning-point').check(); pg.wait_for_timeout(150)
     T('state-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
     bud = [x.strip() for x in T('row-budget').all_inner_texts()]
-    check(bud[3].startswith('7 to 8') and bud[4] == '5 to 6', 'the Chapter Turning Point toggle moves to the row it is switched on for (max 1 per chapter)')
-    pg.screenshot(path=SHOTS + '/studio-2-outline.png')
+    check('Turning Point' in bud[3] and 'Turning Point' in bud[4] and T('ledger-row').nth(4).get_by_test_id('row-needs-exception').count() == 1, 'a second Chapter Turning Point is allowed to be set; the extra one is marked Needs a decision')
+    T('approve-outline').click(); pg.wait_for_timeout(200)
+    check('More than one Chapter Turning Point' in error(pg) and pills(pg)[1] == 'progress', 'it blocks Stage 2 approval until it is allowed')
+    T('ledger-row').nth(4).click(); pg.wait_for_timeout(250)
+    check('More than one Chapter Turning Point' in T('state-drawer').get_by_test_id('exception-note').inner_text(), 'the drawer shows the overridable warning')
+    T('state-drawer').get_by_test_id('allow-exception').click(); pg.wait_for_timeout(150)
+    check(T('state-drawer').get_by_test_id('exception-pill').count() == 1 and T('state-drawer').get_by_test_id('exception-note').count() == 0, 'Allow Exception stores it on the scene, with an Exception Approved pill and Undo')
+    T('state-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(150)
+    T('ledger-row').nth(11).click(); pg.wait_for_timeout(250)
+    check(T('edit-join').inner_text().strip() == 'Olivia, Bobby' and 'Olivia' in T('state-out-party').inner_text() and 'Bobby' in T('state-out-party').inner_text() and T('state-drawer').get_by_test_id('exception-pill').count() == 1, 'the multi-join card: both join the party carried out, exception shown in the drawer')
+    T('state-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(150)
+    pg.screenshot(path=SHOTS + '/studio-2-outline.png', full_page=False)
     T('approve-outline').click(); pg.wait_for_timeout(250)
     check(pills(pg)[:3] == ['approved', 'approved', 'progress'], 'Approve & Lock Step Outline: %s' % error(pg)[:120])
 
@@ -249,16 +309,40 @@ with sync_playwright() as p:
     T('add-line').click(); pg.wait_for_timeout(100)
     T('line-text').nth(3).fill('Fine. Lemon tree it is.'); T('line-speaker').nth(3).fill('TNB')
     check(T('line-card').count() == 4 and T('line-emotion').nth(3).input_value() == 'none', 'a line can be added and edited by hand (speaker, emotion, text)')
+    # a hand-written action line is a creative guardrail, not a hard lock
+    T('add-action-line').click(); pg.wait_for_timeout(100)
+    T('line-text').nth(4).fill('Tom squints at the hill.'); pg.wait_for_timeout(100)
+    a5 = T('line-card').nth(4)
+    check(a5.get_by_test_id('exception-note').count() == 1 and 'banned' in a5.get_by_test_id('exception-note').inner_text() and T('budget-counter').inner_text().strip() == '4 of 4 lines', 'a manual action line shows an overridable warning (it does not count as a spoken line)')
     pg.screenshot(path=SHOTS + '/studio-4-draft.png')
     T('lock-scene').click(); pg.wait_for_timeout(200)
     check(T('rail-scene').first.get_attribute('data-status') == 'locked' and T('line-text').first.is_disabled() and pills(pg)[4] == 'progress', 'Lock Scene: dot Locked, cards read-only, Stage 5 opens')
-    for i in (1, 2):
-        T('rail-scene').nth(i).click(); pg.wait_for_timeout(120); T('lock-scene').click(); pg.wait_for_timeout(120)
+    T('rail-scene').nth(1).click(); pg.wait_for_timeout(120); T('lock-scene').click(); pg.wait_for_timeout(120)
+    # scene 3 runs over its line budget, with the exception allowed in Stage 4
+    T('rail-scene').nth(2).click(); pg.wait_for_timeout(120)
+    T('add-line').click(); T('line-text').nth(3).fill("It's on the lemons too."); T('add-line').click(); T('line-text').nth(4).fill("Then we're following the lemons."); pg.wait_for_timeout(150)
+    over = T('scene-room').locator('> [data-testid=exception-note]')
+    check(T('budget-counter').inner_text().strip() == '5 of 4 lines' and over.count() == 1 and '5 spoken lines on a 2 to 4 line budget' in over.inner_text(), 'over the line budget: an overridable warning on the scene')
+    over.get_by_test_id('allow-exception').click(); pg.wait_for_timeout(150)
+    check(T('scene-exceptions').get_by_test_id('exception-pill').count() == 1 and T('scene-room').locator('> [data-testid=exception-note]').count() == 0, 'Allow Exception stores it on the scene (pill with Undo)')
+    T('rewrite-unlocked').click(); idle(pg)
+    rw = m.of('[STAGE 4: REWRITE UNLOCKED LINES]')[-1]['prompt']
+    check('APPROVED EXCEPTION to run over it (it has 5)' in rw and 'runs 5 spoken lines, over its 2 to 4 line budget' in rw and 'Never undo, cut or "fix" one.' in rw and T('line-card').count() == 5, 'the Writer is told the approved exception and keeps all 5 lines')
+    T('lock-scene').click(); pg.wait_for_timeout(120)
 
     # ------------------------------------------------------------------ Stage 5A
     T('step-polish').click(); pg.wait_for_timeout(200)
     check([t.strip()[:2] for t in T('polish-subnav').locator('button').all_inner_texts()] == ['5A', '5B', '5C'], 'Stage 5 has a 3-tab sub-navigation')
-    check(T('all-clear').count() == 1, '5A shows All Clear when there are zero errors %s' % (T('mech-list').inner_text()[:300] if T('mech-list').count() else ''))
+    errs0 = T('mech-error').all()
+    check(len(errs0) == 1 and errs0[0].get_attribute('data-code') == 'ACTION_BAN' and errs0[0].get_attribute('data-overridable') == 'true' and 'ch2_s1' in T('mech-scene').inner_text(), '5A lists the unapproved action line as an overridable item; the approved line-budget exception of scene 3 is not listed')
+    errs0[0].get_by_test_id('allow-exception').click(); pg.wait_for_timeout(200)
+    check(T('all-clear').count() == 1 and T('mech-badge').inner_text().strip() == '0', 'Allow Exception in 5A: the item stops blocking, All Clear')
+    appr = T('approved-exception').all_inner_texts()
+    check(len(appr) == 4 and any('ch2_s1 L5' in x for x in appr) and any('ch2_s3' in x for x in appr) and any('Beat 12' in x for x in appr), '5A lists the approved exceptions (card, scenes, line), each with Undo: %s' % [x.replace('\n', ' ')[:40] for x in appr])
+    [x for x in T('approved-exception').all() if 'ch2_s1 L5' in x.inner_text()][0].get_by_test_id('undo-exception').click(); pg.wait_for_timeout(200)
+    check(T('all-clear').count() == 0 and T('mech-error').count() == 1, 'Undo makes it an open item again')
+    T('mech-error').first.get_by_test_id('allow-exception').click(); pg.wait_for_timeout(200)
+    check(T('all-clear').count() == 1, '5A shows All Clear when there are zero unapproved errors')
     before = len(m.reqs)
     T('step-draft').click(); T('rail-scene').nth(1).click(); T('lock-scene').click(); pg.wait_for_timeout(100)
     T('line-text').nth(0).fill('This line has an em dash — right here and it also runs on far too long for the dialogue box, well past the limit we allow.')
@@ -268,6 +352,7 @@ with sync_playwright() as p:
     codes = [e.get_attribute('data-code') for e in T('mech-error').all()]
     check(T('mech-scene').count() == 1 and 'ch2_s2' in T('mech-scene').inner_text(), '5A lists only the scene with hard errors')
     check(set(['LONG', 'EM_DASH', 'TNB_BANG', 'TNB_CAPS', 'SAME_SPEAKER']) <= set(codes), '5A flags over 115, em dash, TNB "!" and ALL-CAPS, same speaker twice: %s' % codes)
+    check(all(e.get_attribute('data-overridable') == 'false' for e in T('mech-error').all()) and T('mech-list').get_by_test_id('allow-exception').count() == 0, 'engine and canon locks are hard red errors with no Allow Exception button')
     check(len(m.reqs) == before, '5A makes no model call')
     pg.screenshot(path=SHOTS + '/studio-5a.png')
     T('mech-text').nth(0).fill("Is that smog, or is the sky wearing eyeshadow?"); pg.wait_for_timeout(100)
@@ -282,12 +367,14 @@ with sync_playwright() as p:
     a = m.of('[STAGE 5B: LOGIC AND CONTINUITY AUDIT]')[0]
     check('SCENE LEDGER ROW' in a['prompt'] and 'DRAFTED LINES' in a['prompt'] and 'Tom and TNB do NOT live together' in a['prompt'] and '### 2.1 Tom' not in a['prompt'] and 'FUNCTIONAL SUMMARY' not in a['prompt'] and 'Rewritten' in a['prompt'], '5B is stateless: ledger row, drafted lines and world-state facts only')
     check(a['model'] == 'gemini-4-carbon' and a['gc'].get('temperature') == 0.2, '5B runs on the audit model at 0.2')
+    check('=== APPROVED EXCEPTIONS' in a['prompt'] and 'L5 is an action line written by hand and approved' in a['prompt'] and 'NEVER report an approved exception as a problem' in a['prompt'], 'the Logic Checker is told the approved exceptions and not to flag them')
     check(T('audit-badge').inner_text().strip().upper() == 'FAIL' and T('audit-issue').count() == 1 and 'do not live together' in T('audit-issue').inner_text() and 'PHYSICAL' in T('audit-issue').inner_text().upper(), '5B split view: Fail badge and the flagged issue beside the dialogue')
     pg.screenshot(path=SHOTS + '/studio-5b.png')
     T('fix-flagged').click(); idle(pg)
     f = m.of('[STAGE 5B: FIX FLAGGED ISSUES]')[0]['prompt']
     lines1 = [l['text'] for l in saved(pg)['chapters'][1]['scenes'][0]['lines']]
     check('do not live together' in f and 'L3 [LOCKED]' in f and lines1[2] == "I'm keeping this one exactly as it is." and lines1[1] == 'Rewritten line 2, fresh and short.', 'Fix Flagged Issues rewrites only unlocked lines')
+    check('L5 [LOCKED: APPROVED EXCEPTION]' in f and lines1[4] == 'Tom squints at the hill.' and len(lines1) == 5, 'the fix never reverts or rewrites the approved action line')
     check(T('audit-badge').inner_text().strip().upper() == 'AUDIT AGAIN', 'after the fix the audit is marked to run again')
     T('run-audit').click(); idle(pg)
     check(T('audit-badge').inner_text().strip().upper() == 'PASS', 'the second audit passes')
@@ -302,20 +389,20 @@ with sync_playwright() as p:
     T('punch-scene').click(); idle(pg)
     c = m.of('[STAGE 5C: COMEDY AND WARMTH PUNCH-UP]')[0]['prompt']
     check('DRAFTED LINES' in c and '### 2.1 Tom' in c and '### 2.7 TNB' in c and '### 2.6 Boppy' not in c and 'SCENE LEDGER ROW' not in c and 'do NOT live together' not in c, '5C is stateless: drafted lines and the present speakers\' voice profiles only')
-    check(T('punch-current').count() == 3 and T('punch-new').count() == 3 and 'Punched-up line 1' in T('punch-new').first.inner_text(), '5C shows Current Draft and Punched-Up Version side by side')
+    check(T('punch-current').count() == 5 and T('punch-new').count() == 5 and 'Punched-up line 1' in T('punch-new').first.inner_text(), '5C shows Current Draft and Punched-Up Version side by side')
     check([l['text'] for l in saved(pg)['chapters'][1]['scenes'][2]['lines']] == orig, 'a punch-up never overwrites silently')
     pg.screenshot(path=SHOTS + '/studio-5c.png')
     T('keep-original').click(); pg.wait_for_timeout(150)
     check([l['text'] for l in saved(pg)['chapters'][1]['scenes'][2]['lines']] == orig and T('punch-new').count() == 0, 'Keep Original leaves the draft as it was')
     T('punch-scene').click(); idle(pg); T('accept-punch').click(); pg.wait_for_timeout(200)
     now = saved(pg)['chapters'][1]['scenes'][2]
-    check([l['text'] for l in now['lines']] == ['Punched-up line %d with a little more snap.' % i for i in (1, 2, 3)] and [l['speaker'] for l in now['lines']] == ['Tom', 'TNB', 'Tom'] and len(now['history']) >= 1, 'Accept Punch-Up replaces the words, keeps speakers and count, and keeps the old lines in history')
+    check([l['text'] for l in now['lines']] == ['Punched-up line %d with a little more snap.' % i for i in (1, 2, 3, 4, 5)] and [l['speaker'] for l in now['lines']] == ['Tom', 'TNB', 'Tom', 'TNB', 'Tom'] and hasattr(now.get('exceptions'), 'get') and now['exceptions'].get('LINE_BUDGET') and len(now['history']) >= 1, 'Accept Punch-Up replaces the words, keeps speakers and count, and keeps the old lines in history')
 
     # ------------------------------------------------------------------ non-destructive unlock and Out of Sync
     lines_before = [[l['text'] for l in s['lines']] for s in saved(pg)['chapters'][1]['scenes']]
     T('step-break').click(); T('unlock-break').click(); pg.wait_for_timeout(150)
     check(pills(pg)[0] == 'progress' and pills(pg)[3] != 'outofsync', 'Unlock to Edit reopens Stage 1 without flagging anything')
-    T('beat-text').nth(1).fill('Tom and TNB find a frozen lemon on a branch instead.'); pg.wait_for_timeout(200)
+    T('beat-bullet').nth(1).fill('Tom and TNB find a frozen lemon on a branch instead.'); pg.wait_for_timeout(200)
     check(pills(pg)[1:4] == ['outofsync', 'outofsync', 'outofsync'], 'editing beat 2 turns Stages 2, 3 and 4 amber: %s' % pills(pg))
     T('approve-break').click(); pg.wait_for_timeout(150)
     T('step-outline').click(); pg.wait_for_timeout(200)
@@ -357,7 +444,7 @@ with sync_playwright() as p:
     # deleting a beat whose scene has lines keeps the scene
     T('step-break').click(); T('unlock-break').click(); T('beat-delete').nth(2).click(); pg.wait_for_timeout(150)
     sv = saved(pg)['chapters'][1]
-    check(T('beat-card').count() == 14 and len(sv['scenes']) == 15 and len(sv['scenes'][2]['lines']) == 3, 'deleting beat 3 keeps its drafted scene and lines')
+    check(T('beat-card').count() == 14 and len(sv['scenes']) == 15 and len(sv['scenes'][2]['lines']) == 5, 'deleting beat 3 keeps its drafted scene and lines')
     T('approve-break').click(); T('step-outline').click(); pg.wait_for_timeout(150)
     check(T('ledger-row').nth(2).get_attribute('data-sync') == 'orphan' and pills(pg)[1] == 'outofsync', 'the row shows Out of Sync until the user decides')
     T('unlock-outline').click(); T('ledger-row').nth(2).click(); pg.wait_for_timeout(200)
@@ -373,6 +460,7 @@ with sync_playwright() as p:
     T('nav-read').click(); pg.wait_for_timeout(150)
     check(T('stage-break').count() == 1, 'the same link returns to the stage')
     check(not errs, 'no page errors %s' % errs)
+    if os.environ.get('DUMP'): open(os.environ['DUMP'], 'w').write(json.dumps(pg.evaluate('() => localStorage.getItem("aot_script_studio_state_v2")')))
     b.close()
 srv.shutdown()
 print('FAILED %d' % len(fails) if fails else 'ALL PASS'); sys.exit(1 if fails else 0)

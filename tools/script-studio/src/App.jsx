@@ -429,9 +429,9 @@ export default function App() {
       let key = target;
       if (!key) {
         const title = sceneId ? `Imported ${sceneId}` : `Imported scene ${ch.scenes.length + 1}`;
-        next = addBeat(next, null, title);
+        next = addBeat(next, null, { header: title, bullets: [`${lines.length} pasted line${lines.length === 1 ? '' : 's'}: ${speakers.join(', ') || 'no speakers named'}.`] });
         const beat = next.pipeline.beats[next.pipeline.beats.length - 1];
-        next = applyRow(next, beat.id, { title, singleBeat: title, who: speakers.map((n) => ({ name: n, why: '' })), wayfinding: 'Stay in current area' }, playableMaps);
+        next = applyRow(next, beat.id, { title, who: speakers.map((n) => ({ name: n, why: '' })), wayfinding: 'Stay in current area' }, playableMaps);
         key = next.scenes.find((s) => s.beatId === beat.id).id;
       }
       createdId = key;
