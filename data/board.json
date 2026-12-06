@@ -19784,6 +19784,33 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47596363931",
      "n": 14,
      "est": 0.56
+    },
+    "jobs": {
+     "1": {
+      "n": 1,
+      "name": "studio-tom-bb-shrug",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab546b1/tSb8uD43KC58ivJCeOcbN_eW5Z3lFv.png",
+      "file": "results/batch-02/studio-tom-bb-shrug.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-06T02:05:38Z",
+      "charged": true
+     }
     }
    },
    "history": [
