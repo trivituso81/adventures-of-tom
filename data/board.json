@@ -22683,6 +22683,10 @@
     "cap": 1.19,
     "done_when_made": true,
     "want": false
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
+    "opening": "unknown"
    }
   },
   {
@@ -22749,6 +22753,10 @@
     {
      "d": "2026-12-06",
      "t": "Part shipped work (polishloop7c): the free stand-in pass of all six Star Baker moves in real fights at 951 x 648, two rounds each with a fresh critic, one free change between; all six STOPPED on the stop-loss (lowest after round 2: Starter Splash 4, Sheet-Pan Bribe 4, Proofing-Drawer Warmth 6, Creme Brulee 5, Boule 3, Showstopper 5). Drafts in claude/studio/drafts/, logs in claude/studio/polish/, results in polish-loop.md section 10. Main finding: Grace stands where Tom's arms reach and Tom is drawn after her, so a big prop at his chest crosses her head (Tom's decision later). Free engine and tool changes: pink boxes take the planned shape (size.ar), a flying thing can slide behind the people (under), anchor target_feet, the animatic keeps spark false, the critic's brief explains the stand-in body. The Vibe's 27 pictures are on t-polish7-pics (about $1.08); nothing paid."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as polishloop7c: Star Baker's free stand-in pass in real fights, all six stopped; the Vibe's 27 pictures on one priced card"
     }
    ],
    "prompt": {
@@ -24665,6 +24673,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
+   "title": "Star Baker: beat sheets, then the polish loop",
+   "first": "2026-12-06T10:12:50-08:00",
+   "last": "2026-12-06T11:41:59-08:00",
+   "tags": [
+    "polishloop7c"
+   ],
+   "cards": [
+    "c-polishloop7",
+    "t-polish7-pics"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDUbPBs46wW8DchJB2",
    "title": "Battle: bosses keep the full-size enemy HP bar",
    "first": "2026-12-06T11:02:15-08:00",
@@ -24745,16 +24766,6 @@
    "cards": [
     "c-polishloop5",
     "t-polish5-fix"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
-   "title": "Star Baker: beat sheets, then the polish loop",
-   "first": "2026-12-06T10:12:50-08:00",
-   "last": "2026-12-06T10:12:50-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop7"
    ]
   },
   {
@@ -29449,8 +29460,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "30d1c2b3cdc0693352df86efcf4e564deb6f47ad",
- "synced_at": "2026-12-06T19:23:45+00:00",
+ "synced": "1cea014126cf6d79018458581ae4cb7c096c9a02",
+ "synced_at": "2026-12-06T19:42:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
