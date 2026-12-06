@@ -22052,12 +22052,12 @@
   },
   {
    "id": "c-hudbehind1",
-   "tag": "hudbehind1d",
+   "tag": "hudbehind1e",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
-   "next": "Reworked as hudbehind1d: the enemy HP row is half the size, and the weakness and status icons sit in a row under the HP bar. Look at it in a three-monster fight: card t-battlefix1-play.",
+   "next": "Reworked as hudbehind1e: every enemy HP row (half size) sits under its monster with its centre on the monster's left edge. Look at it in a three-monster fight: card t-battlefix1-play.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22114,10 +22114,13 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as hudbehind1d: the enemy HP row is half the size, with the weakness icons under the bar"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"put it underneat each enemy, half overlapping and half to the left of the enemy\". One fixed rule for every bar, no search (hudbehind1e)."
     }
    ],
-   "after": "t-battlefix1-play",
-   "done": "2026-12-06"
+   "after": "t-battlefix1-play"
   },
   {
    "id": "c-musicswap1",

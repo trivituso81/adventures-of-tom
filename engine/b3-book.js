@@ -631,18 +631,10 @@ function b3HudRows(g,live,pos,af,lookF) {
   const cvk=B3SB.cv?B3SB.cv.k/g.z:1,rows=[];
   for(const x of live) { const p=pos[x.key]; if(!p) continue; const R=ehRow(x),Pf=B3P.foe[x.key],ry=Pf?Math.max(4,(Pf.sc||1)*2)*cvk:6;
     rows.push({x,p,html:R[0],w1:R[1],h1:R[2],top:p.ground+ry}); }
-  // hudbehind1c (Tom 12-06 01:15: the hard cut of hudbehind1 "doesn't look good. any more elegant solution? id consider shrinking and moving these indicators"; 01:21: "if that means each
-  // monster it could be in a different spot i hate that solution"): a row never lies on another monster's body (the middle 72% of its width, below its top tenth), and EVERY row of
-  // the fight takes the same place and size. The fight tries one setting at a time for all rows together (under its monster, beside it at its feet on the right, then on the left;
-  // each at the kit's size .53, then .42, then .34) and keeps the first where no row touches a body, or the one with the fewest touches.
-  const bodyHit=(r,l,t,w,h)=>rows.some(o=>{ if(o===r) return false; const q=o.p,x0=q.cx-q.w*.36,x1=q.cx+q.w*.36,y0=q.y+q.h*.1,y1=q.feet; return l<x1&&x0<l+w&&t<y1&&y0<t+h; });
-  const put=(r,mode,s)=>{ const p=r.p,w=r.w1*s,h=r.h1*s,ft=p.feet-h-2;
-    return mode==='under'?{s,w,h,l:Math.max(g.x0+4,Math.min(g.W-4-w,p.cx-w/2)),t:r.top}:{s,w,h,l:mode==='right'?p.cx+p.w*.36+3:p.cx-p.w*.36-3-w,t:ft}; };
-  let best=null;
-  for(const s of [EH.s,.42,.34]) for(const mode of ['under','right','left']) { let n=0;
-    for(const r of rows) { const o=put(r,mode,s); if(o.l<g.x0+4||o.l+o.w>g.W-4||bodyHit(r,o.l,o.t,o.w,o.h)) n++; }
-    if(!best||n<best.n) best={n,mode,s}; if(!n) break; }
-  for(const r of rows) { const o=put(r,best.mode,best.s); r.s=o.s; r.w=o.w; r.h=o.h; r.l=o.l; r.t=o.t; }
+  // hudbehind1e (Tom 12-06 01:26: "put it underneath each enemy, half overlapping and half to the left of the enemy"; before it: the cut of hudbehind1, the searches of 1b and 1c, which he
+  // rejected because a bar could land in a different place on each monster): every row is under its own monster, its centre on the monster's left edge (the body's left side, 36% of
+  // the box width from its centre), so half of the row is under the monster and half sticks out to the left. One rule, the same for every monster.
+  for(const r of rows) { const p=r.p; r.s=EH.s; r.w=r.w1*EH.s; r.h=r.h1*EH.s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,p.cx-p.w*.36-r.w/2)); r.t=r.top; }
   rows.sort((a,b)=>a.t-b.t); rows.forEach((r,i)=>{ for(let j=0;j<i;j++) { const o=rows[j]; if(r.l<o.l+o.w&&o.l<r.l+r.w&&r.t<o.t+o.h&&o.t<r.t+r.h) r.t=o.t+o.h+2; } });
   const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
   let h='';
