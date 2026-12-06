@@ -20350,6 +20350,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (18:13): \"Can you apply these rules to all characters with the new Defend/Guard Idle stance? it's the stance that happens directly after a character raises their hands after Guard action\""
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -20360,10 +20364,27 @@
     "model": "Claude Sonnet 5.5",
     "effort": "high",
     "text": "Read CLAUDE.md, card c-guardidlerate1 in data/board.json and docs/CHANGES.md idlerate1 and guardidle1. Apply the idlerate1 rules (one breath every 4.0 s, a blink every 3 to 5 s with every gap different and a double blink now and then, a blink 0.15 to 0.25 s long, blinks offset between people) to the nine guard idle loops (data/clips/NAME-guardidle.js for each person), built from the animator's own guard idle videos (art/raw/studio/guard/NAME-guard-idle.mp4), never new generations, nothing paid, with the same tools (tools/idle_loop.py, tools/idle_rate.py, tools/clip-bake/bake_clip.py --seq). Keep the joins with the rise and the lowering. Then make one Tom play card (ask play, phone). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+    "opening": "unknown"
    }
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+   "title": "Make every character breathe and blink at the same rate",
+   "first": "2026-12-04T22:44:26-08:00",
+   "last": "2026-12-05T18:14:51-08:00",
+   "tags": [
+    "idlerate1"
+   ],
+   "cards": [
+    "c-idlerate1",
+    "c-guardidlerate1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
    "title": "Frequent Flier: Tom's reel notes, then second rounds",
@@ -20823,18 +20844,6 @@
    ],
    "cards": [
     "c-flightcancel1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
-   "title": "Make every character breathe and blink at the same rate",
-   "first": "2026-12-04T22:44:26-08:00",
-   "last": "2026-12-05T00:36:32-08:00",
-   "tags": [
-    "idlerate1"
-   ],
-   "cards": [
-    "c-idlerate1"
    ]
   },
   {
@@ -25418,8 +25427,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "48778bf772ad028f89c801d91d2d97af5783e668",
- "synced_at": "2026-12-06T02:13:45+00:00",
+ "synced": "8896eabdf1c968469827455e9da663eda22364d8",
+ "synced_at": "2026-12-06T02:15:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
