@@ -24173,6 +24173,39 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-readcopy1",
+   "tag": "readcopy1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Tools",
+   "title": "Script Studio: Edit or Read toggle and Copy buttons",
+   "next": "Add the Edit | Read toggle and Copy buttons to Stages 1 to 5 and Read Mode, with formatter tests; ship as readcopy1. Nothing for Tom after.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+    "opening": "\"Add a clean `Edit | Read` view toggle and one-click `Copy` buttons across all 5 stages (and the top-bar Read Mode) in `tools/script-studio`\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom asked (mid-session): clean Edit | Read toggle and one-click Copy buttons on all 5 stages and Read Mode in tools/script-studio, plain-text formatters with unit tests, push and confirm live. New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Adds Edit | Read view and Copy buttons to Script Studio Stages 1 to 5 and Read Mode.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: fully specified prompt and UI change)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-deliverylens1 in data/board.json. Your first push is the commit board: start c-deliverylens1. in tools/script-studio Stage 4: automatic sentiment-to-comp delivery routing with a Cadence-Not-Impersonation Rule (default), a per-line Delivery Lens selector (Auto, 10 archetype presets, Custom) used by Rewrite Unlocked Lines, the new Character-Filter Rule wording on the scene Rewrite Direction bar (already shipped as rewritedir1), everything shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as deliverylens1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "done": "2026-12-06"
   }
  ],
  "sessions": [
