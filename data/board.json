@@ -21984,6 +21984,42 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-musicswap1",
+   "tag": "musicswap1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Game Shell",
+   "title": "Music: new Epic Boss category, easy-going Battle",
+   "next": "In progress: swapping the tracks, wiring Epic Boss to the final boss, writing the new Battle prompt. Then you make the new Battle take in the Music Library.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFfpNqRjcBHv2mAmm3",
+    "opening": "i think i want to change the current battle music to boss music"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom (00:30): \"i think i want to change the current battle music to boss music and the current boss music to a new category which should be epic boss (maybe the final boss?). which means we need a new prompt for current battle music and i want it to be less intense, more easy going, but still good looping battle music for a whimsical game like AoT.\" New card made by musicswap1."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
+    }
+   ],
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Re-categorizes the battle music: the current Battle take becomes Boss, the current Boss take becomes Epic Boss (final boss), and Battle gets a new easy-going prompt.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: steps not written, the music wiring has to be found and changed)",
+    "effort": "high (a new category across the track list, the engine and Tom's phone-stored takes, one session holds it)",
+    "text": "Read CLAUDE.md and the card c-musicswap1 in data/board.json. Your first push is the commit \"board: start c-musicswap1\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
