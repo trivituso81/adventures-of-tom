@@ -1,3 +1,11 @@
+## voicemerge-miler1 (2026-12-05): Tom's take of Million Miler Perks! is in the game
+
+Tom (12-05 18:07) sent `local-clips-pending` from the Voice Library with one take: Million Miler Perks! (Tom, kind battle, script `[announcing] Million Miler Perks!`). Card c-voicemerge-miler1.
+
+- **What was done (fact):** merged with `tools/voice-library/merge-local.js` (1 clip, added, none replaced): `data/voice/tom.js` and `data/merged-takes.json` changed, the Voice Library list rebuilt. The line is live (`miler_perks` in `data/lines.js`, said while the Capstone banner shows), so the game now plays his recording instead of the computer voice. The merge kept no new script file (written 0, same 0).
+- **Not done:** I did not play the clip. The other three Frequent Flier lines (I may have overpacked., See? This is why I pack extra., Your flight is canceled. Enjoy the terminal.) were not in this export and still use the computer voice; card t-polish2-voice stays open for them.
+- **Checks:** `python3 tools/clip-audit/unused_voice.py` shows the same two older items as before (rose.sharing_caring, one Rose dialogue clip), nothing new; full smoke run before the push.
+
 ## polishloop3 (2026-12-05): the first paid step of your Go: 14 pictures for the Frequent Flier moves, one priced card (about $0.56)
 
 Card c-polishloop3. Tom said Go on t-polish2-vibe (12-05). The free part of his reel notes shipped as polishloop3a; this build writes the paid part's first step and nothing in the game changes.

@@ -19343,12 +19343,12 @@
   },
   {
    "id": "t-polish2-voice",
-   "title": "Record Tom's four Frequent Flier lines",
+   "title": "Record Tom's three Frequent Flier lines",
    "theme": "Voice Clips",
    "lane": "tom",
    "col": "up",
    "ask": "voice",
-   "next": "ADMIN > VOICE LIBRARY: open the four lines with the buttons below and record them the way you recorded Go away and the others, keep one take each and press Send my takes to Claude. Until then the game says the new ones with the computer voice.\n\n| Line | Move | How |\n|---|---|---|\n| I may have overpacked. | Baggage Blockade | one bag drops on each word, the biggest on overpacked |\n| See? This is why I pack extra. | its counter | smug, as if you have just won an argument about packing |\n| Million Miler Perks! | Million Miler Perk, while the Capstone banner shows (1 s) | a proud announcement |\n| Your flight is canceled. Enjoy the terminal. | Flight Canceled, a new take | as before, Enjoy the terminal louder, and a laugh at the end; the game adds the loudspeaker sound and ends the move right after it |\n\nYour takes open c-polishloop4 (the second rounds of these moves with your voice).",
+   "next": "Million Miler Perks! is recorded and in the game. ADMIN > VOICE LIBRARY: open the other three lines with the buttons below and record them the way you recorded Go away and the others, keep one take each and press Send my takes to Claude. Until then the game says the new ones with the computer voice.\n\n| Line | Move | How |\n|---|---|---|\n| I may have overpacked. | Baggage Blockade | one bag drops on each word, the biggest on overpacked |\n| See? This is why I pack extra. | its counter | smug, as if you have just won an argument about packing |\n| Your flight is canceled. Enjoy the terminal. | Flight Canceled, a new take | as before, Enjoy the terminal louder, and a laugh at the end; the game adds the loudspeaker sound and ends the move right after it |\n\nYour takes open c-polishloop4 (the second rounds of these moves with your voice).",
    "blocks": [
     "c-polishloop4"
    ],
@@ -19368,13 +19368,6 @@
       "b|tom|See? This is why I pack extra."
      ],
      "label": "See? This is why I pack extra."
-    },
-    {
-     "to": "voice",
-     "ids": [
-      "b|tom|Million Miler Perks!"
-     ],
-     "label": "Million Miler Perks!"
     },
     {
      "to": "voice",
@@ -19400,6 +19393,10 @@
     {
      "d": "2026-12-05",
      "t": "polishloop3: Million Miler Perks! is in the game, said while the Capstone banner shows (computer voice until recorded), and the new take of Your flight is canceled. Enjoy the terminal. with a laugh is asked here; this card now opens c-polishloop4."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom's take of Million Miler Perks! was merged (build voicemerge-miler1, c-voicemerge-miler1). Three lines are still to record: I may have overpacked., See? This is why I pack extra., Your flight is canceled. Enjoy the terminal."
     }
    ]
   },
@@ -20274,6 +20271,39 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-voicemerge-miler1",
+   "tag": "voicemerge-miler1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Voice Clips",
+   "night": false,
+   "title": "Merge Tom's take of Million Miler Perks!",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "Tom sent local-clips-pending_14_.json (one take: Million Miler Perks!)"
+   },
+   "next": "Merged in build voicemerge-miler1: Tom's recording of Million Miler Perks! now plays in the game. The other three Frequent Flier lines are still waiting on Tom card t-polish2-voice.",
+   "prompt": {
+    "what": "Merges Tom's exported voice take into the game.",
+    "before": [
+     "Nothing from Tom."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written merge steps, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-voicemerge-miler1 in data/board.json. Merge the Voice Library export per claude/next.md Phone clip exports (node tools/voice-library/merge-local.js, copy data and tools, make-index.js, unused_voice.py), ship with python3 tools/ship.py voicemerge-miler1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-polish2-voice",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by the session that merges it. Tom sent his Voice Library export with one take, Million Miler Perks!. Chat link not captured."
+    }
+   ]
   }
  ],
  "sessions": [
