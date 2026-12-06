@@ -22054,7 +22054,7 @@
    "id": "c-hudbehind1",
    "tag": "hudbehind1c",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
    "next": "Reworked as hudbehind1c: every enemy HP bar in a fight sits in the same place and size (beside its monster at the feet when monsters stack, under it otherwise). Look at it in a three-monster fight: card t-battlefix1-play.",
@@ -22102,9 +22102,14 @@
     {
      "d": "2026-12-06",
      "t": "Tom: \"if that means each monster it could be in a different spot i hate that solution\". One shared place and size for every bar of the fight (hudbehind1c)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as hudbehind1c: every enemy HP bar in a fight sits in the same place"
     }
    ],
-   "after": "t-battlefix1-play"
+   "after": "t-battlefix1-play",
+   "done": "2026-12-06"
   },
   {
    "id": "c-musicswap1",
@@ -22534,10 +22539,11 @@
    "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
    "first": "2026-12-05T23:55:29-08:00",
-   "last": "2026-12-06T01:20:19-08:00",
+   "last": "2026-12-06T01:22:48-08:00",
    "tags": [
     "hudbehind1",
-    "hudbehind1b"
+    "hudbehind1b",
+    "hudbehind1c"
    ],
    "cards": [
     "c-hudbehind1"
@@ -27450,8 +27456,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c999a7db1d9fa8559e764dce8b9acbde0b71d822",
- "synced_at": "2026-12-06T09:20:34+00:00",
+ "synced": "5a6c7a2526c124267032f00d04af3243b094e3d8",
+ "synced_at": "2026-12-06T09:23:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
