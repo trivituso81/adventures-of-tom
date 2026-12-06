@@ -1,3 +1,7 @@
+## ssicon1 (2026-12-06): Script Studio has its own favicon and iPhone home screen icon
+
+Card c-ssicon1. Tom: "I want Scripps Studio to have its own favicon. That also will be an icon image when saving it to from Safari to my iPhone home screen". A lavender script page with a gold speech bubble, in the admin icons' flat style and background (`tools/make_scriptstudio_icon.py`). The 32 px favicon and the 180 px home screen icon live in `tools/script-studio/public/` and are copied into `script-studio/` by the build; `tools/script-studio/index.html` links both (with `?v=ssicon1`) and sets the home screen name to Script Studio. A phone that already saved the page keeps its old icon: remove it and Add to Home Screen again. Full game test skipped (Script Studio only).
+
 ## ntfix-dashboard-test (2026-12-06): the dashboard's Change page lists Board, Battle Guide and Battle Lab again
 
 Card c-nt-dashboard-test. The night test `dashboard_test` failed because admin.html no longer lists Board, Battle Lab and Battle Guide (gearmenu moved them to the home gear menu) and the dashboard's Change page menu read only that list. Fix: `dashboard.html` adds a small group "Game and board" with those three pages. The test was right, the page was wrong. After the fix the Change page checks all pass (214 PASS); the run still stops later in the dash3 Take me there checks (real card jumps land in chapter 1, then `B3 is not defined`), a separate fault found while reproducing, left for its own card.

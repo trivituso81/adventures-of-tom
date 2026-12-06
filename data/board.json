@@ -24084,7 +24084,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio favicon and home screen icon",
-   "next": "Draw the icon, add the favicon and home screen links to Script Studio, build, test, ship as ssicon1. Nothing for Tom after.",
+   "next": "Shipped as ssicon1. Script Studio has its own favicon and home screen icon. Nothing for Tom.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -24097,6 +24097,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom asked: \"I want Scripps Studio to have its own favicon. That also will be an icon image when saving it to from Safari to my iPhone home screen\". New card; started."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ssicon1: Script Studio favicon and iPhone home screen icon."
     }
    ],
    "prompt": {
