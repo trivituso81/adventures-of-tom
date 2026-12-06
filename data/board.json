@@ -22492,7 +22492,7 @@
    "id": "c-polishloop7",
    "tag": "polishloop7",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
@@ -22516,6 +22516,10 @@
     {
      "d": "2026-12-06",
      "t": "Waits on Tom's six decide cards t-polish7-1 to t-polish7-6; the session stopped here as asked (\"stop after the six cards; Tom's Go starts the next step\")."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as polishloop7a: Star Baker's six beat sheets, one card per move for Tom; nothing in the game changed"
     }
    ],
    "prompt": {
@@ -22527,8 +22531,7 @@
     "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
     "text": "Continue Tom's third Vibe, Star Baker (tom_baker), through the polish loop on card c-polishloop7. Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, section 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, claude/battle-spec-v12.1.md section 4.1 (Vibe 3: Star Baker), tools/polish/toms-eye.json, then card c-polishloop7 and the six Tom cards t-polish7-1 to t-polish7-6 in data/board.json (history, answer and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their beat sheets are claude/studio/beats/ plus the id plus .json. For a Go: write the approved field (by Tom, when, his words; line_ok true only if he said yes to the line or wrote his own), set the move's ledger row in claude/animation-studio.md section 8 to sheet. For Change it: rewrite the sheet from his note (his timings, lines, faces, things and sizes win; keep only what he did not name); a note that is a full rewritten sheet or says to go ahead with the stand-in pass is his approval, as on Gamer Geek, so mark it approved without a new card; any other note gets the rewritten sheet back on a new numbered decide card. Every body movement is a clip (Tom's eye E53). Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Then polish-loop.md section 9 After his Go on a move: the draft move file, the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), loop.py facts, a fresh general-purpose critic on the animatic lines, the smallest free fix, again, until they pass or stop. Then ONE priced Tom card for the Vibe's pictures (the studio buttons of animation-studio.md section 7, price first). Pay for nothing yourself; a session never runs a paid job. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7b and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish7-1",
-   "waiting_on": "tom"
+   "after": "t-polish7-1"
   },
   {
    "id": "c-rewritedir1",
@@ -22866,6 +22869,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
+   "title": "Star Baker: beat sheets, then the polish loop",
+   "first": "2026-12-06T01:38:21-08:00",
+   "last": "2026-12-06T01:48:38-08:00",
+   "tags": [
+    "polishloop7a"
+   ],
+   "cards": [
+    "c-polishloop7"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
@@ -22877,16 +22892,6 @@
    "cards": [
     "c-linebudget12",
     "c-rewritedir1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2",
-   "title": "Star Baker: beat sheets, then the polish loop",
-   "first": "2026-12-06T01:38:21-08:00",
-   "last": "2026-12-06T01:38:21-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop7"
    ]
   },
   {
@@ -27648,18 +27653,6 @@
     "c-chaptercard-storybook",
     "c-ch1title"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGhtfUEQq5o5Cd7e6E",
-   "title": "Battle Guide stuck on the loading screen",
-   "first": "2026-11-22T09:33:48-08:00",
-   "last": "2026-11-22T09:44:21-08:00",
-   "tags": [
-    "guideboot1"
-   ],
-   "cards": [
-    "c-fix-guideboot"
-   ]
   }
  ],
  "seen": {
@@ -27813,8 +27806,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "0d3c9af2b2d3401ec18c01e158ae4455ff70ee23",
- "synced_at": "2026-12-06T09:42:47+00:00",
+ "synced": "cd000e6676cd928e82fa28fc76e857d174e6295a",
+ "synced_at": "2026-12-06T09:48:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
