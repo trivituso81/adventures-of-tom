@@ -140,12 +140,6 @@
     "length"
    ]
   },
-  "clip-tom-loungepass": {
-   "faults": [
-    "length",
-    "reads"
-   ]
-  },
   "clip-tom-blockade": {
    "faults": [
     "unclear"

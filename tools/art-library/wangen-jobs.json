@@ -336,33 +336,6 @@
   "pad": 0.65,
   "why": "wanch2: Kling r2 (pad 0.8) made the cast with no rings, but the outstretched hands left the left edge (this start picture fills the frame more than Grace's); one change: pad 0.65, as rose-tackle r4 that passed"
  },
- "tom-loungepass": {
-  "rev": 8,
-  "kind": "video",
-  "endpoint": "alibaba/wan-3.0/image-to-video",
-  "est_per_s": {
-   "480p": 0.05,
-   "720p": 0.1,
-   "1080p": 0.15
-  },
-  "prompt_file": "tools/art-library/prompts/wan-tom-loungepass-v8.txt",
-  "frame": "art/clips/start/tom-hero.png",
-  "fit": "720x1280",
-  "frame_fields": [
-   "start_image_url",
-   "end_image_url"
-  ],
-  "input": {
-   "resolution": "720p",
-   "aspect_ratio": "9:16",
-   "duration": 5,
-   "audio": false,
-   "enable_prompt_expansion": true,
-   "seed": 81
-  },
-  "pad": 0.8,
-  "shift": 0.2
- },
  "tom-blockade": {
   "rev": 4,
   "kind": "video",
@@ -1392,7 +1365,7 @@
    "seed": 81
   },
   "pad": 0.8,
-  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
+  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of the old Lounge Pass Flex clip (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
   "bake": {
    "id": "tom-suitedoor",
    "owner": "tom",
@@ -1433,7 +1406,7 @@
    "seed": 81
   },
   "pad": 0.65,
-  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2). wanstop-tom-controller-r1: both rev 1 videos do the move by eye (the open hand flings left, then a fist is raised beside the shoulder), but the hand touched the left edge in 14 to 15 pictures. One change: pad 0.8 to 0.65 (the next pad of _bulk.pads); prompt, start picture and settings kept.",
+  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of the old Lounge Pass Flex clip (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2). wanstop-tom-controller-r1: both rev 1 videos do the move by eye (the open hand flings left, then a fist is raised beside the shoulder), but the hand touched the left edge in 14 to 15 pictures. One change: pad 0.8 to 0.65 (the next pad of _bulk.pads); prompt, start picture and settings kept.",
   "bake": {
    "id": "tom-controller",
    "owner": "tom",
@@ -1474,7 +1447,7 @@
    "seed": 81
   },
   "pad": 0.8,
-  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
+  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of the old Lounge Pass Flex clip (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
   "bake": {
    "id": "tom-shell",
    "owner": "tom",
@@ -1515,7 +1488,7 @@
    "seed": 81
   },
   "pad": 0.8,
-  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
+  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of the old Lounge Pass Flex clip (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
   "bake": {
    "id": "tom-konami",
    "owner": "tom",
@@ -1555,7 +1528,7 @@
    "enable_prompt_expansion": true,
    "seed": 81
   },
-  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
+  "why": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. bake: the settings of the old Lounge Pass Flex clip (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
   "bake": {
    "id": "tom-cartridge",
    "owner": "tom",

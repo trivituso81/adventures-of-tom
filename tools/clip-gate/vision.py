@@ -73,7 +73,6 @@ CARDS = {
     'victory': 'Victory: a big celebration after winning (arms up, a jump or a cheer).',
     'cast': 'Cast: the character casts a helping spell. It reads as a deliberate cast with a clear start, peak and end, not as waving.',
     'give': 'Give: the character hands an item to a friend. The reaching hand holds something and offers it.',
-    'loungepass': 'Lounge Pass Flex: Tom presents a lounge pass card, showing it off to someone in front of him.',
     'blockade': 'Zone One Blockade: Tom throws his body into the way, a hip check that blocks the path.',
     'squeeze': 'Soup Dumpling Squeeze: Grace squeezes a squishy dumpling toy hard with a delighted grin.',
     'cubepop': 'Crunchy Sugar Cube Pop: Grace crushes a small clear squishy cube in her fist.',

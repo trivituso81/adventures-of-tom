@@ -28,8 +28,8 @@ check('wanch2a: no animation is a painted pose', 'painted' not in c and not any(
 check('every prompt has one MOTION part', all(a['prompt'].count('MOTION:') == 1 for a in A.values()), [i for i, a in A.items() if a['prompt'].count('MOTION:') != 1][:5])
 check('every animation with a video has a real prompt', all(a['promptSource'] in ('job', 'entry', 'used') for a in A.values() if a['video']), [i for i, a in A.items() if a['video'] and a['promptSource'] not in ('job', 'entry', 'used')])
 check('every animation with a video says what made it', all(a['madeBy'] for a in A.values() if a['video']), [i for i, a in A.items() if a['video'] and not a['madeBy']])
-ALLOWED_JOBS = {'tom-loungepass'}   # wanch2: the four cast jobs are body state cast videos now; reservecard1: the job that made the old single lounge pass video is a kept record (Reserve Card Flex plays from parts), c-loungepass-purge removes it
-ALLOWED_ENTRIES = {'tom-give', 'rose-boop', 'rose-sleep', 'tom-loungepass'}   # wanch2: the cast entries map to the cast videos
+ALLOWED_JOBS = {'tom-blockade', 'tom-idle-r1replay', 'tom-suitedoor'}   # wanch2: the four cast jobs are body state cast videos now; the purge card removed the record of the old single Lounge Pass Flex video
+ALLOWED_ENTRIES = {'tom-give', 'rose-boop', 'rose-sleep', 'rose-giddyup', 'tom-blockade'}   # wanch2: the cast entries map to the cast videos
 check('every job matches an animation', set(D['unmapped']['jobs']) == ALLOWED_JOBS, D['unmapped']['jobs'])
 check('entries that match no animation are the known three', set(D['unmapped']['entries']) == ALLOWED_ENTRIES, D['unmapped']['entries'])
 jobs = [a['job'] for a in A.values() if a['job']]

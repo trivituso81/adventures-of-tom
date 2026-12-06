@@ -65,7 +65,6 @@ const BACK = (s, h) => `${s === 'he' ? 'He' : 'She'} returns to ${h} starting re
 // [owner, he?, figRows (make_start.py), own move clips]
 const PEOPLE = [
   ['tom', true, 99, [
-    ['loungepass', 'Lounge Pass Flex (shows off his lounge pass)', 0, 'MOTION: LOUNGE PASS FLEX\nFrom his starting relaxed stance, he gives a smug little smile, brings a small lounge pass card out from behind his back, and presents it forward at face height once with a little flourish, holding it there like a VIP badge for a moment. Without repeating the gesture, he tucks the card behind his back again. ' + BACK('he', 'his')],
     ['blockade', 'Zone One Blockade (hip check)', 0, 'MOTION: HIP CHECK\nFrom his starting relaxed stance, he spreads both arms out wide to block the way and bumps one hip sharply forward once, as if guarding his place at the front of a boarding line. Without repeating the bump, ' + BACK('he', 'his').replace('He returns', 'he returns')]]],
   ['grace', false, 90, [
     ['squeeze', 'Soup-Dumpling Squeeze (squeezes a squishy)', 0, 'MOTION: SQUISHY SQUEEZE\nFrom her starting relaxed stance, she brings a small round dumpling-shaped squishy toy out from behind her back, holds it out forward in both hands at chest height, and squeezes it hard once with a delighted grin. Without repeating the squeeze, she tucks the toy behind her back again. ' + BACK('she', 'her')],
@@ -89,7 +88,7 @@ const clipOf = (o, key, rows, kind, foe) => {
   return c;
 };
 // clipch1fix: these play at 1x instead of 1.5x (Tom: cast "should be a longer animation", Lounge Pass "should be longer", Wet-Floor "1-2 seconds longer")
-const AT_1X = ['cast', 'loungepass', 'wetfloor'];
+const AT_1X = ['cast', 'wetfloor'];
 const entry = (o, key, label, rows, kind, prompt, foe) => ({ id: 'clip-' + o + '-' + key, tab: 'Clips', group: C1, title: NAME[o] + ': ' + label + ' video clip', ar: '4:3',
   refs: ['art/clips/start/' + o + '.png'], clip: Object.assign(clipOf(o, key, rows, kind, foe), !foe && AT_1X.includes(key) ? { speed: 1 } : {}), prompt });
 const CH1 = [];

@@ -498,7 +498,7 @@ ok('art/clips/tom-suitedoor.webp' in tree and 'data/clips/tom-suitedoor.js' in t
 ok((main_file('data/moves/move-suite-door-slide.json'), main_file('data/moves/move-lounge-pass-flex.json'), main_file('data/guide-anims.json')) == stage0 and main_file('data/b3-kit-rose.js') == kit0, 'B19 the stage wire edits nothing else: the specs of the two moves, the Guide map and the kit file are byte for byte as before')
 ok('art/clips/tom-lounge.webp' not in tree and 'data/clips/tom-lounge.js' not in tree, 'B19 a row that names another clip and job is refused: the body clip is not baked either')
 wr2 = [x for x in main_board()['cards'] if x['id'] == 't-stage2'][0]['wgen']['run']
-ok('tom-suitedoor' in wr2['merged'] and 'tom-lounge' in wr2['bake_failed'] and 'tom_loungepass' in wr2['bake_failed']['tom-lounge'], 'B19 the refusal is on the card in plain words', wr2)
+ok('tom-suitedoor' in wr2['merged'] and 'tom-lounge' in wr2['bake_failed'] and 'tom_ffb_shoo' in wr2['bake_failed']['tom-lounge'], 'B19 the refusal is on the card in plain words', wr2)
 ok([x for x in main_board()['cards'] if x['id'].startswith('t-wanwatch-t-stage2')] == [], 'B19 no watch card for the body run either')
 
 # ------------------------------------------------------------------ B8 the stored r4 video, if the machine has it

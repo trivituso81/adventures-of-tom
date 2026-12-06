@@ -12,6 +12,6 @@
   "part":     {"kind": "strike", "step": 2, "speed": 1,                   "marks": "strike", "says": "one part of a move (partsflow3): from its start to its end, every 2nd picture, played as made; the Assemble step sets a speed per part"}
  },
  "byBodyState": {"idle": "idle", "run": "run", "guard": "guard", "hit": "reaction", "ko": "reaction", "victory": "pose", "give": "pose", "dodge": "pose", "slip": "reaction", "flustered": "pose", "die": "pose", "cast": "pose"},
- "at1x": ["cast", "loungepass", "wetfloor"],
+ "at1x": ["cast", "wetfloor"],
  "fps": 30
 }

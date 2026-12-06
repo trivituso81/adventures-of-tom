@@ -33,7 +33,7 @@ def git_read(branch_ref, name, binary=False):
 
 
 def parse_name(fn):
-    """tom-loungepass-r8.mp4 -> (tom-loungepass, 8, 1); deedee-wetfloor-a2-r10.mp4 -> (deedee-wetfloor, 10, 2); guide takes keep their name."""
+    """tom-suitedoor-r8.mp4 -> (tom-suitedoor, 8, 1); deedee-wetfloor-a2-r10.mp4 -> (deedee-wetfloor, 10, 2); guide takes keep their name."""
     m = re.match(r'^(.*?)(?:-a(\d+))?-r(\d+)\.mp4$', fn)
     if not m: return None
     return m.group(1), int(m.group(3)), int(m.group(2) or 1)

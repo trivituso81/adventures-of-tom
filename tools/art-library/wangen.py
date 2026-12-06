@@ -150,7 +150,7 @@ def pad_frame(png_bytes, k):
 
 
 def shift_frame(png_bytes, k):
-    """c-anim-tom-loungepass-fix1: the framed figure moved right by k of the frame width on the same magenta, so a long reach to the left
+    """c-anim fix1: a long reach: the framed figure moved right by k of the frame width on the same magenta, so a long reach to the left
     (the family faces left) has room inside the video. Never closer than 3 percent of the width to the right edge. Returns (bytes, px moved)."""
     from PIL import Image
     import numpy as np

@@ -30405,67 +30405,6 @@
    "versions": [
     {
      "n": 0,
-     "file": "art/raw/clips/clip-tom-loungepass-v1.mp4",
-     "date": "2026-11-19",
-     "from": "clipgen",
-     "at": 1795103931637,
-     "marks": {
-      "first": 0,
-      "hit": 2.2,
-      "last": 3
-     }
-    }
-   ],
-   "rejects": [
-    {
-     "date": "2026-11-19",
-     "note": "should be longer, he should be presenting the item not just holding it up and putting it away",
-     "from": "review",
-     "at": 1795125629128,
-     "rev": 0
-    },
-    {
-     "date": "2026-11-19",
-     "note": "should be longer, he should be presenting the item not just holding it up and putting it away",
-     "from": "review",
-     "at": 1795125634587,
-     "rev": 0
-    },
-    {
-     "date": "2026-11-20",
-     "note": "clipreset: never reviewed by Tom",
-     "from": "clipposes",
-     "at": 1795147430433,
-     "rev": 1
-    }
-   ],
-   "id": "clip-tom-loungepass",
-   "tab": "Clips",
-   "group": "Chapter 1",
-   "title": "Tom: Lounge Pass Flex (shows off his lounge pass) video clip",
-   "ar": "4:3",
-   "refs": [
-    "art/clips/start/tom.png"
-   ],
-   "clip": {
-    "id": "tom-loungepass",
-    "owner": "tom",
-    "start": "art/clips/start/tom.png",
-    "model": "grok-imagine-video-1.5-lite",
-    "res": "480p",
-    "dur": 3,
-    "figRows": 99,
-    "step": 3,
-    "speed": 1
-   },
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: LOUNGE PASS FLEX\nFrom his starting relaxed stance, he gives a smug little smile, brings a small lounge pass card out from behind his back, and presents it forward at face height once with a little flourish, holding it there like a VIP badge for a moment. Without repeating the gesture, he tucks the card behind his back again. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
-   "promptRev": 1
-  },
-  {
-   "status": "rejected",
-   "versions": [
-    {
-     "n": 0,
      "file": "art/raw/clips/clip-tom-blockade-v1.mp4",
      "date": "2026-11-19",
      "from": "clipgen",

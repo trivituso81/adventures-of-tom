@@ -11,15 +11,13 @@
   "jobs": [
    "tom-blockade",
    "tom-idle-r1replay",
-   "tom-loungepass",
    "tom-suitedoor"
   ],
   "entries": [
    "rose-giddyup",
    "rose-sleep",
    "tom-blockade",
-   "tom-give",
-   "tom-loungepass"
+   "tom-give"
   ]
  },
  "routes": {

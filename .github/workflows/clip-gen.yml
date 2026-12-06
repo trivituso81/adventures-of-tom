@@ -24,7 +24,7 @@ on:
         required: false
         default: 'Chapter 1'
       ids:
-        description: 'Only these entry ids, comma separated (clip-rose-ko,clip-tom-loungepass). Empty: the whole group.'
+        description: 'Only these entry ids, comma separated (clip-rose-ko,clip-tom-blockade). Empty: the whole group.'
         required: false
         default: ''
       limit:

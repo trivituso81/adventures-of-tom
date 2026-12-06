@@ -116,7 +116,7 @@ def page_run(br, name, vp, nocors, video):
         web.terminate(); stub.terminate(); time.sleep(.3)
 
 # clipch1 (clipposes: the family's idle, guard, hit, dodge, ko, run and victory are painted poses now, so only their moves remain): the chapter 1 entries after the first seven, all on the cheap model, 3 s, 7 cents each
-CH1 = [f'clip-{o}-{k}:grok-imagine-video-1.5-lite:3:0.07' for o, ks in (('tom', 'give cast loungepass blockade'), ('grace', 'give cast squeeze cubepop'),
+CH1 = [f'clip-{o}-{k}:grok-imagine-video-1.5-lite:3:0.07' for o, ks in (('tom', 'give cast blockade'), ('grace', 'give cast squeeze cubepop'),
        ('rose', 'victory give cast tackle lava giddyup'), ('deedee', 'give cast windex wetfloor scrub'), ('mudling', 'bump throw windup hit slip defeated'),
        ('bigone', 'glare tailslap chomp flopwindup bellyflop polish hit slip flustered defeated'),
        ('grump', 'grumble splash slapwind slap'), ('toad', 'croak slam tonguewind tongue'), ('log', 'roll jab timberwind timber'), ('skeeter', 'bite whine buzz')) for k in ks.split()]   # wanch1: the other chapter 1 monsters

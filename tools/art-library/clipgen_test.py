@@ -73,7 +73,7 @@ def seed_repo(sfx=''):
     os.makedirs(work + '/data'); os.makedirs(work + '/art/clips'); os.makedirs(work + '/art/raw/clips')
     shutil.copytree(ROOT + '/art/clips/start', work + '/art/clips/start')
     doc = json.load(open(ROOT + '/data/art-prompts.json', encoding='utf-8'))
-    pick = {'clip-tom-loungepass': 'strike', 'clip-tom-cast': 'state', 'clip-grump-idle': 'loop', 'clip-tom-give': 'state', 'clip-mudling-bump': 'strike', 'clip-mudling-throw': 'strike', 'clip-grace-squeeze': 'strike'}
+    pick = {'clip-tom-blockade': 'strike', 'clip-tom-cast': 'state', 'clip-grump-idle': 'loop', 'clip-tom-give': 'state', 'clip-mudling-bump': 'strike', 'clip-mudling-throw': 'strike', 'clip-grace-squeeze': 'strike'}
     keep = []
     for e in doc['entries']:
         if e['id'] in pick:
@@ -133,21 +133,21 @@ def generation():
         ok(max([x['inflight'] for x in sends] + [0]) <= 2, 'never more than 3 at once (inflight before each send: %s)' % [x['inflight'] for x in sends])
         ok(all(x['duration'] == 3 and x['resolution'] == '480p' and x['model'].startswith('grok-imagine-video-1.5') for x in sends), 'request shape: model, 3 s, 480p, picture as a data address')
         doc, raw = remote_doc(remote); E = {e['id']: e for e in doc['entries']}
-        for i in ('clip-tom-loungepass', 'clip-tom-cast', 'clip-grump-idle', 'clip-mudling-throw'):
+        for i in ('clip-tom-blockade', 'clip-tom-cast', 'clip-grump-idle', 'clip-mudling-throw'):
             e = E[i]; v = (e.get('versions') or [{}])[-1]
             ok(e.get('status') == 'approved' and v.get('file', '').startswith('art/raw/clips/%s-v' % i) and v['file'].endswith('.mp4') and v.get('marks'), '%s approved with marks %s' % (i, v.get('marks')))
             show = sh('git', '--git-dir', remote, 'cat-file', '-e', 'main:' + v['file']); ok(show.returncode == 0, '%s: the video file is on main' % i)
             ok(set(v) >= {'n', 'file', 'date', 'from', 'at', 'marks'} and v['n'] == int(v['file'].rsplit('-v', 1)[1][:-4]) - 1, '%s: version record has n, file, date, from, at, marks (n one below the file number)' % i)
         GIVE_REV = E['clip-tom-give'].get('promptRev') or 0   # the video is kept under the entry's own promptRev (clipgen.py), which moves when its prompt is rewritten
         mk = lambda i: E[i]['versions'][-1]['marks']
-        ok(set(mk('clip-tom-loungepass')) == {'first', 'hit', 'last'} and 1.2 < mk('clip-tom-loungepass')['hit'] < 1.8, 'a strike has first, hit and last, the hit near the limb\'s full reach')
+        ok(set(mk('clip-tom-blockade')) == {'first', 'hit', 'last'} and 1.2 < mk('clip-tom-blockade')['hit'] < 1.8, 'a strike has first, hit and last, the hit near the limb\'s full reach')
         ok(set(mk('clip-tom-cast')) == {'first', 'last'} and set(mk('clip-grump-idle')) == {'first', 'last'}, 'a state and a loop have first and last only')
         ok(E['clip-tom-give'].get('status') == 'draft' and not E['clip-tom-give'].get('versions'), 'the video that never moves is NOT approved')
         rep = json.load(open(out + '/clipgen-report.json'))
         ok(rep['still'] == ['clip-tom-give'] and os.path.exists(out + '/videos/clip-tom-give-rev%d.mp4' % GIVE_REV), 'it is listed for Tom and the paid video is kept')
         ok([b['id'] for b in rep['blocked']] == ['clip-grace-squeeze'] and rep['redoWaiting'] == ['clip-mudling-bump'], 'blocked and waiting clips are listed, not made')
         ok(E['clip-mudling-bump']['status'] == 'rejected' and E['clip-grace-squeeze']['status'] == 'draft', 'those two are untouched on main')
-        ok(sorted(rep['approved']) == ['clip-grump-idle', 'clip-mudling-throw', 'clip-tom-cast', 'clip-tom-loungepass'] and abs(rep['spent'] - (.07 * 4 + .25)) < .005, 'report: 4 approved, spent about $%.2f' % rep['spent'])
+        ok(sorted(rep['approved']) == ['clip-grump-idle', 'clip-mudling-throw', 'clip-tom-blockade', 'clip-tom-cast'] and abs(rep['spent'] - (.07 * 4 + .25)) < .005, 'report: 4 approved, spent about $%.2f' % rep['spent'])
         ok(raw == json.dumps(doc, indent=1, ensure_ascii=False) + '\n', 'data/art-prompts.json keeps its format (indent 1, ensure_ascii False, newline)')
         n = int(sh('git', '--git-dir', remote, 'rev-list', '--count', 'main').stdout) - 1
         ok(n == 4, 'one commit per approved clip: %d' % n)
@@ -205,7 +205,7 @@ def requests_mode():
         c0 = E['clip-tom-cast']; m0 = (c0.get('made') or [None])[0]
         ok(c0['status'] == 'draft' and not c0.get('versions') and c0['prompt'] == 'my edited prompt for cast', "clipstuck1: a single press is not approved (status and versions untouched) and keeps the prompt that was on Tom's screen")
         ok(m0 and m0['file'] == 'art/raw/clips/clip-tom-cast-v1.mp4' and m0['n'] == 0 and set(m0['marks']) == {'first', 'last'} and sh('git', '--git-dir', remote, 'cat-file', '-e', 'main:' + m0['file']).returncode == 0, 'the video waits on main as art/raw/clips/<id>-v1.mp4 and is listed in `made` with its marks: %s' % m0)
-        ok(E['clip-tom-loungepass']['status'] == 'draft', 'a clip nobody asked for is not made')
+        ok(E['clip-tom-blockade']['status'] == 'draft', 'a clip nobody asked for is not made')
         cmsgs = sh('git', '--git-dir', remote, 'log', '--format=%s', 'main').stdout.split('\n')
         ok(any(m.startswith('clip: requests taken') and '[skip ci]' in m for m in cmsgs), 'the emptied queue is committed with [skip ci] (it must not start another run): %s' % cmsgs[:6])
         # a second press on the same clip is another version waiting beside the first
@@ -217,7 +217,7 @@ def requests_mode():
         n0 = len(sends()); put([{'group': 'Chapter 9', 'cap': 3, 'at': 31}]); out = TMP + '/rq1'; r = go(out)   # the same output folder: the held video that hardly moves is remembered, as the branch clipgen does in the Action
         rep = json.load(open(out + '/clipgen-report.json')); doc, _ = remote_doc(remote); E = {e['id']: e for e in doc['entries']}
         ok(len(sends()) - n0 == 3, 'a group press makes the clips of the group that are not made yet, and not the one already waiting for Tom (3 new requests): %d' % (len(sends()) - n0))
-        ok(sorted(rep['approved']) == ['clip-grump-idle', 'clip-mudling-throw', 'clip-tom-loungepass'] and [b['id'] for b in rep['blocked']] == ['clip-grace-squeeze'], 'report: approved %s, blocked %s' % (rep['approved'], [b['id'] for b in rep['blocked']]))
+        ok(sorted(rep['approved']) == ['clip-grump-idle', 'clip-mudling-throw', 'clip-tom-blockade'] and [b['id'] for b in rep['blocked']] == ['clip-grace-squeeze'], 'report: approved %s, blocked %s' % (rep['approved'], [b['id'] for b in rep['blocked']]))
         ok('clip-mudling-bump' in rep['asked'] and E['clip-mudling-bump']['status'] == 'rejected', 'a rejected clip with an unchanged prompt waits (it is in the group, not made)')
         ok(queue() == [] and rep['spent'] <= 3, 'the queue is empty again and the spend stayed under the request\'s cap (%s)' % rep['spent'])
         # the run needs a key: without it the report says so

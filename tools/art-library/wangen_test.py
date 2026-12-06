@@ -178,7 +178,7 @@ import numpy as _np
 pa = _np.asarray(pf).astype(int); figm = _np.sqrt(((pa - _np.array([255, 0, 255])) ** 2).sum(2)) > 90; ys = _np.where(figm.any(1))[0]
 check('W10 pad: 720x1280, the figure shrunk and centred, sent as first and last frame', pf.size == (720, 1280) and pb['start_image_url'] == pb['end_image_url'] and ys.min() > 100 and 'pad' in o, (pf.size, ys.min(), o[-300:]))
 
-# W11 shift (c-anim-tom-loungepass-fix1): the padded figure moved right, room on the left, 3 percent margin kept on the right
+# W11 shift (c-anim fix1: a long reach): the padded figure moved right, room on the left, 3 percent margin kept on the right
 pxs = _np.where(figm.any(0))[0]
 J = json.load(open(jf)); J['shift-a'] = dict(J['video'], rev=1, pad=.8, shift=.2); json.dump(J, open(jf, 'w'))
 c, o = run(repo, out9, 'shift-a', '--cap', '9')
