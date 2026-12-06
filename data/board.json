@@ -19245,7 +19245,7 @@
    "id": "c-polishloop3",
    "tag": "polishloop3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: Tom's reel notes, then second rounds",
@@ -19273,11 +19273,15 @@
     {
      "d": "2026-12-05",
      "t": "Tom (16:37) played the reel and gave notes on all six moves (on t-polish2-reel). Prompt rewritten with his notes as the work list and three facts checked in the game: the bags never appear because the reel's fork renames the status (zone_one_fa), Reserve Card's purple ball is a code-drawn ribbon and the squares are the engine's default hit burst, and its mouth pictures exist. The free fixes no longer wait for his cards."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started (16:54): this conversation claimed the card. Tom said Go on t-polish2-vibe (00:45 UTC), so the paid steps go to his priced studio buttons after the free builds."
     }
    ],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
-    "opening": "unknown"
+    "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
+    "opening": "\"i approve full repo access for:\""
    }
   },
   {
