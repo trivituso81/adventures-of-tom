@@ -9,10 +9,10 @@ etc, we also need an item between Moves and Items called Combo". Card c-battlecm
 
 | Step | What the player sees | Built in |
 |---|---|---|
-| A family member's turn opens | "<Name>'s turn!" and five ribbons where the move list stood (left of the acting member, same pointer): Moves, Combo, Items, Guard, Escape. Nothing highlighted. | `b3RenderCmd` (engine/b3-command.js), drawn inside `#b3-list` so the list's place, slide and docking on short and upright screens are reused |
+| A family member's turn opens | "<Name>'s turn!" and five ribbons where the move list stood (left of the acting member, same pointer): Moves, Double Team (the ribbon was Combo until radialitems1, Tom 12-05 19:53), Items, Guard, Escape. Nothing highlighted. | `b3RenderCmd` (engine/b3-command.js), drawn inside `#b3-list` so the list's place, slide and docking on short and upright screens are reused |
 | Moves | The move list as before (Anyone, Basic, the two Vibes), with a Back tag | `B3.menu='moves'` |
 | Combo | The Combo list: Double Team and Family Ruckus, each with its % and why it cannot be used yet. The Combo bar's marks still pick a Combo directly. | `B3.menu='combo'` |
-| Items | The Family Bag's battle items in sections Heal, Wake Up, Pep and Boost, Throw; each row shows the count (x3) and greys with the reason when it would do nothing (Everyone is at full HP, Nobody is knocked out, Everyone has full Pep). The scroll shows what it does and Use. | `B3.menu='items'` |
+| Items | (radialitems1: in a Battle Lab fight with the radial menu on a wide screen this is two radial columns, Heal and Boost and Throw, see docs/CHANGES.md "radialitems1"; the storybook list below is what every other fight shows.) The Family Bag's battle items in sections Heal, Wake Up, Pep and Boost, Throw; each row shows the count (x3) and greys with the reason when it would do nothing (Everyone is at full HP, Nobody is knocked out, Everyone has full Pep). The scroll shows what it does and Use. | `B3.menu='items'` |
 | Guard | Used at once: Guard Stance (25% less damage until the end of the member's next turn) and 1 Pep, a Quick wait (80). | `b3CmdGuard` |
 | Escape | The Run away? panel: "You won't earn XP or Vibe Points.", Keep Fighting and Escape. Greyed with the reason on a boss ("Can't run from a boss") and in a story-scene fight ("Can't run from this fight"). | `B3.menu='run'`, `b3RunAway` |
 

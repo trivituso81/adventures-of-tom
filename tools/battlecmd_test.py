@@ -55,7 +55,7 @@ with sync_playwright() as p:
     print('C1 the ribbons')
     open_fight(pg,2); r=ev(pg,RIB)
     check('C1 a turn opens on the ribbons',r['menu']=='cmd' and r['show'] and r['rows']==0,r)
-    check('C1 five ribbons in order',r['labels']==['Moves','Combo','Items','Guard','Escape'],r['labels'])
+    check('C1 five ribbons in order',r['labels']==['Moves','Double Team','Items','Guard','Escape'],r['labels'])
     check('C1 the title says whose turn',r['ttl'].endswith('turn!'),r['ttl'])
     check('C1 nothing highlighted',r['sel']==-1,r)
     print('C2 Combo')

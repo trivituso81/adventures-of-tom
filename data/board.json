@@ -17974,7 +17974,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Back out and tap Double Team on the first menu (it opens once the Charge gauge holds 50 percent). Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Also look at the enemy HUD under each monster (NEW 6 shows one big monster, NEW 22 three). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change. Also tap Items on the first menu: the bag is now two radial columns (Heal; Boost and Throw) in the same style; one tap uses an item, press and hold a pill for its card, and a long bag scrolls (drag, wheel, arrow keys). The Combo ribbon on the first menu now reads Double Team.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
@@ -18058,6 +18058,10 @@
     {
      "d": "2026-12-05",
      "t": "enemyhud1: the enemy HUD under each monster; look at it too."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialitems1: Items is radial now, and the Combo ribbon reads Double Team; look at both."
     }
    ]
   },
@@ -20953,7 +20957,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Radial menu: Items screen",
-   "next": "Building: the Items list in the Battle Lab's radial menu as two curved columns (Heal; Boost and Throw) in the Abilities style, wide screens only. Then tests, screenshots at 951 x 648 and desktop with the test bag and a 30 item bag, and the ship.",
+   "next": "Built and shipped as radialitems1: Items on the first menu is now two radial columns (Heal; Boost and Throw) in the Battle Lab on wide screens. Tom's look is on t-radialplay; nothing else is open on this card.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -20974,6 +20978,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (chat, 19:40): Add the Items screen to the radial battle menu in the Battle Lab. Two curved columns, Heal and Boost and Throw, in the Abilities style; one tap uses, hold for the card; the Combo list stays as it is."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built: radial Items screen (two columns, labels, count and amount on every pill, reasons on greyed ones, scroll with chevrons, one tap uses, hold for the card). Tom (19:53) also asked that the menu name read Double Team: the first menu's Combo ribbon now says Double Team. Tests pass: radial_test (R11 to R20, Lab bag and a 53 item bag), battlecmd_test, b3-sim check, smoke."
     }
    ],
    "after": "t-radialplay"

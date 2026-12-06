@@ -96,6 +96,7 @@ function b3CmdPick(k) {
   B3.cmdSel=B3_CMD.indexOf(k);
   if(k==='guard') { const S=b3GuardSkill(); B3.say=B3.actor.name+' guards.'; b3Sfx('select'); b3Commit(S.id,B3.actor.key); return; }
   B3.menu=k; B3.sel=-1; B3.over=null; B3.look=null; B3.note=''; B3.aimK=null; B3.runSel=1; BL.shown=false; b3Sfx('select');
+  if(k==='items'&&typeof b3RadItemStart==='function') b3RadItemStart();   // radialitems1: on the radial Items screen the cursor opens on the right heal
   b3Render();
 }
 // Back to the ribbons (Back tag, Esc, B). A free Skill's list has no way back.
@@ -104,7 +105,8 @@ function b3CmdBack() {
   B3.menu='cmd'; B3.sel=-1; B3.over=null; B3.aimK=null; B3.look=null; B3.note=''; BL.shown=false; b3Sfx('move'); b3Render(); return true;
 }
 // The deck indexes the list on screen shows, in order.
-const b3MenuIdx=()=>B3.deck.map((e,i)=>e.menu===B3.menu?i:-1).filter(i=>i>=0);
+const b3MenuIdx=()=>{ const r=B3.menu==='items'&&typeof b3RadItemIdx==='function'?b3RadItemIdx():null;   // radialitems1: the radial Items screen's own order (Heal column, then Boost and Throw)
+  return r||B3.deck.map((e,i)=>e.menu===B3.menu?i:-1).filter(i=>i>=0); };
 
 const B3_CMD_ICON={
   moves:'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.6.6-5 4.5 1.5 6.6L12 16.9l-5.9 3.4 1.5-6.6-5-4.5 6.6-.6z" fill="#ffd45e" stroke="#5a3510" stroke-width="1.5" stroke-linejoin="round"/></svg>',

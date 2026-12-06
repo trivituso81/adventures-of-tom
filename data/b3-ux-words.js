@@ -86,9 +86,9 @@ const B3_FORECAST={
   use:'Use',
   ovName:'Overpep',ovCost:'+{n} Pep',ovOn:'Overpep is on for this move',ovHint:'Tap to add 2 Pep for a bigger move',   // v12overpep: the pill above Use (spec 2.7)
   // battlecmd1 (Tom 12-02, the command menu and the Items list; claude/battlecmd-plan.md)
-  cmd:{moves:'Moves',combo:'Combo',items:'Items',guard:'Guard',run:'Escape'},
+  cmd:{moves:'Moves',combo:'Double Team',items:'Items',guard:'Guard',run:'Escape'},   // radialitems1 (Tom 12-05 19:53: "make sure the menu name is changed to Double Team"): the first menu's Combo ribbon is Double Team
   back:'Back',
-  cmdNoCombo:'Needs {n}%',   // the Combo ribbon's reason pill
+  cmdNoCombo:'Needs {n}%',   // the Double Team ribbon's reason pill
   bagEmpty:'Bag is empty',
   canRunBoss:'Can’t run from a boss',
   canRunNo:'Can’t run from this fight',
