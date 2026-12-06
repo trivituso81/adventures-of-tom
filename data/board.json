@@ -13791,16 +13791,16 @@
    "id": "c-nt-ch11-b3-test",
    "tag": "ntfix-ch11-b3-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:ch11_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch11_b3_test",
    "next": "The night test run found that ch11_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEZN9aCe5itZSJHkQN",
+    "url": "https://claude.ai/code/session_01RXeukHGjrRCLkhei6uJo4B",
     "opening": "not started"
    },
    "history": [
@@ -13815,6 +13815,14 @@
     {
      "d": "2026-12-06",
      "t": "Passes alone in 7 min 10 s; the night limit of 990 s was too short. Declared minutes raised to 16."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch11-b3-test: the night test ch11_b3_test is given the time it needs"
     }
    ],
    "prompt": {
@@ -13826,7 +13834,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-ch11-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch11-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch11_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch11_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 11 is on Battle 3\nok   1 the house, Flight Zero and Gate 00 play\nok   Amy joined the party on the plane\nok   2 the concourse\nok   map monsters of the concourse are in the world (Lost Luggage, Red-Eye, the Standby Sprite, FINAL CALL)\nFAIL 3stby: fight standbysprite+redeye ended on Battle 3 and the victory card showed\nok   3stby: no Warmth bar, WARMTH or HEART on the fight screen \nok   3stby: Tom's Vibe Points paid (15 for a 10 VP fight: Main 10 plus Pocket half)\nok   3stby: tips for 'ch11a' came from B3_STORY.tips and none showed twice (saw 2: ['The Standby Sprite is an Eli', 'Seat Seventeen slows whoever'])\nFAIL 3 the Standby Sprite (Elite, Battle 3)\nok   the Standby Sprite fight had its Elite: Standby Sprite in Front, Red-Eye in Back\nFAIL 4 TNB and Nara arrive\nok   the Sleepover toast names the skin and the Full Super Tag Team, not HEART\nFAIL TNB and Nara waited on the bench\nFAIL bench swap works with the kits (TNB in, then back)\n\nTIMEOUT after 990 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch11-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-ch13-b3-test",
@@ -21954,6 +21963,19 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukHGjrRCLkhei6uJo4B",
+   "title": "Fix the night test ch11_b3_test",
+   "first": "2026-12-06T08:06:57Z",
+   "last": "2026-12-06T08:07:29Z",
+   "tags": [
+    "ntfix-ch11-b3-test"
+   ],
+   "cards": [
+    "c-nt-ch11-b3-test",
+    "c-hudbehind1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHEywpNFcXgkE2vxNJ",
    "title": "Fix the night test ch18_b3_test",
    "first": "2026-12-06T08:06:37Z",
@@ -26871,8 +26893,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "d5a5191daf735cf6d384d1b7329e830d3708fc04",
- "synced_at": "2026-12-06T08:06:50+00:00",
+ "synced": "6f80d7df84b0228a1a9d417e5462a3a63437951b",
+ "synced_at": "2026-12-06T08:07:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
