@@ -22054,7 +22054,7 @@
    "id": "c-hudbehind1",
    "tag": "hudbehind1b",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
    "next": "Reworked as hudbehind1b: a bar that would land on a monster below moves beside its own monster at its feet, or shrinks, instead of being cut. Look at it in a three-monster fight: card t-battlefix1-play.",
@@ -22094,9 +22094,14 @@
     {
      "d": "2026-12-06",
      "t": "Tom: \"that doesnt look good. any more elegant solution? id consider shrinking and moving these indicators\". Replaced the cut with move and shrink (hudbehind1b)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as hudbehind1b: an enemy's HP bar moves beside its monster, or shrinks, instead of being cut"
     }
    ],
-   "after": "t-battlefix1-play"
+   "after": "t-battlefix1-play",
+   "done": "2026-12-06"
   },
   {
    "id": "c-musicswap1",
@@ -22523,6 +22528,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
+   "title": "Battle: enemy HP bars no longer cover monsters below them",
+   "first": "2026-12-05T23:55:29-08:00",
+   "last": "2026-12-06T01:20:19-08:00",
+   "tags": [
+    "hudbehind1",
+    "hudbehind1b"
+   ],
+   "cards": [
+    "c-hudbehind1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
    "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
    "first": "2026-12-06T00:50:02-08:00",
@@ -22594,18 +22612,6 @@
    ],
    "cards": [
     "c-linebudget12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
-   "title": "Battle: enemy HP bars no longer cover monsters below them",
-   "first": "2026-12-05T23:55:29-08:00",
-   "last": "2026-12-06T00:05:27-08:00",
-   "tags": [
-    "hudbehind1"
-   ],
-   "cards": [
-    "c-hudbehind1"
    ]
   },
   {
@@ -27441,8 +27447,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "f411f1b9614624b495eb0edf565cb0dd4e9f01cf",
- "synced_at": "2026-12-06T09:18:14+00:00",
+ "synced": "c999a7db1d9fa8559e764dce8b9acbde0b71d822",
+ "synced_at": "2026-12-06T09:20:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
