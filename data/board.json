@@ -13892,14 +13892,14 @@
    "id": "c-nt-ch14-b3-test",
    "tag": "ntfix-ch14-b3-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:ch14_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch14_b3_test",
-   "next": "The night test run found that ch14_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Retired: ch14_b3_test passes on main since ntfix-ch13-b3-test (Enter and A close the victory card). No new build.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGAWHpr8YVMN12jynb",
     "opening": "not started"
@@ -13916,6 +13916,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Retired: the night failure was the victory card ignoring Enter; ntfix-ch13-b3-test fixed it. ch14_b3_test run on main passes (fight warden, ch14-done)."
     }
    ],
    "prompt": {
