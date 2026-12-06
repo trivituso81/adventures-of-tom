@@ -62,7 +62,7 @@ def vshift(ref, cur, rng):
 
 
 def eyes_file():
-    return json.load(open(os.path.join(ROOT, 'tools', 'idle_eyes.json')))
+    return json.load(open(os.path.join(ROOT, 'tools', 'idle_eyes_guard.json' if os.environ.get('IDLE_MODE') == 'guard' else 'idle_eyes.json')))
 
 
 def per_picture(j, fr, box):
@@ -232,7 +232,7 @@ def main(argv):
         elif a == '--clip': clip = next(it)
         else: names.append(a)
     eyes = eyes_file(); rows = []
-    jobs = [(os.path.basename(clip)[:-3].replace('-idle', ''), clip)] if clip else [(p, os.path.join(ROOT, 'data', 'clips', p + '-idle.js')) for p in (names or PEOPLE)]
+    jobs = [(os.path.basename(clip)[:-3].replace('-guardidle', '').replace('-idle', ''), clip)] if clip else [(p, os.path.join(ROOT, 'data', 'clips', p + ('-guardidle' if os.environ.get('IDLE_MODE') == 'guard' else '-idle') + '.js')) for p in (names or PEOPLE)]
     for p, js in jobs:
         j, fr = frames(js); chest, dk, _ = per_picture(j, fr, eyes[p]); r = summarise(j, chest, dk, body_motion(fr, dk)); r['who'] = p; rows.append(r)
         if out: print('sheet', sheet(j, fr, eyes[p], dk, out, p), file=sys.stderr)

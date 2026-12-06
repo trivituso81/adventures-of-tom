@@ -42,11 +42,36 @@ CLOSE_FAST, OPEN_SLOW = 0.85, 1.15      # a picture of the closing stays up 85% 
 GAP_MIN, GAP_MAX = 3200, 4800           # between two blink starts (the target is 3000 to 5000)
 DOUBLE_AFTER = 200       # a double blink: the second starts this long after the first one is open again
 CHEST_W = 3.0            # seam cost: a chest hop of 1% of the figure counts as this many normal picture steps
+FIRST_MIN, FIRST_MAX = 1200, 3600   # guard idles: the first blink comes 1.2 to 3.6 s after the rise ends (the loop always starts there)
 SLOT_MS = 700            # the game plays an idle at t + slot * SLOT_MS (engine/b3-clips.js)
 RAW = os.path.join(ROOT, 'art', 'raw', 'clips')
+# IDLE_MODE=guard (guardidlerate1): the nine GUARD idles (the held stance after the guard rise) instead of the standing idles. Their source is the animator's guard idle video, every
+# second frame, the figure size and feet from the standing picture of each person's guard clip (--stand), the loop must start on its first picture (the pose the rise ends on)
+# and nobody's loop can start at another point, so the offset between people is in the schedules only.
+GUARD = os.environ.get('IDLE_MODE') == 'guard'
+SUF = '-guardidle' if GUARD else '-idle'
+GCUT = {'tom': (68, 2, 99, 0), 'tnb': (69, 2, 100, 0), 'rose': (68, 2, 99, 0), 'amy': (70, 2, 99, 0), 'olivia': (72, 2, 99, 0),
+        'grace': (68, 2, 99, 0), 'deedee': (68, 2, 99, 0), 'boppy': (68, 2, 99, 0), 'justin': (68, 2, 99, 0)}
+
+
+def source(p):
+    return os.path.join(ROOT, 'art', 'raw', 'studio', 'guard', '%s-guard-idle.mp4' % p) if GUARD else os.path.join(RAW, 'own-%s-idle-t1.mp4' % p)
+
+
+def extra(p):
+    if not GUARD: return []
+    if p != 'tnb': return ['--stand', os.path.join(RAW, 'studio-%s-guard-rise-lower-t1.mp4:0' % p)]
+    # TNB's guard rise clip is 732 wide and his guard idle 720: the standing outline is taken from the middle 720 columns of the rise clip's first picture (offset 6 gives the existing tnb-guardidle byte for byte)
+    out = os.path.join(SCRATCH, 'tnb-guard-stand.mp4'); os.makedirs(SCRATCH, exist_ok=True)
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(RAW, 'studio-tnb-guard-rise-lower-t1.mp4'), '-vf', 'crop=720:1280:6:0', '-frames:v', '3', out], check=True)
+    return ['--stand', out + ':0']
+
+
 # how each upload was cut before (tools/guidegen/recipe.py bake_args and the clip headers): last video frame, step, figure rows, unshadow
 CUT = {'tom': (72, 1, 99, 0), 'tnb': (72, 1, 100, 0), 'rose': (72, 1, 83, 0), 'amy': (72, 1, 99.5, 0), 'olivia': (69, 2, 210, 0),
        'grace': (135, 2, 90, 0), 'deedee': (72, 1, 99.3, 0), 'boppy': (72, 2, 66.8, 1), 'justin': (72, 2, 186, 1)}
+if GUARD: CUT = GCUT
 PEOPLE = list(CUT)
 # graceidle1 (2026-12-05): Grace's loop is hand-built from her upload's own pictures in order (tools/idle_loop/grace.json); her upload is a head sway, so the breath-and-blink search below makes it jerky. Never run plan, build or install for grace.
 # Amy's upload is not a still idle: her eyes go from a smiling squint to wide open and back while she settles (dark share 69, then 100, then 67). Her
@@ -54,6 +79,8 @@ PEOPLE = list(CUT)
 # TNB has two real blinks (pictures 9 to 20 and 42 to 50) but the second one dips less in the eye box, so one dark-share line cannot count both: the loop uses the first only,
 # and breathes on pictures 23 to 40 (eyes open, chest coming back down).
 OVERRIDE = {'amy': dict(stretches=[(36, 52)], calm_run=(0, 13)), 'tnb': dict(stretches=[(8, 22)], calm_run=(23, 40))}
+
+if GUARD: OVERRIDE = {}     # the standing hand settings above are for the standing uploads; a guard upload gets its own only where the contact sheet shows the search is wrong
 
 
 def baker_run(root, vid, cid, owner, args):
@@ -67,9 +94,9 @@ def plain(p):
     """A scratch bake of the whole upload, every kept picture once, in order (no speed change): the pictures the loop is made of."""
     last, step, fig, uns = CUT[p]; root = os.path.join(SCRATCH, 'plain', p)
     shutil.rmtree(root, ignore_errors=True)
-    baker_run(root, os.path.join(RAW, 'own-%s-idle-t1.mp4' % p), p + '-idle', p,
-              ['--first', '0', '--last', str(last), '--step', str(step), '--kind', 'loop', '--fig-rows', str(fig), '--fps', '24', '--k', '4'] + (['--unshadow'] if uns else []))
-    return os.path.join(root, 'data', 'clips', p + '-idle.js')
+    baker_run(root, source(p), p + SUF, p,
+              ['--first', '0', '--last', str(last), '--step', str(step), '--kind', 'loop', '--fig-rows', str(fig), '--fps', '24', '--k', '4'] + extra(p) + (['--unshadow'] if uns else []))
+    return os.path.join(root, 'data', 'clips', p + SUF + '.js')
 
 
 def runs(mask, join=3):
@@ -116,6 +143,7 @@ def _analyse(p):
     j2, fr2 = j, fr; D = diffs(fr2); nb = float(np.median([D[i, i + 1] for i in range(n - 1)])); best = None
     for ra, rb in runs(~blink_pics, join=0):
         for sa in range(ra, rb - 3):
+            if GUARD and sa != 0: continue          # a guard idle always starts on its first picture (the pose the rise ends on), so the breathing starts there
             for eb in range(sa + 4, rb + 1):
                 amp = abs(chest[eb] - chest[sa])
                 if amp < 0.15: continue
@@ -182,7 +210,7 @@ def candidates(p, a, rng, count=500, tol=(1.4, .8)):
     ok = [{ph for ph in grid if cost(k, ph) <= best[k] * tol[0] + tol[1]} for k in range(len(st))]
     out = []; tries = 0
     while len(out) < count and tries < count * 400:
-        tries += 1; sk = [rng.randrange(len(st)) for _ in range(CYCLES)]; ph = [rng.choice(sorted(ok[sk[0]]))]
+        tries += 1; sk = [rng.randrange(len(st)) for _ in range(CYCLES)]; ph = [rng.choice(sorted(x for x in ok[sk[0]] if not GUARD or FIRST_MIN <= x <= FIRST_MAX))] if any(not GUARD or FIRST_MIN <= x <= FIRST_MAX for x in ok[sk[0]]) else [rng.choice(sorted(ok[sk[0]]))]
         for q in range(1, CYCLES):
             opts = [x for x in ok[sk[q]] if abs(x - ph[-1]) <= 750]
             if not opts: break
@@ -220,14 +248,15 @@ def sep_all(oa, ob):
 def joint(cands, rng, iters=500000, want=365):
     """Pick one schedule and one starting point in the 20 s loop for each person, so that no two blink starts (anyone's, the doubles' second blinks included)
     come closer than `want` ms. Penalty = sum of squares of the shortfall; lowest wins, seam cost breaks ties."""
-    names = list(cands); st = {n: (rng.randrange(len(cands[n])), rng.randrange(0, LOOP_MS, 50)) for n in names}
+    names = list(cands); R0 = (lambda: 0) if GUARD else (lambda: rng.randrange(0, LOOP_MS, 50))     # guard idles all start at their first picture: no rotation
+    st = {n: (rng.randrange(len(cands[n])), R0()) for n in names}
     base = {n: [np.array(onsets(c)) for c in cands[n]] for n in names}
     on = lambda n, s_: np.mod(base[n][s_[0]] + s_[1], LOOP_MS)
     pen = lambda x, y: float(np.sum(np.maximum(0, want - sep_all(x, y)) ** 2))
     def partial(n, s_): return sum(pen(on(n, s_), on(m, st[m])) for m in names if m != n)
     total = sum(partial(n, st[n]) for n in names) / 2; bestv = total; best = dict(st)
     for it in range(iters):
-        n = rng.choice(names); new = (rng.randrange(len(cands[n])), rng.randrange(0, LOOP_MS, 50)) if rng.random() < .5 else (st[n][0], (st[n][1] + rng.choice((-200, -100, -50, 50, 100, 200))) % LOOP_MS)
+        n = rng.choice(names); new = (rng.randrange(len(cands[n])), R0()) if (GUARD or rng.random() < .5) else (st[n][0], (st[n][1] + rng.choice((-200, -100, -50, 50, 100, 200))) % LOOP_MS)
         d = partial(n, new) - partial(n, st[n]) + 0.05 * (cands[n][new[0]]["cost"] - cands[n][st[n][0]]["cost"])
         T = 30000 * (1 - it / iters) ** 3 + 30
         if d <= 0 or rng.random() < np.exp(-d / T): total += d; st[n] = new
@@ -253,7 +282,7 @@ def sequence(p, a, cand, tm, rot=0):
     return {'frames': frames, 'ms': ms}
 
 
-SCHED = os.path.join(HERE, 'idle_schedule.json')
+SCHED = os.path.join(HERE, 'idle_schedule_guard.json' if GUARD else 'idle_schedule.json')
 
 
 def cmd_schedule(names):
@@ -261,10 +290,10 @@ def cmd_schedule(names):
     for p in names:
         an[p] = analyse(p)
         for tol in ((1.4, .8), (1.8, 1.5), (2.5, 3.0)):
-            cands[p], tms[p] = candidates(p, an[p], random.Random(sum(map(ord, p)) + 12), tol=tol)
+            cands[p], tms[p] = candidates(p, an[p], random.Random(sum(map(ord, p)) + 12), count=int(os.environ.get('IDLE_CANDS', 500)), tol=tol)
             if len(cands[p]) >= 50: break
         print('%-7s %d valid schedules, seam cost %.1f to %.1f (normal steps)' % (p, len(cands[p]), min(c['cost'] for c in cands[p]), max(c['cost'] for c in cands[p])))
-    st, sc = joint(cands, rng)
+    st, sc = joint(cands, rng, want=int(os.environ.get('IDLE_WANT', 365)), iters=int(os.environ.get('IDLE_ITERS', 500000)))
     allon = sorted((x, p) for p in names for x in np.mod(np.array(onsets(cands[p][st[p][0]])) + st[p][1], LOOP_MS))
     gaps = [(allon[(i + 1) % len(allon)][0] - allon[i][0]) % LOOP_MS for i in range(len(allon))]
     print('%d blink starts from %d people in one 20 s loop; closest two (anyone): %d ms apart, mean %d ms' % (len(allon), len(names), min(gaps), np.mean(gaps)))
@@ -277,16 +306,16 @@ def cmd_build(names):
     sch = json.load(open(SCHED))['people']
     for p in names:
         a = analyse(p); tm = [stretch_times(a, k) for k in range(len(a['stretches']))]; sq = sequence(p, a, dict(ev=[tuple(e) for e in sch[p]['_unrotated']]), tm, sch[p]['rot'])
-        d = os.path.join(HERE, 'idle_loop'); os.makedirs(d, exist_ok=True); fj = os.path.join(d, p + '.json'); json.dump(sq, open(fj, 'w'))
+        d = os.path.join(HERE, 'idle_loop_guard' if GUARD else 'idle_loop'); os.makedirs(d, exist_ok=True); fj = os.path.join(d, p + '.json'); json.dump(sq, open(fj, 'w'))
         last, step, fig, uns = CUT[p]; root = os.path.join(SCRATCH, 'build', p); shutil.rmtree(root, ignore_errors=True)
-        print(baker_run(root, os.path.join(RAW, 'own-%s-idle-t1.mp4' % p), p + '-idle', p,
-                        ['--seq', fj, '--first', '0', '--last', str(last), '--kind', 'loop', '--fig-rows', str(fig), '--fps', '24', '--k', '4'] + (['--unshadow'] if uns else [])).strip())
+        print(baker_run(root, source(p), p + SUF, p,
+                        ['--seq', fj, '--first', '0', '--last', str(last), '--kind', 'loop', '--fig-rows', str(fig), '--fps', '24', '--k', '4'] + extra(p) + (['--unshadow'] if uns else [])).strip())
 
 
 def cmd_install(names):
     for p in names:
         root = os.path.join(SCRATCH, 'build', p)
-        for rel in ('art/clips/%s-idle.webp' % p, 'data/clips/%s-idle.js' % p):
+        for rel in ('art/clips/%s%s.webp' % (p, SUF), 'data/clips/%s%s.js' % (p, SUF)):
             if not os.path.exists(os.path.join(root, rel)): sys.exit('not baked yet: ' + rel)
             shutil.copy(os.path.join(root, rel), os.path.join(ROOT, rel)); print('installed', rel)
 
