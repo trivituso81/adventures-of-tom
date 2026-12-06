@@ -4,7 +4,7 @@
  "who": "tom",
  "slot": "s1",
  "seconds": 5.0,
- "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: a small heal on one family member now, and Sugar Kick at the start of Tom's next turn (a second small heal and 2 Pep for them). No hit. Sugar Kick is timed under later, so it is not forgotten (rule E33). One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js; rewritten by polishloop7b from Tom's notes of 2026-12-06 02:01 (Tom's eye E55 to E60). Rules: a small heal on one family member now, and Sugar Kick at the start of Tom's next turn (a second small heal and 2 Pep for them). No hit. Sugar Kick is timed under later (rule E33). Tom's fixes: a theatrical side-eye whisper, and the pan becomes the game's picture on the release frame with the clip's pan erased from there (E58). His cost cut (a 0.25 s blend back to standing instead of clip 3) is NOT applied: it would move his body in code, which his rule E53 forbids, so clip 3 stays (+$0.36); his word overrules this. One look for the Vibe: every prop Tom holds is comically oversized, bright, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges; it goes back the same way (the entry clip played backward). Every face is a big, exaggerated caricature expression baked into the pictures (E55), never subtle and never smug; every mouth-open state is a mouth oval pasted pixel-locked onto the closed-mouth picture (E56). Every movement of his body is a clip (E53); no prop appears or vanishes inside a clip (E58).",
  "idea": "Tom slides a giant cinnamon roll on a sheet pan to one family member, heals them, and whispers to keep it from the others.",
  "beat": {
   "kind": "joke",
@@ -18,8 +18,8 @@
   "whose": "draft",
   "at": 1.5,
   "seconds": 1.3,
-  "pose": "leaning in after the slide, his wristwatch hand still forward and his other hand cupped beside his mouth in a stage whisper",
-  "mouth": "mouth open and closed pictures of the whisper pose swapped on the syllables of the take, ending closed at 2.8 s",
+  "pose": "leaning in after the slide, his wristwatch hand still forward and his other hand cupped dramatically beside his mouth in a stage whisper",
+  "mouth": "a mouth-open oval pasted pixel-locked on the whisper picture, swapped on the syllables of the take, ending closed at 2.8 s",
   "late_why": "The whisper only makes sense once the roll has reached the family member, so it follows the slide (Tom's rewrites put the line after the action)."
  },
  "beats": [
@@ -30,7 +30,7 @@
    "name": "Ta-da",
    "body": "clip",
    "sees": "Tom swings a giant silver sheet pan out from behind his back and holds it up at his chest, tilted toward the audience so the one enormous glazed cinnamon roll on it, steaming and dripping white icing, shows.",
-   "face": "brows high, eyes bright on the roll, a big closed-mouth delighted grin"
+   "face": "a huge delighted grin: brows shot high, eyes huge and shining on the roll, mouth closed"
   },
   {
    "n": 2,
@@ -39,8 +39,8 @@
    "name": "The slide",
    "body": "clip",
    "sound": "a metal scrape, then a soft chime",
-   "sees": "He crouches a little and slides the pan along the grass with both hands, like sliding a plate down a diner counter; it leaves his hands at full reach (0.9 s), skids to a stop at the feet of the family member he picked, and a warm heal glow rises around them as his other hand comes up beside his mouth.",
-   "face": "brows up, eyes following the pan to the family member, lips pressed in a tight secret grin"
+   "sees": "He crouches a little and pushes the pan along the grass with both hands, like sliding a plate down a diner counter; on the release frame (0.9 s) the game's pan takes over, skids to a stop at the feet of the family member he picked, and a warm heal glow rises around them, while his other hand comes up to cup beside his mouth.",
+   "face": "eyes cutting hard sideways toward the rest of the family, brows shooting way up, a giant tight-lipped conspiratorial grin"
   },
   {
    "n": 3,
@@ -48,8 +48,8 @@
    "to": 3.0,
    "name": "Don't tell",
    "body": "hold",
-   "sees": "Leaning in with one hand cupped beside his mouth, Tom stage-whispers Don't tell the others, loud enough for everyone to hear.",
-   "face": "brows up, eyes sliding sideways toward the rest of the family, mouth moving on the words in a whisper shape, then closed"
+   "sees": "Leaning in with one hand cupped dramatically beside his mouth, Tom stage-whispers Don't tell the others, loud enough for everyone to hear.",
+   "face": "an over-the-top stage whisper: eyes cut hard sideways toward the family, brows shot way up, a giant secret grin, mouth moving on the words, then closed"
   },
   {
    "n": 4,
@@ -58,7 +58,7 @@
    "name": "Sugar Kick",
    "body": "hold",
    "sees": "A SUGAR KICK pill pops over the fed family member (a second treat comes on Tom's next turn), the roll's steam curls up and the pan fades away.",
-   "face": "eyes still sliding sideways, brows up, lips pressed in a tight secret grin, mouth closed"
+   "face": "eyes still cut hard sideways, brows shot way up, a giant tight-lipped secret grin"
   },
   {
    "n": 5,
@@ -66,8 +66,8 @@
    "to": 5.0,
    "name": "Back to standing",
    "body": "clip",
-   "sees": "He lowers his hands and straightens up into his standing pose, with no jump.",
-   "face": "a small pleased closed-mouth smile"
+   "sees": "He drops the whisper, lowers his hands and straightens up into his standing pose, with no jump.",
+   "face": "the side-eye snapping back to a big beaming grin, mouth closed"
   }
  ],
  "things": [
@@ -79,8 +79,8 @@
    "from": 0.9,
    "to": 4.2,
    "key": true,
-   "where": "leaves his hands at the release frame at the same size and angle as the pan in the clip, skids along the grass in front of the family's feet and stops at the feet of the family member he picked, drawn in front of them",
-   "enters": "at the release frame, taking over from the pan in the clip with no gap and no double",
+   "where": "skids along the grass in front of the family's feet and stops at the feet of the family member he picked, drawn in front of them",
+   "enters": "snaps in on the release frame (0.9 s) at the same size and angle as the pan in the clip; from that frame the clip's pan is erased, so the pan never vanishes inside the clip (rule E58)",
    "leaves": "fades out from 3.6 to 4.2 s with a last curl of steam",
    "touch": {
     "hand": "both hands",
@@ -124,11 +124,11 @@
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): the giant sheet pan with the cinnamon roll held up at his chest in both hands (delighted grin, mouth closed); leaning in after the slide, wristwatch hand forward and empty, other hand cupped beside his mouth, eyes sideways (secret grin, mouth closed); the same with his mouth open",
+   "what": "3 pictures of Tom (edits of his grey anchor): the giant sheet pan with the cinnamon roll held up at his chest in both hands (huge delighted grin, mouth closed); leaning in after the slide, wristwatch hand forward and empty, other hand cupped dramatically beside his mouth, eyes cut hard sideways, brows shot way up (giant secret grin, mouth closed); a mouth-open oval for the whisper picture (a mouth-only edit, pasted pixel-locked onto it)",
    "est": 0.12
   },
   {
-   "what": "3 clips of 1.5 s with their cut-outs: standing pose to the pan at his chest, brought out from behind his back; the slide, pan at his chest to the leaning whisper pose with empty hands; the whisper pose back to standing",
+   "what": "3 clips of 1.5 s with their cut-outs: standing pose to the pan at his chest, brought out from behind his back; the push, pan at his chest to the leaning whisper pose (the pan erased from the release frame); the whisper pose back to standing",
    "est": 1.08
   },
   {
@@ -194,5 +194,12 @@
    ]
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 02:01",
+  "words": "Hold the current Star Baker beat sheets until you apply this golden rule and the targeted fixes below, then go ahead with the free stand-in staging pass across all 6 moves (still $0 paid spend until the Vibe card).",
+  "line_ok": true,
+  "line_note": "He reviewed all six draft lines and changed only Proofing-Drawer Warmth's (Don't rush the rise. is one of the two he offered)."
+ }
 }

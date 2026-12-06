@@ -194,12 +194,12 @@ Tom, Star Baker (Vibe 3):
 
 | Slot | Move (id) | Length | Type | State |
 |---|---|---|---|---|
-| Basic | Starter Splash (`starter_splash`) | 4.0 | 2 | not started |
-| Skill 1 | Sheet-Pan Bribe (`sheet_pan_bribe`) | 5.0 | 2 | not started |
-| Skill 2 | Proofing-Drawer Warmth (`proofing_drawer_warmth`) | 5.0 | 3 | not started |
-| Skill 3 | Pastry-Torch Creme Brulee (`pastry_torch_creme_brulee`) | 7.0 | 1 | not started |
-| Skill 4 | Five-Hundred-Degree Boule (`five_hundred_degree_boule`) | 7.0 | 3 | not started |
-| Capstone | Three-Tier Showstopper Cake (`three_tier_showstopper`) | 1 + 10 | 4 | not started |
+| Basic | Starter Splash (`starter_splash`) | 4.0 | 2 | sheet approved 12-06 02:01 (Tom's notes on all six, Tom's eye E55 to E60; claude/studio/beats/starter_splash.json). Next: the free animatic |
+| Skill 1 | Sheet-Pan Bribe (`sheet_pan_bribe`) | 5.0 | 2 | sheet approved 12-06 02:01 (Tom's notes on all six, Tom's eye E55 to E60; claude/studio/beats/sheet_pan_bribe.json). Next: the free animatic |
+| Skill 2 | Proofing-Drawer Warmth (`proofing_drawer_warmth`) | 5.0 | 3 | sheet approved 12-06 02:01 (Tom's notes on all six, Tom's eye E55 to E60; claude/studio/beats/proofing_drawer_warmth.json). Next: the free animatic |
+| Skill 3 | Pastry-Torch Creme Brulee (`pastry_torch_creme_brulee`) | 7.0 | 1 | sheet approved 12-06 02:01 (Tom's notes on all six, Tom's eye E55 to E60; claude/studio/beats/pastry_torch_creme_brulee.json). Next: the free animatic |
+| Skill 4 | Five-Hundred-Degree Boule (`five_hundred_degree_boule`) | 7.0 | 3 | sheet approved 12-06 02:01 (Tom's notes on all six, Tom's eye E55 to E60; claude/studio/beats/five_hundred_degree_boule.json). Next: the free animatic |
+| Capstone | Three-Tier Showstopper Cake (`three_tier_showstopper`) | 1 + 10 | 4 | sheet approved 12-06 02:01 (Tom's notes on all six, Tom's eye E55 to E60; claude/studio/beats/three_tier_showstopper.json). Next: the free animatic |
 
 Victory videos (redone, Tom 12-05 23:05: the old victory videos become the level-up videos, card c-levelup-swap; the new ones are generic proud stances, slot victory: 1.5 to 3 s, silent, body only, idle into a held stance; claude/levelup-plan.md, sheets `claude/studio/beats/victory-<name>.json`, pilot page claude/victory-pilot-tom.md). This is the one standard pose this file makes; the others stay Tom's uploads.
 

@@ -1104,20 +1104,20 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-06 |
 | studio/beats/cartridge_blow.json | { | 2026-12-06 |
 | studio/beats/controller_toss.json | { | 2026-12-06 |
-| studio/beats/five_hundred_degree_boule.json | { |  |
+| studio/beats/five_hundred_degree_boule.json | { | 2026-12-06 |
 | studio/beats/four_player_couch_co_op.json | { | 2026-12-06 |
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-06 |
 | studio/beats/konami_code.json | { | 2026-12-06 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-06 |
-| studio/beats/pastry_torch_creme_brulee.json | { |  |
+| studio/beats/pastry_torch_creme_brulee.json | { | 2026-12-06 |
 | studio/beats/pick_me_up.json | { | 2026-12-06 |
-| studio/beats/proofing_drawer_warmth.json | { |  |
-| studio/beats/sheet_pan_bribe.json | { |  |
-| studio/beats/starter_splash.json | { |  |
+| studio/beats/proofing_drawer_warmth.json | { | 2026-12-06 |
+| studio/beats/sheet_pan_bribe.json | { | 2026-12-06 |
+| studio/beats/starter_splash.json | { | 2026-12-06 |
 | studio/beats/strategy_guide_bookmark.json | { | 2026-12-06 |
 | studio/beats/suite_door_slide.json | { | 2026-12-06 |
 | studio/beats/tarmac_porsche_transfer.json | { | 2026-12-06 |
-| studio/beats/three_tier_showstopper.json | { |  |
+| studio/beats/three_tier_showstopper.json | { | 2026-12-06 |
 | studio/beats/victory-amy.json | { | 2026-12-06 |
 | studio/beats/victory-boppy.json | { | 2026-12-06 |
 | studio/beats/victory-deedee.json | { | 2026-12-06 |

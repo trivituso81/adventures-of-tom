@@ -4,23 +4,23 @@
  "who": "tom",
  "slot": "s3",
  "seconds": 7.0,
- "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: a standard Sizzle hit on one monster (Burnt Sugar, 20% less Defense, if it was already Toasty) and a sugar-glass shield of 20% Max HP on the family member hurt the most. The flame is drawn by the game at the nozzle; the clips show the torch only. One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js; rewritten by polishloop7b from Tom's notes of 2026-12-06 02:01 (Tom's eye E55 to E60). Rules: a standard Sizzle hit on one monster (Burnt Sugar, 20% less Defense, if it was already Toasty) and a sugar-glass shield of 20% Max HP on the family member hurt the most. The flame is drawn by the game at the nozzle; the clips show the torch only. Tom's fixes: wide-eyed kid delight through the whole flame; the line gets 1.2 s with toasty on the hit; the golden spark leaves as the flame cuts at 3.1 s and the dome is finished by 4.8 s; the stow is tight. The slot is still 7 s (a target), so a shine sweeps the finished dome from 4.8 to 6.3 s. One look for the Vibe: every prop Tom holds is comically oversized, bright, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges; it goes back the same way (the entry clip played backward). Every face is a big, exaggerated caricature expression baked into the pictures (E55), never subtle and never smug; every mouth-open state is a mouth oval pasted pixel-locked onto the closed-mouth picture (E56). Every movement of his body is a clip (E53); no prop appears or vanishes inside a clip (E58).",
  "idea": "Tom blasts the monster with a giant kitchen blowtorch, calls it just a little toasty, and caramelizes a sugar-glass shield around a hurt family member.",
  "beat": {
   "kind": "joke",
-  "what": "Baker's understatement: a roaring jet of flame engulfs the monster and Tom calmly calls it Just a little toasty, landing toasty on the hit",
+  "what": "Baker's understatement: a roaring jet of flame engulfs the monster and Tom, beaming like a kid, calls it Just a little toasty, landing toasty on the hit",
   "setup_at": 1.0,
-  "payoff_at": 1.9,
-  "room": 0.8
+  "payoff_at": 2.1,
+  "room": 0.6
  },
  "line": {
   "text": "Just a little toasty.",
   "whose": "draft",
-  "at": 1.05,
-  "seconds": 0.9,
+  "at": 1.0,
+  "seconds": 1.2,
   "pose": "braced and leaning back with the torch in both hands, the flame roaring out of the nozzle",
-  "mouth": "mouth open and closed pictures of the braced pose swapped on the syllables of the take, ending closed at 1.95 s",
-  "late_why": "The line ends on the hit (rule E34): toasty lands as the flame reaches the monster at 1.9 s."
+  "mouth": "a mouth-open oval pasted pixel-locked on the braced picture, swapped on the syllables of the take, ending closed at 2.2 s",
+  "late_why": "The line ends on the hit (rule E34): toasty lands as the flame reaches the monster at 2.1 s."
  },
  "beats": [
   {
@@ -30,7 +30,7 @@
    "name": "Torch out",
    "body": "clip",
    "sees": "Tom swings a giant orange kitchen blowtorch, half his height, out from behind his back into both hands at his chest, its silver nozzle pointed at the monster and turned so the trigger shows.",
-   "face": "brows up, eyes bright and fixed ahead past the nozzle, a closed-mouth eager grin"
+   "face": "brows shot high, eyes huge and sparkling, a giant kid grin, mouth closed"
   },
   {
    "n": 2,
@@ -40,55 +40,65 @@
    "body": "clip",
    "sound": "a click and a hiss",
    "sees": "He squeezes the trigger and braces, leaning back, as a little blue flame pops at the nozzle.",
-   "face": "eyes wide, brows high, mouth opening"
+   "face": "eyes going huge, brows shooting up, the grin getting even bigger"
   },
   {
    "n": 3,
    "at": 1.0,
-   "to": 1.9,
+   "to": 2.1,
    "name": "Whoosh",
    "body": "hold",
    "sound": "a roaring flame",
-   "sees": "A roaring jet of blue and orange flame blasts from the nozzle all the way to the monster, over the heads of the family in front of him, while Tom, braced, says Just a little toasty.",
-   "face": "eyes wide and delighted, brows high, mouth moving on the words"
+   "sees": "A roaring jet of blue and orange flame blasts from the nozzle and stretches all the way to the monster, over the heads of the family in front of him, while Tom, braced, says Just a little toasty.",
+   "face": "huge wide-eyed kid delight: eyes huge and sparkling, brows high, a giant beaming grin, mouth moving on the words"
   },
   {
    "n": 4,
-   "at": 1.9,
-   "to": 3.0,
+   "at": 2.1,
+   "to": 3.1,
    "name": "Toasty",
    "body": "hold",
    "sound": "a fiery whump",
    "sees": "On toasty the flame engulfs the monster: the camera punches in, a hard jolt, a painted fire burst and the damage number, and the monster turns Toasty (Burnt Sugar too if it already was).",
-   "face": "eyes wide, brows high, a big delighted closed-mouth grin"
+   "face": "huge wide-eyed kid delight: eyes huge and sparkling, brows high, a giant beaming grin, mouth closed"
   },
   {
    "n": 5,
-   "at": 3.0,
-   "to": 3.5,
+   "at": 3.1,
+   "to": 3.6,
    "name": "Torch down",
    "body": "clip",
-   "sees": "The flame cuts out with a puff and he brings the torch back upright to his chest (the squeeze played backward).",
-   "face": "brows up, eyes bright and fixed ahead, a closed-mouth eager grin"
+   "sees": "The flame cuts out with a puff, a golden spark leaps from the nozzle in the same moment, and he brings the torch back upright to his chest (the squeeze played backward).",
+   "face": "brows shot high, eyes huge and sparkling, a giant kid grin, mouth closed"
   },
   {
    "n": 6,
-   "at": 3.5,
-   "to": 5.9,
+   "at": 3.6,
+   "to": 4.8,
    "name": "Sugar glass",
    "body": "hold",
    "sound": "a glassy crackle and a chime",
-   "sees": "A golden spark arcs from the nozzle over to the family member hurt the most, and at 4.1 s a glossy amber sugar-glass dome crackles into shape around them with a SHIELD pill.",
-   "face": "brows up, eyes bright and fixed ahead, a closed-mouth proud grin"
+   "sees": "The golden spark lands on the family member hurt the most (3.8 s) and a glossy amber sugar-glass dome crackles into shape around them, finished by 4.8 s, with a SHIELD pill.",
+   "face": "brows shot high, eyes huge and sparkling, a giant proud kid grin, mouth closed"
   },
   {
    "n": 7,
-   "at": 5.9,
+   "at": 4.8,
+   "to": 6.3,
+   "name": "Glazed",
+   "body": "hold",
+   "sound": "a bright glassy ping",
+   "sees": "A shine sweeps across the finished sugar-glass dome while the toasted monster still glows, and Tom beams at his work.",
+   "face": "brows shot high, eyes huge and sparkling, a giant proud kid grin, mouth closed"
+  },
+  {
+   "n": 8,
+   "at": 6.3,
    "to": 7.0,
    "name": "Back to standing",
    "body": "clip",
    "sees": "He tucks the torch behind his back and settles into his standing pose, with no jump (the entry clip played backward).",
-   "face": "a proud closed-mouth grin"
+   "face": "a giant proud grin, mouth closed"
   }
  ],
  "things": [
@@ -98,18 +108,18 @@
    "h": 0.35,
    "layer": "front",
    "from": 1.0,
-   "to": 3.0,
+   "to": 3.1,
    "where": "from the torch's nozzle straight to the monster at chest height, over the heads of the family in front of him, clear of the damage number",
-   "enters": "bursts out of the nozzle at 1.0 s and stretches to reach the monster at 1.9 s",
-   "leaves": "cuts out with a puff at 3.0 s as he lowers the torch"
+   "enters": "bursts out of the nozzle at 1.0 s and stretches to reach the monster at 2.1 s",
+   "leaves": "cuts out with a puff at 3.1 s"
   },
   {
    "name": "the fire burst",
    "made": "paint",
    "h": 0.6,
    "layer": "front",
-   "from": 1.9,
-   "to": 2.5,
+   "from": 2.1,
+   "to": 2.7,
    "where": "on the monster where the flame hits, clear of the damage number",
    "enters": "pops on the frame of contact (sizzle-wave)",
    "leaves": "plays out and fades"
@@ -119,50 +129,50 @@
    "made": "paint",
    "h": 0.2,
    "layer": "front",
-   "from": 3.5,
-   "to": 4.1,
+   "from": 3.1,
+   "to": 3.8,
    "flight": true,
    "where": "arcs from the torch's nozzle over the family to the family member hurt the most",
-   "enters": "leaves the nozzle at 3.5 s (heal-cleanse, tinted gold)",
-   "leaves": "bursts into the dome at 4.1 s"
+   "enters": "leaves the nozzle as the flame cuts at 3.1 s (heal-cleanse, tinted gold)",
+   "leaves": "bursts into the dome at 3.8 s"
   },
   {
    "name": "the sugar-glass dome",
    "made": "paint",
    "h": 1.0,
    "layer": "front",
-   "from": 4.1,
-   "to": 5.9,
+   "from": 3.8,
+   "to": 6.3,
    "where": "around the family member hurt the most",
-   "enters": "crackles into shape (shield-ward, tinted amber)",
+   "enters": "crackles into shape, finished by 4.8 s (shield-ward, tinted amber), then a shine sweeps across it",
    "leaves": "fades into the shield shown on their card"
   }
  ],
  "polish": [
   {
-   "at": 1.9,
+   "at": 2.1,
    "do": "punch",
    "why": "the payoff: the camera punches in on the monster as toasty lands"
   },
   {
-   "at": 1.9,
+   "at": 2.1,
    "do": "shake",
    "why": "a hard jolt on the frame of contact"
   },
   {
-   "at": 1.9,
+   "at": 2.1,
    "do": "paint",
    "why": "a painted fire burst instead of the engine's square burst (rule E36)"
   },
   {
-   "at": 4.1,
+   "at": 3.8,
    "do": "paint",
    "why": "the shield forms as a painted dome, nothing drawn in code (rule E12)"
   }
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): the giant orange kitchen blowtorch held upright at his chest in both hands, nozzle toward the monster (eager grin, mouth closed); braced and leaning back squeezing the trigger, nozzle forward (delighted, mouth closed); the same with his mouth open",
+   "what": "3 pictures of Tom (edits of his grey anchor): the giant orange kitchen blowtorch held upright at his chest in both hands, nozzle toward the monster (giant kid grin, eyes huge and sparkling, mouth closed); braced and leaning back squeezing the trigger, nozzle forward (huge wide-eyed kid delight, giant beaming grin, mouth closed); a mouth-open oval for the braced picture (a mouth-only edit, pasted pixel-locked onto it)",
    "est": 0.12
   },
   {
@@ -174,5 +184,12 @@
    "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 02:01",
+  "words": "Hold the current Star Baker beat sheets until you apply this golden rule and the targeted fixes below, then go ahead with the free stand-in staging pass across all 6 moves (still $0 paid spend until the Vibe card).",
+  "line_ok": true,
+  "line_note": "He reviewed all six draft lines and changed only Proofing-Drawer Warmth's (Don't rush the rise. is one of the two he offered)."
+ }
 }

@@ -17,3 +17,17 @@ Source: Tom answered Change it on all six Gamer Geek sheets (cards t-polish6-1 t
 | 9 | Paid list in one line | "Deferred paid scope" with the count of pictures, clips and cut-outs and a dollar figure, cut where he could | Keep the paid list specific and small; say what each clip is from and to. |
 
 How Star Baker (polishloop7a) used them: every prop is oversized, bright, held at his chest and brought out from behind his back with both hands (a dish presented to the judges), so each entry clip has an honest source and its reverse is the put-away; the line follows the hit or lands its last word on it in all six; two pictures plus a mouth swap per move (three where a third pose is needed); two or three clips each; faces warm and earnest, never smug.
+
+## Round two: Tom's note on the Star Baker first drafts (12-06 02:01)
+
+His review (by another AI, sent as his note) kept every gag and changed execution only. New rules E55 to E60 in Tom's eye. For the next first draft:
+
+| # | Star Baker draft did | His note did | Rule |
+|---|---|---|---|
+| 10 | Faces named mildly ("small pleased smile", "wobbly proud smile", "half-closed eyes in bliss") | Every face pushed to a big, exaggerated caricature | E55: name faces big; never half-closed eyes or smug in a video prompt |
+| 11 | "the same with his mouth open" as a picture | Mouth-open states are ovals pasted pixel-locked on the closed picture | E56 |
+| 12 | Two backward clips squeezed into 0.5 s | Leave room: end the line earlier | E57: no part faster than about 4 times |
+| 13 | A prop handed between a game picture and a clip (the pot lid), or vanishing inside a clip (the pan) | One owner per object: the game takes over on the release frame, or the prop stays in the clip | E58 |
+| 14 | A hand holding a game-drawn handle for half a second | The drawer springs open on one tug | E59 |
+| 15 | A held pose for 3.8 s while the set piece arrives | Time the clip into the pose to peak on the beat | E60 |
+| 16 | A proofer that needs sound to read | Rising dough balls in the drawer | E19 (sound off) |

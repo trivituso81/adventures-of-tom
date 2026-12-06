@@ -305,7 +305,7 @@
     "who": "Tom",
     "when": "2026-12-04 21:27",
     "move": "Flight Canceled (was Gate-Podium Mic Change)",
-    "words": "way too ambiguous"
+    "words": "way too ambiguous (and 2026-12-06 02:01, Proofing-Drawer Warmth: \"Show oversized rising dough balls visibly puffing up inside the open amber drawer so it reads as a proofer without audio.\")"
    }
   },
   {
@@ -730,6 +730,78 @@
     "when": "2026-12-06 01:0x",
     "move": "\"Hold On, It's Paused!\" (Vibe-wide)",
     "words": "Drop all \"smug\" expressions. Tom's Gamer Geek vibe should feel joyful, geeky, earnest, and childlike (never cold or cocky, and never use \"smug\" in video prompts)."
+   }
+  },
+  {
+   "id": "E55",
+   "line": "L5",
+   "check": "sheet",
+   "rule": "Every face is a big, exaggerated caricature expression baked into the pictures and readable at 951 x 648: never a small smile, a wobbly smile or half-closed eyes, and neither smug nor half-closed eyes is ever written in a video prompt.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 02:01",
+    "move": "Star Baker (Vibe-wide)",
+    "words": "Every face in Star Baker must be BIG, warm, earnest, and unmistakably readable at 951 x 648. Replace every subtle face (\"small pleased smile,\" \"wobbly proud smile,\" \"half-closed eyes in bliss\") with exaggerated caricature expressions baked into the Nano Banana stills. Never use \"smug\" or \"half-closed eyes\" in H3 Max video prompts (triggers droopy eyelids)."
+   }
+  },
+  {
+   "id": "E56",
+   "line": "L4",
+   "check": "sheet",
+   "rule": "Every mouth-open state is a mouth oval pasted pixel-locked onto the closed-mouth picture, so a prop never jitters while he talks.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 02:01",
+    "move": "Star Baker (Vibe-wide)",
+    "words": "Lock all mouth-open states as pixel-locked mouth-oval swaps on the closed-mouth stills so giant props never jitter during lip-sync."
+   }
+  },
+  {
+   "id": "E57",
+   "line": "L12",
+   "check": "sheet",
+   "rule": "A clip played backward or sped up keeps a sane pace: no part runs faster than about 4 times its own speed (two 1.5 s clips cannot fit in 0.5 s); the beat sheet leaves the room.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 02:01",
+    "move": "Starter Splash",
+    "words": "3.5s to 4.0s cannot compress two 1.5s clips played backward (6x speed). End the line by 3.0s so 3.0s to 4.0s has room to return"
+   }
+  },
+  {
+   "id": "E58",
+   "line": "L12",
+   "check": "sheet",
+   "rule": "A clip never makes a big rigid prop appear or vanish, and one object is never handed between a game picture and a clip: a thrown or slid prop becomes the game's picture on the release frame (the clip's copy is erased from there), and a held prop stays in the clip from its first frame with the game drawing only what is behind it.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 02:01",
+    "move": "Sheet-Pan Bribe, Five-Hundred-Degree Boule",
+    "words": "Do not ask H3 Max to make a giant sheet pan vanish mid-clip during Clip 2. Snap the Canvas pan in cleanly on the release frame ... Do not hand off a 2D Canvas pot lid to a video-clip lid at 0.7s. Use only ONE Canvas PNG (the open red Dutch oven with the glowing golden boule inside, masked behind Tom's lid until lift) and keep the red lid strictly inside Tom's stills/clip from frame 1"
+   }
+  },
+  {
+   "id": "E59",
+   "line": "L8",
+   "check": "sheet",
+   "rule": "A game-drawn piece never has to follow a hand in a clip for long: it reacts to a quick touch (a drawer pops open on a tug or latch) instead of being held and pulled.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 02:01",
+    "move": "Proofing-Drawer Warmth",
+    "words": "Do not try to sync an H3 Max hand to a separate 2D Canvas drawer handle for 0.5s+. Have the drawer pop open on a quick tug/latch"
+   }
+  },
+  {
+   "id": "E60",
+   "line": "L6",
+   "check": "sheet",
+   "rule": "He is not left frozen in one pose for long (3.8 s was too long): the clip into a pose is timed so the pose peaks on the beat it serves.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 02:01",
+    "move": "Three-Tier Showstopper Cake",
+    "words": "Do not leave Tom frozen in the open-arms pose for 3.8 seconds (1.2s to 5.0s). Delay Clip 1 (standing -> open-arms presenting) to 2.2s to 3.2s so his reveal peaks right as the cake stops and the sparklers erupt."
    }
   }
  ]

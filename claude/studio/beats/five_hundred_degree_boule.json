@@ -4,11 +4,11 @@
  "who": "tom",
  "slot": "s4",
  "seconds": 7.0,
- "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: a standard Sizzle hit on every monster (it leaves Toasty), then every family member gets a golden-crust shield of 10% Max HP for each Oven Temp Stage. A set piece (type 3): the Dutch oven is drawn by the game in front of him; its lid hands over to the lid in his clip at 0.7 s (hidden behind the drawn pot until then) and back at 6.2 s, which the animatic proves first. One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js; rewritten by polishloop7b from Tom's notes of 2026-12-06 02:01 (Tom's eye E55 to E60). Rules: a standard Sizzle hit on every monster (it leaves Toasty), then every family member gets a golden-crust shield of 10% Max HP for each Oven Temp Stage. A set piece (type 3). Tom's fixes: full cartoon misty-eyed pride (E55); ONE game picture, the open red Dutch oven with the golden boule inside, drawn behind Tom so the lid in his hands covers its opening; the lid is in his pictures and clips only, never handed over (E58). So the lid comes out from behind his back like every Star Baker prop, and the pot slides in under it. One look for the Vibe: every prop Tom holds is comically oversized, bright, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges; it goes back the same way (the entry clip played backward). Every face is a big, exaggerated caricature expression baked into the pictures (E55), never subtle and never smug; every mouth-open state is a mouth oval pasted pixel-locked onto the closed-mouth picture (E56). Every movement of his body is a clip (E53); no prop appears or vanishes inside a clip (E58).",
  "idea": "Tom lifts the lid off a roaring Dutch oven, the heat blasts every monster, and he gets misty-eyed over his perfect loaf.",
  "beat": {
   "kind": "joke",
-  "what": "A five-hundred-degree blast flattens every monster and Tom does not even notice: he only has eyes for his loaf, and gets misty over it",
+  "what": "A five-hundred-degree blast flattens every monster and Tom does not even notice: he only has eyes for his loaf, and is close to tears over it",
   "setup_at": 1.2,
   "payoff_at": 2.4,
   "room": 0.6
@@ -18,8 +18,8 @@
   "whose": "draft",
   "at": 2.45,
   "seconds": 1.4,
-  "pose": "leaning back holding the heavy red lid off to the side at his chest, gazing down at the bread",
-  "mouth": "mouth open and closed pictures of the lid-off pose swapped on the syllables of the take, ending closed at 3.85 s",
+  "pose": "leaning back holding the heavy red lid up off to the side, gazing down at the bread",
+  "mouth": "a mouth-open oval pasted pixel-locked on the lid-up picture, swapped on the syllables of the take, ending closed at 3.85 s",
   "late_why": "The joke is his tender pride after the blast, so the line follows the heat wave (Tom's rewrites put the reaction line after the hit)."
  },
  "beats": [
@@ -27,11 +27,11 @@
    "n": 1,
    "at": 0.0,
    "to": 0.7,
-   "name": "Pot in",
+   "name": "Lid out",
    "body": "clip",
    "sound": "a heavy iron clunk",
-   "sees": "A giant bright red cast-iron Dutch oven, lid on and wisps of heat curling off it, slides in along the grass and lands in front of Tom with a heavy clunk, and he bends to grip the lid's knob with both hands.",
-   "face": "brows up, eyes soft and shining on the pot, a closed-mouth wobbly proud smile"
+   "sees": "Tom swings a heavy bright red cast-iron lid out from behind his back and holds it level in front of him at waist height in both hands, and a giant red Dutch oven slides in from behind him and stops right under the lid with a clunk at 0.6 s, so it reads as a covered pot.",
+   "face": "big emotional pride: brows tilted high in the middle, huge glistening eyes on the pot, a big emotional grin, mouth closed"
   },
   {
    "n": 2,
@@ -40,8 +40,8 @@
    "name": "Lid off",
    "body": "clip",
    "sound": "a heavy lid scraping off",
-   "sees": "He heaves the lid off and leans back holding it out to the side; a golden glow and a blast of heat pour out of the pot, which now shows a perfect golden boule inside.",
-   "face": "brows tilted up in the middle, eyes soft and shining on the bread, a wobbly proud smile, mouth closed"
+   "sees": "He heaves the lid up and leans back holding it to the side; a golden glow and a blast of heat pour out of the pot, which shows a perfect golden boule inside.",
+   "face": "full cartoon misty-eyed pride: huge sparkling eyes with a cartoon sheen of tears, brows tilted high in the middle, a big emotional grin, mouth closed"
   },
   {
    "n": 3,
@@ -51,7 +51,7 @@
    "body": "hold",
    "sound": "a roaring blast of heat",
    "sees": "A huge wall of shimmering orange heat rolls out of the pot across the whole field and hits every monster at 1.4 s with a white flash, a swelling rumble and the damage numbers, leaving them all Toasty; Tom never looks up from the bread.",
-   "face": "brows tilted up in the middle, eyes soft and shining on the bread, a wobbly proud smile, mouth closed"
+   "face": "full cartoon misty-eyed pride: huge sparkling eyes with a cartoon sheen of tears, brows tilted high in the middle, a big emotional grin, mouth closed"
   },
   {
    "n": 4,
@@ -59,8 +59,8 @@
    "to": 4.0,
    "name": "Good loaf",
    "body": "hold",
-   "sees": "The boule glows and steam curls up from it while Tom, still holding the lid, gazes down and says Oh... that's a good loaf.",
-   "face": "brows tilted up in the middle, eyes soft and shining on the bread, mouth moving on the words in a wobbly proud smile, then closed"
+   "sees": "The boule glows and steam curls up from it while Tom, still holding the lid up, gazes down and says Oh... that's a good loaf.",
+   "face": "full cartoon misty-eyed pride: huge sparkling eyes with a cartoon sheen of tears, brows tilted high in the middle, a big emotional grin, mouth moving on the words, then closed"
   },
   {
    "n": 5,
@@ -70,44 +70,49 @@
    "body": "hold",
    "sound": "a crust crackling, once per family member",
    "sees": "A golden glow travels out of the pot to each family member in turn (4.0, 4.3, 4.6 s and on) and a shining golden-crust shield forms around each, with a SHIELD pill.",
-   "face": "brows tilted up in the middle, eyes soft and shining on the bread, a closed-mouth proud smile"
+   "face": "full cartoon misty-eyed pride: huge sparkling eyes with a cartoon sheen of tears, brows tilted high in the middle, a big emotional grin, mouth closed"
   },
   {
    "n": 6,
    "at": 5.4,
-   "to": 6.2,
-   "name": "Lid on",
+   "to": 6.0,
+   "name": "Lid down",
    "body": "clip",
    "sound": "the lid clanking back on",
-   "sees": "He sets the lid back on the pot (the lid-off clip played backward) and the glow goes out.",
-   "face": "brows up, eyes soft and shining on the pot, a closed-mouth wobbly proud smile"
+   "sees": "He lowers the lid back over the pot (the lid-off clip played backward) and the glow goes out under it.",
+   "face": "big emotional pride: brows tilted high in the middle, huge glistening eyes on the pot, a big emotional grin, mouth closed"
   },
   {
    "n": 7,
-   "at": 6.2,
+   "at": 6.0,
+   "to": 6.4,
+   "name": "Pot out",
+   "body": "hold",
+   "sees": "The covered pot slides back out from under the lid the way it came while he holds the lid level.",
+   "face": "big emotional pride: brows tilted high in the middle, huge glistening eyes, a big emotional grin, mouth closed"
+  },
+  {
+   "n": 8,
+   "at": 6.4,
    "to": 7.0,
    "name": "Back to standing",
    "body": "clip",
-   "sees": "He straightens up from the lid into his standing pose, with no jump (the entry clip played backward), as the pot slides back out.",
-   "face": "a content closed-mouth smile"
+   "sees": "He tucks the lid behind his back into his standing pose, with no jump (the entry clip played backward).",
+   "face": "a big beaming grin, mouth closed"
   }
  ],
  "things": [
   {
    "name": "the giant Dutch oven",
    "made": "picture",
-   "h": 0.6,
-   "layer": "front",
-   "from": 0.0,
-   "to": 7.0,
+   "h": 0.5,
+   "layer": "back",
+   "from": 0.2,
+   "to": 6.4,
    "key": true,
-   "where": "on the grass in front of Tom at his spot, in the mover layer (in front of Tom, behind any family member standing in front of him, rules E39 and E51); lid on, its knob under his hands at 0.7 s; lid off with the golden boule glowing inside from 0.7 to 6.2 s (two pictures)",
-   "enters": "slides in along the grass and lands with a heavy clunk at 0.45 s",
-   "leaves": "with its lid back on, slides back out the way it came, 6.4 to 7.0 s",
-   "touch": {
-    "hand": "both hands",
-    "at": 0.7
-   }
+   "where": "on the grass in front of Tom at his spot, open with the golden boule glowing inside; drawn behind Tom, so the lid in his hands covers its opening until he lifts it at 0.7 s and again after 6.0 s (one picture; the lid is never drawn by the game, rule E58)",
+   "enters": "slides in from behind Tom and stops under the lid with a heavy clunk at 0.6 s",
+   "leaves": "slides back out from under the lid, 6.0 to 6.4 s"
   },
   {
    "name": "the heat wave",
@@ -161,17 +166,24 @@
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): bent forward with both hands gripping the knob of a heavy bright red pot lid at waist height (wobbly proud smile, mouth closed); leaning back holding that lid off to the side at his chest, gazing down, brows tilted up in the middle (mouth closed); the same with his mouth open",
+   "what": "3 pictures of Tom (edits of his grey anchor): holding a heavy bright red cast-iron pot lid level in front of him at waist height in both hands (big emotional pride, huge glistening eyes, mouth closed); leaning back holding that lid up off to the side, gazing down (full cartoon misty-eyed pride, tears sheen, big emotional grin, mouth closed); a mouth-open oval for the lid-up picture (a mouth-only edit, pasted pixel-locked onto it)",
    "est": 0.12
   },
   {
-   "what": "2 clips of 1.5 s with their cut-outs: standing pose to bent forward gripping the lid (played backward to straighten up); lifting the lid off, bent forward to leaning back with the lid at his side (played backward to set it back on)",
+   "what": "2 clips of 1.5 s with their cut-outs: standing pose to the lid held level in front of him, brought out from behind his back (played backward to put it away); lifting the lid, held level to up off to the side (played backward to set it back over the pot)",
    "est": 0.72
   },
   {
-   "what": "the giant Dutch oven: two painted pictures of a big bright red cast-iron Dutch oven, one with its lid on, one open with a perfect golden boule glowing inside",
-   "est": 0.1
+   "what": "the giant Dutch oven: one painted picture of a big bright red cast-iron Dutch oven, open, with a perfect golden boule glowing inside",
+   "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 02:01",
+  "words": "Hold the current Star Baker beat sheets until you apply this golden rule and the targeted fixes below, then go ahead with the free stand-in staging pass across all 6 moves (still $0 paid spend until the Vibe card).",
+  "line_ok": true,
+  "line_note": "He reviewed all six draft lines and changed only Proofing-Drawer Warmth's (Don't rush the rise. is one of the two he offered)."
+ }
 }

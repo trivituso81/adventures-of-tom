@@ -4,7 +4,7 @@
  "who": "tom",
  "slot": "basic",
  "seconds": 4.0,
- "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: on a monster a light Drench hit (it leaves Drenched); on a family member every buff and regen they wear lasts 1 turn longer (target either). The starter is Bready Mercury, the name in the spec. One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js; rewritten by polishloop7b from Tom's notes of 2026-12-06 02:01 (Tom's eye E55 to E60). Rules: on a monster a light Drench hit (it leaves Drenched); on a family member every buff and regen they wear lasts 1 turn longer (target either). The starter is Bready Mercury, the name in the spec. Tom's fixes: bigger faces, the line ends by 3.0 s so the two backward clips get 0.5 s each (E57), no surprised-O mouth at the release. One look for the Vibe: every prop Tom holds is comically oversized, bright, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges; it goes back the same way (the entry clip played backward). Every face is a big, exaggerated caricature expression baked into the pictures (E55), never subtle and never smug; every mouth-open state is a mouth oval pasted pixel-locked onto the closed-mouth picture (E56). Every movement of his body is a clip (E53); no prop appears or vanishes inside a clip (E58).",
  "idea": "Tom flings his giant jar of sourdough starter, one huge bubbly glob splats the monster, and he apologizes for it like an overexcited pet.",
  "beat": {
   "kind": "joke",
@@ -16,11 +16,11 @@
  "line": {
   "text": "Sorry. He's very active today.",
   "whose": "draft",
-  "at": 1.5,
-  "seconds": 1.9,
-  "pose": "still holding the jar out at full reach in both hands after the fling, leaning forward a little",
-  "mouth": "mouth open and closed pictures of the held fling pose swapped on the syllables of the take, ending closed at 3.4 s",
-  "late_why": "The line is the apology for what just happened, so it comes after the splat (Tom's rewrites put the reaction line after the hit: Controller Toss, Cartridge Blow)."
+  "at": 1.35,
+  "seconds": 1.6,
+  "pose": "still holding the jar out at full reach in both hands after the fling, leaning forward a little, in a big apologetic cringe",
+  "mouth": "a mouth-open oval pasted pixel-locked on the cringe picture, swapped on the syllables of the take, ending closed at 2.95 s",
+  "late_why": "The line is the apology for what just happened, so it comes after the splat (Tom's rewrites put the reaction line after the hit)."
  },
  "beats": [
   {
@@ -30,7 +30,7 @@
    "name": "Jar out",
    "body": "clip",
    "sees": "Tom swings a giant glass jar of bubbly cream-coloured sourdough starter out from behind his back into both hands at his chest, tilted toward the monster so its orange rubber band and masking-tape label BREADY MERCURY show.",
-   "face": "brows up, eyes shining on the jar, a closed-mouth proud grin"
+   "face": "a big proud ta-da: brows shot high, eyes huge and sparkling on the jar, a giant grin, mouth closed"
   },
   {
    "n": 2,
@@ -40,26 +40,26 @@
    "body": "clip",
    "sound": "a wet glug and a whoosh",
    "sees": "He swings the jar forward with both arms; at full reach (0.85 s) one enormous wobbly glob of starter leaps out of the jar's mouth and arcs over the family toward the monster.",
-   "face": "eyes wide, brows shot up, mouth a round surprised O at how much came out"
+   "face": "the grin turning to alarm: brows shooting up, eyes going huge as the glob flies, mouth closed"
   },
   {
    "n": 3,
    "at": 1.3,
-   "to": 3.5,
+   "to": 3.0,
    "name": "Splat",
    "body": "hold",
    "sound": "a big wet splat",
    "sees": "The glob splats over the monster in a creamy painted splash with a jolt and the damage number, and the monster is Drenched; Tom, still holding the jar out, says Sorry. He's very active today. (Aimed at a family member, the glob splats at their feet instead, never on them, and their buffs glow as each lasts a turn longer.)",
-   "face": "brows up and pinched together, eyes wide on the monster, an apologetic grimace grin, mouth moving on the words, then closed"
+   "face": "an exaggerated apologetic cringe: brows pinched high together, eyes huge on the monster, teeth bared in a giant cringe grin, mouth moving on the words, then closed"
   },
   {
    "n": 4,
-   "at": 3.5,
+   "at": 3.0,
    "to": 4.0,
    "name": "Back to standing",
    "body": "clip",
-   "sees": "He pulls the jar back to his chest and tucks it behind his back into his standing pose, with no jump (the fling and the entry clips played backward).",
-   "face": "a sheepish closed-mouth smile"
+   "sees": "He pulls the jar back to his chest (the fling played backward, 3.0 to 3.5 s) and tucks it behind his back into his standing pose (the entry played backward, 3.5 to 4.0 s), with no jump.",
+   "face": "the cringe easing back into the big ta-da grin as the jar comes home, mouth closed"
   }
  ],
  "things": [
@@ -107,7 +107,7 @@
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): the giant starter jar held at his chest in both hands, tilted toward the monster (proud grin, mouth closed); the follow-through of the fling, arms out at full reach with the jar tipped forward (apologetic grimace, mouth closed); the same with his mouth open",
+   "what": "3 pictures of Tom (edits of his grey anchor): the giant starter jar held at his chest in both hands, tilted toward the monster (big proud ta-da grin, mouth closed); the follow-through of the fling, arms out at full reach with the jar tipped forward (exaggerated apologetic cringe, mouth closed); a mouth-open oval for the cringe picture (a mouth-only edit, pasted pixel-locked onto it)",
    "est": 0.12
   },
   {
@@ -119,5 +119,12 @@
    "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 02:01",
+  "words": "Hold the current Star Baker beat sheets until you apply this golden rule and the targeted fixes below, then go ahead with the free stand-in staging pass across all 6 moves (still $0 paid spend until the Vibe card).",
+  "line_ok": true,
+  "line_note": "He reviewed all six draft lines and changed only Proofing-Drawer Warmth's (Don't rush the rise. is one of the two he offered)."
+ }
 }

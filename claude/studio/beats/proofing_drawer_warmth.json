@@ -4,23 +4,23 @@
  "who": "tom",
  "slot": "s2",
  "seconds": 5.0,
- "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js. New design: no clip exists. Rules: a standard Sizzle hit (it leaves Toasty), Proofing Steam (15% slower, 2 turns) and +1 Oven Temp. A set piece (type 3): the drawer is drawn by the game at his spot; his forward hand meets its handle, so the animatic proves the handle sits where his hand is. One look for the Vibe: every prop Tom holds is comically oversized (about half his height), brightly coloured so it reads at 951 x 648, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges, so no clip has to make a prop appear from empty hands; it goes back behind his back the same way (the entry clip played backward). Faces are big, warm and earnest (a proud home baker), never smug (Tom's Gamer Geek note E54, applied here too). Every movement of his body is a clip (rule E53); only the mouth swap on a held picture is not. Shaped like Tom's Gamer Geek rewrites of 12-06: the action comes first, the line is a short reaction after the hit or lands its last word on it, one gag, few beats, two or three pictures and two or three clips per move.",
- "idea": "Tom yanks open a warm proofing drawer and a cozy cloud of steam rolls over the monster and slows it down.",
+ "note": "Written by polishloop7a (card c-polishloop7, 2026-12-06) from battle spec v12.1 section 4.1 (Vibe 3: Star Baker) and the live rules in data/b3-kit-tom.js; rewritten by polishloop7b from Tom's notes of 2026-12-06 02:01 (Tom's eye E55 to E60). Rules: a standard Sizzle hit (it leaves Toasty), Proofing Steam (15% slower, 2 turns) and +1 Oven Temp. A set piece (type 3). Tom's fixes: an eyes-squeezed-shut cozy sigh instead of half-closed eyes (E55); oversized dough balls visibly puffing up in the open drawer so it reads as a proofer with the sound off (E19); the line plays off dough that must not be rushed; the drawer pops open on one quick tug at its latch instead of following his hand (E59). A move cannot change the monster's own video, so its drowsiness shows as the steam hanging on it and the slow-down pill. One look for the Vibe: every prop Tom holds is comically oversized, bright, held at his chest so his mouth stays clear, and brought out from behind his back with both hands like a dish presented to the judges; it goes back the same way (the entry clip played backward). Every face is a big, exaggerated caricature expression baked into the pictures (E55), never subtle and never smug; every mouth-open state is a mouth oval pasted pixel-locked onto the closed-mouth picture (E56). Every movement of his body is a clip (E53); no prop appears or vanishes inside a clip (E58).",
+ "idea": "Tom tugs open a warm proofing drawer full of rising dough, and a cozy cloud of steam rolls over the monster and slows it down.",
  "beat": {
   "kind": "joke",
-  "what": "He treats the monster like bread dough: a cozy cloud of proofing steam rolls over it while he purrs Low and slow, and the monster really does slow down on slow",
-  "setup_at": 0.8,
+  "what": "He treats the monster like bread dough that must not be hurried: a cozy cloud of proofing steam rolls over it while he sighs Don't rush the rise, and the monster really does slow down on rise",
+  "setup_at": 0.7,
   "payoff_at": 1.9,
   "room": 0.6
  },
  "line": {
-  "text": "Low and slow.",
+  "text": "Don't rush the rise.",
   "whose": "draft",
-  "at": 1.2,
-  "seconds": 0.75,
-  "pose": "leaning back with the drawer pulled open by its handle, blissful, as the steam rolls out",
-  "mouth": "mouth open and closed pictures of the pulled-open pose swapped on the syllables of the take, ending closed at 1.95 s",
-  "late_why": "The line lands its last word on the hit (rule E34): slow arrives with the steam at 1.9 s; said with the first action it would end before the steam got there."
+  "at": 1.15,
+  "seconds": 0.8,
+  "pose": "rocked back from the drawer, both hands clasped happily at his chest, in a cozy happy sigh",
+  "mouth": "a mouth-open oval pasted pixel-locked on the cozy-sigh picture, swapped on the syllables of the take, ending closed at 1.95 s",
+  "late_why": "The line lands its last word on the hit (rule E34): rise arrives with the steam at 1.9 s; said with the first action it would end before the steam got there."
  },
  "beats": [
   {
@@ -30,18 +30,18 @@
    "name": "Drawer in",
    "body": "clip",
    "sound": "a soft metal clunk",
-   "sees": "A waist-high stainless steel proofing drawer with a glowing amber window slides in along the grass and stops in front of Tom, and he bends to grab its handle with his forward hand.",
-   "face": "brows up, eyes bright on the drawer, a closed-mouth eager smile"
+   "sees": "A waist-high stainless steel proofing drawer with a glowing amber window slides in along the grass and stops in front of Tom, and he bends and hooks its latch handle with his forward hand.",
+   "face": "brows shot high, eyes huge and bright on the drawer, a giant eager grin, mouth closed"
   },
   {
    "n": 2,
    "at": 0.5,
    "to": 1.0,
-   "name": "Yank",
+   "name": "Tug",
    "body": "clip",
-   "sound": "a drawer rolling open and a warm whoosh",
-   "sees": "He yanks the drawer open and leans back; at 0.8 s warm amber light spills out and a big soft cloud of steam starts to pour from it.",
-   "face": "eyes wide, brows high, mouth open in a delighted ooh"
+   "sound": "a latch click and a warm whoosh",
+   "sees": "He gives the handle one quick tug and lets go as the latch clicks; the drawer springs open by itself (0.7 s), warm amber light and steam pour out, three oversized dough balls inside start puffing up, and he rocks back with his hands clasped at his chest.",
+   "face": "eyes squeezing shut, brows high, a huge warm grin spreading"
   },
   {
    "n": 3,
@@ -49,8 +49,8 @@
    "to": 1.9,
    "name": "Steam roll",
    "body": "hold",
-   "sees": "The cloud of warm steam rolls slowly along the grass, over the heads of the family in front of him, toward the monster while Tom says Low and slow.",
-   "face": "eyes half closed in bliss, brows soft and raised, mouth moving on the words"
+   "sees": "The cloud of warm steam rolls slowly along the grass, over the heads of the family in front of him, toward the monster while the dough balls swell in the drawer and Tom sighs Don't rush the rise.",
+   "face": "a cozy happy sigh: eyes squeezed shut, brows high, a huge warm grin, shoulders relaxed, mouth moving on the words"
   },
   {
    "n": 4,
@@ -59,8 +59,8 @@
    "name": "Toasty",
    "body": "hold",
    "sound": "a warm low hum",
-   "sees": "On slow the steam wraps the monster with a soft rumble, a warm painted glow and the damage number; TOASTY and the slow-down show on the monster and the OVEN TEMP counter on Tom's card ticks up.",
-   "face": "eyes half closed in bliss, brows soft and raised, a warm closed-mouth smile"
+   "sees": "On rise the steam wraps the monster with a soft rumble, a warm painted glow and the damage number; the steam hangs on it, TOASTY and the slow-down show on the monster, and the OVEN TEMP counter on Tom's card ticks up.",
+   "face": "a cozy happy sigh: eyes squeezed shut, brows high, a huge warm grin, mouth closed"
   },
   {
    "n": 5,
@@ -69,8 +69,8 @@
    "name": "Close it up",
    "body": "clip",
    "sound": "the drawer rolling shut",
-   "sees": "He pushes the drawer shut (the yank played backward), the last steam fades, and the drawer slides back out the way it came.",
-   "face": "brows up, eyes bright on the drawer, a closed-mouth eager smile"
+   "sees": "He leans back in and hooks the handle (the tug played backward); the drawer rolls shut at his touch (4.0 s) and the last steam fades.",
+   "face": "brows shot high, eyes huge and bright on the drawer, a giant eager grin, mouth closed"
   },
   {
    "n": 6,
@@ -78,8 +78,8 @@
    "to": 5.0,
    "name": "Back to standing",
    "body": "clip",
-   "sees": "He straightens up from the handle into his standing pose, with no jump (the entry clip played backward).",
-   "face": "a content closed-mouth smile"
+   "sees": "He straightens up from the handle into his standing pose, with no jump (the entry clip played backward), as the drawer slides back out the way it came.",
+   "face": "a big beaming grin, mouth closed"
   }
  ],
  "things": [
@@ -89,27 +89,38 @@
    "h": 0.55,
    "layer": "front",
    "from": 0.0,
-   "to": 4.4,
+   "to": 4.8,
    "key": true,
-   "where": "on the grass in front of Tom at his spot, its handle at his forward hand; in the mover layer, in front of Tom and behind any family member standing in front of him (rules E39, E51); shut, then pulled open from 0.8 to 3.9 s (two pictures, swapped as his arm pulls back and pushes in)",
+   "where": "on the grass in front of Tom at his spot, its latch handle at his forward hand; in the mover layer, in front of Tom and behind any family member standing in front of him (rules E39, E51); shut, then sprung open from 0.7 to 4.0 s (two pictures: it springs open by itself on the latch, never following his hand, rule E59)",
    "enters": "slides in along the grass from the back edge of the screen and stops with a soft clunk at 0.4 s",
-   "leaves": "slides back out the way it came, 4.0 to 4.4 s",
+   "leaves": "slides back out the way it came, 4.4 to 4.8 s",
    "touch": {
     "hand": "the forward hand (the one without the wristwatch)",
     "at": 0.5
    }
   },
   {
+   "name": "the rising dough balls",
+   "made": "picture",
+   "h": 0.25,
+   "layer": "front",
+   "from": 0.7,
+   "to": 4.0,
+   "where": "three oversized round dough balls sitting in the open drawer, drawn in front of the drawer so they read at 951 x 648",
+   "enters": "show as the drawer springs open and puff up slowly to about a quarter bigger by 3.4 s",
+   "leaves": "hidden as the drawer rolls shut at 4.0 s"
+  },
+  {
    "name": "the warm steam cloud",
    "made": "picture",
    "h": 0.9,
    "layer": "front",
-   "from": 0.8,
+   "from": 0.7,
    "to": 3.4,
    "key": true,
    "where": "pours out of the open drawer and rolls slowly along the grass, over the heads of the family in front of him, to wrap the monster, clear of the damage number",
-   "enters": "spills out of the drawer as it opens at 0.8 s and grows as it rolls",
-   "leaves": "thins and drifts off the monster, gone by 3.4 s"
+   "enters": "spills out of the drawer as it springs open at 0.7 s and grows as it rolls",
+   "leaves": "hangs on the monster, then thins and drifts off it, gone by 3.4 s"
   },
   {
    "name": "the warm glow",
@@ -137,26 +148,37 @@
   {
    "at": 1.9,
    "do": "punch",
-   "why": "the payoff: the camera eases in on the monster as slow lands"
+   "why": "the payoff: the camera eases in on the monster as rise lands"
   }
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): bent forward with his forward hand gripping a handle at waist height (eager smile, mouth closed); leaning back with that hand pulled back as if holding an open drawer, eyes half closed in bliss (mouth closed); the same with his mouth open",
+   "what": "3 pictures of Tom (edits of his grey anchor): bent forward with his forward hand hooked on a latch handle at waist height (giant eager grin, mouth closed); rocked back with both hands clasped at his chest in a cozy happy sigh (eyes squeezed shut, brows high, huge warm grin, mouth closed); a mouth-open oval for the cozy-sigh picture (a mouth-only edit, pasted pixel-locked onto it)",
    "est": 0.12
   },
   {
-   "what": "2 clips of 1.5 s with their cut-outs: standing pose to bent forward gripping the handle (played backward to straighten up); the yank, gripping the handle to leaning back with it pulled open (played backward to push it shut)",
+   "what": "2 clips of 1.5 s with their cut-outs: standing pose to bent forward with his hand on the handle (played backward to straighten up); the tug, hand on the handle to rocked back with his hands clasped (played backward to lean in and shut it)",
    "est": 0.72
   },
   {
-   "what": "the proofing drawer: two painted pictures of a waist-high stainless steel proofing drawer with a glowing amber window, shut and pulled open",
+   "what": "the proofing drawer: two painted pictures of a waist-high stainless steel proofing drawer with a glowing amber window, shut and sprung open",
    "est": 0.1
+  },
+  {
+   "what": "the rising dough balls: one painted picture of three oversized round pale dough balls",
+   "est": 0.05
   },
   {
    "what": "the warm steam cloud: one painted picture of a big soft rolling cloud of warm white steam with a golden glow",
    "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 02:01",
+  "words": "Hold the current Star Baker beat sheets until you apply this golden rule and the targeted fixes below, then go ahead with the free stand-in staging pass across all 6 moves (still $0 paid spend until the Vibe card).",
+  "line_ok": true,
+  "line_note": "He reviewed all six draft lines and changed only Proofing-Drawer Warmth's (Don't rush the rise. is one of the two he offered)."
+ }
 }
