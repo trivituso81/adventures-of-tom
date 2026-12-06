@@ -20705,12 +20705,24 @@
     ],
     "cap": 1.1,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "clips",
+     "at": "2026-12-06T03:53:50Z",
+     "n": 6,
+     "est": 0.72,
+     "max": 1.08,
+     "cap": 1.1
+    }
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by polishloop4 (card c-polishloop4): the five clips of t-polish4-make (closed before its clips step ran) plus Tom getting out of the car (job 20, from the open-door car to the remade picture, which a fresh critic checked)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom approved: Make the clips (6 jobs, about $0.72, cap $1.10).",
+     "at": "2026-12-06T03:53:50.750Z"
     }
    ]
   },
