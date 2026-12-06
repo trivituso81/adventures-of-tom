@@ -21054,6 +21054,38 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-combogauge1",
+   "tag": "combogauge1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle screen: the Double Team gauge",
+   "next": "Building: the shared Double Team gauge from your kit (layers, fill formula and fx from manifest.json) in the old Combo bar's spot, with the headline, READY or CHARGED tag and percent drawn above the effects; the old COMBO bar, round medallion and Tag Team / Super Tag Team buttons removed (use stays in the battle menu). Then tests for all four states, crossings, spending and CHARGED, screenshots at the Duo size, and the ship.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "\"implement the new Double Team gauge (replaces the COMBO bar and the Tag Team / Super Tag Team buttons)\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 19:58, with combo-gauge-kit.zip, a mockup and a preview video): implement the new Double Team gauge (replaces the COMBO bar and the Tag Team / Super Tag Team buttons). A shared resource indicator, not a second command menu; activation stays in the battle menu; below 50 outlined, 50 to 99 READY, 100 Super READY, CHARGED when the next unit in turn order is not family; spending relocks; manifest.json is the source of truth for every number."
+    }
+   ],
+   "after": "t-radialplay",
+   "prompt": {
+    "what": "Builds the Double Team charge gauge from Tom's kit in the old Combo bar's spot and removes the old COMBO bar, round medallion and the Tag Team and Super Tag Team buttons.\nThis session is doing it now.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a build whose steps are not written, across the battle screen's drawing, rules reads and tests)",
+    "effort": "high (one new component worked out in one session: states, animation timing and a transition director)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, then card c-combogauge1 in data/board.json and the kit's README-for-claude.md and manifest.json (art/raw/ui-combogauge/). Build the Double Team gauge in engine/b3-gauge.js from the layers with the manifest's fill formula, play the effects-only animations on top, draw the text above everything, remove the old COMBO bar, medallion and Tag Team / Super Tag Team chips (use stays in the battle menu), use the move names the game uses (b3RuckusName). Run python3 tools/combogauge_test.py, python3 tools/radial_test.py, python3 tools/b3_layout_test.py duo-unfolded, node tools/b3-sim.js check and python3 tools/smoke.py, then ship combogauge1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
