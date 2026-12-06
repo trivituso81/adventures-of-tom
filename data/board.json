@@ -24458,29 +24458,6 @@
    "done": "2026-12-06"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "t-gracefit1-play",
    "lane": "tom",
    "col": "up",
@@ -24516,6 +24493,29 @@
     "effort": "medium (the cause and the recipe are known)",
     "text": "Read CLAUDE.md, card c-gracefit1 and its CHANGES entry gracefit1 in docs/CHANGES.md. Your first push is the commit board: start c-gracefit2. Rose, Boppy, Justin and Olivia have the same fault Grace had: their guard and guard idle clips (data/clips/NAME-guard.js and NAME-guardidle.js) were baked at --fig-rows 99 (GCUT in tools/idle_loop.py) but their idle stands Rose 83, Boppy 66.8, Justin 186, Olivia 210 rows (CUT in the same file). In the game guard vs idle is Rose +17.5 percent, Boppy +47.8, Justin -47, Olivia -53. For each person: bake in a scratch copy at 99 first and confirm it reproduces the committed files, then re-bake at their idle rows with the same arguments (guard: the person's art/raw/clips/studio-NAME-guard-rise-lower-t1.mp4, see the header of the committed data file; guard idle: tools/idle_loop_guard/NAME.json with --stand of the rise-lower video), tag gracefit2. Set GCUT to the same rows, remove each fixed person from KNOWN in tools/clip_size_test.py (it fails if you forget), run guardrise_test.py, guardidle_test.py, smoke.py, and measure the drawn size per state in a Battle 3 lab fight. Justin and Olivia have no idle video, so check what their battle idle really is first (tools/battle_height_test.py --browser)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
