@@ -1,3 +1,6 @@
+## ntfix-sfx-test (2026-12-06): the night test run installs the Python package `requests`, which the sound maker (sfxgen) imports (workflow only, no game change)
+
+The night test sfx_test S8 failed on the runner with "No module named 'requests'" (the runner image has no `requests` for the isolated `python3 -I` run). `.github/workflows/night-tests.yml` now installs it with the other test packages. The test passes locally up to the browser check, which needs playwright. Fixed the workflow, not the test; nothing in the game changed.
 ## ntfix-clip-gate-vision-test (2026-12-06): the night test clip-gate/vision_test passes (it needs opencv, which the night run lacked); the test now says so instead of a bare FileNotFoundError (test-only)
 
 The 12-05 night run failed it in 1 s because `vision.py` died before writing its file; run here with opencv-python-headless installed, all 26 checks pass. No game file touched. `tools/smoke.py` skipped under the Battle Guide rule (test-only, tools/clip-gate).
