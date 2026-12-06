@@ -14141,7 +14141,7 @@
    "id": "c-nt-ch5-school-test",
    "tag": "ntfix-ch5-school-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:ch5_school_test",
    "theme": "Tools",
@@ -14173,6 +14173,10 @@
     {
      "d": "2026-12-06",
      "t": "Cause: NEW QUEST banner held the keys before the Cafetorium walk. Test now dismisses it. Game unchanged."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch5-school-test: the chapter 5 school test dismisses the quest banner before it walks into the Cafetorium doors (test-only)"
     }
    ],
    "prompt": {
@@ -14185,7 +14189,8 @@
     "text": "Read CLAUDE.md and the card c-nt-ch5-school-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch5-school-test.\n\nThe night test run (tools/night/tests.json) found that the test ch5_school_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch5_school_test.py\n\nLast lines of its output:\nok   in the school\nok   painted plate is drawn\n{'badObjects': [], 'npcOffFloor': [], 'trig': [['ch5-art', True], ['ch5-music', True], ['ch5-gym', True]]}\nok   every object touchable\nok   NPCs on reachable floor\nok   room triggers reachable\nok   doors closed: no exit at (27,8) or (28,8)\nok   clocks set: both door tiles are exits\nFAIL walking up into the doors leads to the Cafetorium\nok   the Cafetorium door (painted double doors at 1,5) lands below the school doors\nFAILS: ['walking up into the doors leads to the Cafetorium']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch5-school-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-06T09:58:12+00:00"
+   "started_at": "2026-12-06T09:58:12+00:00",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-clip-gate-vision-test",
@@ -22838,8 +22843,10 @@
    "url": "https://claude.ai/code/session_01RXeukDJuib24w43egVq4wi",
    "title": "Fix the night test ch5_school_test",
    "first": "2026-12-06T09:59:07Z",
-   "last": "2026-12-06T09:59:07Z",
-   "tags": [],
+   "last": "2026-12-06T10:08:06Z",
+   "tags": [
+    "ntfix-ch5-school-test"
+   ],
    "cards": [
     "c-nt-ch5-school-test"
    ]
@@ -27872,8 +27879,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "439455cc88f0cc4dc92ea3188c1ccf686a8728c2",
- "synced_at": "2026-12-06T09:59:20+00:00",
+ "synced": "621b7ac5da1630994cb97de209603ab8c91d1053",
+ "synced_at": "2026-12-06T10:08:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
