@@ -1,3 +1,11 @@
+## capvictory1 (2026-12-05): every Capstone banner plays its character's victory video, close up like the old still, and holds the last picture
+
+Card c-capvictory1. Tom (18:08): "in the banner, for every single character, replace the current static image with the new victory animation, cropped exactly like the static image is (close up) the character will perform the animation fully and it will end on the last frame of the animation and stay there."
+
+- **What shows:** the banner's still bust is replaced by the owner's victory video (`b3cOf(<id>, 'victory')`: Tom, Grace, Rose, Amy, Deedee, Boppy, TNB, Justin, Olivia), cut the way `tools/clip-bake/make_bust.py` cuts the Hero picture (a little above the hair down to the same share of the standing figure, from the video's first picture), turned to face the title (`b3gDrawVictory`, `b3gVictoryCrop`, engine/b3-stage.js). Rose's own cut-ins get hers too. Nara has no victory video yet, so her banner keeps the still.
+- **Timing (my call):** the banner stays exactly 1 s (your rule of 12-02), and the victory videos run 1.25 to 3.1 s, so a video plays faster to finish at 0.8 s and holds its last picture to the end. Say if you would rather the banner run as long as the video.
+- **Loading:** the victory video loads with the run while the player chooses (b3cWanted) and when a Capstone is highlighted; the banner never waits for it (the still shows until it has loaded). Checked in a Lab fight at 951 x 648: ready from the banner's first frame for all nine.
+- **Tests:** `tools/capbanner_test.py` (new C6: each family member's banner shows their victory video, cut inside its frame, ending by 0.8 s; Nara keeps the still), `tools/smoke.py`, `board_check.py`.
 ## voicemerge-miler1 (2026-12-05): Tom's take of Million Miler Perks! is in the game
 
 Tom (12-05 18:07) sent `local-clips-pending` from the Voice Library with one take: Million Miler Perks! (Tom, kind battle, script `[announcing] Million Miler Perks!`). Card c-voicemerge-miler1.

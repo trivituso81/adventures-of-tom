@@ -57,7 +57,9 @@ function b3gWarm(R) {
 // ownclips2: asked when a move is highlighted in the deck (b3Select), before it is used: an assembled move's clips are the parts', not the spec's one body clip, so they load while the player reads it
 // instead of after the press (a cold phone waited about a second for them). Returns the clip ids asked for.
 function b3gWarmMove(id) { try { const LR=typeof msLaterRow==='function'?msLaterRow(String(id).replace(/^move:/,'')):null; if(LR) b3gWarm(LR);   // cozyrosie2: the clips of the next-turn part load with the rest
-    const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return (P?[].concat(...P.map(b3gPartClips)).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
+    const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R);
+    for(const st of [].concat(R.steps||[],(R.setpiece&&R.setpiece.steps)||[])) if(st&&st.do==='cutin'&&st.story===true) { const V=b3gVictoryOf(st.asset); if(V) b3cWant(V.cid,B3G_KEEP); }   /* capvictory1: a story cut-in's victory video loads while the move is read */
+    { const S=typeof B3_SKILLS!=='undefined'&&B3_SKILLS[String(id).replace(/^move:/,'')]; if(S&&S.slot==='cap'&&typeof B3_VIBES!=='undefined'&&B3_VIBES[S.vibe]) { const v=b3cOf(B3_VIBES[S.vibe].owner,'victory'); if(v) b3cWant(v,B3G_KEEP); } }   /* and a Capstone's banner video */ return (P?[].concat(...P.map(b3gPartClips)).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
 // The move is over: its video and pictures are no longer asked for, so paintedTick lets them go 3 s later (a phone holds about 16 clip pictures; the next move's own are loading by then).
 // A lasting element that is still on screen asks again every frame (b3gWarmDef), so it keeps what it draws.
 function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) for(const c of b3gPartClips(p)) B3C.need.delete(c); else B3C.need.delete(R.body.clip); for(const c of b3gGuestClips(R)) B3C.need.delete(c); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
@@ -255,7 +257,7 @@ function b3gDo(a,ctx0,t0) {
     // movefile1: a freeze marker. The mover and the monsters of that moment are held on the picture they show for `ms` (the same hold a move's first hit has, engine/b3-vfx.js b3vHold), so each hit of a many-hit move can have its own.
     case 'freeze': try { if(typeof b3vHold==='function'&&ctx.head) b3vHold(Object.assign({},ctx.head,{tgts:ctx.tgts||ctx.head.tgts}),now,{hitStop:Math.max(1,Math.round((a.ms||70)/1000*24))}); } catch(e) {} break;
     // movefile1: a cut-in. A diagonal banner slides across the middle with a close-up picture of the mover (an object of the row) and the move's name; the mover's standing picture keeps breathing under it, so a join of two body clips can hide behind it.
-    case 'cutin': { b3Sfx('banner');   // icfbanner1 (Tom: "a cool sound effect for this and all capstone banners")
+    case 'cutin': { b3Sfx('banner'); if(a.story===true) { const V=b3gVictoryOf(a.asset); if(V) b3cWant(V.cid,B3G_KEEP); }   // capvictory1   // icfbanner1 (Tom: "a cool sound effect for this and all capstone banners")
       const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',story:a.story===true,color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }
     case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3,axis:a.axis==='y'||a.axis==='x'?a.axis:null,curve:a.curve||null,freq:a.freq>0?a.freq:0}; break;   // polishloop1: `curve` jolt (hard, gone in a third of the time), rumble (swells then dies) or even; `freq` (shakes a second) makes it a steady judder instead of a random one   // icfinisher1: `axis: 'y'` shakes up and down only (a slam from above)
     case 'flash':
@@ -688,7 +690,7 @@ function b3gDrawCutinList(t,list) {
     gfx.strokeStyle=TL?TL.streak:'rgba(255,226,160,.22)'; gfx.lineWidth=2;
     for(let k=0;k<16;k++) { const x=((k*53+e*820)%760)-90,y=y0-sk+((k*37)%(y1-y0+2*sk)); gfx.beginPath(); gfx.moveTo(x,y); gfx.lineTo(x+70,y-9); gfx.stroke(); }
     const px=130-(1-inq)*40,py=162+(1-(px/576))*0-4+Math.sin(e*5)*1.5;
-    if(c.story) { const A=B3G.A[c.asset],hh=A&&A.D&&A.D.w?c.size.w*A.D.h/A.D.w:c.size.h; if(!b3gDraw1(c.asset,px,y0+sk*.3+hh*.5,{w:c.size.w,h:hh},e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al); }   // icfinisher1: a bust stands inside the band, cut by its lower edge
+    if(c.story) { const A=B3G.A[c.asset],hh=A&&A.D&&A.D.w?c.size.w*A.D.h/A.D.w:c.size.h; if(!b3gDrawVictory(c,e,px,y0+sk*.3+hh*.5,hh,al)&&!b3gDraw1(c.asset,px,y0+sk*.3+hh*.5,{w:c.size.w,h:hh},e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al); }   // capvictory1: the owner's victory video, else the still bust   // icfinisher1: a bust stands inside the band, cut by its lower edge
     gfx.restore(); gfx.strokeStyle=TL?TL.edge:'#ffe7a8'; gfx.lineWidth=3; gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.moveTo(-10,y1+sk); gfx.lineTo(586,y1-sk); gfx.stroke();
     if(!c.story&&!b3gDraw1(c.asset,px,py,c.size,e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al);
     if(c.text&&TL) { const vx=b3gSeenX(),bx=px+c.size.w*.5+8,x0=Math.max(bx,vx[0]+8),x1=vx[1]-10; gfx.save(); gfx.translate((x0+x1)/2-(1-inq)*30,py); gfx.rotate(-.045); b3gTurnText(c.text,Math.max(120,x1-x0)); gfx.restore(); }   // polishloop3f: level with the bust, inside what the screen shows
@@ -719,7 +721,25 @@ function b3gCapBanner(head) {
     return {asset,text,dur:B3G_CAPBANNER.dur,id:head.id,who:u.id};
   } catch(e) { return null; }
 }
-const b3gCapBannerReady=CB=>{ const A=B3G.A[CB.asset]; B3C.need.set('stage_'+A.fk,performance.now()+B3G_KEEP); return !!A.atlas.ready; };
+const b3gCapBannerReady=CB=>{ const A=B3G.A[CB.asset]; B3C.need.set('stage_'+A.fk,performance.now()+B3G_KEEP); const V=b3gVictoryOf(CB.asset); if(V) b3cWant(V.cid,B3G_KEEP); return !!A.atlas.ready; };   // capvictory1: the victory video is asked for here and when the Capstone is highlighted (b3gWarmMove); the banner never waits for it (the still bust shows until it has loaded)
+// capvictory1 (Tom 12-05 18:08: "in the banner, for every single character, replace the current static image with the new victory animation, cropped exactly like the static image is (close up) the character will perform the
+// animation fully and it will end on the last frame of the animation and stay there"): a story cut-in (every Capstone banner the engine adds, and Rose's own) shows its owner's victory video in place of the still bust,
+// cut the way tools/clip-bake/make_bust.py cuts the Hero picture (from a little above the hair down to CUT of the standing figure, the first picture of the video), turned to face the words. The banner is still exactly
+// 1 s (capbanner2), so a video longer than 0.8 s of it plays faster to finish at 0.8 s and holds its last picture to the end.
+const B3G_CAPCUT={tom:.56,grace:.55,amy:.54,boppy:.57,deedee:.54,justin:.55,olivia:.53,tnb:.55,nara:.62,rose:.55};
+function b3gVictoryOf(asset) { const id=String(asset||'').split('/')[0],cid=typeof b3cOf==='function'?b3cOf(id,'victory'):null; return cid?{id,cid,C:BCLIPS[cid]}:null; }
+function b3gVictoryCrop(V) {
+  const C=V.C; if(C._bust) return C._bust;
+  const R=C.rects[0],top=R[5],bot=R[5]+R[3],pad=.05*(bot-top),cut=B3G_CAPCUT[V.id]||.55;
+  const x0=Math.max(0,R[4]-pad),x1=Math.min(C.w*C.k,R[4]+R[2]+pad),y0=Math.max(0,top-pad),y1=top+cut*(bot-top);
+  return C._bust={x:x0,y:y0,w:x1-x0,h:y1-y0};
+}
+function b3gDrawVictory(c,e,cx,cy,h,al) {
+  const V=b3gVictoryOf(c.asset); if(!V||!bclipReady(V.cid)) return false;
+  const C=V.C,rate=Math.max(1,(C.dur/1000)/Math.max(.2,(c.dur||1)*.8)),cv=paintedCanvas(bclipFrameAt(C,Math.min(C.dur-1,e*1000*rate))); if(!cv) return false;
+  const K=b3gVictoryCrop(V),w=h*K.w/K.h;
+  gfx.save(); gfx.globalAlpha=al; gfx.translate(cx,cy); gfx.scale(-1,1); gfx.drawImage(cv,K.x,K.y,K.w,K.h,-w/2,-h/2,w,h); gfx.restore(); return true;
+}
 function b3gCapBannerShow(CB) {
   const A=B3G.A[CB.asset],h=B3G_CAPBANNER.h; b3Sfx('banner');
   B3G.cutins.push({t0:B3P.t,dur:CB.dur,asset:CB.asset,name:CB.text,text:CB.text,story:true,look:'turn',color:B3G_CAPLOOK.ink,size:{w:h*A.D.w/A.D.h,h}});

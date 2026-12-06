@@ -142,7 +142,8 @@ function b3cWanted() {
   // runwarm1 (Tom 2026-11-28: "he glides without using the running animation"): the run video was asked for only when the move began, and it is a big
   // picture (Tom's is 19 MB), so it was not ready during the half second he crosses and the idle video slid across instead. The run video of the
   // family member whose turn it is is loaded while the player chooses, one at a time.
-  if(B3.actor&&B3.actor.side==='party') { const id=b3cOf(B3.actor.id,'run'); if(id&&BCLIPS[id]&&!out.includes(id)) out.push(id); }
+  if(B3.actor&&B3.actor.side==='party') { const id=b3cOf(B3.actor.id,'run'); if(id&&BCLIPS[id]&&!out.includes(id)) out.push(id);
+    const vc=b3cOf(B3.actor.id,'victory'); if(vc&&BCLIPS[vc]&&!out.includes(vc)) out.push(vc); }   // capvictory1: the victory video is the Capstone banner's picture, so it is loaded with the run while the player chooses (a small clip)
   const now=performance.now();
   for(const [id,until] of B3C.need) { if(until<now) B3C.need.delete(id); else if(!out.includes(id)) out.push(id); }
   return out;

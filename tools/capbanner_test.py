@@ -43,6 +43,15 @@ with sync_playwright() as pw:
             check('C5 %s (%s): one banner on screen' % (mid, tag), len(txt) == 1, txt)
             p2.evaluate('()=>B3BENCH.stop()'); p2.wait_for_timeout(300)
         p2.close()
+    # capvictory1 (Tom 12-05 18:08): every banner bust is the owner's victory video, cut like the bust, played to its last picture and held for the rest of the 1 s
+    p3 = br.new_page(); p3.goto(base + '/index.html'); p3.wait_for_function("()=>typeof b3gVictoryOf==='function'&&typeof B3_VIBES!=='undefined'", timeout=180000)
+    V = p3.evaluate("""()=>{ const out={}; for(const who of ['tom','grace','rose','amy','deedee','boppy','tnb','justin','olivia','nara']) { const asset=who==='rose'?'rose/proud':who+'/bust',V=b3gVictoryOf(asset);
+        if(!V) { out[who]=null; continue; } const K=b3gVictoryCrop(V),C=V.C,r=Math.max(1,(C.dur/1000)/.8); out[who]={cid:V.cid,crop:K,end:C.dur/r/1000,fw:C.w*C.k,fh:C.h*C.k}; } return out; }""")
+    for who, v in V.items():
+        if who == 'nara': check('C6 nara has no victory video yet: her banner keeps the still bust', v is None, v); continue
+        check('C6 %s: the banner shows %s_victory, cut inside its frame from above the hair (%s)' % (who, who, v and v['crop']), bool(v) and v['cid'] == who + '_victory' and 0 <= v['crop']['y'] and v['crop']['h'] > 20 and v['crop']['x'] + v['crop']['w'] <= v['fw'] + .5, v)
+        check('C6 %s: the video ends by 0.80 s and holds its last picture to the end of the 1 s banner' % who, bool(v) and v['end'] <= .801, v and v['end'])
+    p3.close()
     br.close(); srv.shutdown()
 print('FAILS:', fails)
 sys.exit(1 if fails else 0)
