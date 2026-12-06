@@ -1,0 +1,387 @@
+// Stage 4: Script Draft (Focused Scene Room). Warm, natural spoken dialogue only. One scene on screen at a time.
+// The Writer never gets the whole Vault: each call carries one scene's micro-context (see buildScenePayload).
+import React, { useState, useMemo, useEffect } from 'react';
+import { Sparkles, Lock, Unlock, RefreshCw, Plus, Trash2, Search, ChevronRight, Check, FastForward } from 'lucide-react';
+import { Btn, Drawer, GateBanner, EmptyState, AutoText, INPUT } from './ui.jsx';
+import { VALID_MOODS, VALID_POSES, MAX_LINE_CHARS, PAYLOAD_TOKEN_TARGET } from '../lib/constants.js';
+import { uid } from '../lib/util.js';
+import { lintLine, spokenCount } from '../lib/lint.js';
+import { roomLabel, budgetOf, speakersOf, generateGate, applyDraft, applyLinePatches, markDraftSynced, setSceneLock } from '../lib/pipeline.js';
+import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
+
+const DOT = {
+  empty: ['Empty', 'bg-slate-600'],
+  drafted: ['Drafted', 'bg-sky-400'],
+  locked: ['Locked', 'bg-emerald-400'],
+  stale: ['Out of Sync', 'bg-amber-400'],
+};
+
+export default function ScriptDraft({ ctx }) {
+  const { chapter, busy, sync, bannedWords } = ctx;
+  const gate = generateGate(chapter, 'draft');
+  const scenes = chapter.scenes;
+  const activeIdx = Math.max(0, scenes.findIndex((s) => s.id === ctx.activeSceneId));
+  const scene = scenes[activeIdx] || null;
+  const rep = scene ? sync[activeIdx] : null;
+  const [payloadOpen, setPayloadOpen] = useState(false);
+
+  useEffect(() => {
+    if (scene && ctx.activeSceneId !== scene.id) ctx.setActiveSceneId(scene.id);
+  }, [scene?.id]);
+
+  const payload = useMemo(() => {
+    if (!payloadOpen || !scene) return null;
+    try {
+      return { ok: scenePayload({ vaultDocs: ctx.vaultDocs, chapter, sceneKey: scene.id, dials: ctx.dials, bannedWords }) };
+    } catch (err) {
+      return { error: err.message };
+    }
+  }, [payloadOpen, scene, chapter, ctx.vaultDocs, ctx.dials, bannedWords]);
+
+  if (!scene) {
+    return (
+      <div className="space-y-4" data-testid="stage-draft">
+        <GateBanner gate={gate} />
+        <EmptyState title="No scenes yet">Stages 1 to 3 build the scenes. Dialogue is drafted here, one focused scene at a time.</EmptyState>
+      </div>
+    );
+  }
+
+  const budget = budgetOf(scene);
+  const count = spokenCount(scene);
+  const locked = Boolean(scene.draftLocked);
+  const upstreamOk = rep.ledger === 'ok' && rep.summary === 'ok';
+  const anyLineLocked = scene.lines.some((l) => l.locked);
+
+  const editScene = (fn) => ctx.apply((ch) => ({ ...ch, scenes: ch.scenes.map((s) => (s.id === scene.id ? fn(s) : s)) }));
+  const updateLine = (lineId, patch) => editScene((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lineId ? { ...l, ...patch } : l)) }));
+  const addLine = (afterIdx) =>
+    ctx.apply((ch) => {
+      const wasEmpty = (ch.scenes.find((s) => s.id === scene.id)?.lines || []).length === 0;
+      const next = {
+        ...ch,
+        scenes: ch.scenes.map((s) => {
+          if (s.id !== scene.id) return s;
+          const lines = [...s.lines];
+          const prev = lines[afterIdx];
+          const who = speakersOf(s).find((n) => n.toLowerCase() !== String(prev?.speaker || '').toLowerCase()) || speakersOf(s)[0] || 'Tom';
+          lines.splice(afterIdx + 1, 0, { id: uid('line'), type: 'dialogue', speaker: who, mood: 'none', text: '', locked: false, flags: [], customNote: '' });
+          return { ...s, lines };
+        }),
+      };
+      return wasEmpty ? markDraftSynced(next, scene.id) : next;
+    });
+
+  const draftOne = async (sceneKey) => {
+    const st = ctx.getState();
+    const r = await runDraft({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey, dials: ctx.dials, bannedWords });
+    ctx.apply((ch) => applyDraft(ch, sceneKey, r.lines));
+    return r;
+  };
+
+  const draftScene = () =>
+    ctx.run(`Stage 4: drafting ${scene.sceneId}...`, async () => {
+      const r = await draftOne(scene.id);
+      ctx.toast(`${r.lines.length} spoken lines (${r.payload.tokens.toLocaleString()} tokens sent).${r.dropped ? ` Dropped ${r.dropped} line${r.dropped === 1 ? '' : 's'} that were not spoken dialogue.` : ''}`);
+    });
+
+  const nextEmpty = scenes.filter((s, i) => sync[i].draft === 'empty').slice(0, 3);
+  const draftNext3 = () =>
+    ctx.run('Stage 4: drafting the next scenes...', async () => {
+      let done = 0;
+      for (const target of nextEmpty) {
+        ctx.setStatus(`Stage 4: drafting ${target.sceneId} (${done + 1} of ${nextEmpty.length})...`);
+        await draftOne(target.id);
+        done++;
+        ctx.setActiveSceneId(target.id);
+      }
+      ctx.toast(`Drafted ${done} scene${done === 1 ? '' : 's'}, each one carrying the last 2 lines of the scene before it.`);
+    });
+
+  const rewrite = () =>
+    ctx.run(`Stage 4: rewriting the unlocked lines of ${scene.sceneId}...`, async () => {
+      const st = ctx.getState();
+      const r = await runRewrite({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey: scene.id, dials: ctx.dials, bannedWords });
+      ctx.apply((ch) => markDraftSynced(applyLinePatches(ch, scene.id, r.patches), scene.id));
+      ctx.toast(`Rewrote ${r.patches.length} unlocked line${r.patches.length === 1 ? '' : 's'}. Locked lines were not touched.`);
+    });
+
+  const toggleLock = () => {
+    if (!locked && rep.draft === 'stale') return ctx.setError(`${scene.sceneId} is Out of Sync. Bring it up to date before locking it.`);
+    ctx.apply((ch) => setSceneLock(ch, scene.id, !locked));
+    return ctx.toast(locked ? `${scene.sceneId} unlocked.` : `${scene.sceneId} locked. It is ready for Polish & QA.`);
+  };
+
+  const restore = (snapId) => {
+    const snap = (scene.history || []).find((h) => h.id === snapId);
+    if (!snap) return;
+    ctx.apply((ch) => applyDraft(ch, scene.id, JSON.parse(JSON.stringify(snap.lines)), 'Before restore'));
+    ctx.toast('Earlier version restored.');
+  };
+
+  return (
+    <div className="space-y-4" data-testid="stage-draft">
+      <GateBanner gate={gate} />
+      <div className="grid grid-cols-1 md:grid-cols-[12.5rem_1fr] gap-4">
+        {/* Slim left rail */}
+        <nav className="bg-slate-900/60 border border-slate-800 rounded-xl p-2 flex md:block items-center gap-2 md:space-y-2 md:sticky md:top-28 md:self-start md:max-h-[calc(100vh-9rem)] md:overflow-y-auto min-w-0" data-testid="scene-rail">
+          <Btn kind="primary" icon={FastForward} disabled={busy || !gate.ok || nextEmpty.length === 0} onClick={draftNext3} className="md:w-full justify-center shrink-0" data-testid="draft-next-3" title={gate.reason || 'Drafts the next 3 empty scenes in order'}>
+            Draft Next 3
+          </Btn>
+          <ul className="flex md:block gap-1 md:space-y-0.5 overflow-x-auto min-w-0">
+            {scenes.map((s, i) => {
+              const [label, dot] = DOT[sync[i].draft];
+              return (
+                <li key={s.id} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => ctx.setActiveSceneId(s.id)}
+                    data-testid="rail-scene"
+                    data-status={sync[i].draft}
+                    title={label}
+                    className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-xs transition ${s.id === scene.id ? 'bg-indigo-600/30 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
+                  >
+                    <span className={`w-2 h-2 rounded-full shrink-0 ${dot}`} />
+                    <span className="font-mono text-[10px] text-slate-500 w-4">{i + 1}</span>
+                    <span className="truncate max-w-[9rem] md:max-w-none">{s.title || s.sceneId}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden md:flex px-2 pt-1 flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-500 border-t border-slate-800">
+            {Object.values(DOT).map(([label, dot]) => (
+              <span key={label} className="inline-flex items-center gap-1">
+                <span className={`w-1.5 h-1.5 rounded-full ${dot}`} /> {label}
+              </span>
+            ))}
+          </div>
+        </nav>
+
+        {/* Main canvas: the active scene only */}
+        <section className="space-y-3 min-w-0" data-testid="scene-room">
+          <header className="bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-3 space-y-1.5" data-testid="context-header">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-300" data-testid="ctx-map">{roomLabel(scene) || 'No map room'}</h2>
+              <span className="text-[11px] text-slate-500">
+                {scene.sceneId} · {scene.title}
+              </span>
+              <span className="flex-1" />
+              <span
+                className={`text-[11px] font-mono px-2 py-0.5 rounded ${count > budget.max ? 'bg-rose-500/15 text-rose-300' : 'bg-slate-800 text-slate-300'}`}
+                data-testid="budget-counter"
+              >
+                {count} of {budget.max} lines
+              </span>
+              <button type="button" onClick={() => setPayloadOpen(true)} className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-indigo-300" data-testid="inspect-payload">
+                <Search className="w-3 h-3" /> Inspect Payload
+              </button>
+            </div>
+            <p className={`text-sm ${scene.summary ? 'text-slate-200' : 'text-slate-600 italic'}`} data-testid="ctx-summary">
+              {scene.summary || 'No functional summary yet (Stage 3).'}
+            </p>
+          </header>
+
+          {rep.draft === 'stale' && (
+            <div className="rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2" data-testid="draft-outofsync">
+              <span>
+                Out of Sync: this scene's beat, row or summary changed after these lines were written. The lines are kept.
+                {!upstreamOk && ' Bring its row and summary up to date in Stages 2 and 3 first.'}
+              </span>
+              {upstreamOk && (
+                <Btn kind="warn" icon={Check} onClick={() => ctx.apply((ch) => markDraftSynced(ch, scene.id))} data-testid="mark-draft-synced">
+                  Lines still fit: mark up to date
+                </Btn>
+              )}
+            </div>
+          )}
+
+          {/* Dialogue stack */}
+          {scene.lines.length === 0 ? (
+            <EmptyState title={`${scene.sceneId} has no lines yet`}>
+              Press <strong>Draft Scene</strong>, or add a line by hand.
+            </EmptyState>
+          ) : (
+            <div className="space-y-2" data-testid="dialogue-stack">
+              {scene.lines.map((line, idx) => {
+                const isDialogue = (line.type || 'dialogue') === 'dialogue';
+                const len = (line.text || '').length;
+                const warnings = lintLine(line, bannedWords).filter((w) => w.severity === 'error');
+                const hot = ctx.highlight && ctx.highlight.sceneId === scene.id && ctx.highlight.idx === idx;
+                const frozen = locked || line.locked;
+                return (
+                  <div
+                    key={line.id}
+                    id={`line-card-${idx}`}
+                    data-testid="line-card"
+                    className={`rounded-xl border p-3 transition ${hot ? 'bg-indigo-950/40 border-indigo-400 ring-2 ring-indigo-500/30' : line.locked ? 'bg-slate-900/90 border-emerald-500/35' : 'bg-slate-900/55 border-slate-800/90'}`}
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                      <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300">L{idx + 1}</span>
+                      {!isDialogue && <span className="text-[10px] uppercase px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300">{line.type}</span>}
+                      <input
+                        type="text"
+                        list="aot-cast-datalist"
+                        value={line.speaker}
+                        disabled={frozen}
+                        onChange={(e) => updateLine(line.id, { speaker: e.target.value })}
+                        placeholder="Speaker"
+                        aria-label="Speaker"
+                        data-testid="line-speaker"
+                        className={`${INPUT} !w-28 !py-1 !text-xs font-semibold`}
+                      />
+                      <select
+                        value={line.mood || 'none'}
+                        disabled={frozen}
+                        onChange={(e) => updateLine(line.id, { mood: e.target.value })}
+                        aria-label="Emotion"
+                        data-testid="line-emotion"
+                        className={`${INPUT} !w-auto !py-1 !text-xs`}
+                      >
+                        <option value="none">no emotion</option>
+                        <optgroup label="Emotions">
+                          {VALID_MOODS.map((m) => (
+                            <option key={m} value={m}>
+                              {m}
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Poses">
+                          {VALID_POSES.map((m) => (
+                            <option key={m} value={m}>
+                              {m}
+                            </option>
+                          ))}
+                        </optgroup>
+                      </select>
+                      <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded ${!isDialogue ? 'text-slate-400 bg-slate-800' : len <= MAX_LINE_CHARS ? 'text-emerald-300 bg-emerald-500/15' : 'text-rose-300 bg-rose-500/15'}`} data-testid="char-count">
+                        {len} / {MAX_LINE_CHARS}
+                      </span>
+                      <span className="flex-1" />
+                      <button
+                        type="button"
+                        onClick={() => updateLine(line.id, { locked: !line.locked })}
+                        disabled={locked}
+                        title={line.locked ? 'Line is locked: rewrites leave it alone' : 'Lock this line so rewrites leave it alone'}
+                        data-testid="line-lock"
+                        aria-pressed={Boolean(line.locked)}
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium border transition disabled:opacity-40 ${line.locked ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'}`}
+                      >
+                        {line.locked ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
+                        {line.locked ? 'Locked' : 'Lock'}
+                      </button>
+                      {!frozen && (
+                        <>
+                          <button type="button" title="Add a line below" onClick={() => addLine(idx)} className="p-1.5 rounded-md text-slate-500 hover:text-indigo-300" data-testid="line-add">
+                            <Plus className="w-3 h-3" />
+                          </button>
+                          <button type="button" title="Delete this line" onClick={() => editScene((s) => ({ ...s, lines: s.lines.filter((l) => l.id !== line.id) }))} className="p-1.5 rounded-md text-slate-500 hover:text-rose-400" data-testid="line-delete">
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    <AutoText value={line.text} onChange={(v) => updateLine(line.id, { text: v })} disabled={frozen} placeholder="What they say" data-testid="line-text" />
+                    {warnings.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {warnings.map((w, wi) => (
+                          <span key={wi} className="px-2 py-0.5 rounded text-[11px] font-medium border bg-rose-500/15 text-rose-300 border-rose-500/30">
+                            {w.message}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {!locked && (
+            <button type="button" onClick={() => addLine(scene.lines.length - 1)} className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-indigo-300" data-testid="add-line">
+              <Plus className="w-3 h-3" /> Add a line by hand
+            </button>
+          )}
+
+          {/* Optional, manual-only field. Generation never reads it and never fills it. */}
+          <details className="bg-slate-900/40 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-400" data-testid="anim-note">
+            <summary className="cursor-pointer select-none flex items-center gap-1">
+              <ChevronRight className="w-3 h-3" /> Custom Animation Note {scene.animNote?.trim() ? '(1)' : ''}
+            </summary>
+            <div className="pt-2 space-y-1">
+              <AutoText value={scene.animNote || ''} onChange={(v) => editScene((s) => ({ ...s, animNote: v }))} minRows={2} placeholder="A rare staging note for the engine. Typed by hand only." data-testid="anim-note-input" />
+              <p className="text-[11px] text-slate-500">Never sent to the model and never written by it.</p>
+            </div>
+          </details>
+
+          {/* Scene action bar */}
+          <div className="sticky bottom-0 z-20 -mx-1 px-1 py-3 bg-slate-950/95 backdrop-blur border-t border-slate-800 flex flex-wrap items-center justify-between gap-2" data-testid="scene-action-bar">
+            <div className="flex flex-wrap items-center gap-2">
+              <Btn
+                kind="primary"
+                icon={Sparkles}
+                disabled={busy || !gate.ok || locked || anyLineLocked}
+                onClick={draftScene}
+                data-testid="draft-scene"
+                title={gate.reason || (locked ? 'Unlock the scene first' : anyLineLocked ? 'Some lines are locked: use Rewrite Unlocked Lines' : '')}
+              >
+                Draft Scene
+              </Btn>
+              <Btn icon={RefreshCw} disabled={busy || !gate.ok || locked || scene.lines.length === 0} onClick={rewrite} data-testid="rewrite-unlocked" title={gate.reason}>
+                Rewrite Unlocked Lines
+              </Btn>
+              {(scene.history || []).length > 0 && !locked && (
+                <select
+                  value=""
+                  onChange={(e) => e.target.value && restore(e.target.value)}
+                  className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-[11px] text-slate-400"
+                  aria-label="Earlier versions"
+                  data-testid="history-select"
+                >
+                  <option value="">Earlier versions ({scene.history.length})</option>
+                  {scene.history.map((h) => (
+                    <option key={h.id} value={h.id}>
+                      {h.label} ({h.lines.length} lines)
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+            <Btn kind={locked ? 'ghost' : 'approve'} icon={locked ? Unlock : Lock} disabled={busy || (!locked && scene.lines.length === 0)} onClick={toggleLock} data-testid="lock-scene">
+              {locked ? 'Unlock Scene' : 'Lock Scene'}
+            </Btn>
+          </div>
+        </section>
+      </div>
+
+      {/* Inspect Payload: the exact micro-context and its token count */}
+      <Drawer open={payloadOpen} onClose={() => setPayloadOpen(false)} title={`Payload for ${scene.sceneId}`} subtitle="Exactly what Draft Scene sends to the model. Nothing else is sent." wide testId="payload-drawer">
+        {payload?.error && <p className="text-xs text-rose-300">{payload.error}</p>}
+        {payload?.ok && (
+          <>
+            <div className={`rounded-lg border px-3 py-2 text-xs ${payload.ok.overTarget ? 'border-amber-500/40 bg-amber-950/30 text-amber-200' : 'border-emerald-500/30 bg-emerald-950/20 text-emerald-200'}`}>
+              <strong data-testid="payload-tokens">{payload.ok.tokens.toLocaleString()}</strong> tokens of a {PAYLOAD_TOKEN_TARGET.toLocaleString()} target
+              {payload.ok.trimmed && ' · speaker profiles trimmed to fit'}
+              {payload.ok.overTarget && ' · over target: shorten Hard World-State Facts or the cast of this scene'}
+            </div>
+            <ul className="text-xs text-slate-300 space-y-1" data-testid="payload-sections">
+              <li className="flex justify-between">
+                <span>Writer rules</span>
+                <span className="font-mono text-slate-500">{payload.ok.rulesTokens.toLocaleString()}</span>
+              </li>
+              {payload.ok.sections.map((s) => (
+                <li key={s.key} className="flex justify-between gap-3">
+                  <span>{s.title}</span>
+                  <span className="font-mono text-slate-500">{s.tokens.toLocaleString()}</span>
+                </li>
+              ))}
+            </ul>
+            <pre className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-[11px] font-mono text-slate-300 whitespace-pre-wrap leading-relaxed" data-testid="payload-text">
+              {payload.ok.prompt}
+            </pre>
+          </>
+        )}
+      </Drawer>
+    </div>
+  );
+}

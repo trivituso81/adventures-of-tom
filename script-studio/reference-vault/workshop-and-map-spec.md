@@ -1,6 +1,6 @@
 # Workshop and Map Spec
 
-Built by tools/script-studio/sync_vault.py from claude/script-workshop-plan.md, docs/SCRIPT_EDITOR.md and docs/MAP_SIZES.md.
+Built by tools/script-studio/sync_vault.py from claude/script-workshop-plan.md, docs/SCRIPT_EDITOR.md and docs/MAP_SIZES.md, then the Playable maps table (the map ids Stage 2 may use).
 
 ---
 
@@ -314,3 +314,86 @@ The size that needs no zoom at all, and so keeps the world at its drawn scale on
 | jpark | 30 x 24 | 1.24 | 1.00 |
 | blvd | 30 x 26 | 1.15 | 1.00 |
 | town | 30 x 26 | 1.15 | 1.00 |
+
+---
+
+## Playable maps
+
+Built by tools/script-studio/sync_vault.py from data/script-index.json. The Step Outline (Stage 2) may only use a map id from this table. One scene row plays in one map room. "Chapters" lists the chapters whose built scenes play there (21 is the bonus chapter).
+
+| Map ID | Room name | Region | Chapters |
+|---|---|---|---|
+| `town` | The Square | Long Island | 1, 3, 5, 7, 9, 11, 16, 20, 21 |
+| `row` | Rivituso Row | Long Island | 1, 3, 14 |
+| `hollow` | Grump Hollow | Long Island | 1, 21 |
+| `pier` | Cattail Pier | Long Island | 3 |
+| `reeds` | Whispering Marsh | Long Island | 3 |
+| `sundial` | Sundial Hollow | Long Island | 3 |
+| `schoolyard` | Long Island Elementary | Long Island | 5 |
+| `school` | Long Island Elementary | Long Island | 5 |
+| `cafetorium` | The Cafetorium | Long Island | 5 |
+| `stacks` | The Stacks | Long Island | 7 |
+| `readroom` | The Reading Room | Long Island | 7, 10 |
+| `moonclub` | The Moon Club | Long Island | 9 |
+| `dome` | The Dome | Long Island | 9 |
+| `terminal` | Terminal Zero | Long Island | 10 |
+| `gatezero` | Gate Zero | Long Island | 10 |
+| `flightzero` | Flight Zero |  | 11 |
+| `gate00` | Gate 00 |  | 11 |
+| `concourse` | The Endless Concourse |  | 11, 12 |
+| `subdepot` | Sub-Rail Depot |  | 13 |
+| `subtunnel` | The Transcontinental Sub-Rail |  | 13 |
+| `subchamber` | Under the Amber |  | 13 |
+| `towerlobby` | The Glass Tower |  | 17 |
+| `towerstairs` | The Stairwell |  | 17 |
+| `towershelves` | The Shelf Hall |  | 17 |
+| `towervault` | The Vault |  | 17, 18, 19, 20 |
+| `towerpinnacle` | The Chronos Loom |  | 18 |
+| `deadletter` | The Dead-Letter Office |  | 19 |
+| `memgrace` | The Gym Floor |  |  |
+| `memrose` | The Shoulder Hall |  |  |
+| `memamy` | The Finish Line |  |  |
+| `memtnb` | The Kiln Room |  |  |
+| `stillcore` | The Stillness Core |  | 20 |
+| `foreverheart` | The Forever Engine |  | 20 |
+| `bakery` | Crumb Bakery | Long Island | 21 |
+| `library` | The Hush Library | Long Island | 7 |
+| `greenhouse` | Sprout House | Long Island |  |
+| `post` | Snail Mail | Long Island |  |
+| `tea` | Kettle Cottage | Long Island | 3 |
+| `observatory` | Moon Club | Long Island | 9 |
+| `shop` | Penny's Pockets | Long Island |  |
+| `taxi` | Long Island Taxi Co. | Long Island | 10 |
+| `amyhouse` | Amy's House | Long Island | 21 |
+| `grands` | Deedee and Boppy's House | Long Island | 1, 3, 7, 9, 10, 11, 15, 21 |
+| `elliehouse` | Aunt Ellie's House | Long Island |  |
+| `blvd` | Downtown LA | Los Angeles | 2, 4, 6, 8 |
+| `jpark` | Jefferson Park | Los Angeles | 2, 4, 6, 8, 12, 19, 20 |
+| `griffith` | Griffith Park | Los Angeles | 2, 6 |
+| `studio` | Studio Gate | Los Angeles | 4 |
+| `backlot` | The Backlot | Los Angeles | 4 |
+| `stage7` | Soundstage 7 | Los Angeles | 4, 6 |
+| `stageset` | The Stage Set | Los Angeles | 4, 6 |
+| `oakpark` | Old Oak Park | Los Angeles | 6 |
+| `oak` | Inside the Old Oak | Los Angeles | 6 |
+| `crown` | The Crown of the Oak | Los Angeles | 6 |
+| `carbarn` | Division Nine Car Barn | Los Angeles | 8 |
+| `boiler` | The Boiler Room | Los Angeles | 8 |
+| `coffee` | Golden Hour Coffee | Los Angeles |  |
+| `ramen` | Ramen Ramen | Los Angeles |  |
+| `juicebar` | Very Green Juice | Los Angeles |  |
+| `nickels` | Nickel's | Los Angeles |  |
+| `wardrobe` | Backlot Wardrobe | Los Angeles |  |
+| `cinema` | The Starlite | Los Angeles |  |
+| `boards` | Board Room | Los Angeles |  |
+| `lacab` | Angel City Cab Co. | Los Angeles | 13, 17 |
+| `tomhouse` | Tom's House | Los Angeles | 6, 12 |
+| `tomsuite` | Primary Suite | Los Angeles |  |
+| `casa` | Casa Alvarez | Los Angeles | 12 |
+| `loftlobby` | The Lofts Lobby | Los Angeles |  |
+| `lofts` | TNB's Loft | Los Angeles | 2, 12 |
+| `tower` | The Grand Tower | Los Angeles |  |
+| `creole` | Odette's Creole Kitchen | Los Angeles |  |
+| `pupuseria` | Pupuseria La Ceiba | Los Angeles | 12 |
+| `jordansam` | Jordan and Sam's Place | Los Angeles |  |
+| `dakota` | Dakota and Ryan's Place | Los Angeles |  |

@@ -20476,7 +20476,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: the 5-stage writing pipeline",
-   "next": "Rebuild Script Studio around five gated stages (Story Break, Step Outline, Functional Pass, Script Draft, Polish and QA) with a small per-scene Writer payload. The Vault, Read Mode, import and export, API settings and old save files keep working.",
+   "next": "Shipped as studiopipe1: Script Studio now works in five gated stages (Story Break, Step Outline, Functional Pass, Script Draft, Polish and QA). Each Writer call carries about 3,300 to 4,700 tokens instead of the whole Vault. The Vault, Read Mode, import and export, the Chapter Audits, API settings and old save files all still work. Nothing was tested against the real Gemini API (no key in a session): the first real chapter is Tom's, on the card Write one chapter in the new Script Studio.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -20488,6 +20488,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built and tested with a stand-in for Gemini: 144 rule checks (node tools/script-studio/pipeline_test.mjs), 112 checks in the page (pipeline_e2e_test.py), plus the import and export, Read Mode, Chapter Audits and Vault tests. Decisions made: the two Chapter Audits stay as a fifth top-bar link; Nara's sound line is now an error; a playable map table was added to the map spec; a TSV export was added; Generate Outline and Generate Summaries rewrite only what is missing or Out of Sync. Details: docs/CHANGES.md studiopipe1 and tools/script-studio/README.md."
     }
    ],
    "chat": {
@@ -20495,14 +20499,15 @@
     "opening": "\"i approve repo access for: Upgrade tools/script-studio in trivituso81/adventures-of-tom to adopt the industry-standard 5-stage top-down TV/JRPG writing pipeline\""
    },
    "prompt": {
-    "what": "Rebuilds Script Studio (tools/script-studio) around the 5-stage gated pipeline in Tom's spec of 12-05 18:52. Being done in the session that made this card; kept for the record.",
+    "what": "Rebuilt Script Studio (tools/script-studio) around the 5-stage gated pipeline in Tom's spec of 12-05 18:52. Done in the session that made this card; kept for the record.",
     "before": [
      "Nothing to do first."
     ],
     "model": "Claude Sonnet 5.5 (row C: steps not written, a tool rebuilt from a spec)",
     "effort": "high (a new tool design built in one session)",
-    "text": "Read CLAUDE.md and the card c-studiopipe1 in data/board.json. Your first push is the commit board: start c-studiopipe1. Finish the 5-stage pipeline of Script Studio by the card's history and tools/script-studio/README.md: run npm install and npm run build in tools/script-studio, then every test listed in that README, fix what fails, and ship with python3 tools/ship.py studiopipe1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+    "text": "Read CLAUDE.md, the card c-studiopipe1 in data/board.json and tools/script-studio/README.md. Your first push is the commit board: start c-studiopipe1. Script Studio's five stages are built; change them only on Tom's say. After any change run npm install and npm run build in tools/script-studio, then node tools/script-studio/pipeline_test.mjs and python3 -I on pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py and e2e_test.py in tools/script-studio, and ship with python3 tools/ship.py and a new build name. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-studiopipe-try"
   },
   {
    "id": "t-polish4-make",
@@ -20749,6 +20754,36 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-studiopipe-try",
+   "title": "Write one chapter in the new Script Studio",
+   "theme": "Tools",
+   "lane": "tom",
+   "col": "up",
+   "ask": "script",
+   "fyi": true,
+   "next": "Open ADMIN > Script Studio (https://trivituso81.github.io/adventures-of-tom/script-studio/). Pick a chapter at the top left, type its Chapter Arc Goal, press Generate Beats, then work left to right through the five tabs, approving each stage. If the dot beside API Settings is red, paste your Gemini key there first. Press All good, or Something is wrong and say which stage and what you saw.",
+   "steps": [
+    "Open ADMIN > Script Studio (https://trivituso81.github.io/adventures-of-tom/script-studio/). If the dot beside API Settings (top right) is red, open it and paste your Gemini key.",
+    "Pick a chapter in the dropdown at the top left. In 1. Story Break, open Prior Chapter Ending State and fill it in (any chapter after the first needs Tom's ending location and the party), type the Chapter Arc Goal, press Generate Beats, edit the cards, then Approve & Lock Story Break.",
+    "2. Step Outline: Generate Outline, click a row to see its State Drawer, fix what is wrong, Approve & Lock Step Outline. 3. Functional Pass: Generate Summaries, read the chapter top to bottom, Approve & Lock Functional Pass.",
+    "4. Script Draft: Draft Next 3, edit lines, Lock Scene on each scene you like. Inspect Payload shows exactly what was sent. 5. Polish & QA: 5A lists hard errors, 5B Run Audit, 5C Punch-Up Scene.",
+    "Press All good, or Something is wrong and say which stage and what you saw. Your old chapters are still there: see 4. Script Draft and Read Mode."
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
+    "opening": "\"i approve repo access for: Upgrade tools/script-studio in trivituso81/adventures-of-tom to adopt the industry-standard 5-stage top-down TV/JRPG writing pipeline\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "New card from c-studiopipe1 (build studiopipe1). No real Gemini call was made in the build session, so this first real chapter is the test of the prompts. Nothing waits on it."
+    }
+   ]
   }
  ],
  "sessions": [

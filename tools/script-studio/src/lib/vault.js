@@ -1,0 +1,213 @@
+// Reference Library (Vault): hosted docs, mandatory sources, and the small extracts the pipeline is allowed to read.
+import { CORE_VAULT_DOCS, VAULT_BASE, MANDATORY_DOCS, MAP_SPEC_DOC } from './constants.js';
+import { escapeRegExp } from './util.js';
+
+export async function fetchHostedDocs() {
+  const out = {};
+  const failed = [];
+  await Promise.all(
+    CORE_VAULT_DOCS.map(async (d) => {
+      try {
+        const res = await fetch(`${VAULT_BASE}${encodeURIComponent(d.name)}`, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        out[d.name] = await res.text();
+      } catch {
+        failed.push(d.name);
+      }
+    })
+  );
+  return { docs: out, failed };
+}
+
+// Startup merge. It never touches a doc the user edited or uploaded. A slot that still holds an untouched hosted copy
+// follows the hosted file, so a doc changed in the repo reaches the browser without a click.
+const SYNC_SIGNATURE = 'Built by tools/script-studio/sync_vault.py';
+
+export function mergeHostedDefaults(vaultDocs, hosted) {
+  const next = [...vaultDocs];
+  for (const core of CORE_VAULT_DOCS) {
+    const text = hosted[core.name];
+    if (!text) continue;
+    const idx = next.findIndex((d) => d.name.toLowerCase() === core.name.toLowerCase());
+    if (idx < 0) {
+      next.push({ ...core, content: text, uploadedContent: text, inject: true, source: 'hosted' });
+      continue;
+    }
+    const doc = next[idx];
+    const untouched = doc.content === doc.uploadedContent;
+    // Saves made before `source` existed: the two built docs carry the builder's signature, so an untouched copy is known to be hosted.
+    const hostedCopy = doc.source === 'hosted' || (!doc.source && untouched && String(doc.content || '').includes(SYNC_SIGNATURE));
+    if (!doc.content || !doc.content.trim()) {
+      next[idx] = { ...doc, content: text, uploadedContent: text, inject: true, source: 'hosted' };
+    } else if (hostedCopy && untouched) {
+      if (doc.content !== text || doc.source !== 'hosted') next[idx] = { ...doc, content: text, uploadedContent: text, source: 'hosted' };
+    } else if (!doc.uploadedContent || !doc.uploadedContent.trim()) {
+      next[idx] = { ...doc, uploadedContent: text };
+    }
+  }
+  return next;
+}
+
+// Sync Hosted Defaults: reset the seven core slots to the hosted files (custom docs are left alone).
+export function resetCoreToHosted(vaultDocs, hosted) {
+  const next = [...vaultDocs];
+  for (const core of CORE_VAULT_DOCS) {
+    const text = hosted[core.name];
+    if (!text) continue;
+    const idx = next.findIndex((d) => d.name.toLowerCase() === core.name.toLowerCase());
+    if (idx < 0) next.push({ ...core, content: text, uploadedContent: text, inject: true, source: 'hosted' });
+    else next[idx] = { ...next[idx], content: text, uploadedContent: text, inject: true, source: 'hosted' };
+  }
+  return next;
+}
+
+export function docText(vaultDocs, name) {
+  const d = (vaultDocs || []).find((x) => x.name.toLowerCase() === name.toLowerCase());
+  return d?.content?.trim() ? d.content.trim() : '';
+}
+
+// Zero Silent Skips: every pipeline stage calls this first. A missing, empty or switched-off mandatory source stops the run
+// with an error that names it.
+export function requireMandatoryDocs(vaultDocs) {
+  const problems = [];
+  for (const m of MANDATORY_DOCS) {
+    const d = (vaultDocs || []).find((x) => x.name.toLowerCase() === m.name);
+    if (!d || !d.content || !d.content.trim()) problems.push(`${m.label} is missing or empty`);
+    else if (!d.inject) problems.push(`${m.label} is switched off (Inject is unchecked)`);
+  }
+  if (problems.length) {
+    throw new Error(
+      `Stopped. Mandatory Reference Library source not ready: ${problems.join('; ')}. Open Reference Library, press Sync Hosted Defaults (or upload the file), and keep Inject checked.`
+    );
+  }
+}
+
+export function worldFacts(vaultDocs) {
+  return docText(vaultDocs, 'world-state-facts.md');
+}
+
+const clip = (text, max) => {
+  const t = String(text || '').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const at = Math.max(cut.lastIndexOf('\n'), cut.lastIndexOf('. '));
+  return `${cut.slice(0, at > max * 0.6 ? at + 1 : max).trim()} [trimmed]`;
+};
+
+function nameRegex(name) {
+  const n = String(name || '').trim();
+  const first = n.split(/\s+/)[0];
+  return new RegExp(`\\b${escapeRegExp(n)}\\b|\\*\\*${escapeRegExp(first)}\\*\\*|\\b${escapeRegExp(first)}\\b`, 'i');
+}
+
+// One speaker's voice profile from comedy-bible.md: the "### 2.x Name" section, or the one-line note in "Others".
+export function comedyProfile(vaultDocs, name, max = 1700) {
+  const comedy = docText(vaultDocs, 'comedy-bible.md');
+  if (!comedy || !String(name || '').trim()) return '';
+  const re = nameRegex(name);
+  const sections = comedy.split(/\n(?=#{2,3} )/);
+  for (const sec of sections) {
+    const head = sec.split('\n', 1)[0];
+    if (/^###\s+2\.\d+/.test(head) && re.test(head)) return clip(sec, max);
+  }
+  for (const sec of sections) {
+    if (!/^###\s+2\.\d+/.test(sec)) continue;
+    const row = sec.split('\n').find((ln) => /^\|/.test(ln) && re.test(ln.split('|')[1] || ''));
+    if (row) return clip(row, max);
+  }
+  return '';
+}
+
+// One speaker's rows from canon-and-characters.md: the cast table row, plus the character notes that name them.
+export function canonProfile(vaultDocs, name, max = 900) {
+  const canon = docText(vaultDocs, 'canon-and-characters.md');
+  if (!canon || !String(name || '').trim()) return '';
+  const re = nameRegex(name);
+  const first = String(name).trim().split(/\s+/)[0];
+  const lead = new RegExp(`^\\s*-\\s+(?:\\d{4}-\\d\\d-\\d\\d[^:]*:\\s*)?(?:RUNNING GAG[^:]*:\\s*)?${escapeRegExp(first)}\\b`, 'i');
+  const rows = [];
+  const notes = [];
+  let inNotes = false;
+  for (const ln of canon.split('\n')) {
+    if (/^#{1,3}\s/.test(ln)) inNotes = /characters and tone|voice and tone/i.test(ln);
+    if (/^\|\s*\*\*/.test(ln) && re.test(ln.split('|')[1] || '')) rows.push(clip(ln, 420));
+    else if (inNotes && /^\s*-\s/.test(ln) && lead.test(ln)) notes.push(clip(ln, 260));
+  }
+  return clip([...rows, ...notes].join('\n'), max);
+}
+
+// The global comedy notes every Writer call carries: The Brief and The Voice Sheet (sections 1.2 and 1.3).
+export function globalComedyNotes(vaultDocs, max = 2100) {
+  const comedy = docText(vaultDocs, 'comedy-bible.md');
+  if (!comedy) return '';
+  const sections = comedy.split(/\n(?=#{2,3} )/);
+  const picked = sections.filter((s) => /^###\s+1\.[23]\b/.test(s));
+  if (picked.length) return clip(picked.join('\n\n'), max);
+  return clip(comedy.split(/\n(?=##\s+2\.)/)[0], max);
+}
+
+// Pair rows (section 3.1) only for pairs where both people are in the scene.
+export function pairNotes(vaultDocs, speakers, max = 1200) {
+  const comedy = docText(vaultDocs, 'comedy-bible.md');
+  if (!comedy) return '';
+  const sec = comedy.split(/\n(?=#{2,3} )/).find((s) => /^###\s+3\.1\b/.test(s));
+  if (!sec) return '';
+  const names = (speakers || []).map((n) => String(n).trim().split(/\s+/)[0]).filter(Boolean);
+  const rows = sec.split('\n').filter((ln) => {
+    if (!/^\|/.test(ln) || /^\|\s*(Pair|---)/.test(ln)) return false;
+    const cell = ln.split('|')[1] || '';
+    return names.filter((n) => new RegExp(`\\b${escapeRegExp(n)}\\b`, 'i').test(cell)).length >= 2;
+  });
+  return clip(rows.map((r) => clip(r, 420)).join('\n'), max);
+}
+
+// The playable map list: the "Playable maps" table of workshop-and-map-spec.md. Rows look like
+//   | `tomhouse` | Tom's House | Los Angeles | 6, 12 |
+export function extractPlayableMaps(vaultDocs) {
+  const spec = docText(vaultDocs, MAP_SPEC_DOC);
+  if (!spec) return [];
+  const at = spec.search(/^##\s+Playable maps\b/im);
+  if (at < 0) return [];
+  const body = spec.slice(at).split(/\n(?=##\s)/)[0];
+  const maps = [];
+  for (const ln of body.split('\n')) {
+    const m = ln.match(/^\|\s*`([A-Za-z0-9_-]+)`\s*\|([^|]*)\|([^|]*)\|([^|]*)\|/);
+    if (!m) continue;
+    maps.push({
+      id: m[1],
+      name: m[2].trim(),
+      region: m[3].trim(),
+      chapters: m[4].split(',').map((x) => x.trim()).filter(Boolean),
+    });
+  }
+  return maps;
+}
+
+// A missing map list stops the Step Outline with a named error (it is a required upstream input).
+export function requirePlayableMaps(vaultDocs) {
+  const maps = extractPlayableMaps(vaultDocs);
+  if (!maps.length) {
+    throw new Error(
+      `Stopped. The playable map list is missing: ${MAP_SPEC_DOC} has no "Playable maps" table. Open Reference Library and press Sync Hosted Defaults.`
+    );
+  }
+  return maps;
+}
+
+// The lines of story-thread.md that are about one chapter (the table row and the "Chapter N." bullet). Code only, no AI.
+export function storyThreadFor(vaultDocs, chapterNumber) {
+  const thread = docText(vaultDocs, 'story-thread.md');
+  if (!thread) return '';
+  const n = Number(chapterNumber);
+  const out = [];
+  for (const ln of thread.split('\n')) {
+    const row = ln.match(/^\|\s*(\d+)\s*\|(.*)\|\s*$/);
+    if (row && Number(row[1]) === n) {
+      out.push(row[2].split('|').map((c) => c.trim()).filter(Boolean).join('. '));
+      continue;
+    }
+    const bullet = ln.match(/^\s*-\s+Chapter\s+(\d+)\b[^.]*\.\s*(.*)$/i);
+    if (bullet && Number(bullet[1]) === n) out.push(bullet[2].trim());
+  }
+  return out.join('\n');
+}

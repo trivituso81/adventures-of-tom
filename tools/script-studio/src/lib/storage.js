@@ -1,0 +1,115 @@
+// Saved state: defaults, load, save, and the upgrade of older project files (nothing in an old save is dropped).
+import { STORAGE_KEY, CORE_VAULT_DOCS, DEFAULT_BANNED_WORDS, DEFAULT_DIALS } from './constants.js';
+import { migrateModelSettings } from './gemini.js';
+import { ensurePipeline, emptyPipeline } from './pipeline.js';
+import { uid } from './util.js';
+
+export function createInitialChapters() {
+  const chapters = [];
+  for (let i = 1; i <= 21; i++) {
+    const isBonus = i === 21;
+    chapters.push({
+      id: isBonus ? 'bonus' : `ch${i}`,
+      number: i,
+      label: isBonus ? 'Bonus Chapter' : `Chapter ${i}`,
+      title: isBonus ? 'Bonus Chapter' : `Chapter ${i}`,
+      purpose: '',
+      disabledBannedWords: [],
+      scenes: [],
+      pipeline: emptyPipeline(),
+    });
+  }
+  return chapters;
+}
+
+export function createInitialState() {
+  return {
+    vaultDocs: CORE_VAULT_DOCS.map((d) => ({ ...d, content: '', uploadedContent: '', inject: true })),
+    chapters: createInitialChapters(),
+    activeChapterId: 'ch1',
+    activeSceneId: '',
+    settings: {
+      apiKey: '',
+      genModelPreset: 'gemini-4-neon',
+      genCarbonMigrated: true,
+      genNeonLeanMigrated: true,
+      genCustomModel: '',
+      auditModelPreset: 'gemini-4-carbon',
+      auditCustomModel: '',
+      bannedWords: [...DEFAULT_BANNED_WORDS],
+      dials: { ...DEFAULT_DIALS },
+    },
+    auditReports: { trajectory: {}, storyline: {} },
+  };
+}
+
+function normalizeLine(ln) {
+  const spoken = ln.type === 'dialogue' || ln.type === 'text_message';
+  const text = String(ln.text || '');
+  return {
+    flags: [],
+    customNote: '',
+    locked: false,
+    mood: 'none',
+    ...ln,
+    id: ln.id || uid('line'),
+    speaker: String(ln.speaker || ''),
+    type: ln.type || 'dialogue',
+    text: spoken ? text.replace(/\bTA-TA\b/g, 'TATA').replace(/\bTa-Ta\b/gi, 'Tata') : text,
+  };
+}
+
+// Every chapter comes out with a pipeline. A chapter saved by an older Script Studio keeps all its scenes and lines:
+// each old scene becomes one Beat Card and one Scene Row (see ensurePipeline).
+export function normalizeChaptersOnLoad(chapters) {
+  if (!Array.isArray(chapters)) return createInitialChapters();
+  return chapters.map((ch) =>
+    ensurePipeline({
+      purpose: '',
+      disabledBannedWords: [],
+      ...ch,
+      scenes: Array.isArray(ch.scenes)
+        ? ch.scenes.map((sc) => ({ ...sc, lines: Array.isArray(sc.lines) ? sc.lines.map(normalizeLine) : [] }))
+        : [],
+    })
+  );
+}
+
+// Turn any saved or imported project object into a current state. `keepApiKey` is the key already in this browser.
+export function hydrateState(parsed, keepApiKey = '') {
+  const base = createInitialState();
+  const settings = { ...base.settings, ...migrateModelSettings(parsed?.settings) };
+  settings.dials = { ...DEFAULT_DIALS, ...(parsed?.settings?.dials || {}) };
+  if (!settings.apiKey && keepApiKey) settings.apiKey = keepApiKey;
+  const chapters = normalizeChaptersOnLoad(parsed?.chapters || base.chapters);
+  return {
+    ...base,
+    ...parsed,
+    vaultDocs: Array.isArray(parsed?.vaultDocs) && parsed.vaultDocs.length ? parsed.vaultDocs.map((d) => ({ inject: true, uploadedContent: '', ...d, content: String(d.content || '') })) : base.vaultDocs,
+    chapters,
+    activeChapterId: chapters.some((c) => c.id === parsed?.activeChapterId) ? parsed.activeChapterId : chapters[0]?.id || 'ch1',
+    settings,
+    auditReports: {
+      trajectory: parsed?.auditReports?.trajectory || {},
+      storyline: parsed?.auditReports?.storyline || {},
+    },
+  };
+}
+
+export function loadStateSafe() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createInitialState();
+    return hydrateState(JSON.parse(raw));
+  } catch {
+    return createInitialState();
+  }
+}
+
+export function saveStateSafe(state) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Restricted storage (an iframe, a full disk): the project JSON export is the backup.
+  }
+}

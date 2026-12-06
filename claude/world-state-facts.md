@@ -1,6 +1,6 @@
 # Hard World-State Facts
 
-Hard locks for every Script Studio run. The Writer, the World-State Check and the Checker all read this note. If a beat or a joke breaks one of these facts, change the beat or the joke.
+Hard locks for every Script Studio run, and one of its three mandatory sources. The Story Break, the Step Outline, the Script Draft and the Logic and Continuity Audit all read this note (Stages 1, 2, 4 and 5B). If a beat or a joke breaks one of these facts, change the beat or the joke.
 
 ## Living arrangements
 - Tom lives alone in his own house on Second Ave in Jefferson Park, Los Angeles (plaque RIVITUSO). Never use Tom's real street number or his employer.

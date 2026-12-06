@@ -1,0 +1,378 @@
+"""Script Studio: the 5-stage pipeline in the real page, with the Gemini API mocked.
+Covers the shell (top bar, stepper, status pills), stage gating, the hard stop when a mandatory source is missing,
+every stage's screen, the Stage 4 micro-context payload, the three Stage 5 substages, and the non-destructive Out of Sync rule.
+Run from the repo root: python3 -I tools/script-studio/pipeline_e2e_test.py (needs playwright + chromium)."""
+import http.server, threading, functools, os, sys, json, re
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a, **k): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+URL = 'http://127.0.0.1:%d/script-studio/' % srv.server_address[1]
+STATE_KEY = 'aot_script_studio_state_v2'
+SHOTS = os.environ.get('SHOTS', '/tmp')
+fails = []
+def check(ok, msg):
+    print(('PASS ' if ok else 'FAIL ') + msg)
+    if not ok: fails.append(msg)
+
+MAPS = ['lofts', 'jpark', 'tomhouse', 'blvd', 'griffith']
+NOTE = 'SECRET-STAGING-NOTE'
+
+class Mock:
+    """Answers each stage by the tag its prompt starts with, and keeps every request."""
+    def __init__(self): self.reqs = []; self.audits = 0; self.punches = 0
+    def of(self, tag): return [r for r in self.reqs if r['prompt'].startswith(tag)]
+    def handler(self, route):
+        body = json.loads(route.request.post_data); prompt = body['contents'][0]['parts'][0]['text']
+        model = route.request.url.split('/models/')[1].split(':')[0]
+        self.reqs.append({'prompt': prompt, 'model': model, 'gc': body['generationConfig']})
+        def ok(t): route.fulfill(status=200, content_type='application/json', body=json.dumps({'candidates': [{'content': {'parts': [{'text': t}]}}]}))
+        if prompt.startswith('[STAGE 1: STORY BREAK]'):
+            beats = [{'text': 'Tom arrives at the loft and TNB shows him the purple haze over the street.'}]
+            beats += [{'text': 'Story moment number %d happens and something changes.' % i} for i in range(2, 16)]
+            beats += [{'text': 'On the airplane a flight attendant offers Tom a drink.'}]
+            ok(json.dumps({'beats': beats}))
+        elif prompt.startswith('[STAGE 2: STEP OUTLINE]'):
+            n = int(re.search(r'Return exactly (\d+) rows', prompt).group(1))
+            ok(json.dumps({'rows': [self.row(i) for i in range(n)]}))
+        elif prompt.startswith('[STAGE 2: REGENERATE ROW]'):
+            n = int(re.search(r'use beatNumber (\d+)', prompt).group(1))
+            r = self.row(n - 1); r['title'] = 'Regenerated %d' % n; r['singleBeat'] = 'A regenerated beat.'
+            ok(json.dumps(r))
+        elif prompt.startswith('[STAGE 3: FUNCTIONAL PASS]'):
+            nums = [int(x) for x in re.findall(r'--- SCENE (\d+) ---', prompt)]
+            ok(json.dumps({'summaries': [{'sceneNumber': n, 'summary': 'Tom and TNB settle what scene %d is for.' % n} for n in nums]}))
+        elif prompt.startswith('[STAGE 4: SCRIPT DRAFT]'):
+            sid = re.search(r'SCENE: (\S+)', prompt).group(1)
+            ok("TOM (ask): Is the sky supposed to be purple in %s?\nACTION: Tom squints at the hill.\nTNB: Huh. It's been like that since Tuesday, babe.\nTOM: I'm going to pretend that's a normal sentence." % sid)
+        elif prompt.startswith('[STAGE 4: REWRITE UNLOCKED LINES]') or prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
+            cur = prompt.split('=== CURRENT LINES ===')[1].split('=== END CURRENT LINES ===')[0]
+            opens = re.findall(r'^L(\d+) \[OPEN\] ([^:(]+)', cur, re.M)
+            locked = re.findall(r'^L(\d+) \[LOCKED\]', cur, re.M)
+            patches = [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': 'none', 'text': 'Rewritten line %s, fresh and short.' % n} for n, sp in opens]
+            patches += [{'lineNumber': int(n), 'speaker': 'Tom', 'mood': 'none', 'text': 'THE MODEL TRIED TO CHANGE A LOCKED LINE'} for n in locked]
+            ok(json.dumps({'patches': patches}))
+        elif prompt.startswith('[STAGE 5B: LOGIC AND CONTINUITY AUDIT]'):
+            self.audits += 1
+            issues = [{'lineNumber': 2, 'mode': 'Physical', 'problem': 'TNB talks as if he lives at Tom\'s house. They do not live together.', 'fix': 'Have TNB say it from his own loft.'}] if self.audits == 1 else []
+            ok(json.dumps({'issues': issues}))
+        elif prompt.startswith('[STAGE 5C: COMEDY AND WARMTH PUNCH-UP]'):
+            self.punches += 1
+            cur = prompt.split('=== DRAFTED LINES ===')[1].split('=== END DRAFTED LINES ===')[0]
+            nums = re.findall(r'^L(\d+) ', cur, re.M)
+            ok(json.dumps({'lines': [{'lineNumber': int(n), 'mood': 'none', 'text': 'Punched-up line %s with a little more snap.' % n} for n in nums]}))
+        else:
+            route.fulfill(status=500, body='unexpected prompt')
+    def row(self, i):
+        return {'beatNumber': i + 1, 'title': 'Scene %d' % (i + 1), 'mapId': MAPS[(i // 3) % len(MAPS)],
+                'who': [{'name': 'Tom', 'why': 'He is the player.'}, {'name': 'TNB', 'why': 'He lives here and texted Tom.'}],
+                'singleBeat': 'Beat %d lands.' % (i + 1), 'join': 'TNB' if i == 0 else 'None',
+                'budget': 'turning' if i in (4, 9) else ('major' if i == 7 else 'standard'),
+                'wayfinding': 'Stay in current area', 'newFacts': ['Fact %d is now known.' % (i + 1)], 'leaves': []}
+
+def open_page(p, mock, seed, block=None):
+    b = p.chromium.launch(); pg = b.new_context(viewport={'width': 1440, 'height': 900}).new_page()
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.add_init_script("if(!sessionStorage.getItem('__s')){localStorage.setItem('%s', %s);sessionStorage.setItem('__s','1')}" % (STATE_KEY, json.dumps(json.dumps(seed))))
+    pg.route('**/generativelanguage.googleapis.com/**', mock.handler)
+    if block: pg.route('**/reference-vault/%s' % block, lambda r: r.fulfill(status=404, body='gone'))
+    pg.goto(URL); pg.wait_for_timeout(1200)
+    return b, pg, errs
+
+def pills(pg): return [pg.get_by_test_id('step-' + s).get_attribute('data-status') for s in ('break', 'outline', 'functional', 'draft', 'polish')]
+def saved(pg): return json.loads(pg.evaluate("localStorage.getItem('%s')" % STATE_KEY))
+def toast(pg): return pg.get_by_test_id('toast').inner_text() if pg.get_by_test_id('toast').count() else ''
+def error(pg): return pg.get_by_test_id('error-banner').inner_text() if pg.get_by_test_id('error-banner').count() else ''
+def idle(pg): pg.wait_for_function("!document.querySelector('[data-testid=loading-banner]')", timeout=20000); pg.wait_for_timeout(150)
+
+SEED = {'settings': {'apiKey': 'test-key'}, 'activeChapterId': 'ch2'}
+
+with sync_playwright() as p:
+    # ------------------------------------------------------------------ hard stop: a mandatory source is missing
+    for doc, name in (('world-state-facts.md', 'Hard World-State Facts'), ('comedy-bible.md', 'comedy-bible.md'), ('canon-and-characters.md', 'canon-and-characters.md')):
+        m = Mock(); b, pg, errs = open_page(p, m, SEED, block=doc)
+        pg.get_by_test_id('arc-goal').fill('Tom flies home and finds purple smog.')
+        pg.get_by_test_id('prior-toggle').click(); pg.get_by_test_id('prior-location').fill('The Square'); pg.get_by_test_id('prior-party').fill('Tom')
+        pg.get_by_test_id('generate-beats').click(); pg.wait_for_timeout(500)
+        e = error(pg)
+        check('Stopped' in e and name in e and 'missing or empty' in e and len(m.reqs) == 0, 'missing %s: Generate Beats stops with a named error and sends nothing (%s)' % (doc, e[:110]))
+        check(pg.get_by_test_id('beat-card').count() == 0, 'missing %s: nothing was guessed' % doc)
+        b.close()
+
+    m = Mock(); b, pg, errs = open_page(p, m, SEED)
+    T = pg.get_by_test_id
+
+    # ------------------------------------------------------------------ shell
+    bar = T('top-bar')
+    check(T('chapter-select').count() == 1 and T('chapter-select').input_value() == 'ch2', 'top bar: chapter selector dropdown on the left')
+    box = lambda t: T(t).bounding_box()
+    check(box('chapter-select')['x'] < 500 and all(box('nav-' + n)['x'] > 700 for n in ('vault', 'read', 'io', 'settings')), 'top bar: Reference Library, Read Mode, Import / Export and API Settings sit on the right')
+    check(bar.bounding_box()['height'] <= 48, 'top bar is slim (%d px)' % bar.bounding_box()['height'])
+    labels = [t.strip() for t in T('stepper').locator('button > span:first-child').all_inner_texts()]
+    check(labels == ['1. Story Break', '2. Step Outline', '3. Functional Pass', '4. Script Draft', '5. Polish & QA'], 'stepper: five tabs in order %s' % labels)
+    check(T('stepper').bounding_box()['y'] >= bar.bounding_box()['y'] + bar.bounding_box()['height'] - 1, 'stepper sits directly below the top bar')
+    check(pills(pg) == ['progress', 'locked', 'locked', 'locked', 'locked'], 'fresh chapter pills: In Progress, then Locked x4 %s' % pills(pg))
+    check(T('stage-break').count() == 1 and T('stage-outline').count() == 0, 'the workspace shows one stage only')
+    check(T('stage-break').locator('select').count() == 0 and 'Map' not in T('stage-break').inner_text(), 'Stage 1 has no location or formatting controls')
+
+    # ------------------------------------------------------------------ gating
+    T('step-outline').click(); pg.wait_for_timeout(200)
+    check(T('stage-outline').count() == 1 and T('stage-break').count() == 0, 'clicking a tab switches the whole workspace')
+    check(T('generate-outline').is_disabled() and 'Stage 1 (Story Break) is not approved' in T('gate-banner').inner_text(), 'Stage 2 cannot generate before Stage 1 is approved')
+    T('step-draft').click(); pg.wait_for_timeout(200)
+    check('not approved' in T('gate-banner').inner_text(), 'Stage 4 shows why it is closed')
+    T('step-break').click(); pg.wait_for_timeout(200)
+
+    # ------------------------------------------------------------------ Stage 1
+    T('generate-beats').click(); pg.wait_for_timeout(400)
+    check('Chapter Arc Goal is empty' in error(pg) and len(m.reqs) == 0, 'Stage 1 stops when the Chapter Arc Goal is empty')
+    T('pull-thread').click(); pg.wait_for_timeout(150)
+    check('Lemon on a branch' in T('arc-goal').input_value(), 'Pull from Story Thread fills the arc goal with this chapter\'s lines of story-thread.md (code, no model call)')
+    T('arc-goal').fill('Tom flies home to Los Angeles and finds purple smog on his street.')
+    T('generate-beats').click(); pg.wait_for_timeout(400)
+    check("Tom's ending location is empty" in error(pg) and len(m.reqs) == 0, 'Stage 1 stops when the Prior Chapter Ending State is empty: ' + error(pg)[:90])
+    check(T('prior-location').count() == 0, 'the Prior Chapter Ending State strip starts collapsed')
+    T('prior-toggle').click()
+    T('prior-location').fill('Long Island, The Square'); T('prior-hook').fill('TNB texted Tom to come to the loft'); T('prior-party').fill('Tom')
+    T('prior-known').fill('A dragonfly is frozen in an orange cube by the pond.')
+    T('generate-beats').click(); idle(pg)
+    s1 = m.of('[STAGE 1: STORY BREAK]')[0]['prompt']
+    check(T('beat-card').count() == 15 and 'Removed 1 in-transit beat' in toast(pg), 'Generate Beats: 15 cards, the airplane beat stripped (%s)' % toast(pg))
+    check('TNB texted Tom to come to the loft' in s1 and 'Long Island, The Square' in s1 and 'purple smog on his street' in s1 and 'Tom and TNB do NOT live together' in s1, 'Stage 1 sends the prior ending state, the arc goal and the world-state facts')
+    check('14 to 18' in s1 and 'IN-TRANSIT BAN' in s1 and 'NO CLUMPED JOINS' in s1 and 'HANDOFF CONTINUITY' in s1 and 'ZERO dialogue' in s1, 'Stage 1 rules are in the prompt')
+    check('### 2.1 Tom' not in s1 and 'PLAYABLE MAPS' not in s1 and len(s1) < 8000, 'Stage 1 sends no vault dump (%d chars)' % len(s1))
+    T('beat-card').nth(2).drag_to(T('beat-card').nth(0), source_position={'x': 14, 'y': 22}, target_position={'x': 300, 'y': 20}); pg.wait_for_timeout(250)
+    dragged = T('beat-text').nth(0).input_value()
+    check('number 3' in dragged, 'cards reorder by drag and drop: %s' % dragged[:40])
+    T('beat-down').nth(0).click(); T('beat-down').nth(1).click(); pg.wait_for_timeout(150)
+    check('loft' in T('beat-text').nth(0).input_value() and 'number 3' in T('beat-text').nth(2).input_value(), 'and by the arrows')
+    T('beat-text').nth(1).fill('Tom and TNB walk the block and find the smog is thickest by the lemon tree.')
+    T('add-beat').click(); T('beat-text').nth(15).fill('A last beat added by hand.')
+    check(T('beat-card').count() == 16, '+ Add Beat adds a card')
+    T('beat-up').nth(15).click(); pg.wait_for_timeout(150)
+    check(T('beat-text').nth(14).input_value() == 'A last beat added by hand.', 'cards reorder')
+    T('beat-delete').nth(14).click(); pg.wait_for_timeout(150)
+    check(T('beat-card').count() == 15, 'cards delete')
+    pg.screenshot(path=SHOTS + '/studio-1-break.png')
+    T('approve-break').click(); pg.wait_for_timeout(250)
+    check(pills(pg)[:2] == ['approved', 'progress'] and T('beat-text').first.is_disabled() and T('generate-beats').is_disabled(), 'Approve & Lock Story Break: pill Approved, cards locked, Stage 2 opens')
+
+    # ------------------------------------------------------------------ Stage 2
+    T('step-outline').click(); pg.wait_for_timeout(200)
+    T('generate-outline').click(); idle(pg)
+    s2 = m.of('[STAGE 2: STEP OUTLINE]')[0]['prompt']
+    check(T('ledger-row').count() == 15 and T('ledger-missing').count() == 0, 'Generate Outline: 15 rows for 15 beats (1 to 1)')
+    heads = [h.strip().upper() for h in T('ledger-table').locator('th').all_inner_texts()]
+    check(heads == ['SCENE', 'MAP ROOM', 'WHO & WHY', 'SINGLE BEAT', 'JOIN', 'LINE BUDGET', 'WAYFINDING'], 'the table shows only the 7 essential columns')
+    check('`' not in s2 and 'lofts | TNB\'s Loft | Los Angeles | used by this chapter' in s2 and 'thickest by the lemon tree' in s2 and 'Tom and TNB do NOT live together' in s2, 'Stage 2 sends the locked beats, the playable map list and the world-state facts')
+    check('### 2.1 Tom' not in s2 and 'The Brief' not in s2, 'Stage 2 sends no comedy bible or canon')
+    way = T('row-wayfinding').all_inner_texts()
+    check(way[0] == 'Stay in current area' and 'jpark' in way[2] and 'tomhouse' in way[5], 'wayfinding is chained in code to the next row\'s map: %s' % way[:6])
+    bud = [x.strip() for x in T('row-budget').all_inner_texts()]
+    check(bud[4].startswith('7 to 8') and bud[9] == '5 to 6' and bud[7] == '5 to 6' and bud[0] == '2 to 4', 'budgets: one 7 to 8 turning point, the second one lowered to 5 to 6')
+    T('ledger-row').nth(3).click(); pg.wait_for_timeout(300)
+    check(T('state-drawer').count() == 1, 'clicking a row opens the State Drawer')
+    check("lofts (TNB's Loft)" in T('state-in-location').inner_text() and 'jpark (Jefferson Park)' in T('state-out-location').inner_text(), 'drawer: location carried in from row 3, carried out from row 4')
+    check(T('state-in-party').inner_text() == 'Tom, TNB', 'drawer: the row 1 join is in the party carried in')
+    kin = T('state-in-known').inner_text(); kout = T('state-out-known').inner_text()
+    check('dragonfly' in kin and 'Fact 3 is now known.' in kin and 'Fact 4' not in kin and 'Fact 4 is now known.' in kout, 'drawer: known facts chain row to row')
+    pg.screenshot(path=SHOTS + '/studio-2-drawer.png')
+    T('regenerate-row').click(); idle(pg)
+    check(len(m.of('[STAGE 2: REGENERATE ROW]')) == 1 and 'Regenerated 4' in T('ledger-row').nth(3).inner_text(), 'Regenerate Row rewrites that row only')
+    T('edit-map').select_option('nowhere') if False else None
+    T('edit-join').select_option('Olivia'); pg.wait_for_timeout(150)
+    check('Olivia' in T('state-out-party').inner_text(), 'a hand edit of Join updates State Carried Out at once')
+    T('edit-join').select_option('None')
+    T('turning-point').check(); pg.wait_for_timeout(150)
+    T('state-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
+    bud = [x.strip() for x in T('row-budget').all_inner_texts()]
+    check(bud[3].startswith('7 to 8') and bud[4] == '5 to 6', 'the Chapter Turning Point toggle moves to the row it is switched on for (max 1 per chapter)')
+    pg.screenshot(path=SHOTS + '/studio-2-outline.png')
+    T('approve-outline').click(); pg.wait_for_timeout(250)
+    check(pills(pg)[:3] == ['approved', 'approved', 'progress'], 'Approve & Lock Step Outline: %s' % error(pg)[:120])
+
+    # ------------------------------------------------------------------ Stage 3
+    T('step-functional').click(); pg.wait_for_timeout(200)
+    T('generate-summaries').click(); idle(pg)
+    s3 = m.of('[STAGE 3: FUNCTIONAL PASS]')[0]['prompt']
+    check(T('summary-item').count() == 15 and 'settle what scene 7 is for' in T('summary-text').nth(6).inner_text(), 'Generate Summaries: one sentence per scene')
+    check('LOCKED SCENE LEDGER' in s3 and 'Exactly ONE plain-English sentence' in s3 and 'HARD WORLD-STATE FACTS' not in s3 and '### 2.1 Tom' not in s3, 'Stage 3 sends only the locked ledger')
+    check("LOFTS (TNB'S LOFT)" in T('summary-item').first.inner_text().upper(), 'each item is headed by its Map Room')
+    T('summary-text').nth(1).click(); T('summary-input').fill('Tom learns the smog is thickest by the lemon tree.'); T('summary-save').click(); pg.wait_for_timeout(150)
+    check('lemon tree' in T('summary-text').nth(1).inner_text(), 'click-to-edit a summary inline')
+    T('summary-item').nth(2).hover(); T('regenerate-summary').nth(2).click(); idle(pg)
+    check(len(m.of('[STAGE 3: FUNCTIONAL PASS]')) == 2 and m.of('[STAGE 3: FUNCTIONAL PASS]')[1]['prompt'].count('--- SCENE ') == 1, 'per-scene regenerate sends that one scene')
+    pg.screenshot(path=SHOTS + '/studio-3-functional.png')
+    T('approve-functional').click(); pg.wait_for_timeout(250)
+    check(pills(pg) == ['approved', 'approved', 'approved', 'progress', 'locked'], 'Approve & Lock Functional Pass opens Stage 4: %s' % pills(pg))
+
+    # ------------------------------------------------------------------ Stage 4
+    T('step-draft').click(); pg.wait_for_timeout(200)
+    check(T('rail-scene').count() == 15 and all(x == 'empty' for x in [r.get_attribute('data-status') for r in T('rail-scene').all()]), 'left rail lists every scene, all Empty')
+    T('anim-note').locator('summary').click(); T('anim-note-input').fill(NOTE + ' pan left')
+    T('draft-next-3').click(); idle(pg)
+    d = m.of('[STAGE 4: SCRIPT DRAFT]')
+    st = [r.get_attribute('data-status') for r in T('rail-scene').all()]
+    check(len(d) == 3 and st[:4] == ['drafted', 'drafted', 'drafted', 'empty'], 'Draft Next 3 drafts three scenes in order')
+    toks = [len(x['prompt']) // 4 + 1 for x in d]
+    check(all(t < 5000 for t in toks), 'every Writer call is under 5,000 tokens: %s' % toks)
+    check('first scene of the chapter' in d[0]['prompt'] and "TNB: Huh. It's been like that since Tuesday, babe." in d[1]['prompt'] and "Tom: I'm going to pretend that's a normal sentence." in d[1]['prompt'] and 'purple in ch2_s1' not in d[1]['prompt'], 'each scene gets the final 2 spoken lines of the scene before it, and only those')
+    hosted = lambda n: open(os.path.join(ROOT, 'script-studio/reference-vault', n), encoding='utf-8').read()
+    probes = {n: [l[:70] for l in hosted(n).split('\n') if len(l) > 90][5:40] for n in ('story-thread.md', 'bestiary-v11.md', 'battle-spec-v11.md')}
+    check(not any(pr in x['prompt'] for x in d for prs in probes.values() for pr in prs), 'no Writer call carries story-thread, bestiary or battle spec text')
+    check(all('### 2.1 Tom' in x['prompt'] and '### 2.7 TNB' in x['prompt'] and '### 2.6 Boppy' not in x['prompt'] and '### 2.2 Grace' not in x['prompt'] for x in d), 'only the speakers in the scene get a profile')
+    check(all('Tom and TNB do NOT live together' in x['prompt'] and 'Humor density' in x['prompt'] for x in d), 'world-state facts and comedy dials ride along')
+    check(not any(NOTE in x['prompt'] for x in m.reqs), 'the Custom Animation Note is never sent to the model')
+    check(all(x['model'] == 'gemini-4-neon' for x in d) and m.of('[STAGE 2: STEP OUTLINE]')[0]['model'] == 'gemini-4-carbon', 'Writer model drafts, the planner model outlines')
+    T('rail-scene').first.click(); pg.wait_for_timeout(200)
+    check(T('line-card').count() == 3 and 'ACTION' not in T('dialogue-stack').inner_text().upper().replace('REACTION', ''), 'the action line the model wrote was dropped: spoken lines only')
+    check(T('budget-counter').inner_text().strip() == '3 of 4 lines', 'Line Budget counter reads "3 of 4 lines"')
+    check("LOFTS (TNB'S LOFT)" in T('ctx-map').inner_text().upper() and 'scene 1 is for' in T('ctx-summary').inner_text(), 'context header: Map Room and the locked summary')
+    check(T('scene-room').locator('[data-testid=line-card]').count() == 3 and T('stage-draft').get_by_text('Punch').count() == 0 and T('stage-draft').get_by_text('Audit').count() == 0, 'no audit or punch-up tools on the drafting screen')
+    T('inspect-payload').click(); pg.wait_for_timeout(300)
+    ptxt = T('payload-text').inner_text(); ptok = int(T('payload-tokens').inner_text().replace(',', ''))
+    check(ptok < 5000 and ptxt.startswith('[STAGE 4: SCRIPT DRAFT]') and abs(ptok - toks[0]) < 40, 'Inspect Payload shows the exact micro-context and its token count (%d)' % ptok)
+    check(len(T('payload-sections').locator('li').all()) == 7, 'payload drawer lists each part with its size')
+    pg.screenshot(path=SHOTS + '/studio-4-payload.png')
+    T('payload-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
+    T('line-text').nth(2).fill('x' * 120); pg.wait_for_timeout(100)
+    check('120 / 115' in T('char-count').nth(2).inner_text() and 'rose' in T('char-count').nth(2).get_attribute('class'), 'live character count badge turns red past 115')
+    T('line-text').nth(2).fill("I'm keeping this one exactly as it is.")
+    T('line-lock').nth(2).click(); pg.wait_for_timeout(100)
+    check(T('draft-scene').is_disabled(), 'Draft Scene is closed while a line is locked')
+    T('rewrite-unlocked').click(); idle(pg)
+    texts = [T('line-text').nth(i).input_value() for i in range(3)]
+    check(texts == ['Rewritten line 1, fresh and short.', 'Rewritten line 2, fresh and short.', "I'm keeping this one exactly as it is."], 'Rewrite Unlocked Lines rewrites open lines and never touches a locked one: %s' % texts)
+    check('L3 [LOCKED]' in m.of('[STAGE 4: REWRITE UNLOCKED LINES]')[0]['prompt'], 'the rewrite call marks locked lines')
+    T('add-line').click(); pg.wait_for_timeout(100)
+    T('line-text').nth(3).fill('Fine. Lemon tree it is.'); T('line-speaker').nth(3).fill('TNB')
+    check(T('line-card').count() == 4 and T('line-emotion').nth(3).input_value() == 'none', 'a line can be added and edited by hand (speaker, emotion, text)')
+    pg.screenshot(path=SHOTS + '/studio-4-draft.png')
+    T('lock-scene').click(); pg.wait_for_timeout(200)
+    check(T('rail-scene').first.get_attribute('data-status') == 'locked' and T('line-text').first.is_disabled() and pills(pg)[4] == 'progress', 'Lock Scene: dot Locked, cards read-only, Stage 5 opens')
+    for i in (1, 2):
+        T('rail-scene').nth(i).click(); pg.wait_for_timeout(120); T('lock-scene').click(); pg.wait_for_timeout(120)
+
+    # ------------------------------------------------------------------ Stage 5A
+    T('step-polish').click(); pg.wait_for_timeout(200)
+    check([t.strip()[:2] for t in T('polish-subnav').locator('button').all_inner_texts()] == ['5A', '5B', '5C'], 'Stage 5 has a 3-tab sub-navigation')
+    check(T('all-clear').count() == 1, '5A shows All Clear when there are zero errors %s' % (T('mech-list').inner_text()[:300] if T('mech-list').count() else ''))
+    before = len(m.reqs)
+    T('step-draft').click(); T('rail-scene').nth(1).click(); T('lock-scene').click(); pg.wait_for_timeout(100)
+    T('line-text').nth(0).fill('This line has an em dash — right here and it also runs on far too long for the dialogue box, well past the limit we allow.')
+    T('line-speaker').nth(2).fill('TNB'); T('line-text').nth(2).fill('That is HUGE!')
+    T('lock-scene').click(); pg.wait_for_timeout(100)
+    T('step-polish').click(); pg.wait_for_timeout(200)
+    codes = [e.get_attribute('data-code') for e in T('mech-error').all()]
+    check(T('mech-scene').count() == 1 and 'ch2_s2' in T('mech-scene').inner_text(), '5A lists only the scene with hard errors')
+    check(set(['LONG', 'EM_DASH', 'TNB_BANG', 'TNB_CAPS', 'SAME_SPEAKER']) <= set(codes), '5A flags over 115, em dash, TNB "!" and ALL-CAPS, same speaker twice: %s' % codes)
+    check(len(m.reqs) == before, '5A makes no model call')
+    pg.screenshot(path=SHOTS + '/studio-5a.png')
+    T('mech-text').nth(0).fill("Is that smog, or is the sky wearing eyeshadow?"); pg.wait_for_timeout(100)
+    T('mech-speaker').last.fill('Tom'); T('mech-text').last.fill("I'd call that medium huge."); pg.wait_for_timeout(200)
+    check(T('all-clear').count() == 1 and T('mech-badge').inner_text().strip() == '0', 'fixing the lines inline brings the list to zero: All Clear')
+
+    # ------------------------------------------------------------------ Stage 5B
+    T('sub-b').click(); pg.wait_for_timeout(200)
+    badges = [x.strip().upper() for x in T('rail-badge').all_inner_texts()]
+    check(badges[:4] == ['NOT AUDITED', 'NOT AUDITED', 'NOT AUDITED', 'NOT LOCKED'], '5B rail: a badge per scene %s' % badges[:4])
+    T('polish-rail-scene').first.click(); T('run-audit').click(); idle(pg)
+    a = m.of('[STAGE 5B: LOGIC AND CONTINUITY AUDIT]')[0]
+    check('SCENE LEDGER ROW' in a['prompt'] and 'DRAFTED LINES' in a['prompt'] and 'Tom and TNB do NOT live together' in a['prompt'] and '### 2.1 Tom' not in a['prompt'] and 'FUNCTIONAL SUMMARY' not in a['prompt'] and 'Rewritten' in a['prompt'], '5B is stateless: ledger row, drafted lines and world-state facts only')
+    check(a['model'] == 'gemini-4-carbon' and a['gc'].get('temperature') == 0.2, '5B runs on the audit model at 0.2')
+    check(T('audit-badge').inner_text().strip().upper() == 'FAIL' and T('audit-issue').count() == 1 and 'do not live together' in T('audit-issue').inner_text() and 'PHYSICAL' in T('audit-issue').inner_text().upper(), '5B split view: Fail badge and the flagged issue beside the dialogue')
+    pg.screenshot(path=SHOTS + '/studio-5b.png')
+    T('fix-flagged').click(); idle(pg)
+    f = m.of('[STAGE 5B: FIX FLAGGED ISSUES]')[0]['prompt']
+    lines1 = [l['text'] for l in saved(pg)['chapters'][1]['scenes'][0]['lines']]
+    check('do not live together' in f and 'L3 [LOCKED]' in f and lines1[2] == "I'm keeping this one exactly as it is." and lines1[1] == 'Rewritten line 2, fresh and short.', 'Fix Flagged Issues rewrites only unlocked lines')
+    check(T('audit-badge').inner_text().strip().upper() == 'AUDIT AGAIN', 'after the fix the audit is marked to run again')
+    T('run-audit').click(); idle(pg)
+    check(T('audit-badge').inner_text().strip().upper() == 'PASS', 'the second audit passes')
+    T('audit-all').click(); idle(pg)
+    badges = [x.strip().upper() for x in T('rail-badge').all_inner_texts()]
+    check(badges[:3] == ['PASS', 'PASS', 'PASS'], 'Audit All audits every locked scene')
+
+    # ------------------------------------------------------------------ Stage 5C
+    T('sub-c').click(); pg.wait_for_timeout(200)
+    T('polish-rail-scene').nth(2).click(); pg.wait_for_timeout(150)
+    orig = [l['text'] for l in saved(pg)['chapters'][1]['scenes'][2]['lines']]
+    T('punch-scene').click(); idle(pg)
+    c = m.of('[STAGE 5C: COMEDY AND WARMTH PUNCH-UP]')[0]['prompt']
+    check('DRAFTED LINES' in c and '### 2.1 Tom' in c and '### 2.7 TNB' in c and '### 2.6 Boppy' not in c and 'SCENE LEDGER ROW' not in c and 'do NOT live together' not in c, '5C is stateless: drafted lines and the present speakers\' voice profiles only')
+    check(T('punch-current').count() == 3 and T('punch-new').count() == 3 and 'Punched-up line 1' in T('punch-new').first.inner_text(), '5C shows Current Draft and Punched-Up Version side by side')
+    check([l['text'] for l in saved(pg)['chapters'][1]['scenes'][2]['lines']] == orig, 'a punch-up never overwrites silently')
+    pg.screenshot(path=SHOTS + '/studio-5c.png')
+    T('keep-original').click(); pg.wait_for_timeout(150)
+    check([l['text'] for l in saved(pg)['chapters'][1]['scenes'][2]['lines']] == orig and T('punch-new').count() == 0, 'Keep Original leaves the draft as it was')
+    T('punch-scene').click(); idle(pg); T('accept-punch').click(); pg.wait_for_timeout(200)
+    now = saved(pg)['chapters'][1]['scenes'][2]
+    check([l['text'] for l in now['lines']] == ['Punched-up line %d with a little more snap.' % i for i in (1, 2, 3)] and [l['speaker'] for l in now['lines']] == ['Tom', 'TNB', 'Tom'] and len(now['history']) >= 1, 'Accept Punch-Up replaces the words, keeps speakers and count, and keeps the old lines in history')
+
+    # ------------------------------------------------------------------ non-destructive unlock and Out of Sync
+    lines_before = [[l['text'] for l in s['lines']] for s in saved(pg)['chapters'][1]['scenes']]
+    T('step-break').click(); T('unlock-break').click(); pg.wait_for_timeout(150)
+    check(pills(pg)[0] == 'progress' and pills(pg)[3] != 'outofsync', 'Unlock to Edit reopens Stage 1 without flagging anything')
+    T('beat-text').nth(1).fill('Tom and TNB find a frozen lemon on a branch instead.'); pg.wait_for_timeout(200)
+    check(pills(pg)[1:4] == ['outofsync', 'outofsync', 'outofsync'], 'editing beat 2 turns Stages 2, 3 and 4 amber: %s' % pills(pg))
+    T('approve-break').click(); pg.wait_for_timeout(150)
+    T('step-outline').click(); pg.wait_for_timeout(200)
+    sync = [r.get_attribute('data-sync') for r in T('ledger-row').all()]
+    check(sync[1] == 'stale' and sync.count('stale') == 1 and T('row-outofsync').count() == 1, 'only the affected row is Out of Sync in Stage 2')
+    T('step-functional').click(); pg.wait_for_timeout(150)
+    check(T('summary-outofsync').count() == 1 and T('generate-summaries').is_disabled(), 'Stage 3: one summary flagged; generation is closed until Stage 2 is fixed')
+    T('step-draft').click(); pg.wait_for_timeout(150)
+    st = [r.get_attribute('data-status') for r in T('rail-scene').all()]
+    check(st[:4] == ['locked', 'stale', 'locked', 'empty'], 'Stage 4: only scene 2 is Out of Sync %s' % st[:4])
+    check([[l['text'] for l in s['lines']] for s in saved(pg)['chapters'][1]['scenes']] == lines_before, 'no drafted dialogue was deleted')
+    T('rail-scene').nth(1).click(); pg.wait_for_timeout(150)
+    check(T('draft-outofsync').count() == 1 and T('line-card').count() == 3, 'the scene keeps its lines and says why it is Out of Sync')
+    pg.screenshot(path=SHOTS + '/studio-outofsync.png')
+    # bring it back: only the affected row, summary and scene are written again
+    n_out, n_row, n_fun = len(m.of('[STAGE 2: STEP OUTLINE]')), len(m.of('[STAGE 2: REGENERATE ROW]')), len(m.of('[STAGE 3: FUNCTIONAL PASS]'))
+    T('step-outline').click(); T('unlock-outline').click(); pg.wait_for_timeout(100)
+    T('generate-outline').click(); idle(pg)
+    check(len(m.of('[STAGE 2: STEP OUTLINE]')) == n_out and len(m.of('[STAGE 2: REGENERATE ROW]')) == n_row + 1 and 'frozen lemon on a branch' in m.of('[STAGE 2: REGENERATE ROW]')[-1]['prompt'], 'Generate Outline rewrites only the Out of Sync row')
+    check('Regenerated 2' in T('ledger-row').nth(1).inner_text() and T('row-outofsync').count() == 0, 'row 2 is back in step with its beat')
+    T('approve-outline').click(); pg.wait_for_timeout(150)
+    T('step-functional').click(); T('unlock-functional').click(); pg.wait_for_timeout(100)
+    T('generate-summaries').click(); idle(pg)
+    last = m.of('[STAGE 3: FUNCTIONAL PASS]')[-1]['prompt']
+    check(len(m.of('[STAGE 3: FUNCTIONAL PASS]')) == n_fun + 1 and last.count('--- SCENE ') == 1 and '--- SCENE 2 ---' in last, 'Generate Summaries rewrites only the Out of Sync summary')
+    T('approve-functional').click(); pg.wait_for_timeout(150)
+    T('step-draft').click(); T('rail-scene').nth(1).click(); pg.wait_for_timeout(150)
+    check(T('rail-scene').nth(1).get_attribute('data-status') == 'stale' and T('mark-draft-synced').count() == 1, 'the old lines of scene 2 wait for a decision: redraft, or keep them')
+    T('mark-draft-synced').click(); pg.wait_for_timeout(150)
+    check(pills(pg)[:4] == ['approved', 'approved', 'approved', 'progress'] and T('rail-scene').nth(1).get_attribute('data-status') == 'locked' and pills(pg)[4] == 'outofsync', 'keeping the lines clears the flag in Stage 4; Stage 5 asks for a new audit of that scene: %s' % pills(pg))
+    T('step-outline').click(); T('unlock-outline').click(); T('ledger-row').nth(5).click(); pg.wait_for_timeout(200)
+    T('edit-beat').fill('A beat rewritten by hand in the drawer.'); pg.wait_for_timeout(150)
+    T('state-drawer').locator('button[aria-label=Close]').click(); T('approve-outline').click(); pg.wait_for_timeout(200)
+    T('step-functional').click(); pg.wait_for_timeout(150)
+    check(T('summary-outofsync').count() == 1 and pills(pg)[2] == 'outofsync', 'a hand edit of row 6 flags only summary 6')
+    T('unlock-functional').click(); T('mark-summary-synced').click(); T('approve-functional').click(); pg.wait_for_timeout(200)
+    check(pills(pg)[:3] == ['approved', 'approved', 'approved'], 'marking the summary up to date clears it')
+
+    # deleting a beat whose scene has lines keeps the scene
+    T('step-break').click(); T('unlock-break').click(); T('beat-delete').nth(2).click(); pg.wait_for_timeout(150)
+    sv = saved(pg)['chapters'][1]
+    check(T('beat-card').count() == 14 and len(sv['scenes']) == 15 and len(sv['scenes'][2]['lines']) == 3, 'deleting beat 3 keeps its drafted scene and lines')
+    T('approve-break').click(); T('step-outline').click(); pg.wait_for_timeout(150)
+    check(T('ledger-row').nth(2).get_attribute('data-sync') == 'orphan' and pills(pg)[1] == 'outofsync', 'the row shows Out of Sync until the user decides')
+    T('unlock-outline').click(); T('ledger-row').nth(2).click(); pg.wait_for_timeout(200)
+    T('restore-beat').click(); pg.wait_for_timeout(150)
+    T('state-drawer').locator('button[aria-label=Close]').click(); T('approve-outline').click(); pg.wait_for_timeout(200)
+    check(len(saved(pg)['chapters'][1]['pipeline']['beats']) == 15 and pills(pg)[:3] == ['approved', 'approved', 'approved'], 'Restore its beat card puts everything back in step: %s' % pills(pg))
+
+    # ------------------------------------------------------------------ it is all saved
+    pg.reload(); pg.wait_for_timeout(1200)
+    check(pills(pg)[:3] == ['approved', 'approved', 'approved'] and T('beat-card').count() == 15, 'a reload keeps the stages, the beats and the approvals')
+    T('nav-read').click(); pg.wait_for_timeout(200)
+    check(T('read-view').count() == 1 and T('stage-break').count() == 0, 'Read Mode opens as a full view')
+    T('nav-read').click(); pg.wait_for_timeout(150)
+    check(T('stage-break').count() == 1, 'the same link returns to the stage')
+    check(not errs, 'no page errors %s' % errs)
+    b.close()
+srv.shutdown()
+print('FAILED %d' % len(fails) if fails else 'ALL PASS'); sys.exit(1 if fails else 0)

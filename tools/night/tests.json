@@ -299,8 +299,14 @@
    "minutes": 1
   },
   {
-   "id": "script_studio_epnote_test",
-   "cmd": "python3 -I tools/script-studio/epnote_test.py",
+   "id": "script_studio_pipeline_test",
+   "cmd": "node tools/script-studio/pipeline_test.mjs",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "script_studio_io_test",
+   "cmd": "python3 -I tools/script-studio/io_test.py",
    "group": "g1",
    "minutes": 1
   },
@@ -1287,10 +1293,10 @@
    "outdir": true
   },
   {
-   "id": "script_studio_qa_test",
-   "cmd": "python3 -I tools/script-studio/qa_test.py",
+   "id": "script_studio_pipeline_e2e_test",
+   "cmd": "python3 -I tools/script-studio/pipeline_e2e_test.py",
    "group": "g4",
-   "minutes": 1
+   "minutes": 2
   },
   {
    "id": "sfx_test",

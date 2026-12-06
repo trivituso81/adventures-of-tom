@@ -1,0 +1,303 @@
+// Deterministic dialogue linter (zero AI).
+import {
+  ALL_MOOD_POSE_OPTIONS,
+  NO_MOOD_SPEAKERS,
+  DEPRECATED_TERMS,
+  AI_COMEDY_CLICHES,
+  UNCONTRACTED_FORMS,
+  TNB_CAPS_OK,
+  LINE_CAP_CEILING,
+  MAX_LINE_CHARS,
+  BUDGETS,
+} from './constants.js';
+import { escapeRegExp } from './util.js';
+
+export function lintLine(line, activeBannedWords) {
+  const warnings = [];
+  const text = line.text || '';
+  const speaker = (line.speaker || '').trim();
+  const speakerLower = speaker.toLowerCase();
+  const type = line.type || 'dialogue';
+  const mood = (line.mood || 'none').trim();
+
+  // Spoken dialogue only: zero narrator lines and zero action or cutscene boxes (Nara's sounds included).
+  if (speakerLower === 'narrator') {
+    warnings.push({
+      code: 'NARRATOR_BAN',
+      severity: 'error',
+      message: 'Narrator lines are banned (spoken dialogue only). Delete this line and let a spoken line carry the beat',
+    });
+  } else if (type === 'action') {
+    warnings.push({
+      code: 'ACTION_BAN',
+      severity: 'error',
+      message:
+        speakerLower === 'nara'
+          ? 'Action boxes are banned, Nara\'s sounds included. Delete this line and let a spoken line say what Nara does'
+          : 'Action and cutscene boxes are banned (spoken dialogue only). Delete this line and let a spoken line carry the beat',
+    });
+  }
+
+  if (type === 'dialogue') {
+    if (text.length > MAX_LINE_CHARS) {
+      warnings.push({
+        code: 'LONG',
+        severity: 'error',
+        message: `Too long (${text.length} characters; the most is ${MAX_LINE_CHARS})`,
+      });
+    }
+    if (/\bTa-Ta\b/i.test(text)) {
+      warnings.push({
+        code: 'TATA',
+        severity: 'error',
+        message: 'On-screen spelling is "Tata" with no hyphen (canon-and-characters.md); "Ta-Ta" is for TTS pronunciation only. Use "Tata"',
+      });
+    }
+    if (/\b(side quest|horror rule|airport buffer)\b/i.test(text)) {
+      warnings.push({
+        code: 'META_JARGON',
+        severity: 'error',
+        message: 'Meta-jargon / prompt label leaked ("side quest", "horror rule", "airport buffer"). Rewrite in natural speech',
+      });
+    }
+    const rosieMatch = /\bRosie\b/gi;
+    let rm;
+    while ((rm = rosieMatch.exec(text))) {
+      if (!/cozy\s+$/i.test(text.slice(0, rm.index))) {
+        warnings.push({
+          code: 'ROSIE',
+          severity: 'error',
+          message: 'Never "Rosie" alone; use "Rose" (or "Cozy Rosie" sparingly in direct address)',
+        });
+        break;
+      }
+    }
+  }
+
+  if (text.includes('—')) {
+    warnings.push({
+      code: 'EM_DASH',
+      severity: 'error',
+      message: 'Zero em dashes allowed. Use a comma or a period',
+    });
+  }
+
+  if (speakerLower === 'tnb') {
+    if (text.includes('!')) {
+      warnings.push({
+        code: 'TNB_BANG',
+        severity: 'error',
+        message: 'TNB never shouts: remove "!"',
+      });
+    }
+    const capsMatches = text.match(/\b[A-Z]{2,}\b/g);
+    if (capsMatches && capsMatches.length > 0) {
+      warnings.push({
+        code: 'TNB_CAPS',
+        severity: 'error',
+        message: `TNB never uses ALL-CAPS (${capsMatches.join(', ')})`,
+      });
+    }
+  }
+
+  if (speakerLower === 'nara' && type === 'dialogue') {
+    warnings.push({
+      code: 'NARA_SPEAKS',
+      severity: 'error',
+      message: 'Nara never speaks. Delete this line',
+    });
+  }
+
+  if (NO_MOOD_SPEAKERS.includes(speakerLower) && mood !== 'none') {
+    warnings.push({
+      code: 'NO_MOOD_CHAR',
+      severity: 'warn',
+      message: `${speaker} should not take mood/pose tags`,
+    });
+  }
+
+  if (mood !== 'none') {
+    if (/[\s/+|,]/.test(mood)) {
+      warnings.push({
+        code: 'MOOD_COMBO',
+        severity: 'error',
+        message: `Never combine mood and pose ("${mood}")`,
+      });
+    } else if (!ALL_MOOD_POSE_OPTIONS.includes(mood.toLowerCase())) {
+      warnings.push({
+        code: 'MOOD_INVALID',
+        severity: 'error',
+        message: `Invalid mood/pose "${mood}"`,
+      });
+    }
+  }
+
+  for (const word of activeBannedWords) {
+    const clean = word.trim();
+    if (!clean) continue;
+    const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`\\b${escaped}\\b`, 'i');
+    if (regex.test(text)) {
+      warnings.push({
+        code: 'BANNED_WORD',
+        severity: 'error',
+        message: `Banned word: "${clean}"`,
+      });
+    }
+  }
+
+  return warnings;
+}
+
+// Deterministic linter for a whole generated scene. Returns [{ lineIndex (0-based), speaker, code, message }].
+export function lintScene(lines, activeBannedWords, opts = {}) {
+  const errors = [];
+  const push = (idx, line, code, message) =>
+    errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message });
+
+  const banned = [...new Set([...(activeBannedWords || []), ...DEPRECATED_TERMS])]
+    .map((w) => w.trim())
+    .filter(Boolean);
+
+  lines.forEach((line, idx) => {
+    const text = line.text || '';
+    const type = line.type || 'dialogue';
+    const speakerLower = (line.speaker || '').trim().toLowerCase();
+
+    if (text.includes('—') || (line.speaker || '').includes('—')) {
+      push(idx, line, 'EM_DASH', 'Contains an em dash. Use a comma or a period instead.');
+    }
+
+    // Two spoken lines in a row from the same speaker read as one block. Another character replies in between.
+    const prev = idx > 0 ? lines[idx - 1] : null;
+    if (
+      type === 'dialogue' &&
+      prev &&
+      (prev.type || 'dialogue') === 'dialogue' &&
+      speakerLower &&
+      speakerLower === (prev.speaker || '').trim().toLowerCase()
+    ) {
+      push(idx, line, 'SAME_SPEAKER', `Same speaker as the line before (${line.speaker}). Another character must reply in between.`);
+    }
+
+    if (type === 'dialogue') {
+      const lower = ` ${text.toLowerCase().replace(/[’]/g, "'")} `;
+      // "It is" at the end of a clause cannot be contracted ("Lemon tree it is."), so a pronoun form only counts when
+      // another word follows it. A negative ("do not", "cannot") can always be contracted.
+      const hits = UNCONTRACTED_FORMS.filter((f) =>
+        new RegExp(/not$/.test(f) ? `[^a-z']${escapeRegExp(f)}[^a-z']` : `[^a-z']${escapeRegExp(f)} [a-z]`).test(lower)
+      );
+      if (hits.length) {
+        push(idx, line, 'NO_CONTRACTION', `Spoken line is not contracted ("${hits.join('", "')}"). Use contractions.`);
+      }
+    }
+
+    if (type === 'action') {
+      const quoted = text.match(/["“][^"“”]{2,}["”]/g) || [];
+      const spoken = quoted.filter((q) => q.trim().split(/\s+/).length >= 2);
+      if (spoken.length) {
+        push(idx, line, 'QUOTE_IN_ACTION', `Quoted spoken dialogue inside an action line (${spoken[0].slice(0, 40)}). Move it to its own dialogue line.`);
+      }
+    }
+
+    for (const word of banned) {
+      const re = new RegExp(`\\b${escapeRegExp(word)}s?\\b`, 'i');
+      if (re.test(text)) {
+        const kind = DEPRECATED_TERMS.some((d) => d.toLowerCase() === word.toLowerCase()) ? 'Deprecated term' : 'Banned word';
+        push(idx, line, 'BANNED_TERM', `${kind}: "${word}".`);
+      }
+    }
+
+    // "Rosie" is only allowed as "Cozy Rosie".
+    const rosie = /\bRosie\b/gi;
+    let m;
+    while ((m = rosie.exec(text))) {
+      if (!/cozy\s+$/i.test(text.slice(0, m.index))) {
+        push(idx, line, 'ROSIE', 'Never "Rosie" alone. Use "Rose", or "Cozy Rosie" when talking TO her.');
+        break;
+      }
+    }
+
+    const lowerText = text.toLowerCase();
+    for (const c of AI_COMEDY_CLICHES) {
+      if (lowerText.includes(c)) push(idx, line, 'CLICHE', `AI comedy cliche: "${c}". Write a fresher, character-specific joke.`);
+    }
+
+    if (speakerLower === 'tnb') {
+      if (text.includes('!')) push(idx, line, 'TNB_BANG', 'TNB never uses an exclamation mark.');
+      const caps = (text.match(/\b[A-Z]{2,}\b/g) || []).filter((w) => !TNB_CAPS_OK.includes(w));
+      if (caps.length) push(idx, line, 'TNB_CAPS', `TNB never uses ALL-CAPS words (${caps.join(', ')}).`);
+    }
+
+    // Engine rules that would break the game (overflow, Nara speaking, bad mood tags).
+    for (const w of lintLine(line, [])) {
+      if (
+        w.severity === 'error' &&
+        ['LONG', 'NARA_SPEAKS', 'MOOD_COMBO', 'MOOD_INVALID', 'TATA', 'NARRATOR_BAN', 'ACTION_BAN'].includes(w.code)
+      ) {
+        push(idx, line, w.code, w.message);
+      }
+    }
+  });
+
+  // Scene line caps (spoken lines only): the scene's own Line Budget, the absolute ceiling of 8,
+  // and at most one scene per chapter running 7 to 8 lines.
+  const spokenIdx = [];
+  lines.forEach((l, i) => {
+    if ((l.type || 'dialogue') === 'dialogue') spokenIdx.push(i);
+  });
+  const spokenCount = spokenIdx.length;
+  const budgetMax = Number(opts.budgetMax) || BUDGETS.standard.max;
+  if (spokenCount > LINE_CAP_CEILING) {
+    const at = spokenIdx[LINE_CAP_CEILING];
+    push(at, lines[at], 'LINE_CAP_HARD', `Scene has ${spokenCount} spoken lines. No scene may go above ${LINE_CAP_CEILING}. Cut from this line down.`);
+  } else if (spokenCount > budgetMax) {
+    const at = spokenIdx[budgetMax];
+    push(at, lines[at], 'LINE_BUDGET', `Scene has ${spokenCount} spoken lines and its Line Budget is ${budgetMax}. Cut from this line down, or raise the budget in Stage 2.`);
+  }
+  if (spokenCount >= BUDGETS.turning.min && spokenCount <= LINE_CAP_CEILING && opts.extraLong) {
+    const at = spokenIdx[BUDGETS.major.max];
+    push(at, lines[at], 'SECOND_LONG_SCENE', `Scene has ${spokenCount} spoken lines, but another scene in this chapter already runs 7 to 8. Only one scene per chapter may. Cut to ${BUDGETS.major.max} or fewer.`);
+  }
+
+  return errors;
+}
+
+// Stage 5A: the Mechanical Check for a whole chapter. Zero AI. Returns one entry per hard error:
+// { sceneKey, sceneId, title, lineId, lineIndex, speaker, code, message }.
+export function spokenCount(scene) {
+  return (scene?.lines || []).filter((l) => (l.type || 'dialogue') === 'dialogue').length;
+}
+
+export function sceneBudgetMax(scene) {
+  const kind = scene?.ledger?.budget;
+  const b = BUDGETS[kind] || BUDGETS.standard;
+  if (kind === 'turning' && !scene?.turningPoint) return BUDGETS.major.max;
+  return b.max;
+}
+
+export function mechanicalCheck(chapter, activeBannedWords) {
+  const out = [];
+  let longSeen = false;
+  for (const scene of chapter?.scenes || []) {
+    const lines = scene.lines || [];
+    if (!lines.length) continue;
+    const count = spokenCount(scene);
+    const isLong = count >= BUDGETS.turning.min && count <= LINE_CAP_CEILING;
+    const errors = lintScene(lines, activeBannedWords, { budgetMax: sceneBudgetMax(scene), extraLong: isLong && longSeen });
+    if (isLong) longSeen = true;
+    for (const e of errors) {
+      out.push({
+        sceneKey: scene.id,
+        sceneId: scene.sceneId,
+        title: scene.title,
+        lineId: lines[e.lineIndex]?.id || '',
+        lineIndex: e.lineIndex,
+        speaker: e.speaker,
+        code: e.code,
+        message: e.message,
+      });
+    }
+  }
+  return out;
+}

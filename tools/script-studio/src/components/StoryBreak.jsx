@@ -1,0 +1,235 @@
+// Stage 1: Story Break (Beat Card Board). Chronological plot sequence only: no locations, no dialogue, no formatting controls.
+import React, { useState } from 'react';
+import { Sparkles, Plus, Trash2, Lock, Unlock, ChevronDown, ChevronRight, GripVertical, ArrowUp, ArrowDown, RotateCcw, AlertTriangle, BookOpen } from 'lucide-react';
+import { Btn, ActionBar, AutoText, GateBanner, EmptyState, INPUT, Field } from './ui.jsx';
+import {
+  effectivePrior,
+  setPrior,
+  resetPriorToAuto,
+  setBeats,
+  addBeat,
+  updateBeat,
+  moveBeat,
+  deleteBeat,
+  approveStage,
+  unlockStage,
+  validateBreak,
+  beatWarnings,
+  generateGate,
+} from '../lib/pipeline.js';
+import { runBreak } from '../lib/runners.js';
+import { storyThreadFor } from '../lib/vault.js';
+
+export default function StoryBreak({ ctx }) {
+  const { chapter, chapters, vaultDocs, busy } = ctx;
+  const p = chapter.pipeline;
+  const approved = p.approved.break;
+  const prior = effectivePrior(chapters, chapter);
+  const [openPrior, setOpenPrior] = useState(false);
+  const [dragId, setDragId] = useState(null);
+  const [overId, setOverId] = useState(null);
+  const check = validateBreak(chapter);
+  const gate = generateGate(chapter, 'break');
+  const linesBehind = chapter.scenes.filter((s) => (s.lines || []).length > 0).length;
+
+  const editPrior = (key, value) => ctx.apply((ch) => setPrior(ch, { [key]: value }));
+
+  const generate = () => {
+    const go = () =>
+      ctx.run('Stage 1: breaking the chapter into beat cards...', async () => {
+        const st = ctx.getState();
+        const r = await runBreak({ api: ctx.api, vaultDocs: st.vaultDocs, chapters: st.chapters, chapter: ctx.getChapter() });
+        ctx.apply((ch) => setBeats(ch, r.texts));
+        ctx.toast(`${r.texts.length} beat cards.${r.droppedTransit ? ` Removed ${r.droppedTransit} in-transit beat${r.droppedTransit === 1 ? '' : 's'}.` : ''}`);
+      });
+    if (p.beats.length) {
+      ctx.confirm({
+        title: 'Replace the beat cards?',
+        message: `Generate Beats replaces the ${p.beats.length} cards on this board.${linesBehind ? ` Drafted dialogue is kept: ${linesBehind} scene${linesBehind === 1 ? '' : 's'} with lines will show Out of Sync.` : ''}`,
+        confirmLabel: 'Generate Beats',
+        onConfirm: go,
+      });
+    } else go();
+  };
+
+  const pullThread = () => {
+    const text = storyThreadFor(vaultDocs, chapter.number);
+    if (!text) return ctx.setError(`story-thread.md has nothing for ${chapter.label} (or it is not loaded in the Reference Library).`);
+    ctx.updateChapterFields({ purpose: chapter.purpose?.trim() ? `${chapter.purpose.trim()}\n${text}` : text });
+    return ctx.toast('Pulled this chapter\'s lines from story-thread.md.');
+  };
+
+  const approve = () => {
+    if (check.errors.length) return ctx.setError(`Cannot approve Stage 1 yet. ${check.errors.slice(0, 4).join(' ')}`);
+    ctx.apply((ch) => approveStage(ch, 'break'));
+    return ctx.toast('Story Break approved and locked.');
+  };
+
+  const onDrop = (targetId) => {
+    if (dragId && targetId && dragId !== targetId) {
+      const to = p.beats.findIndex((b) => b.id === targetId);
+      ctx.apply((ch) => moveBeat(ch, dragId, to));
+    }
+    setDragId(null);
+    setOverId(null);
+  };
+
+  const priorSummary = [prior.location && `Tom is at ${prior.location}`, prior.hook && `Hook: ${prior.hook}`, prior.party && `Party: ${prior.party}`].filter(Boolean).join(' · ');
+
+  return (
+    <div className="max-w-3xl mx-auto space-y-4" data-testid="stage-break">
+      <GateBanner gate={gate} approved={approved} />
+
+      {/* Prior Chapter Ending State (collapsible) */}
+      <section className="bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden" data-testid="prior-strip">
+        <button type="button" onClick={() => setOpenPrior((v) => !v)} className="w-full flex items-center gap-2 px-4 py-2.5 text-left hover:bg-slate-900" data-testid="prior-toggle">
+          {openPrior ? <ChevronDown className="w-4 h-4 text-slate-400" /> : <ChevronRight className="w-4 h-4 text-slate-400" />}
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">Prior Chapter Ending State</span>
+          <span className="text-[11px] text-slate-500 truncate flex-1">{priorSummary || (chapter.number === 1 ? 'Start of the game' : 'Empty: open to fill in')}</span>
+          <span className={`text-[10px] px-2 py-0.5 rounded-full border ${prior.auto ? 'text-sky-300 border-sky-500/40 bg-sky-500/10' : prior.edited ? 'text-slate-300 border-slate-600' : 'text-slate-500 border-slate-700'}`}>
+            {prior.auto ? `Auto: ${prior.from}` : prior.edited ? 'Typed by hand' : 'Not set'}
+          </span>
+        </button>
+        {openPrior && (
+          <div className="px-4 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-slate-800">
+            <Field label="Tom's ending location">
+              <input className={INPUT} value={prior.location} disabled={approved} onChange={(e) => editPrior('location', e.target.value)} data-testid="prior-location" placeholder="Where the last chapter left Tom" />
+            </Field>
+            <Field label="Destination or hook texted to Tom">
+              <input className={INPUT} value={prior.hook} disabled={approved} onChange={(e) => editPrior('hook', e.target.value)} data-testid="prior-hook" placeholder="For example: TNB texts Tom to come to the loft" />
+            </Field>
+            <Field label="Active party members" hint="Separate names with commas.">
+              <input className={INPUT} value={prior.party} disabled={approved} onChange={(e) => editPrior('party', e.target.value)} data-testid="prior-party" placeholder="Tom, Grace, Rose" />
+            </Field>
+            <Field label="Already-revealed facts" hint="One fact per line. Paste is fine.">
+              <AutoText value={prior.known} onChange={(v) => editPrior('known', v)} minRows={3} disabled={approved} data-testid="prior-known" />
+            </Field>
+            {prior.edited && !approved && (
+              <button type="button" onClick={() => ctx.apply((ch) => resetPriorToAuto(ch))} className="sm:col-span-2 justify-self-start inline-flex items-center gap-1 text-[11px] text-sky-300 hover:text-sky-200">
+                <RotateCcw className="w-3 h-3" /> Use the previous chapter's final locked scene instead
+              </button>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Chapter Arc Goal */}
+      <section className="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">Chapter Arc Goal</span>
+          {!approved && (
+            <button type="button" onClick={pullThread} className="inline-flex items-center gap-1 text-[11px] text-indigo-300 hover:text-indigo-200" data-testid="pull-thread">
+              <BookOpen className="w-3 h-3" /> Pull from Story Thread
+            </button>
+          )}
+        </div>
+        <AutoText
+          value={chapter.purpose || ''}
+          onChange={(v) => ctx.updateChapterFields({ purpose: v })}
+          minRows={2}
+          disabled={approved}
+          placeholder="What this chapter is for, in a few plain sentences: where it starts, what changes, where it ends."
+          data-testid="arc-goal"
+        />
+      </section>
+
+      {/* Beat cards */}
+      {p.beats.length === 0 ? (
+        <EmptyState title="No beat cards yet">
+          Fill in the Chapter Arc Goal, then press <strong>Generate Beats</strong> for 14 to 18 cards, or add cards by hand.
+        </EmptyState>
+      ) : (
+        <ol className="space-y-2" data-testid="beat-list">
+          {p.beats.map((b, i) => {
+            const warns = beatWarnings(b.text);
+            return (
+              <li
+                key={b.id}
+                data-testid="beat-card"
+                draggable={!approved}
+                onDragStart={() => setDragId(b.id)}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setOverId(b.id);
+                }}
+                onDrop={() => onDrop(b.id)}
+                onDragEnd={() => {
+                  setDragId(null);
+                  setOverId(null);
+                }}
+                className={`group flex items-start gap-2 rounded-xl border p-3 transition ${
+                  overId === b.id && dragId && dragId !== b.id ? 'border-indigo-400 bg-indigo-950/30' : warns.length ? 'border-amber-500/40 bg-slate-900/70' : 'border-slate-800 bg-slate-900/60'
+                } ${dragId === b.id ? 'opacity-50' : ''}`}
+              >
+                {!approved && <GripVertical className="w-4 h-4 mt-2 text-slate-600 cursor-grab shrink-0" />}
+                <span className="mt-1.5 w-7 shrink-0 text-center font-mono text-xs font-bold text-indigo-300">{i + 1}</span>
+                <div className="flex-1 min-w-0">
+                  <AutoText
+                    value={b.text}
+                    onChange={(v) => ctx.apply((ch) => updateBeat(ch, b.id, v))}
+                    disabled={approved}
+                    placeholder="One story moment: what happens and what changes."
+                    className="!border-transparent !bg-transparent focus:!border-indigo-400 focus:!bg-slate-950 !px-2 !py-1"
+                    data-testid="beat-text"
+                  />
+                  {warns.map((w, wi) => (
+                    <p key={wi} className="mt-1 flex items-start gap-1 text-[11px] text-amber-300">
+                      <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" /> {w}
+                    </p>
+                  ))}
+                </div>
+                {!approved && (
+                  <div className="flex items-center gap-0.5 opacity-60 group-hover:opacity-100">
+                    <button type="button" title="Move up" disabled={i === 0} onClick={() => ctx.apply((ch) => moveBeat(ch, b.id, i - 1))} className="p-1 text-slate-400 hover:text-white disabled:opacity-20" data-testid="beat-up">
+                      <ArrowUp className="w-3.5 h-3.5" />
+                    </button>
+                    <button type="button" title="Move down" disabled={i === p.beats.length - 1} onClick={() => ctx.apply((ch) => moveBeat(ch, b.id, i + 1))} className="p-1 text-slate-400 hover:text-white disabled:opacity-20" data-testid="beat-down">
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button type="button" title="Add a card below" onClick={() => ctx.apply((ch) => addBeat(ch, b.id))} className="p-1 text-slate-400 hover:text-indigo-300" data-testid="beat-add-below">
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                    <button type="button" title="Delete this card" onClick={() => ctx.apply((ch) => deleteBeat(ch, b.id))} className="p-1 text-slate-400 hover:text-rose-400" data-testid="beat-delete">
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      {check.warnings.filter((w) => !/^Beat \d+:/.test(w)).map((w, i) => (
+        <p key={i} className="text-[11px] text-amber-300" data-testid="break-warning">
+          {w}
+        </p>
+      ))}
+
+      <ActionBar
+        left={
+          <>
+            <Btn kind="primary" icon={Sparkles} disabled={busy || !gate.ok} onClick={generate} data-testid="generate-beats">
+              Generate Beats
+            </Btn>
+            <Btn icon={Plus} disabled={approved} onClick={() => ctx.apply((ch) => addBeat(ch))} data-testid="add-beat">
+              Add Beat
+            </Btn>
+          </>
+        }
+        note={`${p.beats.length} beat card${p.beats.length === 1 ? '' : 's'}`}
+        right={
+          approved ? (
+            <Btn icon={Unlock} onClick={() => ctx.apply((ch) => unlockStage(ch, 'break'))} data-testid="unlock-break">
+              Unlock to Edit
+            </Btn>
+          ) : (
+            <Btn kind="approve" icon={Lock} disabled={busy || !p.beats.length} onClick={approve} data-testid="approve-break">
+              Approve & Lock Story Break
+            </Btn>
+          )
+        }
+      />
+    </div>
+  );
+}
