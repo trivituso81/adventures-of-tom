@@ -7,7 +7,8 @@
    "impactMs": 3000,
    "contact": {
     "sec": 3.0
-   }
+   },
+   "budget": 5.0
   },
   "effects": [],
   "assembly": {
@@ -85,6 +86,16 @@
       },
       "do": "sfx",
       "sfx": "heal"
+     },
+     {
+      "at": {
+       "step": "fly",
+       "plus": 1.9
+      },
+      "do": "glow",
+      "on": "target",
+      "color": "#9be39a",
+      "dur": 0.92
      }
     ],
     "objects": {
@@ -97,6 +108,84 @@
       },
       "entry": "stage-tom-sparkle"
      }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "palm": [
+     24,
+     58
+    ]
+   },
+   "steps": [
+    {
+     "id": "fly",
+     "at": "reach.release",
+     "do": "fly",
+     "asset": "tom/sparkle",
+     "from": "palm",
+     "to": "target",
+     "arc": 22,
+     "dur": 1.0
+    },
+    {
+     "at": {
+      "step": "fly",
+      "plus": 1.0
+     },
+     "do": "flash",
+     "dur": 0.15
+    },
+    {
+     "at": {
+      "step": "fly",
+      "plus": 1.0
+     },
+     "do": "hop",
+     "on": "target",
+     "px": 14,
+     "dur": 0.35
+    },
+    {
+     "at": {
+      "step": "fly",
+      "plus": 1.0
+     },
+     "do": "paint",
+     "fx": "heal-cleanse",
+     "on": "target",
+     "h": 0.7,
+     "dur": 0.9
+    },
+    {
+     "at": {
+      "step": "fly",
+      "plus": 1.0
+     },
+     "do": "sfx",
+     "sfx": "heal"
+    },
+    {
+     "at": {
+      "step": "fly",
+      "plus": 1.9
+     },
+     "do": "glow",
+     "on": "target",
+     "color": "#9be39a",
+     "dur": 0.92
+    }
+   ],
+   "objects": {
+    "tom/sparkle": {
+     "name": "magic sparkle",
+     "kind": "prop",
+     "bg": "magenta",
+     "size": {
+      "h": 0.2
+     },
+     "entry": "stage-tom-sparkle"
     }
    }
   }

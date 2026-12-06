@@ -103,7 +103,9 @@ function b3End(result) {
 // The one who opens stands first on the turn bar (wait 0), so the fight begins with the move and nobody has to take other turns first.
 function b3FirstSet() {
   const f=B3.cfg.first; if(!f) return;
-  if(f.kind==='move') { const u=B3.F.party.find(x=>x.id===f.owner); if(u) u.wait=0; else B3.cfg.first=null; return; }
+  if(f.kind==='move') { const u=B3.F.party.find(x=>x.id===f.owner); if(u) u.wait=0; else B3.cfg.first=null;
+    const S=B3_SKILLS[f.move]; if(u&&S&&S.target==='ko_ally') { const m=B3.F.party.find(x=>x!==u&&!x.ko); if(m) { m.ko=true; m.hp=0; } }   // pickmeup1: a revive opens on a fallen ally, as the Battle Guide's stub fight does (bnSetup)
+    return; }
   const e=B3.F.foes.find(x=>x.id===f.foe),A=e&&e.D.acts.find(a=>a.id===f.act);
   B3.cfg.first=null;
   if(!A||A.hits==='attacker') return;   // a counter act answers a hit: it cannot open a fight
@@ -113,7 +115,7 @@ function b3FirstSet() {
 function b3FirstTurn(u) {
   const f=B3.cfg.first; if(!f||f.kind!=='move'||u.id!==f.owner) return false;
   B3.cfg.first=null;
-  const F=B3.F,S=B3_SKILLS[f.move]; if(!S||!(u.basic===S.id||u.skills.includes(S.id))) return false;
+  const F=B3.F,S=B3_SKILLS[f.move]; if(!S||!(u.basic===S.id||u.skills.includes(S.id)||(S.common&&!S.vibe))) return false;   // pickmeup1: a shared move is on every family member's list
   const O=b3Options(F,u,S).find(o=>!o.no); if(!O) return false;
   const c=b3Cost(F,u,S,O); if(u.pep<c) u.pep=Math.min(B3_RULES.pep.max,c);
   if(!b3CanUse(F,u,S).ok) return false;

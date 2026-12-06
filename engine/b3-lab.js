@@ -18,6 +18,7 @@ function b3Lab(i,opt) {
 function b3LabFirstOpt(q) {
   if(!q) return null;
   if(q.move&&B3_SKILLS[q.move]&&B3_VIBES[B3_SKILLS[q.move].vibe]) return {first:{kind:'move',owner:B3_VIBES[B3_SKILLS[q.move].vibe].owner,move:q.move}};
+  if(q.move&&B3_SKILLS[q.move]&&B3_SKILLS[q.move].common&&!B3_SKILLS[q.move].vibe) return {first:{kind:'move',owner:'tom',move:q.move}};   // pickmeup1: a shared move (Pick-Me-Up) belongs to no Vibe; Tom opens with it
   const a=String(q.act||'').split(':');
   if(a.length===2&&B3_FOES[a[0]]) return {first:{kind:'act',foe:a[0],act:a[1]}};
   return null;
@@ -26,6 +27,7 @@ function b3LabFirst(cfg) {
   const f=cfg.first;
   if(f.kind!=='move') return;
   const S=B3_SKILLS[f.move],V=S&&B3_VIBES[S.vibe];
+  if(S&&S.common&&!S.vibe) { if(!cfg.party.includes(f.owner)) cfg.first=null; return; }   // pickmeup1: nothing to set in a Vibe for a shared move
   if(!V||!cfg.party.includes(V.owner)||!b3HasKit(V.owner)) { cfg.first=null; return; }
   const L=b3FixLoadout(V.owner,cfg.loadouts[V.owner]);
   if(S.slot==='basic'||(L.main!==V.id&&L.pocket!==V.id)) b3SetMain(V.owner,L,V.id);

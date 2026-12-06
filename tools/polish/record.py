@@ -43,7 +43,7 @@ PANELS = ['b3-plate', 'b3-cards', 'b3-combo', 'b3-turns', 'b3-tools', 'b3-side']
 
 START = """([move,foes,party,spec,later])=>{
   const S=B3_SKILLS[move]; if(!S) return {error:'no such move: '+move};
-  const owner=B3_VIBES[S.vibe].owner; if(!party.includes(owner)) party=party.map(p=>p==='tom'?owner:p);
+  const owner=S.vibe&&B3_VIBES[S.vibe]?B3_VIBES[S.vibe].owner:'tom'; if(!party.includes(owner)) party=party.map(p=>p==='tom'?owner:p);
   if(spec) { const id='move:'+move,L=spec.live||spec; msSet(id,JSON.parse(JSON.stringify(L))); }
   const P=window.__pol={move,owner,tr:[],boxes:{},err:[]};
   B3X.tap={push(o){ const b=P.boxes[o.k]||(P.boxes[o.k]={n:0,t0:o.t,t1:o.t,h:0,w:0,pink:o.pink,at:[]}); b.n++; b.t1=o.t; if(o.h>b.h) { b.h=o.h; b.w=o.w; b.big={t:o.t,x:o.x,y:o.y,w:o.w,h:o.h}; } if(!b.at.length||o.t-b.at[b.at.length-1].t>=.1) b.at.push({t:o.t,x:o.x,y:o.y,w:o.w,h:o.h}); }};
@@ -62,7 +62,7 @@ START = """([move,foes,party,spec,later])=>{
   }
   const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
-  const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
+  const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe||B3_CAST[owner].vibes[0]); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
   b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null,loadouts:lo,keepLoadout:[owner]},b3LabFirstOpt({move})));
   return {owner};
 }"""
