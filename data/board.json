@@ -22454,7 +22454,7 @@
    "id": "c-levelup2",
    "tag": "levelup2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Victory card opens when victory animations end",
@@ -22466,6 +22466,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom (12-06 01:18) \"the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet\". Feedback on c-levelup1 (shipped as levelup1), so this is a small follow-up card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as levelup2: the victory card opens when the victory animations end, not when the victory music ends"
     }
    ],
    "chat": {
@@ -22481,7 +22485,8 @@
     "model": "Claude Sonnet 5.5 (row C: two engine files)",
     "effort": "medium (the change is one wait removed and one added; the levelup test covers it)",
     "text": "Read CLAUDE.md and card c-levelup2 in data/board.json. Tom (12-06 01:18): \"the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet\". In engine/b3-ui.js b3WinWait stop waiting for mcJingleLeft; in engine/feel.js b7ShowCard make the first level-up turn wait for the victory jingle to end (at most 12 s) so the level-up video and jingle start together. Run python3 tools/levelup_test.py, battlefix_test, winitem_test and smoke. Ship with tag levelup2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-06"
   },
   {
    "id": "t-svc-voice-gen",
@@ -22610,6 +22615,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
+   "title": "Level-up sequence on the victory card",
+   "first": "2026-12-05T22:52:49-08:00",
+   "last": "2026-12-06T01:35:29-08:00",
+   "tags": [
+    "levelup1",
+    "levelup2"
+   ],
+   "cards": [
+    "c-levelup1",
+    "c-levelup2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEL4hQ8dAc4Z4EpEdR",
    "title": "Gamer Geek: beat sheets, then the polish loop",
    "first": "2026-12-06T01:33:55-08:00",
@@ -22617,19 +22636,6 @@
    "tags": [],
    "cards": [
     "c-polishloop6"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
-   "title": "Level-up sequence on the victory card",
-   "first": "2026-12-05T22:52:49-08:00",
-   "last": "2026-12-06T01:31:38-08:00",
-   "tags": [
-    "levelup1"
-   ],
-   "cards": [
-    "c-levelup1",
-    "c-levelup2"
    ]
   },
   {
@@ -27544,8 +27550,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c1305ea813d707cdb5f982190fd3c4244f6d3689",
- "synced_at": "2026-12-06T09:34:11+00:00",
+ "synced": "e058948a8a7e5a83b65f2ca00f1430bfcee093c3",
+ "synced_at": "2026-12-06T09:35:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
