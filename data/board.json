@@ -22956,29 +22956,6 @@
    }
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-fix-capbanner-look",
    "tag": "fix-capbanner-look",
    "lane": "claude",
@@ -23029,6 +23006,29 @@
     "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder, so do not look for the Project docs. Read cards c-fix-capbanner-look and t-capbanner-look in data/board.json, history included. Your first push is the commit board: start c-fix-capbanner-look.\n\nTom tested and found problems:\n1. Card t-capbanner-look (Look at the new Capstone banners, ask animations). He was asked: Open ADMIN ) BATTLE GUIDE ) Animations and open Konami Code (Tom), Regional Championship Freestyle (Olivia, a long name on two lines) and “Don’t Leave Me!” Meltdown (Nara). Each preview opens with the slanted banner: the person's face and shoulders on the left, the move's name in big lettering, the banner sound, for exactly 1 s, then the move. Tap All good, or Something is wrong and say what you saw (the face picture, the name, the length). He wrote: They need to stay for 1.5 seconds they go away too fast\n\nAlso run python3 tools/reports.py list (docs/REPORTS.md): an in-game pencil report filed since 2026-12-06T18:06:22.591Z about the same thing belongs to this fix. Fix it here and mark it with python3 tools/reports.py done and its id.\n\nFor each problem: reproduce it, fix it, test, and look at the frames in portrait and landscape. A problem you cannot fix without Tom: write why, and the one thing needed, as a history line on his card. Before you push, rewrite the next step of card t-capbanner-look to say exactly what to look at again (shipping moves it back to Tom), keep after set to t-capbanner-look, and give the build fix-capbanner-look a docs/CHANGES.md heading; the entry quotes his words. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "t-capbanner-look"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
