@@ -1,3 +1,10 @@
+## linebudget12 (2026-12-06): Script Studio's Step Outline has a 1 to 2 line budget
+
+Card c-linebudget12. Tom: "in script studio, step outline step, there should be an option in the line budget drop-down box for 1-2 lines".
+
+- **What changed.** The Line Budget drop-down in Stage 2 (Step Outline) now lists `1 to 2 lines (quick beat)` first, above the default `2 to 4`. The new budget key is `short` (`BUDGETS` in `tools/script-studio/src/lib/constants.js`). A scene set to it tells the Writer "write between 1 and 2 spoken lines. Never more than 2", fails check 5A at 3 spoken lines (overridable with Allow Exception as before), and shows `1 to 2 lines` on its Scene Card. The Stage 2 planner prompt lists it as a choice for a quick beat. The default stays 2 to 4; older saves are unchanged.
+- **Tests.** `node tools/script-studio/pipeline_test.mjs` (two new checks) and `python3 -I tools/script-studio/pipeline_e2e_test.py` pass; `script-studio/` rebuilt with `npm run build`. Not looked at on a phone; the full game test was skipped (Script Studio only, no game file changed).
+
 ## ntfix-ch13-b3-test (2026-12-06): Enter and the gamepad A button close a victory card that holds for an item or a new move
 
 Night test `ch13_b3_test` failed (night of 2026-12-05): the Drill Worm fight was won and the victory card showed (Pocket Loupe drop), but nothing closed it. Cause: winitem1 and learnup1 made a card with an item or a new move wait for a tap instead of closing itself after about 6 s, and in Battle 3 `b3A` (Enter, Space, gamepad A) did nothing while the card was up, so only a touch could close it. The test, which plays with Enter, sat on the card until its 810 s limit. Fix: `b3A` in `engine/b3-deck.js` closes the card first (`b7CloseCard`), the same as a tap. The test is unchanged and now passes in 7 min 24 s. Smoke test run.

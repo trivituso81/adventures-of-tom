@@ -96,8 +96,9 @@ export const DEFAULT_DIALS = {
 export const LINE_CAP_CEILING = 8;
 export const MAX_LINE_CHARS = 115;
 
-// The three Line Budgets of the Step Outline.
+// The four Line Budgets of the Step Outline.
 export const BUDGETS = {
+  short: { min: 1, max: 2, label: '1 to 2' },
   standard: { min: 2, max: 4, label: '2 to 4' },
   major: { min: 5, max: 6, label: '5 to 6' },
   turning: { min: 7, max: 8, label: '7 to 8' },

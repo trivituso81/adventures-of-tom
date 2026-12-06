@@ -338,6 +338,10 @@ console.log('\n# 5. Stage 4 micro-context payload (no full-vault dump)');
   check(/This is the first scene of the chapter/.test(pay.prompt), 'scene 1 has no previous lines');
   check(big.prompt.includes('TNB: Second line of scene one.') && big.prompt.includes('Tom: Third line of scene one.') && !big.prompt.includes('First line of scene one.'), 'scene 2 carries exactly the last 2 spoken lines of scene 1');
   check(/write between 2 and 4 spoken lines/.test(pay.prompt) && /Spoken dialogue lines ONLY/.test(pay.prompt) && /ONE natural conversational thought per line/.test(pay.prompt), 'the writer rules: dialogue only, line budget, one thought per line');
+  {
+    const shortCh = { ...ch, scenes: ch.scenes.map((s, i) => (i === 0 ? { ...s, ledger: { ...P.ledgerOf(s), budget: 'short' } } : s)) };
+    check(C.BUDGETS.short.min === 1 && C.BUDGETS.short.max === 2 && P.budgetOf(shortCh.scenes[0]).max === 2 && P.budgetOf(shortCh.scenes[1]).max === 4, 'the 1 to 2 Line Budget exists and only the scene set to it gets it');
+  }
   check(/natural spoken cue/.test(big.prompt) && /Head to tomhouse|tomhouse/.test(big.prompt) && /Grace joins the party/.test(big.prompt), 'wayfinding cue and the join are asked for when the row has them');
   let withNote = { ...ch, scenes: ch.scenes.map((s, i) => (i === 0 ? { ...s, animNote: 'SECRET-STAGING-NOTE camera pans left' } : s)) };
   const p2 = RUN.scenePayload({ vaultDocs: docs, chapter: withNote, sceneKey: withNote.scenes[0].id, dials: C.DEFAULT_DIALS, bannedWords: [] });
@@ -361,6 +365,10 @@ console.log('\n# 6. Stage 5A mechanical rules (code only)');
   check(codes([line('Tom', 'x'.repeat(116))]).includes('LONG'), 'a 116-character line fails');
   check(codes([line('Tom', 'Well — no.')]).includes('EM_DASH'), 'an em dash fails');
   check(codes([line('Narrator', 'The sun sets.')]).includes('NARRATOR_BAN'), 'a narrator line fails');
+  {
+    const three = [0, 1, 2].map((i) => (line(i % 2 ? 'TNB' : 'Tom', 'Line ' + i + ' here.')));
+    check(codes(three, { budgetMax: 2 }).includes('LINE_BUDGET') && !codes(three.slice(0, 2), { budgetMax: 2 }).includes('LINE_BUDGET'), 'a 1 to 2 scene fails 5A at 3 spoken lines and passes at 2');
+  }
   check(codes([{ ...line('', 'Tom walks in.'), type: 'action' }]).includes('ACTION_BAN'), 'an action or cutscene box fails');
   check(codes([{ ...line('Nara', 'Woof.'), type: 'action' }]).includes('ACTION_BAN'), "an action box fails even for Nara's sounds");
   check(codes([line('Tom', 'One.'), line('Tom', 'Two.')]).includes('SAME_SPEAKER'), 'two lines in a row from the same speaker fail');

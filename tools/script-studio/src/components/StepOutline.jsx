@@ -408,6 +408,7 @@ export default function StepOutline({ ctx }) {
                   onChange={(e) => edit({ budget: e.target.value })}
                   data-testid="edit-budget"
                 >
+                  <option value="short">{BUDGETS.short.label} lines (quick beat)</option>
                   <option value="standard">{BUDGETS.standard.label} lines (default)</option>
                   <option value="major">{BUDGETS.major.label} lines (major or boss beat)</option>
                   {open.turningPoint && <option value="turning">{BUDGETS.turning.label} lines (Chapter Turning Point)</option>}

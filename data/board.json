@@ -22013,7 +22013,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
-   "next": "Add a 1 to 2 option to the Line Budget drop-down in Stage 2 (Step Outline), wire it through the Writer prompt, the 5A check and the Stage 2 prompt, rebuild script-studio/, test, ship as linebudget12.",
+   "next": "Shipped as linebudget12. The Step Outline Line Budget drop-down now has 1 to 2 lines (quick beat). Nothing for Tom.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22026,6 +22026,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom: \"in script studio, step outline step, there should be an option in the line budget drop-down box for 1-2 lines\". New card; started."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as linebudget12: Script Studio's Step Outline has a 1 to 2 line budget."
     }
    ],
    "prompt": {

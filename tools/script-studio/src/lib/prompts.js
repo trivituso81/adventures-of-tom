@@ -200,7 +200,7 @@ const ROW_RULES = [
   '- mapId: the EXACT id of one map from PLAYABLE MAPS (the id column, copied letter for letter). Nothing that is not in the list.',
   '- who: EVERY character on screen, each with the concrete, logical reason they are there. Honor the relationship links in the world-state facts (Olivia deals with Tom, never with TNB while Tom is away).',
   '- The beat itself and its PARTY JOIN are already set on the card (Stage 1). Do not restate or change them. Anyone under PARTY JOIN must be in "who", with the reason they are there to join.',
-  '- budget: "standard" (2 to 4 spoken lines, the default for most rows), "major" (5 to 6, only for a major or boss beat), or "turning" (7 to 8, AT MOST ONE row in the whole chapter: the Chapter Turning Point).',
+  '- budget: "short" (1 to 2 spoken lines, only for a quick beat such as a one-beat reaction or a door), "standard" (2 to 4 spoken lines, the default for most rows), "major" (5 to 6, only for a major or boss beat), or "turning" (7 to 8, AT MOST ONE row in the whole chapter: the Chapter Turning Point).',
   '- wayfinding: the next playable destination when the player moves to another map after this row, or exactly "Stay in current area".',
   '- newFacts: the facts this row establishes on screen (short plain statements; an empty list when it establishes none). Never list a fact that is already known.',
   '- leaves: party members who leave the party at the end of this row (usually an empty list).',
