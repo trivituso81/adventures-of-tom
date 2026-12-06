@@ -22320,6 +22320,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
+   "title": "Pick-Me-Up: animatic and staging for the pilot",
+   "first": "2026-12-06T00:53:59-08:00",
+   "last": "2026-12-06T01:00:05-08:00",
+   "tags": [
+    "pick_me_up"
+   ],
+   "cards": [
+    "c-pickmeup1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
    "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
    "first": "2026-12-06T00:50:02-08:00",
@@ -22329,18 +22341,6 @@
    ],
    "cards": [
     "c-studioproviders1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
-   "title": "Pick-Me-Up: animatic and staging for the pilot",
-   "first": "2026-12-06T00:53:59-08:00",
-   "last": "2026-12-06T00:58:20-08:00",
-   "tags": [
-    "pick_me_up"
-   ],
-   "cards": [
-    "c-pickmeup1"
    ]
   },
   {
@@ -27235,8 +27235,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "b667b1873b69444033626b3a3a248a5007d2eec9",
- "synced_at": "2026-12-06T09:00:00+00:00",
+ "synced": "62e25de0df8543d67415140bd1771367e3da7cef",
+ "synced_at": "2026-12-06T09:00:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
