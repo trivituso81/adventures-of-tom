@@ -21458,13 +21458,13 @@
    "id": "c-levelup1",
    "tag": "levelup1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Level-up sequence on the victory card",
    "next": "Shipped levelup1 (engine only, nothing was made): the victory card waits for the victory music; each person who levelled then takes one turn in party order with the level-up jingle and a glow the game draws (their levelup video once one exists, the idle loop until then); a tap skips to the finished card. Waiting on your look: card t-levelupplay. Next for Claude: c-levelup-swap (moves the nine victory videos into levelup).",
    "created": "2026-12-05",
-   "changed": "2026-12-06",
+   "changed": "2026-12-05",
    "blocks": [
     "c-levelup-swap"
    ],
@@ -21498,13 +21498,18 @@
     {
      "d": "2026-12-06",
      "t": "Built levelup1 part A: card waits for the victory jingle, level-up sequence (one person at a time, one chime and one turn each, tap skips), levelup state with idle loop and glow when there is no video. levelup, battlefix and winitem tests and smoke pass; learnup and the Battle Guide test keep failures that also happen on the code before this change."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as levelup1: the victory card waits for the music, then each person who levelled takes a turn with the level-up jingle"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
     "opening": "pasted by Tom from the board"
    },
-   "after": "t-levelupplay"
+   "after": "t-levelupplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-levelup-beats",
@@ -21737,11 +21742,10 @@
    "id": "c-levelup-swap",
    "tag": "levelupswap1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Move the nine victory videos to level-up",
-   "waiting_on": "claude",
    "next": "Starts after c-levelup1 ships. Renames each person's victory clip to their levelup clip (free), plays the victory video backward before a level-up, and falls back to the levelup clip for victory until the new stances are baked.",
    "blocks": [
     "c-victory-pilot"
@@ -21756,6 +21760,10 @@
     {
      "d": "2026-12-05",
      "t": "Created by victoryswap1 from Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\"."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Unblocked: Level-up sequence on the victory card is done."
     }
    ],
    "prompt": {
@@ -22062,6 +22070,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
+   "title": "Level-up sequence on the victory card",
+   "first": "2026-12-05T22:52:49-08:00",
+   "last": "2026-12-05T23:21:28-08:00",
+   "tags": [
+    "levelup1"
+   ],
+   "cards": [
+    "c-levelup1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDqz1MJG2QG9geSEo8",
    "title": "Gamer Geek: beat sheets, then the polish loop",
    "first": "2026-12-05T23:04:32-08:00",
@@ -22087,16 +22107,6 @@
     "c-levelup-pilot",
     "t-levelup-beats",
     "c-victoryswap"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDMKLHWffdHHgBaLgC",
-   "title": "Level-up sequence on the victory card",
-   "first": "2026-12-05T22:52:49-08:00",
-   "last": "2026-12-05T22:52:49-08:00",
-   "tags": [],
-   "cards": [
-    "c-levelup1"
    ]
   },
   {
@@ -26927,8 +26937,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "2d88ebec1fc9993c82207dd0e77fe37a8dcd1a1c",
- "synced_at": "2026-12-06T07:16:44+00:00",
+ "synced": "107793967f475ae671d4041451a308031effbe8e",
+ "synced_at": "2026-12-06T07:21:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
