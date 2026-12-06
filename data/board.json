@@ -19497,7 +19497,7 @@
    "id": "c-voiceouch-1205",
    "tag": "voiceouch1205",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Voice Clips",
    "night": false,
    "title": "Merge Tom's 25 kept takes: ouch lines and two Tom lines",
@@ -19514,6 +19514,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (16:52) sent local-clips-pending (13).json with no words: 25 kept battle takes, all new (22 ouch lines for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose, TNB, Tom, plus Tom's I may have overpacked and See? This is why I pack extra). Read as: merge them like the 12-05 11:04 export."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as voiceouch1205: Tom's 25 kept takes play in battle: ouch lines for nine voices, plus I may have overpacked and See? This is why I pack extra"
     }
    ],
    "prompt": {
@@ -19524,7 +19528,8 @@
     "model": "Claude Sonnet 5.5 (row B: the merge steps are written in the repo docs)",
     "effort": "medium (steps are known)",
     "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -19564,6 +19569,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
+   "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
+   "first": "2026-12-05T11:11:06-08:00",
+   "last": "2026-12-05T16:59:18-08:00",
+   "tags": [
+    "voicemerge1205",
+    "voiceouch1205"
+   ],
+   "cards": [
+    "c-voicemerge-1205",
+    "c-voiceouch-1205"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
    "title": "Frequent Flier: Tom's reel notes, then second rounds",
    "first": "2026-12-05T16:57:59-08:00",
@@ -19571,19 +19590,6 @@
    "tags": [],
    "cards": [
     "c-polishloop3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
-   "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
-   "first": "2026-12-05T11:11:06-08:00",
-   "last": "2026-12-05T16:54:57-08:00",
-   "tags": [
-    "voicemerge1205"
-   ],
-   "cards": [
-    "c-voicemerge-1205",
-    "c-voiceouch-1205"
    ]
   },
   {
@@ -24701,8 +24707,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c569fe89898ced44faf802194d05679fad2ab136",
- "synced_at": "2026-12-06T00:58:12+00:00",
+ "synced": "f38e7686fd8431f0dcaa1a10835e390a40657c5e",
+ "synced_at": "2026-12-06T00:59:39+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
