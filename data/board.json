@@ -25392,29 +25392,6 @@
    "cards": [
     "c-b3gear"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGBGg6LPzKXnMeUVcJ",
-   "title": "Fix: Look at the new menu's first screen on the Duo and",
-   "first": "2026-11-22T03:06:21Z",
-   "last": "2026-11-22T03:07:28Z",
-   "tags": [
-    "fix-menu1look"
-   ],
-   "cards": [
-    "c-fix-menu1look",
-    "c-menu1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDJmY6MvDbwUpRS5Sb",
-   "title": "Fix: Look at the new menu's first screen on the Duo and",
-   "first": "2026-11-22T03:03:37Z",
-   "last": "2026-11-22T03:03:37Z",
-   "tags": [],
-   "cards": [
-    "c-fix-menu1look"
-   ]
   }
  ],
  "seen": {
@@ -25568,8 +25545,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "be64e251b31d64a33fc5a5a0a30341ff55e7558a",
- "synced_at": "2026-12-06T03:03:06+00:00",
+ "synced": "2ee74ee9dffb863ca70133ea09729a00a320171e",
+ "synced_at": "2026-12-06T03:07:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
