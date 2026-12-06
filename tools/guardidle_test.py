@@ -45,7 +45,7 @@ with sync_playwright() as pw:
           for(let k=0;k<10;k++){ seq.push(['stand',kind(b3cGuardFrame(C,u.key,false,t,I)),pic(b3cGuardFrame(C,u.key,false,t,I))]); t+=.05; }
           for(let k=0;k<160;k++){ const f=b3cGuardFrame(C,u.key,true,t,I); seq.push(['up',kind(f),pic(f)]); t+=.03; }   // 4.8 s with the guard up
           for(let k=0;k<160;k++){ const f=b3cGuardFrame(C,u.key,false,t,I); seq.push(['down',kind(f),pic(f)]); t+=.03; }
-          return {seq,rise:C.rise,lower:C.lower,gn:C.n,in_:I.n};
+          return {seq,rise:C.rise,lower:C.lower,gn:C.n,in_:I.n,dur:I.dur};
         }""",[who])
         seq=r['seq']; up=[s for s in seq if s[0]=='up']; down=[s for s in seq if s[0]=='down']
         kinds=''.join(s[1] for s in up)
@@ -54,7 +54,7 @@ with sync_playwright() as pw:
         idle_pics=[s[2] for s in up if s[1]=='I']
         need(idle_pics[0]==0,f'{who}: the idle does not start on its first picture: {idle_pics[:3]}')
         need(len(set(idle_pics))>=20,f'{who}: idle loop shows only {len(set(idle_pics))} different pictures')
-        need(max(idle_pics)==r['in_']-1 or max(idle_pics)>=r['in_']-3,f'{who}: idle never reaches its end (max {max(idle_pics)} of {r["in_"]})')
+        if (r['dur'] or 0)<=4000: need(max(idle_pics)==r['in_']-1 or max(idle_pics)>=r['in_']-3,f'{who}: idle never reaches its end (max {max(idle_pics)} of {r["in_"]})')   # guardidlerate1: a 20 s loop is not played to its end in the 4.8 s window; its first picture and its different pictures are still checked
         dk=''.join(s[1] for s in down)
         need(dk.startswith('G') and 'I' not in dk,f'{who}: lowering used the idle clip: {dk[:40]}')
         low=[s[2] for s in down if s[1]=='G']

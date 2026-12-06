@@ -289,7 +289,7 @@ def cmd_schedule(names):
     rng = random.Random(1205); cands = {}; tms = {}; an = {}
     for p in names:
         an[p] = analyse(p)
-        for tol in ((1.4, .8), (1.8, 1.5), (2.5, 3.0)):
+        for tol in (((float(os.environ['IDLE_TOL'].split(',')[0]), float(os.environ['IDLE_TOL'].split(',')[1])),) if os.environ.get('IDLE_TOL') else ()) + ((1.4, .8), (1.8, 1.5), (2.5, 3.0)):
             cands[p], tms[p] = candidates(p, an[p], random.Random(sum(map(ord, p)) + 12), count=int(os.environ.get('IDLE_CANDS', 500)), tol=tol)
             if len(cands[p]) >= 50: break
         print('%-7s %d valid schedules, seam cost %.1f to %.1f (normal steps)' % (p, len(cands[p]), min(c['cost'] for c in cands[p]), max(c['cost'] for c in cands[p])))
