@@ -20528,6 +20528,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDTzAxcBftQsHvXQnr",
+   "title": "Fix Grace's jerky battle idle loop",
+   "first": "2026-12-05T16:44:50-08:00",
+   "last": "2026-12-05T19:09:32-08:00",
+   "tags": [
+    "graceidle1"
+   ],
+   "cards": [
+    "c-graceidle1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGZY898dzrT2j2idgK",
    "title": "Frequent Flier batch 2: clips, matte, wire, loop",
    "first": "2026-12-05T18:46:10-08:00",
@@ -20651,18 +20663,6 @@
    "cards": [
     "c-voicemerge-1205",
     "c-voiceouch-1205"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDTzAxcBftQsHvXQnr",
-   "title": "Fix Grace's jerky battle idle loop",
-   "first": "2026-12-05T16:44:50-08:00",
-   "last": "2026-12-05T16:52:53-08:00",
-   "tags": [
-    "graceidle1"
-   ],
-   "cards": [
-    "c-graceidle1"
    ]
   },
   {
@@ -25549,8 +25549,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "2ee74ee9dffb863ca70133ea09729a00a320171e",
- "synced_at": "2026-12-06T03:07:33+00:00",
+ "synced": "67fcef955cbdc595115b3709745815596ce1e448",
+ "synced_at": "2026-12-06T03:09:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
