@@ -38,8 +38,8 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 | L2 | The joke or the epic beat lands | Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after? | E18, E52 |
 | L3 | Timing | Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length? | E06, E24, E33, E34, E41, E44 |
 | L4 | The line and the mouth | Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed? | E14, E15, E16, E17, E43 |
-| L5 | The face | Does the face act at every pose, and does it read at 951 x 648? | E20, E32 |
-| L6 | The body | Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame? | E21, E22, E42 |
+| L5 | The face | Does the face act at every pose, and does it read at 951 x 648? | E20, E32, E54 |
+| L6 | The body | Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame? | E21, E22, E42, E53 |
 | L7 | Size of what the game draws | Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke? | E04 |
 | L8 | Placement and contact | Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits? | E03, E05, E07, E10, E49, E51 |
 | L9 | In front and behind | Is each thing drawn on the right side of the body, covering the hand that holds or pushes it? | E01, E02, E39 |
@@ -103,6 +103,8 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 | E50 | L11 | A set piece Tom has seen and liked stays; a new picture does not replace it without his word (an addition he asked for, like the DO NOT DISTURB hanger, is kept on the old piece). | looked at on the frames | Tom, 2026-12-05 21:17, Suite Door Slide: "Put  the old suite doors back - it replaced them with wooden doors. But keep the do not disturb if possible." |
 | E51 | L8 | A move that plays at the mover's spot stays there: no step forward to make room. A thing in front of him that would cover a family member standing in front of him is drawn behind that member (rule E39) instead. | looked at on the frames | Tom, 2026-12-05 21:17, Overweight Bag Bash, Baggage Blockade: "Tom doesn't need to step forward at all for overweight bag bash and baggage blockade" |
 | E52 | L2 | A move has one payoff and is about it: a second gag that competes with it is dropped (Flight Canceled is about the sound waves; no stamp). | on the beat sheet | Tom, 2026-12-05 21:17, Flight Canceled: "now I'm thinking we ditch the stamp completely and just make it more about the sound waves" |
+| E53 | L6 | Every movement of the body is a video clip: hops, button mashing and every move into or out of standing come from clips, never a still picture moved, jittered or blended in code (only the mouth swap on a held picture stays). | on the beat sheet | Tom, 2026-12-06 01:16, Gamer Geek (Konami Code hops, Couch Co-Op button mash): "it should all be animatiosn" |
+| E54 | L5 | Gamer Geek is joyful, geeky, earnest and childlike: never smug, cold or cocky, and the word smug is never written in a prompt. | on the beat sheet | Tom, 2026-12-06 01:0x, "Hold On, It's Paused!" (Vibe-wide): "Drop all "smug" expressions. Tom's Gamer Geek vibe should feel joyful, geeky, earnest, and childlike (never cold or cocky, and never use "smug" in video prompts)." |
 <!-- eye:end -->
 
 ## 3. The beat sheet

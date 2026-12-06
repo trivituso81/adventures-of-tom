@@ -707,6 +707,30 @@
     "move": "Flight Canceled",
     "words": "now I'm thinking we ditch the stamp completely and just make it more about the sound waves"
    }
+  },
+  {
+   "id": "E53",
+   "line": "L6",
+   "check": "sheet",
+   "rule": "Every movement of the body is a video clip: hops, button mashing and every move into or out of standing come from clips, never a still picture moved, jittered or blended in code (only the mouth swap on a held picture stays).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 01:16",
+    "move": "Gamer Geek (Konami Code hops, Couch Co-Op button mash)",
+    "words": "it should all be animatiosn"
+   }
+  },
+  {
+   "id": "E54",
+   "line": "L5",
+   "check": "sheet",
+   "rule": "Gamer Geek is joyful, geeky, earnest and childlike: never smug, cold or cocky, and the word smug is never written in a prompt.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 01:0x",
+    "move": "\"Hold On, It's Paused!\" (Vibe-wide)",
+    "words": "Drop all \"smug\" expressions. Tom's Gamer Geek vibe should feel joyful, geeky, earnest, and childlike (never cold or cocky, and never use \"smug\" in video prompts)."
+   }
   }
  ]
 }
