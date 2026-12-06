@@ -61,7 +61,7 @@
    "id": "c-herocards1",
    "tag": "herocards1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: party cards from Tom's hero card kit",
    "next": "Shipped herocards1: the party cards are your hero cards on the wide screens (glowing card for who is up, no Pep tab); the combo bar did not need to shrink. Waiting on your look: card t-radialplay.",
@@ -93,9 +93,14 @@
     {
      "d": "2026-12-05",
      "t": "Built herocards1; radial, layout (duo, desktop) and smoke tests pass."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as herocards1: the party cards at the bottom right, from your hero card kit"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-turnbar2",
@@ -20359,6 +20364,42 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "first": "2026-12-05T13:00:14-08:00",
+   "last": "2026-12-05T18:16:00-08:00",
+   "tags": [
+    "radialmenu4",
+    "radialmenu5",
+    "turnhalo1",
+    "radialmenu6",
+    "radialmenu7",
+    "radialfix1",
+    "radialfix2",
+    "radialfix3",
+    "radialfix4",
+    "radialfix5",
+    "turnbar1",
+    "turnbar2",
+    "herocards1"
+   ],
+   "cards": [
+    "c-radialmenu4",
+    "c-radialmenu5",
+    "c-turnhalo1",
+    "c-radialmenu6",
+    "c-radialmenu7",
+    "c-radialfix1",
+    "c-radialfix2",
+    "c-radialfix3",
+    "c-radialfix4",
+    "c-radialfix5",
+    "c-turnbar1",
+    "c-turnbar2",
+    "c-herocards1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
    "title": "Make every character breathe and blink at the same rate",
    "first": "2026-12-04T22:44:26-08:00",
@@ -20383,41 +20424,6 @@
    "cards": [
     "c-polishloop3",
     "c-capvictory1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
-   "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T18:04:29-08:00",
-   "tags": [
-    "radialmenu4",
-    "radialmenu5",
-    "turnhalo1",
-    "radialmenu6",
-    "radialmenu7",
-    "radialfix1",
-    "radialfix2",
-    "radialfix3",
-    "radialfix4",
-    "radialfix5",
-    "turnbar1",
-    "turnbar2"
-   ],
-   "cards": [
-    "c-radialmenu4",
-    "c-radialmenu5",
-    "c-turnhalo1",
-    "c-radialmenu6",
-    "c-radialmenu7",
-    "c-radialfix1",
-    "c-radialfix2",
-    "c-radialfix3",
-    "c-radialfix4",
-    "c-radialfix5",
-    "c-turnbar1",
-    "c-turnbar2",
-    "c-herocards1"
    ]
   },
   {
@@ -25413,8 +25419,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "8896eabdf1c968469827455e9da663eda22364d8",
- "synced_at": "2026-12-06T02:15:04+00:00",
+ "synced": "02441e715bd648c47cc6de939817c932e620a313",
+ "synced_at": "2026-12-06T02:16:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
