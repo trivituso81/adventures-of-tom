@@ -21033,29 +21033,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "c-combogauge1",
    "tag": "combogauge1",
    "lane": "claude",
@@ -21090,6 +21067,29 @@
     "effort": "high (one new component worked out in one session: states, animation timing and a transition director)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, then card c-combogauge1 in data/board.json and the kit's README-for-claude.md and manifest.json (art/raw/ui-combogauge/). Build the Double Team gauge in engine/b3-gauge.js from the layers with the manifest's fill formula, play the effects-only animations on top, draw the text above everything, remove the old COMBO bar, medallion and Tag Team / Super Tag Team chips (use stays in the battle menu), use the move names the game uses (b3RuckusName). Run python3 tools/combogauge_test.py, python3 tools/radial_test.py, python3 tools/b3_layout_test.py duo-unfolded, node tools/b3-sim.js check and python3 tools/smoke.py, then ship combogauge1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
