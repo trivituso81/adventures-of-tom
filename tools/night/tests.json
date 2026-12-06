@@ -2016,6 +2016,12 @@
    "minutes": 3
   },
   {
+   "id": "levelup_test",
+   "cmd": "python3 -I tools/levelup_test.py",
+   "group": "g6",
+   "minutes": 4
+  },
+  {
    "id": "b3_test",
    "cmd": "python3 -I tools/b3_test.py",
    "group": "g7",
