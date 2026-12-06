@@ -48,6 +48,7 @@ RAW = os.path.join(ROOT, 'art', 'raw', 'clips')
 CUT = {'tom': (72, 1, 99, 0), 'tnb': (72, 1, 100, 0), 'rose': (72, 1, 83, 0), 'amy': (72, 1, 99.5, 0), 'olivia': (69, 2, 210, 0),
        'grace': (135, 2, 90, 0), 'deedee': (72, 1, 99.3, 0), 'boppy': (72, 2, 66.8, 1), 'justin': (72, 2, 186, 1)}
 PEOPLE = list(CUT)
+# graceidle1 (2026-12-05): Grace's loop is hand-built from her upload's own pictures in order (tools/idle_loop/grace.json); her upload is a head sway, so the breath-and-blink search below makes it jerky. Never run plan, build or install for grace.
 # Amy's upload is not a still idle: her eyes go from a smiling squint to wide open and back while she settles (dark share 69, then 100, then 67). Her
 # only real calm breathing is the squint at the start (pictures 0 to 13), so her blink is the part of the upload that starts and ends in that squint.
 # TNB has two real blinks (pictures 9 to 20 and 42 to 50) but the second one dips less in the eye box, so one dark-share line cannot count both: the loop uses the first only,

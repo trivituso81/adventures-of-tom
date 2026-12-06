@@ -1201,3 +1201,12 @@ Tom approved the paid run (11:02). The sfx job made both files (about 176 credit
 
 The sfx job made 1 sound effect file (raspberry) with the ElevenLabs sound-generation API, about 48 credits. They play in battle (`sfx` steps, `b3Sfx`) and as cues of spoken lines (data/voice-cues.js); until a file loads the synthesized sound of the same name plays. Facts: docs/SFX_CLIPS.md.
 
+
+## graceidle1 (2026-12-05): Grace's battle idle no longer looks jerky
+
+Card c-graceidle1. Tom (12-05): "graces battle idle animation is looping in a strange way, it looks jerky."
+
+- **Cause (fact):** Grace's upload is not a still breath. It is a head sway that goes left, then right, with a blink at the end. The old loop played pictures 36 to 76 forward and then backward (reversing the head turn), at every second video picture, and spliced the blink in from a different head pose. Measured as the mean picture-to-picture change: biggest jumps 23 (the blink splices), average 9.4.
+- **Fix:** the loop is now the video's own pictures in their real order, every picture, no reversing and no splice: the sway that ends in the blink, then the return sway, four times, 20 s in all (`tools/idle_loop/grace.json`, baked with `bake_clip.py --seq`; 68 distinct pictures, 15.6 MB in memory against about 7 MB before). Measured the same way: biggest jump 12.5, average 7.9, seam 5.9.
+- **Changed from the idlerate1 rule (fact):** Grace blinks every 5.0 s exactly, a slow blink of about 1.5 s (the upload's own blink, not sped up), and the sway is one cycle per 2.5 s. The other eight idles are untouched. `tools/idle_loop.py` still rebuilds the other eight; do not run it for Grace.
+- Tests: `python3 -I tools/idle_loop_test.py` passes; smoke run before the push.
