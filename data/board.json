@@ -61,7 +61,7 @@
    "id": "c-turnbar1",
    "tag": "turnbar1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Turn bar: Tom's Round chip, chevrons, top-right chips",
    "next": "Shipped turnbar1: the Round chip, the gold chevron trail (while a move is highlighted) and the navy chips for timer, speed, Win now and Exit are in; Overpep costs glow with no ✦. Waiting on your look: card t-radialplay.",
@@ -97,9 +97,14 @@
     {
      "d": "2026-12-05",
      "t": "Built turnbar1; radial_test and b3_layout_test pass; b3_golden_test fails the same way without this build."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as turnbar1: the turn bar's Round chip, gold chevron trail and top-right chips from your kit; Overpep costs glow with no ✦"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialfix5",
@@ -19646,22 +19651,10 @@
  ],
  "sessions": [
   {
-   "url": "https://claude.ai/code/session_01RXeukDYBgFvEyprV6Jbq47",
-   "title": "Script Studio: micro-scene caps, dialogue only, no transit",
-   "first": "2026-12-05T17:33:13-08:00",
-   "last": "2026-12-05T17:33:42-08:00",
-   "tags": [
-    "scriptcaps1"
-   ],
-   "cards": [
-    "c-scriptcaps1"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T17:17:21-08:00",
+   "last": "2026-12-05T17:37:04-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
@@ -19672,7 +19665,8 @@
     "radialfix2",
     "radialfix3",
     "radialfix4",
-    "radialfix5"
+    "radialfix5",
+    "turnbar1"
    ],
    "cards": [
     "c-radialmenu4",
@@ -19686,6 +19680,18 @@
     "c-radialfix4",
     "c-radialfix5",
     "c-turnbar1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDYBgFvEyprV6Jbq47",
+   "title": "Script Studio: micro-scene caps, dialogue only, no transit",
+   "first": "2026-12-05T17:33:13-08:00",
+   "last": "2026-12-05T17:33:42-08:00",
+   "tags": [
+    "scriptcaps1"
+   ],
+   "cards": [
+    "c-scriptcaps1"
    ]
   },
   {
@@ -24750,8 +24756,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "94ef663864f494d007fd6c9139aeacd6ab4dcef4",
- "synced_at": "2026-12-06T01:33:55+00:00",
+ "synced": "802f70eb0fc36dcac75b9d8a444f169d5df99216",
+ "synced_at": "2026-12-06T01:37:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
