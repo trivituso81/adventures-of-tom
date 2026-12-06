@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:grace:victory",
+ "id": "body:grace:levelup",
  "rev": 7,
  "live": {
   "body": {
-   "clip": "grace_victory"
+   "clip": "grace_levelup"
   }
  },
  "draft": null,
@@ -31,7 +31,7 @@
    "rev": 3,
    "at": "2026-11-29T06:42:47Z",
    "by": "claude",
-   "what": "body:grace:victory: video grace_victory from the Battle Guide"
+   "what": "body:grace:levelup: video grace_levelup from the Battle Guide"
   },
   {
    "rev": 4,
@@ -43,19 +43,19 @@
    "rev": 5,
    "at": "2026-12-01T02:10:05Z",
    "by": "claude",
-   "what": "body:grace:victory: video grace_victory from the Battle Guide"
+   "what": "body:grace:levelup: video grace_levelup from the Battle Guide"
   },
   {
    "rev": 6,
    "at": "2026-12-05T02:12:35Z",
    "by": "claude",
-   "what": "body:grace:victory: video grace_victory from the Battle Guide"
+   "what": "body:grace:levelup: video grace_levelup from the Battle Guide"
   },
   {
    "rev": 7,
    "at": "2026-12-05T05:26:09Z",
    "by": "claude",
-   "what": "body:grace:victory: video grace_victory from the Battle Guide"
+   "what": "body:grace:levelup: video grace_levelup from the Battle Guide"
   }
  ]
 }

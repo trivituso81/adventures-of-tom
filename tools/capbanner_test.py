@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         if(!V) { out[who]=null; continue; } const K=b3gVictoryCrop(V),C=V.C,r=Math.max(1,(C.dur/1000)/.8); out[who]={cid:V.cid,crop:K,end:C.dur/r/1000,fw:C.w*C.k,fh:C.h*C.k}; } return out; }""")
     for who, v in V.items():
         if who == 'nara': check('C6 nara has no victory video yet: her banner keeps the still bust', v is None, v); continue
-        check('C6 %s: the banner shows %s_victory, cut inside its frame from above the hair (%s)' % (who, who, v and v['crop']), bool(v) and v['cid'] == who + '_victory' and 0 <= v['crop']['y'] and v['crop']['h'] > 20 and v['crop']['x'] + v['crop']['w'] <= v['fw'] + .5, v)
+        check('C6 %s: the banner shows %s_levelup (the victory fallback), cut inside its frame from above the hair (%s)' % (who, who, v and v['crop']), bool(v) and v['cid'] == who + '_levelup' and 0 <= v['crop']['y'] and v['crop']['h'] > 20 and v['crop']['x'] + v['crop']['w'] <= v['fw'] + .5, v)
         check('C6 %s: the video ends by 0.80 s and holds its last picture to the end of the 1 s banner' % who, bool(v) and v['end'] <= .801, v and v['end'])
     p3.close()
     br.close(); srv.shutdown()

@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:justin:victory",
+ "id": "body:justin:levelup",
  "rev": 2,
  "live": {
   "body": {
-   "clip": "justin_victory"
+   "clip": "justin_levelup"
   }
  },
  "draft": null,
@@ -14,13 +14,13 @@
    "rev": 1,
    "at": "2026-12-05T02:20:27Z",
    "by": "claude",
-   "what": "body:justin:victory: video justin_victory from the Battle Guide"
+   "what": "body:justin:levelup: video justin_levelup from the Battle Guide"
   },
   {
    "rev": 2,
    "at": "2026-12-05T02:29:36Z",
    "by": "claude",
-   "what": "body:justin:victory: video justin_victory from the Battle Guide"
+   "what": "body:justin:levelup: video justin_levelup from the Battle Guide"
   }
  ]
 }

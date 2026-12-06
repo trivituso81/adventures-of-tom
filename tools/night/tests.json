@@ -2028,6 +2028,12 @@
    "minutes": 3
   },
   {
+   "id": "levelupswap_test",
+   "cmd": "python3 -I tools/levelupswap_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
    "id": "levelup_test",
    "cmd": "python3 -I tools/levelup_test.py",
    "group": "g6",

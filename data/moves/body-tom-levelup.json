@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:tom:victory",
+ "id": "body:tom:levelup",
  "rev": 5,
  "live": {
   "body": {
-   "clip": "tom_victory"
+   "clip": "tom_levelup"
   }
  },
  "draft": null,
@@ -20,25 +20,25 @@
    "rev": 2,
    "at": "2026-11-29T05:34:59Z",
    "by": "claude",
-   "what": "body:tom:victory: trim pictures 15 to 74"
+   "what": "body:tom:levelup: trim pictures 15 to 74"
   },
   {
    "rev": 3,
    "at": "2026-11-29T05:51:32Z",
    "by": "claude",
-   "what": "body:tom:victory: trim pictures 15 to 74"
+   "what": "body:tom:levelup: trim pictures 15 to 74"
   },
   {
    "rev": 4,
    "at": "2026-12-04T23:30:03Z",
    "by": "claude",
-   "what": "body:tom:victory: video tom_victory from the Battle Guide"
+   "what": "body:tom:levelup: video tom_levelup from the Battle Guide"
   },
   {
    "rev": 5,
    "at": "2026-12-05T02:11:23Z",
    "by": "claude",
-   "what": "body:tom:victory: video tom_victory from the Battle Guide"
+   "what": "body:tom:levelup: video tom_levelup from the Battle Guide"
   }
  ]
 }

@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:boppy:victory",
+ "id": "body:boppy:levelup",
  "rev": 2,
  "live": {
   "body": {
-   "clip": "boppy_victory"
+   "clip": "boppy_levelup"
   }
  },
  "draft": null,
@@ -14,13 +14,13 @@
    "rev": 1,
    "at": "2026-12-05T02:16:21Z",
    "by": "claude",
-   "what": "body:boppy:victory: video boppy_victory from the Battle Guide"
+   "what": "body:boppy:levelup: video boppy_levelup from the Battle Guide"
   },
   {
    "rev": 2,
    "at": "2026-12-05T02:46:23Z",
    "by": "claude",
-   "what": "body:boppy:victory: video boppy_victory from the Battle Guide"
+   "what": "body:boppy:levelup: video boppy_levelup from the Battle Guide"
   }
  ]
 }
