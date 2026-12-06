@@ -20535,9 +20535,10 @@
    "url": "https://claude.ai/code/session_01RXeukDTzAxcBftQsHvXQnr",
    "title": "Fix Grace's jerky battle idle loop",
    "first": "2026-12-05T16:44:50-08:00",
-   "last": "2026-12-05T19:09:32-08:00",
+   "last": "2026-12-05T19:13:51-08:00",
    "tags": [
-    "graceidle1"
+    "graceidle1",
+    "graceidle1b"
    ],
    "cards": [
     "c-graceidle1"
@@ -25553,8 +25554,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "67fcef955cbdc595115b3709745815596ce1e448",
- "synced_at": "2026-12-06T03:09:47+00:00",
+ "synced": "864acfea2311ec9fe456f9f164f05290c0511f54",
+ "synced_at": "2026-12-06T03:14:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
