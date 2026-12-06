@@ -20332,7 +20332,7 @@
    "id": "c-guardidlerate1",
    "tag": "guardidlerate1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Guard idle gets the standing idle's breath and blink rules",
@@ -20349,6 +20349,10 @@
     {
      "d": "2026-12-05",
      "t": "Built tools/idle_loop.py and idle_rate.py guard mode; all nine guard idles are 20 s loops of five 4 s breaths with six blinks (gaps 3.3 to 4.7 s, all different, one double, 0.14 to 0.22 s), offset between people (closest two blink starts 138 ms apart). Limit told on the look card: a small body hop at each blink (0.7 to 2.5 percent of height)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as guardidlerate1: the nine guard idles breathe 15 times a minute and blink every 3 to 5 seconds, offset between people"
     }
    ],
    "prompt": {
@@ -20359,7 +20363,12 @@
     "model": "Claude Sonnet 5.5",
     "effort": "high",
     "text": "Read CLAUDE.md, card c-guardidlerate1 in data/board.json and docs/CHANGES.md idlerate1 and guardidle1. Apply the idlerate1 rules (one breath every 4.0 s, a blink every 3 to 5 s with every gap different and a double blink now and then, a blink 0.15 to 0.25 s long, blinks offset between people) to the nine guard idle loops (data/clips/NAME-guardidle.js for each person), built from the animator's own guard idle videos (art/raw/studio/guard/NAME-guard-idle.mp4), never new generations, nothing paid, with the same tools (tools/idle_loop.py, tools/idle_rate.py, tools/clip-bake/bake_clip.py --seq). Keep the joins with the rise and the lowering. Then make one Tom play card (ask play, phone). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+    "opening": "unknown"
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "c-polishfix1",
@@ -20548,6 +20557,20 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+   "title": "Make every character breathe and blink at the same rate",
+   "first": "2026-12-04T22:44:26-08:00",
+   "last": "2026-12-05T19:16:36-08:00",
+   "tags": [
+    "idlerate1",
+    "guardidlerate1"
+   ],
+   "cards": [
+    "c-idlerate1",
+    "c-guardidlerate1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDTzAxcBftQsHvXQnr",
    "title": "Fix Grace's jerky battle idle loop",
    "first": "2026-12-05T16:44:50-08:00",
@@ -20633,19 +20656,6 @@
     "c-turnbar1",
     "c-turnbar2",
     "c-herocards1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
-   "title": "Make every character breathe and blink at the same rate",
-   "first": "2026-12-04T22:44:26-08:00",
-   "last": "2026-12-05T18:14:51-08:00",
-   "tags": [
-    "idlerate1"
-   ],
-   "cards": [
-    "c-idlerate1",
-    "c-guardidlerate1"
    ]
   },
   {
@@ -25405,18 +25415,6 @@
    "cards": [
     "c-animplan"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCy9ak7gUEgSXmXGuh",
-   "title": "Make gear count in the new battle",
-   "first": "2026-11-22T02:56:35Z",
-   "last": "2026-11-22T03:15:56Z",
-   "tags": [
-    "b3gear"
-   ],
-   "cards": [
-    "c-b3gear"
-   ]
   }
  ],
  "seen": {
@@ -25570,8 +25568,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "864acfea2311ec9fe456f9f164f05290c0511f54",
- "synced_at": "2026-12-06T03:14:12+00:00",
+ "synced": "b81bc0e9ef57e57941e2c8cf015584d1f9671436",
+ "synced_at": "2026-12-06T03:16:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
