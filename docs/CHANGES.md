@@ -1,3 +1,12 @@
+## polishloop4b (2026-12-05): one card for the 6 clips (about $0.72); the car picture came back right; the board no longer prices a picture made on an earlier card
+
+Card c-polishloop4. Nothing in the game changed in this push.
+
+- **Tom getting out of the car (fact):** job 14 at rev 2 was made ($0.04): the whole car at exactly the open-door frame's size and place, Tom in aviators stepping out (one foot down, a hand on the door). A fresh critic scored it 8. Filed as `art/raw/stage/studio-clip-car-tomout.png` (scaled as one piece to 1248x832).
+- **Card t-polish4-clips (about $0.72, at most $1.08):** the five clips of t-polish4-make plus the getting-out clip (job 20). t-polish4-make was closed with I did this after its picture step, so its clips step never ran; its card text now says not to press I did this.
+- **Board fix (fact):** a studio card counted only the jobs made on itself, so t-polish4-make showed "14 pictures, about $0.56" when one picture ($0.04) was left; the run itself made only that one. `stRec` in `board.html` now counts a job made on any card of the same batch. Test: `tools/board_studio_test.py` (each test card its own batch, and a new second card of a batch that must not price the made pictures).
+- **Tests:** `board_studio_test.py`, `studiogen.py --check`, `board_check.py`. Full game test skipped under the Battle Guide rule (board page, job list and docs only).
+
 ## polishloop4a (2026-12-05): batch 2's 14 pictures checked (12 pass), the folded staircase made free, and one card for 5 clips and 1 picture again (about $0.64)
 
 Card c-polishloop4. Nothing in the game changed in this push; the moves are wired when the clips are made and checked (c-polishloop5).

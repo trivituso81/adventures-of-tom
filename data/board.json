@@ -20241,7 +20241,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
-   "after": "t-polish4-make",
+   "after": "t-polish4-clips",
    "prompt": {
     "what": "Finishes the Frequent Flier Vibe after Tom's reel notes: checks batch 2's pictures, writes the clips and matte steps as priced cards, wires the six moves with the new pictures and clips, and runs each move through the polish loop to a PASS or a STOP.\nSpends only through Tom's priced taps.",
     "before": [
@@ -20495,9 +20495,7 @@
     "Tap 'Make the clips (5 clips)', then again within 4 seconds to confirm (the clips run after the picture; either order works, each clip waits for nothing but pictures already made).",
     "Nothing more. When everything is made this card closes by itself and c-polishloop5 checks the results."
    ],
-   "blocks": [
-    "c-polishloop5"
-   ],
+   "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "studio": {
@@ -20585,6 +20583,10 @@
     {
      "d": "2026-12-06",
      "t": "Studio run, make the pictures: made 1 job (14); 13 already made. Booked about $0.04 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "polishloop4: the picture step ran (job 14 made again, $0.04: the button showed 14 pictures, about $0.56, because it did not count the 13 made on t-polish3-pics; fixed in board.html). I did this was pressed before Make the clips, so the card closed with the clips not made; they moved to t-polish4-clips with the getting-out clip added."
     }
    ],
    "done": "2026-12-05"
@@ -20597,7 +20599,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "next": "Waits for t-polish4-make (5 clips and 1 picture). Then: check the clips and the car picture, write the getting-out clip and the cut-outs on one priced card, wire the moves, run the polish loop to PASS or STOP, one reel card.",
+   "next": "Waits for t-polish4-clips (6 clips). Then: check the clips, write the cut-outs of the shrug and microphone clips on one priced card, wire the moves, run the polish loop to PASS or STOP, one reel card.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -20605,11 +20607,11 @@
    "prompt": {
     "what": "Finishes the Frequent Flier Vibe: checks batch 2's clips, makes the last priced step, wires every move with its new pictures and clips, and runs each move through the polish loop to a PASS or a STOP, then one reel card.\nSpends only through Tom's priced taps.",
     "before": [
-     "Tap the two buttons on t-polish4-make (about $0.64)."
+     "Tap the button on t-polish4-clips (about $0.72)."
     ],
     "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
     "effort": "high (a paid step to check, wiring of four moves with clips, the critique loop on six moves; the steps are written)",
-    "text": "Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (sections 2, 5, 10 and 11 first), claude/animation-studio.md sections 5, 6, 7, 8 and 13, docs/STUDIO_API.md, claude/studio/batch-02.md (the pictures check and the clip plan), tools/polish/toms-eye.json, the beat sheets in claude/studio/beats/ and their logs in claude/studio/polish/ (the newest round of each), docs/CHANGES.md polishloop4a and polishloop4, then cards c-polishloop5, c-polishloop4, t-polish4-make, t-polish2-reel (Tom's full reel note) and t-polish2-voice in data/board.json. Your first push is the commit board: start c-polishloop5. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. Step 1, the results of t-polish4-make: python3 -I tools/art-library/studiogen.py --pull --out tools/shots/polish/batch-02; extract every frame of clips 15 to 19 and check them by animation-studio.md section 6 (first and last frame against their pictures, foot row, the motion described at the start, each quarter, the peak and the end, 3x crops), and job 14 rev 2 (Tom getting out of the car, wide 3:2: the car must sit exactly on art/raw/stage/studio-clip-car-open.png, Tom in aviators); a fresh general-purpose critic scores the clips and that picture on one contact sheet against batch-02.md's words. Under the bar: one smaller change, raise the rev, on ONE priced card. Step 2, the last paid step, on ONE Tom card (studio steps clips and matte, price first, done_when_made): the getting-out clip (first art/raw/stage/studio-clip-car-open.png, last job 14 rev 2, about 1.5 s, magenta background, physical motion words only) and the Bria matte of clips 15 and 16 (secs = their made length). The car, door, staircase and getting-out clips are on magenta and are cut out free with bake_stage.py --kind obj (no Bria). A session never runs a paid job. Step 3, wire by animation-studio.md section 13 and keep everything polishloop4 made free: Baggage Blockade: the shrug clip (forward into the shrug, a lip-sync pair of art/raw/stage/studio-tom-bb-shrug.png and -shrugtalk.png cut from the matte's last frame for I may have overpacked., the clip backward to come down) in place of the idle stand-in; the smug pair for the counter's See? This is why I pack extra. Flight Canceled: the microphone clip in, the microphone pair (studio-tom-fc-mic, -mictalk) for the whole line (rule E42), the clip backward at the end, the rings starting at the microphone. Million Miler Perk: the car through its whole part as video (arrive and skid, door opening, Tom getting out, then his step-out part with the aviators), the staircase as its clip, the existing carpet sliding out to Tom after it lands (rule E47); the engine needs a stage object that plays a baked object clip (a roll whose asset is a bake_stage obj sheet: check how b3-stage.js draws an obj atlas first). Tom's take of Your flight is canceled. Enjoy the terminal. with the laugh, if it arrived (t-polish2-voice): merge it, run tools/clip-bake/lipsync_env.py, set Flight Canceled's length from it (rule E44). Then the critique loop of polish-loop.md section 5 on each changed move (record, --later for Baggage Blockade and Suite Door Slide, loop.py facts, packet, a fresh general-purpose critic every round, score with --changed, the smallest free change) to PASS or STOP; update the beat sheets, the ledger (animation-studio.md section 8), polish-loop.md section 10 and batch-02.md, and write ONE reel card (ADMIN > BATTLE LAB > SOLO > TOM > REEL: FREQUENT FLIER, ask play, where phone) with each move's lowest line. Every note Tom gives goes into Tom's eye the same day. Tests: the tests of every file you touch (zoneone_test.py, flightcancel_test.py, milertransfer_test.py and their pinhole tests), python3 -I tools/polish/kit_test.py, python3 -I tools/polish/reel_test.py, python3 -I tools/capbanner_test.py, python3 tools/art-library/studiogen_test.py, python3 tools/smoke.py when game data changed, python3 tools/board_check.py. Write a docs/CHANGES.md heading per build (polishloop5a and so on, the last one polishloop5), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (sections 2, 5, 10 and 11 first), claude/animation-studio.md sections 5, 6, 7, 8 and 13, docs/STUDIO_API.md, claude/studio/batch-02.md (the pictures check and the clip plan), tools/polish/toms-eye.json, the beat sheets in claude/studio/beats/ and their logs in claude/studio/polish/ (the newest round of each), docs/CHANGES.md polishloop4a and polishloop4, then cards c-polishloop5, c-polishloop4, t-polish4-clips, t-polish4-make, t-polish2-reel (Tom's full reel note) and t-polish2-voice in data/board.json. Your first push is the commit board: start c-polishloop5. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. Step 1, the results of t-polish4-clips: python3 -I tools/art-library/studiogen.py --pull --out tools/shots/polish/batch-02; extract every frame of clips 15 to 20 and check them by animation-studio.md section 6 (first and last frame against their pictures, foot row, the motion described at the start, each quarter, the peak and the end, 3x crops); a fresh general-purpose critic scores the clips on one contact sheet against batch-02.md's words. Under the bar: one smaller change, raise the rev, on ONE priced card. Step 2, the last paid step, on ONE Tom card (studio step matte, price first, done_when_made; tell Tom not to press I did this): the Bria matte of clips 15 and 16 (secs = their made length). The car, door, getting-out and staircase clips (17 to 20) are on magenta and are cut out free with bake_stage.py --kind obj (no Bria). A session never runs a paid job. Step 3, wire by animation-studio.md section 13 and keep everything polishloop4 made free: Baggage Blockade: the shrug clip (forward into the shrug, a lip-sync pair of art/raw/stage/studio-tom-bb-shrug.png and -shrugtalk.png cut from the matte's last frame for I may have overpacked., the clip backward to come down) in place of the idle stand-in; the smug pair for the counter's See? This is why I pack extra. Flight Canceled: the microphone clip in, the microphone pair (studio-tom-fc-mic, -mictalk) for the whole line (rule E42), the clip backward at the end, the rings starting at the microphone. Million Miler Perk: the car through its whole part as video (arrive and skid, door opening, Tom getting out, then his step-out part with the aviators), the staircase as its clip, the existing carpet sliding out to Tom after it lands (rule E47); the engine needs a stage object that plays a baked object clip (a roll whose asset is a bake_stage obj sheet: check how b3-stage.js draws an obj atlas first). Tom's take of Your flight is canceled. Enjoy the terminal. with the laugh, if it arrived (t-polish2-voice): merge it, run tools/clip-bake/lipsync_env.py, set Flight Canceled's length from it (rule E44). Then the critique loop of polish-loop.md section 5 on each changed move (record, --later for Baggage Blockade and Suite Door Slide, loop.py facts, packet, a fresh general-purpose critic every round, score with --changed, the smallest free change) to PASS or STOP; update the beat sheets, the ledger (animation-studio.md section 8), polish-loop.md section 10 and batch-02.md, and write ONE reel card (ADMIN > BATTLE LAB > SOLO > TOM > REEL: FREQUENT FLIER, ask play, where phone) with each move's lowest line. Every note Tom gives goes into Tom's eye the same day. Tests: the tests of every file you touch (zoneone_test.py, flightcancel_test.py, milertransfer_test.py and their pinhole tests), python3 -I tools/polish/kit_test.py, python3 -I tools/polish/reel_test.py, python3 -I tools/capbanner_test.py, python3 tools/art-library/studiogen_test.py, python3 tools/smoke.py when game data changed, python3 tools/board_check.py. Write a docs/CHANGES.md heading per build (polishloop5a and so on, the last one polishloop5), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -20683,6 +20685,39 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-polish4-clips",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Frequent Flier: 6 clips (about $0.72)",
+   "next": "Tap 'Make the clips (6 clips)', then tap it again within 4 seconds to confirm (about $0.72, at most $1.08). Do not press I did this: the card closes by itself when the clips are made. All of batch 2's pictures are made and checked (the car picture came back right this time: the whole car, you stepping out in aviators). Then c-polishloop5 checks the clips, writes the last step (cutting out the shrug and microphone clips) and wires the moves.\n\n| Clip | Move |\n|---|---|\n| Your sheepish shrug (played backward to come down) | Baggage Blockade |\n| You lifting the microphone (played backward at the end) | Flight Canceled |\n| The car arriving and skidding to a stop side-on | Million Miler Perk |\n| The rear door swinging open | Million Miler Perk |\n| You stepping out of the car in aviators | Million Miler Perk |\n| The staircase slamming down onto its wheels | Million Miler Perk |",
+   "steps": [
+    "Open this card and tap 'Make the clips (6 clips)', then again within 4 seconds to confirm.",
+    "Nothing more (no I did this). The card closes by itself when the six clips are made."
+   ],
+   "blocks": [
+    "c-polishloop5"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "studio": {
+    "batch": "batch-02",
+    "steps": [
+     "clips"
+    ],
+    "cap": 1.1,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop4 (card c-polishloop4): the five clips of t-polish4-make (closed before its clips step ran) plus Tom getting out of the car (job 20, from the open-door car to the remade picture, which a fresh critic checked)."
+    }
+   ]
   }
  ],
  "sessions": [

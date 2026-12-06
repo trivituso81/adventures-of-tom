@@ -873,7 +873,7 @@ async function loadStudio(){
 }
 const stBatch=c=>STUDIO&&STUDIO.batches?STUDIO.batches[c.studio.batch]:null;
 const stJobs=(c,step)=>{const b=stBatch(c);return b?(b.jobs||[]).filter(j=>j.step===step).sort((x,y)=>x.n-y.n):[];};
-const stRec=(c,j)=>{const r=(c.studio.jobs||{})[String(j.n)];return r&&r.rev===(j.rev||1)?r:null;};
+const stRec=(c,j)=>{for(const z of [c].concat(B.cards.filter(x=>x!==c&&x.studio&&x.studio.batch===c.studio.batch))){const r=((z.studio||{}).jobs||{})[String(j.n)];if(r&&r.rev===(j.rev||1))return r;}return null;};   // polishloop4: a job made on an earlier card of the same batch is made (t-polish4-make showed 14 pictures, about $0.56, for the 1 left)
 function stState(c,j){const r=stRec(c,j);if(!r)return 'todo';if(r.state==='done')return 'done';if(r.state==='pending')return 'pending';if(r.state==='failed'&&r.charged)return 'held';return 'todo';}
 const stLeft=(c,step)=>stJobs(c,step).filter(j=>{const s=stState(c,j);return s==='todo'||s==='pending';});
 function stEst(c,step){let e=0,m=0;stLeft(c,step).forEach(j=>{if(stState(c,j)==='pending')return;e+=+j.est||0;m+=+j.max||0;});return [e,m];}

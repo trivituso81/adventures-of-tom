@@ -22,13 +22,14 @@ def job(n, step, name, **kw):
     if step == 'matte': d.update(source={'job': 3}, secs=2.0)
     d.update(kw); e, m = sc.estimate(d); d['est'], d['max'] = round(e, 2), round(m, 2); return d
 JOBS = [job(1, 'pictures', 'pic-a'), job(2, 'pictures', 'pic-b'), job(3, 'clips', 'clip-ab'), job(4, 'matte', 'clip-ab-matte')]
-REQ = {'version': 1, 'batches': {'tb': {'title': 'Test batch: one move', 'cap': 1.0, 'jobs': JOBS}}}
+IDS = ['t-st%d' % k for k in range(1, 9)]   # polishloop4: each card its own batch, because a card now counts a job made on an earlier card of the SAME batch as made (t-st8 shares t-st2's)
+REQ = {'version': 1, 'batches': {'tb_' + i: {'title': 'Test batch: one move', 'cap': 1.0, 'jobs': JOBS} for i in IDS if i != 't-st8'}}
 if sc.check_doc(REQ): raise SystemExit('the test batch is wrong: %s' % sc.check_doc(REQ))
 def rec(n, state, **kw):
     d = {'n': n, 'name': JOBS[n - 1]['name'], 'step': JOBS[n - 1]['step'], 'rev': 1, 'state': state}; d.update(kw); return d
 DONE = lambda n, **kw: rec(n, 'done', charged=True, charge=.04, **kw)
 def tc(i, title, jobs=None, **kw):
-    s = {'batch': 'tb', 'steps': ['pictures', 'clips', 'matte'], 'cap': .75}
+    s = {'batch': 'tb_' + (kw.pop('batch_of', None) or i), 'steps': ['pictures', 'clips', 'matte'], 'cap': .75}
     if jobs: s['jobs'] = {str(j['n']): j for j in jobs}
     d = {'id': i, 'lane': 'tom', 'col': 'up', 'theme': 'Battle Animations', 'title': title, 'next': 'Tap the first step.', 'blocks': [], 'fyi': True, 'changed': T, 'created': T, 'ask': 'setup',
          'chat': {'url': '', 'opening': 'x'}, 'history': [], 'studio': s}
@@ -40,7 +41,8 @@ b['cards'] += [tc('t-st1', 'Studio fresh card'),
                tc('t-st4', 'Studio held card', jobs=pics_done + [rec(3, 'failed', charged=True, charge=.22, why='fal accepted the request and could not make it')]),
                tc('t-st5', 'Studio waiting card', col='wait', waiting_on='claude', fyi=False),
                tc('t-st6', 'Studio pending card', jobs=[rec(1, 'pending', charged=True), DONE(2)]),
-               tc('t-st7', 'Studio asked card')]
+               tc('t-st7', 'Studio asked card'),
+               tc('t-st8', 'Studio second card of a batch', batch_of='t-st2')]
 nxt = next(c for c in b['cards'] if c['id'] == 't-st3'); nxt['studio']['run'] = {'state': 'done', 'step': 'clips', 'at': '2026-12-04T20:00:00Z', 'made': [3], 'failed': [], 'skipped': [], 'spent': 0.19}
 next(c for c in b['cards'] if c['id'] == 't-st7')['studio']['want'] = {'step': 'pictures', 'at': '2026-12-04T20:00:00Z'}
 b['cards'].append({'id': 'c-st-claude', 'tag': 'stclaude', 'lane': 'claude', 'col': 'up', 'theme': 'Battle Animations', 'title': 'The Claude card the studio card waits on', 'next': 'Ready.', 'blocks': ['t-st5'], 'changed': T, 'created': T,
@@ -91,6 +93,11 @@ try:
         if not pg.is_disabled(BTN % 'pictures') or 'Asked' not in pg.inner_text(BTN % 'pictures'): fails.append('the button is not disabled with Asked after the tap')
         if 'Started.' not in pg.inner_text('#sheet .pics'): fails.append('no Started text')
         pg.screenshot(path=f'{out}/board-studio-started.png'); pg.click('#bclose')
+        # t-st8 (polishloop4): a new card on t-st2's batch, nothing made on it: its pictures are made on t-st2, so they are not priced again
+        pg.click('.card[data-id="t-st8"] .t'); pg.wait_for_selector('#sheet .pics')
+        names = pg.eval_on_selector_all('#sheet button.gen[data-act=studio]', 'e=>e.map(x=>x.textContent)')
+        if names != ['All pictures of this step are made.', 'About $0.16: Make the clips (1 clip)', 'Job 3 (clip-ab) is not made yet']: fails.append('t-st8 (a second card of a batch) buttons: %s' % names)
+        pg.click('#bclose'); pg.wait_for_timeout(200)
         # t-st2: pictures made, clips ready
         pg.click('.card[data-id="t-st2"] .t'); pg.wait_for_selector('#sheet .pics')
         names = pg.eval_on_selector_all('#sheet button.gen[data-act=studio]', 'e=>e.map(x=>x.textContent)')

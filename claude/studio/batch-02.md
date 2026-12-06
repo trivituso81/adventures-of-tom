@@ -48,4 +48,6 @@ Pulled with `studiogen.py --pull --out tools/shots/polish/batch-02`. Every pictu
 | 18 | rear door swings open | car side, car open | 1.0 s | magenta | free key |
 | 19 | staircase slams down onto its wheels | staircase tipped up, landed | 1.5 s | magenta | free key |
 
-Price: $0.64 with the picture, at most $0.94 (a clip may run 0.7 s longer), cap $0.95 on t-polish4-make. Still to come on c-polishloop5's card: Tom getting out of the car (car open to job 14 rev 2) once that picture passes, and the Bria cut-outs of 15 and 16 once those clips pass.
+**12-05 19:17:** Tom tapped the picture step (job 14 rev 2 made, $0.04; a fresh critic scored it 8: the car unchanged in size and place, Tom in aviators stepping out) and then I did this, which closed t-polish4-make before its clips ran. The clips moved to t-polish4-clips with job 20 added: Tom getting out of the car, from `studio-clip-car-open.png` to `studio-clip-car-tomout.png` (the picture scaled as one piece to 1248x832), 1.5 s, magenta, cut out free. Six clips about $0.72, at most $1.08, cap $1.10.
+
+First plan: $0.64 with the picture, at most $0.94 (a clip may run 0.7 s longer), cap $0.95 on t-polish4-make. Still to come on c-polishloop5's card: Tom getting out of the car (car open to job 14 rev 2) once that picture passes, and the Bria cut-outs of 15 and 16 once those clips pass.

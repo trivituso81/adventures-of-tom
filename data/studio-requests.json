@@ -809,6 +809,23 @@
      "prompt": "Locked camera, flat bright magenta background, silent. 0.0 to 0.2 s: the staircase holds still, tipped up on its front end with its rear wheels in the air. 0.2 to 0.8 s: the whole staircase swings down on its front end and its rear wheels slam onto the ground, it bounces once, into the final frame. 0.8 to 1.5 s: it holds still in the exact final frame. Nobody is in view and nothing else appears.",
      "est": 0.12,
      "max": 0.18
+    },
+    {
+     "n": 20,
+     "step": "clips",
+     "name": "studio-car-tomout",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-clip-car-open.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-clip-car-tomout.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat bright magenta background, silent. The car does not move. 0.0 to 0.2 s: the car holds still with its rear door open and nobody in view. 0.2 to 1.0 s: the man in aviator sunglasses steps out of the open rear door, one foot reaching down to the ground in front of the door, one hand on the door frame, his chin lifting with a confident smile, into the final frame. 1.0 to 1.5 s: he holds still in the exact final frame.",
+     "est": 0.12,
+     "max": 0.18
     }
    ]
   }
