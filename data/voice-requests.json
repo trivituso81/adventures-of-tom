@@ -16,6 +16,23 @@
    "script": "[heavy Long Island accent, Long Island accent, shocked] Oof!",
    "at": 1796518164415,
    "rid": "r1796518164415-76n"
+  },
+  {
+   "kind": "tts",
+   "line": "b|deedee|Oh!",
+   "voice_id": "nh4f8rul91SCFqbXpyM0",
+   "fallback_ids": [],
+   "text": "[Long Island accent, energetic grandma, fast] Oh!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[Long Island accent, energetic grandma, fast] Oh!",
+   "at": 1796518178220,
+   "rid": "r1796518178220-v22"
   }
  ],
  "cancel": []
