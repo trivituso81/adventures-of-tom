@@ -20204,7 +20204,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier batch 2: clips, matte, wire, loop",
-   "next": "Waits for t-polish3-pics (the 14 pictures). Then: check them, write the clips and matte steps on two priced cards, wire each move by section 13, and run the critique loop to PASS or STOP; Tom's takes (t-polish2-voice) when they come.",
+   "next": "Working now in this conversation: checking batch 2's 14 pictures, then the clips and matte cards, wiring, the loop.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -20227,6 +20227,10 @@
     {
      "d": "2026-12-05",
      "t": "polishfix1 made Tom's notes of 18:26 (bag pile, doors go away after the move again, arms down a second after the push); this prompt follows them."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started (18:43): t-polish3-pics is done, the 14 pictures are on branch studiogen; this session checks them first."
     }
    ]
   },
