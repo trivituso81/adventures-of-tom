@@ -24432,6 +24432,29 @@
      "t": "Added by hudboss1: the look check for Tom's note that bosses keep a more prominent HP display."
     }
    ]
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47688911640",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
