@@ -9578,7 +9578,7 @@
   {
    "id": "t-prank-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -9586,7 +9586,7 @@
    "next": "Open ADMIN > BATTLE GUIDE > Rose, then play each of these from its Build tab and Preview: Sneaky Nose Boop, Supersonic Raspberry, Backup-Lamby Bait & Switch (first turn is still the old video; the leap-out turn is new) and Mega Whoopee-Cushion Trap (rebuilt as a 6.8 s show in whoopee1; until you approve its three cutouts on card t-whoopeepics it plays Rose's plain video). Note anything that looks wrong with Something is wrong.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-06",
    "history": [
     {
      "d": "2026-12-01",
@@ -9595,8 +9595,14 @@
     {
      "d": "2026-12-02",
      "t": "whoopee1 rebuilt the Capstone; the watch line for it now points at t-whoopeepics."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good.",
+     "at": "2026-12-06T18:06:04.066Z"
     }
-   ]
+   ],
+   "done": "2026-12-06"
   },
   {
    "id": "t-b3storyplay",
