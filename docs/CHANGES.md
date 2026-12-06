@@ -1,3 +1,14 @@
+## victoryswap1 (2026-12-05): the old victory videos become the level-up videos; nine new proud-stance victories planned; nothing in the game changed
+
+Card c-victoryswap. Tom (23:05): "i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character".
+
+- **Level-up videos:** each person's current victory video (Tom's uploads) becomes their level-up video, at no cost: card c-levelup-swap renames them to the `levelup` state after c-levelup1 ships, plays the victory video backward before a level-up, and lets victory fall back to the levelup clip until the new stances are baked.
+- **New victory videos:** one proud stance per person, 2.0 s, idle into a held stance, silent, body only, different from their old video: `claude/studio/beats/victory-<name>.json`. `tools/polish/beatsheet.py` slot `levelup` (from levelupbeats1) is replaced by slot `victory` (1.5 to 3 s, no line, no things, idle first, held last, near and far hands); tests B4 to B6 in `tools/polish/loop_test.py`.
+- **Purged:** the nine invented level-up sheets and `claude/levelup-pilot-tom.md` (levelupbeats1). Retired cards t-levelup-beats and c-levelup-pilot.
+- **Pilot plan:** `claude/victory-pilot-tom.md`: one picture, one clip, one cut-out, about $0.48, cap $0.70. All nine about $4.64. Nothing was paid.
+- **Board:** t-victory-stances (Tom, decide) and c-levelup-swap both block c-victory-pilot; c-levelup1 blocks c-levelup-swap. `claude/levelup-plan.md` and the ledger in `claude/animation-studio.md` section 8 follow.
+- **Not done:** no clip, picture or game file; the full game test was skipped (docs and tools only).
+
 ## levelupbeats1 (2026-12-05): nine level-up beats in words and a priced pilot plan; nothing in the game changed
 
 Card c-levelup-beats (Tom 22:39: "each character who levels up will perform a level up animation while their level up music plays ... the animations will need to be produced").

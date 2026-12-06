@@ -847,7 +847,6 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | kit-recipe.md | Recipe: build one character's Option 3 Primary kit (phases 3c, 3d, 4) | 2026-12-06 |
 | la-areas-qc-2026-11-05.md | Los Angeles area paintings: check of the six approved Library pictures (2026-11-05) | 2026-11-05 |
 | lamby-lover-make-sheet.md | Rose's Lamby Lover moves: make-it-yourself sheet (Tom's go, 2026-12-01 15:16) | 2026-12-01 |
-| levelup-pilot-tom.md | Level-up pilot: Tom, Brush It Off (plan, 2026-12-05, levelupbeats1) | 2026-12-05 |
 | levelup-plan.md | Level-up animations: assessment and plan (2026-12-05) | 2026-12-05 |
 | menuux-plan.md | Main menu redesign: the proposal (menuux-plan, 2026-11-21) | 2026-11-21 |
 | missing-baker-tools.md | Missing Baker tools (built 2026-10-27, rebuilt against game v332 the same evening) | 2026-10-27 |
@@ -906,6 +905,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | unused-images-11-08.md | Unused images sweep, 2026-11-08 (result: nothing removed) | 2026-11-08 |
 | ux-audit-builders.md | UX audit: Art Library (art.html) and Voice Library (voices.html) | 2026-12-06 |
 | vfxpaint-plan.md | Painted move effects (vfxpaint plan, 2026-11-28) | 2026-11-28 |
+| victory-pilot-tom.md | Victory pilot: Tom, Arms Folded (plan, 2026-12-05, victoryswap1) | 2026-12-05 |
 | video-battle-plan.md | Battle animation by video: why WAN was dropped, the API routes, and the Grace guard proof (wanplan, 2026-11-20 | 2026-11-20 |
 | world-state-facts.md | Hard World-State Facts | 2026-12-06 |
 
@@ -1101,21 +1101,21 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-06 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-06 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-06 |
-| studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-05 |
-| studio/beats/gate_podium_mic_change.json | { | 2026-12-05 |
-| studio/beats/levelup-amy.json | { |  |
-| studio/beats/levelup-boppy.json | { |  |
-| studio/beats/levelup-deedee.json | { |  |
-| studio/beats/levelup-grace.json | { |  |
-| studio/beats/levelup-justin.json | { |  |
-| studio/beats/levelup-olivia.json | { |  |
-| studio/beats/levelup-rose.json | { |  |
-| studio/beats/levelup-tnb.json | { |  |
-| studio/beats/levelup-tom.json | { |  |
-| studio/beats/overhead_bin_bag_bash.json | { | 2026-12-05 |
-| studio/beats/suite_door_slide.json | { | 2026-12-05 |
+| studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-06 |
+| studio/beats/gate_podium_mic_change.json | { | 2026-12-06 |
+| studio/beats/overhead_bin_bag_bash.json | { | 2026-12-06 |
+| studio/beats/suite_door_slide.json | { | 2026-12-06 |
 | studio/beats/tarmac_porsche_transfer.json | { | 2026-12-06 |
-| studio/beats/zone_one_blockade.json | { | 2026-12-05 |
+| studio/beats/victory-amy.json | { | 2026-12-05 |
+| studio/beats/victory-boppy.json | { | 2026-12-05 |
+| studio/beats/victory-deedee.json | { | 2026-12-05 |
+| studio/beats/victory-grace.json | { | 2026-12-05 |
+| studio/beats/victory-justin.json | { | 2026-12-05 |
+| studio/beats/victory-olivia.json | { | 2026-12-05 |
+| studio/beats/victory-rose.json | { | 2026-12-05 |
+| studio/beats/victory-tnb.json | { | 2026-12-05 |
+| studio/beats/victory-tom.json | { | 2026-12-05 |
+| studio/beats/zone_one_blockade.json | { | 2026-12-06 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/gate_podium_mic_change.json | { | 2026-12-06 |

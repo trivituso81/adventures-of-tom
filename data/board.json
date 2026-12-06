@@ -21465,7 +21465,9 @@
    "next": "Not started. Builds the engine side: the victory card waits for the victory music, then each person who levelled gets their level-up video and the level-up jingle, one at a time in party order. Plan: claude/levelup-plan.md.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
-   "blocks": [],
+   "blocks": [
+    "c-levelup-swap"
+   ],
    "prompt": {
     "what": "The victory card waits for the victory jingle, then each person who levelled plays a level-up video with the level-up jingle, one at a time, top of party to bottom. The new state works with no video yet.",
     "before": [
@@ -21488,6 +21490,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Nothing in this card changes: the levelup state, the sequence and the stand-in are still needed. The move of the victory videos into levelup is the next card, c-levelup-swap (victoryswap1)."
     }
    ],
    "chat": {
@@ -21574,7 +21580,7 @@
    "title": "Level-up beats: approve all nine in words",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Approve the nine level-up beats in words. Each is one action, silent, body only, from the standing idle pose back to it. The game draws the glow, sparkles and rings and plays the level-up jingle. Hands are named near (closest to you) and far.\n\n| Who | Beat | Length | The action | The payoff (held) | Face at the payoff | First try |\n|---|---|---|---|---|---|---|\n| Tom | Brush It Off | 3.5 s | Tom lifts his far hand across his chest and brushes his near shoulder twice with the backs of his fingers, while his near hand (the one with the wristwatch) stays relaxed at his side. | He stops with his far hand resting lightly at his near collarbone, chin up, and holds it as if leveling up was nothing. | one brow raised, eyes half closed looking toward the monsters, lips pressed in a dry smug smile | $0.89 |\n| Grace | Like and Subscribe | 3.5 s | Grace plants her far hand on her hip and pushes her near hand forward at chest height in a big thumbs-up toward the viewer, leaning in a little. | She holds the thumbs-up and the hand on her hip like the end of one of her videos, chin up. | brows up, eyes locked on the viewer, a big bossy closed-lip grin | $0.90 |\n| Rose | Happy Wiggle | 3.5 s | Rose scrunches her shoulders up to her ears, balls her near hand and far hand into fists side by side under her chin, bends her knees and wiggles her whole body side to side. | She freezes mid-wiggle with both fists still under her chin and her shoulders up, bursting with glee. | eyes squeezed shut in happy crescents, cheeks puffed, a huge closed-mouth grin | $0.93 |\n| Deedee | Flour Off | 3.5 s | Deedee brings both hands together in front of her waist and brushes her near hand across her far hand twice, palm against palm, like dusting off flour after baking. | She opens both hands palms up at waist height and gives one firm little nod, done and ready for more. | brows lifted, eyes crinkled and bright toward the monsters, a warm, firm closed smile | $0.93 |\n| Boppy | This Big | 4 s | Boppy holds his near hand and far hand up in front of his chest, palms facing each other a fish apart, then slowly slides them wider and wider apart. | He stops with his hands as wide as his arms go at chest height, elbows bent, never above his shoulders, and leans back proudly. | brows high, eyes wide with pride, a big closed grin under his mustache | $1.01 |\n| TNB | Hang Loose | 3 s | TNB raises his near hand to chest height in a slow, easy shaka, thumb and little finger out, and gives it one lazy wag, while his far hand stays loose at his side. | He holds the shaka with one slow half nod, totally unbothered. | eyelids half down, brows soft, a lopsided closed smile, eyes toward the viewer | $0.82 |\n| Amy | Strong Arm | 3.5 s | Amy plants her far hand on her hip, makes a fist with her near hand and curls that arm up into a strong-arm flex, fist at shoulder height, elbow out at chest height. | She holds the flex with her far hand on her hip and her chin up, daring anyone to beat her. | brows down, eyes locked on the monsters, a fierce closed-lip competitive grin | $0.90 |\n| Justin | Let's Go | 3.5 s | Justin clenches his near hand and far hand into fists and yanks them down hard to his tool belt, elbows tucked, like his team just scored on TV. | He holds both fists at his belt while a rare wide grin breaks through his serious face. | brows lifting, eyes crinkled, a rare wide closed grin, jaw still set | $0.90 |\n| Olivia | Still Got It | 3.5 s | Olivia drops her near hand and far hand to her hips, turns her wrists in small fast circles as if turning a jump rope, and does two light hops on the spot, landing on the same spot. | She lands and holds, wrists still at her hips, chin up, as if no one could ever beat her. | one brow raised, eyes bright toward the viewer, a big confident closed smile | $0.93 |\n\nTotal first try for all nine: about $8.21 (each person but Tom also needs a grey idle anchor picture, included). Nothing is paid on this tap. A Go starts card c-levelup-pilot. Full sheets: claude/studio/beats/levelup-<name>.json. Pilot plan (Tom first, about $0.89, cap $1.20): claude/levelup-pilot-tom.md.",
    "choices": [
@@ -21594,18 +21600,24 @@
     {
      "d": "2026-12-05",
      "t": "Created by levelupbeats1 (card c-levelup-beats): nine level-up beat sheets in claude/studio/beats/levelup-*.json, each passes beatsheet.py check (new slot levelup: 3 to 4 s, silent, body only, idle to idle, near and far hands)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Not needed: Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". The old victory videos become the level-up videos (c-levelup-swap); the invented level-up beats are purged; replaced by t-victory-stances and c-victory-pilot (victoryswap1)."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFu3MbrFWV5J553WYi",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-05",
+   "retired": true
   },
   {
    "id": "c-levelup-pilot",
    "tag": "leveluppilot1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Level-up pilot: Tom, Brush It Off",
@@ -21613,7 +21625,6 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05",
-   "waiting_on": "tom",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFu3MbrFWV5J553WYi",
     "opening": "created by c-levelup-beats"
@@ -21626,7 +21637,15 @@
     "model": "Claude Opus 5.5 (row D: faces and poses judged by eye against the sheet)",
     "effort": "medium (the plan page is written; the work is checking frames)",
     "text": "Read CLAUDE.md, claude/levelup-plan.md, claude/levelup-pilot-tom.md, claude/animation-studio.md (sections 3, 5, 6, 7 and 13), docs/STUDIO_API.md, claude/studio/beats/levelup-tom.json and cards c-levelup-pilot and t-levelup-beats in data/board.json (Tom's answer and note are on t-levelup-beats). Your first push is the commit board: start c-levelup-pilot. Write jobs 1 to 5 of the plan page into data/studio-requests.json (est and max from studiocheck.estimate, cap 1.20), add one Tom studio card (ask setup, studio steps pictures, clips, matte, done_when_made) that blocks this card, run python3 tools/art-library/studiogen.py --check and push. Never run a paid job yourself. After each of Tom's taps pull the results (studiogen.py --pull), check them by section 6 (describe the frames literally first, then a verdict), and only then move to the next step. After the cut-outs: bake Tom's levelup state with tools/clip-bake/bake_clip.py --key exact, measure the joins with his idle video, wire it to the levelup state of card c-levelup1 (if that card has not shipped, bake and wait on it), record a real win with Tom levelling at 951 x 648 and look at the frames. Add the ledger row, a docs/CHANGES.md entry and one Tom watch card. Ship with tag leveluppilot1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05",
+   "retired": true,
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Not needed: Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". The old victory videos become the level-up videos (c-levelup-swap); the invented level-up beats are purged; replaced by t-victory-stances and c-victory-pilot (victoryswap1)."
+    }
+   ]
   },
   {
    "id": "c-victoryswap",
@@ -21636,7 +21655,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Victory videos become level-ups; new proud victories",
-   "next": "In progress (this conversation): retires the nine invented level-up beats, writes nine proud-stance victory sheets and a Tom pilot plan, and a follow-up card that moves the victory clips into the levelup state after c-levelup1 ships.",
+   "next": "Shipped as victoryswap1: nine proud-stance victory sheets (claude/studio/beats/victory-*.json), the Tom pilot plan claude/victory-pilot-tom.md, and c-levelup-swap to move the old victories into level-up after c-levelup1. Next: Tom approves the stances on t-victory-stances.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -21652,6 +21671,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "victoryswap1: purged the nine invented level-up sheets and claude/levelup-pilot-tom.md; retired t-levelup-beats and c-levelup-pilot; wrote nine victory sheets (Tom Arms Folded, Grace Hands on Hips, Rose Puffed Up, Deedee Proud Mom, Boppy Thumbs in Pockets, TNB Hands in Pockets, Amy Fists on Hips, Justin Thumbs in the Belt, Olivia Arms Folded); beatsheet.py slot levelup replaced by slot victory (tests B4 to B6); claude/victory-pilot-tom.md; cards t-victory-stances, c-levelup-swap, c-victory-pilot; c-levelup1 now blocks c-levelup-swap."
     }
    ],
    "prompt": {
@@ -21662,6 +21685,104 @@
     "model": "Claude Opus 5.5 (row D: taste)",
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/levelup-plan.md and card c-victoryswap in data/board.json. Tom (12-05 23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-victory-stances"
+  },
+  {
+   "id": "t-victory-stances",
+   "title": "New victory stances: approve all nine in words",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Approve the nine new victory stances in words. Each is one 2 second move from the standing idle into a proud stance, held for the rest of the win, silent, no props. Each person's old victory video becomes their level-up video (free, card c-levelup-swap). Hands: near is the one closest to you, far the other.\n\n| Who | Old victory, now their level-up | New victory | The move | Face, held | First try |\n|---|---|---|---|---|---|\n| Tom | thumbs-up | Arms Folded | Tom folds his arms across his chest, his far hand tucked under his near elbow and his near hand (the one with the wristwatch) resting on his far upper arm, and lifts his chin. | one brow slightly raised, eyes half closed, a calm satisfied closed smile | $0.48 |\n| Grace | jump with arms out | Hands on Hips | Grace plants her near hand and far hand in fists on her hips, elbows out, and lifts her chin. | brows up, eyes bright toward the viewer, a big proud closed-lip grin | $0.52 |\n| Rose | hugging her Lambies | Puffed Up | Rose puts her near hand and far hand in fists on her hips and puffs her chest out, standing up straight. | eyes bright, brows up, a huge proud closed-mouth grin | $0.52 |\n| Deedee | clasped hands, laughing | Proud Mom | Deedee rests her near hand and far hand on her hips and stands up tall, shoulders back. | brows lifted, eyes crinkled and bright, a warm proud closed smile | $0.52 |\n| Boppy | rock-on hands | Thumbs in Pockets | Boppy hooks the thumb of his near hand and the thumb of his far hand into the front pockets of his jeans and puffs his chest out. | brows high, eyes bright, a big proud closed grin under his mustache | $0.52 |\n| TNB | head-tilt smile | Hands in Pockets | TNB slides his near hand and far hand into the front pockets of his jeans and settles his weight onto his back foot. | eyelids half down, brows soft, an easy, pleased closed smile | $0.52 |\n| Amy | arm flex | Fists on Hips | Amy plants her near hand and far hand in fists on her hips, elbows out, and squares her shoulders. | brows set, eyes on the monsters, a confident closed-lip grin | $0.52 |\n| Justin | arms crossed | Thumbs in the Belt | Justin hooks the thumb of his near hand and the thumb of his far hand into the front of his tool belt, squares his shoulders and gives one small nod. | brows level, eyes steady on the monsters, a faint satisfied closed smile | $0.52 |\n| Olivia | hands on hips | Arms Folded | Olivia folds her arms loosely across her waist, her far hand resting on her near forearm and her near hand on her far elbow, and lifts her chin. | one brow raised, eyes bright toward the viewer, a confident closed smile | $0.52 |\n\nTotal first try for all nine: about $4.64 (everyone but Tom also needs a grey idle picture, included). Nothing is paid on this tap. A Go starts card c-victory-pilot (Tom first, about $0.48, cap $0.70, plan claude/victory-pilot-tom.md). Sheets: claude/studio/beats/victory-tom.json, victory-grace.json and so on.",
+   "choices": [
+    "Go on all nine (Recommended)",
+    "Change some: my note says which"
+   ],
+   "leads": [
+    "Claude starts the Tom pilot (c-victory-pilot) once the old victories have moved to level-up: three jobs and one studio card in For you, price first (about $0.48, cap $0.70). Nothing is paid on this tap.",
+    "Nothing is made. Write which stances to change and how in the note; Claude rewrites those sheets and brings this card back."
+   ],
+   "blocks": [
+    "c-victory-pilot"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by victoryswap1 (card c-victoryswap) from Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Nine sheets in claude/studio/beats/victory-*.json, each passes beatsheet.py check (slot victory)."
+    }
+   ]
+  },
+  {
+   "id": "c-levelup-swap",
+   "tag": "levelupswap1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Move the nine victory videos to level-up",
+   "waiting_on": "claude",
+   "next": "Starts after c-levelup1 ships. Renames each person's victory clip to their levelup clip (free), plays the victory video backward before a level-up, and falls back to the levelup clip for victory until the new stances are baked.",
+   "blocks": [
+    "c-victory-pilot"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "created by c-victoryswap"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by victoryswap1 from Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\"."
+    }
+   ],
+   "prompt": {
+    "what": "Each person's current victory video becomes their level-up video; victory falls back to it until the new proud stances are baked.",
+    "before": [
+     "Card c-levelup1 must have shipped (the levelup state, the sequence and the stand-in exist). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: crosses engine and data files, steps written here)",
+    "effort": "medium (the steps are known; tests catch mistakes)",
+    "text": "Read CLAUDE.md, claude/levelup-plan.md (section \"Tom's change\") and card c-levelup-swap in data/board.json. Tom (12-05 23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Your first push is the commit board: start c-levelup-swap. For Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia: (1) the baked victory clip becomes the levelup clip: rename data/clips/tom-victory.js and art/clips/tom-victory.webp to tom-levelup, the clip id tom_victory to tom_levelup, and the same for each of the nine, and every reference (index.html script tags, data/move-specs.js, the Battle Guide state tables, tools/capbanner_test.py, the bclip registration), keep the raw sources in art/raw/clips; (2) in the level-up sequence of c-levelup1, a person who is holding their victory video first plays it backward to the idle, then plays their levelup clip once and holds its last picture; the next person starts when the clip and the jingle have both ended; (3) until a person has a new victory clip, their victory state and the Capstone banner picture (capvictory1) use their levelup clip; write this as one small fallback that names the people still waiting, so the session that bakes the ninth new victory deletes it. Grep for the old ids and confirm zero references. Run python3 tools/smoke.py, the tests c-levelup1 added and python3 tools/capbanner_test.py, record a won fight with two people levelling at 951 x 648 and look at the frames. Ship with tag levelupswap1; after is \"nothing for Tom: c-victory-pilot\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-victory-pilot",
+   "tag": "victorypilot1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Victory pilot: Tom, Arms Folded",
+   "waiting_on": "tom",
+   "next": "Starts after Tom's Go on t-victory-stances and after c-levelup-swap ships. Writes the three studio jobs of claude/victory-pilot-tom.md and one Tom studio card, price first; after each of his taps checks the frames, then bakes Tom's new victory.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "created by c-victoryswap"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by victoryswap1 from Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\"."
+    }
+   ],
+   "prompt": {
+    "what": "Tom's new victory video (Arms Folded, 2.0 s, silent, held) made by the studio route from his approved sheet, checked frame by frame and baked as his victory state.",
+    "before": [
+     "Tom chose Go on card t-victory-stances (read his note and answer there first; a change note means rewrite those sheets first).",
+     "Card c-levelup-swap has shipped (the old victory is his levelup clip now)."
+    ],
+    "model": "Claude Opus 5.5 (row D: faces and poses judged by eye against the sheet)",
+    "effort": "medium (the plan page is written; the work is checking frames)",
+    "text": "Read CLAUDE.md, claude/levelup-plan.md, claude/victory-pilot-tom.md, claude/animation-studio.md (sections 3, 5, 6, 7 and 13), docs/STUDIO_API.md, claude/studio/beats/victory-tom.json and cards c-victory-pilot and t-victory-stances in data/board.json (Tom's answer and note are on t-victory-stances). Your first push is the commit board: start c-victory-pilot. Write jobs 1 to 3 of the plan page into data/studio-requests.json (est and max from studiocheck.estimate, cap 0.70), add one Tom studio card (ask setup, studio steps pictures, clips, matte, done_when_made) that blocks this card, run python3 tools/art-library/studiogen.py --check and push. Never run a paid job yourself. After each of Tom's taps pull the results (studiogen.py --pull) and check them by section 6 (describe the frames literally first, then a verdict). After the cut-out: bake Tom's victory state with tools/clip-bake/bake_clip.py --key exact, remove Tom from the victory fallback of c-levelup-swap, check the clip played backward into his level-up and the Capstone banner picture, record a won fight at 951 x 648 and look at the frames. Add the ledger row, a docs/CHANGES.md entry and one Tom watch card. Ship with tag victorypilot1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {
