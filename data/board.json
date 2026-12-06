@@ -17964,7 +17964,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change. Also tap Items on the first menu: the bag is now two radial columns (Heal; Boost and Throw) in the same style; one tap uses an item, press and hold a pill for its card.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
@@ -18039,6 +18039,10 @@
     {
      "d": "2026-12-05",
      "t": "herocards1: the party cards use your hero card kit; look at them too."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialitems1: the Items list of the first menu is radial too; look at it with the rest."
     }
    ]
   },
@@ -20699,6 +20703,38 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-radialitems1",
+   "tag": "radialitems1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: Items screen",
+   "next": "Building: the Items list in the Battle Lab's radial menu as two curved columns (Heal; Boost and Throw) in the Abilities style, wide screens only. Then tests, screenshots at 951 x 648 and desktop with the test bag and a 30 item bag, and the ship.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Make the Items list radial in the Battle Lab, in the style of Abilities.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is approved but no code is written)",
+    "effort": "high (a new screen built in one session across the radial menu, the deck and the aim step)",
+    "text": "Read CLAUDE.md, then card c-radialitems1 in data/board.json, engine/b3-radial.js and engine/b3-command.js. Items are two radial columns, Heal and Boost and Throw, in the Abilities style, Battle Lab and wide screens only. Run tools/battlecmd_test.py, the radial tests, node tools/b3-sim.js check and tools/smoke.py, ship radialitems1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGhvAEnhTnMbvZS58e",
+    "opening": "\"Add the Items screen to the radial battle menu in the Battle Lab.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 19:40): Add the Items screen to the radial battle menu in the Battle Lab. Two curved columns, Heal and Boost and Throw, in the Abilities style; one tap uses, hold for the card; the Combo list stays as it is."
+    }
+   ],
+   "after": "t-radialplay"
   }
  ],
  "sessions": [
