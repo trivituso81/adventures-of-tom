@@ -1,0 +1,158 @@
+{
+ "move": "winged_shell_lock_on",
+ "rounds": [],
+ "animatic": [
+  {
+   "round": 1,
+   "when": "2026-12-06 02:26",
+   "changed": "first animatic of Tom's own sheet, with stand-in pose boxes and the counter's lasting mark",
+   "saw": "Tom stands still in the family line with pink placeholder boxes over his chest while the blue fish monster gets a small pink ring and a 51, flinches with its arms flung out, then goes back to idling as a pink PAUSED sign box rises up from the bottom of the screen, hangs in the air between the two sides and sinks and fades near the end. Tom's poses: 1) standing, arms down (the only body pose visible from 0 to 7 s; the placeholder boxes labelled 'clip: handheld up', 'POSE A: Hold on!', 'clip: slam START', 'POSE B: guard' and 'clip: to standing' cover only his torso).",
+   "scores": {
+    "L1": 3,
+    "L2": 3,
+    "L3": 3,
+    "L7": 4,
+    "L8": 3,
+    "L9": 6,
+    "L10": 2
+   },
+   "lowest": 2,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 3,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.0,
+     "why": "At 2.00 s, under the PAUSED box, the monster has its eyes shut, mouth wide open and both arms flung out in a hit reaction, and by 3.00 s it is back to its idle with the lure moving between frames, so nothing on screen freezes and it reads as 'a hit and a sign', not 'he paused the monster'. The handheld and its START button are never visible: the pose stand-in is a 93 px box over Tom's torso, so E56 (START facing the viewer) cannot be checked; in the later moment the counter reads as a small blue orb flying from Tom to the monster.",
+     "fix": "Hold the monster on one still frame of its video from the slam at 1.2 s until the pause ends, instead of playing its hit reaction and idle."
+    },
+    {
+     "id": "L2",
+     "score": 3,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 1.5,
+     "why": "At 1.50 s the camera has punched in and a pink ring with a 51 sits on the monster's chest, but the PAUSED box is only now rising into the field from the bottom edge and the monster is mid-flinch, mouth open, not frozen; the payoff shows as an ordinary hit with the sign arriving late. There is plenty of room after (4.5 s), but it is filled by an unchanging hold, not by the frozen-monster picture the joke needs.",
+     "fix": "Freeze the monster on the slam frame and drop the sign in from above so it lands on the same frame as the ring at 1.2 s."
+    },
+    {
+     "id": "L3",
+     "score": 3,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": -0.4,
+     "why": "In the later moment a 28 is already on Tom's shirt and his card reads 87 HP at -0.40 s, so the monster's attack landed before the counter, which then plays as a blue orb at 0.20 to 0.60 s and a white flash at 0.80 s with no Tom slam, no sign and no static. In the move itself the length is right (7.02 s) and the ring lands at 1.27 s, but the Hold on! beat is three boxes of 0.39, 0.54 and 0.35 s, POSE B is then held unchanged from 1.27 to 5.79 s while nothing else happens, and the sign fading and sinking from 5.5 s shows the pause ending before the counter can use it (E57).",
+     "fix": "Fire the counter when the monster declares its attack (before its hit lands) and play the slam placeholder, sign and static there; keep the sign up to the end of the move instead of removing it at 5.8 s."
+    },
+    {
+     "id": "L7",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.0,
+     "why": "The PAUSED box is 140 px tall (0.60 of Tom) and the ring 131 px (0.56), both easy to read. The pose stand-in that holds the giant handheld is a 93 px box (0.40 of Tom) covering his torso from shoulders to hips, smaller than the half-his-height prop it stands for, and the later moment's sign and static burst are not drawn at all, so their size cannot be judged.",
+     "fix": "Size the pose stand-ins (and the handheld in pictures A and B) to at least half Tom's height, about 117 px, and draw the later moment's sign and static so they can be measured."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-trio-strip-1.jpg",
+     "second": 1.5,
+     "why": "At 1.50 s the PAUSED box is at the very bottom of the screen over the family cards, rising; it then parks in mid-field right of the monster, about 430 to 560 px across, beside the monster's coin hand rather than above its head, and on exit it sinks downward (lower at 6.00 s than at 4.00 s). The ring sits on the monster's chest next to the 51, which is fine; Tom's hand on START cannot be seen inside the box, and in the later moment an orb travels from Tom to the monster that the sheet does not name.",
+     "fix": "Anchor the sign's x to the target monster's centre and its y clear above its head, start its drop from above the top edge and exit upward."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.0,
+     "why": "The POSE B box is drawn in front of Tom's torso and over Grace's near shoulder (Grace stands a row behind him, so that is correct), it ends above Rose's head, and the parked sign covers no one. The handheld's layer against Tom's near hand cannot be seen because the stand-in is a plain box over his whole chest with no prop or hand shape in it.",
+     "fix": "Mark the handheld's outline and Tom's near hand inside the pose stand-in so the prop can be seen drawn over the hand."
+    },
+    {
+     "id": "L10",
+     "score": 2,
+     "frame": "951x648-trio-later-strip-2.jpg",
+     "second": 0.8,
+     "why": "In the later moment the monster is a white silhouette with the engine's small yellow squares on it at 0.80 s; the PAUSED sign and the static burst the sheet names never appear in either later capture, and the only PAUSED is a small status pill above Tom's head, not on the monster. In the move the sign is cut by the bottom screen edge for 0.33 s (big) and 0.27 s (trio) while it rises across the family cards, and no PAUSED pill shows on the monster from 4.2 to 5.8 s.",
+     "fix": "Wire the later moment's sign and static-burst placeholders (and Tom's slam stand-in) into the counter so they draw, and bring the sign in from the top so it never crosses the bottom edge or the cards."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-06 02:41",
+   "changed": "the PAUSED sign drops in from above the screen and leaves upward (it rose from the bottom edge before)",
+   "saw": "Tom, covered at the chest by a small pink placeholder box, stands still while the blue fish monster takes a hit for 51, a pink box labelled PAUSED sign appears over the middle of the field, the fish throws its arms up and wails, settles back to its idle, and the sign slides up and away. Tom's poses: his own figure never changes (standing, arms down); the boxes over him read, in order: handheld up clip, Hold-on pose A, slam START clip, guard pose B, back-to-standing clip.",
+   "scores": {
+    "L1": 3,
+    "L2": 3,
+    "L3": 4,
+    "L7": 3,
+    "L8": 3,
+    "L9": 5,
+    "L10": 2
+   },
+   "lowest": 2,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L7, L8, L9, L10 under the bar two rounds running with no gain (L1 3 then 3, L2 3 then 3, L7 4 then 3, L8 3 then 3, L9 6 then 5, L10 2 then 2). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 3,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.99,
+     "why": "After the PAUSED box arrives the fish is not frozen: at 1.99 s it throws both fins up with its eyes shut and mouth wide open, and at 2.99 s it is back in its idle, so the screen reads as Tom hit it and a sign appeared, not as a pause. Nothing on screen stands for the giant handheld or its START button, and in the later moment a small blue ball and a white flash replace the sign and the static, so it reads as a generic counter shot.",
+     "fix": "Hold the target monster on one still frame of its idle (no hit reaction clip) from the slam until 5.2 s, and add a NOT FINAL box for the handheld turned toward the monster."
+    },
+    {
+     "id": "L2",
+     "score": 3,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.8,
+     "why": "In the move, sign, ring and camera punch land together at 1.28 s, but the fish's big wail at 1.5 to 2.5 s competes with the freeze and undoes it. In the later moment the payoff (sign drops back in, static burst) never appears: at 0.80 s the fish is a white silhouette with small squares and the largest thing on screen is a '110 DAMAGE' number.",
+     "fix": "In the later moment, replace the blue ball and white flash with the PAUSED sign stand-in and the static stand-in at 0.4 s; in the move, suppress the monster's hit reaction clip on the slam."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": -0.4,
+     "why": "The move itself is on time: 7.02 s long, sign and ring start at 1.28 s against 1.2 s planned, sign leaves at 5.8 s. The later moment fires late: at -0.40 s a blue '28' is already on Tom and his card reads 87 HP, so the monster's attack landed before the counter, which should play as the attack is declared.",
+     "fix": "Trigger the counter on the monster's declare beat, before its hit, so Tom still shows 115 HP when the sign drops."
+    },
+    {
+     "id": "L7",
+     "score": 3,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "The PAUSED sign box is 140 px tall (0.60 of Tom) and reads clearly, and the ring is 131 px. The giant handheld, the prop the move is about and planned at half Tom's height, has no stand-in at all: the only thing over Tom is a 93 px pose box (0.40 of him) covering his chest. In the later moment neither the sign nor the static burst is drawn.",
+     "fix": "Add a NOT FINAL box for the handheld at 0.5 of Tom (about 117 px) in front of his chest, START side facing the monster, and size the pose boxes to Tom's full height."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.0,
+     "why": "The PAUSED sign box hangs over the pond in the middle of the screen (center at about 51% of the width), roughly 120 px to the right of the fish's raised fin, not above the monster. At 1.49 s the ring sits touching the '51' number on the fish. In the later moment PAUSED is a small yellow pill above Tom's head, on the family side. Hand-to-START contact cannot be judged with no handheld stand-in.",
+     "fix": "Move the sign's center over the target monster (about x 190 of 951 for the big fish) with its bottom edge just above the helmet, below the turn bar, and offset the ring away from the damage number."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.0,
+     "why": "The sign box is drawn in front of the scenery and clear of everyone, and the pose box sits on Tom's chest above Rose's head, so what is drawn is layered correctly. The handheld, which must be in front of Tom covering his near hand, is not drawn, so the main layering question cannot be checked; the pose label text spills over Grace's cheek.",
+     "fix": "Add the handheld stand-in drawn in front of Tom's body and his near hand, and behind Rose."
+    },
+    {
+     "id": "L10",
+     "score": 2,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.4,
+     "why": "In the move the sign box is on screen 5 s, whole, and is cut by the top edge only on its exit slide. But the PAUSED pill named for 4.2 to 5.8 s does not show on the fish's plate (the icons at 4.20 s match those at 0.00 s), and in the later moment the PAUSED sign and static burst named on the sheet are not drawn at all (at 0.40 s only a blue ball crosses the field).",
+     "fix": "Make the later moment draw its sign stand-in (0.4 to 2.4 s) and static stand-in (0.4 to 1.1 s) in the real counter, and show the PAUSED pill on the monster's plate."
+    }
+   ]
+  }
+ ]
+}

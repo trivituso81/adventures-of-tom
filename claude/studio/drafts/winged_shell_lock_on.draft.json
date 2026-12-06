@@ -1,0 +1,689 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 7.0,
+   "contact": {
+    "sec": 1.2
+   },
+   "impactMs": 1200,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "in",
+     "clip": "tom_ho_in",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: the handheld comes up turned three quarters, his hand goes up high over START."
+    },
+    {
+     "id": "hold",
+     "clip": "tom_ho_hold",
+     "budget": 0.55,
+     "at": "home",
+     "pad": 0,
+     "action": "A held: Hold on! on the mouth swap."
+    },
+    {
+     "id": "slam",
+     "clip": "tom_ho_slam",
+     "budget": 0.25,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: the slam on START (also the counter's slam)."
+    },
+    {
+     "id": "guard",
+     "clip": "tom_ho_guard",
+     "budget": 4.6,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: It's paused! Nobody touch anything! on the mouth swap, then the watchful hold."
+    },
+    {
+     "id": "out",
+     "clip": "tom_ho_out",
+     "budget": 1.2,
+     "at": "home",
+     "pad": 0,
+     "action": "B to the standing pose: the handheld goes away."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.2
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": 1.2,
+      "do": "roll",
+      "asset": "tom/pausedsign",
+      "on": "foes_front",
+      "front": true,
+      "rest": [
+       0,
+       40
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 260,
+        "rot": 0,
+        "a": 1
+       },
+       {
+        "t": 0.22,
+        "x": 0,
+        "y": 0,
+        "rot": 6,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 0.42,
+        "x": 0,
+        "y": 0,
+        "rot": -4,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 0.6,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 4.6,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1
+       },
+       {
+        "t": 5.1,
+        "x": 0,
+        "y": 300,
+        "rot": 0,
+        "a": 1,
+        "ease": "in"
+       }
+      ]
+     },
+     {
+      "at": 1.2,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "target",
+      "h": 0.5,
+      "dur": 0.6
+     },
+     {
+      "at": 1.2,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.3,
+      "out": 0.35
+     },
+     {
+      "at": 1.2,
+      "do": "shake",
+      "dur": 0.15,
+      "amp": 5,
+      "curve": "jolt"
+     },
+     {
+      "at": 1.2,
+      "do": "freeze",
+      "ms": 400
+     },
+     {
+      "at": 1.2,
+      "do": "dim",
+      "amount": 0.3,
+      "in": 0.15
+     },
+     {
+      "at": 1.2,
+      "do": "sfx",
+      "sfx": "chime"
+     },
+     {
+      "at": 1.42,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 1.25,
+      "do": "status"
+     },
+     {
+      "at": 5.2,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.5
+     },
+     {
+      "at": 0,
+      "do": "pop",
+      "asset": "pose/0",
+      "on": "pad",
+      "hold": 0.4
+     },
+     {
+      "at": 0.4,
+      "do": "pop",
+      "asset": "pose/1",
+      "on": "pad",
+      "hold": 0.55
+     },
+     {
+      "at": 0.95,
+      "do": "pop",
+      "asset": "pose/2",
+      "on": "pad",
+      "hold": 0.25
+     },
+     {
+      "at": 1.2,
+      "do": "pop",
+      "asset": "pose/3",
+      "on": "pad",
+      "hold": 4.6
+     },
+     {
+      "at": 5.8,
+      "do": "pop",
+      "asset": "pose/4",
+      "on": "pad",
+      "hold": 1.2
+     }
+    ],
+    "objects": {
+     "tom/pausedsign": {
+      "name": "PAUSED sign",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.6
+      },
+      "words": "a classic grey game pause banner reading PAUSED",
+      "entry": "stage-tom-pausedsign"
+     },
+     "pose/0": {
+      "name": "clip: handheld up",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "POSE A: Hold on!",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: slam START",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "POSE B: guard",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip: to standing",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-4"
+     }
+    },
+    "anchors": {
+     "pad": [
+      8,
+      58
+     ]
+    },
+    "lasting": [
+     {
+      "while": "winged_shell",
+      "on": "carrier",
+      "do": "mark",
+      "then": {
+       "beat": "react",
+       "spark": false,
+       "also": [
+        {
+         "do": "roll",
+         "asset": "tom/pausedsign",
+         "on": "foes_front",
+         "front": true,
+         "rest": [
+          0,
+          40
+         ],
+         "keys": [
+          {
+           "t": 0,
+           "x": 0,
+           "y": 260,
+           "rot": 0,
+           "a": 1
+          },
+          {
+           "t": 0.22,
+           "x": 0,
+           "y": 0,
+           "rot": 5,
+           "a": 1,
+           "ease": "in"
+          },
+          {
+           "t": 0.45,
+           "x": 0,
+           "y": 0,
+           "rot": 0,
+           "a": 1,
+           "ease": "out"
+          },
+          {
+           "t": 1.4,
+           "x": 0,
+           "y": 0,
+           "rot": 0,
+           "a": 1
+          },
+          {
+           "t": 2.0,
+           "x": 0,
+           "y": 300,
+           "rot": 0,
+           "a": 1,
+           "ease": "in"
+          }
+         ],
+         "after": 0.4
+        },
+        {
+         "do": "paint",
+         "fx": "razzle-arc",
+         "on": "carrier",
+         "h": 0.7,
+         "dur": 0.7,
+         "tint": "#b98cff",
+         "after": 0.4
+        },
+        {
+         "do": "shake",
+         "dur": 0.2,
+         "amp": 7,
+         "axis": "x",
+         "curve": "jolt",
+         "after": 0.4
+        },
+        {
+         "do": "foe",
+         "on": "carrier",
+         "react": "knock",
+         "px": 16,
+         "after": 0.4
+        },
+        {
+         "do": "sfx",
+         "sfx": "thud",
+         "after": 0.4
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": [
+    {
+     "at": 1.2,
+     "do": "roll",
+     "asset": "tom/pausedsign",
+     "on": "foes_front",
+     "front": true,
+     "rest": [
+      0,
+      40
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": 0,
+       "y": 260,
+       "rot": 0,
+       "a": 1
+      },
+      {
+       "t": 0.22,
+       "x": 0,
+       "y": 0,
+       "rot": 6,
+       "a": 1,
+       "ease": "in"
+      },
+      {
+       "t": 0.42,
+       "x": 0,
+       "y": 0,
+       "rot": -4,
+       "a": 1,
+       "ease": "out"
+      },
+      {
+       "t": 0.6,
+       "x": 0,
+       "y": 0,
+       "rot": 0,
+       "a": 1,
+       "ease": "out"
+      },
+      {
+       "t": 4.6,
+       "x": 0,
+       "y": 0,
+       "rot": 0,
+       "a": 1
+      },
+      {
+       "t": 5.1,
+       "x": 0,
+       "y": 300,
+       "rot": 0,
+       "a": 1,
+       "ease": "in"
+      }
+     ]
+    },
+    {
+     "at": 1.2,
+     "do": "paint",
+     "fx": "racket-rings",
+     "on": "target",
+     "h": 0.5,
+     "dur": 0.6
+    },
+    {
+     "at": 1.2,
+     "do": "punch",
+     "zoom": 1.12,
+     "on": "target",
+     "in": 0.06,
+     "hold": 0.3,
+     "out": 0.35
+    },
+    {
+     "at": 1.2,
+     "do": "shake",
+     "dur": 0.15,
+     "amp": 5,
+     "curve": "jolt"
+    },
+    {
+     "at": 1.2,
+     "do": "freeze",
+     "ms": 400
+    },
+    {
+     "at": 1.2,
+     "do": "dim",
+     "amount": 0.3,
+     "in": 0.15
+    },
+    {
+     "at": 1.2,
+     "do": "sfx",
+     "sfx": "chime"
+    },
+    {
+     "at": 1.42,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 1.25,
+     "do": "status"
+    },
+    {
+     "at": 5.2,
+     "do": "dim",
+     "amount": 0,
+     "out": 0.5
+    },
+    {
+     "at": 0,
+     "do": "pop",
+     "asset": "pose/0",
+     "on": "pad",
+     "hold": 0.4
+    },
+    {
+     "at": 0.4,
+     "do": "pop",
+     "asset": "pose/1",
+     "on": "pad",
+     "hold": 0.55
+    },
+    {
+     "at": 0.95,
+     "do": "pop",
+     "asset": "pose/2",
+     "on": "pad",
+     "hold": 0.25
+    },
+    {
+     "at": 1.2,
+     "do": "pop",
+     "asset": "pose/3",
+     "on": "pad",
+     "hold": 4.6
+    },
+    {
+     "at": 5.8,
+     "do": "pop",
+     "asset": "pose/4",
+     "on": "pad",
+     "hold": 1.2
+    }
+   ],
+   "objects": {
+    "tom/pausedsign": {
+     "name": "PAUSED sign",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.6
+     },
+     "words": "a classic grey game pause banner reading PAUSED",
+     "entry": "stage-tom-pausedsign"
+    },
+    "pose/0": {
+     "name": "clip: handheld up",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "POSE A: Hold on!",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: slam START",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "POSE B: guard",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip: to standing",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-4"
+    }
+   },
+   "anchors": {
+    "pad": [
+     8,
+     58
+    ]
+   },
+   "lasting": [
+    {
+     "while": "winged_shell",
+     "on": "carrier",
+     "do": "mark",
+     "then": {
+      "beat": "react",
+      "spark": false,
+      "also": [
+       {
+        "do": "roll",
+        "asset": "tom/pausedsign",
+        "on": "foes_front",
+        "front": true,
+        "rest": [
+         0,
+         40
+        ],
+        "keys": [
+         {
+          "t": 0,
+          "x": 0,
+          "y": 260,
+          "rot": 0,
+          "a": 1
+         },
+         {
+          "t": 0.22,
+          "x": 0,
+          "y": 0,
+          "rot": 5,
+          "a": 1,
+          "ease": "in"
+         },
+         {
+          "t": 0.45,
+          "x": 0,
+          "y": 0,
+          "rot": 0,
+          "a": 1,
+          "ease": "out"
+         },
+         {
+          "t": 1.4,
+          "x": 0,
+          "y": 0,
+          "rot": 0,
+          "a": 1
+         },
+         {
+          "t": 2.0,
+          "x": 0,
+          "y": 300,
+          "rot": 0,
+          "a": 1,
+          "ease": "in"
+         }
+        ],
+        "after": 0.4
+       },
+       {
+        "do": "paint",
+        "fx": "razzle-arc",
+        "on": "carrier",
+        "h": 0.7,
+        "dur": 0.7,
+        "tint": "#b98cff",
+        "after": 0.4
+       },
+       {
+        "do": "shake",
+        "dur": 0.2,
+        "amp": 7,
+        "axis": "x",
+        "curve": "jolt",
+        "after": 0.4
+       },
+       {
+        "do": "foe",
+        "on": "carrier",
+        "react": "knock",
+        "px": 16,
+        "after": 0.4
+       },
+       {
+        "do": "sfx",
+        "sfx": "thud",
+        "after": 0.4
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

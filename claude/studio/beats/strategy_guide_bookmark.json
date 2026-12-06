@@ -4,77 +4,68 @@
  "who": "tom",
  "slot": "s2",
  "seconds": 5.0,
- "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: light Razzle hit (it leaves Dazzled) and Walkthrough (20% less Defense, 2 turns). The glare is the painted razzle-arc effect tinted highlighter yellow.",
- "idea": "Tom looks the monster up in a giant strategy guide, finds its weakness, and turns the page around so the highlighted page dazzles it.",
+ "note": "Tom's own sheet (his note on t-polish6-3, 2026-12-06 00:25), written in by polishloop6b (card c-polishloop6). His timings, line, faces and sizes: a 1990s paperback brick of a guide at 0.65 of his height, bristling with neon pink, green and yellow sticky tabs, chunky GUIDE lettering and a small controller icon on the cover, a pixel-grid dungeon map and one glowing neon-yellow highlighted block on the inside spread, held at chest and rib height so it never hides his mouth or chin; a 90 degree pivot so both the monster and the player see the glowing page; no reads-on beat. His Canvas blend into the reading pose and out of the reveal is a clip each by his answer of 2026-12-06 01:16 (rule E53), so the move has three clips. The guide is in the pictures and clips, not drawn by the game; its size is checked on the pictures. His audio note: the take is cut so this! lands on 2.6 s, after the silent pivot. The faces are big caricature expressions settled in the pictures (rule E32); joyful, geeky and earnest, never cold or cocky (rule E54). Rules: light Razzle hit, Dazzled and Defense down 20% for 2 turns. Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together).",
+ "idea": "Tom reads the monster's weakness out of a giant strategy guide, then swings the book round so its glowing highlighted page dazzles the monster.",
  "beat": {
   "kind": "joke",
-  "what": "He reads the monster its own weakness out of a strategy guide like homework, pauses, and on the word this flips the book round so the highlighted page blinds it",
-  "setup_at": 0.15,
-  "payoff_at": 2.8,
+  "what": "He reads the monster its own weakness out of a strategy guide like homework, pauses on weak to, and on this swings the book round so the highlighted page blinds it",
+  "setup_at": 0.5,
+  "payoff_at": 2.6,
   "room": 0.8
  },
  "line": {
-  "text": "Page forty-seven. You're weak to... this.",
-  "whose": "draft",
-  "at": 0.15,
-  "seconds": 2.9,
-  "pose": "holding the giant open guide in both hands and reading it, a finger running down the page",
-  "mouth": "mouth open and closed pictures of the reading pose, then of the turned book on this, swapped on the syllables of the take, ending closed at 3.05 s"
+  "text": "Page forty-seven. Weak to... this!",
+  "whose": "tom",
+  "at": 0.3,
+  "seconds": 2.6,
+  "pose": "the reading pose (the giant open guide at his chest, finger jabbing the page) for Page forty-seven. Weak to, silent through the pivot, then the reveal pose for this!",
+  "mouth": "mouth-oval swaps on the reading still on the syllables, closed on the pause and through the pivot, then the reveal still's big open grin on this! (the take is cut so this! lands on 2.6 s), ending in a closed toothy grin"
  },
  "beats": [
   {
    "n": 1,
    "at": 0.0,
-   "to": 0.6,
-   "name": "The guide",
-   "sees": "Tom opens a giant dog-eared strategy guide, half his height, stuck full of bookmarks, and starts reading out loud.",
-   "face": "brows raised, eyes down on the page, mouth opening on Page",
+   "to": 0.5,
+   "name": "Guide up",
+   "sees": "A quick white flash and Tom stands holding a massive, thick strategy guide, two thirds his height and bristling with neon sticky tabs, shut at his side; he snaps it open in both hands at chest height and jabs a finger at the page.",
+   "face": "wide focused eyes on the page, one brow cranked high, chin jutted forward, mouth opening on Page",
    "body": "clip"
   },
   {
    "n": 2,
-   "at": 0.6,
-   "to": 2.4,
+   "at": 0.5,
+   "to": 2.2,
    "name": "Weak to",
-   "sees": "He reads with a finger running down the page, says the page number like a teacher, then slows down on You're weak to and lets it hang.",
-   "face": "brows raised in concentration, eyes reading the page, then flicking up to the monster, mouth moving on the words",
+   "sees": "He reads out loud with his finger jabbing down the page, Page forty-seven, weak to, and stops on the pause.",
+   "face": "intense wide eyes on the page, one brow cranked high, chin jutted forward, mouth moving on the words, closed on the pause",
    "body": "hold"
   },
   {
    "n": 3,
-   "at": 2.4,
-   "to": 2.8,
-   "name": "The flip",
-   "sees": "He turns the open book round in both hands so its pages face the monster.",
-   "face": "one eyebrow up, eyes on the monster, mouth closed on the pause",
+   "at": 2.2,
+   "to": 2.6,
+   "name": "The pivot",
+   "sees": "His head snaps to the monster and he pivots his body a quarter turn, swinging the open guide round so its glowing neon-yellow page faces the monster and the player.",
+   "face": "head snapped to the monster, huge arched brow, eyes wide, mouth closed and poised",
    "body": "clip"
   },
   {
    "n": 4,
-   "at": 2.8,
-   "to": 3.6,
-   "name": "This",
-   "sees": "On this, a blaze of highlighter-yellow sparkle flashes off the page onto the monster with a jolt, the number pops, and the monster reels with its eyes dazzled.",
-   "face": "one eyebrow up, eyes on the monster, mouth saying this, then a closed smug smile",
+   "at": 2.6,
+   "to": 3.9,
+   "name": "THIS!",
+   "sees": "On this! a blast of highlighter-yellow glare shoots off the page onto the monster with a camera punch and a short shake, the damage number pops and the monster reels, dazzled, while Tom holds the book out in triumph.",
+   "face": "a huge triumphant open grin on this!, eyes wide, huge arched brow, then a big toothy grin held",
    "body": "hold",
    "sound": "a bright zing"
   },
   {
    "n": 5,
-   "at": 3.6,
-   "to": 4.3,
-   "name": "Bookmarked",
-   "sees": "He turns the book back toward himself and reads on, as if that boss is ticked off and the next one is already on the page.",
-   "face": "brows raised, eyes back on the page, mouth closed",
-   "body": "clip"
-  },
-  {
-   "n": 6,
-   "at": 4.3,
+   "at": 3.9,
    "to": 5.0,
-   "name": "Back to standing",
-   "sees": "He shuts the guide away and settles into his standing pose, with no jump.",
-   "face": "a small smug smile, mouth closed",
+   "name": "Stow",
+   "sees": "He lowers and shuts the giant guide back to his side in his standing pose, and a quick white flash takes it away, with no jump.",
+   "face": "a big pleased grin settling to neutral, mouth closed",
    "body": "clip"
   }
  ],
@@ -84,40 +75,55 @@
    "made": "paint",
    "h": 0.6,
    "layer": "front",
-   "from": 2.8,
-   "to": 3.5,
-   "where": "a flash from the open pages to the monster's face height, bursting over the monster, clear of the damage number and of the family in front of Tom",
-   "enters": "flashes off the page on the word this (razzle-arc, tinted highlighter yellow)",
-   "leaves": "plays out and fades",
-   "key": true
+   "from": 2.6,
+   "to": 3.3,
+   "where": "a blast from the open pages to the monster's face height, bursting over the monster, clear of the damage number and of the family in front of Tom",
+   "enters": "bursts off the page on this! (razzle-arc, tinted highlighter yellow)",
+   "leaves": "plays out and fades"
   }
  ],
  "polish": [
   {
-   "at": 2.8,
+   "at": 0.0,
+   "do": "flash",
+   "why": "a 0.1 s white flash puts the prop in his hand without a clip making it appear (rule E58)"
+  },
+  {
+   "at": 2.6,
    "do": "punch",
    "why": "the payoff: the camera snaps in on the dazzled monster"
   },
   {
-   "at": 2.8,
+   "at": 2.6,
    "do": "shake",
    "why": "a short jolt on the contact frame"
   },
   {
-   "at": 2.8,
+   "at": 2.6,
    "do": "paint",
-   "why": "the painted glare burst instead of a code-drawn flash (rule E12)"
+   "why": "the painted glare instead of a code-drawn flash (rule E12)"
+  },
+  {
+   "at": 4.85,
+   "do": "flash",
+   "why": "a 0.1 s white flash takes the prop away at the end (rule E58)"
   }
  ],
  "paid": [
   {
-   "what": "4 pictures of Tom (edits of his grey anchor): holding the giant open guide and reading it, a finger on the page (closed mouth); the same with his mouth open; the guide turned round to face the monster, held out in both hands (closed mouth); the same with his mouth open",
-   "est": 0.16
+   "what": "5 pictures of Tom (edits of his grey anchor): A, the reading pose, the giant tab-bristling guide open at his chest, a finger jabbing the page, chin forward, one brow cranked high (mouth closed); A with the mouth open (mouth only); B, the reveal after a quarter pivot, the open guide held out toward the monster with its glowing yellow page showing, head turned to the monster, huge arched brow, a big toothy grin; B with a big open grin (mouth only); S, his standing pose with the giant guide shut, held at his side (mouth closed)",
+   "est": 0.2
   },
   {
-   "what": "2 clips of 1.5 s with their cut-outs: standing pose to the open guide (played backward to put it away); the flip, reading to the guide turned round (played backward to turn it back)",
-   "est": 0.72
+   "what": "3 clips of 1.5 s with their cut-outs: S to A (the guide comes up and snaps open); A to B (the quarter pivot); B to S (the guide shuts and comes down; a flash takes it away)",
+   "est": 1.08
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 00:25",
+  "words": "Update Strategy-Guide Bookmark (Tom, Skill 2, 5.0s) on c-polishloop6 with these revisions, then go ahead with the free stand-in staging pass (still $0 paid spend until the Vibe card).",
+  "line_ok": true
+ }
 }

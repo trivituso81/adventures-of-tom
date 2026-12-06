@@ -1,0 +1,158 @@
+{
+ "move": "four_player_couch_co_op",
+ "rounds": [],
+ "animatic": [
+  {
+   "round": 1,
+   "when": "2026-12-06 02:14",
+   "changed": "first animatic of Tom's own sheet, with stand-in pose boxes",
+   "saw": "A pink box marked Leather couch slides in from the left edge across the fish and parks behind Grace and Tom, the whole screen washes green, magenta, yellow and teal while Tom stands still, then PARTY STAR! in gold letters and a pink box marked Party Star appear over the family, the monster gets a white-gold burst and a damage number under a SENSORY OVERLOAD! banner, and the couch box slides back left into the middle of the field and vanishes. Tom's distinct poses: one only, 'standing arms down' (the painted idle Tom is unchanged all 7 s; only the label on the small pink box over his chest changes: controller up, Pose A challenge, drop to mash, B/B2 mashing, victory pop, Pose C Party Star, to standing).",
+   "scores": {
+    "L1": 3,
+    "L2": 4,
+    "L3": 5,
+    "L7": 5,
+    "L8": 3,
+    "L9": 6,
+    "L10": 4
+   },
+   "lowest": 3,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "At 1.40 s, the start of the mash, Tom stands in his idle pose with arms at his sides and no controller; his stand-in is a 93 px box (0.40 of his height) over his chest and belly only, so the painted idle Tom shows fully around it and nothing reads as a challenge, a controller or mashing. A stranger would say 'colours flashed and a gold PARTY STAR! zapped the monster', not 'Tom turned the fight into a game night and mashed his way to Party Star'; no controller is drawn, so E56 (buttons facing the viewer) cannot be checked.",
+     "fix": "Draw each pose stand-in at Tom's full height (233 px) and hide the idle Tom while it shows, with a controller box in his hands sized and placed as in pictures A, B and C, so the challenge, the hunch and the victory pop show as three different shapes."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.01,
+     "why": "The payoff lands on screen: at 3.47 s PARTY STAR! slams in and at 4.01 s the fish has eyes shut, mouth open, a white-gold burst on its mouth and an 18, and 3 s of room follow. The setup does not show (Tom never hunches or mashes, and at 2.51 and 3.01 s the whole field is washed flat green and then magenta), and a second gold plate, SENSORY OVERLOAD!, sits top left beside PARTY STAR! from about 3.7 to 5.4 s with OVERLOAD and DAZZLED pills, so two headlines compete for the payoff.",
+     "fix": "Hide or delay the SENSORY OVERLOAD! banner until PARTY STAR! has faded (after 5.6 s), so PARTY STAR! is the one headline on screen during the payoff."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.01,
+     "why": "The five beats start within 0.05 s of 0, 1.4, 3.4, 5.4 and 6.3 s and the move runs 7.02 s, so the length is filled. But the couch box is still parked at 5.49 s, only starts leaving at about 5.7 s, and at 6.01 s is in the middle of the field moving left before it disappears at 6.24 s; the turn order portraits at the top are identical at 5.01 and 6.01 s, so no turn-bar boost shows at 5.4 s; and in the trio fight the bursts land on both mud blobs in the same frame instead of one after another a tenth of a second apart.",
+     "fix": "Start the couch exit at 5.4 s, stagger the paint bursts 0.1 s apart from the nearest monster to the farthest, and show the slowest family portrait moving up the turn bar at 5.4 s."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "The couch box is about 187 px tall and 187 px wide, a square that spans only Grace and Tom (from Grace's left side to Tom's right arm), with Rose and Deedee standing outside it, so it would read as an armchair, not a long couch the whole family sits on. The Party Star box (183 px) and the PARTY STAR! letters (about 58 px tall, 0.25 of Tom) read clearly; the oversized controller has no box at all, so its size cannot be judged.",
+     "fix": "Widen the couch box to run behind all four family members (about 300 px wide at this size) and lower it to a couch's proportions, and add a controller box at least 0.5 of Tom's height."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "At 0.00 s the couch box stands in the open dirt halfway between the fish and the family, having entered from the left screen edge over the fish, and it then slides right to the family; at rest its bottom edge sits about 15 px below Grace's feet, so it is drawn behind her but stands in front of her floor line. In the trio fight at 3.99 s the bursts and 22s land on the two mud blobs and the mosquito swarm on the far left gets no burst and no number; no controller is drawn, so hand contact cannot be judged.",
+     "fix": "Bring the couch in from the right screen edge and stop it with its bottom edge about 20 px above Grace's feet (behind everyone's floor line), and put a paint burst on every monster of the row, the swarm included."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.4,
+     "why": "At rest the couch box is correctly behind Grace and Tom (their bodies hide most of its label), and the star, the words and the bursts are in front of everything. But during the punch at 3.40 s the Party Star box runs under the 1x button at the top right, and on its entry the couch box is drawn over the fish's tail; with no controller box, which side of the hands the controller is on cannot be judged.",
+     "fix": "Enter the couch from the right edge behind the family so it never crosses in front of the monster, and keep the star box below and left of the 1x and Exit buttons during the punch."
+    },
+    {
+     "id": "L10",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.4,
+     "why": "At 3.40 s the camera punch shoves the family right: Deedee is cut down to a sliver at the right edge (half her body is still cut at 4.01 s), the '!' of PARTY STAR! runs off the right edge, and the Party Star box touches the top edge and sits under the 1x button. For the whole move the couch, the set piece the move is named for, is parked behind Grace and Tom with about two thirds of it hidden by them, and at 6.24 s it vanishes in the middle of the field instead of sliding off an edge or fading.",
+     "fix": "Center the punch on the middle of the field (or lower its zoom) so the family, the star box and PARTY STAR! stay whole on screen, and slide the couch out past the right edge instead of cutting it off mid-field."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-06 02:26",
+   "changed": "the couch comes in from the right edge behind the family and leaves the same way",
+   "saw": "Pink stand-in boxes appear over Grace and Tom, the whole field flashes purple, teal, yellow and green, then a box marked Party Star and big gold PARTY STAR! letters pop up top right while the blue fish monster gets a white flash, takes 18, throws its arms up with its mouth open, and everything settles back to how it started. Tom's poses: Tom's own figure never changes in any frame, one pose only: standing, arms down. The pose stand-in boxes over his chest carry labels instead (controller up, POSE A challenge, drop to mash, B/B2 mashing, victory pop, POSE C Party Star, to standing), and with the couch box's label laid over them they are hard to read at 951 x 648.",
+   "scores": {
+    "L1": 4,
+    "L2": 5,
+    "L3": 6,
+    "L7": 6,
+    "L8": 4,
+    "L9": 3,
+    "L10": 5
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L9 under the bar two rounds running with no gain (L9 6 then 3). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "The couch stand-in is a 188 x 188 px square that sits over Grace and Tom only, and Rose and Deedee are outside it, so it reads as a box over two people, not a couch behind the family. No stand-in for the oversized controller is drawn anywhere, and the couch label (Lea.. co.. N..) is printed on top of the pose label, so neither can be read. A stranger gets 'colour flashes, then PARTY STAR! and the monster is hit', not 'couch game night, Tom mashes a controller and wins'.",
+     "fix": "Make the couch stand-in span the whole family row (Grace's left edge to Deedee's right edge, about 340 px wide, same 0.80 height) and add a stand-in box for the oversized controller in Tom's hands with its own readable label."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "The payoff lands: at 3.4 s the PARTY STAR! letters and star box pop in, and by 4.0 s the monster shows a white burst, the 18 and an open-mouthed recoil, with about a second of room after. But at 4.0 s a second gold title, SENSORY OVERLOAD!, sits at the top centre with its right end overlapping the star box, plus OVERLOAD and DAZZLED pills, so two sets of big words compete with PARTY STAR!; and the setup does not read because the couch and controller are not visible as such (see L1).",
+     "fix": "Hold the SENSORY OVERLOAD! banner until PARTY STAR! has faded (after 5.6 s), so PARTY STAR! is the only title during the payoff."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.4,
+     "why": "The move runs 7.02 s, the couch is parked by about 0.5 s, the mash box starts at 1.37 s, the star at 3.37 s, the burst at 3.59 s, the couch leaves 5.4 to 6.2 s and the settle runs 6.29 to 6.97 s, all near their seconds. But at 5.4 s the turn order portraits at the top are in the same order as at 0.0 s, so the turn-bar boost beat shows nothing, and the party-light washes between 1.6 and 3.4 s come at uneven gaps (about 0.3 to 0.5 s) rather than clearly faster and faster.",
+     "fix": "Show the turn-bar boost at 5.4 s: move the slowest family member's portrait forward in the top turn order (with a short slide) during the beat."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "Heights are right: the couch box is 187 px (0.80 of Tom's 233 px), the star box about 0.7 to 0.8, the PARTY STAR! letters about 67 px (0.29), the painted bursts 172 px. The couch is far too narrow: its box is about 188 px wide, as wide as Grace and Tom together, when it has to stretch behind all four family members.",
+     "fix": "Widen the couch stand-in to about 340 px at 951 x 648 (behind all four) and keep its 0.80 height."
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 4.01,
+     "why": "In the three-monster fight the white bursts land on the two brown sprouts only; the flying mosquito swarm on the far left, which has its own HP bar, gets no burst at 4.01 s or 4.51 s and does not react, and each sprout's 22 is half covered by its burst. The couch box's bottom edge sits below Grace's feet, so it stands in front of her rather than on the grass behind the row, and there is no controller stand-in for Tom's hands to touch.",
+     "fix": "Add a razzle-arc burst on the mosquito swarm 0.1 s after the second sprout's, and place each burst beside its damage number rather than over it."
+    },
+    {
+     "id": "L9",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "The couch box is drawn on top of Grace and Tom: both are tinted pink inside it from about 0.5 s to 5.4 s, and while it slides in (0.3 to 0.5 s) and out (trio 5.99 s) it tints Deedee and Rose too. As a real picture it would cover Grace's whole body and Tom from the shoulders down for most of the move.",
+     "fix": "Draw the couch on the layer behind the family (under all four actors) instead of over them."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.4,
+     "why": "The camera punch at 3.4 s pushes the family to the right edge: Deedee is cut down to an arm and a shoe, and the Party Star box runs off the top edge with no top border showing; at 3.48 s the ! of PARTY STAR! touches the right edge. Nothing is hidden behind a panel, the couch is cut only while sliding in, and the 0.25 to 0.30 s pose boxes are clip stand-ins, not props.",
+     "fix": "Make the punch smaller (or anchor it nearer the screen centre) so Deedee, the star box's top edge and the full PARTY STAR! letters stay inside the frame at 3.4 to 3.6 s."
+    }
+   ]
+  }
+ ]
+}

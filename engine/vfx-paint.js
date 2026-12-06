@@ -6,9 +6,13 @@
 // Blend: `add` pictures glow (drawn with lighter), `normal` ones (water, solid objects) are drawn as they are. A tint (a hex colour) is made once per picture and colour (the picture's own light keeps its shape, the hue changes).
 const VP_IMG={}, VP_TINT={};
 function vpLoad(id){ const D=typeof VFXPAINT_DATA!=='undefined'&&VFXPAINT_DATA[id]; if(!D) return null; let r=VP_IMG[id];
-  if(!r){ r=VP_IMG[id]={img:new Image(),ready:false,fail:false}; r.img.onload=()=>{ r.ready=true; }; r.img.onerror=()=>{ r.fail=true; }; r.img.src=D.src+'?v='+VFXPAINT_V; }
+  if(!r){ r=VP_IMG[id]={img:new Image(),ready:false,fail:false,tints:[]};
+    // polishloop6b: the sheet is decoded (and its tinted copies made) before it counts as ready, so the first frame that draws it never stalls the page (a first burst showed 0.1 to 0.25 s late in a real fight)
+    r.img.onload=()=>{ const done=()=>{ r.ready=true; for(const hex of r.tints) try { vpTinted(id,hex); } catch(e) {} }; if(r.img.decode) r.img.decode().then(done,done); else done(); };
+    r.img.onerror=()=>{ r.fail=true; }; r.img.src=D.src+'?v='+VFXPAINT_V; }
   return r.ready?r.img:null; }
-function vpPreload(ids){ for(const id of ids||[]) vpLoad(id); }
+// ids: the effects a move will draw; tints: [{id, hex}], the tinted copies it will draw, made as soon as the sheet is ready instead of on the frame of the burst
+function vpPreload(ids,tints){ for(const id of ids||[]) vpLoad(id); for(const t of tints||[]) { if(!t||!t.hex||!vpLoad(t.id)&&!VP_IMG[t.id]) continue; const r=VP_IMG[t.id]; if(!r.tints.includes(t.hex)) r.tints.push(t.hex); if(r.ready) try { vpTinted(t.id,t.hex); } catch(e) {} } }
 // which painted pictures each library effect needs (so a cue loads them when it is armed). vfxpaint3: every library effect but the three projectile engines and Michael's sprint has one.
 const VP_NEEDS={vfx_core_clobber_impact:['clobber-impact'],vfx_core_sizzle_wave:['sizzle-wave','clobber-impact'],vfx_core_drench_splash:['drench-splash'],vfx_core_razzle_beam_arc:['razzle-arc'],vfx_core_racket_rings:['racket-rings'],
   vfx_core_detonation_pops:['detonation-pops'],vfx_core_composure_break:['composure-break'],vfx_core_heal_cleanse:['heal-cleanse'],vfx_core_shield_ward:['shield-ward'],vfx_core_timeline_chevrons:['timeline-chevrons','status-badges'],

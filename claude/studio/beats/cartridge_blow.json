@@ -4,112 +4,118 @@
  "who": "tom",
  "slot": "s1",
  "seconds": 5.0,
- "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: standard Racket hit, 40% stronger if Tom took or blocked a hit since his last turn. The dust cloud is a new painted effect; PFFFFT is storybook lettering.",
- "idea": "Tom swears blowing into a game cartridge works, gives his giant cartridge one blow, and a huge cloud of dust blasts across and engulfs the monster.",
+ "note": "Tom's own sheet (his note on t-polish6-2, 2026-12-06 00:14), written in by polishloop6b (card c-polishloop6). His timings, line, faces, things and sizes. His Canvas blend into and out of standing is a clip each by his answer of 2026-12-06 01:16 (rule E53): the cartridge comes round from behind his back to his chest, and goes back the same way, so the move has four clips and one more picture (the chest hold). His question on the burst, answered: the dusty burst is the painted clobber-impact effect the game already has, tinted dusty grey, so it costs nothing. The cartridge is held at chest height whenever he speaks, so it never hides his mouth (his note). Gamer Geek is joyful, geeky, earnest and childlike, never cold or cocky (rule E54). Rules: standard Racket hit, 40% stronger if Tom took or blocked a hit since his last turn. Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together).",
+ "idea": "Tom blows into a giant game cartridge, a huge cloud of dust blasts across and swallows the monster, and he coughs, 1989 dust.",
  "beat": {
   "kind": "joke",
-  "what": "He insists the old cartridge-blowing trick always works, and one deadpan blow fires a ridiculous cloud of dust that flattens the monster",
-  "setup_at": 0.15,
-  "payoff_at": 2.75,
-  "room": 0.85
+  "what": "One big blow into an old game cartridge fires a ridiculous cloud of dust that flattens the monster, and the dust that drifts back makes him cough",
+  "setup_at": 0.0,
+  "payoff_at": 1.3,
+  "room": 0.8
  },
  "line": {
-  "text": "Trust me. This always works.",
-  "whose": "draft",
-  "at": 0.15,
-  "seconds": 1.9,
-  "pose": "holding the giant cartridge up by his face with both hands, slot end at his mouth, eyes on the audience over the top of it",
-  "mouth": "mouth open and closed pictures of the held pose swapped on the syllables of the take, ending closed before he puffs his cheeks"
+  "text": "1989 dust...",
+  "whose": "tom",
+  "at": 2.5,
+  "seconds": 1.6,
+  "pose": "the lowered chest-height hold, cartridge in both hands under his chin, mouth fully visible, a dusty squint",
+  "mouth": "mouth-oval swaps on the cough and the syllables, pixel-locked to the lowered dusty-squint still, ending closed",
+  "late_why": "Tom's design: no setup line before the blow (the cartridge would hide his mouth); the line is the dry punchline after the cough, said once the cartridge is lowered and his mouth is clear"
  },
  "beats": [
   {
    "n": 1,
    "at": 0.0,
-   "to": 0.6,
+   "to": 0.5,
    "name": "Cartridge up",
-   "sees": "Tom brings up a giant grey game cartridge, half his height, in both hands and sets its slot end at his mouth, already talking.",
-   "face": "brows raised and certain, eyes on the audience over the top of the cartridge, mouth opening on Trust",
+   "sees": "A quick white flash and Tom stands holding a giant grey game cartridge, half his height, low in front of him; he raises it to his chest and sideways to his mouth, its slot end angled toward the monster.",
+   "face": "brows knit, eyes focused on the monster, mouth closed",
    "body": "clip"
   },
   {
    "n": 2,
-   "at": 0.6,
-   "to": 2.15,
-   "name": "This always works",
-   "sees": "He holds the cartridge by his face and says it always works, glancing out at the audience over the top of it like a man who has done this a thousand times.",
-   "face": "brows raised and certain, eyes on the audience over the cartridge, mouth moving on the words, then closed",
-   "body": "hold"
+   "at": 0.5,
+   "to": 1.3,
+   "name": "PFFFFT",
+   "sees": "He puffs his cheeks and gives the slot one big blow; at 0.7 s a giant painted cloud of grey dust bursts out of the far end of the cartridge with PFFFFT riding on it, and rolls across the field toward the monster.",
+   "face": "cheeks puffed round, eyes shut tight, brows up",
+   "body": "clip",
+   "sound": "a long PFFFFT and a rush of air"
   },
   {
    "n": 3,
-   "at": 2.15,
-   "to": 2.75,
-   "name": "PFFFFT",
-   "sees": "He puffs his cheeks and gives the slot one big blow; a huge painted cloud of grey dust bursts out of the far end of the cartridge and billows across the field above the family's heads, with PFFFFT in storybook letters riding on it.",
-   "face": "cheeks puffed round, eyes shut tight, brows up",
-   "body": "clip",
-   "sound": "a long PFFFFT of air"
-  },
-  {
-   "n": 4,
-   "at": 2.75,
-   "to": 3.6,
+   "at": 1.3,
+   "to": 2.1,
    "name": "Dusted",
-   "sees": "The cloud swallows the monster with a jolt and a painted burst, the damage number pops, and the monster is knocked back a step while the dust drifts off it.",
-   "face": "cheeks still puffed round, eyes shut tight, brows up, frozen mid-blow while the monster is engulfed",
-   "body": "hold",
-   "sound": "a thump inside the cloud"
-  },
-  {
-   "n": 5,
-   "at": 3.6,
-   "to": 4.4,
-   "name": "Good as new",
-   "sees": "He lets his cheeks down and opens his eyes, back to holding the cartridge at his mouth, as pleased as if it is now cleaner than the day he bought it.",
-   "face": "cheeks down, brows raised, eyes on the audience over the cartridge, a closed pleased smile",
+   "sees": "The cloud swallows the monster with a camera punch, a hard shake and a dusty painted burst, the damage number pops and the monster is knocked back a step, while a little dust drifts back toward Tom.",
+   "face": "cheeks deflating, eyes squinting",
    "body": "clip"
   },
   {
-   "n": 6,
-   "at": 4.4,
+   "n": 4,
+   "at": 2.1,
+   "to": 4.3,
+   "name": "Cough",
+   "sees": "A small wisp of the dust drifts past Tom's face; holding the cartridge low at his chest with his mouth clear, he gives a dry cough and says 1989 dust.",
+   "face": "a dusty squint, brows pinched, mouth coughing then moving on the words, then closed",
+   "body": "hold",
+   "sound": "a dry cough"
+  },
+  {
+   "n": 5,
+   "at": 4.3,
    "to": 5.0,
-   "name": "Back to standing",
-   "sees": "He puts the cartridge away and settles into his standing pose, with no jump.",
-   "face": "a small pleased smile, mouth closed",
+   "name": "Settle",
+   "sees": "He lowers the cartridge back to his standing pose, holding it low, and a quick white flash takes it away, with no jump.",
+   "face": "a dry grimace, mouth closed",
    "body": "clip"
   }
  ],
  "things": [
   {
    "name": "the dust cloud",
+   "asset": "tom/dustcloud",
    "made": "picture",
    "h": 0.9,
    "layer": "front",
-   "from": 2.25,
-   "to": 3.6,
-   "where": "bursts from the far end of the cartridge at his face height and grows as it travels across the field, above the heads of the family in front of him, to cover the monster",
-   "enters": "bursts out of the cartridge on the blow and rolls across in about half a second, growing",
-   "leaves": "thins and drifts off the monster, fading by 3.6 s",
+   "from": 0.7,
+   "to": 2.1,
+   "where": "bursts from the far end of the sideways slot at his mouth height and grows as it rolls across the field, above the heads of the family in front of him, to cover the monster",
+   "enters": "bursts out of the cartridge on the blow (0.7 s) and reaches the monster at 1.3 s, growing",
+   "leaves": "thins and drifts off the monster, gone by 2.1 s",
    "key": true
+  },
+  {
+   "name": "the dust wisp",
+   "asset": "tom/dustcloud",
+   "made": "have",
+   "h": 0.2,
+   "layer": "front",
+   "from": 2.1,
+   "to": 2.7,
+   "where": "a small copy of the same cloud picture drifting past Tom's face, clear of his mouth",
+   "enters": "drifts in from the monster's side at 2.1 s",
+   "leaves": "fades past his face by 2.7 s, just before the line",
+   "flight": true
   },
   {
    "name": "PFFFFT",
    "made": "words",
    "h": 0.25,
    "layer": "front",
-   "from": 2.2,
-   "to": 3.4,
+   "from": 0.65,
+   "to": 1.9,
    "where": "riding on the front of the dust cloud, fully on screen and clear of the turn bar",
    "enters": "pops in with the blow",
    "leaves": "fades with the cloud"
   },
   {
-   "name": "the dust burst on the monster",
+   "name": "the dusty burst",
    "made": "paint",
    "h": 0.45,
    "layer": "front",
-   "from": 2.75,
-   "to": 3.2,
+   "from": 1.3,
+   "to": 1.75,
    "where": "on the monster where the cloud hits, clear of the damage number",
    "enters": "pops on the frame the cloud arrives (clobber-impact, tinted dusty grey)",
    "leaves": "plays out and fades"
@@ -117,34 +123,50 @@
  ],
  "polish": [
   {
-   "at": 2.75,
-   "do": "punch",
-   "why": "the payoff: the camera jolts in on the monster inside the cloud"
+   "at": 0.0,
+   "do": "flash",
+   "why": "a 0.1 s white flash puts the prop in his hand without a clip making it appear (rule E58)"
   },
   {
-   "at": 2.75,
+   "at": 1.3,
+   "do": "punch",
+   "why": "the payoff: the camera punches in on the monster inside the cloud"
+  },
+  {
+   "at": 1.3,
    "do": "shake",
    "why": "a hard jolt as the dust hits"
   },
   {
-   "at": 2.75,
+   "at": 1.3,
    "do": "paint",
    "why": "a painted burst on the contact frame (rule E36)"
+  },
+  {
+   "at": 4.85,
+   "do": "flash",
+   "why": "a 0.1 s white flash takes the prop away at the end (rule E58)"
   }
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): holding the giant cartridge at his mouth, eyes on the audience over the top of it (closed mouth); the same with his mouth open; cheeks puffed, eyes shut, blowing into the slot",
-   "est": 0.12
+   "what": "5 pictures of Tom (edits of his grey anchor): R, the giant grey cartridge held sideways at his chest in both hands, brows knit; P, cheeks puffed round, eyes shut, blowing across the sideways slot at his mouth; D, the cartridge lowered under his chin, mouth clear, a dusty squint (mouth closed); D with the mouth open (mouth only); S, his standing pose holding the giant grey cartridge low in front of him in both hands (mouth closed)",
+   "est": 0.2
   },
   {
-   "what": "2 clips of 1.5 s with their cut-outs: standing pose to the cartridge at his mouth (played backward to put it away); the blow, held cartridge to puffed cheeks (played backward to lower it)",
-   "est": 0.72
+   "what": "4 clips of 1.5 s with their cut-outs: S to R (the cartridge comes up to his chest); R to P (up to his mouth and the blow); P to D (cheeks down, cartridge lowered, the squint); D to S (the cartridge comes down; a flash takes it away)",
+   "est": 1.44
   },
   {
    "what": "the dust cloud: one painted picture of a big billowing cloud of grey game dust",
    "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 00:14",
+  "words": "Update Cartridge Blow (Tom, Skill 1, 5.0s) on c-polishloop6 to this revised action-first version, then go ahead with the free stand-in staging pass (still $0 paid spend until the Vibe card).",
+  "line_ok": true
+ }
 }

@@ -921,7 +921,7 @@ function b3xTakeEnd(out) {
 }
 const b3xTakeOn=()=>!!B3X.take;
 // A move starts: its painted effects are asked for (a picture not loaded draws nothing), and the run notes the kit's clock so its extra seconds can be read at the end.
-function b3xBegin(steps,run) { try { run.x0=B3X.extra; if(typeof vpPreload==='function') vpPreload(steps.filter(s=>s.do==='paint'&&s.fx).map(s=>s.fx)); } catch(e) {} }
+function b3xBegin(steps,run) { try { run.x0=B3X.extra; if(typeof vpPreload==='function') vpPreload(steps.filter(s=>s.do==='paint'&&s.fx).map(s=>s.fx),steps.filter(s=>s.do==='paint'&&s.fx&&s.tint).map(s=>({id:s.fx,hex:s.tint}))); } catch(e) {} }
 // A move ends: nothing of the kit outlives it (the clock runs at full speed again, the panels come back).
 function b3xEnd() { B3X.rate=null; B3X.impact=null; B3X.punch=null; if(B3X.take) b3xTakeEnd(.3); }
 function b3xReset() { B3X.rate=null; B3X.impact=null; B3X.punch=null; B3X.paints=[]; B3X.log=[]; if(B3X.take) b3xTakeEnd(.05); try { const app=document.getElementById('b3-app'); if(app) app.classList.remove('b3x-take','b3x-out'); } catch(e) {} }

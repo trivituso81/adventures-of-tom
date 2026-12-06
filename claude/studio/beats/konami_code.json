@@ -4,112 +4,128 @@
  "who": "tom",
  "slot": "cap",
  "seconds": 10.0,
- "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: heavy Razzle hit on every monster, 2 Composure pips each, 15% more crit chance per Prime. The line is the take already in the game (lines.js konami_code); it is marked a draft because nothing records that it is Tom's wording. The engine adds the 1 s banner before second 0. The ten button icons and the wave are new pictures; +30 LIVES is storybook lettering.",
- "idea": "Tom punches the Konami Code into his giant controller, each button pops up on screen, and a giant rainbow wave of game static sweeps every monster.",
+ "note": "Tom's own sheet (his note on t-polish6-6, 2026-12-06 01:11, the sky-dropped floor controller version), written in by polishloop6b (card c-polishloop6). His timings, line, faces, things and sizes; the ten icons in two rows inside the top black bar (eight arrows, then B and A a little bigger). By his answer of 2026-12-06 01:16 (rule E53) the hops are clips, not a still moved in code: one hop clip (one-foot balance A to its landing A2) played forward and back for the ten hops while the game carries him from pad to pad, the way the run video is carried across the field; the hop onto the controller and the move back into standing are clips too, so the move has four clips and one more picture. The mouth on the hops is a mouth-open copy of the hop clip made for free (tools/clip-bake/mouth_open.py), swapped on each word. The white flash at 9.85 s only clears the controller and returns him to his spot; he is already standing. The floor controller is about twice as wide as it is tall on screen. Joyful, eager and beaming, never cold or cocky (rule E54). Rules: heavy Razzle hit on every monster, 2 Composure pips off each.",
+ "idea": "A giant controller drops from the sky, Tom hops the Konami Code across its buttons, and a rainbow wave of game static flattens every monster.",
  "beat": {
   "kind": "epic",
-  "what": "After the last button of the famous cheat code and one breath of silence, the whole screen erupts in a rainbow wave that flattens every monster, and +30 LIVES pops over Tom",
-  "setup_at": 0.8,
+  "what": "He hops the famous cheat code button by button on a giant controller, and after one breath of silence the whole screen erupts in a rainbow wave that flattens every monster, then +30 LIVES",
+  "setup_at": 0.9,
   "payoff_at": 5.0,
-  "room": 1.0
+  "room": 2.0
  },
  "line": {
   "text": "Up, up, down, down, left, right, left, right, B, A!",
-  "whose": "draft",
-  "at": 0.8,
-  "seconds": 3.6,
-  "pose": "holding the giant controller up at his chest in both hands, thumbs on the buttons, leaning in like it's the last level",
-  "mouth": "mouth open and closed pictures of the leaning pose swapped on the syllables of the take, ending closed at 4.4 s",
-  "late_why": "the takeover sets the dark TV glow and he raises the controller first, so the first button lands in a quiet screen"
+  "whose": "tom",
+  "at": 0.9,
+  "seconds": 3.7,
+  "pose": "hopping on one foot from pad to pad of the floor controller, arms out for balance, about 0.37 s a hop, one word a hop",
+  "mouth": "a mouth-open copy of the hop clip swapped on each word, closed after A",
+  "late_why": "Tom's design: the controller drops and he hops onto its D-pad first (0 to 0.9 s); each word is said as he lands on its button"
  },
  "beats": [
   {
    "n": 1,
    "at": 0.0,
-   "to": 0.8,
-   "name": "Takeover",
-   "sees": "After the 1 second banner the fight's panels fade, black bars close in, the field goes dark with a blue TV glow, and Tom raises his giant controller in both hands.",
-   "face": "brows down in focus, eyes locked on the monsters, mouth closed",
-   "body": "clip"
+   "to": 0.9,
+   "name": "Controller drop",
+   "sees": "After the 1 second banner the fight's panels fade, black bars close in and the field goes dark with a blue TV glow; a giant retro controller drops from the sky onto the grass with a thud and a shake at 0.5 s, and Tom hops onto its D-pad.",
+   "face": "wide eager eyes, an excited grin, mouth closed",
+   "body": "clip",
+   "sound": "a whistle down, then a thud"
   },
   {
    "n": 2,
-   "at": 0.8,
+   "at": 0.9,
    "to": 4.6,
-   "name": "The code",
-   "sees": "He thumbs the code and says each button as he presses it, and with every word a big painted button icon pops into a row across the top of the screen: up, up, down, down, left, right, left, right, B, A.",
-   "face": "brows down in total focus, eyes on the controller then the monsters, mouth moving on each word, closed after A",
+   "name": "Hopscotch code",
+   "sees": "Tom hops on one foot from button to button across the floor controller, saying each one as he lands; each pad lights up under his shoe and its big painted icon pops into two rows across the top of the screen.",
+   "face": "a concentrated geeky grin, arms out for balance, mouth moving on each word, closed after A",
    "body": "clip",
-   "sound": "a click for every button"
+   "sound": "a click on each landing"
   },
   {
    "n": 3,
    "at": 4.6,
    "to": 5.0,
-   "name": "Breath",
-   "sees": "Everything holds still for a breath, and the ten icons flash gold together.",
-   "face": "brows down in focus, eyes on the monsters, mouth closed, still leaning in",
-   "body": "hold",
-   "sound": "the code-accepted chime"
+   "name": "Gold flash",
+   "sees": "Everything holds still for a breath with Tom balanced on A, and the ten icons and the floor controller flash gold together.",
+   "face": "wide expectant eyes, mouth closed",
+   "body": "hold"
   },
   {
    "n": 4,
    "at": 5.0,
    "to": 7.0,
    "name": "The wave",
-   "sees": "A giant rainbow wave of game static bursts out from Tom and rolls across the whole field over every monster: the screen flashes, the camera punches in, half a second goes slow, the ground rumbles and the numbers pop on every monster.",
-   "face": "brows down in focus, eyes on the monsters, mouth closed, still leaning in over the controller",
-   "body": "hold",
-   "sound": "a roaring rush of static"
+   "sees": "A giant rainbow wave of game static bursts off the floor controller and rolls across every monster: the screen flashes to negative, the camera punches in, half a second goes slow, the ground rumbles and the numbers pop on every monster, and Tom springs off one foot into a victory pose as the wave crests.",
+   "face": "wide-eyed delight turning into victory",
+   "body": "clip"
   },
   {
    "n": 5,
    "at": 7.0,
-   "to": 8.4,
+   "to": 8.8,
    "name": "+30 LIVES",
-   "sees": "As the wave fades, +30 LIVES pops over Tom in gold storybook letters and he straightens up with one slow, satisfied nod, lowering the controller a little.",
-   "face": "chin up, one eyebrow up, eyes on the audience, a closed smug smile",
-   "body": "clip"
-  },
-  {
-   "n": 6,
-   "at": 8.4,
-   "to": 9.4,
-   "name": "Return",
-   "sees": "The button icons fade, the bars open, the light comes back and the fight's panels return.",
-   "face": "chin up, one eyebrow up, eyes on the audience, a closed smug smile",
+   "sees": "+30 LIVES pops in gold storybook letters above Tom, who stands on top of the controller in a joyful two-arm victory pose.",
+   "face": "a huge beaming open-mouth grin, wide sparkling eyes, brows high",
    "body": "hold"
   },
   {
-   "n": 7,
-   "at": 9.4,
+   "n": 6,
+   "at": 8.8,
    "to": 10.0,
-   "name": "Back to standing",
-   "sees": "He lowers the controller and puts it away into his standing pose behind a quick white flash, with no jump.",
-   "face": "smug, mouth closed",
+   "name": "Return",
+   "sees": "He lowers his arms into his standing pose on the controller, the icons fade, the bars open and the light and panels come back; a quick white flash at 9.85 s clears the controller and he is back at his spot, standing.",
+   "face": "the grin settling to neutral, mouth closed",
    "body": "clip"
   }
  ],
  "things": [
   {
+   "name": "the floor controller",
+   "asset": "tom/floorpad",
+   "made": "picture",
+   "h": 0.6,
+   "layer": "back",
+   "from": 0.2,
+   "to": 9.85,
+   "where": "lying flat on the open grass between the family and the monsters, seen three quarters, about twice as wide as it is tall, its D-pad, B and A pads clearly apart; Tom stands on it, so it is drawn under him and clear of the family and the monsters",
+   "enters": "drops from above the screen and lands with a thud at 0.5 s",
+   "leaves": "cleared by the white flash at 9.85 s",
+   "key": true
+  },
+  {
    "name": "the ten button icons",
+   "asset": "tom/konamiicons",
    "made": "picture",
    "h": 0.25,
    "layer": "front",
    "from": 0.9,
    "to": 9.0,
-   "where": "a row across the top of the field inside the black bars, left to right in the order pressed, fully on screen",
-   "enters": "each pops in on its word with a click",
-   "leaves": "flash gold together at 4.6 s, then fade by 9.0 s"
+   "where": "two centred rows inside the top black bar: the eight arrows in the first row, B and A a little bigger in the second, left to right in the order said, fully on screen",
+   "enters": "each pops in on its word with a click; all flash gold together at 4.6 s",
+   "leaves": "fade by 9.0 s"
+  },
+  {
+   "name": "the pad lights",
+   "made": "paint",
+   "h": 0.18,
+   "layer": "front",
+   "from": 0.9,
+   "to": 4.8,
+   "where": "on each pad under Tom's shoe as he lands on it",
+   "enters": "a small gold glow pops on each landing (shield-ward, tinted gold)",
+   "leaves": "each plays out in about 0.3 s"
   },
   {
    "name": "the rainbow wave",
+   "asset": "tom/staticwave",
    "made": "picture",
    "h": 1.6,
    "layer": "front",
    "from": 5.0,
    "to": 7.0,
-   "where": "bursts from Tom's controller and rolls left across the whole field, taller than the monsters, over every one of them",
+   "where": "bursts from the floor controller and rolls toward the monsters across the whole field, taller than the monsters, over every one of them",
    "enters": "bursts out on the payoff and crosses the field in about a second",
    "leaves": "breaks over the monsters and fades by 7.0 s",
    "key": true
@@ -120,7 +136,7 @@
    "h": 0.3,
    "layer": "front",
    "from": 7.0,
-   "to": 8.6,
+   "to": 8.8,
    "where": "above Tom's head, fully on screen inside the bars",
    "enters": "pops in gold as the wave fades",
    "leaves": "fades with the icons"
@@ -135,17 +151,17 @@
   {
    "at": 0.0,
    "do": "dim",
-   "why": "a dark living-room glow so the buttons and the wave stand out"
+   "why": "a dark living-room blue TV glow so the buttons and the wave stand out"
   },
   {
    "at": 0.0,
    "do": "music",
-   "why": "the fight's music drops under the takeover so every button click is heard"
+   "why": "the fight's music dips under the takeover so every button click is heard"
   },
   {
-   "at": 4.6,
-   "do": "beat",
-   "why": "one breath of silence after the last button, before the wave (the line has ended)"
+   "at": 0.5,
+   "do": "shake",
+   "why": "the floor controller lands with a thud"
   },
   {
    "at": 5.0,
@@ -168,27 +184,31 @@
    "why": "one slow half second of the Capstone as the wave breaks (no line is spoken here)"
   },
   {
-   "at": 8.4,
+   "at": 8.8,
    "do": "takeover",
    "why": "the takeover ends: the bars open and the panels return for a clean return"
   },
   {
    "at": 9.85,
    "do": "flash",
-   "why": "a 0.15 s white flash hides the last join into his standing pose"
+   "why": "a 0.15 s white flash clears the floor controller and puts Tom back at his spot"
   }
  ],
  "paid": [
   {
-   "what": "4 pictures of Tom (edits of his grey anchor): holding the giant controller up at his chest, thumbs on the buttons, leaning in (closed mouth); the same with his mouth open; both thumbs pressed down, leaning in a little further; straightened up after a satisfied nod, controller lowered a little, chin up",
-   "est": 0.16
+   "what": "3 pictures of Tom (edits of his grey anchor): A, a playful one-foot balance, arms out, a concentrated geeky grin (mouth closed); A2, the landing of a hop, the same foot down, knee bent, arms out; B, a joyful two-arm victory pose, wide sparkling eyes, a huge beaming open-mouth grin",
+   "est": 0.12
   },
   {
-   "what": "4 clips of 1.5 s with their cut-outs: standing pose to the raised controller; thumbing the buttons, played forward and back through the code; the nod, leaning in to straightened up; straightened up down into his standing pose",
+   "what": "4 clips of 1.5 s with their cut-outs: standing pose to A (the hop onto the controller); A to A2 (one hop, played forward and back for the ten hops); A to B (springing into the victory pose as the wave crests); B to the standing pose (the arms come down)",
    "est": 1.44
   },
   {
-   "what": "the ten button icons: one painted sheet of the controller's buttons (up, down, left, right, B, A)",
+   "what": "the floor controller: one painted picture of a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
+   "est": 0.05
+  },
+  {
+   "what": "the ten button icons: one painted sheet of the buttons (one arrow, turned by the game, plus B and A)",
    "est": 0.05
   },
   {
@@ -196,5 +216,11 @@
    "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 01:11",
+  "words": "Update Konami Code (Tom, Capstone, 10.0s after the 1.0s banner) on c-polishloop6 to this revised sky-dropped floor controller version, then go ahead with the free stand-in staging pass (still $0 paid spend until the Vibe card).",
+  "line_ok": true
+ }
 }

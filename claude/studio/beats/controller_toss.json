@@ -4,108 +4,95 @@
  "who": "tom",
  "slot": "basic",
  "seconds": 4.0,
- "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: light Clobber hit, then Foresee (the monster's next target is shown and kept). The controller in flight is the game's picture tom/controller (1024 px, already made), drawn at half his height; the strap stays in the picture, no line is drawn in code.",
- "idea": "Tom gives a safety tip about the wrist strap, flings his giant controller into the monster, and it springs straight back into his hand.",
+ "note": "Tom's own sheet (his note on t-polish6-1, 2026-12-05 23:56), written in by polishloop6b (card c-polishloop6). His timings, line, faces, things and sizes; kept from the earlier draft only what he did not name: the controller at half his height (the Vibe's one look, rule E04) and the burst at 0.40. Added by his answer of 2026-12-06 01:16 (rule E53, every movement of the body is a clip): the move out of standing into the wind-up is a clip too (he brings the controller round from behind his back), so the move has three clips. The bonk burst is the painted clobber-impact effect the game already has (rule E36), so it costs nothing. The chunky controller is bright red so it stands apart from his navy shirt and the grey (animation-studio.md section 3, Props). Gamer Geek is joyful, geeky, earnest and childlike, never cold or cocky (rule E54). Rules: light Clobber hit, then Foresee (the NEXT TARGET pill shows over the family member the monster will go for). Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it (polishloop6b, my call, under E53 and E58 together).",
+ "idea": "Tom swings a giant game controller like a sword, it slips out of his hand and bonks the monster, and he says oops, no wrist strap.",
  "beat": {
   "kind": "joke",
-  "what": "He lectures everyone on the wrist strap like a safety notice, then uses the strap as a weapon: the controller bonks the monster and springs back into his hand while he does not even look",
-  "setup_at": 0.15,
-  "payoff_at": 2.6,
+  "what": "He means to slash with the controller like a sword, it flies out of his hand instead and bonks the monster, and he admits he forgot the wrist strap",
+  "setup_at": 0.0,
+  "payoff_at": 1.7,
   "room": 0.8
  },
  "line": {
-  "text": "Always use the wrist strap.",
-  "whose": "draft",
-  "at": 0.15,
-  "seconds": 1.6,
-  "pose": "holding the giant controller up at his chest in both hands, the strap looped round his wristwatch wrist and shown off like a flight attendant showing a seat belt",
-  "mouth": "mouth open and closed pictures of the held pose swapped on the syllables of the take, ending closed before the fling"
+  "text": "Oops! No wrist strap...",
+  "whose": "tom",
+  "at": 1.2,
+  "seconds": 1.7,
+  "pose": "his empty shocked follow-through, wristwatch hand open and empty, eyes tracking the controller to the monster",
+  "mouth": "mouth-oval swaps on the syllables, pixel-locked to the shocked still, ending closed",
+  "late_why": "Tom's design: he can only say oops once the controller has slipped out of his hand (1.0 s); the line answers the slip"
  },
  "beats": [
   {
    "n": 1,
    "at": 0.0,
-   "to": 0.5,
-   "name": "Strap on",
-   "sees": "Tom brings up a giant grey controller, half his height, in both hands, its strap looped round his wristwatch wrist, and starts the line.",
-   "face": "brows level and serious, eyes on the audience, mouth opening on Always",
+   "to": 0.6,
+   "name": "Wind-up",
+   "sees": "A quick white flash and Tom stands with a chunky bright red game controller, half his height, with a loose dangling wrist strap, hanging from his wristwatch hand; he pulls it back for a sword slash.",
+   "face": "brows knit, eyes focused on the monster, mouth closed",
    "body": "clip"
   },
   {
    "n": 2,
-   "at": 0.5,
-   "to": 1.85,
-   "name": "Safety first",
-   "sees": "He holds the controller at his chest with the strapped wrist turned out to the audience while he finishes the safety tip, like a flight attendant with a seat belt.",
-   "face": "one eyebrow raised, eyes on the audience, mouth moving on the words, then closed",
-   "body": "hold"
-  },
-  {
-   "n": 3,
-   "at": 1.85,
-   "to": 2.25,
-   "name": "The fling",
-   "sees": "He flings the controller out with his wristwatch arm in one sidearm throw; it leaves his hand at full reach and spins in a low arc toward the monster.",
-   "face": "one eyebrow raised, eyes staying on the audience (he never looks at the throw), mouth closed",
+   "at": 0.6,
+   "to": 1.2,
+   "name": "Slip",
+   "sees": "He swings forward like a sword; at full reach (1.0 s), his arm stretched forward and up at head height, the controller slips out of his hand and spins up over Grace's head toward the monster, its strap flapping loose.",
+   "face": "eyes wide, brows high, shocked open mouth",
    "body": "clip",
    "sound": "a whoosh"
   },
   {
+   "n": 3,
+   "at": 1.2,
+   "to": 1.7,
+   "name": "Oops",
+   "sees": "Tom holds his empty follow-through, arm still out, and starts Oops while the controller spins through the air toward the monster.",
+   "face": "eyes wide and tracking the controller, brows high, mouth moving on Oops",
+   "body": "hold"
+  },
+  {
    "n": 4,
-   "at": 2.25,
-   "to": 2.6,
+   "at": 1.7,
+   "to": 3.1,
    "name": "Bonk",
-   "sees": "The controller bonks the monster at head height with a painted burst and a jolt, the damage number pops, and the controller springs straight back toward Tom.",
-   "face": "one eyebrow raised, eyes still on the audience, mouth closed in a small smug smile",
+   "sees": "The controller bonks the monster with a painted burst, a hard shake and the damage number, then bounces off out of the screen; the NEXT TARGET pill shows, and Tom finishes No wrist strap in his empty follow-through.",
+   "face": "eyes wide, brows high, mouth moving on No wrist strap, then closed",
    "body": "hold",
    "sound": "a plastic bonk"
   },
   {
    "n": 5,
-   "at": 2.6,
-   "to": 3.4,
-   "name": "Caught",
-   "sees": "The controller smacks back into his open hand and he closes his fingers on it without looking; the NEXT TARGET pill shows over the family member the monster will go for.",
-   "face": "eyes on the audience, not on the controller, one eyebrow up, a closed smug smile",
-   "body": "clip",
-   "sound": "a clean catch"
-  },
-  {
-   "n": 6,
-   "at": 3.4,
+   "at": 3.1,
    "to": 4.0,
-   "name": "Back to standing",
-   "sees": "He lowers the controller and puts it away into his standing pose, with no jump.",
-   "face": "smug, mouth closed",
+   "name": "Settle",
+   "sees": "He lowers his empty arm back into his standing pose, with no jump.",
+   "face": "sheepish, brows tipped up in the middle, mouth closed",
    "body": "clip"
   }
  ],
  "things": [
   {
-   "name": "the giant controller in flight",
-   "asset": "tom/controller",
-   "made": "have",
+   "name": "the chunky Switch controller",
+   "asset": "tom/switchpad",
+   "made": "picture",
    "h": 0.5,
    "layer": "front",
-   "from": 2.0,
-   "to": 2.6,
-   "where": "leaves his wristwatch hand at the release frame at the same size and angle as the controller in the clip, flies in a low arc to the monster's head height, bonks it and flies straight back to the same hand",
-   "enters": "at the release frame, taking over from the controller in the clip with no gap and no double",
-   "leaves": "lands in his open hand at 2.6 s, drawn in front of the hand until the clip's own controller is in his fingers, then it is gone",
+   "from": 1.0,
+   "to": 2.3,
+   "where": "leaves his wristwatch hand high in front of him (head height, clear above Grace) at the release frame at the same size and angle as the controller in the clip, spins in a low arc to the monster's head height, bonks it and bounces up and off the screen; no boomerang return, no strap drawn in code",
+   "enters": "at the release frame (1.0 s), taking over from the controller in the clip with no gap and no double",
+   "leaves": "bounces off the monster at 1.7 s and spins up out of the screen by 2.3 s",
    "key": true,
-   "flight": true,
-   "touch": {
-    "hand": "the wristwatch hand",
-    "at": 2.6
-   }
+   "flight": true
   },
   {
    "name": "the bonk burst",
    "made": "paint",
    "h": 0.4,
    "layer": "front",
-   "from": 2.25,
-   "to": 2.6,
+   "from": 1.7,
+   "to": 2.05,
    "where": "on the monster at the point the controller hits, clear of the damage number",
    "enters": "pops on the frame of contact (clobber-impact)",
    "leaves": "plays out and fades"
@@ -113,30 +100,40 @@
  ],
  "polish": [
   {
-   "at": 2.25,
+   "at": 0.0,
+   "do": "flash",
+   "why": "a 0.1 s white flash puts the prop in his hand without a clip making it appear (rule E58)"
+  },
+  {
+   "at": 1.7,
    "do": "shake",
    "why": "a hard jolt on the bonk, the frame of contact"
   },
   {
-   "at": 2.25,
+   "at": 1.7,
    "do": "paint",
    "why": "a painted burst instead of the engine's square burst (rule E36)"
-  },
-  {
-   "at": 2.6,
-   "do": "punch",
-   "why": "the payoff: the camera nudges in on Tom catching it without looking"
   }
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): holding the giant controller at his chest in both hands, strap on the wristwatch wrist (closed mouth); the same with his mouth open; the follow-through of a sidearm fling, wristwatch hand open and empty, eyes still on the audience",
-   "est": 0.12
+   "what": "4 pictures of Tom (edits of his grey anchor): A, the sword wind-up, the chunky red controller held back in his wristwatch hand, brows knit (mouth closed); B, the empty shocked follow-through, wristwatch arm stretched forward and up at head height, the hand open and empty, eyes wide, brows high, mouth open; B with the mouth closed (mouth only); S, his standing pose with the chunky red controller hanging from the wristwatch hand at his side (mouth closed)",
+   "est": 0.16
   },
   {
-   "what": "3 clips of 1.5 s with their cut-outs: standing pose to the held controller (played backward to put it away); the fling, held controller to the empty follow-through; the catch, open hand back to the held controller",
+   "what": "3 clips of 1.5 s with their cut-outs: S to A (the controller swings up into the sword wind-up); A to B (the swing and the slip); B to the standing pose (the empty arm comes down)",
    "est": 1.08
+  },
+  {
+   "what": "the chunky Switch controller: one painted picture of a chunky bright red game controller with a loose dangling wrist strap",
+   "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-05 23:56",
+  "words": "Hold the flight-attendant boomerang version on c-polishloop6.",
+  "line_ok": true
+ }
 }

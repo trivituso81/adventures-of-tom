@@ -899,6 +899,575 @@
      "max": 0.33
     }
    ]
+  },
+  "batch-03": {
+   "title": "Batch 3: Tom's Gamer Geek, all six moves (Tom's own sheets): the 29 pictures of Tom and the 8 things the game draws; clips and cut-outs come after these are checked",
+   "card": "t-polish6-pics",
+   "cap": 1.63,
+   "jobs": [
+    {
+     "n": 1,
+     "step": "pictures",
+     "name": "studio-tom-ct-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a chunky bright red game controller, half his height, with a loose dangling wrist strap, in the wristwatch hand by one end like a sword handle, pulled back over the trailing shoulder ready to slash. The forward arm, the one without the wristwatch, is raised in front of him for balance. Brows knit, eyes focused toward the left edge, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 2,
+     "step": "pictures",
+     "name": "studio-tom-ct-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 1
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same man just after a big sword swing: the wristwatch arm stretched forward toward the left edge and up at head height, that hand open and empty, the controller gone. The forward arm, the one without the wristwatch, hangs at his side. Eyes wide, brows high, mouth wide open in shock. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 3,
+     "step": "pictures",
+     "name": "studio-tom-ct-Bclosed",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 2
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth closed, lips together. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 4,
+     "step": "pictures",
+     "name": "studio-tom-cb-R",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a giant grey game cartridge, half his height, sideways at chest height in both hands, its label facing the viewer and its slot end pointing toward the left edge. Brows knit, eyes focused toward the left edge, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 5,
+     "step": "pictures",
+     "name": "studio-tom-cb-P",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 4
+      }
+     ],
+     "seed": 1,
+     "prompt": "He has raised the same cartridge sideways to his mouth in both hands and blows hard across its slot: cheeks puffed out round, eyes shut tight, brows raised. The slot end still points toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 6,
+     "step": "pictures",
+     "name": "studio-tom-cb-D",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 5
+      }
+     ],
+     "seed": 1,
+     "prompt": "He has lowered the same cartridge to chest height under his chin, both hands on it, so his whole mouth and chin are clear. A dusty squint: eyes narrowed, brows pinched, mouth closed in a dry grimace. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 7,
+     "step": "pictures",
+     "name": "studio-tom-cb-Dtalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 6
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 8,
+     "step": "pictures",
+     "name": "studio-tom-sg-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a massive, thick paperback strategy guide, two thirds his height, open in both hands at chest and rib height, its top edge below his chin, bristling with bright neon pink, green and yellow sticky tabs. The cover facing the viewer has chunky GUIDE lettering and a small game controller icon. The forward hand, the one without the wristwatch, jabs a pointing finger down at the page. Chin jutted forward, eyes wide on the page, one brow cranked high, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 9,
+     "step": "pictures",
+     "name": "studio-tom-sg-Atalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 8
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 10,
+     "step": "pictures",
+     "name": "studio-tom-sg-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 8
+      }
+     ],
+     "seed": 1,
+     "prompt": "He has turned his body a quarter toward the left edge and holds the same open guide out toward the left edge in both hands at chest height, its open pages now facing the left edge and the viewer: a pixel-grid dungeon map and one glowing neon-yellow highlighted block on the spread. Head turned to the left edge, eyes wide, one brow arched very high, a big toothy grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 11,
+     "step": "pictures",
+     "name": "studio-tom-sg-Bopen",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 10
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth wide open in a huge triumphant grin, as if shouting. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 12,
+     "step": "pictures",
+     "name": "studio-tom-cc-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds one chunky oversized game controller up in front of his chest in both hands, thumbs on the buttons. Wide hyped eyes, brows high, a big wide grin with lips together. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 13,
+     "step": "pictures",
+     "name": "studio-tom-cc-Atalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 12
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 14,
+     "step": "pictures",
+     "name": "studio-tom-cc-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 12
+      }
+     ],
+     "seed": 1,
+     "prompt": "He hunches forward over the same controller, elbows in, both thumbs pressing the buttons hard. Eyes wide and fixed on the controller, brows knit hard, teeth clenched. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 15,
+     "step": "pictures",
+     "name": "studio-tom-cc-B2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 14
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both thumbs now press down on different buttons of the same controller and his shoulders sit a little lower. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 16,
+     "step": "pictures",
+     "name": "studio-tom-cc-C",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 14
+      }
+     ],
+     "seed": 1,
+     "prompt": "He springs up into an over-the-top victory pose: chest out, both arms out wide in a V at shoulder height, the controller held high in the wristwatch hand, the other hand a fist. A huge triumphant grin with lips together, eyes wide, brows cranked high. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 17,
+     "step": "pictures",
+     "name": "studio-tom-cc-Ctalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 16
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 18,
+     "step": "pictures",
+     "name": "studio-tom-ho-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a giant grey retro handheld game console, half his height, up in front of his chest in the wristwatch hand, turned three quarters toward the left edge and the viewer so its screen and one chunky round red START button show clearly. The forward hand, the one without the wristwatch, is raised high above the START button, palm down, ready to slam it. Urgent wide eyes, brows shot up high, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 19,
+     "step": "pictures",
+     "name": "studio-tom-ho-Aopen",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 18
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth wide open in a frantic shout. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 20,
+     "step": "pictures",
+     "name": "studio-tom-ho-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 18
+      }
+     ],
+     "seed": 1,
+     "prompt": "The forward hand, the one without the wristwatch, is slammed flat on the red START button, and he leans a little over the handheld toward the left edge. Earnest wide eyes fixed toward the left edge, brows raised, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 21,
+     "step": "pictures",
+     "name": "studio-tom-ho-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 20
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 22,
+     "step": "pictures",
+     "name": "studio-tom-kc-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He balances playfully on one foot: the leg nearer the viewer stands, the far leg is lifted with the knee bent, and both arms stretch out to the sides at shoulder height for balance. A concentrated geeky grin with lips together, eyes looking down at his feet. His clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 23,
+     "step": "pictures",
+     "name": "studio-tom-kc-A2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 22
+      }
+     ],
+     "seed": 1,
+     "prompt": "The landing of a hop: the same standing leg, its knee bent a little more, the far leg still lifted, both arms out to the sides tipped slightly. Nothing else changes. His clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 24,
+     "step": "pictures",
+     "name": "studio-tom-kc-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 22
+      }
+     ],
+     "seed": 1,
+     "prompt": "A joyful victory pose: both feet down, both arms out wide in a V at shoulder height with closed fists, chest out. Wide sparkling eyes, brows high, a huge beaming open-mouth grin. His clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 25,
+     "step": "pictures",
+     "name": "studio-prop-switchpad",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-controller.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one chunky bright red Switch game controller with two grips, a round grey button pad and a short grey stick, and a loose black wrist strap dangling from its top edge, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 26,
+     "step": "pictures",
+     "name": "studio-prop-dustcloud",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with one big billowing cloud of grey game dust, puffy and rounded, wider than tall, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 27,
+     "step": "pictures",
+     "name": "studio-prop-couch",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-podium.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one long modern brown leather couch with clean mid-century lines, seen from the front, about three times as wide as it is tall, on short wooden legs, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "16:9",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 28,
+     "step": "pictures",
+     "name": "studio-prop-partystar",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with one giant five-pointed gold star, glossy bright gold with a white shine, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "1:1",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 29,
+     "step": "pictures",
+     "name": "studio-prop-pausedsign",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-splitflap.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one classic grey video game pause banner: a wide rounded grey panel with a thin white border and the word PAUSED in big bold white letters. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 30,
+     "step": "pictures",
+     "name": "studio-prop-floorpad",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-controller.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one giant retro game controller lying flat on the ground, seen three quarters from above, about twice as wide as it is deep: a big cross-shaped D-pad on the left and two big round buttons marked B and A on the right, every pad clearly apart. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 31,
+     "step": "pictures",
+     "name": "studio-prop-konamiicons",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-controller.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with three big painted game button icons in one row, evenly spaced and apart: a thick white arrow pointing up on a round grey button, a round red button with the letter B, and a round red button with the letter A, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 32,
+     "step": "pictures",
+     "name": "studio-prop-staticwave",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with one wide wave of rainbow TV static: a tall curling wave made of crackling rainbow-coloured static and sparkles, wider than tall, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 33,
+     "step": "pictures",
+     "name": "studio-tom-ct-S",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a chunky bright red game controller, half his height, with a loose dangling wrist strap, by one end in the wristwatch hand, hanging down at his side. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 34,
+     "step": "pictures",
+     "name": "studio-tom-cb-S",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a giant grey game cartridge, half his height, low in front of his thighs in both hands, its label facing the viewer. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 35,
+     "step": "pictures",
+     "name": "studio-tom-sg-S",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a massive, thick paperback strategy guide, two thirds his height, shut, upright against his side in the wristwatch hand, bristling with neon pink, green and yellow sticky tabs, chunky GUIDE lettering on its cover. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 36,
+     "step": "pictures",
+     "name": "studio-tom-cc-S",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds one chunky oversized game controller low in front of his belt in both hands. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 37,
+     "step": "pictures",
+     "name": "studio-tom-ho-S",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a giant grey retro handheld game console, half his height, low at his side in the wristwatch hand, its red START button showing. Arms otherwise relaxed, a calm closed-mouth face looking toward the left edge. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    }
+   ]
   }
  }
 }

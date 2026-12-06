@@ -183,12 +183,12 @@ Tom, Gamer Geek (Vibe 2):
 
 | Slot | Move (id) | Length | Type | State |
 |---|---|---|---|---|
-| Basic | Controller Toss (`controller_toss`) | 4.0 | 2 | old clip |
-| Skill 1 | Cartridge Blow (`cartridge_blow`) | 5.0 | 1 | old clip |
-| Skill 2 | Strategy-Guide Bookmark (`strategy_guide_bookmark`) | 5.0 | 1 | not started |
-| Skill 3 | Four-Player Couch Co-Op (`four_player_couch_co_op`) | 7.0 | 3 | not started |
-| Skill 4 | "Hold On, It's Paused!" (`winged_shell_lock_on`) | 7.0 | 3 | old clip (the shell) |
-| Capstone | Konami Code (`konami_code`) | 1 + 10 | 4 | old clip |
+| Basic | Controller Toss (`controller_toss`) | 4.0 | 2 | sheet approved 2026-12-05 23:56 (Tom's own sheet on t-polish6-1: it slips out of his sword swing, "Oops! No wrist strap..."); 3 clips by rule E53 (polishloop6b); animatic STOPPED at round 2, lowest 5 (polish-loop.md section 10); pictures on t-polish6-pics |
+| Skill 1 | Cartridge Blow (`cartridge_blow`) | 5.0 | 1 | sheet approved 2026-12-06 00:14 (Tom's own sheet on t-polish6-2: action first, the cough and "1989 dust..."); 4 clips by rule E53 (polishloop6b); animatic STOPPED at round 2, lowest 5; pictures on t-polish6-pics |
+| Skill 2 | Strategy-Guide Bookmark (`strategy_guide_bookmark`) | 5.0 | 1 | sheet approved 2026-12-06 00:25 (Tom's own sheet on t-polish6-3: the tab-bristling brick, a quarter pivot, "Page forty-seven. Weak to... this!"); 3 clips (polishloop6b); animatic STOPPED at round 2, lowest 3; pictures on t-polish6-pics |
+| Skill 3 | Four-Player Couch Co-Op (`four_player_couch_co_op`) | 7.0 | 3 | sheet approved 2026-12-06 00:37 (Tom's own sheet on t-polish6-4: Mario Party, the mash, Party Star); 5 clips, the mash a clip by rule E53 (polishloop6b); animatic STOPPED at round 2, lowest 3; pictures on t-polish6-pics |
+| Skill 4 | "Hold On, It's Paused!" (`winged_shell_lock_on`) | 7.0 | 3 | sheet approved 2026-12-06 01:01 (Tom's own sheet on t-polish6-5, with its counter Unpaused); 3 clips (polishloop6b); animatic STOPPED at round 2, lowest 2 (the counter cannot be staged yet, engine limit 5); pictures on t-polish6-pics |
+| Capstone | Konami Code (`konami_code`) | 1 + 10 | 4 | sheet approved 2026-12-06 01:11 (Tom's own sheet on t-polish6-6: the floor controller he hops on); 4 clips, the hops a clip by rule E53 (polishloop6b); animatic STOPPED at round 2, lowest 3; pictures on t-polish6-pics |
 
 Tom, Star Baker (Vibe 3):
 

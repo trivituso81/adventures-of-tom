@@ -1,0 +1,382 @@
+{
+ "live": {
+  "body": {
+   "motion": "throw",
+   "hand": [
+    26,
+    98
+   ]
+  },
+  "timing": {
+   "budget": 4.0,
+   "contact": {
+    "sec": 1.7
+   },
+   "impactMs": 1700,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 4.0,
+   "parts": [
+    {
+     "id": "windup",
+     "clip": "tom_ct_windup",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: he brings the chunky red controller round from behind his back into his wristwatch hand and pulls it back for a sword slash."
+    },
+    {
+     "id": "slip",
+     "clip": "tom_ct_slip",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "marks": {
+      "release": {
+       "f": 0.667
+      }
+     },
+     "action": "A to B: he swings forward like a sword and the controller slips out of his hand at full reach (1.0 s)."
+    },
+    {
+     "id": "hold",
+     "clip": "tom_ct_hold",
+     "budget": 1.9,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the empty shocked follow-through; Oops! No wrist strap... on the mouth swap."
+    },
+    {
+     "id": "settle",
+     "clip": "tom_ct_settle",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "action": "B to the standing pose: the empty arm comes down."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "hits": [
+     1.7
+    ],
+    "spark": false
+   },
+   "stage": {
+    "anchors": {
+     "hand": [
+      26,
+      98
+     ],
+     "windup": [
+      -18,
+      62
+     ],
+     "settle": [
+      10,
+      50
+     ]
+    },
+    "steps": [
+     {
+      "at": 1.0,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "toss",
+      "at": 1.0,
+      "do": "fly",
+      "asset": "tom/switchpad",
+      "from": "hand",
+      "to": "target",
+      "arc": 26,
+      "spin": 3,
+      "dur": 0.7
+     },
+     {
+      "at": 1.7,
+      "do": "fly",
+      "asset": "tom/switchpad",
+      "from": "target",
+      "to": "screen_left",
+      "arc": 70,
+      "spin": 4,
+      "dur": 0.6
+     },
+     {
+      "at": 1.66,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.4,
+      "dur": 0.35
+     },
+     {
+      "at": 1.7,
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 1.7,
+      "do": "foe",
+      "react": "knock",
+      "px": 14
+     },
+     {
+      "at": 1.7,
+      "do": "shake",
+      "dur": 0.22,
+      "amp": 8,
+      "curve": "jolt"
+     },
+     {
+      "at": 1.7,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 1.75,
+      "do": "status"
+     },
+     {
+      "at": 0.0,
+      "do": "pop",
+      "asset": "pose/0",
+      "on": "windup",
+      "hold": 0.6
+     },
+     {
+      "at": 0.6,
+      "do": "pop",
+      "asset": "pose/1",
+      "on": "hand",
+      "hold": 0.4
+     },
+     {
+      "at": 1.0,
+      "do": "pop",
+      "asset": "pose/2",
+      "on": "hand",
+      "hold": 2.1
+     },
+     {
+      "at": 3.1,
+      "do": "pop",
+      "asset": "pose/3",
+      "on": "settle",
+      "hold": 0.9
+     }
+    ],
+    "objects": {
+     "tom/switchpad": {
+      "name": "Switch controller",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5
+      },
+      "words": "a chunky bright red game controller with a loose dangling wrist strap",
+      "entry": "stage-tom-switchpad"
+     },
+     "pose/0": {
+      "name": "POSE A: wind-up",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "swing (clip A to B",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "POSE B: empty reac",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "clip B to standing",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-3"
+     }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "hand": [
+     26,
+     98
+    ],
+    "windup": [
+     -18,
+     62
+    ],
+    "settle": [
+     10,
+     50
+    ]
+   },
+   "steps": [
+    {
+     "at": 1.0,
+     "do": "sfx",
+     "sfx": "whoosh"
+    },
+    {
+     "id": "toss",
+     "at": 1.0,
+     "do": "fly",
+     "asset": "tom/switchpad",
+     "from": "hand",
+     "to": "target",
+     "arc": 26,
+     "spin": 3,
+     "dur": 0.7
+    },
+    {
+     "at": 1.7,
+     "do": "fly",
+     "asset": "tom/switchpad",
+     "from": "target",
+     "to": "screen_left",
+     "arc": 70,
+     "spin": 4,
+     "dur": 0.6
+    },
+    {
+     "at": 1.66,
+     "do": "paint",
+     "fx": "clobber-impact",
+     "on": "target",
+     "h": 0.4,
+     "dur": 0.35
+    },
+    {
+     "at": 1.7,
+     "do": "freeze",
+     "ms": 80
+    },
+    {
+     "at": 1.7,
+     "do": "foe",
+     "react": "knock",
+     "px": 14
+    },
+    {
+     "at": 1.7,
+     "do": "shake",
+     "dur": 0.22,
+     "amp": 8,
+     "curve": "jolt"
+    },
+    {
+     "at": 1.7,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 1.75,
+     "do": "status"
+    },
+    {
+     "at": 0.0,
+     "do": "pop",
+     "asset": "pose/0",
+     "on": "windup",
+     "hold": 0.6
+    },
+    {
+     "at": 0.6,
+     "do": "pop",
+     "asset": "pose/1",
+     "on": "hand",
+     "hold": 0.4
+    },
+    {
+     "at": 1.0,
+     "do": "pop",
+     "asset": "pose/2",
+     "on": "hand",
+     "hold": 2.1
+    },
+    {
+     "at": 3.1,
+     "do": "pop",
+     "asset": "pose/3",
+     "on": "settle",
+     "hold": 0.9
+    }
+   ],
+   "objects": {
+    "tom/switchpad": {
+     "name": "Switch controller",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5
+     },
+     "words": "a chunky bright red game controller with a loose dangling wrist strap",
+     "entry": "stage-tom-switchpad"
+    },
+    "pose/0": {
+     "name": "POSE A: wind-up",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "swing (clip A to B",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "POSE B: empty reac",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "clip B to standing",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-3"
+    }
+   }
+  }
+ }
+}

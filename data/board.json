@@ -21744,16 +21744,16 @@
    "id": "c-polishloop6",
    "tag": "polishloop6",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: beat sheets, then the polish loop",
-   "next": "Up next: Tom rewrote all six beat sheets and said every body movement is a video clip. The next session makes his notes the approved sheets with those clips added (no new decide cards), sets the ledger rows to sheet and runs the six animatics. Nothing paid.",
+   "next": "Waits on t-polish6-pics (Tom's two taps, 37 pictures, about $1.48). Then this card checks the pictures with a critic against Tom's sheets, writes the 22 clips and their cut-outs (about $7.92) on the next priced card, and wires the moves.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "blocks": [],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEL4hQ8dAc4Z4EpEdR",
+    "url": "",
     "opening": "pasted by Tom from the board"
    },
    "history": [
@@ -21844,19 +21844,28 @@
     },
     {
      "d": "2026-12-06",
+     "t": "polishloop6b: Tom's six notes written in as the approved sheets (every body movement a clip, rule E53; no smug face, E54; his new notes are E61 to E63, his caricature-face words added to E55), ledger rows set to sheet, a draft move file and two free animatic rounds per move with a fresh critic each round: all six STOPPED (lowest 2 to 5), mostly on what stand-ins cannot show (his poses, the props in his hands); four engine limits written in polish-loop.md section 10, one fixed (painted effects no longer stall the page). The Vibe's 37 pictures (about $1.48) are on t-polish6-pics. Nothing was paid."
+    },
+    {
+     "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Star Baker's rule E58 (02:01, no clip makes a big prop appear or vanish) came after these sheets, which brought each prop out from standing in a clip (E53). My call: a 0.1 s white flash puts the prop in his hand while he stands in his idle pose (one picture S per move, five in all) and the clip only raises it; the put-away is the same in reverse. Sheets updated; E57 (no part faster than about 4 times) is checked when the clips are written."
     }
    ],
    "prompt": {
-    "what": "Turns Tom's six rewritten Gamer Geek beat sheets (his notes on t-polish6-1 to t-polish6-6) into approved sheets, then runs each move's free animatic with stand-ins in a real fight and its free fixes.\nSpends nothing; pictures and clips only through one priced Tom card.",
+    "what": "Checks the Gamer Geek pictures made on t-polish6-pics against Tom's six approved sheets, then writes the clips and cut-outs step (one priced card).\nSpends nothing; clips only through one priced Tom card.",
     "before": [
-     "Nothing: Tom answered all six cards and the one question (2026-12-06)."
+     "Tom taps Make the pictures on t-polish6-pics (the card closes itself when they are made)."
     ],
-    "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
-    "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
-    "text": "Tom answered on 2026-12-06 01:16, \"it should all be animatiosn\" (Tom's eye E53): every movement of Tom's body is a video clip. So the Konami Code hops and the Couch Co-Op button mash are clips, not a still moved or jittered in code, and every move into or out of standing that his notes call a Canvas blend is a clip too; only the mouth swap on a held picture stays. Add those clips to the paid list of each sheet (a 1.5 s clip with its cut-out is about $0.36). Gamer Geek is never smug (E54). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, section 9 first), claude/animation-studio.md sections 2 to 8 and 13, claude/battle-spec-v12.1.md section 4.1 (Vibe 2: Gamer Geek), tools/polish/toms-eye.json, the worked example claude/studio/beats/overhead_bin_bag_bash.json, then card c-polishloop6 and the six Tom cards t-polish6-1 to t-polish6-6 in data/board.json (history, answer and note first). Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Controller Toss (controller_toss), Cartridge Blow (cartridge_blow), Strategy-Guide Bookmark (strategy_guide_bookmark), Four-Player Couch Co-Op (four_player_couch_co_op), \"Hold On, It's Paused!\" (winged_shell_lock_on, it has a counter) and Konami Code (konami_code); their beat sheets are claude/studio/beats/ plus the id plus .json. Tom answered Change it on all six cards, and every note is a full rewritten beat sheet that ends \"Please update the c-polishloop6 sheet with this version and run the free stand-in pass in a real fight\": his note IS the approved sheet, so do NOT make new decide cards. For each move: rewrite claude/studio/beats/ plus the id plus .json from his note (his timings, lines, faces, things and sizes win; keep only what he did not name), python3 tools/polish/beatsheet.py check until FAILS: [], write the approved field (by Tom, when, his note's first sentence, line_ok true because the lines are his), set the move's ledger row in claude/animation-studio.md section 8 to sheet, add his Vibe-wide note to Tom's eye with python3 tools/polish/eye.py add (Gamer Geek is joyful, geeky, earnest and childlike, never smug, cold or cocky, and smug is never written in a prompt), then polish-loop.md section 9 After his Go on a move: the draft move file, the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), loop.py facts, a fresh general-purpose critic on the animatic lines, the smallest free fix, again, until they pass or stop. Then ONE priced Tom card for the Vibe's pictures (the studio buttons of animation-studio.md section 7, price first). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6b and so on; polishloop6 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Opus 5.5 (row D: faces and poses Tom judges by taste, checked by a critic)",
+    "effort": "high (37 pictures checked, 22 clip prompts written from the sheets)",
+    "text": "Card c-polishloop6, Gamer Geek, after t-polish6-pics. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures), claude/studio/polish-loop.md (sections 9 and 10 first: the six animatics STOPPED and why), claude/animation-studio.md sections 3, 5, 6, 7 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, the six sheets claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on, konami_code (.json) and their drafts in claude/studio/drafts/. Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size, 951 x 648. Pull batch-03 with python3 -I tools/art-library/studiogen.py --pull, fit and region-paste each picture of Tom to the anchor (tools/clip-bake/studio_fit.py), crop and bake the 8 stage pictures (crop to solid pixels before bake_stage.py), then have a fresh general-purpose critic score every face and pose against its sheet's words on one contact sheet (Gamer Geek is joyful, geeky, earnest and childlike, never smug, rule E54; a prop never covers his mouth, E61; the START button and the highlighted page face the viewer, E62; big caricature faces, E55). Pictures under the bar go on ONE priced redo card, smallest change each. Then write the clips of the six sheets' paid lists as batch-03 clip jobs (a held prop arrives behind a 0.1 s flash on picture S, rule E58; no part faster than about 4 times, rule E57: lengthen a fast part inside Tom's timings and say which) (physical motion only, hands named by the wristwatch, 1.5 s, first and last picture locked and different) and ONE priced Tom card for them, price first. Wire the stage pictures into the drafts and run one more animatic round on each move only if a picture changes what the critic could not see. Before Hold On is wired, two engine changes are needed (polish-loop.md section 10, limits 4 and 5: a monster held on one picture for the pause, and the counter's own stage steps on the move's answer); write them as their own card if they are not done here. Pay for nothing yourself. Every note Tom gives goes into Tom's eye the same day. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, python3 tools/art-library/studiogen.py --check, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6c and so on), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish6-1"
+   "after": "t-polish6-pics",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-1",
@@ -22913,6 +22922,39 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "t-polish6-pics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Gamer Geek: make 37 pictures (about $1.48)",
+   "next": "Tap the one button on this card, 'Make the pictures (37 pictures)', then tap it again to confirm (about $1.48, at most $1.63). You rewrote all six Gamer Geek sheets on t-polish6-1 to t-polish6-6; they are now the approved sheets, with every movement of your body as a clip (your 01:16 answer) and no smug face anywhere. Your Star Baker rule that no clip makes a big prop appear (E58) came after these sheets, so a quick white flash now puts each prop in your hand and the clip only raises it (one standing-with-the-prop picture per move). The studio-gen Action makes the pictures in a few minutes and closes this card by itself; then c-polishloop6 has a critic check every face and pose against your sheets, writes the clips and cut-outs (22 clips, about $7.92, on the next priced card) and wires the moves. Nothing to copy or paste.\n\n| Move | Pictures of you | Things the game draws |\n|---|---|---|\n| Controller Toss | standing with the controller; the sword wind-up with the red controller; the empty shocked follow-through (mouth open, then closed) | the chunky red Switch controller with its dangling strap |\n| Cartridge Blow | standing with the cartridge; the cartridge at your chest; cheeks puffed, blowing; lowered under your chin, dusty squint (closed and open) | the dust cloud |\n| Strategy-Guide Bookmark | standing with the guide shut; reading the tab-bristling guide (closed and open); the quarter pivot reveal (toothy grin, then open grin) | (the glare is a painted effect the game has) |\n| Four-Player Couch Co-Op | standing with the controller; the challenge with the controller up (closed and open); the hunch; the hunch with other buttons pressed (for the mash clip); the victory pose (closed and open) | the brown leather couch, the gold Party Star |\n| \"Hold On, It's Paused!\" | standing with the handheld; the handheld up, hand high over the red START (closed and frantic open); the slam and guard (closed and open) | the PAUSED sign |\n| Konami Code | the one-foot balance; the landing of a hop; the joyful victory pose | the floor controller, the button icons, the rainbow wave |\n\nThe free stand-in pass in a real fight ran on all six (two rounds each, a fresh critic each round) and stopped on every move: what is left under 7 is mostly what stand-ins cannot show (your poses, the props in your hands, your face), plus four engine limits written on c-polishloop6. Nothing was paid.",
+   "steps": [
+    "Open this card on the board and find the button 'Make the pictures (37 pictures)'.",
+    "Tap it once, then again within 4 seconds to confirm (about $1.48, at most $1.63).",
+    "Nothing more. When the pictures are made this card closes by itself and c-polishloop6 gets them checked."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "studio": {
+    "batch": "batch-03",
+    "steps": [
+     "pictures"
+    ],
+    "cap": 1.63,
+    "done_when_made": true
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Created by polishloop6b (card c-polishloop6): batch-03 in data/studio-requests.json, 29 pictures of Tom from his six approved Gamer Geek sheets and 8 stage pictures, $0.04 each."
+    }
+   ]
   }
  ],
  "sessions": [

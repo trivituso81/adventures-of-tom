@@ -1,0 +1,855 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 7.0,
+   "contact": {
+    "sec": 3.5
+   },
+   "impactMs": 3500,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "in",
+     "clip": "tom_cc_in",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: the oversized controller comes up."
+    },
+    {
+     "id": "hype",
+     "clip": "tom_cc_hype",
+     "budget": 1.1,
+     "at": "home",
+     "pad": 0,
+     "action": "A held: Mario Party! Let's go! on the mouth swap."
+    },
+    {
+     "id": "drop",
+     "clip": "tom_cc_drop",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: he drops into the hunch over the controller."
+    },
+    {
+     "id": "mash",
+     "clip": "tom_cc_mash",
+     "budget": 1.7,
+     "at": "home",
+     "pad": 0,
+     "action": "B to B2 and back: thumbs mashing, forward and back through the frenzy."
+    },
+    {
+     "id": "pop",
+     "clip": "tom_cc_pop",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "action": "B to C: the victory pop."
+    },
+    {
+     "id": "star",
+     "clip": "tom_cc_star",
+     "budget": 2.6,
+     "at": "home",
+     "pad": 0,
+     "action": "C held: I'm the Party Star! on the mouth swap."
+    },
+    {
+     "id": "out",
+     "clip": "tom_cc_out",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "action": "C to the standing pose: the controller goes away."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     3.5
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "id": "couch",
+      "at": 0.0,
+      "do": "roll",
+      "asset": "tom/couch",
+      "rest": [
+       22,
+       10
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": -300,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.4,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 5.4,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 6.2,
+        "x": -300,
+        "y": 0,
+        "a": 1,
+        "ease": "in"
+       }
+      ]
+     },
+     {
+      "at": 0.4,
+      "do": "shake",
+      "dur": 0.12,
+      "amp": 2,
+      "curve": "jolt"
+     },
+     {
+      "at": 0.4,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 1.4,
+      "do": "dim",
+      "amount": 0.25,
+      "in": 0.3
+     },
+     {
+      "at": 1.6,
+      "do": "flash",
+      "color": "#ff4fd8",
+      "dur": 0.07
+     },
+     {
+      "at": 1.95,
+      "do": "flash",
+      "color": "#40c8ff",
+      "dur": 0.07
+     },
+     {
+      "at": 2.25,
+      "do": "flash",
+      "color": "#ffe14a",
+      "dur": 0.07
+     },
+     {
+      "at": 2.5,
+      "do": "flash",
+      "color": "#7dff6a",
+      "dur": 0.07
+     },
+     {
+      "at": 2.7,
+      "do": "flash",
+      "color": "#ff7a3c",
+      "dur": 0.07
+     },
+     {
+      "at": 2.88,
+      "do": "flash",
+      "color": "#b07bff",
+      "dur": 0.07
+     },
+     {
+      "at": 3.03,
+      "do": "flash",
+      "color": "#ff4fd8",
+      "dur": 0.07
+     },
+     {
+      "at": 3.15,
+      "do": "flash",
+      "color": "#40c8ff",
+      "dur": 0.07
+     },
+     {
+      "at": 3.25,
+      "do": "flash",
+      "color": "#ffe14a",
+      "dur": 0.07
+     },
+     {
+      "at": 3.33,
+      "do": "flash",
+      "color": "#7dff6a",
+      "dur": 0.07
+     },
+     {
+      "at": 3.4,
+      "do": "pop",
+      "asset": "tom/partystar",
+      "on": "star",
+      "hold": 2.2,
+      "grow": [
+       1.25,
+       1.0
+      ]
+     },
+     {
+      "at": 3.4,
+      "do": "words",
+      "text": "PARTY STAR!",
+      "where": "starword",
+      "size": 2.6,
+      "hold": 2.2,
+      "style": "story",
+      "color": "#ffd84a"
+     },
+     {
+      "at": 3.4,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "conf_l",
+      "h": 0.7,
+      "dur": 1.0,
+      "tint": "#ff5fd2"
+     },
+     {
+      "at": 3.45,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "conf_r",
+      "h": 0.7,
+      "dur": 0.95,
+      "tint": "#5fd2ff"
+     },
+     {
+      "at": 3.4,
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "targets",
+      "in": 0.08,
+      "hold": 0.3,
+      "out": 0.4
+     },
+     {
+      "at": 3.5,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.7,
+      "dur": 0.8,
+      "tint": "#ff7ad9"
+     },
+     {
+      "at": 3.6,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.7,
+      "dur": 0.8,
+      "tint": "#7ad9ff"
+     },
+     {
+      "at": 3.7,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.7,
+      "dur": 0.8,
+      "tint": "#ffe27a"
+     },
+     {
+      "at": 3.5,
+      "do": "shake",
+      "dur": 1.0,
+      "amp": 5,
+      "curve": "rumble"
+     },
+     {
+      "at": 3.5,
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 3.5,
+      "do": "foe",
+      "react": "knock",
+      "px": 12
+     },
+     {
+      "at": 3.5,
+      "do": "sfx",
+      "sfx": "sparkle"
+     },
+     {
+      "at": 5.4,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.4
+     },
+     {
+      "at": 5.4,
+      "do": "status"
+     },
+     {
+      "at": 0,
+      "do": "pop",
+      "asset": "pose/0",
+      "on": "pad",
+      "hold": 0.3
+     },
+     {
+      "at": 0.3,
+      "do": "pop",
+      "asset": "pose/1",
+      "on": "pad",
+      "hold": 1.1
+     },
+     {
+      "at": 1.4,
+      "do": "pop",
+      "asset": "pose/2",
+      "on": "pad",
+      "hold": 0.3
+     },
+     {
+      "at": 1.7,
+      "do": "pop",
+      "asset": "pose/3",
+      "on": "pad",
+      "hold": 1.7
+     },
+     {
+      "at": 3.4,
+      "do": "pop",
+      "asset": "pose/4",
+      "on": "pad",
+      "hold": 0.3
+     },
+     {
+      "at": 3.7,
+      "do": "pop",
+      "asset": "pose/5",
+      "on": "pad",
+      "hold": 2.6
+     },
+     {
+      "at": 6.3,
+      "do": "pop",
+      "asset": "pose/6",
+      "on": "pad",
+      "hold": 0.7
+     }
+    ],
+    "objects": {
+     "tom/couch": {
+      "name": "Leather couch",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.8
+      },
+      "words": "a long modern brown leather couch with clean mid-century lines",
+      "entry": "stage-tom-couch"
+     },
+     "tom/partystar": {
+      "name": "Party Star",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.7
+      },
+      "words": "a giant shining gold star",
+      "entry": "stage-tom-partystar"
+     },
+     "pose/0": {
+      "name": "clip: controller u",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "POSE A: challenge",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: drop to mash",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "clip: B/B2 mashing",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip: victory pop",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-4"
+     },
+     "pose/5": {
+      "name": "POSE C: Party Star",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-5"
+     },
+     "pose/6": {
+      "name": "clip: to standing",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-6"
+     }
+    },
+    "anchors": {
+     "pad": [
+      8,
+      58
+     ],
+     "star": [
+      40,
+      150
+     ],
+     "starword": [
+      40,
+      112
+     ],
+     "conf_l": [
+      110,
+      140
+     ],
+     "conf_r": [
+      -20,
+      140
+     ]
+    }
+   }
+  },
+  "stage": {
+   "steps": [
+    {
+     "id": "couch",
+     "at": 0.0,
+     "do": "roll",
+     "asset": "tom/couch",
+     "rest": [
+      22,
+      10
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": -300,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 0.4,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "ease": "out"
+      },
+      {
+       "t": 5.4,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 6.2,
+       "x": -300,
+       "y": 0,
+       "a": 1,
+       "ease": "in"
+      }
+     ]
+    },
+    {
+     "at": 0.4,
+     "do": "shake",
+     "dur": 0.12,
+     "amp": 2,
+     "curve": "jolt"
+    },
+    {
+     "at": 0.4,
+     "do": "sfx",
+     "sfx": "bump"
+    },
+    {
+     "at": 1.4,
+     "do": "dim",
+     "amount": 0.25,
+     "in": 0.3
+    },
+    {
+     "at": 1.6,
+     "do": "flash",
+     "color": "#ff4fd8",
+     "dur": 0.07
+    },
+    {
+     "at": 1.95,
+     "do": "flash",
+     "color": "#40c8ff",
+     "dur": 0.07
+    },
+    {
+     "at": 2.25,
+     "do": "flash",
+     "color": "#ffe14a",
+     "dur": 0.07
+    },
+    {
+     "at": 2.5,
+     "do": "flash",
+     "color": "#7dff6a",
+     "dur": 0.07
+    },
+    {
+     "at": 2.7,
+     "do": "flash",
+     "color": "#ff7a3c",
+     "dur": 0.07
+    },
+    {
+     "at": 2.88,
+     "do": "flash",
+     "color": "#b07bff",
+     "dur": 0.07
+    },
+    {
+     "at": 3.03,
+     "do": "flash",
+     "color": "#ff4fd8",
+     "dur": 0.07
+    },
+    {
+     "at": 3.15,
+     "do": "flash",
+     "color": "#40c8ff",
+     "dur": 0.07
+    },
+    {
+     "at": 3.25,
+     "do": "flash",
+     "color": "#ffe14a",
+     "dur": 0.07
+    },
+    {
+     "at": 3.33,
+     "do": "flash",
+     "color": "#7dff6a",
+     "dur": 0.07
+    },
+    {
+     "at": 3.4,
+     "do": "pop",
+     "asset": "tom/partystar",
+     "on": "star",
+     "hold": 2.2,
+     "grow": [
+      1.25,
+      1.0
+     ]
+    },
+    {
+     "at": 3.4,
+     "do": "words",
+     "text": "PARTY STAR!",
+     "where": "starword",
+     "size": 2.6,
+     "hold": 2.2,
+     "style": "story",
+     "color": "#ffd84a"
+    },
+    {
+     "at": 3.4,
+     "do": "paint",
+     "fx": "detonation-pops",
+     "on": "conf_l",
+     "h": 0.7,
+     "dur": 1.0,
+     "tint": "#ff5fd2"
+    },
+    {
+     "at": 3.45,
+     "do": "paint",
+     "fx": "detonation-pops",
+     "on": "conf_r",
+     "h": 0.7,
+     "dur": 0.95,
+     "tint": "#5fd2ff"
+    },
+    {
+     "at": 3.4,
+     "do": "punch",
+     "zoom": 1.1,
+     "on": "targets",
+     "in": 0.08,
+     "hold": 0.3,
+     "out": 0.4
+    },
+    {
+     "at": 3.5,
+     "do": "paint",
+     "fx": "razzle-arc",
+     "on": "each_target",
+     "h": 0.7,
+     "dur": 0.8,
+     "tint": "#ff7ad9"
+    },
+    {
+     "at": 3.6,
+     "do": "paint",
+     "fx": "razzle-arc",
+     "on": "each_target",
+     "h": 0.7,
+     "dur": 0.8,
+     "tint": "#7ad9ff"
+    },
+    {
+     "at": 3.7,
+     "do": "paint",
+     "fx": "razzle-arc",
+     "on": "each_target",
+     "h": 0.7,
+     "dur": 0.8,
+     "tint": "#ffe27a"
+    },
+    {
+     "at": 3.5,
+     "do": "shake",
+     "dur": 1.0,
+     "amp": 5,
+     "curve": "rumble"
+    },
+    {
+     "at": 3.5,
+     "do": "freeze",
+     "ms": 80
+    },
+    {
+     "at": 3.5,
+     "do": "foe",
+     "react": "knock",
+     "px": 12
+    },
+    {
+     "at": 3.5,
+     "do": "sfx",
+     "sfx": "sparkle"
+    },
+    {
+     "at": 5.4,
+     "do": "dim",
+     "amount": 0,
+     "out": 0.4
+    },
+    {
+     "at": 5.4,
+     "do": "status"
+    },
+    {
+     "at": 0,
+     "do": "pop",
+     "asset": "pose/0",
+     "on": "pad",
+     "hold": 0.3
+    },
+    {
+     "at": 0.3,
+     "do": "pop",
+     "asset": "pose/1",
+     "on": "pad",
+     "hold": 1.1
+    },
+    {
+     "at": 1.4,
+     "do": "pop",
+     "asset": "pose/2",
+     "on": "pad",
+     "hold": 0.3
+    },
+    {
+     "at": 1.7,
+     "do": "pop",
+     "asset": "pose/3",
+     "on": "pad",
+     "hold": 1.7
+    },
+    {
+     "at": 3.4,
+     "do": "pop",
+     "asset": "pose/4",
+     "on": "pad",
+     "hold": 0.3
+    },
+    {
+     "at": 3.7,
+     "do": "pop",
+     "asset": "pose/5",
+     "on": "pad",
+     "hold": 2.6
+    },
+    {
+     "at": 6.3,
+     "do": "pop",
+     "asset": "pose/6",
+     "on": "pad",
+     "hold": 0.7
+    }
+   ],
+   "objects": {
+    "tom/couch": {
+     "name": "Leather couch",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.8
+     },
+     "words": "a long modern brown leather couch with clean mid-century lines",
+     "entry": "stage-tom-couch"
+    },
+    "tom/partystar": {
+     "name": "Party Star",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.7
+     },
+     "words": "a giant shining gold star",
+     "entry": "stage-tom-partystar"
+    },
+    "pose/0": {
+     "name": "clip: controller u",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "POSE A: challenge",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: drop to mash",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "clip: B/B2 mashing",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip: victory pop",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-4"
+    },
+    "pose/5": {
+     "name": "POSE C: Party Star",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-5"
+    },
+    "pose/6": {
+     "name": "clip: to standing",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-6"
+    }
+   },
+   "anchors": {
+    "pad": [
+     8,
+     58
+    ],
+    "star": [
+     40,
+     150
+    ],
+    "starword": [
+     40,
+     112
+    ],
+    "conf_l": [
+     110,
+     140
+    ],
+    "conf_r": [
+     -20,
+     140
+    ]
+   }
+  }
+ }
+}

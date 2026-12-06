@@ -4,128 +4,131 @@
  "who": "tom",
  "slot": "s3",
  "seconds": 7.0,
- "note": "Written by polishloop6a (card c-polishloop6, 2026-12-05) from battle spec v12.1 section 4.1 (Vibe 2: Gamer Geek) and the live rules in data/b3-kit-tom.js. A new design for the new hero: the old clip is not kept. Every Gamer Geek prop Tom holds is comically oversized (about half his height, rule E04), so the Vibe has one look. Rules: a Razzle and Racket hit on a row, and the slowest other family member moves 15 ticks up the turn bar. The spare controllers are the game's controller picture drawn small; Tom keeps the giant pro one in the rest of the Vibe, everyone else gets a regular one. The couch is a new picture. Nobody but Tom is in a video: the family stand in their own idle.",
- "idea": "Tom slides a couch in behind the family, tosses everyone a spare controller, and on Probably the whole team's controllers blast the monster row.",
+ "note": "Tom's own sheet (his note on t-polish6-4, 2026-12-06 00:37, the Mario Party and Party Star version), written in by polishloop6b (card c-polishloop6). His timings, two lines, faces, things and sizes; no spare controllers on the grass, no PLAYER tags. By his answer of 2026-12-06 01:16 (rule E53) the button mash is a clip (hunched, thumbs mashing, between two mash pictures, played forward and back to fill the frenzy), not a still jittered in code, and his Canvas blends into Frame A and out of Frame C are clips, so the move has five clips and one more picture. The party lights are coloured screen flashes over a slightly dimmed field and the confetti is the painted detonation-pops effect in rainbow colours (nothing drawn in code as a shape, rule E12). Joyful, hyped and earnest, never cold or cocky (rule E54). Rules: a Razzle and Racket hit on a row; the slowest other family member moves 15 ticks up the turn bar. Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together).",
+ "idea": "A couch slides in, Tom challenges everyone to Mario Party, mashes his controller like crazy, and crowns himself Party Star while a rainbow blast hits every monster.",
  "beat": {
   "kind": "joke",
-  "what": "He hands out spare controllers like a big brother at a sleepover, promises they're plugged in, and on the punch word Probably the controllers fire a rainbow blast across the monster row",
-  "setup_at": 0.2,
+  "what": "He turns the fight into a party game night, mashes buttons like his life depends on it, and wins: the Party Star he crowns himself with blasts the whole monster row",
+  "setup_at": 0.15,
   "payoff_at": 3.4,
   "room": 1.0
  },
  "line": {
-  "text": "Grab a controller. Yours is plugged in. Probably.",
-  "whose": "draft",
-  "at": 0.2,
-  "seconds": 3.7,
-  "pose": "holding the stack of spare controllers, then with his hands free after the toss, eyes sliding toward the family on Yours is plugged in",
-  "mouth": "mouth open and closed pictures of each held pose swapped on the syllables of the take, ending closed at 3.9 s"
+  "text": "Mario Party! Let's go! ... I'm the Party Star!",
+  "whose": "tom",
+  "at": 0.15,
+  "seconds": 4.75,
+  "pose": "two takes: Mario Party! Let's go! from 0.15 to 1.3 s holding the oversized controller up (Frame A); I'm the Party Star! from 3.5 to 4.9 s in the victory pose (Frame C); nothing is said during the mash",
+  "mouth": "mouth-oval swaps on Frame A for the first take and on Frame C for the second, pixel-locked to each still, closed during the mash, ending closed",
+  "takes": [
+   {
+    "text": "Mario Party! Let's go!",
+    "at": 0.15,
+    "seconds": 1.15
+   },
+   {
+    "text": "I'm the Party Star!",
+    "at": 3.5,
+    "seconds": 1.4
+   }
+  ]
  },
  "beats": [
   {
    "n": 1,
    "at": 0.0,
-   "to": 0.7,
-   "name": "The couch",
-   "sees": "A big plaid living-room couch slides in behind the whole family while Tom brings up a stack of three spare controllers and starts Grab a controller.",
-   "face": "brows up, eyes on the family, a host's easy smile, mouth opening on Grab",
-   "body": "clip",
-   "sound": "a soft couch thump"
+   "to": 1.4,
+   "name": "The challenge",
+   "sees": "A nice modern brown leather couch slides in behind the whole family and stops with a soft bump; after a quick white flash Tom holds one chunky oversized controller, brings it up and shouts Mario Party! Let's go!",
+   "face": "wide hyped eyes, brows high, a big open challenge grin, mouth moving on the words",
+   "body": "clip"
   },
   {
    "n": 2,
-   "at": 0.7,
-   "to": 1.9,
-   "name": "Pass them down",
-   "sees": "He tosses the stack sideways down the line; three controllers fly out in three arcs, and each lands on the grass at a family member's feet with a bounce while PLAYER 2, PLAYER 3 and PLAYER 4 pop over them in storybook letters.",
-   "face": "eyes following the controllers, brows up, mouth closed",
+   "at": 1.4,
+   "to": 3.4,
+   "name": "Button-mash frenzy",
+   "sees": "Tom hunches over the controller and mashes the buttons furiously while party lights flash across the field faster and faster.",
+   "face": "eyes wide and locked on the controller, brows knit hard, teeth clenched in total focus",
    "body": "clip",
-   "sound": "three little plastic clacks"
+   "sound": "frantic button clicks"
   },
   {
    "n": 3,
-   "at": 1.9,
-   "to": 3.4,
-   "name": "Plugged in",
-   "sees": "Hands free, he slides his eyes over to the family and says Yours is plugged in, then lets a tiny pause hang.",
-   "face": "one eyebrow up, eyes sliding sideways to the family, mouth moving on the words, then a straight face",
-   "body": "hold"
+   "at": 3.4,
+   "to": 5.4,
+   "name": "Party Star!",
+   "sees": "A giant gold star and confetti burst overhead with PARTY STAR! while a rainbow blast sweeps across every monster of the row one after another with the numbers, and Tom pops into an over-the-top victory pose and shouts I'm the Party Star!",
+   "face": "a huge triumphant grin, eyes wide, brows cranked high, mouth moving on the words",
+   "body": "clip",
+   "sound": "a fanfare and a cheer"
   },
   {
    "n": 4,
-   "at": 3.4,
-   "to": 4.6,
-   "name": "Probably",
-   "sees": "On Probably he gives one slow thumbs-up and the three controllers on the grass rumble with pink rings while a rainbow sweep of purple sparkle pops across every monster in the row, one after the other, with a jolt and the numbers.",
-   "face": "a deadpan face, brows level, eyes on the audience, mouth saying Probably, then closed",
-   "body": "clip",
-   "sound": "a controller rumble and a sweep of crackling static"
-  },
-  {
-   "n": 5,
-   "at": 4.6,
-   "to": 5.8,
-   "name": "Game over",
-   "sees": "The controllers fade off the grass, the PLAYER tags go, the couch slides away to the side, and the slowest family member moves up the turn bar.",
-   "face": "brows level, eyes on the audience, a small closed smile, thumb still up",
+   "at": 5.4,
+   "to": 6.3,
+   "name": "Turn-bar boost",
+   "sees": "The slowest family member moves up the turn bar, the party lights fade and the couch slides off the screen to the right.",
+   "face": "a big pleased grin held, mouth closed",
    "body": "hold"
   },
   {
-   "n": 6,
-   "at": 5.8,
+   "n": 5,
+   "at": 6.3,
    "to": 7.0,
-   "name": "Back to standing",
-   "sees": "He lowers the thumbs-up and settles into his standing pose in one move, with no jump.",
-   "face": "a small closed smile, mouth closed",
+   "name": "Settle",
+   "sees": "Tom lowers the controller to his standing pose and a quick white flash takes it away, with no jump.",
+   "face": "a grin settling to neutral, mouth closed",
    "body": "clip"
   }
  ],
  "things": [
   {
-   "name": "the couch",
+   "name": "the brown leather couch",
+   "asset": "tom/couch",
    "made": "picture",
    "h": 0.8,
    "layer": "back",
    "from": 0.0,
-   "to": 5.8,
-   "where": "a long plaid living-room couch standing on the grass behind the whole family, its seat about at their knees, wide enough to sit behind all four",
-   "enters": "slides in from the right edge with a soft bump",
-   "leaves": "slides back out to the right",
+   "to": 6.2,
+   "where": "a long modern brown leather couch with clean mid-century lines, standing on the grass behind the whole family, wide enough to sit behind all four",
+   "enters": "slides in from the right edge with a soft bump at 0.4 s",
+   "leaves": "slides back out to the right from 5.4 s, gone by 6.2 s"
+  },
+  {
+   "name": "the gold Party Star",
+   "asset": "tom/partystar",
+   "made": "picture",
+   "h": 0.7,
+   "layer": "front",
+   "from": 3.4,
+   "to": 5.6,
+   "where": "high over the field above Tom, fully on screen and clear of the turn bar",
+   "enters": "bursts in with the confetti at 3.4 s, a little bigger, then settles",
+   "leaves": "fades with the lights by 5.6 s",
    "key": true
   },
   {
-   "name": "three spare controllers",
-   "asset": "tom/controller",
-   "made": "have",
-   "h": 0.3,
-   "layer": "front",
-   "from": 1.0,
-   "to": 5.0,
-   "where": "one on the grass at the feet of each of the other three family members, never in front of a face",
-   "enters": "fly from his hand in three arcs and land at 1.3, 1.5 and 1.7 s with a bounce",
-   "leaves": "fade off the grass by 5.0 s"
-  },
-  {
-   "name": "PLAYER 2, PLAYER 3, PLAYER 4",
+   "name": "PARTY STAR!",
    "made": "words",
-   "h": 0.18,
-   "layer": "front",
-   "from": 1.3,
-   "to": 4.6,
-   "where": "one tag over each of the other three family members' heads, fully on screen and clear of the turn bar",
-   "enters": "each pops in as its controller lands",
-   "leaves": "fade with the controllers"
-  },
-  {
-   "name": "the controller rumble rings",
-   "made": "paint",
    "h": 0.3,
    "layer": "front",
    "from": 3.4,
-   "to": 4.0,
-   "where": "on each spare controller on the grass",
-   "enters": "pop on Probably (racket-rings)",
-   "leaves": "play out and fade"
+   "to": 5.6,
+   "where": "under the gold star, fully on screen and clear of the turn bar",
+   "enters": "pops in with the star",
+   "leaves": "fades with the star"
+  },
+  {
+   "name": "the confetti",
+   "made": "paint",
+   "h": 0.7,
+   "layer": "front",
+   "from": 3.4,
+   "to": 4.4,
+   "where": "two bursts high on each side of the star, above the people and the monsters",
+   "enters": "bursts with the star (detonation-pops, rainbow tint)",
+   "leaves": "plays out and fades"
   },
   {
    "name": "the rainbow sweep",
@@ -133,18 +136,32 @@
    "h": 0.7,
    "layer": "front",
    "from": 3.5,
-   "to": 4.4,
+   "to": 4.5,
    "where": "a burst on each monster of the row, from the nearest to the farthest, clear of the damage numbers",
    "enters": "pops on each monster a tenth of a second apart (razzle-arc, rainbow tint)",
-   "leaves": "plays out and fades",
-   "key": true
+   "leaves": "plays out and fades"
   }
  ],
  "polish": [
   {
+   "at": 0.0,
+   "do": "flash",
+   "why": "a 0.1 s white flash puts the prop in his hand without a clip making it appear (rule E58)"
+  },
+  {
    "at": 0.4,
    "do": "shake",
    "why": "a soft bump as the couch stops"
+  },
+  {
+   "at": 1.4,
+   "do": "dim",
+   "why": "the field dims a little so the party lights show, until 5.4 s"
+  },
+  {
+   "at": 1.6,
+   "do": "flash",
+   "why": "party lights: coloured flashes across the field, faster and faster to 3.4 s"
   },
   {
    "at": 3.4,
@@ -160,21 +177,36 @@
    "at": 3.5,
    "do": "paint",
    "why": "painted bursts on every monster instead of code-drawn rings (rule E12)"
+  },
+  {
+   "at": 6.85,
+   "do": "flash",
+   "why": "a 0.1 s white flash takes the prop away at the end (rule E58)"
   }
  ],
  "paid": [
   {
-   "what": "5 pictures of Tom (edits of his grey anchor): holding a stack of three spare controllers at his chest (closed mouth); the same with his mouth open; hands free after the toss, near hand out toward the family (closed mouth); the same with his mouth open; one slow deadpan thumbs-up",
-   "est": 0.2
+   "what": "7 pictures of Tom (edits of his grey anchor): A, holding one chunky oversized controller up, a big open challenge grin (mouth closed); A with the mouth open (mouth only); B, hunched over the controller, thumbs on the buttons, teeth clenched; B2, the same hunch with both thumbs pressed down on other buttons; C, an over-the-top victory pose with the controller thrown up high, a huge triumphant grin (mouth closed); C with the mouth open (mouth only); S, his standing pose holding the oversized controller low in both hands (mouth closed)",
+   "est": 0.28
   },
   {
-   "what": "4 clips of 1.5 s with their cut-outs: standing pose to the stack of controllers; the toss, stack to empty hands; the thumbs-up; the thumbs-up down into his standing pose",
-   "est": 1.44
+   "what": "5 clips of 1.5 s with their cut-outs: S to A (the controller comes up); A to B (the drop into the hunch); B to B2 (thumbs mashing, played forward and back through the frenzy); B to C (the victory pop); C to S (the controller comes down; a flash takes it away)",
+   "est": 1.8
   },
   {
-   "what": "the couch: one painted picture of a long plaid living-room couch",
+   "what": "the brown leather couch: one painted picture of a long modern brown leather couch with clean mid-century lines",
+   "est": 0.05
+  },
+  {
+   "what": "the gold Party Star: one painted picture of a giant shining gold star",
    "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-06 00:37",
+  "words": "Update Four-Player Couch Co-Op (Tom, Skill 3, 7.0s) on c-polishloop6 to this revised Mario Party / Party Star version, then go ahead with the free stand-in staging pass (still $0 paid spend until the Vibe card).",
+  "line_ok": true
+ }
 }

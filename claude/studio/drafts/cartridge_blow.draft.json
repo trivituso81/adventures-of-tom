@@ -1,0 +1,529 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 5.0,
+   "contact": {
+    "sec": 1.3
+   },
+   "impactMs": 1300,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "up",
+     "clip": "tom_cb_up",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to R: the giant grey cartridge comes round from behind his back to his chest."
+    },
+    {
+     "id": "blow",
+     "clip": "tom_cb_blow",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "action": "R to P: up sideways to his mouth, cheeks puff, one big blow (the cloud bursts at 0.7 s, the end of this part)."
+    },
+    {
+     "id": "puff",
+     "clip": "tom_cb_puff",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "P held: cheeks puffed, eyes shut, while the cloud rolls to the monster."
+    },
+    {
+     "id": "lower",
+     "clip": "tom_cb_lower",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "action": "P to D: cheeks deflate, the cartridge comes down under his chin, a dusty squint."
+    },
+    {
+     "id": "cough",
+     "clip": "tom_cb_cough",
+     "budget": 2.2,
+     "at": "home",
+     "pad": 0,
+     "action": "D held: the cough and 1989 dust... on the mouth swap."
+    },
+    {
+     "id": "settle",
+     "clip": "tom_cb_settle",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "action": "D to the standing pose: the cartridge goes back behind him."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.3
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": 0.7,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "cloud",
+      "at": 0.7,
+      "do": "fly",
+      "asset": "tom/dustcloud",
+      "from": "slot",
+      "to": "target",
+      "arc": 6,
+      "dur": 0.6,
+      "grow": [
+       0.3,
+       1.0
+      ]
+     },
+     {
+      "at": 0.65,
+      "do": "words",
+      "text": "PFFFFT",
+      "where": "pfft",
+      "size": 2.4,
+      "hold": 1.25,
+      "style": "story",
+      "color": "#e8ecf4"
+     },
+     {
+      "at": 1.3,
+      "do": "pop",
+      "asset": "tom/dustcloud",
+      "on": "target",
+      "hold": 0.8
+     },
+     {
+      "at": 1.26,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.45,
+      "dur": 0.45,
+      "tint": "#a7a39a"
+     },
+     {
+      "at": 1.3,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.2,
+      "out": 0.3
+     },
+     {
+      "at": 1.3,
+      "do": "shake",
+      "dur": 0.22,
+      "amp": 8,
+      "curve": "jolt"
+     },
+     {
+      "at": 1.3,
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 1.3,
+      "do": "foe",
+      "react": "knock",
+      "px": 18
+     },
+     {
+      "at": 1.3,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 2.0,
+      "do": "fly",
+      "asset": "tom/dustcloud",
+      "from": "wisp_in",
+      "to": "wisp_out",
+      "arc": -6,
+      "dur": 0.55,
+      "scale": 0.22
+     },
+     {
+      "at": 0.0,
+      "do": "pop",
+      "asset": "pose/0",
+      "on": "chest",
+      "hold": 0.3
+     },
+     {
+      "at": 0.3,
+      "do": "pop",
+      "asset": "pose/1",
+      "on": "mouth",
+      "hold": 0.4
+     },
+     {
+      "at": 0.7,
+      "do": "pop",
+      "asset": "pose/2",
+      "on": "mouth",
+      "hold": 0.5
+     },
+     {
+      "at": 1.2,
+      "do": "pop",
+      "asset": "pose/3",
+      "on": "chest",
+      "hold": 0.9
+     },
+     {
+      "at": 2.1,
+      "do": "pop",
+      "asset": "pose/4",
+      "on": "chest",
+      "hold": 2.2
+     },
+     {
+      "at": 4.3,
+      "do": "pop",
+      "asset": "pose/5",
+      "on": "chest",
+      "hold": 0.7
+     }
+    ],
+    "objects": {
+     "tom/dustcloud": {
+      "name": "Dust cloud",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.9
+      },
+      "words": "a big billowing cloud of grey game dust",
+      "entry": "stage-tom-dustcloud"
+     },
+     "pose/0": {
+      "name": "clip: up to chest",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "clip: to mouth, bl",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "POSE P: puffed blo",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "clip: lower to D",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "POSE D: cough, lin",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-4"
+     },
+     "pose/5": {
+      "name": "clip: to standing",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-5"
+     }
+    },
+    "anchors": {
+     "slot": [
+      44,
+      74
+     ],
+     "pfft": [
+      120,
+      96
+     ],
+     "wisp_in": [
+      30,
+      96
+     ],
+     "wisp_out": [
+      4,
+      76
+     ],
+     "chest": [
+      6,
+      50
+     ],
+     "mouth": [
+      10,
+      72
+     ]
+    }
+   }
+  },
+  "stage": {
+   "steps": [
+    {
+     "at": 0.7,
+     "do": "sfx",
+     "sfx": "whoosh"
+    },
+    {
+     "id": "cloud",
+     "at": 0.7,
+     "do": "fly",
+     "asset": "tom/dustcloud",
+     "from": "slot",
+     "to": "target",
+     "arc": 6,
+     "dur": 0.6,
+     "grow": [
+      0.3,
+      1.0
+     ]
+    },
+    {
+     "at": 0.65,
+     "do": "words",
+     "text": "PFFFFT",
+     "where": "pfft",
+     "size": 2.4,
+     "hold": 1.25,
+     "style": "story",
+     "color": "#e8ecf4"
+    },
+    {
+     "at": 1.3,
+     "do": "pop",
+     "asset": "tom/dustcloud",
+     "on": "target",
+     "hold": 0.8
+    },
+    {
+     "at": 1.26,
+     "do": "paint",
+     "fx": "clobber-impact",
+     "on": "target",
+     "h": 0.45,
+     "dur": 0.45,
+     "tint": "#a7a39a"
+    },
+    {
+     "at": 1.3,
+     "do": "punch",
+     "zoom": 1.12,
+     "on": "target",
+     "in": 0.06,
+     "hold": 0.2,
+     "out": 0.3
+    },
+    {
+     "at": 1.3,
+     "do": "shake",
+     "dur": 0.22,
+     "amp": 8,
+     "curve": "jolt"
+    },
+    {
+     "at": 1.3,
+     "do": "freeze",
+     "ms": 80
+    },
+    {
+     "at": 1.3,
+     "do": "foe",
+     "react": "knock",
+     "px": 18
+    },
+    {
+     "at": 1.3,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 2.0,
+     "do": "fly",
+     "asset": "tom/dustcloud",
+     "from": "wisp_in",
+     "to": "wisp_out",
+     "arc": -6,
+     "dur": 0.55,
+     "scale": 0.22
+    },
+    {
+     "at": 0.0,
+     "do": "pop",
+     "asset": "pose/0",
+     "on": "chest",
+     "hold": 0.3
+    },
+    {
+     "at": 0.3,
+     "do": "pop",
+     "asset": "pose/1",
+     "on": "mouth",
+     "hold": 0.4
+    },
+    {
+     "at": 0.7,
+     "do": "pop",
+     "asset": "pose/2",
+     "on": "mouth",
+     "hold": 0.5
+    },
+    {
+     "at": 1.2,
+     "do": "pop",
+     "asset": "pose/3",
+     "on": "chest",
+     "hold": 0.9
+    },
+    {
+     "at": 2.1,
+     "do": "pop",
+     "asset": "pose/4",
+     "on": "chest",
+     "hold": 2.2
+    },
+    {
+     "at": 4.3,
+     "do": "pop",
+     "asset": "pose/5",
+     "on": "chest",
+     "hold": 0.7
+    }
+   ],
+   "objects": {
+    "tom/dustcloud": {
+     "name": "Dust cloud",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.9
+     },
+     "words": "a big billowing cloud of grey game dust",
+     "entry": "stage-tom-dustcloud"
+    },
+    "pose/0": {
+     "name": "clip: up to chest",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "clip: to mouth, bl",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "POSE P: puffed blo",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "clip: lower to D",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "POSE D: cough, lin",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-4"
+    },
+    "pose/5": {
+     "name": "clip: to standing",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-5"
+    }
+   },
+   "anchors": {
+    "slot": [
+     44,
+     74
+    ],
+    "pfft": [
+     120,
+     96
+    ],
+    "wisp_in": [
+     30,
+     96
+    ],
+    "wisp_out": [
+     4,
+     76
+    ],
+    "chest": [
+     6,
+     50
+    ],
+    "mouth": [
+     10,
+     72
+    ]
+   }
+  }
+ }
+}

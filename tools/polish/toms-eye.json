@@ -489,7 +489,7 @@
     "who": "Tom",
     "when": "2026-12-05 14:36",
     "move": "Baggage Blockade",
-    "words": "Main animation: I may have overpacked. One bag drops on each word, with the biggest bag slamming down on overpacked ... Remove the gate-agent palm gesture and replace it with a sheepish shrug or similarly understated gesture"
+    "words": "Main animation: I may have overpacked. One bag drops on each word, with the biggest bag slamming down on overpacked ... Remove the gate-agent palm gesture and replace it with a sheepish shrug or similarly understated gesture (and 2026-12-06 00:25, Strategy-Guide Bookmark: \"Audio sync: Split or trim the voice take so \"this!\" hits frame-exact at 2.6s after the 0.4s silent pivot\")"
    }
   },
   {
@@ -717,7 +717,7 @@
     "who": "Tom",
     "when": "2026-12-06 01:16",
     "move": "Gamer Geek (Konami Code hops, Couch Co-Op button mash)",
-    "words": "it should all be animatiosn"
+    "words": "it should all be animatiosn (the moves into and out of standing his six Gamer Geek notes called a Canvas blend are clips too: his 01:16 answer)"
    }
   },
   {
@@ -741,7 +741,7 @@
     "who": "Tom",
     "when": "2026-12-06 02:01",
     "move": "Star Baker (Vibe-wide)",
-    "words": "Every face in Star Baker must be BIG, warm, earnest, and unmistakably readable at 951 x 648. Replace every subtle face (\"small pleased smile,\" \"wobbly proud smile,\" \"half-closed eyes in bliss\") with exaggerated caricature expressions baked into the Nano Banana stills. Never use \"smug\" or \"half-closed eyes\" in H3 Max video prompts (triggers droopy eyelids)."
+    "words": "Every face in Star Baker must be BIG, warm, earnest, and unmistakably readable at 951 x 648. Replace every subtle face (\"small pleased smile,\" \"wobbly proud smile,\" \"half-closed eyes in bliss\") with exaggerated caricature expressions baked into the Nano Banana stills. Never use \"smug\" or \"half-closed eyes\" in H3 Max video prompts (triggers droopy eyelids). (and 2026-12-06 00:25, Strategy-Guide Bookmark, Gamer Geek: \"Big, unsubtle caricature expressions (baked into the stills, never use \"smug\" in video prompts)\")"
    }
   },
   {
@@ -802,6 +802,42 @@
     "when": "2026-12-06 02:01",
     "move": "Three-Tier Showstopper Cake",
     "words": "Do not leave Tom frozen in the open-arms pose for 3.8 seconds (1.2s to 5.0s). Delay Clip 1 (standing -> open-arms presenting) to 2.2s to 3.2s so his reveal peaks right as the cake stops and the sparklers erupt."
+   }
+  },
+  {
+   "id": "E61",
+   "line": "L4",
+   "check": "sheet",
+   "rule": "A held prop never covers the mouth or chin while he speaks: it is held at chest or rib height for the line, and a line is never said into a prop held at the mouth.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 00:14 and 00:25",
+    "move": "Cartridge Blow, Strategy-Guide Bookmark (Gamer Geek)",
+    "words": "Drop the pre-blow \"Trust me. This always works.\" setup (which also risked the cartridge blocking his mouth)... lowers the cartridge to chest height (mouth clear)... Keep it held at chest/ribs level so it never hides Tom's mouth or chin"
+   }
+  },
+  {
+   "id": "E62",
+   "line": "L1",
+   "check": "looked",
+   "rule": "The working part of a prop that the joke needs (the START button, the highlighted page) faces the viewer and the monster, the prop turned three quarters, never only its back or its edge.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 00:25 and 01:01",
+    "move": "Strategy-Guide Bookmark, \"Hold On, It's Paused!\" (Gamer Geek)",
+    "words": "3/4 pivot instead of a 180-degree flip... so the book stays rigid and both the monster and player see the glowing neon-yellow highlighted page (not just the back cover)... Angle the giant retro handheld (0.50x Tom) 3/4 toward the audience/monster so a chunky red START button is clearly visible on mobile"
+   }
+  },
+  {
+   "id": "E63",
+   "line": "L3",
+   "check": "sheet",
+   "rule": "Nothing in a move undoes what it leaves behind: a move that sets a status its later moment answers (a pause, a wall) never shows it ending (no unpausing) before that moment can play.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-06 01:01",
+    "move": "\"Hold On, It's Paused!\"",
+    "words": "do not have him lift his thumb to \"unpause\" the monster, so the counter makes logical sense"
    }
   }
  ]

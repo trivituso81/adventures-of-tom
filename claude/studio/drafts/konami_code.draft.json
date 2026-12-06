@@ -1,0 +1,1776 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 9.75,
+   "contact": {
+    "sec": 5.18
+   },
+   "impactMs": 5180,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 9.75,
+   "parts": [
+    {
+     "id": "stand",
+     "clip": "tom_kc_stand",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "He stands on his idle while the controller drops."
+    },
+    {
+     "id": "hopon",
+     "clip": "tom_kc_hopon",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: the hop onto the D-pad, carried by the game."
+    },
+    {
+     "id": "hop1",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2) onto up."
+    },
+    {
+     "id": "hop2",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2, played backward) onto up.",
+     "reverse": true
+    },
+    {
+     "id": "hop3",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2) onto down."
+    },
+    {
+     "id": "hop4",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2, played backward) onto down.",
+     "reverse": true
+    },
+    {
+     "id": "hop5",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2) onto left."
+    },
+    {
+     "id": "hop6",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2, played backward) onto right.",
+     "reverse": true
+    },
+    {
+     "id": "hop7",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2) onto left."
+    },
+    {
+     "id": "hop8",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2, played backward) onto right.",
+     "reverse": true
+    },
+    {
+     "id": "hop9",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2) onto B."
+    },
+    {
+     "id": "hop10",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "pad": 0,
+     "action": "One hop (A to A2, played backward) onto A.",
+     "reverse": true
+    },
+    {
+     "id": "breath",
+     "clip": "tom_kc_balance",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "action": "A held: the breath on A."
+    },
+    {
+     "id": "wavehold",
+     "clip": "tom_kc_balance2",
+     "budget": 0.95,
+     "at": "home",
+     "pad": 0,
+     "action": "A held while the wave breaks."
+    },
+    {
+     "id": "victory",
+     "clip": "tom_kc_victory",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: he springs into the victory pose as the wave crests."
+    },
+    {
+     "id": "lives",
+     "clip": "tom_kc_lives",
+     "budget": 1.8,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the joyful two-arm victory pose under +30 LIVES."
+    },
+    {
+     "id": "down",
+     "clip": "tom_kc_down",
+     "budget": 1.05,
+     "at": "home",
+     "pad": 0,
+     "action": "B to the standing pose, on the controller."
+    },
+    {
+     "id": "home",
+     "clip": "tom_kc_home",
+     "budget": 0.15,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing at his spot after the white flash."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     5.18
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": 0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.5
+     },
+     {
+      "at": 0,
+      "do": "dim",
+      "amount": 0.45,
+      "in": 0.4
+     },
+     {
+      "at": 0,
+      "do": "wash",
+      "rgb": "90,140,255",
+      "amount": 0.35,
+      "in": 0.5
+     },
+     {
+      "id": "pad",
+      "at": 0.2,
+      "do": "roll",
+      "asset": "tom/floorpad",
+      "home": true,
+      "rest": [
+       112,
+       -6
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 300,
+        "a": 1
+       },
+       {
+        "t": 0.3,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 9.35,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 9.4,
+        "x": 0,
+        "y": 0,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.5,
+      "do": "shake",
+      "dur": 0.15,
+      "amp": 4,
+      "curve": "jolt"
+     },
+     {
+      "at": 0.5,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 0.6,
+      "do": "stepout",
+      "px": 138,
+      "in": 0.3
+     },
+     {
+      "at": 0.9,
+      "do": "say",
+      "kind": "konami_code"
+     },
+     {
+      "at": 1.2,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 1.2,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 1.2,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": -150,
+      "dy": -104,
+      "hold": 7.55
+     },
+     {
+      "at": 1.27,
+      "do": "stepout",
+      "px": 138,
+      "in": 0.3
+     },
+     {
+      "at": 1.57,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 1.57,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 1.57,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": -107,
+      "dy": -104,
+      "hold": 7.18
+     },
+     {
+      "at": 1.64,
+      "do": "stepout",
+      "px": 130,
+      "in": 0.3
+     },
+     {
+      "at": 1.94,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 1.94,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 1.94,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": -64,
+      "dy": -104,
+      "hold": 6.81
+     },
+     {
+      "at": 2.01,
+      "do": "stepout",
+      "px": 130,
+      "in": 0.3
+     },
+     {
+      "at": 2.31,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 2.31,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 2.31,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": -21,
+      "dy": -104,
+      "hold": 6.44
+     },
+     {
+      "at": 2.38,
+      "do": "stepout",
+      "px": 146,
+      "in": 0.3
+     },
+     {
+      "at": 2.68,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 2.68,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 2.68,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": 21,
+      "dy": -104,
+      "hold": 6.07
+     },
+     {
+      "at": 2.75,
+      "do": "stepout",
+      "px": 124,
+      "in": 0.3
+     },
+     {
+      "at": 3.05,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 3.05,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 3.05,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": 64,
+      "dy": -104,
+      "hold": 5.7
+     },
+     {
+      "at": 3.12,
+      "do": "stepout",
+      "px": 146,
+      "in": 0.3
+     },
+     {
+      "at": 3.42,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 3.42,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 3.42,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": 107,
+      "dy": -104,
+      "hold": 5.33
+     },
+     {
+      "at": 3.49,
+      "do": "stepout",
+      "px": 124,
+      "in": 0.3
+     },
+     {
+      "at": 3.79,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 3.79,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 3.79,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": 150,
+      "dy": -104,
+      "hold": 4.96
+     },
+     {
+      "at": 3.86,
+      "do": "stepout",
+      "px": 100,
+      "in": 0.3
+     },
+     {
+      "at": 4.16,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 4.16,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 4.16,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": -24,
+      "dy": -68,
+      "hold": 4.59
+     },
+     {
+      "at": 4.23,
+      "do": "stepout",
+      "px": 86,
+      "in": 0.3
+     },
+     {
+      "at": 4.53,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.18,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 4.53,
+      "do": "sfx",
+      "sfx": "click"
+     },
+     {
+      "at": 4.53,
+      "do": "pop",
+      "asset": "tom/konamiicons",
+      "on": "screen_center",
+      "dx": 24,
+      "dy": -68,
+      "hold": 4.22
+     },
+     {
+      "at": 4.6,
+      "do": "flash",
+      "color": "#ffd84a",
+      "dur": 0.2
+     },
+     {
+      "at": 4.6,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.6,
+      "dur": 0.4,
+      "tint": "#ffd84a"
+     },
+     {
+      "id": "wave",
+      "at": 5.0,
+      "do": "fly",
+      "asset": "tom/staticwave",
+      "from": "self_feet",
+      "to": "foes_body",
+      "dur": 0.18,
+      "grow": [
+       0.45,
+       1.0
+      ]
+     },
+     {
+      "at": 5.0,
+      "do": "impact",
+      "frames": 2,
+      "style": "invert"
+     },
+     {
+      "at": 5.0,
+      "do": "punch",
+      "zoom": 1.14,
+      "on": "targets",
+      "in": 0.08,
+      "hold": 0.35,
+      "out": 0.45
+     },
+     {
+      "at": 5.0,
+      "do": "shake",
+      "dur": 1.3,
+      "amp": 8,
+      "axis": "y",
+      "curve": "rumble"
+     },
+     {
+      "at": 5.05,
+      "do": "slow",
+      "rate": 0.5,
+      "sec": 0.5
+     },
+     {
+      "at": 5.18,
+      "do": "pop",
+      "asset": "tom/staticwave",
+      "on": "foes_body",
+      "hold": 1.57
+     },
+     {
+      "at": 5.18,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.8,
+      "dur": 0.8,
+      "tint": "#d88cff"
+     },
+     {
+      "at": 5.18,
+      "do": "freeze",
+      "ms": 110
+     },
+     {
+      "at": 5.18,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.8,
+      "sx": 1.08,
+      "dy": 5,
+      "dur": 0.45
+     },
+     {
+      "at": 5.18,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 6.75,
+      "do": "words",
+      "text": "+30 LIVES",
+      "where": "over:self",
+      "size": 2.6,
+      "hold": 1.8,
+      "style": "story",
+      "color": "#ffd84a"
+     },
+     {
+      "at": 8.55,
+      "do": "takeover",
+      "end": true,
+      "out": 0.4
+     },
+     {
+      "at": 8.55,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.45
+     },
+     {
+      "at": 8.55,
+      "do": "wash",
+      "amount": 0,
+      "in": 0.45
+     },
+     {
+      "at": 9.6,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.15
+     },
+     {
+      "at": 9.62,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.05
+     },
+     {
+      "at": 0.6,
+      "do": "pop",
+      "asset": "pose/0",
+      "on": "pad",
+      "hold": 0.3
+     },
+     {
+      "at": 0.9,
+      "do": "pop",
+      "asset": "pose/1",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 1.27,
+      "do": "pop",
+      "asset": "pose/2",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 1.64,
+      "do": "pop",
+      "asset": "pose/3",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 2.01,
+      "do": "pop",
+      "asset": "pose/4",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 2.38,
+      "do": "pop",
+      "asset": "pose/5",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 2.75,
+      "do": "pop",
+      "asset": "pose/6",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 3.12,
+      "do": "pop",
+      "asset": "pose/7",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 3.49,
+      "do": "pop",
+      "asset": "pose/8",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 3.86,
+      "do": "pop",
+      "asset": "pose/9",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 4.23,
+      "do": "pop",
+      "asset": "pose/10",
+      "on": "pad",
+      "hold": 0.37
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "pose/11",
+      "on": "pad",
+      "hold": 0.4
+     },
+     {
+      "at": 5.0,
+      "do": "pop",
+      "asset": "pose/12",
+      "on": "pad",
+      "hold": 1.2
+     },
+     {
+      "at": 5.95,
+      "do": "pop",
+      "asset": "pose/13",
+      "on": "pad",
+      "hold": 0.8
+     },
+     {
+      "at": 6.75,
+      "do": "pop",
+      "asset": "pose/14",
+      "on": "pad",
+      "hold": 1.8
+     },
+     {
+      "at": 8.55,
+      "do": "pop",
+      "asset": "pose/15",
+      "on": "pad",
+      "hold": 1.05
+     }
+    ],
+    "objects": {
+     "tom/floorpad": {
+      "name": "Floor controller",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.6
+      },
+      "words": "a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
+      "entry": "stage-tom-floorpad"
+     },
+     "tom/konamiicons": {
+      "name": "Button icons",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted sheet of game controller buttons: one arrow, B and A",
+      "entry": "stage-tom-konamiicons"
+     },
+     "tom/staticwave": {
+      "name": "Rainbow wave",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 1.6
+      },
+      "words": "a wide wave of rainbow game static",
+      "entry": "stage-tom-staticwave"
+     },
+     "pose/0": {
+      "name": "clip: hop onto pad",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "clip: hop 1",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: hop 2",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "clip: hop 3",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip: hop 4",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-4"
+     },
+     "pose/5": {
+      "name": "clip: hop 5",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-5"
+     },
+     "pose/6": {
+      "name": "clip: hop 6",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-6"
+     },
+     "pose/7": {
+      "name": "clip: hop 7",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-7"
+     },
+     "pose/8": {
+      "name": "clip: hop 8",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-8"
+     },
+     "pose/9": {
+      "name": "clip: hop 9",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-9"
+     },
+     "pose/10": {
+      "name": "clip: hop 10",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-10"
+     },
+     "pose/11": {
+      "name": "POSE A: balance",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-11"
+     },
+     "pose/12": {
+      "name": "POSE A: balance",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-12"
+     },
+     "pose/13": {
+      "name": "clip: to victory",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-13"
+     },
+     "pose/14": {
+      "name": "POSE B: victory",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-14"
+     },
+     "pose/15": {
+      "name": "clip: to standing",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "animatic-pose-15"
+     }
+    },
+    "anchors": {
+     "pad": [
+      6,
+      58
+     ],
+     "padc": [
+      112,
+      -6
+     ]
+    }
+   }
+  },
+  "stage": {
+   "steps": [
+    {
+     "at": 0,
+     "do": "takeover",
+     "bars": 0.12,
+     "in": 0.5
+    },
+    {
+     "at": 0,
+     "do": "dim",
+     "amount": 0.45,
+     "in": 0.4
+    },
+    {
+     "at": 0,
+     "do": "wash",
+     "rgb": "90,140,255",
+     "amount": 0.35,
+     "in": 0.5
+    },
+    {
+     "id": "pad",
+     "at": 0.2,
+     "do": "roll",
+     "asset": "tom/floorpad",
+     "home": true,
+     "rest": [
+      112,
+      -6
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": 0,
+       "y": 300,
+       "a": 1
+      },
+      {
+       "t": 0.3,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "ease": "in"
+      },
+      {
+       "t": 9.35,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 9.4,
+       "x": 0,
+       "y": 0,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.5,
+     "do": "shake",
+     "dur": 0.15,
+     "amp": 4,
+     "curve": "jolt"
+    },
+    {
+     "at": 0.5,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 0.6,
+     "do": "stepout",
+     "px": 138,
+     "in": 0.3
+    },
+    {
+     "at": 0.9,
+     "do": "say",
+     "kind": "konami_code"
+    },
+    {
+     "at": 1.2,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 1.2,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 1.2,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": -150,
+     "dy": -104,
+     "hold": 7.55
+    },
+    {
+     "at": 1.27,
+     "do": "stepout",
+     "px": 138,
+     "in": 0.3
+    },
+    {
+     "at": 1.57,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 1.57,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 1.57,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": -107,
+     "dy": -104,
+     "hold": 7.18
+    },
+    {
+     "at": 1.64,
+     "do": "stepout",
+     "px": 130,
+     "in": 0.3
+    },
+    {
+     "at": 1.94,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 1.94,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 1.94,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": -64,
+     "dy": -104,
+     "hold": 6.81
+    },
+    {
+     "at": 2.01,
+     "do": "stepout",
+     "px": 130,
+     "in": 0.3
+    },
+    {
+     "at": 2.31,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 2.31,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 2.31,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": -21,
+     "dy": -104,
+     "hold": 6.44
+    },
+    {
+     "at": 2.38,
+     "do": "stepout",
+     "px": 146,
+     "in": 0.3
+    },
+    {
+     "at": 2.68,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 2.68,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 2.68,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": 21,
+     "dy": -104,
+     "hold": 6.07
+    },
+    {
+     "at": 2.75,
+     "do": "stepout",
+     "px": 124,
+     "in": 0.3
+    },
+    {
+     "at": 3.05,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 3.05,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 3.05,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": 64,
+     "dy": -104,
+     "hold": 5.7
+    },
+    {
+     "at": 3.12,
+     "do": "stepout",
+     "px": 146,
+     "in": 0.3
+    },
+    {
+     "at": 3.42,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 3.42,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 3.42,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": 107,
+     "dy": -104,
+     "hold": 5.33
+    },
+    {
+     "at": 3.49,
+     "do": "stepout",
+     "px": 124,
+     "in": 0.3
+    },
+    {
+     "at": 3.79,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 3.79,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 3.79,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": 150,
+     "dy": -104,
+     "hold": 4.96
+    },
+    {
+     "at": 3.86,
+     "do": "stepout",
+     "px": 100,
+     "in": 0.3
+    },
+    {
+     "at": 4.16,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 4.16,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 4.16,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": -24,
+     "dy": -68,
+     "hold": 4.59
+    },
+    {
+     "at": 4.23,
+     "do": "stepout",
+     "px": 86,
+     "in": 0.3
+    },
+    {
+     "at": 4.53,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.18,
+     "dur": 0.3,
+     "tint": "#ffd84a"
+    },
+    {
+     "at": 4.53,
+     "do": "sfx",
+     "sfx": "click"
+    },
+    {
+     "at": 4.53,
+     "do": "pop",
+     "asset": "tom/konamiicons",
+     "on": "screen_center",
+     "dx": 24,
+     "dy": -68,
+     "hold": 4.22
+    },
+    {
+     "at": 4.6,
+     "do": "flash",
+     "color": "#ffd84a",
+     "dur": 0.2
+    },
+    {
+     "at": 4.6,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "self_feet",
+     "h": 0.6,
+     "dur": 0.4,
+     "tint": "#ffd84a"
+    },
+    {
+     "id": "wave",
+     "at": 5.0,
+     "do": "fly",
+     "asset": "tom/staticwave",
+     "from": "self_feet",
+     "to": "foes_body",
+     "dur": 0.18,
+     "grow": [
+      0.45,
+      1.0
+     ]
+    },
+    {
+     "at": 5.0,
+     "do": "impact",
+     "frames": 2,
+     "style": "invert"
+    },
+    {
+     "at": 5.0,
+     "do": "punch",
+     "zoom": 1.14,
+     "on": "targets",
+     "in": 0.08,
+     "hold": 0.35,
+     "out": 0.45
+    },
+    {
+     "at": 5.0,
+     "do": "shake",
+     "dur": 1.3,
+     "amp": 8,
+     "axis": "y",
+     "curve": "rumble"
+    },
+    {
+     "at": 5.05,
+     "do": "slow",
+     "rate": 0.5,
+     "sec": 0.5
+    },
+    {
+     "at": 5.18,
+     "do": "pop",
+     "asset": "tom/staticwave",
+     "on": "foes_body",
+     "hold": 1.57
+    },
+    {
+     "at": 5.18,
+     "do": "paint",
+     "fx": "razzle-arc",
+     "on": "each_target",
+     "h": 0.8,
+     "dur": 0.8,
+     "tint": "#d88cff"
+    },
+    {
+     "at": 5.18,
+     "do": "freeze",
+     "ms": 110
+    },
+    {
+     "at": 5.18,
+     "do": "foe",
+     "react": "squash",
+     "sy": 0.8,
+     "sx": 1.08,
+     "dy": 5,
+     "dur": 0.45
+    },
+    {
+     "at": 5.18,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 6.75,
+     "do": "words",
+     "text": "+30 LIVES",
+     "where": "over:self",
+     "size": 2.6,
+     "hold": 1.8,
+     "style": "story",
+     "color": "#ffd84a"
+    },
+    {
+     "at": 8.55,
+     "do": "takeover",
+     "end": true,
+     "out": 0.4
+    },
+    {
+     "at": 8.55,
+     "do": "dim",
+     "amount": 0,
+     "out": 0.45
+    },
+    {
+     "at": 8.55,
+     "do": "wash",
+     "amount": 0,
+     "in": 0.45
+    },
+    {
+     "at": 9.6,
+     "do": "flash",
+     "color": "#ffffff",
+     "dur": 0.15
+    },
+    {
+     "at": 9.62,
+     "do": "stepout",
+     "px": 0,
+     "in": 0.05
+    },
+    {
+     "at": 0.6,
+     "do": "pop",
+     "asset": "pose/0",
+     "on": "pad",
+     "hold": 0.3
+    },
+    {
+     "at": 0.9,
+     "do": "pop",
+     "asset": "pose/1",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 1.27,
+     "do": "pop",
+     "asset": "pose/2",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 1.64,
+     "do": "pop",
+     "asset": "pose/3",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 2.01,
+     "do": "pop",
+     "asset": "pose/4",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 2.38,
+     "do": "pop",
+     "asset": "pose/5",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 2.75,
+     "do": "pop",
+     "asset": "pose/6",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 3.12,
+     "do": "pop",
+     "asset": "pose/7",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 3.49,
+     "do": "pop",
+     "asset": "pose/8",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 3.86,
+     "do": "pop",
+     "asset": "pose/9",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 4.23,
+     "do": "pop",
+     "asset": "pose/10",
+     "on": "pad",
+     "hold": 0.37
+    },
+    {
+     "at": 4.6,
+     "do": "pop",
+     "asset": "pose/11",
+     "on": "pad",
+     "hold": 0.4
+    },
+    {
+     "at": 5.0,
+     "do": "pop",
+     "asset": "pose/12",
+     "on": "pad",
+     "hold": 1.2
+    },
+    {
+     "at": 5.95,
+     "do": "pop",
+     "asset": "pose/13",
+     "on": "pad",
+     "hold": 0.8
+    },
+    {
+     "at": 6.75,
+     "do": "pop",
+     "asset": "pose/14",
+     "on": "pad",
+     "hold": 1.8
+    },
+    {
+     "at": 8.55,
+     "do": "pop",
+     "asset": "pose/15",
+     "on": "pad",
+     "hold": 1.05
+    }
+   ],
+   "objects": {
+    "tom/floorpad": {
+     "name": "Floor controller",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.6
+     },
+     "words": "a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
+     "entry": "stage-tom-floorpad"
+    },
+    "tom/konamiicons": {
+     "name": "Button icons",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25
+     },
+     "words": "a painted sheet of game controller buttons: one arrow, B and A",
+     "entry": "stage-tom-konamiicons"
+    },
+    "tom/staticwave": {
+     "name": "Rainbow wave",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 1.6
+     },
+     "words": "a wide wave of rainbow game static",
+     "entry": "stage-tom-staticwave"
+    },
+    "pose/0": {
+     "name": "clip: hop onto pad",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "clip: hop 1",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: hop 2",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "clip: hop 3",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip: hop 4",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-4"
+    },
+    "pose/5": {
+     "name": "clip: hop 5",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-5"
+    },
+    "pose/6": {
+     "name": "clip: hop 6",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-6"
+    },
+    "pose/7": {
+     "name": "clip: hop 7",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-7"
+    },
+    "pose/8": {
+     "name": "clip: hop 8",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-8"
+    },
+    "pose/9": {
+     "name": "clip: hop 9",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-9"
+    },
+    "pose/10": {
+     "name": "clip: hop 10",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-10"
+    },
+    "pose/11": {
+     "name": "POSE A: balance",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-11"
+    },
+    "pose/12": {
+     "name": "POSE A: balance",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-12"
+    },
+    "pose/13": {
+     "name": "clip: to victory",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-13"
+    },
+    "pose/14": {
+     "name": "POSE B: victory",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-14"
+    },
+    "pose/15": {
+     "name": "clip: to standing",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.4
+     },
+     "entry": "animatic-pose-15"
+    }
+   },
+   "anchors": {
+    "pad": [
+     6,
+     58
+    ],
+    "padc": [
+     112,
+     -6
+    ]
+   }
+  }
+ }
+}
