@@ -19358,7 +19358,7 @@
    "id": "c-polishloop3",
    "tag": "polishloop3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: Tom's reel notes, then second rounds",
@@ -19402,12 +19402,17 @@
     {
      "d": "2026-12-05",
      "t": "Critique round 2 of each move (fresh critic each): all STOPPED on the stop-loss. Gains: Reserve Card L4 2 to 5, L10 3 to 6, L11 2 to 6; Million Miler L11, L12 3 to 4, L14 4 to 5. What is left is the paid pictures and clips (shrug, smug, microphone pose, doors, hanger, desk, stamp, staircase, car) and a few free fixes listed on c-polishloop4. Batch 2 pictures written (data/studio-requests.json batch-02): 14 pictures, about $0.56, cap $0.73, on t-polish3-pics."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishloop3: the first paid step of your Go: 14 pictures for the Frequent Flier moves, one priced card (about $0.56)"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
     "opening": "\"i approve full repo access for:\""
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "c-hitvoice1",
@@ -19835,9 +19840,10 @@
    "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
    "title": "Frequent Flier: Tom's reel notes, then second rounds",
    "first": "2026-12-05T16:57:59-08:00",
-   "last": "2026-12-05T17:54:44-08:00",
+   "last": "2026-12-05T17:57:53-08:00",
    "tags": [
-    "polishloop3a"
+    "polishloop3a",
+    "polishloop3"
    ],
    "cards": [
     "c-polishloop3"
@@ -24765,28 +24771,6 @@
    "cards": [
     "c-takes-e8fba6"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDZ8yfH7q7xENyMfFu",
-   "title": "Merge 4 new voice takes",
-   "first": "2026-11-22T01:57:20Z",
-   "last": "2026-11-22T01:57:47Z",
-   "tags": [
-    "takes-2026-11-21"
-   ],
-   "cards": [
-    "c-takes-9b7e15"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGysMhUJFPz6cDcX1r",
-   "title": "Boppy's unimpressed pose still wears the old Big Fish cap",
-   "first": "2026-11-22T01:56:11Z",
-   "last": "2026-11-22T01:56:12Z",
-   "tags": [],
-   "cards": [
-    "c-boppy-bigfish"
-   ]
   }
  ],
  "seen": {
@@ -24940,8 +24924,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "80efdb5c67b04abd7427dbd07b02a20c8ac71029",
- "synced_at": "2026-12-06T01:55:01+00:00",
+ "synced": "cceb7d46959e059b0b140048bf2e51e77ff91588",
+ "synced_at": "2026-12-06T01:58:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
