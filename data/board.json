@@ -61,7 +61,7 @@
    "id": "c-radialfix5",
    "tag": "radialfix5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: right arc from the kit, half size",
@@ -104,9 +104,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialfix5; tools/radial_test.py passes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialfix5: the right arc is the kit's short bracket, flipped, at half the size"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialfix4",
@@ -19522,6 +19527,36 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "first": "2026-12-05T13:00:14-08:00",
+   "last": "2026-12-05T16:53:45-08:00",
+   "tags": [
+    "radialmenu4",
+    "radialmenu5",
+    "turnhalo1",
+    "radialmenu6",
+    "radialmenu7",
+    "radialfix1",
+    "radialfix2",
+    "radialfix3",
+    "radialfix4",
+    "radialfix5"
+   ],
+   "cards": [
+    "c-radialmenu4",
+    "c-radialmenu5",
+    "c-turnhalo1",
+    "c-radialmenu6",
+    "c-radialmenu7",
+    "c-radialfix1",
+    "c-radialfix2",
+    "c-radialfix3",
+    "c-radialfix4",
+    "c-radialfix5"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDTzAxcBftQsHvXQnr",
    "title": "Fix Grace's jerky battle idle loop",
    "first": "2026-12-05T16:44:50-08:00",
@@ -19546,35 +19581,6 @@
     "c-polishloop2",
     "c-polishloop3",
     "b-board-polishreel"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
-   "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T16:41:08-08:00",
-   "tags": [
-    "radialmenu4",
-    "radialmenu5",
-    "turnhalo1",
-    "radialmenu6",
-    "radialmenu7",
-    "radialfix1",
-    "radialfix2",
-    "radialfix3",
-    "radialfix4"
-   ],
-   "cards": [
-    "c-radialmenu4",
-    "c-radialmenu5",
-    "c-turnhalo1",
-    "c-radialmenu6",
-    "c-radialmenu7",
-    "c-radialfix1",
-    "c-radialfix2",
-    "c-radialfix3",
-    "c-radialfix4",
-    "c-radialfix5"
    ]
   },
   {
@@ -24647,8 +24653,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "df12c07b99a93d8d37fda1a003bb6f4a2d2b7c2e",
- "synced_at": "2026-12-06T00:53:07+00:00",
+ "synced": "bbdd6a150dcdf62cce8e42d310186a205eeb02e4",
+ "synced_at": "2026-12-06T00:53:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
