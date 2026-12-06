@@ -1,3 +1,7 @@
+## voiceouch1205 (2026-12-05): Tom's 25 kept takes play in battle: ouch lines for nine voices, plus I may have overpacked and See? This is why I pack extra
+
+Card c-voiceouch-1205. Tom (16:52) sent local-clips-pending (13).json with no words, read as "merge these like the last export". 25 kept battle takes, every one a new line with no earlier clip: ouch lines for Amy (Hey!, Oof!, Ow!), Boppy (Agh!, Hey!, Oof!), Deedee (Hey!, Oh!, Oof!), Grace (Hey!, Ouch!), Justin (Hey., Oof., Ow.), Olivia (Hey!, Oof!, Ow!), Rose (Hey!, Ow!), TNB (Hey!, Oof!, Ow!), Tom (Hey!), and Tom's "I may have overpacked." and "See? This is why I pack extra." Merged with `merge-local.js` into data/voice/<voice>.js; his scripts are in tools/voice-library/battle-overrides.json; Voice Library list rebuilt; data/merged-takes.json updated so the phone clears them from Pending. No line was reworded. unused_voice.py still shows only the two older Rose items.
+
 ## board-polishreel (2026-12-05): your Frequent Flier reel notes are on the checklist and on the next card; three of your questions answered from the game
 
 Tom (16:37) played the reel (t-polish2-reel) and gave notes on all six moves. Nothing in the game changed in this push.
