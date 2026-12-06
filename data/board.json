@@ -58,6 +58,44 @@
  ],
  "cards": [
   {
+   "id": "c-turnbar2",
+   "tag": "turnbar2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "fix": true,
+   "title": "Turn bar: no scroll, mockup orbs, faded landing orb",
+   "next": "Removing the scroll behind the turn order, restyling the orbs like the mockup and fading the landing orb instead of the dotted line.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "reports": [
+    {
+     "d": "2026-12-05",
+     "t": "sorry it was unclear - i intended for you to remove the scroll behind the turn order and just leave the orbs floating. the orb style should be changed to match the mockup. also the dotted line around the orb looks wack - just make the entire orb faded like in the mockup instead"
+    }
+   ],
+   "prompt": {
+    "what": "Turn bar follow-up: no scroll, orbs like the mockup, faded landing orb.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "low (known small edits)",
+    "text": "Read CLAUDE.md, then card c-turnbar2 in data/board.json and b3RenderTurns in engine/b3-ui.js. Make the changes, run tools/radial_test.py and tools/smoke.py, ship turnbar2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"sorry it was unclear - i intended for you to remove the scroll\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 17:52): sorry it was unclear - i intended for you to remove the scroll behind the turn order and just leave the orbs floating. the orb style should be changed to match the mockup. also the dotted line around the orb looks wack - just make the entire orb faded like in the mockup instead"
+    }
+   ]
+  },
+  {
    "id": "c-turnbar1",
    "tag": "turnbar1",
    "lane": "claude",
