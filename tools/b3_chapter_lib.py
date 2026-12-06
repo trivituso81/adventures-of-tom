@@ -48,7 +48,7 @@ def win(tag):
         ei=pg.evaluate("()=>(B3.F&&B3.F.everIn)?B3.F.everIn.slice():null"); everIn=ei or everIn   # who has fought so far (chapter 20)
         if st['card']:
             if not carded: pg.wait_for_timeout(1500); snap(tag+'-card'); carded=True
-            pg.keyboard.press('Enter'); pg.wait_for_timeout(600); continue
+            pg.keyboard.press('Enter'); pg.evaluate("()=>{ const c=document.getElementById('b7-card'); if(c) c.click(); }"); pg.wait_for_timeout(600); continue   # a tap on the card: a card that holds for a won item (winitem1) closes only on a tap, and a drop is random
         if st['ui']=='done':
             if not doneSnap: snap(tag+'-end-'+str(pg.evaluate("()=>B3.F.over"))); doneSnap=True   # the end screen: YOU WIN, KNOCKED OUT, or a scripted end's own word and line
             pg.evaluate("()=>b3Pick(0)"); pg.wait_for_timeout(1500); continue

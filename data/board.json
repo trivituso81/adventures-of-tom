@@ -14117,7 +14117,7 @@
    "title": "Fix the night test ch17_b3_test",
    "next": "The night test run found that ch17_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
     "url": "",
     "opening": "not started"
@@ -14126,6 +14126,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: ch17_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Fixed in tools/b3_chapter_lib.py: the test taps the victory card (a won item holds it for a tap, drop is random). Build ntfix-ch17-b3-test."
     }
    ],
    "prompt": {
