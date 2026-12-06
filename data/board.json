@@ -20473,7 +20473,7 @@
    "id": "c-studiopipe1",
    "tag": "studiopipe1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio: the 5-stage writing pipeline",
    "next": "Shipped as studiopipe1: Script Studio now works in five gated stages (Story Break, Step Outline, Functional Pass, Script Draft, Polish and QA). Each Writer call carries about 3,300 to 4,700 tokens instead of the whole Vault. The Vault, Read Mode, import and export, the Chapter Audits, API settings and old save files all still work. Nothing was tested against the real Gemini API (no key in a session): the first real chapter is Tom's, on the card Write one chapter in the new Script Studio.",
@@ -20492,6 +20492,10 @@
     {
      "d": "2026-12-05",
      "t": "Built and tested with a stand-in for Gemini: 144 rule checks (node tools/script-studio/pipeline_test.mjs), 112 checks in the page (pipeline_e2e_test.py), plus the import and export, Read Mode, Chapter Audits and Vault tests. Decisions made: the two Chapter Audits stay as a fifth top-bar link; Nara's sound line is now an error; a playable map table was added to the map spec; a TSV export was added; Generate Outline and Generate Summaries rewrite only what is missing or Out of Sync. Details: docs/CHANGES.md studiopipe1 and tools/script-studio/README.md."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as studiopipe1: Script Studio is rebuilt around five gated writing stages: Story Break, Step Outline, Functional Pass, Script Draft, Polish and QA"
     }
    ],
    "chat": {
@@ -20507,7 +20511,8 @@
     "effort": "high (a new tool design built in one session)",
     "text": "Read CLAUDE.md, the card c-studiopipe1 in data/board.json and tools/script-studio/README.md. Your first push is the commit board: start c-studiopipe1. Script Studio's five stages are built; change them only on Tom's say. After any change run npm install and npm run build in tools/script-studio, then node tools/script-studio/pipeline_test.mjs and python3 -I on pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py and e2e_test.py in tools/script-studio, and ship with python3 tools/ship.py and a new build name. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-studiopipe-try"
+   "after": "t-studiopipe-try",
+   "done": "2026-12-05"
   },
   {
    "id": "t-polish4-make",
@@ -20788,6 +20793,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
+   "title": "Script Studio: the 5-stage writing pipeline",
+   "first": "2026-12-05T18:54:52-08:00",
+   "last": "2026-12-05T19:46:08-08:00",
+   "tags": [
+    "studiopipe1"
+   ],
+   "cards": [
+    "c-studiopipe1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -20873,16 +20890,6 @@
    ],
    "cards": [
     "c-graceidle1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
-   "title": "Script Studio: the 5-stage writing pipeline",
-   "first": "2026-12-05T18:54:52-08:00",
-   "last": "2026-12-05T18:54:52-08:00",
-   "tags": [],
-   "cards": [
-    "c-studiopipe1"
    ]
   },
   {
@@ -25800,8 +25807,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "850680ddcabe5ffa6e85f785d8b02a7eb1b749bd",
- "synced_at": "2026-12-06T03:45:15+00:00",
+ "synced": "b6cb3ff28d675711532afe36a1600093846e1379",
+ "synced_at": "2026-12-06T03:46:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
