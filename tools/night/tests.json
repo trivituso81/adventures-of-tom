@@ -450,7 +450,7 @@
    "id": "ch11_b3_test",
    "cmd": "python3 -I tools/ch11_b3_test.py",
    "group": "g2",
-   "minutes": 11
+   "minutes": 16
   },
   {
    "id": "ch13_b3_test",

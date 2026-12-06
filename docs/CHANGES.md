@@ -1,3 +1,7 @@
+## ntfix-ch11-b3-test (2026-12-06): the night test ch11_b3_test is given the time it needs
+
+Card c-nt-ch11-b3-test. The night run of 2026-12-05 stopped `ch11_b3_test` at its 990 s limit (11 declared minutes x 1.5) and the fights it had not reached showed as FAIL. Run alone here, `python3 -I tools/ch11_b3_test.py` passes every check (FAILS [], 7 min 10 s), so no game commit broke it: the test is slow on the night runner. Declared minutes 11 to 16 in `tools/night/tests.json` (limit 24 min; group g2 is 158 of 180). The test was changed, not the game.
+
 ## levelup1 (2026-12-05): the victory card waits for the music, then each person who levelled takes a turn with the level-up jingle
 
 Card c-levelup1, part A of `claude/levelup-plan.md`. Tom (12-05 22:39): "when the party defeats all enemys, the part should do their existing victory animation while the victory music plays. once both are complete and the victory modal displays concurrently showing the xp results, each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from top of party to bottom. the animations will need to be produced". No level-up video exists yet for anyone (that is part D of the plan); nothing was paid for and no animation was made.
