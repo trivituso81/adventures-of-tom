@@ -22010,7 +22010,7 @@
    "id": "c-linebudget12",
    "tag": "linebudget12",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "next": "Shipped as linebudget12. The Step Outline Line Budget drop-down now has 1 to 2 lines (quick beat). Nothing for Tom.",
@@ -22030,6 +22030,10 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as linebudget12: Script Studio's Step Outline has a 1 to 2 line budget."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as linebudget12: Script Studio's Step Outline has a 1 to 2 line budget"
     }
    ],
    "prompt": {
@@ -22040,7 +22044,8 @@
     "model": "Claude Sonnet 5.5 (row B: a small, fully specified change)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-linebudget12 in data/board.json. Your first push is the commit board: start c-linebudget12. In tools/script-studio add a budget key short (1 to 2 lines) to BUDGETS, the Stage 2 Line Budget drop-down, the Stage 2 prompt text; rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as linebudget12. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-06"
   },
   {
    "id": "t-svc-voice-gen",
@@ -22136,8 +22141,10 @@
    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
    "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
    "first": "2026-12-06T00:36:31-08:00",
-   "last": "2026-12-06T00:36:31-08:00",
-   "tags": [],
+   "last": "2026-12-06T00:38:42-08:00",
+   "tags": [
+    "linebudget12"
+   ],
    "cards": [
     "c-linebudget12"
    ]
@@ -27020,8 +27027,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "718e34e1890477bd458fa562d224a2c79b9da23a",
- "synced_at": "2026-12-06T08:36:46+00:00",
+ "synced": "41f79ce2d803a0698e1f19544689e160ab480d5f",
+ "synced_at": "2026-12-06T08:38:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
