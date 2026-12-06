@@ -2343,7 +2343,7 @@ function wbStoreWrite(id,live,base){const st=wbStoreRead();if(live==null)delete 
 const wbSpecOf=id=>{try{return typeof msLive==='function'?msLive(id):null;}catch(e){return null;}};
 // movebench8: a move with a stage section in its spec: its tier (the kit row's slot) and its budget in seconds (timing.budget)
 // partsflow1 (Tom 2026-12-01, claude/parts-flow-plan.md section 5): the most a move may run on screen at normal speed, by slot. A limit, not a target: the bar turns yellow over it and nothing is cut.
-const WB_LIMIT={basic:4,s1:5,s2:7,cap:10};
+const WB_LIMIT={basic:4,s1:5,s2:5,s3:7,s4:7,cap:10};
 const wbStage=a=>{try{if(!a||a.kind!=='move')return null;const sp=wbSpecOf(a.id);if(!sp||!sp.stage)return null;const S=B3_SKILLS[a.id.replace(/^move:/,'')];return {tier:S&&S.slot,budget:sp.timing&&sp.timing.budget,limit:S&&WB_LIMIT[S.slot]||0};}catch(e){return null;}};
 // The Timing fields Tom changed since the saved version: {field: value, or null when it went back to automatic}. His changes are kept as this list, so a save that meets a newer file
 // (a second device, a session) puts them on top of it instead of overwriting it (plan f.3).
@@ -2535,7 +2535,7 @@ function bldPaint(){
   const w=bldWork();if(!w){host.innerHTML='<p class="hint">'+esc(W('build.none'))+'</p>';return;}
   if(bldOne(a)){host.innerHTML=bldOneHtml(a,w);const c0=$('bldstat');if(c0)c0.textContent='';return;}
   const st=bldStatus(w),lim=WB_LIMIT[bldSlot()]||0,len=bldLen(w.parts),over=lim&&len>lim,slot=bldSlot();
-  const SN={basic:'Basic',s1:'first skill',s2:'second skill',cap:'Capstone'};
+  const SN={basic:'Basic',s1:'Skill 1',s2:'Skill 2',s3:'Skill 3',s4:'Skill 4',cap:'Capstone'};
   const okPlan=!!(w.plan&&w.plan.approved||w.built);
   let h='<ol class="bldchips"><li class="chip on" aria-current="step">1 '+esc(W('build.step1'))+'</li>'
    +(okPlan?'<li class="chip on" id="bldchip2" data-bldgo="bldpics" title="'+esc(W('build.step2_tip'))+'">2 '+esc(W('build.step2'))+'</li>':'<li class="chip lock" id="bldchip2" title="'+esc(W('build.lock2'))+'">2 '+esc(W('build.step2'))+'<span class="lk">'+esc(W('build.locked2'))+'</span></li>')
@@ -2835,7 +2835,7 @@ function asmJoinHtml(r,next){
 // The length is the preview's own (the same number as Runs X s in the header) once it has played this draft, else the sum of the blocks.
 function asmTotal(R){const tl=BENCH.tl;return tl&&tl.id===(WB.a&&WB.a.id)&&tl.len?Math.round(tl.len*100)/100:R.total;}
 function asmLenHtml(R){
-  const slot=bldSlot(),lim=WB_LIMIT[slot]||0,T=asmTotal(R),over=lim&&T>lim,SN={basic:'Basic',s1:'first skill',s2:'second skill',cap:'Capstone'};
+  const slot=bldSlot(),lim=WB_LIMIT[slot]||0,T=asmTotal(R),over=lim&&T>lim,SN={basic:'Basic',s1:'Skill 1',s2:'Skill 2',s3:'Skill 3',s4:'Skill 4',cap:'Capstone'};
   return '<div class="bldlen'+(over?' over':'')+'" id="asmlen"><div class="bldbar"><i style="width:'+Math.min(100,lim?T/lim*100:100)+'%"></i></div><span>'+esc(lim?(over?W('build.a_total_over',{len:T,over:Math.round((T-lim)*100)/100,slot:SN[slot]||slot,limit:lim}):W('build.a_total',{len:T,slot:SN[slot]||slot,limit:lim})):W('build.a_total_nolimit',{len:T}))+'</span></div>';
 }
 function bldAsmLen(){const el=$('asmlen'),R=el&&asmRows();if(!R)return;const t=document.createElement('div');t.innerHTML=asmLenHtml(R);el.className=t.firstChild.className;el.innerHTML=t.firstChild.innerHTML;}

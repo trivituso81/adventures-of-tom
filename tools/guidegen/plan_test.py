@@ -2,7 +2,7 @@
 """partsflow1: the plan writer (tools/guidegen/plan.py). Run: python3 -I tools/guidegen/plan_test.py
 P1 the rule drafter writes a plan for Three Nerds, One For You One For Me and Just One Lick that passes check_plan with no error; every action is one action, hands by position;
 P2 check_plan refuses what section 5 forbids: left or right, two actions in one part, a thing in flight, a hand missing, an unknown picture, a dash, more than 6 parts;
-P3 the length limits are Basic 4, first skill 5, second skill 7, Capstone 10, and a plan over one is a warning, never an error;
+P3 the length limits are Basic 4, Skill 1 and 2 5, Skill 3 and 4 7, Capstone 10, and a plan over one is a warning, never an error;
 P4 model_plan with a stand-in model: a good answer is kept with its Kept and Changed lines, a broken one goes back once with the rules it broke, two broken answers change nothing;
 P5 run_requests works through the list, writes one answer per animation and spends nothing in a dry run; a request over its cap stops;
 P6 the committed data/guide-plans.json is what the drafter writes today for the two rule drafts (the file is regenerated, never hand-edited)."""
@@ -32,7 +32,7 @@ check('P2 a part that points at a picture that is not there is refused', bool(mu
 check('P2 a held prop with no hand is refused', bool(mut(lambda q: q['pictures'][1].__setitem__('hand', 'none'))))
 check('P2 a dash is refused', bool(mut(lambda q: q['parts'][0].__setitem__('action', 'Take the box — slowly'))))
 check('P2 seven parts are refused', bool(mut(lambda q: q['parts'].extend(copy.deepcopy(q['parts'][:3]) + [copy.deepcopy(q['parts'][0])]))))
-check('P3 the limits', P.LIMIT == {'basic': 4, 's1': 5, 's2': 7, 'cap': 10}, P.LIMIT)
+check('P3 the limits', P.LIMIT == {'basic': 4, 's1': 5, 's2': 5, 's3': 7, 's4': 7, 'cap': 10}, P.LIMIT)
 long = copy.deepcopy(base)
 for q in long['parts']: q['plays'] = 4; q['budget'] = 1
 E, W = P.check_plan(long, 'basic', 3)

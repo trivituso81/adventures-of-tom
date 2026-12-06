@@ -19,8 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'clip-gate'))
 
-LIMIT = {'basic': 4, 's1': 5, 's2': 7, 'cap': 10}   # Tom 2026-12-01: the most a move may run on screen at normal speed (a limit, not a target)
-SLOTW = {'basic': 'Basic', 's1': 'first skill', 's2': 'second skill', 'cap': 'Capstone'}
+LIMIT = {'basic': 4, 's1': 5, 's2': 5, 's3': 7, 's4': 7, 'cap': 10}   # battle spec v12.1 section 2.8 (Tom 12-03), claude/animation-studio.md section 4: the length a move should run on screen at normal speed (a target as well as a limit)
+SLOTW = {'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
 PRON = {'tom': ('he', 'his'), 'tnb': ('he', 'his'), 'boppy': ('he', 'his'), 'justin': ('he', 'his'), 'nara': ('it', 'its')}   # everyone else: she, her
 SECS = {'prop': .5, 'eat': .6, 'toss': .6, 'jump': .6, 'hit': .45, 'act': .7}   # what a part is planned to show on screen, seconds (a body clip is 1.5 to 3 s of source; the cut keeps the action)
 CLASSES = [
@@ -292,7 +292,7 @@ Rules (all of them):
 3. Name hands by position only: "near hand" is the one closest to the viewer, "far hand" is the other. Never say left or right. Every picture that holds a thing names the hand (hand: near or far) and says what the other hand does (other_hand).
 4. A thing that leaves the hand (thrown, passed, bounced) is drawn by the game: the part stops when it leaves the hand and never shows the thing in flight. Hits, effects, damage and freezes are the game's too, listed in "engine".
 5. Pictures: "hero" is the standard picture of the character and always exists. A move holds at most ONE prop. Pictures are {id, who, holds, hand, other_hand}. First and last pictures of a part are usually the same; the take-out part starts on hero and ends on the prop picture.
-6. The planned length is the sum of budget x plays (+0.4 s when any part is at the monster). The limit is Basic 4 s, first skill 5 s, second skill 7 s, Capstone 10 s. Shorter is fine.
+6. The planned length is the sum of budget x plays (+0.4 s when any part is at the monster). The length is Basic 4 s, Skill 1 and Skill 2 5 s, Skill 3 and Skill 4 7 s, Capstone 10 s after its 1 s banner. Aim for it; a plan over it is a warning.
 7. No dashes, no style words (16-bit, 32-bit, SNES, pixel art, retro, sprite), no sound, no camera moves.
 
 Reply with JSON only: {"parts": [...], "pictures": [...], "engine": ["what the game draws, one line each"], "note": "one line to Tom: what changed, or what you could not do and why", "changed": "what you changed", "kept": "what you kept"}"""

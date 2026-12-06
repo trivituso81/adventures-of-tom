@@ -60,7 +60,7 @@ with sync_playwright() as pw:
     check('Nerds Toss: three Nerds fly, one at each release', [s['id'] for s in fl] == ['nerd1', 'nerd2', 'nerd3'] and all(abs(fl[i]['t'] - mc['toss%d.release' % (i + 1)]) < .1 for i in range(3)), (fl, mc))
     check('Nerds Toss: a freeze and a knock at each landing, the third with a shake', len(steps_of(c, 'freeze')) == 3 and len(steps_of(c, 'foe')) == 3 and len(steps_of(c, 'shake')) >= 1 and min(steps_of(c, 'shake')) > steps_of(c, 'freeze')[2] - .05, c['stage'])
     check('Nerds Toss: the four lines are said (Have some Nerds, Grape at the first landing, Strawberry and Lemon at the release of their toss so the voice keeps up, nerdstoss5)', len(steps_of(c, 'say')) == 4 and steps_of(c, 'say')[1] >= steps_of(c, 'freeze')[0] and all(abs(steps_of(c, 'say')[i] - mc['toss%d.release' % i]) < .06 for i in (2, 3)), (steps_of(c, 'say'), mc))
-    check('Nerds Toss: 4 to 5 s long (the first skill target and limit is 5 s, Tom 2026-12-01)', 4 <= c['len'] <= 5, c['len'])
+    check('Nerds Toss: 4 to 5 s long (the Skill 1 target and limit is 5 s, Tom 2026-12-01)', 4 <= c['len'] <= 5, c['len'])
     # candystagea: Chocolate Sharesies, built from Tom's own clips of Rose and Ms. Cathy (a guest of the move, not a party member)
     CS = 'move:giddyup_tata_launch'; e = pg.evaluate('(id)=>B3BENCH.golden(id)', CS); me = e['run']['marks']; he = [x['t'] for x in e['beats'] if x['b'] == 'hit']
     st = {s['id']: s['t'] for s in e['stage'] if s.get('id')}
@@ -75,7 +75,7 @@ with sync_playwright() as pw:
     check('Chocolate Sharesies: a freeze, a sizzle, a splat, a big shake, then a squash and a 24 px knock at the smack', len(steps_of(e, 'freeze')) == 1 and abs(steps_of(e, 'freeze')[0] - me['smack.hit']) < .05 and len(steps_of(e, 'shake')) == 1 and len(steps_of(e, 'foe')) == 2, e['stage'])
     cs = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-giddyup-tata-launch.json')))['live']['assembly']['stage']['steps']
     check('Chocolate Sharesies: the knock is 24 px after a 1.2 by 0.82 squash, the shake is big (12), the ally hops 14 px under POWER UP!, the splat covers the bar and the lines are three', [s.get('px') for s in cs if s['do'] == 'foe' and s.get('sy') is None] == [24] and [(s['sx'], s['sy']) for s in cs if s['do'] == 'foe' and s.get('sy') is not None] == [(1.2, 0.82)] and [(s['on'], s['px']) for s in cs if s['do'] == 'hop'] == [('carrier', 14)] and [s['text'] for s in cs if s['do'] == 'words'] == ['POWER UP!'] and [s['amp'] for s in cs if s['do'] == 'shake'] == [12] and [s['on'] for s in cs if s['do'] == 'pop' and s['asset'] == 'rose/chocosplat'] == ['bar'] and sorted((s.get('who', 'rose'), s['kind']) for s in cs if s['do'] == 'say') == [('cathy', 'share_offer'), ('rose', 'share_ask'), ('rose', 'share_smack')], cs)
-    check('Chocolate Sharesies: 6 to 7 s long (the second skill target and limit is 7 s, Tom 2026-12-01)', 6 <= e['len'] <= 7, e['len'])
+    check('Chocolate Sharesies: 6 to 7 s long (a Skill 4 target and limit is 7 s, spec v12.1)', 6 <= e['len'] <= 7, e['len'])
     pl = pg.evaluate("()=>{const R=msStageRow('move:giddyup_tata_launch'); return {parts:!!(R&&R.parts), plain:!!msLive('move:giddyup_tata_launch').body.clip}}")
     check("Chocolate Sharesies: every clip and picture is baked (Rose's two, Ms. Cathy's toss, the bar, the splat), so the real game plays the assembly (sharesiesbake)", pl['parts'], pl)
     # partsflow4: a speed per part (parts[].speed, engine/b3-clips.js b3cSpeed)

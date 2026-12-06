@@ -1,6 +1,6 @@
 """partsflow1: the Build tab of the Move Workbench (battle-guide.html, claude/parts-flow-plan.md section 8). Run: python3 -I tools/movebench/build_test.py
 B1 the tab is first in the rail of every animation that can have a video (a move with no written plan shows a plan of one part, B28); four step chips, step 1 on, steps 2 to 4 locked with words saying what they will do;
-B2 Just One Lick shows as approved with no edits; a first draft shows Not approved yet; the length bar names the limit (Basic 4, first skill 5) and turns yellow over it;
+B2 Just One Lick shows as approved with no edits; a first draft shows Not approved yet; the length bar names the limit (Basic 4, Skill 1 5) and turns yellow over it;
 B3 Approve plan writes assembly.plan.approved (by tom) into the draft and the status says so; an edit to a line clears it and marks the part; Undo brings it back;
 B4 a move with no video opens on Build; the Redo this animation button on the Video tab opens Build;
 B5 Rewrite sends one request to data/guide-plan-requests.json with the plan on screen and Tom's note, waits, then shows the answer's Kept and Changed lines with Use this plan or Keep mine;
@@ -129,7 +129,7 @@ with sync_playwright() as p:
         # B2
         check('B2 %s: a first draft says Not approved yet' % name, 'Not approved yet' in txt(pg, '#bldst'))
         ln = txt(pg, '#bldlen')
-        check('B2 %s: the length names the first skill limit of 5 s' % name, 'first skill limit of 5 s' in ln and 'within' in ln, ln)
+        check('B2 %s: the length names the Skill 1 limit of 5 s' % name, 'Skill 1 limit of 5 s' in ln and 'within' in ln, ln)
         check('B2 %s: four parts, each with its own action line' % name, pg.evaluate("[...document.querySelectorAll('.bldact')].map(t=>t.value.length)").count(0) == 0 and pg.locator('.bldpart').count() == 4)
         pg.screenshot(path='/tmp/build-%s.png' % name)
         open_move(pg, JOLID); tab(pg)
@@ -151,7 +151,7 @@ with sync_playwright() as p:
         check('B3 %s: Undo brings the approval back' % name, txt(pg, '#bldst').startswith('Approved ') and 'big grin' not in pg.evaluate("WB.draft.assembly.parts[1].action"), [txt(pg, '#bldst'), pg.evaluate("WB.draft.assembly.parts[1].action"), pg.evaluate("WB.undo.length")])
         pg.select_option('[data-bldf=plays] >> nth=0', '4'); pg.wait_for_timeout(200)
         ln = txt(pg, '#bldlen')
-        check('B3 %s: a longer plan turns the bar yellow and says how far over' % name, 'over the first skill limit of 5 s' in ln and pg.evaluate("document.getElementById('bldlen').classList.contains('over')"), ln)
+        check('B3 %s: a longer plan turns the bar yellow and says how far over' % name, 'over the Skill 1 limit of 5 s' in ln and pg.evaluate("document.getElementById('bldlen').classList.contains('over')"), ln)
         # B6 the draft passes the schema
         mv = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-giddyup-tata-launch.json'), encoding='utf-8'))
         A2 = asm(pg)

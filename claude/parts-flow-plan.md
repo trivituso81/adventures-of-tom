@@ -90,7 +90,7 @@ Queue rows (`tools/guidegen/store.py`): a picture row gains `picture: <id>` and 
 | Second skill | 7 s |
 | Capstone | 10 s |
 
-A limit, not a target: shorter is fine. The length bar turns yellow over the limit; nothing is cut or blocked. Each move must still be visibly bigger than the one before it.
+(2026-12-06, studiolen1: this table is replaced by the locked one in `claude/animation-studio.md` section 4: Basic 4, Skill 1 and 2 5, Skill 3 and 4 7, Capstone 1 s banner then 10; targets as well as limits.) A limit, not a target: shorter is fine. The length bar turns yellow over the limit; nothing is cut or blocked. Each move must still be visibly bigger than the one before it.
 
 **One action per part.** A part's video shows one action, once. Two things to do is two parts. This is what made the first-try rate high, and it is why the plan step exists.
 
