@@ -292,7 +292,6 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(e.target.closest('#b3-rad .rcw')) { b3RadCloseCard(); return; }
     const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
     const pc=e.target.closest('#b3-cards .pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
-    const ck=e.target.closest('#b3-combo [data-i]'); if(ck) { b3Pick(Number(ck.dataset.i)); return; }
     // enemyhud1: the +N chip opens the monster's panel; a tap on the panel closes it
     const hm=e.target.closest('#b3-strips [data-hudmore]'); if(hm) { B3.hudInfo=B3.hudInfo===hm.dataset.hudmore?null:hm.dataset.hudmore; b3RenderPlates(); return; }
     if(e.target.closest('#b3-strips [data-hudpanel]')) { B3.hudInfo=null; b3RenderPlates(); return; }

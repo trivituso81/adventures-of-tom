@@ -2027,6 +2027,12 @@
    "minutes": 2
   },
   {
+   "id": "combogauge_test",
+   "cmd": "python3 -I tools/combogauge_test.py",
+   "group": "g1",
+   "minutes": 4
+  },
+  {
    "id": "polish_kit_test",
    "cmd": "python3 -I tools/polish/kit_test.py",
    "group": "g3",

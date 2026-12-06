@@ -210,7 +210,6 @@
 #b3-app .pn{position:absolute;background:linear-gradient(180deg,var(--s-paper),var(--s-paper2));border:1.5px solid var(--s-edge);border-radius:6px;box-shadow:inset 0 0 0 1.5px #fbf4df,inset 0 0 0 2.5px var(--s-rule),var(--s-shadow)}
 #b3-app #b3-cards,#b3-app #b3-combo,#b3-app #b3-plate,#b3-app #b3-strips{box-sizing:border-box;color:var(--s-ink);font-family:var(--s-text)}
 #b3-app #b3-cards *,#b3-app #b3-combo *,#b3-app #b3-plate *,#b3-app #b3-strips *{box-sizing:border-box}
-#b3-app #b3-combo button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #b3-app .pc .f .ctr{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:var(--s-gold);color:var(--s-ink);font:800 12.5px/16px var(--s-text);text-align:center}
 #b3-app .pc .f{position:relative;overflow:visible}#b3-app .pc .f img{border-radius:50%}
 #b3-app .pc .ht .sh{color:var(--s-green);font-weight:700}
@@ -261,38 +260,6 @@
 #b3-app #bar.fold{display:flex;animation:barout .15s ease-in forwards}
 @keyframes b3c-barin{from{opacity:0;transform:translateX(26px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes b3c-barout{to{opacity:0;transform:scale(.95) translateX(10px)}}
-#b3-combo.wd .gz{position:absolute;left:0;top:46px;width:337px;height:23px;border-radius:12px;background:linear-gradient(#3a2414,#24150a);border:2px solid #b8893a;box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 0 0 1.5px #4a2c10,0 2px 4px rgba(0,0,0,.4)}
-#b3-combo.wd .ch{position:absolute;left:9px;right:6px;top:3px;bottom:3px}
-#b3-combo.wd .ch u{position:absolute;left:0;top:0;bottom:0;background:url(art/ui/battle/fill.webp) left center/calc(100% + 2px) 100% no-repeat;border-radius:7px;box-shadow:0 0 9px 2px rgba(255,216,110,.75);transition:width .45s}
-#b3-combo.wd .ch u:after{content:"";position:absolute;right:-2px;top:-3px;bottom:-3px;width:9px;background:radial-gradient(closest-side,#fffbe0,rgba(255,236,150,.85) 45%,rgba(255,220,110,0))}
-#b3-combo.wd .pin{position:absolute;top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff2b8,#d9a636 60%,#9a6c16);border:1.5px solid #5a3a10;z-index:2}
-#b3-combo.wd .pin:after{content:"";position:absolute;left:3px;top:13px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:12px solid #c99a3c}
-#b3-combo.wd .pin.p1{left:170px}
-#b3-combo.wd .pin.p2{left:329px}
-#b3-combo.wd .cpl{position:absolute;left:72px;top:9px;width:195px;height:35px;display:flex;align-items:center;padding-left:15px;z-index:1}
-#b3-combo.wd .cpl .fr{inset:0}
-#b3-combo.wd .cpl b{position:relative;font:800 20px/1 var(--s-disp);letter-spacing:.3px;text-transform:uppercase;color:#5a3a1c;white-space:nowrap}
-#b3-combo.wd .cmd{position:absolute;left:185px;top:0;width:57px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;  background:radial-gradient(circle at 40% 32%,#ffe9a0,#e0a830 45%,#a8761a 80%);border:2.5px solid #6a4410;box-shadow:inset 0 0 0 3px #f5cf6a,inset 0 0 0 4.5px #8a5e16,0 3px 5px rgba(0,0,0,.4)}
-#b3-combo.wd .cmd b{font:800 19px/1 var(--s-disp);color:#fbe7a8;-webkit-text-stroke:3.5px #6a4012;paint-order:stroke fill}
-#b3-combo.full .ch u,#b3-combo.full .trk u{animation:b3c-shine 1s ease-in-out infinite alternate}
-@keyframes b3c-shine{to{filter:brightness(1.25)}}
-#b3-app .cchip{position:absolute;top:54px;height:44px;padding:20px 0 0;display:flex;align-items:flex-start;z-index:3}
-#b3-combo.wd .cchip.c1{left:116px}
-#b3-combo.wd .cchip.c2{left:271px}
-#b3-app .cchip .cv{position:relative;display:block;padding:0 9px;border-radius:12px;background:linear-gradient(#fbf3de,#efdfba);border:1.6px solid #7a5530;color:#4a2e16;font:800 12.5px/19px var(--s-text);letter-spacing:0;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 3px rgba(0,0,0,.35)}
-#b3-app .cchip.on .cv{background:linear-gradient(#fff6c8,#f6d36a);border-color:#8a5a10;box-shadow:0 0 10px 3px rgba(255,214,90,.8),0 2px 3px rgba(0,0,0,.3)}
-#b3-app .cchip.hi .cv{box-shadow:0 0 0 2.5px #4a2e10,0 0 14px 6px rgba(255,214,90,.95)}
-#b3-app .cchip[disabled]{cursor:default}
-#b3-combo.cmp{padding:4px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
-#b3-combo.cmp .ct{flex:1 1 120px;display:flex;align-items:center;gap:8px;font:800 14px/1 var(--s-text);white-space:nowrap}
-#b3-combo.cmp .trk{flex:1;height:12px;border-radius:6px;background:linear-gradient(#3a2414,#5a3a20);position:relative;overflow:hidden;border:1.5px solid var(--s-edge);box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
-#b3-combo.cmp .trk u{display:block;height:100%;background:linear-gradient(#ffe48a,#e3a01a)}
-#b3-combo.cmp .trk s{position:absolute;top:-1px;bottom:-1px;width:3px;background:#fff1c2;border-left:1px solid var(--s-edge);border-right:1px solid var(--s-edge)}
-#b3-combo.cmp .cchip{position:relative;top:auto;flex:1 1 84px;justify-content:center;padding-top:11px}
-#b3-combo.cmp .cchip .cv{padding:0 7px;text-transform:none;letter-spacing:0}
-#b3-combo.cmp .cchip .cv:before{display:none}
-#b3-app.sb-short #b3-combo.cmp .ct{flex-basis:100%}
-#b3-app.sb-short #b3-combo.cmp{padding:3px 8px 0;align-content:flex-start}
 #b3-cards{display:flex;gap:6px;align-items:flex-end}
 #b3-app .pc{position:relative;flex:1 1 0;min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:5px;row-gap:1px;align-items:center;padding:3px 5px 3px;cursor:pointer;  background:linear-gradient(#faf1d9,#f0e0bc);border:1.3px solid #8a6a40;border-radius:4px;box-shadow:0 2px 5px rgba(30,15,5,.5),inset 0 0 0 1px #fdf6e3}
 #b3-app .pc .f{grid-column:1;grid-row:1/3;align-self:start;width:34px;height:34px;margin:-10px 0 0 -9px;border-radius:50%;border:2.5px solid #b98a3c;box-shadow:0 0 0 1.5px #4a2f14;overflow:hidden;background:#f3e6c3}
@@ -674,3 +641,30 @@
 #b3-strips .ehpn .ehi i{flex:none;width:22px;height:22px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #b3-strips .ehpn .ehi span{font:500 12.5px/1.25 var(--s-text);color:#3A2A20}
 #b3-strips .ehpn .ehi span b{display:block;font:700 italic 14px/1.1 'Barlow Semi Condensed','Arial Narrow',sans-serif;color:#1F2A4A}
+
+/* combogauge1 (Tom 12-05 19:58, his combo-gauge-kit, art/ui/combogauge/ from tools/combogauge/bake_combogauge.py; every number is the kit's manifest.json, copied into CG_M in engine/b3-gauge.js):
+   the Double Team gauge. #b3-combo is the layout's box; .cgu is the kit's 640 x 150 canvas scaled to it, sized and placed by b3GaugeRender. Layers bottom to top: track, fill (cropped to the
+   charge), frame, emblems, the effects, then the text, so rays and sparkles never cover a label. Display only: it takes no taps (the battle menu spends the charge). */
+#b3-combo.cg,#battle.v3 #b3-app #b3-bar>#b3-combo.cg{pointer-events:none}
+#b3-combo .cgu{position:absolute}
+#b3-combo .cgtrk{position:absolute}
+#b3-combo .cgtrk>*{position:absolute}
+#b3-combo .cge{left:0;top:0;width:100%;height:100%;background:url(art/ui/combogauge/track-empty.webp?v=combogauge1) 0 0/100% 100% no-repeat}
+#b3-combo .cgf{left:0;top:0;width:100%;height:100%;background:url(art/ui/combogauge/track-frame.webp?v=combogauge1) 0 0/100% 100% no-repeat}
+#b3-combo .cgfill{left:0;top:0;overflow:hidden;transition:width .3s ease-out;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - var(--fade,1.5px)),transparent);mask-image:linear-gradient(to right,#000 calc(100% - var(--fade,1.5px)),transparent)}
+#b3-combo .cgfill img{position:absolute;left:0;top:0;max-width:none;display:block}
+#b3-combo .cgfill .cga{opacity:0;transition:opacity .5s ease-out}
+#b3-combo .cgem{overflow:visible}
+#b3-combo .cgem img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+#b3-combo .cgem .hi{opacity:0}
+#b3-combo .cgem.on .hi{opacity:1}
+#b3-combo .cgfxbox{position:absolute;pointer-events:none}
+#b3-combo .cgfx{position:absolute;left:0;top:0;display:block;max-width:none;background:0 0 no-repeat;object-fit:fill}
+#b3-combo .cgfx[hidden]{display:none}
+#b3-combo .cgtxt{position:absolute;z-index:6;display:flex;align-items:center;white-space:nowrap;font:800 italic 22px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#FAECCE;-webkit-text-stroke:3px #3d2208;paint-order:stroke fill;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#b3-combo .cgh{letter-spacing:.2px}
+#b3-combo .cgtag{margin-left:8px;padding:2px 6px 1px;border-radius:4px;font:800 italic 12.5px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.6px;-webkit-text-stroke:0;paint-order:normal;text-shadow:none;text-transform:uppercase;border:1px solid rgba(0,0,0,.28)}
+#b3-combo .cgtag[hidden]{display:none}
+#b3-combo .cgtag.rd{background:#F6C85A;color:#6E3C0A;border-color:#B98420}
+#b3-combo .cgtag.ch{background:#968C78;color:#3C372D;border-color:#6d6552}
+#b3-combo .cgp{margin-left:auto;font-weight:800}

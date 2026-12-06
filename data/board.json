@@ -18019,7 +18019,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change. Also tap Items on the first menu: the bag is now two radial columns (Heal; Boost and Throw) in the same style; one tap uses an item, press and hold a pill for its card, and a long bag scrolls (drag, wheel, arrow keys). The Combo ribbon on the first menu now reads Double Team.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with your sticker emblem and 5 star slots, Back and the Overpep switch (slate off, gold on) under the outer column, the beaded brackets on both sides, no floating title. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Also look at the turn bar: the navy Round chip, the gold chevrons while you hold a move, and the navy chips at the top right. Also look at the party cards at the bottom right. Also look at the Double Team gauge at the bottom left (it replaced the Combo bar): below 50 percent it reads Double Team with both emblems outlined; at 50 percent and up the first emblem fills and a READY tag shows; at 100 percent it reads Super Double Team; CHARGED shows when a monster is next on the turn bar. It takes no taps; use stays in the battle menu. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change. Also tap Items on the first menu: the bag is now two radial columns (Heal; Boost and Throw) in the same style; one tap uses an item, press and hold a pill for its card, and a long bag scrolls (drag, wheel, arrow keys). The Combo ribbon on the first menu now reads Double Team.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
@@ -18111,6 +18111,10 @@
     {
      "d": "2026-12-05",
      "t": "enemyhud2: the enemy HUD now uses your v2 kit."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "combogauge1: also look at the new Double Team gauge."
     }
    ]
   },
@@ -21121,7 +21125,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen: the Double Team gauge",
-   "next": "Building: the shared Double Team gauge from your kit (layers, fill formula and fx from manifest.json) in the old Combo bar's spot, with the headline, READY or CHARGED tag and percent drawn above the effects; the old COMBO bar, round medallion and Tag Team / Super Tag Team buttons removed (use stays in the battle menu). Then tests for all four states, crossings, spending and CHARGED, screenshots at the Duo size, and the ship.",
+   "next": "Built: the Double Team gauge (build combogauge1) replaces the Combo bar, medallion and Tag Team buttons; use stays in the battle menu. Tom looks at it on t-radialplay.",
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05",
@@ -21137,6 +21141,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built and tested: four states, crossings, spending and CHARGED all pass (combogauge_test G1 to G8); the battle menu Combo entry says \"Monster is next\" when CHARGED. Pushed as combogauge1; nothing for Tom beyond looking at it on t-radialplay."
     }
    ],
    "after": "t-radialplay",

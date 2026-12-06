@@ -84,7 +84,7 @@ function b3RunAway() {
 // Each ribbon's state: {ok, why}. Combo is greyed until the gauge reaches the cheaper Combo; Items until the bag holds a battle item.
 function b3CmdState(k) {
   const W=B3_FORECAST,F=B3.F;
-  if(k==='combo') { const c=b3RuckusCost('double'); return F.ruckus<c?{ok:false,why:bxW(W.cmdNoCombo,{n:c})}:{ok:true,why:''}; }
+  if(k==='combo') { const c=b3RuckusCost('double'); return F.ruckus<c?{ok:false,why:bxW(W.cmdNoCombo,{n:c})}:b3GaugeBlockedByMonster(F,B3.actor)?{ok:false,why:W.cmdNoPartner}:{ok:true,why:''}; }   // combogauge1: the gauge shows CHARGED; this says why
   if(k==='items') return b3BagIds().length?{ok:true,why:''}:{ok:false,why:W.bagEmpty};
   if(k==='run') return b3CanRun();
   return {ok:true,why:''};

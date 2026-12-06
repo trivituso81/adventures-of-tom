@@ -89,6 +89,7 @@ const B3_FORECAST={
   cmd:{moves:'Moves',combo:'Double Team',items:'Items',guard:'Guard',run:'Escape'},   // radialitems1 (Tom 12-05 19:53: "make sure the menu name is changed to Double Team"): the first menu's Combo ribbon is Double Team
   back:'Back',
   cmdNoCombo:'Needs {n}%',   // the Double Team ribbon's reason pill
+  cmdNoPartner:'Monster is next',   // combogauge1: charged, but a Double Team needs a family member next on the turn bar
   bagEmpty:'Bag is empty',
   canRunBoss:'Can’t run from a boss',
   canRunNo:'Can’t run from this fight',

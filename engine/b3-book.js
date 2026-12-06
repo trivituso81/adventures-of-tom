@@ -248,7 +248,7 @@ function b3Set(o) {
 // Where it lives: a wide screen puts it in the design layer #b3-bar at the mock's own place (b3StoryGeo's g.bar); a short or upright screen puts it in the
 // side column #b3-side, absolutely placed where the mock puts it (g.sheet upright, g.bar short).
 // A group of the deck: basic is the BASIC row, main the first Vibe, pocket the second, any (Pick-Me-Up) and ruckus (a Combo) a badge of their own; a Combo
-// shows only while it is highlighted (a Combo is chosen on the Combo bar's marks, b3RenderCombo). A free Skill's list is one Free section.
+// shows only while it is highlighted (a Combo is chosen in the battle menu's Combo entry). A free Skill's list is one Free section.
 // ================================================================================================================================
 const BL={x:null,actor:null,key:'',shown:false,tab:'main'};   // tab: which frame of the move list shows, 'main' or 'minor' (the pennant on its left edge, v12ledger)
 const blFR=c=>'<i class="fr '+c+'"></i>';
@@ -530,18 +530,12 @@ function b3RenderCards() {
   if(wide) { const n=B3.F.party.length,ww=n*109.65+(n-1)*12; el.style.width=ww+'px'; el.style.left=(g.W-14-ww)+'px'; el.style.height='auto'; el.style.top='auto'; el.style.bottom=(g.H-g.cards.y-g.cards.h)+'px'; } else el.style.bottom='auto';
 }
 
-// ---------- the Combo bar (R13's neighbour; the gauge, the medallion, the Tag Team and Super Tag Team marks) ----------
+// ---------- the Double Team gauge (combogauge1: replaced the Combo bar, its medallion and the Tag Team / Super Tag Team marks; engine/b3-gauge.js draws it) ----------
+// The gauge only shows the charge. Spending it stays in the battle menu (the Combo entry, engine/b3-command.js).
 function b3RenderCombo() {
   const el=$('b3-combo'),g=B3SB.g; if(!el||!g||!B3.F||!B3.view) return;
-  const c=Math.max(0,Math.min(100,Math.round(B3.view.ruckus||0))),wide=g.mode==='wide',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck',small=1;
-  el.style.display='';   // (the mock hides the bar at the end of the fight under its end panel: card c-b3port4 builds that panel)
-  const chip=(k,cls)=>{ const i=cmd?B3.deck.findIndex(x=>x.ruckus===k):-1,on=i>=0&&B3.deck[i].can.ok,hi=on&&B3.sel===i,name=b3RuckusName(k);
-    return '<button class="cchip'+(on?' on':'')+(hi?' hi':'')+' '+cls+'" type="button" '+(on?'data-i="'+i+'" data-ruckus="'+k+'"':'disabled')+'><span class="cv">'+(small?'':'')+btEsc(name)+'</span></button>'; };
-  if(wide) { el.className='wd'+(c>=100?' full':'');
-    el.innerHTML='<div class="gz"><div class="ch"><u style="width:'+c+'%"></u></div><i class="pin p1"></i><i class="pin p2"></i></div><div class="cpl">'+blFR('f-cribbon')+'<b>Combo</b></div><div class="cmd"><b>'+c+'%</b></div>'+chip('double','c1')+chip('full','c2'); }
-  else { el.className='pn cmp'+(c>=100?' full':'');
-    el.innerHTML='<div class="ct">Combo '+c+'%<div class="trk"><u style="width:'+c+'%"></u><s style="left:50%"></s></div></div>'+chip('double','c1')+chip('full','c2'); }
-  bcPlace(el,g.combo);
+  el.style.display=''; if(el.className!=='cg') el.className='cg';   // (the mock hides the bar at the end of the fight under its end panel: card c-b3port4 builds that panel)
+  bcPlace(el,g.combo); b3GaugeRender(el,g.combo);
 }
 
 // ---------- where each monster stands, in design pixels (the mock's foePos) ----------
@@ -834,7 +828,7 @@ function coRibbon(text,kind) { const g=B3SB.g,box=coLayer(); if(!g||!box) return
   if(kind==='still') { const f=document.createElement('div'); f.className='co flash'; box.appendChild(f); setTimeout(()=>f.remove(),700); } }
 // ---- meter news goes to its meter
 function coBarPt(el,sel) { const u=el&&el.querySelector(sel),bar=$('b3-bar'),z=(B3SB.g&&B3SB.g.z)||1; if(!u) return null; const ur=u.getBoundingClientRect(),br=bar.getBoundingClientRect(); return {x:(ur.right-br.left)/z,y:(ur.top-br.top)/z+ur.height/z/2}; }
-function coCombo(add,word) { const p=coBarPt($('b3-combo'),'.ch u,.trk u'); if(!p) return; coNode('spark','',p.x,p.y,520); coNode('mtr','<b>+'+add+'%</b>'+(word?' <em>'+btEsc(word)+'</em>':''),p.x+10,p.y,1200); }
+function coCombo(add,word) { const p=coBarPt($('b3-combo'),'.cgfill'); if(!p) return; coNode('spark','',p.x,p.y,520); coNode('mtr','<b>+'+add+'%</b>'+(word?' <em>'+btEsc(word)+'</em>':''),p.x+10,p.y,1200); }
 function coPep(key,n) { const c=document.querySelector('#b3-cards .pc[data-key="'+key+'"]'); if(!c||!n) return; const pp=c.querySelector('.pp2')||c; pp.classList.add('pulse'); setTimeout(()=>pp.classList.remove('pulse'),520);
   const bar=$('b3-bar'),z=(B3SB.g&&B3SB.g.z)||1,r=pp.getBoundingClientRect(),br=bar.getBoundingClientRect();
   coNode('coin '+(n>0?'up':'dn'),'<i></i><b>'+(n>0?'+':'')+n+'</b>',(r.left-br.left)/z+r.width/z/2,(r.top-br.top)/z-12,1000); }

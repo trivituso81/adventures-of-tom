@@ -1,0 +1,90 @@
+{
+  "component": "Double Team charge gauge",
+  "fps": 30,
+  "scales": "Layers: @4x master (track 2240x200), @2x (1120x100), @1x (560x50). Animations render at @2x on a 1280x300 canvas; downscale by 0.5 for @1x.",
+  "track": {
+    "layers_bottom_to_top": [
+      "track-empty",
+      "fill-normal or fill-aurora (cropped)",
+      "track-frame",
+      "emblem-pair-locked/unlocked",
+      "emblem-star-locked/unlocked"
+    ],
+    "fill_crop": "Fill is visible from x=0 to x_end, x_end(@4x) = 103 + percent*20.35 (0%->103, 50%->1120 = pair emblem center, 100%->2138). Halve for @2x, quarter for @1x. Fade the last ~6px.",
+    "emblem_centers_at_4x": {
+      "pair": [
+        1120,
+        100
+      ],
+      "star": [
+        2080,
+        100
+      ]
+    },
+    "emblem_size_at_4x": 210,
+    "fill_choice": "fill-normal for 0-99% and CHARGED; fill-aurora for 100% READY."
+  },
+  "animation_canvas_at_2x": {
+    "size": [
+      1280,
+      300
+    ],
+    "track_offset": [
+      80,
+      100
+    ],
+    "note": "Align the canvas so (80,100) sits on the top-left of the live track. Effects spill into the padding."
+  },
+  "animations": {
+    "unlock-50": {
+      "frames": 36,
+      "loop": false,
+      "when": "charge crosses 50% upward. Full variant sweeps the fill 42->50 in frames 0-9; emblem swaps and pops at frame 10."
+    },
+    "loop-50": {
+      "frames": 60,
+      "loop": true,
+      "when": "50-99% and READY."
+    },
+    "unlock-100": {
+      "frames": 48,
+      "loop": false,
+      "when": "charge reaches 100%. Full variant sweeps 50->100 in frames 0-14 and fades in the aurora; star bursts at frame 14."
+    },
+    "loop-100": {
+      "frames": 60,
+      "loop": true,
+      "when": "100% and READY. Seamless."
+    }
+  },
+  "variants": {
+    "full": "Track, fill, emblems and effects baked in.",
+    "fx": "Effects only (glows, rings, sparkles, rays, plus the popping emblem during unlocks) on transparency. Recommended: draw the live gauge from layers/, tween the fill in code, play fx on top."
+  },
+  "files_per_animation": [
+    "frames/*.png (RGBA @2x)",
+    "<name>@2x.webm (VP9 with alpha)",
+    "<name>-sheet@2x.png and -sheet@1x.png (6 columns, row-major)"
+  ],
+  "states": {
+    "below_50": "Static: fill-normal cropped, both emblems locked, no tag.",
+    "50_to_99_ready": "loop-50, headline 'Double Team' + READY.",
+    "100_ready": "loop-100, headline 'Super Double Team' + READY.",
+    "charged": "Charge kept but not usable this turn: static (see static/static-100-charged@2x.png), no effects, grey CHARGED tag replaces READY. Same at 50-99%.",
+    "spending": "Relock emblems that drop below their threshold immediately; tween the fill down ~0.3s. No animation on the way down."
+  },
+  "text": {
+    "drawn_by_game": true,
+    "headline": "left-aligned above track, condensed bold italic, cream #FAECCE, dark brown stroke",
+    "percent": "right-aligned, same baseline",
+    "tag_ready": {
+      "fill": "#F6C85A",
+      "text": "#6E3C0A"
+    },
+    "tag_charged": {
+      "fill": "#968C78",
+      "text": "#3C372D"
+    },
+    "rule": "Draw all text ABOVE the animation layer so the 100% rays never cover the percentage."
+  }
+}

@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>combogauge static</title>
+<!-- combogauge1 test page (tools/combogauge_test.py): the gauge drawn alone at the kit's own scale, to compare with the kit's static frames. -->
+<base href="../"><link rel="stylesheet" href="b3-book.css"><link rel="stylesheet" href="b3-radial.css">
+<style>html,body{margin:0;background:transparent}#b3-combo{position:absolute;left:0;top:0;width:640px;height:77px}.cgtxt{visibility:hidden}</style>
+<div id="b3-combo" class="cg"></div>
+<script src="engine/b3-gauge.js"></script>
+<script>
+function draw(pct,pair,star,aurora){ const el=document.getElementById('b3-combo'); CG.maxS=1; const C=el._cg||cgBuild(el); CG.el=C; C.root=el; cgLayout(el,{w:640,h:77});
+  CG.S={pct,pair,star,kind:star?'full':'double',head:'x',tag:null,fx:null,aurora:!!aurora}; C.fill.style.transitionDuration='0s'; cgFill(CG.S); C.pair.classList.toggle('on',pair); C.star.classList.toggle('on',star); C.u.dataset.ready=1; return C.s; }
+</script>

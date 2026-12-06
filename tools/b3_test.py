@@ -822,7 +822,7 @@ def stage5c(pg,lab,landscape=False):
     sheet(caps,3 if landscape else 3,os.path.join(OUT,'b3-s5c'+('-land' if landscape else '')+'.png'),scale=.55)
 
 def s6(pg): return pg.evaluate("""()=>{ const F=B3.F; return {ui:B3.ui,actor:B3.actor&&B3.actor.id,ruckus:F.ruckus,view:B3.view.ruckus,turns:F.turnLog.length,
-    btn:(((document.querySelector('#b3-combo .cmd b')||document.querySelector('#b3-combo .ct')||{}).textContent||'').match(/\\d+%/)||[''])[0],fill:(document.querySelector('#b3-combo .ch u,#b3-combo .trk u')||{style:{}}).style.cssText||'',
+    btn:((document.getElementById('b3-combo')||{dataset:{}}).dataset.pct||'')+'%',fill:((document.getElementById('b3-combo')||{dataset:{}}).dataset.pct||'')+'%',
     rows:[...document.querySelectorAll('#b3-list .pnl .row.combo .nm')].map(e=>e.textContent.replace(/^\\d+/,'')),costs:[...document.querySelectorAll('#b3-list .pnl .row.combo .pc2')].map(e=>e.textContent),
     gold:[...document.querySelectorAll('#b3-list .pnl .row')].map(e=>e.classList.contains('combo')),msg:document.getElementById('b3-msg').textContent,
     pep:F.party.map(p=>p.pep),next:F.units.slice().sort(b3Before).map(u=>u.key).slice(0,5),log:B3.log.slice(-40).join(' | '),stored:localStorage.getItem('aot-b3-ruckus')}; }""")
