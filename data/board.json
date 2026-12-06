@@ -24351,29 +24351,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-hudboss1",
    "tag": "hudboss1",
    "lane": "claude",
@@ -24434,33 +24411,10 @@
    ]
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47688911640",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "id": "c-gracefit1",
    "tag": "gracefit1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Grace changes size when she guards",
    "next": "Found: Grace's guard clip is drawn 8.8 percent bigger than her idle and her guard idle 4.7 percent bigger (baked at 99 rows, her idle is 90); her hit clip matches her idle. Fixing by re-baking both at 90 rows from the same videos.",
@@ -24475,6 +24429,10 @@
     {
      "d": "2026-12-06",
      "t": "Tom: Grace resizes going from idle to guard, guard idle or hit; he could not tell which. Measured: guard +8.8 percent, guard idle +4.7 percent, hit -1 percent against idle."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -24486,6 +24444,29 @@
     "effort": "medium (the cause and the fix are known)",
     "text": "Read CLAUDE.md and card c-gracefit1 in data/board.json. Your first push is the commit board: start c-gracefit1. Grace changes size in battle between her idle and her guard, guard idle or hit. Measured on frame 0 of each clip in data/clips: idle 91 rows tall, hit 90, dodge 90, run 90, but grace-guard 99 and grace-guardidle 95.2 (4 px per row), so the guard is 8.8 percent too big. Cause: guardclips2 (2026-12-04) and guardidle1 (2026-12-05) baked every guard at --fig-rows 99 (tools/idle_loop.py GCUT), but only Tom, TNB, Amy and Deedee stand about 99 rows in their idle; Grace's idle is 90 (data/battle-size.js, kidsize1). Fix: re-bake with tools/clip-bake/bake_clip.py. grace-guard: art/raw/clips/studio-grace-guard-rise-lower-t1.mp4 --first 0 --last 75 --step 2 --kind guard --rise-end 20 --lower-start 58 --fps 24 --fig-rows 90 --k 4 --tag gracefit1. grace-guardidle: art/raw/studio/guard/grace-guard-idle.mp4 --seq tools/idle_loop_guard/grace.json --first 0 --last 68 --kind loop --fig-rows 90 --fps 24 --k 4 --stand art/raw/clips/studio-grace-guard-rise-lower-t1.mp4:0 --tag gracefit1 (run both in a scratch copy first and check that --fig-rows 99 reproduces the committed files exactly). Then run python3 -I tools/guardidle_test.py, tools/guardrise_test.py, tools/smoke.py, and look at Grace idle, guard, guard idle and hit in a Battle 3 fight in portrait and landscape. Same fault, not fixed here: Rose (idle 84 rows, guard 99) and Boppy."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
@@ -24591,6 +24572,16 @@
    "tags": [],
    "cards": [
     "c-polishloop7"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukH97EA4TGYHz3Rz4A1",
+   "title": "Grace changes size when she guards",
+   "first": "2026-12-06T11:08:33-08:00",
+   "last": "2026-12-06T11:08:51-08:00",
+   "tags": [],
+   "cards": [
+    "c-gracefit1"
    ]
   },
   {
@@ -29380,8 +29371,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "d24c56ac0cef3a45b7b871b2e70ab4d3c4d5e8cd",
- "synced_at": "2026-12-06T19:02:30+00:00",
+ "synced": "c5f6ba4d09bf6602a149eabb983938675537bee3",
+ "synced_at": "2026-12-06T19:09:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
