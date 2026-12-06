@@ -18204,7 +18204,7 @@
    "id": "c-polishloop2",
    "tag": "polishloop2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
@@ -18290,12 +18290,17 @@
     {
      "d": "2026-12-05",
      "t": "Result (polishloop2): Tom said Go on all four sheets. Each move: a draft played as an animatic and scored by a fresh critic (staging lines only), one free change, again; the staging made real in data/moves; one critique round on every line. All four stopped on the stop-loss (polish-loop.md section 10): Blockade lowest 2 (mouth and face: the shrug is a stand-in), Suite Door 3 (placement, the hanger), Flight Canceled 4 (the microphone and his body on the boom; six lines at 7 or more), Million-Miler 3 (car pictures in two styles, his vanish at the start). New: record.py --later films a counter or a redirect; loop.py --animatic; Tom's two Blockade lines wired (computer voice), Zone One on-ly. and the palm, guard and hold clips purged; rule E34 from Tom's 14:36 note; an engine fix (a timed placed or surrounding object crashed the stage drawing). Nothing paid. Cards: t-polish2-reel, t-polish2-vibe, t-polish2-voice; next Claude card c-polishloop3."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishloop2: your four weak Frequent Fliers went through the polish loop for free; all four stopped at round 1 and what they still need is on one priced card"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
     "opening": "\"Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all)\""
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "b-board-polishloop",
@@ -19152,6 +19157,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
+   "first": "2026-12-05T14:51:15-08:00",
+   "last": "2026-12-05T16:03:49-08:00",
+   "tags": [
+    "polishloop2"
+   ],
+   "cards": [
+    "c-polishloop2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -19187,16 +19204,6 @@
    ],
    "cards": [
     "c-studioloop1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
-   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "first": "2026-12-05T14:51:15-08:00",
-   "last": "2026-12-05T14:51:15-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop2"
    ]
   },
   {
@@ -24322,8 +24329,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "fea36e8dcf0dfdb8e9b7d0ebb95ddb22d0503235",
- "synced_at": "2026-12-05T23:58:11+00:00",
+ "synced": "e03937033d23c28cd38708a633064eb9853a9751",
+ "synced_at": "2026-12-06T00:04:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
