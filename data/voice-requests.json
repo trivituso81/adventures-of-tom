@@ -16,6 +16,23 @@
    "script": "[heavy Long Island accent, Long Island accent, annoyed] Hey!",
    "at": 1796518153858,
    "rid": "r1796518153858-vs8"
+  },
+  {
+   "kind": "tts",
+   "line": "b|amy|Oof!",
+   "voice_id": "HLSHrV3D7Gp6sEFcHNev",
+   "fallback_ids": [],
+   "text": "[heavy Long Island accent, Long Island accent, shocked] Oof!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[heavy Long Island accent, Long Island accent, shocked] Oof!",
+   "at": 1796518164415,
+   "rid": "r1796518164415-76n"
   }
  ],
  "cancel": []
