@@ -20682,7 +20682,7 @@
    "id": "c-polishloop5",
    "tag": "polishloop5",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
@@ -20725,13 +20725,16 @@
     {
      "d": "2026-12-05",
      "t": "polishloop5b: the car and staircase wired as object clips from the clips as made (the remade car clips drop into the same keys), Tom's spot in Baggage Blockade clear of Grace and its counter said on the smug pair, Bag Bash clear of Grace, Suite Door's open door behind Tom, Flight Canceled's rings on the boom. One more round each: Million Miler Perk r3 STOP (lowest 4: L3, L11), Overweight Bag Bash r4 STOP (lowest 5: L8), Suite Door Slide r4 STOP (lowest 4: L2). Baggage Blockade and Flight Canceled wait for the shrug cut-out and the remade microphone clip (t-polish5-fix had not been tapped when this session ended). Reel card not written yet: two moves are not through."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop5b: Million Miler Perk's car and staircase are videos now, Bag Bash and Baggage Blockade stand clear of Grace, Suite Door's open door is behind Tom, Flight Canceled's rings start on the boom"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
     "opening": "pasted by Tom from the board"
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "t-guardidlerate1-look",
@@ -21252,6 +21255,20 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
+   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
+   "first": "2026-12-05T19:58:05-08:00",
+   "last": "2026-12-05T20:48:13-08:00",
+   "tags": [
+    "polishloop5a",
+    "polishloop5b"
+   ],
+   "cards": [
+    "c-polishloop5",
+    "t-polish5-fix"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
    "title": "Script Studio: the 5-stage writing pipeline",
    "first": "2026-12-05T18:54:52-08:00",
@@ -21313,19 +21330,6 @@
    ],
    "cards": [
     "c-radialitems1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
-   "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "first": "2026-12-05T19:58:05-08:00",
-   "last": "2026-12-05T20:09:50-08:00",
-   "tags": [
-    "polishloop5a"
-   ],
-   "cards": [
-    "c-polishloop5",
-    "t-polish5-fix"
    ]
   },
   {
@@ -26225,8 +26229,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "2579ca9dcf1ed9f95fcedd95485cd15d73fbf5ed",
- "synced_at": "2026-12-06T04:44:12+00:00",
+ "synced": "c9360dd720e24f1515ad25317941bc47bd42f229",
+ "synced_at": "2026-12-06T04:48:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
