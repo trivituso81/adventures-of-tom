@@ -78,13 +78,17 @@
     "text": "Read CLAUDE.md, then card c-enemyhud2 in data/board.json and ehRow in engine/b3-book.js. The kit is in art/raw/ui-enemyhud/. Finish, run tools/radial_test.py, tools/b3_layout_test.py duo-unfolded and desktop, tools/smoke.py, ship enemyhud2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
     "opening": "\"sorry but i didnt like that style and decided to change it\""
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Tom (chat, 20:33, with enemy-hud-kit-v2.zip): sorry but i didnt like that style and decided to change it"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -21185,6 +21189,45 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "first": "2026-12-05T13:00:14-08:00",
+   "last": "2026-12-05T20:34:31-08:00",
+   "tags": [
+    "radialmenu4",
+    "radialmenu5",
+    "turnhalo1",
+    "radialmenu6",
+    "radialmenu7",
+    "radialfix1",
+    "radialfix2",
+    "radialfix3",
+    "radialfix4",
+    "radialfix5",
+    "turnbar1",
+    "turnbar2",
+    "herocards1",
+    "enemyhud1"
+   ],
+   "cards": [
+    "c-radialmenu4",
+    "c-radialmenu5",
+    "c-turnhalo1",
+    "c-radialmenu6",
+    "c-radialmenu7",
+    "c-radialfix1",
+    "c-radialfix2",
+    "c-radialfix3",
+    "c-radialfix4",
+    "c-radialfix5",
+    "c-turnbar1",
+    "c-turnbar2",
+    "c-herocards1",
+    "c-enemyhud1",
+    "c-enemyhud2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGhvAEnhTnMbvZS58e",
    "title": "Radial menu: Items screen",
    "first": "2026-12-05T19:43:34-08:00",
@@ -21253,44 +21296,6 @@
    ],
    "cards": [
     "c-studiopipe1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
-   "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T19:45:02-08:00",
-   "tags": [
-    "radialmenu4",
-    "radialmenu5",
-    "turnhalo1",
-    "radialmenu6",
-    "radialmenu7",
-    "radialfix1",
-    "radialfix2",
-    "radialfix3",
-    "radialfix4",
-    "radialfix5",
-    "turnbar1",
-    "turnbar2",
-    "herocards1",
-    "enemyhud1"
-   ],
-   "cards": [
-    "c-radialmenu4",
-    "c-radialmenu5",
-    "c-turnhalo1",
-    "c-radialmenu6",
-    "c-radialmenu7",
-    "c-radialfix1",
-    "c-radialfix2",
-    "c-radialfix3",
-    "c-radialfix4",
-    "c-radialfix5",
-    "c-turnbar1",
-    "c-turnbar2",
-    "c-herocards1",
-    "c-enemyhud1"
    ]
   },
   {
@@ -26015,18 +26020,6 @@
    "cards": [
     "c-menu2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRuFAHDmbikz263XC",
-   "title": "Night cleanup: one bucket of cleanup every night",
-   "first": "2026-11-22T04:21:43Z",
-   "last": "2026-11-22T04:26:44Z",
-   "tags": [
-    "nightclean-1122"
-   ],
-   "cards": [
-    "c-night-clean"
-   ]
   }
  ],
  "seen": {
@@ -26180,8 +26173,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "33634dd1ac329b4628c22761bd6518834e0b9755",
- "synced_at": "2026-12-06T04:19:06+00:00",
+ "synced": "480fe4c9b2161fa4ba4be5762ec684e5e3f43c7b",
+ "synced_at": "2026-12-06T04:34:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
