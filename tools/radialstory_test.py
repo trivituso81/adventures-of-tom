@@ -55,7 +55,7 @@ with sync_playwright() as p:
     for name, w, h in [('duo-unfolded', 951, 648), ('desktop', 1440, 900)]:
         pg, errs = boot(br, w, h); fresh(pg)
         if pg.evaluate("()=>!!layout.rotated"): pg.evaluate("()=>toggleLayout()")
-        pg.evaluate("()=>{ window.__m=findMonster('mudling'); startBattle(window.__m); }")
+        pg.evaluate("()=>{ for(const m of ALL_MEMBERS()) m.hp=Math.round(m.maxHp*.5); bag.push('juice','juice','bandage'); window.__m=findMonster('mudling'); startBattle(window.__m); }")   # hurt, so Items has something to use
         wait_turn(pg); s = pg.evaluate(STATE); pg.screenshot(path=os.path.join(OUT, f'radialstory-{name}-first.png'))
         check(s['story'] and not s['lab'] and s['radial'], f'{name} S1: a map-monster fight is a story fight (not Lab) and carries cfg.radial {s}')
         check(s['on'] and not s['list'] and [c.split(':')[0] for c in s['cmds']] == ['moves', 'combo', 'items', 'guard', 'run'], f'{name} S1: the first menu is the five radial pills and the storybook list is hidden {s}')
@@ -64,7 +64,6 @@ with sync_playwright() as p:
         s = pg.evaluate(STATE); pg.screenshot(path=os.path.join(OUT, f'radialstory-{name}-moves.png'))
         check(s['menu'] == 'moves' and s['on'] and s['pills'] >= 3 and s['heads'] >= 1 and s['imgs'] == 0 and not s['list'], f'{name} S2: Moves opens the radial Abilities columns, all pictures loaded {s}')
         pg.click('#b3-rad .ctl .bk'); pg.wait_for_timeout(500)
-        pg.evaluate("()=>{ bag.push('juice','juice','bandage'); }")
         pg.click('#b3-rad .rp.cmd[data-cmd=items]'); pg.wait_for_timeout(700)
         s = pg.evaluate(STATE); pg.screenshot(path=os.path.join(OUT, f'radialstory-{name}-items.png'))
         real_bag = pg.evaluate("()=>!B3.cfg.bag&&b3Bag()===bag&&b3BagIds().includes('juice')")

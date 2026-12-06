@@ -1,3 +1,11 @@
+## radialstory1 (2026-12-05): the radial battle menu in every regular-game fight
+
+Card c-radialstory1 (Tom 12-05 21:59: "update all battles in the regular game with the new battle menu ui we've been finalizing in the battle lab"). The radial menu (first menu, Abilities, Items, Double Team) was gated on `cfg.lab`, so only Battle Lab fights showed it. Every regular-game fight is a Battle 3 story fight (chapters 1 to 21 all route to it; battle 2 is reached only by the Old switch and the demo), so those now carry `cfg.radial` too.
+
+- **What changed.** `b3sBegin` (engine/b3-story.js) passes `radial:true`; `b3RadWant` (engine/b3-radial.js) and `b3dtRadial` (engine/b3-radial-dt.js) no longer ask for `cfg.lab`. No rule, number, save field or animation changed.
+- **Where it shows.** Wide screens only (the Duo unfolded sideways, desktop), as in the Lab; upright phones and short screens keep the storybook ribbons and lists (the radial design needs the width). A free Skill's list keeps the storybook list. Items uses the real Family Bag in story fights (the Lab keeps its test bag). Escape stays allowed on a map monster and greyed in a boss or scene fight.
+- **Test.** `python3 tools/radialstory_test.py` (new): at 951x648 and 1440x900, a map-monster fight and a scene fight show the radial first menu, Moves, Items over the real bag, Escape allowed or greyed, a move used from the menu and the fight played to its end with no page error; upright 430x860 keeps the storybook menu. Frames: tools/shots/radialstory-*.png. Also run: radial_test, battlecmd_test, b3_story_test, doubleteam_test, winitem_test, learnup_test, smoke.
+
 ## doubleteam1 (2026-12-05): Double Team screen in the radial menu
 
 Card c-doubleteam1 (Tom 12-05: "Build the Double Team menu in the Battle Lab radial menu"). Battle Lab fights opened with the radial menu on a wide screen only; story fights and short or upright screens keep the storybook Combo list. No rule, number, save, animation or other menu changed.
