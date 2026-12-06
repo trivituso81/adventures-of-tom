@@ -1,0 +1,122 @@
+{
+ "move": "pick_me_up",
+ "name": "Pick-Me-Up",
+ "who": "tom",
+ "slot": "s1",
+ "seconds": 5.0,
+ "note": "Written for Tom's direction of 12-06 00:49: each player has a short phrase unique to their personality; the helper's video is a quick 3 second gentle expression with one hand held outward; a sparkle of magic moves from the helper's hand to the fallen player; the fallen player gets up quick. No two people touch (a video is a box around one person), so the sparkle is the thing that crosses, drawn by the game. Pilot on Tom; every other member keeps their current give video until the pilot is approved. The other phrases are my drafts, yours to word: TNB 'Don't crack up. Get up.' Grace 'Get up! We need you!' Rose 'Wakey wakey!' Amy 'Shake it off. Let's go!' Justin 'Back on the job, buddy.' Deedee 'Up you get, sweetheart.' Boppy 'Up, up. Walk it off.' Olivia 'Breaking news: you're up!' Nara a happy woof, no words.",
+ "idea": "Tom smiles gently and holds out his hand, a sparkle floats from it to the fallen family member, who pops back up.",
+ "beat": {
+  "kind": "epic",
+  "what": "The sparkle lands on the fallen family member and they pop up off the ground in one quick hop",
+  "setup_at": 1.0,
+  "payoff_at": 3.0,
+  "room": 0.9
+ },
+ "line": {
+  "text": "Up you get.",
+  "whose": "draft",
+  "at": 0.3,
+  "seconds": 1.2,
+  "pose": "head tilted down toward the fallen family member, near hand coming up and then held out palm up",
+  "mouth": "two held pictures of the pose swapped on the syllables of the take, ending closed before the sparkle leaves his hand"
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 1.0,
+   "name": "Kind look",
+   "sees": "From his standing idle pose Tom looks down at the fallen family member beside him and his near hand starts to lift, while his far hand stays relaxed at his side.",
+   "face": "brows soft and slightly raised, eyes down on the fallen family member, a gentle smile",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 1.0,
+   "to": 2.0,
+   "name": "Hand out",
+   "sees": "He holds his near hand out toward the fallen family member, palm up and fingers open, with the far hand still at his side, and says the line.",
+   "face": "a warm smile, eyes on the fallen family member, mouth moving on the words then closed",
+   "body": "clip"
+  },
+  {
+   "n": 3,
+   "at": 2.0,
+   "to": 3.0,
+   "name": "Sparkle",
+   "sees": "A small sparkle lifts off his palm and drifts across the gap to the fallen family member while he keeps the hand held out; in the last moments his hand lowers back toward his idle pose.",
+   "face": "a gentle smile, eyes following the sparkle, mouth closed",
+   "body": "clip"
+  },
+  {
+   "n": 4,
+   "at": 3.0,
+   "to": 3.9,
+   "name": "Up",
+   "sees": "The sparkle lands on the fallen family member in a soft painted burst and a quick flash; under the flash the game swaps their knock-out video for their idle video, and they pop up off the ground with one quick hop. Tom is back in his idle video.",
+   "body": "game",
+   "sound": "a soft chime on the landing"
+  },
+  {
+   "n": 5,
+   "at": 3.9,
+   "to": 5.0,
+   "name": "Back in it",
+   "sees": "Both stand in their idle videos while the heal number floats up over the family member and BACK UP! shows.",
+   "body": "game"
+  }
+ ],
+ "things": [
+  {
+   "name": "sparkle",
+   "made": "picture",
+   "h": 0.2,
+   "layer": "front",
+   "from": 2.0,
+   "to": 3.0,
+   "flight": true,
+   "where": "starts over Tom's near palm and drifts in a low arc to the chest of the fallen family member",
+   "enters": "appears over his palm at 2.0 s, small and glowing",
+   "leaves": "ends in the painted burst on the family member at 3.0 s"
+  },
+  {
+   "name": "heal burst",
+   "made": "paint",
+   "h": 0.7,
+   "layer": "front",
+   "from": 3.0,
+   "to": 3.9,
+   "where": "on the family member who is getting up, painted heal effect already in the game",
+   "enters": "bursts on them as the sparkle lands at 3.0 s",
+   "leaves": "fades out by 3.9 s"
+  }
+ ],
+ "polish": [
+  {
+   "at": 3.0,
+   "do": "flash",
+   "why": "covers the swap from the knock-out video to the idle video so there is no jump"
+  },
+  {
+   "at": 3.0,
+   "do": "paint",
+   "why": "the painted heal burst on the family member instead of code-drawn rings (rule E12)"
+  }
+ ],
+ "paid": [
+  {
+   "what": "one picture of Tom with his near hand held out palm up, a gentle smile, mouth closed, and one with his mouth open",
+   "est": 0.08
+  },
+  {
+   "what": "one clip of 3.0 s, standing pose to hand out and back to standing, with its cut-out",
+   "est": 0.5
+  },
+  {
+   "what": "the sparkle: one painted picture of a small glowing magic sparkle",
+   "est": 0.04
+  }
+ ],
+ "status": "draft"
+}
