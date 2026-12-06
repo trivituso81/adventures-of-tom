@@ -904,7 +904,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | ux-audit-builders.md | UX audit: Art Library (art.html) and Voice Library (voices.html) | 2026-12-06 |
 | vfxpaint-plan.md | Painted move effects (vfxpaint plan, 2026-11-28) | 2026-11-28 |
 | video-battle-plan.md | Battle animation by video: why WAN was dropped, the API routes, and the Grace guard proof (wanplan, 2026-11-20 | 2026-11-20 |
-| world-state-facts.md | Hard World-State Facts | 2026-12-06 |
+| world-state-facts.md | Hard World-State Facts | 2026-12-05 |
 
 ## pose editor
 
@@ -1099,30 +1099,30 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-06 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-06 |
 | studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-05 |
-| studio/beats/gate_podium_mic_change.json | { | 2026-12-06 |
+| studio/beats/gate_podium_mic_change.json | { | 2026-12-05 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-06 |
-| studio/beats/suite_door_slide.json | { | 2026-12-06 |
+| studio/beats/suite_door_slide.json | { | 2026-12-05 |
 | studio/beats/tarmac_porsche_transfer.json | { | 2026-12-06 |
-| studio/beats/zone_one_blockade.json | { | 2026-12-06 |
+| studio/beats/zone_one_blockade.json | { | 2026-12-05 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
-| studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  |  |
-| studio/polish/gate_podium_mic_change.json | { | 2026-12-06 |
-| studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-06 |
+| studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/gate_podium_mic_change.json | { | 2026-12-05 |
+| studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-05 |
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-06 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash-r3.jpg | ���� JFIF      �� C  |  |
-| studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
-| studio/polish/suite_door_slide-r3.jpg | ���� JFIF      �� C  |  |
-| studio/polish/suite_door_slide.json | { | 2026-12-06 |
-| studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-06 |
-| studio/polish/tarmac_porsche_transfer-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/overhead_bin_bag_bash-r4.jpg | ���� JFIF      �� C  |  |
+| studio/polish/overhead_bin_bag_bash.json | { | 2026-12-05 |
+| studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-05 |
+| studio/polish/suite_door_slide-r4.jpg | ���� JFIF      �� C  |  |
+| studio/polish/suite_door_slide.json | { | 2026-12-05 |
+| studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-05 |
+| studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  |  |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-06 |
-| studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  |  |
-| studio/polish/zone_one_blockade.json | { | 2026-12-06 |
-| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-06 |
+| studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-05 |
+| studio/polish/zone_one_blockade.json | { | 2026-12-05 |
+| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-05 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-06 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-06 |

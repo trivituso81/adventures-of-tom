@@ -47,7 +47,7 @@ for p in P['parts']:
     pb = [q for q in parts if q['id'] == p['id']][0]
     dur = max(p['dur'], pb['budget'] if p['id'] == 'talk' else 0)
     s = max(t, p['start']); t = s + dur + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-for (pid, s, e), (wid, ws, we) in zip(plan, [('out', 4.75, 6.05), ('talk', 6.05, 8.95), ('lower', 8.95, 9.75)]):   # polishloop2: the beat sheet's seconds; the half-second slow motion adds 0.25 s on screen
+for (pid, s, e), (wid, ws, we) in zip(plan, [('out', 5.02, 6.05), ('talk', 6.05, 8.95), ('lower', 8.95, 9.75)]):   # polishloop5: the out part starts after Tom got out of the car (clip 20), behind the 5.00 s flash   # polishloop2: the beat sheet's seconds; the half-second slow motion adds 0.25 s on screen
     check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (wid, ws, we, s, e), pid == wid and abs(s - ws) <= .005 and abs(e - we) <= .005, (pid, s, e))
 check('the clock total is 9.750 s after the banner, 10.0 s on screen with the slow motion (plus or minus 0.002): %.4f' % t, abs(t - 9.75) <= .002)
 check('one slow motion: rate 0.5 for 0.5 s at 3.62 s, as the stairs crush down', [(x['at'], x['rate'], x['sec']) for x in steps if x['do'] == 'slow'] == [(3.62, 0.5, 0.5)])
@@ -56,15 +56,17 @@ check('the move budget in the file is 10.0 s and no run in or run home', spec['l
 sid = {s.get('id'): s for s in steps if s.get('id')}
 def st(do, at): return [s for s in steps if s['do'] == do and s.get('at') == at]
 check('state 1, back away 0 to 0.80: a stepout that backs off to the right (negative px) over 0.80 s at 0', any(s['px'] < -200 and abs(s['in'] - .8) < 1e-9 for s in st('stepout', 0)), st('stepout', 0))
-check('state 2, car 0.80 to 2.60: the three-quarter front car from 0.80, the side car from 2.08 settles at 2.60', sid['car']['at'] == .8 and sid['car']['asset'] == 'tom/porschefront' and sid['side']['at'] == 2.1 and abs(sid['side']['at'] + sid['side']['keys'][3]['t'] - 2.6) < 1e-9)
-check('state 3, stairs 2.60 to 3.80: the stairs come in at 2.60 and land at 3.60', sid['stairs']['at'] == 2.6 and abs(sid['stairs']['at'] + sid['stairs']['keys'][3]['t'] - 3.6) < 1e-9 and sid['stairs2']['at'] == 3.62)
-check('state 4, carpet and door from 4.15 s (4.4 on screen): the carpet unrolls (cw 0 to 1), the rear door opens', sid['carpet']['at'] == 4.15 and sid['carpet']['keys'][0]['cw'] == 0 and sid['carpet']['keys'][1]['cw'] == 1 and sid['door']['at'] == 4.15 and sid['door']['asset'] == 'tom/porscheopen')
-check('the car stops in the open ground, not on the family (rest 123 rows), the three car pictures at sw 0.26', all(sid[k]['rest'][0] == 123 for k in ('car', 'side', 'door')) and all(A['stage']['objects'][k]['size'] == {'sw': 0.26} for k in ('tom/porsche', 'tom/porschefront', 'tom/porscheopen')))
-check('Tom appears at the open door behind a white flash (flash 4.70, stepout px 94 at 4.72) and goes home behind the last flash (px 0 at 9.62)', st('flash', 4.7) and any(s['px'] == 94 for s in st('stepout', 4.72)) and any(s['px'] == 0 for s in st('stepout', 9.62)))
+CK = sid['car']['keys']; CMS = lambda t: [k['ms'] for k in CK if abs(sid['car']['at'] + k['t'] - t) < 1e-6]
+check('state 2, car 0.80 to 2.60 (polishloop5): ONE object clip (tom/carclip) plays the arrival (video 0 to 667 ms) from 0.86 to 2.20 s and rocks to a stop', sid['car']['at'] == .8 and sid['car']['asset'] == 'tom/carclip' and CMS(.86) == [0] and CMS(2.2) == [667] and 'side' not in sid, [(k['t'], k.get('ms')) for k in CK])
+SK = sid['stairs']['keys']
+check('state 3, stairs 2.60 to 3.80: the staircase clip (tom/stairsclip, on the monsters\' floor line) slides in tipped up, swings down from 3.15 s and its wheels land at 3.60 s (video 292 ms)', sid['stairs']['at'] == 2.6 and sid['stairs']['asset'] == 'tom/stairsclip' and sid['stairs']['on'] == 'foes_floor' and any(abs(2.6 + k['t'] - 3.6) < 1e-9 and k['ms'] == 292 for k in SK) and 'stairs2' not in sid, [(k['t'], k.get('ms')) for k in SK])
+check('state 4 (rule E47): the carpet unrolls out to Tom after the stairs land (3.75 s, cw 0 to 1); the car clip opens the rear door (video 708 to 1083 ms, 3.85 to 4.25 s) and Tom gets out (1125 to 1708 ms, 4.30 to 5.00 s)', sid['carpet']['at'] == 3.75 and sid['carpet']['keys'][0]['cw'] == 0 and sid['carpet']['keys'][1]['cw'] == 1 and CMS(3.85) == [708] and CMS(4.25) == [1083] and CMS(4.3) == [1125] and CMS(5.0) == [1667] and 'door' not in sid, [(k['t'], k.get('ms')) for k in CK])
+check('the car stands in the open ground between the monsters and Grace (rest 150 rows), at 0.88 of Tom so Tom getting out is nearly his own size', sid['car']['rest'] == [150, 0] and A['stage']['objects']['tom/carclip']['size'] == {'h': 0.88} and A['stage']['objects']['tom/carclip']['kind'] == 'obj')
+check('the hand-off: a white flash at 5.00 s, the car clip cuts back to the empty open car (1125 ms) at 5.02 s, Tom stands where the car\'s Tom stood (stepout px 118 at 5.02); home behind the last flash (px 0 at 9.62)', st('flash', 5.0) and CMS(5.02) == [1125] and any(s['px'] == 118 for s in st('stepout', 5.02)) and any(s['px'] == 0 for s in st('stepout', 9.62)))
 # M2 the engine's play
 segs = [(s['label'], s['a'] - TICK - BANNER, s['b'] - TICK - BANNER) for s in g['video']]
 check('the real play has three video states: out, talk, lower', [s[0] for s in segs] == ['tom mmt out', 'tom mmt talk', 'tom mmt lower'], [s[0] for s in segs])
-for (lab, a, b), (ea, eb) in zip(segs, [(4.75, 6.05), (6.05, 8.95), (8.95, 9.75)]): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
+for (lab, a, b), (ea, eb) in zip(segs, [(5.02, 6.05), (6.05, 8.95), (8.95, 9.75)]): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
 check('the banner is 1.0 s (B3G_CAPBANNER.dur)', P['banner'] == 1)
 check('the engine runs the banner and the move in 10.75 s of clock (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 10.75) <= .06, g['len'])
 hits = [b for b in g['beats'] if b['b'] == 'hit']
@@ -81,7 +83,7 @@ check('nothing is thrown: no fly, drop or cross step', not any(d in ('fly', 'dro
 check('no fault in the play', not g.get('faults'), g.get('faults'))
 # M3 shapes
 un = {p['id']: p for p in parts}
-check('every part sits at home and pads 0; speeds 1.25 / none / 2.03125', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts) and abs(un['out']['speed'] - 1.25) < 1e-9 and 'speed' not in un['talk'] and abs(un['lower']['speed'] - 2.03125) < 1e-9)
+check('every part sits at home and pads 0; speeds 1.578 / none / 2.03125', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts) and abs(un['out']['speed'] - 1.578) < 1e-9 and 'speed' not in un['talk'] and abs(un['lower']['speed'] - 2.03125) < 1e-9)
 check('the hit is the stairs (assembly.timing.hits [3.6])', T.get('hits') == [3.6])
 # M4 the mouth
 L = un['talk']['lipsync']; win = L['windows']
@@ -109,12 +111,12 @@ check('the line is 7 syllables (Mil-lion Mi-ler com-ing through)', sum({'million
 mv = os.path.join(ROOT, 'data', 'moves')
 check('the line is said by this move only', sum(open(os.path.join(mv, f), encoding='utf-8').read().count('"million_miler"') for f in os.listdir(mv) if f.endswith('.json')) == 1)
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-check('index.html loads the three clips and the five stage pictures', all(('data/clips/tom_mmt_%s.js' % n) in idx for n in ('out', 'talk', 'lower')) and all(('data/stage/tom-%s.js' % n) in idx for n in ('porsche', 'porschefront', 'porscheopen', 'airstairs', 'redcarpet')))
+check('index.html loads the three clips, the two object clips and the carpet; the four still car and stair pictures are purged (files and tags)', all(('data/clips/tom_mmt_%s.js' % n) in idx for n in ('out', 'talk', 'lower')) and all(('data/stage/tom-%s.js' % n) in idx for n in ('carclip', 'stairsclip', 'redcarpet')) and not any(('data/stage/tom-%s.js' % n) in idx or os.path.exists(os.path.join(ROOT, 'data', 'stage', 'tom-%s.js' % n)) for n in ('porsche', 'porschefront', 'porscheopen', 'airstairs')))
 # M7 rules unchanged, the old things gone
 kit = open(os.path.join(ROOT, 'data', 'b3-kit-tom.js'), encoding='utf-8').read()
 row = re.search(r"B3_SKILLS\.tarmac_porsche_transfer=\{(.*?)\};\n", kit, re.S).group(1)
 check('the kit row keeps its id, slot, pep, flavor, power, hits, target and effects', all(x in row for x in ("id:'tarmac_porsche_transfer'", "vibe:'tom_flier'", "slot:'cap'", 'pep:5', "flavor:['racket']", "power:'heavy'", 'hits:1', "target:'all_foes'", "{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'taunt',id:'high_beams',to:'self'}")), row[:300])
-check('the display name is Million-Miler Transfer', "name:'Million-Miler Transfer'" in row)
+check('the display name is Million Miler Perk (polishloop3a, Tom 12-05 16:37)', "name:'Million Miler Perk'" in row, row[:200])
 game = idx + kit + open(os.path.join(ROOT, 'data', 'move-specs.js'), encoding='utf-8').read() + open(os.path.join(ROOT, 'data', 'guide-anims.json'), encoding='utf-8').read() + open(os.path.join(ROOT, 'data', 'b3-status.js'), encoding='utf-8').read()
 for old in ('Widebody', 'tom_porsche', 'tom-porsche.js?v=clip', 'tom/runwaylights', 'tom/glare', 'tom/jetwash', 'Marshal Wands', 'marshal wands'):
     check('the old %r is gone from the game files' % old, old not in game)

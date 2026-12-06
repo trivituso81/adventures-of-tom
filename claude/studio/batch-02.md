@@ -65,3 +65,28 @@ Baked with `bake_stage.py` (`--tag polishloop4`), each cropped to its solid pixe
 | tom/redsuitcase | job 7 | flatkey | 0.75 | Baggage Blockade's pile, in place of the HEAVY roller |
 
 Purged: `tom/suitedoor`, `tom/podium`, `tom/noflying`, `tom/bagred` (their baked files and script tags; the Art Library sources in `art/raw/stage/` stay).
+
+## Clips checked (polishloop5)
+
+Pulled with `studiogen.py --pull`, every frame extracted (`tools/shots/polish/batch-02/clips/`), measured and looked at with 3x crops, then scored by a fresh critic on one contact sheet (`tools/shots/polish/batch-02/clipcritic/`, card `card-filled.json`).
+
+| # | Clip | Made | Critic | Verdict |
+|---|---|---|---|---|
+| 15 | shrug up | 1.625 s, feet steady | 7 | passes; Bria cut-out is job 24 (t-polish5-fix) |
+| 16 | microphone up | 1.625 s | 4 | the microphone appears out of nothing at his hip and bends while rising; job 21 makes a first picture with it in his hand at his side |
+| 17 | car arrives | 2.33 s | 4 | the paint turns hatched and the TOM card pops in (the far and side pictures are two styles); job 22 makes the far car from the side car |
+| 18 | rear door opens | 1.625 s | 5 | the door turns bronze while shut; the open door repainted black free (`studio-clip-car-openb.png`, `-tomoutb.png`) |
+| 19 | staircase lands | 1.625 s | 7 | passes |
+| 20 | Tom gets out | 1.625 s | 6 | he fades in out of the empty seat; job 23 seats him behind the open door, as the door clip's last and his clip's first picture |
+
+The clips of 16, 17, 18 and 20 are written again (rev 2) after jobs 21 to 23 pass a critic; then the microphone's cut-out.
+
+## Wired (polishloop5, from the clips as made)
+
+| Asset | From | Key | Size | Where |
+|---|---|---|---|---|
+| tom/carclip | clips 17 (every 2nd frame to 32), 18 (10 to 26) and 20 (6 to 30, and 38) on one canvas, 42 pictures (`art/raw/stage/tom-carclip.mp4`) | magentafill | 0.88 of Tom (Tom getting out is 0.88 of his own height; his own clip takes over behind a flash) | Million Miler Perk: arrives 0.86 to 2.20 s, door 3.85 to 4.25 s, Tom out 4.30 to 5.00 s, the empty open car from 5.02 s |
+| tom/stairsclip | clip 19 mirrored (frames 0, 4 to 22, 30, 38), 13 pictures | magentaholes (the body-clip key, small enclosed holes refilled) | 1.45 | slides in tipped up from 2.6 s, swings down, wheels on the monsters' floor line at 3.6 s |
+| tom_zob_smug | jobs 3 and 4, cut out free from the flat grey (the background is exactly 128, the jeans are not) | exact | Tom's clip size | Baggage Blockade's counter: the two stills on See? This is why I pack extra. |
+
+Purged: `tom/porsche`, `tom/porschefront`, `tom/porscheopen`, `tom/airstairs`, and again `tom/podium`, `tom/noflying`, `tom/bagred` (the art-bake Action had baked them back at 03:50 UTC because their Art Library entries were still approved; the six entries are removed from `data/art-prompts.json` so it cannot happen again; the sources in `art/raw/` stay).

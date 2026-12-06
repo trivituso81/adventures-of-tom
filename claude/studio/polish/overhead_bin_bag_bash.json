@@ -390,6 +390,136 @@
      "fix": ""
     }
    ]
+  },
+  {
+   "round": 4,
+   "when": "2026-12-05 20:44",
+   "changed": "Tom steps 70 px forward, clear of Grace, so the bag lands in front of him and not over her; the toppled bag lies on the monster until 3.65 s and he slides home at 3.4 s",
+   "saw": "A grey suitcase taller than Tom with a yellow HEAVY tag drops beside him, he shoves it with both hands across the grass into the blue fish monster, which flails as the bag tips over onto its feet, then the bag fades and Tom slides back to his place. Tom's poses: open palm gesturing (0.20 s); hand on bag (0.50 to 0.73 s); two-arm shove (1.00 to 2.00 s); arms down grinning (2.25 to 3.25 s).",
+   "scores": {
+    "L1": 8,
+    "L2": 6,
+    "L3": 6,
+    "L4": 7,
+    "L5": 6,
+    "L6": 7,
+    "L7": 7,
+    "L8": 5,
+    "L9": 7,
+    "L10": 6,
+    "L11": 8,
+    "L12": 6,
+    "L13": 7
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L5, L10, L12 under the bar two rounds running with no gain (L2 6 then 6, L5 6 then 6, L10 6 then 6, L12 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 8,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.81,
+     "why": "With the sound off it reads as one thing: a giant HEAVY suitcase appears by Tom, he pushes it, it slams the fish monster, whose mouth gapes and arms fly up while the bag lies tipped over at its feet. That matches the beat sheet's idea.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "There is one setup (the bag lands at 0.5 s) and one payoff (the hit at about 1.33 s with the monster's gaping flail at 1.81 s), but the bag is only 1.16 of Tom, so it reads as a big carry-on, not an absurd one, and Tom's face at the hit has knitted brows and an open mouth (strain), not a sheepish oops. The room after is long and empty: from 2.75 s to 5 s nobody does anything but stand.",
+     "fix": "Scale the bag stage picture to about 1.4 to 1.5 of Tom's height (same floor line, same hand edge) so its size is the visible joke on the hit."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.0,
+     "why": "The beats land on their seconds (bag lands about 0.5 s, full reach and release about 1.1 s, hit about 1.33 s, topple by 1.8 s, arms down by 2.25 s) and the bag only moves after his arms reach full extension. But Tom is already home by 3.75 s and the frames at 4.00, 4.25, 4.50 and 4.75 s are an unchanged standing idle, and 2.75 to 3.4 s is also still: about 1.9 s of the 5 s holds nothing.",
+     "fix": "Start the slide home at about 3.9 s and the bag fade at about 3.95 s so the dazed monster and lying bag fill the hold and Tom arrives home near 4.35 s as the sheet says."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "His mouth is open mid-word with his near hand on the bag at 0.60 s, open again in the shove at 1.30 s, half open at 2.10 s, grinning with teeth at 2.25 s and closed from about 3.00 s. The line is in the hands-on-bag pose before the shove, as it should be.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The face changes at every pose and reads at 951 x 648, but none of the faces is the named smug one-eyebrow-up look: at 0.60 s both brows are level and the eyes wide (surprised, chatty), at 1.30 s the brows are knitted down and the eyes cut left (strained, cross), at 2.10 s the eyes are shut with a small open-mouth smile.",
+     "fix": "Replace the shove-hold still at 1.3 to 2.1 s with one where one eyebrow is raised and the mouth is a sheepish grin, eyes on the bag."
+    },
+    {
+     "id": "L6",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.25,
+     "why": "The hand-on-bag lean (near palm flat on the bag's back, far hand at his chest), the two-arm shove with palms forward, and the arms-down grin all read at once, with natural arm reach, and it is the same Tom in every frame. The open palm he holds up while sliding forward at 0.20 s, before any bag exists, does not read as anything.",
+     "fix": ""
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "The bag is 271 px tall against Tom's 233 px, its handle top above his head and the yellow HEAVY tag readable at a glance. It is taller than he is, which meets the rule, but only by about a sixth, so it looks large rather than comically huge.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-trio-strip-2.jpg",
+     "second": 1.79,
+     "why": "In the big fight his palms touch the bag's back edge at release and the bag travels to the monster, stopping against its coin hand, though the painted burst flares at the monster's chest about 60 px left of where the bag touches. In the three-monster fight the bag hits the upper mud monster (26 shows there) but then falls down a row and lies across the lower mud monster, which was not hit, burying it almost entirely from 1.8 s to 3.9 s.",
+     "fix": "Topple the bag toward the struck monster's own floor line (land it at the target's feet, not the next row down) and place the burst at the bag's contact edge."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "The bag stands in front of the people, never over Grace, with its wheels a little below Tom's feet, and his near palm meets its back edge. At full reach (about 1.1 s) both hands are fully visible just beside the bag's edge rather than partly covered by it.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 2.01,
+     "why": "The bag is whole on screen after its drop and stays more than a second after each arrival. In the big fight the monster's HP plate is drawn over the toppled bag's lower left. In the three-monster fight the lying bag sits under two HP plates and the water and heart status icons sit over the HEAVY tag from 1.8 s to 3.5 s, and the tag reads upside down once toppled.",
+     "fix": "Rest the toppled bag a little right of and above the monster plate row (at the target's feet but clear of its plate and icons) so the tag stays uncovered."
+    },
+    {
+     "id": "L11",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The bag, its tag lettering and the hit burst are painted pictures in the same warm painted look as the people and the monster, with clean edges, no halo, box or stray shadow, and no code-drawn shapes or pixel words.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.75,
+     "why": "It starts and ends on the standing idle at home and the pose changes join without a visible snap, but while it fades the toppled bag drifts about 100 px to the right, away from the monster and toward the family, which reads as the prop sliding back for no reason. Tom's slide home passes over Grace at 3.50 s.",
+     "fix": "Fade the toppled bag in place with no horizontal move."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.5,
+     "why": "On the contact frame a large painted gold-white burst (163 px) flares on the monster, the 24 sits clear of the bag and readable, and the monster snaps into a gaping, arms-up flail on the next frames. The shake cannot be judged from stills, and the burst sits at the monster's chest instead of at the bag's contact edge.",
+     "fix": ""
+    }
+   ]
   }
  ]
 }

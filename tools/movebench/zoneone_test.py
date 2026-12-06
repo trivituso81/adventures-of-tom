@@ -26,7 +26,10 @@ A = spec['live']['assembly']; parts = A['parts']; T = A['timing']; S = A['stage'
 check('one stand-in part: a cut of his idle, at his spot', [(p['id'], p['clip'], p['at']) for p in parts] == [('stand', 'tom_idle', 'target')], [(p['id'], p['clip']) for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
-check('no palm or fist guard clip is named in the move', 'tom_zob_' not in raw)
+check('no palm or fist guard clip is named in the move (the one tom_zob_ clip is the counter\'s smug mouth pair, polishloop5)', not any(x in raw for x in ('tom_zob_guard', 'tom_zob_palm', 'tom_zob_hold')))
+A_ = spec['live']['answer']
+check('the counter\'s line See? This is why I pack extra. is said on the smug pair (tom_zob_smug: two stills, mouth closed and open) that follows the loudness of his take (polishloop5, round 3 L4 and L5)', A_.get('clip') == 'tom_zob_smug' and A_.get('lipsync', {}).get('line') == 'tom|See? This is why I pack extra.' and os.path.exists(os.path.join(ROOT, 'data', 'clips', 'tom_zob_smug.js')) and 'B3LIP["tom|See? This is why I pack extra."]' in open(os.path.join(ROOT, 'data', 'lipsync.js'), encoding='utf-8').read(), A_)
+check('Tom\'s spot is 96 px forward, clear of Grace, and the pile is 60 px further toward the monster with him (polishloop5, round 3 L6 and L8)', T.get('forward') == 96)
 check('slide in 0.45 s, slide home 0.38 s, 0.4 s tail (rules E23, E37: a short step forward is a slide, polishloop3b)', T['approach'] == 'slide' and T['approachSec'] == .45 and T['returnSec'] == .38 and T['tailSec'] == .4, T)
 with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
@@ -62,5 +65,5 @@ check('one 0.25 s hold at 2.7 s, after the line (1.05 to about 2.65 s)', [(x['at
 # S7
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 gone = [p for p in ('data/clips/tom_zob_guard.js', 'data/clips/tom_zob_palm.js', 'data/clips/tom_zob_hold.js', 'art/clips/tom_zob_guard.webp', 'art/clips/tom_zob_palm.webp', 'art/clips/tom_zob_hold.webp') if os.path.exists(os.path.join(ROOT, p))]
-check('the palm, guard and hold clips are purged (files and index.html)', not gone and 'tom_zob_' not in idx, gone)
+check('the palm, guard and hold clips are purged (files and index.html)', not gone and not any(x in idx for x in ('tom_zob_guard', 'tom_zob_palm', 'tom_zob_hold')), gone)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

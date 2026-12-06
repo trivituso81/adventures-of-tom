@@ -81,6 +81,17 @@ def cut_fill(a, bake_clip):
 def cut(a, bg, bake_clip):
     """RGBA array from an RGB picture: magenta is keyed (the body-clip key), black is crushed and kept opaque."""
     if bg == 'magenta': return bake_clip.key(a)
+    if bg == 'magentaholes':   # polishloop5: the body-clip key, then a small enclosed hole (under 400 pixels) whose picture is far from magenta is made solid again (the red carpet of the airplane staircase; the open gaps between its rails are big and stay open)
+        from scipy import ndimage as ndi
+        c = bake_clip.key(a); clear = c[..., 3] < 128
+        lab, n = ndi.label(clear); edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
+        far = np.sqrt(((a.astype(float) - [255, 0, 255]) ** 2).sum(2)) > 60
+        sizes = ndi.sum(clear, lab, range(1, n + 1))
+        for i in range(1, n + 1):
+            if i in edge or sizes[i - 1] >= 400: continue
+            m = lab == i
+            if far[m].mean() >= .5: c[m, 3] = 255; c[m, :3] = a[m]
+        return c
     if bg == 'exact': return bake_clip.key_exact(a)   # zoneone1: Tom's own lossless picture on exactly 255,0,255: the key of the body clips (--key exact), so a prop and the person it stands behind have the same edge
     if bg == 'flat': return cut_flood(a, 30)
     if bg == 'magentafill': return cut_fill(a, bake_clip)
@@ -91,7 +102,7 @@ def cut(a, bg, bake_clip):
 
 
 def lit(c, bg):
-    return (c[..., 3] > 40) if bg in ('magenta', 'magentafill', 'exact', 'flat', 'flatkey', 'alpha') else (c[..., :3].max(2) > LIT)
+    return (c[..., 3] > 40) if bg in ('magenta', 'magentafill', 'magentaholes', 'exact', 'flat', 'flatkey', 'alpha') else (c[..., :3].max(2) > LIT)
 
 
 def only_part(c, part, of):
@@ -110,7 +121,7 @@ def only_part(c, part, of):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('key')
-    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'magentafill', 'exact', 'black', 'flat', 'flatkey', 'alpha'])
+    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'magentafill', 'magentaholes', 'exact', 'black', 'flat', 'flatkey', 'alpha'])
     ap.add_argument('--loop', action='store_true'); ap.add_argument('--step', type=int, default=3); ap.add_argument('--fps', type=float, default=24)
     ap.add_argument('--px', type=int, default=0); ap.add_argument('--tag', default='stage0'); ap.add_argument('--quality', type=int, default=86)
     ap.add_argument('--sheet', default=''); ap.add_argument('--root', default=ROOT)

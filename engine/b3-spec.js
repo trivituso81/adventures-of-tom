@@ -85,7 +85,7 @@ function msStagedIds() { const out=[]; for(const id in MS.by) if(MS.by[id]&&MS.b
 function msAnswer(id) {
   const s=msLive(id),a=s&&s.answer; if(!a||typeof a!=='object') return null;
   const clip=typeof a.clip==='string'&&a.clip?a.clip:null,E=(Array.isArray(a.effects)?a.effects:[]).filter(e=>e&&typeof e.fx==='string'&&!e.off).map(e=>({fx:e.fx,at:e.at==null?'contact':e.at,on:e.on||'auto',params:e.params&&typeof e.params==='object'?e.params:null,sfx:e.sfx||null}));
-  return clip||E.length?{clip,effects:E}:null;
+  return clip||E.length?{clip,effects:E,lipsync:clip&&a.lipsync&&typeof a.lipsync==='object'?a.lipsync:null}:null;   // polishloop5: a counter's mouth (two stills on the line)
 }
 
 // ---------- which video plays (movebench12) ----------

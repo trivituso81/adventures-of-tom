@@ -300,6 +300,15 @@ What his notes showed about the critic, plainly: three of his notes were faults 
 
 Findings, plainly: a flood key that reads the corner colour (`flatkey`) can leave a faint band of near-background pixels, which makes the baked box taller than the thing (the desk drew a fifth of Tom's height above the ground, the hanger smaller than meant): crop a studio picture to its solid pixels before `bake_stage.py`. The board priced a studio card's step from the jobs made on that card only, so a second card of a batch showed every job again (fixed in polishloop4b).
 
+**Batch 2's clips checked and wired, one more round each (c-polishloop5, builds polishloop5a and polishloop5b, 12-05, 951 x 648).** A fresh critic scored the six clips on one contact sheet: the shrug and the staircase pass (7); the microphone (4), the car arriving (4), the door (5) and Tom getting out (6) each missed on one thing their first or last picture caused (a microphone from nothing, two car styles, a bronze door, an empty seat), fixed by three pictures and a free repaint on t-polish5-fix. The car (clips 17, 18, 20 on one canvas) and the staircase (clip 19) are wired as object clips (new: a roll plays a baked object clip through its keys' `ms`); Tom's own clip takes over from the car's Tom behind a flash, at nearly his own size. Recorded one move at a time (two recordings at once crashed the page).
+
+| Move | Last round before | This round, lowest | Lines that gained | Verdict and what is left |
+|---|---|---|---|---|
+| Million Miler Perk | r2: 4 (L11, L12) | r3: 4 (L3, L11) | L1 6 to 7, L5, L6 to 7, L7 to 8, L13 to 7 | STOP (L2, L3, L8, L11 no gain). The remade car clips drop into the same keys; the impact frame leaves the monster a flat cream silhouette (an engine look); Tom stands still half a second before the line. |
+| Overweight Bag Bash | r3: 4 (L8, L9) | r4: 5 (L8) | L9 4 to 7, L8 4 to 5, L1, L3, L11 | STOP at round 4. He steps clear of Grace and the bag lies on the monster to 3.65 s; left: the bag topples onto the lower row in the trio fight and drifts as it fades. |
+| Suite Door Slide | r3: 4 (L12) | r4: 4 (L2) | L12 4 to 5 | STOP at round 4. The open right door is behind Tom, the doors close over 0.17 s; left: the monster never reacts (a support move cannot move it), the later door covers Tom's face, the end pose snaps (batch 1 clips). |
+| Baggage Blockade, Flight Canceled | r3 | not recorded | | Their free fixes are made (his spot clear of Grace, the counter's smug mouth; the rings start on the boom). Their round 4 waits for the shrug cut-out and the remade microphone clip (t-polish5-fix, then one clips card). |
+
 | Not proven yet | Who answers it |
 |---|---|
 | That a critic's 7 is Tom's 7 | The reference is done (above): the critic put Tom's favourite at 2 to 6, so the bar is read against it and every card says so; the bar is not moved. What answers it now is his first reel (section 7, last row). |
@@ -308,6 +317,8 @@ Findings, plainly: a flood key that reads the corner colour (`flatkey`) can leav
 | The takeover on Tom's real Duo (its safe areas, the fold) | His first Capstone on a reel. |
 
 ## 11. Change log
+
+- 2026-12-05, polishloop5 (c-polishloop5): batch 2's clips checked by a fresh critic (2 pass, 4 remade from new pictures on t-polish5-fix); the car and staircase wired as object clips (a roll's keys may carry `ms`, `flip`; anchor `foes_floor`; bake_stage `magentaholes`); a counter's answer may carry `lipsync` (Baggage Blockade's smug pair); one more round on Million Miler Perk, Overweight Bag Bash and Suite Door Slide, all STOPPED (section 10).
 
 - 2026-12-05, polishloop4 (c-polishloop4): batch 2's pictures checked and the stage pictures wired (hotel doors and hanger, gate agent desk, rubber stamp, red suitcase); a staged counter may draw its own thump (`spark: false` on a lasting `then`, `after` on its `also` steps); a picture job may name its aspect; `tools/clip-bake/studio_fit.py` fits and region-pastes a studio picture; round 3 of four moves, all STOPPED (section 10). The clips are on t-polish4-clips.
 

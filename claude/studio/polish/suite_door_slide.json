@@ -390,6 +390,136 @@
      "fix": "Pop the later damage number above Tom's head, clear of the door edge."
     }
    ]
+  },
+  {
+   "round": 4,
+   "when": "2026-12-05 20:44",
+   "changed": "the open right door is drawn behind everyone so Tom's far arm shows over it, and the doors close over 0.17 s instead of one frame",
+   "saw": "Two tall wooden doors slide in on either side of Tom while he spreads his arms between them, the doors snap shut over Tom and Grace with a red DO NOT DISTURB hanger on the handle, the fish monster never moves, and then the doors open and fade away. Tom's poses: arms at sides (0.03 s); arms spread wide (0.49 to 2.49 s); one hand raised (3.01 s); palms pressed together (5.99 s); arm sweeping out (6.49 s).",
+   "scores": {
+    "L1": 6,
+    "L2": 4,
+    "L3": 5,
+    "L4": 7,
+    "L5": 5,
+    "L6": 6,
+    "L7": 8,
+    "L8": 5,
+    "L9": 5,
+    "L10": 5,
+    "L11": 8,
+    "L12": 5,
+    "L13": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L3, L8, L9, L10, L13 under the bar two rounds running with no gain (L1 6 then 6, L2 5 then 4, L3 5 then 5, L8 6 then 5, L9 6 then 5, L10 5 then 5, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.49,
+     "why": "With the sound off it reads as Tom shutting himself and Grace behind a pair of hotel doors with a DO NOT DISTURB hanger, so the shield idea is clear. It does not read as slamming the doors in the monster's face: the shut doors stand at the family's spot, about 300 px of empty grass from the fish, and the fish is unchanged from 0.03 s to 6.49 s.",
+     "fix": "Make the fish react to the slam: lean toward the doors and recoil on the 4.45 s shake, so the doors read as shut on it."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "Setup (arms wide, mouth moving at about 2.0 s) and the slam with a camera punch at 3.25 s are there, and the hanger drops at 3.74 s. The second half of the payoff is missing: at 4.05 s and 5.40 s the fish sits in exactly the same idle pose as at 0.00 s, so nothing bumps the doors and the 4.45 s shake shakes nothing.",
+     "fix": "Add the fish's lean-in and bounce-back (a nudge of the monster sprite toward the doors and back) on the 4.45 s shake."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.49,
+     "why": "The move runs 7.02 s and the slam lands near 3.25 s, but the doors are still shut at 5.49 s and only open by 5.99 s (planned 5.4 s), and the clap never completes before the slam: at 3.01 s one hand is at his chin and the other still out. At 6.49 s and about 7.0 s his near arm is still swept out instead of back to standing. The later moment is designed and recorded.",
+     "fix": "Open the doors at 5.4 s and start the arm drop to idle at 6.3 s so the last 0.5 s is the standing pose."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.99,
+     "why": "Between the open doors with arms wide, the mouth is a closed smirk at about 1.7 s, open at about 2.0 s, half open at 2.3 s and closed again by the 2.80 s still, before the clap. Mouth movement is visible from frames of the same recording; the wording and start against the sound cannot be checked from pictures.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 5,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.6,
+     "why": "In the move the face acts: one brow up and a closed smirk at 1.30 s, smug palms-together face at the reopen. In the later moment the flinch cannot be read: from 0.40 s to 1.40 s Tom's head is half behind the door's right edge, so only one eye and a hand at his mouth show.",
+     "fix": "Keep Tom's head and face clear of the later door (draw it behind Tom or end its right edge at Grace's right side)."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.01,
+     "why": "Arms spread wide over Grace's shoulder and toward Deedee reads at once as showing off a suite, and it is the same Tom in every frame with natural limbs. The clap does not read: at 3.01 s only the near hand is up at his chin with the far arm still out, and the palms are first seen together after the doors reopen (5.99 s).",
+     "fix": "Let both palms meet in view and shut the doors on that frame."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "The shut doors stand 268 px tall, taller than Tom (1.15 of him), and fill the right side of the screen; the red hanger is 93 px tall with DO NOT DISTURB readable letter by letter.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": 0.2,
+     "why": "In the move the doors stand on the grass with their bottom just below the feet and the hanger hangs from the lever at the seam. In the later moment the monster's attack never visibly reaches the door: the fish stays on its spot with its mouth open, and at 0.20 s the door is still half transparent (Grace shows through it) while the 11 already pops over Tom.",
+     "fix": "Have the later door fully faded in before 0.00 s (during the monster's windup) so it is solid when the hit lands."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.4,
+     "why": "In the move the order is right: the shut doors cover Tom and Grace and stand behind Rose and Deedee, and the open right door is behind Deedee. In the later moment the single door is drawn over Tom as well as Grace, cutting his head and body down the middle from 0.40 s to 1.40 s.",
+     "fix": "Draw the later door behind Tom (in front of Grace only)."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-later-strip-3.jpg",
+     "second": 1.4,
+     "why": "In the move everything stays long enough and whole; the right door is cut by the right screen edge only while it slides in (0.49 s) and out. In the later moment the DO NOT DISTURB hanger never appears, only one door shows, and at 1.40 s the DRENCHED pill is printed on top of the STEPS IN pill so neither reads.",
+     "fix": "Hang the hanger on the later door and move the DRENCHED pill so it does not overlap STEPS IN."
+    },
+    {
+     "id": "L11",
+     "score": 8,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 5.4,
+     "why": "The doors and the hanger are painted pictures in the same warm wood-and-brass look as the scene, with gold room plates and a classic red hanger; no code shapes, boxes or halos. The later door is see-through for a few frames while it fades in and out (0.20 s, 1.60 s), which reads as a fade.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.49,
+     "why": "It starts on the standing idle. It does not end on it: at 6.49 s and about 7.0 s the near arm is still swept out across Grace while the doors fade, and right after the move Tom is in idle, so the end is a pose snap. The palms-together pose at 5.99 s and the arm sweep at 6.49 s are two separate actions back to back.",
+     "fix": "Bring the arm down into the idle pose before the doors finish fading (by 6.9 s)."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "The slam has a visible camera punch at 3.25 s (the background and fish jump bigger and shift left against 2.80 s). Shake and hold cannot be seen in stills. In the later moment the 11 sits half on the door's edge and the DRENCHED pill lands on top of STEPS IN at 1.40 s; the 4.45 s shake has nothing hitting.",
+     "fix": "Place the later damage number clear of the door edge and keep the status pills from overlapping."
+    }
+   ]
   }
  ],
  "animatic": [

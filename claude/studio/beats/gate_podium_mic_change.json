@@ -123,10 +123,10 @@
    "h": 0.6,
    "layer": "front",
    "from": 4.9,
-   "to": 5.4,
-   "where": "bursting from the podium's microphone toward the monsters",
-   "enters": "burst out on the boom",
-   "leaves": "spread and fade"
+   "to": 6.8,
+   "where": "from his microphone toward the monsters, five rings one after another, slower than before (rule E44)",
+   "enters": "the first bursts out on the boom with the stamp",
+   "leaves": "each spreads and fades, the last carrying the echo of terminal"
   }
  ],
  "polish": [

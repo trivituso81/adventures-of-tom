@@ -35698,36 +35698,6 @@
    "versions": [
     {
      "n": 0,
-     "file": "art/raw/props/stage-tom-podium-v1.png",
-     "date": "2026-12-05",
-     "from": "artgen",
-     "at": 1796461303765,
-     "svc": "xai",
-     "try": 1,
-     "qa": 1,
-     "qaFail": []
-    }
-   ],
-   "rejects": [],
-   "id": "stage-tom-podium",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: Gate podium (tom, gate podium mic change)",
-   "ar": "1:1",
-   "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne airport gate podium: a tall, narrow lectern of charcoal gray with a slanted top, a small softly glowing blue screen set into the slant, a thin silver gooseneck microphone curving up from the top edge, and a plain navy front panel with one thin gold stripe across it. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing upright on its own, with the slanted top and the microphone pointing toward the left edge of the picture. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
-   "stage": {
-    "key": "tom/podium",
-    "kind": "prop",
-    "bg": "magenta",
-    "px": 384
-   }
-  },
-  {
-   "status": "approved",
-   "versions": [
-    {
-     "n": 0,
      "file": "art/raw/props/stage-tom-splitflap-v1.png",
      "date": "2026-12-05",
      "from": "artgen",
@@ -35750,39 +35720,6 @@
    "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne airport split-flap departures board on a short black stand: a wide, dark charcoal rectangle in a thick metal frame, holding ONE single row of big black flip tiles, each tile showing one large bright red letter that spells CANCELED. Every other part of the board is plain, dark and empty. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, standing upright on its own on two short black legs. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no other words. The lettering reads exactly: CANCELED. It is painted by you, spelled exactly as given, big, clear and easy to read.\n",
    "stage": {
     "key": "tom/splitflap",
-    "kind": "prop",
-    "bg": "magenta",
-    "px": 384
-   }
-  },
-  {
-   "status": "approved",
-   "versions": [
-    {
-     "n": 0,
-     "file": "art/raw/props/stage-tom-noflying-v1.png",
-     "date": "2026-12-05",
-     "from": "v1",
-     "at": 1796467020650,
-     "srv": "stage-tom-noflying@20261205T100313",
-     "svc": "xai",
-     "try": 1,
-     "qa": 0.933,
-     "qaFail": [
-      "f_paint"
-     ]
-    }
-   ],
-   "rejects": [],
-   "id": "stage-tom-noflying",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: No flying sign (tom, gate podium mic change)",
-   "ar": "1:1",
-   "refs": [],
-   "prompt": "ONE PICTURE OF ONE GRAPHIC FOR A GAME.\n\nOne big round \"no flying\" sign: a thick bright red ring with a wide red diagonal slash from the upper left to the lower right, over a white circle, with a simple black airplane seen from above in the middle of the circle, the slash passing across the airplane. It looks like a freshly stamped rubber stamp: a few small worn gaps in the red, a slightly rough edge, and a soft white outer glow. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, flat, perfectly round. The whole graphic is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
-   "stage": {
-    "key": "tom/noflying",
     "kind": "prop",
     "bg": "magenta",
     "px": 384
@@ -35846,56 +35783,6 @@
    "versions": [
     {
      "n": 0,
-     "file": "art/raw/props/stage-tom-bagred-v1.png",
-     "date": "2026-12-05",
-     "from": "artgen",
-     "at": 1796467292799,
-     "svc": "xai",
-     "try": 1,
-     "qa": 0.818,
-     "qaFail": [
-      "f_paint",
-      "p4"
-     ],
-     "srv": "stage-tom-bagred@20261205T103434",
-     "approvedBy": "claude (Tom allowed it, 12-05)"
-    },
-    {
-     "n": 1,
-     "file": "art/raw/props/stage-tom-bagred-v2.png",
-     "date": "2026-12-05",
-     "from": "v1",
-     "at": 1796497778048,
-     "srv": "stage-tom-bagred@20261205T103434",
-     "svc": "xai",
-     "try": 1,
-     "qa": 0.818,
-     "qaFail": [
-      "f_paint",
-      "p4"
-     ]
-    }
-   ],
-   "rejects": [],
-   "id": "stage-tom-bagred",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: Red hard-shell suitcase (tom, zone one blockade)",
-   "ar": "1:1",
-   "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA bright red hard-shell rolling suitcase with a telescoping handle and a white luggage tag, standing upright. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
-   "stage": {
-    "key": "tom/bagred",
-    "kind": "prop",
-    "bg": "magenta",
-    "px": 384
-   }
-  },
-  {
-   "status": "approved",
-   "versions": [
-    {
-     "n": 0,
      "file": "art/raw/props/stage-tom-bagtan-v1.png",
      "date": "2026-12-05",
      "from": "artgen",
@@ -35939,113 +35826,6 @@
     "kind": "prop",
     "bg": "magenta",
     "px": 384
-   }
-  },
-  {
-   "status": "approved",
-   "versions": [
-    {
-     "n": 0,
-     "file": "art/raw/props/stage-tom-porschefront-v1.png",
-     "date": "2026-12-05",
-     "from": "v1",
-     "at": 1796467644223,
-     "srv": "stage-tom-porschefront@20261205T104616",
-     "svc": "xai",
-     "try": 1,
-     "qa": 0.867,
-     "qaFail": [
-      "f_text",
-      "p9"
-     ]
-    }
-   ],
-   "rejects": [],
-   "id": "stage-tom-porschefront",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: Black Porsche, three-quarter front (tom, tarmac porsche transfer)",
-   "ar": "3:2",
-   "refs": [
-    "art/raw/stage/tom-porsche.png"
-   ],
-   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the black car (the reference, for the car's exact look and the drawing style). Nothing else.\n\nMake one new picture: the same black car as the reference (a sleek black luxury SUV with tinted windows and polished silver wheels), now seen from a three-quarter front view: the front of the car faces the viewer and is turned toward the left edge, so the whole front with both headlights and the near side of the car show. Both headlights are switched on as bright white lamps. The front wheels are turned a little toward the left, as if the car is steering. The same hand-drawn colored pencil and ink drawing style as the reference, with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Flat pure magenta (hex FF00FF) background, edge to edge, the car centered with a wide empty margin on every side. Crisp, clean edges all the way around so it can be cut out. No people, nobody visible inside, no hands, no logos or badges, no license plate, no light beams or glow around the car, no shadow, no floor, no text.\n\nFamily friendly for ages 6 and up.\n",
-   "stage": {
-    "key": "tom/porschefront",
-    "kind": "prop",
-    "bg": "magentafill",
-    "px": 512
-   }
-  },
-  {
-   "status": "approved",
-   "versions": [
-    {
-     "n": 0,
-     "file": "art/raw/props/stage-tom-porscheopen-v1.png",
-     "date": "2026-12-05",
-     "from": "v1",
-     "at": 1796467644223,
-     "srv": "stage-tom-porscheopen@20261205T104621",
-     "svc": "xai",
-     "try": 1,
-     "qa": 0.733,
-     "qaFail": [
-      "f_paint",
-      "p1",
-      "p4",
-      "p8"
-     ]
-    }
-   ],
-   "rejects": [],
-   "id": "stage-tom-porscheopen",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: Black Porsche, rear door open (tom, tarmac porsche transfer)",
-   "ar": "3:2",
-   "refs": [
-    "art/raw/stage/tom-porsche.png"
-   ],
-   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the black car (the reference, for the car's exact look, its view and the drawing style). Nothing else.\n\nMake one new picture: the same black car exactly as in the reference, seen exactly from the side, the front of the car facing left, both wheels on one level line, at the same size and in the same place. The one change: the rear door nearest the viewer is swung wide open, hinged at its front edge, standing out toward the viewer at an angle, so the dark interior and a tan leather back seat show through the opening. The small white card reading TOM stands propped inside the window of the open door. Everything else stays exactly as in the reference: the body, the tinted windows, the polished silver wheels and the headlights switched on. The same hand-drawn colored pencil and ink drawing style as the reference, with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Flat pure magenta (hex FF00FF) background, edge to edge, the car centered with a wide empty margin on every side. Crisp, clean edges all the way around so it can be cut out. No people, nobody sitting in the car, no hands, no logos or badges, no license plate, no light beams or glow around the car, no shadow, no floor, no other text.\n\nFamily friendly for ages 6 and up.\n",
-   "stage": {
-    "key": "tom/porscheopen",
-    "kind": "prop",
-    "bg": "magentafill",
-    "px": 512
-   }
-  },
-  {
-   "status": "approved",
-   "versions": [
-    {
-     "n": 0,
-     "file": "art/raw/props/stage-tom-airstairs-v1.png",
-     "date": "2026-12-05",
-     "from": "v1",
-     "at": 1796467644222,
-     "srv": "stage-tom-airstairs@20261205T104606",
-     "svc": "xai",
-     "try": 1,
-     "qa": 0.923,
-     "qaFail": [
-      "f_paint"
-     ]
-    }
-   ],
-   "rejects": [],
-   "id": "stage-tom-airstairs",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: Private jet stairs (tom, tarmac porsche transfer)",
-   "ar": "3:2",
-   "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA private jet's mobile boarding staircase standing on its own: a white staircase with polished gold handrails on both sides and a small square platform at the top, on a low white base with four small black wheels. A plush red carpet runs down every step, from the platform to the bottom step. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen exactly from the side: the platform is at the top left, the steps go down toward the right, and the bottom step reaches the ground at the right. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo airplane, no people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
-   "stage": {
-    "key": "tom/airstairs",
-    "kind": "prop",
-    "bg": "flatkey",
-    "px": 512
    }
   },
   {

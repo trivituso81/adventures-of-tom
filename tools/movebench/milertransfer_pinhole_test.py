@@ -4,7 +4,7 @@ Same rule as flightcancel_pinhole_test.py (studio clips baked from keyed frames 
 the lossless source there is the figure (three source pixels in from any edge) for at least half of the hole (eight-way connected holes, so the cut off tip of a real gap is the gap).
 Each baked picture is placed on its source by outline correlation; below 0.9 overlap it fails.
 Covers the 60 body pictures: out 29 and lower 29 (source frames 0 to 23, then 24/28/32/36/38) and the two talk pictures (hold B closed, hold B open mouth); the grey jeans (low saturation,
-below the belt) are counted on their own. Also the five stage pictures the game draws (the car side, front and door-open, the private stairs, the red carpet): a hole counts when the
+below the belt) are counted on their own. Also the stage pictures the game draws (the red carpet, and every picture of the two object clips: the car and the staircase, polishloop5): a hole counts when the
 Art Library picture there is far from its background colour (more than 60 levels, the flat-colour key's solid line).
 Usage (repo root): python3 -I tools/movebench/milertransfer_pinhole_test.py. Prints FAILS: [] when all pass."""
 import os, sys, re, json, importlib.util
@@ -96,8 +96,7 @@ for cid, names in (('tom_mmt_talk', ['holdB', 'holdBtalk']),):
     (ok if h_all == 0 else fail)('%s: %d pictures, %d pinhole pixels (grey jeans on their own: %d)' % (cid, len(names), h_all, h_j))
 print('body pictures checked: %d (out 29, lower 29, hold B closed and open)' % npics)
 # the stage pictures
-STAGE = {'tom/porsche': 'art/raw/stage/tom-porsche.png', 'tom/porschefront': 'art/raw/props/stage-tom-porschefront-v1.png', 'tom/porscheopen': 'art/raw/props/stage-tom-porscheopen-v1.png',
-         'tom/airstairs': 'art/raw/props/stage-tom-airstairs-v1.png', 'tom/redcarpet': 'art/raw/props/stage-tom-redcarpet-v1.png'}
+STAGE = {'tom/redcarpet': 'art/raw/props/stage-tom-redcarpet-v1.png'}   # polishloop5: the still car and stair pictures are purged; the car and the staircase are object clips (below)
 for key, src in STAGE.items():
     js = open(os.path.join(ROOT, 'data', 'stage', key.replace('/', '-') + '.js'), encoding='utf-8').read()
     D = json.loads(re.search(r'b3gDefine\("%s",(\{.*\})\);' % re.escape(key), js).group(1))
@@ -110,5 +109,27 @@ for key, src in STAGE.items():
     sc = crop.shape[1] / float(w)
     a_all, a_j = check_picture(baked, crop, crop, a[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.uint8), sc, 'stage %s' % key)
     (ok if a_all == 0 else fail)('stage picture %s: %d pinhole pixels' % (key, a_all)); total += a_all
+# polishloop5: the two object clips (bake_stage.py --kind obj): every baked picture against its own frame of the source video
+import subprocess, tempfile, glob
+for key, src in (('tom/carclip', 'art/raw/stage/tom-carclip.mp4'), ('tom/stairsclip', 'art/raw/stage/tom-stairsclip.mp4')):
+    js = open(os.path.join(ROOT, 'data', 'stage', key.replace('/', '-') + '.js'), encoding='utf-8').read()
+    D = json.loads(re.search(r'b3gDefine\("%s",(\{.*\})\);' % re.escape(key), js).group(1))
+    pic = np.asarray(Image.open(os.path.join(ROOT, D['src'].split('?')[0])).convert('RGBA'))
+    tmp = tempfile.mkdtemp(); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(ROOT, src), tmp + '/f%04d.png'], check=True)
+    srcs = sorted(glob.glob(tmp + '/f*.png'))
+    if len(srcs) != D['n']: fail('%s: %d baked pictures, %d source frames' % (key, D['n'], len(srcs))); continue
+    figs = []
+    for f in srcs:
+        a = np.asarray(Image.open(f).convert('RGB')).astype(float)
+        figs.append((a, ~((a[..., 0] > 180) & (a[..., 1] < 90) & (a[..., 2] > 180)) & (np.sqrt(((a - [255, 0, 255]) ** 2).sum(2)) > 60)))
+    u = np.zeros(figs[0][1].shape, bool)
+    for _, m in figs: u |= m
+    ys, xs = np.where(u); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    sc = (x1 - x0) / float(D['w']); n_all = 0
+    for i, (a, m) in enumerate(figs):
+        x, y, w, h, ox, oy = D['rects'][i]; full = np.zeros((D['h'], D['w']), bool); full[oy:oy + h, ox:ox + w] = pic[y:y + h, x:x + w, 3] >= 128
+        crop = m[y0:y1, x0:x1]
+        a_all, _ = check_picture(full, crop, crop, a[y0:y1, x0:x1].astype(np.uint8), sc, '%s picture %d' % (key, i)); n_all += a_all
+    (ok if n_all == 0 else fail)('object clip %s: %d pictures, %d pinhole pixels' % (key, D['n'], n_all)); total += n_all
 print('pinhole pixels: %d, grey jeans on their own: %d' % (total, total_j))
 print('FAILS:', fails); sys.exit(1 if fails else 0)

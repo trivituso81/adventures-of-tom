@@ -183,8 +183,13 @@
   },
   "effects": [],
   "answer": {
-   "clip": null,
-   "effects": []
+   "clip": "tom_zob_smug",
+   "effects": [],
+   "lipsync": {
+    "line": "tom|See? This is why I pack extra.",
+    "sec": 2.64,
+    "toggle": 0.1
+   }
   },
   "assembly": {
    "assembling": true,
@@ -221,7 +226,7 @@
     "approach": "slide",
     "approachSec": 0.45,
     "returnSec": 0.38,
-    "forward": 36,
+    "forward": 96,
     "tailSec": 0.4,
     "settle": 0
    },
@@ -317,7 +322,7 @@
       "asset": "tom/carryon",
       "side": "front",
       "offset": [
-       52,
+       112,
        0
       ],
       "enter": {
@@ -338,7 +343,7 @@
       "asset": "tom/redsuitcase",
       "side": "front",
       "offset": [
-       78,
+       138,
        0
       ],
       "enter": {
@@ -359,7 +364,7 @@
       "asset": "tom/bagduffel",
       "side": "front",
       "offset": [
-       118,
+       178,
        -6
       ],
       "enter": {
@@ -380,7 +385,7 @@
       "asset": "tom/bagtan",
       "side": "front",
       "offset": [
-       116,
+       176,
        22
       ],
       "enter": {

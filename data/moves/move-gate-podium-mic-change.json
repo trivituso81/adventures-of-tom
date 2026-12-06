@@ -380,7 +380,7 @@
       "for_hit": 1
      },
      {
-      "at": 4.2,
+      "at": 4.99,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
@@ -390,7 +390,7 @@
       "dy": -52
      },
      {
-      "at": 4.45,
+      "at": 5.24,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
@@ -400,7 +400,7 @@
       "dy": -49
      },
      {
-      "at": 4.7,
+      "at": 5.49,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
@@ -410,7 +410,7 @@
       "dy": -46
      },
      {
-      "at": 4.95,
+      "at": 5.74,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
@@ -420,7 +420,7 @@
       "dy": -43
      },
      {
-      "at": 5.2,
+      "at": 5.99,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
