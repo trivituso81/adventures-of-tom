@@ -180,10 +180,28 @@ const DEFAULT_SLIDERS = {
   banterSpeed: 8,
   groundedVsGoofy: 6,
   sentimentWarmth: 3,
-  minLines: 4,
-  maxLines: 8,
+  minLines: 2,
+  maxLines: 4,
   directorNotes: '',
 };
+
+// Video-game micro-scene caps (v2 rules). Default target 2 to 4 spoken lines, a standard story or boss scene tops out at 6,
+// and 8 is allowed at most once per chapter, only for the scene flagged as that chapter's single major turning point.
+const LINE_CAP_STANDARD = 6;
+const LINE_CAP_CEILING = 8;
+
+// The scene flagged as the chapter's turning point only counts when it is the first flagged scene of the chapter.
+function isChapterTurningPoint(chapter, scene) {
+  if (!scene?.turningPoint) return false;
+  const first = (chapter?.scenes || []).find((x) => x.turningPoint);
+  return !first || first.id === scene.id;
+}
+
+// Transit filler scenes (airplane, flight attendant, airport transit, cab ride) are never built.
+const TRANSIT_SCENE_RE = /\b(airplane|aeroplane|in-?flight|flight attendant|on the plane|plane cabin|cab[- ]ride|taxi[- ]?ride|taxi ?cab|in the cab|in a cab|ride-?share)\b/i;
+function isTransitScene(sc) {
+  return TRANSIT_SCENE_RE.test([sc?.title, sc?.mapId, sc?.location].filter(Boolean).join(' '));
+}
 
 function uid(prefix = 'id') {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -216,6 +234,7 @@ function createEmptyScene(chapterNum, sceneIndex, overrides = {}) {
     lines: overrides.lines || [],
     history: [],
     blueprintCheck: null,
+    turningPoint: !!overrides.turningPoint,
   };
 }
 
@@ -454,6 +473,21 @@ function lintLine(line, activeBannedWords) {
   const type = line.type || 'dialogue';
   const mood = (line.mood || 'none').trim();
 
+  // v2 rules: spoken dialogue only. No narrator lines and no action cutscene boxes (Nara's sounds are the one exception).
+  if (speakerLower === 'narrator') {
+    warnings.push({
+      code: 'NARRATOR_BAN',
+      severity: 'error',
+      message: 'Narrator lines are banned (spoken dialogue only). Delete this line and let a spoken line carry the beat',
+    });
+  } else if (type === 'action' && speakerLower !== 'nara') {
+    warnings.push({
+      code: 'ACTION_BAN',
+      severity: 'error',
+      message: 'Action cutscene lines are banned (spoken dialogue only). Delete this line and let a spoken line carry the beat',
+    });
+  }
+
   if (type === 'dialogue') {
     if (text.length > 115) {
       warnings.push({
@@ -587,8 +621,11 @@ function compileVaultPrompt(vaultDocs) {
     .join('\n\n');
 }
 
-function compileSlidersPrompt(sliders, activeBannedWords) {
+function compileSlidersPrompt(sliders, activeBannedWords, opts = {}) {
   const s = sliders || DEFAULT_SLIDERS;
+  const cap = opts.turningPoint ? LINE_CAP_CEILING : LINE_CAP_STANDARD;
+  const maxL = Math.min(Number(s.maxLines) || 4, cap);
+  const minL = Math.min(Number(s.minLines) || 2, maxL);
   return [
     'EXPLICIT NUMERIC CO-WRITING RULES (FOLLOW STRICTLY):',
     `- Humor Density / Joke Rate: ${s.humorDensity}/10. (${
@@ -613,7 +650,11 @@ function compileSlidersPrompt(sliders, activeBannedWords) {
         ? 'Balanced warmth with comedic deflection.'
         : 'Allow open family warmth and sincere emotional beats without melodrama.'
     })`,
-    `- Target Spoken Dialogue Line Count: STRICTLY between ${s.minLines} and ${s.maxLines} lines of type "dialogue".`,
+    `- Target Spoken Dialogue Line Count: STRICTLY between ${minL} and ${maxL} lines of type "dialogue" for the whole scene (default target 2 to 4; ${
+      opts.turningPoint
+        ? 'this scene is flagged as the chapter\'s single major turning point, so up to 8 is allowed'
+        : 'a scene never goes above 6'
+    }). Write ZERO "action" and ZERO narrator lines: spoken dialogue only.`,
     `- Hard Engine Rules: Every "dialogue" line MUST be 115 chars or fewer. ZERO em dashes ("—"). TNB NEVER uses "!" or ALL-CAPS words. Nara NEVER has type "dialogue" (always "action"). Mood/pose MUST be a single valid value from [${ALL_MOOD_POSE_OPTIONS.join(', ')}] (Vance/Clara/Mr. Pistachio must use "none").`,
     `- Active Banned Words for This Chapter (DO NOT USE): ${
       activeBannedWords.length > 0 ? activeBannedWords.join(', ') : '(none)'
@@ -1020,7 +1061,7 @@ function escapeRegExp(s) {
 }
 
 // Deterministic linter for a whole generated scene. Returns [{ lineIndex (0-based), speaker, code, message }].
-function lintScene(lines, activeBannedWords) {
+function lintScene(lines, activeBannedWords, opts = {}) {
   const errors = [];
   const push = (idx, line, code, message) =>
     errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message });
@@ -1097,13 +1138,48 @@ function lintScene(lines, activeBannedWords) {
 
     // Engine rules that would break the game (overflow, Nara speaking, bad mood tags).
     for (const w of lintLine(line, [])) {
-      if (w.severity === 'error' && ['LONG', 'NARA_SPEAKS', 'MOOD_COMBO', 'MOOD_INVALID', 'TATA'].includes(w.code)) {
+      if (
+        w.severity === 'error' &&
+        ['LONG', 'NARA_SPEAKS', 'MOOD_COMBO', 'MOOD_INVALID', 'TATA', 'NARRATOR_BAN', 'ACTION_BAN'].includes(w.code)
+      ) {
         push(idx, line, w.code, w.message);
       }
     }
   });
 
+  // Hard line-count caps for the whole scene (spoken lines only).
+  const spokenIdx = [];
+  lines.forEach((l, i) => {
+    if ((l.type || 'dialogue') === 'dialogue') spokenIdx.push(i);
+  });
+  const spokenCount = spokenIdx.length;
+  if (spokenCount > LINE_CAP_CEILING) {
+    const at = spokenIdx[LINE_CAP_CEILING];
+    push(
+      at,
+      lines[at],
+      'LINE_CAP_HARD',
+      `Scene has ${spokenCount} spoken lines. The absolute ceiling is ${LINE_CAP_CEILING}. Cut it down (default 2 to 4, standard max ${LINE_CAP_STANDARD}).`
+    );
+  } else if (spokenCount > LINE_CAP_STANDARD && !opts.turningPoint) {
+    const at = spokenIdx[LINE_CAP_STANDARD];
+    push(
+      at,
+      lines[at],
+      'LINE_CAP',
+      opts.extraTurningPoint
+        ? `Scene has ${spokenCount} spoken lines, but another scene in this chapter is already the single 7 to 8 line turning point. Cut to ${LINE_CAP_STANDARD} or fewer.`
+        : `Scene has ${spokenCount} spoken lines. The cap is ${LINE_CAP_STANDARD} (default 2 to 4). Cut it, or flag the scene as the chapter's single major turning point (7 to 8 lines, once per chapter).`
+    );
+  }
+
   return errors;
+}
+
+// lintScene with the chapter's turning-point flag applied (only one scene per chapter may use 7 to 8 lines).
+function lintSceneIn(chapter, scene, lines, activeBannedWords) {
+  const tp = isChapterTurningPoint(chapter, scene);
+  return lintScene(lines, activeBannedWords, { turningPoint: tp, extraTurningPoint: !!scene?.turningPoint && !tp });
 }
 
 // Pull only the dossier material for the scene's speakers out of the two reference docs.
@@ -1264,7 +1340,7 @@ const BLUEPRINT_CHECK_SCHEMA = {
   required: ['triggers'],
 };
 
-const CHECKER_CATEGORIES = ['Physical', 'Repeat', 'NonSequitur', 'Warmth', 'Clump'];
+const CHECKER_CATEGORIES = ['Physical', 'Repeat', 'NonSequitur', 'Warmth', 'Clump', 'Cutscene', 'Transit'];
 
 const CHECKER_SCHEMA = {
   type: 'OBJECT',
@@ -1292,7 +1368,8 @@ const HARD_FORMAT_RULES = (activeBannedWords) =>
   [
     'HARD RULES:',
     '- Contractions always in spoken dialogue (I\'m, it\'s, don\'t). ZERO em dashes.',
-    '- Never put spoken dialogue (quoted speech) inside an "action" line. Speech is always its own "dialogue" line.',
+    '- Spoken dialogue only: NO narrator lines and NO "action" lines (the one exception is Nara\'s sound, written as NARA: sound). Never put quoted speech inside an "action" line.',
+    `- A scene has at most ${LINE_CAP_STANDARD} spoken lines (default 2 to 4). ${LINE_CAP_CEILING} is allowed only for the chapter's single flagged turning-point scene.`,
     '- Every "dialogue" line is 115 characters or fewer.',
     '- Never two "dialogue" lines in a row from the same speaker.',
     '- TNB never uses "!" or ALL-CAPS words. Nara never speaks (her sounds are "action" lines).',
@@ -1309,6 +1386,9 @@ const WRITER_CRAFT_RULES = [
   '- NATURAL SPOKEN ENGLISH ONLY: ban invented shorthand or quirky phrasing the reader must decode (for example "Knees, Tata, knees!" or "Mind the hair on takeoff"). If a line makes the reader pause to work out what it means, rewrite it plainly.',
   '- NO META-JARGON OR RECYCLED CRUTCHES: ban video-game jargon (for example "side quest"), repeated travel or aviation puns, and overusing nicknames like "Cozy Rosie" (use a nickname rarely, never as a tag on every mention). Characters never narrate the scene title or announce what the scene is about.',
   '- Character-sheet trivia (for example visitor lanyards or SkyMiles) is background for the voice, not a checklist. NEVER shoehorn it into a scene unless it fits the immediate conversation naturally.',
+  '- SPOKEN DIALOGUE ONLY: write spoken "dialogue" lines ONLY. ZERO narrator lines and ZERO "action" cutscene boxes (no stage directions, no "Tom walks in" lines). This is a video-game micro-scene, not a movie script: every beat is carried by what people say.',
+  `- MICRO-SCENE LENGTH: the default is 2 to 4 spoken lines per scene (most scenes). A standard story or boss scene tops out at 5 to 6. The absolute ceiling is ${LINE_CAP_CEILING} spoken lines, allowed AT MOST ONCE per chapter and only for the scene flagged as that chapter's single major turning point. Never exceed the cap in the line-count rule.`,
+  '- NO IN-TRANSIT SCENES: never write airplane, flight-attendant, airport-transit or cab-ride filler. Every scene starts directly at the playable map location, and any emotional beat is folded into the active gameplay conversation.',
 ];
 
 function toLineObjects(items) {
@@ -1407,6 +1487,8 @@ async function runBlueprintCheck({ apiKey, auditModelId, vaultDocs, chapters, ch
     '- single_new_beat: exactly ONE new plot fact or turn this conversation adds. If a mandatory beat is too big, split it across conversations.',
     '- wayfinding_target: the map destination the player is sent to next and the landmark that gets them there. Write "none, the player stays here" only when they do not move.',
     'The WORLD-STATE FACTS are hard locks. If a mandatory beat would break one, plan around it and say how in who_is_present_and_why.',
+    'MICRO-SCENE RULES: every scene is a video-game micro-scene of 2 to 4 spoken lines (never more than 6). Plan ONE conversation unless the place or the cast truly changes, and never more than 3. Plan every conversation as spoken dialogue only: no narrator lines and no action or cutscene beats.',
+    'NO IN-TRANSIT FILLER: never plan an airplane, flight-attendant, airport-transit or cab-ride conversation. The first conversation starts directly at the playable map location where the player has control; fold any emotional beat into an active gameplay conversation.',
     '',
     `=== REFERENCE DOC: world-state-facts.md ===\n${ctx.worldFacts}\n=== END ===`,
     '',
@@ -1435,9 +1517,14 @@ async function runChunkDraft({ apiKey, genModelId, vaultDocs, chapters, chapter,
   const ctx = buildQAContext({ vaultDocs, chapter, scene });
   const all = scene.blueprintCheck.triggers;
   const n = triggers.length;
-  const share = (v) => Math.max(1, Math.round(((Number(v) || 1) * n) / Math.max(1, all.length)));
-  const s = { ...ctx.s, minLines: share(ctx.s.minLines) };
-  s.maxLines = Math.max(share(ctx.s.maxLines), s.minLines);
+  const tp = isChapterTurningPoint(chapter, scene);
+  const sceneCap = tp ? LINE_CAP_CEILING : LINE_CAP_STANDARD;
+  const baseMax = Math.min(Number(ctx.s.maxLines) || 4, sceneCap);
+  const baseMin = Math.min(Number(ctx.s.minLines) || 2, baseMax);
+  const spokenSoFar = scene.lines.filter((l) => (l.type || 'dialogue') === 'dialogue').length;
+  const share = (v) => Math.max(1, Math.round((v * n) / Math.max(1, all.length)));
+  const s = { ...ctx.s, minLines: share(baseMin) };
+  s.maxLines = Math.max(share(baseMax), s.minLines);
   const blueprint = triggers
     .map((t) => formatTrigger(t, all.findIndex((x) => x.id === t.id) + 1, all.length))
     .join('\n\n');
@@ -1464,11 +1551,11 @@ async function runChunkDraft({ apiKey, genModelId, vaultDocs, chapters, chapter,
     'Never announce a beat, never narrate the scene title, never speak UI map waypoint labels aloud, and strictly obey the Knowledge Gate.',
     ...WRITER_CRAFT_RULES,
     '',
-    compileSlidersPrompt(s, activeBannedWords),
-    '(The line counts above are for THIS chunk only.)',
+    compileSlidersPrompt(s, activeBannedWords, { turningPoint: tp }),
+    `(The line counts above are for THIS chunk only. Spoken lines already in this scene: ${spokenSoFar}. The whole scene may never go above ${sceneCap}.)`,
     '',
     'PLAIN-TEXT OUTPUT FORMAT (one item per line, zero markdown fences, zero commentary):',
-    '  ACTION: short concrete physical action supported by the 2D engine (never contains quoted speech)',
+    '  (NO "ACTION:" lines, NO narrator lines, NO stage directions. Spoken dialogue lines only, plus the bracketed items below when the scene has that trigger.)',
     '  SPEAKER (mood): spoken dialogue (115 characters or fewer, contractions always, zero em dashes)',
     '  [TEXT_MESSAGE] SPEAKER: text message content (only when scene has a text message beat)',
     '  [CLOSEUP] painted close-up description (only when scene has a close-up trigger)',
@@ -1513,14 +1600,16 @@ async function runFreshChecker({ apiKey, auditModelId, vaultDocs, chapters, chap
     : '(No blueprint was approved for this scene.)';
   const prompt = [
     'You are an adversarial continuity and logic auditor for the family comedy JRPG "The Adventures of Tom". You did NOT write this script and you owe it nothing. Assume it contains mistakes and find them. Be specific and unsentimental.',
-    'Audit ONLY these five things:',
+    'Audit ONLY these seven things:',
     '1. Physical: any contradiction with the WORLD-STATE FACTS, the blueprint locations, or the EARLIER TEXT about where people live, who owns or looks after what, who is where, or what is physically possible (for example gear indoors, someone in two places, someone using something they do not have).',
     '2. Repeat: information that was already given, texted or established earlier in this scene or in the EARLIER TEXT and is explained again as if new.',
     '3. NonSequitur: a line that does not follow from the line before it, a reply that does not answer what was said, or a sudden jump of topic with no reason.',
     '4. Warmth: a line that is colder, more dismissive or more out of voice than the speaker and relationship allow per the dossiers and the facts. Teasing is fine only when it is buffered by care.',
     '5. Clump: two or more recruitable party-member joins in one conversation, or several new characters arriving at once.',
-    'Do NOT report line length, em dashes, contractions, banned words, repeated speakers, mood tags, spelling of names, or whether a joke is funny. A separate linter handles the mechanical rules.',
-    'For each problem give lineIndex (the L number, 1-based, in the DRAFT below), the speaker, a category (Physical, Repeat, NonSequitur, Warmth or Clump), a severity (high = breaks continuity or a world-state fact, medium = clearly wrong, low = polish), what is wrong, and a concrete fix. Return an empty issues list only if there is truly nothing to fix.',
+    `6. Cutscene: the draft reads like a movie cutscene instead of a video-game micro-scene (default 2 to 4 spoken lines, standard max ${LINE_CAP_STANDARD}): narration, stage directions, a long exposition speech, or a back-and-forth that runs as a cinematic set piece instead of a quick playable exchange. ALWAYS severity high.`,
+    '7. Transit: the draft contains or leans on in-transit filler (airplane, flight attendant, airport transit, cab ride), or opens anywhere other than the playable map location. ALWAYS severity high.',
+    'Do NOT report line length, em dashes, contractions, banned words, repeated speakers, mood tags, spelling of names, the exact spoken-line count, or whether a joke is funny. A separate linter handles the mechanical rules (including the line cap and narrator or action lines).',
+    'For each problem give lineIndex (the L number, 1-based, in the DRAFT below), the speaker, a category (Physical, Repeat, NonSequitur, Warmth, Clump, Cutscene or Transit), a severity (high = breaks continuity or a world-state fact, or is a Cutscene or Transit problem; medium = clearly wrong, low = polish), what is wrong, and a concrete fix. Return an empty issues list only if there is truly nothing to fix.',
     '',
     `=== REFERENCE DOC: world-state-facts.md ===\n${ctx.worldFacts}\n=== END ===`,
     '',
@@ -1547,7 +1636,11 @@ async function runFreshChecker({ apiKey, auditModelId, vaultDocs, chapters, chap
     'Return strict JSON only.',
   ].join('\n');
   const r = await callGeminiJSON({ apiKey, modelId: auditModelId, prompt, schema: CHECKER_SCHEMA, temperature: 0.2 });
-  return (r.issues || []).map((i) => ({ ...i, lineIndex: Number(i.lineIndex) || 0 }));
+  return (r.issues || []).map((i) => ({
+    ...i,
+    lineIndex: Number(i.lineIndex) || 0,
+    severity: i.category === 'Cutscene' || i.category === 'Transit' ? 'high' : i.severity,
+  }));
 }
 
 // The saved QA record for a scene. Only the Linter and a high-severity Checker finding can fail a scene.
@@ -1586,6 +1679,7 @@ function buildRewritePrompt({ ctx, activeBannedWords, ev }) {
     '- Rewrite ONLY the flagged lines, plus any adjacent lines that must change so the logic and the flow still make sense (for example a reply that no longer follows). You may split, add or delete a line only when a flagged line\'s fix requires it.',
     '- You MUST rewrite EVERY flagged line (every L number listed under FLAGGED LINES, from the linter or the Checker). Returning the same text for a flagged line is a failure. Each Checker "FIX" is a direction, not final wording: write fresh, funnier dialogue that solves the problem.',
     '- Fix the cause, not the symptom: a flat joke needs a better joke, not a synonym.',
+    '- A LINE_CAP, LINE_CAP_HARD, NARRATOR_BAN or ACTION_BAN error is fixed by DELETING or merging lines (move the beat into a spoken line), never by rewording. Cut the scene to the cap even if that drops a flagged line.',
     ...WRITER_CRAFT_RULES,
     '',
     `=== REFERENCE DOC: comedy-bible.md ===\n${comedyBible || '(not loaded)'}\n=== END ===`,
@@ -1620,7 +1714,7 @@ async function runFixPass({ apiKey, genModelId, vaultDocs, chapter, scene, activ
   const ctx = buildQAContext({ vaultDocs, chapter, scene });
   const before = {
     lines: scene.lines,
-    linter: lintScene(scene.lines, activeBannedWords),
+    linter: lintSceneIn(chapter, scene, scene.lines, activeBannedWords),
     issues: prevQa.issues || [],
   };
   if (before.linter.length === 0 && before.issues.length === 0) {
@@ -1631,7 +1725,7 @@ async function runFixPass({ apiKey, genModelId, vaultDocs, chapter, scene, activ
   const res = await callGeminiJSON({ apiKey, modelId: genModelId, prompt, schema: SCENE_GEN_SCHEMA, temperature: 0.6 });
   const newLines = toLineObjects(res.lines);
   if (!newLines.length) throw new Error('The rewrite returned no lines.');
-  const afterLinter = lintScene(newLines, activeBannedWords);
+  const afterLinter = lintSceneIn(chapter, scene, newLines, activeBannedWords);
   const retries = (prevQa.retries || 0) + 1;
   const qa = {
     passed: afterLinter.length === 0,
@@ -1783,7 +1877,7 @@ async function draftNextChunk({ apiKey, genModelId, vaultDocs, chapters, chapter
   const added = await runChunkDraft({ apiKey, genModelId, vaultDocs, chapters, chapter, scene, triggers: batch, activeBannedWords, epNote });
   const lines = [...scene.lines, ...added];
   const done = new Set(batch.map((t) => t.id));
-  const linter = lintScene(lines, activeBannedWords);
+  const linter = lintSceneIn(chapter, scene, lines, activeBannedWords);
   return {
     lines,
     blueprintCheck: { ...bp, triggers: bp.triggers.map((t) => (done.has(t.id) ? { ...t, drafted: true } : t)) },
@@ -2403,6 +2497,8 @@ export default function App() {
           'STRICT RULES:',
           `- Extract ONLY what belongs to ${activeChapter.label} in the loaded Reference Vault. Do NOT invent scenes, locations, or plot beats that contradict story-thread.md.`,
           '- Use exact map IDs and scene ID conventions from workshop-and-map-spec.md (e.g. ch1_s1, ch1_s2...).',
+          '- SKIP every in-transit scene: airplane, flight-attendant, airport-transit and cab-ride filler are NEVER output as scenes. This overrides "exact breakdown" above. The first scene starts directly at the playable map location where the player has control, and any emotional beat from a skipped transit scene is folded into the mandatoryBeats of the next active gameplay scene.',
+          '- Every scene is a video-game micro-scene (2 to 4 spoken lines, spoken dialogue only): keep mandatoryBeats to story facts a short exchange can carry, and never describe cutscenes or narrator moments.',
           '- For each scene, populate accurate comicPremise (1-sentence concrete comic situation for that scene), requiredSpeakers, mandatoryBeats (story facts only, never UI Goal toast labels), knowledgeGate (what characters know entering that scene), physicalSegue to the next scene, and any combat/text/closeup triggers.',
           '',
           vaultText,
@@ -2416,7 +2512,10 @@ export default function App() {
           temperature: 0.2,
         });
 
-        const builtScenes = (data.scenes || []).map((sc, i) =>
+        const allScenes = data.scenes || [];
+        const keptScenes = allScenes.filter((sc) => !isTransitScene(sc));
+        const skippedTransit = allScenes.length - keptScenes.length;
+        const builtScenes = keptScenes.map((sc, i) =>
           createEmptyScene(activeChapter.number, i + 1, {
             sceneId: sc.sceneId,
             title: sc.title,
@@ -2445,7 +2544,9 @@ export default function App() {
           scenes: builtScenes,
         });
         setState((prev) => ({ ...prev, activeSceneId: builtScenes[0].id }));
-        showToast(`Loaded ${builtScenes.length} canonical scenes for ${activeChapter.label}.`);
+        showToast(
+          `Loaded ${builtScenes.length} canonical scenes for ${activeChapter.label}.${skippedTransit ? ` Skipped ${skippedTransit} in-transit scene${skippedTransit === 1 ? '' : 's'}.` : ''}`
+        );
       } catch (err) {
         setErrorBanner(err.message || 'Auto-fill failed.');
       } finally {
@@ -2611,7 +2712,7 @@ export default function App() {
         chapter: activeChapter,
         scene: activeScene,
       });
-      const linter = lintScene(activeScene.lines, activeBannedWords);
+      const linter = lintSceneIn(activeChapter, activeScene, activeScene.lines, activeBannedWords);
       const qa = buildCheckerQA(linter, issues, activeScene.qa?.retries || 0);
       updateActiveScene((sc) => ({ ...sc, qa }));
       showToast(qa.passed ? 'Checker passed.' : `Checker found ${issues.length} issue${issues.length === 1 ? '' : 's'}.`);
@@ -2703,7 +2804,7 @@ export default function App() {
             chapter,
             scene,
           });
-          const qa = buildCheckerQA(lintScene(scene.lines, activeBannedWords), issues, 0);
+          const qa = buildCheckerQA(lintSceneIn(chapter, scene, scene.lines, activeBannedWords), issues, 0);
           updateChapter(chapterId, (ch) => ({
             ...ch,
             scenes: ch.scenes.map((sc) => (sc.id === t.id ? { ...sc, qa } : sc)),
@@ -2804,7 +2905,9 @@ export default function App() {
         `=== SCENE SPEAKER DOSSIERS ===\n${speakerDossiers || '(none)'}\n=== END SPEAKER DOSSIERS ===`,
       ].join('\n\n');
       const blueprintText = compileBlueprintPrompt(activeChapter, activeScene);
-      const slidersText = compileSlidersPrompt(activeScene.sliders, activeBannedWords);
+      const slidersText = compileSlidersPrompt(activeScene.sliders, activeBannedWords, {
+        turningPoint: isChapterTurningPoint(activeChapter, activeScene),
+      });
       const targetNums = new Set(targets.map((t) => t.lineNumber));
 
       const scriptContext = activeScene.lines
@@ -2877,7 +2980,7 @@ export default function App() {
             customNote: '',
           };
         });
-        const afterLinter = lintScene(nextLines, activeBannedWords);
+        const afterLinter = lintSceneIn(activeChapter, activeScene, nextLines, activeBannedWords);
         return {
           ...sc,
           history: pushSceneSnapshot(sc, `Before Surgical Regen (${patchMap.size}L)`),
@@ -4340,7 +4443,7 @@ export default function App() {
                           <input
                             type="number"
                             min={1}
-                            max={40}
+                            max={LINE_CAP_CEILING}
                             value={activeScene.sliders.minLines}
                             onChange={(e) =>
                               updateActiveScene({
@@ -4356,15 +4459,15 @@ export default function App() {
                           <input
                             type="number"
                             min={1}
-                            max={60}
+                            max={activeScene.turningPoint ? LINE_CAP_CEILING : LINE_CAP_STANDARD}
                             value={activeScene.sliders.maxLines}
                             onChange={(e) =>
                               updateActiveScene({
                                 sliders: {
                                   ...activeScene.sliders,
-                                  maxLines: Math.max(
-                                    activeScene.sliders.minLines,
-                                    Number(e.target.value) || 1
+                                  maxLines: Math.min(
+                                    activeScene.turningPoint ? LINE_CAP_CEILING : LINE_CAP_STANDARD,
+                                    Math.max(activeScene.sliders.minLines, Number(e.target.value) || 1)
                                   ),
                                 },
                               })
@@ -4372,6 +4475,33 @@ export default function App() {
                             className="w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-sm font-mono text-white text-center"
                           />
                         </div>
+                        <label className="flex items-start gap-2 text-[11px] text-slate-400">
+                          <input
+                            type="checkbox"
+                            data-testid="turning-point"
+                            checked={!!activeScene.turningPoint}
+                            disabled={
+                              !activeScene.turningPoint &&
+                              activeChapter.scenes.some((x) => x.turningPoint && x.id !== activeScene.id)
+                            }
+                            onChange={(e) =>
+                              updateActiveScene({
+                                turningPoint: e.target.checked,
+                                sliders: {
+                                  ...activeScene.sliders,
+                                  maxLines: e.target.checked
+                                    ? activeScene.sliders.maxLines
+                                    : Math.min(activeScene.sliders.maxLines, LINE_CAP_STANDARD),
+                                },
+                              })
+                            }
+                            className="mt-0.5 accent-indigo-500"
+                          />
+                          <span>
+                            Chapter turning point (7 to 8 lines allowed, once per chapter). Everything else is capped at 6; most
+                            scenes should be 2 to 4.
+                          </span>
+                        </label>
                       </div>
 
                       <div className="space-y-1">

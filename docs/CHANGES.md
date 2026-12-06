@@ -1,3 +1,12 @@
+## scriptcaps1 (2026-12-05): Script Studio writes short video-game micro-scenes: line caps, dialogue only, no transit scenes, and a stricter Checker
+
+Tom (12-05): enforce the v2 micro-scene rules that Script Studio was built without. Card c-scriptcaps1. A patch to `tools/script-studio/src/App.jsx`, not a rebuild.
+
+- **Line caps (fact):** the Writer prompt targets 2 to 4 spoken lines per scene (sliders now default to 2 and 4; old saved 4 to 8 scenes are clamped in the prompt), a standard scene never goes above 6, and 8 is allowed once per chapter on the scene ticked Chapter turning point (Tone & Rules tab). The linter errors `LINE_CAP` (7 or 8 without the flag, or a second flagged scene) and `LINE_CAP_HARD` (over 8, always). The caps count the whole scene because lines are not tagged to a conversation.
+- **Dialogue only (fact):** Blueprint, Writer, rewrite and fix prompts ban narrator lines and `ACTION:` boxes; the Writer's output format no longer offers ACTION. The linter flags `NARRATOR_BAN` and `ACTION_BAN`. One exception (decision): Nara's sound line, because the engine rule is that Nara never speaks and her sound is an action line.
+- **No transit scenes (fact):** Auto-Fill, Blueprint and Writer prompts skip airplane, flight-attendant, airport-transit and cab-ride scenes and start at the playable map location. Auto-Fill also drops any returned scene whose title, map or location names one (decision: a backstop) and tells the user how many it skipped.
+- **Checker (fact):** any linter error, including a cap breach or a narrator or action line, fails the scene; new Checker categories `Cutscene` and `Transit` are forced to high severity. Chunk drafting shows the linter result and the Writer is told how many spoken lines the scene already has.
+- **Tests:** `python3 -I tools/script-studio/qa_test.py` gains sections E and F (caps at 6, 7, 8, 9, a second flagged scene, narrator, action and Nara lines, forced-high Transit and Cutscene findings, the Auto-Fill skip, the turning-point box); its fixtures lost their ACTION line. `epnote_test.py`, `audit_test.py`, `e2e_test.py`, `read_test.py` pass unchanged. The site in `script-studio/` is rebuilt.
 ## hitvoice1a (2026-12-05): a family member who is guarding says no hit sound
 
 Tom (12-05): "if a character is actively guarding, they should NOT use a hit voice clip". Card c-hitvoice1, a part of hitvoice1.

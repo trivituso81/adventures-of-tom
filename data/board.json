@@ -19592,6 +19592,38 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-scriptcaps1",
+   "tag": "scriptcaps1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: micro-scene caps, dialogue only, no transit",
+   "next": "Done when live: Script Studio caps scenes at 6 spoken lines (8 once per chapter on the turning-point scene), bans narrator and action lines, skips in-transit scenes in Auto-Fill, Blueprint and Writer, and its Checker fails a draft that breaks any of these.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "New card. Tom (12-05 17:21): patch Script Studio App.jsx with the v2 micro-scene rules: hard line caps, no narrator or action cutscenes, no in-transit scenes, Checker and chunk draft enforce the caps."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDYBgFvEyprV6Jbq47",
+    "opening": "i approve full repo access in order to: Patch tools/script-studio/src/App.jsx to enforce the v2 video-game micro-scene rules"
+   },
+   "prompt": {
+    "what": "Patches Script Studio (tools/script-studio/src/App.jsx) with the v2 micro-scene rules. Done in this session; kept for the record.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium (a surgical patch with tests)",
+    "text": "Read CLAUDE.md and the card c-scriptcaps1 in data/board.json. Your first push is the commit board: start c-scriptcaps1. In tools/script-studio/src/App.jsx the scene line caps (6, and 8 once per chapter), the narrator and action ban, the transit skip and the Checker rules are in place; change them only on Tom's say, run npm run build in tools/script-studio, then python3 -I tools/script-studio/qa_test.py, epnote_test.py, audit_test.py, e2e_test.py and read_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
