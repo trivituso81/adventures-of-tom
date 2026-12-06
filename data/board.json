@@ -21702,7 +21702,7 @@
     "c-victory-pilot"
    ],
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
     "url": "",
     "opening": "created by c-victoryswap"
@@ -21715,6 +21715,11 @@
     {
      "d": "2026-12-05",
      "t": "Unblocked: Level-up sequence on the victory card is done."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom tapped START.",
+     "at": "2026-12-06T18:10:52.018Z"
     }
    ],
    "prompt": {
@@ -21725,7 +21730,8 @@
     "model": "Claude Sonnet 5.5 (row C: crosses engine and data files, steps written here)",
     "effort": "medium (the steps are known; tests catch mistakes)",
     "text": "Read CLAUDE.md, claude/levelup-plan.md (section \"Tom's change\") and card c-levelup-swap in data/board.json. Tom (12-05 23:05): \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Your first push is the commit board: start c-levelup-swap. For Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia: (1) the baked victory clip becomes the levelup clip: rename data/clips/tom-victory.js and art/clips/tom-victory.webp to tom-levelup, the clip id tom_victory to tom_levelup, and the same for each of the nine, and every reference (index.html script tags, data/move-specs.js, the Battle Guide state tables, tools/capbanner_test.py, the bclip registration), keep the raw sources in art/raw/clips; (2) in the level-up sequence of c-levelup1, a person who is holding their victory video first plays it backward to the idle, then plays their levelup clip once and holds its last picture; the next person starts when the clip and the jingle have both ended; (3) until a person has a new victory clip, their victory state and the Capstone banner picture (capvictory1) use their levelup clip; write this as one small fallback that names the people still waiting, so the session that bakes the ninth new victory deletes it. Grep for the old ids and confirm zero references. Run python3 tools/smoke.py, the tests c-levelup1 added and python3 tools/capbanner_test.py, record a won fight with two people levelling at 951 x 648 and look at the frames. Ship with tag levelupswap1; after is \"nothing for Tom: c-victory-pilot\". Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "start": true
   },
   {
    "id": "c-victory-pilot",
