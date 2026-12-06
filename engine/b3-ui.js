@@ -252,7 +252,7 @@ function b3RenderBar(moved) {
   // Remember where each face was, so a face that changes place slides there (a push visibly moves the monster back).
   const was={}; box.querySelectorAll('.bt-tk[data-k]').forEach(el=>{ was[el.dataset.k]=[el.offsetLeft,el.offsetTop]; });
   const paint=()=>{ const seen={};
-  box.innerHTML='<i class="fr f-scroll"></i>'+toks.map(e=>{
+  box.innerHTML=toks.map(e=>{   // turnbar2 (Tom 12-05 17:52): no scroll behind the faces, the orbs float
     if(e.r) return '<i class="rnd b3-div" title="'+B3_FORECAST.round+' '+e.r+' starts here"><span>'+B3_FORECAST.round+'</span><b>'+e.r+'</b></i>';   // turnbar1: Tom's navy Round chip
     const u=b3Unit(B3.F,e.k),n=seen[e.k]=(seen[e.k]||0)+1,key=e.k+'#'+n,foe=u.side==='foe';
     const flus=foe&&n===1&&((B3.view.u[e.k]||{}).st||[]).includes('flustered');

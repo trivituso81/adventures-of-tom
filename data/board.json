@@ -65,7 +65,7 @@
    "theme": "Battle System",
    "fix": true,
    "title": "Turn bar: no scroll, mockup orbs, faded landing orb",
-   "next": "Removing the scroll behind the turn order, restyling the orbs like the mockup and fading the landing orb instead of the dotted line.",
+   "next": "Shipped turnbar2: no scroll, gold orbs like the mockup, the landing orb faded whole. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -96,8 +96,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built turnbar2; tests pass."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-turnbar1",
@@ -17941,6 +17946,10 @@
     {
      "d": "2026-12-05",
      "t": "turnbar1: the turn bar and top-right chips use your kit; look at them too."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "turnbar2: the turn order floats with gold orbs; look again."
     }
    ]
   },

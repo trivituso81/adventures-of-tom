@@ -211,6 +211,15 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## turnbar2 (2026-12-05): the turn order floats with no scroll, gold orbs like the mockup, the landing orb faded whole
+
+Card c-turnbar2. Tom (17:52): "i intended for you to remove the scroll behind the turn order and just leave the orbs floating. the orb style should be changed to match the mockup. also the dotted line around the orb looks wack - just make the entire orb faded like in the mockup instead".
+
+- **No scroll.** The paper scroll behind the turn order is gone on every screen; the faces float over the scene. Purged: `art/ui/battle/scroll.webp` and its frame style `f-scroll`.
+- **Orbs.** Each face sits in a gold metal ring (light to dark gold, a thin dark edge, a soft shadow); the one who is up is larger with a warm glow. Sizes and spacing are unchanged.
+- **Landing orb.** No dotted line: the whole orb is drawn at half strength, a little less saturated.
+- **Tests.** `python3 tools/radial_test.py`, `python3 tools/b3_layout_test.py duo-unfolded`, `python3 tools/smoke.py` pass. Looked at the bar with and without a highlighted move at the Duo size.
+
 ## turnbar1 (2026-12-05): the turn bar's Round chip, gold chevron trail and top-right chips from your kit; Overpep costs glow with no ✦
 
 Card c-turnbar1. Tom (17:14, with two mockups and turn-bar-kit.zip, sent twice; the newer zip is used): "replacing the Turn button and arrow icons with the attached images, also using the attached to replace the time, speed, and exit in the top right. following the same styling rules as with the battle menu". Faces keep their size and spacing, as he said.

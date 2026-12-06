@@ -6,7 +6,6 @@
 /* painted frames: nine-slice pictures laid behind a box (the mock's .fr and f-* classes) */
 #b3-app .fr{position:absolute;inset:0;pointer-events:none;z-index:0}
 #b3-app .fr~*{position:relative;z-index:1}
-#b3-app .f-scroll{border-style:solid;border-color:transparent;border-width:0 28.3px 0 25.9px;border-image:url(art/ui/battle/scroll.webp) 0 71 0 65 fill / 0 28.3px 0 25.9px round}
 #b3-app .f-tag{border-style:solid;border-color:transparent;border-width:8.2px;border-image:url(art/ui/battle/tag.webp) 18 18 18 18 fill / 8.2px 8.2px 8.2px 8.2px stretch}
 #b3-app .f-wood{border-style:solid;border-color:transparent;border-width:17.9px 17.1px 13.1px 49.0px;border-image:url(art/ui/battle/wood.webp) 45 43 33 123 fill / 17.9px 17.1px 13.1px 49.0px stretch}
 #b3-app .f-rail{border-style:solid;border-color:transparent;border-width:0 19.1px 0 48.2px;border-image:url(art/ui/battle/rail.webp) 0 48 0 121 fill / 0 19.1px 0 48.2px stretch}
@@ -17,7 +16,6 @@
 #battle.v3 #b3-app #b3-bar>*{pointer-events:auto}
 /* turn bar: the scroll */
 #b3-turns{position:absolute;display:flex;align-items:center;gap:5px;padding:0 21px 0 18px;white-space:nowrap;z-index:22}
-#b3-turns .fr{inset:-5px -7px -9px -6px}
 #b3-turns .tf{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:2.5px solid #b98a3c;box-shadow:0 0 0 1.5px #4a2f14,inset 0 0 0 1px #4a2f14;background:#f3e6c3;transition:none}
 #b3-turns .tf img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 #b3-turns .tf>span{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font:800 16px var(--s-disp);color:var(--s-ink)}
@@ -655,3 +653,9 @@
 #b3-tools .tb.on .tgf b{color:#F2D896}
 #b3-tools .tb.on .tgf{filter:drop-shadow(0 0 4px rgba(232,182,74,.8))}
 #b3-tools #b3-clock{order:-1;align-self:flex-start;margin:0 -14px 0 0;height:47px;min-width:76px;box-sizing:border-box;padding:0 2px 3px;display:flex;align-items:center;justify-content:center;border:solid transparent;border-width:0 20px;border-image:url(art/ui/turnbar/chip.webp?v=turnbar1) 0 40 fill / 0 20px stretch;border-radius:0;background:none;color:#F3E6C8;font:800 italic 17px/1 'Barlow Condensed','Arial Narrow',sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);white-space:nowrap}
+/* turnbar2 (Tom 12-05 17:52: "remove the scroll behind the turn order and just leave the orbs floating. the orb style should be changed to match the mockup ...
+   just make the entire orb faded"): gold metal orbs with a dark edge and a soft shadow, the one who is up larger with a warm glow, the landing orb faded whole (no dotted line) */
+#b3-turns .tf{border:3px solid transparent;background:linear-gradient(#f3e6c3,#f3e6c3) padding-box,linear-gradient(160deg,#fff0bc 0%,#e7bb5c 32%,#b07b2c 66%,#6e4a18 100%) border-box;box-shadow:0 0 0 1px rgba(60,38,12,.75),0 3px 5px rgba(0,0,0,.45)}
+#b3-turns .tf.now{border-width:4px;box-shadow:0 0 0 1px rgba(60,38,12,.75),0 0 10px 3px rgba(255,214,120,.75),0 3px 6px rgba(0,0,0,.45)}
+#b3-turns .tf.ghost{border-width:4px;outline:none;opacity:.5;filter:saturate(.75)}
+#b3-turns .tf b{text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
