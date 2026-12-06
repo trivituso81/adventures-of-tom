@@ -19571,29 +19571,6 @@
    "done": "2026-12-05"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "c-scriptcaps1",
    "tag": "scriptcaps1",
    "lane": "claude",
@@ -19629,6 +19606,29 @@
     "text": "Read CLAUDE.md and the card c-scriptcaps1 in data/board.json. Your first push is the commit board: start c-scriptcaps1. In tools/script-studio/src/App.jsx the scene line caps (6, and 8 once per chapter), the narrator and action ban, the transit skip and the Checker rules are in place; change them only on Tom's say, run npm run build in tools/script-studio, then python3 -I tools/script-studio/qa_test.py, epnote_test.py, audit_test.py, e2e_test.py and read_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "done": "2026-12-05"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
