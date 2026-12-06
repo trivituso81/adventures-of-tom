@@ -140,6 +140,7 @@ def check_stage(st,path,C,E,W):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
             if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the stage actions'%(q,s.get('do')))
+            if 'under' in s and not (s['under'] is True and s.get('do') in ('fly','drop','cross','pop')): E.append(q+'.under: true on a fly, drop, cross or pop step draws the thing behind the people (polishloop7c)')
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k=='ms' and s.get('do') in ('hug','whoopee'): continue   # whoopee1: the ms of a hug or whoopee callout is how long the pill stays (checked below)
@@ -293,7 +294,8 @@ def check_stage(st,path,C,E,W):
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
         if o.get('bg') not in ('magenta','magentafill','magentaholes','black','flat','flatkey','alpha'): E.append(q+'.bg: magenta, magentafill (magenta with enclosed holes filled, milertransfer1), magentaholes (only small enclosed holes filled, polishloop5), black, flat (a picture on another flat colour, icfinisher1), flatkey or alpha (a picture that is already a cut-out, studiowire1)')
         sz=o.get('size')
-        if not (isinstance(sz,dict) and len(sz)==1 and (isnum(sz.get('h')) or isnum(sz.get('sw')))): E.append(q+'.size: {h} or {sw}')
+        if not (isinstance(sz,dict) and len([k for k in sz if k!='ar'])==1 and (isnum(sz.get('h')) or isnum(sz.get('sw'))) and set(sz)<={'h','sw','ar'}): E.append(q+'.size: {h} or {sw}')
+        elif 'ar' in sz and not (isnum(sz['ar']) and 0.1<=sz['ar']<=10): E.append(q+'.size.ar: the planned picture\'s width over its height, 0.1 to 10; it shapes the pink stand-in box until the picture is baked (polishloop7c)')
         if not isinstance(o.get('name'),str) or not o['name']: E.append(q+'.name: needs words')
         if 'video' in o:   # candystagea: a thing cut from a frame of one of Tom's own videos (the thrown chocolate bar) has no Art Library entry; `video` says which
             if not(isinstance(o['video'],str) and o['video']): E.append(q+'.video: the video and frame it was cut from')

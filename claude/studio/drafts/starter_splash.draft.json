@@ -1,0 +1,724 @@
+{
+ "live": {
+  "body": {
+   "motion": "throw"
+  },
+  "timing": {
+   "budget": 4.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1300,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 4.0,
+   "parts": [
+    {
+     "id": "jarout",
+     "clip": "tom_ss_jarout",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: the giant starter jar comes out from behind his back to his chest (clip 1)."
+    },
+    {
+     "id": "fling",
+     "clip": "tom_ss_fling",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: the fling, the glob leaves the jar at full reach (0.85 s, clip 2).",
+     "marks": {
+      "release": {
+       "f": 0.4375
+      }
+     }
+    },
+    {
+     "id": "hold",
+     "clip": "tom_ss_cringe",
+     "budget": 1.7,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the apologetic cringe; Sorry. He's very active today. on the mouth swap."
+    },
+    {
+     "id": "back",
+     "clip": "tom_ss_fling_back",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "B to A: clip 2 played backward."
+    },
+    {
+     "id": "away",
+     "clip": "tom_ss_jarout_back",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "A to standing: clip 1 played backward."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.3
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "mouth": [
+      44,
+      104
+     ]
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "roll",
+      "asset": "pose/0",
+      "rest": [
+       -16,
+       23.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.25,
+        "x": 21.0,
+        "y": 6.6,
+        "a": 1
+       },
+       {
+        "t": 0.27,
+        "x": 21.0,
+        "y": 6.6,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.25,
+      "do": "roll",
+      "asset": "pose/1",
+      "rest": [
+       6,
+       25.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.25,
+        "x": 7.9,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.27,
+        "x": 7.9,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.5,
+      "do": "roll",
+      "asset": "pose/2",
+      "rest": [
+       12,
+       25.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.35,
+        "x": 31.4,
+        "y": 34.1,
+        "a": 1
+       },
+       {
+        "t": 0.37,
+        "x": 31.4,
+        "y": 34.1,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.85,
+      "do": "roll",
+      "asset": "pose/3",
+      "rest": [
+       36,
+       51.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.15,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.17,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 3.0,
+      "do": "roll",
+      "asset": "pose/4",
+      "rest": [
+       36,
+       51.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.5,
+        "x": -31.4,
+        "y": -34.1,
+        "a": 1
+       },
+       {
+        "t": 0.52,
+        "x": -31.4,
+        "y": -34.1,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 3.5,
+      "do": "roll",
+      "asset": "pose/5",
+      "rest": [
+       12,
+       25.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.5,
+        "x": -36.7,
+        "y": -2.6,
+        "a": 1
+       },
+       {
+        "t": 0.52,
+        "x": -36.7,
+        "y": -2.6,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.5,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "glob",
+      "at": 0.85,
+      "do": "fly",
+      "asset": "tom/starter_glob",
+      "from": "mouth",
+      "to": "target",
+      "arc": 18,
+      "spin": 0.4,
+      "dur": 0.38,
+      "dy": 34
+     },
+     {
+      "at": 1.23,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "target",
+      "h": 0.8,
+      "dur": 0.75,
+      "tint": "#f1dfb4"
+     },
+     {
+      "at": 1.3,
+      "id": "hit",
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 1.3,
+      "do": "foe",
+      "react": "knock",
+      "px": 14
+     },
+     {
+      "at": 1.3,
+      "do": "shake",
+      "dur": 0.2,
+      "amp": 8,
+      "curve": "jolt"
+     },
+     {
+      "at": 1.3,
+      "do": "sfx",
+      "sfx": "splat"
+     },
+     {
+      "at": 1.3,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.25,
+      "out": 0.4
+     },
+     {
+      "at": 1.35,
+      "do": "status"
+     }
+    ],
+    "objects": {
+     "pose/0": {
+      "name": "clip: jar out",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.7
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "A: jar at chest",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.7
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: fling",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.7
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "B: cringe, jar out",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.7
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip back: jar in",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.7
+      },
+      "entry": "animatic-pose-4"
+     },
+     "pose/5": {
+      "name": "clip back: away",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.7
+      },
+      "entry": "animatic-pose-5"
+     },
+     "tom/starter_glob": {
+      "name": "the starter glob",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 1.2
+      },
+      "entry": "stage-tom-starter-glob",
+      "words": "a big wobbly glob of bubbly cream-coloured sourdough starter"
+     }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "mouth": [
+     44,
+     104
+    ]
+   },
+   "steps": [
+    {
+     "at": 0.0,
+     "do": "roll",
+     "asset": "pose/0",
+     "rest": [
+      -16,
+      23.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.25,
+       "x": 21.0,
+       "y": 6.6,
+       "a": 1
+      },
+      {
+       "t": 0.27,
+       "x": 21.0,
+       "y": 6.6,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.25,
+     "do": "roll",
+     "asset": "pose/1",
+     "rest": [
+      6,
+      25.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.25,
+       "x": 7.9,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.27,
+       "x": 7.9,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.5,
+     "do": "roll",
+     "asset": "pose/2",
+     "rest": [
+      12,
+      25.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.35,
+       "x": 31.4,
+       "y": 34.1,
+       "a": 1
+      },
+      {
+       "t": 0.37,
+       "x": 31.4,
+       "y": 34.1,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.85,
+     "do": "roll",
+     "asset": "pose/3",
+     "rest": [
+      36,
+      51.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.15,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.17,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 3.0,
+     "do": "roll",
+     "asset": "pose/4",
+     "rest": [
+      36,
+      51.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.5,
+       "x": -31.4,
+       "y": -34.1,
+       "a": 1
+      },
+      {
+       "t": 0.52,
+       "x": -31.4,
+       "y": -34.1,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 3.5,
+     "do": "roll",
+     "asset": "pose/5",
+     "rest": [
+      12,
+      25.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.5,
+       "x": -36.7,
+       "y": -2.6,
+       "a": 1
+      },
+      {
+       "t": 0.52,
+       "x": -36.7,
+       "y": -2.6,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.5,
+     "do": "sfx",
+     "sfx": "whoosh"
+    },
+    {
+     "id": "glob",
+     "at": 0.85,
+     "do": "fly",
+     "asset": "tom/starter_glob",
+     "from": "mouth",
+     "to": "target",
+     "arc": 18,
+     "spin": 0.4,
+     "dur": 0.38,
+     "dy": 34
+    },
+    {
+     "at": 1.23,
+     "do": "paint",
+     "fx": "drench-splash",
+     "on": "target",
+     "h": 0.8,
+     "dur": 0.75,
+     "tint": "#f1dfb4"
+    },
+    {
+     "at": 1.3,
+     "id": "hit",
+     "do": "freeze",
+     "ms": 80
+    },
+    {
+     "at": 1.3,
+     "do": "foe",
+     "react": "knock",
+     "px": 14
+    },
+    {
+     "at": 1.3,
+     "do": "shake",
+     "dur": 0.2,
+     "amp": 8,
+     "curve": "jolt"
+    },
+    {
+     "at": 1.3,
+     "do": "sfx",
+     "sfx": "splat"
+    },
+    {
+     "at": 1.3,
+     "do": "punch",
+     "zoom": 1.12,
+     "on": "target",
+     "in": 0.06,
+     "hold": 0.25,
+     "out": 0.4
+    },
+    {
+     "at": 1.35,
+     "do": "status"
+    }
+   ],
+   "objects": {
+    "pose/0": {
+     "name": "clip: jar out",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.7
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "A: jar at chest",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.7
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: fling",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.7
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "B: cringe, jar out",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.7
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip back: jar in",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.7
+     },
+     "entry": "animatic-pose-4"
+    },
+    "pose/5": {
+     "name": "clip back: away",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.7
+     },
+     "entry": "animatic-pose-5"
+    },
+    "tom/starter_glob": {
+     "name": "the starter glob",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 1.2
+     },
+     "entry": "stage-tom-starter-glob",
+     "words": "a big wobbly glob of bubbly cream-coloured sourdough starter"
+    }
+   }
+  }
+ }
+}

@@ -125,6 +125,7 @@ function b3gPts(name,ctx) {
     case 'target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'each_target': return (ctx.tgts||[]).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'target_near': return (ctx.tgts||[]).slice(0,1).map(k=>{ if(b3gIsFoe(k)&&B3P.foe[k]) { const b=b3FoeBox(k); return {x:b.x+b.w*.5,y:b.y+b.h*.5}; } const s=sp(k); return {x:s.x,y:s.y}; });   // studiowire1: where a monster's body ends on the side the family stands (its box's right edge), for a thing that slides up to it
+    case 'target_feet': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.base-3}; });   // polishloop7c: where the one a move is aimed at stands (a family member's feet, a monster's floor point): Sheet-Pan Bribe's pan skids to a stop there
     case 'above_target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.top-30}; });
     case 'prev_target': return ctx.prevTgts&&ctx.prevTgts.length?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.prevTgts[0]):b3gPts('hand',ctx);   // movefile1: where the step before this one (the previous hit) landed; the hand for the first
     case 'attacker': return ctx.attacker?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.attacker):[];
@@ -174,8 +175,8 @@ function b3gLane(lane,ctx) { return lane==='floor'?300:lane==='mid'?250:lane==='
 // ---------- sizes and drawing ----------
 function b3gSize(key,spec,ctx) {   // {h: share of the mover's standing height} or {sw: share of the screen width}
   const A=B3G.A[key],D=A&&A.D; if(!D&&!b3gPink()) return {w:0,h:0};
-  const s=spec||{h:.3}; let h,w;   // movebench10: a pink box (no picture yet) is square
-  if(s.sw!=null) { w=s.sw*576; h=D?w*D.h/D.w:w; } else { h=(s.h||.3)*b3gH(ctx.src); w=D?h*D.w/D.h:h; }
+  const s=spec||{h:.3}; let h,w; const ar=s.ar>0?s.ar:1;   // movebench10: a pink box (no picture yet) is square; polishloop7c: `ar` (width over height) gives it the planned picture's shape, a baked picture keeps its own
+  if(s.sw!=null) { w=s.sw*576; h=D?w*D.h/D.w:w/ar; } else { h=(s.h||.3)*b3gH(ctx.src); w=D?h*D.w/D.h:h*ar; }
   return {w,h};
 }
 function b3gFrameAt(A,ms) { const D=A.D; if(D.n<2) return 0; const L=D.dur||1; const t=D.loop?ms%L:Math.max(0,Math.min(ms,D.dur-1)); let i=0; while(i<D.n-1&&t>=D.ms[i+1]) i++; return i; }
@@ -220,7 +221,7 @@ function b3gDo(a,ctx0,t0) {
   if((a.if_target_has||a.unless_target_has)&&!b3gTargetHas(ctx,a)) return;
   if(a.if_carrier&&!ctx0.carrier) return;   // candystagea: a step for the one who got the buff runs only when someone did (the rules found no next family member: nobody)
   const R=ctx.R,now=B3P.t;
-  const push=o=>{ B3G.ins.push(Object.assign({t0:t0==null?now:t0,key:null},o)); };
+  const push=o=>{ B3G.ins.push(Object.assign({t0:t0==null?now:t0,key:null},o,a.under===true?{under:true}:null)); };   // polishloop7c: `under: true` draws the thing in the back layer, behind the people (a pan skidding on the grass behind the family standing in front of the mover)
   switch(a.do) {
     case 'sfx': b3Sfx(a.sfx); break;
     // sundaestack1: icfinisher1: the show of Ice Cream Fling (camera, step out, sky wash, launch, shadows, scoop pictures that stack, the cone hat, the burst) lives in engine/b3-sundae.js
@@ -595,9 +596,10 @@ function b3gDrawHeld(i,t,e) {
   else if(i.kind==='surround') for(const side of i.pair?[-1,1]:[0]) draw(s.x+side*(26+(1-inq)*40),s.base-i.size.h*.5,side>0);
   else draw(s.x,s.top-i.size.h*.55+Math.sin(t*1.2*Math.PI*2)*4-(1-inq)*70,false);
 }
-function b3gDrawIns(t) {
+function b3gDrawIns(t,under) {   // polishloop7c: the back pass (under true) draws only the `under` things and keeps the list; the front pass draws the rest and clears the finished ones
   const keep=[];
   for(const i of B3G.ins) {
+    if(!!i.under!==!!under) { keep.push(i); continue; }
     const e=t-i.t0; if(e<0) { keep.push(i); continue; }
     let x,y,alpha=1,rot=0,sq=1,flip=false,drawSz=null;
     const total=i.back?i.dur*2+(i.hold||0):i.dur;
@@ -622,7 +624,7 @@ function b3gDrawIns(t) {
     if(!b3gDraw1(i.asset,x,y,isz,e*1000,{blend:i.blend,alpha,rot,sq,flip,tint:i.tint})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(Object.assign({},i,{size:isz}),x,y,rot,sq,alpha);
     keep.push(i);
   }
-  B3G.ins=keep.filter(i=>t-i.t0<=(i.back?i.dur*2+(i.hold||0):i.dur)+(i.kind==='pop'?0:.05)||t<i.t0);
+  if(!under) B3G.ins=B3G.ins.filter(i=>t-i.t0<=(i.back?i.dur*2+(i.hold||0):i.dur)+(i.kind==='pop'?0:.05)||t<i.t0);
 }
 function b3gDrawEls(t,only) {   // polishloop3d: a lasting thing with layer mover is drawn right after its unit (b3gDrawAfter), never in the front pass
   for(const e of B3G.els) {
@@ -813,7 +815,7 @@ function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) dra
 // polishloop3d (rule E39, Tom 12-05 16:37: "the doors should not cover any party members that are standing in front of it"): the mover layer. The fight draws the family back to front;
 // right after a unit it draws that unit's rolls with front 'mover' and its lasting things with layer 'mover', so whoever stands in front of the mover is drawn over them and whoever stands behind is not.
 function b3gDrawAfter(key,t) { try { b3gDrawRolls(t,true,key); b3gDrawEls(t,key); } catch(e) { gameFault('stage',e); } }
-function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
+function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(B3G.ins.some(i=>i.under)) b3gDrawIns(t,true); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
 function b3gReset() { B3G.quietHit=0; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
 

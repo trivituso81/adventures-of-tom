@@ -31,3 +31,14 @@ His review (by another AI, sent as his note) kept every gag and changed executio
 | 14 | A hand holding a game-drawn handle for half a second | The drawer springs open on one tug | E59 |
 | 15 | A held pose for 3.8 s while the set piece arrives | Time the clip into the pose to peak on the beat | E60 |
 | 16 | A proofer that needs sound to read | Rising dough balls in the drawer | E19 (sound off) |
+
+## Round three: what the Star Baker animatic showed (polishloop7c, 12-06)
+
+From the stand-in pass, not from Tom; my reading, for the next first draft.
+
+| # | The animatic showed | Rule for the next first draft |
+|---|---|---|
+| 17 | Grace stands where Tom's arms reach, her head at his chest, and Tom is drawn after her: a big prop at his chest or at full reach crosses her head (polish-loop.md section 10, finding 1) | Until Tom decides the formation, hold a big prop close to his body, high at his shoulders only for a moment, and send things over the family from above his head; never park a prop at reach for a long hold. |
+| 18 | A set piece "at his spot" stands half behind Rose and Grace | Stand a set piece on the open grass between the family and the monsters, or behind his back, never in front of his legs. |
+| 19 | A cart that rolls in from the edge passes through the family | Bring a big piece in from the far grass (it grows as it comes) or from above, not from the family's side. |
+| 20 | Painted shields and glows over a person white them out | Name a shield's look as see-through on the sheet; a person inside it stays visible. |

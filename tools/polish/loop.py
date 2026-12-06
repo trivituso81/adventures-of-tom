@@ -104,6 +104,8 @@ Pictures (in the folder above this one):
 """
 ANIMATIC_NOTE = """
 This round is an ANIMATIC: the staging is judged before anything more is made. A pink dashed box marked NOT FINAL stands for a picture not made yet; judge its size, place, layer and path as if it were the picture. The card holds only the lines an animatic can show (what reads, the joke, timing, sizes, placement, in front and behind, staying in view). Faces, the mouth, the painted look and the joins between clips are not scored here.
+
+The mover's body is a stand-in too: wherever a clip of him is not made yet he plays his standing video for that clip's planned seconds (polish-loop.md section 4), so his arms do not move. A pink box whose label starts with `clip:`, `A:`, `B:` or `C:` stands for the prop that planned clip or picture holds there (the label names the pose); judge where the prop is, how big and in which layer as the clip will show it, and read the pose from the label and the sheet. Do not score his standing body as the pose: score whether the staging around it (the prop's place, the thing it sends, when and where things land) would read once the clip is made. A box drawn behind a family member stands in the layer the real clip will be drawn in.
 """
 def packet(a):
     D = round_dir(a); rep = json.load(open(os.path.join(D, 'report.json'), encoding='utf-8')); B = sheet_of(a.move); E = eye.load(); slot = (B or {}).get('slot') or slot_of(a.move)

@@ -1,0 +1,965 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 7.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 2100,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "torchout",
+     "clip": "tom_ptb_torchout",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: the giant orange kitchen torch comes out from behind his back to his chest (clip 1)."
+    },
+    {
+     "id": "squeeze",
+     "clip": "tom_ptb_squeeze",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: he squeezes the trigger and braces, leaning back (clip 2)."
+    },
+    {
+     "id": "braced",
+     "clip": "tom_ptb_braced",
+     "budget": 2.1,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: braced with the flame roaring; Just a little toasty. on the mouth swap, toasty on the hit at 2.1 s."
+    },
+    {
+     "id": "up",
+     "clip": "tom_ptb_squeeze_back",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "B to A: clip 2 played backward, the torch back upright to his chest."
+    },
+    {
+     "id": "proud",
+     "clip": "tom_ptb_proud",
+     "budget": 2.7,
+     "at": "home",
+     "pad": 0,
+     "action": "A held: the proud kid grin while the spark flies and the sugar-glass dome forms."
+    },
+    {
+     "id": "away",
+     "clip": "tom_ptb_torchout_back",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "action": "A to standing: clip 1 played backward."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     2.1
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "nozzle": [
+      46,
+      64
+     ]
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "roll",
+      "asset": "pose/0",
+      "rest": [
+       -16,
+       38.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.3,
+        "x": 21.0,
+        "y": 7.9,
+        "a": 1
+       },
+       {
+        "t": 0.32,
+        "x": 21.0,
+        "y": 7.9,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.3,
+      "do": "roll",
+      "asset": "pose/1",
+      "rest": [
+       16,
+       42.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.3,
+        "x": 2.6,
+        "y": 2.6,
+        "a": 1
+       },
+       {
+        "t": 0.32,
+        "x": 2.6,
+        "y": 2.6,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.6,
+      "do": "roll",
+      "asset": "pose/2",
+      "rest": [
+       18,
+       44.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.4,
+        "x": 0.0,
+        "y": 2.6,
+        "a": 1
+       },
+       {
+        "t": 0.42,
+        "x": 0.0,
+        "y": 2.6,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 1.0,
+      "do": "roll",
+      "asset": "pose/3",
+      "rest": [
+       18,
+       46.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.1,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.12,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 3.1,
+      "do": "roll",
+      "asset": "pose/4",
+      "rest": [
+       12,
+       37.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.5,
+        "x": -5.2,
+        "y": -7.9,
+        "a": 1
+       },
+       {
+        "t": 0.52,
+        "x": -5.2,
+        "y": -7.9,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 3.6,
+      "do": "roll",
+      "asset": "pose/5",
+      "rest": [
+       8,
+       31.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.7,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.72,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 6.3,
+      "do": "roll",
+      "asset": "pose/6",
+      "rest": [
+       8,
+       31.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.7,
+        "x": -31.4,
+        "y": -7.9,
+        "a": 1
+       },
+       {
+        "t": 0.72,
+        "x": -31.4,
+        "y": -7.9,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.6,
+      "do": "sfx",
+      "sfx": "charge"
+     },
+     {
+      "at": 1.0,
+      "do": "sfx",
+      "sfx": "fireball"
+     },
+     {
+      "at": 1.0,
+      "do": "roll",
+      "asset": "tom/torch_jet",
+      "rest": [
+       46,
+       44.7
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 32.8,
+        "y": 0,
+        "a": 1,
+        "sx": 0.2
+       },
+       {
+        "t": 1.1,
+        "x": 164.2,
+        "y": 0,
+        "a": 1,
+        "sx": 1.0,
+        "ease": "lin"
+       },
+       {
+        "t": 2.1,
+        "x": 164.2,
+        "y": 0,
+        "a": 1,
+        "sx": 1.0
+       },
+       {
+        "t": 2.12,
+        "x": 164.2,
+        "y": 0,
+        "a": 0,
+        "sx": 1.0
+       }
+      ]
+     },
+     {
+      "at": 2.06,
+      "do": "paint",
+      "fx": "sizzle-wave",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.6
+     },
+     {
+      "at": 2.1,
+      "id": "hit",
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 2.1,
+      "do": "foe",
+      "react": "knock",
+      "px": 12
+     },
+     {
+      "at": 2.1,
+      "do": "shake",
+      "dur": 0.22,
+      "amp": 8,
+      "curve": "jolt"
+     },
+     {
+      "at": 2.1,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.3,
+      "out": 0.4
+     },
+     {
+      "at": 2.1,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 2.15,
+      "do": "status"
+     },
+     {
+      "at": 3.1,
+      "do": "sfx",
+      "sfx": "vapor"
+     },
+     {
+      "at": 3.1,
+      "do": "fly",
+      "asset": "tom/golden_spark",
+      "from": "nozzle",
+      "to": "most_hurt",
+      "arc": 40,
+      "dur": 0.7
+     },
+     {
+      "at": 3.8,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "most_hurt",
+      "h": 1.0,
+      "dur": 2.5,
+      "tint": "#f2a33a"
+     },
+     {
+      "at": 3.8,
+      "do": "sfx",
+      "sfx": "guard"
+     },
+     {
+      "at": 4.8,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "most_hurt",
+      "h": 0.7,
+      "dur": 0.7,
+      "tint": "#ffe7a8"
+     }
+    ],
+    "objects": {
+     "pose/0": {
+      "name": "clip: torch out",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25,
+       "ar": 2.0
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "A: torch at chest",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25,
+       "ar": 2.0
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: squeeze, bra",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25,
+       "ar": 2.0
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "B: braced, torch o",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25,
+       "ar": 2.0
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip back: torch u",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.5
+      },
+      "entry": "animatic-pose-4"
+     },
+     "pose/5": {
+      "name": "B2: proud, torch u",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.5
+      },
+      "entry": "animatic-pose-5"
+     },
+     "pose/6": {
+      "name": "clip back: away",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 0.5
+      },
+      "entry": "animatic-pose-6"
+     },
+     "tom/torch_jet": {
+      "name": "the torch flame je",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "sw": 0.57,
+       "ar": 6.5
+      },
+      "entry": "stage-tom-torch-jet",
+      "words": "a long roaring jet of blue and orange torch flame"
+     },
+     "tom/golden_spark": {
+      "name": "the golden spark",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.2
+      },
+      "entry": "stage-tom-golden-spark",
+      "words": "a bright golden spark"
+     }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "nozzle": [
+     46,
+     64
+    ]
+   },
+   "steps": [
+    {
+     "at": 0.0,
+     "do": "roll",
+     "asset": "pose/0",
+     "rest": [
+      -16,
+      38.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.3,
+       "x": 21.0,
+       "y": 7.9,
+       "a": 1
+      },
+      {
+       "t": 0.32,
+       "x": 21.0,
+       "y": 7.9,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.3,
+     "do": "roll",
+     "asset": "pose/1",
+     "rest": [
+      16,
+      42.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.3,
+       "x": 2.6,
+       "y": 2.6,
+       "a": 1
+      },
+      {
+       "t": 0.32,
+       "x": 2.6,
+       "y": 2.6,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.6,
+     "do": "roll",
+     "asset": "pose/2",
+     "rest": [
+      18,
+      44.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.4,
+       "x": 0.0,
+       "y": 2.6,
+       "a": 1
+      },
+      {
+       "t": 0.42,
+       "x": 0.0,
+       "y": 2.6,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 1.0,
+     "do": "roll",
+     "asset": "pose/3",
+     "rest": [
+      18,
+      46.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.1,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.12,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 3.1,
+     "do": "roll",
+     "asset": "pose/4",
+     "rest": [
+      12,
+      37.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.5,
+       "x": -5.2,
+       "y": -7.9,
+       "a": 1
+      },
+      {
+       "t": 0.52,
+       "x": -5.2,
+       "y": -7.9,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 3.6,
+     "do": "roll",
+     "asset": "pose/5",
+     "rest": [
+      8,
+      31.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.7,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.72,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 6.3,
+     "do": "roll",
+     "asset": "pose/6",
+     "rest": [
+      8,
+      31.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.7,
+       "x": -31.4,
+       "y": -7.9,
+       "a": 1
+      },
+      {
+       "t": 0.72,
+       "x": -31.4,
+       "y": -7.9,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.6,
+     "do": "sfx",
+     "sfx": "charge"
+    },
+    {
+     "at": 1.0,
+     "do": "sfx",
+     "sfx": "fireball"
+    },
+    {
+     "at": 1.0,
+     "do": "roll",
+     "asset": "tom/torch_jet",
+     "rest": [
+      46,
+      44.7
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": 32.8,
+       "y": 0,
+       "a": 1,
+       "sx": 0.2
+      },
+      {
+       "t": 1.1,
+       "x": 164.2,
+       "y": 0,
+       "a": 1,
+       "sx": 1.0,
+       "ease": "lin"
+      },
+      {
+       "t": 2.1,
+       "x": 164.2,
+       "y": 0,
+       "a": 1,
+       "sx": 1.0
+      },
+      {
+       "t": 2.12,
+       "x": 164.2,
+       "y": 0,
+       "a": 0,
+       "sx": 1.0
+      }
+     ]
+    },
+    {
+     "at": 2.06,
+     "do": "paint",
+     "fx": "sizzle-wave",
+     "on": "target",
+     "h": 0.6,
+     "dur": 0.6
+    },
+    {
+     "at": 2.1,
+     "id": "hit",
+     "do": "freeze",
+     "ms": 80
+    },
+    {
+     "at": 2.1,
+     "do": "foe",
+     "react": "knock",
+     "px": 12
+    },
+    {
+     "at": 2.1,
+     "do": "shake",
+     "dur": 0.22,
+     "amp": 8,
+     "curve": "jolt"
+    },
+    {
+     "at": 2.1,
+     "do": "punch",
+     "zoom": 1.12,
+     "on": "target",
+     "in": 0.06,
+     "hold": 0.3,
+     "out": 0.4
+    },
+    {
+     "at": 2.1,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 2.15,
+     "do": "status"
+    },
+    {
+     "at": 3.1,
+     "do": "sfx",
+     "sfx": "vapor"
+    },
+    {
+     "at": 3.1,
+     "do": "fly",
+     "asset": "tom/golden_spark",
+     "from": "nozzle",
+     "to": "most_hurt",
+     "arc": 40,
+     "dur": 0.7
+    },
+    {
+     "at": 3.8,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "most_hurt",
+     "h": 1.0,
+     "dur": 2.5,
+     "tint": "#f2a33a"
+    },
+    {
+     "at": 3.8,
+     "do": "sfx",
+     "sfx": "guard"
+    },
+    {
+     "at": 4.8,
+     "do": "paint",
+     "fx": "heal-cleanse",
+     "on": "most_hurt",
+     "h": 0.7,
+     "dur": 0.7,
+     "tint": "#ffe7a8"
+    }
+   ],
+   "objects": {
+    "pose/0": {
+     "name": "clip: torch out",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25,
+      "ar": 2.0
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "A: torch at chest",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25,
+      "ar": 2.0
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: squeeze, bra",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25,
+      "ar": 2.0
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "B: braced, torch o",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25,
+      "ar": 2.0
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip back: torch u",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.5
+     },
+     "entry": "animatic-pose-4"
+    },
+    "pose/5": {
+     "name": "B2: proud, torch u",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.5
+     },
+     "entry": "animatic-pose-5"
+    },
+    "pose/6": {
+     "name": "clip back: away",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 0.5
+     },
+     "entry": "animatic-pose-6"
+    },
+    "tom/torch_jet": {
+     "name": "the torch flame je",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "sw": 0.57,
+      "ar": 6.5
+     },
+     "entry": "stage-tom-torch-jet",
+     "words": "a long roaring jet of blue and orange torch flame"
+    },
+    "tom/golden_spark": {
+     "name": "the golden spark",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.2
+     },
+     "entry": "stage-tom-golden-spark",
+     "words": "a bright golden spark"
+    }
+   }
+  }
+ }
+}

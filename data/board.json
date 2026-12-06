@@ -22658,6 +22658,34 @@
    "done": "2026-12-06"
   },
   {
+   "id": "t-polish7-pics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Star Baker: make 27 pictures (about $1.08)",
+   "next": "Tap the one button on this card, 'Make the pictures (27 pictures)', then tap it again to confirm (about $1.08, at most $1.19). These are the pictures your six approved Star Baker sheets ask for: 3 of you per move (the prop pose, the payoff pose, and its mouth-open picture) and the 9 things the game draws. The studio-gen Action makes them in a few minutes and closes this card by itself; then c-polishloop7 has a critic check every face and pose against your sheets and puts the 13 clips and their cut-outs (about $4.68) on the next priced card. The whole Vibe stays about $5.76. Nothing to copy or paste.\n\n| Move | Pictures of you | Things the game draws |\n|---|---|---|\n| Starter Splash | the starter jar at your chest; the fling follow-through, jar out at shoulder height, big cringe (closed and open mouth) | the starter glob |\n| Sheet-Pan Bribe | the sheet pan with the cinnamon roll at your chest; the stage whisper, hand cupped beside your mouth, eyes cut sideways (closed and open) | the sheet pan with the roll |\n| Proofing-Drawer Warmth | bent forward, hand on the drawer latch; rocked back, hands clasped, cosy sigh (closed and open) | the drawer shut and sprung open, the dough balls, the steam cloud |\n| Pastry-Torch Creme Brulee | the blowtorch upright at your chest; braced, squeezing the trigger (closed and open) | the flame jet |\n| Five-Hundred-Degree Boule | the red lid level at your waist; the lid lifted beside your head, misty-eyed (closed and open) | the Dutch oven with the boule |\n| Three-Tier Showstopper Cake | arms thrown open, showman grin (closed and open); the deep bow | the cake slice (the cake on its cart is already painted) |\n\nThe free stand-in pass in a real fight ran on all six (two rounds each, a fresh critic each round) and stopped on every move. The main thing left in five of them is where the family stands: Grace stands where your arms reach, so a big prop at your chest crosses her head. That needs your word later; it does not change these pictures. Nothing was paid.",
+   "steps": [
+    "Open this card on the board and find the button 'Make the pictures (27 pictures)'.",
+    "Tap it once, then again within 4 seconds to confirm (about $1.08, at most $1.19).",
+    "Nothing more. When the pictures are made this card closes by itself and c-polishloop7 gets them checked."
+   ],
+   "blocks": [
+    "c-polishloop7"
+   ],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "studio": {
+    "batch": "batch-04",
+    "steps": [
+     "pictures"
+    ],
+    "cap": 1.19,
+    "done_when_made": true,
+    "want": false
+   }
+  },
+  {
    "id": "c-polishloop7",
    "tag": "polishloop7",
    "lane": "claude",
@@ -22665,7 +22693,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
-   "next": "Rescue chose START NEXT: the free stand-in staging pass (animatic) of all six approved Star Baker moves is taste work (Opus 5.5 high) and nothing of it was started. Paste or start the card's prompt in a fresh Opus session. Nothing paid.",
+   "next": "Waits on t-polish7-pics (Tom's two taps, 27 pictures, about $1.08). Then this card checks the pictures with a critic against Tom's sheets, fits and region-pastes them, writes the 13 clips and cut-outs (about $4.68) on the next priced card, and wires the moves. Open: the formation finding (polish-loop.md section 10, finding 1) needs Tom's word before wiring.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -22717,6 +22745,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped work (polishloop7c): the free stand-in pass of all six Star Baker moves in real fights at 951 x 648, two rounds each with a fresh critic, one free change between; all six STOPPED on the stop-loss (lowest after round 2: Starter Splash 4, Sheet-Pan Bribe 4, Proofing-Drawer Warmth 6, Creme Brulee 5, Boule 3, Showstopper 5). Drafts in claude/studio/drafts/, logs in claude/studio/polish/, results in polish-loop.md section 10. Main finding: Grace stands where Tom's arms reach and Tom is drawn after her, so a big prop at his chest crosses her head (Tom's decision later). Free engine and tool changes: pink boxes take the planned shape (size.ar), a flying thing can slide behind the people (under), anchor target_feet, the animatic keeps spark false, the critic's brief explains the stand-in body. The Vibe's 27 pictures are on t-polish7-pics (about $1.08); nothing paid."
     }
    ],
    "prompt": {
@@ -22728,7 +22760,7 @@
     "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
     "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: c-polishloop7",
+   "after": "t-polish7-pics",
    "rescue": {
     "at": "2026-12-06T18:00:58+00:00",
     "n": 1,

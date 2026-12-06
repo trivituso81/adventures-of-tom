@@ -1,0 +1,658 @@
+{
+ "live": {
+  "body": {
+   "motion": "give"
+  },
+  "timing": {
+   "budget": 5.0,
+   "contact": {
+    "step": "hit"
+   },
+   "noHit": true
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "panout",
+     "clip": "tom_spb_panout",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: the giant sheet pan with the cinnamon roll comes out from behind his back to his chest (clip 1)."
+    },
+    {
+     "id": "slide",
+     "clip": "tom_spb_slide",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: he crouches and slides the pan along the grass; it leaves his hands at 0.9 s, the other hand comes up to cup his mouth (clip 2).",
+     "marks": {
+      "release": {
+       "f": 0.375
+      }
+     }
+    },
+    {
+     "id": "whisper",
+     "clip": "tom_spb_whisper",
+     "budget": 1.6,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the stage whisper; Don't tell the others. on the mouth swap."
+    },
+    {
+     "id": "sugar",
+     "clip": "tom_spb_whisper",
+     "budget": 1.2,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the secret grin while SUGAR KICK shows and the pan fades."
+    },
+    {
+     "id": "stand",
+     "clip": "tom_spb_stand",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "action": "B to the standing pose (clip 3)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false
+   },
+   "stage": {
+    "anchors": {
+     "release": [
+      20,
+      26
+     ]
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "roll",
+      "asset": "pose/0",
+      "rest": [
+       -16,
+       21.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.3,
+        "x": 23.6,
+        "y": 5.2,
+        "a": 1
+       },
+       {
+        "t": 0.32,
+        "x": 23.6,
+        "y": 5.2,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.3,
+      "do": "roll",
+      "asset": "pose/1",
+      "rest": [
+       8,
+       27.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.3,
+        "x": 2.6,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.32,
+        "x": 2.6,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.6,
+      "do": "roll",
+      "asset": "pose/2",
+      "rest": [
+       10,
+       27.0
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.3,
+        "x": 13.1,
+        "y": -36.7,
+        "a": 1
+       },
+       {
+        "t": 0.32,
+        "x": 13.1,
+        "y": -36.7,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.9,
+      "do": "roll",
+      "asset": "pose/3",
+      "rest": [
+       22,
+       75.4
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 3.3,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 3.32,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 4.2,
+      "do": "roll",
+      "asset": "pose/4",
+      "rest": [
+       22,
+       75.4
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.8,
+        "x": -18.3,
+        "y": -44.5,
+        "a": 1
+       },
+       {
+        "t": 0.82,
+        "x": -18.3,
+        "y": -44.5,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.6,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "pan",
+      "at": 0.9,
+      "do": "fly",
+      "asset": "tom/sheet_pan_roll",
+      "from": "release",
+      "to": "target_feet",
+      "arc": 0,
+      "dur": 0.5,
+      "dx": -52,
+      "dy": -30,
+      "under": true
+     },
+     {
+      "at": 1.4,
+      "do": "pop",
+      "asset": "tom/sheet_pan_roll",
+      "on": "target_feet",
+      "dx": -52,
+      "dy": -30,
+      "hold": 2.8,
+      "under": true
+     },
+     {
+      "at": 1.4,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 1.4,
+      "do": "shake",
+      "dur": 0.12,
+      "amp": 2,
+      "curve": "jolt"
+     },
+     {
+      "at": 1.4,
+      "id": "hit",
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "target",
+      "h": 0.9,
+      "dur": 0.8
+     },
+     {
+      "at": 1.4,
+      "do": "punch",
+      "zoom": 1.08,
+      "on": "self",
+      "in": 0.08,
+      "hold": 0.3,
+      "out": 0.4
+     },
+     {
+      "at": 1.45,
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": 3.0,
+      "do": "words",
+      "text": "SUGAR KICK",
+      "where": "over:target",
+      "style": "pill",
+      "hold": 1.2
+     }
+    ],
+    "objects": {
+     "pose/0": {
+      "name": "clip: pan out",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 1.1
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "A: pan at chest",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 1.1
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: crouch, slid",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 1.1
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "B: whisper hand up",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.16,
+       "ar": 0.8
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip: back to stan",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.16,
+       "ar": 0.8
+      },
+      "entry": "animatic-pose-4"
+     },
+     "tom/sheet_pan_roll": {
+      "name": "the sheet pan with",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 1.1
+      },
+      "entry": "stage-tom-sheet-pan-roll",
+      "words": "a giant silver sheet pan with one enormous glazed cinnamon roll, steaming and dripping white icing"
+     }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "release": [
+     20,
+     26
+    ]
+   },
+   "steps": [
+    {
+     "at": 0.0,
+     "do": "roll",
+     "asset": "pose/0",
+     "rest": [
+      -16,
+      21.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.3,
+       "x": 23.6,
+       "y": 5.2,
+       "a": 1
+      },
+      {
+       "t": 0.32,
+       "x": 23.6,
+       "y": 5.2,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.3,
+     "do": "roll",
+     "asset": "pose/1",
+     "rest": [
+      8,
+      27.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.3,
+       "x": 2.6,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.32,
+       "x": 2.6,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.6,
+     "do": "roll",
+     "asset": "pose/2",
+     "rest": [
+      10,
+      27.0
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.3,
+       "x": 13.1,
+       "y": -36.7,
+       "a": 1
+      },
+      {
+       "t": 0.32,
+       "x": 13.1,
+       "y": -36.7,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.9,
+     "do": "roll",
+     "asset": "pose/3",
+     "rest": [
+      22,
+      75.4
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 3.3,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 3.32,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 4.2,
+     "do": "roll",
+     "asset": "pose/4",
+     "rest": [
+      22,
+      75.4
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.8,
+       "x": -18.3,
+       "y": -44.5,
+       "a": 1
+      },
+      {
+       "t": 0.82,
+       "x": -18.3,
+       "y": -44.5,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.6,
+     "do": "sfx",
+     "sfx": "whoosh"
+    },
+    {
+     "id": "pan",
+     "at": 0.9,
+     "do": "fly",
+     "asset": "tom/sheet_pan_roll",
+     "from": "release",
+     "to": "target_feet",
+     "arc": 0,
+     "dur": 0.5,
+     "dx": -52,
+     "dy": -30,
+     "under": true
+    },
+    {
+     "at": 1.4,
+     "do": "pop",
+     "asset": "tom/sheet_pan_roll",
+     "on": "target_feet",
+     "dx": -52,
+     "dy": -30,
+     "hold": 2.8,
+     "under": true
+    },
+    {
+     "at": 1.4,
+     "do": "sfx",
+     "sfx": "bump"
+    },
+    {
+     "at": 1.4,
+     "do": "shake",
+     "dur": 0.12,
+     "amp": 2,
+     "curve": "jolt"
+    },
+    {
+     "at": 1.4,
+     "id": "hit",
+     "do": "paint",
+     "fx": "heal-cleanse",
+     "on": "target",
+     "h": 0.9,
+     "dur": 0.8
+    },
+    {
+     "at": 1.4,
+     "do": "punch",
+     "zoom": 1.08,
+     "on": "self",
+     "in": 0.08,
+     "hold": 0.3,
+     "out": 0.4
+    },
+    {
+     "at": 1.45,
+     "do": "sfx",
+     "sfx": "heal"
+    },
+    {
+     "at": 3.0,
+     "do": "words",
+     "text": "SUGAR KICK",
+     "where": "over:target",
+     "style": "pill",
+     "hold": 1.2
+    }
+   ],
+   "objects": {
+    "pose/0": {
+     "name": "clip: pan out",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 1.1
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "A: pan at chest",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 1.1
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: crouch, slid",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 1.1
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "B: whisper hand up",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.16,
+      "ar": 0.8
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip: back to stan",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.16,
+      "ar": 0.8
+     },
+     "entry": "animatic-pose-4"
+    },
+    "tom/sheet_pan_roll": {
+     "name": "the sheet pan with",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 1.1
+     },
+     "entry": "stage-tom-sheet-pan-roll",
+     "words": "a giant silver sheet pan with one enormous glazed cinnamon roll, steaming and dripping white icing"
+    }
+   }
+  }
+ }
+}

@@ -1888,6 +1888,427 @@
      "plan": "on screen 1.05 s at its slowest play, about 1.5 times (made 1.625 s)"
     }
    ]
+  },
+  "batch-04": {
+   "title": "Batch 4: Tom's Star Baker, all six moves (Tom's approved sheets of 12-06 02:01): the 18 pictures of Tom and the 9 things the game draws; clips and cut-outs come after these are checked",
+   "card": "t-polish7-pics",
+   "cap": 1.19,
+   "jobs": [
+    {
+     "n": 1,
+     "step": "pictures",
+     "name": "studio-tom-ss-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a giant glass jar of bubbly cream-coloured sourdough starter, half his height, at his chest in both hands, tilted toward the left edge so its orange rubber band and a masking-tape label reading BREADY MERCURY show. Brows shot high, eyes huge and sparkling on the jar, a giant proud grin, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 2,
+     "step": "pictures",
+     "name": "studio-tom-ss-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 1
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same man just after flinging the jar forward: both arms stretched out toward the left edge at shoulder height, holding the same jar tipped forward with its open mouth toward the left edge, leaning forward a little. An exaggerated apologetic cringe: brows pinched high together, eyes huge toward the left edge, teeth bared in a giant cringe grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 3,
+     "step": "pictures",
+     "name": "studio-tom-ss-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 2
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 4,
+     "step": "pictures",
+     "name": "studio-tom-spb-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a giant shiny silver sheet pan up at his chest in both hands, tilted toward the viewer so the one enormous glazed cinnamon roll on it, steaming and dripping white icing, shows. Brows shot high, eyes huge and shining on the roll, a huge delighted grin, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 5,
+     "step": "pictures",
+     "name": "studio-tom-spb-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 4
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same man leaning in after sliding the pan away along the ground: the pan is gone. The wristwatch arm reaches forward toward the left edge at waist height, its hand open and empty. The forward arm, the one without the wristwatch, is raised with its hand cupped dramatically beside his mouth, not covering it, in a stage whisper. Eyes cut hard sideways toward the right edge, brows shot way up, a giant tight-lipped secret grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 6,
+     "step": "pictures",
+     "name": "studio-tom-spb-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 5
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 7,
+     "step": "pictures",
+     "name": "studio-tom-pdw-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He bends forward at the waist with the forward arm, the one without the wristwatch, reaching down to waist height in front of him toward the left edge, its fingers hooked as if on a latch handle. The wristwatch arm hangs relaxed. Brows shot high, eyes huge and bright looking down toward the left edge, a giant eager grin, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 8,
+     "step": "pictures",
+     "name": "studio-tom-pdw-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 7
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same man rocked back upright with both hands clasped together at his chest in a cosy happy sigh: eyes squeezed shut, brows high, a huge warm grin, shoulders relaxed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 9,
+     "step": "pictures",
+     "name": "studio-tom-pdw-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 8
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 10,
+     "step": "pictures",
+     "name": "studio-tom-ptb-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a giant bright orange kitchen blowtorch, half his height, upright at his chest in both hands, its silver nozzle pointed toward the left edge and turned so its trigger shows. Brows shot high, eyes huge and sparkling, a giant kid grin, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 11,
+     "step": "pictures",
+     "name": "studio-tom-ptb-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 10
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same man braced and leaning back, both hands on the same blowtorch squeezing its trigger, the nozzle pointed straight toward the left edge at chest height. Huge wide-eyed kid delight: eyes huge and sparkling, brows high, a giant beaming grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 12,
+     "step": "pictures",
+     "name": "studio-tom-ptb-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 11
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 13,
+     "step": "pictures",
+     "name": "studio-tom-hdb-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "He holds a heavy bright red cast-iron pot lid level in front of him at waist height in both hands, its round black knob on top. Big emotional pride: brows tilted high in the middle, huge glistening eyes looking down toward the left edge, a big emotional grin, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 14,
+     "step": "pictures",
+     "name": "studio-tom-hdb-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 13
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same man leaning back, holding the same red lid up beside his head on the side away from the left edge, gazing down toward the left edge. Full cartoon misty-eyed pride: huge sparkling eyes with a cartoon sheen of tears, brows tilted high in the middle, a big emotional grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 15,
+     "step": "pictures",
+     "name": "studio-tom-hdb-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 14
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 16,
+     "step": "pictures",
+     "name": "studio-tom-tts-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both arms thrown open wide at waist height, palms up, like a showman presenting something. A massive sparkling-eyed showman grin: brows shot high, eyes huge and sparkling, mouth closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 17,
+     "step": "pictures",
+     "name": "studio-tom-tts-Atalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 16
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth wide open on a happy shout, as if mid-word. Nothing else changes. His legs, feet, clothes, pose and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 18,
+     "step": "pictures",
+     "name": "studio-tom-tts-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 16
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same man in a deep happy bow from the waist, arms swept low out to his sides. Full joy: eyes squeezed shut, brows high, a huge beaming grin. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 19,
+     "step": "pictures",
+     "name": "studio-prop-starterglob",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with one big wobbly glob of bubbly cream-coloured sourdough starter, glossy and stretchy with bubbles, wider than tall, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 20,
+     "step": "pictures",
+     "name": "studio-prop-sheetpan",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-controller.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one shiny silver sheet pan seen three quarters from the front, holding one enormous glazed cinnamon roll with thick white icing dripping down its sides and a curl of steam, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "1:1",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 21,
+     "step": "pictures",
+     "name": "studio-prop-proofdrawer",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-podium.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one waist-high stainless steel proofing drawer cabinet seen from the front, a big glowing amber window in its drawer front and a chunky silver latch handle, the drawer shut, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "1:1",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 22,
+     "step": "pictures",
+     "name": "studio-prop-proofdrawer-open",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 21
+      }
+     ],
+     "seed": 1,
+     "prompt": "The same cabinet with its drawer sprung open toward the viewer, warm amber light glowing out of the open drawer. Nothing else changes. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "1:1",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 23,
+     "step": "pictures",
+     "name": "studio-prop-doughballs",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with three oversized round pale dough balls side by side, touching, soft and smooth with a light dusting of flour, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 24,
+     "step": "pictures",
+     "name": "studio-prop-proofsteam",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with one big soft rolling cloud of warm white steam with a golden glow inside it, puffy and rounded, wider than tall, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "3:2",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 25,
+     "step": "pictures",
+     "name": "studio-prop-torchjet",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-noflying.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Replace the picture with one long roaring kitchen-torch flame lying sideways, narrow and blue at its right end and wide bright orange at its left tip, about six times as long as it is tall, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "16:9",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 26,
+     "step": "pictures",
+     "name": "studio-prop-dutchoven",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-podium.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one big bright red cast-iron Dutch oven seen three quarters from the front, open with no lid, a perfect golden crusty boule glowing warmly inside it, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "1:1",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 27,
+     "step": "pictures",
+     "name": "studio-prop-cakeslice",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/tom-controller.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Repaint this as one fat slice of three-layer cake seen from the side, pink, cream and blue layers with white frosting and a pink sugar flower on top, in the same hand-painted style. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
+     "aspect": "1:1",
+     "est": 0.04,
+     "max": 0.04
+    }
+   ]
   }
  }
 }

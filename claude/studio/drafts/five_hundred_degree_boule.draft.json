@@ -1,0 +1,987 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 7.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1400,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "lidout",
+     "clip": "tom_hdb_lidout",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: the heavy red lid comes out from behind his back, held level at his waist (clip 1); the pot slides in under it at 0.6 s."
+    },
+    {
+     "id": "lidoff",
+     "clip": "tom_hdb_lidoff",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: he heaves the lid up and leans back holding it to the side (clip 2)."
+    },
+    {
+     "id": "misty",
+     "clip": "tom_hdb_misty",
+     "budget": 2.4,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: misty-eyed at the loaf while the heat wave hits every monster at 1.4 s; Oh... that's a good loaf. on the mouth swap from 2.45 s."
+    },
+    {
+     "id": "crust",
+     "clip": "tom_hdb_misty",
+     "budget": 1.8,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the end of the line, then the golden-crust shields form on the family at 4.0 s."
+    },
+    {
+     "id": "liddown",
+     "clip": "tom_hdb_lidoff_back",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "action": "B to A: clip 2 played backward (0.6 s), the lid back over the pot; then its last picture held while the pot slides out."
+    },
+    {
+     "id": "away",
+     "clip": "tom_hdb_lidout_back",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "A to standing: clip 1 played backward."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.4
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "pot_mouth": [
+      24,
+      52
+     ],
+     "field_mid": [
+      150,
+      70
+     ]
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "roll",
+      "asset": "pose/0",
+      "rest": [
+       -16,
+       40.3
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.35,
+        "x": 21.0,
+        "y": 2.6,
+        "a": 1
+       },
+       {
+        "t": 0.37,
+        "x": 21.0,
+        "y": 2.6,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.35,
+      "do": "roll",
+      "asset": "pose/1",
+      "rest": [
+       10,
+       44.3
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.35,
+        "x": 15.7,
+        "y": 2.6,
+        "a": 1
+       },
+       {
+        "t": 0.37,
+        "x": 15.7,
+        "y": 2.6,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.7,
+      "do": "roll",
+      "asset": "pose/2",
+      "rest": [
+       22,
+       46.3
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.5,
+        "x": -57.6,
+        "y": 47.2,
+        "a": 1
+       },
+       {
+        "t": 0.52,
+        "x": -57.6,
+        "y": 47.2,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 1.2,
+      "do": "roll",
+      "asset": "pose/3",
+      "rest": [
+       -22,
+       82.3
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 4.2,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 4.22,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 5.4,
+      "do": "roll",
+      "asset": "pose/4",
+      "rest": [
+       -22,
+       82.3
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": 57.6,
+        "y": -47.2,
+        "a": 1
+       },
+       {
+        "t": 0.62,
+        "x": 57.6,
+        "y": -47.2,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 6.0,
+      "do": "roll",
+      "asset": "pose/5",
+      "rest": [
+       22,
+       46.3
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.4,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.42,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 6.4,
+      "do": "roll",
+      "asset": "pose/6",
+      "rest": [
+       10,
+       44.3
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": -34.1,
+        "y": -5.2,
+        "a": 1
+       },
+       {
+        "t": 0.62,
+        "x": -34.1,
+        "y": -5.2,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.2,
+      "do": "roll",
+      "asset": "tom/dutch_oven",
+      "rest": [
+       24,
+       -4
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": -150,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.4,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 5.8,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 6.2,
+        "x": -150,
+        "y": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 6.22,
+        "x": -150,
+        "y": 0,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.6,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 0.6,
+      "do": "shake",
+      "dur": 0.12,
+      "amp": 3,
+      "curve": "jolt"
+     },
+     {
+      "at": 1.2,
+      "do": "sfx",
+      "sfx": "fireball"
+     },
+     {
+      "at": 1.2,
+      "do": "paint",
+      "fx": "sizzle-wave",
+      "on": "pot_mouth",
+      "h": 0.8,
+      "dur": 0.5,
+      "tint": "#ff9a3c"
+     },
+     {
+      "at": 1.28,
+      "do": "paint",
+      "fx": "sizzle-wave",
+      "on": "field_mid",
+      "h": 1.0,
+      "dur": 0.5,
+      "tint": "#ff9a3c"
+     },
+     {
+      "at": 1.2,
+      "do": "shake",
+      "dur": 0.6,
+      "amp": 5,
+      "curve": "rumble"
+     },
+     {
+      "at": 1.36,
+      "do": "paint",
+      "fx": "sizzle-wave",
+      "on": "each_target",
+      "h": 1.2,
+      "dur": 0.9,
+      "tint": "#ff9a3c"
+     },
+     {
+      "at": 1.4,
+      "do": "impact",
+      "frames": 2,
+      "style": "white"
+     },
+     {
+      "at": 1.4,
+      "id": "hit",
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 1.4,
+      "do": "foe",
+      "react": "knock",
+      "px": 12
+     },
+     {
+      "at": 1.4,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 1.45,
+      "do": "status"
+     },
+     {
+      "at": 2.4,
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "self",
+      "in": 0.1,
+      "hold": 0.3,
+      "out": 0.45
+     },
+     {
+      "at": 4.0,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "family",
+      "h": 1.0,
+      "dur": 1.4,
+      "tint": "#f5c04a"
+     },
+     {
+      "at": 4.0,
+      "do": "sfx",
+      "sfx": "guard"
+     },
+     {
+      "at": 5.95,
+      "do": "sfx",
+      "sfx": "bump"
+     }
+    ],
+    "objects": {
+     "pose/0": {
+      "name": "clip: lid out",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.18,
+       "ar": 2.2
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "A: lid level, wais",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.18,
+       "ar": 2.2
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: heave lid of",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.18,
+       "ar": 2.2
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "B: lid up, misty",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.18,
+       "ar": 2.2
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip back: lid dow",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.18,
+       "ar": 2.2
+      },
+      "entry": "animatic-pose-4"
+     },
+     "pose/5": {
+      "name": "A: lid level, wais",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.18,
+       "ar": 2.2
+      },
+      "entry": "animatic-pose-5"
+     },
+     "pose/6": {
+      "name": "clip back: away",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.18,
+       "ar": 2.2
+      },
+      "entry": "animatic-pose-6"
+     },
+     "tom/dutch_oven": {
+      "name": "the giant Dutch ov",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5,
+       "ar": 1.15
+      },
+      "entry": "stage-tom-dutch-oven",
+      "words": "a giant bright red cast-iron Dutch oven, open, a perfect glowing golden boule inside"
+     }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "pot_mouth": [
+     24,
+     52
+    ],
+    "field_mid": [
+     150,
+     70
+    ]
+   },
+   "steps": [
+    {
+     "at": 0.0,
+     "do": "roll",
+     "asset": "pose/0",
+     "rest": [
+      -16,
+      40.3
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.35,
+       "x": 21.0,
+       "y": 2.6,
+       "a": 1
+      },
+      {
+       "t": 0.37,
+       "x": 21.0,
+       "y": 2.6,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.35,
+     "do": "roll",
+     "asset": "pose/1",
+     "rest": [
+      10,
+      44.3
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.35,
+       "x": 15.7,
+       "y": 2.6,
+       "a": 1
+      },
+      {
+       "t": 0.37,
+       "x": 15.7,
+       "y": 2.6,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.7,
+     "do": "roll",
+     "asset": "pose/2",
+     "rest": [
+      22,
+      46.3
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.5,
+       "x": -57.6,
+       "y": 47.2,
+       "a": 1
+      },
+      {
+       "t": 0.52,
+       "x": -57.6,
+       "y": 47.2,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 1.2,
+     "do": "roll",
+     "asset": "pose/3",
+     "rest": [
+      -22,
+      82.3
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 4.2,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 4.22,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 5.4,
+     "do": "roll",
+     "asset": "pose/4",
+     "rest": [
+      -22,
+      82.3
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.6,
+       "x": 57.6,
+       "y": -47.2,
+       "a": 1
+      },
+      {
+       "t": 0.62,
+       "x": 57.6,
+       "y": -47.2,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 6.0,
+     "do": "roll",
+     "asset": "pose/5",
+     "rest": [
+      22,
+      46.3
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.4,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.42,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 6.4,
+     "do": "roll",
+     "asset": "pose/6",
+     "rest": [
+      10,
+      44.3
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.6,
+       "x": -34.1,
+       "y": -5.2,
+       "a": 1
+      },
+      {
+       "t": 0.62,
+       "x": -34.1,
+       "y": -5.2,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.2,
+     "do": "roll",
+     "asset": "tom/dutch_oven",
+     "rest": [
+      24,
+      -4
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": -150,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 0.4,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "ease": "out"
+      },
+      {
+       "t": 5.8,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 6.2,
+       "x": -150,
+       "y": 0,
+       "a": 1,
+       "ease": "in"
+      },
+      {
+       "t": 6.22,
+       "x": -150,
+       "y": 0,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 0.6,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 0.6,
+     "do": "shake",
+     "dur": 0.12,
+     "amp": 3,
+     "curve": "jolt"
+    },
+    {
+     "at": 1.2,
+     "do": "sfx",
+     "sfx": "fireball"
+    },
+    {
+     "at": 1.2,
+     "do": "paint",
+     "fx": "sizzle-wave",
+     "on": "pot_mouth",
+     "h": 0.8,
+     "dur": 0.5,
+     "tint": "#ff9a3c"
+    },
+    {
+     "at": 1.28,
+     "do": "paint",
+     "fx": "sizzle-wave",
+     "on": "field_mid",
+     "h": 1.0,
+     "dur": 0.5,
+     "tint": "#ff9a3c"
+    },
+    {
+     "at": 1.2,
+     "do": "shake",
+     "dur": 0.6,
+     "amp": 5,
+     "curve": "rumble"
+    },
+    {
+     "at": 1.36,
+     "do": "paint",
+     "fx": "sizzle-wave",
+     "on": "each_target",
+     "h": 1.2,
+     "dur": 0.9,
+     "tint": "#ff9a3c"
+    },
+    {
+     "at": 1.4,
+     "do": "impact",
+     "frames": 2,
+     "style": "white"
+    },
+    {
+     "at": 1.4,
+     "id": "hit",
+     "do": "freeze",
+     "ms": 80
+    },
+    {
+     "at": 1.4,
+     "do": "foe",
+     "react": "knock",
+     "px": 12
+    },
+    {
+     "at": 1.4,
+     "do": "sfx",
+     "sfx": "thud"
+    },
+    {
+     "at": 1.45,
+     "do": "status"
+    },
+    {
+     "at": 2.4,
+     "do": "punch",
+     "zoom": 1.1,
+     "on": "self",
+     "in": 0.1,
+     "hold": 0.3,
+     "out": 0.45
+    },
+    {
+     "at": 4.0,
+     "do": "paint",
+     "fx": "shield-ward",
+     "on": "family",
+     "h": 1.0,
+     "dur": 1.4,
+     "tint": "#f5c04a"
+    },
+    {
+     "at": 4.0,
+     "do": "sfx",
+     "sfx": "guard"
+    },
+    {
+     "at": 5.95,
+     "do": "sfx",
+     "sfx": "bump"
+    }
+   ],
+   "objects": {
+    "pose/0": {
+     "name": "clip: lid out",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.18,
+      "ar": 2.2
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "A: lid level, wais",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.18,
+      "ar": 2.2
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: heave lid of",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.18,
+      "ar": 2.2
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "B: lid up, misty",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.18,
+      "ar": 2.2
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip back: lid dow",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.18,
+      "ar": 2.2
+     },
+     "entry": "animatic-pose-4"
+    },
+    "pose/5": {
+     "name": "A: lid level, wais",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.18,
+      "ar": 2.2
+     },
+     "entry": "animatic-pose-5"
+    },
+    "pose/6": {
+     "name": "clip back: away",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.18,
+      "ar": 2.2
+     },
+     "entry": "animatic-pose-6"
+    },
+    "tom/dutch_oven": {
+     "name": "the giant Dutch ov",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.5,
+      "ar": 1.15
+     },
+     "entry": "stage-tom-dutch-oven",
+     "words": "a giant bright red cast-iron Dutch oven, open, a perfect glowing golden boule inside"
+    }
+   }
+  }
+ }
+}

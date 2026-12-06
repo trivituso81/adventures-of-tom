@@ -1,0 +1,158 @@
+{
+ "move": "proofing_drawer_warmth",
+ "rounds": [],
+ "animatic": [
+  {
+   "round": 1,
+   "when": "2026-12-06 11:09",
+   "changed": "first animatic of the approved sheet: the drawer in the layer right after Tom, shut then sprung open, the dough balls swelling in it, the steam rolling to the monster",
+   "saw": "A pink box slides in from the right edge and stops over Tom's legs, two more boxes appear on it, a pink cloud box flies left at head height across the field and settles over the fish monster, the fish shuts its eyes, yawns and stretches under a small 24 and a TOASTY pill, then the cloud goes, the fish is wide-eyed again and Tom's box slides back out. Tom's poses in three words: on the frames his body is one stand-in pose (standing, arms down) the whole time; the pose labels read: 0 to 0.5 s 'bent hooking latch', 0.5 to 1 s 'tugging latch back', 1 to 3.6 s 'rocked back sighing', 3.6 to 4.4 s 'leaning in hooking', 4.4 to 5 s 'straightening to stand'.",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 6,
+    "L7": 7,
+    "L8": 6,
+    "L9": 7,
+    "L10": 5
+   },
+   "lowest": 5,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.04,
+     "why": "The fish going eyes-shut, yawning and stretching under a cloud reads as 'it got sleepy and slow', which matches the sheet. But the link to the drawer does not read: at 1.04 s the steam box sits up and left of the drawer, centred on Grace's head, touching only the drawer's top-left corner, so it looks like a cloud appearing beside the family, not steam coming out of a drawer Tom opened.",
+     "fix": "Start the steam box at 0.7 s sitting on the drawer's open top edge, centred on the drawer, and let it grow upward from there for about 0.2 s before it leaves, so the cloud plainly comes out of the drawer."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.49,
+     "why": "There is a setup (the dough and steam boxes pop on at 0.65 s) and a payoff at 1.83 to 1.9 s (glow, 24, the fish's eyes shut), with room after it until about 3.4 s. But the steam box is already covering the fish from the hat brim down by 1.49 s and just sits there about 0.4 s before anything happens, so the payoff does not land on the cloud's arrival; at 1.90 s the 24 is only about 12 px tall, on the lure beside the glow.",
+     "fix": "Slow the steam's travel so its box first reaches the fish at 1.85 to 1.9 s, the same frame as the glow and shake, instead of arriving at about 1.45 s and waiting."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.74,
+     "why": "Beats start near their seconds (drawer settled by 0.4 s, dough and steam at 0.65 s, glow at 1.83 s, close at 3.6 s, slide-out 4.4 to 4.86 s) and the move fills 5.02 s. Faults: the steam crosses the field in about 0.75 s (1.0 to about 1.45 s) and then waits; by 3.74 s the TOASTY pill is gone and the fish is back to its wide-eyed idle with no new icon on its plate (4.99 s shows the same four icons as 0.00 s), so the slow-down looks over before the move ends; the drawer is one placeholder (proof_drawer_open) from 0.00 s, so nothing marks it springing open at 0.7 s.",
+     "fix": "Retime the steam's fly step to end at 1.9 s (start it at 1.0 s), so the roll fills 1.0 to 1.9 s as planned."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.0,
+     "why": "The drawer box runs from Tom's belt to just below his shoes, 128 px, about 0.55 of his 233 px; the dough box covers its upper half at 72 px (0.31); the steam box reaches 210 px (0.90) and on the big fish covers it from hat brim to near its feet. All read at this size; in the trio fight the steam box is about two and a half times the small monster's height and spills up into the lake, which is big but still reads as one cloud.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.24,
+     "why": "The drawer stands on a floor line a little below Tom's shoes and the latch marker sits at his hand height on its top edge, and it opens with no hand following it. The steam does not start from the drawer (1.04 s, over Grace's head) and at 1.24 s it flies high over the field, its bottom edge about a third of Tom's height above the grass and its top level with his head, so it reads as a floating cloud, not one rolling along the grass; it does travel all the way to the fish. At 1.90 s the 24 sits on the lure right against the glow's edge.",
+     "fix": "Lower the steam's path so the box's bottom edge runs along the grass at about feet level from the drawer to the fish's feet."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "The drawer box is drawn in front of Tom, covering his shins and shoes, and behind Rose (her head over its lower-left corner) and Deedee (her hair and arm over its right edge), as the rules ask. The dough box is in front of the drawer and the steam box is in front of the fish; the steam passes in front of Grace's face at 1.04 s while in flight.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.6,
+     "why": "The OVEN TEMP counter the sheet names never shows: Tom's card reads 115 HP and two Pep dots, unchanged, at 0.00, 1.90, 3.60 and 4.40 s. During the camera punch (2.24 and 2.49 s, strip 3) the right half of the drawer box and half of Deedee are cut off by the right edge. The drawer is also partly behind Rose and Deedee for its whole stay; in the trio fight the steam box covers the top monster's HP plate.",
+     "fix": "Add the OVEN TEMP tick on Tom's card (a placeholder box on the card) from 1.9 to 2.6 s so it shows in the real fight."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-06 11:21",
+   "changed": "OVEN TEMP UP shows as a status pill over Tom when the steam lands",
+   "saw": "A pink box marked as a proofing drawer slides in from the right edge and stops in front of Tom's legs, a big pink steam box rises from it, drifts left across the field and settles over the fish monster's face and body, a warm glow and a 24 pop on the monster, it shuts its eyes and flings its arms up with its mouth wide open while TOASTY appears over its hat and OVEN TEMP UP near Tom, then the steam fades, the drawer slides back out to the right and everything is as before. Tom's poses: only one is visible, standing arms down (his standing video plays the whole time); the pink labels name the planned ones: bend hook latch, tug rock back, cozy sigh clasped, lean hook back, straighten back up.",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 7,
+    "L7": 7,
+    "L8": 7,
+    "L9": 8,
+    "L10": 7
+   },
+   "lowest": 6,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2 under the bar two rounds running with no gain (L1 6 then 6, L2 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.9,
+     "why": "With the sound off it reads as: a drawer comes to Tom, a cloud drifts over and the monster gets warm and shuts its eyes; the bread idea and the slow-down do not read, because the only new thing on the monster is a TOASTY pill over its hat and nothing on screen says it is slowed or treated like dough (the monster does not swell or rise like the dough balls).",
+     "fix": "Show the slow-down on the monster in the same beat: add the game's slow status pill (or turn-bar push-back) next to TOASTY at 1.9 s, so a stranger can say the steam slowed it."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.25,
+     "why": "Setup (drawer springs open with dough at 0.69 s) and payoff (steam over the monster, glow at 1.81 s, number at 1.90 s, camera punch peaking near 2.25 s) are in the right order and land on the end of the line, with about 1.5 s of room after. But the steam box covers the monster from just under its hat brim (about y 200 of 648) to its belly (about y 404), so its eyes-shut face, which is the whole payoff, sits under the cloud, and at 2.25 s the big 24 sits on its right eye.",
+     "fix": "Lower the steam where it wraps the monster: from the ground up to its chin (about 0.6 of Tom instead of 0.9), so the face and the damage number stay clear above the cloud."
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.73,
+     "why": "Beats sit near their seconds: drawer stops at about 0.45 s, steam leaves it at 0.69 s, glow 1.81 s, number 1.90 s, steam gone 3.50 s, dough hidden 4.12 s, drawer out by 4.93 s, 5.02 s total for a 5 s Skill 2. The steam only starts as the drawer springs open, and it already covers the whole monster at 1.73 s, about 0.15 s before the word it is meant to land on; the cozy-sigh label is held from 0.94 to 3.73 s while the monster and the dough carry the hang.",
+     "fix": ""
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.0,
+     "why": "The drawer is 128 px tall (0.55 of Tom), from his belt to just below his shoes; the steam grows to 210 px (0.90 of Tom) and the glow is 151 px, all large enough at 951 x 648. The three dough balls share a 72 by about 85 px box on top of the drawer at Tom's hips, so each ball is roughly 28 px, small but readable; nothing here is meant to be comically big.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "The drawer stands upright on the grass at Tom's spot, its bottom about 15 px below his shoes, and the hook marker sits on its top edge at his forward hip at 0.50 s; Tom does not step. The steam leaves the drawer's top-left corner and travels all the way left to the monster before the glow and the number show, and the reaction comes after; on the way, at 1.00 s, the steam box passes across Grace's face (its bottom edge at her chin) rather than over the family's heads.",
+     "fix": ""
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "The drawer is drawn in front of Tom (his legs and shoes show tinted inside it) and behind Rose and Deedee, who stand in front of him and stay untinted where they overlap its lower-left corner and right edge; the dough box sits in front of the drawer's top, and the hand markers sit on the drawer's top edge where the hand would be covered by nothing.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.6,
+     "why": "Drawer on screen 0 to 4.93 s, cut by the right edge only while it slides in and out (0.32 s); dough 3.4 s; steam 2.8 s; nothing goes behind a panel. Rose's head covers a small piece of the drawer's lower-left corner and Deedee's arm its right edge, under a tenth of it; during the camera punch (2.25 to 2.76 s) Deedee is half cut by the right edge but the drawer stays whole.",
+     "fix": ""
+    }
+   ]
+  }
+ ]
+}

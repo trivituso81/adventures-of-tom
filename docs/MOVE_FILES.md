@@ -108,3 +108,7 @@ A move with a `later` op (its second half plays at the start of the mover's next
 ## `family`, `grow`, `all` (cozyrosie3)
 
 `family` is an anchor word like `each_ally`, but it includes the mover: `glow`, `heart` (`to: family`), `rain` (`on: allies`) and `words` (`over:family`) use it. A `fly` or `pop` step may carry `grow: [from, to]` (the share of the picture's size at the start and end of its stay) and `dx`, `dy` (pixels off its point). A `status` step with `all: true` also holds the move's shields, heals and cleanses until that step. Worked examples: Fort Lamby and Lamby Group Hug (`data/moves/`).
+
+## `under`, `size.ar`, `target_feet` (polishloop7c)
+
+A `fly`, `drop`, `cross` or `pop` step may carry `under: true`: its thing is drawn in the back layer, behind every person (Sheet-Pan Bribe's pan skidding on the grass behind the girls standing in front of Tom). An object's `size` may carry `ar` (0.1 to 10, the planned picture's width over its height) beside `h` or `sw`: it shapes the pink NOT FINAL box of a picture not made yet (a wide drawer, a long flame jet, a tall cake), and a baked picture keeps its own shape. The anchor `target_feet` is where the one a move is aimed at stands (a family member's feet, a monster's floor point). While an assembly's clips are not baked (an animatic), the stand-in row keeps the assembly's `timing.spark: false`, so no square burst is drawn there either.

@@ -1102,7 +1102,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-06 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-06 |
 | studio/batch-02.md | Batch 2: Frequent Flier after Tom's reel (12-05) | 2026-12-06 |
-| studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) |  |
+| studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-06 |
 | studio/beats/cartridge_blow.json | { | 2026-12-06 |
 | studio/beats/controller_toss.json | { | 2026-12-06 |
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-06 |
@@ -1132,16 +1132,24 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/zone_one_blockade.json | { | 2026-12-06 |
 | studio/drafts/cartridge_blow.draft.json | { | 2026-12-06 |
 | studio/drafts/controller_toss.draft.json | { | 2026-12-06 |
+| studio/drafts/five_hundred_degree_boule.draft.json | { |  |
 | studio/drafts/four_player_couch_co_op.draft.json | { | 2026-12-06 |
 | studio/drafts/konami_code.draft.json | { | 2026-12-06 |
+| studio/drafts/pastry_torch_creme_brulee.draft.json | { |  |
 | studio/drafts/pick_me_up.draft.json | { | 2026-12-06 |
+| studio/drafts/proofing_drawer_warmth.draft.json | { |  |
+| studio/drafts/sheet_pan_bribe.draft.json | { |  |
+| studio/drafts/starter_splash.draft.json | { |  |
 | studio/drafts/strategy_guide_bookmark.draft.json | { | 2026-12-06 |
+| studio/drafts/three_tier_showstopper.draft.json | { |  |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-06 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
 | studio/polish/cartridge_blow.json | { | 2026-12-06 |
 | studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-06 |
 | studio/polish/controller_toss.json | { | 2026-12-06 |
 | studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-06 |
+| studio/polish/five_hundred_degree_boule.json | { |  |
+| studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule |  |
 | studio/polish/four_player_couch_co_op.json | { | 2026-12-06 |
 | studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op | 2026-12-06 |
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
@@ -1155,6 +1163,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/overhead_bin_bag_bash-r5.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
+| studio/polish/pastry_torch_creme_brulee.json | { |  |
+| studio/polish/pastry_torch_creme_brulee.md | Polish log: pastry_torch_creme_brulee |  |
+| studio/polish/proofing_drawer_warmth.json | { |  |
+| studio/polish/proofing_drawer_warmth.md | Polish log: proofing_drawer_warmth |  |
+| studio/polish/sheet_pan_bribe.json | { |  |
+| studio/polish/sheet_pan_bribe.md | Polish log: sheet_pan_bribe |  |
+| studio/polish/starter_splash.json | { |  |
+| studio/polish/starter_splash.md | Polish log: starter_splash |  |
 | studio/polish/strategy_guide_bookmark.json | { | 2026-12-06 |
 | studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark | 2026-12-06 |
 | studio/polish/suite_door_slide-r5.jpg | ���� JFIF      �� C  | 2026-12-06 |
@@ -1163,6 +1179,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-06 |
+| studio/polish/three_tier_showstopper.json | { |  |
+| studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper |  |
 | studio/polish/winged_shell_lock_on.json | { | 2026-12-06 |
 | studio/polish/winged_shell_lock_on.md | Polish log: winged_shell_lock_on | 2026-12-06 |
 | studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |

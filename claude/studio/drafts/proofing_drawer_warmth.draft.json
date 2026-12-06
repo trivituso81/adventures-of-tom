@@ -1,0 +1,1055 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 5.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1900,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "hook",
+     "clip": "tom_pdw_hook",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing pose to A: he bends and hooks the drawer's latch with his forward hand while the drawer slides in (clip 1)."
+    },
+    {
+     "id": "tug",
+     "clip": "tom_pdw_tug",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: one quick tug, he lets go and rocks back with his hands clasped at his chest (clip 2); the drawer springs open by itself at 0.7 s."
+    },
+    {
+     "id": "sigh",
+     "clip": "tom_pdw_sigh",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the cosy sigh; Don't rush the rise. on the mouth swap, rise lands on the steam at 1.9 s."
+    },
+    {
+     "id": "toasty",
+     "clip": "tom_pdw_sigh",
+     "budget": 1.7,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the cosy sigh, mouth closed, while the steam wraps the monster."
+    },
+    {
+     "id": "close",
+     "clip": "tom_pdw_tug_back",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "action": "B to A: clip 2 played backward; the drawer rolls shut at his touch (4.0 s)."
+    },
+    {
+     "id": "stand",
+     "clip": "tom_pdw_hook_back",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "A to standing: clip 1 played backward as the drawer slides out."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.9
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "latch": [
+      16,
+      44
+     ],
+     "drawer_top": [
+      8,
+      46
+     ]
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "roll",
+      "asset": "pose/0",
+      "rest": [
+       10,
+       43.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.5,
+        "x": 7.9,
+        "y": -7.9,
+        "a": 1
+       },
+       {
+        "t": 0.52,
+        "x": 7.9,
+        "y": -7.9,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.5,
+      "do": "roll",
+      "asset": "pose/1",
+      "rest": [
+       16,
+       37.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.5,
+        "x": -13.1,
+        "y": 26.2,
+        "a": 1
+       },
+       {
+        "t": 0.52,
+        "x": -13.1,
+        "y": 26.2,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 1.0,
+      "do": "roll",
+      "asset": "pose/2",
+      "rest": [
+       6,
+       57.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.6,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 2.62,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 3.6,
+      "do": "roll",
+      "asset": "pose/3",
+      "rest": [
+       6,
+       57.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.8,
+        "x": 13.1,
+        "y": -26.2,
+        "a": 1
+       },
+       {
+        "t": 0.82,
+        "x": 13.1,
+        "y": -26.2,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 4.4,
+      "do": "roll",
+      "asset": "pose/4",
+      "rest": [
+       16,
+       37.5
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": -10.5,
+        "y": 7.9,
+        "a": 1
+       },
+       {
+        "t": 0.62,
+        "x": -10.5,
+        "y": 7.9,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.0,
+      "do": "roll",
+      "asset": "tom/proof_drawer",
+      "rest": [
+       6,
+       -4
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": -130,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.4,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 0.7,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.72,
+        "x": 0,
+        "y": 0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.4,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 0.4,
+      "do": "shake",
+      "dur": 0.1,
+      "amp": 2,
+      "curve": "jolt"
+     },
+     {
+      "at": 0.7,
+      "do": "roll",
+      "asset": "tom/proof_drawer_open",
+      "rest": [
+       6,
+       -4
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 3.3,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 3.32,
+        "x": 0,
+        "y": 0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.7,
+      "do": "roll",
+      "asset": "tom/dough_balls",
+      "rest": [
+       8,
+       30
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "sx": 1,
+        "sy": 1
+       },
+       {
+        "t": 2.7,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "sx": 1.25,
+        "sy": 1.25,
+        "ease": "smooth"
+       },
+       {
+        "t": 3.3,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "sx": 1.25,
+        "sy": 1.25
+       },
+       {
+        "t": 3.32,
+        "x": 0,
+        "y": 0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 4.0,
+      "do": "roll",
+      "asset": "tom/proof_drawer",
+      "rest": [
+       6,
+       -4
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.4,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.8,
+        "x": -130,
+        "y": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 0.82,
+        "x": -130,
+        "y": 0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.7,
+      "do": "sfx",
+      "sfx": "vapor"
+     },
+     {
+      "id": "steam",
+      "at": 0.7,
+      "do": "fly",
+      "asset": "tom/proof_steam",
+      "from": "drawer_top",
+      "to": "target",
+      "arc": 30,
+      "dur": 1.15,
+      "grow": [
+       0.45,
+       1.0
+      ]
+     },
+     {
+      "at": 1.85,
+      "do": "pop",
+      "asset": "tom/proof_steam",
+      "on": "target",
+      "hold": 1.55
+     },
+     {
+      "at": 1.88,
+      "do": "paint",
+      "fx": "sizzle-wave",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.7,
+      "tint": "#ffb14a"
+     },
+     {
+      "at": 1.9,
+      "id": "hit",
+      "do": "freeze",
+      "ms": 60
+     },
+     {
+      "at": 1.9,
+      "do": "shake",
+      "dur": 0.5,
+      "amp": 4,
+      "curve": "rumble"
+     },
+     {
+      "at": 1.9,
+      "do": "punch",
+      "zoom": 1.08,
+      "on": "target",
+      "in": 0.12,
+      "hold": 0.3,
+      "out": 0.5
+     },
+     {
+      "at": 1.95,
+      "do": "status"
+     },
+     {
+      "at": 2.0,
+      "do": "words",
+      "text": "OVEN TEMP UP",
+      "where": "over:self",
+      "style": "pill",
+      "hold": 1.4
+     },
+     {
+      "at": 4.0,
+      "do": "sfx",
+      "sfx": "bump"
+     }
+    ],
+    "objects": {
+     "pose/0": {
+      "name": "clip: hook latch",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.12
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "clip: tug, rock ba",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.12
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "B: cozy sigh, hand",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.12
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "clip back: hook",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.12
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip back: stand u",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.12
+      },
+      "entry": "animatic-pose-4"
+     },
+     "tom/proof_drawer": {
+      "name": "the proofing drawe",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.55,
+       "ar": 1.0
+      },
+      "entry": "stage-tom-proof-drawer",
+      "words": "shut: a waist-high stainless steel proofing drawer with a glowing amber window and a latch handle"
+     },
+     "tom/proof_drawer_open": {
+      "name": "the proofing drawe",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.55,
+       "ar": 1.0
+      },
+      "entry": "stage-tom-proof-drawer-open",
+      "words": "sprung open: a waist-high stainless steel proofing drawer with a glowing amber window and a latch handle, warm amber light inside"
+     },
+     "tom/dough_balls": {
+      "name": "the rising dough b",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25,
+       "ar": 1.6
+      },
+      "entry": "stage-tom-dough-balls",
+      "words": "three oversized round pale dough balls"
+     },
+     "tom/proof_steam": {
+      "name": "the warm steam clo",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.9,
+       "ar": 1.4
+      },
+      "entry": "stage-tom-proof-steam",
+      "words": "a soft cosy cloud of warm white proofing steam tinged amber"
+     }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "latch": [
+     16,
+     44
+    ],
+    "drawer_top": [
+     8,
+     46
+    ]
+   },
+   "steps": [
+    {
+     "at": 0.0,
+     "do": "roll",
+     "asset": "pose/0",
+     "rest": [
+      10,
+      43.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.5,
+       "x": 7.9,
+       "y": -7.9,
+       "a": 1
+      },
+      {
+       "t": 0.52,
+       "x": 7.9,
+       "y": -7.9,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.5,
+     "do": "roll",
+     "asset": "pose/1",
+     "rest": [
+      16,
+      37.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.5,
+       "x": -13.1,
+       "y": 26.2,
+       "a": 1
+      },
+      {
+       "t": 0.52,
+       "x": -13.1,
+       "y": 26.2,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 1.0,
+     "do": "roll",
+     "asset": "pose/2",
+     "rest": [
+      6,
+      57.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.6,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 2.62,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 3.6,
+     "do": "roll",
+     "asset": "pose/3",
+     "rest": [
+      6,
+      57.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.8,
+       "x": 13.1,
+       "y": -26.2,
+       "a": 1
+      },
+      {
+       "t": 0.82,
+       "x": 13.1,
+       "y": -26.2,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 4.4,
+     "do": "roll",
+     "asset": "pose/4",
+     "rest": [
+      16,
+      37.5
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.6,
+       "x": -10.5,
+       "y": 7.9,
+       "a": 1
+      },
+      {
+       "t": 0.62,
+       "x": -10.5,
+       "y": 7.9,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.0,
+     "do": "roll",
+     "asset": "tom/proof_drawer",
+     "rest": [
+      6,
+      -4
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": -130,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 0.4,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "ease": "out"
+      },
+      {
+       "t": 0.7,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 0.72,
+       "x": 0,
+       "y": 0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.4,
+     "do": "sfx",
+     "sfx": "bump"
+    },
+    {
+     "at": 0.4,
+     "do": "shake",
+     "dur": 0.1,
+     "amp": 2,
+     "curve": "jolt"
+    },
+    {
+     "at": 0.7,
+     "do": "roll",
+     "asset": "tom/proof_drawer_open",
+     "rest": [
+      6,
+      -4
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 3.3,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 3.32,
+       "x": 0,
+       "y": 0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.7,
+     "do": "roll",
+     "asset": "tom/dough_balls",
+     "rest": [
+      8,
+      30
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "sx": 1,
+       "sy": 1
+      },
+      {
+       "t": 2.7,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "sx": 1.25,
+       "sy": 1.25,
+       "ease": "smooth"
+      },
+      {
+       "t": 3.3,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "sx": 1.25,
+       "sy": 1.25
+      },
+      {
+       "t": 3.32,
+       "x": 0,
+       "y": 0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 4.0,
+     "do": "roll",
+     "asset": "tom/proof_drawer",
+     "rest": [
+      6,
+      -4
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 0.4,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 0.8,
+       "x": -130,
+       "y": 0,
+       "a": 1,
+       "ease": "in"
+      },
+      {
+       "t": 0.82,
+       "x": -130,
+       "y": 0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.7,
+     "do": "sfx",
+     "sfx": "vapor"
+    },
+    {
+     "id": "steam",
+     "at": 0.7,
+     "do": "fly",
+     "asset": "tom/proof_steam",
+     "from": "drawer_top",
+     "to": "target",
+     "arc": 30,
+     "dur": 1.15,
+     "grow": [
+      0.45,
+      1.0
+     ]
+    },
+    {
+     "at": 1.85,
+     "do": "pop",
+     "asset": "tom/proof_steam",
+     "on": "target",
+     "hold": 1.55
+    },
+    {
+     "at": 1.88,
+     "do": "paint",
+     "fx": "sizzle-wave",
+     "on": "target",
+     "h": 0.6,
+     "dur": 0.7,
+     "tint": "#ffb14a"
+    },
+    {
+     "at": 1.9,
+     "id": "hit",
+     "do": "freeze",
+     "ms": 60
+    },
+    {
+     "at": 1.9,
+     "do": "shake",
+     "dur": 0.5,
+     "amp": 4,
+     "curve": "rumble"
+    },
+    {
+     "at": 1.9,
+     "do": "punch",
+     "zoom": 1.08,
+     "on": "target",
+     "in": 0.12,
+     "hold": 0.3,
+     "out": 0.5
+    },
+    {
+     "at": 1.95,
+     "do": "status"
+    },
+    {
+     "at": 2.0,
+     "do": "words",
+     "text": "OVEN TEMP UP",
+     "where": "over:self",
+     "style": "pill",
+     "hold": 1.4
+    },
+    {
+     "at": 4.0,
+     "do": "sfx",
+     "sfx": "bump"
+    }
+   ],
+   "objects": {
+    "pose/0": {
+     "name": "clip: hook latch",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.12
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "clip: tug, rock ba",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.12
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "B: cozy sigh, hand",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.12
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "clip back: hook",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.12
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip back: stand u",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.12
+     },
+     "entry": "animatic-pose-4"
+    },
+    "tom/proof_drawer": {
+     "name": "the proofing drawe",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.55,
+      "ar": 1.0
+     },
+     "entry": "stage-tom-proof-drawer",
+     "words": "shut: a waist-high stainless steel proofing drawer with a glowing amber window and a latch handle"
+    },
+    "tom/proof_drawer_open": {
+     "name": "the proofing drawe",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.55,
+      "ar": 1.0
+     },
+     "entry": "stage-tom-proof-drawer-open",
+     "words": "sprung open: a waist-high stainless steel proofing drawer with a glowing amber window and a latch handle, warm amber light inside"
+    },
+    "tom/dough_balls": {
+     "name": "the rising dough b",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.25,
+      "ar": 1.6
+     },
+     "entry": "stage-tom-dough-balls",
+     "words": "three oversized round pale dough balls"
+    },
+    "tom/proof_steam": {
+     "name": "the warm steam clo",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.9,
+      "ar": 1.4
+     },
+     "entry": "stage-tom-proof-steam",
+     "words": "a soft cosy cloud of warm white proofing steam tinged amber"
+    }
+   }
+  }
+ }
+}

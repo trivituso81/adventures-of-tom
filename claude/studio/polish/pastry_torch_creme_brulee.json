@@ -1,0 +1,158 @@
+{
+ "move": "pastry_torch_creme_brulee",
+ "rounds": [],
+ "animatic": [
+  {
+   "round": 1,
+   "when": "2026-12-06 11:09",
+   "changed": "first animatic of the approved sheet: the torch boxes in his clip's layer, the flame jet stretching from the nozzle to the monster over his family's heads, the spark and the sugar-glass dome on the most hurt",
+   "saw": "Tom stands still while a long pink placeholder band shoots out from his chest, across the girls' heads, to the big blue fish, which goes wide-eyed, takes a 29 and a TOASTY tag and flails, and then a glowing golden bubble forms around the girl standing beside Tom, flares white for over a second and fades as everyone settles. Tom's poses (his body is a stand-in and never moves; read from the box labels): torch at chest; squeeze, braced back; braced, torch out; torch back up; proud, torch up; torch tucked away.",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 7,
+    "L7": 6,
+    "L8": 4,
+    "L9": 5,
+    "L10": 5
+   },
+   "lowest": 4,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 4.8,
+     "why": "The first half reads: a band runs from Tom's chest to the fish's face and the fish reacts with 29 and TOASTY. The second half does not: the spark box goes only about 75 px from Tom's chest to Grace beside him, so nothing visibly links the torch to the shield, and at 4.80 the dome is a solid white ball (about 170 px wide) with Grace invisible inside it, which reads as a heal flash, not a shield around her.",
+     "fix": "Arc the golden spark up above Tom's head and down onto Grace over its 0.6 s so the trip reads, and drop the heal-cleanse flash's opacity to about half so Grace stays visible inside the dome."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.48,
+     "why": "Setup and payoff are placed right: the band grows from 1.0 s, and at 2.06 to 2.10 the camera punches in, the 29 pops and the TOASTY pill appears, with the fish flailing until about 3.0 s for room. But the fire on the fish is a patch about 120 x 70 px on its near arm and belly, smaller than its head, so the 'roaring flame engulfs the monster' half of the understatement joke does not show; the only on-screen carrier of the joke is a TOASTY pill about 20 px tall above the hat.",
+     "fix": "Scale the sizzle-wave burst so its visible fire covers the fish's whole face and chest (about 0.9 of Tom's height) and centre it where the band ends at the fish's face."
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "Beats land within about 0.1 s of the sheet: band out at 0.98, contact burst at 2.06 with the punch, TOASTY pill already up at 2.10, spark leaving with the torch-down box at 3.23 (0.13 s after the sheet's 3.1), dome at 3.84, put-away at 6.33, and the move runs 7.02 s for a 7 s Skill 3. The fish's eyes are already wide in the 1.98 frame, a little before contact, and the band holds 0.13 s past its 3.1 cut in the big capture.",
+     "fix": ""
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.48,
+     "why": "The torch box is about half Tom's height in length, the flame band is 99 px tall and spans most of the field, the dome is as tall as Tom (233 px) and the spark is 47 px: all match the sheet. The fire burst is the exception: it measures 0.67 of Tom as a canvas, but the visible flame on the fish is about 120 x 70 px, roughly 0.3 of Tom, half the chest-high size the sheet names.",
+     "fix": "Enlarge the sizzle-wave paint so the visible fire, not its canvas, is at least 0.6 of Tom's height."
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The torch box ('B: braced, torch out') sits over Tom's chin and neck, its top edge at his beard line, not at his chest where both hands would hold it. The flame band's lower edge runs across Grace's eyes, so the jet goes through her head rather than over the family's heads. The band does reach the fish's face, but the spark at 3.23 to 3.84 travels only about 75 px from Tom's chest to Grace's head right beside him, with no arc over anyone.",
+     "fix": "Move the torch box down about 40 px to Tom's chest and raise the jet's start so its lower edge clears the top of Grace's hair (about 50 px higher where it crosses her), still ending at the fish's face."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.0,
+     "why": "The torch box is correctly in front of Tom's body. But the flame band is drawn over Grace's face for 1.0 to 3.2 s, and the dome around Grace is drawn over Rose, who stands in front of and below her: at 5.00 the white ball's lower right covers Rose's head, and at 6.30 the ring still crosses the top of her hair.",
+     "fix": "Draw the dome in the layer behind Rose (and the jet behind Grace where it still crosses her after the L8 raise)."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 4.8,
+     "why": "Nothing is cut by the edge or behind a panel, and the band, burst, spark and dome each stay long enough to see. But the SHIELD pill the sheet names never appears in any frame, on Grace or on her card, so the result of the shield is not shown; and from about 4.5 to 6.0 s Grace herself is hidden inside the white-out of the dome.",
+     "fix": "Show the SHIELD pill on Grace when the dome finishes at 4.8 s (kept after the dome fades), and lower the heal-cleanse flash so she stays visible."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-06 11:21",
+   "changed": "the torch held at his chest, and the flame jet drawn behind the family standing in front of him (Grace) instead of over her face",
+   "saw": "Tom stands still while a long pink NOT FINAL flame box grows from his chest across the field to the blue fish, which gets a camera punch-in, a fire burst on its face, a 29 and a TOASTY tag and flails its arms, then a small pink spark box hops onto Grace, a golden bubble swells around her and turns into a white glare that hides her, and it fades with everyone back where they started. Tom's poses: his body is one pose throughout, 'standing, arms down' (the stand-in); the prop boxes name 'torch behind back', 'torch at chest', 'braced, torch forward', 'proud, torch upright', 'torch tucked away'.",
+   "scores": {
+    "L1": 6,
+    "L2": 7,
+    "L3": 7,
+    "L7": 7,
+    "L8": 5,
+    "L9": 6,
+    "L10": 5
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L10 under the bar two rounds running with no gain (L1 6 then 6, L10 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 4.8,
+     "why": "The first half reads plainly: a flame box from Tom's chest reaches the fish, the fish is hit in the face and a TOASTY tag appears, so 'Tom torched the fish' is clear. The second half does not read as a shield: from 4.5 s to 6.0 s Grace turns into a solid white-yellow ball (at 4.80 only her outline shows, at 5.01 she is gone), so a stranger says 'Grace got swallowed by a light', not 'Tom glazed a sugar-glass shield around her'.",
+     "fix": "Turn the paint:heal-cleanse shine (4.85 to 5.54 s) down to a thin translucent sweep, or drop it, so Grace stays visible inside an amber dome from 3.8 s to 6.3 s."
+    },
+    {
+     "id": "L2",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.52,
+     "why": "One setup and one payoff: the flame box grows from 1.03 s and touches the fish at 2.04 s, where the camera punches in, a fire burst sits on the fish's cheek, a large 29 shows above it and the TOASTY pill appears over its helmet. The fish then flails with its mouth wide open at 2.99 s, which gives about a second of room; the later shield glare at 5.01 s is the brightest and largest thing in the move and pulls the eye away from the payoff.",
+     "fix": ""
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "Every beat starts within 0.1 s of its second: torch boxes 0 to 1.04 s, flame from 1.03 s on the first frame of the braced box, hit at 2.04 s, flame off and spark out at 3.18 s with the torch-down box, dome 3.85 s, put-away 6.34 to 7.03 s, 7.02 s in all for a 7 s Skill 3. The one soft spot is 5.54 to 6.34 s, where the dome just sits and Tom's upright-torch box is held with nothing new happening.",
+     "fix": ""
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The torch boxes are about 119 px long (about half of Tom's 233 px), the flame band is 99 px tall and runs about 640 px from Tom's chest past the fish's back, the fire burst is 155 px and the dome 233 px, all easy to read at 951 x 648. The spark box is the smallest at 47 px but reads as a spot of colour next to Grace's head.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The flame band starts at the left edge of the braced torch box, which sits right on Grace's hair, and runs at the height of Grace's head, so the jet passes behind her head and looks like it comes out of it instead of going over the family. At 3.10 s the spark box sits beside Grace's head only about 60 px from the nozzle, so there is no arc over anyone, and at 4.00 s the 233 px dome centred on Grace also takes in Rose's head and shoulders, so it is unclear who is shielded.",
+     "fix": "Raise the jet's path so its lower edge clears the top of Grace's head (about 40 px higher at 951 x 648 at the nozzle end, still reaching the monster's chest), and shrink the dome to about 0.75 of Tom so it holds Grace only."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The flame band is drawn behind Grace, but the braced torch box Tom holds is drawn over the right edge of Grace's hair, although Tom stands behind her; the two disagree, and the torch should be behind her too. From 3.66 s to 6.36 s the 'proud, torch upright' box is drawn in front of Tom from his nose to his belt, covering his mouth and chin for the whole beat in which he is meant to beam at his work.",
+     "fix": "Draw the braced torch (pose/3) in the layer behind Grace, and place the upright torch of the proud pose below his chin (or beside his face) so the grin stays clear."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.01,
+     "why": "Nothing is cut by the screen edge or hidden behind a panel, but two things the sheet names are not seen: no SHIELD pill appears near Grace or on her card at any frame from 3.6 s to 7.0 s, and Grace herself disappears inside an opaque white ball at 5.01 s (washed out from about 4.5 s to 6.0 s). In the trio capture at 2.50 s the TOASTY pill is half hidden behind the top mudling's sprout during the punch-in.",
+     "fix": "Add the SHIELD pill over Grace when the dome finishes at 4.8 s, and make the shine translucent so she is visible through the dome for its whole 2.5 s."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "move": "starter_splash",
+ "rounds": [],
+ "animatic": [
+  {
+   "round": 1,
+   "when": "2026-12-06 10:50",
+   "changed": "first animatic of the approved sheet: stand-in boxes for his jar drawn in the layer his clip will be (behind his back, then in front of him), the pink boxes shaped like the planned pictures",
+   "saw": "A pink box comes out from behind the man in the navy T-shirt to his chest, then jumps to the air above and in front of his head, a second pink box leaps from there in a high arc over the lake and smacks the big blue fish in the face, the fish is splashed, squeezes its eyes shut with its mouth gaping and arms thrown out, a DRENCHED tag appears, and the box goes back to his chest and behind him while he stands still throughout. Tom's poses: body: standing, arms down (stand-in, the only body pose); pose boxes: jar behind back (0.00), jar at chest (0.25 to 0.89), jar raised overhead (0.91 to 3.23: the box sits above his head, so it reads as lifted overhead, not held out at full reach).",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 6,
+    "L7": 7,
+    "L8": 4,
+    "L9": 6,
+    "L10": 8
+   },
+   "lowest": 4,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The throw-and-splat reads: a box leaves Tom, lands on the fish's face, and the fish's drenched face and the DRENCHED tag say it got soaked. But the glob starts from a box floating above and in front of Tom's head, about 60 px above his shoulders and nowhere near his standing hands, so it reads as something launched from the sky over him, not a glob leaping out of a jar he holds out.",
+     "fix": "Lower the B: cringe, jar out box so its centre sits at shoulder height in front of Tom's chest (bottom edge near his belt, about 60 px lower than now) and start the glob from the box's top edge there."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.57,
+     "why": "The payoff lands on a hit with a camera push-in, a creamy splash over the fish's chest and the fish's big eyes-shut, mouth-wide reaction, and the fish keeps reacting (arms out, lure and coin raised) until about 3.0 s, which gives room. But at 1.57 the glob box still sits over the fish's eye and mouth on top of the splash, with the 11 inside it, so the splat frame is a box, a splash and a number stacked on the face instead of one clean burst.",
+     "fix": "End the starter glob on the frame of contact (about 1.27 s, when the splash pops) so the splash replaces it; the glob is on screen until 1.57 now."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.25,
+     "why": "The beats start at 0.00, 0.54, 1.30 and 2.90 s, the move runs 4.02 s, and the glob leaves at 0.91 s on the first frame of the full-reach box, so those hold. But the clip: jar out box is on screen only 0.00 to 0.22 s and the A: jar at chest box then holds still from 0.25 to 0.51 s, so a 1.5 s entry clip is crammed into 0.22 s (about 7 times its speed) and the jar will snap from behind his back to his chest; the glob also overlaps the splash for 0.3 s after contact.",
+     "fix": "Play the clip: jar out over 0.00 to 0.50 s (about 3 times speed) and drop the 0.26 s A: jar at chest still before the fling."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The jar box and the glob box are each 117 px tall, half of Tom's 233 px; on the big fish the glob covers its face from eye to belly, and on the small mudling (trio, 1.23 s) it is as big as the whole monster. The splash is 207 px tall (0.89 of Tom), larger than the sheet's 0.60, and reads clearly over the fish's chest.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The B: cringe, jar out box hangs from above Tom's head down to his eye line, left of his face, entirely above his shoulders, so a jar held out at full reach would sit at forehead height with arms raised, not at chest reach as the sheet says. The glob then climbs to the tree line near the top of the screen instead of shoulder height, and lands on the fish's eye and mouth while the splash pops lower, on the fish's left chest, about a box height away from where the glob landed.",
+     "fix": "Move the B box down about 60 px so the jar sits at shoulder height in front of Tom, lower the glob's arc to just above the family's heads, and aim it at the same point on the fish where the splash pops."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.0,
+     "why": "The clip: jar out box at 0.00 is drawn behind Tom's back and behind Deedee, and the jar-at-chest and fling boxes sit over Tom's shirt in front of his body, which is right. The B box's lower left corner is drawn over the top of Grace's hair, in front of her, although she stands in front of Tom; once the jar is lowered to chest reach it would sit over Grace's head and face in that layer.",
+     "fix": "Draw the B: cringe, jar out box (the full-reach jar layer) behind Grace while keeping it in front of Tom's body."
+    },
+    {
+     "id": "L10",
+     "score": 8,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.0,
+     "why": "Every named thing shows: the jar boxes, the glob in flight for 0.66 s, the splash for 0.89 s, the 11 and the DRENCHED tag; nothing is cut by a screen edge or sits behind the turn bar or the family cards. At the top of its arc the glob passes just right of the turn bar's last portrait, close but clear.",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-06 10:58",
+   "changed": "where the jar is held at full reach (lowered to shoulder height) and where the glob flies (lower arc, landing on the splash, gone on the splash frame)",
+   "saw": "Tom stands still while a pink placeholder box sits on his chest and then rises beside his head, a second placeholder box arcs from beside his head across the field into the blue fish monster's belly, a beige splash bursts over the fish with a jolt, a camera nudge and an 11, the fish throws both arms up with its eyes shut under a DRENCHED pill, and then everything settles back to the start. Tom's poses (the stand-in body never moves): 1) standing, arms down. Box labels name the planned poses: jar at chest; fling, arms forward; cringe, jar out; jar back in.",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 7,
+    "L7": 7,
+    "L8": 5,
+    "L9": 4,
+    "L10": 5
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L9 under the bar two rounds running with no gain (L1 6 then 6, L2 6 then 5, L9 6 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The throw and the splash read: a box leaves Tom, crosses the field and the fish is drenched with a jolt and a number. But for the 2.26 s the jar is held out, its box sits beside Tom's head and its lower third lies over Grace's face and hair, so the jar reads as much in front of Grace as in Tom's hands, and nothing on screen says the starter is alive (the glob leaves exactly as a thrown thing would).",
+     "fix": "Lower the 'B: cringe, jar out' box to Tom's chest height (top at about his chin), in front of his torso reaching toward the monster, so the jar clearly belongs to his hands and stays off Grace's head."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.0,
+     "why": "The payoff lands on a hit: the glob reaches the fish at 1.25 s and the splash, jolt and camera nudge come on that frame, with about 1.8 s of held room after. The setup does not read: the glob starts at 0.81 s on the full-reach frame and flies a smooth tilted arc high over the lake line, which is an ordinary throw, so the 'starter so lively it leaps out by itself' idea has nothing on screen before the line carries it.",
+     "fix": "Give the glob's path a short hop straight up out of the jar mouth (about a quarter of Tom's height, 0.1 s) before it arcs to the monster, so it leaps out on its own rather than being thrown."
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.07,
+     "why": "The beats land on their seconds within 0.05 s: jar boxes 0 to 0.49, fling box 0.49 to 0.83, glob 0.81 to 1.19 starting on the full-reach box, splash 1.25, return box at 3.07, end at 4.03 s for a 4 s Basic. The held-out box stays 2.26 s (0.81 to 3.07); it is filled by the planned line until 2.95 s, but from the splash fading at 2.08 s to 3.07 s nothing on screen moves except the fish's raised arms, and in the trio capture the splash (1.18 s) appears 0.04 s before the glob ends (1.22 s).",
+     "fix": ""
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.25,
+     "why": "The jar boxes and the glob are each 117 px, half of Tom's 233 px, and the glob box covers most of the fish's belly at contact; the splash is 203 px (0.87 of Tom) and covers the fish's chest and face. All read at this size; the 'giant jar' sits exactly at the half-height minimum, not beyond it.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.0,
+     "why": "The jar held at full reach is placed from the top of Tom's head down to his collarbone, beside his face, about 0.4 of his height above where two arms held out from the chest would put it. The glob does travel all the way and lands on the fish's middle before the splash and the arms-up reaction, but the 11 sits on top of the splash on the fish's mouth (large at 1.55 and 1.72 s) rather than clear of it.",
+     "fix": "Move the 'B: cringe, jar out' box (and the end of the fling box) down so its top is at Tom's chin and it reaches forward from his chest; start the glob's path from that box's front edge."
+    },
+    {
+     "id": "L9",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The jar-at-chest boxes (0 to 0.83 s) are drawn over Tom's torso, in front of his body, which is right. From 0.75 s to 3.07 s the fling and 'cringe, jar out' boxes are drawn in front of Grace, who stands in front of Tom: the pink box tints her forehead, eyes and hair for over two seconds.",
+     "fix": "Draw the 'B: cringe, jar out' box in Tom's layer, behind Grace (and lowered to chest height as in L8), so the jar never covers her face."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 2.0,
+     "why": "Nothing is cut by an edge or behind a panel, the glob (0.38 s) is a thing in flight, the splash stays 0.83 s, and the jar boxes follow each other with no gap. But the held jar overlaps Grace's head in both captures: drawn in the right layer, her head would hide the lower third of the jar, where its BREADY MERCURY label would be, for the whole 2.26 s hold; drawn as now, it hides her face.",
+     "fix": "Lower the held-jar box to Tom's chest so its whole face, label included, sits clear of Grace's head."
+    }
+   ]
+  }
+ ]
+}

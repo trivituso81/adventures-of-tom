@@ -1,0 +1,158 @@
+{
+ "move": "sheet_pan_bribe",
+ "rounds": [],
+ "animatic": [
+  {
+   "round": 1,
+   "when": "2026-12-06 10:56",
+   "changed": "first animatic of the approved sheet: the pan boxes in the layer his clip will be, the game's pan skidding from his release point to beside Grace's feet",
+   "saw": "A pink box at Tom's chest drops to his waist, slides left across Rose and Grace and stops on the grass beside Grace, Grace flares with a green sparkle while the camera nudges in, a small SUGAR KICK tag pops over her head, then the box vanishes and Tom, who never moved, is standing as before. Poses: standing arms down (the stand-in body for the whole move); labelled poses: pan from back, pan at chest, crouching pan push, whisper hand up, back to standing.",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 5,
+    "L7": 6,
+    "L8": 5,
+    "L9": 4,
+    "L10": 6
+   },
+   "lowest": 4,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.4,
+     "why": "What reads is 'Tom sends a thing to Grace and it heals her': the box sits on the grass just left of Grace while she glows green. The bribe and the secret do not read: the only sign of the whisper is a 37 px box beside Tom's ear, and Rose and Deedee stand idle and never look at the pan, so nothing shows that everyone can see it.",
+     "fix": "At 1.5 s turn Rose's and Deedee's heads (a look step) toward the pan so the 'everyone saw it' half of the joke is on screen while he whispers."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.48,
+     "why": "The whisper-hand box (B) is already up beside Tom's head from 0.87 s, so the payoff pose shows 0.6 s before its line instead of arriving on it. At 1.48 s the camera nudge and the bright green glow both sit on Grace at the left of the family, pulling the eye away from Tom at the moment the whisper starts; room after (2.8 to 4.2 s) is ample.",
+     "fix": "Move the camera punch from 1.4 s to the first word (1.5 s) and centre it on Tom's head, so the zoom lands on the whisper, not on the heal."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.76,
+     "why": "Beats start on their seconds (crouch 0.59, pan release 0.87, stop and glow 1.39, pill about 3.2, standing 4.21) and the move runs 5.03 s, with the pan starting only at the release. But the opening is crammed: each of the first two clip boxes is on screen about 0.29 s, so the pan-at-chest reveal (A) shows for 0.31 s, while from 2.8 to 4.21 s the whisper pose is held still with nothing happening but a 15 px pill. The later Sugar Kick moment on Tom's next turn is not in either recording.",
+     "fix": "Take about 0.5 s from the 2.8 to 4.2 s hold and give it to the opening so the pan-at-chest picture holds about 0.8 s; record and score the Sugar Kick later moment."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.4,
+     "why": "The pan box is 117 px tall, half of Tom's 233 px: as tall as Grace from shoulder to feet and about Rose's height, so it meets the minimum but is not comically giant for a 'giant' roll that everyone can obviously see, and the roll itself will fill only part of that box. The SUGAR KICK pill is about 15 px tall and 85 px wide: legible but small.",
+     "fix": "Raise the sheet pan picture to about 0.8 of Tom (taller than Grace) with the roll filling most of it."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 0.99,
+     "why": "The slid pan travels at Grace's foot line straight through Rose's head and Grace's legs at 0.99 to 1.16 s, so its path goes through two people instead of along open grass. It then stops one pan-width past Grace on the monster side, bottom on her foot line, clear of her. The held pan box at 0.00 s is centred right of Tom's torso, toward his back and over Deedee's head, and the whisper-hand box sits beside his eye and forehead, about 25 px above his mouth.",
+     "fix": "Route the slide on a floor line just below Rose's feet (in front of the family) and stop it touching Grace's shoes; shift the held-pan box left onto Tom's chest and lower the hand box to mouth level."
+    },
+    {
+     "id": "L9",
+     "score": 4,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "At 0.00 to 0.28 s the held-pan box covers Deedee's hair and face, though she stands in front of Tom (her feet lower on screen). During the slide (0.99 and 1.16 s on strip 2) the pan box is drawn over Rose's head and body and over Grace's body, though its bottom edge sits behind Rose's feet. The crouch-push box at 0.74 s is correctly in front of Tom's torso.",
+     "fix": "Draw the sliding pan behind any family member whose feet are lower on screen than the pan's bottom edge (Rose, Grace), and draw the held pan clip layer behind Deedee."
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.26,
+     "why": "The pan is on screen continuously (held 0 to 0.88 s, game pan 0.87 to 4.21 s), nothing is cut by an edge or hidden by a panel, and it stops clear of the family. But it pops off: the box is fully drawn at 3.99 s and gone at 4.26 s with no fade, and the SUGAR KICK pill is gone by 4.49 s with nothing visibly settling into Grace's status row; the heal glow does fade out.",
+     "fix": "Fade the pan out over 3.6 to 4.2 s and move the pill down into Grace's status row as it leaves."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-06 11:04",
+   "changed": "the game's pan skids along the grass behind the girls standing in front of him (a new under layer for a flying thing), so it never covers Rose or Grace",
+   "saw": "Tom stands still while a pink stand-in box at his chest drops to his shins and slides left along the grass past Rose to stop beside Grace, Grace flashes with a green glow, a small SUGAR KICK tag pops over her head, and then the box blinks out and everyone is as they started. Tom's poses: his body shows only one, standing arms down (the stand-in); the labelled poses read: pan from behind, pan at chest, crouching slide push, whisper hand up, back to standing.",
+   "scores": {
+    "L1": 5,
+    "L2": 5,
+    "L3": 5,
+    "L7": 7,
+    "L8": 6,
+    "L9": 4,
+    "L10": 5
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L3, L9, L10 under the bar two rounds running with no gain (L1 5 then 5, L3 5 then 5, L9 4 then 4, L10 6 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.4,
+     "why": "The slide and the heal read: a waist-high box travels from Tom's legs to just left of Grace and a glow covers Grace from feet to head. The secret half does not read with the sound off: the only sign of the whisper is a 37 px box beside Tom's ear, nobody else on screen is part of it, and nothing says the treat is a bribe.",
+     "fix": "Show the line as storybook words (words, style story) beside Tom's cupped hand from 1.5 to 2.8 s, so the stage whisper reads without sound."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.76,
+     "why": "The camera punch lands at 1.4 s on the pan stopping, before the first word of the line; while Tom whispers, the brightest thing on screen is the white-green glow swallowing Grace (1.4 to 2.2 s), so the eye is on her, not on him. SUGAR KICK pops at 3.0 s, about 0.2 s after the line ends, so the payoff gets no room.",
+     "fix": "Move the camera punch from 1.4 s onto the word \"others\" (about 2.5 s) and pop SUGAR KICK at 3.4 s instead of 3.0 s."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.74,
+     "why": "Beats start within 0.03 s of their marks, the pan moves only after the crouch box has dropped to Tom's shins at 0.9 s, and the move fills 5.02 s. But the whisper-hand box stays up from 0.9 to 4.2 s, 1.4 s past the end of the line, while the pan sits parked from 1.4 to 4.2 s; then the pan, the pill and the whisper all go within about 0.1 s of 4.2 s, no Sugar Kick mark stays on Grace's card at 4.99 s, and the next-turn Sugar Kick moment is not in these captures.",
+     "fix": "Start clip C (back to standing) at about 3.3 s instead of 4.2 s, and record the Sugar Kick next-turn moment so it can be scored."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.4,
+     "why": "The pan box is 117 px tall (0.50 of Tom), about three quarters of Grace's height, and reads clearly in the open grass. The glow is 225 px tall around Grace; the SUGAR KICK pill lettering is small but legible; the whisper-hand box (37 px) is hand sized.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.4,
+     "why": "The pan takes over at 0.9 s exactly where the crouch box ended at Tom's shins, slides left while rising from Tom's foot line to Grace's, overshoots about 20 px and settles, and Grace's glow rises as it stops. It stops in the open grass about 20 px to Grace's left, on the monster side, beside her rather than at her feet, so it looks parked in the field more than handed to her.",
+     "fix": "End the slide about 20 px further right and 10 px lower, so the pan's right edge sits against Grace's shoes in front of her."
+    },
+    {
+     "id": "L9",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.02,
+     "why": "While it slides (0.9 to about 1.3 s) the pan box is drawn over Rose's head and Grace's legs, though both stand nearer the camera than the pan's path. Earlier (0.0 to 0.9 s) the pan-from-behind and pan-at-chest boxes are drawn over Deedee's face and hair, though she stands in front of Tom. Drawn in front of Tom's own body is correct.",
+     "fix": "Draw the pan (the clip's pan and the game's picture) behind Rose, Grace and Deedee, in front of Tom only, until it has slid past them."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.26,
+     "why": "Nothing is cut by the screen edge or hidden by a panel; the pan is up 3.3 s, the glow 0.8 s and the SUGAR KICK pill about 1.2 s. But the pan leaves in about 0.1 s at 4.2 s, a blink, not the planned fade from 3.6 s; and from 3.0 to 4.2 s the pill's right end touches the whisper-hand box at Tom's mouth level, so it will meet the cupped hand.",
+     "fix": "Run the pan's fade over 3.6 to 4.2 s as planned, and move the SUGAR KICK pill about 15 px left so it clears the whisper-hand box."
+    }
+   ]
+  }
+ ]
+}

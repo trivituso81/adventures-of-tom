@@ -1,0 +1,1057 @@
+{
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 9.7,
+   "contact": {
+    "step": "hit"
+   },
+   "noHit": true
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 9.7,
+   "parts": [
+    {
+     "id": "stand",
+     "clip": "tom_tts_stand",
+     "budget": 2.2,
+     "at": "home",
+     "pad": 0,
+     "action": "His standing idle video while the lights go down and the cake rolls in."
+    },
+    {
+     "id": "reveal",
+     "clip": "tom_tts_reveal",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "action": "Standing to A: arms thrown open, peaking as the cake stops at 3.0 s (clip 1)."
+    },
+    {
+     "id": "present",
+     "clip": "tom_tts_present",
+     "budget": 3.9,
+     "at": "home",
+     "pad": 0,
+     "action": "A held: the showman grin through the eruption and slow motion; Cake for everyone! on the mouth swap from 5.05 s screen."
+    },
+    {
+     "id": "bow",
+     "clip": "tom_tts_bow",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "action": "A to B: the deep happy bow under STAR BAKER! (clip 2)."
+    },
+    {
+     "id": "rise",
+     "clip": "tom_tts_bow_back",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "B to A: clip 2 played backward."
+    },
+    {
+     "id": "down",
+     "clip": "tom_tts_reveal_back",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "A to standing: clip 1 played backward."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false
+   },
+   "stage": {
+    "anchors": {
+     "cake_top": [
+      163,
+      111
+     ],
+     "cake_mid": [
+      163,
+      70
+     ],
+     "grace_mid": [
+      49,
+      32
+     ],
+     "rose_mid": [
+      36,
+      -12
+     ],
+     "deedee_mid": [
+      -20,
+      8
+     ]
+    },
+    "steps": [
+     {
+      "at": 2.2,
+      "do": "roll",
+      "asset": "pose/0",
+      "rest": [
+       6,
+       50.4
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 1.0,
+        "x": 21.0,
+        "y": -10.5,
+        "a": 1
+       },
+       {
+        "t": 1.02,
+        "x": 21.0,
+        "y": -10.5,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 3.2,
+      "do": "roll",
+      "asset": "pose/1",
+      "rest": [
+       22,
+       42.4
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 3.9,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 3.92,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 7.1,
+      "do": "roll",
+      "asset": "pose/2",
+      "rest": [
+       22,
+       42.4
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 1.4,
+        "x": -10.5,
+        "y": -13.1,
+        "a": 1
+       },
+       {
+        "t": 1.42,
+        "x": -10.5,
+        "y": -13.1,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 8.5,
+      "do": "roll",
+      "asset": "pose/3",
+      "rest": [
+       14,
+       32.4
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": 10.5,
+        "y": 13.1,
+        "a": 1
+       },
+       {
+        "t": 0.62,
+        "x": 10.5,
+        "y": 13.1,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 9.1,
+      "do": "roll",
+      "asset": "pose/4",
+      "rest": [
+       22,
+       42.4
+      ],
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": -21.0,
+        "y": 0.0,
+        "a": 1
+       },
+       {
+        "t": 0.62,
+        "x": -21.0,
+        "y": 0.0,
+        "a": 0
+       }
+      ],
+      "front": "mover"
+     },
+     {
+      "at": 0.0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.5
+     },
+     {
+      "at": 0.0,
+      "do": "dim",
+      "amount": 0.5,
+      "in": 0.4
+     },
+     {
+      "at": 0.0,
+      "do": "paint",
+      "fx": "spotlight-beams",
+      "on": "self",
+      "h": 2.0,
+      "dur": 3.1,
+      "back": true,
+      "tint": "#ffd98a"
+     },
+     {
+      "at": 3.1,
+      "do": "paint",
+      "fx": "spotlight-beams",
+      "on": "self",
+      "h": 2.0,
+      "dur": 3.1,
+      "back": true,
+      "tint": "#ffd98a"
+     },
+     {
+      "at": 6.2,
+      "do": "paint",
+      "fx": "spotlight-beams",
+      "on": "self",
+      "h": 2.0,
+      "dur": 3.1,
+      "back": true,
+      "tint": "#ffd98a"
+     },
+     {
+      "at": 0.6,
+      "do": "roll",
+      "asset": "cake-cart",
+      "on": "floor",
+      "rest": [
+       0,
+       30
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": -330,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 2.4,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 7.9,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 8.7,
+        "x": -330,
+        "y": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 8.72,
+        "x": -330,
+        "y": 0,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 3.0,
+      "do": "shake",
+      "dur": 0.4,
+      "amp": 4,
+      "curve": "rumble"
+     },
+     {
+      "at": 3.0,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 3.2,
+      "do": "punch",
+      "zoom": 1.15,
+      "on": "cake_mid",
+      "in": 0.1,
+      "hold": 0.5,
+      "out": 0.6
+     },
+     {
+      "at": 3.2,
+      "do": "impact",
+      "frames": 1,
+      "style": "white"
+     },
+     {
+      "at": 3.2,
+      "do": "sfx",
+      "sfx": "fanfare"
+     },
+     {
+      "at": 3.2,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "cake_top",
+      "h": 2.5,
+      "dur": 1.5,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 3.42,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "screen_center",
+      "h": 2.0,
+      "dur": 1.28,
+      "tint": "#ffe9a0"
+     },
+     {
+      "at": 3.3,
+      "do": "slow",
+      "rate": 0.4,
+      "sec": 0.5
+     },
+     {
+      "at": 5.0,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "self",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 5.3,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "self",
+      "h": 0.9,
+      "dur": 0.8
+     },
+     {
+      "at": 5.3,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "grace_mid",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 5.6,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "grace_mid",
+      "h": 0.9,
+      "dur": 0.8
+     },
+     {
+      "at": 5.6,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "rose_mid",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 5.9,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "rose_mid",
+      "h": 0.9,
+      "dur": 0.8
+     },
+     {
+      "at": 5.9,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "deedee_mid",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 6.2,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "deedee_mid",
+      "h": 0.9,
+      "dur": 0.8
+     },
+     {
+      "at": 5.3,
+      "id": "hit",
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": 5.35,
+      "do": "status"
+     },
+     {
+      "at": 7.1,
+      "do": "words",
+      "text": "STAR BAKER!",
+      "where": "over:self",
+      "size": 2.4,
+      "hold": 2.0,
+      "style": "story",
+      "color": "#ffd84a"
+     },
+     {
+      "at": 9.3,
+      "do": "takeover",
+      "end": true,
+      "out": 0.4
+     },
+     {
+      "at": 9.3,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.4
+     }
+    ],
+    "objects": {
+     "pose/0": {
+      "name": "clip: arms open",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.14
+      },
+      "entry": "animatic-pose-0"
+     },
+     "pose/1": {
+      "name": "B: showman arms op",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.14
+      },
+      "entry": "animatic-pose-1"
+     },
+     "pose/2": {
+      "name": "clip: deep bow",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.14
+      },
+      "entry": "animatic-pose-2"
+     },
+     "pose/3": {
+      "name": "clip back: rise",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.14
+      },
+      "entry": "animatic-pose-3"
+     },
+     "pose/4": {
+      "name": "clip back: arms do",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.14
+      },
+      "entry": "animatic-pose-4"
+     },
+     "cake-cart": {
+      "name": "the three-tier cak",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 1.4,
+       "ar": 0.9
+      },
+      "entry": "vfx-cake-cart",
+      "words": "a towering three-tier cake on a brass cart, pink, cream and blue, sugar flowers, three sparklers fizzing"
+     },
+     "tom/cake_slice": {
+      "name": "the cake slices",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.3,
+       "ar": 1.2
+      },
+      "entry": "stage-tom-cake-slice",
+      "words": "a fat slice of pink, cream and blue layer cake"
+     }
+    }
+   }
+  },
+  "stage": {
+   "anchors": {
+    "cake_top": [
+     163,
+     111
+    ],
+    "cake_mid": [
+     163,
+     70
+    ],
+    "grace_mid": [
+     49,
+     32
+    ],
+    "rose_mid": [
+     36,
+     -12
+    ],
+    "deedee_mid": [
+     -20,
+     8
+    ]
+   },
+   "steps": [
+    {
+     "at": 2.2,
+     "do": "roll",
+     "asset": "pose/0",
+     "rest": [
+      6,
+      50.4
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 1.0,
+       "x": 21.0,
+       "y": -10.5,
+       "a": 1
+      },
+      {
+       "t": 1.02,
+       "x": 21.0,
+       "y": -10.5,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 3.2,
+     "do": "roll",
+     "asset": "pose/1",
+     "rest": [
+      22,
+      42.4
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 3.9,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 3.92,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 7.1,
+     "do": "roll",
+     "asset": "pose/2",
+     "rest": [
+      22,
+      42.4
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 1.4,
+       "x": -10.5,
+       "y": -13.1,
+       "a": 1
+      },
+      {
+       "t": 1.42,
+       "x": -10.5,
+       "y": -13.1,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 8.5,
+     "do": "roll",
+     "asset": "pose/3",
+     "rest": [
+      14,
+      32.4
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.6,
+       "x": 10.5,
+       "y": 13.1,
+       "a": 1
+      },
+      {
+       "t": 0.62,
+       "x": 10.5,
+       "y": 13.1,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 9.1,
+     "do": "roll",
+     "asset": "pose/4",
+     "rest": [
+      22,
+      42.4
+     ],
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.6,
+       "x": -21.0,
+       "y": 0.0,
+       "a": 1
+      },
+      {
+       "t": 0.62,
+       "x": -21.0,
+       "y": 0.0,
+       "a": 0
+      }
+     ],
+     "front": "mover"
+    },
+    {
+     "at": 0.0,
+     "do": "takeover",
+     "bars": 0.12,
+     "in": 0.5
+    },
+    {
+     "at": 0.0,
+     "do": "dim",
+     "amount": 0.5,
+     "in": 0.4
+    },
+    {
+     "at": 0.0,
+     "do": "paint",
+     "fx": "spotlight-beams",
+     "on": "self",
+     "h": 2.0,
+     "dur": 3.1,
+     "back": true,
+     "tint": "#ffd98a"
+    },
+    {
+     "at": 3.1,
+     "do": "paint",
+     "fx": "spotlight-beams",
+     "on": "self",
+     "h": 2.0,
+     "dur": 3.1,
+     "back": true,
+     "tint": "#ffd98a"
+    },
+    {
+     "at": 6.2,
+     "do": "paint",
+     "fx": "spotlight-beams",
+     "on": "self",
+     "h": 2.0,
+     "dur": 3.1,
+     "back": true,
+     "tint": "#ffd98a"
+    },
+    {
+     "at": 0.6,
+     "do": "roll",
+     "asset": "cake-cart",
+     "on": "floor",
+     "rest": [
+      0,
+      30
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "x": -330,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 2.4,
+       "x": 0,
+       "y": 0,
+       "a": 1,
+       "ease": "out"
+      },
+      {
+       "t": 7.9,
+       "x": 0,
+       "y": 0,
+       "a": 1
+      },
+      {
+       "t": 8.7,
+       "x": -330,
+       "y": 0,
+       "a": 1,
+       "ease": "lin"
+      },
+      {
+       "t": 8.72,
+       "x": -330,
+       "y": 0,
+       "a": 0
+      }
+     ]
+    },
+    {
+     "at": 3.0,
+     "do": "shake",
+     "dur": 0.4,
+     "amp": 4,
+     "curve": "rumble"
+    },
+    {
+     "at": 3.0,
+     "do": "sfx",
+     "sfx": "bump"
+    },
+    {
+     "at": 3.2,
+     "do": "punch",
+     "zoom": 1.15,
+     "on": "cake_mid",
+     "in": 0.1,
+     "hold": 0.5,
+     "out": 0.6
+    },
+    {
+     "at": 3.2,
+     "do": "impact",
+     "frames": 1,
+     "style": "white"
+    },
+    {
+     "at": 3.2,
+     "do": "sfx",
+     "sfx": "fanfare"
+    },
+    {
+     "at": 3.2,
+     "do": "paint",
+     "fx": "detonation-pops",
+     "on": "cake_top",
+     "h": 2.5,
+     "dur": 1.5,
+     "tint": "#ffd34a"
+    },
+    {
+     "at": 3.42,
+     "do": "paint",
+     "fx": "detonation-pops",
+     "on": "screen_center",
+     "h": 2.0,
+     "dur": 1.28,
+     "tint": "#ffe9a0"
+    },
+    {
+     "at": 3.3,
+     "do": "slow",
+     "rate": 0.4,
+     "sec": 0.5
+    },
+    {
+     "at": 5.0,
+     "do": "fly",
+     "asset": "tom/cake_slice",
+     "from": "cake_mid",
+     "to": "self",
+     "arc": 50,
+     "spin": 0.5,
+     "dur": 0.3
+    },
+    {
+     "at": 5.3,
+     "do": "paint",
+     "fx": "heal-cleanse",
+     "on": "self",
+     "h": 0.9,
+     "dur": 0.8
+    },
+    {
+     "at": 5.3,
+     "do": "fly",
+     "asset": "tom/cake_slice",
+     "from": "cake_mid",
+     "to": "grace_mid",
+     "arc": 50,
+     "spin": 0.5,
+     "dur": 0.3
+    },
+    {
+     "at": 5.6,
+     "do": "paint",
+     "fx": "heal-cleanse",
+     "on": "grace_mid",
+     "h": 0.9,
+     "dur": 0.8
+    },
+    {
+     "at": 5.6,
+     "do": "fly",
+     "asset": "tom/cake_slice",
+     "from": "cake_mid",
+     "to": "rose_mid",
+     "arc": 50,
+     "spin": 0.5,
+     "dur": 0.3
+    },
+    {
+     "at": 5.9,
+     "do": "paint",
+     "fx": "heal-cleanse",
+     "on": "rose_mid",
+     "h": 0.9,
+     "dur": 0.8
+    },
+    {
+     "at": 5.9,
+     "do": "fly",
+     "asset": "tom/cake_slice",
+     "from": "cake_mid",
+     "to": "deedee_mid",
+     "arc": 50,
+     "spin": 0.5,
+     "dur": 0.3
+    },
+    {
+     "at": 6.2,
+     "do": "paint",
+     "fx": "heal-cleanse",
+     "on": "deedee_mid",
+     "h": 0.9,
+     "dur": 0.8
+    },
+    {
+     "at": 5.3,
+     "id": "hit",
+     "do": "sfx",
+     "sfx": "heal"
+    },
+    {
+     "at": 5.35,
+     "do": "status"
+    },
+    {
+     "at": 7.1,
+     "do": "words",
+     "text": "STAR BAKER!",
+     "where": "over:self",
+     "size": 2.4,
+     "hold": 2.0,
+     "style": "story",
+     "color": "#ffd84a"
+    },
+    {
+     "at": 9.3,
+     "do": "takeover",
+     "end": true,
+     "out": 0.4
+    },
+    {
+     "at": 9.3,
+     "do": "dim",
+     "amount": 0,
+     "out": 0.4
+    }
+   ],
+   "objects": {
+    "pose/0": {
+     "name": "clip: arms open",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.14
+     },
+     "entry": "animatic-pose-0"
+    },
+    "pose/1": {
+     "name": "B: showman arms op",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.14
+     },
+     "entry": "animatic-pose-1"
+    },
+    "pose/2": {
+     "name": "clip: deep bow",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.14
+     },
+     "entry": "animatic-pose-2"
+    },
+    "pose/3": {
+     "name": "clip back: rise",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.14
+     },
+     "entry": "animatic-pose-3"
+    },
+    "pose/4": {
+     "name": "clip back: arms do",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.14
+     },
+     "entry": "animatic-pose-4"
+    },
+    "cake-cart": {
+     "name": "the three-tier cak",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 1.4,
+      "ar": 0.9
+     },
+     "entry": "vfx-cake-cart",
+     "words": "a towering three-tier cake on a brass cart, pink, cream and blue, sugar flowers, three sparklers fizzing"
+    },
+    "tom/cake_slice": {
+     "name": "the cake slices",
+     "kind": "prop",
+     "bg": "alpha",
+     "size": {
+      "h": 0.3,
+      "ar": 1.2
+     },
+     "entry": "stage-tom-cake-slice",
+     "words": "a fat slice of pink, cream and blue layer cake"
+    }
+   }
+  }
+ }
+}

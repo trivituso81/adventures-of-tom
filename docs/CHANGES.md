@@ -96,6 +96,18 @@ Card c-polishloop6. Tom changed all six cards (t-polish6-1 to t-polish6-6), each
 - **Pictures:** batch-03 in `data/studio-requests.json`, 29 pictures of Tom and 8 things the game draws, $0.04 each (about $1.48, cap $1.63), on Tom card t-polish6-pics. Clips and cut-outs (22, about $7.92) come on the next card after the pictures are checked. Nothing was paid.
 - Tests: `beatsheet.py check` on all six, `eye.py check`, `loop_test.py`, `kit_test.py`, `board_check.py`, `studiogen.py --check`, `board_studio_test.py`, `smoke.py` (only the tag bump left, done by ship.py).
 
+## polishloop7c (2026-12-06): Star Baker's free stand-in pass in real fights, all six stopped; the Vibe's 27 pictures on one priced card
+
+Card c-polishloop7. Tom approved all six Star Baker sheets on 2026-12-06 02:01; this is the free staging pass (animatic) of polish-loop.md section 4, at 951 x 648 only. Nothing was paid.
+
+- **The pass:** each move a draft move file (`claude/studio/drafts/<move>.draft.json`), recorded in real Battle Lab fights against one big monster and three small ones, a fresh critic on the staging lines each round, one free change between rounds. All six STOPPED at round 2 on the stop-loss. Lowest after round 2: Starter Splash 4, Sheet-Pan Bribe 4, Proofing-Drawer Warmth 6 (five lines at 7 or more), Pastry-Torch Creme Brulee 5, Five-Hundred-Degree Boule 3, Three-Tier Showstopper Cake 5. Logs in `claude/studio/polish/`, table and findings in polish-loop.md section 10.
+- **Main finding:** in the reel's formation Grace stands where Tom's arms reach, her head at his chest, and Tom is drawn after her and Deedee, so a big prop at his chest or at reach crosses her head or face (the Bag Bash finding again). It needs Tom's word before wiring; not changed here.
+- **Engine (free):** an object's `size.ar` shapes the pink NOT FINAL box of a picture not made yet; `under: true` on a fly, drop, cross or pop step draws its thing behind the people; anchor `target_feet`; while an assembly's clips are not baked its stand-in row keeps `timing.spark: false` (no square burst in an animatic). docs/MOVE_FILES.md "`under`, `size.ar`, `target_feet`". Schema in `tools/movebench/schema.py`.
+- **Tool:** the critic's animatic brief (`tools/polish/loop.py`) now says the mover's body is his standing video and how to read the pose labels on the prop boxes.
+- **Measured, not fixed:** on the two-processor test box the first draw of a monster's hit video stalls the page about 0.12 s, so hits show late in recordings (finding 2).
+- **For Tom:** t-polish7-pics, one button, 27 pictures (18 of Tom, 9 things the game draws), about $1.08, batch-04 in `data/studio-requests.json`. Clips and cut-outs (13, about $4.68) come on the next priced card after a critic checks the pictures. The ledger rows of the six moves say animatic stopped.
+- **Tests:** `eye.py check`, `loop_test.py`, `beatsheet.py check` on all six sheets, `kit_test.py`, `board_check.py`, `studiogen.py --check`, and `smoke.py` (the only failure was the tags this push bumps).
+
 ## polishloop7b (2026-12-06): Star Baker's six beat sheets rewritten from Tom's notes and approved; next is the free staging pass
 
 Card c-polishloop7. Tom (02:01, one note for all six): "Hold the current Star Baker beat sheets until you apply this golden rule and the targeted fixes below, then go ahead with the free stand-in staging pass across all 6 moves (still $0 paid spend until the Vibe card)." Nothing was made or paid for, and no game file changed.

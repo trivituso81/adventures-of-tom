@@ -74,6 +74,7 @@ function msStageRow0(id) {
   if(nobody) R.nobody=true;
   if(name) { if(t.noHit) { R.hit='late'; R.late=name; } else R.hit=name; }
   const alt=msAssemblyRow(s); if(alt) R.alt=alt;
+  if(alt&&alt.timing&&alt.timing.spark===false) R.timing={spark:false};   // polishloop7c: while the assembly's clips are not baked (an animatic), the stand-in row keeps the move's own hit look: no square burst when the assembly turns it off (rule E36)
   MS_ROWS.set(s,R); return R;
 }
 // The spec ids that have a stage, in the table's order.
