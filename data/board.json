@@ -21327,7 +21327,7 @@
    "id": "c-radialstory1",
    "tag": "radialstory1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial battle menu in every regular-game fight",
    "next": "Shipped radialstory1: every regular-game fight (map monsters, bosses, scene fights) now shows the radial battle menu on wide screens (Duo unfolded sideways, desktop); upright phones keep the storybook menu. Next: Tom plays it (card t-radialstoryplay).",
@@ -21355,9 +21355,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialstory1: story fights carry cfg.radial and the radial gate no longer needs cfg.lab (engine/b3-story.js, b3-radial.js, b3-radial-dt.js). New test tools/radialstory_test.py passes at 951x648 and 1440x900 (first menu, Moves, Items over the real bag, Escape allowed or greyed, a move used, fight played out) and upright keeps the storybook menu; radial_test, battlecmd_test, doubleteam_test, winitem_test pass. b3_story_test (6) and learnup_test (2) fail the same way on main before this change. Call made: wide screens only, as in the Lab, because the radial design needs the width."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialstory1: the radial battle menu in every regular-game fight"
     }
    ],
-   "after": "t-radialstoryplay"
+   "after": "t-radialstoryplay",
+   "done": "2026-12-05"
   },
   {
    "id": "t-radialstoryplay",
@@ -21466,6 +21471,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEUJ453hVnbjWx2YVg",
+   "title": "Radial battle menu in every regular-game fight",
+   "first": "2026-12-05T22:02:17-08:00",
+   "last": "2026-12-05T22:42:37-08:00",
+   "tags": [
+    "radialstory1"
+   ],
+   "cards": [
+    "c-radialstory1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCiSYuXfDsd6GR4fnr",
    "title": "Battle screen: slim HP frame, instant HP drop, victory card",
    "first": "2026-12-05T22:22:38-08:00",
@@ -21475,16 +21492,6 @@
    ],
    "cards": [
     "c-battlefix1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEUJ453hVnbjWx2YVg",
-   "title": "Radial battle menu in every regular-game fight",
-   "first": "2026-12-05T22:02:17-08:00",
-   "last": "2026-12-05T22:02:17-08:00",
-   "tags": [],
-   "cards": [
-    "c-radialstory1"
    ]
   },
   {
@@ -26164,30 +26171,6 @@
    "cards": [
     "c-b3look"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDCUGBdteWCXYuvoFF",
-   "title": "Fix: Play chapter 2 on your phone and report",
-   "first": "2026-11-22T06:11:08Z",
-   "last": "2026-11-22T06:27:20Z",
-   "tags": [
-    "fix-ch2play"
-   ],
-   "cards": [
-    "c-fix-ch2play"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGrGSmtZLXkQTJ3Uax",
-   "title": "Fix: Play the whole new menu on the Duo and iPhone",
-   "first": "2026-11-22T06:24:26Z",
-   "last": "2026-11-22T06:24:26Z",
-   "tags": [
-    "fix-menu4play"
-   ],
-   "cards": [
-    "c-fix-menu4play"
-   ]
   }
  ],
  "seen": {
@@ -26341,8 +26324,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "7a858d51e138ce00733999cc3089223027af3dac",
- "synced_at": "2026-12-06T06:23:27+00:00",
+ "synced": "593edd56648111ed85f7e0cd981a0b9133881a6d",
+ "synced_at": "2026-12-06T06:42:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
