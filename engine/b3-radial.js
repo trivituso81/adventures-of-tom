@@ -22,10 +22,10 @@
 const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:84,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialfix3';
+const B3R_V='radialfix4';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
-const B3R3={stars:5,S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,4,122,118],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
+const B3R3={stars:5,S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,4,122,118],ovp:[115,4,420,118],long:[91,830],short:[62,310],side:[110,420]};
 // The well's colour per flavor (manifest palette: racket purple, razzle gold, the red of Clobber, the green of Support; Sizzle and Drench added in the same weight)
 const B3R_FC={cmd:'#2E3358',off:'#A9A6A2'};   // the command well and the grey well (the flavor wells are B3R_FX, radialmenu7)
 const B3R_LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
@@ -35,7 +35,7 @@ const B3R_FL={clobber:'fl-clobber',sizzle:'fl-sizzle',drench:'fl-drench',razzle:
 const B3R_TGT={foe:'One foe',ally:'One family member',family:'One family member',self:'Self',random_foes:'Random foes',all_foes:'All foes',ko_ally:'A knocked-out member',
   adjacent_allies:'The members beside',field:'The whole field',ally_pair:'Two family members',family_or_ko:'One family member',foe_row:'Enemy row',either:'Anyone',foe_front:'Front row',whole_family:'Whole family'};
 const B3R_W={main:'Main Vibe',minor:'Minor Vibe',any:'Anytime',locked:'Unlocks at Rank {n}',trig:'Triggers',on:'on',over:'Overpep Upgrade',overOn:'Overpep is ON',ovt:'Overpep',ovtOn:'Overpep on: the next move you tap gets +{n} Pep of power',ovtOff:'Overpep off',
-  tapUse:'Tap the move to use it',turn:"{n}'s Turn!",abil:'Abilities',composure:'−{n} Composure',rec:'{n}t Rec'};
+  tapUse:'Tap the move to use it',runBoss:'Not from a boss',runNo:'Not this fight',turn:"{n}'s Turn!",abil:'Abilities',composure:'−{n} Composure',rec:'{n}t Rec'};
 
 const b3rSent=t=>{ t=String(t||''); t=t[0]?t[0].toUpperCase()+t.slice(1):t; return /[.!?]$/.test(t)?t:t+'.'; };
 const b3rImg=f=>B3R_ART+f+'.webp?v='+B3R_V;
@@ -91,13 +91,16 @@ function b3rPlaceHalo(u,fa,g) {
   B3RAD.halo={key:u.key,x:(Bb.left+(fa.cx-w/2)*z-C.left)*sx,y:(Bb.top+(fa.feet-h*.52)*z-C.top)*sy,w:w*z*sx,h:h*z*sy};
 }
 const B3R_HALO_AR=233/640;   // the baked picture's height over its width
+// radialfix4 (Tom 12-05 16:06: "why is there a circle cut out of the glowing spot that Tom is standing on? it should be the original image i provided you and that's
+// it"): the acting member's own ground shadow was drawn over the halo, darkening its middle. While the halo shows, that member draws no ground shadow.
+function b3rHaloUnder(u) { const H=B3RAD.halo; return !!(H&&u&&B3.active&&battle.state==='command'&&B3.actor===u&&H.key===u.key); }
 function b3rDrawHalo(t) {
   const H=B3RAD.halo; if(!H||!B3.active||battle.state!=='command'||!B3.actor||H.key!==B3.actor.key||!B3R_HALO.complete||!B3R_HALO.naturalWidth) return;
   const sm=gfx.imageSmoothingEnabled; gfx.save(); gfx.imageSmoothingEnabled=true; gfx.globalAlpha=.82+.18*Math.sin(t*3.4); gfx.drawImage(B3R_HALO,H.x,H.y,H.w,H.h); gfx.restore(); gfx.imageSmoothingEnabled=sm;
 }
 // Every graphic of the menu is asked for once, when the menu is first made, so no pill or card is drawn before its picture has arrived.
 const B3R_FILES=['card-frame','card-well','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
-const B3R3_FILES=['tile-glow','plate','strip','header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','fx-clobber','fx-sizzle','fx-drench','fx-razzle','fx-racket','fx-heal','fx-buffs','fx-debuffs','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
+const B3R3_FILES=['bracket-side','tile-glow','plate','strip','header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','fx-clobber','fx-sizzle','fx-drench','fx-razzle','fx-racket','fx-heal','fx-buffs','fx-debuffs','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
 function b3rPreload() { B3RAD.pre=B3R_FILES.map(f=>{ const im=new Image(); im.src=b3rImg(f); return im; }).concat(B3R3_FILES.map(f=>{ const im=new Image(); im.src=b3r3Img(f); return im; })); }
 // Tap and hold: a press on a move pill that lasts B3RAD_HOLD ms (and does not slide away) opens its card; the click that follows that press is swallowed.
 function b3rWireHold(el) {
@@ -239,7 +242,9 @@ function b3rCard(x,u,have,cols) {
 const B3R_CMDIC={moves:'abilities',combo:'combo',items:'items',guard:'guard',run:'escape'};
 function b3rCmdPill(k,i) {
   const W=B3_FORECAST,st=b3CmdState(k),hi=B3.cmdSel===i&&B3.keys,rc=b3pOn()?(b3Rec()||null):null,recK=rc?(String(rc.skill).indexOf('ruckus:')===0?'combo':'moves'):null;
-  const sub=!st.ok?'<i class="why">'+btEsc(b3rSent(st.why))+'</i>':recK===k?'<i class="why rec">'+btEsc(W.recTag)+'</i>':'';
+  // radialfix4 (Tom: "the Escape submessage needs to be changed to something that will fit"): the radial menu's own short reasons for Escape
+  const why=st.why===W.canRunBoss?B3R_W.runBoss:st.why===W.canRunNo?B3R_W.runNo:st.why;
+  const sub=!st.ok?'<i class="why">'+btEsc(b3rSent(why))+'</i>':recK===k?'<i class="why rec">'+btEsc(W.recTag)+'</i>':'';
   return '<div class="rp one cmd k-'+k+' '+(st.ok?'normal':'disabled off')+(hi?' hi':'')+'" data-cmd="'+k+'" role="button"'+(st.ok?'':' aria-disabled="true"')+' aria-label="'+btEsc(k==='moves'?B3R_W.abil:W.cmd[k])+'">'
     +b3rTile(st.ok?'normal':'disabled',[st.ok?B3R_FC.cmd:B3R_FC.off])
     +'<span class="wl"><img class="cr ci" src="'+b3r3Img('ic-'+B3R_CMDIC[k])+'" alt=""></span><span class="nm"><b>'+btEsc(k==='moves'?B3R_W.abil:W.cmd[k])+'</b>'+sub+'</span><span class="cp"><img class="cr chev" src="'+b3r3Img('ic-chevron')+'" alt=""></span></div>';
@@ -294,7 +299,11 @@ function b3rBracket(L,right,fa) {
   const xs=L.rows.map(o=>o.x),ends=Math.max(xs[0],xs[n-1]);
   let x;
   if(!right) x=Math.min(...xs)-ww*.55;   // the bulge sits a little left of the column's farthest-out tile; the tips reach the end tiles
-  else x=Math.max(...L.rows.map(o=>o.x))+B3RAD.PW+2;   // radialfix1: the flipped bracket's tips sit just right of the farthest tile end, clear of the tiles
+  else {   // radialfix4 (Tom 12-05 16:06: "the radial right facing the character line needs to be swapped for the smaller one"): his short arc, two thirds of the
+    // column's height, centred on it, flipped like the long one was, just right of the farthest tile end
+    const sh=hh*.66,sw=B3R3.side[0]*sh/B3R3.side[1];
+    return '<img class="brk flip" src="'+b3r3Img('bracket-side')+'" alt="" style="left:'+(Math.max(...L.rows.map(o=>o.x))+B3RAD.PW+2)+'px;top:'+(L.y0-5+(hh-sh)/2)+'px;width:'+sw+'px;height:'+sh+'px">';
+  }
   return '<img class="brk'+(right?' flip':'')+'" src="'+b3r3Img('bracket-'+k)+'" alt="" style="left:'+x+'px;top:'+(L.y0-5)+'px;width:'+ww+'px;height:'+hh+'px">';
 }
 

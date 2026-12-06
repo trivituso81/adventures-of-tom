@@ -147,6 +147,20 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialfix4 (2026-12-05): the halo shows whole, a short Escape reason, the small arc on the right, a smaller Back arrow and Overpep word
+
+Card c-radialfix4. Tom (16:06 and 16:08), each note and what changed:
+
+| Note | Now |
+|---|---|
+| A circle cut out of the glowing spot under Tom | It was the acting member's own ground shadow, drawn over the halo. While the halo shows, that member draws no ground shadow, so the halo is your picture and nothing else (`b3rHaloUnder`, the member's shadow line in `b3DrawMember`, engine/b3-play.js). |
+| Escape reason did not fit | The first menu says "Not from a boss." ("Not this fight." in a fight with no running); other screens keep their wording. |
+| Right arc facing the member | Your short arc from the rings-and-arcs picture (`bracket-side.webp`, cut by `side_arc` in `tools/radial/bake_v3.py`), two thirds of the column's height, centred on it, on both menus. |
+| Back arrow still too large (16:08) | 15% smaller again (19.9 px). |
+| Overpep word still too large (16:08) | 14 px, with a little more room on its left. |
+
+- **Tests.** `python3 tools/radial_test.py` passes at 951 x 648 and 1440 x 900. Looked at both menus at the Duo size, with Escape greyed for a boss and a close crop of the halo. `python3 tools/smoke.py`.
+
 ## radialfix3 (2026-12-05): emblems and plate borders in the tiles' cream, stars by real Rank, the gold glow moved from the Basic to Overpep tiles
 
 Card c-radialfix3. Tom (15:48), each note and what changed:
