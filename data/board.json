@@ -20862,7 +20862,7 @@
       "secs": 1.625,
       "w": 768,
       "h": 1344,
-      "fps": 24.0,
+      "fps": 24,
       "frames": 39,
       "why": "",
       "at": "2026-12-06T03:54:38Z",
@@ -20889,7 +20889,7 @@
       "secs": 1.625,
       "w": 768,
       "h": 1344,
-      "fps": 24.0,
+      "fps": 24,
       "frames": 39,
       "why": "",
       "at": "2026-12-06T03:54:51Z",
@@ -20907,7 +20907,7 @@
       "settings": {
        "resolution": "768P",
        "prompt_expansion_mode": "disabled",
-       "duration": 2.0,
+       "duration": 2,
        "seed": 1
       },
       "seed": 1,
@@ -20916,7 +20916,7 @@
       "secs": 2.333,
       "w": 1152,
       "h": 768,
-      "fps": 24.0,
+      "fps": 24,
       "frames": 56,
       "why": "",
       "at": "2026-12-06T03:55:01Z",
@@ -20934,7 +20934,7 @@
       "settings": {
        "resolution": "768P",
        "prompt_expansion_mode": "disabled",
-       "duration": 1.0,
+       "duration": 1,
        "seed": 1
       },
       "seed": 1,
@@ -20943,7 +20943,7 @@
       "secs": 1.625,
       "w": 1152,
       "h": 768,
-      "fps": 24.0,
+      "fps": 24,
       "frames": 39,
       "why": "",
       "at": "2026-12-06T03:55:12Z",
@@ -20970,7 +20970,7 @@
       "secs": 1.625,
       "w": 768,
       "h": 1248,
-      "fps": 24.0,
+      "fps": 24,
       "frames": 39,
       "why": "",
       "at": "2026-12-06T03:55:23Z",
@@ -20997,7 +20997,7 @@
       "secs": 1.625,
       "w": 1152,
       "h": 768,
-      "fps": 24.0,
+      "fps": 24,
       "frames": 39,
       "why": "",
       "at": "2026-12-06T03:55:35Z",
@@ -21449,7 +21449,7 @@
    "id": "c-levelup1",
    "tag": "levelup1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Level-up sequence on the victory card",
@@ -21470,11 +21470,16 @@
     {
      "d": "2026-12-05",
      "t": "Created from Tom's request in chat (12-05 22:39). Not started."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-06T06:50:11.717Z"
     }
    ],
    "chat": {
     "url": "",
-    "opening": "\"i approve full repo access to assess this need and next steps: i want to introduce level up animations.\""
+    "opening": "pasted by Tom from the board"
    }
   },
   {
