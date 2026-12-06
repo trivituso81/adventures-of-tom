@@ -21821,6 +21821,10 @@
     {
      "d": "2026-12-05",
      "t": "Part shipped work (polishloop6a): six beat sheets in claude/studio/beats/ (controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on with its counter, konami_code), each FAILS: []; six numbered decide cards t-polish6-1 to t-polish6-6 for Tom, Go or Change it. Every line is a draft. Pictures and clips for the whole Vibe come to about $7.29 on later priced cards. The ledger rows stay as they were until his Go."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop6a: Gamer Geek's six beat sheets, one card per move for Tom; nothing in the game changed"
     }
    ],
    "prompt": {
@@ -22028,6 +22032,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDqz1MJG2QG9geSEo8",
+   "title": "Gamer Geek: beat sheets, then the polish loop",
+   "first": "2026-12-05T23:04:32-08:00",
+   "last": "2026-12-05T23:15:40-08:00",
+   "tags": [
+    "polishloop6a"
+   ],
+   "cards": [
+    "c-polishloop6"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFu3MbrFWV5J553WYi",
    "title": "Level-up beats for nine people and a plan page",
    "first": "2026-12-05T22:53:58-08:00",
@@ -22041,16 +22057,6 @@
     "c-levelup-pilot",
     "t-levelup-beats",
     "c-victoryswap"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDqz1MJG2QG9geSEo8",
-   "title": "Gamer Geek: beat sheets, then the polish loop",
-   "first": "2026-12-05T23:04:32-08:00",
-   "last": "2026-12-05T23:04:32-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop6"
    ]
   },
   {
@@ -26891,8 +26897,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "469e99038ec43ad4870f972cd4ce08e12bad78ba",
- "synced_at": "2026-12-06T07:14:46+00:00",
+ "synced": "82281f554c553b52a642246db564adadd069e348",
+ "synced_at": "2026-12-06T07:15:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
