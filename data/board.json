@@ -20481,6 +20481,33 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47602508581",
      "n": 1,
      "est": 0.04
+    },
+    "jobs": {
+     "14": {
+      "n": 14,
+      "name": "studio-prop-car-tomout",
+      "step": "pictures",
+      "rev": 2,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab54865/aSL508IN0QjsFp2bf3MUY_2ENzgMCU.png",
+      "file": "results/batch-02/studio-prop-car-tomout.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "3:2",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 1264,
+      "h": 848,
+      "why": "",
+      "at": "2026-12-06T03:18:14Z",
+      "charged": true
+     }
     }
    },
    "history": [
