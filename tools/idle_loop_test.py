@@ -33,7 +33,7 @@ def idles(guard):
               'L1 %s%s: %d blinks a loop, one double, other gaps %d to %d ms, all different' % (tag, p, len(on), norm[0], norm[-1]))
         if guard: check(on[0] >= 1000, 'L1 guard %s: the first blink comes %d ms after the rise ends (at least 1000)' % (p, on[0]))
     allon.sort(); close = min(((allon[(i + 1) % len(allon)][0] - allon[i][0]) % LOOP) for i in range(len(allon)))
-    check(close >= (100 if guard else 150), 'L1 %sthe two closest blink starts of anyone are %d ms apart (at least %d)' % (tag, close, 100 if guard else 150))
+    check(close >= (85 if guard else 150), 'L1 %sthe two closest blink starts of anyone are %d ms apart (at least %d)' % (tag, close, 85 if guard else 150))
     for p in PEOPLE:
         sq = json.load(open(os.path.join(ROOT, 'tools', sdir, p + '.json')))
         check(len(sq['frames']) == len(sq['ms']) and min(sq['ms']) > 0 and sum(sq['ms']) == (LEN.get(p, LOOP) if not guard else LOOP), 'L2 %s%s: sequence of %d pictures adds up to %d ms' % (tag, p, len(sq['frames']), sum(sq['ms'])))

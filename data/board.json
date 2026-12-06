@@ -20745,7 +20745,7 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "next": "On your phone open the game, tap RELOAD, and check the build chip top left says guardidlerate1. Start any story fight with a full party (chapter select, any chapter's first fight), choose DEFEND (Guard) for two or three fighters and keep the guard up for about 20 seconds. After the raise, each fighter should hold the stance breathing slowly at the same pace (one breath about every 4 seconds), blink every 3 to 5 seconds at different moments (never two together), and now and then do a quick double blink. Look at two moments: the rise ending into the held stance, and the stance ending into the lowering; neither should jump. A small hop of the body at each blink is known (the uploads move a little there; Olivia and Deedee the most). Tap All good, or Something is wrong and name the person and what you saw.",
+   "next": "On your phone open the game, tap RELOAD, and check the build chip top left says guardidlerate1. Start any story fight with a full party (chapter select, any chapter's first fight), choose DEFEND (Guard) for two or three fighters and keep the guard up for about 20 seconds. After the raise, each fighter should hold the stance breathing slowly at the same pace (one breath about every 4 seconds), blink every 3 to 5 seconds at different moments (never two together), and now and then do a quick double blink. Look at two moments: the rise ending into the held stance, and the stance ending into the lowering; neither should jump. Tom's guard idle was rebuilt (build guardidlerate2) so his body should no longer jump back up after a blink; check that one first. A small hop at each blink is still known on the others (Olivia and Deedee the most). Tap All good, or Something is wrong and name the person and what you saw.",
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05",
@@ -20753,6 +20753,10 @@
     {
      "d": "2026-12-05",
      "t": "Added by c-guardidlerate1: the one look check for the guard idle breathing and blinking; the rates themselves were measured by the session (15 breaths a minute, blink gaps 3.3 to 4.7 s, blink 0.14 to 0.22 s)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (20:34): \"its on his guard idle right after he blinks\"; guardidlerate2 moves Tom's blinks to the exhale (jump 1.26 to 0.73 percent of height)."
     }
    ]
   },
@@ -21251,6 +21255,35 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-guardidlerate2",
+   "tag": "guardidlerate2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom's guard idle: no body jump after the blink",
+   "next": "Built and shipping as guardidlerate2: Tom's guard idle blinks while he breathes out, so the body no longer jumps back up after the blink (docs/CHANGES.md guardidlerate2). The other eight guard idles have the same cause (Olivia 2.5 %, Deedee 2.1 %, TNB 1.8 %) and are not changed; if Tom names one, redo only that person the same way.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "t-guardidlerate1-look",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (20:34): \"ah nevermind again! its on his guard idle right after he blinks\" (the body jump after Tom's blink in the held guard)."
+    }
+   ],
+   "prompt": {
+    "what": "Move one person's guard idle blinks to the exhale so the blink does not end in a body jump.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, card c-guardidlerate2 in data/board.json and docs/CHANGES.md guardidlerate2. For the person Tom names, pick blink moments on the exhale of the breath (low seam cost in tools/idle_loop.py candidates, tolerance 1.4,1.2 or looser, keeping the blink starts at least 85 ms from everyone else's in tools/idle_schedule_guard.json), then IDLE_MODE=guard python3 -I tools/idle_loop.py build and install that person only, and run python3 -I tools/idle_loop_test.py and python3 tools/guardidle_test.py. Nothing generated or paid. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
