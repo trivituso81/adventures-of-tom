@@ -49,7 +49,10 @@ for (pid, s, e), (wid, ws, we) in zip(plan, want):
     check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (wid, ws, we, s, e), pid == wid and abs(s - ws) <= .005 and abs(e - we) <= .005, (pid, s, e))
 check('the clock total is 6.750 s (plus or minus 0.002), 7.0 s on screen with the 0.25 s hold: %.4f' % t, abs(t - 6.75) <= .002)
 check('one 0.25 s hold (beat) at 3.28 s, just after the doors bang shut', [(x.get('at'), x.get('sec')) for x in spec['live']['assembly']['stage']['steps'] if x['do'] == 'beat'] == [(3.28, 0.25)])
-check('two doors roll in front of the family from 0.2 s (the suite door picture at 1.15 of Tom)', [x.get('id') for x in spec['live']['assembly']['stage']['steps'] if x['do'] == 'roll'] == ['doorL', 'doorR'] and spec['live']['assembly']['stage']['objects']['tom/suitedoor']['size'] == {'h': 1.15})
+_rolls = [x for x in spec['live']['assembly']['stage']['steps'] if x['do'] == 'roll']; _ob = spec['live']['assembly']['stage']['objects']
+check('two hotel doors roll in front of the family from 0.2 s (1.15 of Tom; the left one mirrored so both levers meet at the seam), then the DO NOT DISTURB hanger (polishloop4, rules E38)', [(x.get('id'), x['asset']) for x in _rolls] == [('doorL', 'tom/hoteldoorm'), ('doorR', 'tom/hoteldoor'), ('dnd', 'tom/dndhanger')] and _ob['tom/hoteldoor']['size'] == _ob['tom/hoteldoorm']['size'] == {'h': 1.15})
+_dnd = _rolls[2]; check('the hanger drops on after the slam and its beat (3.55 s) and leaves with the left door (polishloop4)', _dnd['at'] == 3.55 and _dnd['keys'][-1]['a'] == 0 and abs(_dnd['at'] + _dnd['keys'][-1]['t'] - (_rolls[0]['at'] + _rolls[0]['keys'][-1]['t'])) < .01, (_dnd['at'], _dnd['keys'][-1]))
+check('the right door\'s open stop stands inside the screen (round 2 L10: 32 px further in than before, clear of Tom)', [k['x'] for k in _rolls[1]['keys']].count(-48.0) == 4 and -80.0 not in [k['x'] for k in _rolls[1]['keys']], [k['x'] for k in _rolls[1]['keys']])
 check('the move budget in the file is 7.0 s', spec['live']['timing']['budget'] == 7.0)
 # S2 the engine's play
 segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]   # the bench starts its clock 1/60 s in

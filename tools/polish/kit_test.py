@@ -90,7 +90,7 @@ check('K4 impact: the frame at the hit is the negative of the field (a sky pixel
 check('K4 impact: it is timed on real seconds, so it ends inside the 0.2 s beat (2 pictures at 24 a second)', any(r['imp'] for r in held[:2]) and not any(r['imp'] for r in held[6:]) and not any(r['imp'] for r in R1 if r['t'] > 1.35), [(r['t'], r['imp']) for r in held])
 # paint
 pr = [r for r in R1 if r['paints']]
-check('K6 paint: the painted clobber-impact is on the field for 0.5 s of clock from the hit', pr and abs(pr[0]['t'] - 1.30) < .04 and abs(pr[-1]['t'] - 1.80) < .05 and b['paint'] == 1, (pr[:1], pr[-1:], b))
+check('K6 paint: the painted clobber-impact is on the field for 0.5 s of clock from the hit (with the painted burst Overweight Bag Bash has of its own, polishloop4, two paint steps fire)', pr and abs(pr[0]['t'] - 1.30) < .04 and abs(pr[-1]['t'] - 1.80) < .05 and b['paint'] == 2, (pr[:1], pr[-1:], b))
 # takeover
 tk = [r for r in R1 if r['take']]
 check('K5 takeover: on from 2.6 s to 3.4 s of clock, off after, and not left on when the move ends', tk and abs(tk[0]['t'] - 2.60) < .04 and abs(tk[-1]['t'] - 3.40) < .04 and not kit['takeAfter'] and not kit['rateAfter'], (tk[:1], tk[-1:], kit['takeAfter']))

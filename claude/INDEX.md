@@ -1111,7 +1111,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-06 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-06 |
-| studio/polish/overhead_bin_bag_bash-r2.jpg | ���� JFIF      �� C  | 2026-12-06 |
+| studio/polish/overhead_bin_bag_bash-r3.jpg | ���� JFIF      �� C  |  |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
 | studio/polish/suite_door_slide-r3.jpg | ���� JFIF      �� C  |  |

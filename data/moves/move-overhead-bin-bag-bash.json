@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:overhead_bin_bag_bash",
- "rev": 3,
+ "rev": 4,
  "live": {
   "stage": {
    "steps": [
@@ -130,7 +130,8 @@
      1.3
     ],
     "settle": 0,
-    "tailSec": 0
+    "tailSec": 0,
+    "spark": false
    },
    "stage": {
     "steps": [
@@ -251,6 +252,14 @@
      },
      {
       "at": 1.3,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.7,
+      "dur": 0.45
+     },
+     {
+      "at": 1.3,
       "id": "hit",
       "do": "freeze",
       "ms": 80
@@ -313,6 +322,12 @@
    "at": "2026-12-05T08:30:00Z",
    "by": "claude",
    "what": "studiowire1 (card c-studiowire1): the move as an assembly of four parts in exactly 5.00 s (brace, shove, line hold, settle) from the pilot's own videos, with the HEAVY bag as a stage object that drops, slides and tumbles in front of Tom; the say step at 0.15 s is kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T19:30:00-08:00",
+   "by": "claude",
+   "what": "polishloop4 (card c-polishloop4, rule E36): the engine's square burst is off (timing.spark false) and a painted burst (paint clobber-impact) shows on the contact frame at 1.3 s."
   }
  ]
 }

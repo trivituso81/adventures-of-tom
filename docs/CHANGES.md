@@ -1,3 +1,19 @@
+## polishloop4 (2026-12-05): hotel doors with a DO NOT DISTURB hanger, the gate agent desk, the rubber stamp and the red suitcase are in the game; Bag Bash and Blockade's counter have painted hits
+
+Card c-polishloop4. Batch 2's still pictures wired free; the body clips wait on t-polish4-clips. One screen size, 951 x 648.
+
+| Move | What changed | Round 3 (fresh critic) |
+|---|---|---|
+| Suite Door Slide | Two classic hotel doors (the left one mirrored so the levers meet in the middle) in place of the grey panels, also on a redirected hit. Your painted DO NOT DISTURB hanger drops onto the lever after the slam, swings and rides out with the door (rule E38). The right door's open stop is inside the screen and clear of Tom. | STOP, lowest 4 (L12: the joins of the old body clips). L11 gained. |
+| Flight Canceled | The gate agent desk in place of the podium (rule E42), behind Rose and Deedee; the stamp is the rubber stamp print (rule E45). The critic saw the desk float (its cut-out had an empty band below it): cropped and drawn at 0.56 of Tom, counter top at his waist, checked on a still. | STOP, lowest 4 (crossed arms until the microphone clip; the desk reads as a plain grey box). |
+| Baggage Blockade | The red suitcase made whole in place of the HEAVY roller. The counter draws its own thump: no code ball, no square burst, and the knock, shake, thud and a painted burst wait for the thrown bag to land (new: `spark: false` on a lasting `then`, `after` seconds on its `also` steps). | STOP, lowest 2 (the shrug and mouth are the clip still to come). L11 gained. |
+| Overweight Bag Bash | The engine's square burst off and a painted burst on the contact frame (rule E36). | STOP, lowest 4 (was 3). L11 and L13 gained. |
+
+- **Purged:** the old door, podium, no-flying sign and red bag pictures (baked files and script tags; the Art Library sources stay).
+- **Tools:** a stage object may name the studio job that made it (`studio` in `tools/movebench/schema.py`).
+- **Not done here:** the clips (shrug, microphone, car, door, getting out, staircase) and their wiring, Million Miler Perk and Reserve Card Flex (no change), the reel card: all on c-polishloop5 after t-polish4-clips. The beat sheets name the new pictures; Flight Canceled's ending and Bag Bash's hold are rewritten there when the laugh take and the clips arrive.
+- **Tests:** `suitedoor_test.py`, `zoneone_test.py`, `flightcancel_test.py` (updated), `bagbash_test.py`, both pinhole tests, `tools/polish/kit_test.py` (K6 counts Bag Bash's own burst), `reel_test.py`, `loop_test.py`, `capbanner_test.py`, `eye.py check`, `beatsheet.py check`, `lipsync_env.py --check`, `unused_voice.py` (nothing new), `build_map.js --check`, `tools/smoke.py`, `board_check.py`.
+
 ## studiopipe1 (2026-12-05): Script Studio is rebuilt around five gated writing stages: Story Break, Step Outline, Functional Pass, Script Draft, Polish and QA
 
 Tom (12-05 18:52): "Upgrade tools/script-studio ... to adopt the industry-standard 5-stage top-down TV/JRPG writing pipeline with a clean, focused multi-stage UX for all chapters." Card c-studiopipe1. A rebuild of the drafting side; the kept utilities were moved, not rewritten. How it works and where the code is: `tools/script-studio/README.md`.

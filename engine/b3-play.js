@@ -143,14 +143,14 @@ function b3Ouch(b) {
 // ---------- Showing one beat ----------
 function b3Show(b) {
   const V=B3.view,vu=b.tgt?V.u[b.tgt]:null,now=B3P.t;
-  if((b.t==='react'||b.t==='intercept')&&typeof b3gBeat==='function') b3gBeat(b);   // movestage2: a lasting stage element answers (engine/b3-stage.js)
+  const staged=(b.t==='react'||b.t==='intercept')&&typeof b3gBeat==='function'&&b3gBeat(b)===true;   // movestage2: a lasting stage element answers (engine/b3-stage.js); polishloop4: true when it draws its own thump (spark false)
   if(b.t==='round') { b3Word('ROUND '+b.n,'#fff1cb'); }
   else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3FxClear(); b3RenderBar(); }
   else if(b.t==='hit') {
     vu.hp=b.hp;
     const fl=B3_FLAVORS[b.flavor]||B3_FLAVORS.clobber;
     // card c-b3port4 (R1): a hit on a monster shows the mock's burst and starburst chips (#b3-fx), not a canvas number; the family's numbers stay canvas pops. No Pet Peeve line (the row's Weak! says it).
-    const HL=typeof b3gHitLook==='function'?b3gHitLook():null,own=!!HL&&!HL.spark&&b.tgt[0]==='f'&&typeof b3sdDamage==='function';   // sundaestack1: a move that draws its own splat (Ice Cream Fling) shows its own number, growing hit by hit, and keeps the tags
+    const QH=typeof b3gQuietHit==='function'&&b3gQuietHit(),HL=(typeof b3gHitLook==='function'?b3gHitLook():null)||(QH?{spark:false,scale:1,k:0}:null),own=!!HL&&!HL.spark&&b.tgt[0]==='f'&&typeof b3sdDamage==='function';   // polishloop4: QH, a staged answer's own thump   // sundaestack1: a move that draws its own splat (Ice Cream Fling) shows its own number, growing hit by hit, and keeps the tags
     if(own) { for(const tg of b3FxTagsOf(b,vu)) b3FxTag(b.tgt,tg[0],tg[1]); b3sdDamage(b.tgt,String(b.dmg)+(b.crit?'!':''),HL.scale,HL.k); }
     else if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else coNum(b.tgt,b.dmg,{fl:b.flavor,crit:b.crit,peeve:b.peeve,sub:b.soak?'Shield took '+b.soak:(b.resist&&!b.peeve?'Resist':'')});   // c-b3port4b (R25): look A on the torso; a Pet Peeve is the heart on a big number
     if(b.tick) coStatus(b.tgt,B3_STATUS[b.tick].short,'info');
@@ -189,7 +189,7 @@ function b3Show(b) {
     const S=B3_STATUS[b.id],a=b3Spot(b.src),z=b3Spot(b.tgt),K=B3_TEMPO;
     b3Say(b3Name(b.src)+': '+b.name+'!'); b3Pop(b.src,S?S.short:'ANSWER',S?S.color:'#fff1cb',{sc:2});
     if(b.src[0]==='f') B3P.fa[b.src].hold=now+.4*K; else B3P.body[b.src]={kind:'pose',f:B3_BODY.strike,t0:now,dur:.6*K};
-    B3P.fx.push({kind:'proj',x0:a.x,y0:a.y,x1:z.x,y1:z.y,color:(S&&S.color)||'#fff1cb',t0:now+.05,dur:.28*K,arc:22}); b3Sfx('whoosh');
+    if(!staged) { B3P.fx.push({kind:'proj',x0:a.x,y0:a.y,x1:z.x,y1:z.y,color:(S&&S.color)||'#fff1cb',t0:now+.05,dur:.28*K,arc:22}); b3Sfx('whoosh'); }   // polishloop4: a staged answer throws its own painted thing, not the code ball
   }
   else if(b.t==='unmark') { delete V.mark[b.foe]; b3Pop(b.tgt,'MARK CLEARED','#ffe27a',{sc:2}); b3Say(b3Name(b.foe)+' loses its Mark on '+b3Name(b.tgt)+'.'); }   // v12kits: Third-Row Carpool Swap
   else if(b.t==='interrupt') { delete V.charge[b.tgt]; delete V.mark[b.tgt]; if(B3P.fa[b.tgt]) B3P.fa[b.tgt].windId=null; b3Pop(b.tgt,b.why==='break'?'LOST IT':'INTERRUPTED','#ffe27a',{sc:2}); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' loses '+b.name+'. It was cancelled.'); }

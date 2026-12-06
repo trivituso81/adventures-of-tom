@@ -287,7 +287,7 @@ def check_stage(st,path,C,E,W):
         q='%s.objects.%s'%(path,oid)
         if not isinstance(o,dict): E.append(q+': must be an object'); continue
         for k in o:
-            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group','refs','ar'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','studio','px','group','refs','ar'): E.append('%s: unknown field %s'%(q,k))
         if 'ar' in o and o['ar'] not in ('1:1','3:2','2:1','4:3','16:9'): E.append(q+'.ar: the Art Library picture shape, 1:1, 3:2, 2:1, 4:3 or 16:9 (milertransfer1)')
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
         if o.get('bg') not in ('magenta','magentafill','black','flat','flatkey','alpha'): E.append(q+'.bg: magenta, magentafill (magenta with enclosed holes filled, milertransfer1), black, flat (a picture on another flat colour, icfinisher1), flatkey or alpha (a picture that is already a cut-out, studiowire1)')
@@ -296,6 +296,8 @@ def check_stage(st,path,C,E,W):
         if not isinstance(o.get('name'),str) or not o['name']: E.append(q+'.name: needs words')
         if 'video' in o:   # candystagea: a thing cut from a frame of one of Tom's own videos (the thrown chocolate bar) has no Art Library entry; `video` says which
             if not(isinstance(o['video'],str) and o['video']): E.append(q+'.video: the video and frame it was cut from')
+        elif 'studio' in o:   # polishloop4: a picture made by the Animation Studio (data/studio-requests.json) has no Art Library entry; `studio` names its batch and job
+            if not(isinstance(o['studio'],str) and o['studio']): E.append(q+'.studio: the studio batch and job it was made by')
         elif not isinstance(o.get('entry'),str) or not o['entry']: E.append(q+'.entry: needs an Art Library entry id')
         if 'words' in o and not (isinstance(o['words'],str) and 1<=len(o['words'])<=140 and not re.search(r'[<>]',o['words'])): E.append(q+'.words: Tom\'s words about what it is, 1 to 140 letters')
     for q,a in refs:

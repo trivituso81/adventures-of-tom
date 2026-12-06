@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:gate_podium_mic_change",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "tom_fcx_cross",
@@ -40,17 +40,6 @@
     }
    ],
    "objects": {
-    "tom/podium": {
-     "name": "Gate podium",
-     "kind": "prop",
-     "bg": "magenta",
-     "size": {
-      "h": 0.5
-     },
-     "entry": "stage-tom-podium",
-     "prompt": "tools/art-library/prompts/stage-tom-podium-v1.txt",
-     "words": "An airport gate podium: a tall charcoal lectern with a slanted top, a glowing blue screen, a silver gooseneck microphone and a gold stripe"
-    },
     "tom/splitflap": {
      "name": "Split-flap board",
      "kind": "prop",
@@ -61,6 +50,16 @@
      "entry": "stage-tom-splitflap",
      "prompt": "tools/art-library/prompts/stage-tom-splitflap-v1.txt",
      "words": "An airport split-flap departures board on a short black stand with one row of red flip letters that reads CANCELED"
+    },
+    "tom/gatedesk": {
+     "name": "Gate agent desk",
+     "kind": "prop",
+     "bg": "flatkey",
+     "size": {
+      "h": 0.56
+     },
+     "studio": "batch-02 job 10, cropped to the desk (art/raw/stage/studio-prop-gatedesk-crop.png)",
+     "words": "an airport gate agent desk from the front: a waist-high counter, light grey front, dark top, a small screen and a gooseneck microphone"
     }
    }
   },
@@ -196,12 +195,12 @@
      {
       "at": 0,
       "do": "roll",
-      "asset": "tom/podium",
+      "asset": "tom/gatedesk",
       "rest": [
        6,
        -8
       ],
-      "front": true,
+      "front": "mover",
       "keys": [
        {
         "t": 0,
@@ -433,7 +432,7 @@
      {
       "at": "talk.boom",
       "do": "pop",
-      "asset": "tom/noflying",
+      "asset": "tom/stampprint",
       "on": "target",
       "hold": 1.05,
       "scale": 0.62,
@@ -449,17 +448,6 @@
      }
     ],
     "objects": {
-     "tom/podium": {
-      "name": "Gate podium",
-      "kind": "prop",
-      "bg": "magenta",
-      "size": {
-       "h": 0.65
-      },
-      "entry": "stage-tom-podium",
-      "prompt": "tools/art-library/prompts/stage-tom-podium-v1.txt",
-      "words": "An airport gate podium: a tall charcoal lectern with a slanted top, a glowing blue screen, a silver gooseneck microphone and a gold stripe"
-     },
      "tom/splitflap": {
       "name": "Split-flap board",
       "kind": "prop",
@@ -471,16 +459,25 @@
       "prompt": "tools/art-library/prompts/stage-tom-splitflap-v1.txt",
       "words": "An airport split-flap departures board on a short black stand with one row of red flip letters that reads CANCELED"
      },
-     "tom/noflying": {
-      "name": "No flying sign",
+     "tom/gatedesk": {
+      "name": "Gate agent desk",
       "kind": "prop",
-      "bg": "magenta",
+      "bg": "flatkey",
+      "size": {
+       "h": 0.56
+      },
+      "studio": "batch-02 job 10, cropped to the desk (art/raw/stage/studio-prop-gatedesk-crop.png)",
+      "words": "an airport gate agent desk from the front: a waist-high counter, light grey front, dark top, a small screen and a gooseneck microphone"
+     },
+     "tom/stampprint": {
+      "name": "No flying stamp",
+      "kind": "prop",
+      "bg": "flatkey",
       "size": {
        "h": 0.9
       },
-      "entry": "stage-tom-noflying",
-      "prompt": "tools/art-library/prompts/stage-tom-noflying-v1.txt",
-      "words": "A big round red no-flying sign: a red ring with a slash across a black airplane, like a worn rubber stamp"
+      "studio": "batch-02 job 11, cropped to the ink (art/raw/stage/studio-prop-stampprint-crop.png)",
+      "words": "the no-flying sign as a rubber stamp print: one red ink, uneven, speckled, tilted"
      }
     }
    }
@@ -512,6 +509,12 @@
    "at": "2026-12-05T15:36:51-08:00",
    "by": "claude",
    "what": "c-polishloop2 Part B (beat sheet approved by Tom 12-05 14:46): the staging of the beat sheet, from the animatic (claude/studio/polish/gate_podium_mic_change.md). Parts retimed to the sheet (ahem 0.9, cross 1.1, talk 3.4 with the line from 2.3 s and the boom on terminal at 4.9 s, settle 1.3) plus a 0.3 s hold after the line (beat at 5.25): 7.0 s on screen. The podium 0.65 of Tom, slides in and out from the right; the board behind the family above their heads (rest 48, 62), dropping on the word canceled at 2.75 s; the stamp 0.62 of its picture on the monster; the code flash replaced by an impact frame, a punch on the monsters, a jolt and four painted sound rings travelling from the microphone to the monster (4.58 to 4.88 s); the orange hit burst off (timing.spark false). No picture, clip or line changed."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T19:30:00-08:00",
+   "by": "claude",
+   "what": "polishloop4 (card c-polishloop4, batch 2 pictures): the podium is the gate agent desk (tom/gatedesk, rule E42), drawn in the mover layer so the family standing in front of Tom covers it (round 2 L9); the no-flying sign is the rubber stamp print (tom/stampprint, rule E45). Round 3's critic saw the desk float a fifth of his height above his shoes: the cut-out had an empty band under the desk, so the picture is cropped to the desk and drawn at 0.56 of Tom, its counter top at his waist."
   }
  ]
 }

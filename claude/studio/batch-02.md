@@ -51,3 +51,17 @@ Pulled with `studiogen.py --pull --out tools/shots/polish/batch-02`. Every pictu
 **12-05 19:17:** Tom tapped the picture step (job 14 rev 2 made, $0.04; a fresh critic scored it 8: the car unchanged in size and place, Tom in aviators stepping out) and then I did this, which closed t-polish4-make before its clips ran. The clips moved to t-polish4-clips with job 20 added: Tom getting out of the car, from `studio-clip-car-open.png` to `studio-clip-car-tomout.png` (the picture scaled as one piece to 1248x832), 1.5 s, magenta, cut out free. Six clips about $0.72, at most $1.08, cap $1.10.
 
 First plan: $0.64 with the picture, at most $0.94 (a clip may run 0.7 s longer), cap $0.95 on t-polish4-make. Still to come on c-polishloop5's card: Tom getting out of the car (car open to job 14 rev 2) once that picture passes, and the Bria cut-outs of 15 and 16 once those clips pass.
+
+## Wired free (polishloop4, before the clips)
+
+Baked with `bake_stage.py` (`--tag polishloop4`), each cropped to its solid pixels first where the flood key left a faint band (desk, hanger, stamp: the `-crop.png` sources):
+
+| Asset | From | Key | Size | Where |
+|---|---|---|---|---|
+| tom/hoteldoor, tom/hoteldoorm | job 8, and the same mirrored with its number plate put back the right way round | flat | 1.15 of Tom | Suite Door Slide's two doors (left mirrored, the levers meet at the seam) and the door on a redirected hit |
+| tom/dndhanger | job 9 | flatkey | 0.4 | drops onto the left door's lever at 3.55 s, swings, rides out with the door |
+| tom/gatedesk | job 10 | flatkey | 0.56 (counter top at his waist) | Flight Canceled, mover layer (behind Rose and Deedee) |
+| tom/stampprint | job 11 | flatkey | 0.9 | Flight Canceled's stamp on the monsters |
+| tom/redsuitcase | job 7 | flatkey | 0.75 | Baggage Blockade's pile, in place of the HEAVY roller |
+
+Purged: `tom/suitedoor`, `tom/podium`, `tom/noflying`, `tom/bagred` (their baked files and script tags; the Art Library sources in `art/raw/stage/` stay).

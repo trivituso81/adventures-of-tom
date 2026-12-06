@@ -510,7 +510,7 @@ function b3gWarmDef(def) { for(const k of b3gAssetsOf(def.R)) if(B3G.A[k]) B3C.n
 // A react or intercept beat shown: any element whose `then` waits for it answers.
 function b3gBeat(b) {
   if(!B3.active) return;
-  const kind=b.t,answered=new Set();
+  const kind=b.t,answered=new Set(); let quiet=false;
   for(const e of B3G.els) {
     const T=e.L.then; if(e.leaving||!T||T.beat!==kind) continue;
     // react: the status named by the beat (b.id) and a holder that is one of its two units (the ward's owner, or the monster carrying a shell).
@@ -518,11 +518,14 @@ function b3gBeat(b) {
     if(kind==='react'?(!b3gIsStatus(b.id,e.L.while)||(e.key!==b.src&&e.key!==b.tgt)):e.key!==b.tgt) continue;
     const R=e.def.R,ctx={R,CL:b3gClipOf(R),src:b.src,tgts:[b.tgt],attacker:kind==='react'?b.tgt:null,carrier:e.key,el:e};
     if(T.do) b3gDo(Object.assign({},T,{hide:true,asset:T.asset||e.L.asset}),ctx);   // movebench11: a then with no `do` plays only its `also` steps and the move's answer
-    for(const a of T.also||[]) b3gDo(a,ctx);
+    for(const a of T.also||[]) { if(a.after>0) b3After(Math.min(2,a.after),()=>b3gDo(a,ctx)); else b3gDo(a,ctx); }   // polishloop4: an `also` step may wait `after` seconds (the thump when the thrown bag lands, not when it leaves)
+    if(T.spark===false) { quiet=true; B3G.quietHit=B3P.t+1.5; }   // polishloop4 (rule E36): the answer draws its own painted thump: no code ball, no square burst, no white flash on the hit that follows
     e.thenAt=B3P.t; answered.add(e.def.id); b3gAnswer(e.def.id,b,kind==='react'?b.tgt:null); }
   // the answer of a move whose status this react beat names, when it has no lasting thing of its own that answered
   if(kind==='react'&&b.id) for(const mid of b3gAnswerIds(b.id)) if(!answered.has(mid)) { answered.add(mid); b3gAnswer(mid,b,b.tgt); }
+  return quiet;
 }
+const b3gQuietHit=()=>!!(B3G.quietHit&&B3P.t<B3G.quietHit);   // polishloop4: a staged answer with `spark: false` is drawing its own hit
 // ---------- movebench11: the answer of a move (spec `answer`: a counter video and the effects that play with it) ----------
 // The family member who made the move: the unit whose id is the owner of the move's Vibe, else the holder named by the beat.
 function b3gOwnerKey(mid,fallback) {
@@ -809,7 +812,7 @@ function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) dra
 function b3gDrawAfter(key,t) { try { b3gDrawRolls(t,true,key); b3gDrawEls(t,key); } catch(e) { gameFault('stage',e); } }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gReset() { B3G.quietHit=0; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
 
 // ---------- polishloop1: the polish kit (claude/studio/polish-loop.md section 6; Tom 2026-12-05: "I want polish. I want the timing to be perfect ... the capstone needs to be epic") ----------
 // Six stage actions any move file may use, so a move is staged like a finished animation and not only moved around the field:

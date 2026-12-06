@@ -289,6 +289,17 @@ Findings for the process, plainly:
 
 What his notes showed about the critic, plainly: three of his notes were faults the critic had also named (the code-drawn ball, the square burst, the mouth), and one was a fault no critic could see (the bags never drew in the reel because of a Fork), now caught by recording with the reel's loadout. The critic cannot hear: the loudspeaker sound and the voice-over are judged only by Tom.
 
+**Batch 2's pictures wired, round 3 of four moves (c-polishloop4, builds polishloop4a, polishloop4b, polishloop4, 12-05, 951 x 648).** 14 pictures checked by a fresh critic (12 pass at 7 to 9; the folded staircase and Tom getting out of the car failed at 2: the first made free, the second made again and scored 8). The stage pictures that need no clip were wired, each move recorded and scored by a fresh critic. All four STOPPED: what is left is mostly the body clips (t-polish4-clips) and their cut-outs.
+
+| Move | Round 2 lowest | Round 3 lowest | Lines that gained (round 2 to 3) | What stopped it |
+|---|---|---|---|---|
+| Baggage Blockade | 2 | 2 (L4, L6) | L11 and the counter's code ball and squares gone (spark false on the counter, its thump timed to the landing) | The shrug clip and the mouth pairs (cut out on c-polishloop5's card). His spot covers Grace. |
+| Overweight Bag Bash | 3 | 4 (L8, L9) | L11 and L13 (the painted burst in place of the squares) | The bag lands in front of Grace in the real formation; the last two seconds are his idle. |
+| Suite Door Slide | 3 | 4 (L12) | L11 (hotel doors, the painted hanger) | The joins of the batch 1 body clips (one-frame door close, the arm-across pose replayed at the end). |
+| Flight Canceled | 4 | 4 (L3, L6, L8, L11) | none | The desk floated (its cut-out had an empty band: cropped and resized after the round, not yet scored) and reads as a plain grey box; crossed arms until the microphone clip. |
+
+Findings, plainly: a flood key that reads the corner colour (`flatkey`) can leave a faint band of near-background pixels, which makes the baked box taller than the thing (the desk drew a fifth of Tom's height above the ground, the hanger smaller than meant): crop a studio picture to its solid pixels before `bake_stage.py`. The board priced a studio card's step from the jobs made on that card only, so a second card of a batch showed every job again (fixed in polishloop4b).
+
 | Not proven yet | Who answers it |
 |---|---|
 | That a critic's 7 is Tom's 7 | The reference is done (above): the critic put Tom's favourite at 2 to 6, so the bar is read against it and every card says so; the bar is not moved. What answers it now is his first reel (section 7, last row). |
@@ -297,6 +308,8 @@ What his notes showed about the critic, plainly: three of his notes were faults 
 | The takeover on Tom's real Duo (its safe areas, the fold) | His first Capstone on a reel. |
 
 ## 11. Change log
+
+- 2026-12-05, polishloop4 (c-polishloop4): batch 2's pictures checked and the stage pictures wired (hotel doors and hanger, gate agent desk, rubber stamp, red suitcase); a staged counter may draw its own thump (`spark: false` on a lasting `then`, `after` on its `also` steps); a picture job may name its aspect; `tools/clip-bake/studio_fit.py` fits and region-pastes a studio picture; round 3 of four moves, all STOPPED (section 10). The clips are on t-polish4-clips.
 
 - 2026-12-05 18:26, polishfix1 (c-polishfix1): Tom took back his doors note (E40 rewritten: the doors show on the move and fade in on a hit, never for the whole status; the `on: "owner"` option is purged), asked for a natural bag pile (E49) and the arms down a second after the push (E41). `lipsync.trim` lets a lip-sync part end before its line does.
 

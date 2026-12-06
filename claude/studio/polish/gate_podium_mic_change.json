@@ -260,6 +260,136 @@
      "fix": "Place the damage number above the stamp, clear of it, from the boom on."
     }
    ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-05 19:23",
+   "changed": "batch 2 pictures wired: the gate agent desk in place of the podium (drawn in the mover layer, behind Rose and Deedee), the no-flying sign as a rubber stamp print",
+   "saw": "A grey desk with a small computer screen slides up in front of Tom, a big black board reading CANCELED in red drops in behind the family, then glowing pink rings fly across the field into the fish monster, a red no-airplane stamp slams onto it with 26 damage as it flinches back, and the desk, board and stamp clear away. Tom's poses: standing at rest (0.05 s); fist clears throat (0.25 to 0.90 s); forearm on desk (1.25 to 2.75 s); talking, eyes lidded (3.40 to 4.90 s); arms folded, smiling (5.70 s); standing at rest (6.00 s).",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 4,
+    "L4": 5,
+    "L5": 7,
+    "L6": 4,
+    "L7": 7,
+    "L8": 4,
+    "L9": 5,
+    "L10": 7,
+    "L11": 4,
+    "L12": 7,
+    "L13": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L3, L4, L6, L8, L9, L11, L13 under the bar two rounds running with no gain (L1 6 then 6, L2 5 then 5, L3 4 then 4, L4 5 then 5, L6 5 then 4, L8 4 then 4, L9 5 then 5, L11 5 then 4, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 5.25,
+     "why": "The CANCELED board over Tom plus the red crossed-airplane stamp on the monster tell a stranger 'Tom cancelled their flight and it hurt them'. The grey box with a monitor does not read as an airport gate desk and no microphone is visible near his mouth, so 'announcement' does not come through.",
+     "fix": "Give the desk a painted airport gate front (a gate number or departures sign on its face) so the setting reads as an airport gate."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.25,
+     "why": "The setup is clear (board slams down at 2.73 s while Tom talks), but the payoff starts early: a pink ring is already on Grace's face at 4.25 s and rings are crossing the field by 4.50 s, while the stamp only lands at 5.10 s, so the hit is smeared over 0.9 s instead of landing on one word. After the stamp there is about 1 s of room.",
+     "fix": "Start the paint rings at 4.9 s with the impact instead of 4.18 s, so rings, stamp and punch-in all land on the same frame."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-strip-7.jpg",
+     "second": 6.0,
+     "why": "The move ends at 6.13 s on screen against a 7 s target for Skill 4; the board is gone by 5.80 s and the desk by 5.99 s, well before the sheet's 6.3 s and 6.9 s. The rings start at 4.18 s, about 0.7 s before the boom they belong to.",
+     "fix": "Stretch the Gate closed beat to the sheet's times (board lifts to 6.3 s, desk slides out to 6.9 s) so the move fills 7 s."
+    },
+    {
+     "id": "L4",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.4,
+     "why": "Tom's mouth is open mid-word at 3.40 s and 4.90 s and closed in a smile at 2.00 s and 5.70 s, so the mouth moves during the line and ends closed. He is not leaning to a microphone: the only mic is a thin gooseneck at the desk top about 70 px below his mouth, beside his forearm. Sound and the loudspeaker voice cannot be judged from frames.",
+     "fix": "Raise the microphone so its head sits at Tom's mouth while he talks."
+    },
+    {
+     "id": "L5",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.9,
+     "why": "The face acts in every pose and reads at this size: half-shut eyes with one raised brow behind the fist at 0.90 s, a lidded smug half-smile at 2.00 s, mouth open with lidded eyes at 3.40 and 4.90 s, eyes closed with a closed satisfied smile at 5.70 s. At 2.00 s the lips are smiling rather than the flat straight line asked for.",
+     "fix": ""
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.0,
+     "why": "The throat clear (fist at mouth) reads at once. The cancel sign does not: from 1.25 to 4.90 s only one forearm with a wristwatch shows, lying along the desk top, the other arm hidden behind the desk, so it reads as 'arm resting on desk', not an X. He never holds or leans to a microphone. It is the same Tom in every frame.",
+     "fix": "Lower the desk (see L8) so both forearms show above its top and the X reads as an X."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.4,
+     "why": "The board is 0.95 of Tom's height and every letter of CANCELED is large and crisp; the desk is 0.72 of Tom and the stamp 0.76, both easy to read. The microphone is only a thin line about 30 px tall at the desk top, too small to read as the thing he speaks into.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.9,
+     "why": "The desk floats: its bottom edge sits about 75 px (about a fifth of Tom's height) above Tom's shoes, with his jeans and sneakers showing below it, level with Grace's feet further back. The rings come out of Grace's face just left of the desk (4.25 to 4.90 s), not from the microphone. The rings do travel to the monster before the stamp lands.",
+     "fix": "Drop the desk so its bottom stands on a floor line about a tenth of Tom's height below his feet."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.9,
+     "why": "The desk is correctly in front of Tom, Rose is correctly drawn in front of the desk, and the board is behind Tom's head. But the desk covers Grace's legs and lower torso from 0.25 to 5.70 s, the rings are drawn over Grace's face at 4.25 to 4.90 s, and while sliding out at 5.70 s the desk covers Deedee's hand.",
+     "fix": "Draw the desk and the rings behind Grace (and Deedee) in the depth order."
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.25,
+     "why": "CANCELED is fully in view, clear of every person and panel, from 3.03 to 5.51 s; nothing sits behind a panel. The desk is cut by the right edge only while it slides in (0.20 s) and the board only during the punch-in (0.42 s). The stamp is on screen 0.98 s, just under one second.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.0,
+     "why": "The board is painted with split-flap tiles and the stamp looks like an uneven red ink print. The desk's whole front is a flat, untextured pale blue-grey rectangle in a thin dark frame that looks like an unpainted placeholder next to the painted people. The rings are smooth neon-glow concentric circles that read as a code glow effect rather than painted sound waves.",
+     "fix": "Replace the desk picture with one whose front is painted (wood or laminate texture, light and shade matching the people)."
+    },
+    {
+     "id": "L12",
+     "score": 7,
+     "frame": "951x648-big-strip-7.jpg",
+     "second": 6.0,
+     "why": "Tom starts on the standing idle at 0.05 s and is back on it at 6.00 s; the desk slides in from the right and back out, the board is in place by 3.03 s, and no pose pop or size jump shows at the 0.25 s spacing of the strips. The monster is still in its flinch pose with the stamp fading on the last frame.",
+     "fix": ""
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 5.25,
+     "why": "The hit has weight: the camera punches in on the monster at 5.25 to 5.51 s, the stamp lands, and the monster flinches with eyes shut and mouth open, arms flung out. No negative flash is visible in any frame. The '26' sits on the top-right rim of the stamp, and in the trio fight a second '27' is half hidden under the stamp and the monster's plate (951x648-trio-strip-6.jpg, 5.25 s).",
+     "fix": "Place the damage number above the stamp's top edge so it does not overlap the stamp."
+    }
+   ]
   }
  ],
  "animatic": [

@@ -260,6 +260,136 @@
      "fix": "Fire the flash, number and shake at the contact frame and add a punch step on that frame, with a painted impact burst in place of the squares."
     }
    ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-05 19:36",
+   "changed": "the engine's square burst off (timing.spark false) and a painted burst on the contact frame (rule E36)",
+   "saw": "A giant grey suitcase with a yellow HEAVY tag pops up beside Tom, he pushes it with both arms, it slides across the grass into the blue fish monster (24 damage, the fish gapes and flings its arms), tips over at its feet and fades, then everyone stands idle. Tom's poses: standing idle relaxed; talking, hand gesturing; both arms pushed; arms down grinning (plus a one-frame hand-to-chin flash between the second and third).",
+   "scores": {
+    "L1": 7,
+    "L2": 6,
+    "L3": 5,
+    "L4": 7,
+    "L5": 6,
+    "L6": 5,
+    "L7": 8,
+    "L8": 4,
+    "L9": 4,
+    "L10": 6,
+    "L11": 7,
+    "L12": 6,
+    "L13": 7
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L6 under the bar two rounds running with no gain (L6 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "A suitcase taller than Tom with a yellow HEAVY tag slides from beside Tom to the fish while Tom stands with both arms out, palms forward; a stranger would say 'he shoved a huge suitcase into the monster', which is the idea. The drop and the 'topples onto it' part do not read: the bag pops into place in about two frames and ends lying on the grass at the fish's feet.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.72,
+     "why": "The hit lands well: at 1.50 a glow and a 24 burst on the fish and at 1.72 it throws its arms wide with its mouth open, a clear payoff on the hit. The setup is weak: the bag appears with no visible fall or thump, and it never flattens the monster; it lies on the grass in front of its legs and is gone by 2.1 s, followed by about 2.5 s of everyone standing still.",
+     "fix": "Let the bag fall visibly from above Tom over about 0.25 s with a squash on landing, and make the topple come to rest leaning on the fish's belly (not on the grass in front of it) for about a second before it fades."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.5,
+     "why": "The early beats are on time (bag lands about 0.45 s, it sets off as Tom's arms reach full extension about 0.9 to 1.0 s, contact at about 1.39 s). But from about 2.6 s to 5.0 s nothing moves: the fish is back to its idle by 2.97, the bag is gone, and Tom stands in idle with his mouth closed. The move reaches 5 s only by holding an empty idle for over 2 s.",
+     "fix": "Keep the toppled bag resting on the dazed fish from about 1.8 s to about 3.8 s before its fade, so the second half of the move has the payoff on screen instead of an empty idle."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "Tom's mouth is open and moving from about 0.2 s while he stands beside the bag gesturing, keeps opening and closing during the arms-out shove, keeps moving after his arms come down at about 2.2 s, and is closed from about 2.6 s to the end. The line is said in a talking pose next to the bag, not with hands on the bag as planned.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The face changes and reads at this size: at 0.60 both brows up and mouth open, at 1.30 brows up, mouth open, eyes toward the bag, then a quick wink and a grin as the arms come down. It reads as eager or surprised, not smug: both brows go up together and the eyes are wide, there is no single raised brow or half-lidded look.",
+     "fix": "Repaint the brace and shove start pictures with one brow raised and half-closed side-eyes toward the bag with a small smirk, keeping the mouth shapes as they are."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "Same Tom in every frame. The first acting pose reads as 'talking with hands': his near hand rests on his own belly about a hand's width from the bag, so it does not read as bracing on it. The shove (both arms straight, palms out) reads as a push, but his palms push at the air in front of Grace's face after the bag has gone, and a one-frame hand-to-chin flash sits between the two poses.",
+     "fix": "Place the bag so its back edge is under Tom's hands in the brace pose, so the talking-beside-it pose becomes hands on the bag and the shove starts from contact."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "The roller bag stands from the grass to above Tom's head (its handle top is level with his hairline, the shell alone about as tall as his shoulders), clearly taller than him and comically big; the HEAVY tag is large and readable.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "The bag lands in front of Grace, not in front of Tom: it hides her except the top of her head, and Tom stands to its right with his hands off it. At the shove his hand meets the bag's right edge for about one frame, then the bag slides away. It does travel all the way to the fish and hits it, but it comes to rest on the grass at the fish's feet rather than on the fish.",
+     "fix": "Move the bag's landing spot right so its right edge sits under Tom's hands, standing on a floor line just below his feet in front of him, clear of Grace."
+    },
+    {
+     "id": "L9",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "The bag is drawn over Grace for about half a second (0.5 to 1.0 s), covering her whole body. It never overlaps Tom: at full reach (about 1.0 s) his hands are uncovered and already apart from the bag, so it never covers the hand that pushes it.",
+     "fix": "Draw the bag behind Grace (or land it clear of her) and in front of Tom's body, so its back edge covers his near hand at full reach."
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.72,
+     "why": "The bag is whole and visible while it stands and slides. Once it lies flat at the fish's feet (about 1.7 to 2.1 s) its lower edge sits on the fish's green HP bar and plate, and it stays solid for only about a third of a second before turning see-through and fading, so it is on the fish for under a second after arriving.",
+     "fix": "Raise the toppled bag's resting spot about 40 px (onto the fish's belly) so it clears the HP plate, and hold it there a full second before the fade."
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The bag is painted (grey ribbed shell, wheels, yellow paper tag) with clean edges and no box or halo; the hit glow is a painted burst, nothing drawn in code. The bag reads a little cooler and more pencil-hatched than the warm-lit people, with no golden light from the upper left on it.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.52,
+     "why": "It starts and ends on Tom's standing idle (0.02 s and 5.00 s match). The bag's arrival has no visible fall: one frame shows it above Tom's head and the next it stands on the grass. Between the talking pose and the shove, Tom's near hand flashes to his chin for a frame before the arm shoots forward.",
+     "fix": "Trim the shove clip's first frames so it starts on the brace pose's last picture (no hand-to-chin flash)."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.5,
+     "why": "At contact the whole scene shifts (a shake), a white-gold painted glow bursts on the fish with a large 24 next to it, and the fish then throws its arms wide with a gaping mouth. The glow sits on the fish's mouth and lure, about a bag-width left of where the bag actually meets the fish (at its coin and lower belly); the 24 stays clear of the bag.",
+     "fix": ""
+    }
+   ]
   }
  ]
 }

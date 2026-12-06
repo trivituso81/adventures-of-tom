@@ -92,25 +92,25 @@
  "things": [
   {
    "name": "the suite doors",
-   "made": "picture",
+   "made": "have",
    "h": 1.15,
    "layer": "front",
    "from": 0.2,
    "to": 6.95,
-   "where": "a pair of tall wooden hotel doors standing on the grass right in front of Tom and the family member on each side of him, wide enough to cover the three, their bottom edge a little below his feet",
+   "where": "a pair of tall wooden hotel doors standing on the grass right in front of Tom and the family member on each side of him, wide enough to cover the three, their bottom edge a little below his feet (polishloop4: two classic hotel door pictures of batch 2, the left one mirrored so the levers meet at the seam; Tom 12-05 18:26, rule E40: they go away after the move and fade in when a covered member is hit)",
    "enters": "slide in from both sides and stand open, framing the three",
    "leaves": "slide away to both sides at the end; after the move the SUITE DOOR tag stays on each covered family member for the 2 turns, with no doors drawn",
    "key": true
   },
   {
    "name": "the DO NOT DISTURB hanger",
-   "made": "picture",
-   "h": 0.2,
+   "made": "have",
+   "h": 0.4,
    "layer": "front",
-   "from": 0.2,
+   "from": 3.55,
    "to": 6.95,
-   "where": "hanging from the handle of the left door, painted as part of the doors picture so its letters are painted, not drawn in code",
-   "enters": "with the doors",
+   "where": "hanging from the left door's lever at the seam, a painted picture of the classic red hanger (rule E38, Tom 12-05 16:37), comically big",
+   "enters": "drops onto the lever after the slam and its beat (3.55 s), swings, settles",
    "leaves": "with the doors"
   }
  ],

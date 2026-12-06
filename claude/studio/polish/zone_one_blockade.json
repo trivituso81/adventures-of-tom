@@ -260,6 +260,136 @@
      "fix": "Put the impact and shake on the bag's contact frame and replace the white flash and squares with a painted thump."
     }
    ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-05 19:26",
+   "changed": "the red suitcase made whole in place of the HEAVY roller; the counter draws its own painted thump when the bag lands (no code ball, no square burst)",
+   "saw": "Tom slides one short step left until he stands right in front of Grace and then stands still with the same faint closed smile while four bags (a navy duffel, a red suitcase, a grey roller, then a tan weekender on top of the duffel) drop one at a time out of the sky into a pile halfway to the fish, the camera nudges in on the last one, and he slides back to his place and snaps into a fists-up stance. Tom's poses: 1) standing, arms down; 2) fists up guard (only at the very end).",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 5,
+    "L4": 2,
+    "L5": 3,
+    "L6": 2,
+    "L7": 6,
+    "L8": 5,
+    "L9": 7,
+    "L10": 6,
+    "L11": 7,
+    "L12": 4,
+    "L13": 6
+   },
+   "lowest": 2,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L4, L6, L12 under the bar two rounds running with no gain (L1 5 then 5, L2 4 then 4, L4 2 then 2, L6 2 then 2, L12 4 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.4,
+     "why": "With the sound off a stranger would say 'bags fell from the sky and made a pile in front of the family'. That much reads, but nothing says Tom overpacked: he stands arms down with the same closed smile, no shrug, no mouth movement, so the move reads as a summoned luggage wall, not a sheepish confession.",
+     "fix": "Play the sheepish shrug (shoulders up, palms up at his hips) from 0.45 to 3.4 s with the open and closed shrug pictures swapped on the line, so the pile reads as his fault."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "The payoff is visible: the tan weekender lands on top of the duffel at about 2.35 s with a camera push-in, and the screen then holds about a second. The setup is missing: from 0.45 to 1.05 s Tom just stands still with the same face, and at the payoff his face is the same calm closed smile looking left, not a wince, so the punch word has nothing to land on.",
+     "fix": "Add the setup the payoff needs: the shrug pose at 0.45 s and the wince face over the wall at 2.35 s (brows up, teeth showing), keeping the existing bag timing and push-in."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.6,
+     "why": "In the move the bags land on schedule (duffel down by 1.24 s, red suitcase by 1.49 s, grey roller about 1.8 s, tan bag between 2.23 and 2.48 s) and the move fills 4.98 s, but 0.45 to 1.05 s and 3.4 to about 4.0 s are empty holds where Tom does nothing. In the later moment the bag reaches the fish at 0.40 s, is already flying back over the duffel at 0.60 s, the 22 only pops at 0.83 s, the fish's knock back is at 1.20 s, and the next turn's ring and menu arrive by 2.63 s instead of 3.5 s.",
+     "fix": "Later moment: hold the bag at the fish until the number pops (put the number and knock back on the 0.40 s contact, or move contact to 0.8 s), and let it run its 3.5 s before the next turn starts; in the move, fill 0.45 to 1.05 s and 3.4 to 4.0 s with the shrug up and shrug down."
+    },
+    {
+     "id": "L4",
+     "score": 2,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.05,
+     "why": "Zoomed crops of Tom's face from 1.05 to 2.65 s show the mouth closed in the same slight smile on every frame; it never opens on any syllable. He is in his plain standing pose, not a shrug. In the later moment he stays in the fists-up stance with a frown the whole time and no smug face or mouth movement shows during the counter line.",
+     "fix": "Make and use the two shrug pictures (mouth closed, mouth open) and swap them on the six syllables from 1.05 s, ending closed at 2.65 s; for the later moment, the two smug standing pictures swapped on its line."
+    },
+    {
+     "id": "L5",
+     "score": 3,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Tom's head is about 55 px tall and reads clearly, but it shows one expression for the whole move: level brows, eyes turned left toward the fish, a faint closed smile, with one blink near 2.2 s. There is no raised or pinched brow, no glance up at the falling bags, no grimace at the payoff. In the later moment his face is the guard-stance frown throughout.",
+     "fix": "Give each beat its own face picture: guilty lopsided smile with brows pinched up from 0.45 s, eyes up at the bags 1.05 to 2.35 s, the teeth-showing wince at 2.35 s, smug half-lidded face in the later moment."
+    },
+    {
+     "id": "L6",
+     "score": 2,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.45,
+     "why": "My three-word names were 'standing, arms down' and 'fists up guard'; the sheet asks for a sheepish shrug with palms up, which never appears. From 0.45 to 4.2 s Tom stands in front of Grace so that her hair and part of her face stick out beside his head and her foot shows between his shoes, which reads as long hair or a second face on Tom.",
+     "fix": "Play the shrug clip at his spot and move that spot so he does not stand over Grace (see L8)."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.4,
+     "why": "Each bag reads easily at 117 to 175 px. The finished wall is not taller than Tom: the tan weekender's top is at his chest and only the red suitcase's raised handle reaches his chin, so the joke that the luggage stands as tall as him is not shown.",
+     "fix": "Scale the pile up so the tan bag on top reaches the top of Tom's head (for example red suitcase 0.9 and tan weekender 0.7 of Tom), keeping the same positions on the floor line."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.45,
+     "why": "The pile itself is right: the tan bag rests on the duffel, the red suitcase leans against the duffel and the grey roller stands half behind the red one, all on a floor line just below Tom's feet in the open ground. Tom's 'spot', though, is directly in front of Grace, covering her body. In the later moment the bag does travel to the fish and a glow shows at the contact, but the fish only reacts at 1.20 s, after the bag is already back on the wall.",
+     "fix": "Move Tom's spot about 60 px further toward the fish, into open ground left of Grace, so no family member is behind him; in the later moment start the fish's knock back on the contact frame."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.4,
+     "why": "Nothing is held or pushed; all four bags are drawn in front of the grass, stand clear of the family and never cover anyone. In the later moment the returning tan bag passes in front of the duffel and red suitcase, which is the right order.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 4.6,
+     "why": "Every bag is whole after it lands and stays to the end of the move and into the later fight; the falling bags are cut by the top edge for at most 0.17 s while in flight and behind the turn bar for at most 0.15 s. But the wall stays on screen for the whole ward, still standing at 4.60 s and through the later turn, which the rule for a status set piece forbids (it should show when used and when the status acts).",
+     "fix": "Fade the wall out about a second after the move ends and fade it back in at the start of the Bag thrown back moment, out again after it."
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.4,
+     "why": "All four bags are painted in the same look as the scene, with clean edges and no halo, box or pink fringe on the red suitcase; no code shapes or pixel words appear, and the hit glow in the later moment is painted. The bags have no ground shadow under them, unlike the people, so they look slightly pasted on.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.74,
+     "why": "The short step out and back is a slide with the feet still, which suits its length. But the move ends with a snap: at 4.49 s Tom stands arms down at home and by 4.74 s he is in a knees-bent, fists-up stance with no frames between; the recording also shows the same snap the other way (fists up to arms down) just before 0.00 s.",
+     "fix": "Start and end on the same idle he holds in the fight (the guard stance while GUARD is on him), or blend into it over a few frames instead of cutting."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.83,
+     "why": "At the payoff (2.35 s) the camera pushes in and shakes, which gives the landing weight, but the bag shows no squash and nothing painted hits the grass. In the later moment a painted glow burst appears where the bag hits the fish at 0.40 s, but the 22 appears small at 0.83 s and large only at 1.00 s, after the bag has left, so the number lags the hit.",
+     "fix": "Pop the Clobber number on the contact frame (0.40 s) in the later moment, and add a painted dust burst under the tan bag at 2.35 s."
+    }
+   ]
   }
  ],
  "animatic": [

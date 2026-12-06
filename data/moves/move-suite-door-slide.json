@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:suite_door_slide",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "tom_sds_slide",
@@ -34,7 +34,7 @@
      "while": "suite_door",
      "on": "carrier",
      "do": "surround",
-     "asset": "tom/suitedoor",
+     "asset": "tom/hoteldoor",
      "pair": true,
      "enter": {
       "at": "close",
@@ -69,15 +69,15 @@
     }
    ],
    "objects": {
-    "tom/suitedoor": {
-     "name": "Suite doors",
+    "tom/hoteldoor": {
+     "name": "Hotel door",
      "kind": "prop",
-     "bg": "magenta",
+     "bg": "flat",
      "size": {
-      "h": 0.55
+      "h": 1.15
      },
-     "entry": "stage-tom-suitedoor",
-     "prompt": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt"
+     "studio": "batch-02 job 8 (art/raw/stage/studio-prop-hoteldoor.png), cut by bake_stage.py",
+     "words": "one tall classic hotel room door: warm dark wood, raised panels, a brass lever handle and a brass number plate"
     }
    }
   },
@@ -222,7 +222,7 @@
       "id": "doorL",
       "at": 0.2,
       "do": "roll",
-      "asset": "tom/suitedoor",
+      "asset": "tom/hoteldoorm",
       "rest": [
        0,
        -9
@@ -314,7 +314,7 @@
       "id": "doorR",
       "at": 0.2,
       "do": "roll",
-      "asset": "tom/suitedoor",
+      "asset": "tom/hoteldoor",
       "rest": [
        0,
        -9
@@ -323,14 +323,14 @@
       "keys": [
        {
         "t": 0,
-        "x": -240.0,
+        "x": -208.0,
         "y": 0,
         "rot": 0,
         "a": 1
        },
        {
         "t": 0.6,
-        "x": -80.0,
+        "x": -48.0,
         "y": 0,
         "rot": 0,
         "a": 1,
@@ -338,7 +338,7 @@
        },
        {
         "t": 2.95,
-        "x": -80.0,
+        "x": -48.0,
         "y": 0,
         "rot": 0,
         "a": 1,
@@ -378,7 +378,7 @@
        },
        {
         "t": 5.6,
-        "x": -80.0,
+        "x": -48.0,
         "y": 0,
         "rot": 0,
         "a": 1,
@@ -386,7 +386,7 @@
        },
        {
         "t": 5.85,
-        "x": -80.0,
+        "x": -48.0,
         "y": 0,
         "rot": 0,
         "a": 1,
@@ -394,13 +394,118 @@
        },
        {
         "t": 6.45,
-        "x": -120.0,
+        "x": -88.0,
         "y": 0,
         "rot": 0,
         "a": 0,
         "ease": "in"
        }
       ]
+     },
+     {
+      "id": "dnd",
+      "at": 3.55,
+      "do": "roll",
+      "asset": "tom/dndhanger",
+      "rest": [
+       0,
+       -9
+      ],
+      "front": "mover",
+      "keys": [
+       {
+        "t": 0,
+        "x": 6,
+        "y": 64,
+        "rot": 0,
+        "a": 0
+       },
+       {
+        "t": 0.04,
+        "x": 6,
+        "y": 58,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 0.2,
+        "x": 6,
+        "y": 15,
+        "rot": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 0.32,
+        "x": 6,
+        "y": 15,
+        "rot": 14,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 0.46,
+        "x": 6,
+        "y": 15,
+        "rot": -9,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 0.6,
+        "x": 6,
+        "y": 15,
+        "rot": 5,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 0.75,
+        "x": 6,
+        "y": 15,
+        "rot": 0,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 1.6,
+        "x": 6,
+        "y": 15,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 2.25,
+        "x": 66,
+        "y": 15,
+        "rot": 0,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 2.5,
+        "x": 66,
+        "y": 15,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 3.1,
+        "x": 106,
+        "y": 15,
+        "rot": 0,
+        "a": 0,
+        "ease": "in"
+       }
+      ]
+     },
+     {
+      "at": 3.6,
+      "do": "sfx",
+      "sfx": "pickup"
      },
      {
       "at": 0.2,
@@ -495,7 +600,7 @@
       "then": {
        "beat": "intercept",
        "do": "surround",
-       "asset": "tom/suitedoor",
+       "asset": "tom/hoteldoor",
        "on": "carrier",
        "hold": 1.7,
        "also": [
@@ -519,15 +624,34 @@
      }
     ],
     "objects": {
-     "tom/suitedoor": {
-      "name": "Suite doors",
+     "tom/hoteldoor": {
+      "name": "Hotel door",
       "kind": "prop",
-      "bg": "magenta",
+      "bg": "flat",
       "size": {
        "h": 1.15
       },
-      "entry": "stage-tom-suitedoor",
-      "prompt": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt"
+      "studio": "batch-02 job 8 (art/raw/stage/studio-prop-hoteldoor.png), cut by bake_stage.py",
+      "words": "one tall classic hotel room door: warm dark wood, raised panels, a brass lever handle and a brass number plate"
+     },
+     "tom/hoteldoorm": {
+      "name": "Hotel door, mirrored",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 1.15
+      },
+      "studio": "the hotel door mirrored (lever at the seam of the left door), its number plate put back the right way round"
+     },
+     "tom/dndhanger": {
+      "name": "DO NOT DISTURB hanger",
+      "kind": "prop",
+      "bg": "flatkey",
+      "size": {
+       "h": 0.4
+      },
+      "studio": "batch-02 job 9 (art/raw/stage/studio-prop-dndhanger.png)",
+      "words": "a classic red hotel door hanger with a round hole for the handle and DO NOT DISTURB in bold white letters"
      }
     }
    }
@@ -571,6 +695,12 @@
    "at": "2026-12-05T15:45:59-08:00",
    "by": "claude",
    "what": "c-polishloop2 Part B (sheet approved by Tom 12-05 14:39), from the animatic (claude/studio/polish/suite_door_slide.md): the doors are seen from 0.2 s, not only at the slam. Two door rolls in front of the family (the suite door picture at 1.15 of Tom) slide in and stand open by the family's outer edges, swing shut in front of Tom, Grace and Rose at 3.25 s on his clap (a punch, a jolt, a thud, a 0.25 s hold, then the ding and DO NOT DISTURB in storybook letters), open again at 5.15 s and fade away at 6.05 s. Parts retimed: slam 0.45, shut 1.9 (7.0 s on screen with the hold). The SUITE DOOR status lands at 6.3 s; no doors stand for the 2 turns (the lasting thing draws nothing); a hit aimed at a covered family member now puts a door in front of them for 1.7 s with a jolt, a one-frame white impact and DO NOT DISTURB, and the hit lands on Tom (the flash and the pixel words REDIRECTED TO TOM are gone). Also fixed in engine/b3-stage.js: a placed, floating or surrounding object as a timed step crashed the stage drawing (drawSz was not defined in b3gDrawHeld). No picture, clip or line changed."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-05T19:30:00-08:00",
+   "by": "claude",
+   "what": "polishloop4 (card c-polishloop4, batch 2 pictures): the grey panels are now two classic hotel doors (tom/hoteldoor, and tom/hoteldoorm mirrored so both levers meet at the seam), also on the redirect; the painted DO NOT DISTURB hanger (0.4 of Tom, comically big) drops onto the left door's lever after the slam and its beat (3.55 s), swings, rides out with the door (rule E38); the right door's open stop 32 px further in (clear of Tom while he talks), so it stands inside the screen (round 2 L10)."
   }
  ]
 }

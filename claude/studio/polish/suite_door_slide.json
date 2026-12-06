@@ -260,6 +260,136 @@
      "fix": "Keep DRENCHED clear of the STEPS IN plaque (offset it below), and give the later contact at 0.4 s a visible door jolt."
     }
    ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-05 19:21",
+   "changed": "batch 2 pictures wired: two classic hotel doors (the left one mirrored), the painted DO NOT DISTURB hanger drops on the left door's lever after the slam, the right door's open stop 32 px further in",
+   "saw": "Two tall wooden doors slide in on either side of Tom, he reaches one arm across toward Grace and says something with a smug smirk, the doors snap shut over him and Grace, a red DO NOT DISTURB tag drops onto the seam, then the doors reopen with Tom's palms pressed together and fade away. Tom's poses: arm across Grace; hand raised, eyes shut; palms pressed together; arm across again; standing, eyes closed.",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 5,
+    "L4": 7,
+    "L5": 7,
+    "L6": 5,
+    "L7": 8,
+    "L8": 6,
+    "L9": 6,
+    "L10": 5,
+    "L11": 8,
+    "L12": 4,
+    "L13": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L12 under the bar two rounds running with no gain (L12 4 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "The doors closing over Tom and Grace reads as 'he shuts them in behind doors', but the setup does not read as 'go away': Tom's one visible arm reaches across to Grace's shoulder like he is presenting or holding her, not flung wide or shooing the monster, and the monster never reacts.",
+     "fix": "Make the 0 to 2.8 s pose both arms wide or a shooing hand toward the monster, so the snub reads before the doors close."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.5,
+     "why": "The smug line setup is there (raised brow, smirk at 1.3 to 2.7 s), and the doors close with a camera punch near 3.3 s, but the payoff has no victim: from 4.0 to 5.5 s the monster stands exactly as before with no lean or nose bump, and the tag arrives about 0.6 s after the slam.",
+     "fix": "Add the monster leaning in toward the shut doors and bouncing back at about 4.4 s, on the existing small shake."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.0,
+     "why": "The move fills 7.02 s and the doors shut on time near 3.3 s, but 4.5 to 5.5 s shows the same closed doors and still monster with nothing moving, the doors reopen about 0.3 s late (still shut at 5.50 s, open by 6.00 s), and at 2.8 to 3.25 s there is a single raised hand, not a clap.",
+     "fix": "Open the doors at 5.4 s and put the monster bump in the empty 4.4 to 5.4 s stretch."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.0,
+     "why": "In the arm-across pose Tom's mouth opens at about 1.75 s and again at about 2.4 s, is closed between and after, with brows raised and a smirk, eyes toward the monster; the mouth is closed before the doors move. The sound and the exact wording cannot be judged from frames.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "At 1.30 s Tom has one brow up, half-lidded eyes looking left at the monster and a closed smirk; at 3.25 s his eyes are shut with a wide grin; at 6.30 s the smirk is back. The face is about 35 px tall and each expression reads at 951 x 648.",
+     "fix": ""
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 6.3,
+     "why": "It is the same Tom throughout, but the poses miss their actions: the 'clap' at 3.25 s is one palm raised beside his head, the palms-together pose after the doors reopen lasts about 0.3 s, and at 6.30 s he is back in the opening arm-across-Grace pose instead of dropping to standing.",
+     "fix": "After the doors reopen, go from the palms-together pose straight to the standing idle instead of replaying the arm-across part."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "The doors stand about 268 px, taller than Tom (1.15 to 1.28 of him), and the closed pair covers Tom and Grace completely; the red hanger is about 93 px tall and DO NOT DISTURB reads letter by letter in the sharp still.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": 0.2,
+     "why": "In the move the doors stand on the grass with their bottoms near the family's feet and the hanger hangs at the left door's handle, but closed they cover only Tom and Grace while Rose and Deedee stand outside. In the later moment the monster only opens its mouth; nothing travels to the door, and the 11 pops over Tom at 0.20 s while the door is still half transparent.",
+     "fix": "In the later moment show the monster's attack reach the door, and pop the number only after the door is fully drawn."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "The closed doors are correctly in front of Grace and Tom and behind Rose and Deedee, but while open the right door is drawn over Tom's shoulder and hides his whole far arm, so the 'arms out' pose shows one arm and a stump at the door edge.",
+     "fix": "Move the right door about 30 px to the right so it frames Tom without covering his far arm."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-later-strip-3.jpg",
+     "second": 1.4,
+     "why": "In the move everything stays whole and on screen long enough (the right door slides in from past the edge, the doors fade out at about 6.9 s). In the later moment the DO NOT DISTURB hanger is never drawn on the door, Tom's face is half cut by the door edge, and at 1.40 s the DRENCHED and STEPS IN pills sit on top of each other and neither reads.",
+     "fix": "Draw the hanger on the door in the later moment and place the DRENCHED pill below STEPS IN instead of on it."
+    },
+    {
+     "id": "L11",
+     "score": 8,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 5.4,
+     "why": "The doors and the hanger are painted pictures in the same warm style as the scene, the hanger letters are painted, and nothing is drawn in code; the only see-through frames are the fade in and fade out of the doors.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.5,
+     "why": "It starts on the standing idle, but the doors go from wide open (3.00 s) to fully shut (3.50 s) between two filmed frames with no swing, and at the end Tom jumps from the arm-across pose straight to standing in one frame just after the doors fade, at about 7.0 s.",
+     "fix": "Close the doors over 3 or 4 frames (a fast slide) instead of a one-frame cut, and end on the standing idle as the doors fade."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.4,
+     "why": "The slam has weight: the camera punches in about 10 percent at 3.5 to 4.05 s and holds. In the later moment the single door does not visibly rattle and the 11 sits on the door's right edge over Tom's chest instead of clear above him.",
+     "fix": "Pop the later damage number above Tom's head, clear of the door edge."
+    }
+   ]
   }
  ],
  "animatic": [

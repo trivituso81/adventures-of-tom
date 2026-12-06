@@ -1951,15 +1951,6 @@
      "job": null
     },
     {
-     "key": "tom/bagred",
-     "name": "Red hard-shell suitcase",
-     "entry": "stage-tom-bagred",
-     "made": true,
-     "promptFile": null,
-     "prompt": "",
-     "job": null
-    },
-    {
      "key": "tom/bagtan",
      "name": "Tan leather weekender",
      "entry": "stage-tom-bagtan",
@@ -2114,17 +2105,7 @@
      "price": null
     }
    ],
-   "stills": [
-    {
-     "key": "tom/suitedoor",
-     "name": "Suite doors",
-     "entry": "stage-tom-suitedoor",
-     "made": true,
-     "promptFile": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt",
-     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne low, sleek airplane privacy suite door panel: a tall rectangle of charcoal gray with a thin walnut wood trim along its top edge and one small glowing amber reading light near the top corner. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the side, standing upright like a narrow wall. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text.",
-     "job": "stage-tom-suitedoor"
-    }
-   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -2152,14 +2133,14 @@
   "move:tarmac_porsche_transfer": {
    "owner": "tom",
    "kind": "move",
-   "name": "Million-Miler Transfer",
+   "name": "Million Miler Perk",
    "clip": "tom_mmt_out",
    "video": false,
    "newClip": "tom_mmt_out",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: MILLION-MILER TRANSFER\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: MILLION MILER PERK\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -2255,7 +2236,7 @@
    "recipe": "strike",
    "figRows": 99,
    "brief": {
-    "name": "Million-Miler Transfer",
+    "name": "Million Miler Perk",
     "kind": "move",
     "owner": "tom",
     "desc": "Tom pulls up in his Porsche and private stairs come down on the monsters: a heavy Racket hit on every monster. Each one it hits loses 1 buff. For 2 turns, any attack aimed at one family member has to aim at Tom.",
@@ -2701,6 +2682,29 @@
      "seconds": null,
      "speed": null,
      "price": null
+    },
+    {
+     "id": "standtalk",
+     "clip": "tom_ffs2_stand",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "stand",
+     "clip": "tom_idle",
+     "own": true,
+     "job": "tom-idle",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-tom-idle-v3.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: STANDING STILL\nHe holds his starting relaxed stance, almost motionless. His chest moves very slightly as he breathes quietly, and he blinks once. His head, shoulders, arms and feet stay exactly where they are for the whole clip.",
+     "seconds": 5,
+     "speed": null,
+     "price": 0.5
     }
    ],
    "stills": [],
@@ -2790,30 +2794,12 @@
    ],
    "stills": [
     {
-     "key": "tom/podium",
-     "name": "Gate podium",
-     "entry": "stage-tom-podium",
-     "made": true,
-     "promptFile": "tools/art-library/prompts/stage-tom-podium-v1.txt",
-     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne airport gate podium: a tall, narrow lectern of charcoal gray with a slanted top, a small softly glowing blue screen set into the slant, a thin silver gooseneck microphone curving up from the top edge, and a plain navy front panel with one thin gold stripe across it. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing upright on its own, with the slanted top and the microphone pointing toward the left edge of the picture. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
-     "job": null
-    },
-    {
      "key": "tom/splitflap",
      "name": "Split-flap board",
      "entry": "stage-tom-splitflap",
      "made": true,
      "promptFile": "tools/art-library/prompts/stage-tom-splitflap-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne airport split-flap departures board on a short black stand: a wide, dark charcoal rectangle in a thick metal frame, holding ONE single row of big black flip tiles, each tile showing one large bright red letter that spells CANCELED. Every other part of the board is plain, dark and empty. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, standing upright on its own on two short black legs. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no other words. The lettering reads exactly: CANCELED. It is painted by you, spelled exactly as given, big, clear and easy to read.",
-     "job": null
-    },
-    {
-     "key": "tom/noflying",
-     "name": "No flying sign",
-     "entry": "stage-tom-noflying",
-     "made": true,
-     "promptFile": "tools/art-library/prompts/stage-tom-noflying-v1.txt",
-     "prompt": "ONE PICTURE OF ONE GRAPHIC FOR A GAME.\n\nOne big round \"no flying\" sign: a thick bright red ring with a wide red diagonal slash from the upper left to the lower right, over a white circle, with a simple black airplane seen from above in the middle of the circle, the slash passing across the airplane. It looks like a freshly stamped rubber stamp: a few small worn gaps in the red, a slightly rough edge, and a soft white outer glow. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, flat, perfectly round. The whole graphic is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
      "job": null
     }
    ],

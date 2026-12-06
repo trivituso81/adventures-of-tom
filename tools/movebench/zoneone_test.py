@@ -5,7 +5,7 @@ staged by the polish loop (claude/studio/beats/zone_one_blockade.json, log claud
   S2 the engine's own play (B3BENCH.golden) runs in, stands, runs home within 0.04 s of that plan;
   S3 the assembly passes the move file schema; no palm and no fist guard clip is named anywhere in the move (Tom: remove the gate-agent palm gesture);
   S4 the line: say overpacked at 1.05 s, "I may have overpacked." and the counter's "See? This is why I pack extra." are in data/lines.js, and the old Zone One on-ly. line is gone;
-  S5 the wall: four bags drop in from above one on each word (duffel 1.2, HEAVY roller 1.5, carry-on 1.8, tan weekender 2.35 s on overpacked) at the sheet's sizes, and only the tan weekender carries the counter
+  S5 the wall: four bags drop in from above one on each word (duffel 1.2, red suitcase 1.5, carry-on 1.8, tan weekender 2.35 s on overpacked) at the sheet's sizes, and only the tan weekender carries the counter
      (fly from the top of the wall to the attacker and back, a knock, a jolt and the line), with no pixel words, ribbon or rings anywhere in the move;
   S6 the polish: a jolt on each landing, a punch and a hard jolt on the payoff, one 0.25 s hold at 2.7 s, after the line;
   S7 the purge: the palm, guard and hold clips are gone from data/clips, art/clips and index.html.
@@ -47,13 +47,13 @@ check('Tom\'s two new lines are in data/lines.js and Zone One on-ly. is gone', "
 st = S['steps']
 check('the line is said at 1.05 s, as the first bag starts to fall', [(x['at'], x['kind']) for x in st if x['do'] == 'say'] == [(1.05, 'overpacked')])
 # S5
-bags = S['lasting']; want = [('tom/bagduffel', .05, .5), ('tom/bagbash', .35, .75), ('tom/carryon', .65, .6), ('tom/bagtan', 1.2, .55)]
+bags = S['lasting']; want = [('tom/bagduffel', .05, .5), ('tom/redsuitcase', .35, .75), ('tom/carryon', .65, .6), ('tom/bagtan', 1.2, .55)]
 got = sorted([(b['asset'], b['enter']['delay'], S['objects'][b['asset']]['size']['h']) for b in bags], key=lambda x: x[1])   # polishfix1: the list is in drawing order (a natural pile, back to front); the drop order is by delay
 pile = {b['asset']: b['offset'] for b in bags}
-check('the bags overlap in a pile (rule E49, Tom 12-05 18:26): back to front carry-on, HEAVY roller, blue duffel, then the tan weekender lying on the blue one', [b['asset'] for b in bags] == ['tom/carryon', 'tom/bagbash', 'tom/bagduffel', 'tom/bagtan'] and pile['tom/bagtan'][1] > 0 and pile['tom/bagbash'][0] - pile['tom/carryon'][0] < 38 and pile['tom/bagduffel'][0] - pile['tom/bagbash'][0] < 58, pile)
+check('the bags overlap in a pile (rule E49, Tom 12-05 18:26): back to front carry-on, red suitcase, blue duffel, then the tan weekender lying on the blue one', [b['asset'] for b in bags] == ['tom/carryon', 'tom/redsuitcase', 'tom/bagduffel', 'tom/bagtan'] and pile['tom/bagtan'][1] > 0 and pile['tom/redsuitcase'][0] - pile['tom/carryon'][0] < 38 and pile['tom/bagduffel'][0] - pile['tom/redsuitcase'][0] < 58, pile)
 check('four bags drop from above, one on each word (I, may, have, overpacked), at the sheet\'s sizes', got == want and all(b['enter']['from'] == 'above' and b['enter']['at'] == .85 and b['enter']['dur'] == .3 for b in bags), got)
 th = [b for b in bags if b.get('then')]
-check('only the tan weekender carries the counter: from the top of the wall to the attacker and back, a knock, a jolt and his line', len(th) == 1 and th[0]['asset'] == 'tom/bagtan' and th[0]['then']['do'] == 'fly' and th[0]['then']['from'] == 'wall_top' and th[0]['then']['to'] == 'attacker' and th[0]['then']['back'] == {'to': 'wall_top'} and [a['do'] for a in th[0]['then']['also']] == ['foe', 'shake', 'sfx', 'say'] and th[0]['then']['also'][3]['kind'] == 'pack_extra', th[0].get('then') if th else None)
+check('only the tan weekender carries the counter: from the top of the wall to the attacker and back, his line, and when it lands a painted burst, a knock and a jolt (no code ball or squares: spark false, polishloop4)', len(th) == 1 and th[0]['asset'] == 'tom/bagtan' and th[0]['then']['do'] == 'fly' and th[0]['then']['from'] == 'wall_top' and th[0]['then']['to'] == 'attacker' and th[0]['then']['back'] == {'to': 'wall_top'} and [a['do'] for a in th[0]['then']['also']] == ['paint', 'foe', 'shake', 'sfx', 'say'] and th[0]['then']['also'][4]['kind'] == 'pack_extra' and th[0]['then'].get('spark') is False and all(a.get('after') == th[0]['then']['dur'] for a in th[0]['then']['also'][:4]), th[0].get('then') if th else None)
 alls = st + [a for b in th for a in b['then']['also']]
 check('no pixel words, ribbon, rings, puff or heart anywhere in the move (rule E12)', not any(x['do'] in ('words', 'ribbon', 'rings', 'poof', 'heart') for x in alls))
 # S6

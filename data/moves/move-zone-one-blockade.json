@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:zone_one_blockade",
- "rev": 6,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "tom_idle",
@@ -56,7 +56,7 @@
      "while": "zone_one",
      "on": "self",
      "do": "place",
-     "asset": "tom/bagred",
+     "asset": "tom/redsuitcase",
      "side": "front",
      "offset": [
       26,
@@ -159,16 +159,6 @@
      "words": "A fat navy blue canvas duffel bag with two short carry straps and a brass zipper, packed full and standing upright, slightly slumped",
      "entry": "stage-tom-bagduffel"
     },
-    "tom/bagred": {
-     "name": "Red hard-shell suitcase",
-     "kind": "prop",
-     "bg": "magenta",
-     "size": {
-      "h": 0.55
-     },
-     "words": "A bright red hard-shell rolling suitcase with a telescoping handle and a white luggage tag, standing upright",
-     "entry": "stage-tom-bagred"
-    },
     "tom/bagtan": {
      "name": "Tan leather weekender",
      "kind": "prop",
@@ -178,6 +168,16 @@
      },
      "words": "A tan leather weekender travel bag with brown handles and a brass buckle strap, standing upright",
      "entry": "stage-tom-bagtan"
+    },
+    "tom/redsuitcase": {
+     "name": "Red hard-shell suitcase",
+     "kind": "prop",
+     "bg": "flatkey",
+     "size": {
+      "h": 0.55
+     },
+     "studio": "batch-02 job 7 (art/raw/stage/studio-prop-redsuitcase.png), made whole",
+     "words": "a bright red hard-shell rolling suitcase with a telescoping handle, standing upright"
     }
    }
   },
@@ -335,7 +335,7 @@
       "while": "zone_one",
       "on": "self",
       "do": "place",
-      "asset": "tom/bagbash",
+      "asset": "tom/redsuitcase",
       "side": "front",
       "offset": [
        78,
@@ -406,27 +406,39 @@
        "dur": 0.3,
        "also": [
         {
+         "do": "paint",
+         "fx": "clobber-impact",
+         "on": "attacker",
+         "h": 0.6,
+         "dur": 0.45,
+         "after": 0.3
+        },
+        {
          "do": "foe",
          "react": "knock",
-         "px": 18
+         "px": 18,
+         "after": 0.3
         },
         {
          "do": "shake",
          "dur": 0.15,
          "amp": 3,
          "axis": "x",
-         "curve": "jolt"
+         "curve": "jolt",
+         "after": 0.3
         },
         {
          "do": "sfx",
-         "sfx": "thud"
+         "sfx": "thud",
+         "after": 0.3
         },
         {
          "do": "say",
          "who": "tom",
          "kind": "pack_extra"
         }
-       ]
+       ],
+       "spark": false
       }
      }
     ],
@@ -450,16 +462,6 @@
       "words": "A fat navy blue canvas duffel bag with two short carry straps and a brass zipper, packed full and standing upright, slightly slumped",
       "entry": "stage-tom-bagduffel"
      },
-     "tom/bagred": {
-      "name": "Red hard-shell suitcase",
-      "kind": "prop",
-      "bg": "magenta",
-      "size": {
-       "h": 0.75
-      },
-      "words": "A bright red hard-shell rolling suitcase with a telescoping handle and a white luggage tag, standing upright",
-      "entry": "stage-tom-bagred"
-     },
      "tom/bagtan": {
       "name": "Tan leather weekender",
       "kind": "prop",
@@ -470,14 +472,15 @@
       "words": "A tan leather weekender travel bag with brown handles and a brass buckle strap, standing upright",
       "entry": "stage-tom-bagtan"
      },
-     "tom/bagbash": {
-      "name": "HEAVY carry-on bag",
+     "tom/redsuitcase": {
+      "name": "Red hard-shell suitcase",
       "kind": "prop",
-      "bg": "alpha",
+      "bg": "flatkey",
       "size": {
        "h": 0.75
       },
-      "video": "the same picture as Overweight Bag Bash (art/raw/stage/studio-carryon-heavy-t2.png): a stand-in for the red suitcase until its picture is made again"
+      "studio": "batch-02 job 7 (art/raw/stage/studio-prop-redsuitcase.png), made whole",
+      "words": "a bright red hard-shell rolling suitcase with a telescoping handle, standing upright"
      }
     }
    }
@@ -521,6 +524,18 @@
    "at": "2026-12-05T15:41:25-08:00",
    "by": "claude",
    "what": "c-polishloop2 Part B, Tom's overpacking design (t-polish2-blockade note 12-05 14:36, sheet approved 14:46): the palm and fist guard are gone (his note: remove the gate-agent palm gesture); until the sheepish shrug pictures and clip are made (paid, on the Vibe card) he runs to his spot (0.45 s) and stands in his idle (a 3.5 s cut of tom_idle) while one bag drops on each word of his new line I may have overpacked. (say overpacked at 1.05 s): the navy duffel at 1.2 s, the HEAVY roller (stand-in for the red suitcase, whose picture is to be made again) at 1.5 s, the carry-on at 1.8 s, the tan weekender slamming on top at 2.35 s with a punch and a jolt, a 0.25 s hold at 2.7 s, then home (0.38 s). Sizes from the sheet (0.50, 0.75, 0.60, 0.55 of Tom). The counter: the tan weekender flies from the top of the wall (anchor wall_top) to the monster and back, with a knock and a jolt, and Tom says See? This is why I pack extra. (pack_extra). The ribbon, the pixel words ZONE 1, WARD UP and PLEASE WAIT TO BE CALLED are removed. 4.98 s on screen."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-05T19:30:00-08:00",
+   "by": "claude",
+   "what": "polishloop4 (card c-polishloop4, batch 2 pictures): the red suitcase made whole (tom/redsuitcase) in place of the HEAVY roller stand-in; the old red bag picture is purged from the move."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-05T19:45:00-08:00",
+   "by": "claude",
+   "what": "polishloop4 (round 2 L11, L13 of the counter, rule E36): the counter draws its own thump: spark false on its then (no code ball, no square burst, no white flash), and the knock, shake, thud and a painted burst wait 0.3 s for the thrown bag to land (an also step may now wait `after` seconds)."
   }
  ]
 }

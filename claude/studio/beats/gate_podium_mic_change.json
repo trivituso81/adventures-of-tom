@@ -82,13 +82,13 @@
  ],
  "things": [
   {
-   "name": "the gate podium",
+   "name": "the gate agent desk",
    "made": "have",
-   "h": 0.65,
+   "h": 0.56,
    "layer": "front",
    "from": 0.0,
    "to": 6.9,
-   "where": "directly in front of Tom, its top at his chest, the microphone at his mouth, on a floor line a little below his feet",
+   "where": "directly in front of Tom, its counter top at his waist, on a floor line a little below his feet, behind the family standing in front of him (Tom 12-05 16:37, rule E42: a gate agent desk, not a podium)",
    "enters": "slides in from the right and stops in front of him",
    "leaves": "slides back out to the right",
    "key": true
@@ -112,7 +112,7 @@
    "layer": "front",
    "from": 4.9,
    "to": 5.95,
-   "where": "over the monsters' row, centred on them, under the damage number",
+   "where": "over the monsters' row, centred on them, under the damage number; a rubber stamp print, one red ink, uneven (rule E45)",
    "enters": "slams down from bigger to its size on the boom",
    "leaves": "shrinks away and fades",
    "key": true
