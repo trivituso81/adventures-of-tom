@@ -21381,7 +21381,7 @@
    "id": "c-battlefix1",
    "tag": "battlefix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen: slim HP frame, instant HP drop, victory card",
    "next": "Built and tested as battlefix1 (tools/battlefix_test.py). Tom checks it on the card t-battlefix1-play.",
@@ -21389,13 +21389,17 @@
    "changed": "2026-12-05",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukCiSYuXfDsd6GR4fnr",
     "opening": "\"i approve repo access to fix: if an enemy does not have those 6 stamina point thingees\""
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Tom (chat, 22:07): if an enemy has no stamina pips the frame around the HP bar should not have the extra space; the HP deduction is lagged and should happen the moment an attack hits; the victory modal should show only after the victory animations, to the left of the party left aligned to the page, background not dimmed (landscape only). 22:08: the Double Team bar should be left aligned to the page."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as battlefix1: battle screen fixes: slim HP frame, instant HP drop, victory card after the cheer and left aligned, Double Team bar at the left"
     }
    ],
    "after": "t-battlefix1-play",
@@ -21407,7 +21411,8 @@
     "model": "Claude Sonnet 5.5 (row C: the notes are specific and the code is located)",
     "effort": "medium (four small, separate layout and timing fixes in known files)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, then card c-battlefix1 in data/board.json, engine/b3-book.js (ehRow, b3HudRows, b3StoryGeo), engine/b3-play.js (b3Show), engine/b3-ui.js (b3Finish) and engine/feel.js (b7ShowCard). Make the changes of the card's history in landscape only, run python3 tools/battlefix_test.py, winitem_test.py, combogauge_test.py and tools/smoke.py, ship battlefix1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-battlefix1-play",
@@ -21435,6 +21440,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukCiSYuXfDsd6GR4fnr",
+   "title": "Battle screen: slim HP frame, instant HP drop, victory card",
+   "first": "2026-12-05T22:22:38-08:00",
+   "last": "2026-12-05T22:23:11-08:00",
+   "tags": [
+    "battlefix1"
+   ],
+   "cards": [
+    "c-battlefix1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEUJ453hVnbjWx2YVg",
    "title": "Radial battle menu in every regular-game fight",
@@ -26146,42 +26163,6 @@
    "cards": [
     "c-fix-menu4play"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD69XD6MhKUjtiGGmR",
-   "title": "Battle stage 19: third Vibes, four in a conversation",
-   "first": "2026-11-22T00:22:04-08:00",
-   "last": "2026-11-22T06:22:02-08:00",
-   "tags": [
-    "b3s19"
-   ],
-   "cards": [
-    "c-b3s19"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEzG7UpC3ncVHRM4wi",
-   "title": "Fix the stopped video grace-cubepop",
-   "first": "2026-11-22T06:08:58Z",
-   "last": "2026-11-22T06:12:04Z",
-   "tags": [
-    "wanstop-grace-cubepop-r4"
-   ],
-   "cards": [
-    "c-wanstop-grace-cubepop-r4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDqxmV5mAjaJfGx1NH",
-   "title": "Board sync can no longer be wedged by a bad board file",
-   "first": "2026-11-22T06:02:04Z",
-   "last": "2026-11-22T06:07:02Z",
-   "tags": [
-    "boardwedge1"
-   ],
-   "cards": [
-    "c-boardwedge1"
-   ]
   }
  ],
  "seen": {
@@ -26335,8 +26316,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "2663a7578e6cb40a98fcf539a6f38ff1636a9e10",
- "synced_at": "2026-12-06T06:02:30+00:00",
+ "synced": "7a858d51e138ce00733999cc3089223027af3dac",
+ "synced_at": "2026-12-06T06:23:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
