@@ -1,3 +1,7 @@
+## ntfix-ch11-b3-test (2026-12-06): Enter, Space and the pad's A now close a victory card that holds for an item
+
+Card c-nt-ch11-b3-test. The night test ch11_b3_test failed at the Standby Sprite fight: the victory card held for a dropped item (Priority Tag), and on Battle 3 only a tap closed it, because `b3A` sent Enter to `b3Continue`, which returns at once while the card is up. The fight never ended. It is a drop chance, so the test passed or failed by luck, and a keyboard or gamepad player had the same stuck card. Fix: `b3A` (engine/b3-deck.js) closes the card with `b7CloseCard` first. The test was not changed.
+
 ## levelup1 (2026-12-05): the victory card waits for the music, then each person who levelled takes a turn with the level-up jingle
 
 Card c-levelup1, part A of `claude/levelup-plan.md`. Tom (12-05 22:39): "when the party defeats all enemys, the part should do their existing victory animation while the victory music plays. once both are complete and the victory modal displays concurrently showing the xp results, each character who levels up will perform a level up animation while their level up music plays. only one character may level up at a time but they can happen back to back from top of party to bottom. the animations will need to be produced". No level-up video exists yet for anyone (that is part D of the plan); nothing was paid for and no animation was made.
