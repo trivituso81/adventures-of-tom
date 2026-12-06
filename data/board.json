@@ -19860,6 +19860,31 @@
       "why": "",
       "at": "2026-12-06T02:06:27Z",
       "charged": true
+     },
+     "4": {
+      "n": 4,
+      "name": "studio-tom-bb-smugtalk",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab546b8/R9eSrKND5z4O9cBqiBjJr_XK8JH9zW.png",
+      "file": "results/batch-02/studio-tom-bb-smugtalk.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-06T02:06:43Z",
+      "charged": true
      }
     }
    },
