@@ -4,7 +4,7 @@
  "who": "tom",
  "slot": "s1",
  "seconds": 5.0,
- "note": "Written for Tom's direction of 12-06 00:49: each player has a short phrase unique to their personality; the helper's video is a quick 3 second gentle expression with one hand held outward; a sparkle of magic moves from the helper's hand to the fallen player; the fallen player gets up quick. No two people touch (a video is a box around one person), so the sparkle is the thing that crosses, drawn by the game. Pilot on Tom; every other member keeps their current give video until the pilot is approved. The other phrases are my drafts, yours to word: TNB 'Don't crack up. Get up.' Grace 'Get up! We need you!' Rose 'Wakey wakey!' Amy 'Shake it off. Let's go!' Justin 'Back on the job, buddy.' Deedee 'Up you get, sweetheart.' Boppy 'Up, up. Walk it off.' Olivia 'Breaking news: you're up!' Nara a happy woof, no words.",
+ "note": "Written for Tom's direction of 12-06 00:49: each player has a short phrase unique to their personality; the helper's video is a quick 3 second gentle expression with one hand held outward; a sparkle of magic moves from the helper's hand to the fallen player; the fallen player gets up quick. No two people touch (a video is a box around one person), so the sparkle is the thing that crosses, drawn by the game. Pilot on Tom; every other member keeps their current give video until the pilot is approved. Phrases, Tom 12-06 00:56: Tom \"You've got this!\", Deedee \"Rise and shine!\", TNB \"Are you OK?\", Boppy \"You look how I feel.\" Still my drafts, yours to word: Grace 'Get up! We need you!' Rose 'Wakey wakey!' Amy 'Shake it off. Let's go!' Justin 'Back on the job, buddy.' Olivia 'Breaking news: you're up!' Nara a happy woof, no words.",
  "idea": "Tom smiles gently and holds out his hand, a sparkle floats from it to the fallen family member, who pops back up.",
  "beat": {
   "kind": "epic",
@@ -14,8 +14,8 @@
   "room": 0.9
  },
  "line": {
-  "text": "Up you get.",
-  "whose": "draft",
+  "text": "You've got this!",
+  "whose": "tom",
   "at": 0.3,
   "seconds": 1.2,
   "pose": "head tilted down toward the fallen family member, near hand coming up and then held out palm up",
