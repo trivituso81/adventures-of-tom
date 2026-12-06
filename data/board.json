@@ -58,6 +58,44 @@
  ],
  "cards": [
   {
+   "id": "c-radialfix4",
+   "tag": "radialfix4",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "fix": true,
+   "title": "Radial menu: halo cut-out, Escape reason, small right arc",
+   "next": "Fixing Tom's three notes.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "reports": [
+    {
+     "d": "2026-12-05",
+     "t": "The glowing spot under the acting member has a circle cut out of it; it should be the original picture and nothing else. The Escape reason must be changed to something that fits. The bracket on the right, facing the character, should be the smaller arc from his new picture (far right)."
+    }
+   ],
+   "prompt": {
+    "what": "Fix Tom's three notes on the radial menu.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "low (known small edits)",
+    "text": "Read CLAUDE.md, then card c-radialfix4 in data/board.json and engine/b3-radial.js. Fix each note, run tools/radial_test.py and tools/smoke.py, ship radialfix4. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"why is there a circle cut out of the glowing spot\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 16:06, with a screenshot and a picture of rings and arcs): The glowing spot under the acting member has a circle cut out of it; it should be the original picture and nothing else. The Escape reason must be changed to something that fits. The bracket on the right, facing the character, should be the smaller arc from his new picture (far right)."
+    }
+   ]
+  },
+  {
    "id": "c-radialfix3",
    "tag": "radialfix3",
    "lane": "claude",
