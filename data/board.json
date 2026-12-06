@@ -21190,7 +21190,7 @@
    "id": "c-studiopipe2",
    "tag": "studiopipe2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "title": "Script Studio Stage 1: terse cards, Party Join field, Split",
    "next": "Three fixes to the Story Break board: every beat card is a short bold header plus 1 to 2 terse bullets, a Party Join dropdown replaces the name-count warning and feeds Stage 2's Join column, and a Split button turns one dense card into two.",
@@ -21201,6 +21201,10 @@
     {
      "d": "2026-12-05",
      "t": "New card. Tom (12-05 20:43): \"Make 3 small UX/logic fixes to Stage 1 (Story Break)\": terse index-card format with no paragraphs; \"Remove the regex/name-count warning that falsely flags cards just for mentioning multiple character names\" and add a single-select Party Join on each card that passes into Stage 2's Join column; a one-click Split button so a dense migrated card becomes two."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
@@ -21219,6 +21223,19 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
+   "title": "Script Studio: the 5-stage writing pipeline",
+   "first": "2026-12-05T18:54:52-08:00",
+   "last": "2026-12-05T20:43:57-08:00",
+   "tags": [
+    "studiopipe1"
+   ],
+   "cards": [
+    "c-studiopipe1",
+    "c-studiopipe2"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
@@ -21315,18 +21332,6 @@
    ],
    "cards": [
     "c-polishloop4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
-   "title": "Script Studio: the 5-stage writing pipeline",
-   "first": "2026-12-05T18:54:52-08:00",
-   "last": "2026-12-05T19:46:08-08:00",
-   "tags": [
-    "studiopipe1"
-   ],
-   "cards": [
-    "c-studiopipe1"
    ]
   },
   {
@@ -26039,18 +26044,6 @@
    "cards": [
     "c-menu3"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukETpXPHu7mASVc7nnD",
-   "title": "New menu: Vibes and Gear",
-   "first": "2026-11-22T04:21:37Z",
-   "last": "2026-11-22T04:37:49Z",
-   "tags": [
-    "menu2"
-   ],
-   "cards": [
-    "c-menu2"
-   ]
   }
  ],
  "seen": {
@@ -26204,8 +26197,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "480fe4c9b2161fa4ba4be5762ec684e5e3f43c7b",
- "synced_at": "2026-12-06T04:34:45+00:00",
+ "synced": "2579ca9dcf1ed9f95fcedd95485cd15d73fbf5ed",
+ "synced_at": "2026-12-06T04:44:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
