@@ -19703,52 +19703,6 @@
    "done": "2026-12-05"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47595369555",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "svc-art-bake",
    "service": "art-bake",
    "lane": "github",
@@ -19833,6 +19787,29 @@
      "t": "Made by polishloop3 (card c-polishloop3): the rest of Tom's reel notes, which need the paid batch (he said Go on t-polish2-vibe)."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
