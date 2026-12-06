@@ -13975,7 +13975,7 @@
    "id": "c-nt-ch18-b3-test",
    "tag": "ntfix-ch18-b3-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:ch18_b3_test",
    "theme": "Tools",
@@ -14007,6 +14007,10 @@
     {
      "d": "2026-12-06",
      "t": "Fixed: test expected chapter 19 off Battle 3 (it is on); Enter now closes the victory card (b3A). Build ntfix-ch18-b3-test."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch18-b3-test: the chapter 18 test knows chapter 19 is on Battle 3 and that Tom's Vibes are mastered at chapter 18"
     }
    ],
    "prompt": {
@@ -14019,28 +14023,37 @@
     "text": "Read CLAUDE.md and the card c-nt-ch18-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch18-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch18_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch18_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 18 is on Battle 3\nok   starts in the Vault with Tom, Grace, Rose and Amy out front and TNB and Nara on the bench\nFAIL chapter 18 is on Battle 3 and the switch says so at the Vault\nok   1 the ride up: chapter 18 begins on floor 60 (the Loom Chamber scene starts by itself when the ride ends)\nFAIL 2fight: fight vance ended on Battle 3 and the victory card showed\nok   2fight: no Warmth bar, WARMTH or HEART on the fight screen \nFAIL 2fight: Tom's Vibe Points paid (0 for a 90 VP fight: Main 90 plus Pocket half)\nok   2fight: tips for 'ch18' came from B3_STORY.tips and none showed twice (saw 4: ['The Studio Rig has 8 Composu', 'Backdrop Wall: the rig takes', 'Spotlight Lock aims the ligh', 'Big Flash is charging (!!). '])\n\nTIMEOUT after 720 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch18-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-06T08:05:49+00:00"
+   "started_at": "2026-12-06T08:05:49+00:00",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-ch19-b3-test",
    "tag": "ntfix-ch19-b3-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:ch19_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch19_b3_test",
    "next": "The night test run found that ch19_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGCxd6mqC8nf6hRpH6",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: ch19_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -14052,7 +14065,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-ch19-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch19-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch19_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch19_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 19 is on Battle 3\nok   starts in Jefferson Park, chapter 19, Tom gone\nok   Grace, Rose, Amy and TNB out front; Nara on the bench\nFAIL chapter 19 is on Battle 3 and chapter 20 is not\nok   1 the opening scene finishes\nok   2 the ride down: the hub\nok   the hub scene plays\nok   the Censor is hidden until the Claim Desk\nok   grace: three memories read and the keepsake is placed\nok   rose: three memories read and the keepsake is placed\nok   amy: three memories read and the keepsake is placed\nok   tnb: three memories read and the keepsake is placed\nok   all four keepsakes: the desk is ready\nok   the Dead Letter in the hall starts a fight\nFAIL the Dead Letter fight ended on Battle 3 and was won with a victory card\nFAIL 3 the Dead Letter fight happened and was won on Battle 3\nok   the hall fight showed no Battle 2 words\nok   the Dead Letter stood alone in Front (one Elite, not two)\nok   the party in the hall was Grace, Rose, Amy and TNB\nok   the Dead Letter fight paid its 10 Vibe Points\n\nTIMEOUT after 1080 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch19-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-06T08:52:26+00:00"
   },
   {
    "id": "c-nt-ch20-b3-test",
@@ -22183,6 +22197,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukCpEYzEdZ56zZ16L3m",
+   "title": "Fix the night test ch18_b3_test",
+   "first": "2026-12-06T08:51:44Z",
+   "last": "2026-12-06T08:52:13Z",
+   "tags": [
+    "ntfix-ch18-b3-test"
+   ],
+   "cards": [
+    "c-nt-ch18-b3-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGAWHpr8YVMN12jynb",
    "title": "Fix the night test ch14_b3_test",
    "first": "2026-12-06T07:59:49Z",
@@ -27149,8 +27175,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "0f611caf81eaf1ba07edc951527e5ca66b532443",
- "synced_at": "2026-12-06T08:50:17+00:00",
+ "synced": "8ad01897fff89bffcd5bf65080c0f80e3d8d2a47",
+ "synced_at": "2026-12-06T08:52:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -27382,6 +27408,11 @@
     {
      "id": "c-nt-ch18-b3-test",
      "at": "2026-12-06T08:05:49+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-ch19-b3-test",
+     "at": "2026-12-06T08:52:26+00:00",
      "kind": "fix"
     }
    ]
