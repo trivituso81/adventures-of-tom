@@ -19511,6 +19511,39 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-voiceouch-1205",
+   "tag": "voiceouch1205",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Voice Clips",
+   "night": false,
+   "title": "Merge Tom's 25 kept takes: ouch lines and two Tom lines",
+   "next": "Merging the 25 takes from local-clips-pending (12-05 16:52): ouch lines for 9 voices plus Tom's overpacked and pack_extra, then testing and pushing.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
+    "opening": "local-clips-pending (13).json, no words"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (16:52) sent local-clips-pending (13).json with no words: 25 kept battle takes, all new (22 ouch lines for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose, TNB, Tom, plus Tom's I may have overpacked and See? This is why I pack extra). Read as: merge them like the 12-05 11:04 export."
+    }
+   ],
+   "prompt": {
+    "what": "Merges the 25 voice takes Tom exported from his phone (ouch lines and two Tom lines).",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the merge steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
