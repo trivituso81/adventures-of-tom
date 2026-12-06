@@ -19205,6 +19205,38 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-hitvoice1",
+   "tag": "hitvoice1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Voice Clips",
+   "night": false,
+   "title": "Characters say Oof, Ow or Hey when they get hit",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "Tom: \"i want the characters to make a sound when getting hit like oof or ow or hey!, can you add entries for that in voice library and wire them up?\""
+   },
+   "next": "Adds a short hit sound kind (ouch) for every family member in data/lines.js, plays one when a family member takes a hit in the new battle (Battle 3), and lists the lines in the Voice Library. Until Tom records them the computer voice says the new ones.",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by the session that builds it. Tom: \"i want the characters to make a sound when getting hit like oof or ow or hey!, can you add entries for that in voice library and wire them up?\""
+    }
+   ],
+   "prompt": {
+    "what": "Adds short hit sounds (Oof, Ow, Hey) for each family member and plays one when they take a hit in the new battle.",
+    "before": [
+     "Nothing from Tom."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a small engine change whose steps are not written yet)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-hitvoice1 in data/board.json. Your first push is the commit board: start c-hitvoice1. Add an ouch line kind per family member in data/lines.js, play one from b3Show's hit beat in engine/b3-play.js when a family member takes damage without being KO'd or braced (throttled), add ouch to the unresolved-kind regex in tools/voice-library/make-index.js, run python3 tools/clip-audit/unused_voice.py and the rebuild in tools/voice-library/rebuild.py, ship with python3 tools/ship.py hitvoice1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
