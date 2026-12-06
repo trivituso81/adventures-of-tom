@@ -23453,6 +23453,38 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-ssicon1",
+   "tag": "ssicon1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio favicon and home screen icon",
+   "next": "Draw the icon, add the favicon and home screen links to Script Studio, build, test, ship as ssicon1. Nothing for Tom after.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+    "opening": "\"I want Scripps Studio to have its own favicon. That also will be an icon image when saving it to from Safari to my iPhone home screen\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom asked: \"I want Scripps Studio to have its own favicon. That also will be an icon image when saving it to from Safari to my iPhone home screen\". New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Gives Script Studio its own favicon and iPhone home screen icon.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: fully specified prompt and UI change)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-deliverylens1 in data/board.json. Your first push is the commit board: start c-deliverylens1. in tools/script-studio Stage 4: automatic sentiment-to-comp delivery routing with a Cadence-Not-Impersonation Rule (default), a per-line Delivery Lens selector (Auto, 10 archetype presets, Custom) used by Rewrite Unlocked Lines, the new Character-Filter Rule wording on the scene Rewrite Direction bar (already shipped as rewritedir1), everything shown in Inspect Payload, with tests. Rebuild script-studio/ with npm run build; run node tools/script-studio/pipeline_test.mjs and python3 -I tools/script-studio/pipeline_e2e_test.py; ship as deliverylens1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
