@@ -994,7 +994,7 @@
    "id": "c-bcc4",
    "tag": "bcc4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Game Shell",
    "night": false,
    "title": "Build Command Center: My Tests inbox",
@@ -1030,6 +1030,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as bcc4: Builds My Tests is an inbox of everything waiting on you, grouped by feature, typed in words, one Open card link per row"
     }
    ],
    "prompt": {
@@ -1041,13 +1045,14 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/40-testing-inbox.md and card c-bcc4 in data/board.json. Your first push is the commit board: start c-bcc4. Build tag bcc4, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc4. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "started_at": "2026-12-06T18:00:58+00:00"
+   "started_at": "2026-12-06T18:00:58+00:00",
+   "done": "2026-12-06"
   },
   {
    "id": "c-bcc5",
    "tag": "bcc5",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Game Shell",
    "night": false,
    "title": "Build Command Center: History",
@@ -1057,7 +1062,7 @@
    ],
    "after": "nothing for Tom: c-bcc6",
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-06",
    "chat": {
     "url": "",
     "opening": "created by c-bcc1"
@@ -1066,6 +1071,10 @@
     {
      "d": "2026-12-04",
      "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 50-history.md."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Unblocked: Build Command Center: My Tests inbox is done."
     }
    ],
    "prompt": {
@@ -1076,8 +1085,7 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/50-history.md and card c-bcc5 in data/board.json. Your first push is the commit board: start c-bcc5. Build tag bcc5, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc5. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "claude"
+   }
   },
   {
    "id": "c-bcc6",
@@ -24122,6 +24130,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGnymMZcFq9qRv64Yk",
+   "title": "Build Command Center: My Tests inbox",
+   "first": "2026-12-06T18:04:08Z",
+   "last": "2026-12-06T18:25:55Z",
+   "tags": [
+    "bcc4"
+   ],
+   "cards": [
+    "c-bcc4"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGxYUXmw2ZTdWtgr3K",
    "title": "Battle Guide planner: the locked move length table",
    "first": "2026-12-06T18:23:05Z",
@@ -24177,16 +24197,6 @@
    "tags": [],
    "cards": [
     "c-loungepass-purge"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGnymMZcFq9qRv64Yk",
-   "title": "Build Command Center: My Tests inbox",
-   "first": "2026-12-06T18:04:08Z",
-   "last": "2026-12-06T18:04:08Z",
-   "tags": [],
-   "cards": [
-    "c-bcc4"
    ]
   },
   {
@@ -28974,8 +28984,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "7ddb89797c60d36e9f21af189a77721870d18170",
- "synced_at": "2026-12-06T18:23:47+00:00",
+ "synced": "fb7a0fd722d3d44f81946176d771195ff9a15679",
+ "synced_at": "2026-12-06T18:26:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
