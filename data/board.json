@@ -19312,6 +19312,10 @@
     {
      "d": "2026-12-05",
      "t": "Shipped as hitvoice1: the family says a short Oof, Ow or Hey when a hit lands on them in the new battle"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"if a character is actively guarding, they should NOT use a hit voice clip\". Built hitvoice1a: b3Ouch skips a member whose guard is up (b3GuardShown)."
     }
    ],
    "prompt": {

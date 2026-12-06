@@ -1,3 +1,10 @@
+## hitvoice1a (2026-12-05): a family member who is guarding says no hit sound
+
+Tom (12-05): "if a character is actively guarding, they should NOT use a hit voice clip". Card c-hitvoice1, a part of hitvoice1.
+
+- **What changed (fact):** `b3Ouch` in `engine/b3-play.js` now stays silent when the member is guarding, using the same test the hit beat uses to show the guard video (`b3GuardShown`: a guard video exists and they have a shield, a stance status or a Mark). Everything else in hitvoice1 is unchanged.
+- **Why it was missing (fact):** the first build left this check out because Tom showed as guarding at the start of a test fight (he starts with a shield), and the check silenced him in the test. The test now sets the guard state on purpose instead.
+- **Test:** `python3 tools/hitvoice_test.py` gains two cases (a guarding member says nothing; the same member plays once the guard is down).
 ## voiceouch1205 (2026-12-05): Tom's 25 kept takes play in battle: ouch lines for nine voices, plus I may have overpacked and See? This is why I pack extra
 
 Card c-voiceouch-1205. Tom (16:52) sent local-clips-pending (13).json with no words, read as "merge these like the last export". 25 kept battle takes, every one a new line with no earlier clip: ouch lines for Amy (Hey!, Oof!, Ow!), Boppy (Agh!, Hey!, Oof!), Deedee (Hey!, Oh!, Oof!), Grace (Hey!, Ouch!), Justin (Hey., Oof., Ow.), Olivia (Hey!, Oof!, Ow!), Rose (Hey!, Ow!), TNB (Hey!, Oof!, Ow!), Tom (Hey!), and Tom's "I may have overpacked." and "See? This is why I pack extra." Merged with `merge-local.js` into data/voice/<voice>.js; his scripts are in tools/voice-library/battle-overrides.json; Voice Library list rebuilt; data/merged-takes.json updated so the phone clears them from Pending. No line was reworded. unused_voice.py still shows only the two older Rose items.

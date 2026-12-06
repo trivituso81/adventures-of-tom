@@ -29,7 +29,7 @@ with sync_playwright() as pw:
       for(const x of Object.values(worlds)) if(x.fallen&&x.fallen.length) x.npcs.push(...x.fallen.splice(0));
       window.__m=findMonster('mudling'); MONSTERS.mudling.drop=null; playScene([{battle:'mudling'}]); }""")
     pg.wait_for_function("()=>battle.v3&&B3.active&&B3.F",timeout=30000); pg.wait_for_timeout(2500)
-    out=pg.evaluate("""()=>{ const calls=[],real=window.say; window.say=(id,kind,d)=>{ calls.push([id,kind]); };
+    out=pg.evaluate("""()=>{ const calls=[],real=window.say,realG=window.b3GuardShown,G=new Set(); window.say=(id,kind,d)=>{ calls.push([id,kind]); }; window.b3GuardShown=k=>G.has(k);   // nobody guards unless the test says so
       const F=B3.F,P=F.party,keys=P.map(u=>u.key),ids=P.map(u=>u.id),V=B3.view;
       const hit=(k,o)=>b3Show(Object.assign({t:'hit',tgt:k,dmg:5,hp:V.u[k]?V.u[k].hp:10,flavor:'clobber'},o||{}));
       const n=()=>calls.length,res={ids,keys};
@@ -42,7 +42,9 @@ with sync_playwright() as pw:
       B3P.t=20; hit(keys[2],{hp:0}); res.koHit=n();             // a hit that knocks out: the ko line is theirs, no ouch
       B3P.t=21; hit(keys[2],{dmg:0}); res.zero=n();             // no damage: nothing
       B3P.t=3; hit(keys[0]); res.clockBack=n();                 // the fight clock went back (new fight): plays again
-      window.say=real; res.calls=calls; return res; }""")
+      B3P.t=40; G.add('p1'); hit('p1'); res.guarding=n();       // actively guarding: no voice
+      B3P.t=44; G.delete('p1'); hit('p1'); res.guardDown=n();   // guard down again: plays
+      window.say=real; window.b3GuardShown=realG; res.calls=calls; return res; }""")
     print(out)
     check('first hit: that member says an ouch line',len(out['first'])==1 and out['first'][0][1]=='ouch' and out['first'][0][0]==out['ids'][0],out['first'])
     check('a second member 0.5 s later is held back',out['soonAfter']==1,out['soonAfter'])
@@ -52,6 +54,8 @@ with sync_playwright() as pw:
     check('a knock-out hit says no ouch',out['koHit']==2,out['koHit'])
     check('a hit with no damage says nothing',out['zero']==2,out['zero'])
     check('a new fight clock plays again',out['clockBack']==3,out['clockBack'])
+    check('a member who is guarding says nothing',out['guarding']==3,out['guarding'])
+    check('the same member after the guard drops plays',out['guardDown']==4,out['guardDown'])
     check('no page errors',not [e for e in errs if 'AudioContext' not in e],errs)
     br.close()
 print('FAILED: '+', '.join(fails) if fails else 'ALL PASSED'); raise SystemExit(1 if fails else 0)

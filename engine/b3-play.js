@@ -127,12 +127,12 @@ function b3Say(text) {
 }
 const b3Name=key=>b3Unit(B3.F,key).name;
 // hitvoice1 (Tom 2026-12-05): a family member says a short Oof, Ow or Hey when a hit lands on them (their `ouch` lines, data/lines.js). Not when the hit knocks
-// them out (the ko line is theirs), not when a shield took the whole hit (no damage), and no more often than once per member every 2.5 s and once per 1.1 s for the whole
+// them out (the ko line is theirs), not when a shield took the whole hit (no damage), not while they are guarding (Tom 2026-12-05), and no more often than once per member every 2.5 s and once per 1.1 s for the whole
 // family, so a hit on all four does not become four voices at once. Muted sound is handled by say().
 function b3Ouch(b) {
   try {
     const u=b3Unit(B3.F,b.tgt),L=u&&typeof LINES!=='undefined'&&LINES[u.id];
-    if(!L||!L.ouch||!(b.dmg>0)||b.hp<=0) return;
+    if(!L||!L.ouch||!(b.dmg>0)||b.hp<=0||b3GuardShown(b.tgt)) return;   // guarding (the guard video shows, same test as the hit beat above): no voice
     const t=B3P.t,P=B3P.ouchAt||(B3P.ouchAt={});
     if(P.any>t) for(const k in P) delete P[k];   // the fight clock went back to 0 (a new fight)
     if(t-(P.any==null?-9:P.any)<1.1||t-(P[u.id]==null?-9:P[u.id])<2.5) return;
