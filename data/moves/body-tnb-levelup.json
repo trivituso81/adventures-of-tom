@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:tnb:victory",
+ "id": "body:tnb:levelup",
  "rev": 2,
  "live": {
   "body": {
-   "clip": "tnb_victory"
+   "clip": "tnb_levelup"
   }
  },
  "draft": null,
@@ -14,13 +14,13 @@
    "rev": 1,
    "at": "2026-12-05T02:17:39Z",
    "by": "claude",
-   "what": "body:tnb:victory: video tnb_victory from the Battle Guide"
+   "what": "body:tnb:levelup: video tnb_levelup from the Battle Guide"
   },
   {
    "rev": 2,
    "at": "2026-12-05T05:31:05Z",
    "by": "claude",
-   "what": "body:tnb:victory: video tnb_victory from the Battle Guide"
+   "what": "body:tnb:levelup: video tnb_levelup from the Battle Guide"
   }
  ]
 }

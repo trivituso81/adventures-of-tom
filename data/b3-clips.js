@@ -11,6 +11,8 @@
 const B3_VIDEO_ONLY=['tom','grace','rose','deedee'];
 // levelup1 (Tom 2026-12-05 22:39: "each character who levels up will perform a level up animation while their level up music plays"): `levelup` is a standard body state beside victory,
 // body:<owner>:levelup, played once on the battle screen while the victory card runs its level-up sequence (engine/feel.js b7ShowCard, engine/b3-play.js b3LvBegin). The states, in the order the Battle Guide lists them:
+// levelupswap1: the family members whose new proud-stance victory video is not baked yet; their victory state shows their levelup clip (engine/b3-clips.js b3cVictoryFallback). Remove an id when that person's victory is baked; delete this list with the fallback when it is empty.
+const B3_VICTORY_WAITING=['tom','grace','rose','deedee','boppy','tnb','amy','justin','olivia'];
 const B3_STD_STATES=['idle','guard','guardidle','hit','dodge','ko','victory','levelup','run'];
 // A person with no levelup video (Ilan, Bobby, Nara, anyone before their video is made) keeps the idle loop and gets the glow the game draws (b3LvGlow); a painted still is never used (CLAUDE.md "No painted poses in battle").
 // Their turn in the sequence lasts the level-up jingle, or this many seconds when no jingle plays (sound off, not loaded).

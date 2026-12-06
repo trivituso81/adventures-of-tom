@@ -15,7 +15,12 @@ const B3C_KEEP=4500;   // ms a clip stays wanted after it was last asked for
 function b3cOver(owner) { const O=B3C.over; return O&&typeof B3!=='undefined'&&B3.active&&B3.F===O.F?O.map[owner]||null:null; }
 // The clip id for an owner (a family member's or a monster's id) in a state, or null.
 // levelup1: `levelup` is a standard state beside victory (B3_STD_STATES, data/b3-clips.js); body:<owner>:levelup has no spec until that person's video is made, so this answers null and the level-up turn keeps the idle loop and the glow.
-function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||msStateClip(owner,state); return id&&BCLIPS[id]?id:null; }
+function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||msStateClip(owner,state)||b3cVictoryFallback(owner,state); return id&&BCLIPS[id]?id:null; }
+// levelupswap1 (Tom 2026-12-05 23:05: "move all the current victory animations into the level up animations ... then we should just redo all the victory animations to be generic proud stances"): the nine old
+// victory videos are the levelup clips now. Until a person's new proud stance is baked (their id is in B3_VICTORY_WAITING, data/b3-clips.js) their victory state, and so the Capstone banner picture (capvictory1), shows their levelup clip.
+// The session that bakes the ninth new victory deletes this function, the list, the b3cStateCut line and the test's fallback check.
+function b3cVictoryFallback(owner,state) { return state==='victory'&&typeof B3_VICTORY_WAITING!=='undefined'&&B3_VICTORY_WAITING.includes(owner)?msStateClip(owner,'levelup'):null; }
+const b3cVictoryWaiting=owner=>!!b3cVictoryFallback(owner,'victory')&&!msStateClip(owner,'victory');
 // cutdraft1 (Tom 2026-11-30: "i should be able to preview something immediately after editing it"): a spec may cut a clip (`body.cut`, the recipe the Cut tab of the Battle Guide builds):
 //   {n, lo, hi, hit, parts:[{from,to,speed,hold,name,del}]}  n is how many pictures the clip had when the cut was made, lo and hi the first and last picture kept, parts cover 0..n-1 one after
 //   the other (speed 0.5 to 3 plays the part's pictures slower or faster, hold repeats the part's last picture that many times, del drops the part), hit the picture the hit lands on (absent: the clip's own).
@@ -129,7 +134,7 @@ function b3cLip(C,spec,line) {
 // Where a picture number of the clip (a named moment's `pic`, a sound's `at`) is in the clip the game plays: the same number for a clip that was not cut.
 const b3cPos=(C,pic)=>C&&C.pmap?C.pmap[Math.max(0,Math.min(C.pmap.length-1,pic))]:pic;
 // The cut a body state's spec names.
-const b3cStateCut=(owner,state)=>msCutOf('body:'+owner+':'+state);
+const b3cStateCut=(owner,state)=>msCutOf('body:'+owner+':'+(state==='victory'&&b3cVictoryWaiting(owner)?'levelup':state));
 // A guard clip (kind guard, wanproof; every fight since wanch1): the owner's guard comes up, holds and goes down from the one video.
 function b3cGuardClip(u) { const id=b3cOf(u.id,'guard'),C=id&&BCLIPS[id]; return C&&C.kind==='guard'?b3cCut(C,b3cStateCut(u.id,'guard')):null; }
 const b3cReady=id=>!!id&&!!BCLIPS[id]&&bclipReady(id);
@@ -259,6 +264,8 @@ function b3cMemberFrame(u,vu,t,B) {
   if(B) return null;   // a painted pose or a path is playing
   // levelup1: this person's turn in the level-up sequence: their level-up video plays once from its first picture and holds its last (it ends on the standing pose); with no such video, or until it is loaded, their idle loop.
   if(B3P.lv&&B3P.lv.key===u.key) { const L=B3P.lv;
+    // levelupswap1: a person holding their own victory stance first plays that video backward to the idle (the same pictures, nothing new made), then the level-up video starts. Someone still on the fallback has no stance to leave (their victory is the level-up video), so no lead-in.
+    if(L.at==null&&!b3cVictoryWaiting(u.id)&&msStateClip(u.id,'victory')) { const V=b3cGet(u.id,'victory',9000); if(V) { const R=b3cRev(V); if(L.lead==null) L.lead=R.dur/1000; if(B3P.t-L.t0<L.lead) return b3cOnce(R,(B3P.t-L.t0)*1000); } }
     if(b3cOf(u.id,'levelup')) { const C=b3cGet(u.id,'levelup',9000); if(C) { if(L.at==null) L.at=t; L.clip=C.dur/1000; return b3cOnce(C,(t-L.at)*1000); } }
     const I=b3cGet(u.id,'idle',9000); return I?bclipLoopFrame(I,t*1000+(B3C_IDLE_SET[u.id]?0:u.slot*700)):null; }
   if(B3P.cheer||B3P.cheerKey===u.key) { const C=b3cGet(u.id,'victory',9000); if(!C) return null; if(B3P.cheerAt==null) B3P.cheerAt=t; return b3cOnce(C,(t-B3P.cheerAt)*1000); }

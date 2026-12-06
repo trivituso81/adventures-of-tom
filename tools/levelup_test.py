@@ -3,7 +3,7 @@
 # Tom 12-05 22:39: the party does its victory animation while the victory music plays; once both are complete the victory card shows the XP; each character who levels up performs a level up animation while their
 # level up music plays; one at a time, back to back, top of party to bottom.
 # Fights played (frames in $OUT/levelup-*.png, default tools/shots):
-#   three     sound on, three members level up; the first two have a level-up video (a stand-in: their own victory video is registered as body:<id>:levelup for this test only), the third has none
+#   three     sound on, three members level up; the first two have a level-up video (a stand-in: their own real levelup video), the third has none
 #   novideo   sound on, three members level up, nobody has a level-up video (idle loop, glow and jingle for each)
 #   soundoff  sound off, three members level up; the first has a video, the others none (the video alone, then the glow alone)
 #   skip      sound on, a tap in the middle of the first turn skips to the finished card and stops the jingle
@@ -52,7 +52,8 @@ def start(br,tag,sound_on,videos):
     pg.wait_for_function("()=>battle.v3&&B3.active&&B3.F",timeout=30000); pg.wait_for_timeout(2500)
     info=pg.evaluate("""([videos])=>{ const ids=B3.F.party.map(p=>p.id),lv=ids.slice(0,3);
       for(const m of ALL_MEMBERS()) b6SetTotal(m,lv.includes(m.id)?60:0);   // 60 + the fight's 60 XP is a level; 0 + 60 is not
-      const with_=[]; for(let i=0;i<Math.min(videos,lv.length);i++) { const c=b3cOf(lv[i],'victory'); if(c) { msSet('body:'+lv[i]+':levelup',{body:{clip:c}}); with_.push(lv[i]); } }
+      // levelupswap1: every person has a real levelup video now; this test hides it for the ones that should have none (the idle loop and the glow)
+      const with_=[]; for(let i=0;i<lv.length;i++) { if(i<videos&&b3cOf(lv[i],'levelup')) with_.push(lv[i]); else msSet('body:'+lv[i]+':levelup',{}); }
       for(const f of B3.F.foes) f.hp=1; B3.cfg.auto=true; if(B3.ui==='deck'&&B3.actor){ const p=b3Auto(B3.F,B3.actor); b3Commit(p.skill,p.target); }
       return {party:ids,levellers:lv,videos:with_,jingle:MC_TRACKS.levelup[1]}; }""",[videos])
     pg.evaluate(SAMPLER)

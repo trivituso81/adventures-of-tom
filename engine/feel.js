@@ -368,7 +368,7 @@ function b7ShowCard(R,done) {
     // their video on the battle screen: only a standing member of a Battle 3 fight (a knocked out member shows the knock-out, Battle 2 has no level-up videos)
     const U=typeof B3!=='undefined'&&B3.active&&B3.F&&typeof b3LvBegin==='function'?B3.F.party.find(p=>p.id===m.id):null,vu=U&&B3.view&&B3.view.u[U.key];
     const cid=U&&vu&&!vu.ko&&typeof b3cOf==='function'?b3cOf(m.id,'levelup'):null;
-    if(cid) b3cWant(cid,9000);
+    if(cid) { b3cWant(cid,9000); const vid=typeof b3cVictoryWaiting==='function'&&!b3cVictoryWaiting(m.id)?b3cOf(m.id,'victory'):null; if(vid) b3cWant(vid,9000); }   // levelupswap1: the victory video is wanted too, it plays backward first
     const song0=typeof mcLevelLeft==='function'?mcLevelLeft():0;
     const L=U&&vu&&!vu.ko?b3LvBegin(U.key,m.id,song0||B3_LEVELUP_GLOW):null;
     // The turn ends when the jingle has ended and the video has played to its end; with neither it lasts B3_LEVELUP_GLOW seconds; a video that never loads is given up on after 5 s, and no turn lasts past 14 s.

@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:deedee:victory",
+ "id": "body:deedee:levelup",
  "rev": 3,
  "live": {
   "body": {
-   "clip": "deedee_victory"
+   "clip": "deedee_levelup"
   }
  },
  "draft": null,
@@ -20,13 +20,13 @@
    "rev": 2,
    "at": "2026-12-05T02:15:18Z",
    "by": "claude",
-   "what": "body:deedee:victory: video deedee_victory from the Battle Guide"
+   "what": "body:deedee:levelup: video deedee_levelup from the Battle Guide"
   },
   {
    "rev": 3,
    "at": "2026-12-05T05:28:08Z",
    "by": "claude",
-   "what": "body:deedee:victory: video deedee_victory from the Battle Guide"
+   "what": "body:deedee:levelup: video deedee_levelup from the Battle Guide"
   }
  ]
 }

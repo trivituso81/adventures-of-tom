@@ -63,3 +63,8 @@ Tom: "i think we should move all the current victory animations into the level u
 ### levelup2 (2026-12-06): Tom 01:18, "the victory modal can be displayed as soon as the character victory animations are over even if the victory music didnt finish yet"
 
 The card no longer waits for the victory jingle (`b3WinWait`). The first level-up turn waits for it (`b7ShowCard`, at most 12 s), so the level-up video and jingle still start together after the victory music. Part A's line "b3WinWait also waits for the victory jingle" is replaced by this.
+
+
+## Built: part B (levelupswap1, 2026-12-06)
+
+Card c-levelup-swap. The nine victory clips are `<who>_levelup` (files, specs, ids renamed). `B3_VICTORY_WAITING` (data/b3-clips.js) and `b3cVictoryFallback` (engine/b3-clips.js) give victory and the Capstone banner the levelup clip until each new stance is baked: the session that bakes a person's victory removes their id from the list, and the ninth deletes the list, the function, `b3cVictoryWaiting`, the `b3cStateCut` clause and the fallback check in tools/levelupswap_test.py. A person off the list plays their victory video backward first (`L.lead` in `b3cMemberFrame`), then the levelup clip. Test: tools/levelupswap_test.py.

@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:amy:victory",
+ "id": "body:amy:levelup",
  "rev": 2,
  "live": {
   "body": {
-   "clip": "amy_victory"
+   "clip": "amy_levelup"
   }
  },
  "draft": null,
@@ -14,13 +14,13 @@
    "rev": 1,
    "at": "2026-12-05T02:19:19Z",
    "by": "claude",
-   "what": "body:amy:victory: video amy_victory from the Battle Guide"
+   "what": "body:amy:levelup: video amy_levelup from the Battle Guide"
   },
   {
    "rev": 2,
    "at": "2026-12-05T05:16:30Z",
    "by": "claude",
-   "what": "body:amy:victory: video amy_victory from the Battle Guide"
+   "what": "body:amy:levelup: video amy_levelup from the Battle Guide"
   }
  ]
 }

@@ -1,10 +1,10 @@
 {
  "v": 1,
- "id": "body:rose:victory",
+ "id": "body:rose:levelup",
  "rev": 5,
  "live": {
   "body": {
-   "clip": "rose_victory"
+   "clip": "rose_levelup"
   }
  },
  "draft": null,
@@ -25,13 +25,13 @@
    "rev": 2,
    "at": "2026-11-29T05:34:59Z",
    "by": "claude",
-   "what": "body:rose:victory: trim pictures 8 to 66"
+   "what": "body:rose:levelup: trim pictures 8 to 66"
   },
   {
    "rev": 3,
    "at": "2026-11-29T05:51:32Z",
    "by": "claude",
-   "what": "body:rose:victory: trim pictures 8 to 66"
+   "what": "body:rose:levelup: trim pictures 8 to 66"
   },
   {
    "rev": 4,
@@ -43,7 +43,7 @@
    "rev": 5,
    "at": "2026-12-05T02:46:16Z",
    "by": "claude",
-   "what": "body:rose:victory: video rose_victory from the Battle Guide"
+   "what": "body:rose:levelup: video rose_levelup from the Battle Guide"
   }
  ]
 }
