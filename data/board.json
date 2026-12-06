@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle: enemy HUD v2 (storybook style)",
-   "next": "Rebuilding the enemy HUD from Tom's kit v2 (cream plate and round chips matching the hero cards), replacing v1 completely.",
+   "next": "Shipped enemyhud2: the enemy HUD from your kit v2 under every monster (cream plate, round pips, cracked heart, round chips, +N with its panel); v1 is deleted. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -89,8 +89,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built enemyhud2; radial, layout (duo, desktop) and smoke pass."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-enemyhud1",
@@ -18097,6 +18102,10 @@
     {
      "d": "2026-12-05",
      "t": "radialitems1: Items is radial now, and the Combo ribbon reads Double Team; look at both."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "enemyhud2: the enemy HUD now uses your v2 kit."
     }
    ]
   },

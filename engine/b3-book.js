@@ -565,7 +565,7 @@ function b3RenderPlates() {
   box.innerHTML=''; pl.className=''; pl.style.display='none'; pl.removeAttribute('data-foe');
   if(over||B3.ui==='repick') return;
   const many=all.length>1,fcOf=x=>af.includes(x)?bcFcFoe(P,x):null;
-  if(g.mode==='wide') { box.innerHTML=b3HudRows(g,live,pos,af,lookF); return; }   // enemyhud1: Tom's enemy HUD under every monster (b3HudRows)
+  if(g.mode==='wide') { box.innerHTML=b3HudRows(g,live,pos,af,lookF); return; }   // enemyhud2: Tom's enemy HUD (kit v2) under every monster (b3HudRows)
   // small plates (short sideways screens, and the upright one has none: g.strips)
   let h='';
   if(g.strips&&many&&g.mode!=='wide') for(const x of live) { const p=pos[x.key]; if(!p) continue; const main=pf===x&&af.length<=1; if(main) continue;
@@ -596,34 +596,37 @@ function b3RenderPlates() {
   pl.className='pl'+(c&&!body?' hasfc':''); pl.dataset.foe=f.key; pl.innerHTML=s; bcPlacePlate(pl,g);
   bcNudge(pl,box);
 }
-// enemyhud1 (Tom 12-05 19:22, his enemy-hud-kit, "use manifest.json for every number"): one row under each monster, drawn in the kit's 1x units inside a box scaled
-// by EH.s (.5; .42 when two rows would overlap, the smallest that keeps the 30 px words at 12.5 px or more), centred under the monster with the plate's top on
-// the bottom of its ground shadow; a row that still overlaps another moves down just clear of it. The row never grows: at most 4 chips, and with more than 4
-// things to show the 4th becomes "+N", which opens a panel (B3.hudInfo) with the monster's name, Pet Peeves and statuses and what each one does.
-// Pieces: art/ui/enemyhud/ (tools/enemyhud/bake_enemyhud.py), every file padded 8 px (1x), so each is placed 8 px up and left; glyphs are the effect icons.
-const EH={s:.5,sMin:.42,plate:[240,72],fill:[17,165],comp:{x:12,y:36,w:150,h:18,gap:4,file:21.67},label:[203,45],heart:258,chip0:274,step:52,gap:8,chipTop:13,chip:[48,46],glyph:[24,23,28],chips:4};
+// enemyhud2 (Tom 12-05 20:33, his enemy-hud-kit-v2, the storybook style matching the hero cards; it replaced enemyhud1's navy kit): one row under each monster,
+// drawn in the kit's 1x units (origin: the plate body's top-left, the body 224 x 56) inside a box scaled by EH.s (.53, so the 24 px count is 12.7 px), centred
+// under the monster with its top on the bottom of the ground shadow; a row that would overlap another moves down just clear of it. The row never grows: up to
+// 2 Pet Peeve chips and 1 status chip, everything else in one wide "+N" chip that opens a panel (B3.hudInfo) with the hidden ones' names and details.
+// Pieces: art/ui/enemyhud/ (tools/enemyhud/bake_enemyhud.py), padded 8 px (1x); chip glyphs are the effect icons tinted by a CSS mask.
+const EH={s:.53,body:[224,56],canvas:[240,72],fill:[20.5,199],pip:{x:19,step:22,step8:19,y:39,size:20,most:8},label:[213,39],heart:[249,28,32],chip0:269,chipTop:7,chip:42,wide:50,gap:6,stGap:12,showW:2,showS:1};
 const EH_ST_GLYPH={toasty:'sizzle',drenched:'drench',dazzled:'razzle',razzle_weak:'razzle'};   // a status that belongs to a flavor shows that flavor's glyph; buffs and debuffs their own
-const ehImg=f=>'art/ui/enemyhud/'+f+'.webp?v=enemyhud1';
+const EH_GLYPH_TINT={razzle:'#C49228',racket:'#7C54BE'};   // the kit's tints; the other flavors, buffs and debuffs use the effect kit's block colours (B3R_FX)
+const ehImg=f=>'art/ui/enemyhud/'+f+'.webp?v=enemyhud2';
 function ehStGlyph(id) { const S=B3_STATUS[id]; return EH_ST_GLYPH[id]||(S&&(S.kind==='buff'||S.kind==='stance')?'buffs':'debuffs'); }
+// what a row shows and what goes into +N
+function ehSplit(x) {
+  const W=x.peeves.filter(f=>B3R_FX[f]),S=x.st.filter(id=>B3_STATUS[id]);
+  return {W,vw:W.slice(0,EH.showW),vs:S.slice(0,EH.showS),hidden:W.slice(EH.showW).map(f=>({w:f})).concat(S.slice(EH.showS).map(id=>({st:id})))};
+}
 // One monster's row in 1x units: [html, width]
 function ehRow(x) {
-  const P=EH.plate,fr=x.max?Math.max(0,Math.min(1,x.hp/x.max)):0,F=EH.fill,C=EH.comp;
-  let h='<img class="ehp" src="'+ehImg('plate-base')+'" alt="" style="left:-8px;top:-8px;width:'+(P[0]+16)+'px;height:'+(P[1]+16)+'px">'
-    +'<span class="ehf" style="left:'+F[0]+'px;width:'+((F[1]-F[0])*fr).toFixed(2)+'px"><img src="'+ehImg('plate-fill')+'" alt="" style="left:'+(-8-F[0])+'px;width:'+(P[0]+16)+'px;height:'+(P[1]+16)+'px"></span>';
-  if(x.maxPips) { const mx=x.maxPips,cur=x.flu?0:Math.min(mx,x.pips),w=(C.w-C.gap*(mx-1))/mx,fx=w/C.file;
-    h+='<span class="pips">'; for(let i=0;i<mx;i++) { const on=i<cur,sx=C.x+i*(w+C.gap); h+='<img class="pip'+(on?'':' gone')+'" src="'+ehImg(on?'seg-on':'seg-off')+'" alt="" style="left:'+(sx-8*fx).toFixed(2)+'px;top:'+(C.y-8)+'px;width:'+((C.file+16)*fx).toFixed(2)+'px;height:'+(C.h+16)+'px">'; }
-    h+='</span><b class="ehl'+(cur===0?' brk':'')+'" style="left:'+EH.label[0]+'px;top:'+EH.label[1]+'px">'+cur+'/'+mx+'</b>'; }
-  h+='<img class="ehp" src="'+ehImg('plate-border')+'" alt="" style="left:-8px;top:-8px;width:'+(P[0]+16)+'px;height:'+(P[1]+16)+'px">';
-  const W=x.peeves.filter(f=>B3R_FX[f]),S=x.st.filter(id=>B3_STATUS[id]),items=W.map(f=>({w:f})).concat(S.map(id=>({st:id})));
-  let vis=items; if(items.length>EH.chips) vis=items.slice(0,EH.chips-1).concat([{more:items.length-(EH.chips-1)}]);
-  let cx=W.length?EH.chip0:P[0]+EH.gap,end=P[0],prevW=false;
-  if(W.length) h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:'+(EH.heart-12-8)+'px;top:'+(P[1]/2-12-8)+'px;width:40px;height:40px">';
-  vis.forEach((it,i)=>{ if(i&&prevW&&!it.w) cx+=EH.gap;
-    const tint=it.w||'navy',G=EH.glyph;
-    h+='<span class="ehc'+(it.more?' more':'')+'" style="left:'+cx+'px;top:'+EH.chipTop+'px"'+(it.more?' data-hudmore="'+x.key+'" role="button" aria-label="'+it.more+' more"':'')+'><img src="'+ehImg('chip-'+tint)+'" alt="" style="left:-8px;top:-8px;width:'+(EH.chip[0]+16)+'px;height:'+(EH.chip[1]+16)+'px">'
-      +(it.more?'<b>+'+it.more+'</b>':'<img class="g" src="'+b3r3Img('fx-'+(it.w||ehStGlyph(it.st)))+'" alt="" title="'+btEsc(it.w?B3_FLAVORS[it.w].name:B3_STATUS[it.st].name)+'" style="left:'+(G[0]-G[2]/2)+'px;top:'+(G[1]-G[2]/2)+'px;width:'+G[2]+'px;height:'+G[2]+'px">')+'</span>';
-    end=cx+EH.chip[0]; prevW=!!it.w; cx+=EH.step; });
-  if(!vis.length&&W.length) end=EH.heart+12;
+  const C=EH.canvas,fr=x.max?Math.max(0,Math.min(1,x.hp/x.max)):0,F=EH.fill,Pp=EH.pip;
+  let h='<img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:-8px;top:-8px;width:'+C[0]+'px;height:'+C[1]+'px">';
+  if(fr>0) h+='<span class="ehf" style="left:'+(F[0]-8)+'px;width:'+(F[1]*fr).toFixed(2)+'px"><img src="'+ehImg('hp-fill')+'" alt="" style="left:'+(-F[0])+'px;width:'+C[0]+'px;height:'+C[1]+'px"></span>';
+  if(x.maxPips) { const mx=x.maxPips,cur=x.flu?0:Math.min(mx,x.pips),step=mx<=6?Pp.step:Pp.step8;
+    if(mx<=Pp.most) { h+='<span class="pips">'; for(let i=0;i<mx;i++) { const on=i<cur,c=Pp.x+step*i; h+='<img class="pip'+(on?'':' gone')+'" src="'+ehImg(on?'pip-on':'pip-off')+'" alt="" style="left:'+(c-Pp.size/2)+'px;top:'+(Pp.y-Pp.size/2)+'px;width:'+Pp.size+'px;height:'+Pp.size+'px">'; } h+='</span>'; }
+    h+='<b class="ehl'+(cur===0?' brk':'')+'" style="left:'+EH.label[0]+'px;top:'+EH.label[1]+'px">'+cur+'/'+mx+'</b>'; }
+  const T=ehSplit(x),Ht=EH.heart; let cx=EH.chip0,end=EH.body[0];
+  if(T.W.length) { h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:'+(Ht[0]-Ht[2]/2)+'px;top:'+(Ht[1]-Ht[2]/2)+'px;width:'+Ht[2]+'px;height:'+Ht[2]+'px">'; end=Ht[0]+Ht[2]/2; }
+  else cx=EH.body[0]+EH.gap+4;
+  const chip=(glyph,name,col)=>{ const s='<span class="ehc" style="left:'+cx+'px;top:'+EH.chipTop+'px"><img src="'+ehImg('chip')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.chip+16)+'px;height:'+(EH.chip+16)+'px">'
+      +'<i class="g" title="'+btEsc(name)+'" style="background:'+col+';-webkit-mask-image:url('+b3r3Img('fx-'+glyph)+');mask-image:url('+b3r3Img('fx-'+glyph)+')"></i></span>'; end=cx+EH.chip; cx+=EH.chip+EH.gap; return s; };
+  T.vw.forEach(f=>{ h+=chip(f,B3_FLAVORS[f].name,EH_GLYPH_TINT[f]||B3R_FX[f]); });
+  T.vs.forEach((id,i)=>{ if(!i&&T.vw.length) cx+=EH.stGap-EH.gap; const gl=ehStGlyph(id); h+=chip(gl,B3_STATUS[id].name,EH_GLYPH_TINT[gl]||B3R_FX[gl]); });
+  if(T.hidden.length) { h+='<span class="ehc wide" data-hudmore="'+x.key+'" role="button" aria-label="'+T.hidden.length+' more" style="left:'+cx+'px;top:'+EH.chipTop+'px"><img src="'+ehImg('chip-wide')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.wide+16)+'px;height:'+(EH.chip+16)+'px"><b>+'+T.hidden.length+'</b></span>'; end=cx+EH.wide; }
   return [h,end];
 }
 function b3HudRows(g,live,pos,af,lookF) {
@@ -631,28 +634,27 @@ function b3HudRows(g,live,pos,af,lookF) {
   const cvk=B3SB.cv?B3SB.cv.k/g.z:1,rows=[];
   for(const x of live) { const p=pos[x.key]; if(!p) continue; const R=ehRow(x),Pf=B3P.foe[x.key],ry=Pf?Math.max(4,(Pf.sc||1)*2)*cvk:6;
     rows.push({x,p,html:R[0],w1:R[1],top:p.ground+ry}); }
-  const lay=s=>{ for(const r of rows) { r.s=s; r.w=r.w1*s; r.h=EH.plate[1]*s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,r.p.cx-r.w/2)); r.t=r.top; } };
+  const lay=s=>{ for(const r of rows) { r.s=s; r.w=r.w1*s; r.h=EH.body[1]*s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,r.p.cx-r.w/2)); r.t=r.top; } };
   const clash=()=>rows.some((a,i)=>rows.some((b,j)=>j>i&&a.l<b.l+b.w&&b.l<a.l+a.w&&a.t<b.t+b.h&&b.t<a.t+a.h));
-  lay(EH.s); if(clash()) lay(EH.sMin);
+  lay(EH.s);
   rows.sort((a,b)=>a.t-b.t); rows.forEach((r,i)=>{ for(let j=0;j<i;j++) { const o=rows[j]; if(r.l<o.l+o.w&&o.l<r.l+r.w&&r.t<o.t+o.h&&o.t<r.t+r.h) r.t=o.t+o.h+2; } });
   const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
   let h='';
   for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);
     h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
-      +'<div class="ehs" style="width:'+r.w1+'px;height:'+EH.plate[1]+'px;transform:scale('+r.s+')">'+r.html+'</div>'
+      +'<div class="ehs" style="width:'+r.w1+'px;height:'+EH.body[1]+'px;transform:scale('+r.s+')">'+r.html+'</div>'
       +(r.x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(r.x.wind.name)+'</b></span>':'')+'</div>'; }
   const I=B3.hudInfo&&rows.find(r=>r.x.key===B3.hudInfo); if(I) h+=ehPanel(I,g);
   return h;
 }
-// the +N panel: floats above the battle, never changes the row; a tap anywhere on it closes it
+// the +N panel (enemyhud2: the hidden ones only, Tom's kit: "a separate details panel with the names and details of the hidden attributes"): floats above the
+// battle, never changes the row; a tap anywhere on it closes it
 function ehPanel(r,g) {
-  const x=r.x,W=B3_FORECAST,ic=f=>'<img src="'+b3r3Img('fx-'+f)+'" alt="">',pw=270;
+  const x=r.x,ic=(f,col)=>'<i style="background:'+col+';-webkit-mask-image:url('+b3r3Img('fx-'+f)+');mask-image:url('+b3r3Img('fx-'+f)+')"></i>',pw=270,T=ehSplit(x);
   let h='<div class="ehpn" data-hudpanel="1" role="dialog" aria-label="'+btEsc(x.name)+'" style="left:'+Math.max(g.x0+4,Math.min(g.W-4-pw,r.p.cx-pw/2)).toFixed(1)+'px;width:'+pw+'px;top:'+(r.t-6).toFixed(1)+'px;max-height:'+Math.max(120,r.t-6-g.TB-4).toFixed(0)+'px;overflow-y:auto;transform:translateY(-100%)">'
     +'<div class="ehn">'+btEsc(x.name)+'<b class="ehx" aria-label="Close">×</b></div>';
-  const pv=x.peeves.filter(f=>B3R_FX[f]);
-  h+='<div class="ehg">'+btEsc(pv.length?W.peeves:W.noPeeves)+'</div>'+pv.map(f=>'<div class="ehi"><i class="w" style="background:'+B3R_FX[f]+'">'+ic(f)+'</i><span><b>'+btEsc(B3_FLAVORS[f].name)+'</b>Takes '+B3_RULES.peeve+'x damage from '+btEsc(B3_FLAVORS[f].name)+' moves.</span></div>').join('');
-  const st=x.st.filter(id=>B3_STATUS[id]);
-  if(st.length) h+='<div class="ehg">Statuses</div>'+st.map(id=>'<div class="ehi"><i>'+ic(ehStGlyph(id))+'</i><span><b>'+btEsc(B3_STATUS[id].name)+'</b>'+btEsc(B3_STATUS[id].desc||'')+'</span></div>').join('');
+  h+=T.hidden.map(it=>it.w?'<div class="ehi">'+ic(it.w,EH_GLYPH_TINT[it.w]||B3R_FX[it.w])+'<span><b>'+btEsc(B3_FORECAST.peeveTag)+': '+btEsc(B3_FLAVORS[it.w].name)+'</b>Takes '+B3_RULES.peeve+'x damage from '+btEsc(B3_FLAVORS[it.w].name)+' moves.</span></div>'
+    :'<div class="ehi">'+ic(ehStGlyph(it.st),EH_GLYPH_TINT[ehStGlyph(it.st)]||B3R_FX[ehStGlyph(it.st)])+'<span><b>'+btEsc(B3_STATUS[it.st].name)+'</b>'+btEsc(B3_STATUS[it.st].desc||'')+'</span></div>').join('');
   return h+'</div>';
 }
 function bcPlacePlate(el,g) {

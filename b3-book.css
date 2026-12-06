@@ -649,29 +649,28 @@
 #b3-app .pc.hc .ctr{z-index:3}
 #b3-app .pc.hc .seal{z-index:3}
 
-/* enemyhud1 (Tom 12-05 19:22, his enemy-hud-kit): the row under each monster. .eh is the row's box in design px; .ehs holds the kit's 1x layout and is scaled
-   (b3HudRows: EH.s); every picture is placed by its padded top-left (8 px up and left). Words in the condensed italic, cream with a 1 px dark stroke. */
+/* enemyhud2 (Tom 12-05 20:33, his enemy-hud-kit-v2): the row under each monster. .eh is the row's box in design px; .ehs holds the kit's 1x layout (origin the
+   plate body's top-left) and is scaled (b3HudRows: EH.s); pictures are placed by their padded top-left. Words: the game's condensed bold italic, navy. */
 #b3-strips .eh{position:absolute;pointer-events:auto;cursor:pointer;z-index:4}
 #b3-strips .eh .ehs{position:absolute;left:0;top:0;transform-origin:0 0}
-#b3-strips .eh .ehs img,#b3-strips .eh .ehs span,#b3-strips .eh .ehs b{position:absolute}
-#b3-strips .eh .ehf{top:-8px;height:88px;overflow:hidden}
+#b3-strips .eh .ehs img,#b3-strips .eh .ehs span,#b3-strips .eh .ehs b,#b3-strips .eh .ehs i{position:absolute}
+#b3-strips .eh .ehf{top:-8px;height:72px;overflow:hidden}
 #b3-strips .eh .pips{left:0;top:0;width:0;height:0;display:block}
-#b3-strips .eh .ehs img.pip,#b3-strips .eh .ehs img.pip.gone{border:0;border-radius:0;background:none;box-shadow:none;margin:0}   /* the kit's segment pictures, not the old coins */
-#b3-strips .eh .ehl{transform:translate(-50%,-50%);font:800 italic 30px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#F3E6C8;-webkit-text-stroke:1px #0A0E1E;paint-order:stroke fill;white-space:nowrap;letter-spacing:.3px}
-#b3-strips .eh .ehl.brk{color:#E86050}
-#b3-strips .eh .ehc{width:48px;height:46px}
-#b3-strips .eh .ehc b{left:24px;top:23px;transform:translate(-50%,-50%);font:800 italic 30px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#F3E6C8;white-space:nowrap}
-#b3-strips .eh .ehc.more{cursor:pointer}
-#b3-strips .eh .ehc.more:after{content:'';position:absolute;inset:-6px}
+#b3-strips .eh .ehs img.pip,#b3-strips .eh .ehs img.pip.gone{border:0;border-radius:0;background:none;box-shadow:none;margin:0}   /* the kit's pip pictures, not the old coins */
+#b3-strips .eh .ehl{transform:translate(-100%,-50%);font:800 italic 24px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#1F2A4A;white-space:nowrap;letter-spacing:.2px}
+#b3-strips .eh .ehl.brk{color:#C43434}
+#b3-strips .eh .ehc{width:42px;height:42px}
+#b3-strips .eh .ehc.wide{width:50px;cursor:pointer}
+#b3-strips .eh .ehc.wide:after{content:'';position:absolute;inset:-6px}
+#b3-strips .eh .ehc .g{left:5px;top:5px;width:32px;height:32px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+#b3-strips .eh .ehc b{left:25px;top:21px;transform:translate(-50%,-50%);font:800 italic 20px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#1F2A4A;white-space:nowrap}
 #b3-strips .eh.aimd .ehs{filter:drop-shadow(0 0 3px #ffd65a) drop-shadow(0 0 6px rgba(255,214,90,.7))}
 #b3-strips .eh .pen{white-space:nowrap}
 /* the +N panel */
-#b3-strips .ehpn{position:absolute;z-index:30;pointer-events:auto;cursor:pointer;box-sizing:border-box;padding:8px 10px 10px;border-radius:6px;background:rgba(31,42,74,.97);border:2px solid #D9A93F;box-shadow:0 4px 12px rgba(0,0,0,.5);color:#F3E6C8}
+#b3-strips .ehpn{position:absolute;z-index:30;pointer-events:auto;cursor:pointer;box-sizing:border-box;padding:8px 10px 10px;border-radius:6px;background:#F6EACE;border:2px solid #C99E52;box-shadow:0 4px 12px rgba(0,0,0,.45);color:#1F2A4A}
 #b3-strips .ehpn .ehn{position:relative;font:800 italic 20px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;padding-right:30px;margin-bottom:4px}
-#b3-strips .ehpn .ehx{position:absolute;right:-6px;top:-6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font:700 22px/1 var(--s-text);color:#F3E6C8}
-#b3-strips .ehpn .ehg{font:700 italic 13px/1 'Barlow Semi Condensed','Arial Narrow',sans-serif;color:#D9A93F;margin:6px 0 3px;text-transform:uppercase;letter-spacing:.4px}
+#b3-strips .ehpn .ehx{position:absolute;right:-6px;top:-6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font:700 22px/1 var(--s-text);color:#1F2A4A}
 #b3-strips .ehpn .ehi{display:flex;gap:7px;align-items:flex-start;margin:4px 0}
-#b3-strips .ehpn .ehi i{flex:none;width:24px;height:24px;border-radius:4px;background:#2E3A5C;border:1px solid #D9A93F;display:flex;align-items:center;justify-content:center}
-#b3-strips .ehpn .ehi i img{width:17px;height:17px}
-#b3-strips .ehpn .ehi span{font:500 12.5px/1.25 var(--s-text);color:#E8DCC0}
-#b3-strips .ehpn .ehi span b{display:block;font:700 italic 14px/1.1 'Barlow Semi Condensed','Arial Narrow',sans-serif;color:#F3E6C8}
+#b3-strips .ehpn .ehi i{flex:none;width:22px;height:22px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#b3-strips .ehpn .ehi span{font:500 12.5px/1.25 var(--s-text);color:#3A2A20}
+#b3-strips .ehpn .ehi span b{display:block;font:700 italic 14px/1.1 'Barlow Semi Condensed','Arial Narrow',sans-serif;color:#1F2A4A}

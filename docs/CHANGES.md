@@ -360,6 +360,19 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## enemyhud2 (2026-12-05): the enemy HUD rebuilt from your kit v2 (storybook style, matching the hero cards)
+
+Card c-enemyhud2. Tom (20:33, with enemy-hud-kit-v2.zip): "sorry but i didnt like that style and decided to change it". The v2 manifest: "replaces enemy-hud kit v1 ... Discard v1 files."
+
+- **Plate:** cream body with its inner line and gold trim, soft shadow (35%), navy HP track, green fill and highlight clipped from x 20.5 over 199 px to the HP share (nothing at 0 HP); the row's origin is the plate body's top-left (224 x 56).
+- **Composure:** round pips at x = 19 + 22i, y = 39, gold with outline and highlight when filled, pale with outline when used up; up to 6 at 22 px apart, 7 or 8 at 19 px, more than 8 shows only the count. "current/max" ends at (213, 39), condensed bold italic 24 px navy; at 0 every pip is empty and the count turns red.
+- **Beside the plate:** the cracked heart (only with a Pet Peeve) centred at (249, 28); round cream chips from x 269, 6 px apart, 12 px more before the status chip; each glyph is the effect icon tinted (Razzle #C49228 and Racket #7C54BE from your kit, the other flavors, buffs and debuffs in the effect kit's colours).
+- **+N:** up to 2 Pet Peeve chips and 1 status chip show; everything else goes into one wide "+N" chip. Tapping it opens a cream panel with the names and details of the hidden ones; a tap on the panel closes it. The row never grows.
+- **Size:** drawn at .53 of the kit's 1x so the 24 px count is 12.7 px; a row that would overlap another moves down clear of it and none sits on the Combo bar (as in enemyhud1).
+- **Purged:** every v1 file (`art/raw/ui-enemyhud/` and `art/ui/enemyhud/` were replaced, the navy plate, segments and chips with them) and v1's code paths (segment widths, the .42 crowd scale, the full-list panel).
+- **Graphics.** `art/raw/ui-enemyhud/` (the v2 kit's 2x layers and manifest; the ready-made composites were not needed); `python3 tools/enemyhud/bake_enemyhud.py` writes `art/ui/enemyhud/`.
+- **Tests.** `python3 tools/radial_test.py` (R11), `python3 tools/b3_layout_test.py duo-unfolded` and `desktop`, `python3 tools/smoke.py` pass. Looked at one monster (full, broken at 30% HP, four statuses with the +3 panel), two side by side and three stacked at the Duo size.
+
 ## enemyhud1 (2026-12-05): the enemy HUD from your kit, one row under every monster
 
 Card c-enemyhud1. Tom (19:22, with enemy-hud-kit.zip): "Enemy HUD: implement from enemy-hud-kit.zip (use manifest.json for every number)".

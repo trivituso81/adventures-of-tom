@@ -1,201 +1,345 @@
 {
-  "name": "Enemy HUD kit",
-  "units": "1x pixels; multiply all coordinates by 2 or 4 for @2x/@4x files",
-  "padding_note": "Every PNG has 8px of transparent padding on all sides (for shadow and stroke). Positions below are in the unpadded design space; subtract 8 when placing a padded PNG's top-left.",
-  "row": {
-    "height": 72,
-    "vertical_center_y": 36,
-    "anchor": "Place the row so the top of the plate just touches the bottom of the enemy's ground shadow, horizontally centered under the enemy.",
-    "order": [
-      "plate (HP + Composure)",
-      "weakness heart",
-      "weakness chips",
-      "8px gap",
-      "status chips",
-      "+N chip"
-    ],
-    "plate_x": 0,
-    "heart_center_x": 258,
-    "first_chip_x": 274,
-    "chip_step": 52,
-    "group_gap": 8,
-    "chip_top_y": 13
+  "name": "Enemy HUD kit v2 (storybook / hero-card match)",
+  "replaces": "enemy-hud kit v1 (navy energy-cell style). Discard v1 files.",
+  "scales": "Most pieces at @1x, @2x, @4x. Examples at @1x and @2x only. All coordinates below are 1x pixels.",
+  "file_types": {
+    "layers": "White RGB with alpha. Tint by multiplying with the listed color. Every layer of one piece shares the same canvas, so stack them at the same position.",
+    "ready-*": "Pre-colored composites with the default tints, for quick use.",
+    "example-*": "Reference renders only. Text in them is a stand-in font; the game draws all text in its own condensed italic font."
   },
-  "plate": {
-    "size": [
-      240,
-      72
-    ],
-    "shape": "parallelogram, x2 y4 w236 h64, slant 12",
-    "layers_bottom_to_top": [
-      [
-        "plate-shadow",
-        "#000000",
-        "opacity as baked (55%)"
+  "hud_row": {
+    "origin": "Top-left of the plate body. Plate body is 224x56.",
+    "placement_on_screen": "Center the row horizontally under the enemy; the row's top edge just touches the bottom of the enemy's ground shadow.",
+    "plate": {
+      "canvas": "240x72 (8px padding on all sides for shadow)",
+      "draw_at": [
+        -8,
+        -8
       ],
-      [
-        "plate-body",
-        "#1F2A4A",
-        "opacity 94%"
+      "layers_bottom_to_top": [
+        [
+          "plate-shadow",
+          "#000000 at 35% opacity"
+        ],
+        [
+          "plate-body",
+          "#F6EACE"
+        ],
+        [
+          "plate-inner-line",
+          "#ECDCB8"
+        ],
+        [
+          "plate-trim",
+          "#C99E52"
+        ],
+        [
+          "hp-track",
+          "#3A4260"
+        ],
+        [
+          "hp-fill",
+          "#5CB25C"
+        ],
+        [
+          "hp-fill-highlight",
+          "#AADCA0"
+        ]
       ],
-      [
-        "plate-highlight",
-        "#FFFFFF",
-        "opacity 13%"
-      ],
-      [
-        "plate-hp-track",
-        "#0E1428"
-      ],
-      [
-        "plate-hp-fill",
-        "#54B252",
-        "crop width to current HP fraction from the left edge x=17..165"
-      ],
-      [
-        "plate-hp-fill-highlight",
-        "#AAE196",
-        "crop same as fill"
-      ],
-      [
-        "plate-border",
-        "#D9A93F"
-      ]
-    ],
+      "hp_fill_crop": "hp-fill and hp-fill-highlight run from canvas x=20.5 to x=219.5 (199px). Clip both horizontally to x < 20.5 + 199*(hp/maxHp). Draw nothing at 0 HP."
+    },
     "composure": {
-      "area": {
-        "x": 12,
-        "y": 36,
-        "width": 150,
-        "height": 18
-      },
-      "gap": 4,
-      "segment_width_formula": "(150 - 4*(max-1)) / max",
-      "segment_file_width_for_max_6": 21.67,
+      "pip_canvas": "20x20",
+      "pip_centers": "x = 19 + 22*i, y = 39 (i = 0..max-1); draw each pip canvas at (center-10, center-10)",
+      "max_pips_that_fit": "6 fit before the label. For max 7-8, reduce spacing to 19px or shrink pips to 14px; above 8, switch to a numeric-only label.",
       "filled": [
         [
-          "composure-segment-body",
-          "#F2C14E"
+          "pip-body",
+          "#DEAA46"
         ],
         [
-          "composure-segment-highlight",
-          "#FFE8A0"
-        ]
-      ],
-      "depleted": [
-        [
-          "composure-segment-body",
-          "#2E3A5C"
+          "pip-outline",
+          "#966828"
         ],
         [
-          "composure-segment-outline",
-          "#786840"
+          "pip-highlight",
+          "#FAE4A0"
         ]
       ],
-      "note": "Segment PNGs are drawn for max 6. For other maximums, stretch the segment horizontally to the formula width, or draw a parallelogram with slant 4."
+      "empty": [
+        [
+          "pip-body",
+          "#E2D6BC"
+        ],
+        [
+          "pip-outline",
+          "#B09A74"
+        ],
+        "no highlight"
+      ],
+      "label": {
+        "text": "current/max, e.g. 4/6",
+        "anchor": "right-middle at (213, 39)",
+        "size_px": 24,
+        "font": "game's condensed bold italic",
+        "color": "#1F2A4A",
+        "broken_color": "#C43434",
+        "broken_rule": "At 0 Composure all pips draw empty and the label turns red."
+      }
     },
-    "label": {
-      "text": "{current}/{max}",
+    "weakness_marker": {
+      "canvas": "32x32",
       "center": [
-        203,
-        45
-      ],
-      "font": "game condensed italic (preview uses a stand-in)",
-      "size_px": 30,
-      "color": "#F3E6C8",
-      "broken_color": "#E86050",
-      "stroke": "1px #0A0E1E"
-    }
-  },
-  "chip": {
-    "size": [
-      48,
-      46
-    ],
-    "shape": "parallelogram slant 6",
-    "layers_bottom_to_top": [
-      [
-        "chip-shadow",
-        "#000000"
-      ],
-      [
-        "chip-body",
-        "per type"
-      ],
-      [
-        "chip-highlight",
-        "#FFFFFF",
-        "opacity 13%"
-      ],
-      [
-        "chip-border",
-        "#D9A93F"
-      ]
-    ],
-    "body_tints": {
-      "razzle": "#CDA034",
-      "racket": "#7C52C4",
-      "status": "#1F2A4A",
-      "plus_n": "#1F2A4A"
-    },
-    "precolored": [
-      "chip-razzle-colored",
-      "chip-racket-colored",
-      "chip-navy-colored"
-    ],
-    "glyph_center": [
-      24,
-      23
-    ],
-    "glyph_size": 28,
-    "glyph_tint": "#F3E6C8",
-    "plus_n_label": {
-      "text": "+{hidden_count}",
-      "size_px": 30,
-      "color": "#F3E6C8",
-      "center": [
-        24,
-        23
-      ]
-    }
-  },
-  "icons": {
-    "icon-razzle": {
-      "size": 28,
-      "tint": "#F3E6C8"
-    },
-    "icon-racket": {
-      "size": 28,
-      "tint": "#F3E6C8"
-    },
-    "icon-crown": {
-      "size": [
-        32,
+        249,
         28
       ],
-      "tint": "#F2C14E",
-      "note": "example status glyph"
+      "layers_bottom_to_top": [
+        [
+          "icon-weak-heart",
+          "#C43434"
+        ],
+        [
+          "icon-weak-heart-outline",
+          "#781C1C"
+        ],
+        [
+          "icon-weak-heart-crack",
+          "#F6EACE"
+        ]
+      ],
+      "rule": "Shown only when the enemy has at least one weakness chip."
     },
-    "icon-weakness-heart": {
-      "size": 24,
-      "tint": "#CE3434",
-      "precolored": "icon-weakness-heart-colored (with dark outline)"
+    "chips": {
+      "canvas": "58x58 (42x42 chip + 8px padding); wide 66x58 (50x42)",
+      "first_chip_x": 269,
+      "chip_top_y": 7,
+      "draw_at": "(chip_x - 8, -1)",
+      "gap_between_chips": 6,
+      "extra_gap_before_status_chips": 12,
+      "order": "weakness chips -> status chips -> +N chip",
+      "layers_bottom_to_top": [
+        [
+          "chip-shadow",
+          "#000000 at 35% opacity"
+        ],
+        [
+          "chip-body",
+          "#F6EACE"
+        ],
+        [
+          "chip-inner-line",
+          "#ECDCB8"
+        ],
+        [
+          "chip-trim",
+          "#C99E52"
+        ]
+      ],
+      "icon": "32x32 icon canvas centered in the chip",
+      "icon_tints": {
+        "icon-razzle": "#C49228",
+        "icon-racket": "#7C54BE",
+        "icon-crown": "#C49228",
+        "icon-crown-band": "#966828"
+      },
+      "plus_n": {
+        "piece": "chip-wide-*",
+        "text": "+N, centered, 20px, game's condensed bold italic, #1F2A4A",
+        "behavior": "Tapping opens a separate details panel with the names and details of the hidden attributes. The HUD never grows."
+      },
+      "max_visible_before_plus_n": "Show up to 2 weakness chips and 1 status chip; everything beyond goes into +N."
     }
   },
-  "behavior": {
-    "plus_n": "Show +N when attributes exceed the visible slots; tapping it opens a separate details panel. The HUD never grows.",
-    "weakness_heart": "Show only when the enemy has at least one weakness.",
-    "broken": "At 0 Composure, all segments use depleted tint and the label turns red."
-  },
-  "examples": [
-    "example-hud-default@1x.png",
-    "example-hud-broken@1x.png",
-    "example-hud-no-extras@1x.png",
-    "example-hud-weakness-only@1x.png"
+  "notes": [
+    "icon-crown is a placeholder status icon; swap in real status icons using the same 32x32 canvas and tinting.",
+    "Other weakness types reuse the ability effect icons (white glyphs) tinted with their attribute color inside a cream chip."
   ],
-  "game_draws": [
-    "all text",
-    "enemy name in the details panel",
-    "status and attribute descriptions"
-  ]
+  "files": {
+    "plate-shadow": [
+      "plate-shadow@1x.png",
+      "plate-shadow@2x.png",
+      "plate-shadow@4x.png"
+    ],
+    "plate-body": [
+      "plate-body@1x.png",
+      "plate-body@2x.png",
+      "plate-body@4x.png"
+    ],
+    "plate-trim": [
+      "plate-trim@1x.png",
+      "plate-trim@2x.png",
+      "plate-trim@4x.png"
+    ],
+    "plate-inner-line": [
+      "plate-inner-line@1x.png",
+      "plate-inner-line@2x.png",
+      "plate-inner-line@4x.png"
+    ],
+    "hp-track": [
+      "hp-track@1x.png",
+      "hp-track@2x.png",
+      "hp-track@4x.png"
+    ],
+    "hp-fill": [
+      "hp-fill@1x.png",
+      "hp-fill@2x.png",
+      "hp-fill@4x.png"
+    ],
+    "hp-fill-highlight": [
+      "hp-fill-highlight@1x.png",
+      "hp-fill-highlight@2x.png",
+      "hp-fill-highlight@4x.png"
+    ],
+    "pip-body": [
+      "pip-body@1x.png",
+      "pip-body@2x.png",
+      "pip-body@4x.png"
+    ],
+    "pip-outline": [
+      "pip-outline@1x.png",
+      "pip-outline@2x.png",
+      "pip-outline@4x.png"
+    ],
+    "pip-highlight": [
+      "pip-highlight@1x.png",
+      "pip-highlight@2x.png",
+      "pip-highlight@4x.png"
+    ],
+    "chip-shadow": [
+      "chip-shadow@1x.png",
+      "chip-shadow@2x.png",
+      "chip-shadow@4x.png"
+    ],
+    "chip-body": [
+      "chip-body@1x.png",
+      "chip-body@2x.png",
+      "chip-body@4x.png"
+    ],
+    "chip-trim": [
+      "chip-trim@1x.png",
+      "chip-trim@2x.png",
+      "chip-trim@4x.png"
+    ],
+    "chip-inner-line": [
+      "chip-inner-line@1x.png",
+      "chip-inner-line@2x.png",
+      "chip-inner-line@4x.png"
+    ],
+    "chip-wide-shadow": [
+      "chip-wide-shadow@1x.png",
+      "chip-wide-shadow@2x.png",
+      "chip-wide-shadow@4x.png"
+    ],
+    "chip-wide-body": [
+      "chip-wide-body@1x.png",
+      "chip-wide-body@2x.png",
+      "chip-wide-body@4x.png"
+    ],
+    "chip-wide-trim": [
+      "chip-wide-trim@1x.png",
+      "chip-wide-trim@2x.png",
+      "chip-wide-trim@4x.png"
+    ],
+    "chip-wide-inner-line": [
+      "chip-wide-inner-line@1x.png",
+      "chip-wide-inner-line@2x.png",
+      "chip-wide-inner-line@4x.png"
+    ],
+    "icon-razzle": [
+      "icon-razzle@1x.png",
+      "icon-razzle@2x.png",
+      "icon-razzle@4x.png"
+    ],
+    "icon-racket": [
+      "icon-racket@1x.png",
+      "icon-racket@2x.png",
+      "icon-racket@4x.png"
+    ],
+    "icon-crown": [
+      "icon-crown@1x.png",
+      "icon-crown@2x.png",
+      "icon-crown@4x.png"
+    ],
+    "icon-crown-band": [
+      "icon-crown-band@1x.png",
+      "icon-crown-band@2x.png",
+      "icon-crown-band@4x.png"
+    ],
+    "icon-weak-heart": [
+      "icon-weak-heart@1x.png",
+      "icon-weak-heart@2x.png",
+      "icon-weak-heart@4x.png"
+    ],
+    "icon-weak-heart-outline": [
+      "icon-weak-heart-outline@1x.png",
+      "icon-weak-heart-outline@2x.png",
+      "icon-weak-heart-outline@4x.png"
+    ],
+    "icon-weak-heart-crack": [
+      "icon-weak-heart-crack@1x.png",
+      "icon-weak-heart-crack@2x.png",
+      "icon-weak-heart-crack@4x.png"
+    ],
+    "ready-plate-frame": [
+      "ready-plate-frame@1x.png",
+      "ready-plate-frame@2x.png",
+      "ready-plate-frame@4x.png"
+    ],
+    "ready-pip-filled": [
+      "ready-pip-filled@1x.png",
+      "ready-pip-filled@2x.png",
+      "ready-pip-filled@4x.png"
+    ],
+    "ready-pip-empty": [
+      "ready-pip-empty@1x.png",
+      "ready-pip-empty@2x.png",
+      "ready-pip-empty@4x.png"
+    ],
+    "ready-chip-blank": [
+      "ready-chip-blank@1x.png",
+      "ready-chip-blank@2x.png",
+      "ready-chip-blank@4x.png"
+    ],
+    "ready-chip-wide-blank": [
+      "ready-chip-wide-blank@1x.png",
+      "ready-chip-wide-blank@2x.png",
+      "ready-chip-wide-blank@4x.png"
+    ],
+    "ready-weak-heart": [
+      "ready-weak-heart@1x.png",
+      "ready-weak-heart@2x.png",
+      "ready-weak-heart@4x.png"
+    ],
+    "ready-chip-razzle": [
+      "ready-chip-razzle@1x.png",
+      "ready-chip-razzle@2x.png",
+      "ready-chip-razzle@4x.png"
+    ],
+    "ready-chip-racket": [
+      "ready-chip-racket@1x.png",
+      "ready-chip-racket@2x.png",
+      "ready-chip-racket@4x.png"
+    ],
+    "ready-chip-crown": [
+      "ready-chip-crown@1x.png",
+      "ready-chip-crown@2x.png",
+      "ready-chip-crown@4x.png"
+    ],
+    "example-default": [
+      "example-default@1x.png",
+      "example-default@2x.png"
+    ],
+    "example-broken": [
+      "example-broken@1x.png",
+      "example-broken@2x.png"
+    ],
+    "example-no-extras": [
+      "example-no-extras@1x.png",
+      "example-no-extras@2x.png"
+    ],
+    "example-full-composure": [
+      "example-full-composure@1x.png",
+      "example-full-composure@2x.png"
+    ]
+  }
 }
