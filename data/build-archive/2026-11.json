@@ -1,4 +1,5 @@
 [
+{"tag":"movespec-46220236063","at":"2026-11-29T03:27:05+00:00","what":"1 animation finished in the Move Workbench is now in the game","card":"b-movespec-46220236063","theme":"Battle Animations"},
 {"tag":"idlestart1","at":"2026-11-28T18:08:16-08:00","what":"Tom's idle huff is not caused by the start picture; his next take is sent with prompt expansion off","card":"c-idlestart","theme":"Battle Animations"},
 {"tag":"board-idlehist","at":"2026-11-28T17:06:23-08:00","what":"The idle history page has take 7 and a correction","kind":"house","card":"b-board-idlehist","theme":"Voice Clips"},
 {"tag":"wideroom1","at":"2026-11-29T01:00:33+00:00","what":"The video job now reads a move's wide frame setting","card":"c-wideroom","theme":"Battle Animations"},
