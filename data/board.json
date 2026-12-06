@@ -22143,7 +22143,7 @@
    "id": "c-studioproviders1",
    "tag": "studioproviders1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
    "next": "Shipped as studioproviders1. Script Studio has two optional key boxes (Anthropic, OpenAI), grouped Gemini, Claude and GPT model dropdowns for the Writer and the Planner and Audit model, and a Test Connection that reports each provider in use. Every stage and both audits go through one adapter; tested against mocks, not a real key. Nothing for Tom.",
@@ -22163,6 +22163,10 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as studioproviders1: Script Studio can use Claude and ChatGPT models next to Gemini."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as studioproviders1: Script Studio can write with Claude and ChatGPT as well as Gemini"
     }
    ],
    "prompt": {
@@ -22173,7 +22177,8 @@
     "model": "Claude Sonnet 5.5 (row C: new adapter layer across several files, tests catch mistakes)",
     "effort": "high (a new layer touching settings, every stage runner and the tests)",
     "text": "Read CLAUDE.md and the card c-studioproviders1 in data/board.json. Your first push is the commit board: start c-studioproviders1. Build provider adapters in tools/script-studio/src/lib/providers.js, rebuild script-studio/ with npm run build, run the three Script Studio tests, ship as studioproviders1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-06"
   },
   {
    "id": "c-pickmeup1",
@@ -22311,6 +22316,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
+   "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
+   "first": "2026-12-06T00:50:02-08:00",
+   "last": "2026-12-06T00:59:45-08:00",
+   "tags": [
+    "studioproviders1"
+   ],
+   "cards": [
+    "c-studioproviders1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
    "title": "Pick-Me-Up: animatic and staging for the pilot",
    "first": "2026-12-06T00:53:59-08:00",
@@ -22320,16 +22337,6 @@
    ],
    "cards": [
     "c-pickmeup1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
-   "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
-   "first": "2026-12-06T00:50:02-08:00",
-   "last": "2026-12-06T00:50:02-08:00",
-   "tags": [],
-   "cards": [
-    "c-studioproviders1"
    ]
   },
   {
@@ -27224,8 +27231,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "b6f9d2aba04b5aa051d181c2359b849ffb41a4d4",
- "synced_at": "2026-12-06T08:58:39+00:00",
+ "synced": "b667b1873b69444033626b3a3a248a5007d2eec9",
+ "synced_at": "2026-12-06T09:00:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
