@@ -24462,7 +24462,7 @@
    "lane": "claude",
    "col": "up",
    "theme": "Battle Animations",
-   "title": "Grace changes size when she guards (guard and guard idle baked too big)",
+   "title": "Grace changes size when she guards",
    "next": "Found: Grace's guard clip is drawn 8.8 percent bigger than her idle and her guard idle 4.7 percent bigger (baked at 99 rows, her idle is 90); her hit clip matches her idle. Fixing by re-baking both at 90 rows from the same videos.",
    "blocks": [],
    "created": "2026-12-06",
@@ -24476,7 +24476,16 @@
      "d": "2026-12-06",
      "t": "Tom: Grace resizes going from idle to guard, guard idle or hit; he could not tell which. Measured: guard +8.8 percent, guard idle +4.7 percent, hit -1 percent against idle."
     }
-   ]
+   ],
+   "prompt": {
+    "what": "Makes Grace the same size in her idle, guard, guard idle and hit animations on the battle screen.\nHer guard is drawn 8.8 percent bigger than her idle and her guard idle 4.7 percent bigger.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a measured re-bake from the same videos, the cause is known and the tests catch mistakes)",
+    "effort": "medium (the cause and the fix are known)",
+    "text": "Read CLAUDE.md and card c-gracefit1 in data/board.json. Your first push is the commit board: start c-gracefit1. Grace changes size in battle between her idle and her guard, guard idle or hit. Measured on frame 0 of each clip in data/clips: idle 91 rows tall, hit 90, dodge 90, run 90, but grace-guard 99 and grace-guardidle 95.2 (4 px per row), so the guard is 8.8 percent too big. Cause: guardclips2 (2026-12-04) and guardidle1 (2026-12-05) baked every guard at --fig-rows 99 (tools/idle_loop.py GCUT), but only Tom, TNB, Amy and Deedee stand about 99 rows in their idle; Grace's idle is 90 (data/battle-size.js, kidsize1). Fix: re-bake with tools/clip-bake/bake_clip.py. grace-guard: art/raw/clips/studio-grace-guard-rise-lower-t1.mp4 --first 0 --last 75 --step 2 --kind guard --rise-end 20 --lower-start 58 --fps 24 --fig-rows 90 --k 4 --tag gracefit1. grace-guardidle: art/raw/studio/guard/grace-guard-idle.mp4 --seq tools/idle_loop_guard/grace.json --first 0 --last 68 --kind loop --fig-rows 90 --fps 24 --k 4 --stand art/raw/clips/studio-grace-guard-rise-lower-t1.mp4:0 --tag gracefit1 (run both in a scratch copy first and check that --fig-rows 99 reproduces the committed files exactly). Then run python3 -I tools/guardidle_test.py, tools/guardrise_test.py, tools/smoke.py, and look at Grace idle, guard, guard idle and hit in a Battle 3 fight in portrait and landscape. Same fault, not fixed here: Rose (idle 84 rows, guard 99) and Boppy."
+   }
   }
  ],
  "sessions": [
