@@ -22415,29 +22415,6 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47632250860",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
   }
  ],
  "sessions": [
