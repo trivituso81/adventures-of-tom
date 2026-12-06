@@ -20237,6 +20237,35 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-capvictory1",
+   "tag": "capvictory1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Capstone banner: the victory video in place of the bust",
+   "next": "Building now in this conversation.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Every Capstone banner shows its owner's victory video, cropped like the still bust, played to its last picture and held there.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Opus 5.5 (row C: engine drawing change with a look Tom judges)",
+    "effort": "medium (one draw change and its test)",
+    "text": "Read CLAUDE.md (Designing a move: the Capstone banner), engine/b3-stage.js b3gCapBanner and b3gDrawCutinList, tools/clip-bake/make_bust.py and card c-capvictory1 in data/board.json. Tom (12-05 18:08): \"in the banner, for every single character, replace the current static image with the new (should have been created in the last few days) victory animation, cropped exactly like the static image is (close up) the character will perform the animation fully and it will end on the last frame of the animation and stay there.\" Make every story cut-in (the engine's Capstone banner and Rose's own) draw the owner's victory clip (b3cOf(id,'victory')) cut like make_bust.py cuts the Hero picture, facing the words, played to its last picture and held; the banner stays 1 s. Test with python3 -I tools/capbanner_test.py and frames of the banner at 951 x 648 for every family member, smoke, ship with tag capvictory1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (18:08, in chat): in the banner, for every single character, replace the current static image with the new (should have been created in the last few days) victory animation, cropped exactly like the static image is (close up) the character will perform the animation fully and it will end on the last frame of the animation and stay there."
+    }
+   ]
   }
  ],
  "sessions": [
