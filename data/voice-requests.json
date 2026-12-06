@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|tom|See? This is why I pack extra.",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[bragging] See? [fast, smug]This is why I pack extra.",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[bragging] See? [fast, smug]This is why I pack extra.",
+   "at": 1796518294062,
+   "rid": "r1796518294062-d3m"
+  }
+ ],
  "cancel": []
 }
