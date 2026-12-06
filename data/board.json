@@ -22338,6 +22338,10 @@
     {
      "d": "2026-12-06",
      "t": "Part a: Tom said go; sheet marked approved; draft move file written and schema-valid. The animatic did not run: the recorder crashes on a move with no Vibe (Pick-Me-Up is shared). Nothing paid, no game file changed."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as pickmeup1a: a shared move like Pick-Me-Up can open a Lab fight, and its free animatic runs"
     }
    ],
    "prompt": {
@@ -22552,6 +22556,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
+   "title": "Pick-Me-Up: animatic and staging for the pilot",
+   "first": "2026-12-06T00:53:59-08:00",
+   "last": "2026-12-06T01:29:51-08:00",
+   "tags": [
+    "pick_me_up",
+    "pickmeup1a"
+   ],
+   "cards": [
+    "c-pickmeup1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
    "first": "2026-12-05T23:55:29-08:00",
@@ -22603,18 +22620,6 @@
    ],
    "cards": [
     "c-midjourney1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D",
-   "title": "Pick-Me-Up: animatic and staging for the pilot",
-   "first": "2026-12-06T00:53:59-08:00",
-   "last": "2026-12-06T01:00:05-08:00",
-   "tags": [
-    "pick_me_up"
-   ],
-   "cards": [
-    "c-pickmeup1"
    ]
   },
   {
@@ -27474,8 +27479,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "0cb4ed694eeff1242b2c97354d56b63fe075f3b5",
- "synced_at": "2026-12-06T09:28:28+00:00",
+ "synced": "a5518de3cbe1ec96241d6e928ff870fbbfb3d943",
+ "synced_at": "2026-12-06T09:30:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
