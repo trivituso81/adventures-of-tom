@@ -19187,7 +19187,7 @@
    "id": "c-hitvoice1",
    "tag": "hitvoice1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Voice Clips",
    "night": false,
    "title": "Characters say Oof, Ow or Hey when they get hit",
@@ -19207,6 +19207,10 @@
     {
      "d": "2026-12-05",
      "t": "Built hitvoice1: ouch lines in data/lines.js, b3Ouch in engine/b3-play.js, ouch kind in make-index.js, tools/hitvoice_test.py passes, full smoke passes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as hitvoice1: the family says a short Oof, Ow or Hey when a hit lands on them in the new battle"
     }
    ],
    "prompt": {
@@ -19218,7 +19222,8 @@
     "effort": "medium (the piece is small)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-hitvoice1 in data/board.json. Your first push is the commit board: start c-hitvoice1. Add an ouch line kind per family member in data/lines.js, play one from b3Show's hit beat in engine/b3-play.js when a family member takes damage without being KO'd or braced (throttled), add ouch to the unresolved-kind regex in tools/voice-library/make-index.js, run python3 tools/clip-audit/unused_voice.py and the rebuild in tools/voice-library/rebuild.py, ship with python3 tools/ship.py hitvoice1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-hitvoice-take"
+   "after": "t-hitvoice-take",
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -24341,16 +24346,6 @@
    "cards": [
     "c-night-qa"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEvVPe4JuaxK5CJHPK",
-   "title": "Battle screen: the new menu's look, and only what is needed",
-   "first": "2026-11-22T00:25:04-08:00",
-   "last": "2026-11-22T00:25:04-08:00",
-   "tags": [],
-   "cards": [
-    "c-b3look"
-   ]
   }
  ],
  "seen": {
@@ -24502,8 +24497,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "7d3054f85a623d83ce48fef71b443f562824d50e",
- "synced_at": "2026-12-06T00:17:43+00:00",
+ "synced": "15d65da6f698847fa26cebbae65b1b0b33c4ea76",
+ "synced_at": "2026-12-06T00:32:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
