@@ -420,7 +420,7 @@ function openMenu(n,btn){
  if(m.style.display==='block'&&m.getAttribute('data-n')===String(n)){closeMenu();return;}
  loadTools(function(){
   m.innerHTML='';m.setAttribute('data-n',String(n));
-  [['This dashboard',[['Admin (every tool)',null,'admin.html']]]].concat(tools).forEach(function(g){
+  [['This dashboard',[['Admin (every tool)',null,'admin.html']]],['Game and board',[['Board',null,'board.html'],['Battle Guide',null,'battle-guide.html'],['Battle Lab',null,'battle-lab.html']]]].concat(tools).forEach(function(g){
    var items=g[1].filter(function(b){return b[2]&&b[2]!=='dashboard.html';});
    if(!items.length)return;
    m.appendChild(el('h4',null,g[0]));
