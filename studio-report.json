@@ -1,0 +1,23 @@
+{
+ "card": "t-polish4-clips",
+ "batch": "batch-02",
+ "step": "clips",
+ "state": "done",
+ "made": [
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "failed": [],
+ "skipped": [],
+ "held": [],
+ "pending": [],
+ "already": [],
+ "spent": 0.8366,
+ "cap": 1.1,
+ "estimate": 0.72,
+ "dry_run": false
+}
