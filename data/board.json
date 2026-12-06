@@ -20332,6 +20332,35 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-guardidlerate1",
+   "tag": "guardidlerate1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Guard idle gets the standing idle's breath and blink rules",
+   "next": "Build the nine guard idle loops (the held stance after the rise) with 15 breaths a minute, a blink every 3 to 5 s (different gaps, a double now and then, 0.15 to 0.25 s long), blinks offset between people; same method as idlerate1 (tools/idle_loop.py, tools/idle_rate.py, bake_clip.py --seq), from the animator's own guard idle videos in art/raw/studio/guard/, nothing paid. Then one Tom play card.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (18:13): \"Can you apply these rules to all characters with the new Defend/Guard Idle stance? it's the stance that happens directly after a character raises their hands after Guard action\""
+    }
+   ],
+   "prompt": {
+    "what": "Applies the idlerate1 breath and blink rules to the nine guard idle loops.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "high",
+    "text": "Read CLAUDE.md, card c-guardidlerate1 in data/board.json and docs/CHANGES.md idlerate1 and guardidle1. Apply the idlerate1 rules (one breath every 4.0 s, a blink every 3 to 5 s with every gap different and a double blink now and then, a blink 0.15 to 0.25 s long, blinks offset between people) to the nine guard idle loops (data/clips/NAME-guardidle.js for each person), built from the animator's own guard idle videos (art/raw/studio/guard/NAME-guard-idle.mp4), never new generations, nothing paid, with the same tools (tools/idle_loop.py, tools/idle_rate.py, tools/clip-bake/bake_clip.py --seq). Keep the joins with the rise and the lowering. Then make one Tom play card (ask play, phone). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
