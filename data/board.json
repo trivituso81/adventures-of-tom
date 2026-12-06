@@ -21211,7 +21211,7 @@
    "id": "c-studiopipe2",
    "tag": "studiopipe2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio: index cards, exceptions, Scene Cards",
    "next": "Shipped as studiopipe2. Stage 1 beat cards are a bold header plus 1 or 2 terse bullets, each with a Party Join picker (any number of names) and a Split button. Four creative guardrails (multiple party joins, over the line budget, a second Chapter Turning Point, a hand-written action or narrator line) have Allow Exception with an Exception Approved pill and Undo; the Writer and the Logic Checker are told. Stage 2 is a stack of Scene Cards; a click opens the same drawer. Nothing was tested against the real Gemini API: that is on the card Write one chapter in the new Script Studio.",
@@ -21238,6 +21238,10 @@
     {
      "d": "2026-12-05",
      "t": "Built and tested with a stand-in for Gemini: 198 rule checks (node tools/script-studio/pipeline_test.mjs), 158 checks in the page (pipeline_e2e_test.py), plus io_test, read_test, audit_test and e2e_test. Decisions made: a row's Single Beat is the card's own words (the model no longer writes it); Party Join is read-only in the Stage 2 drawer; the Turning Point toggle no longer switches the other row off, the later row needs the exception; engine and canon rules stay hard errors. Details: docs/CHANGES.md studiopipe2 and tools/script-studio/README.md."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as studiopipe2: Script Studio: beat cards are index cards with a Party Join picker and a Split button, creative rules get a one-click Allow Exception, and Stage 2 is a stack of Scene Cards"
     }
    ],
    "chat": {
@@ -21253,7 +21257,8 @@
     "effort": "medium (the piece is small)",
     "text": "Read CLAUDE.md, the card c-studiopipe2 in data/board.json and tools/script-studio/README.md (sections \"Index cards, Party Join, Split\" and \"Allow Exception\"). Your first push is the commit board: start c-studiopipe2. These parts are built; change them only on Tom's say. After any change run npm install and npm run build in tools/script-studio, then node tools/script-studio/pipeline_test.mjs and python3 -I on pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py and e2e_test.py in tools/script-studio, one at a time, and ship with python3 tools/ship.py and a new build name. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-studiopipe-try"
+   "after": "t-studiopipe-try",
+   "done": "2026-12-05"
   },
   {
    "id": "c-guardidlerate2",
@@ -21318,6 +21323,20 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
+   "title": "Script Studio: the 5-stage writing pipeline",
+   "first": "2026-12-05T18:54:52-08:00",
+   "last": "2026-12-05T21:14:06-08:00",
+   "tags": [
+    "studiopipe1",
+    "studiopipe2"
+   ],
+   "cards": [
+    "c-studiopipe1",
+    "c-studiopipe2"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFZFjbfQqBjzQXNSpT",
    "title": "Battle screen: the Double Team gauge",
@@ -21398,19 +21417,6 @@
    "cards": [
     "c-polishloop5",
     "t-polish5-fix"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD4hwsdvLbNUPBxdqV",
-   "title": "Script Studio: the 5-stage writing pipeline",
-   "first": "2026-12-05T18:54:52-08:00",
-   "last": "2026-12-05T20:43:57-08:00",
-   "tags": [
-    "studiopipe1"
-   ],
-   "cards": [
-    "c-studiopipe1",
-    "c-studiopipe2"
    ]
   },
   {
@@ -26263,8 +26269,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "6fd1070c46793e34a08af7227d6dbf227fcec8fc",
- "synced_at": "2026-12-06T05:05:15+00:00",
+ "synced": "378e65670f02d40b9f96d6b6e040cd34678d3461",
+ "synced_at": "2026-12-06T05:14:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
