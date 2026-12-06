@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-turnbar1",
+   "tag": "turnbar1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Turn bar: Tom's Round chip, chevrons, top-right chips",
+   "next": "Building: Tom's turn bar kit: the navy Round chip, the gold chevron trail before the landing face (only while a move is highlighted), and navy chips for the timer, speed, Win now and Exit.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Restyle the turn bar's Round marker, arrow and top-right controls from Tom's kit.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, then card c-turnbar1 in data/board.json and b3RenderTurns in engine/b3-ui.js. The kit is in art/raw/ui-turnbar/. Finish, run tools/radial_test.py, tools/b3_layout_test.py duo-unfolded and tools/smoke.py, ship turnbar1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"ok now we have to update the turn order\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 17:14, with two mockups and turn-bar-kit.zip twice; the newer zip is used): ok now we have to update the turn order, refer to the attached screenshots ignoring the size and spacing of the character bubbles (ie sticking to what you have), but replacing the Turn button and arrow icons with the attached images, also using the attached to replace the time, speed, and exit in the top right. following the same styling rules as with the battle menu"
+    }
+   ]
+  },
+  {
    "id": "c-radialfix5",
    "tag": "radialfix5",
    "lane": "claude",
