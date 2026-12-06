@@ -22054,7 +22054,7 @@
    "id": "c-hudbehind1",
    "tag": "hudbehind1e",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
    "next": "Reworked as hudbehind1e: every enemy HP row (half size) sits under its monster with its centre on the monster's left edge. Look at it in a three-monster fight: card t-battlefix1-play.",
@@ -22118,9 +22118,14 @@
     {
      "d": "2026-12-06",
      "t": "Tom: \"put it underneat each enemy, half overlapping and half to the left of the enemy\". One fixed rule for every bar, no search (hudbehind1e)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as hudbehind1e: every enemy HP bar sits under its monster, half to the left of it"
     }
    ],
-   "after": "t-battlefix1-play"
+   "after": "t-battlefix1-play",
+   "done": "2026-12-06"
   },
   {
    "id": "c-musicswap1",
@@ -22550,12 +22555,13 @@
    "url": "https://claude.ai/code/session_01RXeukF7g6N86bVcb3WRwE3",
    "title": "Battle: enemy HP bars no longer cover monsters below them",
    "first": "2026-12-05T23:55:29-08:00",
-   "last": "2026-12-06T01:26:12-08:00",
+   "last": "2026-12-06T01:28:11-08:00",
    "tags": [
     "hudbehind1",
     "hudbehind1b",
     "hudbehind1c",
-    "hudbehind1d"
+    "hudbehind1d",
+    "hudbehind1e"
    ],
    "cards": [
     "c-hudbehind1"
@@ -27468,8 +27474,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c211ceede381a7e8e34018bfc082b9f76b91979d",
- "synced_at": "2026-12-06T09:26:31+00:00",
+ "synced": "0cb4ed694eeff1242b2c97354d56b63fe075f3b5",
+ "synced_at": "2026-12-06T09:28:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
