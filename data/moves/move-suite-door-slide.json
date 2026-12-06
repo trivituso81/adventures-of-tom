@@ -27,15 +27,6 @@
      "at": "close",
      "do": "sfx",
      "sfx": "ding"
-    },
-    {
-     "at": "close",
-     "do": "words",
-     "text": "DO NOT DISTURB",
-     "where": "over:each_ally",
-     "size": 2,
-     "color": "#ffcf8a",
-     "hold": 1.2
     }
    ],
    "lasting": [
@@ -236,7 +227,7 @@
        0,
        -9
       ],
-      "front": true,
+      "front": "mover",
       "keys": [
        {
         "t": 0,
@@ -311,11 +302,11 @@
        },
        {
         "t": 6.45,
-        "x": 125.0,
+        "x": 85.0,
         "y": 0,
         "rot": 0,
-        "a": 0,
-        "ease": "in"
+        "a": 1,
+        "ease": "lin"
        }
       ]
      },
@@ -328,7 +319,7 @@
        0,
        -9
       ],
-      "front": true,
+      "front": "mover",
       "keys": [
        {
         "t": 0,
@@ -403,11 +394,11 @@
        },
        {
         "t": 6.45,
-        "x": -120.0,
+        "x": -80.0,
         "y": 0,
         "rot": 0,
-        "a": 0,
-        "ease": "in"
+        "a": 1,
+        "ease": "lin"
        }
       ]
      },
@@ -452,16 +443,6 @@
       "at": 3.3,
       "do": "sfx",
       "sfx": "ding"
-     },
-     {
-      "at": 3.3,
-      "do": "words",
-      "text": "DO NOT DISTURB",
-      "where": "over:sign",
-      "size": 1.5,
-      "color": "#ffe7a8",
-      "hold": 1.6,
-      "style": "story"
      },
      {
       "at": 3.95,
@@ -532,17 +513,38 @@
         {
          "do": "sfx",
          "sfx": "thud"
-        },
-        {
-         "do": "words",
-         "text": "DO NOT DISTURB",
-         "where": "over:carrier",
-         "size": 1.5,
-         "color": "#ffe7a8",
-         "hold": 1.2,
-         "style": "story"
         }
        ]
+      }
+     },
+     {
+      "while": "suite_door",
+      "on": "owner",
+      "do": "place",
+      "asset": "tom/suitedoor",
+      "layer": "mover",
+      "offset": [
+       47,
+       -9
+      ],
+      "exit": {
+       "do": "fade",
+       "dur": 0.35
+      }
+     },
+     {
+      "while": "suite_door",
+      "on": "owner",
+      "do": "place",
+      "asset": "tom/suitedoor",
+      "layer": "mover",
+      "offset": [
+       -118,
+       -9
+      ],
+      "exit": {
+       "do": "fade",
+       "dur": 0.35
       }
      }
     ],

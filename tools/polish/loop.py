@@ -38,7 +38,7 @@ def facts(a):
     # the move file
     spec = json.load(open(rep['spec'] if rep.get('spec') else move_file(a.move), encoding='utf-8')) if (rep.get('spec') or os.path.exists(move_file(a.move))) else None
     if spec:
-        st = steps_of(spec); code = ['%s at %s' % (s['do'], s.get('at')) for s in st if s.get('do') in CODE_DRAWN] + ['pixel words "%s" at %s' % (s.get('text') or 'glyphs', s.get('at')) for s in st if s.get('do') == 'words' and s.get('style') != 'story']
+        st = steps_of(spec); code = ['%s at %s' % (s['do'], s.get('at')) for s in st if s.get('do') in CODE_DRAWN] + ['pixel words "%s" at %s' % (s.get('text') or 'glyphs', s.get('at')) for s in st if s.get('do') == 'words' and s.get('style') not in ('story', 'pill')]   # polishloop3a: a pill is the fight's own status pill (HTML), not pixel words
         flag('E12', not code, 'no shape or pixel word drawn in code' if not code else 'drawn in code: ' + '; '.join(code))
         kit = [s['do'] for s in st if s.get('do') in ('punch', 'impact', 'beat', 'slow', 'takeover', 'paint') or (s.get('do') == 'shake')]
         flag('E31', None, 'polish steps in the move file: ' + (', '.join(kit) if kit else 'none'))

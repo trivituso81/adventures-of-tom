@@ -130,6 +130,136 @@
      "fix": "Place the damage number above the top edge of the no-airplane sign, clear of its ring."
     }
    ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-05 17:50",
+   "changed": "Tom's reel notes (12-05 16:37): the line starts with the talk hold and the move ends right after terminal (6.1 s with today's take; his new take with a laugh will lengthen it), the mouth follows the baked take, five slower and longer sound waves, the loudspeaker sound on his line (band-pass and echo, louder from Enjoy the terminal), the 0.3 s hold inside the line removed",
+   "saw": "A blue kiosk-style podium slides in front of Tom, he coughs into his fist and folds his arms with a smug grin while a black CANCELED board drops in behind the family, then glowing pink rings start at Grace's chest, fly left into the fish, and a crossed-out airplane sign slams on its belly for 26 as it flinches, after which board, podium and sign leave and everyone stands as before. Tom's poses: 'standing hands down' (0.02 s), 'fist at mouth' (0.26 to 0.76 s), 'forearms crossed X' (1.01 to 5.52 s, eyes half shut and a grin), 'standing hands down' again (5.76 s).",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 4,
+    "L4": 5,
+    "L5": 6,
+    "L6": 5,
+    "L7": 7,
+    "L8": 4,
+    "L9": 5,
+    "L10": 6,
+    "L11": 5,
+    "L12": 5,
+    "L13": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L5, L8, L11, L12, L13 under the bar two rounds running with no gain (L2 6 then 5, L3 6 then 4, L5 6 then 6, L8 4 then 4, L11 6 then 5, L12 6 then 5, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 5.26,
+     "why": "The CANCELED board above the family and the crossed-out airplane sign on the fish say 'flight canceled' with the sound off. But the pink rings are first seen on Grace's chest (4.26 s, strip 5) and the microphone is a thin stick about 20 px long at Tom's chest, so a stranger would say Grace or the rings did it, not Tom's announcement through the podium.",
+     "fix": "Start the sound rings at the podium's microphone tip, not over Grace, so the blast visibly comes from Tom's announcement."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.9,
+     "why": "There is a setup (the board lands at about 3.0 s) and a payoff (negative flash and camera punch at about 5.05 to 5.26 s), but the rings are already flying across the field from 4.14 s, so the blast is shown about 0.8 s before the word it should land on. Tom's face is the same open smug grin from 2.0 s to the boom, so the deadpan-then-smug turn the joke rests on never appears.",
+     "fix": "Hold the rings until the boom (4.9 s) and give the 2.0 to 3.4 s stretch a flat-mouthed deadpan face so the smug smile on 'Enjoy the terminal' is a change."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-strip-7.jpg",
+     "second": 6.01,
+     "why": "The move is 6.12 s on screen against a 7 s target. The rings start at 4.14 s instead of 4.9 s, the board is gone by 5.71 s (planned 6.3 s) and the podium by 5.89 s (planned 6.9 s), so everything clears within 0.2 s of the payoff and the last 0.3 s is the plain idle.",
+     "fix": "Stretch the Gate closed beat to its planned times: board lifting out over 5.7 to 6.3 s and podium sliding out over 6.3 to 6.9 s, which also fills the 7 s, and move the ring start to 4.9 s."
+    },
+    {
+     "id": "L4",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.4,
+     "why": "The mouth alternates between a closed smirk and an open-teeth grin from about 2.4 s to the boom, so it moves on the line, but at 5.26 s it is still open and only closes when the body switches to idle. Through the whole line Tom stands upright with forearms crossed, never leans to the microphone, whose tip sits at his chest about a head's height below his mouth. Whether the voice sounds like a loudspeaker cannot be judged from frames.",
+     "fix": "Raise the microphone tip to Tom's mouth and let the last mouth picture before 5.2 s be the closed one; the pose fix is under L6."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.0,
+     "why": "The face acts and reads at this size (head about 70 px tall): eyes shut behind the fist at 0.9 s, then half-shut eyes, one eyebrow raised and a closed smirk at 2.0 s, an open grin at 3.4 and 4.9 s. It is one smug expression from 2.0 s on, never the flat brows and straight lips the canceled line asks for, and the eyes look toward the viewer rather than at the fish.",
+     "fix": "Use a flat-brow, straight-mouth deadpan picture for 2.0 to 3.4 s with eyes turned left to the monster, keeping the smug grin for 3.4 to 4.9 s."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.4,
+     "why": "The poses read at once (fist at mouth, forearms crossed in an X) and it is the same Tom in every frame with natural arms. But he keeps the crossed arms through the whole announcement and never holds or leans to the microphone, and the podium is a narrow blue box with a glowing screen that reads as a self check-in kiosk or lectern more than a gate agent desk.",
+     "fix": "Uncross into a hand-on-microphone lean for the spoken line (crossed X only for the 0.9 to 2.0 s sign), keeping the same clips' start and end pictures."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.4,
+     "why": "The board is about as tall as Tom (222 px) with every CANCELED letter large and clear; the podium (152 px, chest high) and the stamp (182 px) read easily. The microphone, the thing that makes the boom, is a thin gooseneck about 20 px long and almost disappears at this size.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.26,
+     "why": "The rings first appear as a glowing circle over Grace's chest, about 100 px left of the microphone, so they do not come out of the thing that makes the sound. The microphone tip stops at Tom's chest, not his mouth. In the trio fight the stamp sits over monster A only (trio strip 6, 5.25 s), not over the row; the board stands on its legs but the right leg is hidden behind Tom.",
+     "fix": "Anchor the ring burst at the microphone tip and raise the microphone to Tom's mouth; centre the stamp on the monster row."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.26,
+     "why": "The podium is drawn in front of Tom covering his legs and the board behind the family, which is right. But on the slide in the podium is drawn over Rose's body (0.26 s, Rose half hidden behind it), and on the slide out it covers Deedee's back leg (sharp 6, 5.70 s), both family members after Tom in the order.",
+     "fix": "Draw the podium behind Rose and Deedee (between Tom and them in depth) while it slides in and out."
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-trio-strip-6.jpg",
+     "second": 5.25,
+     "why": "During the camera punch the board touches the right screen edge and the podium is cut by the edge for 0.22 to 0.33 s, and at 5.75 s the sliding podium is half off the right edge. The stamp is on screen 0.95 s, just under one second, and leaves while the camera is still coming back.",
+     "fix": "Keep the camera punch framed so the board's right edge stays inside the screen, and hold the stamp to at least 1.0 s before its shrink-out."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.9,
+     "why": "The board, podium and stamp are painted pictures in one look. The sound rings are smooth glowing pink circles that look like the generic code-drawn rings the move is meant to avoid, and at this frame a pink glow streak lies across Grace's eyes. The stamp is a white-filled sign with a black airplane and a red ring, three colours, more a sticker than an inked rubber stamp print.",
+     "fix": "Replace the ring picture with a painted sound burst (uneven brush strokes coming out of the microphone) and make the stamp a single red inked print with no white fill; remove the glow left on Grace."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 5.7,
+     "why": "It starts and ends on the standing idle. But the arms uncross into idle in about 0.15 s, the board is yanked up out of view in about 0.1 s, and the podium slides out across Deedee in about 0.2 s, so the end reads as everything snapping away at once rather than a gate closing.",
+     "fix": "Spread the exits over the Gate closed beat (board lift, then uncross, then podium slide) instead of starting all three at 5.7 s."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-trio-strip-6.jpg",
+     "second": 5.05,
+     "why": "The hit has weight: a full negative flash (trio 5.05 s), a camera punch in on the monsters (5.25 s), and the fish's own reaction with eyes shut, mouth open and arms flung up (big strip 6, 5.52 s). The damage number is not clean: a tiny 26 first shows on the fish's chin at 4.90 s, then at 5.26 s sits on the stamp's right edge, and in the trio fight 27 is printed inside the stamp over the airplane.",
+     "fix": "Place the damage number above the stamp, clear of it, from the boom on."
+    }
+   ]
   }
  ],
  "animatic": [

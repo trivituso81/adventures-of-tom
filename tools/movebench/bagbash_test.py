@@ -24,15 +24,15 @@ ID = 'move:overhead_bin_bag_bash'
 LINE = 'tom|Oops, I think I went over the weight limit again.'
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-overhead-bin-bag-bash.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; T = A['timing']; by = {p['id']: p for p in parts}
-check('four parts in order: brace, shove, hold, settle', [p['id'] for p in parts] == ['brace', 'shove', 'hold', 'settle'], [p['id'] for p in parts])
+check('five parts in order: brace, shove, hold, settle, stand (polishloop3c: arms down a second earlier, then his idle)', [p['id'] for p in parts] == ['brace', 'shove', 'hold', 'settle', 'stand'], [p['id'] for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
 with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
     g = pg.evaluate('(id)=>B3BENCH.golden(id)', ID)
     P = pg.evaluate("""()=>{ const R=msStageRow('move:overhead_bin_bag_bash'),out=[];
-        for(const p of R.parts){ const base=BCLIPS[p.clip]; let V;
-          if(p.lipsync) V=b3cLip(base,p.lipsync,null); else { const cv=b3cCut(base,p.cut||null),rv=p.reverse?b3cRev(cv):cv; V=b3cSpeed(rv,p.speed); }
+        for(const p of R.parts){ const base=BCLIPS[p.clip]; let V; if(!base){ const C0=b3gStandInFor(p); out.push({id:p.id,dur:C0.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,seq:null,ms:[],tk:null}); continue; }   /* the idle video loads with the fight; its planned seconds */
+          if(p.lipsync) V=b3cLip(base,p.lipsync,b3gLipLine(p.lipsync)); /* polishloop3c: the baked line's envelope, as the game plays it */ else { const cv=b3cCut(base,p.cut||null),rv=p.reverse?b3cRev(cv):cv; V=b3cSpeed(rv,p.speed); }
           let tk=null; if(p.talk&&BCLIPS[p.talk.clip]){ const L=b3gLipLine(p.talk); const TV=b3cTalk(V,BCLIPS[p.talk.clip],p.talk,L,0); tk={talk:!!TV.talk,n:TV.n,dur:TV.dur/1000,seq:TV.seq?TV.seq.slice():null,ms:TV.ms?TV.ms.slice():null,swapped:TV.swapped||null}; }
           out.push({id:p.id,dur:V.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,seq:V.seq?V.seq.slice():null,ms:V.ms.slice(),tk}); }
         const T=Object.assign({},msTiming({id:'move:overhead_bin_bag_bash'}),R.timing||{}); return {parts:out,timing:T}; }""")
@@ -43,14 +43,15 @@ for p in P['parts']:
     s = t; t += p['dur'] + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3), round(s + p['dur'], 3)))
 total = t + (0 if stay else tm['returnSec']) + (tm.get('tailSec') or 0)
 check('no run in and no run home (approach stay, no tail)', T['approach'] == 'stay' and not T.get('tailSec') and stay, tm)
-want = [('brace', 0.0, .60, .50), ('shove', .60, .98, .98), ('hold', .98, 4.35, 4.35), ('settle', 4.35, 5.00, 5.00)]
+want = [('brace', 0.0, .60, .50), ('shove', .60, .98, .98), ('hold', .98, 3.35, 3.35), ('settle', 3.35, 4.00, 4.00), ('stand', 4.00, 5.00, 5.00)]   # polishloop3c (rule E41, Tom 12-05 16:37: "he needs to take his arms down at least a full second earlier")
 for (pid, s, e, ee), (wid, ws, we, wee) in zip(plan, want):
     check('part %s runs %.2f to %.2f and ends its pictures at %.2f (is %.3f to %.3f, pictures end %.3f)' % (wid, ws, we, wee, s, e, ee), pid == wid and abs(s - ws) <= .02 and abs(e - we) <= .02 and abs(ee - wee) <= .02, (pid, s, e, ee))
-check('the four parts add up to 5.000 s (plus or minus 0.01): %.4f' % total, abs(total - 5.0) <= .01, total)
+check('the five parts add up to 5.000 s (plus or minus 0.01): %.4f' % total, abs(total - 5.0) <= .01, total)
+check('his arms come down at least a full second earlier than before (settle starts at 3.35, was 4.35)', abs(plan[3][1] - 3.35) <= .02, plan[3])
 # S2 the engine's play
 segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]        # the bench starts its clock 1/60 s in
-check('the real play has four video segments', len(segs) == 4, [s[0] for s in segs])
-exp = [(0, .60), (.60, .98), (.98, 4.35), (4.35, 5.0)]
+check('the real play has five video segments', len(segs) == 5, [s[0] for s in segs])
+exp = [(0, .60), (.60, .98), (.98, 3.35), (3.35, 4.0), (4.0, 5.0)]
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
 check('the engine says the move runs 5.0 s (len %.3f, limit 5 s plus the 0.05 s of the bench start)' % g['len'], abs(g['len'] - 5.0) <= .06, g['len'])
 check('the hit lands at 1.30 s (is %s)' % g.get('hit'), g.get('hit') is not None and abs(g['hit'] - 1.30) <= .04, g.get('hit'))
@@ -100,7 +101,10 @@ AT = {c: atlas(c) for c in want_n}
 def mask(c, i, Wf=400):
     d = D[c]; w = AT[c]; fw, fh = d['w'] * d['k'], d['h'] * d['k']; x, y, ww, hh, ox, oy = d['rects'][i]; m = np.zeros((fh, Wf), bool); off = (Wf - fw) // 2
     m[oy:oy + hh, off + ox:off + ox + ww] = w[y:y + hh, x:x + ww, 3] >= 128; return m
-def iou(a, b): A_, B_ = mask(*a), mask(*b); return (A_ & B_).sum() / (A_ | B_).sum()
+def iou(a, b):
+    A_, B_ = mask(*a), mask(*b); h = max(len(A_), len(B_))
+    A_ = np.vstack([np.zeros((h - len(A_), A_.shape[1]), bool), A_]); B_ = np.vstack([np.zeros((h - len(B_), B_.shape[1]), bool), B_])
+    return (A_ & B_).sum() / (A_ | B_).sum()
 for lab, a, b in (('brace last and shove first', ('tom_ffs2_brace', 18), ('tom_ffs2_shove', 0)), ('shove last and the hold (closed mouth)', ('tom_ffs2_shove', 18), ('tom_ffs2_hold', 0)),
                   ('the hold (closed mouth) and settle first', ('tom_ffs2_hold', 0), ('tom_ffs2_settle', 0)), ('the hold closed and open mouth', ('tom_ffs2_hold', 0), ('tom_ffs2_hold', 1)),
                   ('settle last and the standing outline (brace first)', ('tom_ffs2_settle', 21), ('tom_ffs2_brace', 0))):

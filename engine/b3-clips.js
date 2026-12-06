@@ -91,7 +91,7 @@ function b3cLipSeq(spec,line) {
   const seq=[],ms=[]; let open=false,t=0;
   const n=Math.ceil(sec/T-1e-6);
   for(let k=0;k<n;k++) {
-    const at=k*T,e=env?env[Math.min(env.length-1,Math.floor(at/step+1e-6))]:(k%2===0?1:0);   // the fixed toggle starts with the mouth open, as a line starts
+    const at=k*T,w=Math.floor(at/step+1e-6),e=env?(w<env.length?env[w]:0):(k%2===0?1:0);   // polishloop3a: past the envelope's last loud window the voice has ended, so the mouth is closed (it used to stay open on the last window until the clip's end)   // the fixed toggle starts with the mouth open, as a line starts
     open=!!e; seq.push(open?1:0); ms.push(Math.round(at*1000));
   }
   if(seq.length===0||seq[seq.length-1]!==0) { seq.push(0); ms.push(Math.round(n*T*1000)); }   // ends closed

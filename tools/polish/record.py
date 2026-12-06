@@ -12,6 +12,7 @@ Nothing is stepped, sped up or seeked: a status the move starts, a hold, a slow 
 
   big   one big monster (The Big One)                 trio  three small ones (two Mudlings in front, a Skeeter Swarm in back)
   party Grace, Tom, Rose, Deedee in their real standing order (data/b3-lab.js); a move of another family member puts its owner in Tom's place.
+        The owner plays with the reel's loadout (b3SoloLoadout: every Vibe mastered, so the Ranks and Forks Tom has in the reel; polishloop3b, rule E48).
 
 --spec FILE   a move file (data/moves shape, or only its `live` part) laid over the game's in memory before the fight: an ANIMATIC of a draft, or a change tried before it is written.
 --animatic    marks the outputs ANIMATIC; a part whose video is not baked plays on the idle video for its planned seconds and a picture not made yet is a pink NOT FINAL box of its true size (the engine's own stand-ins).
@@ -52,7 +53,7 @@ START = """([move,foes,party,spec,later])=>{
     window.b3AfterAct=function(){ window.b3AfterAct=oa;
       try { const F=B3.F,e=F.foes.find(f=>!f.ko),A=e&&e.D.acts.find(a=>a.hits==='one'&&(a.tags||[]).includes('melee')&&!a.then&&!(a.tags||[]).includes('charge_up'));
         const ids=(S.effects||[]).map(x=>x&&x.id).filter(Boolean),mv=F.party.find(u=>u.id===owner);
-        const holder=F.party.find(u=>u!==mv&&!u.ko&&B3.view.u[u.key]&&B3.view.u[u.key].st.some(x=>ids.includes(x)))||mv;
+        const holder=F.party.find(u=>u!==mv&&!u.ko&&B3.view.u[u.key]&&B3.view.u[u.key].st.some(x=>ids.some(i=>b3gIsStatus(x,i))))||mv;   // polishloop3d: a Fork renames the status (suite_door_fa), rule E48
         if(!e||!A||!holder) { P.err.push('later: no monster with a plain melee attack, or nobody to aim at'); return oa(); }
         e.force=A.id; e.wait=0; e.aimLock={act:A.id,key:holder.key}; P.aim={foe:e.id,act:A.id,at:holder.id};
         B3.actor=null; B3.ui='busy'; battle.state='busy'; b3Render(); P.foeAt=B3P.t;
@@ -61,7 +62,8 @@ START = """([move,foes,party,spec,later])=>{
   }
   const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
-  b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null},b3LabFirstOpt({move})));
+  const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
+  b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null,loadouts:lo,keepLoadout:[owner]},b3LabFirstOpt({move})));
   return {owner};
 }"""
 FACTS = """()=>{ const P=window.__pol,r=B3G.run,cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
@@ -69,7 +71,7 @@ FACTS = """()=>{ const P=window.__pol,r=B3G.run,cv=document.getElementById('batt
   const panels={}; for(const id of %s) { const b=rect(id); if(b) panels[id]=b; }
   return {tr:P.tr,boxes:P.boxes,run:r?{id:r.id,t0:r.t0,end:r.end,len:r.len,hitAt:r.hitAt,hitReal:r.hitReal,extra:r.extra||0,ids:r.ids,marks:r.marks}:null,banner:B3G.banner||null,
     canvas:[cv.x,cv.y,cv.width,cv.height],stage:[st.x,st.y,st.width,st.height],view:[innerWidth,innerHeight],moverH:b3gH(u.key),mover:u.id,steps:R?[].concat(R.steps||[],R.setpiece?R.setpiece.steps:[]).map(s=>({do:s.do,T:s._T})):[],
-    pink:!!B3G.pink,assembling:!!(R&&R.assembling),panels,kit:B3X.log.slice(),trig:P.trig||null,laterDone:P.laterDone||null,aim:P.aim||null,perr:P.err}; }""" % json.dumps(PANELS)
+    pink:!!B3G.pink,assembling:!!(R&&R.assembling),panels,kit:B3X.log.slice(),trig:P.trig||null,laterDone:P.laterDone||null,aim:P.aim||null,perr:P.err,loadout:P.loadout||null,statuses:Object.fromEntries(B3.F.units.map(u=>[u.key,(B3.view.u[u.key]||{st:[]}).st.slice()]))}; }""" % json.dumps(PANELS)
 
 def font(px):
     for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):

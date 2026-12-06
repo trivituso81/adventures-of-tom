@@ -130,6 +130,136 @@
      "fix": "Put the impact (flash, stop, shake) on the frame the bag touches the monster."
     }
    ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-05 17:07",
+   "changed": "Reel setup and two free fixes: the recorder plays Tom's reel loadout (his Ranks and Forks, so the status is zone_one_fa as in the reel), a lasting thing now matches its status's Fork ids so the bags draw, and the short step forward is a slide (approach slide) instead of the run (rules E37, E48)",
+   "saw": "Tom slides a step forward in front of Grace and stands still while four bags drop from the sky one at a time into a row between the fish monster and the family, the last bag landing on top as the camera pushes in, then Tom goes back to his place. Tom's poses: 'relaxed standing, holding' (0.02 and 4.51), 'standing arms down' (0.26 to 4.26, the same pose the whole time), 'eyes closed blink' (2.26), 'fists raised stance' (4.76).",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 4,
+    "L4": 2,
+    "L5": 2,
+    "L6": 2,
+    "L7": 8,
+    "L8": 4,
+    "L9": 4,
+    "L10": 5,
+    "L11": 3,
+    "L12": 4,
+    "L13": 4
+   },
+   "lowest": 2,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L3, L4, L5, L6, L11, L12, L13 under the bar two rounds running with no gain (L1 6 then 5, L2 4 then 4, L3 4 then 4, L4 2 then 2, L5 2 then 2, L6 3 then 2, L11 4 then 3, L12 5 then 4, L13 5 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.4,
+     "why": "A stranger sees luggage falling and building a wall between the monster and the family, so the blocking idea reads. Nothing on screen says Tom caused it or admits overpacking: he stands with arms down, mouth closed, and never shrugs or looks at the bags.",
+     "fix": "Play the planned shrug pictures (palms up, guilty smile) from 0.45 s to 3.4 s so the bags read as Tom's own luggage."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "The payoff is there: the tan weekender lands on top of the row around 2.35 to 2.5 s with a camera push, and the screen holds about a second after. There is no visible setup: at 0.45 s Tom stands in his plain idle with a blank face, and at the payoff he does not peek or wince, so the joke lives only in the sound.",
+     "fix": "Show the shrug and the guilty smile at 0.45 s and the wince pose at 2.35 s; the bag timing can stay."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.62,
+     "why": "In the move the bags land on their words (about 1.2, 1.5, 1.8, 2.4 s) and it fills 4.98 s. In the later moment the bag already hits the monster's face at 0.40 s and is back on the wall at 0.62 s, the flash comes at 0.83 s and the damage at 1.00 s; then Grace's turn menu opens at 2.60 s, before the 3.4 s line end.",
+     "fix": "Slow the counter's flight so the bag reaches the monster at 0.8 s, on the same frame as the impact and damage, and only then bounce back."
+    },
+    {
+     "id": "L4",
+     "score": 2,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.05,
+     "why": "From 0.8 s to 3.5 s, frame by frame, Tom's mouth is closed in every frame (a close crop of the face shows the same closed beard line throughout), and he stands in his plain idle, not a shrug. In the later moment his mouth also does not open on See?",
+     "fix": "Swap the two shrug mouth pictures (closed, open) on the syllables from 1.05 s to 2.65 s, ending closed; do the same with the smug pair in the counter."
+    },
+    {
+     "id": "L5",
+     "score": 2,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Tom's face is the same idle face in every frame from 0.3 s to 4.3 s: brows level, eyes turned left toward the monster, mouth closed, with one blink at about 2.3 s. No raised brows, no guilty smile, no wince over the wall; in the later moment no flinch and no smug glance back, only the fists-up idle face.",
+     "fix": "Use face pictures for each beat: brows pinched up with a lopsided smile for the shrug, eyes wide with teeth showing at 2.35 s."
+    },
+    {
+     "id": "L6",
+     "score": 2,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.45,
+     "why": "Tom holds one pose, standing with arms hanging, for the whole move, so no beat reads as a shrug or a peek. He stands directly in front of Grace, and her long brown hair and part of her face stick out on both sides of his neck, so for four seconds he looks like a man with long hair.",
+     "fix": "Play the shrug clip for 0.45 to 4.2 s, and fix his spot (see L9) so Grace no longer shows through behind his head."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.4,
+     "why": "The duffel is about half Tom's height, the two upright suitcases about two thirds to three quarters, and with the tan weekender on top the wall's top is level with Tom's head. Every bag reads clearly at 951 x 648. The middle suitcase is silver-grey like the carry-on beside it, so the two look like a pair rather than three different bags.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.83,
+     "why": "The wall stands on one floor line in the open ground between the monster and the family, which makes sense. In the counter the bag touches the monster's face at 0.40 s but the monster does not react; at 0.62 s the bag is already back on the wall and only at 0.83 s the monster flashes, at 1.00 s it winces with the damage number, so the effect comes after the cause has left.",
+     "fix": "Put the counter's contact step on the frame the bag touches the monster, so the flash, number and knock back happen while the bag is there."
+    },
+    {
+     "id": "L9",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.45,
+     "why": "The bags overlap no one in the move. Tom's spot, though, is on top of Grace: he is drawn in front of her from 0.26 s to 4.26 s, her hair at his shoulder and her sandal between his feet. In the trio counter the flying bag covers most of the top mudling at 0.40 s, which is fine as it is the target.",
+     "fix": "Move Tom's spot about one body width left of Grace, onto open ground in front of the family."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-later-strip-4.jpg",
+     "second": 2.6,
+     "why": "In the move every bag is whole once landed and stays to the end; the falls are cut by the top edge for about 0.1 to 0.2 s, which reads as falling in. In the later moment Grace's command menu opens at 2.60 s and covers the whole wall and the tan bag while the counter's line should still run to 3.4 s.",
+     "fix": "Hold the next turn's command menu until the counter's 3.5 s are over."
+    },
+    {
+     "id": "L11",
+     "score": 3,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.83,
+     "why": "The four bags are painted in one look and keep it. In the counter a plain cream circle with a dark outline flies from Tom to the monster (0.20 to 0.62 s), and at 0.83 s the monster turns into a flat white silhouette with small white squares around it; the squares show again at 1.00 s, all drawn in code.",
+     "fix": "Turn off the default ball and the square burst for the counter (timing.spark false) and use a painted thump."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.76,
+     "why": "The recording opens on Tom's fists-up idle, snaps to a relaxed standing pose holding hands, then the forward spot appears with no visible step. At the end he is back in the relaxed pose at 4.51 s and snaps to the fists-up stance by 4.76 s, a different pose with raised arms and a frown.",
+     "fix": "Start and end on the first frame of his fists-up idle video instead of the relaxed standing still."
+    },
+    {
+     "id": "L13",
+     "score": 4,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.83,
+     "why": "In the move the payoff has a visible camera push at about 2.5 s that makes the last landing feel heavy. In the counter the stop shows as a whole white flash of the monster with code squares, about 0.4 s after the bag touched it and after the bag has gone; the 22 DAMAGE number pops over the hat at 1.00 s, clear of everything.",
+     "fix": "Put the impact and shake on the bag's contact frame and replace the white flash and squares with a painted thump."
+    }
+   ]
   }
  ],
  "animatic": [

@@ -218,7 +218,7 @@
     }
    ],
    "timing": {
-    "approach": "run",
+    "approach": "slide",
     "approachSec": 0.45,
     "returnSec": 0.38,
     "forward": 36,

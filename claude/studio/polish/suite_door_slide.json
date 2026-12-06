@@ -130,6 +130,136 @@
      "fix": "Pop the number above Tom's head, clear of the door edge and the STEPS IN tag."
     }
    ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-05 17:43",
+   "changed": "Tom's reel notes (12-05 16:37): the doors drawn in the mover layer (family standing in front of Tom cover them), the doors stand at Tom until SUITE DOOR wears off (a lasting thing at the owner), the font DO NOT DISTURB removed; the recorder plays the reel's Forks",
+   "saw": "Two tall dark grey cabinet panels slide in on either side of the family while Tom holds his arms out wide and talks, then the picture pushes in as the panels close into one wall that hides Tom and Grace (Rose and Deedee stay standing outside it), the wall stays shut for about two seconds while the fish monster does not move, then it opens on Tom with his palms pressed together and he spreads his arms wide again. Tom's poses: standing idle relaxed (0.02 s); arms spread wide (0.49 to 2.80 s, again at 6.51 s); hand covers Grace (near hand over Grace's eyes, far hand raised, 3.01 s and 6.01 s); palms pressed together (5.99 s, trio).",
+   "scores": {
+    "L1": 4,
+    "L2": 4,
+    "L3": 4,
+    "L4": 7,
+    "L5": 6,
+    "L6": 4,
+    "L7": 5,
+    "L8": 3,
+    "L9": 7,
+    "L10": 3,
+    "L11": 5,
+    "L12": 4,
+    "L13": 5
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L3, L6, L8, L10, L11, L12, L13 under the bar two rounds running with no gain (L1 5 then 4, L2 4 then 4, L3 4 then 4, L6 5 then 4, L8 3 then 3, L10 3 then 3, L11 5 then 5, L12 4 then 4, L13 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "The shut set piece is a flat charcoal slab with two wall lamps and a wood top, with no handles, no room number and no hanger, so it reads as a wardrobe or cabinet, not hotel doors. It hides only Tom and Grace while Rose and Deedee stand in front of it in plain view, so 'shields the family' does not read either.",
+     "fix": "Repaint the doors picture as two wooden hotel doors with brass handles, a gold room number and the DO NOT DISTURB hanger on the left handle (the one picture the sheet already pays for)."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.51,
+     "why": "The setup is there (arms wide, mouth open on the line at 1.7 to 2.3 s) and the slam at 3.25 s gets a camera push-in, but there is no clap before it, no hanger swinging and no monster bump after it: from 3.51 to 5.51 s the doors stand shut and the fish sits in exactly the same spot, so the room after the payoff is two seconds of nothing.",
+     "fix": "Make the monster lean toward the doors and bounce back at 4.05 to 4.45 s (its own hit-reaction video, nudged right and back), and show the painted hanger swinging on the slam."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.8,
+     "why": "At 2.80 s (the clap beat) Tom is still in the arms-wide pose, identical to the 1.30 s still, and at 3.05 s in the video he is still arms wide, so the doors shut with no body action driving them. The beats at 4.05 s (monster bump) and 6.3 s (doors slide away, arms drop) do not happen: the doors are still standing at 6.99 s and Tom is back in the arms-wide pose at 6.51 s. The length (7.02 s) is right; the later moment is recorded but its doors-jolt beat shows no rattle.",
+     "fix": "Play a clap part from 2.8 s that ends with the hands together, and start the doors' close on that clap frame; at 6.3 s play a hands-down part instead of the arms-wide part again."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.01,
+     "why": "Tom says it in the arms-wide pose between the open doors, chin up; in video frames at 1.7, 1.9, 2.1 and 2.3 s his mouth is open showing teeth and at 2.5 and 2.9 s it is closed in a smirk. The late start (1.6 s) is the setup the sheet asks for.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "In the arms-wide pose Tom's eyes are half closed with one brow up and a closed smirk, readable on his roughly 45 px head, and at 6.0 s (palms together) he has the smug closed smile. There is no clap face (eyes shut in a nod) because there is no clap, and the same smirk is held unchanged from 0.5 to 3.05 s.",
+     "fix": "Give the clap part's picture the eyes-shut quick nod with lips pressed, so the face changes on the clap."
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.01,
+     "why": "At 3.01 s (and again at 6.01 s) Tom's near hand is pressed over Grace's eyes while his far hand is raised at shoulder height, which reads as him slapping or blindfolding Grace, not clapping; in the arms-wide pose his near hand rests on Grace's chin. It is the same Tom throughout, and the arms-wide pose does read as 'showing off the suite'.",
+     "fix": "Shorten the near arm in the arms-wide picture so the hand stops beside Grace's shoulder, and use a clap part where both hands meet in front of his chest."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "The doors are 268 px tall, taller than Tom (1.15 of him), and read clearly. The DO NOT DISTURB hanger, meant at 0.20 of Tom (about 47 px), is not in any frame at any size.",
+     "fix": "Add the hanger to the doors picture on the left handle at about 0.20 of Tom's height."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "Shut, the doors span from left of Grace to just past Tom, so Deedee stands outside them at the right with her back half over the right door, and Rose stands in front of them: two of the three people it should cover are not covered. The open right door stands at the screen's right edge. In the later moment the monster's attack never visibly reaches the doors; a third door simply appears in front of Grace at 0.20 s.",
+     "fix": "Move the doors' closed position right by about one person's width so the shut pair covers Grace, Tom and Deedee, with the open stops inside the screen."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 5.4,
+     "why": "The shut doors are drawn in front of Tom and Grace, and Rose and Deedee (lower in the party order) are drawn in front of the doors, so the layering is consistent; the open doors stand beside the family without crossing anyone.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "While the doors are open (about 0.5 to 3.2 s and 5.5 to 7.0 s) the right door shows only as a sliver of about one fifth of its width with its lamp at the far right edge; the rest is off screen, in both captures. The DO NOT DISTURB hanger named on the sheet never shows.",
+     "fix": "Set the right door's open stop so its outer edge sits inside the screen's right edge (shrink the open spread), and paint the hanger into the doors picture."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-later-strip-3.jpg",
+     "second": 1.6,
+     "why": "The doors are painted with warm lamp glow and match the scene's light, but they are flat charcoal panels with no handle, number or hanger, unfinished as 'hotel doors'. In the later moment the extra door fades in and out see-through, with Grace and Tom visible through it at 0.20 and 1.60 s, and at 1.40 s the DRENCHED pill is drawn on top of the STEPS IN plaque so both words overlap.",
+     "fix": "Bring the later moment's extra door in and out with a slide instead of a fade, and the doors repaint in L1."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.51,
+     "why": "It starts on the standing idle at 0.02 s, but after the palms-together pose at 6.0 to 6.2 s Tom jumps back to the arms-wide opening pose at 6.51 s and is still arms wide at 6.95 s in the video, so it does not end on the idle in the big capture. The doors go from fully open at 3.01 s to fully shut at 3.25 s with no swing in between.",
+     "fix": "Replace the replayed arms-wide part at 6.3 s with a part that drops the hands from palms together to the standing idle."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-later-strip-3.jpg",
+     "second": 1.4,
+     "why": "The slam at 3.25 s has a clear camera push-in (the dock and church jump larger) in both captures. The 4.45 s bump has no cause on screen because the monster never moves. In the later moment the doors show no rattle at the 0.4 s contact, Tom's flinch is mostly hidden behind the extra door, and at 1.40 s DRENCHED overlaps STEPS IN.",
+     "fix": "Keep DRENCHED clear of the STEPS IN plaque (offset it below), and give the later contact at 0.4 s a visible door jolt."
+    }
+   ]
   }
  ],
  "animatic": [

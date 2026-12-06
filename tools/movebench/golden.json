@@ -9036,34 +9036,34 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 2.85,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 4.617,
+   "end": 4.633,
    "faults": [],
    "finished": true,
-   "hit": 2.455,
+   "hit": 2.849,
    "hold": [
     {
      "dur": 0.083,
-     "t": 2.467,
+     "t": 2.85,
      "units": 2
     }
    ],
    "id": "move:lounge_pass_flex",
    "kind": "move",
-   "len": 4.017,
+   "len": 4.033,
    "loaded": true,
    "run": {
-    "budget": 3.82,
-    "hitAt": 2.438,
+    "budget": 4,
+    "hitAt": 2.832,
     "marks": {
      "draw.card": 0.89,
      "face.go": 1,
-     "shoo.flap1": 2.138,
-     "shoo.flap2": 2.438
+     "shoo.flap1": 2.63,
+     "shoo.flap2": 2.832
     },
     "noVideo": false
    },
@@ -9078,27 +9078,18 @@
     },
     {
      "name": "whoosh",
-     "t": 2.167
+     "t": 2.65
     },
     {
      "name": "whoosh",
-     "t": 2.467
+     "t": 2.85
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 2.85
     }
    ],
    "stage": [
-    {
-     "amp": null,
-     "do": "poof",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.433,
-     "text": null
-    },
     {
      "amp": null,
      "do": "sfx",
@@ -9114,7 +9105,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.017,
+     "t": 0.917,
      "text": null
     },
     {
@@ -9123,16 +9114,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 2.167,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "ribbon",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 2.167,
+     "t": 2.65,
      "text": null
     },
     {
@@ -9141,7 +9123,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.167,
+     "t": 2.65,
      "text": null
     },
     {
@@ -9150,7 +9132,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.467,
+     "t": 2.85,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "paint",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.85,
      "text": null
     },
     {
@@ -9159,7 +9150,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 2.467,
+     "t": 2.85,
      "text": null
     },
     {
@@ -9168,7 +9159,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.467,
+     "t": 2.85,
      "text": null
     },
     {
@@ -9177,17 +9168,8 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.467,
+     "t": 2.85,
      "text": "NOT ON THE LIST"
-    },
-    {
-     "amp": null,
-     "do": "poof",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 3.717,
-     "text": null
     }
    ],
    "ticks": [
@@ -9201,11 +9183,11 @@
     },
     {
      "name": "shoo.flap1",
-     "t": 2.155
+     "t": 2.646
     },
     {
      "name": "shoo.flap2",
-     "t": 2.455
+     "t": 2.849
     }
    ],
    "video": [
@@ -9223,19 +9205,25 @@
     },
     {
      "a": 1.017,
-     "b": 3.2,
+     "b": 2.317,
+     "k": "video",
+     "label": "tom ffb cardtalk"
+    },
+    {
+     "a": 2.333,
+     "b": 3.383,
      "k": "video",
      "label": "tom ffb shoo"
     },
     {
-     "a": 3.217,
-     "b": 3.467,
+     "a": 3.4,
+     "b": 3.65,
      "k": "video",
      "label": "tom ffb draw"
     },
     {
-     "a": 3.483,
-     "b": 4.017,
+     "a": 3.667,
+     "b": 4.033,
      "k": "default",
      "label": "Runs home"
     }
@@ -13081,21 +13069,20 @@
   "move:zone_one_blockade": {
    "beats": [],
    "effects": [],
-   "end": 3.717,
+   "end": 5.367,
    "faults": [],
    "finished": true,
-   "hit": 0.85,
+   "hit": 1.767,
    "hold": [],
    "id": "move:zone_one_blockade",
    "kind": "move",
-   "len": 3.117,
+   "len": 4.767,
    "loaded": true,
    "run": {
-    "budget": 3.5,
-    "hitAt": 0.833,
+    "budget": 4.75,
+    "hitAt": 1.751,
     "marks": {
-     "gate": 0.833,
-     "hold": 1.333
+     "stand.go": 0.45
     },
     "noVideo": false
    },
@@ -13106,36 +13093,155 @@
     },
     {
      "name": "thud",
-     "t": 0.85
+     "t": 1.217
+    },
+    {
+     "name": "thud",
+     "t": 1.533
+    },
+    {
+     "name": "thud",
+     "t": 1.833
+    },
+    {
+     "name": "thud",
+     "t": 2.383
     }
    ],
    "stage": [
+    {
+     "amp": null,
+     "do": "status",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.867,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.067,
+     "text": null
+    },
+    {
+     "amp": 2,
+     "do": "shake",
+     "dur": 0.12,
+     "id": null,
+     "sfx": null,
+     "t": 1.217,
+     "text": null
+    },
     {
      "amp": null,
      "do": "sfx",
      "dur": null,
      "id": null,
      "sfx": "thud",
-     "t": 0.85,
+     "t": 1.217,
+     "text": null
+    },
+    {
+     "amp": 2,
+     "do": "shake",
+     "dur": 0.12,
+     "id": null,
+     "sfx": null,
+     "t": 1.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "thud",
+     "t": 1.533,
+     "text": null
+    },
+    {
+     "amp": 2,
+     "do": "shake",
+     "dur": 0.12,
+     "id": null,
+     "sfx": null,
+     "t": 1.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "thud",
+     "t": 1.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "punch",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.383,
+     "text": null
+    },
+    {
+     "amp": 6,
+     "do": "shake",
+     "dur": 0.25,
+     "id": null,
+     "sfx": null,
+     "t": 2.383,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "thud",
+     "t": 2.383,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "beat",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.733,
      "text": null
     }
    ],
    "ticks": [
     {
-     "name": "gate",
-     "t": 0.85
-    },
-    {
-     "name": "hold",
-     "t": 1.35
+     "name": "stand.go",
+     "t": 0.467
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 3.05,
+     "b": 0.467,
+     "k": "default",
+     "label": "Runs in"
+    },
+    {
+     "a": 0.483,
+     "b": 3.967,
      "k": "video",
-     "label": "tom blockade"
+     "label": "tom idle"
+    },
+    {
+     "a": 3.983,
+     "b": 4.767,
+     "k": "default",
+     "label": "Runs home"
     }
    ],
    "wind": []

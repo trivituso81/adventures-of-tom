@@ -27,7 +27,7 @@ check('one stand-in part: a cut of his idle, at his spot', [(p['id'], p['clip'],
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
 check('no palm or fist guard clip is named in the move', 'tom_zob_' not in raw)
-check('run in 0.45 s, run home 0.38 s, 0.4 s tail (rule E23)', T['approach'] == 'run' and T['approachSec'] == .45 and T['returnSec'] == .38 and T['tailSec'] == .4, T)
+check('slide in 0.45 s, slide home 0.38 s, 0.4 s tail (rules E23, E37: a short step forward is a slide, polishloop3b)', T['approach'] == 'slide' and T['approachSec'] == .45 and T['returnSec'] == .38 and T['tailSec'] == .4, T)
 with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
     g = pg.evaluate('(id)=>B3BENCH.golden(id)', ID)

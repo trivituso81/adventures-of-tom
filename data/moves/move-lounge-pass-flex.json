@@ -21,7 +21,7 @@
    "contact": {
     "mark": "flap2"
    },
-   "budget": 3.82,
+   "budget": 4.0,
    "impactMs": 1850,
    "hitStop": 2,
    "shake": 0,
@@ -34,9 +34,7 @@
      "do": "words",
      "text": "NOT ON THE LIST",
      "where": "over:target",
-     "size": 2,
-     "color": "#f1d58c",
-     "hold": 1.1
+     "style": "pill"
     }
    ]
   },
@@ -53,7 +51,7 @@
   },
   "assembly": {
    "assembling": true,
-   "budget": 3.82,
+   "budget": 4.0,
    "parts": [
     {
      "id": "draw",
@@ -71,37 +69,28 @@
     },
     {
      "id": "face",
-     "clip": "tom_ffb_shoo",
-     "budget": 0.65,
+     "clip": "tom_ffb_cardtalk",
+     "budget": 1.3,
      "at": "target",
-     "cut": {
-      "n": 37,
-      "lo": 0,
-      "hi": 3,
-      "parts": [
-       {
-        "from": 0,
-        "to": 36,
-        "speed": 1,
-        "hold": 0,
-        "name": "",
-        "del": false
-       }
-      ]
-     },
+     "pad": 0,
      "marks": {
       "go": {
        "f": 0
       }
      },
-     "speed": 0.5128,
-     "pad": 0,
-     "action": "He holds the card up beside his face and says his line, eyes open, before he turns away."
+     "lipsync": {
+      "line": "tom|Do you take AmEx?",
+      "sec": 1.72,
+      "hold": 1.3,
+      "toggle": 0.1,
+      "skip": 0.11
+     },
+     "action": "He holds the card up beside his face and says his line, eyes open, before he turns away; the mouth follows his voice and ends closed (rule E15)."
     },
     {
      "id": "shoo",
      "clip": "tom_ffb_shoo",
-     "budget": 1.29,
+     "budget": 0.87,
      "at": "target",
      "cut": {
       "n": 37,
@@ -126,14 +115,14 @@
        "f": 0.612069
       }
      },
-     "speed": 2.069,
+     "speed": 3.0678,
      "pad": 0,
      "action": "He shoos the target away with two limp flicks of the card, chin up, eyes half closed."
     },
     {
      "id": "unshoo",
      "clip": "tom_ffb_shoo",
-     "budget": 0.25,
+     "budget": 0.2,
      "at": "target",
      "cut": {
       "n": 37,
@@ -152,7 +141,7 @@
      },
      "reverse": true,
      "reuse": "shoo",
-     "speed": 3.0,
+     "speed": 3.75,
      "pad": 0,
      "action": "The shoo played backward, back to the card beside his face."
     },
@@ -174,7 +163,9 @@
     "returnSec": 0.38,
     "hits": [
      "shoo.flap2"
-    ]
+    ],
+    "spark": false,
+    "settle": 0
    },
    "stage": {
     "anchors": {
@@ -184,14 +175,6 @@
      ]
     },
     "steps": [
-     {
-      "at": 0.4,
-      "do": "poof",
-      "on": "stand_feet",
-      "dur": 0.3,
-      "px": 26,
-      "color": "#cbb7a0"
-     },
      {
       "at": "draw.card",
       "do": "sfx",
@@ -204,15 +187,6 @@
      },
      {
       "at": "shoo.flap1",
-      "do": "ribbon",
-      "from": "card",
-      "to": "target",
-      "dur": 0.45,
-      "arc": 18,
-      "color": "#6B3FA0"
-     },
-     {
-      "at": "shoo.flap1",
       "do": "foe",
       "react": "knock",
       "px": 5
@@ -222,6 +196,14 @@
       "do": "freeze",
       "ms": 80,
       "for_hit": 1
+     },
+     {
+      "at": "shoo.flap2",
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.4
      },
      {
       "at": "shoo.flap2",
@@ -240,22 +222,12 @@
       "do": "words",
       "text": "NOT ON THE LIST",
       "where": "over:target",
-      "size": 2,
-      "color": "#f1d58c",
-      "hold": 1.1
+      "style": "pill"
      },
      {
-      "at": "face.go",
+      "at": "draw.card",
       "do": "say",
       "kind": "reserve_card"
-     },
-     {
-      "at": 3.69,
-      "do": "poof",
-      "on": "self_feet",
-      "dur": 0.1,
-      "px": 22,
-      "color": "#cbb7a0"
      }
     ]
    }

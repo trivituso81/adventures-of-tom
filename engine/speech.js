@@ -8,12 +8,33 @@ function lruGet(map,key) { const v=map.get(key); if(v!==undefined) { map.delete(
 function lruSet(map,key,val,max) { map.delete(key); map.set(key,val); while(map.size>max) map.delete(map.keys().next().value); }
 const CLIP_KEEP=40;
 const clipCache=new Map();
-function playClip(cl,part,cues) {   // cues: data/voice-cues.js entry of this line (engine/sfx-clips.js)
+// polishloop3e (rule E43, Tom 12-05 16:37 on Flight Canceled: "i loudspeaker effect should be applied to his voice for this clip. "enjoy the terminal" should be louder and echo-ey"):
+// a line said through a device is played through that device. `speaker`: a band-pass (an airport PA: no lows, no highs, a small grit) and an echo; from the longest pause in the take
+// (the gap before "Enjoy the terminal.") the voice is louder and the echo stronger. The pause is found in the take itself, so a new take (Tom's, with a laugh) needs no change here.
+const VOICE_FX={'tom|Your flight is canceled. Enjoy the terminal.':{speaker:true,loud:1.45,echo:[.18,.5]}};
+function vfxPause(buf) {   // the start of the speech after the longest quiet stretch of 0.15 s or more in the middle of the take (seconds), or null
+  if(buf._pause!==undefined) return buf._pause; const d=buf.getChannelData(0),sr=buf.sampleRate,w=Math.round(sr*.02),n=Math.floor(d.length/w),r=[];
+  for(let i=0;i<n;i++) { let q=0; for(let k=i*w;k<(i+1)*w;k++) q+=d[k]*d[k]; r.push(Math.sqrt(q/w)); }
+  const lo=Math.max(...r)*.06; let best=null,run=0;
+  for(let i=0;i<n;i++) { if(r[i]<lo) run++; else { if(run*.02>=.15&&i-run>5&&(!best||run>best.run)) best={run,at:i*.02}; run=0; } }
+  return buf._pause=best?best.at:null; }
+function vfxChain(c,src,fx,buf,out) {
+  const hp=c.createBiquadFilter(),lp=c.createBiquadFilter(),pk=c.createBiquadFilter(),sh=c.createWaveShaper(),g=c.createGain(),dl=c.createDelay(1),fb=c.createGain(),wet=c.createGain();
+  hp.type='highpass'; hp.frequency.value=480; lp.type='lowpass'; lp.frequency.value=3300; pk.type='peaking'; pk.frequency.value=1700; pk.Q.value=1.1; pk.gain.value=6;
+  const curve=new Float32Array(256); for(let i=0;i<256;i++) { const x=i/127.5-1; curve[i]=Math.tanh(2.2*x)/Math.tanh(2.2); } sh.curve=curve;
+  dl.delayTime.value=fx.echo[0]; fb.gain.value=.32; const t0=c.currentTime,at=vfxPause(buf);
+  g.gain.setValueAtTime(1,t0); wet.gain.setValueAtTime(fx.echo[1]*.4,t0);
+  if(at!=null) { g.gain.setValueAtTime(1,t0+Math.max(0,at-.05)); g.gain.linearRampToValueAtTime(fx.loud,t0+at+.04); wet.gain.setValueAtTime(fx.echo[1]*.4,t0+Math.max(0,at-.05)); wet.gain.linearRampToValueAtTime(fx.echo[1],t0+at+.04); }
+  src.connect(hp); hp.connect(pk); pk.connect(lp); lp.connect(sh); sh.connect(g); g.connect(out); g.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(out);
+}
+function playClip(cl,part,cues,fxKey) {   // cues: data/voice-cues.js entry of this line (engine/sfx-clips.js); fxKey: 'speaker|line', a line played through a device (VOICE_FX)
   const c=audio();
   if(!c) return false;
+  const fx=fxKey&&VOICE_FX[fxKey];
   const go=buf=>{
     const src=c.createBufferSource(); src.buffer=buf;
-    if(part) { const g=c.createGain(); g.gain.value=part.gain||1; src.connect(g); g.connect(sound.voiceBus||sound.master); src.start(0,part.from,part.to-part.from); }
+    if(fx&&fx.speaker&&!part) { vfxChain(c,src,fx,buf,sound.voiceBus||sound.master); src.start(); }
+    else if(part) { const g=c.createGain(); g.gain.value=part.gain||1; src.connect(g); g.connect(sound.voiceBus||sound.master); src.start(0,part.from,part.to-part.from); }
     else { src.connect(sound.voiceBus||sound.master); src.start(); }
     if(cues&&typeof sfxcCues==='function') sfxcCues(cues,c.currentTime,part?part.to-part.from:buf.duration);   // sfxclips1: a sound effect that belongs to this line
   };
@@ -77,7 +98,7 @@ function say(id,kind,delay=0,only=null,slice=null) {
     const cu=typeof voiceCuesFor==='function'?voiceCuesFor(id+'|'+line):null;
     if(cu&&voiceCueMute(cu)) { sfxcCues(cu,audio().currentTime,0); return; }
     if(bakedClips.length) { const cl=pick(bakedClips), ok=slice&&cl.text===slice.text&&cl.mp3.length===slice.len;
-      if(playClip(cl,ok?{from:slice.from,to:slice.to,gain:1}:undefined,cu)) return; }
+      if(playClip(cl,ok?{from:slice.from,to:slice.to,gain:1}:undefined,cu,id+'|'+cl.text)) return; }
     // The same words baked as a dialogue line in this character's voice (data/voice/dialog-ch*.js) count too.
     const dl=typeof DIALOG_CLIPS!=='undefined'&&DIALOG_CLIPS.clips[id+'|'+line];
     if(dl&&playClip({mp3:dl},undefined,cu)) return;

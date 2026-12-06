@@ -504,7 +504,7 @@ function b3Draw() {
   // Enemies, back to front.
   for(const f of F.foes.filter(f=>B3P.foe[f.key]).sort((a,b)=>B3P.foe[a.key].py-B3P.foe[b.key].py)) b3vUnit(f.key,t,tt=>b3DrawFoe(f,tt));   // hitstop1: b3vUnit holds a unit at the hit for its hit stop   // an add shows once its `summon` beat has played
   // Party, back to front: by where each member's feet stand (lineup2: two slanted lines, so slot order is no longer up-screen to down-screen), slot order on a tie. lambyhug3: a mover who has stepped out of the line is drawn after every member who has not, so she is never behind an ally.
-  for(const u of F.party.map(u=>[b3PartyHome0(u).base,u,typeof b3sdStepDx==='function'&&b3sdStepDx(u.key,t)?1:0]).sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1].slot-b[1].slot).map(e=>e[1])) if(!solo||u.key===solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt));
+  for(const u of F.party.map(u=>[b3PartyHome0(u).base,u,typeof b3sdStepDx==='function'&&b3sdStepDx(u.key,t)?1:0]).sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1].slot-b[1].slot).map(e=>e[1])) if(!solo||u.key===solo) { b3vUnit(u.key,t,tt=>b3DrawMember(u,tt)); if(typeof b3gDrawAfter==='function') b3gDrawAfter(u.key,t); }   // polishloop3d: the mover layer, between him and whoever stands in front
   b3vDraw('unit_overlay',t);   // vfxfight1: bursts, badges, shields and heals, over the units that stand behind them
   // Things in flight and bursts.
   for(const e of B3P.fx) {
@@ -595,10 +595,10 @@ function b3DrawMember(u,t) {
   } else if(B&&B.kind==='cmove') {
     // A move played by a clip: run over to the monster, play the clip where they stand, run home.
     const e=t-B.t0,cd=B.C.dur/1000,pd=B.pad!=null?B.pad:.12,ease=q=>{ q=Math.max(0,Math.min(1,q)); return q*q*(3-2*q); },R=b3cGet(u.id,'run');   // reservecard1: a part may hold its last picture for less than the usual .12 s (B.pad)
-    if(e<B.T0) { const s=ease(e/B.T0); cx=home.cx+(B.jx-home.cx)*s; base=home.base+(B.jy-home.base)*s; if(R) CF=bclipLoopFrame(R,e*1000); else fk=B3_BODY.dash; }
+    if(e<B.T0) { const s=ease(e/B.T0); cx=home.cx+(B.jx-home.cx)*s; base=home.base+(B.jy-home.base)*s; if(B.slide) CF=b3cOnce(B.C,0); else if(R) CF=bclipLoopFrame(R,e*1000); else fk=B3_BODY.dash; }   // polishloop3b (rule E37): a slide glides on the part's first picture
     else if(e<B.T0+cd+pd) { cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy;   // icfinisher1: a mover who stepped out of the line plays her clip there
       CF=b3cOnce(B.C,(e-B.T0)*1000); }
-    else { const s=ease((e-B.T0-cd-pd)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
+    else { const s=ease((e-B.T0-cd-pd)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(B.slide) CF=b3cOnce(B.C,Math.max(0,cd*1000-1)); else if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
   } else if(B&&B.kind==='pose') fk=B.f;
   else if(B&&B.kind==='hit'&&B.guard) { const e=t-B.t0; cx+=Math.round(7*Math.sin(Math.min(1,e/B.dur)*Math.PI)*(1-e/B.dur)*2); flash=e<.08; }   // braced in the guard video: pushed back half a step, feet sliding home
   else if(B&&B.kind==='hit') { fk=B3_BODY.hit; const e=t-B.t0; if(e<.25) cx+=rand(-4,4); flash=e<.08; }

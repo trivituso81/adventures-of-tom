@@ -266,6 +266,9 @@ function b3gDo(a,ctx0,t0) {
     case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='most_hurt'||a.on==='family'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
     case 'hop': { const ks=a.on==='carrier'&&ctx.carrier?[ctx.carrier]:a.on==='target'||a.on==='each_target'?b3gKeysOf(a.on,ctx):[ctx.src]; for(const k of ks) B3G.hops.push({key:k,t0:now,dur:a.dur||.3,px:a.px||14}); break; }   // sharesiesback2: a family member hops straight up px pixels (Tom's order, 14 px for the one the buff lands on)
     case 'words': {
+      if(a.style==='pill') {   // polishloop3a (rule E35, Tom 12-05 16:37: ""not on the list" and any other attribute like that needs to appear in the same pill style as when one is applied to a party member (eg eyes on me)"): the words are the status pill the fight hangs over a head (engine/b3-book.js coPill), on each unit the `where` names
+        const who=String(a.where||'over:target').replace(/^over:/,''); if(typeof coPill==='function') for(const k of b3gKeysOf(who,ctx)) if(k) coPill(k,a.text,'debuff',null);
+        break; }
       const where=b3gWordsAt(a.where,ctx); const sc=a.size||2;
       if(a.glyphs) { const p=where[0]||{x:288,y:162}; B3G.words.push({glyphs:a.glyphs,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,each:a.each||.2,hold:a.hold||.6}); }
       else for(const p of where) B3G.words.push({text:a.text,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,hold:a.hold||1,style:a.style==='story'?'story':null});   // polishloop1: `style: story` is the Capstone banner's storybook lettering with an ink outline, popped in, instead of pixel letters
@@ -295,7 +298,7 @@ function b3gDo(a,ctx0,t0) {
       if(a.to) { const P=b3gPts(a.to,ctx)[0],h=b3gHomeOf(ctx.src),rs=a.rest||[0,0]; if(P) reach=Math.max(0,((h.cx-rs[0]*h.sc*h.dir-h.dir*sz.w*.5)-P.x)*h.dir); }
       const keys=a.keys.map(k=>{ const m=typeof k.x==='string'?/^(-?[0-9.]+)%$/.exec(k.x):null; return m?Object.assign({},k,{x:reach*parseFloat(m[1])/100}):k; });
       let base=null; if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,ctx.src); if(u&&!b3gIsFoe(ctx.src)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
-      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front===true,pivot:a.pivot==='front'?'front':null,base}); break; }
+      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front===true,pivot:a.pivot==='front'?'front':null,base}); break; }
     case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
     case 'rings': push({kind:'rings',at:b3gPt(a.on||a.from||'self_front',ctx),dur:a.dur||1,r:a.px||190,n:Math.max(1,Math.min(6,a.n||3)),color:a.color||'#ffb3d9'}); break;
     case 'poof': push({kind:'poof',at:b3gPt(a.on||'self',ctx),dur:a.dur||.7,r:a.px||46,color:a.color||'#eadfc7'}); break;
@@ -372,7 +375,7 @@ function b3gStandInFor(p) {
 const b3gLipLine=sp=>typeof B3LIP!=='undefined'&&sp&&sp.line&&B3LIP[sp.line]||null;
 function b3gPlan(R,head,env) {
   const src=head.src,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),TM=Object.assign({},msTiming(head),R.timing||{}),now=B3P.t;   // the assembly's own timing (approachSec, returnSec, gap) wins over the spec's
-  const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[],fwd=!fm&&!onFoe&&TM.approach==='run'&&typeof TM.forward==='number'&&TM.forward>0?Math.min(120,TM.forward):0;
+  const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[],fwd=!fm&&!onFoe&&(TM.approach==='run'||TM.approach==='slide')&&typeof TM.forward==='number'&&TM.forward>0?Math.min(120,TM.forward):0;
   let t=0,lastTarget=-1,there=false,CL0=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
   R.parts.forEach((p,i)=>{
@@ -395,7 +398,7 @@ function b3gPlan(R,head,env) {
       const go=()=>{ if(q.stand) return;
         if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
         if(q.travel) B3G.at={key:src,cx:q.jx,base:q.jy};
-        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,dur:q.T0+q.dur+q.pad+q.back}; };
+        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide'}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
       if(q.at<=.001) go(); else b3After(q.at,go);
     }
   }};
@@ -483,9 +486,14 @@ function b3gHitLook() {
 // An element exists exactly while a unit's status (vu.st) names it. The status beat's show gives it its entrance; a statusEnd gives it its exit; a react or an
 // intercept beat sets off its `then`. Reconciled every frame, so a fight that starts with the status on shows it too.
 function b3gLastingDefs() { const out=[]; for(const sid of msStagedIds()) { const R=msStageRow(sid),id=sid.slice(5); if(R&&R.lasting&&b3gDefined(R)) for(const L of R.lasting) out.push({id,R,L}); } return out; }
+// polishloop3b (rule E48): a Fork renames the status a move puts on (engine/b3-fork.js b3FkVariant: '<id>_f<tag>', and an Overpep row's '<id>_o'), so a lasting thing that waits for
+// zone_one also stands for zone_one_fa (the Gate Agent fork Tom has in the reel). Before this the bags of Baggage Blockade never drew with a Fork chosen.
+const b3gIsStatus=(sid,base)=>sid===base||(typeof sid==='string'&&!!base&&sid.startsWith(base)&&/^(_o)?(_f[a-z])?$/.test(sid.slice(base.length)));
 function b3gCarriers(def) {
   const F=B3.F,V=B3.view,out=[];
-  for(const u of F.units) { const vu=V.u[u.key]; if(vu&&!vu.ko&&vu.st.includes(def.L.while)) out.push(u.key); }
+  for(const u of F.units) { const vu=V.u[u.key]; if(vu&&!vu.ko&&vu.st.some(x=>b3gIsStatus(x,def.L.while))) out.push(u.key); }
+  if(def.L.on==='owner') {   // polishloop3d (rule E40): one thing at the move's owner for as long as anyone holds its status (Suite Door Slide's doors stand at Tom until SUITE DOOR wears off on the family he covers)
+    const S=B3_SKILLS[def.id],V0=S&&B3_VIBES[S.vibe],own=V0&&F.party.find(u=>u.id===V0.owner&&V.u[u.key]&&!V.u[u.key].ko); return out.length&&own?[own.key]:[]; }
   return out;
 }
 function b3gReconcile(t) {
@@ -493,9 +501,9 @@ function b3gReconcile(t) {
   const defs=b3gLastingDefs(),want=[];
   for(const def of defs) for(const key of b3gCarriers(def)) want.push({def,key});
   for(const e of B3G.els) b3gWarmDef(e.def);
-  for(const w of want) { let e=B3G.els.find(x=>x.def.id===w.def.id&&x.def.L.while===w.def.L.while&&x.def.L.asset===w.def.L.asset&&x.key===w.key&&!x.leaving);   // zonewall1: several things of one ward (a wall of bags) are told apart by their picture
+  for(const w of want) { let e=B3G.els.find(x=>x.def.id===w.def.id&&x.def.L.while===w.def.L.while&&x.def.L.asset===w.def.L.asset&&String(x.def.L.offset)===String(w.def.L.offset)&&x.key===w.key&&!x.leaving);   // polishloop3d: two doors of one picture are told apart by where they stand   // zonewall1: several things of one ward (a wall of bags) are told apart by their picture
     if(!e) { b3gWarmDef(w.def); e={def:w.def,L:w.def.L,key:w.key,t0:t,leaving:null,hideUntil:0}; B3G.els.push(e); } }
-  for(const e of B3G.els) if(!e.leaving&&!want.some(w=>w.def.id===e.def.id&&w.def.L.while===e.L.while&&w.def.L.asset===e.L.asset&&w.key===e.key)) e.leaving={t0:t,dur:(e.L.exit&&e.L.exit.dur)||.35};
+  for(const e of B3G.els) if(!e.leaving&&!want.some(w=>w.def.id===e.def.id&&w.def.L.while===e.L.while&&w.def.L.asset===e.L.asset&&String(w.def.L.offset)===String(e.L.offset)&&w.key===e.key)) e.leaving={t0:t,dur:(e.L.exit&&e.L.exit.dur)||.35};
   B3G.els=B3G.els.filter(e=>!e.leaving||t-e.leaving.t0<e.leaving.dur+.05);
 }
 function b3gWarmDef(def) { for(const k of b3gAssetsOf(def.R)) if(B3G.A[k]) B3C.need.set('stage_'+B3G.A[k].fk,performance.now()+B3G_KEEP); const A=msAnswer('move:'+def.id); if(A&&A.clip) b3cWant(A.clip,B3G_KEEP); }
@@ -507,7 +515,7 @@ function b3gBeat(b) {
     const T=e.L.then; if(e.leaving||!T||T.beat!==kind) continue;
     // react: the status named by the beat (b.id) and a holder that is one of its two units (the ward's owner, or the monster carrying a shell).
     // intercept: the family member the hit was aimed at (b.tgt) holds the status.
-    if(kind==='react'?(e.L.while!==b.id||(e.key!==b.src&&e.key!==b.tgt)):e.key!==b.tgt) continue;
+    if(kind==='react'?(!b3gIsStatus(b.id,e.L.while)||(e.key!==b.src&&e.key!==b.tgt)):e.key!==b.tgt) continue;
     const R=e.def.R,ctx={R,CL:b3gClipOf(R),src:b.src,tgts:[b.tgt],attacker:kind==='react'?b.tgt:null,carrier:e.key,el:e};
     if(T.do) b3gDo(Object.assign({},T,{hide:true,asset:T.asset||e.L.asset}),ctx);   // movebench11: a then with no `do` plays only its `also` steps and the move's answer
     for(const a of T.also||[]) b3gDo(a,ctx);
@@ -611,8 +619,9 @@ function b3gDrawIns(t) {
   }
   B3G.ins=keep.filter(i=>t-i.t0<=(i.back?i.dur*2+(i.hold||0):i.dur)+(i.kind==='pop'?0:.05)||t<i.t0);
 }
-function b3gDrawEls(t) {
+function b3gDrawEls(t,only) {   // polishloop3d: a lasting thing with layer mover is drawn right after its unit (b3gDrawAfter), never in the front pass
   for(const e of B3G.els) {
+    if(only?(e.L.layer!=='mover'||e.key!==only):e.L.layer==='mover') continue;
     const L=e.L,R=e.def.R,asset=L.asset; if(!asset||t<e.hideUntil) { if(L.do!=='glow') continue; }
     const key=e.key,vu=B3.view.u[key]; if(!vu) continue;
     const ctx={R,CL:b3gClipOf(R),src:key,carrier:key,tgts:[]};
@@ -674,14 +683,16 @@ function b3gDrawCutinList(t,list) {
     const e=Math.max(0,t-c.t0),inq=b3gEase(Math.min(1,e/.22)),outq=c.dur-e<.2?Math.max(0,(c.dur-e)/.2):1,al=Math.min(1,inq*1.6)*outq,sk=26,y0=92,y1=232;
     gfx.save(); gfx.globalAlpha=al; gfx.translate((1-inq)*-640,0);
     gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.lineTo(586,y1-sk); gfx.lineTo(-10,y1+sk); gfx.closePath();
-    gfx.fillStyle='rgba(38,18,10,.86)'; gfx.fill(); gfx.save(); gfx.clip();
-    gfx.strokeStyle='rgba(255,226,160,.22)'; gfx.lineWidth=2;
+    const TL=c.look==='turn'?B3G_CAPLOOK:null;
+    gfx.fillStyle=TL?TL.band:'rgba(38,18,10,.86)'; gfx.fill(); gfx.save(); gfx.clip();
+    gfx.strokeStyle=TL?TL.streak:'rgba(255,226,160,.22)'; gfx.lineWidth=2;
     for(let k=0;k<16;k++) { const x=((k*53+e*820)%760)-90,y=y0-sk+((k*37)%(y1-y0+2*sk)); gfx.beginPath(); gfx.moveTo(x,y); gfx.lineTo(x+70,y-9); gfx.stroke(); }
     const px=130-(1-inq)*40,py=162+(1-(px/576))*0-4+Math.sin(e*5)*1.5;
     if(c.story) { const A=B3G.A[c.asset],hh=A&&A.D&&A.D.w?c.size.w*A.D.h/A.D.w:c.size.h; if(!b3gDraw1(c.asset,px,y0+sk*.3+hh*.5,{w:c.size.w,h:hh},e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al); }   // icfinisher1: a bust stands inside the band, cut by its lower edge
-    gfx.restore(); gfx.strokeStyle='#ffe7a8'; gfx.lineWidth=3; gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.moveTo(-10,y1+sk); gfx.lineTo(586,y1-sk); gfx.stroke();
+    gfx.restore(); gfx.strokeStyle=TL?TL.edge:'#ffe7a8'; gfx.lineWidth=3; gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.moveTo(-10,y1+sk); gfx.lineTo(586,y1-sk); gfx.stroke();
     if(!c.story&&!b3gDraw1(c.asset,px,py,c.size,e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al);
-    if(c.text&&c.story) { gfx.save(); gfx.translate(384-(1-inq)*30,150); gfx.rotate(-.09); b3gCutinText(c.text,c.color); gfx.restore(); }   // storybook display lettering with the ink outline
+    if(c.text&&TL) { const vx=b3gSeenX(),bx=px+c.size.w*.5+8,x0=Math.max(bx,vx[0]+8),x1=vx[1]-10; gfx.save(); gfx.translate((x0+x1)/2-(1-inq)*30,py); gfx.rotate(-.045); b3gTurnText(c.text,Math.max(120,x1-x0)); gfx.restore(); }   // polishloop3f: level with the bust, inside what the screen shows
+    else if(c.text&&c.story) { gfx.save(); gfx.translate(384-(1-inq)*30,150); gfx.rotate(-.09); b3gCutinText(c.text,c.color); gfx.restore(); }   // storybook display lettering with the ink outline
     else if(c.text) b3Text(c.text,392,152-(1-inq)*10,c.color,3);
     gfx.restore();
   }
@@ -689,7 +700,13 @@ function b3gDrawCutinList(t,list) {
 // capbanner1 (Tom 2026-12-02: "All capstones should have a banner like roses ice cream fling"): every family Capstone opens with the Ice Cream Fling cut-in (the same band, storybook
 // lettering and banner sound) for exactly 1 s (capbanner2, Tom 12-02: "each banner should be displayed for 1 second, no more no less"), with the mover's bust (<id>/bust, cut from their approved Hero picture by tools/clip-bake/make_bust.py) and the move's name. The move itself starts
 // when the banner has gone (b3PlayMove in engine/b3-play.js waits for it). A move whose own stage already has a cut-in (Ice Cream Fling, Lamby Group Hug) keeps its own, and Rose's are left to her own cards.
-const B3G_CAPBANNER={dur:1,color:'#FFF6D6',h:182,skip:[],title:{rose:'ROSE / '},bust:{rose:'rose/proud'}};   // rosepace1: Rose's three read ROSE / <Move Name> (the move's name as written), the others their move's name in capitals   // h: the bust's height on the 576 x 324 stage, the height of Rose's proud bust in Ice Cream Fling
+const B3G_CAPBANNER={dur:1,color:'#FFF6D6',h:182,skip:[],title:{rose:'ROSE / '},bust:{rose:'rose/proud'}};
+// polishloop3f (rule E46, Tom 12-05 16:37 on Million Miler Perk: "change the style to match the look of the "Tom's turn" label in the battle ui (ie use similar colors and fonts). needs a voice-over while the banner displays
+// where Tom says Million Miller Perks! the slogan needs to be shited so its horizontally aligned with tom / the characters portrait, as its cut off in iphone duo unfolded landscape"): every Capstone banner the engine adds
+// has the turn label's look (the radial menu's header plate: navy #2E3358 band, cream #F6E2CC edge, Barlow Condensed 800 italic cream lettering with a navy shadow); the title stands level with the bust and inside
+// what the screen shows of the field; `vo` names the line a move's owner says while its banner shows (data/lines.js). Rose's own banners (skip, their own cut-ins) keep the storybook look.
+const B3G_CAPLOOK={band:'rgba(46,51,88,.95)',edge:'#F6E2CC',streak:'rgba(246,226,204,.16)',ink:'#F6E2CC',shadow:'rgba(10,12,30,.7)',font:'Barlow Condensed, Arial Narrow, sans-serif',max:34,min:18};
+B3G_CAPBANNER.vo={tarmac_porsche_transfer:'miler_perks'};   // rosepace1: Rose's three read ROSE / <Move Name> (the move's name as written), the others their move's name in capitals   // h: the bust's height on the 576 x 324 stage, the height of Rose's proud bust in Ice Cream Fling
 function b3gCapBanner(head) {
   try {
     if(!head||head.t!=='act'||!head.src||head.src[0]==='f'||typeof B3_SKILLS==='undefined') return null;
@@ -699,14 +716,25 @@ function b3gCapBanner(head) {
     const R=b3gRowFor(head),own=R&&[].concat(R.steps||[],(R.setpiece&&R.setpiece.steps)||[]).some(s=>s.do==='cutin'||s.beat==='cutin');
     if(own) return null;
     const n0=String(S.name||head.name||''),wrapped=/^[“"][^“”"]*[”"]$/.test(n0),nm=wrapped?n0.slice(1,-1):n0,pre=B3G_CAPBANNER.title[u.id],text=pre?pre+nm:nm.toUpperCase();   // quotes come off only when they wrap the whole name ("Michael, Grab the Kids!")
-    return {asset,text,dur:B3G_CAPBANNER.dur};
+    return {asset,text,dur:B3G_CAPBANNER.dur,id:head.id,who:u.id};
   } catch(e) { return null; }
 }
 const b3gCapBannerReady=CB=>{ const A=B3G.A[CB.asset]; B3C.need.set('stage_'+A.fk,performance.now()+B3G_KEEP); return !!A.atlas.ready; };
 function b3gCapBannerShow(CB) {
   const A=B3G.A[CB.asset],h=B3G_CAPBANNER.h; b3Sfx('banner');
-  B3G.cutins.push({t0:B3P.t,dur:CB.dur,asset:CB.asset,name:CB.text,text:CB.text,story:true,color:B3G_CAPBANNER.color,size:{w:h*A.D.w/A.D.h,h}});
+  B3G.cutins.push({t0:B3P.t,dur:CB.dur,asset:CB.asset,name:CB.text,text:CB.text,story:true,look:'turn',color:B3G_CAPLOOK.ink,size:{w:h*A.D.w/A.D.h,h}});
+  const vo=CB.id&&B3G_CAPBANNER.vo[CB.id]; if(vo&&typeof say==='function') try { say(CB.who,vo); } catch(e) {}   // polishloop3f: the banner's voice-over
   B3G.banner={t0:B3P.t,dur:CB.dur};   // rosepace1: the Battle Lab's clock pill reports the banner and the move apart
+}
+// polishloop3f: the part of the 576-wide field the screen shows (the field is cut at the sides on a wide phone held sideways, 951 x 648: about 50 to 526).
+function b3gSeenX() { try { const cv=document.getElementById('battle-canvas'),r=cv.getBoundingClientRect(),W=innerWidth; if(!r.width) return [0,576]; return [Math.max(0,-r.left)/r.width*576,Math.min(r.width,W-r.left)/r.width*576]; } catch(e) { return [0,576]; } }
+// polishloop3f: the banner title in the turn label's lettering, on one line when it fits in `max`, else two, each as large as fits, never under 18 px.
+function b3gTurnText(text,max) {
+  const L=B3G_CAPLOOK,font=px=>'italic 800 '+px+'px '+L.font; gfx.font=font(L.max); let lines=[text];
+  if(gfx.measureText(text).width>max) { const w=text.split(' '); let best=null; for(let i=1;i<w.length;i++) { const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),m=Math.max(gfx.measureText(a).width,gfx.measureText(b).width); if(!best||m<best.m) best={a,b,m}; } if(best) lines=[best.a,best.b]; }
+  const wide=Math.max(...lines.map(l=>gfx.measureText(l).width)),px=Math.max(L.min,Math.min(L.max,Math.floor(L.max*max/Math.max(1,wide))));
+  gfx.font=font(px); gfx.textAlign='center'; gfx.textBaseline='middle'; const gap=px*1.05;
+  lines.forEach((l,i)=>{ const y=(i-(lines.length-1)/2)*gap; gfx.fillStyle=L.shadow; gfx.fillText(l,0,y+2); gfx.fillStyle=L.ink; gfx.fillText(l,0,y); });
 }
 // capbanner1: the storybook lettering of a cut-in, on one line at 34 px when it fits (Ice Cream Fling does), else on two lines, each as large as fits, never under 18 px.
 function b3gCutinText(text,color) {
@@ -742,11 +770,11 @@ function b3gRollAt(keys,e) {
   const a=keys[i],b=keys[i+1],q=(e-a.t)/Math.max(.001,b.t-a.t),z=(B3G_ROLLEASE[b.ease]||b3gEase)(q),m=(k,d)=>(a[k]!=null?a[k]:d)+((b[k]!=null?b[k]:d)-(a[k]!=null?a[k]:d))*z;
   return {x:m('x',0),y:m('y',0),rot:m('rot',0),a:m('a',1),sx:m('sx',1),sy:m('sy',1),cw:m('cw',1)};   // milertransfer1: cw, the share of the picture shown from its front edge (a carpet rolling out)
 }
-function b3gDrawRolls(t,front) {
+function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) draws just the rolls of the mover layer that belong to that unit (b3gDrawAfter)
   if(!B3G.rolls.length) return;
   if(!front) B3G.rolls=B3G.rolls.filter(r=>t-r.t0<=r.keys[r.keys.length-1].t+.05);   // studiowire1: the back layer clears the finished ones; the front layer (drawn after it in the same frame) draws what is left
   for(const r of B3G.rolls) {
-    if(!!r.front!==!!front) continue;
+    if(only?(r.front!=='mover'||r.key!==only):(r.front==='mover'||!!r.front!==!!front)) continue;
     const e=t-r.t0; if(e<0) continue; const h0=b3gHomeOf(r.key),h=r.base?Object.assign({},h0,r.base):h0,v=b3gRollAt(r.keys,e),sz=r.size;
     const x=h.cx-r.rest[0]*h.sc*h.dir-(v.x||0)*h.dir,y=h.base-r.rest[1]*h.sc-(v.y||0),al=v.a!=null?v.a:1;
     if(al<=0) continue;
@@ -758,6 +786,9 @@ function b3gDrawRolls(t,front) {
     gfx.restore();
   }
 }
+// polishloop3d (rule E39, Tom 12-05 16:37: "the doors should not cover any party members that are standing in front of it"): the mover layer. The fight draws the family back to front;
+// right after a unit it draws that unit's rolls with front 'mover' and its lasting things with layer 'mover', so whoever stands in front of the mover is drawn over them and whoever stands behind is not.
+function b3gDrawAfter(key,t) { try { b3gDrawRolls(t,true,key); b3gDrawEls(t,key); } catch(e) { gameFault('stage',e); } }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
 function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }

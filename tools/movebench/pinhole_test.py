@@ -20,7 +20,7 @@ def ok(m): print('ok  ', m, flush=True)
 spec = importlib.util.spec_from_file_location('bake_clip', os.path.join(ROOT, 'tools', 'clip-bake', 'bake_clip.py')); bc = importlib.util.module_from_spec(spec); spec.loader.exec_module(bc)
 RAW = os.path.join(ROOT, 'art', 'raw', 'clips')
 DRAW, SHOO = os.path.join(RAW, 'own-tom-ffb-draw-t1.mov'), os.path.join(RAW, 'own-tom-ffb-shoo-t1.mov')
-STILLS = [os.path.join(RAW, 'own-tom-ffb-talk-t1-closed.png'), os.path.join(RAW, 'own-tom-ffb-talk-t1-open.png')]
+STILLS = [os.path.join(RAW, 'own-tom-ffb-cardtalk-closed.png'), os.path.join(RAW, 'own-tom-ffb-cardtalk-open.png')]   # polishloop3a: the card-up mouth pair (shoo frame 6 and its mouth opened by tools/clip-bake/mouth_open.py)
 for p in (DRAW, SHOO, *STILLS):
     if not os.path.exists(p): fail('source missing: ' + os.path.relpath(p, ROOT))
 if fails: print('FAILS:', fails); sys.exit(1)
@@ -30,7 +30,7 @@ def rgb(p): return np.asarray(Image.open(p).convert('RGB'))
 def exact_magenta(a): return (a[..., 0] == 255) & (a[..., 1] == 0) & (a[..., 2] == 255)
 fd, fs = frames(DRAW), frames(SHOO)
 # the picks of each bake (the commands in docs/CHANGES.md reservecard1): draw 0 to 76 every 3 and the last two every picture; shoo 0 to 72 every 2; the two stills
-picks = {'tom_ffb_draw': ([('d', i) for i in list(range(0, 75, 3)) + [75, 76]], 27), 'tom_ffb_shoo': ([('s', i) for i in range(0, 73, 2)], 37), 'tom_ffb_talk': ([('t', 0), ('t', 1)], 2)}
+picks = {'tom_ffb_draw': ([('d', i) for i in list(range(0, 75, 3)) + [75, 76]], 27), 'tom_ffb_shoo': ([('s', i) for i in range(0, 73, 2)], 37), 'tom_ffb_cardtalk': ([('t', 0), ('t', 1)], 2)}
 ref = bc.key_exact(rgb(fd[0]))                      # the standing frame all three bakes take the figure's position from (--stand ...:0)
 ys, xs = np.where(ref[..., 3] > 128); top, feet, mid = ys.min(), ys.max() + 1, (xs.min() + xs.max() + 1) / 2
 ppr = (feet - top) / 99.0

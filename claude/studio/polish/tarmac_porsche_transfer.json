@@ -139,6 +139,145 @@
      "fix": "Show Tom stepping out from behind the open door (the same fix as L1); it is the beat the Capstone is named for."
     }
    ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-05 17:49",
+   "changed": "Tom's reel notes (12-05 16:37): renamed Million Miler Perk; every Capstone banner in the battle screen's turn-label look (navy, cream, Barlow Condensed), its title level with the bust and inside the screen at 951 x 648; the voice-over Million Miler Perks! while it shows (computer voice until Tom records it)",
+   "saw": "A black SUV drives in from the far lakeside and parks next to a blue fish monster, a white wheeled staircase with a red runner and gold rails swings in from the top left and drops in front of the monster for 37 damage, a red runner appears beside the car, a white haze flashes, and Tom is suddenly standing by the open rear door in sunglasses with a finger on them, talking, until a white flash puts the field back. Tom's poses: 'fists up guard' (0.0 to 0.3 s, slides off the right edge in it), 'standing arms down' (5.0 s, sunglasses on), 'finger on sunglasses' (5.5 to 9.5 s, one held pose).",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 6,
+    "L4": 7,
+    "L5": 6,
+    "L6": 6,
+    "L7": 6,
+    "L8": 5,
+    "L9": 7,
+    "L10": 5,
+    "L11": 4,
+    "L12": 4,
+    "L13": 6,
+    "L14": 5
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L7, L8, L10, L13 under the bar two rounds running with no gain (L1 6 then 6, L2 5 then 5, L7 6 then 6, L8 5 then 5, L10 5 then 5, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.01,
+     "why": "The car, the staircase landing on the fish and Tom in sunglasses by the car read as a VIP arrival, but Tom is never seen coming out of the car: at 5.01 the screen is a white haze and Tom stands in his home slot, at 5.50 he is at the car door. A stranger says 'a car and stairs show up and Tom appears', not 'he steps out of his Porsche'.",
+     "fix": "Let the open-door car picture cover Tom as he slides out from behind the door edge (5.0 to 5.6 s) instead of popping him in under the white haze."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.6,
+     "why": "Setup (car at 0.8 s) and the stairs landing at 3.6 s with '37 DAMAGE' are there, with room to 5 s. But at the hit frame the staircase stands in front of the fish's lower body rather than crushing it (the fish's head shows above the platform at 5.5 s), and the second payoff, the VIP step-out, is hidden behind a flash, so the move ends on a held pose instead of a beat.",
+     "fix": "Bring the stairs' last 0.15 s straight down so the platform wheels stop on the fish's floor line with the fish squashed under it, and show the step-out (see L1)."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 8.0,
+     "why": "Beats start within 0.2 s of their seconds and the move fills 10.02 s. The skid at 2.1 s is a 0.2 s cross-fade with no swerve, and Tom holds the same finger-on-sunglasses pose from 5.5 s to 9.5 s (4 s) while the line ends near 8.2 s and nothing else happens until the gold glow at 8.5 s.",
+     "fix": "Drop the hand to the smug closed-mouth stand right after the last word (about 8.6 s) so the last second is a new pose, not the same one held."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 7.0,
+     "why": "From about 6.6 s to 8.2 s the mouth alternates open and closed under the aviators, one eyebrow is raised above the frame, and the finger stays on the glasses; by 8.3 s the mouth is closed in a smile. The line is said standing at the car door, as planned.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "At 0.00 s Tom has a stern fight face, brows down, mouth flat, fists up, then slides off; there is no smug chin-up smile. From 5.0 s the face reads at 951 x 648: dark aviators, brows angled, a closed smirk, one brow raised while talking. The first beat has the wrong face.",
+     "fix": "Start the takeover from Tom's smug stand still (chin up, small closed smile) instead of the guard idle before he slides off the right edge."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 5.0,
+     "why": "Three poses: fists-up guard (start), arms-down stand in aviators (5.0 s), finger on aviators (5.5 to 9.5 s). Limbs look natural and it is the same Tom in every frame, but there is no getting-out pose at all, and the opening guard does not read as backing away smugly.",
+     "fix": "Add one step-out picture (one foot forward on the carpet, hand on the door edge) for 5.0 to 5.6 s."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 5.0,
+     "why": "The staircase is 1.35 of Tom (315 px) and reads as huge. The car is 0.47 to 0.48 of Tom (about 110 px): its roof sits at Tom's lower chest and it looks like a toy SUV next to him. The carpet is a thin 29 px strip but reads as red carpet.",
+     "fix": "Scale the porsche and porscheopen pictures up to 0.75 of Tom, keeping the wheels on the same floor line."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 4.01,
+     "why": "In the trio fight the staircase hangs in the air: its platform and wheels are at the head height of the brown mudling, which stands below it, so the stairs touch nothing. In the big fight the stairs stand in front of the fish's belly with the foot against the car's front bumper. The red carpet lies along the car's side from front wheel to rear wheel, starting about 30 px right of the stairs' foot, not running from the stairs to the door.",
+     "fix": "Set the stairs' landing y to the monsters' floor line so the wheels rest on the ground (on top of the small monsters), and start the carpet at the stairs' last step."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-8.jpg",
+     "second": 6.3,
+     "why": "The stairs are drawn in front of the monsters, the car behind Tom and behind the girls, and no family member is covered by a set piece. Tom stands in front of the car body by the open rear door.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-trio-strip-4.jpg",
+     "second": 6.01,
+     "why": "In the trio fight the staircase's top platform and rail run off the left edge from about 4 s to 7.5 s (1.35 s measured, plus the push-in at 6.3 s also cuts it in the big fight, sharp-8). The painted skid dust cloud named on the sheet never appears in either capture. Nothing is behind a panel.",
+     "fix": "Move the stairs' anchor right by about 40 px so the platform stays on screen at 951 x 648 through the push-in; add the dust cloud picture at 2.1 s."
+    },
+    {
+     "id": "L11",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.6,
+     "why": "At 3.60 s the fish is replaced by a flat cream silhouette with jagged, stair-stepped edges, while the rest of the frame stays normal colour: it reads as a hole or placeholder. At 2.10 s (sharp-3) the front and side car pictures cross-fade and two ghosted cars overlap. The staircase wheels show thin magenta fringes (sharp-8).",
+     "fix": "Make the impact a two-frame negative of the whole frame instead of a flat fill of the monster, and hide the car swap under the dust cloud picture instead of a cross-fade."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.01,
+     "why": "Tom slides off the right edge in his guard pose in about 0.2 s, then at 5.0 s a white haze covers the field while he appears in his home slot and jumps to the car door one tenth of a second later: a teleport. The car is a still picture scaled up and then cross-faded to a side view, with no swerve or wheel motion; the stairs are one rotated still. The end is clean: a white flash at 9.85 s returns him to the line.",
+     "fix": "Replace the white-haze pop at 5.0 s with Tom sliding out from behind the open door's edge at the car (door layered in front of him until he is clear)."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.6,
+     "why": "At the landing the camera pushes in, the scene slows and '37 DAMAGE' in storybook lettering sits above the stairs, clear of the fish; in the trio fight three numbers stack on the steps but stay readable. The flash is only the monster turned into a flat cream shape, there is no painted burst, and the lost buff shows only after the move ends ('LOST CROWN' after the return).",
+     "fix": "Swap the flat monster silhouette for a full-frame two-frame negative at 3.6 s."
+    },
+    {
+     "id": "L14",
+     "score": 5,
+     "frame": "951x648-big-banner.jpg",
+     "second": -0.6,
+     "why": "The banner shows Tom's bust and 'MILLION MILER PERK' on a navy band for 1 s, with no slogan line; then the panels fade, black bars close in and the light dims, and the stairs landing really happens on screen. The beat the move is named for, Tom stepping out of the car, is not seen (he appears under a white haze). Panels return at about 9.3 s with the stairs and car still up until the 9.85 s flash, then the field is clean. Music cannot be judged from frames.",
+     "fix": "Show Tom stepping out of the car (see L12); the rest of the Capstone frame is in place."
+    }
+   ]
   }
  ],
  "animatic": [
