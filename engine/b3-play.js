@@ -147,7 +147,7 @@ function b3Show(b) {
   if(b.t==='round') { b3Word('ROUND '+b.n,'#fff1cb'); }
   else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3FxClear(); b3RenderBar(); }
   else if(b.t==='hit') {
-    vu.hp=b.hp;
+    vu.hp=b.hp; if(b.tgt[0]==='f'&&typeof b3HudHpNow==='function') b3HudHpNow(b.tgt);   // hplag1: the monster's HP bar drops the moment the hit lands
     const fl=B3_FLAVORS[b.flavor]||B3_FLAVORS.clobber;
     // card c-b3port4 (R1): a hit on a monster shows the mock's burst and starburst chips (#b3-fx), not a canvas number; the family's numbers stay canvas pops. No Pet Peeve line (the row's Weak! says it).
     const QH=typeof b3gQuietHit==='function'&&b3gQuietHit(),HL=(typeof b3gHitLook==='function'?b3gHitLook():null)||(QH?{spark:false,scale:1,k:0}:null),own=!!HL&&!HL.spark&&b.tgt[0]==='f'&&typeof b3sdDamage==='function';   // polishloop4: QH, a staged answer's own thump   // sundaestack1: a move that draws its own splat (Ice Cream Fling) shows its own number, growing hit by hit, and keeps the tags
@@ -169,7 +169,7 @@ function b3Show(b) {
     coStatus(b.tgt,S.short,S.kind==='prime'?'prime':S.kind==='buff'?'buff':'debuff',S.tick&&S.tick.flavor);   // look C: at most two pills over a head, then +N more
   }
   else if(b.t==='statusEnd') { vu.st=vu.st.filter(id=>id!==b.id); if(b.why==='strip') b3Pop(b.tgt,'LOST '+B3_STATUS[b.id].short,'#e8ecf4',{sc:2}); else if(b.why==='cleanse') b3Pop(b.tgt,'CLEARED '+B3_STATUS[b.id].short,'#9be39a',{sc:2}); }
-  else if(b.t==='heal') { vu.hp=b.hp; b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); }
+  else if(b.t==='heal') { vu.hp=b.hp; if(b.tgt[0]==='f'&&typeof b3HudHpNow==='function') b3HudHpNow(b.tgt); b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); }
   else if(b.t==='shield') { vu.sh=b.sh; if(b.n) b3Pop(b.tgt,'SHIELD +'+b.n,'#9fd0ff',{sc:2}); }
   else if(b.t==='shieldBroken') { b3Pop(b.tgt,'SHIELD BROKE','#9fd0ff',{sc:2}); }
   else if(b.t==='survive') { b3Pop(b.tgt,'HELD ON!','#ffe08a',{sc:2}); }
@@ -254,7 +254,7 @@ function b3Show(b) {
   // TNB (stage 9b): the Grand Amphora takes a monster's attack whole; a clay shield is fired into Fired Glaze; Waymo Tailgate Rescue shares HP.
   else if(b.t==='vesselSoak') { const h=V.haz.find(x=>x.id===b.id); if(h) h.uses=b.left; for(const k of b.tgts) b3Pop(k,'AMPHORA TOOK IT','#ffcf9a',{sc:2}); b3Sfx('thud'); b3Say('The '+B3_HAZARDS[b.id].name+' soaks '+b3Name(b.src)+'’s attack whole.'+(b.left?' '+b.left+' '+(b.left===1?'hit':'hits')+' left.':'')); }
   else if(b.t==='vitrify') { b3Pop(b.tgt,'FIRED GLAZE','#ffb38a',{sc:2}); b3Sfx('combo'); b3Say(b3Name(b.tgt)+'’s clay shield is fired into Fired Glaze.'); }
-  else if(b.t==='rebalance') { V.u[b.src].hp=b.hpSrc; vu.hp=b.hp; b3Pop(b.src,'-'+b.n,'#8fe3a6'); b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); b3Say(b3Name(b.src)+' shares '+b.n+' HP with '+b3Name(b.tgt)+'.'); }
+  else if(b.t==='rebalance') { V.u[b.src].hp=b.hpSrc; vu.hp=b.hp; for(const k of [b.src,b.tgt]) if(k[0]==='f'&&typeof b3HudHpNow==='function') b3HudHpNow(k); b3Pop(b.src,'-'+b.n,'#8fe3a6'); b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); b3Say(b3Name(b.src)+' shares '+b.n+' HP with '+b3Name(b.tgt)+'.'); }
   else if(b.t==='crack') { b3Pop(b.tgt,'CRACKED','#e6b08a',{sc:2}); }
   // A Trait or Quirk went off (only the ones whose row asks to be named: engine/b3-hooks.js `show`).
   else if(b.t==='aura') { b3Pop(b.src,'AURA','#ffd27a',{sc:2}); b3Say(b.name+': the pair\u2019s aura is up for '+b.rounds+' rounds.'); }   // v12bonds: the Super Tag Team's aura (its statuses show on the cards)

@@ -203,7 +203,22 @@ function b3Finish() {
   // B3.ui stays 'done' (the tests and the Battle Lab read it as "the fight is over"); only the panel is held back.
   const story=win&&!!B3.cfg.beforeEnd&&!B3.leaving;
   B3.ui='done'; battle.state='command'; B3.noPanel=story; b3Render();
-  if(story) { B3.leaving=true; B3.cfg.beforeEnd(B3.F.over,()=>{ B3.leaving=false; b3End(B3.F.over); }); }
+  if(story) { B3.leaving=true; b3WinWait(()=>B3.cfg.beforeEnd(B3.F.over,()=>{ B3.leaving=false; b3End(B3.F.over); })); }
+}
+// victorywait1 (Tom 12-05 22:07: "the victory modal should only be displayed once the characters have finished their victory animations"): the card opens when the longest victory video of
+// a standing member has played once (b3cOnce holds its last picture). A video that is not loaded yet is waited for up to 5 s; with no victory video at all the hop plays for 1.2 s.
+function b3WinWait(go) {
+  const t0=performance.now(); let fired=false;
+  const fire=()=>{ if(!fired) { fired=true; go(); } };
+  const tick=()=>{
+    if(fired) return; if(!B3.active||!B3.F||B3.F.over!=='win') { fire(); return; }
+    let need=0,pending=false;
+    for(const m of B3.F.party) { if(m.ko||(B3.view.u[m.key]||{}).ko) continue; const id=typeof b3cOf==='function'?b3cOf(m.id,'victory'):null; if(!id) continue;
+      const C=b3cGet(m.id,'victory',9000); if(!C) { pending=true; continue; } need=Math.max(need,C.dur/1000); }
+    const el=performance.now()-t0,started=B3P.cheerAt!=null;
+    if((started&&B3P.t-B3P.cheerAt>=need+.15&&!pending)||el>(pending?5000:8000)||(!started&&!pending&&el>1200)) fire(); else setTimeout(tick,80);
+  };
+  tick();
 }
 
 // ---------- The deck opens: the player picks (engine/b3-deck.js) ----------

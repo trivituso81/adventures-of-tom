@@ -21376,6 +21376,62 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-battlefix1",
+   "tag": "battlefix1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle screen: slim HP frame, instant HP drop, victory card",
+   "next": "Built and tested as battlefix1 (tools/battlefix_test.py). Tom checks it on the card t-battlefix1-play.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access to fix: if an enemy does not have those 6 stamina point thingees\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 22:07): if an enemy has no stamina pips the frame around the HP bar should not have the extra space; the HP deduction is lagged and should happen the moment an attack hits; the victory modal should show only after the victory animations, to the left of the party left aligned to the page, background not dimmed (landscape only). 22:08: the Double Team bar should be left aligned to the page."
+    }
+   ],
+   "after": "t-battlefix1-play",
+   "prompt": {
+    "what": "Fix Tom's battle screen notes: slim HP frame without pips, HP drop on the hit, victory card after the cheer and left aligned with no dim, Double Team bar at the left (landscape only).",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the notes are specific and the code is located)",
+    "effort": "medium (four small, separate layout and timing fixes in known files)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, then card c-battlefix1 in data/board.json, engine/b3-book.js (ehRow, b3HudRows, b3StoryGeo), engine/b3-play.js (b3Show), engine/b3-ui.js (b3Finish) and engine/feel.js (b7ShowCard). Make the changes of the card's history in landscape only, run python3 tools/battlefix_test.py, winitem_test.py, combogauge_test.py and tools/smoke.py, ship battlefix1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-battlefix1-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "title": "Look at the battle screen fixes on the Duo",
+   "next": "Not blocking anything. Start any story fight on your Duo unfolded sideways. You should see: a monster with no Composure pips has a slim HP frame; its HP bar drops the moment each hit lands; the Double Team bar sits at the left edge of the screen. Win the fight: the family does its victory video first, then the victory card appears at the left edge of the screen, clear of the family, with the battle not dimmed behind it. Press All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "added by c-battlefix1"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by battlefix1: the look and feel check for Tom's 22:07 and 22:08 battle screen notes."
+    }
+   ]
   }
  ],
  "sessions": [

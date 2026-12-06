@@ -622,6 +622,7 @@
 #b3-strips .eh .ehs{position:absolute;left:0;top:0;transform-origin:0 0}
 #b3-strips .eh .ehs img,#b3-strips .eh .ehs span,#b3-strips .eh .ehs b,#b3-strips .eh .ehs i{position:absolute}
 #b3-strips .eh .ehf{top:-8px;height:72px;overflow:hidden}
+#b3-strips .eh .ehs span.ehcl{overflow:hidden}
 #b3-strips .eh .pips{left:0;top:0;width:0;height:0;display:block}
 #b3-strips .eh .ehs img.pip,#b3-strips .eh .ehs img.pip.gone{border:0;border-radius:0;background:none;box-shadow:none;margin:0}   /* the kit's pip pictures, not the old coins */
 #b3-strips .eh .ehl{transform:translate(-100%,-50%);font:800 italic 24px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#1F2A4A;white-space:nowrap;letter-spacing:.2px}

@@ -288,6 +288,16 @@ function b7RewardCards(rw) {
   return out.map(o=>'<span class="b7-rcard '+o.r.k+'">'+btEsc(o.n>1?o.r.txt.replace('+1','+'+o.n).replace(/Point$/,'Points').replace(/Ticket$/,'Tickets'):o.r.txt)+'</span>').join('');
 }
 // R from b2RewardsData (engine/battle2.js) or b3sAward (engine/b3-story.js): title, line, xp, purse, calm, drop, members (each may carry vp, a text line), stamp, heart or foot (a text), puddle.
+// victoryplace1 (Tom 12-05 22:07, landscape only): the card sits left aligned to the page, to the left of the family (padding on its right edge keeps it off them), and the battle behind it
+// is not dimmed. Portrait keeps the old centred card on its dim.
+function b7CardPlace(c) {
+  c.style.background=''; c.style.justifyContent=''; c.style.paddingRight=''; c.dataset.left='';
+  const g=typeof B3SB!=='undefined'&&B3.active&&B3SB.g?B3SB.g:null; if(!g||g.mode==='up') return;
+  let free=c.clientWidth*.5;
+  if(g.mode==='wide'&&typeof b3StoryFamBoxes==='function') { try { const bx=Object.values(b3StoryFamBoxes(g)); if(bx.length) free=Math.min(...bx.map(b=>b.x))*g.z-10; } catch(e) {} }
+  const W=c.clientWidth;
+  c.style.background='transparent'; c.style.justifyContent='flex-start'; c.style.paddingRight=Math.max(14,W-Math.max(220,free))+'px'; c.dataset.left='1';
+}
 function b7ShowCard(R,done) {
   const c=$('b7-card'); if(!c) { done(); return; }
   battle.state='busy'; B2.ui='busy';
@@ -307,7 +317,7 @@ function b7ShowCard(R,done) {
   c.innerHTML='<div class="b7-cbox'+(R.drop&&items[R.drop.id]?' has-item':'')+'" role="dialog" aria-label="Victory"><div class="b7-ttl'+(R.calm&&/KIND/.test(R.title)?' kind':'')+'">'+btEsc(R.title)+'</div>'+
     '<div class="b7-line">'+btEsc(R.line||'')+'</div><div class="b7-rows">'+rows+(R.learnBench||[]).map(t=>'<div class="b7-learn bench" hidden>★ '+btEsc(t)+'</div>').join('')+'</div><div class="b7-loot">'+loot.join('')+'</div>'+b7ItemSeg(R.drop)+
     '<div class="b7-foot"><span>'+btEsc(R.foot||'HEART '+R.heart+'%')+'</span><span class="b7-tap">Tap to continue</span></div></div>';
-  c.hidden=false;
+  c.hidden=false; b7CardPlace(c);
   const tile=c.querySelector('.b7-itile'); if(tile&&typeof pbItemIcon==='function') tile.replaceChildren(pbItemIcon(R.drop.id));
   B7.card={done,t0:performance.now()};
   // XP bars tick up; a level up fills the bar, chimes, then carries on from empty.

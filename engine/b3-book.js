@@ -98,7 +98,7 @@ function b3StoryGeo(RW,RH,sf) {
        It may cover the members further left; it never covers the acting member. (This replaces the shared steps of 11-30.) */
     if(B3.F&&B3.actor) { const fa=b3StoryFamBoxes(g)[B3.actor.key],home=g.bar.x+g.bar.w;
       if(fa) { const right=Math.max(home,fa.x-24); g.bar.x=right-g.bar.w; g.act={x:fa.x,y:fa.y+fa.h*.34}; } }
-    g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
+    g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.combo={x:D.turns.x-Math.round(CG_M.offset[0]*Math.min(CG.maxS||.65,D.combo.w/CG_M.canvas[0])),y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};   // doublegaugeleft1 (Tom 12-05 22:08): the Double Team bar's track starts at the page's left margin, in line with the turn bar (its picture has a 40 px margin of its own)
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;
     return g;
   }
@@ -595,7 +595,7 @@ function b3RenderPlates() {
 // under the monster with its top on the bottom of the ground shadow; a row that would overlap another moves down just clear of it. The row never grows: up to
 // 2 Pet Peeve chips and 1 status chip, everything else in one wide "+N" chip that opens a panel (B3.hudInfo) with the hidden ones' names and details.
 // Pieces: art/ui/enemyhud/ (tools/enemyhud/bake_enemyhud.py), padded 8 px (1x); chip glyphs are the effect icons tinted by a CSS mask.
-const EH={s:.53,body:[224,56],canvas:[240,72],fill:[20.5,199],pip:{x:19,step:22,step8:19,y:39,size:20,most:8},label:[213,39],heart:[249,28,32],chip0:269,chipTop:7,chip:42,wide:50,gap:6,stGap:12,showW:2,showS:1};
+const EH={s:.53,body:[224,56],compact:{h:31,cutTop:32,cutBot:57},canvas:[240,72],fill:[20.5,199],pip:{x:19,step:22,step8:19,y:39,size:20,most:8},label:[213,39],heart:[249,28,32],chip0:269,chipTop:7,chip:42,wide:50,gap:6,stGap:12,showW:2,showS:1};
 const EH_ST_GLYPH={toasty:'sizzle',drenched:'drench',dazzled:'razzle',razzle_weak:'razzle'};   // a status that belongs to a flavor shows that flavor's glyph; buffs and debuffs their own
 const EH_GLYPH_TINT={razzle:'#C49228',racket:'#7C54BE'};   // the kit's tints; the other flavors, buffs and debuffs use the effect kit's block colours (B3R_FX)
 const ehImg=f=>'art/ui/enemyhud/'+f+'.webp?v=enemyhud2';
@@ -607,28 +607,32 @@ function ehSplit(x) {
 }
 // One monster's row in 1x units: [html, width]
 function ehRow(x) {
-  const C=EH.canvas,fr=x.max?Math.max(0,Math.min(1,x.hp/x.max)):0,F=EH.fill,Pp=EH.pip;
-  let h='<img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:-8px;top:-8px;width:'+C[0]+'px;height:'+C[1]+'px">';
-  if(fr>0) h+='<span class="ehf" style="left:'+(F[0]-8)+'px;width:'+(F[1]*fr).toFixed(2)+'px"><img src="'+ehImg('hp-fill')+'" alt="" style="left:'+(-F[0])+'px;width:'+C[0]+'px;height:'+C[1]+'px"></span>';
+  const C=EH.canvas,fr=x.max?Math.max(0,Math.min(1,x.hp/x.max)):0,F=EH.fill,Pp=EH.pip,T=ehSplit(x),K=EH.compact;
+  // hudcompact1 (Tom 12-05 22:07): a monster with no Composure pips gets a frame with no pip row under the HP bar: the kit's plate cut between the bar and the pip row and closed with its own bottom edge (body 31 high instead of 56). Chips (42 high) are centred on it.
+  const slim=!x.maxPips,RH=slim?(T.W.length||T.vs.length||T.hidden.length?Math.max(K.h,EH.chip):K.h):EH.body[1],py=(RH-(slim?K.h:EH.body[1]))/2,chipTop=slim?(RH-EH.chip)/2:EH.chipTop;
+  let h=slim?'<span class="ehcl" style="left:-8px;top:'+(py-8)+'px;width:'+C[0]+'px;height:'+K.cutTop+'px"><img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:0;top:0;width:'+C[0]+'px;height:'+C[1]+'px"></span>'
+      +'<span class="ehcl" style="left:-8px;top:'+(py-8+K.cutTop)+'px;width:'+C[0]+'px;height:'+(C[1]-K.cutBot)+'px"><img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:0;top:'+(-K.cutBot)+'px;width:'+C[0]+'px;height:'+C[1]+'px"></span>'
+    :'<img class="ehp" src="'+ehImg('plate')+'" alt="" style="left:-8px;top:-8px;width:'+C[0]+'px;height:'+C[1]+'px">';
+  if(fr>0) h+='<span class="ehf" style="left:'+(F[0]-8)+'px;top:'+(py-8)+'px;width:'+(F[1]*fr).toFixed(2)+'px"><img src="'+ehImg('hp-fill')+'" alt="" style="left:'+(-F[0])+'px;width:'+C[0]+'px;height:'+C[1]+'px"></span>';
   if(x.maxPips) { const mx=x.maxPips,cur=x.flu?0:Math.min(mx,x.pips),step=mx<=6?Pp.step:Pp.step8;
     if(mx<=Pp.most) { h+='<span class="pips">'; for(let i=0;i<mx;i++) { const on=i<cur,c=Pp.x+step*i; h+='<img class="pip'+(on?'':' gone')+'" src="'+ehImg(on?'pip-on':'pip-off')+'" alt="" style="left:'+(c-Pp.size/2)+'px;top:'+(Pp.y-Pp.size/2)+'px;width:'+Pp.size+'px;height:'+Pp.size+'px">'; } h+='</span>'; }
     h+='<b class="ehl'+(cur===0?' brk':'')+'" style="left:'+EH.label[0]+'px;top:'+EH.label[1]+'px">'+cur+'/'+mx+'</b>'; }
-  const T=ehSplit(x),Ht=EH.heart; let cx=EH.chip0,end=EH.body[0];
-  if(T.W.length) { h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:'+(Ht[0]-Ht[2]/2)+'px;top:'+(Ht[1]-Ht[2]/2)+'px;width:'+Ht[2]+'px;height:'+Ht[2]+'px">'; end=Ht[0]+Ht[2]/2; }
+  const Ht=EH.heart; let cx=EH.chip0,end=EH.body[0];
+  if(T.W.length) { h+='<img class="ehh" src="'+ehImg('heart')+'" alt="" style="left:'+(Ht[0]-Ht[2]/2)+'px;top:'+(RH/2-Ht[2]/2)+'px;width:'+Ht[2]+'px;height:'+Ht[2]+'px">'; end=Ht[0]+Ht[2]/2; }
   else cx=EH.body[0]+EH.gap+4;
-  const chip=(glyph,name,col)=>{ const s='<span class="ehc" style="left:'+cx+'px;top:'+EH.chipTop+'px"><img src="'+ehImg('chip')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.chip+16)+'px;height:'+(EH.chip+16)+'px">'
+  const chip=(glyph,name,col)=>{ const s='<span class="ehc" style="left:'+cx+'px;top:'+chipTop+'px"><img src="'+ehImg('chip')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.chip+16)+'px;height:'+(EH.chip+16)+'px">'
       +'<i class="g" title="'+btEsc(name)+'" style="background:'+col+';-webkit-mask-image:url('+b3r3Img('fx-'+glyph)+');mask-image:url('+b3r3Img('fx-'+glyph)+')"></i></span>'; end=cx+EH.chip; cx+=EH.chip+EH.gap; return s; };
   T.vw.forEach(f=>{ h+=chip(f,B3_FLAVORS[f].name,EH_GLYPH_TINT[f]||B3R_FX[f]); });
   T.vs.forEach((id,i)=>{ if(!i&&T.vw.length) cx+=EH.stGap-EH.gap; const gl=ehStGlyph(id); h+=chip(gl,B3_STATUS[id].name,EH_GLYPH_TINT[gl]||B3R_FX[gl]); });
-  if(T.hidden.length) { h+='<span class="ehc wide" data-hudmore="'+x.key+'" role="button" aria-label="'+T.hidden.length+' more" style="left:'+cx+'px;top:'+EH.chipTop+'px"><img src="'+ehImg('chip-wide')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.wide+16)+'px;height:'+(EH.chip+16)+'px"><b>+'+T.hidden.length+'</b></span>'; end=cx+EH.wide; }
-  return [h,end];
+  if(T.hidden.length) { h+='<span class="ehc wide" data-hudmore="'+x.key+'" role="button" aria-label="'+T.hidden.length+' more" style="left:'+cx+'px;top:'+chipTop+'px"><img src="'+ehImg('chip-wide')+'" alt="" style="left:-8px;top:-8px;width:'+(EH.wide+16)+'px;height:'+(EH.chip+16)+'px"><b>+'+T.hidden.length+'</b></span>'; end=cx+EH.wide; }
+  return [h,end,RH];
 }
 function b3HudRows(g,live,pos,af,lookF) {
   if(!(B3.active&&battle.state==='command')) B3.hudInfo=null;
   const cvk=B3SB.cv?B3SB.cv.k/g.z:1,rows=[];
   for(const x of live) { const p=pos[x.key]; if(!p) continue; const R=ehRow(x),Pf=B3P.foe[x.key],ry=Pf?Math.max(4,(Pf.sc||1)*2)*cvk:6;
-    rows.push({x,p,html:R[0],w1:R[1],top:p.ground+ry}); }
-  const lay=s=>{ for(const r of rows) { r.s=s; r.w=r.w1*s; r.h=EH.body[1]*s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,r.p.cx-r.w/2)); r.t=r.top; } };
+    rows.push({x,p,html:R[0],w1:R[1],h1:R[2],top:p.ground+ry}); }
+  const lay=s=>{ for(const r of rows) { r.s=s; r.w=r.w1*s; r.h=r.h1*s; r.l=Math.max(g.x0+4,Math.min(g.W-4-r.w,r.p.cx-r.w/2)); r.t=r.top; } };
   const clash=()=>rows.some((a,i)=>rows.some((b,j)=>j>i&&a.l<b.l+b.w&&b.l<a.l+a.w&&a.t<b.t+b.h&&b.t<a.t+a.h));
   lay(EH.s);
   rows.sort((a,b)=>a.t-b.t); rows.forEach((r,i)=>{ for(let j=0;j<i;j++) { const o=rows[j]; if(r.l<o.l+o.w&&o.l<r.l+r.w&&r.t<o.t+o.h&&o.t<r.t+r.h) r.t=o.t+o.h+2; } });
@@ -636,10 +640,18 @@ function b3HudRows(g,live,pos,af,lookF) {
   let h='';
   for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);
     h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
-      +'<div class="ehs" style="width:'+r.w1+'px;height:'+EH.body[1]+'px;transform:scale('+r.s+')">'+r.html+'</div>'
+      +'<div class="ehs" style="width:'+r.w1+'px;height:'+r.h1+'px;transform:scale('+r.s+')">'+r.html+'</div>'
       +(r.x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(r.x.wind.name)+'</b></span>':'')+'</div>'; }
   const I=B3.hudInfo&&rows.find(r=>r.x.key===B3.hudInfo); if(I) h+=ehPanel(I,g);
   return h;
+}
+// hplag1 (Tom 12-05 22:07: "deduction from the hp bar is lagged, it should happen the moment an attack hits"): the plates redraw only when a move ends (b3Render), so a hit beat
+// moves the monster's HP fill itself, at once. A bar that has no fill yet (it was empty) or a monster that falls, and every layout that is not the wide one, redraw the plates.
+function b3HudHpNow(key) {
+  const g=B3SB.g,v=B3.view&&B3.view.u[key]; if(!g||!v||!B3.F) return;
+  const row=g.mode==='wide'?document.querySelector('#b3-strips .eh[data-foe="'+key+'"]'):null,f=row&&row.querySelector('.ehf'),fr=v.maxHp?Math.max(0,Math.min(1,v.hp/v.maxHp)):0;
+  if(!f||fr<=0) { b3RenderPlates(); return; }
+  f.style.width=(EH.fill[1]*fr).toFixed(2)+'px';
 }
 // the +N panel (enemyhud2: the hidden ones only, Tom's kit: "a separate details panel with the names and details of the hidden attributes"): floats above the
 // battle, never changes the row; a tap anywhere on it closes it
