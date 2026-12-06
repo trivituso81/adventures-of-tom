@@ -1,4 +1,7 @@
 [
+{"tag":"board-vfxgen2","at":"2026-11-29T09:59:43-08:00","what":"Art Library entries for the other 34 painted effects, 36 pictures asked for","card":"b-board-vfxgen2","theme":"Tools","kind":"house"},
+{"tag":"runstride1","at":"2026-11-29T09:41:59-08:00","what":"Tom and Rose run in to a move (the run video started with them standing)","card":"c-runstride","theme":"Battle Animations"},
+{"tag":"board-vfxgen","at":"2026-11-29T09:36:00-08:00","what":"First versions of the four painted effect pictures are made and wait for Tom","kind":"house","card":"b-board-vfxgen","theme":"Areas"},
 {"tag":"guideuse-46235339115","at":"2026-11-29T06:55:13+00:00","what":"Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide","card":"b-guideuse-46235339115","theme":"Battle System"},
 {"tag":"guideuse-46234390540","at":"2026-11-29T06:44:05+00:00","what":"Getting hit (grace), Dodge (grace), Knocked out (grace), Victory (grace) now plays a video chosen in the Battle Guide","card":"b-guideuse-46234390540","theme":"Battle System"},
 {"tag":"board-guiderule","at":"2026-11-28T22:35:57-08:00","what":"Battle Guide pushes skip the full game test","kind":"house","card":"b-board-guiderule","theme":"Battle System"},
