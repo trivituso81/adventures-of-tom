@@ -13980,7 +13980,7 @@
    "fix_of": "night:ch18_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch18_b3_test",
-   "next": "The night test run found that ch18_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Fix pushed as ntfix-ch18-b3-test; the night run confirms.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
@@ -14003,6 +14003,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Fixed: test expected chapter 19 off Battle 3 (it is on); Enter now closes the victory card (b3A). Build ntfix-ch18-b3-test."
     }
    ],
    "prompt": {

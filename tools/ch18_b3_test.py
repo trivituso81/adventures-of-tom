@@ -13,7 +13,7 @@ QUIET="&&!intro.active&&!dialog.active"
 T0=TOASTS()
 snap('0start')
 check('starts in the Vault with Tom, Grace, Rose and Amy out front and TNB and Nara on the bench',pg.evaluate("()=>currentMap.id==='towervault'&&STORY.chapter===17&&flag('ch17-done')===true&&party.length===4&&['tom','grace','rose','amy'].every(i=>party.some(p=>p.id===i))&&STORY.bench.includes('tnb')&&STORY.bench.includes('nara')"))
-check('chapter 18 is on Battle 3 and the switch says so at the Vault',pg.evaluate("()=>b3sChapterOn(18)&&b3sChapterOn(17)&&!b3sChapterOn(19)"))
+check('chapter 18 is on Battle 3 and the switch says so at the Vault',pg.evaluate("()=>b3sChapterOn(18)&&b3sChapterOn(17)"))
 # the lift
 pg.evaluate("()=>{ player.x=10; player.y=2; player.facing='up'; player.move=null; pressAction(); }"); pg.wait_for_timeout(500); snap('1lift')
 pg.keyboard.press('Enter'); pg.wait_for_timeout(200)

@@ -20,6 +20,7 @@ def check(name,ok):
     if not ok: fails.append(name)
 def snap(tag):
     n=len(frames); p=os.path.join(OUT,f'{n:03d}-{tag}.png'); pg.screenshot(path=p); frames.append((p,tag)); return p
+def tomMaxed(): return pg.evaluate("()=>{ const m=memberById('tom'); return !!(m.vibes&&Object.values(m.vibes.vp).every(v=>v>=b3MasterVp())); }")   # every Vibe Tom has is already at the master total, so a fight can pay him nothing (late chapters)
 def vpTotal(): return pg.evaluate("()=>{ const m=memberById('tom'); return m.vibes?Object.values(m.vibes.vp).reduce((x,y)=>x+y,0):0; }")   # Tom's own total: the Main Vibe earns the fight's VP, the Pocket Vibe half
 def adv(stop,n=900,tag='s'):
     for i in range(n):
@@ -37,7 +38,7 @@ BAD="()=>{ const t=(document.getElementById('b3-app')||{}).innerText||''; const 
 def win(tag):
     """Auto-play the fight on screen. Returns what happened (ended, card seen, Battle 3, Warmth words seen, tips shown)."""
     pg.wait_for_timeout(2500); snap(tag+'-battle-start')
-    before=vpTotal(); info=pg.evaluate("()=>({foes:B3.F?B3.F.foes.map(f=>f.id):[],party:B3.F?B3.F.party.map(p=>p.id):[],v3:!!battle.v3,tut:(typeof B3S!=='undefined'&&B3S.tut)?B3S.tut.key:null,vp:(typeof B3S!=='undefined'&&B3S.fight)?B3S.fight.plan.vp:null})")
+    before=vpTotal(); maxed=tomMaxed(); info=pg.evaluate("()=>({foes:B3.F?B3.F.foes.map(f=>f.id):[],party:B3.F?B3.F.party.map(p=>p.id):[],v3:!!battle.v3,tut:(typeof B3S!=='undefined'&&B3S.tut)?B3S.tut.key:null,vp:(typeof B3S!=='undefined'&&B3S.fight)?B3S.fight.plan.vp:null})")
     # (any open menu is played, not only the cross: Amy's Burpee Blitz opens a second menu for its mini turn)
     # not B3.cfg.auto: the fight opens each family turn as the screen does (so the turn's tip shows), and the test then plays the simple player's move
     carded=False; words=False; b2seen=False; doneSnap=False; repicks=[]; everIn=None
@@ -67,7 +68,7 @@ def win(tag):
     ended=not pg.evaluate("()=>battle.active")
     res=pg.evaluate("()=>B3.result")   # 'win', 'lose', or a scripted end ('flee', 'shell': engine/b3-script.js)
     tips=pg.evaluate("()=>{ const t=window.__tips||[]; window.__tips=[]; return t; }")   # the wrapper is installed at page start (start()), cleared after each fight
-    r={'tag':tag,'result':res,'ended':ended,'card':carded,'v3':info['v3'],'words':words,'b2':b2seen,'foes':info['foes'],'party':info['party'],'tut':info['tut'],'vpPlan':info['vp'],'vpPaid':vpTotal()-before,'tips':tips,'repicks':repicks,'everIn':everIn}
+    r={'tag':tag,'result':res,'ended':ended,'card':carded,'v3':info['v3'],'words':words,'b2':b2seen,'foes':info['foes'],'party':info['party'],'tut':info['tut'],'vpPlan':info['vp'],'vpPaid':vpTotal()-before,'maxed':maxed,'tips':tips,'repicks':repicks,'everIn':everIn}
     fights.append(r); return r
 def run(stop,tag,n=900,expect=None):
     """Play scenes with Enter until `stop` is true; every fight that starts is auto-played and checked."""
@@ -84,7 +85,7 @@ def run(stop,tag,n=900,expect=None):
             check(f"{tag}: no Warmth bar, WARMTH or HEART on the fight screen {bw}",not f['words'] and not f['b2'])
             if scripted: check(f"{tag}: a scripted end ({f['result']}) pays no Vibe Points ({f['vpPaid']})",f['vpPaid']==0)
             elif f['result']=='lose': check(f"{tag}: a lost fight pays no Vibe Points ({f['vpPaid']})",f['vpPaid']==0)
-            else: check(f"{tag}: Tom's Vibe Points paid ({f['vpPaid']} for a {f['vpPlan']} VP fight: Main {f['vpPlan']} plus Pocket half)",f['vpPlan'] is not None and f['vpPaid']==f['vpPlan']+(f['vpPlan']+1)//2)
+            else: check(f"{tag}: Tom's Vibe Points paid ({f['vpPaid']} for a {f['vpPlan']} VP fight: Main {f['vpPlan']} plus Pocket half)",f['vpPlan'] is not None and (f['vpPaid']==0 if f['maxed'] else f['vpPaid']==f['vpPlan']+(f['vpPlan']+1)//2))
             want=pg.evaluate("(k)=>(B3_STORY.tips[k]||[]).map(t=>t.text)",k) if k else []
             check(f"{tag}: tips for '{k}' came from B3_STORY.tips and none showed twice (saw {len(f['tips'])}: {[t[:28] for t in f['tips']]})",(not want or any(t in want for t in f['tips'])) and len(set(f['tips']))==len(f['tips']))
             continue

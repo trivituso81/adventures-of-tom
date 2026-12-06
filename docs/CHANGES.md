@@ -1,3 +1,6 @@
+## ntfix-ch18-b3-test (2026-12-06): the chapter 18 test knows chapter 19 is on Battle 3 and that Tom's Vibes are mastered at chapter 18
+
+Card c-nt-ch18-b3-test. The night test `ch18_b3_test` failed two ways. (1) It asserted `!b3sChapterOn(19)`, but chapters 19 to 21 are on Battle 3 now (`B3_STORY.chapters`): the test was out of date, line removed. (2) The held victory card did not close on Enter, so the fight never ended (720 s timeout); that engine fix landed first in ntfix-ch13-b3-test (`b3A` closes the card), so this build only needed the test side. (3) The chapter test library (`tools/b3_chapter_lib.py`) expected Tom to be paid Vibe Points, but a chapter jump puts all three of his Vibes at the master total (750), so nothing can be paid; the check now expects 0 when every Vibe he has is already mastered.
 ## musicswap1 (2026-12-06): three fight tracks: easy-going Battle, Boss Battle, Epic Boss for the final boss
 
 Card c-musicswap1. Tom (12-06 00:30): "i think i want to change the current battle music to boss music and the current boss music to a new category which should be epic boss (maybe the final boss?). which means we need a new prompt for current battle music and i want it to be less intense, more easy going, but still good looping battle music for a whimsical game like AoT."
