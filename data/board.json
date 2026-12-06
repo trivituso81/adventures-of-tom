@@ -24244,20 +24244,6 @@
    "cards": [
     "c-b3look"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFGY9EWFUmjQ73Nm3K",
-   "title": "Battle screen redesign: the proposal",
-   "first": "2026-11-21T17:05:57-08:00",
-   "last": "2026-11-22T00:17:37-08:00",
-   "tags": [
-    "battleux-plan"
-   ],
-   "cards": [
-    "c-battleux-plan",
-    "c-b3look",
-    "c-battleux3"
-   ]
   }
  ],
  "seen": {
@@ -24409,8 +24395,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "f06625d5d6c57f1159aedd908b4fa82b2b190882",
- "synced_at": "2026-12-06T00:16:37+00:00",
+ "synced": "7d3054f85a623d83ce48fef71b443f562824d50e",
+ "synced_at": "2026-12-06T00:17:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
