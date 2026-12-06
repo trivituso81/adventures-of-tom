@@ -2027,6 +2027,15 @@
    "minutes": 2
   },
   {
+   "id": "doubleteam_test",
+   "cmd": "python3 -I tools/doubleteam_test.py",
+   "group": "g1",
+   "minutes": 6,
+   "env": {
+    "DT_QUICK": "1"
+   }
+  },
+  {
    "id": "combogauge_test",
    "cmd": "python3 -I tools/combogauge_test.py",
    "group": "g1",
