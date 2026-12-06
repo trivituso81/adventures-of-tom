@@ -27,7 +27,7 @@
    "at": 0.0,
    "to": 0.6,
    "name": "The bag drops",
-   "sees": "Tom slides a short step forward, clear of Grace, as a grey roller bag with a yellow HEAVY tag, taller than Tom, drops from above and thumps down in front of him. He sets both hands on its back and starts the line.",
+   "sees": "A grey roller bag with a yellow HEAVY tag, taller than Tom, drops from above and thumps down in front of him, behind Grace who stands in front of him. He sets both hands on its back and starts the line.",
    "face": "smug: one eyebrow up, eyes on the bag, mouth saying Oops",
    "body": "clip",
    "sound": "a thump and a small shake as it lands"
@@ -56,7 +56,7 @@
    "at": 2.1,
    "to": 4.35,
    "name": "He finishes the line",
-   "sees": "Tom brings his arms down and finishes the line while the toppled bag lies at the dazed monster's feet; it fades at about 3.65 s and Tom slides back to his place beside Grace from 3.4 s.",
+   "sees": "Tom brings his arms down and finishes the line at his spot while the toppled bag lies at the dazed monster's feet; it fades at about 3.65 s.",
    "face": "smug, one eyebrow up, mouth moving then closed",
    "body": "hold"
   },
@@ -79,7 +79,7 @@
    "layer": "front",
    "from": 0.15,
    "to": 4.0,
-   "where": "in front of Tom after his short step forward, clear of Grace, its back edge under his hands, on a floor line a little below his feet",
+   "where": "in front of Tom at his own spot and behind Grace who stands in front of him (rule E39), its back edge under his hands, on a floor line a little below his feet",
    "enters": "drops from above the screen with a squash and a thump",
    "leaves": "lies tipped over at the monster's feet until about 3.65 s, then fades (polishloop5)",
    "key": true,

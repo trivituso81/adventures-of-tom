@@ -90,3 +90,11 @@ The clips of 16, 17, 18 and 20 are written again (rev 2) after jobs 21 to 23 pas
 | tom_zob_smug | jobs 3 and 4, cut out free from the flat grey (the background is exactly 128, the jeans are not) | exact | Tom's clip size | Baggage Blockade's counter: the two stills on See? This is why I pack extra. |
 
 Purged: `tom/porsche`, `tom/porschefront`, `tom/porscheopen`, `tom/airstairs`, and again `tom/podium`, `tom/noflying`, `tom/bagred` (the art-bake Action had baked them back at 03:50 UTC because their Art Library entries were still approved; the six entries are removed from `data/art-prompts.json` so it cannot happen again; the sources in `art/raw/` stay).
+
+## Tom's notes of 21:17 (polishloop5c)
+
+| Thing | Change |
+|---|---|
+| Suite doors | `tom/suitedoor` (the Art Library picture of 12-04) restored byte for byte from git; `tom/hoteldoor`, `tom/hoteldoorm` purged (sources stay in art/raw). Job 8's hotel door is no longer used. |
+| Rubber stamp | `tom/stampprint` purged: Flight Canceled has no stamp (rule E52). Job 11 is no longer used. |
+| Getting out of the car | Free end picture `studio-clip-car-tomstand.png`: `studio-clip-car-openb.png` with Tom's step-out clip's first picture (`studio-tom-mmt-A-t2.png`, cut from the flat grey) pasted standing at the open door, 1/0.83 of the car's height (so with the car drawn at h 1.0 Tom is his own size and the car is as big as today). Clip 20 rev 2 goes from job 23 (Tom seated) to it; job 23's size reference is now this picture. |

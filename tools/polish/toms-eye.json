@@ -441,7 +441,7 @@
     "who": "Tom",
     "when": "2026-12-04 17:18",
     "move": "Reserve Card Flex",
-    "words": "it looks awesome! im finally very happy with a result (the move he passed: seven states, every join planned)"
+    "words": "it looks awesome! im finally very happy with a result (the move he passed: seven states, every join planned) (and 2026-12-05 21:17, Million Miler Perk: \"there is a jump in animation from when tom gets out of the car to when he's back in standing position\")"
    }
   },
   {
@@ -585,7 +585,7 @@
     "who": "Tom",
     "when": "2026-12-05 16:37",
     "move": "Flight Canceled",
-    "words": "it shouldnt be speech podium but rather the gate agent desk. he should be holding a microphone and in that pose the whole time while rasing eyebrows and talking, he should not have his arms crossed"
+    "words": "it shouldnt be speech podium but rather the gate agent desk. he should be holding a microphone and in that pose the whole time while rasing eyebrows and talking, he should not have his arms crossed (and 2026-12-05 21:17: \"He still crosses his arms weirdly on flight cancelled instead of a microphone or megaphone\")"
    }
   },
   {
@@ -609,7 +609,7 @@
     "who": "Tom",
     "when": "2026-12-05 16:37",
     "move": "Flight Canceled",
-    "words": "the sound wave animation should take longer and thus the soundwaves should move a bit slower. the animation shouldnt finish until tom directly after tom finshes saying the terminal"
+    "words": "the sound wave animation should take longer and thus the soundwaves should move a bit slower. the animation shouldnt finish until tom directly after tom finshes saying the terminal (and 2026-12-05 21:17: \"something is off about he timing of the sound waves\")"
    }
   },
   {
@@ -670,6 +670,42 @@
     "when": "2026-12-05 18:26",
     "move": "Baggage Blockade",
     "words": "in baggage blocked the baggage stacks unnaturally. they should all be overlapping eachother anutrally."
+   }
+  },
+  {
+   "id": "E50",
+   "line": "L11",
+   "check": "looked",
+   "rule": "A set piece Tom has seen and liked stays; a new picture does not replace it without his word (an addition he asked for, like the DO NOT DISTURB hanger, is kept on the old piece).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 21:17",
+    "move": "Suite Door Slide",
+    "words": "Put  the old suite doors back - it replaced them with wooden doors. But keep the do not disturb if possible."
+   }
+  },
+  {
+   "id": "E51",
+   "line": "L8",
+   "check": "looked",
+   "rule": "A move that plays at the mover's spot stays there: no step forward to make room. A thing in front of him that would cover a family member standing in front of him is drawn behind that member (rule E39) instead.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 21:17",
+    "move": "Overweight Bag Bash, Baggage Blockade",
+    "words": "Tom doesn't need to step forward at all for overweight bag bash and baggage blockade"
+   }
+  },
+  {
+   "id": "E52",
+   "line": "L2",
+   "check": "sheet",
+   "rule": "A move has one payoff and is about it: a second gag that competes with it is dropped (Flight Canceled is about the sound waves; no stamp).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 21:17",
+    "move": "Flight Canceled",
+    "words": "now I'm thinking we ditch the stamp completely and just make it more about the sound waves"
    }
   }
  ]

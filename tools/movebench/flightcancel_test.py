@@ -55,17 +55,18 @@ segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]   # the 
 check('the real play has four video states: ahem, cross, talk, settle', [s[0] for s in segs] == ['tom fcx ahem', 'tom fcx cross', 'tom fcx talk', 'tom fcx settle'], [s[0] for s in segs])
 exp = [(0, 0.90), (0.90, 2.00), (2.00, 5.50), (5.50, 6.10)]
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
-check('the engine says the move runs 6.83 s of clock: the parts end at 6.1 s and the last ring (5.99 s, 0.8 s) carries the echo of terminal to 6.79 s (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 6.83) <= .06, g['len'])
-check('the boom (the mark talk.boom) is at 4.9850 s', abs(g['run']['marks']['talk.boom'] - 4.985) <= .01, g['run']['marks'])
-check('the hit lands on the boom (hit %.3f s)' % g['hit'], abs(g['hit'] - 4.985) <= .04, g['hit'])
+check('the engine says the move runs about 6.2 s of clock: the parts end at 6.1 s and the last, biggest wave (5.30 s, 0.9 s) fades by 6.2 s, right after terminal (rule E44) (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 6.22) <= .08, g['len'])
+check('the boom (the mark talk.boom) is at 5.30 s, the end of terminal (polishloop5c)', abs(g['run']['marks']['talk.boom'] - 5.30) <= .01, g['run']['marks'])
+check('the hit lands on the boom (hit %.3f s)' % g['hit'], abs(g['hit'] - 5.30) <= .04, g['hit'])
 hits = [b for b in g['beats'] if b['b'] == 'hit']
-check('both monsters of the row take the hit, in one beat at the boom', len(hits) == 2 and all(abs(b['t'] - 4.985) <= .04 for b in hits), g['beats'])
+check('both monsters of the row take the hit, in one beat at the boom', len(hits) == 2 and all(abs(b['t'] - 5.30) <= .04 for b in hits), g['beats'])
 st = [(s['do'], round(s['t'] - .017, 2)) for s in g['stage']]
 def at(d, x, tol=.05): return any(a == d and abs(b - x) <= tol for a, b in st)
 check('the ding and the line are at 2.0 s (the take speaks from 0.16 s, so the words end with the hold at 5.40 s)', at('sfx', 2.0) and at('say', 2.0), st)
-for d in ('shake', 'foe', 'freeze', 'impact', 'punch', 'pop'): check('%s is on the boom, 4.985 s' % d, at(d, 4.985), st)   # polishloop2: an impact frame and a punch replace the code flash
+for d in ('shake', 'foe', 'freeze', 'impact', 'punch'): check('%s is on the boom, 5.30 s' % d, at(d, 5.30), st)
+check('no stamp any more (Tom 12-05 21:17, rule E52: the move is about the sound waves)', not any(d == 'pop' for d, _ in st) and not os.path.exists(os.path.join(ROOT, 'data', 'stage', 'tom-stampprint.js')), st)   # polishloop2: an impact frame and a punch replace the code flash
 rg = [x for x in A['stage']['steps'] if x['do'] == 'paint']
-check('five painted sound rings, 0.25 s apart and 0.8 s each, about 240 px a second toward the monster (rule E44: slower and longer), the first on the boom with the stamp and the punch (polishloop5, round 3 L2)', [round(x['at'], 2) for x in rg] == [4.99, 5.24, 5.49, 5.74, 5.99] and all(x['dur'] == .8 for x in rg) and all(abs((rg[i + 1]['dx'] - rg[i]['dx']) / .25) <= 260 for i in range(4)), [(x['at'], x['dx']) for x in rg])   # flightcancel2: the painted no-flying stamp (pop) and a flash replace the rings and the small pixel words
+check('six painted sound waves from the microphone to the monster, one about every 0.22 s from Enjoy (4.20 s) to the end of terminal (5.30 s), each bigger than the last, 0.9 s each, the biggest on the boom (Tom 12-05 21:17, rules E44, E52)', [round(x['at'], 2) for x in rg] == [4.2, 4.42, 4.64, 4.86, 5.08, 5.3] and all(x['dur'] == .9 for x in rg) and all(rg[i + 1]['h'] > rg[i]['h'] and rg[i + 1]['dx'] < rg[i]['dx'] for i in range(5)), [(x['at'], x['dx'], x['h']) for x in rg])
 check('the board lands on the word canceled (2.95 s): a thud and a shake', at('sfx', 2.95) and at('shake', 2.95), st)
 check('no rings and no pixel words any more', not any(d in ('rings', 'words') for d, _ in st), st)
 check('the podium rolls in at 0 s and the board drops in at 2.75 s, and both are gone by the end (6.0 s)', at('roll', 0.0) and at('roll', 2.75) and all(x['at'] + x['keys'][-1]['t'] <= 6.0 for x in A['stage']['steps'] if x['do'] == 'roll'), st)

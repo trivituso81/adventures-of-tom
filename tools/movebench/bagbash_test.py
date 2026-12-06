@@ -77,10 +77,10 @@ for pid in ('brace', 'shove'):
 objs = A['stage'].get('objects') or {}
 check('the bag is the stage object tom/bagbash and an alpha prop', 'tom/bagbash' in objs and objs['tom/bagbash'].get('bg') == 'alpha', list(objs))
 roll = [s for s in steps if s['do'] == 'roll']
-check('one roll step, front layer, pivot on the front corner, target near edge', len(roll) == 1 and roll[0].get('front') is True and roll[0].get('pivot') == 'front' and roll[0].get('to') == 'target_near', roll)
+check('one roll step in the mover layer (in front of Tom, behind Grace who stands in front of him: rule E39, Tom 12-05 21:17), pivot on the front corner, target near edge', len(roll) == 1 and roll[0].get('front') == 'mover' and roll[0].get('pivot') == 'front' and roll[0].get('to') == 'target_near', roll)
 ks = roll[0]['keys']
 check('the bag drops in 0.15 to 0.50 s (step at 0.15: keys 0 to 0.35 s), stands to 0.92 s (key 0.77), slides and tumbles onto the fish and lies there to 3.65 s, fading by 4.00 s (polishloop5, round 3 L3: the payoff stays on screen instead of an empty idle)', ks[0]['t'] == 0 and ks[0]['y'] > 300 and abs(roll[0]['at'] + .35 - .50) < 1e-9 and abs(roll[0]['at'] + .77 - .92) < 1e-9 and abs(roll[0]['at'] + 1.15 - 1.30) < 1e-9 and abs(roll[0]['at'] + ks[-2]['t'] - 3.65) < 1e-9 and abs(roll[0]['at'] + ks[-1]['t'] - 4.00) < 1e-9 and ks[-1]['a'] == 0 and ks[-2]['a'] == 1, (roll[0]['at'], ks))
-check('Tom steps clear of Grace for the shove (polishloop5, round 3 L8 and L9: in the real formation the bag and his palms were over her): a stepout of 70 px in 0.15 s at 0 s and back home in 0.38 s from 3.40 s', [(x['at'], x['px'], x['in']) for x in A['stage']['steps'] if x['do'] == 'stepout'] == [(0, 70, 0.15), (3.4, 0, 0.38)])
+check('Tom stays at his spot: no stepout (Tom 12-05 21:17, rule E51: no step forward)', not [x for x in A['stage']['steps'] if x['do'] == 'stepout'])
 rot = [k for k in ks if k.get('rot')]
 check('the corner turn is 95 degrees in 0.40 s (1.30 to 1.70 s) and the bag fades by 2.10', rot and abs(rot[0]['rot']) == 95 and abs(rot[0]['t'] - 1.55) < 1e-9 and abs(1.55 - 1.15 - .40) < 1e-9, rot)
 check('a second smaller shake lands with the tumble (1.70 s, smaller than the hit shake)', any(s['do'] == 'shake' and abs(s['at'] - 1.70) < 1e-9 and s['amp'] < 10 for s in steps), [s for s in steps if s['do'] == 'shake'])

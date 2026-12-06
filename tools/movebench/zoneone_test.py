@@ -23,14 +23,14 @@ ID = 'move:zone_one_blockade'
 raw = open(os.path.join(ROOT, 'data', 'moves', 'move-zone-one-blockade.json'), encoding='utf-8').read(); spec = json.loads(raw)
 A = spec['live']['assembly']; parts = A['parts']; T = A['timing']; S = A['stage']
 # S1, S3
-check('one stand-in part: a cut of his idle, at his spot', [(p['id'], p['clip'], p['at']) for p in parts] == [('stand', 'tom_idle', 'target')], [(p['id'], p['clip']) for p in parts])
+check('one stand-in part: a cut of his idle, at his spot', [(p['id'], p['clip'], p['at']) for p in parts] == [('stand', 'tom_idle', 'home')], [(p['id'], p['clip']) for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
 check('no palm or fist guard clip is named in the move (the one tom_zob_ clip is the counter\'s smug mouth pair, polishloop5)', not any(x in raw for x in ('tom_zob_guard', 'tom_zob_palm', 'tom_zob_hold')))
 A_ = spec['live']['answer']
 check('the counter\'s line See? This is why I pack extra. is said on the smug pair (tom_zob_smug: two stills, mouth closed and open) that follows the loudness of his take (polishloop5, round 3 L4 and L5)', A_.get('clip') == 'tom_zob_smug' and A_.get('lipsync', {}).get('line') == 'tom|See? This is why I pack extra.' and os.path.exists(os.path.join(ROOT, 'data', 'clips', 'tom_zob_smug.js')) and 'B3LIP["tom|See? This is why I pack extra."]' in open(os.path.join(ROOT, 'data', 'lipsync.js'), encoding='utf-8').read(), A_)
-check('Tom\'s spot is 96 px forward, clear of Grace, and the pile is 60 px further toward the monster with him (polishloop5, round 3 L6 and L8)', T.get('forward') == 96)
-check('slide in 0.45 s, slide home 0.38 s, 0.4 s tail (rules E23, E37: a short step forward is a slide, polishloop3b)', T['approach'] == 'slide' and T['approachSec'] == .45 and T['returnSec'] == .38 and T['tailSec'] == .4, T)
+check('Tom stays at his spot (Tom 12-05 21:17, rule E51: no step forward), and the pile is drawn in the mover layer so Grace, standing in front of him, covers it (rule E39)', T.get('approach') == 'stay' and not T.get('forward') and all(b.get('layer') == 'mover' for b in S['lasting'] if b.get('do') == 'place'), T)
+check('no run in or run home: the stand part is 4.0 s, a 0.25 s pad and a 0.5 s tail, 4.75 s of clock as before (polishloop5c)', not T.get('approachSec') and not T.get('returnSec') and T['tailSec'] == .5 and A['parts'][0]['pad'] == .25 and A['parts'][0]['budget'] == 4.0 and A['parts'][0]['at'] == 'home', T)
 with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
     g = pg.evaluate('(id)=>B3BENCH.golden(id)', ID)
@@ -39,8 +39,8 @@ with sync_playwright() as pw:
 check('the stand lasts 3.5 s (is %.3f)' % dur, abs(dur - 3.5) <= .03, dur)
 # S2
 segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]
-check('the real play: run in, his idle, run home', [s[0] for s in segs] == ['Runs in', 'tom idle', 'Runs home'], [s[0] for s in segs])
-exp = [(0, .45), (.45, 3.95), (3.95, 4.75)]   # the run home segment holds its last picture through the 0.4 s tail
+check('the real play: his idle at his spot, no run in or run home (rule E51)', [s[0] for s in segs] == ['tom idle'], [s[0] for s in segs])
+exp = [(0, 4.25)]   # the 3.5 s stand at speed 0.875 (4.0 s) and its 0.25 s pad; the 0.5 s tail follows
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
 check('the engine says the move runs 4.75 s of clock (len %.3f), 5.0 s on screen with the hold' % g['len'], abs(g['len'] - 4.75) <= .06, g['len'])
 check('no fault in the play', not g.get('faults'), g.get('faults'))

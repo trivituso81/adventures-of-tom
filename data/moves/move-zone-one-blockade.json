@@ -198,9 +198,9 @@
     {
      "id": "stand",
      "clip": "tom_idle",
-     "budget": 3.5,
-     "at": "target",
-     "pad": 0,
+     "budget": 4.0,
+     "at": "home",
+     "pad": 0.25,
      "marks": {
       "go": {
        "f": 0
@@ -219,16 +219,14 @@
        }
       ]
      },
-     "action": "Stand-in until the shrug is made: he stands at his spot in his idle while the bags fall on his words."
+     "action": "Stand-in until the shrug is made: he stands at his spot in his idle while the bags fall on his words.",
+     "speed": 0.875
     }
    ],
    "timing": {
-    "approach": "slide",
-    "approachSec": 0.45,
-    "returnSec": 0.38,
-    "forward": 96,
-    "tailSec": 0.4,
-    "settle": 0
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0.5
    },
    "stage": {
     "anchors": {
@@ -322,7 +320,7 @@
       "asset": "tom/carryon",
       "side": "front",
       "offset": [
-       112,
+       52,
        0
       ],
       "enter": {
@@ -334,7 +332,8 @@
       "exit": {
        "do": "fade",
        "dur": 0.35
-      }
+      },
+      "layer": "mover"
      },
      {
       "while": "zone_one",
@@ -343,7 +342,7 @@
       "asset": "tom/redsuitcase",
       "side": "front",
       "offset": [
-       138,
+       78,
        0
       ],
       "enter": {
@@ -355,7 +354,8 @@
       "exit": {
        "do": "fade",
        "dur": 0.35
-      }
+      },
+      "layer": "mover"
      },
      {
       "while": "zone_one",
@@ -364,7 +364,7 @@
       "asset": "tom/bagduffel",
       "side": "front",
       "offset": [
-       178,
+       118,
        -6
       ],
       "enter": {
@@ -376,7 +376,8 @@
       "exit": {
        "do": "fade",
        "dur": 0.35
-      }
+      },
+      "layer": "mover"
      },
      {
       "while": "zone_one",
@@ -385,7 +386,7 @@
       "asset": "tom/bagtan",
       "side": "front",
       "offset": [
-       176,
+       116,
        22
       ],
       "enter": {
@@ -444,7 +445,8 @@
         }
        ],
        "spark": false
-      }
+      },
+      "layer": "mover"
      }
     ],
     "objects": {

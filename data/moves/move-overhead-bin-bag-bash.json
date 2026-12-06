@@ -136,12 +136,6 @@
    "stage": {
     "steps": [
      {
-      "at": 0,
-      "do": "stepout",
-      "px": 70,
-      "in": 0.15
-     },
-     {
       "at": 0.15,
       "do": "say",
       "kind": "bag_bash"
@@ -154,7 +148,7 @@
        48.34,
        -11.6
       ],
-      "front": true,
+      "front": "mover",
       "pivot": "front",
       "to": "target_near",
       "keys": [
@@ -300,12 +294,6 @@
       "do": "shake",
       "dur": 0.14,
       "amp": 7
-     },
-     {
-      "at": 3.4,
-      "do": "stepout",
-      "px": 0,
-      "in": 0.38
      }
     ],
     "objects": {

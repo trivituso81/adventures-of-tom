@@ -109,7 +109,7 @@
        "f": 0.0882
       },
       "boom": {
-       "f": 0.8529
+       "f": 0.9429
       }
      },
      "pad": 0,
@@ -380,71 +380,69 @@
       "for_hit": 1
      },
      {
-      "at": 4.99,
+      "at": "settle.go",
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 4.2,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
-      "h": 0.4,
-      "dur": 0.8,
+      "h": 0.45,
+      "dur": 0.9,
       "dx": 4,
       "dy": -52
      },
      {
-      "at": 5.24,
+      "at": 4.42,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
-      "h": 0.53,
-      "dur": 0.8,
-      "dx": -56,
-      "dy": -49
+      "h": 0.6,
+      "dur": 0.9,
+      "dx": -50,
+      "dy": -50
      },
      {
-      "at": 5.49,
+      "at": 4.64,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
-      "h": 0.66,
-      "dur": 0.8,
-      "dx": -116,
+      "h": 0.75,
+      "dur": 0.9,
+      "dx": -105,
+      "dy": -48
+     },
+     {
+      "at": 4.86,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "self_front",
+      "h": 0.9,
+      "dur": 0.9,
+      "dx": -160,
       "dy": -46
      },
      {
-      "at": 5.74,
+      "at": 5.08,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
-      "h": 0.79,
-      "dur": 0.8,
-      "dx": -176,
-      "dy": -43
+      "h": 1.05,
+      "dur": 0.9,
+      "dx": -215,
+      "dy": -44
      },
      {
-      "at": 5.99,
+      "at": 5.3,
       "do": "paint",
       "fx": "racket-rings",
       "on": "self_front",
-      "h": 0.92,
-      "dur": 0.8,
-      "dx": -236,
-      "dy": -40
-     },
-     {
-      "at": "talk.boom",
-      "do": "pop",
-      "asset": "tom/stampprint",
-      "on": "target",
-      "hold": 1.05,
-      "scale": 0.62,
-      "grow": [
-       1.5,
-       1.0
-      ]
-     },
-     {
-      "at": "settle.go",
-      "do": "sfx",
-      "sfx": "whoosh"
+      "h": 1.3,
+      "dur": 0.9,
+      "dx": -270,
+      "dy": -42
      }
     ],
     "objects": {
@@ -468,16 +466,6 @@
       },
       "studio": "batch-02 job 10, cropped to the desk (art/raw/stage/studio-prop-gatedesk-crop.png)",
       "words": "an airport gate agent desk from the front: a waist-high counter, light grey front, dark top, a small screen and a gooseneck microphone"
-     },
-     "tom/stampprint": {
-      "name": "No flying stamp",
-      "kind": "prop",
-      "bg": "flatkey",
-      "size": {
-       "h": 0.9
-      },
-      "studio": "batch-02 job 11, cropped to the ink (art/raw/stage/studio-prop-stampprint-crop.png)",
-      "words": "the no-flying sign as a rubber stamp print: one red ink, uneven, speckled, tilted"
      }
     }
    }

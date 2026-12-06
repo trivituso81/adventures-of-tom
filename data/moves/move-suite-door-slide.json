@@ -34,7 +34,7 @@
      "while": "suite_door",
      "on": "carrier",
      "do": "surround",
-     "asset": "tom/hoteldoor",
+     "asset": "tom/suitedoor",
      "pair": true,
      "enter": {
       "at": "close",
@@ -69,15 +69,15 @@
     }
    ],
    "objects": {
-    "tom/hoteldoor": {
-     "name": "Hotel door",
+    "tom/suitedoor": {
+     "name": "Suite doors",
      "kind": "prop",
-     "bg": "flat",
+     "bg": "magenta",
      "size": {
       "h": 1.15
      },
-     "studio": "batch-02 job 8 (art/raw/stage/studio-prop-hoteldoor.png), cut by bake_stage.py",
-     "words": "one tall classic hotel room door: warm dark wood, raised panels, a brass lever handle and a brass number plate"
+     "entry": "stage-tom-suitedoor",
+     "prompt": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt"
     }
    }
   },
@@ -222,7 +222,7 @@
       "id": "doorL",
       "at": 0.2,
       "do": "roll",
-      "asset": "tom/hoteldoorm",
+      "asset": "tom/suitedoor",
       "rest": [
        0,
        -9
@@ -314,7 +314,7 @@
       "id": "doorRopen",
       "at": 0.2,
       "do": "roll",
-      "asset": "tom/hoteldoor",
+      "asset": "tom/suitedoor",
       "rest": [
        0,
        -9
@@ -357,7 +357,7 @@
       "id": "doorR",
       "at": 3.08,
       "do": "roll",
-      "asset": "tom/hoteldoor",
+      "asset": "tom/suitedoor",
       "rest": [
        0,
        -9
@@ -628,7 +628,7 @@
       "then": {
        "beat": "intercept",
        "do": "surround",
-       "asset": "tom/hoteldoor",
+       "asset": "tom/suitedoor",
        "on": "carrier",
        "hold": 1.7,
        "also": [
@@ -652,25 +652,6 @@
      }
     ],
     "objects": {
-     "tom/hoteldoor": {
-      "name": "Hotel door",
-      "kind": "prop",
-      "bg": "flat",
-      "size": {
-       "h": 1.15
-      },
-      "studio": "batch-02 job 8 (art/raw/stage/studio-prop-hoteldoor.png), cut by bake_stage.py",
-      "words": "one tall classic hotel room door: warm dark wood, raised panels, a brass lever handle and a brass number plate"
-     },
-     "tom/hoteldoorm": {
-      "name": "Hotel door, mirrored",
-      "kind": "prop",
-      "bg": "flat",
-      "size": {
-       "h": 1.15
-      },
-      "studio": "the hotel door mirrored (lever at the seam of the left door), its number plate put back the right way round"
-     },
      "tom/dndhanger": {
       "name": "DO NOT DISTURB hanger",
       "kind": "prop",
@@ -680,6 +661,16 @@
       },
       "studio": "batch-02 job 9 (art/raw/stage/studio-prop-dndhanger.png)",
       "words": "a classic red hotel door hanger with a round hole for the handle and DO NOT DISTURB in bold white letters"
+     },
+     "tom/suitedoor": {
+      "name": "Suite doors",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 1.15
+      },
+      "entry": "stage-tom-suitedoor",
+      "prompt": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt"
      }
     }
    }

@@ -4,14 +4,14 @@
  "who": "tom",
  "slot": "s4",
  "seconds": 7.0,
- "note": "Written by polishloop2a (2026-12-05) from the round 1 recording at 951 x 648 (tools/shots/polish/gate_podium_mic_change/r1). Kept from Tom: the move (Tom announces your flight is canceled, 12-04 21:27) and the line Your flight is canceled. Enjoy the terminal. (his baked take of 12-05), the four parts. What the recording showed: the podium stands beside Tom, not in front of him; the departures board stands in the monsters' half behind the big monster, so it reads CELED (rule E29); the no-flying stamp is one and a half times Tom's height and covers the whole monster for a second; no beat before the boom, so the joke runs straight through. Changed by this sheet: the podium in front of him at chest height, the board behind the family above their heads, a smaller stamp, a painted sound burst from the microphone, a hold after the last word.",
+ "note": "Written by polishloop2a (2026-12-05) from the round 1 recording at 951 x 648 (tools/shots/polish/gate_podium_mic_change/r1). Kept from Tom: the move (Tom announces your flight is canceled, 12-04 21:27) and the line Your flight is canceled. Enjoy the terminal. (his baked take of 12-05), the four parts. What the recording showed: the podium stands beside Tom, not in front of him; the departures board stands in the monsters' half behind the big monster, so it reads CELED (rule E29); the no-flying stamp is one and a half times Tom's height and covers the whole monster for a second; no beat before the boom, so the joke runs straight through. Changed by this sheet: the podium in front of him at chest height, the board behind the family above their heads, a smaller stamp, a painted sound burst from the microphone, a hold after the last word. polishloop5c (Tom 12-05 21:17): no stamp, the move is about the sound waves (rule E52); the boom is the last syllable of terminal.",
  "idea": "Tom steps up to an airport gate podium and announces that the monsters' flight is canceled, and the announcement blasts them back.",
  "beat": {
   "kind": "joke",
-  "what": "The deadpan gate announcement: Your flight is canceled while the board flips to CANCELED, a pause, then Enjoy the terminal, and on the word terminal the loudspeaker blast knocks the row back under a no-flying stamp",
+  "what": "The deadpan gate announcement: Your flight is canceled while the board flips to CANCELED, a pause, then Enjoy the terminal, each word sending a bigger loudspeaker wave across the field, and the biggest knocks the row back on the last syllable of terminal",
   "setup_at": 2.0,
-  "payoff_at": 4.9,
-  "room": 0.8
+  "payoff_at": 5.3,
+  "room": 0.4
  },
  "line": {
   "text": "Your flight is canceled. Enjoy the terminal.",
@@ -54,28 +54,28 @@
   {
    "n": 4,
    "at": 3.4,
-   "to": 4.9,
+   "to": 4.2,
    "name": "Enjoy the terminal",
-   "sees": "A short pause under the CANCELED board, then he starts Enjoy the terminal with a small smug smile.",
+   "sees": "A short pause under the CANCELED board, then he lifts the microphone for the punch line with a small smug smile.",
    "face": "one eyebrow up, a thin smug smile while he talks, eyes on the monsters",
    "body": "hold"
   },
   {
    "n": 5,
-   "at": 4.9,
-   "to": 5.7,
-   "name": "Boom",
-   "sees": "On the word terminal the loudspeaker booms: a painted burst of sound rings comes out of the microphone, the screen flashes to its negative for two frames, the camera punches in on the monsters, they are knocked back under a red no-flying stamp, and the damage number shows above them.",
+   "at": 4.2,
+   "to": 5.3,
+   "name": "The waves",
+   "sees": "He says Enjoy the terminal into the microphone and every word sends a painted sound wave out of it toward the monsters, each one bigger and farther than the last.",
    "face": "smug, mouth finishing the word, then closed",
    "body": "hold",
    "sound": "a loudspeaker boom and a thud"
   },
   {
    "n": 6,
-   "at": 5.7,
+   "at": 5.3,
    "to": 7.0,
-   "name": "Gate closed",
-   "sees": "The stamp shrinks away, the board lifts out of view, he uncrosses his arms into his standing pose and the podium slides back out to the right; in a fight with a back row, one back monster has been called up to the front.",
+   "name": "Boom",
+   "sees": "On the last syllable of terminal the biggest wave hits the monsters' row: the screen flashes to its negative, the camera punches in, a hard jolt, and they are knocked back; the board lifts away and he settles into his standing pose.",
    "face": "a satisfied closed smile",
    "body": "clip"
   }
@@ -106,27 +106,16 @@
    "key": true
   },
   {
-   "name": "the no-flying stamp",
-   "made": "have",
-   "h": 0.9,
-   "layer": "front",
-   "from": 4.9,
-   "to": 5.95,
-   "where": "over the monsters' row, centred on them, under the damage number; a rubber stamp print, one red ink, uneven (rule E45)",
-   "enters": "slams down from bigger to its size on the boom",
-   "leaves": "shrinks away and fades",
-   "key": true
-  },
-  {
-   "name": "the sound rings",
+   "name": "the sound waves",
    "made": "paint",
-   "h": 0.6,
+   "h": 1.3,
    "layer": "front",
-   "from": 4.9,
-   "to": 6.8,
-   "where": "from his microphone toward the monsters, five rings one after another, slower than before (rule E44)",
-   "enters": "the first bursts out on the boom with the stamp",
-   "leaves": "each spreads and fades, the last carrying the echo of terminal"
+   "from": 4.2,
+   "to": 6.2,
+   "where": "from his microphone across the field to the monsters' row, six waves one after another, each bigger and farther",
+   "enters": "one on each word of Enjoy the terminal, the biggest on the last syllable",
+   "leaves": "each spreads and fades",
+   "key": true
   }
  ],
  "polish": [
@@ -136,29 +125,24 @@
    "why": "a small jolt when the board lands"
   },
   {
-   "at": 4.9,
+   "at": 5.3,
    "do": "impact",
    "why": "the biggest hit of the move, once: two frames of negative on the boom"
   },
   {
-   "at": 4.9,
+   "at": 5.3,
    "do": "punch",
    "why": "the payoff: the camera punches in on the monsters as they are knocked back"
   },
   {
-   "at": 4.9,
+   "at": 5.3,
    "do": "shake",
    "why": "the boom, a hard jolt"
   },
   {
-   "at": 4.9,
+   "at": 5.3,
    "do": "paint",
    "why": "the noise of the announcement made visible as painted sound rings, not rings drawn in code"
-  },
-  {
-   "at": 5.25,
-   "do": "beat",
-   "why": "a hold right after the last word, so the boom and the stamp land"
   }
  ],
  "paid": [],
