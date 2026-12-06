@@ -13845,14 +13845,14 @@
    "id": "c-nt-ch13-b3-test",
    "tag": "ntfix-ch13-b3-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:ch13_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch13_b3_test",
    "next": "The night test run found that ch13_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEcgLSLbTczGcdHGkx",
     "opening": "not started"
@@ -13869,6 +13869,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch13-b3-test: Enter and the gamepad A button close a victory card that holds for an item or a new move"
     }
    ],
    "prompt": {
@@ -13881,7 +13885,8 @@
     "text": "Read CLAUDE.md and the card c-nt-ch13-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch13-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch13_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch13_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 13 is on Battle 3\nok   starts at the cab stand\nok   1 Sol sends the family down: the depot, TNB and Nara join\nok   the party is Tom, Amy, TNB and Nara (the four the Lab fights use)\nok   2 the depot scene plays\nok   the tunnel monsters are in the world (Hushling, Signal Fault, Turnstile Grump)\nok   every monster of the tunnel has a Battle 3 fight\nok   3signal: fight signalfault+hushling ended on Battle 3 and the victory card showed\nok   3signal: no Warmth bar, WARMTH or HEART on the fight screen \nok   3signal: Tom's Vibe Points paid (11 for a 7 VP fight: Main 7 plus Pocket half)\nok   3signal: tips for 'None' came from B3_STORY.tips and none showed twice (saw 0: [])\nok   3 the Signal Fault (Elite, Battle 3)\nok   the Signal Fault fight had its Hushling in Back\nok   4 HUSH-9 debuts\nFAIL 5boss: fight drillworm+relayhushling ended on Battle 3 and the victory card showed\nok   5boss: no Warmth bar, WARMTH or HEART on the fight screen \nok   5boss: Tom's Vibe Points paid (27 for a 18 VP fight: Main 18 plus Pocket half)\nok   5boss: tips for 'ch13' came from B3_STORY.tips and none showed twice (saw 3: ['The Drill Worm takes 25% les', 'The Drill Worm has 7 Composu', 'Tunnel Friction Spark leaves'])\nFAIL 5 the Drill Worm rises, the boss fight (Battle 3)\nok   the Drill Worm fight started with the Worm in Front and a Wired Relay Hushling in Back\nok   the Drill Worm fight showed the chapter 13 tips (the helper link tip among them)\nok   the Battle 3 toasts name the helper link, not Chatter, Kinetic or TAKE FIVE\nok   the Gold Knight is in no chapter 13 scene (his fight waits for a scene card)\n\nTIMEOUT after 810 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch13-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-06T07:58:30.820770Z"
+   "started_at": "2026-12-06T07:58:30.820770Z",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-ch14-b3-test",
@@ -21983,6 +21988,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEcgLSLbTczGcdHGkx",
+   "title": "Fix the night test ch13_b3_test",
+   "first": "2026-12-06T07:58:30Z",
+   "last": "2026-12-06T08:34:36Z",
+   "tags": [
+    "ntfix-ch13-b3-test"
+   ],
+   "cards": [
+    "c-nt-ch13-b3-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEZN9aCe5itZSJHkQN",
    "title": "Fix the night test ch11_b3_test",
    "first": "2026-12-06T07:57:15Z",
@@ -22033,16 +22050,6 @@
    "tags": [],
    "cards": [
     "c-nt-ch14-b3-test"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEcgLSLbTczGcdHGkx",
-   "title": "Fix the night test ch13_b3_test",
-   "first": "2026-12-06T07:58:30Z",
-   "last": "2026-12-06T07:58:30Z",
-   "tags": [],
-   "cards": [
-    "c-nt-ch13-b3-test"
    ]
   },
   {
@@ -26913,8 +26920,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "6b34d151e8d78f8ab6d15adac96acdc8e1a5ce56",
- "synced_at": "2026-12-06T08:11:35+00:00",
+ "synced": "d34ce34357e5c907881630830fc5dd3a27703e3c",
+ "synced_at": "2026-12-06T08:34:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
