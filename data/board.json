@@ -19768,7 +19768,7 @@
     "c-polishloop4"
    ],
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "studio": {
     "batch": "batch-02",
     "steps": [
@@ -19778,12 +19778,33 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "pictures",
-     "at": "2026-12-06T02:05:31Z",
+     "at": "2026-12-06T02:11:16Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47596363931",
-     "n": 14,
-     "est": 0.56
+     "made": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.56,
+     "cap": 0.73
     },
     "jobs": {
      "1": {
@@ -20152,9 +20173,17 @@
      "d": "2026-12-05",
      "t": "Tom did this.",
      "at": "2026-12-06T02:05:11.158Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Studio run, make the pictures: made 14 jobs (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14). Booked about $0.56 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ],
-   "done": "2026-12-05"
+   "done": "2026-12-06"
   },
   {
    "id": "c-polishloop4",
