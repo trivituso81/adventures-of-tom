@@ -14152,7 +14152,7 @@
    "id": "c-nt-clip-gate-vision-test",
    "tag": "ntfix-clip-gate-vision-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:clip-gate__vision_test",
    "theme": "Tools",
@@ -14177,6 +14177,10 @@
     {
      "d": "2026-12-06",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-clip-gate-vision-test: the night test clip-gate/vision_test passes (it needs opencv, which the night run lacked); the test now says so instead of a bare FileNotFoundError (test-only)"
     }
    ],
    "prompt": {
@@ -14189,7 +14193,8 @@
     "text": "Read CLAUDE.md and the card c-nt-clip-gate-vision-test in data/board.json with its history. Your first push is the commit board: start c-nt-clip-gate-vision-test.\n\nThe night test run (tools/night/tests.json) found that the test clip-gate__vision_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/clip-gate/vision_test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/clip-gate/vision_test.py\", line 44, in (module)\n    d = json.load(open(out))\n                  ^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpoql22oyf/v.json'\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-clip-gate-vision-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-06T18:03:19+00:00"
+   "started_at": "2026-12-06T18:03:19+00:00",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-closeup-ch2-test",
@@ -23044,6 +23049,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukE7FWtnWsWfUeFuSDe",
+   "title": "Fix the night test clip-gate/vision_test",
+   "first": "2026-12-06T18:07:02Z",
+   "last": "2026-12-06T18:07:27Z",
+   "tags": [
+    "ntfix-clip-gate-vision-test"
+   ],
+   "cards": [
+    "c-nt-clip-gate-vision-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDvbousQ8dxMzXP2yj",
    "title": "Remove the old Lounge Pass Flex video records",
    "first": "2026-12-06T18:05:13Z",
@@ -27807,8 +27824,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "bcce852e8c15730762b7006cf9196b5a049be81a",
- "synced_at": "2026-12-06T18:06:09+00:00",
+ "synced": "23331c7ce899fc7ad36ca2d5e52aea35ad74ffe2",
+ "synced_at": "2026-12-06T18:07:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
