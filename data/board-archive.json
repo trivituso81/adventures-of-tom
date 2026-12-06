@@ -15325,6 +15325,21 @@
    ]
   },
   {
+   "id": "c-icfcut",
+   "title": "Ice Cream Fling: cut out the 7 approved pictures",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "icfcut1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as icfcut1: the 7 Ice Cream Fling pictures are cut out and in the game"
+    }
+   ]
+  },
+  {
    "id": "c-icfinisher",
    "title": "Ice Cream Fling: the three-act finisher (second work order)",
    "theme": "Battle Animations",
@@ -15621,6 +15636,36 @@
     {
      "d": "2026-12-01",
      "t": "Shipped as sharesiesback: Ms. Cathy stands a few yards back from Rose, and the smoke puff picture is ready for Tom to make"
+    }
+   ]
+  },
+  {
+   "id": "c-sharesies-bake",
+   "title": "Finish Chocolate Sharesies: bake, wire, purge old Giddyup",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sharesiesbake",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as sharesiesbake: Chocolate Sharesies plays from its own parts in a real fight, without the wave goodbye"
+    }
+   ]
+  },
+  {
+   "id": "c-sharesies-smokebake",
+   "title": "Ms. Cathy appears and leaves in a puff of smoke",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sharesiessmoke",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as sharesiessmoke: Ms. Cathy appears and leaves in a giant puff of smoke; POWER UP!, an ally hop, a monster squash and a bigger shake"
     }
    ]
   },
