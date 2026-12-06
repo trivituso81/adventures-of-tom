@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|olivia|Hey!",
+   "voice_id": "3KdkB2LF6PUw0muuS0j7",
+   "fallback_ids": [],
+   "text": "[fast, wry, newsroom, annoyed] Hey!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[fast, wry, newsroom, annoyed] Hey!",
+   "at": 1796518247772,
+   "rid": "r1796518247772-oim"
+  }
+ ],
  "cancel": []
 }
