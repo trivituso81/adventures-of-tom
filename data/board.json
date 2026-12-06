@@ -20954,7 +20954,7 @@
    "id": "c-radialitems1",
    "tag": "radialitems1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: Items screen",
    "next": "Built and shipped as radialitems1: Items on the first menu is now two radial columns (Heal; Boost and Throw) in the Battle Lab on wide screens. Tom's look is on t-radialplay; nothing else is open on this card.",
@@ -20982,9 +20982,14 @@
     {
      "d": "2026-12-05",
      "t": "Built: radial Items screen (two columns, labels, count and amount on every pill, reasons on greyed ones, scroll with chevrons, one tap uses, hold for the card). Tom (19:53) also asked that the menu name read Double Team: the first menu's Combo ribbon now says Double Team. Tests pass: radial_test (R11 to R20, Lab bag and a 53 item bag), battlecmd_test, b3-sim check, smoke."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialitems1: Items screen in the radial menu"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-doubleteam1",
@@ -21149,6 +21154,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGhvAEnhTnMbvZS58e",
+   "title": "Radial menu: Items screen",
+   "first": "2026-12-05T19:43:34-08:00",
+   "last": "2026-12-05T20:18:50-08:00",
+   "tags": [
+    "radialitems1"
+   ],
+   "cards": [
+    "c-radialitems1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
    "first": "2026-12-05T19:58:05-08:00",
@@ -21243,16 +21260,6 @@
     "c-turnbar2",
     "c-herocards1",
     "c-enemyhud1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGhvAEnhTnMbvZS58e",
-   "title": "Radial menu: Items screen",
-   "first": "2026-12-05T19:43:34-08:00",
-   "last": "2026-12-05T19:43:34-08:00",
-   "tags": [],
-   "cards": [
-    "c-radialitems1"
    ]
   },
   {
@@ -25989,29 +25996,6 @@
    "cards": [
     "c-night-clean"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDyH3FwJ7rMGUsDF6q",
-   "title": "Fix the stopped video deedee-wetfloor",
-   "first": "2026-11-22T04:16:25Z",
-   "last": "2026-11-22T04:18:00Z",
-   "tags": [
-    "wanstop-deedee-wetfloor-r8"
-   ],
-   "cards": [
-    "c-wanstop-deedee-wetfloor-r8",
-    "t-wanmop1-gen"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDyvzBaR3E9EA4fC8o",
-   "title": "Fix the stopped video deedee-wetfloor",
-   "first": "2026-11-22T04:17:28Z",
-   "last": "2026-11-22T04:17:28Z",
-   "tags": [],
-   "cards": [
-    "c-wanstop-deedee-wetfloor-r8"
-   ]
   }
  ],
  "seen": {
@@ -26165,8 +26149,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "59ea2fd748debbe881a83f290fb5d1233ba4ecac",
- "synced_at": "2026-12-06T04:14:51+00:00",
+ "synced": "33634dd1ac329b4628c22761bd6518834e0b9755",
+ "synced_at": "2026-12-06T04:19:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
