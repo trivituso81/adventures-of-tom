@@ -22953,12 +22953,25 @@
      "pictures"
     ],
     "cap": 1.63,
-    "done_when_made": true
+    "done_when_made": true,
+    "want": {
+     "step": "pictures",
+     "at": "2026-12-06T18:08:09Z",
+     "n": 37,
+     "est": 1.48,
+     "max": 1.48,
+     "cap": 1.63
+    }
    },
    "history": [
     {
      "d": "2026-12-06",
      "t": "Created by polishloop6b (card c-polishloop6): batch-03 in data/studio-requests.json, 29 pictures of Tom from his six approved Gamer Geek sheets and 8 stage pictures, $0.04 each."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom approved: Make the pictures (37 jobs, about $1.48, cap $1.63).",
+     "at": "2026-12-06T18:08:09.455Z"
     }
    ],
    "chat": {
