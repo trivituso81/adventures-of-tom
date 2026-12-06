@@ -43,22 +43,26 @@ for p in P['parts']:
     pb = [q for q in parts if q['id'] == p['id']][0]
     dur = pb['budget'] if (pb.get('budget') and p['id'] == 'shut') else p['dur']   # the one-picture hold lasts its own baked 2100 ms
     s = t; t += max(p['dur'], dur) + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-want = [('open', 0, 1.30), ('talk', 1.30, 2.80), ('slam', 2.80, 3.30), ('shut', 3.30, 5.40), ('unslam', 5.40, 6.30), ('unopen', 6.30, 7.00)]
+want = [('open', 0, 1.30), ('talk', 1.30, 2.80), ('slam', 2.80, 3.25), ('shut', 3.25, 5.15), ('unslam', 5.15, 6.05), ('unopen', 6.05, 6.75)]   # polishloop2: the beat sheet's seconds; the 0.25 s hold after the slam makes 7.0 s on screen
 check('six states, no run in and no run home', len(plan) == 6 and T.get('approach') == 'stay' and not T.get('approachSec') and not T.get('returnSec') and not T.get('tailSec') and T.get('settle') == 0, T)
 for (pid, s, e), (wid, ws, we) in zip(plan, want):
     check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (wid, ws, we, s, e), pid == wid and abs(s - ws) <= .005 and abs(e - we) <= .005, (pid, s, e))
-check('the total is 7.000 s (plus or minus 0.002): %.4f' % t, abs(t - 7.0) <= .002)
+check('the clock total is 6.750 s (plus or minus 0.002), 7.0 s on screen with the 0.25 s hold: %.4f' % t, abs(t - 6.75) <= .002)
+check('one 0.25 s hold (beat) at 3.28 s, just after the doors bang shut', [(x.get('at'), x.get('sec')) for x in spec['live']['assembly']['stage']['steps'] if x['do'] == 'beat'] == [(3.28, 0.25)])
+check('two doors roll in front of the family from 0.2 s (the suite door picture at 1.15 of Tom)', [x.get('id') for x in spec['live']['assembly']['stage']['steps'] if x['do'] == 'roll'] == ['doorL', 'doorR'] and spec['live']['assembly']['stage']['objects']['tom/suitedoor']['size'] == {'h': 1.15})
 check('the move budget in the file is 7.0 s', spec['live']['timing']['budget'] == 7.0)
 # S2 the engine's play
 segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]   # the bench starts its clock 1/60 s in
 check('the real play has six video states: open, talk, slide, hold B, slide back, open back', [s[0] for s in segs] == ['tom sds open', 'tom sds talk', 'tom sds slide', 'tom sds holdb', 'tom sds slide', 'tom sds open'], [s[0] for s in segs])
-exp = [(0, 1.30), (1.30, 2.80), (2.80, 3.30), (3.30, 5.40), (5.40, 6.30), (6.30, 7.00)]
+exp = [(0, 1.30), (1.30, 2.80), (2.80, 3.25), (3.25, 5.15), (5.15, 6.05), (6.05, 6.75)]
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
-check('the engine says the move runs 7.0 s (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 7.0) <= .06, g['len'])
+check('the engine says the move runs 6.75 s of clock (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 6.75) <= .06, g['len'])
 st = {(s['do'], round(s['t'], 2)) for s in g['stage']}
 check('the line is said at 1.6 s (the first 0.3 s beat is over)', ('say', 1.63) in st or any(d == 'say' and abs(x - 1.6) <= .05 for d, x in st), sorted(st))
-for d in ('status', 'sfx', 'words'): check('%s is at the slam, 3.24 to 3.28 s' % d, any(a == d and abs(x - 3.26) <= .03 for a, x in st), sorted(st))
-check('the slam beat is the mark slam.close at 3.244 s', abs(g['run']['marks']['slam.close'] - 3.244) <= .005, g['run']['marks'])
+for d in ('punch', 'shake', 'sfx'): check('%s is at the slam, 3.25 s' % d, any(a == d and abs(x - 3.26) <= .03 for a, x in st), sorted(st))
+check('DO NOT DISTURB in storybook letters just after the slam (3.3 s), no pixel words', any(a == 'words' and abs(x - 3.31) <= .03 for a, x in st) and all(x.get('style') == 'story' for x in spec['live']['assembly']['stage']['steps'] if x['do'] == 'words'), sorted(st))
+check('the SUITE DOOR status lands at 6.3 s, as the doors leave', any(a == 'status' and abs(x - 6.31) <= .03 for a, x in st), sorted(st))
+check('the slam beat is the mark slam.close at 3.241 s', abs(g['run']['marks']['slam.close'] - 3.241) <= .005, g['run']['marks'])
 check('the stage has no motion step (no run, no hop)', not any(s['do'] in ('run', 'hop', 'move') for s in g['stage']), g['stage'])
 check('no fault in the play', not g.get('faults'), g.get('faults'))
 # S3 backward parts

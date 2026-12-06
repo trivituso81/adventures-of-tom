@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:suite_door_slide",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "tom_sds_slide",
@@ -149,7 +149,7 @@
     {
      "id": "slam",
      "clip": "tom_sds_slide",
-     "budget": 0.5,
+     "budget": 0.45,
      "at": "home",
      "cut": {
       "n": 30,
@@ -171,17 +171,17 @@
        "f": 0
       },
       "close": {
-       "f": 0.8889
+       "f": 0.98
       }
      },
-     "speed": 1.5,
+     "speed": 1.6667,
      "pad": 0,
      "action": "Both hands slam together at his chest and his head tips in a nod."
     },
     {
      "id": "shut",
      "clip": "tom_sds_holdb",
-     "budget": 2.1,
+     "budget": 1.9,
      "at": "home",
      "marks": {
       "go": {
@@ -189,7 +189,8 @@
       }
      },
      "pad": 0,
-     "action": "He stands with his hands pressed together, smug, mouth closed, while the doors stay shut."
+     "action": "He stands with his hands pressed together, smug, mouth closed, while the doors stay shut.",
+     "speed": 1.1053
     },
     {
      "id": "unslam",
@@ -221,71 +222,327 @@
    "stage": {
     "anchors": {
      "sign": [
-      18,
-      94
+      30,
+      88
      ]
     },
     "steps": [
+     {
+      "id": "doorL",
+      "at": 0.2,
+      "do": "roll",
+      "asset": "tom/suitedoor",
+      "rest": [
+       0,
+       -9
+      ],
+      "front": true,
+      "keys": [
+       {
+        "t": 0,
+        "x": 245.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": 85.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 2.95,
+        "x": 85.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 3.05,
+        "x": 25.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 3.1,
+        "x": 28.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 3.16,
+        "x": 25.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 4.95,
+        "x": 25.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 5.6,
+        "x": 85.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 5.85,
+        "x": 85.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 6.45,
+        "x": 125.0,
+        "y": 0,
+        "rot": 0,
+        "a": 0,
+        "ease": "in"
+       }
+      ]
+     },
+     {
+      "id": "doorR",
+      "at": 0.2,
+      "do": "roll",
+      "asset": "tom/suitedoor",
+      "rest": [
+       0,
+       -9
+      ],
+      "front": true,
+      "keys": [
+       {
+        "t": 0,
+        "x": -240.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": -80.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 2.95,
+        "x": -80.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 3.05,
+        "x": -25.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 3.1,
+        "x": -28.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 3.16,
+        "x": -25.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 4.95,
+        "x": -25.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 5.6,
+        "x": -80.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 5.85,
+        "x": -80.0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 6.45,
+        "x": -120.0,
+        "y": 0,
+        "rot": 0,
+        "a": 0,
+        "ease": "in"
+       }
+      ]
+     },
+     {
+      "at": 0.2,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
      {
       "at": "talk.say",
       "do": "say",
       "kind": "go_away"
      },
      {
-      "at": "slam.close",
-      "do": "status"
+      "at": 3.25,
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "self",
+      "in": 0.06,
+      "hold": 0.25,
+      "out": 0.35
      },
      {
-      "at": "slam.close",
+      "at": 3.25,
+      "do": "shake",
+      "dur": 0.25,
+      "amp": 6,
+      "axis": "x",
+      "curve": "jolt"
+     },
+     {
+      "at": 3.25,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 3.28,
+      "do": "beat",
+      "sec": 0.25
+     },
+     {
+      "at": 3.3,
       "do": "sfx",
       "sfx": "ding"
      },
      {
-      "at": "slam.close",
+      "at": 3.3,
       "do": "words",
       "text": "DO NOT DISTURB",
       "where": "over:sign",
-      "size": 2,
-      "color": "#ffcf8a",
-      "hold": 1.2
+      "size": 1.5,
+      "color": "#ffe7a8",
+      "hold": 1.6,
+      "style": "story"
+     },
+     {
+      "at": 3.95,
+      "do": "foe",
+      "react": "lunge",
+      "px": 22,
+      "for_hit": 1
+     },
+     {
+      "at": 4.2,
+      "do": "shake",
+      "dur": 0.16,
+      "amp": 3,
+      "axis": "x",
+      "curve": "jolt"
+     },
+     {
+      "at": 4.2,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 4.2,
+      "do": "foe",
+      "react": "knock",
+      "px": 12,
+      "for_hit": 1
+     },
+     {
+      "at": 5.15,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 6.05,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 6.3,
+      "do": "status"
      }
     ],
     "lasting": [
      {
       "while": "suite_door",
       "on": "carrier",
-      "do": "surround",
-      "asset": "tom/suitedoor",
-      "pair": true,
-      "enter": {
-       "at": "slam.go",
-       "dur": 0.45
-      },
+      "do": "glow",
+      "color": "#000000",
       "then": {
        "beat": "intercept",
-       "do": "flash",
+       "do": "surround",
+       "asset": "tom/suitedoor",
        "on": "carrier",
-       "color": "#c9d8f0",
-       "dur": 0.25,
+       "hold": 1.7,
        "also": [
         {
-         "do": "words",
-         "text": "REDIRECTED TO TOM",
-         "where": "over:carrier",
-         "size": 2,
-         "hold": 1.1
+         "do": "shake",
+         "amp": 4,
+         "dur": 0.2,
+         "curve": "jolt"
         },
         {
-         "do": "shake",
-         "amp": 2,
-         "dur": 0.2
+         "do": "impact",
+         "frames": 1,
+         "style": "white"
+        },
+        {
+         "do": "sfx",
+         "sfx": "thud"
+        },
+        {
+         "do": "words",
+         "text": "DO NOT DISTURB",
+         "where": "over:carrier",
+         "size": 1.5,
+         "color": "#ffe7a8",
+         "hold": 1.2,
+         "style": "story"
         }
        ]
-      },
-      "exit": {
-       "do": "surround",
-       "reverse": true,
-       "dur": 0.35
       }
      }
     ],
@@ -295,7 +552,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.55
+       "h": 1.15
       },
       "entry": "stage-tom-suitedoor",
       "prompt": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt"
@@ -336,6 +593,12 @@
    "by": "claude",
    "at": "2026-12-05T01:30:00-08:00",
    "what": "Tom 12-05: \"i dont see the objects only toms animation\". The DO NOT DISTURB sign floated over the river away from the family; its anchor moved from [44, 95] to [18, 94] so it sits over Grace, Tom and Rose"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-05T15:45:59-08:00",
+   "by": "claude",
+   "what": "c-polishloop2 Part B (sheet approved by Tom 12-05 14:39), from the animatic (claude/studio/polish/suite_door_slide.md): the doors are seen from 0.2 s, not only at the slam. Two door rolls in front of the family (the suite door picture at 1.15 of Tom) slide in and stand open by the family's outer edges, swing shut in front of Tom, Grace and Rose at 3.25 s on his clap (a punch, a jolt, a thud, a 0.25 s hold, then the ding and DO NOT DISTURB in storybook letters), open again at 5.15 s and fade away at 6.05 s. Parts retimed: slam 0.45, shut 1.9 (7.0 s on screen with the hold). The SUITE DOOR status lands at 6.3 s; no doors stand for the 2 turns (the lasting thing draws nothing); a hit aimed at a covered family member now puts a door in front of them for 1.7 s with a jolt, a one-frame white impact and DO NOT DISTURB, and the hit lands on Tom (the flash and the pixel words REDIRECTED TO TOM are gone). Also fixed in engine/b3-stage.js: a placed, floating or surrounding object as a timed step crashed the stage drawing (drawSz was not defined in b3gDrawHeld). No picture, clip or line changed."
   }
  ]
 }

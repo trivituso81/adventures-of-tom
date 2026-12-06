@@ -113,7 +113,7 @@ def check_stage(st,path,C,E,W):
     for k in st:
         if k not in ('steps','lasting','setpiece','objects','anchors','guests'): E.append('%s: unknown field %s'%(path,k))
     an=st.get('anchors')   # nerdstoss1: named points on the body, [rows left of the middle, rows above the feet], that a step can name in `on` or `from` like `hand`
-    if an is not None and not(isinstance(an,dict) and len(an)<=8 and all(isinstance(k,str) and re.match(r'^[a-z][a-z_]*$',k) and isinstance(v,list) and len(v)==2 and all(isnum(x) and -20<=x<=120 for x in v) for k,v in an.items())): E.append(path+'.anchors: up to 8 names, each [rows left of the middle, rows above the feet]')
+    if an is not None and not(isinstance(an,dict) and len(an)<=8 and all(isinstance(k,str) and re.match(r'^[a-z][a-z_]*$',k) and isinstance(v,list) and len(v)==2 and all(isnum(x) and -20<=x<=200 for x in v) for k,v in an.items())): E.append(path+".anchors: up to 8 names, each [rows left of the middle, rows above the feet], -20 to 200 (polishloop2: a set piece such as a wall of bags stands up to 200 rows away)")
     gs=st.get('guests')   # candystagea: a guest of the move (Ms. Cathy): where she stands beside the mover, how big her baked clips are, where her hand is, and the sparkle she comes and goes in
     if gs is not None:
         if not(isinstance(gs,dict) and len(gs)<=2): E.append(path+'.guests: up to 2 guests')

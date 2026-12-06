@@ -488,3 +488,7 @@ Chapter 6 was rebuilt to the locked script, so the old wording (old AfterBoss li
 ## 2026-11-20 (`reports-2026-11-20`): 1 dialogue clip
 
 Tom report r-20261120-091310-jqps reworded one line in ch1Theft. Purged: `tom|Hi, Mom. I missed yours too. Is that the cinnamon topping? I've been thinking about that topping since I flew over Kansas.` (dialog-ch1.js).
+
+## 2026-12-05 (`polishloop2`): 1 battle clip
+
+Tom rewrote Baggage Blockade to his overpacking joke (12-05 14:36, card t-polish2-blockade): the line `tom.zone_one` "Zone One on-ly." is no longer said by any move, so its baked take was purged from `data/voice/tom.js` (about 37 KB) and the line removed from `data/lines.js`. His two new lines (`overpacked`, `pack_extra`) play on the computer voice until he records them.

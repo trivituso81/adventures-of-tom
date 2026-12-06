@@ -41,46 +41,48 @@ with sync_playwright() as pw:
 tm = P['timing']; t = 0.0; plan = []
 for p in P['parts']:
     pb = [q for q in parts if q['id'] == p['id']][0]
-    dur = max(p['dur'], pb['budget'] if p['id'] == 'talk' else 0)   # the line hold lasts its own budget, 3.10 s (its two pictures are 83 ms)
+    dur = max(p['dur'], pb['budget'] if p['id'] == 'talk' else 0)   # the line hold lasts its own budget, 3.40 s (its two pictures are 83 ms)
     s = t; t += dur + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-want = [('ahem', 0, 1.00), ('cross', 1.00, 2.30), ('talk', 2.30, 5.40), ('settle', 5.40, 7.00)]
+want = [('ahem', 0, 0.90), ('cross', 0.90, 2.00), ('talk', 2.00, 5.40), ('settle', 5.40, 6.70)]   # polishloop2: the beat sheet's seconds; a 0.3 s hold after the line (beat at 5.25) makes 7.0 s on screen
 check('four states, no run in and no run home', len(plan) == 4 and T.get('approach') == 'stay' and not T.get('approachSec') and not T.get('returnSec') and not T.get('tailSec') and T.get('settle') == 0 and tm.get('approach') == 'stay', T)
 for (pid, s, e), (wid, ws, we) in zip(plan, want):
     check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (wid, ws, we, s, e), pid == wid and abs(s - ws) <= .005 and abs(e - we) <= .005, (pid, s, e))
-check('the total is 7.000 s (plus or minus 0.002): %.4f' % t, abs(t - 7.0) <= .002)
+check('the clock total is 6.700 s (plus or minus 0.002), 7.0 s on screen with the 0.3 s hold: %.4f' % t, abs(t - 6.7) <= .002)
+check('one 0.3 s hold (beat) at 5.25 s, after the line ends at 5.2 s', [(x.get('at'), x.get('sec')) for x in A['stage']['steps'] if x['do'] == 'beat'] == [(5.25, 0.3)])
 check('the move budget in the file is 7.0 s', spec['live']['timing']['budget'] == 7.0 and A['budget'] == 7.0)
 # F2 the engine's play
 segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]   # the bench starts its clock 1/60 s in
 check('the real play has four video states: ahem, cross, talk, settle', [s[0] for s in segs] == ['tom fcx ahem', 'tom fcx cross', 'tom fcx talk', 'tom fcx settle'], [s[0] for s in segs])
-exp = [(0, 1.00), (1.00, 2.30), (2.30, 5.40), (5.40, 7.00)]
+exp = [(0, 0.90), (0.90, 2.00), (2.00, 5.40), (5.40, 6.70)]
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
-check('the engine says the move runs 7.0 s (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 7.0) <= .06, g['len'])
-check('the boom (the mark talk.boom) is at 5.20 s', abs(g['run']['marks']['talk.boom'] - 5.2) <= .005, g['run']['marks'])
-check('the hit lands on the boom (hit %.3f s)' % g['hit'], abs(g['hit'] - 5.2) <= .04, g['hit'])
+check('the engine says the move runs 6.7 s of clock (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 6.7) <= .06, g['len'])
+check('the boom (the mark talk.boom) is at 4.90 s', abs(g['run']['marks']['talk.boom'] - 4.9) <= .005, g['run']['marks'])
+check('the hit lands on the boom (hit %.3f s)' % g['hit'], abs(g['hit'] - 4.9) <= .04, g['hit'])
 hits = [b for b in g['beats'] if b['b'] == 'hit']
-check('both monsters of the row take the hit, in one beat at the boom', len(hits) == 2 and all(abs(b['t'] - 5.2) <= .04 for b in hits), g['beats'])
+check('both monsters of the row take the hit, in one beat at the boom', len(hits) == 2 and all(abs(b['t'] - 4.9) <= .04 for b in hits), g['beats'])
 st = [(s['do'], round(s['t'] - .017, 2)) for s in g['stage']]
 def at(d, x, tol=.05): return any(a == d and abs(b - x) <= tol for a, b in st)
-check('the ding is at 2.3 s and the line is said at 2.6 s (after the 0.3 s beat)', at('sfx', 2.3) and at('say', 2.6), st)
-for d in ('shake', 'foe', 'freeze', 'flash', 'pop'): check('%s is on the boom, 5.2 s' % d, at(d, 5.2), st)   # flightcancel2: the painted no-flying stamp (pop) and a flash replace the rings and the small pixel words
-check('the board lands on the word canceled (3.05 s): a thud, a shake and the monsters flinch', at('sfx', 3.05) and at('shake', 3.05) and at('foe', 3.05), st)
+check('the ding is at 2.0 s and the line is said at 2.3 s (after the 0.3 s beat)', at('sfx', 2.0) and at('say', 2.3), st)
+for d in ('shake', 'foe', 'freeze', 'impact', 'punch', 'pop'): check('%s is on the boom, 4.9 s' % d, at(d, 4.9), st)   # polishloop2: an impact frame and a punch replace the code flash
+check('four painted sound rings travel from the microphone to the monster, the last on the boom (4.58 to 4.88 s)', [round(x['at'], 2) for x in A['stage']['steps'] if x['do'] == 'paint'] == [4.58, 4.68, 4.78, 4.88])   # flightcancel2: the painted no-flying stamp (pop) and a flash replace the rings and the small pixel words
+check('the board lands on the word canceled (2.95 s): a thud and a shake', at('sfx', 2.95) and at('shake', 2.95), st)
 check('no rings and no pixel words any more', not any(d in ('rings', 'words') for d, _ in st), st)
-check('the podium rolls in at 0 s and the board drops in at 2.85 s', at('roll', 0.0) and at('roll', 2.85), st)
+check('the podium rolls in at 0 s and the board drops in at 2.75 s', at('roll', 0.0) and at('roll', 2.75), st)
 check('nothing is thrown and nobody runs: no fly, drop, cross, run, hop or move step', not any(d in ('fly', 'drop', 'cross', 'run', 'hop', 'move') for d, _ in st), st)
 check('no fault in the play', not g.get('faults'), g.get('faults'))
 # F3 the shapes in the file
 un = {p['id']: p for p in parts}
-check('every part sits at home and pads 0 (states meet exactly), speeds 1.625 / 1.25 / none / 1.015625', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts) and un['ahem']['speed'] == 1.625 and un['cross']['speed'] == 1.25 and 'speed' not in un['talk'] and un['settle']['speed'] == 1.015625)
+check('every part sits at home and pads 0 (states meet exactly), speeds 1.8056 / 1.4773 / none / 1.25', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts) and un['ahem']['speed'] == 1.8056 and un['cross']['speed'] == 1.4773 and 'speed' not in un['talk'] and un['settle']['speed'] == 1.25)
 check('the hit is the boom and nothing else draws it (assembly.timing.hits is talk.boom)', T.get('hits') == ['talk.boom'])
 # F4 the mouth
 L = un['talk']['lipsync']; win = L['windows']
 check('eleven windows, one per syllable of the line', len(win) == 11, len(win))
 check('the windows are in order, never overlap and lie inside the hold', all(a < b for a, b in win) and all(win[i][1] <= win[i + 1][0] for i in range(10)) and win[0][0] >= .3 and win[-1][1] <= L['hold'], win)
-check('a 0.3 s beat of closed mouth before the line, and the last window ends at the boom (2.9 s into the hold)', win[0][0] == .3 and abs(win[-1][1] - 2.9) <= .05 and L['hold'] == 3.1 and L['sec'] <= L['hold'], (win[0], win[-1]))
+check('a 0.3 s beat of closed mouth before the line, and the last window ends at the boom (2.9 s into the hold)', win[0][0] == .3 and abs(win[-1][1] - 2.9) <= .05 and L['hold'] == 3.4 and L['sec'] <= L['hold'], (win[0], win[-1]))
 tp = [p for p in P['parts'] if p['id'] == 'talk'][0]
 check('the lip view ends closed (picture 0) and swaps to the open picture eleven times', tp['seq'][-1] == 0 and tp['seq'].count(1) == 11, tp['seq'])
-starts = [round(2.30 + ms / 1000, 2) for s, ms in zip(tp['seq'], tp['ms']) if s == 1]
-check('the first open mouth starts at 2.60 s (is %s)' % starts[:1], starts[:1] == [2.6], starts)
+starts = [round(2.00 + ms / 1000, 2) for s, ms in zip(tp['seq'], tp['ms']) if s == 1]
+check('the first open mouth starts at 2.30 s (is %s)' % starts[:1], starts[:1] == [2.3], starts)
 # F5 seams: outlines of the keyed source frames and stills
 def load(name, path):
     sp = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m

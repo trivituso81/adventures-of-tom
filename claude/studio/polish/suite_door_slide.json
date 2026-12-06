@@ -1,0 +1,289 @@
+{
+ "move": "suite_door_slide",
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-05 15:51",
+   "changed": "the animatic's staging made real in data/moves, rev 6, with the doors at 1.15 of Tom, the right door kept on screen and the doors fading out",
+   "saw": "Two tall dark grey cabinet-like panels slide in on each side of Tom while he flings his arms wide and says something smug, then they snap shut in front of the family as the camera pushes in, big DO NOT DISTURB letters float above them while the monster just stands there, and they open again and fade away, leaving the family with SUITE DOOR tags. Tom's poses: arms spread wide; palm raised wave; hands pressed together; standing at rest (before the move: fists up guard).",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 4,
+    "L4": 7,
+    "L5": 4,
+    "L6": 5,
+    "L7": 7,
+    "L8": 3,
+    "L9": 7,
+    "L10": 3,
+    "L11": 5,
+    "L12": 4,
+    "L13": 5
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L8, L10 under the bar two rounds running with no gain (L2 4 then 4, L3 4 then 4, L8 3 then 3, L10 4 then 3). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "A stranger sees Tom shut the family behind two big doors with DO NOT DISTURB over them, which is the shielding idea, but the doors are plain dark grey panels with wall lamps that read as lockers or fridges, with no wood, no room number and no hanger, so the hotel suite idea never shows.",
+     "fix": "Repaint the doors picture as tall wooden hotel double doors with a gold room number and the DO NOT DISTURB hanger on the handle."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.5,
+     "why": "The setup (arms wide, smug face between the open doors) and the slam with a camera push are there, but after the slam the monster stays at its spot in its idle for the whole 4.0 to 5.4 stretch, never leaning in or bouncing back, so the nose bump payoff is missing and the room after it is a still shot of closed doors.",
+     "fix": "Add the monster's lean in toward the doors and bounce back at 4.45 s (a move step on the monster with the small shake already planned)."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": 0.0,
+     "why": "In the move the doors slide in as his arms fling out and shut right after the hands meet, and it fills 7.02 s; but in the later moment no doors stand in front of Grace at -0.40 to 0.00, and a see-through door only fades in at 0.20, after the hit has landed and the 16 has popped.",
+     "fix": "Have the suite doors already drawn, solid, at second 0 of the later moment (shown from before the monster's hit, not faded in after it)."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 1.51,
+     "why": "In the arms-wide pose between the open doors his mouth opens and closes in flaps from about 1.3 to 2.1 s (seen in the film), the face looking down at the monster, and it ends closed well before the hands meet; the open mouth is small (a few pixels) but visible.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.6,
+     "why": "In the move his face reads well (raised brows, half-closed eyes aimed down at the monster, closed smirk; one brow up and a smug smile when the doors reopen), but in the later moment the door covers all of Tom's face except one eye and the edge of his head from 0.40 to 1.00, so his flinch cannot be seen at all.",
+     "fix": "In the later moment place the door only in front of the family member it protects (left of Tom), so Tom's face is in clear view for his hit reaction."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "Arms spread wide reads at once and the near hand rests on Grace's shoulder, but the clap shows as a raised palm (a wave) and then the hands meet for only about 0.1 s before the doors cover him, and after the doors reopen in a hands-together pose he snaps back into arms spread wide at 6.5 s instead of dropping his arms; same Tom in every frame.",
+     "fix": "Hold the hands-together clap from about 3.0 s until the doors meet at 3.25 s (slow that part) so the clap reads before the doors cover it."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "The shut doors stand about 268 px tall on a 233 px Tom (1.15 of him) and fill the right third of the screen, clearly readable; the small hanger the sheet names is not drawn at all (scored under Stays in view).",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "The shut doors' bottom edge sits above Rose's feet, so her two feet show on the grass under the doors, and Deedee's arm and side stick out past the right edge of the doors; in the later moment the monster only opens its mouth at its own spot and nothing travels to the doors.",
+     "fix": "Lower the doors' floor line so their bottom edge sits about a tenth of Tom's height below his feet (covering Rose's feet), and widen the shut doors to cover Deedee."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "The doors are drawn in front of the people in every frame: the open right door covers Deedee's body and the shut doors hide Grace, Tom and Rose; nothing is held or pushed, so no hand needs covering.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "The open right door runs off the right edge of the screen (only a strip about 70 px wide shows) and stands over Deedee, hiding half of her; the DO NOT DISTURB hanger never appears in any frame; in the later moment the door is gone by 2.00 s though it should stand for the 2 turns.",
+     "fix": "Stop the open right door between Rose and Deedee so it stands fully inside the screen and clear of Deedee."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": 0.2,
+     "why": "The doors are one painted picture with the same look throughout and DO NOT DISTURB is storybook lettering, but the doors' smooth grey gradients look flatter than the painted people, and in the later moment the door fades in see-through with Grace's whole body showing through it.",
+     "fix": "Draw the later moment's door solid from its first frame (no see-through fade over Grace)."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "It starts and ends on the standing idle, but the doors jump from open to shut between two frames (no swing), and at the end he goes from hands together to a raised palm to arms spread wide again, then the doors fade out instead of sliding away and he snaps to standing at about 6.7 s.",
+     "fix": "Cut the second arms-wide part so the hands-together pose goes straight to the standing idle, with the doors sliding off to both sides."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-later-strip-2.jpg",
+     "second": 0.4,
+     "why": "The slam has a clear camera push that stays in through the turned-away beat, but in the later moment the 16 in its burst sits on the door's edge over Tom's chest with the STEPS IN tag over his head, all three pressed together, and the doors show no jolt or rattle between frames.",
+     "fix": "Pop the number above Tom's head, clear of the door edge and the STEPS IN tag."
+    }
+   ]
+  }
+ ],
+ "animatic": [
+  {
+   "round": 1,
+   "when": "2026-12-05 15:38",
+   "changed": null,
+   "saw": "Two tall dark grey cabinets slide in on either side of a man who spreads his arms between them and then lifts one hand toward his face, the cabinets snap together into one block that hides him and the two girls while big DO NOT DISTURB letters hang above it and the fish monster does nothing, then the block splits open and the cabinets slide away. Tom's poses: standing at rest (0.02 s); arms spread wide (0.51 to 2.80 s, again 6.30 to 6.51 s); hand raised face-high (3.01 s and 6.01 s); hidden behind block (3.25 to 5.40 s).",
+   "scores": {
+    "L1": 4,
+    "L2": 4,
+    "L3": 4,
+    "L7": 5,
+    "L8": 3,
+    "L9": 5,
+    "L10": 4
+   },
+   "lowest": 3,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "With the doors shut, a stranger sees a grey block with DO NOT DISTURB above it hiding the family; the monster at left stands exactly where it stood at 0.00 s with the same face, so nothing says the doors were shut in its face. The two panels read as grey cabinets with wall lamps, not hotel doors, and there is no handle or hanger.",
+     "fix": "Add the monster's lean toward the shut doors and bounce back (4.05 to 5.4 s, with the shake at 4.45 s) so the slam is plainly aimed at the monster."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "The setup holds (arms wide between the open panels from 0.51 to 2.80 s) and at 3.25 s the camera has pushed in on the shut block, but the shut happens in a single frame with no swing, the top of Tom's head pokes above the block, and after it nothing reacts: no nose bump, no swinging hanger, only floating DO NOT DISTURB letters from 3.51 s.",
+     "fix": "Same single change as L1: the monster leans in and bumps its nose on the doors at 4.45 s, which gives the slam its payoff in the room the sheet already leaves."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.8,
+     "why": "At 2.80 s, the start of the clap beat, Tom still has both arms spread wide; there is no clap, his near hand drifts up to face height around 3.01 s while the far hand stays on the right panel, and the panels jump from open to shut in one frame, so the doors move without the body driving them. Length is right (7.02 s), the slide in finishes by 0.51 s and the exit runs about 6.8 to 7.2 s; in the later moment no doors stand before the hit, a single door only fades in at 0.19 s, after the hit at 0.",
+     "fix": "Make the doors swing shut over 0.2 s starting on the frame where Tom's hands meet (play a clap clip, or move the shut to the frame of his raised hand) instead of snapping shut in one frame."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "Each panel is 233 px tall, the same as Tom (1.00 of him, measured), so when the block is shut his hair shows above its top edge and it does not read as towering hotel doors; the shut block is about 230 px wide, wide enough for Tom, Grace and Rose. The DO NOT DISTURB hanger (0.20 of Tom) is not drawn at all, so its size cannot be judged.",
+     "fix": "Scale the doors to 1.15 of Tom (about 268 px here) so the shut doors clear the top of his head."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "Between the open panels stand Grace and Rose, while Deedee, who stood to Tom's right at 0.00 s, is completely hidden behind the right panel from 0.51 to 3.01 s; when the block shuts at 3.25 s it covers Tom, Grace and Rose and leaves Deedee half outside its right edge, with Rose's pink shoes showing under the bottom edge. Tom's near hand rests on Grace's shoulder, not on the left door; in the later moment the monster never travels toward the doors and one door appears over Grace and Tom's left half instead of a shut pair in front of the family.",
+     "fix": "Place the two doors by the outer edges of the family member on each side of Tom (Grace's left side and Deedee's right side) instead of their current spots, so the open doors frame the three and the shut doors cover all three."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": 0.19,
+     "why": "In the move the panels are correctly drawn in front of the family, but the left panel slides in across the monster's body at about 0.2 s and slides out across it again, half transparent, at about 7.2 s. In the later moment at 0.19 s a see-through door sits over Grace, and from 0.39 s an opaque door covers Tom's left half, with the damage number 11 drawn over the door's right edge on Tom's chest.",
+     "fix": "Start and end the doors' slides just outside the family group (a short slide with a fade) so a door never passes over the monster."
+    },
+    {
+     "id": "L10",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "The doors are on screen from about 0.2 to 7.2 s, whole, inside the screen and clear of the panels, but the DO NOT DISTURB hanger the sheet names is never drawn: the shut doors have no handle and nothing hangs on them, and the words float as big lettering above the doors instead. Deedee, a family member, also vanishes behind the right door for about 2.5 s.",
+     "fix": "Draw the hanger stand-in (0.20 of Tom) hanging from the left door's handle and put the DO NOT DISTURB letters on it instead of floating above the doors."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-05 15:45",
+   "changed": "the open doors stand by the outer edges of the family (left of Grace, right of Deedee) instead of beside Tom",
+   "saw": "A dark grey cabinet slides up beside the family while Tom holds his arms out wide, then two grey panels snap shut over Tom and the two girls under big DO NOT DISTURB lettering, the panels part again and slide away, and the blue fish monster never moves the whole time. Tom's poses: relaxed standing idle; arms spread sideways; hands pressed together; hand touching head.",
+   "scores": {
+    "L1": 4,
+    "L2": 4,
+    "L3": 4,
+    "L7": 5,
+    "L8": 3,
+    "L9": 5,
+    "L10": 4
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L3, L7, L8, L9, L10 under the bar two rounds running with no gain (L1 4 then 4, L2 4 then 4, L3 4 then 4, L7 5 then 5, L8 3 then 3, L9 5 then 5, L10 4 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "From 0.2 to 3.1 s only one door is on screen, a single grey panel (about 110 px wide) standing on the grass just left of Grace, not in front of anyone; the second door is off the right edge, so Tom's wide arms point at Grace's head and Deedee's shoulder, not at a pair of open doors. The idea of shutting doors in the monster's face only reads from 3.25 to 5.4 s, when two panels cover the family and DO NOT DISTURB appears; the opening reads as a cabinet next to the family, and the monster never reacts.",
+     "fix": "Stand both doors open on screen from 0.2 s, one hinged just left of Grace and one just right of Deedee, so Tom's spread hands sit between them and the frame shows a doorway around the three."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.05,
+     "why": "The slam lands: Tom's hands come together, the panels close in about 0.15 s and the camera zooms in at 3.25 s. But the monster is in the same pose in every frame from 0 to 7 s (same stare, lure and coin, same spot), so the nose bump never happens, and 4.05 to 5.4 s is a still frame with only the DO NOT DISTURB lettering on it. The setup is weak too: during the 2.3 s arms-wide hold, no doorway is framing Tom.",
+     "fix": "Add the monster's lean-in at about 4.3 s, about 30 px toward the doors, then a quick bounce back with the small shake at 4.45 s, so the room after the slam ends on the monster's reaction."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-later-strip-1.jpg",
+     "second": 0.2,
+     "why": "The move itself is close: it fills 7.02 s, the clap at about 2.9 to 3.1 s drives the slam at 3.25 s, and the doors part at about 5.65 s. But after the reopen Tom goes hands together, then hand to head, then back to the arms-wide pose from about 6.2 to 6.8 s, and only stands at about 6.9 s. The later moment is the weaker one: no door is standing at 0 s, a half-transparent door fades in at 0.2 s after the 11 has already popped, and Tom holds his fists-up pose through 0.7 s with no flinch.",
+     "fix": "In the later moment, have the doors already standing at full opacity from second 0 (they stay for the 2 turns), so the hit at 0 to 0.4 s lands on a door that is already there."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.25,
+     "why": "The doors are 233 px tall, exactly Tom's height (1.00), not taller than him: when shut, the top of Tom's hair shows above the middle of the top edge, and Deedee is half outside the right edge. The DO NOT DISTURB hanger is never drawn at any size; big floating lettering above the doors stands in for it.",
+     "fix": "Scale the doors to 1.15 of Tom (about 270 px) and widen the pair until its right edge passes Deedee, so nobody's head or body shows past the shut doors."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.3,
+     "why": "Open, the left door stands about 20 px left of Grace and the right door is off screen, so neither frames the three people. When shut at 3.25 s, the bottom edge is above Rose's shoes, which show beneath it. In the later moment the monster's attack plays in place on the left, never travels to the doors, and the number pops at 0.2 s before the door is solid, so the effect shows before its cause.",
+     "fix": "Move the open doors so their inner edges sit at Grace's and Deedee's outer shoulders, and drop the floor line until the bottom edge sits about 23 px below the lowest pair of feet."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "When shut, the doors are drawn in front of Grace, Tom, Rose and the edge of Deedee, as they should be. But the exit is wrong: after 6.5 s the left door slides left across the field, is drawn in front of the monster's belly and coin at about 6.8 s, and vanishes while it is still on top of the monster.",
+     "fix": "Slide the left door out toward the left of the family's own space, ending before it reaches the monster (or fade it out where it stands), so it never passes over the monster."
+    },
+    {
+     "id": "L10",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.8,
+     "why": "The right door is off the right screen edge for the whole open state (0.2 to 3.1 s) and is cut by that edge at about 5.65 s as it leaves. The DO NOT DISTURB hanger named on the sheet never appears. The left door's exit ends with a pop over the monster at about 6.85 s, not a full slide or fade. The DO NOT DISTURB lettering reads letter by letter and stays clear of every panel.",
+     "fix": "Keep both open doors inside the screen (the right door's outer edge at least 20 px from the right edge) and show the hanger on the left door's handle."
+    }
+   ]
+  }
+ ]
+}

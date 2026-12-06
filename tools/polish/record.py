@@ -16,6 +16,10 @@ Nothing is stepped, sped up or seeked: a status the move starts, a hold, a slow 
 --spec FILE   a move file (data/moves shape, or only its `live` part) laid over the game's in memory before the fight: an ANIMATIC of a draft, or a change tried before it is written.
 --animatic    marks the outputs ANIMATIC; a part whose video is not baked plays on the idle video for its planned seconds and a picture not made yet is a pink NOT FINAL box of its true size (the engine's own stand-ins).
 --beats FILE  a beat sheet (claude/studio/beats/<move>.json): its beats are the stills cut at full size, and the strip is marked where each beat starts.
+--later       (polishloop2) also film the moment the move leaves behind (the sheet's `later`: a counter or a redirect). When the move has played, the first monster standing is
+              given the next turn with a plain melee attack aimed at the family member holding the move's status (the one behind Suite Door Slide's doors), or at the mover
+              (Baggage Blockade's wall), while the status holds. The film runs on until the moment ends; screen second 0 of the later strips is the trigger (the react or intercept
+              beat the engine shows when the hit lands). Writes <size>-<fight>-later-*.jpg and a capture `later: true` in report.json, scored by the critic on the move's card.
 
 Writes into <out> (default tools/shots/polish/<move>/r<round>/):
   <size>-<fight>.mp4          the real-time film (no sound)
@@ -36,12 +40,25 @@ FIGHTS = {'big': [{'id': 'bigone', 'row': 'front'}], 'trio': [{'id': 'mudling', 
 PARTY = ['grace', 'tom', 'rose', 'deedee']
 PANELS = ['b3-plate', 'b3-cards', 'b3-combo', 'b3-turns', 'b3-tools', 'b3-side']
 
-START = """([move,foes,party,spec])=>{
+START = """([move,foes,party,spec,later])=>{
   const S=B3_SKILLS[move]; if(!S) return {error:'no such move: '+move};
   const owner=B3_VIBES[S.vibe].owner; if(!party.includes(owner)) party=party.map(p=>p==='tom'?owner:p);
   if(spec) { const id='move:'+move,L=spec.live||spec; msSet(id,JSON.parse(JSON.stringify(L))); }
   const P=window.__pol={move,owner,tr:[],boxes:{},err:[]};
   B3X.tap={push(o){ const b=P.boxes[o.k]||(P.boxes[o.k]={n:0,t0:o.t,t1:o.t,h:0,w:0,pink:o.pink,at:[]}); b.n++; b.t1=o.t; if(o.h>b.h) { b.h=o.h; b.w=o.w; b.big={t:o.t,x:o.x,y:o.y,w:o.w,h:o.h}; } if(!b.at.length||o.t-b.at[b.at.length-1].t>=.1) b.at.push({t:o.t,x:o.x,y:o.y,w:o.w,h:o.h}); }};
+  if(later) {   // polishloop2: after the move, one monster turn that sets off the move's later moment (b3AfterAct is looked up when the move commits, so this takes its place once)
+    const oa=window.b3AfterAct,ob=window.b3gBeat;
+    window.b3gBeat=function(b){ if(!P.trig&&b&&(b.t==='react'||b.t==='intercept')) P.trig={clock:B3P.t,real:Date.now()/1000,kind:b.t}; return ob.apply(this,arguments); };
+    window.b3AfterAct=function(){ window.b3AfterAct=oa;
+      try { const F=B3.F,e=F.foes.find(f=>!f.ko),A=e&&e.D.acts.find(a=>a.hits==='one'&&(a.tags||[]).includes('melee')&&!a.then&&!(a.tags||[]).includes('charge_up'));
+        const ids=(S.effects||[]).map(x=>x&&x.id).filter(Boolean),mv=F.party.find(u=>u.id===owner);
+        const holder=F.party.find(u=>u!==mv&&!u.ko&&B3.view.u[u.key]&&B3.view.u[u.key].st.some(x=>ids.includes(x)))||mv;
+        if(!e||!A||!holder) { P.err.push('later: no monster with a plain melee attack, or nobody to aim at'); return oa(); }
+        e.force=A.id; e.wait=0; e.aimLock={act:A.id,key:holder.key}; P.aim={foe:e.id,act:A.id,at:holder.id};
+        B3.actor=null; B3.ui='busy'; battle.state='busy'; b3Render(); P.foeAt=B3P.t;
+        b3After(.4,()=>b3Play(b3FoeTurn(F,e),()=>{ P.laterDone={clock:B3P.t,real:Date.now()/1000}; oa(); }));
+      } catch(err) { P.err.push('later: '+err.message); oa(); } };
+  }
   const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null},b3LabFirstOpt({move})));
@@ -52,14 +69,14 @@ FACTS = """()=>{ const P=window.__pol,r=B3G.run,cv=document.getElementById('batt
   const panels={}; for(const id of %s) { const b=rect(id); if(b) panels[id]=b; }
   return {tr:P.tr,boxes:P.boxes,run:r?{id:r.id,t0:r.t0,end:r.end,len:r.len,hitAt:r.hitAt,hitReal:r.hitReal,extra:r.extra||0,ids:r.ids,marks:r.marks}:null,banner:B3G.banner||null,
     canvas:[cv.x,cv.y,cv.width,cv.height],stage:[st.x,st.y,st.width,st.height],view:[innerWidth,innerHeight],moverH:b3gH(u.key),mover:u.id,steps:R?[].concat(R.steps||[],R.setpiece?R.setpiece.steps:[]).map(s=>({do:s.do,T:s._T})):[],
-    pink:!!B3G.pink,assembling:!!(R&&R.assembling),panels,kit:B3X.log.slice()}; }""" % json.dumps(PANELS)
+    pink:!!B3G.pink,assembling:!!(R&&R.assembling),panels,kit:B3X.log.slice(),trig:P.trig||null,laterDone:P.laterDone||null,aim:P.aim||null,perr:P.err}; }""" % json.dumps(PANELS)
 
 def font(px):
     for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):
         if os.path.exists(f): return ImageFont.truetype(f, px)
     return ImageFont.load_default()
 
-async def capture(br, base, move, size, fight, spec, dsf=2):
+async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
     W, H = size
     ctx = await br.new_context(viewport={'width': W, 'height': H}, device_scale_factor=dsf); pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text else None)
@@ -71,7 +88,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2):
         frames.append((ev['metadata']['timestamp'], base64.b64decode(ev['data'])))
         asyncio.ensure_future(cdp.send('Page.screencastFrameAck', {'sessionId': ev['sessionId']}))
     cdp.on('Page.screencastFrame', on_frame)
-    st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec])
+    st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec, bool(later)])
     if st.get('error'): await ctx.close(); return {'error': st['error']}
     try:
         await pg.wait_for_function("()=>B3.active&&B3.F&&(B3G.banner||(B3G.run&&B3G.run.id===window.__pol.move)||B3.ui==='busy')", timeout=60000)
@@ -84,8 +101,16 @@ async def capture(br, base, move, size, fight, spec, dsf=2):
         await pg.wait_for_timeout(700)
     except Exception as e:
         errs.append('the move did not play to its end: ' + str(e)[:120])
+    if later:   # the monster's turn that sets off the later moment, filmed until the moment has played (its seconds after the trigger, and a little more)
+        try:
+            await pg.wait_for_function("()=>window.__pol.trig||window.__pol.laterDone", timeout=30000)
+            await pg.wait_for_function("(s)=>window.__pol.laterDone||(window.__pol.trig&&B3P.t-window.__pol.trig.clock>=s)", arg=later + .8, timeout=30000)
+            await pg.wait_for_timeout(500)
+        except Exception as e:
+            errs.append('the later moment did not play: ' + str(e)[:120])
     await cdp.send('Page.stopScreencast')
     facts = await pg.evaluate(FACTS)
+    if later and not facts.get('trig'): errs.append('the later moment was never set off (no react or intercept beat after the monster\'s hit)%s' % ((': ' + '; '.join(facts.get('perr') or [])) if facts.get('perr') else ''))
     await ctx.close()
     return {'frames': frames, 'facts': facts, 'errs': errs, 'dsf': dsf}
 
@@ -213,28 +238,78 @@ def build(cap, tag, out, beats, step, animatic, log):
     shutil.rmtree(tmp, ignore_errors=True)
     return res
 
+def build_later(cap, tag, out, sheet):
+    """polishloop2: the later moment as its own capture: screen second 0 is the trigger (the hit landing), the strip runs from 0.4 s before it to its seconds after it."""
+    F = cap['facts']; tr = F['tr']; frames = cap['frames']; L = (sheet or {}).get('later') or [{}]; L = L[0]; secs = float(L.get('seconds') or 2.0)
+    res = {'tag': tag, 'later': True, 'name': L.get('name'), 'errors': [e for e in cap['errs'] if 'later' in e][:4], 'aim': F.get('aim')}
+    T = F.get('trig')
+    if not T or not frames: res['played'] = False; return res
+    w0 = T['real']; pics = [(ts, ts - w0, jpg) for ts, jpg in frames]; pics = [p for p in pics if -.45 <= p[1] <= secs + .45]
+    if len(pics) < 8: res['played'] = False; return res
+    span = pics[-1][0] - pics[0][0]; fps = len(pics) / max(.01, span)
+    res.update(played=True, trigger=T['kind'], on_screen_seconds=round(secs, 3), frames_a_second=round(fps, 1), filmed_frames=len(pics), real_time=fps >= 24, kit=[k for k in F['kit'] if k.get('t', 0) >= T['clock'] - .05])
+    def near(mt): return min(pics, key=lambda p: abs(p[1] - mt))
+    def img(p): return Image.open(io.BytesIO(p[2])).convert('RGB')
+    VW, VH = F['view']; cols, cw = 2, 776; ch = int(VH * cw / VW); cap_h = 26; per = cols * max(1, (1560 - 34) // (ch + cap_h + 6)); f1 = font(17); f2 = font(15)
+    st = .2; times = []; t = -.4
+    while t <= secs + .3 + .001: times.append(round(t, 3)); t += st
+    bt = {round(b['at'], 2): b for b in L.get('beats', [])}; res['strips'] = []; pages = [times[i:i + per] for i in range(0, len(times), per)]
+    for pn, chunk in enumerate(pages):
+        rows = -(-len(chunk) // cols); sheet_ = Image.new('RGB', (cols * (cw + 6) + 6, rows * (ch + cap_h + 6) + 34), '#11161d'); dr = ImageDraw.Draw(sheet_)
+        dr.text((8, 7), 'LATER: %s   %s   %s   page %d of %d   real time, %s frames a second   second 0 is the hit landing (%s)' % (F['run']['id'] if F.get('run') else '', L.get('name', ''), tag, pn + 1, len(pages), res['frames_a_second'], T['kind']), fill='#ffe7a8', font=f2)
+        for i, mt in enumerate(chunk):
+            p = near(mt); im = img(p).resize((cw, ch), Image.LANCZOS); x = 6 + (i % cols) * (cw + 6); y = 34 + (i // cols) * (ch + cap_h + 6); sheet_.paste(im, (x, y))
+            lab = '%.2f s' % p[1]; b = next((bb for a_, bb in bt.items() if mt <= a_ < mt + st), None)
+            if b: lab += '   beat %s: %s' % (b.get('n', ''), b.get('name', ''))
+            dr.text((x + 4, y + ch + 3), lab[:int(cw / 8.5)], fill='#ffe7a8' if b else '#cdd6e0', font=f1)
+        fn = os.path.join(out, '%s-strip-%d.jpg' % (tag, pn + 1)); sheet_.save(fn, quality=88); res['strips'].append(os.path.relpath(fn, ROOT))
+    res['beats'] = []
+    for i, b in enumerate(L.get('beats', [])):
+        p = near(b['at'] + .06); fn = os.path.join(out, '%s-beat-%s.jpg' % (tag, b.get('n', i + 1))); im = img(p)
+        if max(im.size) > 1560: k = 1560 / max(im.size); im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+        im.save(fn, quality=90); res['beats'].append({'n': b.get('n', i + 1), 'at': b['at'], 'name': b.get('name', ''), 'shown_at': round(p[1], 3), 'file': os.path.relpath(fn, ROOT)})
+    # what the game drew after the trigger (sizes as shares of the mover; seconds from the trigger, by the fight's clock)
+    cx, cy, cwid, chei = F['canvas']; H0 = F['moverH']; things = []
+    for k, b in sorted(F['boxes'].items(), key=lambda kv: kv[1]['t0']):
+        at = [a for a in b['at'] if a['t'] >= T['clock'] - .45]
+        if not at: continue
+        hs = sorted(a['h'] for a in at); med = hs[len(hs) // 2]
+        things.append({'thing': k, 'placeholder': bool(b.get('pink')), 'from': round(at[0]['t'] - T['clock'], 2), 'to': round(at[-1]['t'] - T['clock'], 2), 'height_share_of_mover': round(med / H0, 2), 'width_share_of_mover': 0, 'biggest_height_share': round(max(hs) / H0, 2),
+                       'height_on_screen_px': round(med / 324 * chei, 1), 'seconds_cut_by_screen_edge': 0.0, 'worst_cut': 0.0, 'seconds_behind_a_panel': 0.0, 'worst_cover': 0.0, 'panel': None})
+    res['things'] = things; res['mover'] = F['mover']; res['mover_height_on_screen_px'] = round(H0 / 324 * chei, 1)
+    return res
+
 async def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('move'); ap.add_argument('--round', type=int, default=1); ap.add_argument('--out'); ap.add_argument('--sizes', default='951x648'); ap.add_argument('--fights', default='big,trio')
-    ap.add_argument('--spec'); ap.add_argument('--beats'); ap.add_argument('--animatic', action='store_true'); ap.add_argument('--step', type=float); ap.add_argument('--no-sharp', action='store_true')
+    ap.add_argument('--spec'); ap.add_argument('--beats'); ap.add_argument('--animatic', action='store_true'); ap.add_argument('--step', type=float); ap.add_argument('--no-sharp', action='store_true'); ap.add_argument('--later', action='store_true')
     a = ap.parse_args(); move = a.move.replace('move:', '')
     out = a.out or os.path.join(ROOT, 'tools', 'shots', 'polish', move, ('animatic' if a.animatic else 'r%d' % a.round)); os.makedirs(out, exist_ok=True)
     spec = json.load(open(a.spec, encoding='utf-8')) if a.spec else None; beats = json.load(open(a.beats, encoding='utf-8')) if a.beats else None
     sizes = [tuple(int(x) for x in s.split('x')) for s in a.sizes.split(',') if s]; fights = [f for f in a.fights.split(',') if f in FIGHTS]
     report = {'move': move, 'round': a.round, 'animatic': a.animatic, 'spec': a.spec, 'beats': a.beats, 'captures': []}; bad = []
+    later = None
+    if a.later:
+        if not (beats and beats.get('later')): sys.exit('--later needs --beats with a `later` part (the counter or redirect the move leaves behind)')
+        later = float(beats['later'][0].get('seconds') or 2.0)
     srv = golden.serve(); base = 'http://127.0.0.1:%d' % srv.server_address[1]
     async with async_playwright() as pw:
         br = await pw.chromium.launch(**golden.launch_kw())
         for size in sizes:
             for fight in fights:
                 tag = '%dx%d-%s' % (size[0], size[1], fight)
-                cap = await capture(br, base, move, size, fight, spec, dsf=2 if max(size) <= 900 else 1)   # phones at twice their points (their screens are sharper still); the desktop pane as it is
+                cap = await capture(br, base, move, size, fight, spec, dsf=2 if max(size) <= 900 else 1, later=later)   # phones at twice their points (their screens are sharper still); the desktop pane as it is
                 if cap.get('error'): print('FAIL', tag, cap['error']); bad.append(tag); continue
                 res = build(cap, tag, out, beats, a.step, a.animatic, print)
                 for again in (1, 2):   # a capture the test machine stalled on is filmed again, twice at most
                     if not res.get('played') or res.get('real_time'): break
-                    cap = await capture(br, base, move, size, fight, spec, dsf=2 if max(size) <= 900 else 1); res = build(cap, tag, out, beats, a.step, a.animatic, print); res['filmed_again'] = again
+                    cap = await capture(br, base, move, size, fight, spec, dsf=2 if max(size) <= 900 else 1, later=later); res = build(cap, tag, out, beats, a.step, a.animatic, print); res['filmed_again'] = again
                 report['captures'].append(res)
+                if later:
+                    lr = build_later(cap, tag + '-later', out, beats); report['captures'].append(lr)
+                    lok = lr.get('played') and lr.get('real_time') and not lr['errors']
+                    print(('ok   ' if lok else 'FAIL ') + '%s: %s' % (lr['tag'], ('the later moment (%s, %s) filmed at %s frames a second, %d things drawn; aimed: %s' % (lr.get('name'), lr.get('trigger'), lr.get('frames_a_second'), len(lr.get('things', [])), lr.get('aim'))) if lr.get('played') else 'the later moment did not play'), lr['errors'][:2] if lr['errors'] else '', flush=True)
+                    if not lok: bad.append(lr['tag'])
                 if res.get('played') and not a.no_sharp and size == sizes[0] and fight == fights[0]:   # sharp stills of every beat, once, at the first size and fight
                     res['sharp'] = []
                     for n, at, mt, png in await sharp_stills(br, base, move, size, fight, spec, res['beat_clock']):

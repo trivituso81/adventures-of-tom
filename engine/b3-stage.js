@@ -576,7 +576,7 @@ function b3gDrawPink(i,x,y,rot,sq,alpha) {
 function b3gDrawHeld(i,t,e) {
   const s=b3Spot(i.key); if(!s) return;
   const inq=b3gEase(Math.min(1,e/.3)),out=i.dur-e<.25?Math.max(0,(i.dur-e)/.25):1,al=Math.min(inq*1.3,1)*out;
-  const draw=(x,y,flip)=>{ if(!b3gDraw1(i.asset,x,y,drawSz||i.size,e*1000,{alpha:al,flip,blend:i.blend})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(i,x,y,0,1,al); };
+  const draw=(x,y,flip)=>{ if(!b3gDraw1(i.asset,x,y,i.size,e*1000,{alpha:al,flip,blend:i.blend})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(i,x,y,0,1,al); };
   const dir=b3gDir(i.key);   // movebench14: in front of a monster is to its right
   if(i.kind==='place') draw(s.x-(38-(1-inq)*40)*dir,s.base-i.size.h*.5-2,false);
   else if(i.kind==='surround') for(const side of i.pair?[-1,1]:[0]) draw(s.x+side*(26+(1-inq)*40),s.base-i.size.h*.5,side>0);

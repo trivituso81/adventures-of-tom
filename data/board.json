@@ -18208,11 +18208,11 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "next": "Part A shipped (polishloop2a), revised by polishloop2r (counters on the sheets) and polishloop2s (Baggage Blockade rewritten to your Change it note: the overpacking joke). Waits for your four cards t-polish2-blockade2, t-polish2-suitedoor, t-polish2-flightcancel and t-polish2-miler (1 of 4 to 4 of 4). Then Part B: the animatic, the staging made real, the critique loop to a pass or a stop (counter and redirect included), and one reel card.",
+   "next": "Done (polishloop2): the four weak Frequent Fliers went through the animatic and one round of the critique loop; all four STOPPED (lowest: Baggage Blockade 2, Suite Door Slide 3, Flight Canceled 4, Million-Miler Transfer 3). Their staging is made real for free. What they still need is pictures and clips, on t-polish2-vibe. Next for you: the reel t-polish2-reel, the priced card t-polish2-vibe and your two lines t-polish2-voice; they open c-polishloop3.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
-   "after": "t-polish2-blockade2",
+   "after": "t-polish2-reel",
    "prompt": {
     "what": "Runs Tom's four weak Frequent Flier moves through the polish loop: beat sheets for his approval first, then the animatic, free staging and the critique rounds, then one reel card.\nSpends nothing; a paid picture or clip only through a priced Tom card.",
     "before": [
@@ -18286,6 +18286,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Result (polishloop2): Tom said Go on all four sheets. Each move: a draft played as an animatic and scored by a fresh critic (staging lines only), one free change, again; the staging made real in data/moves; one critique round on every line. All four stopped on the stop-loss (polish-loop.md section 10): Blockade lowest 2 (mouth and face: the shrug is a stand-in), Suite Door 3 (placement, the hanger), Flight Canceled 4 (the microphone and his body on the boom; six lines at 7 or more), Million-Miler 3 (car pictures in two styles, his vanish at the start). New: record.py --later films a counter or a redirect; loop.py --animatic; Tom's two Blockade lines wired (computer voice), Zone One on-ly. and the palm, guard and hold clips purged; rule E34 from Tom's 14:36 note; an engine fix (a timed placed or surrounding object crashed the stage drawing). Nothing paid. Cards: t-polish2-reel, t-polish2-vibe, t-polish2-voice; next Claude card c-polishloop3."
     }
    ],
    "chat": {
@@ -19003,6 +19007,135 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-polish2-reel",
+   "title": "Play the Frequent Flier reel and score each move",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "next": "ADMIN > BATTLE LAB > SOLO > TOM > REEL: FREQUENT FLIER, on your Duo unfolded and held sideways, with sound. Tom plays the six moves in order, one a turn, then the fight is yours, so you can play any move again. Score each move out of 10 and say what is wrong with any under 7.\n\n| # | Move | Where it stands | Lowest line in its log |\n|---|---|---|---|\n| 1 | Reserve Card Flex (Basic) | not changed (your favourite, the reference) | 2: L4 mouth, L7 size of the card, L11 code-drawn effects |\n| 2 | Baggage Blockade (Skill 1) | your overpacking design, staged for free; STOPPED | 2: L4 mouth, L5 face. He stands in his idle as a stand-in for the shrug, and his mouth does not move: the shrug and smug pictures and the shrug clip are not made (card t-polish2-vibe). The HEAVY roller stands in for the red suitcase. |\n| 3 | Overweight Bag Bash (Skill 2) | not changed (you curated it) | 5: L2, L3, L8, L10, L11 (the dry run) |\n| 4 | Suite Door Slide (Skill 3) | staged for free; STOPPED | 3: L8 placement, L10 the DO NOT DISTURB hanger is never drawn (doors and hanger are a new picture, card t-polish2-vibe) |\n| 5 | Flight Canceled (Skill 4) | staged for free; STOPPED | 4: L8, the microphone sits below his mouth and his body does nothing on the boom. Best of the four: six lines at 7 or more. |\n| 6 | Million-Miler Transfer (Capstone) | staged for free; STOPPED | 3: L11 the car pictures in two styles, L12 he vanishes at the start. You do not yet see him get out of the car: that needs the open door as its own picture (card t-polish2-vibe). |\n\nStill on the computer voice: I may have overpacked. and See? This is why I pack extra. (card t-polish2-voice).\n\nWhy all four stopped: the loop's stop-loss stops a move when any line under 7 gains nothing two rounds running, and most of what is left is pictures and clips, which the loop may not pay for. What each needs is on card t-polish2-vibe.\n\nThree questions from the dry run of Overweight Bag Bash (it is not changed without your word): (a) with three small monsters the bag hits the upper Mudling and topples onto the lower one, which never reacts: is that fine? (b) In the real fight his pushed-out palms end over Grace's face for about three seconds: should he stand somewhere else? (c) About 1.3 s near the end in which nothing on screen changes: should it be shorter? How to read the scores: the critic put your favourite, Reserve Card Flex, at 2 to 6 (claude/studio/polish-loop.md section 10), so the bar of 7 is read against that reference, not moved; your reel decides whether the critic is right.\n\nYour answer opens c-polishloop3 (the second rounds of these moves).",
+   "blocks": [
+    "c-polishloop3"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+    "opening": "started by c-polishloop2"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop2 (card c-polishloop2): the reel of the Frequent Flier Vibe after the four weak moves went through the polish loop (all four stopped)."
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-vibe",
+   "title": "Frequent Flier: pictures and clips still needed ($1.10)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Starts the Vibe's batch: the picture and clip steps with their prices first, two taps each; Suite Door keeps no doors after the move.",
+    "Your note changes the list or the doors decision before anything is made."
+   ],
+   "next": "Frequent Flier: what the four weak moves still need that costs money. Nothing is made until you say Go; each picture and clip step still asks for your two taps with its price first (the studio buttons).\n\n| Move | What | About |\n|---|---|---|\n| Baggage Blockade | the shrug: two pictures of you in a sheepish shrug, mouth closed and open | $0.08 |\n| Baggage Blockade | the shrug clip: standing into the shrug, 1.5 s, with its matte (played backward for the shrug down) | $0.36 |\n| Baggage Blockade | the smug face for the counter line, mouth closed and open | $0.08 |\n| Baggage Blockade | the red suitcase made again (its body was cut out with the background) | $0.05 |\n| Suite Door Slide | a pair of tall wooden hotel doors with the DO NOT DISTURB hanger painted on the handle | $0.05 |\n| Flight Canceled | two pictures of you leaning to the microphone, mouth closed and open, for Enjoy the terminal and the boom | $0.08 |\n| Million-Miler Transfer | the car's open rear door as its own picture, so you can be seen sliding out from behind it | $0.05 |\n| Million-Miler Transfer | the skid dust cloud | $0.05 |\n| Million-Miler Transfer | the front view of the car painted again to match the side view | $0.05 |\n\nTotal about $0.85, plus a 30 percent redo allowance: about $1.10.\n\nOne decision inside it, Suite Door Slide: your approved sheet says no doors stand after the move, but its later moment has the doors already standing when a monster hits. The game can only show the doors after the hit lands, so today a door pops in late. Go keeps no doors after the move (the door comes in with the hit); write in your note if you want the doors to stay standing for the 2 turns instead. How to read the scores: the critic put your favourite, Reserve Card Flex, at 2 to 6 (claude/studio/polish-loop.md section 10), so the bar of 7 is read against that reference, not moved; your reel decides whether the critic is right.\n\nYour answer opens c-polishloop3 (the second rounds of these moves).",
+   "blocks": [
+    "c-polishloop3"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+    "opening": "started by c-polishloop2"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop2 (card c-polishloop2): the one priced card for the Vibe; a change that needs a new picture or clip is not made by the loop."
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-voice",
+   "title": "Record Tom's two Baggage Blockade lines",
+   "theme": "Voice Clips",
+   "lane": "tom",
+   "col": "up",
+   "ask": "voice",
+   "next": "ADMIN > VOICE LIBRARY: open the two lines with the buttons below and record them the way you recorded Go away and the others: I may have overpacked. (Baggage Blockade, said as one bag drops on each word, the biggest on overpacked) and See? This is why I pack extra. (its counter, smug, as if you have just won an argument about packing). Keep one take each and press Send my takes to Claude. Until then the game says them with the computer voice.\n\nYour answer opens c-polishloop3 (the second rounds of these moves).",
+   "blocks": [
+    "c-polishloop3"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "links": [
+    {
+     "to": "voice",
+     "ids": [
+      "b|tom|I may have overpacked."
+     ],
+     "label": "I may have overpacked."
+    },
+    {
+     "to": "voice",
+     "ids": [
+      "b|tom|See? This is why I pack extra."
+     ],
+     "label": "See? This is why I pack extra."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+    "opening": "started by c-polishloop2"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop2 (card c-polishloop2): your two new lines are in the game, wired to the move and its counter, on the computer voice until recorded; the old Zone One on-ly. take was purged."
+    }
+   ]
+  },
+  {
+   "id": "c-polishloop3",
+   "tag": "polishloop3",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Frequent Flier: reel notes, paid batch, second rounds",
+   "next": "Waits for Tom's three cards t-polish2-reel, t-polish2-vibe and t-polish2-voice. Then: his reel notes into Tom's eye and the sheets, his two takes merged, the Vibe's paid batch by the studio steps (his taps), the four moves wired and back through the critique loop, and two engine fixes the first round found.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "t-polish2-reel",
+   "prompt": {
+    "what": "Takes Tom's reel notes and scores, his two new takes and the Vibe's paid batch, and runs the four Frequent Flier moves back through the polish loop to a PASS or a STOP.\nSpends only through Tom's priced taps.",
+    "before": [
+     "Play the reel and score each move (t-polish2-reel).",
+     "Answer the priced card (t-polish2-vibe).",
+     "Record the two lines (t-polish2-voice)."
+    ],
+    "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
+    "effort": "high (four moves, a paid batch and two engine fixes, all steps written)",
+    "text": "Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 10 and 11 first), claude/animation-studio.md sections 5, 7, 8 and 13, tools/polish/toms-eye.json, the four beat sheets claude/studio/beats/zone_one_blockade.json, suite_door_slide.json, gate_podium_mic_change.json and tarmac_porsche_transfer.json with their logs in claude/studio/polish/, then cards c-polishloop3 and c-polishloop2 in data/board.json and the answers and notes on t-polish2-reel, t-polish2-vibe and t-polish2-voice (history first). Your first push is the commit board: start c-polishloop3. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py before anything else. One screen size only, 951 x 648. First, every note Tom gave on the reel goes into Tom's eye the same day (python3 tools/polish/eye.py add, then table --write), and his scores go into polish-loop.md section 10 beside the critic's (the proof row of section 7: if a move he scores 7 or more was scored under 7 by the critic, or the reverse, write the gap and the rule that would have caught it). A note that changes a design goes back to that move's beat sheet (and a new decide card for it). If Tom's takes of I may have overpacked. and See? This is why I pack extra. arrived (t-polish2-voice), merge them, run tools/clip-bake/lipsync_env.py, and retime the bag drops of Baggage Blockade to his take (one bag on each word, the biggest on overpacked). If t-polish2-vibe is Go: make the batch by claude/animation-studio.md section 5 (pictures, then clips, then matte; each step is a priced studio button with Tom's two taps; a session never runs a paid job itself), then wire each move by section 13 and run the critique loop exactly as polish-loop.md section 5 says (record with --later for Baggage Blockade and Suite Door Slide, loop.py facts, packet, a fresh general-purpose agent as the critic every round, score with --changed, the smallest free change, to PASS or STOP). Suite Door Slide's doors decision is in Tom's answer or note on t-polish2-vibe. Two engine changes the first four found (section 10), each its own build with its test: a lasting thing's `then` whose steps can be timed after the trigger (Baggage Blockade's bag leaves at 0.35 s and lands on the impact at 0.8 s), and the impact frame drawing the monster as a flat cream silhouette (Million-Miler Transfer). Reserve Card Flex and Overweight Bag Bash are changed only with Tom's word. Spend nothing without Tom's taps. Tests: the tests of every file you touch, python3 -I tools/polish/kit_test.py, python3 -I tools/polish/reel_test.py, python3 tools/smoke.py when game data changed, python3 tools/board_check.py. Write the docs/CHANGES.md heading polishloop3, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop2 (card c-polishloop2) after the four moves stopped at round 1 of the polish loop."
+    }
+   ],
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

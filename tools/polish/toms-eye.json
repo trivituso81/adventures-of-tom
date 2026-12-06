@@ -479,6 +479,18 @@
     "move": "Baggage Blockade",
     "words": "im a bit confused about blockade and if it has a counter. ive noticed in the past that you forget to consider counter animations"
    }
+  },
+  {
+   "id": "E34",
+   "line": "L3",
+   "check": "looked",
+   "rule": "When the line drives what appears, each thing lands on its own word and the biggest lands on the punch word, and the gesture under it is understated (a sheepish shrug, not a big sign-language pose).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-05 14:36",
+    "move": "Baggage Blockade",
+    "words": "Main animation: I may have overpacked. One bag drops on each word, with the biggest bag slamming down on overpacked ... Remove the gate-agent palm gesture and replace it with a sheepish shrug or similarly understated gesture"
+   }
   }
  ]
 }

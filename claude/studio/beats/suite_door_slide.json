@@ -222,5 +222,10 @@
    "est": 0.05
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-05 14:39",
+  "words": "Go (Recommended), on card t-polish2-suitedoor, no note"
+ }
 }

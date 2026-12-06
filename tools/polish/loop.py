@@ -7,6 +7,8 @@ One round of a move is: record it (tools/polish/record.py), read the facts, hand
   python3 tools/polish/loop.py score  <move> [--round N] [--dir DIR] --card FILE [--changed "the one thing changed since the round before"]
                                                                           checks the critic's card, gives the verdict (PASS, FIX or STOP) and writes the round into claude/studio/polish/<move>.json and .md
   python3 tools/polish/loop.py status <move>                              the log so far
+  --animatic (packet and score, polishloop2): the animatic's gate (polish-loop.md section 4): the card holds only the lines stand-ins can show (L1, L2, L3, L7, L8, L9, L10),
+             the folder defaults to tools/shots/polish/<move>/animatic-<N>, and the round is logged apart (`animatic` in the log) from the critique loop's rounds
 
 The bar and the number of rounds are in tools/polish/toms-eye.json (bar 7, 4 rounds). PASS: every line is at the bar or over. STOP: the last round is used up, or the same line is under the
 bar two rounds running with no gain (the stop-loss: say what is going wrong, do not try a third time). A measurement flags; it never fails a move by itself."""
@@ -14,7 +16,8 @@ import argparse, datetime, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
 import eye, beatsheet
 LOGS = os.path.join(ROOT, 'claude', 'studio', 'polish'); CODE_DRAWN = ('rings', 'poof', 'ribbon', 'heart')
-def round_dir(a): return a.dir or os.path.join(ROOT, 'tools', 'shots', 'polish', a.move, 'r%d' % a.round)
+ANIMATIC_LINES = ('L1', 'L2', 'L3', 'L7', 'L8', 'L9', 'L10')   # polish-loop.md section 4: faces, the mouth, paint and joins are not scored on an animatic
+def round_dir(a): return a.dir or os.path.join(ROOT, 'tools', 'shots', 'polish', a.move, ('animatic-%d' if getattr(a, 'animatic', False) else 'r%d') % a.round)
 def move_file(move): return os.path.join(ROOT, 'data', 'moves', 'move-' + move.replace('_', '-') + '.json')
 def slot_of(move):
     for f in sorted(os.listdir(os.path.join(ROOT, 'data'))):
@@ -44,10 +47,11 @@ def facts(a):
             flag('E15', not bad, 'no hold or slow motion while the line is spoken' if not bad else 'inside the spoken line: ' + '; '.join(bad))
     # the length
     if slot in beatsheet.LENGTH:
-        L = beatsheet.LENGTH[slot]; secs = [c['on_screen_seconds'] for c in caps]
+        L = beatsheet.LENGTH[slot]; secs = [c['on_screen_seconds'] for c in caps if not c.get('later')]
         if secs: flag('E24', all(abs(s - L) <= .12 for s in secs), 'on screen %s s; a %s is %.1f s' % (', '.join('%.2f' % s for s in secs), beatsheet.SLOT[slot], L))
     # the things
-    want = {T['asset']: T for T in (B or {}).get('things', []) if T.get('asset')}
+    want_move = {T['asset']: T for T in (B or {}).get('things', []) if T.get('asset')}
+    want_later = {T['asset']: T for T in (((B or {}).get('later') or [{}])[0].get('things') or []) if T.get('asset')}   # polishloop2: a later capture is held to the later moment's things
     objs = {}   # a placeholder is drawn under its object's name, a picture under its asset key: both lead to the sheet's thing
     if spec:
         L_ = spec.get('live') or spec
@@ -55,7 +59,8 @@ def facts(a):
             for k, v in O.items(): objs[str(v.get('name') or k)[:18]] = k
     for c in caps:
         for t in c['things']: t['thing'] = objs.get(t['thing'], t['thing']) if t.get('placeholder') else t['thing']
-        got = {t['thing']: t for t in c['things']}; tag = c['tag']
+        got = {t['thing']: t for t in c['things']}; tag = c['tag']; want = want_later if c.get('later') else want_move
+        if c.get('later'): flag('E33', True, '%s: the later moment (%s) was set off by a %s beat and filmed at %s frames a second' % (tag, c.get('name'), c.get('trigger'), c.get('frames_a_second')))
         for k, T in want.items():
             t = got.get(k)
             if not t: flag('E11', False, '%s: %s (%s) was never drawn' % (tag, T['name'], k)); continue
@@ -66,7 +71,7 @@ def facts(a):
             if T.get('key') and t['height_share_of_mover'] < .5: flag('E04', False, '%s: %s is %.2f of the mover (%.0f px on this screen); a thing the move is about is at least half' % (tag, name, t['height_share_of_mover'], t['height_on_screen_px']))
             if t['seconds_behind_a_panel'] > .3: flag('E28', False, '%s: %s is behind a panel (%s) for %.2f s, at worst %d percent of it' % (tag, name, t['panel'], t['seconds_behind_a_panel'], round(t['worst_cover'] * 100)))
             if t['seconds_cut_by_screen_edge'] > .6: flag('E11', None, '%s: %s is cut by the screen edge for %.2f s (an entry or exit from off screen counts; look at the strip)' % (tag, name, t['seconds_cut_by_screen_edge']))
-            if not T.get('flight') and not t['thing'].startswith('paint:') and t['to'] - t['from'] < 1.0: flag('E08', None, '%s: %s is on screen %.2f s' % (tag, name, t['to'] - t['from']))
+            if not c.get('later') and not T.get('flight') and not t['thing'].startswith('paint:') and t['to'] - t['from'] < 1.0: flag('E08', None, '%s: %s is on screen %.2f s' % (tag, name, t['to'] - t['from']))
     if not any(o['rule'] == 'E28' for o in out) and caps: flag('E28', True, 'nothing the game drew was behind a panel for more than 0.3 s')
     json.dump({'move': a.move, 'round': a.round, 'slot': slot, 'facts': out}, open(os.path.join(D, 'facts.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     md = ['# Measured facts: %s, round %d' % (a.move, a.round), '', 'A measurement flags. It never fails a line by itself: look at the frame it points to.', '', '| Rule | | What was measured |', '|---|---|---|']
@@ -97,33 +102,48 @@ The lines and the rules behind each are in `card.json` (the rules' full text is 
 Pictures (in the folder above this one):
 {files}
 """
+ANIMATIC_NOTE = """
+This round is an ANIMATIC: the staging is judged before anything more is made. A pink dashed box marked NOT FINAL stands for a picture not made yet; judge its size, place, layer and path as if it were the picture. The card holds only the lines an animatic can show (what reads, the joke, timing, sizes, placement, in front and behind, staying in view). Faces, the mouth, the painted look and the joins between clips are not scored here.
+"""
 def packet(a):
     D = round_dir(a); rep = json.load(open(os.path.join(D, 'report.json'), encoding='utf-8')); B = sheet_of(a.move); E = eye.load(); slot = (B or {}).get('slot') or slot_of(a.move)
     if not os.path.exists(os.path.join(D, 'facts.md')): facts(a)
     P = os.path.join(D, 'packet'); os.makedirs(P, exist_ok=True); caps = [c for c in rep['captures'] if c.get('played')]
     if not caps: sys.exit('no capture played: record the move first')
+    lat = [c for c in caps if c.get('later')]
     first = caps[0]['tag'].split('-')[0]; full = [c for c in caps if c['tag'].startswith(first)]; files = []   # every fight of the first size (951 x 648, the one size the loop judges) gets its whole strips
     for c in caps:
         if c in full: files += ['- %s: the whole move as frames, %s' % (os.path.basename(f), c['tag']) for f in c['strips']]
         files += ['- %s: sharp still at %.2f s, %s' % (os.path.basename(s['file']), s['at'], c['tag']) for s in c.get('sharp', [])]
         if c not in full: files += ['- %s: beat at %.2f s, %s' % (os.path.basename(b['file']), b['at'], c['tag']) for b in c['beats']]
     name = (B or {}).get('name') or a.move; who = ((B or {}).get('who') or caps[0].get('mover') or 'the mover').capitalize()
+    if lat: files.append('\nPictures whose names end in -later show the moment this move leaves behind for later in the fight (the "Later in the fight" part of sheet.md): a monster hits while the move\'s effect holds, and second 0 is the hit landing. Judge it on the same card, with the move: a line is only as high as the weaker of the two.')
     open(os.path.join(P, 'brief.md'), 'w', encoding='utf-8').write(BRIEF.format(name=name, who=who, slotname=beatsheet.SLOT.get(slot, 'move'), round=a.round, first=full[0]['tag'], bar=E['bar'], files='\n'.join(files)))
     open(os.path.join(P, 'sheet.md'), 'w', encoding='utf-8').write((beatsheet.words(B) if B else 'No beat sheet exists for this move. Judge it as a %s: %s seconds on screen.' % (beatsheet.SLOT.get(slot, 'move'), beatsheet.LENGTH.get(slot, '?'))) + '\n')
     open(os.path.join(P, 'facts.md'), 'w', encoding='utf-8').write(open(os.path.join(D, 'facts.md'), encoding='utf-8').read())
     open(os.path.join(P, 'rules.md'), 'w', encoding='utf-8').write('# The rules behind the lines\n\n' + '\n'.join('- %s (%s): %s' % (r['id'], r['line'], r['rule']) for r in E['rules']) + '\n')
-    json.dump(eye.card(E, slot), open(os.path.join(P, 'card.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    C = eye.card(E, slot)
+    if getattr(a, 'animatic', False):
+        C['lines'] = [l for l in C['lines'] if l['id'] in ANIMATIC_LINES]
+        open(os.path.join(P, 'brief.md'), 'a', encoding='utf-8').write(ANIMATIC_NOTE)
+    json.dump(C, open(os.path.join(P, 'card.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print('packet:', P); print('pictures for the critic: %d' % len(files)); return P
 def log_path(move, ext): return os.path.join(LOGS, move + ext)
 def load_log(move):
     p = log_path(move, '.json'); return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'move': move, 'rounds': []}
 def render(log, E):
     names = {l['id']: l['name'] for l in E['lines']}; o = ['# Polish log: %s' % log['move'], '', 'Written by tools/polish/loop.py score. One row per round of the critique loop (claude/studio/polish-loop.md section 5). Bar: every line %d or more.' % E['bar'], '']
-    ids = [l['id'] for l in E['lines'] if any(l['id'] in r['scores'] for r in log['rounds'])]
-    o += ['| Round | When | Changed before it | ' + ' | '.join(ids) + ' | Lowest | Verdict |', '|---|---|---|' + '---|' * len(ids) + '---|---|']
-    for r in log['rounds']: o.append('| %d | %s | %s | %s | %s | %s |' % (r['round'], r['when'], (r.get('changed') or 'first recording').replace('|', '/'), ' | '.join(str(r['scores'].get(i, '')) for i in ids), r['lowest'], r['verdict']))
-    for r in log['rounds']:
-        o += ['', '## Round %d (%s): %s' % (r['round'], r['when'], r['verdict']), '', 'The critic saw: %s' % r.get('saw', ''), '']
+    for key, title in (('animatic', 'Animatic'), ('rounds', 'Round')):
+        rs = log.get(key) or []
+        if not rs: continue
+        ids = [l['id'] for l in E['lines'] if any(l['id'] in r['scores'] for r in rs)]
+        if key == 'animatic': o += ['The animatic (section 4): the staging lines only, before the staging was made real.', '']
+        elif log.get('animatic'): o += ['The critique loop (section 5): every line, on the move as it plays in the game.', '']
+        o += ['| %s | When | Changed before it | ' % title + ' | '.join(ids) + ' | Lowest | Verdict |', '|---|---|---|' + '---|' * len(ids) + '---|---|']
+        for r in rs: o.append('| %d | %s | %s | %s | %s | %s |' % (r['round'], r['when'], (r.get('changed') or 'first recording').replace('|', '/'), ' | '.join(str(r['scores'].get(i, '')) for i in ids), r['lowest'], r['verdict']))
+        o.append('')
+    for r in [dict(x, _t='Animatic') for x in log.get('animatic') or []] + [dict(x, _t='Round') for x in log['rounds']]:
+        o += ['', '## %s %d (%s): %s' % (r['_t'], r['round'], r['when'], r['verdict']), '', 'The critic saw: %s' % r.get('saw', ''), '']
         low = [l for l in r['lines'] if l['score'] < E['bar']]
         if low: o += ['| Line | Score | Frame | Why | Fix |', '|---|---|---|---|---|'] + ['| %s %s | %d | %s at %s s | %s | %s |' % (l['id'], names.get(l['id'], ''), l['score'], l['frame'], l.get('second'), l['why'].replace('|', '/'), (l.get('fix') or '').replace('|', '/')) for l in low]
         else: o.append('Every line is at the bar or over.')
@@ -131,6 +151,8 @@ def render(log, E):
     return '\n'.join(o) + '\n'
 def score(a):
     D = round_dir(a); E = eye.load(); C = json.load(open(a.card, encoding='utf-8')); slot = (sheet_of(a.move) or {}).get('slot') or slot_of(a.move); want = [l['id'] for l in E['lines'] if not l.get('only') or l['only'] == slot]; errs = []
+    ani = bool(getattr(a, 'animatic', False)); key = 'animatic' if ani else 'rounds'
+    if ani: want = [i for i in want if i in ANIMATIC_LINES]
     got = {l.get('id'): l for l in C.get('lines', [])}
     if len(str(C.get('saw', ''))) < 20: errs.append('saw: the one sentence of what the critic saw before reading the sheet')
     for i in want:
@@ -142,31 +164,32 @@ def score(a):
         if isinstance(l.get('score'), int) and l['score'] < E['bar'] and len(str(l.get('fix', ''))) < 10: errs.append(i + ': a score under the bar names its fix')
     if a.round > 1 and not a.changed: errs.append('--changed: from round 2 on, say the ONE thing changed since the round before (the smallest change)')
     if errs: print('the card is not whole:'); [print('  ' + e) for e in errs]; sys.exit(2)
-    log = load_log(a.move); log['rounds'] = [r for r in log['rounds'] if r['round'] < a.round]; prev = log['rounds'][-1] if log['rounds'] else None
+    log = load_log(a.move); log[key] = [r for r in log.get(key, []) if r['round'] < a.round]; prev = log[key][-1] if log[key] else None
+    if not ani and prev is None and log.get('animatic'): prev = log['animatic'][-1]   # polishloop2: the critique loop's first round follows the animatic's last, so a staging line that gained nothing since it stops too
     scores = {i: got[i]['score'] for i in want}; lowest = min(scores.values()); under = [i for i in want if scores[i] < E['bar']]; verdict = 'PASS' if not under else 'FIX'; why = None
     if under and prev:
         stuck = [i for i in under if i in prev['scores'] and prev['scores'][i] < E['bar'] and scores[i] <= prev['scores'][i]]
         if stuck: verdict = 'STOP'; why = 'stop-loss: %s under the bar two rounds running with no gain (%s). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom\'s word).' % (', '.join(stuck), ', '.join('%s %d then %d' % (i, prev['scores'][i], scores[i]) for i in stuck))
-    if under and verdict == 'FIX' and a.round >= E['rounds']: verdict = 'STOP'; why = 'round %d of %d is used up and %s is still under the bar. Stop and say why.' % (a.round, E['rounds'], ', '.join(under))
+    if under and verdict == 'FIX' and a.round >= E['rounds'] and not ani: verdict = 'STOP'; why = 'round %d of %d is used up and %s is still under the bar. Stop and say why.' % (a.round, E['rounds'], ', '.join(under))
     R = {'round': a.round, 'when': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'changed': a.changed, 'saw': C['saw'], 'scores': scores, 'lowest': lowest, 'verdict': verdict, 'why_stop': why,
          'lines': [{'id': i, 'score': got[i]['score'], 'frame': os.path.basename(str(got[i]['frame'])), 'second': got[i].get('second'), 'why': got[i]['why'], 'fix': got[i].get('fix', '')} for i in want]}
-    log['rounds'].append(R); os.makedirs(LOGS, exist_ok=True)
+    log[key].append(R); os.makedirs(LOGS, exist_ok=True)
     open(log_path(a.move, '.json'), 'w', encoding='utf-8').write(json.dumps(log, indent=1, ensure_ascii=False) + '\n'); open(log_path(a.move, '.md'), 'w', encoding='utf-8').write(render(log, E))
     # the one picture the repo keeps: the beats page of this round's first capture, when the move passes or stops (earlier ones are removed)
     try:
         import glob, shutil
         src = sorted(glob.glob(os.path.join(D, '*-beats-sheet.jpg')))
-        if src and verdict in ('PASS', 'STOP'):
+        if src and verdict in ('PASS', 'STOP') and not ani:
             for old_ in glob.glob(log_path(a.move, '-r*.jpg')): os.remove(old_)
             shutil.copyfile(src[0], log_path(a.move, '-r%d.jpg' % a.round)); print('kept:', os.path.relpath(log_path(a.move, '-r%d.jpg' % a.round), ROOT))
     except Exception as ex: print('the beats page was not kept:', ex)
-    print('round %d: %s (lowest %d, bar %d)' % (a.round, verdict, lowest, E['bar']))
+    print('%sround %d: %s (lowest %d, bar %d)' % ('animatic ' if ani else '', a.round, verdict, lowest, E['bar']))
     for i in under: print('  %s %d: %s  FIX: %s' % (i, scores[i], got[i]['why'], got[i].get('fix', '')))
     if why: print('  ' + why)
-    if verdict == 'PASS': print('  every line is at the bar: the move may go on Tom\'s reel.')
+    if verdict == 'PASS': print('  every staging line is at the bar: the staging may be made real.' if ani else '  every line is at the bar: the move may go on Tom\'s reel.')
     print('log:', os.path.relpath(log_path(a.move, '.md'), ROOT)); return verdict
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['facts', 'packet', 'score', 'status']); ap.add_argument('move'); ap.add_argument('--round', type=int, default=1); ap.add_argument('--dir'); ap.add_argument('--card'); ap.add_argument('--changed')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['facts', 'packet', 'score', 'status']); ap.add_argument('move'); ap.add_argument('--round', type=int, default=1); ap.add_argument('--dir'); ap.add_argument('--card'); ap.add_argument('--changed'); ap.add_argument('--animatic', action='store_true')
     a = ap.parse_args(); a.move = a.move.replace('move:', '')
     if a.cmd == 'facts': facts(a)
     elif a.cmd == 'packet': packet(a)
@@ -174,5 +197,5 @@ def main():
         if not a.card: sys.exit('score needs --card FILE (the critic\'s filled card.json)')
         score(a)
     else:
-        log = load_log(a.move); print(render(log, eye.load()) if log['rounds'] else 'no round logged for ' + a.move)
+        log = load_log(a.move); print(render(log, eye.load()) if log['rounds'] or log.get('animatic') else 'no round logged for ' + a.move)
 if __name__ == '__main__': main()

@@ -268,5 +268,10 @@
    "est": 0.08
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-05 14:46",
+  "words": "Go (Recommended), on card t-polish2-blockade2, no note"
+ }
 }

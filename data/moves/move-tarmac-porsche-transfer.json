@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tarmac_porsche_transfer",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "tom_mmt_out",
@@ -96,14 +96,14 @@
   "effects": [],
   "assembly": {
    "assembling": true,
-   "budget": 10.0,
+   "budget": 9.75,
    "parts": [
     {
      "id": "out",
      "clip": "tom_mmt_out",
      "budget": 1.3,
      "at": "home",
-     "start": 4.8,
+     "start": 4.75,
      "marks": {
       "go": {
        "f": 0
@@ -116,24 +116,24 @@
     {
      "id": "talk",
      "clip": "tom_mmt_talk",
-     "budget": 3.1,
+     "budget": 2.9,
      "at": "home",
      "marks": {
       "go": {
        "f": 0
       },
       "say": {
-       "f": 0.0968
+       "f": 0.1103
       },
       "turn": {
-       "f": 0.7742
+       "f": 0.7586
       }
      },
      "pad": 0,
      "lipsync": {
       "line": "tom|Million Miler coming through.",
       "sec": 2.0,
-      "hold": 3.1,
+      "hold": 2.9,
       "toggle": 0.1,
       "windows": [
        [
@@ -202,15 +202,21 @@
     "steps": [
      {
       "at": 0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.5
+     },
+     {
+      "at": 0,
       "do": "dim",
-      "amount": 0.6,
+      "amount": 0.3,
       "in": 0.4
      },
      {
       "at": 0,
       "do": "wash",
       "rgb": "255,214,130",
-      "amount": 0.28,
+      "amount": 0.3,
       "in": 0.5
      },
      {
@@ -231,30 +237,30 @@
       "asset": "tom/porschefront",
       "home": true,
       "rest": [
-       14,
+       123.0,
        10
       ],
       "keys": [
        {
         "t": 0,
-        "x": 70,
-        "y": 46,
-        "sx": 0.3,
-        "sy": 0.3,
+        "x": -40,
+        "y": 60,
+        "sx": 0.4,
+        "sy": 0.4,
         "a": 0
        },
        {
-        "t": 0.12,
-        "x": 66.5,
-        "y": 43.699999999999996,
-        "sx": 0.33,
-        "sy": 0.33,
+        "t": 0.08,
+        "x": -38,
+        "y": 57,
+        "sx": 0.42,
+        "sy": 0.42,
         "a": 1,
         "ease": "lin"
        },
        {
-        "t": 1.15,
-        "x": 6,
+        "t": 1.2,
+        "x": 4,
         "y": 2,
         "sx": 1,
         "sy": 1,
@@ -262,20 +268,20 @@
         "ease": "in"
        },
        {
-        "t": 1.27,
+        "t": 1.32,
         "x": -4,
         "y": 0,
-        "rot": -7,
+        "rot": -8,
         "sx": 1,
         "sy": 1,
         "a": 1,
         "ease": "out"
        },
        {
-        "t": 1.33,
+        "t": 1.4,
         "x": -6,
         "y": 0,
-        "rot": -8,
+        "rot": -9,
         "sx": 1,
         "sy": 1,
         "a": 0,
@@ -290,12 +296,12 @@
      },
      {
       "id": "side",
-      "at": 2.08,
+      "at": 2.1,
       "do": "roll",
       "asset": "tom/porsche",
       "home": true,
       "rest": [
-       14,
+       123.0,
        10
       ],
       "keys": [
@@ -303,14 +309,14 @@
         "t": 0,
         "x": -22,
         "y": 0,
-        "rot": 3,
+        "rot": 4,
         "a": 0
        },
        {
-        "t": 0.06,
-        "x": -18,
+        "t": 0.1,
+        "x": -16,
         "y": 0,
-        "rot": 2.5,
+        "rot": 3,
         "a": 1,
         "ease": "lin"
        },
@@ -323,7 +329,7 @@
         "ease": "out"
        },
        {
-        "t": 0.52,
+        "t": 0.5,
         "x": 0,
         "y": 0,
         "rot": 0,
@@ -331,7 +337,7 @@
         "ease": "smooth"
        },
        {
-        "t": 1.72,
+        "t": 2.07,
         "x": 0,
         "y": 0,
         "rot": 0,
@@ -339,7 +345,7 @@
         "ease": "lin"
        },
        {
-        "t": 1.73,
+        "t": 2.1,
         "x": 0,
         "y": 0,
         "rot": 0,
@@ -361,9 +367,10 @@
      {
       "at": 2.55,
       "do": "shake",
-      "amp": 2,
+      "amp": 3,
       "dur": 0.2,
-      "axis": "x"
+      "axis": "x",
+      "curve": "jolt"
      },
      {
       "id": "stairs",
@@ -373,30 +380,30 @@
       "on": "foes_body",
       "front": true,
       "rest": [
-       80,
-       -18
+       62,
+       -34
       ],
       "keys": [
        {
         "t": 0,
-        "x": 260,
-        "y": 70,
-        "rot": -24,
+        "x": 120,
+        "y": 170,
+        "rot": -20,
         "a": 1
        },
        {
-        "t": 0.55,
-        "x": 20,
-        "y": 70,
-        "rot": -24,
+        "t": 0.4,
+        "x": 30,
+        "y": 44,
+        "rot": -12,
         "a": 1,
         "ease": "out"
        },
        {
         "t": 0.8,
-        "x": 6,
-        "y": 62,
-        "rot": -26,
+        "x": 10,
+        "y": 38,
+        "rot": -10,
         "a": 1,
         "ease": "smooth"
        },
@@ -435,9 +442,10 @@
       "do": "roll",
       "asset": "tom/airstairs",
       "on": "foes_body",
+      "front": true,
       "rest": [
-       80,
-       -18
+       62,
+       -34
       ],
       "keys": [
        {
@@ -465,7 +473,7 @@
         "ease": "in"
        },
        {
-        "t": 6.2299999999999995,
+        "t": 5.93,
         "x": 0,
         "y": 0,
         "rot": 0,
@@ -473,7 +481,7 @@
         "ease": "lin"
        },
        {
-        "t": 6.38,
+        "t": 6.08,
         "x": 0,
         "y": 0,
         "rot": 0,
@@ -489,22 +497,38 @@
      },
      {
       "at": 3.6,
-      "do": "freeze",
-      "ms": 110,
-      "for_hit": 1
+      "do": "impact",
+      "frames": 2,
+      "style": "invert"
      },
      {
       "at": 3.6,
-      "do": "flash",
-      "color": "#ffffff",
-      "dur": 0.18
+      "do": "punch",
+      "zoom": 1.14,
+      "on": "targets",
+      "in": 0.08,
+      "hold": 0.3,
+      "out": 0.4
      },
      {
       "at": 3.6,
       "do": "shake",
       "amp": 9,
-      "dur": 0.45,
-      "axis": "y"
+      "dur": 0.6,
+      "axis": "y",
+      "curve": "rumble"
+     },
+     {
+      "at": 3.62,
+      "do": "slow",
+      "rate": 0.5,
+      "sec": 0.5
+     },
+     {
+      "at": 3.6,
+      "do": "freeze",
+      "ms": 110,
+      "for_hit": 1
      },
      {
       "at": 3.6,
@@ -528,13 +552,13 @@
      },
      {
       "id": "carpet",
-      "at": 3.8,
+      "at": 4.15,
       "do": "roll",
       "asset": "tom/redcarpet",
       "home": true,
       "rest": [
-       274,
-       0
+       115.0,
+       2
       ],
       "keys": [
        {
@@ -546,7 +570,7 @@
         "sy": 0.5
        },
        {
-        "t": 0.8,
+        "t": 0.55,
         "x": 0,
         "y": 0,
         "a": 1,
@@ -555,7 +579,7 @@
         "ease": "smooth"
        },
        {
-        "t": 6.05,
+        "t": 5.4,
         "x": 0,
         "y": 0,
         "a": 1,
@@ -564,7 +588,7 @@
         "ease": "lin"
        },
        {
-        "t": 6.2,
+        "t": 5.55,
         "x": 0,
         "y": 0,
         "a": 0,
@@ -575,51 +599,18 @@
       ]
      },
      {
-      "id": "side2",
-      "at": 3.8,
-      "do": "roll",
-      "asset": "tom/porsche",
-      "home": true,
-      "rest": [
-       14,
-       10
-      ],
-      "keys": [
-       {
-        "t": 0,
-        "x": 0,
-        "y": 0,
-        "a": 1
-       },
-       {
-        "t": 0.6,
-        "x": 0,
-        "y": 0,
-        "a": 1,
-        "ease": "lin"
-       },
-       {
-        "t": 0.66,
-        "x": 0,
-        "y": 0,
-        "a": 0,
-        "ease": "lin"
-       }
-      ]
-     },
-     {
-      "at": 3.82,
+      "at": 4.15,
       "do": "sfx",
       "sfx": "slideWhistle"
      },
      {
       "id": "door",
-      "at": 4.4,
+      "at": 4.15,
       "do": "roll",
       "asset": "tom/porscheopen",
       "home": true,
       "rest": [
-       14,
+       123.0,
        10
       ],
       "keys": [
@@ -637,7 +628,7 @@
         "ease": "lin"
        },
        {
-        "t": 5.449999999999999,
+        "t": 5.45,
         "x": 0,
         "y": 0,
         "a": 1,
@@ -653,20 +644,35 @@
       ]
      },
      {
-      "at": 4.4,
+      "at": 4.15,
       "do": "sfx",
       "sfx": "doorOut"
      },
      {
-      "at": 4.75,
+      "at": 4.7,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.12
+     },
+     {
+      "at": 4.72,
       "do": "stepout",
-      "px": 0,
+      "px": 94.0,
       "in": 0.05
      },
      {
       "at": "out.go",
       "do": "sfx",
       "sfx": "step"
+     },
+     {
+      "at": 5.75,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "self",
+      "in": 0.12,
+      "hold": 0.3,
+      "out": 0.3
      },
      {
       "at": "talk.say",
@@ -697,22 +703,34 @@
       "sfx": "grumpTaunt"
      },
      {
-      "at": 9.4,
+      "at": 8.95,
+      "do": "takeover",
+      "end": true,
+      "out": 0.4
+     },
+     {
+      "at": 8.95,
       "do": "dim",
       "amount": 0,
       "out": 0.45
      },
      {
-      "at": 9.4,
+      "at": 8.95,
       "do": "wash",
       "amount": 0,
       "in": 0.45
      },
      {
-      "at": 9.85,
+      "at": 9.6,
       "do": "flash",
       "color": "#ffffff",
       "dur": 0.15
+     },
+     {
+      "at": 9.62,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.05
      }
     ],
     "objects": {
@@ -721,7 +739,7 @@
       "kind": "prop",
       "bg": "magentafill",
       "size": {
-       "sw": 0.4
+       "sw": 0.26
       },
       "entry": "stage-tom-porsche",
       "prompt": "tools/art-library/prompts/stage-tom-porsche-v1.txt"
@@ -731,7 +749,7 @@
       "kind": "prop",
       "bg": "magentafill",
       "size": {
-       "sw": 0.33
+       "sw": 0.26
       },
       "entry": "stage-tom-porschefront",
       "words": "the same black Porsche SUV seen from a three-quarter front view, headlights on, wheels turned left",
@@ -747,7 +765,7 @@
       "kind": "prop",
       "bg": "magentafill",
       "size": {
-       "sw": 0.4
+       "sw": 0.26
       },
       "entry": "stage-tom-porscheopen",
       "words": "the same black Porsche SUV from the side, facing left, the rear door nearest the viewer swung wide open",
@@ -776,7 +794,7 @@
       "kind": "prop",
       "bg": "flatkey",
       "size": {
-       "sw": 1.0
+       "sw": 0.21
       },
       "entry": "stage-tom-redcarpet",
       "words": "a long straight red carpet runner with gold trim, laid flat, seen from the side and a little above",
@@ -861,6 +879,12 @@
    "at": "2026-12-05T12:00:00Z",
    "by": "claude",
    "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-05T15:42:12-08:00",
+   "by": "claude",
+   "what": "c-polishloop2 Part B (Tom's design, sheet approved 12-05 14:48): the postmortem's four staging changes and a takeover, from the animatic (claude/studio/polish/tarmac_porsche_transfer.md). The takeover (bars 0.12) from 0 to 8.95 s with a softer dim (0.3); the car comes from the far field bigger and faster (0.4 to 1.0 of its size) and stops side-on in the open ground between the family and the monsters (rest 123 rows, the three car pictures at sw 0.26); the stairs swing in from the top left lower on screen and slam onto the monsters at 3.6 s with an impact frame, a punch, a rumble and a half-second slow motion (0.5 rate); the carpet (sw 0.21) runs from the stairs' foot to the open rear door; Tom appears at the door on the carpet behind a 0.12 s white flash at 4.7 s (he cannot yet be seen getting out: that needs the door as its own picture, on the Vibe card), a punch on his face at 5.75 s before the line; the talk hold is 2.9 s (the line at 6.37 s clock, the monsters turn at 8.25 s); the takeover ends at 8.95 s; a white flash at 9.6 s takes him home. 10.0 s on screen after the banner. No picture, clip or line changed."
   }
  ]
 }

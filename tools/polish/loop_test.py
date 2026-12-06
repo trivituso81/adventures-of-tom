@@ -78,4 +78,15 @@ c = copy.deepcopy(blank); c['saw'] = 'x'; p = os.path.join(tmp, 'bad.json'); jso
 try: loop.score(a); r = 'ran'
 except SystemExit as ex: r = 'EXIT %s' % ex.code
 check('S8 a card with no scores is refused', r == 'EXIT 2', r)
+# the animatic's gate (polishloop2): only the staging lines, logged apart from the rounds
+loop.LOGS = os.path.join(tmp, 'logs3'); a.animatic = True; a.round = 1; a.dir = D; a.changed = None
+P2 = loop.packet(a); blank2 = json.load(open(os.path.join(P2, 'card.json')))
+check('S9 an animatic card holds only L1, L2, L3, L7, L8, L9 and L10, and its brief says it is an animatic', [l['id'] for l in blank2['lines']] == list(loop.ANIMATIC_LINES) and 'ANIMATIC' in open(os.path.join(P2, 'brief.md')).read(), [l['id'] for l in blank2['lines']])
+blank_keep = blank; blank = blank2
+r1 = run(1, {'L7': 5}); a.animatic = True; r2 = run(2, {}, 'the bag is 0.2 taller')
+lg = json.load(open(os.path.join(tmp, 'logs3', 'overhead_bin_bag_bash.json')))
+check('S10 the animatic is FIX then PASS, logged under animatic with no critique round, and the log shows it', r1 == 'FIX' and r2 == 'PASS' and len(lg.get('animatic', [])) == 2 and lg['rounds'] == [] and '## Animatic 2' in open(os.path.join(tmp, 'logs3', 'overhead_bin_bag_bash.md')).read(), (r1, r2, lg.get('rounds')))
+a.animatic = False; blank = blank_keep
+loop.LOGS = os.path.join(tmp, 'logs4'); a.animatic = True; run(1, {'L7': 5}); run(2, {'L7': 6}, 'x'); a.animatic = False; blank = blank_keep
+check('S12 a staging line still at 6 in round 1 after the animatic\'s 6 is a STOP', run(1, {'L7': 6}) == 'STOP')
 print('FAILS:', fails); sys.exit(1 if fails else 0)

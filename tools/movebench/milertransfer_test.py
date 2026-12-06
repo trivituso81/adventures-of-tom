@@ -47,33 +47,36 @@ for p in P['parts']:
     pb = [q for q in parts if q['id'] == p['id']][0]
     dur = max(p['dur'], pb['budget'] if p['id'] == 'talk' else 0)
     s = max(t, p['start']); t = s + dur + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-for (pid, s, e), (wid, ws, we) in zip(plan, [('out', 4.8, 6.1), ('talk', 6.1, 9.2), ('lower', 9.2, 10.0)]):
+for (pid, s, e), (wid, ws, we) in zip(plan, [('out', 4.75, 6.05), ('talk', 6.05, 8.95), ('lower', 8.95, 9.75)]):   # polishloop2: the beat sheet's seconds; the half-second slow motion adds 0.25 s on screen
     check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (wid, ws, we, s, e), pid == wid and abs(s - ws) <= .005 and abs(e - we) <= .005, (pid, s, e))
-check('the total is 10.000 s after the banner (plus or minus 0.002): %.4f' % t, abs(t - 10.0) <= .002)
-check('the move budget in the file is 10.0 s and no run in or run home', spec['live']['timing']['budget'] == 10.0 and A['budget'] == 10.0 and T.get('approach') == 'stay' and not T.get('approachSec') and not T.get('returnSec') and T.get('settle') == 0)
+check('the clock total is 9.750 s after the banner, 10.0 s on screen with the slow motion (plus or minus 0.002): %.4f' % t, abs(t - 9.75) <= .002)
+check('one slow motion: rate 0.5 for 0.5 s at 3.62 s, as the stairs crush down', [(x['at'], x['rate'], x['sec']) for x in steps if x['do'] == 'slow'] == [(3.62, 0.5, 0.5)])
+check('the takeover runs from 0 s and ends at 8.95 s', [(x['at'], bool(x.get('end'))) for x in steps if x['do'] == 'takeover'] == [(0, False), (8.95, True)])
+check('the move budget in the file is 10.0 s and no run in or run home', spec['live']['timing']['budget'] == 10.0 and A['budget'] == 9.75 and T.get('approach') == 'stay' and not T.get('approachSec') and not T.get('returnSec') and T.get('settle') == 0)
 sid = {s.get('id'): s for s in steps if s.get('id')}
 def st(do, at): return [s for s in steps if s['do'] == do and s.get('at') == at]
 check('state 1, back away 0 to 0.80: a stepout that backs off to the right (negative px) over 0.80 s at 0', any(s['px'] < -200 and abs(s['in'] - .8) < 1e-9 for s in st('stepout', 0)), st('stepout', 0))
-check('state 2, car 0.80 to 2.60: the three-quarter front car from 0.80, the side car from 2.08 settles at 2.60', sid['car']['at'] == .8 and sid['car']['asset'] == 'tom/porschefront' and sid['side']['at'] == 2.08 and abs(sid['side']['at'] + sid['side']['keys'][3]['t'] - 2.6) < 1e-9)
+check('state 2, car 0.80 to 2.60: the three-quarter front car from 0.80, the side car from 2.08 settles at 2.60', sid['car']['at'] == .8 and sid['car']['asset'] == 'tom/porschefront' and sid['side']['at'] == 2.1 and abs(sid['side']['at'] + sid['side']['keys'][3]['t'] - 2.6) < 1e-9)
 check('state 3, stairs 2.60 to 3.80: the stairs come in at 2.60 and land at 3.60', sid['stairs']['at'] == 2.6 and abs(sid['stairs']['at'] + sid['stairs']['keys'][3]['t'] - 3.6) < 1e-9 and sid['stairs2']['at'] == 3.62)
-check('state 4, carpet 3.80 to 4.80: the carpet unrolls from 3.80 (cw 0 to 1), the door opens at 4.40', sid['carpet']['at'] == 3.8 and sid['carpet']['keys'][0]['cw'] == 0 and sid['carpet']['keys'][1]['cw'] == 1 and sid['door']['at'] == 4.4 and sid['door']['asset'] == 'tom/porscheopen')
-check('Tom is back on his spot just before his clip (stepout px 0 at 4.75)', any(s['px'] == 0 for s in st('stepout', 4.75)))
+check('state 4, carpet and door from 4.15 s (4.4 on screen): the carpet unrolls (cw 0 to 1), the rear door opens', sid['carpet']['at'] == 4.15 and sid['carpet']['keys'][0]['cw'] == 0 and sid['carpet']['keys'][1]['cw'] == 1 and sid['door']['at'] == 4.15 and sid['door']['asset'] == 'tom/porscheopen')
+check('the car stops in the open ground, not on the family (rest 123 rows), the three car pictures at sw 0.26', all(sid[k]['rest'][0] == 123 for k in ('car', 'side', 'door')) and all(A['stage']['objects'][k]['size'] == {'sw': 0.26} for k in ('tom/porsche', 'tom/porschefront', 'tom/porscheopen')))
+check('Tom appears at the open door behind a white flash (flash 4.70, stepout px 94 at 4.72) and goes home behind the last flash (px 0 at 9.62)', st('flash', 4.7) and any(s['px'] == 94 for s in st('stepout', 4.72)) and any(s['px'] == 0 for s in st('stepout', 9.62)))
 # M2 the engine's play
 segs = [(s['label'], s['a'] - TICK - BANNER, s['b'] - TICK - BANNER) for s in g['video']]
 check('the real play has three video states: out, talk, lower', [s[0] for s in segs] == ['tom mmt out', 'tom mmt talk', 'tom mmt lower'], [s[0] for s in segs])
-for (lab, a, b), (ea, eb) in zip(segs, [(4.8, 6.1), (6.1, 9.2), (9.2, 10.0)]): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
+for (lab, a, b), (ea, eb) in zip(segs, [(4.75, 6.05), (6.05, 8.95), (8.95, 9.75)]): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
 check('the banner is 1.0 s (B3G_CAPBANNER.dur)', P['banner'] == 1)
-check('the engine runs the banner and the move in 11.0 s (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 11.0) <= .06, g['len'])
+check('the engine runs the banner and the move in 10.75 s of clock (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 10.75) <= .06, g['len'])
 hits = [b for b in g['beats'] if b['b'] == 'hit']
 check('one hit beat at 3.60 s on the move clock and none before it (the car arrives with no hit)', hits and all(abs(b['t'] - TICK - BANNER - 3.6) <= .04 for b in hits), g['beats'])
 check('the hit lands at 3.60 s (hit %.3f s)' % (g['hit'] - TICK - BANNER), abs(g['hit'] - TICK - BANNER - 3.6) <= .04, g['hit'])
 SS = [(s['do'], round(s['t'] - TICK - BANNER, 2)) for s in g['stage']]
 def at(d, x, tol=.05): return any(a == d and abs(b - x) <= tol for a, b in SS)
-for d in ('freeze', 'flash', 'shake', 'foe'): check('%s on the stairs hit, 3.60 s' % d, at(d, 3.6), SS)
+for d in ('freeze', 'impact', 'punch', 'shake', 'foe'): check('%s on the stairs hit, 3.60 s' % d, at(d, 3.6), SS)
 check('nothing hits before the stairs: no freeze, foe or flash before 3.55 s', not any(d in ('freeze', 'foe', 'flash') and b < 3.55 for d, b in SS), SS)
-check('the line is said at 6.40 s (after the 0.3 s beat)', at('say', 6.4), SS)
-check('the monsters turn on Tom at 8.50 s: the status shows, they lunge, he glows', at('status', 8.5) and at('foe', 8.5) and at('glow', 8.5), SS)
-check('the dim goes out at 9.40 s and the white flash is at 9.85 s', at('dim', 9.4) and at('flash', 9.85), SS)
+check('the line is said at 6.37 s of clock (6.62 on screen)', at('say', 6.37), SS)
+check('the monsters turn on Tom at 8.25 s of clock (8.5 on screen): the status shows, they lunge, he glows', at('status', 8.25) and at('foe', 8.25) and at('glow', 8.25), SS)
+check('the dim goes out at 8.95 s and the white flash is at 9.60 s', at('dim', 8.95) and at('flash', 9.6), SS)
 check('nothing is thrown: no fly, drop or cross step', not any(d in ('fly', 'drop', 'cross') for d, _ in SS), SS)
 check('no fault in the play', not g.get('faults'), g.get('faults'))
 # M3 shapes
@@ -83,7 +86,7 @@ check('the hit is the stairs (assembly.timing.hits [3.6])', T.get('hits') == [3.
 # M4 the mouth
 L = un['talk']['lipsync']; win = L['windows']
 check('seven windows, one per syllable of the line', len(win) == 7, len(win))
-check('windows in order, never overlapping, after a 0.3 s beat and closed by 2.0 s', all(a < b for a, b in win) and all(win[i][1] <= win[i + 1][0] for i in range(6)) and win[0][0] >= .3 and win[-1][1] <= 2.0 and L['hold'] == 3.1, win)
+check('windows in order, never overlapping, after a 0.3 s beat and closed by 2.0 s', all(a < b for a, b in win) and all(win[i][1] <= win[i + 1][0] for i in range(6)) and win[0][0] >= .3 and win[-1][1] <= 2.0 and L['hold'] == 2.9, win)
 tp = [p for p in P['parts'] if p['id'] == 'talk'][0]
 check('the lip view ends closed (picture 0) and opens seven times', tp['seq'][-1] == 0 and tp['seq'].count(1) == 7, tp['seq'])
 # M5 seams

@@ -1,26 +1,26 @@
 {
  "v": 1,
  "id": "move:zone_one_blockade",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
-   "clip": "tom_zob_palm",
+   "clip": "tom_idle",
    "motion": "cast",
    "marks": {
-    "gate": {
-     "pic": 10
+    "ward": {
+     "f": 0
     }
    },
-   "until": "tom_zob_palm"
+   "until": "tom_idle"
   },
   "timing": {
-   "contact": {
-    "mark": "gate"
-   },
    "budget": 5.0,
    "noHit": true,
-   "impactMs": 1640,
-   "hitStop": 2
+   "impactMs": 850,
+   "hitStop": 2,
+   "contact": {
+    "mark": "ward"
+   }
   },
   "stage": {
    "steps": [
@@ -188,214 +188,125 @@
   },
   "assembly": {
    "assembling": true,
-   "budget": 5.0,
+   "budget": 4.75,
    "parts": [
     {
-     "id": "guard",
-     "clip": "tom_zob_guard",
-     "budget": 0.667,
+     "id": "stand",
+     "clip": "tom_idle",
+     "budget": 3.5,
      "at": "target",
-     "marks": {
-      "glide": {
-       "f": 0
-      }
-     },
-     "pad": 0.003,
-     "action": "He plants his feet and brings his fists up in a guard."
-    },
-    {
-     "id": "palm",
-     "clip": "tom_zob_palm",
-     "budget": 0.875,
-     "at": "target",
-     "marks": {
-      "impact": {
-       "pic": 10
-      }
-     },
-     "pad": 0.005,
-     "action": "He pushes one palm out flat like a stop sign, the other hand down by his side."
-    },
-    {
-     "id": "hold",
-     "clip": "tom_zob_hold",
-     "budget": 1.35,
-     "at": "target",
+     "pad": 0,
      "marks": {
       "go": {
        "f": 0
-      },
-      "ward": {
-       "f": 0.185185
       }
      },
-     "lipsync": {
-      "line": "tom|Zone One on-ly.",
-      "sec": 1.06,
-      "hold": 1.35,
-      "toggle": 0.1,
-      "windows": [
-       [
-        0.1,
-        0.28
-       ],
-       [
-        0.36,
-        0.54
-       ],
-       [
-        0.64,
-        0.82
-       ],
-       [
-        0.88,
-        1.06
-       ]
-      ]
-     },
-     "pad": 0,
-     "action": "He holds the stop-sign palm and says Zone One only; the mouth opens on each beat."
-    },
-    {
-     "id": "palmfade",
-     "clip": "tom_zob_palm",
-     "budget": 0.2,
-     "at": "target",
-     "reverse": true,
-     "reuse": "palm",
      "cut": {
-      "n": 21,
-      "lo": 18,
-      "hi": 20,
-      "parts": [
-       {
-        "from": 0,
-        "to": 20,
-        "speed": 1,
-        "hold": 0,
-        "name": "",
-        "del": false
-       }
-      ]
-     },
-     "speed": 1.0417,
-     "pad": 0,
-     "action": "The last three pictures of the palm played backward: the held pose melts back into the push."
-    },
-    {
-     "id": "unpalm",
-     "clip": "tom_zob_palm",
-     "budget": 0.38,
-     "at": "target",
-     "reverse": true,
-     "reuse": "palm",
-     "cut": {
-      "n": 21,
+      "n": 301,
       "lo": 0,
-      "hi": 17,
+      "hi": 51,
       "parts": [
        {
         "from": 0,
-        "to": 20,
+        "to": 300,
         "speed": 1,
-        "hold": 0,
-        "name": "",
-        "del": false
+        "hold": 0
        }
       ]
      },
-     "speed": 1.9737,
-     "pad": 0,
-     "action": "The palm push played backward, hand back down to his side."
-    },
-    {
-     "id": "unguard",
-     "clip": "tom_zob_guard",
-     "budget": 0.4,
-     "at": "target",
-     "reverse": true,
-     "reuse": "guard",
-     "speed": 1.6667,
-     "pad": 0,
-     "action": "The guard played backward, back to his standing pose."
+     "action": "Stand-in until the shrug is made: he stands at his spot in his idle while the bags fall on his words."
     }
    ],
    "timing": {
     "approach": "run",
-    "approachSec": 0.55,
-    "returnSec": 0.53,
+    "approachSec": 0.45,
+    "returnSec": 0.38,
     "forward": 36,
-    "tailSec": 0.12,
+    "tailSec": 0.4,
     "settle": 0
    },
    "stage": {
     "anchors": {
-     "palm_hi": [
-      35,
-      76
-     ],
-     "palm_lo": [
-      35,
-      61
-     ],
-     "roller_feet": [
-      12.3,
-      0.4
+     "wall_top": [
+      137,
+      70
      ]
     },
     "steps": [
      {
-      "at": "palm.impact",
-      "do": "freeze",
-      "ms": 90
+      "at": 0.85,
+      "do": "status"
      },
      {
-      "at": "palm.impact",
+      "at": 1.05,
+      "do": "say",
+      "kind": "overpacked"
+     },
+     {
+      "at": 1.2,
       "do": "shake",
-      "dur": 0.16,
-      "amp": 6,
-      "axis": "x"
+      "dur": 0.12,
+      "amp": 2,
+      "axis": "y",
+      "curve": "jolt"
      },
      {
-      "at": "palm.impact",
+      "at": 1.2,
       "do": "sfx",
       "sfx": "thud"
      },
      {
-      "at": "palm.impact",
-      "do": "ribbon",
-      "from": "palm_lo",
-      "to": "palm_hi",
-      "dur": 0.35,
-      "arc": 0,
-      "color": "#ffd25a"
+      "at": 1.5,
+      "do": "shake",
+      "dur": 0.12,
+      "amp": 2,
+      "axis": "y",
+      "curve": "jolt"
      },
      {
-      "at": "palm.impact",
-      "do": "words",
-      "text": "ZONE 1",
-      "where": "over:palm_hi",
-      "size": 2,
-      "color": "#ffd25a",
-      "hold": 0.6
+      "at": 1.5,
+      "do": "sfx",
+      "sfx": "thud"
      },
      {
-      "at": "hold.go",
-      "do": "say",
-      "kind": "zone_one"
+      "at": 1.8,
+      "do": "shake",
+      "dur": 0.12,
+      "amp": 2,
+      "axis": "y",
+      "curve": "jolt"
      },
      {
-      "at": "palm.impact",
-      "do": "status"
+      "at": 1.8,
+      "do": "sfx",
+      "sfx": "thud"
      },
      {
-      "at": "hold.ward",
-      "do": "words",
-      "text": "WARD UP (2T)",
-      "where": "over:self",
-      "size": 2,
-      "color": "#f0c27b",
-      "hold": 0.9
+      "at": 2.35,
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "wall_top",
+      "in": 0.06,
+      "hold": 0.25,
+      "out": 0.3
+     },
+     {
+      "at": 2.35,
+      "do": "shake",
+      "dur": 0.25,
+      "amp": 6,
+      "axis": "y",
+      "curve": "jolt"
+     },
+     {
+      "at": 2.35,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 2.7,
+      "do": "beat",
+      "sec": 0.25
      }
     ],
     "lasting": [
@@ -406,14 +317,14 @@
       "asset": "tom/bagduffel",
       "side": "front",
       "offset": [
-       0,
+       147,
        0
       ],
       "enter": {
-       "at": "palm.impact",
+       "at": 0.85,
        "from": "above",
-       "dur": 0.4,
-       "delay": 0.0
+       "dur": 0.3,
+       "delay": 0.05
       },
       "exit": {
        "do": "fade",
@@ -424,17 +335,17 @@
       "while": "zone_one",
       "on": "self",
       "do": "place",
-      "asset": "tom/bagred",
+      "asset": "tom/bagbash",
       "side": "front",
       "offset": [
-       26,
+       90,
        0
       ],
       "enter": {
-       "at": "palm.impact",
+       "at": 0.85,
        "from": "above",
-       "dur": 0.4,
-       "delay": 0.12
+       "dur": 0.3,
+       "delay": 0.35
       },
       "exit": {
        "do": "fade",
@@ -448,14 +359,14 @@
       "asset": "tom/carryon",
       "side": "front",
       "offset": [
-       52,
+       46,
        0
       ],
       "enter": {
-       "at": "palm.impact",
+       "at": 0.85,
        "from": "above",
-       "dur": 0.4,
-       "delay": 0.24
+       "dur": 0.3,
+       "delay": 0.65
       },
       "exit": {
        "do": "fade",
@@ -469,14 +380,14 @@
       "asset": "tom/bagtan",
       "side": "front",
       "offset": [
-       78,
-       0
+       140,
+       50
       ],
       "enter": {
-       "at": "palm.impact",
+       "at": 0.85,
        "from": "above",
-       "dur": 0.4,
-       "delay": 0.36
+       "dur": 0.3,
+       "delay": 1.2
       },
       "exit": {
        "do": "fade",
@@ -485,11 +396,14 @@
       "then": {
        "beat": "react",
        "do": "fly",
-       "from": "self_front",
+       "from": "wall_top",
        "to": "attacker",
-       "back": true,
-       "arc": 6,
-       "dur": 0.45,
+       "back": {
+        "to": "wall_top"
+       },
+       "arc": 10,
+       "spin": 1,
+       "dur": 0.3,
        "also": [
         {
          "do": "foe",
@@ -497,11 +411,20 @@
          "px": 18
         },
         {
-         "do": "words",
-         "text": "PLEASE WAIT TO BE CALLED",
-         "where": "over:attacker",
-         "size": 2,
-         "hold": 1.2
+         "do": "shake",
+         "dur": 0.15,
+         "amp": 3,
+         "axis": "x",
+         "curve": "jolt"
+        },
+        {
+         "do": "sfx",
+         "sfx": "thud"
+        },
+        {
+         "do": "say",
+         "who": "tom",
+         "kind": "pack_extra"
         }
        ]
       }
@@ -513,7 +436,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.55
+       "h": 0.6
       },
       "video": "Tom's still 05 (own-tom-ffs1-roller-t1.png, tom-ff-skill1 bundle), keyed exact and cut by bake_stage.py"
      },
@@ -522,7 +445,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.4
+       "h": 0.5
       },
       "words": "A fat navy blue canvas duffel bag with two short carry straps and a brass zipper, packed full and standing upright, slightly slumped",
       "entry": "stage-tom-bagduffel"
@@ -532,7 +455,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.55
+       "h": 0.75
       },
       "words": "A bright red hard-shell rolling suitcase with a telescoping handle and a white luggage tag, standing upright",
       "entry": "stage-tom-bagred"
@@ -542,10 +465,19 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.42
+       "h": 0.55
       },
       "words": "A tan leather weekender travel bag with brown handles and a brass buckle strap, standing upright",
       "entry": "stage-tom-bagtan"
+     },
+     "tom/bagbash": {
+      "name": "HEAVY carry-on bag",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.75
+      },
+      "video": "the same picture as Overweight Bag Bash (art/raw/stage/studio-carryon-heavy-t2.png): a stand-in for the red suitcase until its picture is made again"
      }
     }
    }
@@ -583,6 +515,12 @@
    "at": "2026-12-05T10:50:00Z",
    "by": "claude",
    "what": "zonewall2 (card c-zonewall2): Baggage Blockade's bag wall promoted from draft to live (duffel, red suitcase, carry-on, tan weekender fall on the first push and stay while the ward lasts; the tan bag is thrown back); the three new bag pictures approved and baked"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-05T15:41:25-08:00",
+   "by": "claude",
+   "what": "c-polishloop2 Part B, Tom's overpacking design (t-polish2-blockade note 12-05 14:36, sheet approved 14:46): the palm and fist guard are gone (his note: remove the gate-agent palm gesture); until the sheepish shrug pictures and clip are made (paid, on the Vibe card) he runs to his spot (0.45 s) and stands in his idle (a 3.5 s cut of tom_idle) while one bag drops on each word of his new line I may have overpacked. (say overpacked at 1.05 s): the navy duffel at 1.2 s, the HEAVY roller (stand-in for the red suitcase, whose picture is to be made again) at 1.5 s, the carry-on at 1.8 s, the tan weekender slamming on top at 2.35 s with a punch and a jolt, a 0.25 s hold at 2.7 s, then home (0.38 s). Sizes from the sheet (0.50, 0.75, 0.60, 0.55 of Tom). The counter: the tan weekender flies from the top of the wall (anchor wall_top) to the monster and back, with a knock and a jolt, and Tom says See? This is why I pack extra. (pack_extra). The ribbon, the pixel words ZONE 1, WARD UP and PLEASE WAIT TO BE CALLED are removed. 4.98 s on screen."
   }
  ]
 }

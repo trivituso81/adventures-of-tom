@@ -36,7 +36,7 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 |---|---|---|---|
 | L1 | Reads at a glance | With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet? | E19 |
 | L2 | The joke or the epic beat lands | Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after? | E18 |
-| L3 | Timing | Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length? | E06, E24, E33 |
+| L3 | Timing | Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length? | E06, E24, E33, E34 |
 | L4 | The line and the mouth | Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed? | E14, E15, E16, E17 |
 | L5 | The face | Does the face act at every pose, and does it read at 951 x 648? | E20, E32 |
 | L6 | The body | Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame? | E21, E22 |
@@ -84,6 +84,7 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 | E31 | L13 | A hit has weight the eye can see: one or more of a camera punch, a stop, a shake and a painted burst, on the frame of contact. The damage number and any words sit clear of each other and of the joke. | looked at on the frames | Tom, 2026-12-05 09:49, the whole Frequent Flier kit: "I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations" |
 | E32 | L5 | Faces and acting are settled in the pictures, in words, before a clip is paid for: brows, eyes, mouth and where he looks. | on the beat sheet | Tom, 2026-12-04 22:12, batch 1: "his face looks so unexpressive in most of these" |
 | E33 | L3 | A move that leaves something acting later in the fight (a counter, a redirect) has that later moment designed on its beat sheet, timed from its trigger, and recorded and scored like the move. | on the beat sheet | Tom, 2026-12-05 14:22, Baggage Blockade: "im a bit confused about blockade and if it has a counter. ive noticed in the past that you forget to consider counter animations" |
+| E34 | L3 | When the line drives what appears, each thing lands on its own word and the biggest lands on the punch word, and the gesture under it is understated (a sheepish shrug, not a big sign-language pose). | looked at on the frames | Tom, 2026-12-05 14:36, Baggage Blockade: "Main animation: I may have overpacked. One bag drops on each word, with the biggest bag slamming down on overpacked ... Remove the gate-agent palm gesture and replace it with a sheepish shrug or similarly understated gesture" |
 <!-- eye:end -->
 
 ## 3. The beat sheet
@@ -115,7 +116,7 @@ The draft move file is played in a real fight before any picture or clip is paid
 | The draft | A move file in `data/moves/` shape (or only its `live` part) with `assembly.assembling: true`, written from the beat sheet: the parts with their planned seconds (`budget`), the objects with their true sizes, the steps at their seconds. It is not saved into `data/moves/` yet: it is given to the recorder with `--spec`. |
 | Stand-ins | The engine's own. A part whose clip is not baked plays on the mover's idle video for its planned seconds. A picture not made yet is a pink dashed NOT FINAL box of its true size that moves on the real path at the real moments, in the right layer. |
 | The play | `python3 -I tools/polish/record.py <move> --animatic --spec <draft.json> --beats claude/studio/beats/<move>.json`: a real Battle Lab fight in the real formation, against one big monster and against three small ones, at 951 x 648, in real time. Output in `tools/shots/polish/<move>/animatic/`. |
-| The judge | `python3 tools/polish/loop.py facts <move> --dir <that folder>` and a critic on lines L1, L2, L3, L7, L8, L9, L10 (the ones stand-ins can show). Faces, the mouth, paint quality and joins are not scored on an animatic. |
+| The judge | `python3 tools/polish/loop.py facts <move> --dir <that folder>` and a critic on lines L1, L2, L3, L7, L8, L9, L10 (the ones stand-ins can show): `loop.py packet <move> --animatic --round N` gives a card with only those lines, `loop.py score <move> --animatic --round N --card ...` logs the round under Animatic in the move's log (polishloop2). Faces, the mouth, paint quality and joins are not scored on an animatic. The critique loop's round 1 follows the animatic's last round for the stop-loss: a staging line that gained nothing since then stops. |
 | The gate | An animatic with one of those lines under the bar is fixed (free) and played again. Nothing is paid for a move whose staging has not passed. |
 
 This is R1 of the postmortem (claude/studio/retro-batch-01.md section 8): every Something is wrong Tom sent on the Frequent Flier kit was about what the game draws or moves, and none of it had been shown before it was built.
@@ -126,7 +127,7 @@ For a move whose pictures and clips are baked. One round:
 
 | # | Step | Command | What comes out |
 |---|---|---|---|
-| 1 | Record | `python3 -I tools/polish/record.py <move> --round N --beats claude/studio/beats/<move>.json`; a move with a `later` on its sheet is also recorded at that moment (a monster's turn that sets it off while the status holds), and the critic scores it on the same card (the recorder cannot stage that turn yet: the first session that needs it adds it, polishloop2r) | In `tools/shots/polish/<move>/rN/`: a real-time film per fight, strip pages (frames at even screen seconds, captioned, four to a page), one still per beat, sharp stills of every beat at the phone's own sharpness, and `report.json`. The command fails if a capture did not play in real time. |
+| 1 | Record | `python3 -I tools/polish/record.py <move> --round N --beats claude/studio/beats/<move>.json`; a move with a `later` on its sheet is also recorded at that moment with `--later` (polishloop2: after the move, the first monster standing gets the next turn with a plain melee attack aimed at the family member holding the move's status, or at the mover; second 0 of the `-later` strips is the react or intercept beat), and the critic scores it on the same card | In `tools/shots/polish/<move>/rN/`: a real-time film per fight, strip pages (frames at even screen seconds, captioned, four to a page), one still per beat, sharp stills of every beat at the phone's own sharpness, and `report.json`. The command fails if a capture did not play in real time. |
 | 2 | Measure | `python3 tools/polish/loop.py facts <move> --round N` | `facts.md`: flags by rule (code-drawn shapes, length against the slot, each thing's size against the sheet, seconds cut by the screen edge, seconds behind a panel, placeholders). |
 | 3 | Packet | `python3 tools/polish/loop.py packet <move> --round N` | Folder `packet`: the critic's brief, the sheet's page, the facts, the rules and a blank card. |
 | 4 | Critic | A separate agent, started fresh for this round (the Agent tool, general purpose; never the session itself and never an agent that saw an earlier round's reasoning). Its whole prompt: "Read `<packet>/brief.md` and do exactly what it says. Write the filled card to `<packet>/card-filled.json`. Reply with the path only." | One score out of 10 per line, each with the frame and second that shows it, a literal reason and, under the bar, a fix. The critic writes what it saw before it reads the sheet. |
@@ -242,14 +243,34 @@ The dry run (12-05, 951 x 648, log `claude/studio/polish/overhead_bin_bag_bash.m
 
 What it means, plainly: the critic scored a move Tom likes under the bar. Either it is stricter than Tom, or the real fight shows faults he has not seen yet, or both. That is the first open question below, and only his reel answers it. The first three findings go on the reel card as questions for him.
 
+**The first four through the loop (c-polishloop2, build polishloop2, 12-05, 951 x 648).** Tom said Go on all four sheets (14:39 to 14:48, no notes). Only free changes were made (the move files, the kit steps, layers, sizes, seconds); nothing was paid. Each move: a draft played as an animatic and scored by a fresh critic on the staging lines, one free change, again; the staging made real in data/moves; one round of the critique loop on every line. All four STOPPED (logs in `claude/studio/polish/`).
+
+| Move | Animatic 1, lowest | Animatic 2, lowest | Round 1 lowest lines | Verdict | What has to change (not free) |
+|---|---|---|---|---|---|
+| Baggage Blockade | 4 (L2, L3, L8) | 3 (L3, L8) | L4 2, L5 2, L6 3, L8 3 | STOP | The shrug pictures and clip and the smug face pictures (the body and mouth are a stand-in: he stands in his idle and his mouth never moves); the red suitcase made again (the HEAVY roller stands in); the counter's bag must leave at 0.35 s and land on the impact, which needs a timed `then` in the engine (its steps all fire at once today); his spot covers Grace in this formation. |
+| Suite Door Slide | 3 (L8) | 3 (L8) | L8 3, L10 3 | STOP | Hotel doors and the DO NOT DISTURB hanger as pictures (the grey panel reads as cabinets); the monster cannot be moved by a support move (no target), so the nose bump cannot be staged; the redirect's door can only appear after the hit (the intercept beat is the hit), so the later moment needs the doors standing for the two turns, which the approved sheet contradicts (decision for Tom). |
+| Flight Canceled | 4 (L8) | 5 (L8) | L8 4 | STOP | His body does nothing on the boom (the talk hold is one crossed-arms picture pair): a lean-to-the-microphone picture pair from "Enjoy the terminal"; the podium a little taller so the microphone is at his mouth (free, next round). Best of the four: L1, L4, L6, L7, L9, L10 at 7 or more. |
+| Million-Miler Transfer | 4 (L8, L9, L10) | 5 (L2, L3, L7, L10) | L11 3, L12 3, L14 4 | STOP | The beat it is named for (he gets out of the car) needs the open door as its own picture, drawn in front of him while he slides out; the skid dust cloud; the front-view car repainted to match the side view; the impact frame shows the monster as a flat cream silhouette (an engine look to fix); his exit at 0 s is a vanish, not a walk off. |
+
+Findings for the process, plainly:
+
+| Finding | What it means |
+|---|---|
+| The stop-loss counts every line under the bar, also the ones the round did not touch. With one change a round and five or more lines under the bar, a move stops at its second round whatever is fixed. | Either a round may make one change per line under the bar, or the stop-loss counts only the line that was changed. Tom's reel decides whether the critic is right before the rule changes (section 7). |
+| Two critics in a row asked for opposite fixes to the same thing (Flight Canceled's rings: travel to the monster, then all on one frame). | A pendulum: by the stop-loss the session stopped rather than swing. |
+| The critic reads faults the move file cannot fix as staging faults: a body that holds one pose, a face that does not change, a picture in another style. | Most of what is left on these four is pictures and clips, priced on one card for the Vibe. |
+| The recorder now films the later moment (`--later`) and found two engine limits: a `then` fires all its steps at once, and the intercept beat is the hit itself. | Both are engine cards, not move-file fixes. |
+
 | Not proven yet | Who answers it |
 |---|---|
 | That a critic's 7 is Tom's 7 | The reference is done (above): the critic put Tom's favourite at 2 to 6, so the bar is read against it and every card says so; the bar is not moved. What answers it now is his first reel (section 7, last row). |
-| That an animatic's score predicts the finished move's | The first four moves through the loop. |
-| How many rounds a weak move needs | The same four. If most need all 4, raise `rounds` or fix the kit, on that evidence. |
+| That an animatic's score predicts the finished move's | The first four (above): round 1 kept the animatic's staging scores within a point on three of the four; the lines that fell were pictures and clips the animatic does not score. Not proven for a move with its pictures made. |
+| How many rounds a weak move needs | Not answered by the first four: each stopped at round 1 on the stop-loss (above), with its paid pictures and clips still missing. |
 | The takeover on Tom's real Duo (its safe areas, the fold) | His first Capstone on a reel. |
 
 ## 11. Change log
+
+- 2026-12-05, polishloop2 (c-polishloop2, Part B): the four Frequent Fliers through the animatic and one critique round each, all STOPPED (section 10); the staging of all four made real in data/moves (free changes only); `record.py --later` films a counter or a redirect; `loop.py packet/score --animatic`; the critique loop's round 1 follows the animatic for the stop-loss; rule E34 (Tom 12-05 14:36: each thing lands on its word, the biggest on the punch word, under an understated gesture). Nothing was paid.
 
 - 2026-12-05, polishloop2s (c-polishloop2): Tom's Change it on Baggage Blockade (14:36): the gate agent is replaced by an overpacking joke (I may have overpacked., a bag on each word, the biggest on overpacked; a sheepish shrug instead of the palm; the counter says See? This is why I pack extra.). The wall, the counter and its impact are unchanged. A later moment may now carry a spoken line and then runs 3.5 s at most. His note was lost because the board saved a choice named "my note says how" before he could type it: the board page now asks for the note first.
 

@@ -1,100 +1,64 @@
 #!/usr/bin/env python3
-"""movebench/zoneone_test.py (zoneone1, card c-zoneone1; zonewall2, card c-zonewall2): Tom's Baggage Blockade (move zone_one_blockade) is the six segments Tom ordered, exactly 5.00 s, with a wall of bags.
-  S1 six segments start and end at 0.55 / 1.22 / 2.10 / 2.22 (fade to 03 done) / 3.45 / 3.57 / 3.95 / 4.35 s from the parts' own budgets (sum of the parts plus the run in and run home is 5.000 s);
-  S2 the engine's own play (B3BENCH.golden) puts the video segments within 0.04 s of that plan (the bench steps 1/60 s) and the impact mark at 1.637 s;
-  S3 the assembly passes the move file schema (roll step, timing forward/tailSec/settle, lipsync windows);
-  S4 the mouth: four windows at 2.20-2.38 / 2.46-2.64 / 2.74-2.92 / 2.98-3.16 s on the hold, closed everywhere else, ending closed;
-  S5 the wall is four different bags (navy duffel, red suitcase, the carry-on roller, tan weekender) that drop in from above one after another and leave by fading, each a registered stage object with its picture baked
-     and loaded by index.html; the tan weekender carries the thrown-bag counter (fly to the attacker and back, PLEASE WAIT TO BE CALLED); the old hip check is gone; the live stage and the assembly stage hold the same wall and objects; the draft is empty;
-     the old stage-tom-carryon entry and prompt are gone, no old tom-blockade clip is left;
-  S6 the spoken line is "Zone One on-ly." in data/lines.js;
-  S7 the clips hold the pictures the card says (guard 16, palm 21 at 24 fps, hold 2).
+"""movebench/zoneone_test.py (polishloop2, card c-polishloop2; was zoneone1 and zonewall2): Tom's Baggage Blockade (move zone_one_blockade) as his overpacking design of 12-05 14:36,
+staged by the polish loop (claude/studio/beats/zone_one_blockade.json, log claude/studio/polish/zone_one_blockade.md).
+  S1 the parts: one stand-in part (a 3.5 s cut of his idle, tom_idle) until the shrug clip is made; run in 0.45 s, run home 0.38 s (rule E23), 0.4 s tail: 4.75 s of clock, 5.0 s on screen with the 0.25 s hold;
+  S2 the engine's own play (B3BENCH.golden) runs in, stands, runs home within 0.04 s of that plan;
+  S3 the assembly passes the move file schema; no palm and no fist guard clip is named anywhere in the move (Tom: remove the gate-agent palm gesture);
+  S4 the line: say overpacked at 1.05 s, "I may have overpacked." and the counter's "See? This is why I pack extra." are in data/lines.js, and the old Zone One on-ly. line is gone;
+  S5 the wall: four bags drop in from above one on each word (duffel 1.2, HEAVY roller 1.5, carry-on 1.8, tan weekender 2.35 s on overpacked) at the sheet's sizes, and only the tan weekender carries the counter
+     (fly from the top of the wall to the attacker and back, a knock, a jolt and the line), with no pixel words, ribbon or rings anywhere in the move;
+  S6 the polish: a jolt on each landing, a punch and a hard jolt on the payoff, one 0.25 s hold at 2.7 s, after the line;
+  S7 the purge: the palm, guard and hold clips are gone from data/clips, art/clips and index.html.
 Usage (repo root): python3 -I tools/movebench/zoneone_test.py. Prints FAILS: [] when all pass."""
-import os, sys, re, json
+import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import golden, schema
 from playwright.sync_api import sync_playwright
 fails = []
 def check(m, c, extra=''):
-    print(('ok   ' if c else 'FAIL ') + m + ('' if c else '  ' + str(extra)), flush=True)
+    print(('ok   ' if c else 'FAIL ') + m + ('' if c else '  ' + str(extra)[:300]), flush=True)
     if not c: fails.append(m)
 ID = 'move:zone_one_blockade'
-spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-zone-one-blockade.json'), encoding='utf-8'))
-A = spec['live']['assembly']; parts = A['parts']; T = A['timing']
-check('six parts in order: guard, palm, hold, palmfade, unpalm, unguard', [p['id'] for p in parts] == ['guard', 'palm', 'hold', 'palmfade', 'unpalm', 'unguard'], [p['id'] for p in parts])
+raw = open(os.path.join(ROOT, 'data', 'moves', 'move-zone-one-blockade.json'), encoding='utf-8').read(); spec = json.loads(raw)
+A = spec['live']['assembly']; parts = A['parts']; T = A['timing']; S = A['stage']
+# S1, S3
+check('one stand-in part: a cut of his idle, at his spot', [(p['id'], p['clip'], p['at']) for p in parts] == [('stand', 'tom_idle', 'target')], [(p['id'], p['clip']) for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
+check('no palm or fist guard clip is named in the move', 'tom_zob_' not in raw)
+check('run in 0.45 s, run home 0.38 s, 0.4 s tail (rule E23)', T['approach'] == 'run' and T['approachSec'] == .45 and T['returnSec'] == .38 and T['tailSec'] == .4, T)
 with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
     g = pg.evaluate('(id)=>B3BENCH.golden(id)', ID)
-    P = pg.evaluate("""()=>{ const R=msStageRow('move:zone_one_blockade'),out=[];
-        for(const p of R.parts){ const base=BCLIPS[p.clip]; let V;
-          if(p.lipsync) V=b3cLip(base,p.lipsync,null); else { const cv=b3cCut(base,p.cut||null),rv=p.reverse?b3cRev(cv):cv; V=b3cSpeed(rv,p.speed); }
-          out.push({id:p.id,dur:V.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,seq:V.seq?V.seq.slice():null,ms:V.ms.slice()}); }
-        const T=Object.assign({},msTiming({id:'move:zone_one_blockade'}),R.timing||{}); return {parts:out,timing:T}; }""")
+    dur = pg.evaluate("()=>{ const p=msStageRow('move:zone_one_blockade').parts[0]; return b3cCut(BCLIPS[p.clip],p.cut).dur/1000; }")
     br.close(); srv.shutdown()
-# S1 the plan from the parts
-tm = P['timing']; t = tm['approachSec']; plan = []
-for p in P['parts']:
-    s = t; t += p['dur'] + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-total = t + tm['returnSec'] + (tm.get('tailSec') or 0)
-want = [('guard', .55, 1.22), ('palm', 1.22, 2.10), ('hold', 2.10, 3.45), ('palmfade', 3.45, 3.57), ('unpalm', 3.57, 3.95), ('unguard', 3.95, 4.35)]
-check('six segments plus the run in and the run home: %d' % (len(plan) + 2), len(plan) == 6)
-for (pid, s, e), (wid, ws, we) in zip(plan, want):
-    check('segment %s runs %.2f to %.2f (is %.3f to %.3f)' % (wid, ws, we, s, e), pid == wid and abs(s - ws) <= .02 and abs(e - we) <= .02, (pid, s, e))
-check('the run home and its 0.12 s tail bring the total to 5.000 s (plus or minus 0.01): %.4f' % total, abs(total - 5.0) <= .01)
-check('the run in is 0.55 s and the run home 0.53 s', abs(tm['approachSec'] - .55) < 1e-9 and abs(tm['returnSec'] - .53) < 1e-9 and tm['approach'] == 'run', tm)
-# S2 the engine's play
-segs = [(s['label'], s['a'], s['b']) for s in g['video']]
-check('the real play has video segments: run in, guard, palm, hold, palm backward, guard backward, run home', [s[0] for s in segs] == ['Runs in', 'tom zob guard', 'tom zob palm', 'tom zob hold', 'tom zob palm', 'tom zob guard', 'Runs home'], [s[0] for s in segs])
-exp = [(0, .55), (.55, 1.22), (1.22, 2.10), (2.10, 3.45), (3.45, 3.95), (3.95, 4.35), (4.35, 5.0)]
-segs = [(l, a - .017, b - .017) for l, a, b in segs]   # the bench starts its clock 1/60 s in
+check('the stand lasts 3.5 s (is %.3f)' % dur, abs(dur - 3.5) <= .03, dur)
+# S2
+segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]
+check('the real play: run in, his idle, run home', [s[0] for s in segs] == ['Runs in', 'tom idle', 'Runs home'], [s[0] for s in segs])
+exp = [(0, .45), (.45, 3.95), (3.95, 4.75)]   # the run home segment holds its last picture through the 0.4 s tail
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
-check('the engine says the move runs 5.0 s (len %.3f, limit 5 s plus the 0.05 s of the bench start)' % g['len'], abs(g['len'] - 5.0) <= .06, g['len'])
-imp = [m for m in (g.get('beats') or []) + (g.get('hit') and [g['hit']] or []) if m is not None]
-# S4 the mouth
-hold = [p for p in parts if p['id'] == 'hold'][0]; L = hold['lipsync']; win = L['windows']
-check('the mouth has four windows on the hold', win == [[.1, .28], [.36, .54], [.64, .82], [.88, 1.06]], win)
-hp = [p for p in P['parts'] if p['id'] == 'hold'][0]
-check('the lip view ends closed (picture 0) and swaps to the open picture four times', hp['seq'][-1] == 0 and hp['seq'].count(1) == 4, hp['seq'])
-starts = [round(2.10 + ms / 1000, 2) for s, ms in zip(hp['seq'], hp['ms']) if s == 1]
-check('the open mouth starts at 2.20 / 2.46 / 2.74 / 2.98 (is %s)' % starts, [round(x, 2) for x in starts] == [2.20, 2.46, 2.74, 2.98], starts)
-# S5 the wall of bags (zonewall2)
-objs = A['stage'].get('objects') or {}
-WALL = ['tom/bagduffel', 'tom/bagred', 'tom/carryon', 'tom/bagtan']
-last = A['stage'].get('lasting') or []
-check('the wall is the four bags in this order: duffel, red suitcase, carry-on, tan weekender', [l['asset'] for l in last] == WALL, [l['asset'] for l in last])
-check('every bag is a registered stage object', all(k in objs for k in WALL), list(objs))
-check('every bag drops in from above one after another (delays rise) and leaves by fading', all(l['enter'].get('from') == 'above' for l in last) and [l['enter']['delay'] for l in last] == sorted(l['enter']['delay'] for l in last) and len({l['enter']['delay'] for l in last}) == 4 and all(l['exit']['do'] == 'fade' for l in last), [(l['enter'], l['exit']) for l in last])
-check('the four bags stand at four different places (offsets differ)', len({tuple(l.get('offset') or [0, 0]) for l in last}) == 4, [l.get('offset') for l in last])
-tan = [l for l in last if l['asset'] == 'tom/bagtan'][0]; th = tan.get('then') or {}
-check('the tan weekender carries the counter: it flies to the attacker and back', th.get('do') == 'fly' and th.get('to') == 'attacker' and th.get('back') is True, th)
-check('the counter says PLEASE WAIT TO BE CALLED and knocks the attacker', any(x.get('do') == 'words' and x.get('text') == 'PLEASE WAIT TO BE CALLED' for x in th.get('also', [])) and any(x.get('do') == 'foe' and x.get('react') == 'knock' for x in th.get('also', [])), th.get('also'))
-check('the other bags carry no counter', all(not l.get('then') for l in last if l['asset'] != 'tom/bagtan'))
-check('the old hip check is gone (no hipcheck or hip check in the move file)', 'hipcheck' not in json.dumps(spec).lower().replace(' ', '').replace('_', '') and 'hipcheck' not in json.dumps(spec).lower())
-check('the live stage and the assembly stage hold the same wall and objects', json.dumps(spec['live']['stage'].get('lasting'), sort_keys=True) == json.dumps(last, sort_keys=True) and json.dumps(spec['live']['stage'].get('objects'), sort_keys=True) == json.dumps(objs, sort_keys=True))
-check('the draft is empty (nothing waits to be promoted)', spec.get('draft') is None, type(spec.get('draft')))
-idx0 = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-for k in WALL:
-    fk = k.replace('/', '-')
-    check('%s: picture baked (art/stage/%s.webp, data/stage/%s.js) and loaded by index.html' % (k, fk, fk), os.path.exists(os.path.join(ROOT, 'art', 'stage', fk + '.webp')) and os.path.exists(os.path.join(ROOT, 'data', 'stage', fk + '.js')) and ('data/stage/%s.js' % fk) in idx0)
-arts = json.load(open(os.path.join(ROOT, 'data', 'art-prompts.json'), encoding='utf-8'))['entries']
-check('the three new bag pictures are approved Art Library entries', all(any(e['id'] == 'stage-tom-' + n and e.get('status') == 'approved' and e.get('versions') for e in arts) for n in ('bagduffel', 'bagred', 'bagtan')))
-jobs = open(os.path.join(ROOT, 'tools', 'art-library', 'wangen-jobs.json'), encoding='utf-8').read()
-check('the old stage-tom-carryon job is gone', 'stage-tom-carryon' not in jobs)
-check('the old stage-tom-carryon prompt is gone', not os.path.exists(os.path.join(ROOT, 'tools', 'art-library', 'prompts', 'stage-tom-carryon-v1.txt')))
-check('the old tom-blockade clip is gone', not os.path.exists(os.path.join(ROOT, 'data', 'clips', 'tom-blockade.js')) and not os.path.exists(os.path.join(ROOT, 'art', 'clips', 'tom-blockade.webp')))
-idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-check('index.html loads the three new clips and not the old one', all(('data/clips/tom_zob_%s.js' % n) in idx for n in ('guard', 'palm', 'hold')) and 'tom-blockade.js' not in idx)
-# S6 the line
+check('the engine says the move runs 4.75 s of clock (len %.3f), 5.0 s on screen with the hold' % g['len'], abs(g['len'] - 4.75) <= .06, g['len'])
+check('no fault in the play', not g.get('faults'), g.get('faults'))
+# S4
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
-check('the spoken line is Zone One on-ly.', re.search(r"zone_one:\['Zone One on-ly\.'\]", lines) is not None)
-# S7 the clips
-def clip(cid):
-    js = open(os.path.join(ROOT, 'data', 'clips', cid + '.js'), encoding='utf-8').read()
-    return json.loads(re.search(r'bclipDefine\("%s",(\{.*\})\);' % cid, js).group(1))
-for cid, n in (('tom_zob_guard', 16), ('tom_zob_palm', 21), ('tom_zob_hold', 2)):
-    d = clip(cid); check('%s has %d pictures' % (cid, n), d['n'] == n if 'n' in d else len(d['rects']) == n, d.get('n'))
-d = clip('tom_zob_palm'); check('the palm plays 21 pictures at 24 fps (%d ms)' % d['dur'], abs(d['dur'] - 875) <= 2, d['dur'])
+check('Tom\'s two new lines are in data/lines.js and Zone One on-ly. is gone', "overpacked:['I may have overpacked.']" in lines and "pack_extra:['See? This is why I pack extra.']" in lines and 'Zone One on-ly.' not in lines and 'zone_one:' not in lines)
+st = S['steps']
+check('the line is said at 1.05 s, as the first bag starts to fall', [(x['at'], x['kind']) for x in st if x['do'] == 'say'] == [(1.05, 'overpacked')])
+# S5
+bags = S['lasting']; want = [('tom/bagduffel', .05, .5), ('tom/bagbash', .35, .75), ('tom/carryon', .65, .6), ('tom/bagtan', 1.2, .55)]
+got = [(b['asset'], b['enter']['delay'], S['objects'][b['asset']]['size']['h']) for b in bags]
+check('four bags drop from above, one on each word (I, may, have, overpacked), at the sheet\'s sizes', got == want and all(b['enter']['from'] == 'above' and b['enter']['at'] == .85 and b['enter']['dur'] == .3 for b in bags), got)
+th = [b for b in bags if b.get('then')]
+check('only the tan weekender carries the counter: from the top of the wall to the attacker and back, a knock, a jolt and his line', len(th) == 1 and th[0]['asset'] == 'tom/bagtan' and th[0]['then']['do'] == 'fly' and th[0]['then']['from'] == 'wall_top' and th[0]['then']['to'] == 'attacker' and th[0]['then']['back'] == {'to': 'wall_top'} and [a['do'] for a in th[0]['then']['also']] == ['foe', 'shake', 'sfx', 'say'] and th[0]['then']['also'][3]['kind'] == 'pack_extra', th[0].get('then') if th else None)
+alls = st + [a for b in th for a in b['then']['also']]
+check('no pixel words, ribbon, rings, puff or heart anywhere in the move (rule E12)', not any(x['do'] in ('words', 'ribbon', 'rings', 'poof', 'heart') for x in alls))
+# S6
+check('a jolt on each landing (1.2, 1.5, 1.8 s), a punch and a hard jolt on the payoff (2.35 s)', [x['at'] for x in st if x['do'] == 'shake'] == [1.2, 1.5, 1.8, 2.35] and [x['at'] for x in st if x['do'] == 'punch'] == [2.35])
+check('one 0.25 s hold at 2.7 s, after the line (1.05 to about 2.65 s)', [(x['at'], x['sec']) for x in st if x['do'] == 'beat'] == [(2.7, .25)])
+# S7
+idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+gone = [p for p in ('data/clips/tom_zob_guard.js', 'data/clips/tom_zob_palm.js', 'data/clips/tom_zob_hold.js', 'art/clips/tom_zob_guard.webp', 'art/clips/tom_zob_palm.webp', 'art/clips/tom_zob_hold.webp') if os.path.exists(os.path.join(ROOT, p))]
+check('the palm, guard and hold clips are purged (files and index.html)', not gone and 'tom_zob_' not in idx, gone)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:gate_podium_mic_change",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "tom_fcx_cross",
@@ -18,7 +18,7 @@
     "mark": "boom"
    },
    "budget": 7.0,
-   "impactMs": 5200,
+   "impactMs": 4900,
    "hitStop": 2
   },
   "stage": {
@@ -72,52 +72,52 @@
     {
      "id": "ahem",
      "clip": "tom_fcx_ahem",
-     "budget": 1.0,
+     "budget": 0.9,
      "at": "home",
      "marks": {
       "go": {
        "f": 0
       }
      },
-     "speed": 1.625,
+     "speed": 1.8056,
      "pad": 0,
      "action": "His forward fist rises to his mouth in a throat clear, while the podium slides in."
     },
     {
      "id": "cross",
      "clip": "tom_fcx_cross",
-     "budget": 1.3,
+     "budget": 1.1,
      "at": "home",
      "marks": {
       "go": {
        "f": 0
       }
      },
-     "speed": 1.25,
+     "speed": 1.4773,
      "pad": 0,
      "action": "Both forearms cross in front of his chest in an X, the cancel sign, while the split-flap board flips to CANCELED."
     },
     {
      "id": "talk",
      "clip": "tom_fcx_talk",
-     "budget": 3.1,
+     "budget": 3.4,
      "at": "home",
      "marks": {
       "go": {
        "f": 0
       },
       "say": {
-       "f": 0.0968
+       "f": 0.0882
       },
       "boom": {
-       "f": 0.9355
+       "f": 0.8529
       }
      },
      "pad": 0,
      "lipsync": {
       "line": "tom|Your flight is canceled. Enjoy the terminal.",
       "sec": 2.9,
-      "hold": 3.1,
+      "hold": 3.4,
       "toggle": 0.1,
       "windows": [
        [
@@ -171,14 +171,14 @@
     {
      "id": "settle",
      "clip": "tom_fcx_settle",
-     "budget": 1.6,
+     "budget": 1.3,
      "at": "home",
      "marks": {
       "go": {
        "f": 0
       }
      },
-     "speed": 1.015625,
+     "speed": 1.25,
      "pad": 0,
      "action": "His arms come down and he straightens to his standing pose, while the podium slides out."
     }
@@ -188,7 +188,8 @@
     "settle": 0,
     "hits": [
      "talk.boom"
-    ]
+    ],
+    "spark": false
    },
    "stage": {
     "steps": [
@@ -197,27 +198,28 @@
       "do": "roll",
       "asset": "tom/podium",
       "rest": [
-       0,
-       0
+       6,
+       -8
       ],
+      "front": true,
       "keys": [
        {
         "t": 0,
-        "x": -110,
+        "x": -120,
         "y": 0,
         "rot": 0,
         "a": 0
        },
        {
         "t": 0.08,
-        "x": -104,
+        "x": -112,
         "y": 0,
         "rot": 0,
         "a": 1,
         "ease": "lin"
        },
        {
-        "t": 0.9,
+        "t": 0.85,
         "x": 0,
         "y": 0,
         "rot": 0,
@@ -225,7 +227,7 @@
         "ease": "out"
        },
        {
-        "t": 5.4,
+        "t": 5.85,
         "x": 0,
         "y": 0,
         "rot": 0,
@@ -233,23 +235,22 @@
         "ease": "lin"
        },
        {
-        "t": 6.2,
-        "x": -110,
+        "t": 6.5,
+        "x": -120,
         "y": 0,
         "rot": 0,
         "a": 1,
         "ease": "smooth"
        },
        {
-        "t": 6.32,
-        "x": -116,
+        "t": 6.6,
+        "x": -126,
         "y": 0,
         "rot": 0,
         "a": 0,
         "ease": "lin"
        }
-      ],
-      "front": true
+      ]
      },
      {
       "at": 0.05,
@@ -257,24 +258,24 @@
       "sfx": "whoosh"
      },
      {
-      "at": 2.85,
+      "at": 2.75,
       "do": "roll",
       "asset": "tom/splitflap",
       "rest": [
-       110,
-       0
+       48,
+       62
       ],
       "keys": [
        {
         "t": 0,
-        "x": 75,
+        "x": 0,
         "y": 330,
         "rot": -3,
         "a": 1
        },
        {
         "t": 0.2,
-        "x": 75,
+        "x": 0,
         "y": 0,
         "rot": 0,
         "a": 1,
@@ -283,37 +284,50 @@
        },
        {
         "t": 0.28,
-        "x": 75,
-        "y": 16,
+        "x": 0,
+        "y": 10,
         "rot": 0,
         "a": 1,
         "ease": "out"
        },
        {
         "t": 0.36,
-        "x": 75,
+        "x": 0,
         "y": 0,
         "rot": 0,
         "a": 1,
         "ease": "in"
        },
        {
-        "t": 2.3,
-        "x": 75,
+        "t": 3.0,
+        "x": 0,
         "y": 0,
         "rot": 0,
         "a": 1,
         "ease": "lin"
        },
        {
-        "t": 2.5,
-        "x": 75,
-        "y": 0,
+        "t": 3.35,
+        "x": 0,
+        "y": 330,
         "rot": 0,
-        "a": 0,
-        "ease": "lin"
+        "a": 1,
+        "ease": "in"
        }
       ]
+     },
+     {
+      "at": 2.95,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 2.95,
+      "do": "shake",
+      "dur": 0.18,
+      "amp": 3,
+      "axis": "y",
+      "curve": "jolt"
      },
      {
       "at": "talk.go",
@@ -324,6 +338,69 @@
       "at": "talk.say",
       "do": "say",
       "kind": "flight_canceled"
+     },
+     {
+      "at": "talk.boom",
+      "do": "impact",
+      "frames": 2,
+      "style": "invert"
+     },
+     {
+      "at": "talk.boom",
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "targets",
+      "in": 0.08,
+      "hold": 0.25,
+      "out": 0.35
+     },
+     {
+      "at": "talk.boom",
+      "do": "shake",
+      "dur": 0.3,
+      "amp": 6,
+      "axis": "x",
+      "curve": "jolt"
+     },
+     {
+      "at": 4.58,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "self_front",
+      "h": 0.4,
+      "dur": 0.42,
+      "dx": 4,
+      "dy": -52
+     },
+     {
+      "at": 4.68,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "self_front",
+      "h": 0.55,
+      "dur": 0.42,
+      "dx": -60,
+      "dy": -48
+     },
+     {
+      "at": 4.78,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "self_front",
+      "h": 0.7,
+      "dur": 0.42,
+      "dx": -130,
+      "dy": -44
+     },
+     {
+      "at": 4.88,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "self_front",
+      "h": 0.85,
+      "dur": 0.42,
+      "dx": -205,
+      "dy": -40
      },
      {
       "at": "talk.boom",
@@ -338,59 +415,32 @@
      },
      {
       "at": "talk.boom",
-      "do": "shake",
-      "dur": 0.25,
-      "amp": 5,
-      "axis": "x"
-     },
-     {
-      "at": "talk.boom",
       "do": "foe",
       "react": "knock",
       "px": 26,
       "for_hit": 1
      },
      {
-      "at": "settle.go",
-      "do": "sfx",
-      "sfx": "whoosh"
-     },
-     {
-      "at": 3.05,
-      "do": "sfx",
-      "sfx": "thud"
-     },
-     {
-      "at": 3.05,
-      "do": "shake",
-      "dur": 0.2,
-      "amp": 4,
-      "axis": "y"
-     },
-     {
-      "at": "talk.boom",
-      "do": "flash"
-     },
-     {
       "at": "talk.boom",
       "do": "pop",
       "asset": "tom/noflying",
       "on": "target",
-      "hold": 1.2,
-      "scale": 1.0,
+      "hold": 1.05,
+      "scale": 0.62,
       "grow": [
-       2.2,
+       1.5,
        1.0
       ]
      },
      {
-      "at": 3.05,
-      "do": "foe",
-      "react": "squash",
-      "sy": 0.88,
-      "sx": 1.06,
-      "dy": 4,
-      "dur": 0.25
+      "at": 5.25,
+      "do": "beat",
+      "sec": 0.3
+     },
+     {
+      "at": "settle.go",
+      "do": "sfx",
+      "sfx": "whoosh"
      }
     ],
     "objects": {
@@ -399,7 +449,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.6
+       "h": 0.65
       },
       "entry": "stage-tom-podium",
       "prompt": "tools/art-library/prompts/stage-tom-podium-v1.txt",
@@ -451,6 +501,12 @@
    "at": "2026-12-05T02:30:00-08:00",
    "by": "claude",
    "what": "c-flightcancel2 (Tom, watching it on his phone: the podium is super tiny, the CANCELED sign is just on the ground, the sound effect looks amateur, the timing takes away the comedy): podium bigger and centred in front of Tom; the board drops from above on the word canceled (2.85 s, lands 3.05 s) and is gone before the boom; the rings and the small pixel CANCELED text are replaced by one painted no-flying stamp (tom/noflying, new Library picture) that slams on the monsters at the boom with a flash. Clips, seconds, rules and id unchanged."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T15:36:51-08:00",
+   "by": "claude",
+   "what": "c-polishloop2 Part B (beat sheet approved by Tom 12-05 14:46): the staging of the beat sheet, from the animatic (claude/studio/polish/gate_podium_mic_change.md). Parts retimed to the sheet (ahem 0.9, cross 1.1, talk 3.4 with the line from 2.3 s and the boom on terminal at 4.9 s, settle 1.3) plus a 0.3 s hold after the line (beat at 5.25): 7.0 s on screen. The podium 0.65 of Tom, slides in and out from the right; the board behind the family above their heads (rest 48, 62), dropping on the word canceled at 2.75 s; the stamp 0.62 of its picture on the monster; the code flash replaced by an impact frame, a punch on the monsters, a jolt and four painted sound rings travelling from the microphone to the monster (4.58 to 4.88 s); the orange hit burst off (timing.spark false). No picture, clip or line changed."
   }
  ]
 }
