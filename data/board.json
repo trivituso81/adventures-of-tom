@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-herocards1",
+   "tag": "herocards1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle: party cards from Tom's hero card kit",
+   "next": "Building: the four party cards at the bottom right redrawn from Tom's hero card kit (same size cards, portrait overhanging the top-left, name, HP, HP bar, Pep pips, a glowing card for the member who is up, no Pep tab), Duo unfolded sideways first.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Redraw the battle party cards from Tom's hero card kit.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, then card c-herocards1 in data/board.json and b3RenderCards in engine/b3-book.js. The kit is in art/raw/ui-herocard/. Finish, run tools/radial_test.py, tools/b3_layout_test.py duo-unfolded and tools/smoke.py, ship herocards1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"next is cleanup for the cards in the bottom right corner\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 18:03, with a mockup, a kit preview and hero-card-kit.zip twice): next is cleanup for the cards in the bottom right corner. you may shrink the combo bar as needed to achieve this results (example is iphone duo unfolded landscape)"
+    }
+   ]
+  },
+  {
    "id": "c-turnbar2",
    "tag": "turnbar2",
    "lane": "claude",
