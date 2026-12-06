@@ -21330,7 +21330,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Radial battle menu in every regular-game fight",
-   "next": "Turn the radial battle menu on for every story fight (map monsters, bosses, scripted fights) on wide screens, as the Battle Lab has it. Test, look at frames, ship as radialstory1.",
+   "next": "Shipped radialstory1: every regular-game fight (map monsters, bosses, scene fights) now shows the radial battle menu on wide screens (Duo unfolded sideways, desktop); upright phones keep the storybook menu. Next: Tom plays it (card t-radialstoryplay).",
    "prompt": {
     "what": "Make every regular-game battle use the radial battle menu now finalized in the Battle Lab (wide screens: Duo unfolded sideways, desktop).",
     "before": [
@@ -21351,6 +21351,31 @@
     {
      "d": "2026-12-05",
      "t": "Tom (21:59): i approve repo access for you to: update all battles in the regular game with the new battle menu ui we've been finalizing in the battle lab"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialstory1: story fights carry cfg.radial and the radial gate no longer needs cfg.lab (engine/b3-story.js, b3-radial.js, b3-radial-dt.js). New test tools/radialstory_test.py passes at 951x648 and 1440x900 (first menu, Moves, Items over the real bag, Escape allowed or greyed, a move used, fight played out) and upright keeps the storybook menu; radial_test, battlecmd_test, doubleteam_test, winitem_test pass. b3_story_test (6) and learnup_test (2) fail the same way on main before this change. Call made: wide screens only, as in the Lab, because the radial design needs the width."
+    }
+   ],
+   "after": "t-radialstoryplay"
+  },
+  {
+   "id": "t-radialstoryplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Play a regular fight with the radial battle menu",
+   "next": "On the Duo unfolded, held sideways: open the game, tap RELOAD on the title, load your save and walk into any monster (or start a chapter 1 fight). Each turn: the Tom's Turn! tiles, Abilities, Items (your real bag), Guard and Escape (Escape is greyed on bosses and scene fights). Judge look and feel only: does it read the same as in the Battle Lab? Upright on the iPhone still shows the old ribbons on purpose. Claude tested every yes or no fact. Tap All good, or Something is wrong and say what to change.",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by radialstory1: your play card for the radial menu in regular fights."
     }
    ]
   },
