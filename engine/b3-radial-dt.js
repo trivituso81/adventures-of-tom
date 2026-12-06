@@ -35,7 +35,7 @@ const b3dtSent=t=>{ t=String(t||'').trim(); t=t[0]?t[0].toUpperCase()+t.slice(1)
 // Is the radial menu live on this screen? (the same tests as b3RadWant, without looking at which list is open)
 function b3dtRadial() {
   const g=typeof B3SB!=='undefined'&&B3SB.on?B3SB.g:null;
-  if(!g||g.mode!=='wide'||!B3.F||!B3.cfg||!B3.cfg.lab||!B3.cfg.radial||!B3.active||!B3.actor) return false;
+  if(!g||g.mode!=='wide'||!B3.F||!B3.cfg||!B3.cfg.radial||!B3.active||!B3.actor) return false;
   if(typeof b3Granted==='function'&&b3Granted()===B3.actor) return false;
   try { if(localStorage.getItem('aot-b3-radial')==='off') return false; } catch(e) {}
   return true;

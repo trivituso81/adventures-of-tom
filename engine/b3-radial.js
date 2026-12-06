@@ -3,8 +3,8 @@
 // Tom: "implement a new ability menu system laid out like the above, but using totally different graphics ... the abilities should be in a vertical
 // radial layout like in the screenshot, with the minor vibe abilities on the outside and main vibe abilities on the inside, each with a header ...
 // so i can view in battle lab."
-// Where it shows: Battle Lab fights Tom opens (cfg.lab and cfg.radial, set by b3LabGo) on a wide screen (Duo unfolded sideways, desktop), for the command menu
-// (Moves, Combo, Items, Guard, Escape, as one column of pills: radialmenu2) and the Moves list. Story fights, the Combo and Items lists, a free Skill's list and the
+// Where it shows: every fight Tom plays (cfg.radial: set by b3LabGo for Battle Lab fights and by b3sBegin for story fights, radialstory1) on a wide screen (Duo unfolded sideways, desktop), for the command menu
+// (Moves, Combo, Items, Guard, Escape, as one column of pills: radialmenu2) and the Moves list. The Combo list of a fight without cfg.radial, a free Skill's list and the
 // upright and short screens keep the storybook list (engine/b3-book.js b3RenderList), which hands over here.
 // Layout, in design pixels of #b3-bar: two curved columns of pills directly LEFT of the acting member, bowed around them (the middle pill farthest out,
 // as in Tom's screenshot). Inner column: the Main Vibe (its Basic, its Skills, the Rank locks). Outer column: the Minor Vibe(s); Pick-Me-Up sits at the
@@ -74,7 +74,7 @@ function b3rTile(state,wells) {
 
 // Wanted on this render? (b3RenderList asks before drawing its own list.)
 function b3RadWant(g) {
-  if(!g||g.mode!=='wide'||!B3SB.on||!B3.F||!B3.cfg||!B3.cfg.lab||!B3.cfg.radial) return false;
+  if(!g||g.mode!=='wide'||!B3SB.on||!B3.F||!B3.cfg||!B3.cfg.radial) return false;
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.actor||(B3.menu!=='moves'&&B3.menu!=='cmd'&&B3.menu!=='items'&&B3.menu!=='combo')) return false;
   if(b3Granted()===B3.actor) return false;   // a free Skill's list keeps the storybook list
   try { if(localStorage.getItem('aot-b3-radial')==='off') return false; } catch(e) {}

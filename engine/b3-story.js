@@ -68,7 +68,7 @@ function b3sBegin(npc,opts,plan) {
   const allIds=B3S.fight.ids,chap=STORY.chapter||1; b3BondSeen(B3S.bond,fighters.map(p=>p.id),chap);
   b3Start({party:fighters.map(p=>p.id),reserve:reserve.length?reserve.map(p=>p.id):undefined,levels,hpShare,loadouts,gear,scrap:B3S.scrap,bonds:b3BondFightMap(B3S.bond,allIds,chap,loadouts),formation:plan.formation,foes:plan.foes,setup:setup&&Object.keys(setup).length?setup:undefined,bg:typeof battleBgKey==='function'?battleBgKey():'pond',
     ruckus:B3S.ruckus,onRuckus:v=>{ B3S.ruckus=Math.max(0,Math.min(100,Math.round(v||0))); },
-    award:b3sAward,beforeEnd:b3sShowCard,onTurn:b3sTip,onEnd:b3sEnd,story:true,
+    award:b3sAward,beforeEnd:b3sShowCard,onTurn:b3sTip,onEnd:b3sEnd,story:true,radial:true,
     canRun:!opts.scene&&!(npc&&typeof b7IsBoss==='function'&&b7IsBoss(npc))&&!setup&&!plan.repick});   // battlecmd1: Escape only from a map monster that is not a boss
 }
 
