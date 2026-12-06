@@ -757,6 +757,12 @@
    "minutes": 1
   },
   {
+   "id": "clip_size_test",
+   "cmd": "python3 -I tools/clip_size_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
    "id": "blvd_test",
    "cmd": "python3 -I tools/blvd_test.py",
    "group": "g3",

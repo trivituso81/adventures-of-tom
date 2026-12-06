@@ -1,3 +1,15 @@
+## gracefit1 (2026-12-06): Grace is the same size in her idle, guard, guard idle and hit
+
+Card c-gracefit1. Tom: Grace resizes going from her idle to her defense, defense idle or hit and he could not tell which.
+
+- **Measured (frame 0 of each clip, then in the running game):** idle 91 rows, hit 90, dodge 90, run 90, but `grace-guard` 99 (+8.8 percent) and `grace-guardidle` 95.2 (+4.7). Hit was fine.
+- **Cause:** guardclips2 (12-04) and guardidle1 (12-05) baked every guard at `--fig-rows 99` (`GCUT` in `tools/idle_loop.py`). That is only right for Tom, TNB, Amy and Deedee; Grace's idle is 90 (kidsize1, `data/battle-size.js`). Before guardclips2 her guard was 90 ("figure 90 rows like her other clips", claude/video-battle-plan.md).
+- **Fix:** `art/clips/grace-guard.webp`, `grace-guardidle.webp` and their `data/clips` files re-baked from the same videos at `--fig-rows 90`, tag gracefit1. First checked that 99 reproduces the committed webp byte for byte and the data lines exactly. `GCUT` grace is 90.
+- **After:** in the game guard standing, lowered and hit are within 1 to 2 percent of idle. The guard stance is 5 percent shorter (knees bend; the other women are 6 to 8). Rise pose and guard idle first picture are identical (82.2 units), so the join is unchanged. Head width follows the body.
+- **New test:** `python3 tools/clip_size_test.py` (in smoke): each family member's guard, hit, dodge and run standing picture within 3 percent of their idle.
+- **Same fault, NOT fixed here (card c-gracefit2):** guard vs idle in the game: Rose +17.5 percent, Boppy +47.8, Justin -47, Olivia -53. Tom, TNB, Amy, Deedee are within 1 percent.
+- **Tests:** `guardrise_test.py` and `guardidle_test.py` FAILS: [].
+
 ## polishloop6c (2026-12-06): Gamer Geek's 37 pictures checked (13 pass, 24 made again on one card), the stage pictures in the game, and the 22 clips written
 
 Card c-polishloop6, after t-polish6-pics (37 pictures made 18:08 to 18:25 UTC, $1.48 booked). Record: `claude/studio/batch-03.md`.

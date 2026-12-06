@@ -50,8 +50,10 @@ RAW = os.path.join(ROOT, 'art', 'raw', 'clips')
 # and nobody's loop can start at another point, so the offset between people is in the schedules only.
 GUARD = os.environ.get('IDLE_MODE') == 'guard'
 SUF = '-guardidle' if GUARD else '-idle'
+# gracefit1 (2026-12-06): the figure rows are the STANDING figure's height in the person's own battle idle (Grace 90, Rose 83, Boppy 66.8 in CUT below). Every guard was first baked at 99, which
+# is only right for Tom, TNB, Amy and Deedee: Grace's guard was drawn 8.8 percent bigger than her idle, so she is 90 here. Rose, Boppy (and Justin, Olivia) still say 99: card c-gracefit2.
 GCUT = {'tom': (68, 2, 99, 0), 'tnb': (69, 2, 100, 0), 'rose': (68, 2, 99, 0), 'amy': (70, 2, 99, 0), 'olivia': (72, 2, 99, 0),
-        'grace': (68, 2, 99, 0), 'deedee': (68, 2, 99, 0), 'boppy': (68, 2, 99, 0), 'justin': (68, 2, 99, 0)}
+        'grace': (68, 2, 90, 0), 'deedee': (68, 2, 99, 0), 'boppy': (68, 2, 99, 0), 'justin': (68, 2, 99, 0)}
 
 
 def source(p):

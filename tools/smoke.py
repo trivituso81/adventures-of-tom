@@ -73,6 +73,9 @@ if ht.returncode: fails.append('heights: '+'; '.join(l for l in ht.stdout.split(
 # Battle heights (kidsize1): the video-only family stand at real height next to Tom in the new battle.
 bt=subprocess.run([sys.executable,os.path.join(HERE,'battle_height_test.py')],capture_output=True,text=True)
 if bt.returncode: fails.append('battle heights: '+'; '.join(l for l in bt.stdout.split('\n') if 'FAIL' in l))
+# Clip sizes (gracefit1): a person is the same size in idle, guard, hit, dodge and run.
+cs=subprocess.run([sys.executable,os.path.join(HERE,'clip_size_test.py')],capture_output=True,text=True)
+if cs.returncode: fails.append('clip sizes: '+cs.stdout.strip().split('\n')[-1])
 # Working agreement (nightclean): no standing rule heading and no sentence of Tom's may be dropped from CLAUDE.md or claude/handoff-rules.md.
 rc=subprocess.run([sys.executable,os.path.join(HERE,'night','rules_check.py')],capture_output=True,text=True); print(rc.stdout.strip().split('\n')[-1])
 if rc.returncode: fails.append('rules_check: '+'; '.join(l for l in rc.stdout.split('\n') if l.startswith('FAIL')))
