@@ -21698,7 +21698,7 @@
    "title": "New victory stances: approve all nine in words",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Approve the nine new victory stances in words. Each is one 2 second move from the standing idle into a proud stance, held for the rest of the win, silent, no props. Each person's old victory video becomes their level-up video (free, card c-levelup-swap). Hands: near is the one closest to you, far the other.\n\n| Who | Old victory, now their level-up | New victory | The move | Face, held | First try |\n|---|---|---|---|---|---|\n| Tom | thumbs-up | Arms Folded | Tom folds his arms across his chest, his far hand tucked under his near elbow and his near hand (the one with the wristwatch) resting on his far upper arm, and lifts his chin. | one brow slightly raised, eyes half closed, a calm satisfied closed smile | $0.48 |\n| Grace | jump with arms out | Hands on Hips | Grace plants her near hand and far hand in fists on her hips, elbows out, and lifts her chin. | brows up, eyes bright toward the viewer, a big proud closed-lip grin | $0.52 |\n| Rose | hugging her Lambies | Puffed Up | Rose puts her near hand and far hand in fists on her hips and puffs her chest out, standing up straight. | eyes bright, brows up, a huge proud closed-mouth grin | $0.52 |\n| Deedee | clasped hands, laughing | Proud Mom | Deedee rests her near hand and far hand on her hips and stands up tall, shoulders back. | brows lifted, eyes crinkled and bright, a warm proud closed smile | $0.52 |\n| Boppy | rock-on hands | Thumbs in Pockets | Boppy hooks the thumb of his near hand and the thumb of his far hand into the front pockets of his jeans and puffs his chest out. | brows high, eyes bright, a big proud closed grin under his mustache | $0.52 |\n| TNB | head-tilt smile | Hands in Pockets | TNB slides his near hand and far hand into the front pockets of his jeans and settles his weight onto his back foot. | eyelids half down, brows soft, an easy, pleased closed smile | $0.52 |\n| Amy | arm flex | Fists on Hips | Amy plants her near hand and far hand in fists on her hips, elbows out, and squares her shoulders. | brows set, eyes on the monsters, a confident closed-lip grin | $0.52 |\n| Justin | arms crossed | Thumbs in the Belt | Justin hooks the thumb of his near hand and the thumb of his far hand into the front of his tool belt, squares his shoulders and gives one small nod. | brows level, eyes steady on the monsters, a faint satisfied closed smile | $0.52 |\n| Olivia | hands on hips | Arms Folded | Olivia folds her arms loosely across her waist, her far hand resting on her near forearm and her near hand on her far elbow, and lifts her chin. | one brow raised, eyes bright toward the viewer, a confident closed smile | $0.52 |\n\nTotal first try for all nine: about $4.64 (everyone but Tom also needs a grey idle picture, included). Nothing is paid on this tap. A Go starts card c-victory-pilot (Tom first, about $0.48, cap $0.70, plan claude/victory-pilot-tom.md). Sheets: claude/studio/beats/victory-tom.json, victory-grace.json and so on.",
    "choices": [
@@ -21718,8 +21718,15 @@
     {
      "d": "2026-12-05",
      "t": "Created by victoryswap1 (card c-victoryswap) from Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". Nine sheets in claude/studio/beats/victory-*.json, each passes beatsheet.py check (slot victory)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go on all nine",
+     "at": "2026-12-06T07:14:30.225Z"
     }
-   ]
+   ],
+   "done": "2026-12-05",
+   "answer": "Go on all nine"
   },
   {
    "id": "c-levelup-swap",
