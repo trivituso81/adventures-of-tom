@@ -19137,7 +19137,7 @@
    "title": "Frequent Flier: pictures and clips still needed ($3.70)",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "choices": [
     "Go (Recommended)",
@@ -19165,8 +19165,15 @@
     {
      "d": "2026-12-05",
      "t": "Rewritten after Tom's reel notes (16:37): the hanger, the gate agent desk, the microphone pose, the rubber stamp, the car and stairs as video added; the dust cloud, open door and front-view repaint dropped (the car video replaces them); the doors decision settled by his note."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go",
+     "at": "2026-12-06T00:45:55.563Z"
     }
-   ]
+   ],
+   "done": "2026-12-05",
+   "answer": "Go"
   },
   {
    "id": "t-polish2-voice",
