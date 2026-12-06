@@ -20336,9 +20336,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Guard idle gets the standing idle's breath and blink rules",
-   "next": "Build the nine guard idle loops (the held stance after the rise) with 15 breaths a minute, a blink every 3 to 5 s (different gaps, a double now and then, 0.15 to 0.25 s long), blinks offset between people; same method as idlerate1 (tools/idle_loop.py, tools/idle_rate.py, bake_clip.py --seq), from the animator's own guard idle videos in art/raw/studio/guard/, nothing paid. Then one Tom play card.",
+   "next": "Built and installed in build guardidlerate1: the nine guard idles breathe 15 a minute and blink every 3.3 to 4.7 s, offset between people (docs/CHANGES.md guardidlerate1). Tom's look card is t-guardidlerate1-look: start a fight, choose DEFEND, watch the held guard. If something is off, the fix card reads docs/CHANGES.md guardidlerate1 and tools/idle_loop.py (IDLE_MODE=guard), tools/idle_rate.py.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-guardidlerate1-look",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "history": [
@@ -20348,7 +20348,7 @@
     },
     {
      "d": "2026-12-05",
-     "t": "Started: the conversation claimed this card."
+     "t": "Built tools/idle_loop.py and idle_rate.py guard mode; all nine guard idles are 20 s loops of five 4 s breaths with six blinks (gaps 3.3 to 4.7 s, all different, one double, 0.14 to 0.22 s), offset between people (closest two blink starts 138 ms apart). Limit told on the look card: a small body hop at each blink (0.7 to 2.5 percent of height)."
     }
    ],
    "prompt": {
@@ -20359,10 +20359,6 @@
     "model": "Claude Sonnet 5.5",
     "effort": "high",
     "text": "Read CLAUDE.md, card c-guardidlerate1 in data/board.json and docs/CHANGES.md idlerate1 and guardidle1. Apply the idlerate1 rules (one breath every 4.0 s, a blink every 3 to 5 s with every gap different and a double blink now and then, a blink 0.15 to 0.25 s long, blinks offset between people) to the nine guard idle loops (data/clips/NAME-guardidle.js for each person), built from the animator's own guard idle videos (art/raw/studio/guard/NAME-guard-idle.mp4), never new generations, nothing paid, with the same tools (tools/idle_loop.py, tools/idle_rate.py, tools/clip-bake/bake_clip.py --seq). Keep the joins with the rise and the lowering. Then make one Tom play card (ask play, phone). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
-    "opening": "unknown"
    }
   },
   {
@@ -20528,6 +20524,26 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-guardidlerate1-look",
+   "title": "Watch the held guard breathe and blink in a fight",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "On your phone open the game, tap RELOAD, and check the build chip top left says guardidlerate1. Start any story fight with a full party (chapter select, any chapter's first fight), choose DEFEND (Guard) for two or three fighters and keep the guard up for about 20 seconds. After the raise, each fighter should hold the stance breathing slowly at the same pace (one breath about every 4 seconds), blink every 3 to 5 seconds at different moments (never two together), and now and then do a quick double blink. Look at two moments: the rise ending into the held stance, and the stance ending into the lowering; neither should jump. A small hop of the body at each blink is known (the uploads move a little there; Olivia and Deedee the most). Tap All good, or Something is wrong and name the person and what you saw.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by c-guardidlerate1: the one look check for the guard idle breathing and blinking; the rates themselves were measured by the session (15 breaths a minute, blink gaps 3.3 to 4.7 s, blink 0.14 to 0.22 s)."
+    }
+   ]
   }
  ],
  "sessions": [

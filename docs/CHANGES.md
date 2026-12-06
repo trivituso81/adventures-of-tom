@@ -1347,3 +1347,29 @@ Card c-graceidle1. Tom (12-05 19:08): "now shes blinking super slwoly".
 - **Cause (fact):** graceidle1 played every picture at the same pace, so her blink (21 pictures of her video) took about 1.5 s.
 - **Fix:** only the 21 blink pictures play faster (24 ms each, a blink of 0.5 s); the sway pictures keep 73 ms. Same pictures, same order, so nothing jumps. The head turn that happens during the blink now happens in that half second. A blink comes every 3.9 s, the loop is 15.74 s (`tools/idle_loop_test.py` allows that length for Grace only).
 - **Not done:** a blink under 0.25 s, because her upload's head turn happens at the same time as the blink and would whip. That needs a new idle video from her start picture.
+
+## guardidlerate1 (2026-12-05): the nine guard idles breathe 15 times a minute and blink every 3 to 5 seconds, offset between people
+
+Card c-guardidlerate1. Tom (12-05 18:13): "Can you apply these rules to all characters with the new Defend/Guard Idle stance? it's the stance that happens directly after a character raises their hands after Guard action". The idlerate1 rules (one breath every 4.0 s, a blink every 3 to 5 s with every gap different and a double blink now and then, a blink 0.15 to 0.25 s long, blinks offset between people) now hold for `data/clips/<id>-guardidle.js` of Tom, TNB, Rose, Amy, Olivia, Grace, Deedee, Boppy and Justin. Nothing was generated or paid for and no picture was edited: each loop is made of the animator's own guard idle video (`art/raw/studio/guard/<id>-guard-idle.mp4`). Bobby and Ilan have guard idle videos filed but are not in the party and are wired to nothing, so they were left alone. Full `tools/smoke.py` ran (game files changed).
+
+**Measured with `IDLE_MODE=guard python3 -I tools/idle_rate.py`, 120 s played the way the game plays it:**
+
+| person | before: breaths/min | before: gap between blinks s | before: blink s | after: breaths/min | after: gap s (min to max) | after: blink s | chest hop before % | chest hop after % |
+|---|---|---|---|---|---|---|---|---|
+| Tom | 20.6 | 2.92 | 0.25 | 15.0 | 3.76 to 4.20 | 0.18 | 0.28 | 1.26 |
+| TNB | 20.6 | 2.92 | 0.33 | 15.0 | 3.66 to 4.40 | 0.17 | 0.47 | 1.76 |
+| Rose | 20.6 | 2.92 | 0.33 | 15.0 | 3.30 to 4.74 | 0.14 | 0.27 | 1.11 |
+| Amy | 20.0 | 3.00 | 0.34 | 15.0 | 3.50 to 4.50 | 0.20 | 0.40 | 0.96 |
+| Olivia | 19.5 | 3.08 | 0.25 | 15.0 | 3.30 to 4.70 | 0.16 | 0.56 | 2.50 |
+| Grace | 20.6 | 2.92 | 0.50 | 15.0 | 3.46 to 4.50 | 0.21 | 0.33 | 1.38 |
+| Deedee | 20.6 | 2.92 | 0.50 | 15.0 | 3.70 to 4.34 | 0.18 | 0.33 | 2.09 |
+| Boppy | 20.6 | 2.92 | 0.33 | 15.0 | 3.60 to 4.60 | 0.18 | 0.26 | 0.84 |
+| Justin | 20.6 | 2.92 | 0.25 | 15.0 | 3.80 to 4.30 | 0.16 | 0.31 | 0.77 |
+
+Every after row has one double blink a 20 s loop (six a 120 s play).
+
+- **Before:** every guard idle was the animator's single 3 s breath loop, so everyone breathed about 20 times a minute and blinked once every 3 s on a fixed beat, all nine at the same moments of the loop, and the blink lasted up to 0.5 s (Grace, Deedee).
+- **How (same method as idlerate1, `IDLE_MODE=guard python3 -I tools/idle_loop.py plan | schedule | build | install`).** The loop is 20 s: five breaths of 4.0 s. A breath is the first part of the upload (picture 0 to where the chest tops out, eyes open) played forward and back, 2 s each way, so every loop starts on the upload's first picture, which is the pose the guard rise ends on; the upload's own blink is put in once a breath at its own pace (0.14 to 0.22 s under the half line), one blink a loop is a double. Every guard idle starts at its first picture whenever the guard rises, so the offset between people is in the schedules only (no rotation of a loop): a search over all nine picked one schedule each, the closest two blink starts of anyone are 138 ms apart (54 starts in 20 s, 0.37 s apart on average; the standing idles got 210 ms with rotation). The first blink comes 1.2 to 3.6 s after the rise ends, and no blink runs over the wrap of the loop (the sequence always starts on picture 0). Schedule `tools/idle_schedule_guard.json`, sequences `tools/idle_loop_guard/<id>.json`, eye boxes `tools/idle_eyes_guard.json` (read off head crops of picture 0 and checked on a contact sheet of every picture for all nine).
+- **Joins kept.** The scale, feet line and middle are the same as the old guard idle (`--stand` the standing picture of the guard clip, fig-rows 99, TNB 100; for TNB the guard rise clip is 732 pixels wide and his idle 720, so the standing outline is taken from its middle 720 columns, which gives the old bake exactly). The first picture's size and place match the old guard idle for all nine (Deedee's first picture is 2 atlas pixels narrower on one side, half a sprite row). The lowering is unchanged. `python3 -I tools/guardidle_test.py` passes: rise, then idle from its first picture, the lowering from the pose; its check that the idle shows its last picture was for the 3 s loop and now applies only to loops of 4 s or less.
+- **Where the uploads limit this.** The upload's blink happens while the body breathes out, so a blink picture is another moment of the body and the loop hops at a blink: 0.74 to 2.5 percent of the figure height (Olivia 2.50, Deedee 2.09, TNB 1.76; the old guard idles hopped 0.26 to 0.56). A tighter search did not lower it (the best match is already in the schedule: the hop is the distance the upload's chest travels during its own blink). If a hop looks bad on the phone the fix is compositing the eyes, not a new rate. Rose's blinks measure 0.14 s, a hair under the 0.15 target. Memory in a fight is about 6.5 MB a guard idle.
+- **Tests.** `python3 -I tools/idle_loop_test.py` now checks the guard schedule, sequences and installed clips too (L1 to L3; `--measure` plays all eighteen). Not touched: the standing idles, the guard rise and lowering, Battle 2, monsters. Tom's play card: `t-guardidlerate1-look`.
