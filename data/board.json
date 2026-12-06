@@ -23447,6 +23447,31 @@
       "why": "",
       "at": "2026-12-06T18:16:42Z",
       "charged": true
+     },
+     "19": {
+      "n": 19,
+      "name": "studio-tom-ho-Aopen",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab55d76/WZpN70z6SbggO2_kbi61T_PERlXTw3.png",
+      "file": "results/batch-03/studio-tom-ho-Aopen.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-06T18:17:04Z",
+      "charged": true
      }
     }
    },
