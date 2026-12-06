@@ -19564,6 +19564,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDWRGDYw5gpviupPER",
+   "title": "Frequent Flier: Tom's reel notes, then second rounds",
+   "first": "2026-12-05T16:57:59-08:00",
+   "last": "2026-12-05T16:57:59-08:00",
+   "tags": [],
+   "cards": [
+    "c-polishloop3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
    "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
    "first": "2026-12-05T11:11:06-08:00",
@@ -24691,8 +24701,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "e0f3d6fb42def8a5f4f4304bd4e1f5f79c962b8a",
- "synced_at": "2026-12-06T00:55:09+00:00",
+ "synced": "c569fe89898ced44faf802194d05679fad2ab136",
+ "synced_at": "2026-12-06T00:58:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
