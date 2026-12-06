@@ -13938,7 +13938,7 @@
    "id": "c-nt-ch17-b3-test",
    "tag": "ntfix-ch17-b3-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:ch17_b3_test",
    "theme": "Tools",
@@ -13958,6 +13958,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch17-b3-test: the Battle 3 chapter tests tap the victory card instead of pressing Enter (test fix, no game change)"
     }
    ],
    "prompt": {
@@ -13969,7 +13973,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-ch17-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch17-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch17_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch17_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 17 is on Battle 3\nok   starts at the cab stand\nok   1 Sol starts chapter 17 and the family reaches the boulevard\nok   team stairs: Tom, Grace, Rose, with the adults on the bench\nok   2 the glass doors, the lobby and Sol's scene\nok   the stairs hold every kind of monster of the chapter (Pause Sprite, Brass Desk Weight, Curator) and each has a Battle 3 fight\nok   the curator on the stairs starts its fight\nFAIL 3curator: fight curator+pausesprite ended on Battle 3 and the victory card showed\nok   3curator: no Warmth bar, WARMTH or HEART on the fight screen \nok   3curator: Tom's Vibe Points paid (8 for a 5 VP fight: Main 5 plus Pocket half)\nok   3curator: tips for 'None' came from B3_STORY.tips and none showed twice (saw 0: [])\nFAIL 3 stairs fight against the curator (Battle 3)\nok   the curator fight opened with curator in Front and a pausesprite in Back, Tom, Grace and Rose fighting\nok   the curator fight paid its 5 Vibe Points\nok   the paperweight on the stairs starts its fight\nFAIL 3paperweight: fight paperweight+pausesprite ended on Battle 3 and the victory card showed\nok   3paperweight: no Warmth bar, WARMTH or HEART on the fight screen \nok   3paperweight: Tom's Vibe Points paid (8 for a 5 VP fight: Main 5 plus Pocket half)\nok   3paperweight: tips for 'None' came from B3_STORY.tips and none showed twice (saw 0: [])\nFAIL 3 stairs fight against the paperweight (Battle 3)\nok   the paperweight fight opened with paperweight in Front and a pausesprite in Back, Tom, Grace and Rose fighting\nok   the paperweight fight paid its 5 Vibe Points\nok   the pausesprite on the stairs starts its fight\n\nTIMEOUT after 1530 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch17-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-06"
   },
   {
    "id": "c-nt-ch18-b3-test",
@@ -22251,6 +22256,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukHGE6q6CKLGDrcYnAj",
+   "title": "Fix the night test ch17_b3_test",
+   "first": "2026-12-06T08:00:59Z",
+   "last": "2026-12-06T09:01:02Z",
+   "tags": [
+    "ntfix-ch17-b3-test"
+   ],
+   "cards": [
+    "c-nt-ch17-b3-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCpEYzEdZ56zZ16L3m",
    "title": "Fix the night test ch18_b3_test",
    "first": "2026-12-06T08:51:44Z",
@@ -22315,16 +22332,6 @@
    "tags": [],
    "cards": [
     "c-nt-ch18-b3-test"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHGE6q6CKLGDrcYnAj",
-   "title": "Fix the night test ch17_b3_test",
-   "first": "2026-12-06T08:00:59Z",
-   "last": "2026-12-06T08:00:59Z",
-   "tags": [],
-   "cards": [
-    "c-nt-ch17-b3-test"
    ]
   },
   {
@@ -27243,8 +27250,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "62e25de0df8543d67415140bd1771367e3da7cef",
- "synced_at": "2026-12-06T09:00:16+00:00",
+ "synced": "db01c961972767b8431a896f6d738733d854ef22",
+ "synced_at": "2026-12-06T09:01:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
