@@ -22143,6 +22143,38 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "c-studioproviders1",
+   "tag": "studioproviders1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
+   "next": "Add Anthropic and OpenAI as model providers in Script Studio: two optional key boxes, grouped model dropdowns for the Writer and the Planner/Audit model, per-provider Test Connection, a browser-safe adapter for Stages 1 to 5 and the audits, tests for routing and missing keys. Ship as studioproviders1.",
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGNsSBDugrxRaRzzho",
+    "opening": "\"i approve full repo access to: Add Anthropic (Claude) and OpenAI (ChatGPT) API support alongside Gemini in tools/script-studio\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: \"Add Anthropic (Claude) and OpenAI (ChatGPT) API support alongside Gemini in tools/script-studio so the user is not locked to Google AI Studio credits.\" New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Adds Anthropic and OpenAI model support to Script Studio next to Gemini.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: new adapter layer across several files, tests catch mistakes)",
+    "effort": "high (a new layer touching settings, every stage runner and the tests)",
+    "text": "Read CLAUDE.md and the card c-studioproviders1 in data/board.json. Your first push is the commit board: start c-studioproviders1. Build provider adapters in tools/script-studio/src/lib/providers.js, rebuild script-studio/ with npm run build, run the three Script Studio tests, ship as studioproviders1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
