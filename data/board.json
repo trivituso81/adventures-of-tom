@@ -11180,7 +11180,7 @@
   {
    "id": "t-guardfps1-upload",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Upload your two guard videos again",
    "next": "Open ADMIN > BATTLE GUIDE > Tom > Guard > Body video, tap Upload my own video and pick your guard file. It should now say Your video is checked and cut. Then tap Use this one.",
@@ -11188,7 +11188,7 @@
    "fyi": true,
    "blocks": [],
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-06",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDFmxer5R8WfN5z21g",
     "opening": "\"i approve repo access for you to do the following: i uploaded some new animations in the animation studio for Tom's battle poses\""
@@ -11197,8 +11197,14 @@
     {
      "d": "2026-12-04",
      "t": "Added with build guardfps1: takes 4 and 5 failed on a bug, not on your video."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good.",
+     "at": "2026-12-06T18:07:38.336Z"
     }
-   ]
+   ],
+   "done": "2026-12-06"
   },
   {
    "id": "c-zoneone1",
