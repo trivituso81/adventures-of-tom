@@ -14040,7 +14040,7 @@
    "fix_of": "night:ch19_b3_test",
    "theme": "Tools",
    "title": "Fix the night test ch19_b3_test",
-   "next": "The night test run found that ch19_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Fix pushed as ntfix-ch19-b3-test; the night run confirms.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
@@ -14059,6 +14059,10 @@
     {
      "d": "2026-12-06",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Fixed: test expected chapter 20 off Battle 3 (it is on); the fight failures were already fixed upstream. Build ntfix-ch19-b3-test."
     }
    ],
    "prompt": {
