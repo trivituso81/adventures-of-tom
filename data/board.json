@@ -23252,6 +23252,31 @@
       "why": "",
       "at": "2026-12-07T00:30:43Z",
       "charged": true
+     },
+     "22": {
+      "n": 22,
+      "name": "studio-prop-proofdrawer-open",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab5663a/Labrz_lFZ3To_-dKC4nAH_x8JcU1B4.png",
+      "file": "results/batch-04/studio-prop-proofdrawer-open.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "1:1",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 1024,
+      "h": 1024,
+      "why": "",
+      "at": "2026-12-07T00:31:05Z",
+      "charged": true
      }
     }
    },
