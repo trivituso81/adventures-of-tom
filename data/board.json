@@ -23568,7 +23568,7 @@
    "id": "c-polishloop7",
    "tag": "polishloop7",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
@@ -23644,6 +23644,10 @@
     {
      "d": "2026-12-06",
      "t": "Part shipped as polishloop7d: Star Baker's 18 pictures of Tom fitted, and the 13 clips put on one priced card"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Stuck twice: The rescue started 10:00 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-polishloop7)."
     }
    ],
    "prompt": {
@@ -23664,7 +23668,7 @@
     "prev": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2"
    },
    "started_at": "2026-12-06T18:00:58+00:00",
-   "quiet": true
+   "waiting_on": "tom"
   },
   {
    "id": "c-rewritedir1",
@@ -25695,29 +25699,6 @@
    "changed": "2026-12-06"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-06",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-06",
-   "changed": "2026-12-06"
-  },
-  {
    "lane": "tom",
    "theme": "Battle Animations",
    "ask": "setup",
@@ -25774,14 +25755,14 @@
    ]
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
    "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47733380050",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
    "chat": {
     "url": "",
     "opening": "service run"
@@ -25789,10 +25770,38 @@
    "history": [
     {
      "d": "2026-12-06",
-     "t": "voice-gen started."
+     "t": "voice-gen asked for a person."
     }
    ],
    "blocks": [],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
+  },
+  {
+   "id": "t-stuck-polishloop7",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "unstick",
+   "unstick": {
+    "card": "c-polishloop7",
+    "kind": "stuck"
+   },
+   "title": "Stuck twice: Star Baker: beat sheets, then the polish loop",
+   "next": "Card c-polishloop7 (Star Baker: beat sheets, then the polish loop) stalled again after its one automatic rescue. The rescue started 10:00 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
+   "blocks": [
+    "c-polishloop7"
+   ],
+   "chat": {
+    "url": "",
+    "opening": "board"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Added by board-sync: card c-polishloop7 stalled after its rescue"
+    }
+   ],
    "created": "2026-12-06",
    "changed": "2026-12-06"
   }
@@ -30419,8 +30428,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "52151fea00818028b517030e351a7abe965c8d76",
- "synced_at": "2026-12-07T06:59:18+00:00",
+ "synced": "a17fbaae4c67ea71cc705023e0a857018fcdb261",
+ "synced_at": "2026-12-07T06:59:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
