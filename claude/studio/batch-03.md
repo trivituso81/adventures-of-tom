@@ -243,3 +243,25 @@ Filed: `studio-tom-cc-S.png` (7; the same body pixels as cc-A, so clip 48 now ke
 **What is going wrong:** Nano Banana Pro on Buzzy keeps a held prop's size only when the prop stays where it is (the blow, cc-S from cc-A, every face fix); when the prop must move, change hands or turn (the controller to the shoulder, the book out to the left, a shut book under the arm, a hand coming round to the front), it redraws the prop at a size of its own or loses an arm. Size words against his body worked once (the giant guide) and failed twice (both controllers).
 
 **Recommended next (Tom card t-polish6-fix3):** a different picture model for the three moving-prop pictures (ct-A, sg-B, ho-B), gpt-image-2 on Buzzy, given the filed picture before and after the move as two references; and the two standing size misses (ct-S, sg-S) fixed for free by the tool: the prop cut out and scaled about the hand that holds it to its size in the next picture.
+
+## Round 5 (c-polish6-check2, build polish6check2f, 2026-12-07): a second picture model, 2 filed, 15 of 22 clips ready
+
+Tom (10:28): "ok, i approve. but id like to view whats been done so far" (t-polish6-fix3 Go). A page of every Gamer Geek picture so far was published for him (claude.ai artifact "Gamer Geek pictures", rows per move, filed or being remade, the baked props). 8 Buzzy pictures: ct-A (twice), sg-B (twice) and ho-B on gpt-image-2; sg-Atalk and ho-Btalk on Nano Banana Pro (face only). gpt-image-2 draws him at its own size and place, so its pictures were fitted by a scale search (`fitscale.py`: scale about the feet, feet on row 1102, x by the head band or by the feet), keeping their own legs. ct-S's controller was enlarged for free about the hand that grips it (`scaleprop.py`, the red of the controller only, the hand pasted back on top) to 296 px long, the most that keeps it above his feet: a controller half his height hanging from his hand would touch the floor, which the sheet asks for.
+
+A fresh critic scored the 5 (brief: claude/studio/batch-03-critic5-brief.md):
+
+| id | Score | What it saw (start) | Smallest fix |
+|---|---|---|---|
+| ct-S | 7 | Head a quarter turn left, brows high, eyes wide, big toothy grin. The other hand hangs open at his side. The wristwatch hand holds the red controller by its right grip, w |  |
+| ct-A | 4 | Wide sword stance. The other hand reaches forward with the palm open. The wristwatch hand holds the controller up behind his head by its right grip, so it reads more as h | Rebuild it from ct-S's parts. Use ct-S's head at its size, redrawn with knit brows, eyes fixed left at the target and a  |
+| sg-Atalk | 8 | Same as the PASSED sg-A except the mouth, which is now a big open laughing grin with upper teeth and tongue. The beard and chin drop a little with the jaw, which is natur |  |
+| ho-B | 5 | He leans a little forward and left. Brows high, eyes very wide, closed mouth in a small flat worried line. The wristwatch hand grips the right side of the handheld, the s | Paint the other arm's upper arm and elbow running from his far shoulder down across the front of the handheld, over the  |
+| ho-Btalk | 8 | Same as ho-B except the mouth, which is now a wide open shocked yell with teeth and tongue showing, and the beard drops with the jaw. Everything outside the mouth matches | No change to the mouth. Remake it from ho-B once ho-B's arm is fixed. |
+
+Filed: `studio-tom-ct-S.png` (7), `studio-tom-sg-Atalk.png` (8). ho-Btalk (8 on its mouth) is not filed: its base ho-B fails. The rest kept as `-r5`. sg-B's two gpt tries: the book ran 85 px off the left edge (sliding him would move his feet), then he faced right in a polo shirt. sg-S was not tried: the free scale works only on the red controller.
+
+**Stop-loss on both models:** ct-A (his head 0.27 of his height against 0.32, the controller boxier and strapless; before that, a paddle), ho-B (the arm grows out of the handheld, again), sg-B (no turn, or the wrong way), sg-S (the shut book too small). 15 of 22 clips have both pictures.
+
+**What is going wrong:** whenever a held prop has to travel (to the shoulder, out to the side, shut under the arm) or an arm has to cross in front of a prop, both models redraw the prop or the arm. Every picture that passed kept its prop where it already was.
+
+**Recommended next (Tom's word, card t-polish6-fix4):** change the four pictures so the prop stays still, the one thing that works: the guide reveal stays in the reading pose with his head snapped to the monster and the page glowing (the game draws the glare); the guide standing holds the book open low at his waist on the same forearm; the slam is a big thumb jab on START by the wristwatch hand that holds the handheld, the other hand up in a stop gesture; the Controller Toss wind-up is a low backswing, the controller swung back behind his hip, then the underhand swing lets it slip.

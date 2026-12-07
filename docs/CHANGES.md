@@ -2,6 +2,16 @@
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).
 
+## polish6check2f (2026-12-07): Gamer Geek round 5 on a second picture model: 2 more pictures filed, a page of every picture for Tom
+
+Card c-polish6-check2, after t-polish6-fix3 (Tom 10:28: "ok, i approve. but id like to view whats been done so far"). Record: `claude/studio/batch-03.md`, Round 5.
+
+- **Page:** every Gamer Geek picture so far, per move, filed or being remade, and the baked props, published as the claude.ai artifact "Gamer Geek pictures".
+- **Made:** 8 Buzzy pictures (gpt-image-2 for the wind-up, the reveal and the slam; Nano Banana Pro for two mouths); gpt pictures fitted by a scale search to his standing size and feet row. ct-S's controller enlarged free about the hand that grips it.
+- **Critic:** filed ct-S (7) and sg-Atalk (8); the rest kept as `-r5`. 15 of 22 clips have both pictures.
+- **Stop-loss on both models:** ct-A, ho-B, sg-B, sg-S. New Tom card t-polish6-fix4 (keep the prop still in those four).
+- Game files: none changed, so the full game test was not run.
+
 ## polish6check2e (2026-12-07): Gamer Geek round 4: the controller and the rainbow wave baked into the game, 15 of 22 clips ready
 
 Card c-polish6-check2, after t-polish6-fix2 (Tom 09:38: "ok next round"). Record: `claude/studio/batch-03.md`, Round 4.

@@ -22182,11 +22182,11 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-fix3 (your decision on how to make the last five pictures). 15 of 22 clips have both pictures.",
+   "next": "Waits on t-polish6-fix4 (your decision: keep the prop still in the last four pictures). 15 of 22 clips have both pictures.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22257,13 +22257,18 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2e: Gamer Geek round 4: the controller and the rainbow wave baked into the game, 15 of 22 clips ready"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped work (polish6check2f): round 5, gpt-image-2 for the moving pictures and a free scale for ct-S. A fresh critic passed ct-S (7) and sg-Atalk (8). ct-A, ho-B, sg-B missed on the second model too (stop-loss). 15 of 22 clips have both pictures. A page of every picture so far was published for Tom (claude.ai artifact Gamer Geek pictures). Record: claude/studio/batch-03.md, Round 5."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-fix3"
+   "after": "t-polish6-fix4",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-clips",
@@ -23292,7 +23297,7 @@
    "title": "Gamer Geek: a new method for the last five pictures",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Round 4 is done: the giant guide in one arm works, the reading pose, the standing Couch Co-Op, the thrown controller and the rainbow wave passed, and the controller and wave are baked into the game. 15 of the 22 clips now have both pictures.\n\n| Picture | Missed | How |\n|---|---|---|\n| Controller Toss, standing | 3 times | the controller comes out less than half its wind-up size |\n| Controller Toss, wind-up | 3 times | the controller turns into a long paddle with a handle |\n| Strategy Guide, reveal | 3 times | no turn: the book stays in place, pages facing you |\n| Strategy Guide, standing | 4 times | the shut book comes out smaller than the open one |\n| Hold On, slam | 3 times | this time the arm grows out of the screen |\n\nWhy: this picture model keeps a prop right only when the prop stays where it is (the blow, every face fix). When the prop must move or turn, it redraws it at a size of its own. Repeating will not fix that.\n\nWhat I recommend: the three moving pictures on a different model (gpt-image-2, also on Buzzy), given the picture before and after the move; and the two standing size misses fixed for free by the tool, scaling the prop about the hand that holds it to match the next picture. About 5 Buzzy pictures. Your pick goes to c-polish6-check2.",
    "choices": [
@@ -23312,8 +23317,15 @@
     {
      "d": "2026-12-07",
      "t": "Made by polish6check2e (card c-polish6-check2): the stop-loss after round 4."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom (10:28, in chat): \"ok, i approve. but id like to view whats been done so far\". Go taken (polish6check2f); a page of every picture so far was published for him."
     }
-   ]
+   ],
+   "done": "2026-12-07",
+   "answer": "Go: new model for three, free fix for two (Recommended)",
+   "note": "Tom 12-07 10:28 in chat: \"ok, i approve. but id like to view whats been done so far\"."
   },
   {
    "id": "t-svc-voice-gen",
@@ -23337,6 +23349,34 @@
    "blocks": [],
    "created": "2026-12-07",
    "changed": "2026-12-07"
+  },
+  {
+   "id": "t-polish6-fix4",
+   "title": "Gamer Geek: keep the prop still in the last four",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Round 5 tried a second picture model. Two more pictures passed (the standing Controller Toss and the reading mouth), so 15 of 22 clips have both pictures. Your page \"Gamer Geek pictures\" in claude.ai shows every picture.\n\nFour pictures miss on both models. Every picture that passed kept its prop where it already was; every miss asks the prop to travel or an arm to cross in front of it. So I recommend changing these four so the prop stays still:\n\n| Picture | Now | Change to |\n|---|---|---|\n| Strategy Guide, reveal | turns and holds the book out to the monster | stays in the reading pose, head snapped to the monster, the page glowing; the game draws the glare |\n| Strategy Guide, standing | book shut under his arm | the book open low at his waist on the same forearm |\n| Hold On, the slam | other hand slams START | big thumb jab on START by the hand holding the handheld, the other hand up in a stop gesture |\n| Controller Toss, wind-up | controller over the shoulder like a sword | a low backswing, controller swung back behind his hip; the underhand swing lets it slip |\n\nThese change your sheets, so they need your word. Your pick goes to c-polish6-check2.",
+   "choices": [
+    "Go: keep the prop still in all four (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude changes the four lines of your sheets and the clip prompts that follow, makes about 7 pictures on Buzzy with your Buzzy credits (the four plus their talking mouths), has a fresh critic check them, updates your page, and when every clip has its pictures moves t-polish6-clips to Up next.",
+    "Nothing is made. Write what to change (keep the turn, a different slam, anything); Claude rewrites the plan from it first."
+   ],
+   "blocks": [
+    "c-polish6-check2"
+   ],
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Made by polish6check2f (card c-polish6-check2): the stop-loss after round 5."
+    }
+   ]
   }
  ],
  "sessions": [
