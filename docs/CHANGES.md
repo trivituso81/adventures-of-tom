@@ -2,11 +2,15 @@
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).
 
+## polish6check2c (2026-12-07): picture count corrected on the Gamer Geek round 3 record
+
+Card c-polish6-check2. Round 3 made 18 Buzzy pictures, not 23 (8 poses, 6 face and prop fixes, 4 mouths): corrected in claude/studio/batch-03.md, the polish6check2b entry and the cards. Nothing else changed.
+
 ## polish6check2b (2026-12-07): Gamer Geek pictures remade on Buzzy: the blow works, 10 more filed, 13 of 22 clips ready
 
 Card c-polish6-check2. Tom (08:05): "Let's continue in this conversation" (read as t-polish6-fix's Buzzy choice, with the blow as a head bend down). Record: `claude/studio/batch-03.md`, Round 3.
 
-- **Made:** 23 pictures on Buzzy (Nano Banana Pro, his Buzzy credits), each fresh from the grey idle with the move's passed prop picture as a reference, or a face fix pasted onto its base (0 pixels changed outside the face box); feet on row 1102.
+- **Made:** 18 pictures on Buzzy (Nano Banana Pro, his Buzzy credits), each fresh from the grey idle with the move's passed prop picture as a reference, or a face fix pasted onto its base (0 pixels changed outside the face box); feet on row 1102.
 - **Critic:** a fresh agent passed 9 of 18. Filed ct-B, ct-Bclosed, cb-P, cc-A, cc-Atalk, cc-C, cc-Ctalk, ho-S, ho-A and round 2's ho-Aopen; the rest kept as `-r3`. 13 of 22 clips have both pictures (all of Cartridge Blow and Konami Code).
 - **Prompts:** clips 42, 43 (the head bends down to the cartridge, which stays put), 53, 55 (the handheld stays where it is), one change each, rev 1. The Cartridge Blow sheet's blow lines match.
 - **Stop-loss:** sg-S, sg-B, ct-S, ho-B, the wave. Found: sg-A (passed in round 1) has three hands; the guide's design needs a one-arm hold. New Tom card t-polish6-fix2.

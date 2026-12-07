@@ -22233,6 +22233,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2b: Gamer Geek pictures remade on Buzzy: the blow works, 10 more filed, 13 of 22 clips ready"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped work (polish6check2b): Tom 08:05 \"Let's continue in this conversation\". 18 pictures remade on Buzzy, fresh from the grey idle with the passed prop picture as a reference; a fresh critic passed 9 of 18. Filed ct-B, ct-Bclosed, cb-P (the head bend down: the blow works now), cc-A, cc-Atalk, cc-C, cc-Ctalk, ho-S, ho-A, ho-Aopen. 13 of 22 clips have both pictures (all of Cartridge Blow and Konami Code). Clip prompts 42, 43, 53, 55 fixed to the new pictures. Stop-loss: sg-S, sg-B, ct-S, ho-B, the wave. Found: sg-A (passed in round 1) has three hands. Record: claude/studio/batch-03.md, Round 3."
     }
    ],
    "chat": {
@@ -23258,7 +23262,7 @@
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "I made 23 pictures again on Buzzy this morning (your \"continue in this conversation\"). A fresh critic passed 9 of 18, and 10 are filed. The blow works now (head bent down to the cartridge at your chest). 13 of the 22 clips have both pictures: all of Cartridge Blow and Konami Code, most of Couch Co-Op and Hold On.\n\n| Move | Still missing | Why |\n|---|---|---|\n| Strategy-Guide Bookmark | everything | The design asks for three hands: two to hold the giant open book and one to point. The reading picture that passed in round 1 really has three hands. |\n| Controller Toss | standing, wind-up | The standing controller comes out small (twice). The wind-up controller is stretched with a long handle. |\n| Couch Co-Op | standing | The controller is 20 percent smaller than in the other pictures. |\n| Hold On | the slam | Twice no flat palm with the right hands. |\n| Rainbow wave | the prop | Twice not black-and-white static. |\n\nWhat I recommend: hold the guide open on your wristwatch forearm against your chest, so the other hand is free to point (your sheet says both hands hold it open). Then one more Buzzy round of about 12 pictures: sizes given against your body (shoulder to hip), because \"the same size as the reference\" is ignored; the slam made from the hand-up picture by moving only the other hand; one clean controller first, then the two Controller Toss pictures from it. Your pick goes to c-polish6-check2.",
+   "next": "I made 18 pictures again on Buzzy this morning (your \"continue in this conversation\"). A fresh critic passed 9 of 18, and 10 are filed. The blow works now (head bent down to the cartridge at your chest). 13 of the 22 clips have both pictures: all of Cartridge Blow and Konami Code, most of Couch Co-Op and Hold On.\n\n| Move | Still missing | Why |\n|---|---|---|\n| Strategy-Guide Bookmark | everything | The design asks for three hands: two to hold the giant open book and one to point. The reading picture that passed in round 1 really has three hands. |\n| Controller Toss | standing, wind-up | The standing controller comes out small (twice). The wind-up controller is stretched with a long handle. |\n| Couch Co-Op | standing | The controller is 20 percent smaller than in the other pictures. |\n| Hold On | the slam | Twice no flat palm with the right hands. |\n| Rainbow wave | the prop | Twice not black-and-white static. |\n\nWhat I recommend: hold the guide open on your wristwatch forearm against your chest, so the other hand is free to point (your sheet says both hands hold it open). Then one more Buzzy round of about 12 pictures: sizes given against your body (shoulder to hip), because \"the same size as the reference\" is ignored; the slam made from the hand-up picture by moving only the other hand; one clean controller first, then the two Controller Toss pictures from it. Your pick goes to c-polish6-check2.",
    "choices": [
     "Go: guide in one arm, one more Buzzy round (Recommended)",
     "Change it: my note says how"
