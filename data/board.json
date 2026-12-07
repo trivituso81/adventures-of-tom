@@ -22284,6 +22284,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2k: Tom's eye gets four new rules from the Cartridge Blow review"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2l: every studio picture is checked before Tom sees it"
     }
    ],
    "chat": {
@@ -23654,7 +23658,7 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T13:39:21-08:00",
+   "last": "2026-12-07T13:43:02-08:00",
    "tags": [
     "polish6check2a",
     "polish6check2b",
@@ -23666,7 +23670,8 @@
     "polish6check2h",
     "polish6check2i",
     "polish6check2j",
-    "polish6check2k"
+    "polish6check2k",
+    "polish6check2l"
    ],
    "cards": [
     "c-polish6-check2"
@@ -28235,8 +28240,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "3bb112f7a22f24b3edd9ee58559b778b78a3f55b",
- "synced_at": "2026-12-07T21:39:36+00:00",
+ "synced": "70381f63e8cf3a960b8d70ddd2442db9fb1fc807",
+ "synced_at": "2026-12-07T21:43:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
