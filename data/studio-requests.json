@@ -1683,7 +1683,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lift the controller from in front of his belt up in front of his chest, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands keep the controller where it is in front of his belt as he leans in a little toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 48,
      "est": 0.12,
      "max": 0.18,

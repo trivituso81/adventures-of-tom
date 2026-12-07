@@ -22182,11 +22182,11 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-fix2 (your decision on the guide and the next Buzzy round). 13 of 22 clips have both pictures; 9 wait on six pictures.",
+   "next": "Waits on t-polish6-fix3 (your decision on how to make the last five pictures). 15 of 22 clips have both pictures.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22249,13 +22249,18 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2d: the Strategy-Guide Bookmark sheet holds the guide in one arm"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped work (polish6check2e): round 4, 15 Buzzy pictures and a free code fix for the wave. A fresh critic passed 3 of 11: cc-S, the thrown controller, the wave; sg-A filed after a face-only fix (a second critic: 7); both props baked and registered (tom/switchpad, tom/staticwave). 15 of 22 clips have both pictures. Stop-loss: ct-S, ct-A, sg-B, sg-S, ho-B (the prop changes size or an arm goes missing whenever the prop must move). Record: claude/studio/batch-03.md, Round 4."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-fix2"
+   "after": "t-polish6-fix3",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-clips",
@@ -23249,7 +23254,7 @@
    "title": "Gamer Geek: guide in one arm, one more picture round",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "I made 18 pictures again on Buzzy this morning (your \"continue in this conversation\"). A fresh critic passed 9 of 18, and 10 are filed. The blow works now (head bent down to the cartridge at your chest). 13 of the 22 clips have both pictures: all of Cartridge Blow and Konami Code, most of Couch Co-Op and Hold On.\n\n| Move | Still missing | Why |\n|---|---|---|\n| Strategy-Guide Bookmark | everything | The design asks for three hands: two to hold the giant open book and one to point. The reading picture that passed in round 1 really has three hands. |\n| Controller Toss | standing, wind-up | The standing controller comes out small (twice). The wind-up controller is stretched with a long handle. |\n| Couch Co-Op | standing | The controller is 20 percent smaller than in the other pictures. |\n| Hold On | the slam | Twice no flat palm with the right hands. |\n| Rainbow wave | the prop | Twice not black-and-white static. |\n\nWhat I recommend: hold the guide open on your wristwatch forearm against your chest, so the other hand is free to point (your sheet says both hands hold it open). Then one more Buzzy round of about 12 pictures: sizes given against your body (shoulder to hip), because \"the same size as the reference\" is ignored; the slam made from the hand-up picture by moving only the other hand; one clean controller first, then the two Controller Toss pictures from it. Your pick goes to c-polish6-check2.",
    "choices": [
@@ -23276,7 +23281,8 @@
     }
    ],
    "answer": "Go: guide in one arm, one more Buzzy round (Recommended)",
-   "note": "Tom 12-07 09:38 in chat: \"ok next round\"."
+   "note": "Tom 12-07 09:38 in chat: \"ok next round\".",
+   "done": "2026-12-07"
   },
   {
    "id": "t-svc-voice-gen",
@@ -23300,6 +23306,34 @@
    "blocks": [],
    "created": "2026-12-07",
    "changed": "2026-12-07"
+  },
+  {
+   "id": "t-polish6-fix3",
+   "title": "Gamer Geek: a new method for the last five pictures",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Round 4 is done: the giant guide in one arm works, the reading pose, the standing Couch Co-Op, the thrown controller and the rainbow wave passed, and the controller and wave are baked into the game. 15 of the 22 clips now have both pictures.\n\n| Picture | Missed | How |\n|---|---|---|\n| Controller Toss, standing | 3 times | the controller comes out less than half its wind-up size |\n| Controller Toss, wind-up | 3 times | the controller turns into a long paddle with a handle |\n| Strategy Guide, reveal | 3 times | no turn: the book stays in place, pages facing you |\n| Strategy Guide, standing | 4 times | the shut book comes out smaller than the open one |\n| Hold On, slam | 3 times | this time the arm grows out of the screen |\n\nWhy: this picture model keeps a prop right only when the prop stays where it is (the blow, every face fix). When the prop must move or turn, it redraws it at a size of its own. Repeating will not fix that.\n\nWhat I recommend: the three moving pictures on a different model (gpt-image-2, also on Buzzy), given the picture before and after the move; and the two standing size misses fixed for free by the tool, scaling the prop about the hand that holds it to match the next picture. About 5 Buzzy pictures. Your pick goes to c-polish6-check2.",
+   "choices": [
+    "Go: new model for three, free fix for two (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude makes ct-A, sg-B and ho-B on gpt-image-2 in Buzzy with your Buzzy credits, scales the props of ct-S and sg-S for free, remakes the talking mouths that follow (sg-Atalk, sg-Bopen, ho-Btalk), has a fresh critic check them, and when every clip has its pictures moves t-polish6-clips to Up next.",
+    "Nothing is made. Write what to change (a simpler reveal without the turn, a different slam, anything); Claude rewrites the plan from it first."
+   ],
+   "blocks": [
+    "c-polish6-check2"
+   ],
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Made by polish6check2e (card c-polish6-check2): the stop-loss after round 4."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1305,6 +1305,12 @@
    "outdir": true
   },
   {
+   "id": "script_studio_cloud_e2e_test",
+   "cmd": "python3 -I tools/script-studio/cloud_e2e_test.py",
+   "group": "g4",
+   "minutes": 2
+  },
+  {
    "id": "script_studio_pipeline_e2e_test",
    "cmd": "python3 -I tools/script-studio/pipeline_e2e_test.py",
    "group": "g4",

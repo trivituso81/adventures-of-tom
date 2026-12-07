@@ -2,6 +2,17 @@
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).
 
+## polish6check2e (2026-12-07): Gamer Geek round 4: the controller and the rainbow wave baked into the game, 15 of 22 clips ready
+
+Card c-polish6-check2, after t-polish6-fix2 (Tom 09:38: "ok next round"). Record: `claude/studio/batch-03.md`, Round 4.
+
+- **Made:** 15 pictures on Buzzy (Nano Banana Pro, his Buzzy credits); the wave's static added in code after its third miss.
+- **Critic:** a fresh agent passed 3 of 11. Filed cc-S, the thrown controller and the wave, and sg-A after a face-only fix (a second critic: 7); the rest kept as `-r4`.
+- **Game:** `tom/switchpad` and `tom/staticwave` baked with `bake_stage.py` (flatkey, the 3 px pink rim removed) and registered in index.html (`data/stage/tom-switchpad.js`, `tom-staticwave.js`, `art/stage/*.webp`).
+- **Prompts:** clip 48 keeps the controller where it is (cc-S and cc-A hold it at the same place).
+- **Stop-loss:** ct-S, ct-A, sg-B, sg-S, ho-B. New Tom card t-polish6-fix3 (a different model for the three moving pictures, a free scale for the two standing ones).
+- Tests: smoke run because index.html changed; its one failure was the night manifest (tools/script-studio/cloud_e2e_test.py, added by another session, had no row in tools/night/tests.json): the row is added (group g4, 2 minutes; the test passes in 57 s, all checks), and the rest of smoke passed (FAILS: [] in every section).
+
 ## polish6check2d (2026-12-07): the Strategy-Guide Bookmark sheet holds the guide in one arm
 
 Card c-polish6-check2, after t-polish6-fix2 (Tom 09:38: "ok next round"). The sheet asked for two hands holding the giant open guide and a third to point (the round 1 reading picture really had three hands). Now the guide lies open on his wristwatch forearm against his chest and the other hand points; the reveal holds it out on the same forearm; standing, it is tucked shut under that arm. Four lines changed in claude/studio/beats/strategy_guide_bookmark.json (beatsheet check passes). Round 4 of the pictures is being made on Buzzy.
