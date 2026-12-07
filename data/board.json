@@ -13279,7 +13279,7 @@
     ]
    },
    "created": "2026-12-04",
-   "changed": "2026-12-06",
+   "changed": "2026-12-07",
    "chat": {
     "url": "",
     "opening": "created by c-ilan-kit"
@@ -13297,6 +13297,10 @@
      "d": "2026-12-06",
      "t": "Tom approved generating 2 pictures (about $0.10).",
      "at": "2026-12-07T02:00:01.168Z"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Pictures job: made 1 picture, skipped 1, QA: 18 of 18. Spent about $0.06."
     }
    ],
    "gen": {
@@ -13309,10 +13313,32 @@
     "est": 0.1,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-12-07T02:00:57Z",
+     "state": "done",
+     "at": "2026-12-07T02:01:53Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47732590954",
-     "n": 1
+     "made": [
+      "ilan-hero"
+     ],
+     "already": [],
+     "skipped": [
+      {
+       "id": "ilan-walking-sheet",
+       "why": "reference picture art/raw/characters/ilan-hero-ref-v1.png is missing"
+      }
+     ],
+     "failed": [],
+     "spent": 0.06,
+     "svc": {
+      "ilan-hero": "xai"
+     },
+     "qa": {
+      "ilan-hero": {
+       "file": "results/ilan-hero/20261207T020136.png",
+       "yes": 18,
+       "of": 18,
+       "failed": []
+      }
+     }
     }
    }
   },
