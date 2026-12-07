@@ -23237,29 +23237,6 @@
    "note": "Tom 12-07 08:05 in chat: \"Let's continue in this conversation\" (read by c-polish6-check2 as this choice, with the blow as a head bend down)."
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-07",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-07",
-   "changed": "2026-12-07"
-  },
-  {
    "id": "t-polish6-fix2",
    "title": "Gamer Geek: guide in one arm, one more picture round",
    "theme": "Battle Animations",
@@ -23288,14 +23265,14 @@
    ]
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
    "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47870815472",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
    "chat": {
     "url": "",
     "opening": "service run"
@@ -23303,7 +23280,7 @@
    "history": [
     {
      "d": "2026-12-07",
-     "t": "voice-gen started."
+     "t": "voice-gen asked for a person."
     }
    ],
    "blocks": [],
