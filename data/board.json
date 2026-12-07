@@ -25171,7 +25171,7 @@
     "c-polish6-check2"
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-06",
+   "changed": "2026-12-07",
    "studio": {
     "batch": "batch-03",
     "steps": [
@@ -25181,12 +25181,57 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "pictures",
-     "at": "2026-12-07T07:03:45Z",
+     "at": "2026-12-07T07:15:13Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47768357685",
-     "n": 24,
-     "est": 0.96
+     "made": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      32,
+      33,
+      35,
+      36,
+      37
+     ],
+     "already": [
+      4,
+      6,
+      7,
+      8,
+      9,
+      24,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      34
+     ],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.96,
+     "cap": 1.06
     },
     "jobs": {
      "1": {
@@ -25805,6 +25850,10 @@
      "d": "2026-12-06",
      "t": "Tom did this.",
      "at": "2026-12-07T07:00:45.267Z"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Studio run, make the pictures: made 24 jobs (1, 2, 3, 5, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 32, 33, 35, 36, 37); 13 already made. Booked about $0.96 (an estimate: fal reports no charge)."
     }
    ],
    "chat": {
