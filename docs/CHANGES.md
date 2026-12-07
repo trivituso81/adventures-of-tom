@@ -2,6 +2,10 @@
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).
 
+## polish6check2d (2026-12-07): the Strategy-Guide Bookmark sheet holds the guide in one arm
+
+Card c-polish6-check2, after t-polish6-fix2 (Tom 09:38: "ok next round"). The sheet asked for two hands holding the giant open guide and a third to point (the round 1 reading picture really had three hands). Now the guide lies open on his wristwatch forearm against his chest and the other hand points; the reveal holds it out on the same forearm; standing, it is tucked shut under that arm. Four lines changed in claude/studio/beats/strategy_guide_bookmark.json (beatsheet check passes). Round 4 of the pictures is being made on Buzzy.
+
 ## polish6check2c (2026-12-07): picture count corrected on the Gamer Geek round 3 record
 
 Card c-polish6-check2. Round 3 made 18 Buzzy pictures, not 23 (8 poses, 6 face and prop fixes, 4 mouths): corrected in claude/studio/batch-03.md, the polish6check2b entry and the cards. Nothing else changed.

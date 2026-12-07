@@ -22241,6 +22241,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2c: picture count corrected on the Gamer Geek round 3 record"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom (09:38): \"ok next round\" (t-polish6-fix2 Go). The guide sheet now holds the book open on his wristwatch forearm, the other hand pointing (polish6check2d). Round 4 on Buzzy started."
     }
    ],
    "chat": {
@@ -23261,8 +23265,14 @@
     {
      "d": "2026-12-07",
      "t": "Made by polish6check2b (card c-polish6-check2): the stop-loss after round 3 of the Gamer Geek pictures."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom (09:38, in chat): \"ok next round\". Go taken: the guide sheet changed to the one-arm hold (polish6check2d), the round runs in c-polish6-check2."
     }
-   ]
+   ],
+   "answer": "Go: guide in one arm, one more Buzzy round (Recommended)",
+   "note": "Tom 12-07 09:38 in chat: \"ok next round\"."
   },
   {
    "id": "t-svc-voice-gen",
