@@ -1,4 +1,5 @@
 [
+{"tag":"shipfast1","at":"2026-11-30T09:42:20-08:00","what":"A publish carries 0.8 GB instead of 2.1 GB, because art-factory staging, benchmark and sandboxes are left off the site","card":"c-shipfast1","theme":"Project Ops"},
 {"tag":"b3storyh","at":"2026-11-30T09:36:42-08:00","what":"The battle screen mock shows damage and Pushed back! only when the hit lands, plus eight review fixes to the list","card":"c-b3story-hit","theme":"Battle System"},
 {"tag":"bgtestfix1a","at":"2026-11-30T08:31:57+00:00","what":"The Battle Guide test runs again as far as its G checks, and monsters no longer list family body states","card":"c-bgtest-fix","theme":"Tools"},
 {"tag":"guidetakes1","at":"2026-11-30T08:16:10+00:00","what":"The Battle Guide shows every take of an animation, with a count line and a Takes list","card":"c-guidetakes","theme":"Battle Animations"},
