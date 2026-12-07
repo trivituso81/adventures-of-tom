@@ -1,5 +1,5 @@
 // Saved state: defaults, load, save, and the upgrade of older project files (nothing in an old save is dropped).
-import { STORAGE_KEY, CORE_VAULT_DOCS, DEFAULT_BANNED_WORDS, DEFAULT_DIALS } from './constants.js';
+import { STORAGE_KEY, CORE_VAULT_DOCS, DEFAULT_BANNED_WORDS, DEFAULT_DIALS, STAGE4_BANNED_ADDED, DEFAULT_WRITER_MODEL, DEFAULT_PLANNER_MODEL, DEFAULT_POLISH_MODEL, DEFAULT_EFFORTS } from './constants.js';
 import { migrateModelSettings } from './gemini.js';
 import { ensurePipeline, emptyPipeline } from './pipeline.js';
 import { uid } from './util.js';
@@ -32,12 +32,18 @@ export function createInitialState() {
       apiKey: '',
       anthropicKey: '',
       openaiKey: '',
-      genModelPreset: 'gemini-4-neon',
+      genModelPreset: DEFAULT_WRITER_MODEL,
       genCarbonMigrated: true,
       genNeonLeanMigrated: true,
       genCustomModel: '',
-      auditModelPreset: 'gemini-4-carbon',
+      auditModelPreset: DEFAULT_PLANNER_MODEL,
       auditCustomModel: '',
+      // stage4pipe1: the Auto-Polish Pass (Critic, Call #2) is on by default, with its own model and effort.
+      polishOn: true,
+      polishModelPreset: DEFAULT_POLISH_MODEL,
+      polishCustomModel: '',
+      ...DEFAULT_EFFORTS,
+      stage4Banned: true,
       bannedWords: [...DEFAULT_BANNED_WORDS],
       dials: { ...DEFAULT_DIALS },
     },
@@ -83,6 +89,13 @@ export function hydrateState(parsed, keep = '') {
   const keepKeys = typeof keep === 'string' ? { apiKey: keep } : keep || {};
   const base = createInitialState();
   const settings = { ...base.settings, ...migrateModelSettings(parsed?.settings) };
+  // stage4pipe1: a save made earlier carries the old two-word-or-three-word list; it gets the new global words once, and the
+  // list stays editable after that.
+  if (!parsed?.settings?.stage4Banned) {
+    const have = new Set((settings.bannedWords || []).map((w) => String(w).toLowerCase()));
+    settings.bannedWords = [...(settings.bannedWords || []), ...STAGE4_BANNED_ADDED.filter((w) => !have.has(w.toLowerCase()))];
+    settings.stage4Banned = true;
+  }
   settings.dials = { ...DEFAULT_DIALS, ...(parsed?.settings?.dials || {}) };
   for (const f of ['apiKey', 'anthropicKey', 'openaiKey']) {
     if (!settings[f] && keepKeys[f]) settings[f] = keepKeys[f];

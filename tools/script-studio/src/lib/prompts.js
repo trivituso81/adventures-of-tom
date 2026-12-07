@@ -67,10 +67,22 @@ export function formatState(label, st) {
   ].join('\n');
 }
 
+// The State Carried In block of one scene (also sent on its own to the Stage 4 Critic).
+export function formatStateIn(state, { knownMax = 1800 } = {}) {
+  const stIn = state?.in ? { ...state.in } : null;
+  if (!stIn) return [];
+  const known = stIn.known.map((k) => `    - ${k}`).join('\n');
+  return [
+    'STATE CARRIED IN:',
+    `  CURRENT LOCATION: ${stIn.location || '(not set)'}`,
+    `  ACTIVE PARTY: ${stIn.party.join(', ') || '(not set)'}`,
+    `  ALREADY KNOWN FACTS:${known ? `\n${clipTail(known, knownMax, '    (earlier facts trimmed)')}` : ' (none yet)'}`,
+  ];
+}
+
 export function formatLedgerRow(scene, state, { knownMax = 1800 } = {}) {
   const l = ledgerOf(scene);
   const b = budgetOf(scene);
-  const stIn = state?.in ? { ...state.in } : null;
   const lines = [
     `SCENE: ${scene.sceneId} | ${scene.title || '(untitled)'}`,
     `MAP ROOM: ${roomLabel(scene) || '(not set)'}`,
@@ -79,16 +91,8 @@ export function formatLedgerRow(scene, state, { knownMax = 1800 } = {}) {
     `JOIN: ${l.joins.join(', ') || 'None'}`,
     `LINE BUDGET: ${b.min} to ${b.max} spoken lines`,
     `WAYFINDING: ${l.wayfinding || '(not set)'}`,
+    ...formatStateIn(state, { knownMax }),
   ];
-  if (stIn) {
-    const known = stIn.known.map((k) => `    - ${k}`).join('\n');
-    lines.push(
-      'STATE CARRIED IN:',
-      `  CURRENT LOCATION: ${stIn.location || '(not set)'}`,
-      `  ACTIVE PARTY: ${stIn.party.join(', ') || '(not set)'}`,
-      `  ALREADY KNOWN FACTS:${known ? `\n${clipTail(known, knownMax, '    (earlier facts trimmed)')}` : ' (none yet)'}`
-    );
-  }
   if (l.newFacts.length) lines.push(`NEW FACTS THIS SCENE ESTABLISHES:\n${l.newFacts.map((f) => `  - ${f}`).join('\n')}`);
   return lines.join('\n');
 }
@@ -405,7 +409,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const dirInfo = directionActive(direction)
     ? { pills: (direction.pills || []).map((id) => DIRECTION_PRESETS.find((p) => p.id === id)?.label).filter(Boolean), note: String(direction.note || '').trim(), filterRule: CHARACTER_FILTER_RULE }
     : null;
-  return { prompt, tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET, direction: dirInfo, routing: { rule: ROUTING_RULE, cadence: CADENCE_RULE }, lenses: lensOverrides(scene.lines, isProtectedLine) };
+  return { prompt, rules: rules.join('\n'), tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET, direction: dirInfo, routing: { rule: ROUTING_RULE, cadence: CADENCE_RULE }, lenses: lensOverrides(scene.lines, isProtectedLine) };
 }
 
 export const PATCH_SCHEMA = {

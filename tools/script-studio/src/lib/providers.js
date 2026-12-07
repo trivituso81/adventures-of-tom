@@ -58,6 +58,13 @@ export function toJsonSchema(schema) {
   return out;
 }
 
+// A prompt is a plain string, or { system: [{ text, cache? }], user } (stage4pipe1). Only Anthropic can cache: a block with
+// cache:true gets cache_control ephemeral. Every other vendor gets the same words as one string, in the same order.
+export function flatPrompt(prompt) {
+  if (typeof prompt === 'string' || !prompt) return String(prompt || '');
+  return [...(prompt.system || []).map((b) => b.text), prompt.user || ''].filter(Boolean).join('\n\n');
+}
+
 export function parseJsonLoose(rawText) {
   try {
     return JSON.parse(rawText);
@@ -122,15 +129,22 @@ const JSON_ONLY = 'Reply with one valid JSON value only. No prose, no code fence
 // tool is rejected by Claude 5.5 and Fable, so JSON comes from output_config.format, or from the prompt when the shape
 // cannot be expressed as a closed schema. `effort` ('low' | 'medium' | 'high') is the only reasoning control, and is
 // sent only when a caller asks for it.
-export function buildAnthropicRequest({ modelId, prompt, schema = null, temperature, effort = null, json = true }) {
-  const body = { model: String(modelId).trim(), max_tokens: ANTHROPIC_MAX_TOKENS, messages: [{ role: 'user', content: prompt }] };
+export function buildAnthropicRequest({ modelId, prompt, schema = null, temperature, effort = null, json = true, maxTokens = ANTHROPIC_MAX_TOKENS }) {
+  const blocks = prompt && typeof prompt === 'object' ? prompt : null;
+  const body = { model: String(modelId).trim(), max_tokens: maxTokens, messages: [{ role: 'user', content: blocks ? blocks.user || '' : prompt }] };
+  const sys = blocks ? (blocks.system || []).map((b) => (b.cache ? { type: 'text', text: b.text, cache_control: { type: 'ephemeral' } } : { type: 'text', text: b.text })) : [];
   if (typeof temperature === 'number' && anthropicSamplingAllowed(modelId)) body.temperature = Math.max(0, Math.min(1, temperature));
   const config = {};
   if (json) {
     const closed = schema ? toAnthropicSchema(schema) : null;
     if (closed) config.format = { type: 'json_schema', schema: closed };
-    else body.system = schema ? `${JSON_ONLY} It must match this JSON Schema: ${JSON.stringify(toJsonSchema(schema))}` : JSON_ONLY;
+    else {
+      const rule = schema ? `${JSON_ONLY} It must match this JSON Schema: ${JSON.stringify(toJsonSchema(schema))}` : JSON_ONLY;
+      if (blocks) sys.push({ type: 'text', text: rule });
+      else body.system = rule;
+    }
   }
+  if (sys.length) body.system = sys;
   if (effort) config.effort = effort;
   if (Object.keys(config).length) body.output_config = config;
   return body;
@@ -154,10 +168,19 @@ async function anthropicRequest({ apiKey, modelId, body }) {
   return data;
 }
 
+// Anthropic reports uncached input, cache writes and cache reads as three separate counts.
+export const anthropicUsage = (data) => ({
+  input: data?.usage?.input_tokens || 0,
+  output: data?.usage?.output_tokens || 0,
+  cacheWrite: data?.usage?.cache_creation_input_tokens || 0,
+  cacheRead: data?.usage?.cache_read_input_tokens || 0,
+});
+
 const anthropicText = (data) => (Array.isArray(data?.content) ? data.content : []).filter((b) => b.type === 'text').map((b) => b.text || '').join('').trim();
 
-export async function callAnthropicJSON({ apiKey, modelId, prompt, schema, temperature, effort }) {
-  const data = await anthropicRequest({ apiKey, modelId, body: buildAnthropicRequest({ modelId, prompt, schema, temperature, effort }) });
+export async function callAnthropicJSON({ apiKey, modelId, prompt, schema, temperature, effort, maxTokens, onUsage }) {
+  const data = await anthropicRequest({ apiKey, modelId, body: buildAnthropicRequest({ modelId, prompt, schema, temperature, effort, maxTokens }) });
+  if (onUsage) onUsage(anthropicUsage(data));
   const text = anthropicText(data);
   if (!text) throw new Error(`Anthropic returned no JSON (stop_reason: ${data?.stop_reason || 'Empty response'}).`);
   try {
@@ -167,8 +190,9 @@ export async function callAnthropicJSON({ apiKey, modelId, prompt, schema, tempe
   }
 }
 
-export async function callAnthropicText({ apiKey, modelId, prompt, temperature, effort }) {
-  const data = await anthropicRequest({ apiKey, modelId, body: buildAnthropicRequest({ modelId, prompt, temperature, effort, json: false }) });
+export async function callAnthropicText({ apiKey, modelId, prompt, temperature, effort, maxTokens, onUsage }) {
+  const data = await anthropicRequest({ apiKey, modelId, body: buildAnthropicRequest({ modelId, prompt, temperature, effort, json: false, maxTokens }) });
+  if (onUsage) onUsage(anthropicUsage(data));
   const text = anthropicText(data);
   if (!text) throw new Error(`Anthropic returned no text (stop_reason: ${data?.stop_reason || 'Empty response'}).`);
   return text;
@@ -206,18 +230,26 @@ function openaiText(data, what) {
   return String(text);
 }
 
-export async function callOpenAIJSON({ apiKey, modelId, prompt, schema, temperature = 0.7 }) {
+const openaiUsage = (data) => {
+  const cached = data?.usage?.prompt_tokens_details?.cached_tokens || 0;
+  return { input: Math.max(0, (data?.usage?.prompt_tokens || 0) - cached), output: data?.usage?.completion_tokens || 0, cacheWrite: 0, cacheRead: cached };
+};
+
+export async function callOpenAIJSON({ apiKey, modelId, prompt, schema, temperature = 0.7, onUsage }) {
+  prompt = flatPrompt(prompt);
   const response_format = schema
     ? { type: 'json_schema', json_schema: { name: 'studio_output', schema: toJsonSchema(schema), strict: false } }
     : { type: 'json_object' };
   // JSON mode needs the word JSON in the messages; the stage prompts already say it, the suffix covers a bare prompt.
   const content = /json/i.test(prompt) ? prompt : `${prompt}\n\nReturn JSON only.`;
   const data = await openaiRequest({ apiKey, modelId, temperature, body: { messages: [{ role: 'user', content }], response_format } });
+  if (onUsage) onUsage(openaiUsage(data));
   return parseJsonLoose(openaiText(data, 'JSON text'));
 }
 
-export async function callOpenAIText({ apiKey, modelId, prompt, temperature }) {
-  const data = await openaiRequest({ apiKey, modelId, temperature, body: { messages: [{ role: 'user', content: prompt }] } });
+export async function callOpenAIText({ apiKey, modelId, prompt, temperature, onUsage }) {
+  const data = await openaiRequest({ apiKey, modelId, temperature, body: { messages: [{ role: 'user', content: flatPrompt(prompt) }] } });
+  if (onUsage) onUsage(openaiUsage(data));
   return openaiText(data, 'text').trim();
 }
 
@@ -225,24 +257,25 @@ export async function callOpenAIText({ apiKey, modelId, prompt, temperature }) {
 // The adapter the runners and the audits call
 // ---------------------------------------------------------------------------
 
-export async function callModelJSON({ api, modelId, prompt, schema, temperature, effort }) {
+// `onUsage({ input, output, cacheWrite, cacheRead })` is called once per request with the vendor's own token counts.
+export async function callModelJSON({ api, modelId, prompt, schema, temperature, effort, maxTokens, onUsage }) {
   const provider = providerOf(modelId);
   requireKey(api, provider);
   requireModel(modelId, provider);
-  const args = { apiKey: keyFor(api, provider), modelId, prompt, schema, temperature };
-  if (provider === 'anthropic') return callAnthropicJSON({ ...args, effort });
+  const args = { apiKey: keyFor(api, provider), modelId, prompt, schema, temperature, onUsage };
+  if (provider === 'anthropic') return callAnthropicJSON({ ...args, effort, maxTokens });
   if (provider === 'openai') return callOpenAIJSON(args);
-  return callGeminiJSON(args);
+  return callGeminiJSON({ ...args, prompt: flatPrompt(prompt) });
 }
 
-export async function callModelText({ api, modelId, prompt, temperature, effort }) {
+export async function callModelText({ api, modelId, prompt, temperature, effort, maxTokens, onUsage }) {
   const provider = providerOf(modelId);
   requireKey(api, provider);
   requireModel(modelId, provider);
-  const args = { apiKey: keyFor(api, provider), modelId, prompt, temperature };
-  if (provider === 'anthropic') return callAnthropicText({ ...args, effort });
+  const args = { apiKey: keyFor(api, provider), modelId, prompt, temperature, onUsage };
+  if (provider === 'anthropic') return callAnthropicText({ ...args, effort, maxTokens });
   if (provider === 'openai') return callOpenAIText(args);
-  return callGeminiText(args);
+  return callGeminiText({ ...args, prompt: flatPrompt(prompt) });
 }
 
 // ---------------------------------------------------------------------------
@@ -257,6 +290,7 @@ export function activeTargets(api) {
     ['Writer', api.genModelId],
     ['Planner and Audit', api.auditModelId],
   ];
+  if (api.polishOn && api.polishModelId) roles.push(['Auto-Polish', api.polishModelId]);
   const targets = [];
   for (const [role, modelId] of roles) {
     const provider = providerOf(modelId);

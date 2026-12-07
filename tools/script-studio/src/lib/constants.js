@@ -10,7 +10,13 @@ export const CORE_VAULT_DOCS = [
   { id: 'bestiary-v11.md', name: 'bestiary-v11.md', core: true },
   { id: 'story-thread.md', name: 'story-thread.md', core: true },
   { id: 'world-state-facts.md', name: 'world-state-facts.md', core: true },
+  // The two Stage 4 reference files (stage4pipe1). Not mandatory: without them the slicer says so by name and the run goes on.
+  { id: 'relationship-dynamics.md', name: 'relationship-dynamics.md', core: true },
+  { id: 'delivery-lenses.json', name: 'delivery-lenses.json', core: true },
 ];
+
+export const RELATIONSHIP_DOC = 'relationship-dynamics.md';
+export const LENS_BANK_DOC = 'delivery-lenses.json';
 
 // The three mandatory sources. Every pipeline stage stops with a named error when one is missing, empty or switched off.
 export const MANDATORY_DOCS = [
@@ -41,6 +47,14 @@ export const ANTHROPIC_PRESETS = [
   { id: 'claude-fable-5-2', label: 'Claude Fable 5.2 (Top tier)' },
   { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (Fast / Budget)' },
 ];
+
+// stage4pipe1 defaults: the Writer is Claude Opus 5.5 at medium effort, the Planner and the Critic are Claude Sonnet 5.5 at low effort.
+// Effort is sent only on Anthropic calls (output_config.effort); Gemini and OpenAI models ignore it.
+export const DEFAULT_WRITER_MODEL = 'claude-opus-5-5';
+export const DEFAULT_PLANNER_MODEL = 'claude-sonnet-5-5';
+export const DEFAULT_POLISH_MODEL = 'claude-sonnet-5-5';
+export const EFFORT_LEVELS = ['low', 'medium', 'high'];
+export const DEFAULT_EFFORTS = { writerEffort: 'medium', plannerEffort: 'low', polishEffort: 'low' };
 
 export const OPENAI_PRESETS = [
   { id: 'gpt-4o', label: 'GPT-4o' },
@@ -104,7 +118,11 @@ export const BEAT_HEADER_WORDS = 6;
 export const BEAT_BULLETS_MAX = 2;
 export const BEAT_BULLET_WORDS = 20;
 
-export const DEFAULT_BANNED_WORDS = ['amber', 'rhubarb crisp', 'camera'];
+// The global Banned Words list (stage4pipe1). `camera` only applies before Chapter 10 (CAMERA_FREE_FROM). "Rosie" without "Cozy" and
+// "Ta-Ta" have their own rules in the linter. Saves made before stage4pipe1 get the new words once (see hydrateState).
+export const DEFAULT_BANNED_WORDS = ['amber', 'rhubarb crisp', 'camera', 'little brother', 'homeroom', 'Robert', 'McKinsey', 'monsters', 'monster'];
+export const STAGE4_BANNED_ADDED = ['little brother', 'homeroom', 'Robert', 'McKinsey', 'monsters', 'monster'];
+export const CAMERA_FREE_FROM = 10;
 
 // Global comedy dials (0 to 10). They ride along in every Stage 4 and Stage 5C payload as four short lines.
 export const DEFAULT_DIALS = {

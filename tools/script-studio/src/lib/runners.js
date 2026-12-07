@@ -4,8 +4,13 @@
 import { STAGES, RECRUITABLE, isTransitText } from './constants.js';
 import { callModelJSON, callModelText } from './providers.js';
 import { requireMandatoryDocs, requirePlayableMaps, worldFacts } from './vault.js';
+import { microContext } from './context.js';
+import { WRITER_SCHEMA, buildWriterPrompt, readWriter } from './stage4.js';
+import { CRITIC_SCHEMA, buildCriticPrompt, sanitizeCritic } from './critic.js';
+import { runTelemetry } from './telemetry.js';
+import { uid } from './util.js';
 import { parsePlainDraftToLines } from './formats.js';
-import { lintScene } from './lint.js';
+import { lintScene, deterministicFlags } from './lint.js';
 import {
   generateGate,
   effectivePrior,
@@ -18,6 +23,7 @@ import {
   normJoins,
   exceptionNotes,
   isProtectedLine,
+  speakersOf,
 } from './pipeline.js';
 import {
   BEATS_SCHEMA,
@@ -36,7 +42,11 @@ import {
   buildRewritePrompt,
   buildAuditPrompt,
   buildPunchPrompt,
+  formatLedgerRow,
+  formatStateIn,
+  numberedLines,
 } from './prompts.js';
+import { buildLensText, lensOverrides } from './lens.js';
 
 const stageName = (id) => {
   const s = STAGES.find((x) => x.id === id);
@@ -78,7 +88,7 @@ export async function runBreak({ api, vaultDocs, chapters, chapter }) {
   requireInput(chapter.purpose, 'Chapter Arc Goal', 'Type the chapter\'s arc goal at the top of Stage 1.');
   const prior = requirePrior(chapters, chapter);
   const prompt = buildBreakPrompt({ chapter, prior, facts: worldFacts(vaultDocs) });
-  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: BEATS_SCHEMA, temperature: 0.5 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: BEATS_SCHEMA, temperature: 0.5 });
   const all = (r.beats || []).map(tidyBeat).filter((b) => b.header || b.bullets.length);
   const beats = all.filter((b) => !isTransitText(`${b.header} ${b.bullets.join(' ')}`));
   if (!beats.length) throw new Error('The model returned no usable beat cards. Nothing was changed.');
@@ -115,7 +125,7 @@ export async function runOutline({ api, vaultDocs, chapters, chapter }) {
   if (!beats.length) throw new Error(`Stopped. ${stageName('break')} has no beat cards.`);
   const prior = requirePrior(chapters, chapter);
   const prompt = buildOutlinePrompt({ chapter, prior, maps, facts: worldFacts(vaultDocs) });
-  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: OUTLINE_SCHEMA, temperature: 0.3 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: OUTLINE_SCHEMA, temperature: 0.3 });
   let rows = Array.isArray(r.rows) ? r.rows : [];
   if (rows.length !== beats.length) {
     throw new Error(`The model returned ${rows.length} rows for ${beats.length} beat cards (one beat is one row). Nothing was changed. Press Generate Outline again.`);
@@ -136,7 +146,7 @@ export async function runRow({ api, vaultDocs, chapter, sceneKey }) {
   if (!beat) throw new Error(`Stopped. ${scene.sceneId} has no beat card. Restore its beat first.`);
   const states = chainStates(chapter, priorOf(chapter));
   const prompt = buildRowPrompt({ chapter, sceneIndex: index, beat, state: states[index], nextScene: chapter.scenes[index + 1], maps, facts: worldFacts(vaultDocs) });
-  const row = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: ROW_SCHEMA, temperature: 0.3 });
+  const row = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: ROW_SCHEMA, temperature: 0.3 });
   return { beatId: beat.id, row: fixMapId(row || {}, maps), maps };
 }
 
@@ -157,7 +167,7 @@ export async function runSummaries({ api, vaultDocs, chapter, only = null }) {
   if (!chapter.scenes.length) throw new Error(`Stopped. ${stageName('outline')} has no scene rows.`);
   const states = chainStates(chapter, priorOf(chapter));
   const prompt = buildFunctionalPrompt({ chapter, states, only });
-  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: SUMMARIES_SCHEMA, temperature: 0.2 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: SUMMARIES_SCHEMA, temperature: 0.2 });
   const byNum = new Map((r.summaries || []).map((s) => [Number(s.sceneNumber), cleanSummary(s.summary)]));
   const wanted = chapter.scenes.map((sc, i) => ({ sc, n: i + 1 })).filter(({ sc }) => !only || only.includes(sc.id));
   const missing = wanted.filter(({ n }) => !byNum.get(n));
@@ -171,11 +181,26 @@ export async function runSummaries({ api, vaultDocs, chapter, only = null }) {
 // Stage 4
 // ---------------------------------------------------------------------------
 
-// The exact micro-context for one scene (also what Inspect Payload shows). Never the whole Vault.
-export function scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction = null }) {
+// The exact micro-context for one scene (also what Inspect Payload shows). Never the whole Vault. `mode` is 'draft' (write the
+// whole scene) or 'rewrite' (write only the open lines). The result also carries Step 1's slices (`context`) and the exact
+// Writer request (`writer`: its cached system blocks and the per-scene user block).
+export function scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction = null, mode = 'draft' }) {
   const { scene, index } = findScene(chapter, sceneKey);
   const states = chainStates(chapter, priorOf(chapter));
-  return buildScenePayload({ vaultDocs, chapter, scene, state: states[index], prevTail: previousTail(chapter, sceneKey), dials, bannedWords, exceptions: exceptionNotes(chapter, scene), direction });
+  const payload = buildScenePayload({ vaultDocs, chapter, scene, state: states[index], prevTail: previousTail(chapter, sceneKey), dials, bannedWords, exceptions: exceptionNotes(chapter, scene), direction });
+  const lenses = mode === 'rewrite' ? payload.lenses : [];
+  const context = microContext({ vaultDocs, speakers: payload.speakers, lenses });
+  const openNumbers = scene.lines.map((l, i) => (isProtectedLine(l) ? null : i + 1)).filter(Boolean);
+  const writer = buildWriterPrompt({
+    payload,
+    context,
+    mode,
+    currentText: mode === 'rewrite' ? numberedLines(scene.lines, { marks: true }) : '',
+    openNumbers,
+    lensText: mode === 'rewrite' ? buildLensText(lenses) : '',
+    budget: budgetOf(scene),
+  });
+  return { ...payload, mode, context, writer, state: states[index], scene };
 }
 
 function requireSceneReady(chapter, sceneKey) {
@@ -187,18 +212,96 @@ function requireSceneReady(chapter, sceneKey) {
   return { scene, index };
 }
 
+// Collects the token counts of one call (a request may be retried by a vendor layer).
+const usageSink = () => {
+  const list = [];
+  return { list, onUsage: (u) => list.push(u) };
+};
+
+// Step 4: the clean-room Critic. A fresh request that sees only the drafted lines (with the lock marks), the scene plan, State
+// Carried In, the speaker profiles, the pair entries and the Step 3 flags. It NEVER sees the Writer's scratchpad. Any failure
+// of this call is returned as `error` and the draft stands: a Critic that cannot run never loses the Writer's work.
+export async function runCritic({ api, payload, lines, flags, scene, chapter, bannedWords }) {
+  const speakerText = (payload.sections.find((x) => x.key === 'speakers') || {}).text || '';
+  const budget = budgetOf(scene);
+  const isProtected = (l) => isProtectedLine(l);
+  const req = buildCriticPrompt({
+    lines,
+    ledgerText: formatLedgerRow(scene, null),
+    summary: scene.summary || '',
+    stateText: formatStateIn(payload.state).join('\n'),
+    speakerText,
+    relationshipText: payload.context.relationship.text,
+    budget,
+    flags,
+    isProtected,
+  });
+  const sink = usageSink();
+  const model = api.polishModelId;
+  try {
+    const r = await callModelJSON({ api, modelId: model, prompt: req.prompt, schema: CRITIC_SCHEMA, temperature: 0.4, effort: api.polishEffort, maxTokens: 8192, onUsage: sink.onUsage });
+    const s = sanitizeCritic({ draft: lines, result: r, isProtected, bannedWords, budgetMax: budget.max, chapterNumber: chapter?.number });
+    return { ...s, model, usage: sink.list, request: req.text, error: null };
+  } catch (err) {
+    return { lines, modified: 0, notes: [], budgetWarning: '', rejected: null, reverted: [], model, usage: sink.list, request: req.text, error: err.message || 'The Critic call failed.' };
+  }
+}
+
+const plainLine = (e) => ({ id: uid('line'), type: 'dialogue', speaker: e.speaker, mood: e.mood || 'none', text: e.text, locked: false, flags: [], customNote: '' });
+
+// What the last run keeps for Inspect Payload (see setRunInfo). No scratchpad leaves this object except into the drawer.
+function runInfo({ mode, writerEntries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn, writerModel, writerUsage, spoken }) {
+  const chain = writerEntries.map((e) => ({ lineNumber: e.lineNumber, speaker: e.speaker, ...e.chain, final: finalByNumber.get(e.lineNumber) ?? e.text }));
+  const calls = [{ role: 'Writer', model: writerModel, usage: writerUsage }];
+  if (critic && critic.usage.length) calls.push({ role: 'Critic', model: critic.model, usage: critic.usage.reduce((t, u) => ({ input: t.input + (u.input || 0), output: t.output + (u.output || 0), cacheWrite: t.cacheWrite + (u.cacheWrite || 0), cacheRead: t.cacheRead + (u.cacheRead || 0) }), { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 }) });
+  return {
+    at: new Date().toISOString(),
+    mode,
+    chain,
+    flags: flagsBefore,
+    flagsAfter,
+    polish: { on: polishOn, ran: Boolean(critic && !critic.error && !critic.rejected), model: critic?.model || '', error: critic?.error || '', rejected: critic?.rejected || '', reverted: critic?.reverted || [] },
+    showrunnerNotes: critic?.notes || [],
+    budgetWarning: critic?.budgetWarning || '',
+    telemetry: runTelemetry({ calls, flagCount: flagsBefore.length, flagsAfter: flagsAfter.length, modified: critic?.modified || 0, spoken }),
+  };
+}
+
 export async function runDraft({ api, vaultDocs, chapter, sceneKey, dials, bannedWords, direction = null }) {
   requireMandatoryDocs(vaultDocs);
   requireGate(chapter, 'draft');
   const { scene } = requireSceneReady(chapter, sceneKey);
   if (scene.draftLocked) throw new Error(`Stopped. ${scene.sceneId} is locked. Unlock the scene to draft it again.`);
-  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction });
-  const text = await callModelText({ api, modelId: api.genModelId, prompt: payload.prompt, temperature: 0.75 });
-  const parsed = parsePlainDraftToLines(text);
-  const lines = parsed.filter((l) => l.type === 'dialogue' && String(l.speaker || '').toLowerCase() !== 'narrator');
-  if (!lines.length) throw new Error(`The model returned no spoken lines for ${scene.sceneId}. Nothing was changed.`);
-  return { lines, dropped: parsed.length - lines.length, payload };
+  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction, mode: 'draft' });
+  const sink = usageSink();
+  // Call #1: the 10-step Writer.
+  const r = await callModelJSON({ api, modelId: api.genModelId, prompt: payload.writer.prompt, schema: WRITER_SCHEMA, temperature: 0.75, effort: api.writerEffort, maxTokens: 16000, onUsage: sink.onUsage });
+  const all = readWriter(r);
+  // A speaker the model wrote as "tom" or "TOM" is matched to the cast of the scene.
+  const cast = speakersOf(scene);
+  const entries = all
+    .filter((e) => e.text && e.speaker.toLowerCase() !== 'narrator')
+    .map((e) => ({ ...e, speaker: cast.find((n) => n.toLowerCase() === e.speaker.toLowerCase()) || e.speaker }));
+  if (!entries.length) throw new Error(`The model returned no spoken lines for ${scene.sceneId}. Nothing was changed.`);
+  const draft = entries.map(plainLine);
+  const budget = budgetOf(scene);
+  const opts = { budgetMax: budget.max, chapterNumber: chapter.number };
+  // Step 3: the deterministic linter.
+  const flagsBefore = deterministicFlags(draft, bannedWords, opts);
+  // Step 4: the Critic and Auto-Polish.
+  let critic = null;
+  let lines = draft;
+  if (api.polishOn) {
+    critic = await runCritic({ api, payload, lines: draft, flags: flagsBefore, scene, chapter, bannedWords });
+    lines = critic.lines;
+  }
+  const flagsAfter = deterministicFlags(lines, bannedWords, opts);
+  const finalByNumber = new Map(entries.map((e, i) => [e.lineNumber, lines[i].text]));
+  const run = runInfo({ mode: 'draft', writerEntries: entries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn: Boolean(api.polishOn), writerModel: api.genModelId, writerUsage: sumList(sink.list), spoken: lines.length });
+  return { lines, dropped: all.length - entries.length, payload, run };
 }
+
+const sumList = (list) => list.reduce((t, u) => ({ input: t.input + (u.input || 0), output: t.output + (u.output || 0), cacheWrite: t.cacheWrite + (u.cacheWrite || 0), cacheRead: t.cacheRead + (u.cacheRead || 0) }), { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 });
 
 export async function runRewrite({ api, vaultDocs, chapter, sceneKey, dials, bannedWords, issues = null, direction = null }) {
   requireMandatoryDocs(vaultDocs);
@@ -206,14 +309,63 @@ export async function runRewrite({ api, vaultDocs, chapter, sceneKey, dials, ban
   const { scene } = requireSceneReady(chapter, sceneKey);
   if (!scene.lines.length) throw new Error(`Stopped. ${scene.sceneId} has no lines to rewrite.`);
   if (scene.lines.every((l) => isProtectedLine(l))) throw new Error(`Stopped. Every line of ${scene.sceneId} is locked. Unlock the lines that may change.`);
-  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction });
-  const prompt = buildRewritePrompt({ payload, scene, issues });
-  const r = await callModelJSON({ api, modelId: api.genModelId, prompt, schema: PATCH_SCHEMA, temperature: 0.7 });
-  const patches = (r.patches || [])
-    .map((p) => ({ ...p, lineNumber: Number(p.lineNumber) }))
-    .filter((p) => p.lineNumber >= 1 && p.lineNumber <= scene.lines.length && !isProtectedLine(scene.lines[p.lineNumber - 1]));
-  if (!patches.length) throw new Error(`The model changed no unlocked line of ${scene.sceneId}. Nothing was changed.`);
-  return { patches };
+
+  // Fix Flagged Issues (Stage 5B) keeps its own patch call: it is not the Stage 4 pipeline.
+  if (issues) {
+    const legacy = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction });
+    const prompt = buildRewritePrompt({ payload: legacy, scene, issues });
+    const r = await callModelJSON({ api, modelId: api.genModelId, prompt, schema: PATCH_SCHEMA, temperature: 0.7 });
+    const patches = (r.patches || [])
+      .map((p) => ({ ...p, lineNumber: Number(p.lineNumber) }))
+      .filter((p) => p.lineNumber >= 1 && p.lineNumber <= scene.lines.length && !isProtectedLine(scene.lines[p.lineNumber - 1]));
+    if (!patches.length) throw new Error(`The model changed no unlocked line of ${scene.sceneId}. Nothing was changed.`);
+    return { patches };
+  }
+
+  const payload = scenePayload({ vaultDocs, chapter, sceneKey, dials, bannedWords, direction, mode: 'rewrite' });
+  const sink = usageSink();
+  const r = await callModelJSON({ api, modelId: api.genModelId, prompt: payload.writer.prompt, schema: WRITER_SCHEMA, temperature: 0.7, effort: api.writerEffort, maxTokens: 16000, onUsage: sink.onUsage });
+  // Locked lines are skipped completely: an entry the model sends for one is dropped here, whatever it says.
+  const entries = readWriter(r, { total: scene.lines.length, isLocked: (n) => isProtectedLine(scene.lines[n - 1]) });
+  if (!entries.length) throw new Error(`The model changed no unlocked line of ${scene.sceneId}. Nothing was changed.`);
+  const byNum = new Map(entries.map((e) => [e.lineNumber, e]));
+
+  // The scene as it would read after the Writer: locked lines untouched, a patched line replaced, an emptied line gone.
+  const origin = [];
+  const draft = [];
+  scene.lines.forEach((ln, i) => {
+    const e = byNum.get(i + 1);
+    if (!e) {
+      origin.push(i + 1);
+      draft.push({ ...ln });
+      return;
+    }
+    if (!e.text) return;
+    origin.push(i + 1);
+    draft.push({ ...ln, speaker: ln.speaker, mood: e.mood || ln.mood || 'none', text: e.text });
+  });
+  const budget = budgetOf(scene);
+  const opts = { budgetMax: budget.max, chapterNumber: chapter.number };
+  const flagsBefore = deterministicFlags(draft, bannedWords, opts);
+  let critic = null;
+  let lines = draft;
+  if (api.polishOn) {
+    critic = await runCritic({ api, payload, lines: draft, flags: flagsBefore, scene: { ...scene, lines: draft }, chapter, bannedWords });
+    lines = critic.lines;
+  }
+  const flagsAfter = deterministicFlags(lines, bannedWords, opts);
+
+  // Back to patches against the ORIGINAL line numbers (an empty text deletes the line).
+  const finalOf = new Map(origin.map((n, i) => [n, lines[i]]));
+  const patches = [];
+  const finalByNumber = new Map();
+  for (const e of entries) {
+    const f = finalOf.get(e.lineNumber);
+    patches.push({ lineNumber: e.lineNumber, speaker: scene.lines[e.lineNumber - 1].speaker, mood: f ? f.mood : 'none', text: f ? f.text : '' });
+    finalByNumber.set(e.lineNumber, f ? f.text : '');
+  }
+  const run = runInfo({ mode: 'rewrite', writerEntries: entries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn: Boolean(api.polishOn), writerModel: api.genModelId, writerUsage: sumList(sink.list), spoken: lines.length });
+  return { patches, payload, run };
 }
 
 // ---------------------------------------------------------------------------
@@ -236,7 +388,7 @@ export async function runAudit({ api, vaultDocs, chapter, sceneKey }) {
   const { scene, index } = requireLockedScene(chapter, sceneKey);
   const states = chainStates(chapter, priorOf(chapter));
   const prompt = buildAuditPrompt({ scene, state: states[index], facts: worldFacts(vaultDocs), exceptions: exceptionNotes(chapter, scene) });
-  const r = await callModelJSON({ api, modelId: api.auditModelId, prompt, schema: SCENE_AUDIT_SCHEMA, temperature: 0.2 });
+  const r = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: SCENE_AUDIT_SCHEMA, temperature: 0.2 });
   const issues = (r.issues || [])
     .filter((x) => AUDIT_MODES.includes(x.mode) && String(x.problem || '').trim())
     .map((x) => ({ lineNumber: Math.max(0, Math.min(scene.lines.length, Number(x.lineNumber) || 0)), mode: x.mode, problem: String(x.problem).trim(), fix: String(x.fix || '').trim() }));
@@ -248,8 +400,8 @@ export function checkPunchUp(scene, candidate, bannedWords) {
   const problems = [];
   if (candidate.length !== scene.lines.length) problems.push(`it returned ${candidate.length} lines for ${scene.lines.length}`);
   else {
-    const errs = lintScene(candidate, bannedWords, { budgetMax: budgetOf(scene).max });
-    const before = new Set(lintScene(scene.lines, bannedWords, { budgetMax: budgetOf(scene).max }).map((e) => `${e.lineIndex}:${e.code}`));
+    const errs = lintScene(candidate, bannedWords, { budgetMax: budgetOf(scene).max }).filter((e) => !e.soft);
+    const before = new Set(lintScene(scene.lines, bannedWords, { budgetMax: budgetOf(scene).max }).filter((e) => !e.soft).map((e) => `${e.lineIndex}:${e.code}`));
     for (const e of errs) if (!before.has(`${e.lineIndex}:${e.code}`)) problems.push(`L${e.lineIndex + 1} ${e.code}`);
   }
   return problems;

@@ -74,6 +74,17 @@ Two kinds of rule. **Engine and canon locks** are hard red errors and can never 
 
 A project saved by an older Script Studio (scenes with `mandatoryBeats`, `blueprintCheck`, `qa`, no `pipeline`) loads as it is (`hydrateState`, `ensurePipeline`): every scene and line is kept, each old scene becomes one beat card and one scene row, nothing is auto-approved, and the old dialogue starts in step so a later upstream edit shows it Out of Sync.
 
+## Stage 4 pipeline (stage4pipe1, Tom 2026-12-07)
+
+Draft Scene and Rewrite Unlocked Lines run four steps (`src/lib/stage4.js`, `critic.js`, `stage4lint.js`, `context.js`, `telemetry.js`, `runners.js` `runDraft` and `runRewrite`):
+
+1. **Micro-context, local code, no model call.** `microContext` slices `claude/relationship-dynamics.md` to the pairs of speakers in the scene and `claude/delivery-lenses.json` to those speakers' archetypes (the vault copies are `script-studio/reference-vault/relationship-dynamics.md` and `delivery-lenses.json`, written by `sync_vault.py`).
+2. **Writer pass (AI call 1, default Claude Opus 5.5 at medium effort).** One structured reply per open line with the fields `beat`, `prevRead`, `knowledgeState`, `sceneGoalStep`, `relationshipFraming`, `concreteDetails`, `genericLine`, `referenceQuote`, `text` (plus `speaker` and `mood`). Locked lines are never sent for change and pass through untouched. The request is `output_config.format` JSON schema; the static system, relationship and lens blocks carry `cache_control` ephemeral.
+3. **Linter (code).** `deterministicFlags` plus `stage4Rules`. Hard locks block 5A as before (over 115 characters, em dash, a common noun with 's, TNB `!` or capitals, Nara speaking, Tom's bans, Deedee petnames). Soft style flags are advice only and never block (`monster` and `monsters` banned, `camera` before Chapter 10, fourth-wall words that are not grounded gamer analogies, babe and nickname overuse, AI crutches and repeated openers, four or more short sentences in a row). They show in 5A under Style flags.
+4. **Showrunner Critic and Auto-Polish (AI call 2, default ON, Claude Sonnet 5.5 at low effort).** A clean room: it gets the scene goal, the cast and relationship lines, the raw lines and the linter flags, and none of the Writer's scratchpad (`SCRATCHPAD_FIELDS` never reach it). It returns polished lines, `showrunnerNotes` and a `budgetWarning`. `sanitizeCritic` keeps locks, speakers and line count, and reverts a line that would add a new hard error. A Critic failure keeps the draft and says why.
+
+**Settings:** Auto-Polish Pass toggle and model, and three effort selectors (Writer medium, Planner low, Critic low). **Delivery Lens** dropdown groups each speaker's own comps first (`Best Fit for <Speaker>`, then `Other Archetypes`, then `Custom...`). **Inspect Payload** shows the Draft and Rewrite requests, the relationship and archetype slices, the cache split, the per-line chain (genericLine, referenceQuote, raw draft, polished line), flags, notes, the budget warning and Run Telemetry (input, cached and output tokens per call, cost, flags before and after, lines changed). The cost uses the price table in `telemetry.js` (`PRICES`); a model with no price shows no cost. Saves older than this keep their Gemini defaults and the Critic follows their Planner model; fresh projects default to Claude.
+
 ## Where the code is
 
 | File | What |
@@ -97,6 +108,8 @@ A project saved by an older Script Studio (scenes with `mandatoryBeats`, `bluepr
 | `python3 -I tools/script-studio/read_test.py` | Read Mode and manual line editing on an old save |
 | `python3 -I tools/script-studio/audit_test.py` | Chapter Audits and the model selectors on an old save |
 | `python3 -I tools/script-studio/e2e_test.py` | The Reference Library |
+| `node tools/script-studio/stage4_test.mjs` | Stage 4 pipeline units: micro-context slicing, the linter (hard and soft), Writer schema and locked-line pass-through, Critic isolation and sanitising, caching and telemetry math, lens ordering |
+| `python3 -I tools/script-studio/stage4_e2e_test.py` | Stage 4 in the page with Anthropic mocked: settings, two calls, caching, clean-room Critic, Inspect Payload, telemetry, lens groups, style flags, Auto-Polish off |
 | `python3 -I tools/script-studio/providers_e2e_test.py` | The two key boxes, the grouped selectors, Test Connection per provider (missing key, vendor error), a Claude-planned Stage 1, keys left out of exports |
 
-All seven run in the night shift (`tools/night/tests.json`).
+All nine run in the night shift (`tools/night/tests.json`).

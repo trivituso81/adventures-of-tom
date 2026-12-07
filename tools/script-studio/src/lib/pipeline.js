@@ -1021,6 +1021,12 @@ export function applyDraft(chapter, sceneKey, lines, label = 'Before Draft Scene
   return markDraftSynced(next, sceneKey);
 }
 
+// What the last Stage 4 run did (the Writer's per-line chain, the linter flags, the Critic's notes, telemetry), kept beside the
+// scene for Inspect Payload. It never takes part in a signature, so it can never put a scene Out of Sync.
+export function setRunInfo(chapter, sceneKey, run) {
+  return mapScenes(chapter, sceneKey, (s) => ({ ...s, run4: run || null }));
+}
+
 export function markDraftSynced(chapter, sceneKey) {
   const stateIn = stateInOf(chapter, sceneKey);
   return mapScenes(chapter, sceneKey, (s) => ({ ...s, draftSig: draftInputSig({ ...s }, stateIn) }));

@@ -1,6 +1,6 @@
 """Refreshes script-studio/reference-vault/ from the repo's own docs. Run from anywhere: python3 tools/script-studio/sync_vault.py
 
-Five files are straight copies (world-state-facts.md is hand-written in claude/ and is the required hard-lock note). Two are built from the closest repo docs (the studio expects one file for each):
+Seven files are straight copies (world-state-facts.md is hand-written in claude/ and is the required hard-lock note; relationship-dynamics.md and delivery-lenses.json are the two Stage 4 reference files of stage4pipe1). Two are built from the closest repo docs (the studio expects one file for each):
   canon-and-characters.md    = docs/CANON.md + claude/canon-addendum.md
   workshop-and-map-spec.md   = claude/script-workshop-plan.md + docs/SCRIPT_EDITOR.md + docs/MAP_SIZES.md
                                + a "Playable maps" table built from data/script-index.json (the map ids Stage 2 may use)
@@ -20,7 +20,7 @@ def wr(name, text):
         f.write(text)
     print('wrote', name, len(text), 'chars')
 
-for name in ('comedy-bible.md', 'battle-spec-v11.md', 'bestiary-v11.md', 'story-thread.md', 'world-state-facts.md'):
+for name in ('comedy-bible.md', 'battle-spec-v11.md', 'bestiary-v11.md', 'story-thread.md', 'world-state-facts.md', 'relationship-dynamics.md', 'delivery-lenses.json'):
     wr(name, rd('claude/' + name))
 
 def combo(title, note, parts):

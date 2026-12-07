@@ -21,7 +21,34 @@ export const LENS_PRESETS = [
   { id: 'ron', label: 'Ron Swanson', desc: 'stoic, literal bluntness' },
   { id: 'phil', label: 'Phil Dunphy', desc: 'eager, sincere dad warmth' },
   { id: 'lucille', label: 'Lucille Bluth', desc: 'icy, effortless shade' },
+  { id: 'dude', label: 'The Dude', desc: 'mellow deflection, calm concrete detail in chaos' },
+  { id: 'sophia', label: 'Sophia Petrillo', desc: 'feisty, dry matriarch' },
+  { id: 'claire', label: 'Claire Dunphy', desc: 'high-competence control, controlled exasperation' },
 ];
+
+// The canonical comps of each speaker (stage4pipe1). Mirrors `bestFit` of delivery-lenses.json (a test keeps the two equal);
+// used for the Delivery Lens grouping when that file is not loaded.
+export const BEST_FIT = {
+  Tom: ['leslie', 'rose'],
+  TNB: ['dude', 'april', 'ron'],
+  Deedee: ['sophia'],
+  Boppy: ['larry'],
+  Amy: ['claire'],
+  Bernadette: ['lucille'],
+};
+
+// The Delivery Lens dropdown of one line, character first: 'Best Fit for <Speaker>' on top, then 'Other Archetypes' (or just
+// 'Archetypes' when the speaker has no canonical comps). `bestFit` is the file's map when loaded, else BEST_FIT.
+export function lensGroups(speaker, bestFit = BEST_FIT) {
+  const map = bestFit && Object.keys(bestFit).length ? bestFit : BEST_FIT;
+  const key = Object.keys(map).find((k) => k.toLowerCase() === String(speaker || '').trim().toLowerCase()) || '';
+  const ids = (key ? map[key] : []).filter(byId);
+  const top = ids.map(byId);
+  const rest = LENS_PRESETS.filter((p) => !ids.includes(p.id));
+  return top.length
+    ? [{ label: `Best Fit for ${key}`, key: 'best', presets: top }, { label: 'Other Archetypes', key: 'other', presets: rest }]
+    : [{ label: 'Archetypes', key: 'other', presets: rest }];
+}
 
 export const LENS_CUSTOM_MAX = 80;
 

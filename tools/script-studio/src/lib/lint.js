@@ -9,10 +9,17 @@ import {
   LINE_CAP_CEILING,
   MAX_LINE_CHARS,
   BUDGETS,
+  CAMERA_FREE_FROM,
 } from './constants.js';
 import { escapeRegExp } from './util.js';
+import { stage4Rules } from './stage4lint.js';
 
-export function lintLine(line, activeBannedWords) {
+// "camera" is banned only before Chapter 10 (stage4pipe1). `chapterNumber` is the open chapter's number; none means banned.
+const bannedFor = (words, chapterNumber) =>
+  (words || []).filter((w) => !(String(w).trim().toLowerCase() === 'camera' && Number(chapterNumber) >= CAMERA_FREE_FROM));
+
+export function lintLine(line, activeBannedWords, opts = {}) {
+  activeBannedWords = bannedFor(activeBannedWords, opts.chapterNumber);
   const warnings = [];
   const text = line.text || '';
   const speaker = (line.speaker || '').trim();
@@ -158,9 +165,9 @@ export function lintLine(line, activeBannedWords) {
 export function lintScene(lines, activeBannedWords, opts = {}) {
   const errors = [];
   const push = (idx, line, code, message, ex = null) =>
-    errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message, ex });
+    errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message, ex, soft: false });
 
-  const banned = [...new Set([...(activeBannedWords || []), ...DEPRECATED_TERMS])]
+  const banned = [...new Set([...bannedFor(activeBannedWords, opts.chapterNumber), ...DEPRECATED_TERMS])]
     .map((w) => w.trim())
     .filter(Boolean);
 
@@ -265,7 +272,18 @@ export function lintScene(lines, activeBannedWords, opts = {}) {
     push(at, lines[at], 'SECOND_LONG_SCENE', `Scene has ${spokenCount} spoken lines, but another scene in this chapter already runs 7 to 8. Only one scene per chapter may. Cut to ${BUDGETS.major.max} or fewer.`, 'EXTRA_TURNING');
   }
 
+  // stage4pipe1: the expanded rules (fourth-wall terms, direct address, AI cadence crutches, repeated openers, staccato lines,
+  // common-noun 's, Tom and Deedee locks). Hard locks block 5A; style flags (soft) are listed but never block.
+  for (const e of stage4Rules(lines)) errors.push({ ...e, ex: null });
+
   return errors;
+}
+
+// Step 3 of the Stage 4 pipeline: every error and flag of one scene as the plain list the Critic receives.
+export function deterministicFlags(lines, activeBannedWords, opts = {}) {
+  return lintScene(lines, activeBannedWords, opts)
+    .map((e) => ({ lineNumber: e.lineIndex + 1, speaker: e.speaker, code: e.code, severity: e.soft ? 'flag' : 'error', message: e.message }))
+    .sort((a, b) => a.lineNumber - b.lineNumber);
 }
 
 // Stage 5A: the Mechanical Check for a whole chapter. Zero AI. Returns one entry per hard error:
@@ -283,8 +301,8 @@ export function sceneBudgetMax(scene) {
 
 const allowed = (obj, code) => Boolean(obj && obj.exceptions && obj.exceptions[code]);
 
-// An error with an approved exception is left out: it no longer blocks Stage 5A (or anything else).
-export function mechanicalCheck(chapter, activeBannedWords) {
+// Every hard error and every soft style flag of a chapter. An error with an approved exception is left out.
+function mechanicalAll(chapter, activeBannedWords) {
   const out = [];
   let longSeen = false;
   for (const scene of chapter?.scenes || []) {
@@ -292,7 +310,7 @@ export function mechanicalCheck(chapter, activeBannedWords) {
     if (!lines.length) continue;
     const count = spokenCount(scene);
     const isLong = count >= BUDGETS.turning.min && count <= LINE_CAP_CEILING;
-    const errors = lintScene(lines, activeBannedWords, { budgetMax: sceneBudgetMax(scene), extraLong: isLong && longSeen });
+    const errors = lintScene(lines, activeBannedWords, { budgetMax: sceneBudgetMax(scene), extraLong: isLong && longSeen, chapterNumber: chapter?.number });
     if (isLong) longSeen = true;
     for (const e of errors) {
       const line = lines[e.lineIndex];
@@ -309,8 +327,20 @@ export function mechanicalCheck(chapter, activeBannedWords) {
         message: e.message,
         ex: e.ex || null,
         exScope: scope,
+        soft: Boolean(e.soft),
       });
     }
   }
   return out;
+}
+
+// Stage 5A blocks only on hard errors: engine, canon and character locks. Style flags never block.
+export function mechanicalCheck(chapter, activeBannedWords) {
+  return mechanicalAll(chapter, activeBannedWords).filter((e) => !e.soft);
+}
+
+// The soft style flags of a chapter (fourth-wall terms, babe and nickname overuse, AI crutches, repeated openers, staccato).
+// Listed in 5A, never blocking.
+export function styleFlags(chapter, activeBannedWords) {
+  return mechanicalAll(chapter, activeBannedWords).filter((e) => e.soft);
 }

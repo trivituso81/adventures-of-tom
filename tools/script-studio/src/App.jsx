@@ -41,6 +41,8 @@ import {
   QUICK_CAST,
   STAGES,
   DEFAULT_DIALS,
+  DEFAULT_EFFORTS,
+  EFFORT_LEVELS,
 } from './lib/constants.js';
 import { uid, approxTokens, copyTextSafe, downloadFile } from './lib/util.js';
 import { fetchHostedDocs, mergeHostedDefaults, resetCoreToHosted, extractPlayableMaps } from './lib/vault.js';
@@ -48,7 +50,7 @@ import { getActiveModelId } from './lib/gemini.js';
 import { callModelJSON, testConnections, missingKeys, PROVIDERS } from './lib/providers.js';
 import { hydrateState, loadStateSafe, saveStateSafe } from './lib/storage.js';
 import { parseWorkshopText, branchLabel, numberedScript, formatWorkshopScene, formatMarkdownScene, formatTsvRows } from './lib/formats.js';
-import { mechanicalCheck } from './lib/lint.js';
+import { mechanicalCheck, styleFlags as styleFlagsOf } from './lib/lint.js';
 import {
   AUDIT_SCHEMA_VERSION,
   STORYLINE_AUDIT_SCHEMA,
@@ -309,12 +311,26 @@ export default function App() {
   const genModelId = getActiveModelId(state.settings.genModelPreset, state.settings.genCustomModel);
   const auditModelId = getActiveModelId(state.settings.auditModelPreset, state.settings.auditCustomModel);
   const dials = state.settings.dials || DEFAULT_DIALS;
-  const api = { apiKey: state.settings.apiKey, anthropicKey: state.settings.anthropicKey, openaiKey: state.settings.openaiKey, genModelId, auditModelId };
+  const polishModelId = getActiveModelId(state.settings.polishModelPreset, state.settings.polishCustomModel);
+  const api = {
+    apiKey: state.settings.apiKey,
+    anthropicKey: state.settings.anthropicKey,
+    openaiKey: state.settings.openaiKey,
+    genModelId,
+    auditModelId,
+    // stage4pipe1: the Auto-Polish Pass (clean-room Critic) and the reasoning effort of each role
+    polishOn: state.settings.polishOn !== false,
+    polishModelId,
+    writerEffort: state.settings.writerEffort || DEFAULT_EFFORTS.writerEffort,
+    plannerEffort: state.settings.plannerEffort || DEFAULT_EFFORTS.plannerEffort,
+    polishEffort: state.settings.polishEffort || DEFAULT_EFFORTS.polishEffort,
+  };
   const keyGaps = missingKeys(api);
 
   // What the pipeline screens read on every render (all worked out in code, nothing stored).
   const playableMaps = useMemo(() => extractPlayableMaps(state.vaultDocs), [state.vaultDocs]);
   const mech = useMemo(() => (activeChapter ? mechanicalCheck(activeChapter, activeBannedWords) : []), [activeChapter, activeBannedWords]);
+  const styleFlags = useMemo(() => (activeChapter ? styleFlagsOf(activeChapter, activeBannedWords) : []), [activeChapter, activeBannedWords]);
   const sync = useMemo(() => (activeChapter ? syncReport(activeChapter) : []), [activeChapter]);
   const status = useMemo(() => (activeChapter ? stageStatus(activeChapter, mech.length) : {}), [activeChapter, mech.length]);
 
@@ -359,6 +375,7 @@ export default function App() {
     maps: playableMaps,
     sync,
     mech,
+    styleFlags,
     status,
     dials,
     bannedWords: activeBannedWords,
@@ -1930,6 +1947,80 @@ export default function App() {
                     className="w-full bg-slate-950 border border-violet-500/50 rounded-lg px-3 py-2 text-xs font-mono text-violet-200 focus:outline-none"
                   />
                 )}
+              </div>
+
+              <div className="space-y-2 rounded-lg border border-slate-800 bg-slate-950/40 p-3" data-testid="polish-settings">
+                <label className="flex items-start gap-2 text-xs text-slate-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={state.settings.polishOn !== false}
+                    data-testid="polish-toggle"
+                    onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, polishOn: e.target.checked } }))}
+                    className="mt-0.5 accent-indigo-500"
+                  />
+                  <span>
+                    <strong className="font-semibold">Auto-Polish Pass</strong> (on by default). After every Draft Scene or Rewrite, a second, separate model call
+                    (the clean-room Showrunner Critic) reads the draft cold, fixes what the linter and six checks find, and never touches a locked line.
+                  </span>
+                </label>
+                {state.settings.polishOn !== false && (
+                  <>
+                    <select
+                      value={state.settings.polishModelPreset}
+                      data-testid="polish-model"
+                      onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, polishModelPreset: e.target.value } }))}
+                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                    >
+                      {MODEL_GROUPS.map((g) => (
+                        <optgroup key={g.label} label={g.label}>
+                          {g.models.map((m) => (
+                            <option key={m.id} value={m.id}>
+                              {m.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                      <option value={CUSTOM_MODEL_OPTION.id}>{CUSTOM_MODEL_OPTION.label}</option>
+                    </select>
+                    {state.settings.polishModelPreset === 'custom' && (
+                      <input
+                        type="text"
+                        value={state.settings.polishCustomModel || ''}
+                        onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, polishCustomModel: e.target.value } }))}
+                        placeholder="Exact Critic model ID (Gemini, claude-..., gpt-... or o3...)"
+                        className="w-full bg-slate-950 border border-emerald-500/50 rounded-lg px-3 py-2 text-xs font-mono text-emerald-200 focus:outline-none"
+                      />
+                    )}
+                  </>
+                )}
+              </div>
+
+              <div className="space-y-2" data-testid="effort-settings">
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Reasoning effort (Claude models only)</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    ['writerEffort', 'Writer', 'effort-writer'],
+                    ['plannerEffort', 'Planner', 'effort-planner'],
+                    ['polishEffort', 'Critic', 'effort-polish'],
+                  ].map(([field, label, tid]) => (
+                    <label key={field} className="text-[11px] text-slate-400 space-y-1 block">
+                      {label}
+                      <select
+                        value={state.settings[field] || DEFAULT_EFFORTS[field]}
+                        data-testid={tid}
+                        onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, [field]: e.target.value } }))}
+                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                      >
+                        {EFFORT_LEVELS.map((l) => (
+                          <option key={l} value={l}>
+                            {l}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+                <p className="text-[11px] text-slate-500">Lower effort is cheaper and faster. Defaults: Writer medium, Planner low, Critic low.</p>
               </div>
 
               <div className="flex items-center justify-between gap-3 pt-1">

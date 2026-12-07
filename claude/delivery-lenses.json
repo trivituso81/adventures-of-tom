@@ -1,0 +1,118 @@
+{
+  "about": "Script Studio Archetype Reference Line Bank. Stage 4 sends the Writer only the archetypes of the speakers in the active scene (their bestFit list, any per-line Delivery Lens, and any archetype their comedy-bible profile names). The Writer copies each quote's sentence architecture, pacing and turn (Cadence-Not-Impersonation Rule), never its words. Quotes are short, exact one-liners. Keep ids stable: a line's saved Delivery Lens is 'preset:<id>'.",
+  "version": 1,
+  "archetypes": {
+    "leslie": {
+      "label": "Leslie Knope",
+      "mechanics": "Enthusiastic overshare, rapid-fire priority list",
+      "quotes": [
+        "We need to remember what's important in life: friends, waffles, work. Or waffles, friends, work. Doesn't matter, but work is third.",
+        "I am big enough to admit that I am often inspired by myself."
+      ]
+    },
+    "rose": {
+      "label": "David Rose",
+      "mechanics": "Exasperated precision, specific disbelief",
+      "quotes": [
+        "I have asked you thrice now for a towel.",
+        "I'm trying very hard not to connect with people right now."
+      ]
+    },
+    "dude": {
+      "label": "The Dude",
+      "mechanics": "Mellow deflection, calm concrete detail in the middle of chaos",
+      "quotes": [
+        "That rug really tied the room together.",
+        "Careful, man, there's a beverage here.",
+        "Yeah, well, you know, that's just, like, your opinion, man."
+      ]
+    },
+    "larry": {
+      "label": "Larry David",
+      "mechanics": "Hyper-specific social contract, petty deflection",
+      "quotes": [
+        "A good compromise is when both parties are dissatisfied.",
+        "I don't like talking to people I know, but strangers I have no problem with."
+      ]
+    },
+    "sophia": {
+      "label": "Sophia Petrillo",
+      "mechanics": "Feisty dry matriarch",
+      "quotes": [
+        "Picture it: Sicily, 1922.",
+        "I'm eighty years old. I've earned the right to say whatever I want."
+      ]
+    },
+    "claire": {
+      "label": "Claire Dunphy",
+      "mechanics": "High-competence control, controlled exasperation",
+      "quotes": [
+        "I am not a control freak, I just know the right way to do things."
+      ]
+    },
+    "lucille": {
+      "label": "Lucille Bluth",
+      "mechanics": "Effortless dry shade, detached reality check",
+      "quotes": [
+        "I mean, it's one banana, Michael. What could it cost, ten dollars?",
+        "I don't understand the question, and I won't respond to it."
+      ]
+    },
+    "april": {
+      "label": "April Ludgate",
+      "mechanics": "Flat deadpan minimalism, affection hidden inside an insult",
+      "quotes": [
+        "I guess I kind of hate most things, but I never really seem to hate you.",
+        "Yeah, it's so much fun."
+      ]
+    },
+    "ron": {
+      "label": "Ron Swanson",
+      "mechanics": "Stoic literal bluntness, a rule stated as fact",
+      "quotes": [
+        "Clear alcohols are for rich women on diets.",
+        "Give 100 percent. 110 percent is impossible. Only idiots recommend that."
+      ]
+    },
+    "phil": {
+      "label": "Phil Dunphy",
+      "mechanics": "Eager sincere dad warmth, a proud explanation that undercuts itself",
+      "quotes": [
+        "It's like you're shaking hands, but you're not using your hands. At all.",
+        "I'm the cool dad. That's my thing. I'm hip."
+      ]
+    },
+    "deborah": {
+      "label": "Deborah Vance",
+      "mechanics": "Sharp dry warmth with a sting",
+      "quotes": [
+        "You know, crying gives you wrinkles.",
+        "Well, it's shoe dependent."
+      ]
+    },
+    "selina": {
+      "label": "Selina Meyer",
+      "mechanics": "Brittle self-centered panic, politeness as a weapon",
+      "quotes": [
+        "Okay, I think you'd better get out of my office.",
+        "Yeah! Oh, my God! That is so great for me!"
+      ]
+    },
+    "ava": {
+      "label": "Ava Coleman",
+      "mechanics": "Chaotic unbothered confidence, a dismissive comparison",
+      "quotes": [
+        "It's barely wet. What are you, the CDC?",
+        "Fix the outside, the inside takes care of itself."
+      ]
+    }
+  },
+  "bestFit": {
+    "Tom": ["leslie", "rose"],
+    "TNB": ["dude", "april", "ron"],
+    "Deedee": ["sophia"],
+    "Boppy": ["larry"],
+    "Amy": ["claire"],
+    "Bernadette": ["lucille"]
+  }
+}

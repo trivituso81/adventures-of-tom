@@ -23,7 +23,9 @@ NOTE = 'SECRET-STAGING-NOTE'
 class Mock:
     """Answers each stage by the tag its prompt starts with, and keeps every request."""
     def __init__(self): self.reqs = []; self.audits = 0; self.punches = 0
-    def of(self, tag): return [r for r in self.reqs if r['prompt'].startswith(tag)]
+    def of(self, tag): return [r for r in self.reqs if r['prompt'].startswith(tag) or (tag.startswith('[STAGE 4') and tag in r['prompt'] and not r['prompt'].startswith('[STAGE 5B'))]
+    def entry(self, n, speaker, mood, text):
+        return {'lineNumber': n, 'speaker': speaker, 'beat': 'the one beat', 'prevRead': 'prev', 'knowledgeState': 'knows', 'sceneGoalStep': 'step', 'relationshipFraming': 'frame', 'concreteDetails': 'detail', 'genericLine': 'GENERIC-%d' % n, 'referenceQuote': 'QUOTE-%d' % n, 'text': text, 'mood': mood}
     def handler(self, route):
         body = json.loads(route.request.post_data); prompt = body['contents'][0]['parts'][0]['text']
         model = route.request.url.split('/models/')[1].split(':')[0]
@@ -44,16 +46,27 @@ class Mock:
         elif prompt.startswith('[STAGE 3: FUNCTIONAL PASS]'):
             nums = [int(x) for x in re.findall(r'--- SCENE (\d+) ---', prompt)]
             ok(json.dumps({'summaries': [{'sceneNumber': n, 'summary': 'Tom and TNB settle what scene %d is for.' % n} for n in nums]}))
-        elif prompt.startswith('[STAGE 4: SCRIPT DRAFT]'):
+        elif '[STAGE 4: SCRIPT DRAFT]' in prompt and not prompt.startswith('[STAGE 5B'):
             sid = re.search(r'SCENE: (\S+)', prompt).group(1)
-            ok("TOM (ask): Is the sky supposed to be purple in %s?\nACTION: Tom squints at the hill.\nTNB: Huh. It's been like that since Tuesday, babe.\nTOM: I'm going to pretend that's a normal sentence." % sid)
-        elif prompt.startswith('[STAGE 4: REWRITE UNLOCKED LINES]') or prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
+            rows = [('Tom', 'ask', 'Is the sky supposed to be purple in %s?' % sid), ('Narrator', 'none', 'Tom squints at the hill.'), ('TNB', 'none', "Huh. It's been like that since Tuesday, babe."), ('tom', 'none', "I'm going to pretend that's a normal sentence.")]
+            ok(json.dumps({'lines': [self.entry(i + 1, sp, mood, t) for i, (sp, mood, t) in enumerate(rows)]}))
+        elif '[STAGE 4: REWRITE UNLOCKED LINES]' in prompt or prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
             cur = prompt.split('=== CURRENT LINES ===')[1].split('=== END CURRENT LINES ===')[0]
             opens = re.findall(r'^L(\d+) \[OPEN\] ([^:(]+)', cur, re.M)
             locked = re.findall(r'^L(\d+) \[LOCKED', cur, re.M)
-            patches = [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': 'none', 'text': 'Rewritten line %s, fresh and short.' % n} for n, sp in opens]
-            patches += [{'lineNumber': int(n), 'speaker': 'Tom', 'mood': 'none', 'text': 'THE MODEL TRIED TO CHANGE A LOCKED LINE'} for n in locked]
-            ok(json.dumps({'patches': patches}))
+            if prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
+                patches = [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': 'none', 'text': 'Rewritten line %s, fresh and short.' % n} for n, sp in opens]
+                patches += [{'lineNumber': int(n), 'speaker': 'Tom', 'mood': 'none', 'text': 'THE MODEL TRIED TO CHANGE A LOCKED LINE'} for n in locked]
+                ok(json.dumps({'patches': patches}))
+            else:
+                es = [self.entry(int(n), sp.strip(), 'none', 'Rewritten line %s, fresh and short.' % n) for n, sp in opens]
+                es += [self.entry(int(n), 'Tom', 'none', 'THE MODEL TRIED TO CHANGE A LOCKED LINE') for n in locked]
+                ok(json.dumps({'lines': es}))
+        elif prompt.startswith('You are the Showrunner'):
+            # the Critic: hands every line back unchanged (the clean-room contract is asserted on what it was sent)
+            dr = prompt.split('=== THE DRAFT ===')[1].split('=== END THE DRAFT ===')[0]
+            rows = re.findall(r'^L(\d+) \[(?:OPEN|LOCKED)\] ([^:(]+?)(?: \((\w+)\))?: (.*)$', dr, re.M)
+            ok(json.dumps({'lines': [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': mood or 'none', 'text': t} for n, sp, mood, t in rows], 'showrunnerNotes': [], 'budgetWarning': ''}))
         elif prompt.startswith('[STAGE 5B: LOGIC AND CONTINUITY AUDIT]'):
             self.audits += 1
             issues = [{'lineNumber': 2, 'mode': 'Physical', 'problem': 'TNB talks as if he lives at Tom\'s house. They do not live together.', 'fix': 'Have TNB say it from his own loft.'}] if self.audits == 1 else []
@@ -293,7 +306,8 @@ with sync_playwright() as p:
     check(T('scene-room').locator('[data-testid=line-card]').count() == 3 and T('stage-draft').get_by_text('Punch').count() == 0 and T('stage-draft').get_by_text('Audit').count() == 0, 'no audit or punch-up tools on the drafting screen')
     T('inspect-payload').click(); pg.wait_for_timeout(300)
     ptxt = T('payload-text').inner_text(); ptok = int(T('payload-tokens').inner_text().replace(',', ''))
-    check(ptok < 5000 and ptxt.startswith('[STAGE 4: SCRIPT DRAFT]') and abs(ptok - toks[0]) < 40, 'Inspect Payload shows the exact micro-context and its token count (%d)' % ptok)
+    wtok = int(re.search(r'Writer request ([\d,]+) tokens', T('payload-cache').inner_text()).group(1).replace(',', ''))
+    check(ptok < 5000 and '[STAGE 4: SCRIPT DRAFT]' in ptxt and ptxt.startswith('You are the dialogue writer') and abs(wtok - toks[0]) < 60, 'Inspect Payload shows the exact Writer request, the micro-context token count (%d) and the whole request count (%d vs %d sent)' % (ptok, wtok, toks[0]))
     check(len(T('payload-sections').locator('li').all()) == 7, 'payload drawer lists each part with its size')
     pg.screenshot(path=SHOTS + '/studio-4-payload.png')
     T('payload-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
@@ -320,7 +334,7 @@ with sync_playwright() as p:
     T('payload-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
     # Delivery Lens: Auto by default, a preset, a custom type, reset, and what is sent
     check(T('line-lens').count() == 3 and all(T('line-lens').nth(i).input_value() == 'auto' for i in range(3)) and 'Auto (Character Default)' in T('line-lens').first.inner_text(), 'every dialogue line has a Delivery Lens, Auto (Character Default) by default')
-    check(T('line-lens').first.locator('option').count() == 12, 'Auto, ten archetypes and Custom...: %d options' % T('line-lens').first.locator('option').count())
+    check(T('line-lens').first.locator('option').count() == 15, 'Auto, thirteen archetypes and Custom...: %d options' % T('line-lens').first.locator('option').count())
     T('line-lens').nth(0).select_option('rose'); T('line-lens').nth(1).select_option('custom'); pg.wait_for_timeout(100)
     T('line-lens-custom').fill('tired NY deli regular'); pg.wait_for_timeout(100)
     check(T('line-lens-custom').count() == 1 and T('line-lens-reset').count() == 2, 'Custom... opens a text box, and a non-Auto lens shows a reset')

@@ -42,7 +42,7 @@ class Vendors:
 def open_page(p, vend, settings, extra=None):
     b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True); pg = ctx.new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    seed = {'settings': settings, 'activeChapterId': 'ch2'}
+    seed = {'settings': {'polishOn': False, **settings}, 'activeChapterId': 'ch2'}
     pg.add_init_script("if(!sessionStorage.getItem('__s')){localStorage.setItem('%s', %s);sessionStorage.setItem('__s','1')}" % (KEY, json.dumps(json.dumps(seed))))
     pg.route('https://api.anthropic.com/**', vend.anthropic_route)
     pg.route('https://api.openai.com/**', vend.openai_route)

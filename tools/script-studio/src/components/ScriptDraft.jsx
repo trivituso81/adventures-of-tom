@@ -13,6 +13,7 @@ import {
   generateGate,
   applyDraft,
   applyLinePatches,
+  setRunInfo,
   markDraftSynced,
   setSceneLock,
   hasEx,
@@ -21,7 +22,11 @@ import {
   allowLineException,
 } from '../lib/pipeline.js';
 import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
-import { LENS_PRESETS, LENS_CUSTOM_MAX, lensSelectValue, presetLens, customLens } from '../lib/lens.js';
+import { LENS_CUSTOM_MAX, lensGroups, lensSelectValue, presetLens, customLens } from '../lib/lens.js';
+import { parseLensBank } from '../lib/context.js';
+import { docText } from '../lib/vault.js';
+import { LENS_BANK_DOC } from '../lib/constants.js';
+import { money } from '../lib/telemetry.js';
 import { DIRECTIONS, DIRECTION_PRESETS, DIRECTION_MAX, emptyDirection, directionActive, toggleDirectionPill } from '../lib/direction.js';
 
 const DOT = {
@@ -31,6 +36,141 @@ const DOT = {
   stale: ['Out of Sync', 'bg-amber-400'],
 };
 
+// One sentence about what Auto-Polish did, for the toast after a run.
+function polishNote(run) {
+  if (!run || !run.polish.on) return ' Auto-Polish is off.';
+  const p = run.polish;
+  if (p.error) return ` Auto-Polish skipped: ${p.error}`;
+  if (p.rejected) return ` Auto-Polish was not applied (${p.rejected}).`;
+  const n = run.telemetry.modified;
+  return ` Auto-Polish (${p.model}) changed ${n} line${n === 1 ? '' : 's'}.`;
+}
+
+const CHAIN = [
+  ['beat', 'Beat'],
+  ['prevRead', 'Previous speaker'],
+  ['knowledgeState', 'Knows'],
+  ['sceneGoalStep', 'Goal step'],
+  ['relationshipFraming', 'Relationship'],
+  ['concreteDetails', 'Concrete details'],
+];
+
+// What the last run did: the Writer's per-line chain, the linter, the Critic's notes and the run telemetry.
+function RunInfo({ run }) {
+  const t = run.telemetry;
+  const tok = (n) => n.toLocaleString();
+  return (
+    <section className="space-y-3 border-t border-slate-800 pt-3" data-testid="run-info">
+      <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-300">Last run ({run.mode === 'rewrite' ? 'Rewrite Unlocked Lines' : 'Draft Scene'}, {new Date(run.at).toLocaleTimeString()})</h3>
+
+      <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/20 px-3 py-2 text-xs text-emerald-100 space-y-1" data-testid="run-telemetry">
+        <div className="font-semibold">Run Telemetry</div>
+        <table className="w-full text-[11px]">
+          <thead>
+            <tr className="text-emerald-300/80 text-left">
+              <th>Call</th>
+              <th>Model</th>
+              <th className="text-right">Input</th>
+              <th className="text-right">Cached</th>
+              <th className="text-right">Output</th>
+              <th className="text-right">Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.calls.map((c) => (
+              <tr key={c.role} data-testid="telemetry-call">
+                <td>{c.role}</td>
+                <td className="font-mono">{c.model}</td>
+                <td className="text-right font-mono" data-testid="tel-input">{tok(c.usage.input + c.usage.cacheWrite)}</td>
+                <td className="text-right font-mono" data-testid="tel-cached">{tok(c.usage.cacheRead)}</td>
+                <td className="text-right font-mono" data-testid="tel-output">{tok(c.usage.output)}</td>
+                <td className="text-right font-mono">{money(c.cost)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div data-testid="tel-summary">
+          Estimated run cost <strong data-testid="tel-cost">{money(t.cost)}</strong>
+          {t.unpriced.length ? ` (not priced: ${t.unpriced.join(', ')})` : ''} · Linter flags <strong data-testid="tel-flags">{t.flagCount}</strong> (<span data-testid="tel-flags-after">{t.flagsAfter ?? t.flagCount}</span> after polish) · Critic changed <strong data-testid="tel-modified">{t.modified}</strong> of {t.spoken} lines
+          {t.saved ? ` · caching saved about ${money(t.saved)}` : ''}
+        </div>
+      </div>
+
+      {run.budgetWarning && (
+        <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200" data-testid="run-budget-warning">
+          <strong>Budget warning:</strong> {run.budgetWarning}
+        </div>
+      )}
+
+      <div className="rounded-lg border border-violet-500/30 bg-violet-950/20 px-3 py-2 text-xs text-violet-100 space-y-1" data-testid="run-polish">
+        <div className="font-semibold">Showrunner Critic (Auto-Polish)</div>
+        {!run.polish.on && <div className="text-[11px] text-violet-200/80">Off. The Writer's draft stands as written.</div>}
+        {run.polish.error && <div className="text-[11px] text-amber-200" data-testid="run-polish-error">Skipped: {run.polish.error}. The draft was kept.</div>}
+        {run.polish.rejected && <div className="text-[11px] text-amber-200">Not applied: {run.polish.rejected}. The draft was kept.</div>}
+        {run.polish.reverted.length > 0 && <div className="text-[11px] text-amber-200">Put back to the draft (the polish broke a hard rule): {run.polish.reverted.map((n) => `L${n}`).join(', ')}.</div>}
+        {run.polish.ran && (
+          run.showrunnerNotes.length ? (
+            <ul className="list-disc pl-4 text-[11px] space-y-0.5" data-testid="run-notes">
+              {run.showrunnerNotes.map((n, i) => (
+                <li key={i}>{n}</li>
+              ))}
+            </ul>
+          ) : (
+            <div className="text-[11px] text-violet-200/80" data-testid="run-notes-none">The Critic changed nothing.</div>
+          )
+        )}
+      </div>
+
+      <div className="rounded-lg border border-slate-700 bg-slate-950/50 px-3 py-2 text-xs space-y-1" data-testid="run-flags">
+        <div className="font-semibold text-slate-200">Linter (Step 3), before polish</div>
+        {run.flags.length ? (
+          <ul className="text-[11px] space-y-0.5">
+            {run.flags.map((f, i) => (
+              <li key={i} className={f.severity === 'error' ? 'text-rose-300' : 'text-amber-200'} data-testid="run-flag">
+                L{f.lineNumber} {f.severity === 'error' ? 'ERROR' : 'flag'} {f.code}: {f.message}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="text-[11px] text-emerald-300" data-testid="run-flags-none">No errors, no flags.</div>
+        )}
+      </div>
+
+      <div className="space-y-2" data-testid="run-chain">
+        <div className="text-xs font-semibold text-slate-200">Writer reasoning chain, per line (genericLine, then referenceQuote, then the raw draft)</div>
+        {run.chain.map((c) => (
+          <details key={c.lineNumber} className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2 text-xs" data-testid="chain-line">
+            <summary className="cursor-pointer text-slate-200">
+              L{c.lineNumber} {c.speaker}: <span className="text-slate-400">{c.final}</span>
+            </summary>
+            <div className="mt-2 space-y-1 text-[11px] text-slate-300">
+              {CHAIN.map(([k, label]) => (
+                <div key={k}>
+                  <span className="text-slate-500">{label}:</span> {c[k] || '(empty)'}
+                </div>
+              ))}
+              <div data-testid="chain-generic">
+                <span className="text-slate-500">genericLine:</span> {c.genericLine || '(empty)'}
+              </div>
+              <div data-testid="chain-quote">
+                <span className="text-slate-500">&rarr; referenceQuote:</span> {c.referenceQuote || '(empty)'}
+              </div>
+              <div data-testid="chain-raw">
+                <span className="text-slate-500">&rarr; raw draft:</span> {c.raw || '(empty)'}
+              </div>
+              {c.final !== c.raw && (
+                <div data-testid="chain-final">
+                  <span className="text-slate-500">&rarr; after polish:</span> {c.final}
+                </div>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function ScriptDraft({ ctx }) {
   const { chapter, busy, sync, bannedWords } = ctx;
   const gate = generateGate(chapter, 'draft');
@@ -39,6 +179,7 @@ export default function ScriptDraft({ ctx }) {
   const scene = scenes[activeIdx] || null;
   const rep = scene ? sync[activeIdx] : null;
   const [payloadOpen, setPayloadOpen] = useState(false);
+  const [payloadMode, setPayloadMode] = useState('draft');
   const [dirTick, setDirTick] = useState(0);
   const [dirHint, setDirHint] = useState('');
   const dirOf = (key) => DIRECTIONS.get(key) || emptyDirection();
@@ -55,11 +196,14 @@ export default function ScriptDraft({ ctx }) {
   const payload = useMemo(() => {
     if (!payloadOpen || !scene) return null;
     try {
-      return { ok: scenePayload({ vaultDocs: ctx.vaultDocs, chapter, sceneKey: scene.id, dials: ctx.dials, bannedWords, direction: dirOf(scene.id) }) };
+      return { ok: scenePayload({ vaultDocs: ctx.vaultDocs, chapter, sceneKey: scene.id, dials: ctx.dials, bannedWords, direction: dirOf(scene.id), mode: payloadMode }) };
     } catch (err) {
       return { error: err.message };
     }
-  }, [payloadOpen, scene, chapter, ctx.vaultDocs, ctx.dials, bannedWords, dirTick]);
+  }, [payloadOpen, payloadMode, scene, chapter, ctx.vaultDocs, ctx.dials, bannedWords, dirTick]);
+
+  // The speaker-first Delivery Lens groups read the canonical comps from delivery-lenses.json when it is loaded.
+  const bestFit = useMemo(() => parseLensBank(docText(ctx.vaultDocs, LENS_BANK_DOC))?.bestFit || null, [ctx.vaultDocs]);
 
   if (!scene) {
     return (
@@ -98,14 +242,14 @@ export default function ScriptDraft({ ctx }) {
   const draftOne = async (sceneKey) => {
     const st = ctx.getState();
     const r = await runDraft({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey, dials: ctx.dials, bannedWords, direction: dirOf(sceneKey) });
-    ctx.apply((ch) => applyDraft(ch, sceneKey, r.lines));
+    ctx.apply((ch) => setRunInfo(applyDraft(ch, sceneKey, r.lines), sceneKey, r.run));
     return r;
   };
 
   const draftScene = () =>
     ctx.run(`Stage 4: drafting ${scene.sceneId}...`, async () => {
       const r = await draftOne(scene.id);
-      ctx.toast(`${r.lines.length} spoken lines (${r.payload.tokens.toLocaleString()} tokens sent).${r.dropped ? ` Dropped ${r.dropped} line${r.dropped === 1 ? '' : 's'} that were not spoken dialogue.` : ''}`);
+      ctx.toast(`${r.lines.length} spoken lines (${r.payload.tokens.toLocaleString()} tokens of micro-context).${polishNote(r.run)}${r.dropped ? ` Dropped ${r.dropped} line${r.dropped === 1 ? '' : 's'} that were not spoken dialogue.` : ''}`);
     });
 
   const nextEmpty = scenes.filter((s, i) => sync[i].draft === 'empty').slice(0, 3);
@@ -125,8 +269,11 @@ export default function ScriptDraft({ ctx }) {
     ctx.run(`Stage 4: rewriting the unlocked lines of ${scene.sceneId}...`, async () => {
       const st = ctx.getState();
       const r = await runRewrite({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey: scene.id, dials: ctx.dials, bannedWords, direction: dirOf(scene.id) });
-      ctx.apply((ch) => markDraftSynced(applyLinePatches(ch, scene.id, r.patches), scene.id));
-      ctx.toast(`Rewrote ${r.patches.length} unlocked line${r.patches.length === 1 ? '' : 's'}. Locked lines were not touched.`);
+      ctx.apply((ch) => {
+        const next = markDraftSynced(applyLinePatches(ch, scene.id, r.patches), scene.id);
+        return r.run ? setRunInfo(next, scene.id, r.run) : next;
+      });
+      ctx.toast(`Rewrote ${r.patches.length} unlocked line${r.patches.length === 1 ? '' : 's'}. Locked lines were not touched.${r.run ? polishNote(r.run) : ''}`);
     });
 
   const toggleLock = () => {
@@ -204,6 +351,11 @@ export default function ScriptDraft({ ctx }) {
               {scene.summary || 'No functional summary yet (Stage 3).'}
             </p>
           </header>
+          {scene.run4?.budgetWarning && (
+            <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200" data-testid="budget-warning">
+              <strong>Showrunner says:</strong> {scene.run4.budgetWarning}
+            </div>
+          )}
 
           {count > budget.max && !hasEx(scene, 'LINE_BUDGET') && (
             <ExceptionNote
@@ -308,13 +460,15 @@ export default function ScriptDraft({ ctx }) {
                             className={`${INPUT} !w-auto !py-1 !text-xs ${line.lens ? '!border-indigo-400/60 !text-indigo-200' : ''}`}
                           >
                             <option value="auto">Auto (Character Default)</option>
-                            <optgroup label="Archetypes">
-                              {LENS_PRESETS.map((p) => (
-                                <option key={p.id} value={p.id}>
-                                  {p.label} ({p.desc})
-                                </option>
-                              ))}
-                            </optgroup>
+                            {lensGroups(line.speaker, bestFit).map((g) => (
+                              <optgroup key={g.key} label={g.label} data-testid={`lens-group-${g.key}`}>
+                                {g.presets.map((p) => (
+                                  <option key={p.id} value={p.id}>
+                                    {p.label} ({p.desc})
+                                  </option>
+                                ))}
+                              </optgroup>
+                            ))}
                             <option value="custom">Custom...</option>
                           </select>
                           {lensSelectValue(line.lens) === 'custom' && (
@@ -516,10 +670,33 @@ export default function ScriptDraft({ ctx }) {
       </div>
 
       {/* Inspect Payload: the exact micro-context and its token count */}
-      <Drawer open={payloadOpen} onClose={() => setPayloadOpen(false)} title={`Payload for ${scene.sceneId}`} subtitle="Exactly what Draft Scene sends to the model. Nothing else is sent." wide testId="payload-drawer">
+      <Drawer open={payloadOpen} onClose={() => setPayloadOpen(false)} title={`Payload for ${scene.sceneId}`} subtitle="Exactly what the Writer call sends to the model, and what the last run did. Nothing else is sent." wide testId="payload-drawer">
         {payload?.error && <p className="text-xs text-rose-300">{payload.error}</p>}
+        {scene.run4 && <RunInfo run={scene.run4} />}
         {payload?.ok && (
           <>
+            <div className="flex items-center gap-2 text-[11px]" data-testid="payload-mode">
+              {[
+                ['draft', 'Draft Scene'],
+                ['rewrite', 'Rewrite Unlocked Lines'],
+              ].map(([id, label]) => (
+                <button key={id} type="button" disabled={id === 'rewrite' && !scene.lines.length} onClick={() => setPayloadMode(id)} data-testid={`payload-mode-${id}`} className={`px-2 py-1 rounded-md border ${payloadMode === id ? 'border-indigo-400 text-indigo-200 bg-indigo-950/40' : 'border-slate-700 text-slate-400'} disabled:opacity-40`}>
+                  {label}
+                </button>
+              ))}
+              <span className="text-slate-500">Call #1 request, exactly as sent.</span>
+            </div>
+            <div className="rounded-lg border border-sky-500/30 bg-sky-950/20 px-3 py-2 text-xs text-sky-100 space-y-1" data-testid="payload-context">
+              <div className="font-semibold">Step 1: Micro-Context Assembly (local code, 0 tokens)</div>
+              <div data-testid="payload-relationship">Relationship entries: {payload.ok.context.relationship.entries.length ? payload.ok.context.relationship.entries.map((e) => e.key).join('; ') : 'none for this cast'} ({payload.ok.context.relationship.entries.length} of {payload.ok.context.relationship.total})</div>
+              <div data-testid="payload-archetypes">Archetype quotes: {payload.ok.context.lens.archetypes.length ? payload.ok.context.lens.archetypes.map((a) => a.label).join(', ') : 'none'}</div>
+              {payload.ok.context.missing.map((m) => (
+                <div key={m} className="text-amber-200" data-testid="payload-missing">{m}</div>
+              ))}
+              <div className="text-[11px] text-sky-200/80" data-testid="payload-cache">
+                Writer request {payload.ok.writer.tokens.toLocaleString()} tokens, of which {payload.ok.writer.staticTokens.toLocaleString()} are cached system blocks (static rules, relationship entries, archetype quotes; Anthropic reads them at a 90% discount for 5 minutes).
+              </div>
+            </div>
             <div className={`rounded-lg border px-3 py-2 text-xs ${payload.ok.overTarget ? 'border-amber-500/40 bg-amber-950/30 text-amber-200' : 'border-emerald-500/30 bg-emerald-950/20 text-emerald-200'}`}>
               <strong data-testid="payload-tokens">{payload.ok.tokens.toLocaleString()}</strong> tokens of a {PAYLOAD_TOKEN_TARGET.toLocaleString()} target
               {payload.ok.trimmed && ' · speaker profiles trimmed to fit'}
@@ -563,7 +740,7 @@ export default function ScriptDraft({ ctx }) {
               ))}
             </ul>
             <pre className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-[11px] font-mono text-slate-300 whitespace-pre-wrap leading-relaxed" data-testid="payload-text">
-              {payload.ok.prompt}
+              {payload.ok.writer.text}
             </pre>
           </>
         )}

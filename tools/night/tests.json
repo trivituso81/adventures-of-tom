@@ -1978,6 +1978,18 @@
    "minutes": 1
   },
   {
+   "id": "script_studio_stage4_test",
+   "cmd": "node tools/script-studio/stage4_test.mjs",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "script_studio_stage4_e2e_test",
+   "cmd": "python3 -I tools/script-studio/stage4_e2e_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
    "id": "smoke",
    "cmd": "python3 tools/smoke.py",
    "group": "g6",

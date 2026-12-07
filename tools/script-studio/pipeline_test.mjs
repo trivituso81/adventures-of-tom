@@ -411,7 +411,7 @@ console.log('\n# 5c. Stage 4 delivery: sentiment-to-comp routing and the per-lin
 {
   const LN = await lib('lens.js');
   const D = await lib('direction.js');
-  check(LN.LENS_PRESETS.map((x) => x.label).join('|') === 'David Rose|Larry David|Leslie Knope|Deborah Vance|Selina Meyer|Ava Coleman|April Ludgate|Ron Swanson|Phil Dunphy|Lucille Bluth', 'ten archetype presets, in the briefed order');
+  check(LN.LENS_PRESETS.map((x) => x.label).join('|') === 'David Rose|Larry David|Leslie Knope|Deborah Vance|Selina Meyer|Ava Coleman|April Ludgate|Ron Swanson|Phil Dunphy|Lucille Bluth|The Dude|Sophia Petrillo|Claire Dunphy', 'thirteen archetype presets: the ten briefed ones, then the three added in stage4pipe1');
   check(LN.parseLens('') === null && LN.parseLens(undefined) === null && LN.lensSelectValue('') === 'auto', 'Auto is the default: no lens, no instruction');
   check(LN.parseLens('preset:rose').label === 'David Rose' && LN.parseLens('preset:nope') === null && LN.lensSelectValue('preset:ron') === 'ron', 'a preset is read back; an unknown one is Auto');
   check(LN.parseLens('custom:  tired   NY deli regular ').text === 'tired NY deli regular' && LN.parseLens('custom:   ') === null && LN.lensSelectValue('custom:') === 'custom', 'a custom type is cleaned; an empty one is Auto');
@@ -681,13 +681,15 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
   const ch5 = fullChapter(3);
   const locked = ch5.scenes.reduce((c, sc) => P.setSceneLock(c, sc.id, true), ch5);
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
+  // a Writer answer: one entry per [speaker, text], every scratchpad field filled
+  const wl = (rows) => ({ lines: rows.map(([speaker, text], i) => ({ lineNumber: i + 1, speaker, beat: 'b', prevRead: 'p', knowledgeState: 'k', sceneGoalStep: 'g', relationshipFraming: 'r', concreteDetails: 'c', genericLine: 'generic', referenceQuote: 'quote', text, mood: 'none' })) });
   const stages = [
     ['Stage 1 beats', 'audit', { beats: [{ header: 'Loft', bullets: ['Tom arrives.'], joins: [] }] }, (api) => RUN.runBreak({ api, vaultDocs: docs, chapters: [ch1], chapter: ch1 }), (r) => r.beats[0].header === 'Loft'],
     ['Stage 2 outline', 'audit', { rows: rep(3, (i) => row(i)) }, (api) => RUN.runOutline({ api, vaultDocs: docs, chapters: [ch2], chapter: P.approveStage(chapterWith(3), 'break') }), (r) => r.rows.length === 3],
     ['Stage 2 one row', 'audit', row(1, { title: 'Redo' }), (api) => RUN.runRow({ api, vaultDocs: docs, chapter: ch2, sceneKey: ch2.scenes[0].id }), (r) => r.row.title === 'Redo'],
     ['Stage 3 summaries', 'audit', { summaries: rep(3, (i) => ({ sceneNumber: i, summary: `Summary ${i}.` })) }, (api) => RUN.runSummaries({ api, vaultDocs: docs, chapter: ch3 }), (r) => r.summaries.length === 3],
-    ['Stage 4 draft (text)', 'gen', 'Tom: [none] "Is the sky supposed to be purple?"\nTNB: [none] "Since Tuesday."', (api) => RUN.runDraft({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.lines.length === 2],
-    ['Stage 4 rewrite', 'gen', { patches: [{ lineNumber: 1, speaker: 'Tom', mood: 'none', text: 'Purple again?' }] }, (api) => RUN.runRewrite({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.patches.length === 1],
+    ['Stage 4 draft (10-step JSON)', 'gen', wl([['Tom', 'Is the sky supposed to be purple?'], ['TNB', 'Since Tuesday.']]), (api) => RUN.runDraft({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.lines.length === 2],
+    ['Stage 4 rewrite', 'gen', wl([['Tom', 'Purple again?']]), (api) => RUN.runRewrite({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.patches.length === 1],
     ['Stage 5B audit', 'audit', { issues: [] }, (api) => RUN.runAudit({ api, vaultDocs: docs, chapter: locked, sceneKey: locked.scenes[0].id }), (r) => Array.isArray(r.issues)],
     ['Stage 5C punch-up', 'gen', { lines: [{ lineNumber: 1, mood: 'none', text: 'Purple again?' }, { lineNumber: 2, mood: 'none', text: 'Since Tuesday.' }] }, (api) => RUN.runPunchUp({ api, vaultDocs: docs, chapter: locked, sceneKey: locked.scenes[0].id, bannedWords: [] }), (r) => r.lines.length === 2],
   ];
@@ -788,7 +790,7 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
   const hyd = S.hydrateState({ chapters: [], vaultDocs: [], settings: { apiKey: '', anthropicKey: '', openaiKey: '' } }, { apiKey: 'G', anthropicKey: 'A', openaiKey: 'O' });
   check(hyd.settings.apiKey === 'G' && hyd.settings.anthropicKey === 'A' && hyd.settings.openaiKey === 'O', 'importing a project keeps all three keys already in this browser');
   const fresh = S.createInitialState().settings;
-  check(fresh.anthropicKey === '' && fresh.openaiKey === '' && fresh.genModelPreset === 'gemini-4-neon' && fresh.auditModelPreset === 'gemini-4-carbon', 'new keys start empty and the defaults stay Gemini');
+  check(fresh.anthropicKey === '' && fresh.openaiKey === '' && fresh.genModelPreset === 'claude-opus-5-5' && fresh.auditModelPreset === 'claude-sonnet-5-5' && fresh.polishOn === true, 'new keys start empty; a fresh project writes with Claude Opus 5.5 and Auto-Polish is on');
   globalThis.fetch = realFetch;
 }
 

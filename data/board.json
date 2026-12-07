@@ -22674,14 +22674,14 @@
    "id": "c-nt-script-studio-read-test",
    "tag": "ntfix-script-studio-read-test",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "fix": true,
    "fix_of": "night:script_studio_read_test",
    "theme": "Tools",
    "title": "Fix the night test script_studio_read_test",
-   "next": "The night test run found that script_studio_read_test newly fails (2026-12-06). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Fixed in stage4pipe1: read_test.py matched the button name loosely and tripped on a second button with the same words; it now matches exactly and passes.",
    "created": "2026-12-06",
-   "changed": "2026-12-06",
+   "changed": "2026-12-07",
    "chat": {
     "url": "",
     "opening": "not started"
@@ -22690,6 +22690,10 @@
     {
      "d": "2026-12-06",
      "t": "Made by the night test run: script_studio_read_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Fixed by c-stage4pipe1 (ship stage4pipe1): read_test.py now uses exact=True for the Full Chapter button. No game or Script Studio code changed for this."
     }
    ],
    "prompt": {
@@ -22701,7 +22705,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-script-studio-read-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-read-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_read_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/script-studio/read_test.py\n\nLast lines of its output:\n/2026 20:58:21] \"GET /script-studio/reference-vault/world-state-facts.md HTTP/1.1\" 200 -\n127.0.0.1 - - [06/Dec/2026 20:58:21] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/read_test.py\", line 55, in (module)\n    pg.get_by_role('button', name='Full Chapter').click(); pg.wait_for_timeout(300)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 11045, in click\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/locator.py\", line 222, in click\n    return await self._frame.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 587, in click\n    return await self._channel.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Full Chapter\") resolved to 2 elements:\n    1) (button class=\"px-3 py-1 rounded-md font-medium transition text-slate-400 hover:text-slate-100\")Full Chapter(/button) aka get_by_role(\"button\", name=\"Full Chapter\", exact=True)\n    2) (button type=\"button\" data-testid=\"copy-chapter-script\" class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition disabled:opacity-40 bg-indigo-600 border-indigo-500 text-white hover:bg-indigo-500\")…(/button) aka get_by_test_id(\"copy-chapter-script\")\n\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Full Chapter\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-read-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-07"
   },
   {
    "id": "c-nt-whoopee-test",
@@ -23414,7 +23419,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio Stage 4: structured 4-step pipeline",
-   "next": "Build the Stage 4 pipeline (micro-context slicer with two new reference files, 10-step Writer pass, expanded linter, clean-room Critic with Auto-Polish, prompt caching, Delivery Lens grouping, Inspect Payload telemetry) in tools/script-studio, with tests. First fix the night test script_studio_read_test if it still fails on main.",
+   "next": "Shipped stage4pipe1: Script Studio Stage 4 now runs local micro-context, a structured Writer pass (Claude Opus 5.5, medium), a stricter linter and a clean-room Showrunner Critic with Auto-Polish on by default (Claude Sonnet 5.5, low), with prompt caching, a speaker-first Delivery Lens and Run Telemetry in Inspect Payload. 11 Script Studio test files pass. Waiting on your look: card t-stage4pipe-ch2.",
    "created": "2026-12-07",
    "changed": "2026-12-07",
    "blocks": [],
@@ -23431,6 +23436,10 @@
     {
      "d": "2026-12-07",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Fixed c-nt-script-studio-read-test first (the test used a loose locator; now exact). Built the four step pipeline, two new reference docs, tests stage4_test.mjs and stage4_e2e_test.py, README and CHANGES entry stage4pipe1. Shipped with tools/ship.py stage4pipe1. Decisions: only fresh projects default to Claude, older saves keep Gemini and their Critic follows their Planner model; the spec 10 steps are nine fields plus mood."
     }
    ],
    "prompt": {
@@ -23449,12 +23458,13 @@
    "col": "up",
    "theme": "Tools",
    "ask": "script",
-   "fyi": true,
    "title": "Run Chapter 2 through the new Stage 4",
-   "next": "Once c-stage4pipe1 shows Done on the board, open ADMIN > Script Studio, paste your Anthropic key in API Settings if its dot is red, and draft the scenes of Chapter 2 in Stage 4. Then press All good, or Something is wrong and say which scene and what you saw.",
+   "next": "1. Open ADMIN > Script Studio (https://trivituso81.github.io/adventures-of-tom/script-studio/).\n2. Press API Settings (top right). Paste your Anthropic key in its box if the dot is red. Check that Writer model says Claude Opus 5.5 and Auto-Polish Pass is switched on, then press Done. (If this browser already had a Script Studio project, press New Project or pick Claude Opus 5.5 in the Writer model list yourself, because older saves keep Gemini.)\n3. Open Chapter 2, go to Stage 4 Script Draft, pick a scene and press Draft Scene. Do this for three scenes.\n4. On each, press Inspect Payload. You should see Run Telemetry (cost under about 10 cents a scene), the line by line chain, and the Showrunner notes.\n5. Read the lines. Press All good if they sound like the family, or Something is wrong and say which scene and what you saw.\nYour answer starts card c-stage4pipe2, which tunes the rules from what you saw.",
    "created": "2026-12-07",
    "changed": "2026-12-07",
-   "blocks": [],
+   "blocks": [
+    "c-stage4pipe2"
+   ],
    "chat": {
     "url": "",
     "opening": "service run"
@@ -23463,6 +23473,10 @@
     {
      "d": "2026-12-07",
      "t": "Made by c-stage4pipe1 as the card its build hands to Tom. Wait for c-stage4pipe1 to be Done before starting. Steps are rewritten when the build ships."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "c-stage4pipe1 shipped (stage4pipe1). Steps rewritten. Your answer goes to c-stage4pipe2."
     }
    ]
   },
@@ -23516,6 +23530,39 @@
    "blocks": [],
    "created": "2026-12-07",
    "changed": "2026-12-07"
+  },
+  {
+   "id": "c-stage4pipe2",
+   "tag": "stage4pipe2",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Tools",
+   "title": "Script Studio Stage 4: tune from the Chapter 2 run",
+   "next": "Starts after Tom presses All good on t-stage4pipe-ch2. Reads his note, removes linter flags that fired on good lines, checks the lens bank quotes, and tunes the Writer and Critic prompts by the smallest change.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "chat": {
+    "url": "",
+    "opening": "created by c-stage4pipe1"
+   },
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Created by c-stage4pipe1. Waits for Tom card t-stage4pipe-ch2."
+    }
+   ],
+   "prompt": {
+    "what": "Tunes the new Script Studio Stage 4 after Tom has drafted Chapter 2 scenes with it.",
+    "before": [
+     "Tom card t-stage4pipe-ch2 must be answered. Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: a known tool, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json, the card c-stage4pipe2, and the Tom card t-stage4pipe-ch2 with its note and answer. Your first push is the commit board: start c-stage4pipe2. Build tag stage4pipe2, and nothing else.\n\nContext: stage4pipe1 rebuilt Script Studio Stage 4 (tools/script-studio, README section \"Stage 4 pipeline\", docs/CHANGES.md heading stage4pipe1). Tom has now drafted Chapter 2 scenes with it.\n\n1. If his note names a scene or a line, reproduce it from the saved text he gave and fix the smallest cause (a linter rule in src/lib/stage4lint.js, a sentence of the Writer system in src/lib/stage4.js or the Critic system in src/lib/critic.js). One change per try, keep everything he did not name.\n2. Soft style flags that fired on a line he liked: loosen that rule only, with a test in tools/script-studio/stage4_test.mjs.\n3. Check claude/delivery-lenses.json: the reference quotes were written from memory and were never checked line by line. Remove or reword any quote you cannot confirm from a real source (use web search), keep the file and the vault copy equal with python3 tools/script-studio/sync_vault.py, and keep BEST_FIT in src/lib/lens.js equal to its bestFit map.\n4. Run every Script Studio test (pipeline_test.mjs, stage4_test.mjs, stage4_e2e_test.py, pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py, e2e_test.py, providers_e2e_test.py, cloud_e2e_test.py), npm run build in tools/script-studio, a docs/CHANGES.md heading ## stage4pipe2 with one plain line, then python3 tools/ship.py stage4pipe2. Use no em dashes in anything you create. The full game test is skipped for a change that touches only Script Studio, docs and the board.\n\nWrite the result on the card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

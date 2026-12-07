@@ -107,6 +107,27 @@ function ApprovedList({ ctx }) {
   );
 }
 
+// Style flags of the expanded linter (fourth-wall terms, babe and nickname overuse, AI cadence crutches, repeated openers,
+// staccato lines). They are advice: they never block approval, and Auto-Polish already acted on them when it ran.
+function StyleFlags({ ctx }) {
+  const flags = ctx.styleFlags || [];
+  if (!flags.length) return null;
+  return (
+    <section className="max-w-3xl mx-auto bg-amber-950/20 border border-amber-500/30 rounded-xl p-4 space-y-2" data-testid="style-flags">
+      <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
+        Style flags (<span data-testid="style-flag-count">{flags.length}</span>) <span className="font-normal normal-case text-amber-200/70">advice only, these never block approval</span>
+      </h3>
+      <ul className="space-y-1">
+        {flags.map((f, i) => (
+          <li key={i} className="text-[11px] text-amber-100" data-testid="style-flag" data-code={f.code}>
+            <span className="font-mono text-amber-300">{f.sceneId} L{f.lineIndex + 1}</span> ({f.speaker || 'n/a'}): {f.message}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Mechanical({ ctx }) {
   const { chapter, mech } = ctx;
   if (mech.length === 0) {
@@ -119,6 +140,7 @@ function Mechanical({ ctx }) {
             Every drafted line passes the mechanical rules: {MAX_LINE_CHARS} characters or fewer, no em dashes, no narrator or action boxes, no speaker twice in a row, TNB and Nara rules, and the scene line caps.
           </p>
         </div>
+        <StyleFlags ctx={ctx} />
         <ApprovedList ctx={ctx} />
       </div>
     );
@@ -186,6 +208,7 @@ function Mechanical({ ctx }) {
           </section>
         );
       })}
+      <StyleFlags ctx={ctx} />
       <ApprovedList ctx={ctx} />
     </div>
   );
