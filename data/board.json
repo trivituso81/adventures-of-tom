@@ -3364,16 +3364,12 @@
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-12-05. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuck twice: Design Bobby's three Vibes and 18 moves: Card c-bobby-kit (Design Bobby's three Vibes and 18 moves) stalled again after its one automatic rescue. The rescue started 2:03 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it. Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
+   "next": "Night of 2026-12-06. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Make the new easy-going Battle music: 1. Open ADMIN > MUSIC LIBRARY (or tap Open the Battle track on this card) and find the Battle card (the first Core loop after the Title Theme). It holds the new easy-going prompt: 118 BPM, bouncy bass, marimba and glockenspiel melody, clarinet and flute. 2. ... (full steps on the card); Star Baker: make 27 pictures (about $1.08): Tap the one button on this card, 'Make the pictures (27 pictures)', then tap it again to confirm (about $1.08, at most $1.19). These are the pictures your six approved Star Baker sheets ask for: 3 of you per move (the prop pose, the payoff pose, and its ... (full steps on the card); Gamer Geek: make 24 pictures again (about $0.96): Tap the one button on this card, 'Make the pictures (24 pictures)', then tap it again to confirm (about $0.96, at most $0.96). A fresh critic checked all 37 pictures against your six sheets: 13 passed, 24 missed (scores in claude/studio/batch-03.md). Each one ... (full steps on the card); Gamer Geek: make the 22 clips (about $2.64): Not yet: this card waits for c-polish6-check2 to check the remade pictures, and moves to Up next by itself when they pass. Then tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every ... (full steps on the card); Look at Grace gua",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started by the night shift."
-    },
     {
      "d": "2026-11-26",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
@@ -3410,10 +3406,14 @@
     {
      "d": "2026-12-05",
      "t": "Night of 2026-12-05: Night of 2026-12-05. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuc"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Night of 2026-12-06: Night of 2026-12-06. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Make"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-12-05",
+   "changed": "2026-12-06",
    "sections": [
     [
      "Ran",
@@ -3442,7 +3442,12 @@
     [
      "Needs you",
      [
-      "Stuck twice: Design Bobby's three Vibes and 18 moves: Card c-bobby-kit (Design Bobby's three Vibes and 18 moves) stalled again after its one automatic rescue. The rescue started 2:03 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it."
+      "Make the new easy-going Battle music: 1. Open ADMIN > MUSIC LIBRARY (or tap Open the Battle track on this card) and find the Battle card (the first Core loop after the Title Theme). It holds the new easy-going prompt: 118 BPM, bouncy bass, marimba and glockenspiel melody, clarinet and flute. 2. ... (full steps on the card)",
+      "Star Baker: make 27 pictures (about $1.08): Tap the one button on this card, 'Make the pictures (27 pictures)', then tap it again to confirm (about $1.08, at most $1.19). These are the pictures your six approved Star Baker sheets ask for: 3 of you per move (the prop pose, the payoff pose, and its ... (full steps on the card)",
+      "Gamer Geek: make 24 pictures again (about $0.96): Tap the one button on this card, 'Make the pictures (24 pictures)', then tap it again to confirm (about $0.96, at most $0.96). A fresh critic checked all 37 pictures against your six sheets: 13 passed, 24 missed (scores in claude/studio/batch-03.md). Each one ... (full steps on the card)",
+      "Gamer Geek: make the 22 clips (about $2.64): Not yet: this card waits for c-polish6-check2 to check the remade pictures, and moves to Up next by itself when they pass. Then tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every ... (full steps on the card)",
+      "Look at Grace guarding in battle: Open the game, tap RELOAD on the title, and check the build chip says gracefit1 or later. Start a Battle Lab fight with Grace (ADMIN > BATTLE LAB > NEW BATTLE > NEW 1), choose Guard for her, then let a monster hit her. Look at: she should stay the same size ... (full steps on the card)",
+      "Stuck twice: Pick-Me-Up: animatic and staging for the pilot: Card c-pickmeup1 (Pick-Me-Up: animatic and staging for the pilot) stalled again after its one automatic rescue. The rescue started 10:00 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it."
      ]
     ],
     [
@@ -3458,9 +3463,18 @@
      ]
     ]
    ],
-   "night_key": "2026-12-05",
+   "night_key": "2026-12-06",
    "tag": "t-lastnight",
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "links": [
+    {
+     "to": "music",
+     "ids": [
+      "battle"
+     ],
+     "label": "Open the Battle track"
+    }
+   ]
   },
   {
    "id": "c-night-clean",
@@ -11474,7 +11488,7 @@
    "id": "c-loungepass-purge",
    "tag": "loungepass-purge",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Remove the old Lounge Pass Flex video records",
    "next": "Delete the generation records of the replaced single Lounge Pass Flex video (Wan job tom-loungepass, its prompt files, the Art Library entry clip-tom-loungepass, its test fixtures) and show zero references. Not started.",
@@ -11482,7 +11496,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-06",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDvbousQ8dxMzXP2yj",
+    "url": "https://claude.ai/code/session_01RXeukGnwXZfHrxoxr6ryw4",
     "opening": "unknown"
    },
    "history": [
@@ -11502,6 +11516,14 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as loungepass-purge: the records of the old single Lounge Pass Flex video are gone"
     }
    ],
    "after": "nothing for Tom: end",
@@ -11514,7 +11536,8 @@
     "effort": "medium (the list of what to remove is in the card)",
     "text": "Read CLAUDE.md and card c-loungepass-purge in data/board.json. Your first push is the commit board: start c-loungepass-purge. Build reservecard1 replaced Tom's single Lounge Pass Flex video (clip tom_loungepass) with a move made of parts and deleted data/clips/tom-loungepass.js and art/clips/tom-loungepass.webp, but kept the generation records because tests use them as fixtures. Purge them completely (standing rule Purge replaced files completely): the Wan job tom-loungepass in tools/art-library/wangen-jobs.json and its prompt files tools/art-library/prompts/wan-tom-loungepass-v*.txt, the Art Library entry clip-tom-loungepass (the loungepass row of tools/art-library/clip-prompts.js, its entry in data/art-prompts.json, the rejected take art/raw/clips/clip-tom-loungepass-v1.mp4 and the raw takes wan-tom-loungepass-v3.mp4 and wan-tom-loungepass-v8.mp4), the wide-frame job test tools/art-library/wideframe_test.py (swap its fixture or retire it with a line in docs/CHANGES.md), the fixtures in tools/art-library/clipgen_test.py, clip_lib_test.py, wangen_test.py, wanbulk_test.py, tools/battle_guide_test.py and tools/guidegen/build_map_test.py (switch them to another family move with a job, the way tools/guidegen/take_test.py now uses zone_one_blockade), the unmapped lists in tools/guidegen/build_map_test.py, the word loungepass in tools/clip-gate/vision.py, tools/guidegen/recipe.json and tools/guidegen/draft.py, and the old script tag version in index.html. Keep history logs (data/video-history.json, data/build-history.js, data/board-archive.json, docs/CHANGES.md). Then run node tools/guidegen/build_map.js, grep the repo (not claude/ and not the history logs) for loungepass and lounge-pass and confirm zero references, run python3 tools/art-library/artgen_lib_test.py and the tests you touched, and write the docs/CHANGES.md heading loungepass-purge. This is a Battle Guide and tools push, so skip python3 tools/smoke.py unless you touch a file the game loads through index.html. Run python3 tools/ship.py loungepass-purge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "started_at": "2026-12-06T18:01:48+00:00"
+   "started_at": "2026-12-06T18:01:48+00:00",
+   "done": "2026-12-06"
   },
   {
    "id": "c-animstudio1",
@@ -22500,7 +22523,7 @@
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
@@ -22532,6 +22555,10 @@
     {
      "d": "2026-12-06",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Stuck twice: The rescue started 10:00 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-pickmeup1)."
     }
    ],
    "prompt": {
@@ -22551,7 +22578,8 @@
     "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
     "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
    },
-   "started_at": "2026-12-06T18:00:58+00:00"
+   "started_at": "2026-12-06T18:00:58+00:00",
+   "waiting_on": "tom"
   },
   {
    "id": "c-midjourney1",
@@ -24925,9 +24953,59 @@
     "text": "Read CLAUDE.md and the card c-nt-whoopee-test in data/board.json with its history. Your first push is the commit board: start c-nt-whoopee-test.\n\nThe night test run (tools/night/tests.json) found that the test whoopee_test newly fails on main (run of 2026-12-06, https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613). Command: python3 -I tools/whoopee_test.py\n\nLast lines of its output:\nfter another ([7.133, 7.366])\nok   new2 portrait: no arcade words ([])\nok   new2 portrait: no white flash\nok   new2 portrait: no code burst on a monster at the blast\nok   new2 portrait: the monsters lift before they sit (-13.947 px)\nok   new2 portrait: the monsters sit-pancake at the blast (sx 1.34)\nok   new2 portrait: f0 wears Embarrassed only (['embarrassed'])\nok   new2 portrait: f1 wears Embarrassed only (['jitterflight', 'embarrassed'])\nok   new2 landscape: it is Rose's turn\nok   new2 landscape: the move is on Rose's deck\nnew2 landscape videos and pictures ready 1253 ms after the first tap\nnew2 landscape move started -16.683 s after Use; next turn at 11.583 s game clock, 11.571 s wall clock; err None\nnew2 landscape the next turn beat shows at [11.533] s\nFAIL new2 landscape: the next turn starts 10.6 to 11.4 s after Use, the 1.0 s banner plus the 10.0 s move ([11.533])\nFAIL new2 landscape: the next family member can choose 10.6 to 11.45 s after Use (11.583)\nok   new2 landscape: Act 1 zoom about 1.34 (1.34)\nok   new2 landscape: Act 2 zoom about 1.22 (1.22)\nok   new2 landscape: the cushion slides right to left (from x 340 to x 99)\nok   new2 landscape: the cushion launches at the push, 1.5 s to 3 s before the hit (2.733)\nok   new2 landscape: it stops under the monsters (x 99 inside [13.237927528393726, 182.2443093564089])\nok   new2 landscape: the damage shows within the hit moment ([6.983, 7.133], hit 6.983)\nok   new2 landscape: every status pill shows within a second after the hit ([(7.166, 'status', 'embarrassed'), (7.4, 'status', 'embarrassed')])\nok   new2 landscape: the pills come one after another ([7.166, 7.4])\nok   new2 landscape: no arcade words ([])\nok   new2 landscape: no white flash\nok   new2 landscape: no code burst on a monster at the blast\nok   new2 landscape: the monsters lift before they sit (-13.949 px)\nok   new2 landscape: the monsters sit-pancake at the blast (sx 1.34)\nok   new2 landscape: f0 wears Embarrassed only (['embarrassed'])\nok   new2 landscape: f1 wears Embarrassed only (['jitterflight', 'embarrassed'])\nok   no page errors: []\nFAILS: ['new2 portrait: the next turn starts 10.6 to 11.4 s after Use, the 1.0 s banner plus the 10.0 s move ([11.5])', 'new2 portrait: the next family member can choose 10.6 to 11.45 s after Use (11.566)', 'new2 landscape: the next turn starts 10.6 to 11.4 s after Use, the 1.0 s banner plus the 10.0 s move ([11.533])', 'new2 landscape: the next family member can choose 10.6 to 11.45 s after Use (11.583)']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-whoopee-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "t-stuck-pickmeup1",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "unstick",
+   "unstick": {
+    "card": "c-pickmeup1",
+    "kind": "stuck"
+   },
+   "title": "Stuck twice: Pick-Me-Up: animatic and staging for the pilot",
+   "next": "Card c-pickmeup1 (Pick-Me-Up: animatic and staging for the pilot) stalled again after its one automatic rescue. The rescue started 10:00 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
+   "blocks": [
+    "c-pickmeup1"
+   ],
+   "chat": {
+    "url": "",
+    "opening": "board"
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Added by board-sync: card c-pickmeup1 stalled after its rescue"
+    }
+   ],
+   "created": "2026-12-06",
+   "changed": "2026-12-06"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukGt2s3a5r139DvrJNX",
+   "title": "Remove the old Lounge Pass Flex video records",
+   "first": "2026-12-06T20:31:03Z",
+   "last": "2026-12-06T20:31:39Z",
+   "tags": [
+    "loungepass-purge"
+   ],
+   "cards": [
+    "c-loungepass-purge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGnwXZfHrxoxr6ryw4",
+   "title": "Remove the old Lounge Pass Flex video records",
+   "first": "2026-12-06T20:30:48Z",
+   "last": "2026-12-06T20:30:48Z",
+   "tags": [],
+   "cards": [
+    "c-loungepass-purge"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEBj9ihBo4cXjiWQp1",
    "title": "Move the nine victory videos to level-up",
@@ -25033,16 +25111,53 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
+   "title": "Gamer Geek: beat sheets, then the polish loop",
+   "first": "2026-12-06T10:14:59-08:00",
+   "last": "2026-12-06T16:23:29-08:00",
+   "tags": [
+    "polishloop6c",
+    "board-lastnight"
+   ],
+   "cards": [
+    "c-polishloop6",
+    "t-polish6-clips",
+    "t-polish6-redo"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
    "title": "Star Baker: beat sheets, then the polish loop",
    "first": "2026-12-06T10:12:50-08:00",
-   "last": "2026-12-06T11:41:59-08:00",
+   "last": "2026-12-06T16:21:22-08:00",
    "tags": [
     "polishloop7c"
    ],
    "cards": [
     "c-polishloop7",
     "t-polish7-pics"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
+   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
+   "first": "2026-12-06T00:36:31-08:00",
+   "last": "2026-12-06T12:23:32-08:00",
+   "tags": [
+    "linebudget12",
+    "rewritedir1",
+    "deliverylens1",
+    "ssicon1",
+    "readcopy1",
+    "studiocloud1"
+   ],
+   "cards": [
+    "c-linebudget12",
+    "c-rewritedir1",
+    "c-deliverylens1",
+    "c-ssicon1",
+    "c-readcopy1",
+    "c-studiocloud1"
    ]
   },
   {
@@ -25070,20 +25185,6 @@
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
-   "title": "Gamer Geek: beat sheets, then the polish loop",
-   "first": "2026-12-06T10:14:59-08:00",
-   "last": "2026-12-06T10:50:58-08:00",
-   "tags": [
-    "polishloop6c"
-   ],
-   "cards": [
-    "c-polishloop6",
-    "t-polish6-clips",
-    "t-polish6-redo"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukGWqQZyPh7L5p8VLc3",
    "title": "Fix: Look at the new Capstone banners",
    "first": "2026-12-06T10:10:34-08:00",
@@ -25093,26 +25194,6 @@
    ],
    "cards": [
     "c-fix-capbanner-look"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHAYHz2dkvxqhVHzGb",
-   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
-   "first": "2026-12-06T00:36:31-08:00",
-   "last": "2026-12-06T10:37:16-08:00",
-   "tags": [
-    "linebudget12",
-    "rewritedir1",
-    "deliverylens1",
-    "ssicon1",
-    "readcopy1"
-   ],
-   "cards": [
-    "c-linebudget12",
-    "c-rewritedir1",
-    "c-deliverylens1",
-    "c-ssicon1",
-    "c-readcopy1"
    ]
   },
   {
@@ -29433,240 +29514,6 @@
    "cards": [
     "c-wanstop-tom-controller-r2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEs6km3y8SWTEYf91R",
-   "title": "Fix the stopped video stage-tom-glare-vid",
-   "first": "2026-11-23T00:10:31Z",
-   "last": "2026-11-23T00:11:22Z",
-   "tags": [
-    "wanstop-stage-tom-glare-vid-r1"
-   ],
-   "cards": [
-    "c-wanstop-stage-tom-glare-vid-r1",
-    "t-movestage-lab"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDiQM8dKt49W5BSMDf",
-   "title": "Fix the stopped video stage-tom-jetwash-vid",
-   "first": "2026-11-23T00:00:00Z",
-   "last": "2026-11-23T00:00:59Z",
-   "tags": [
-    "wanstop-stage-tom-jetwash-vid-r1"
-   ],
-   "cards": [
-    "c-wanstop-stage-tom-jetwash-vid-r1",
-    "t-movestage-lab"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFYxNDZ5poGu2DEevP",
-   "title": "Switch the Guide page to the one status file",
-   "first": "2026-11-22T22:10:02-08:00",
-   "last": "2026-11-22T23:03:34-08:00",
-   "tags": [
-    "guideflow5"
-   ],
-   "cards": [
-    "c-guideflow-5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF8N248WLrrogRD17e",
-   "title": "Battle stage 22: chapter 17 on Battle 3",
-   "first": "2026-11-22T21:15:22-08:00",
-   "last": "2026-11-22T22:53:41-08:00",
-   "tags": [
-    "b3s22ch17"
-   ],
-   "cards": [
-    "c-b3s22ch17"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGhKSapgz3YahmvbdS",
-   "title": "Battle stage 22: chapter 12 on Battle 3",
-   "first": "2026-11-22T21:27:58Z",
-   "last": "2026-11-22T22:43:17Z",
-   "tags": [
-    "b3s22ch12"
-   ],
-   "cards": [
-    "c-b3s22ch12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEfWEg7m1o52RVDRy4",
-   "title": "Fix the stopped video stage-tom-starbeam-vid",
-   "first": "2026-11-22T22:02:32Z",
-   "last": "2026-11-22T22:06:06Z",
-   "tags": [
-    "wanstop-stage-tom-starbeam-vid-r1"
-   ],
-   "cards": [
-    "c-wanstop-stage-tom-starbeam-vid-r1",
-    "t-movestage-lab"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEaKhaK4QfzkbyjYCW",
-   "title": "Fix the stopped video tom-cartridge",
-   "first": "2026-11-22T22:01:10Z",
-   "last": "2026-11-22T22:04:47Z",
-   "tags": [
-    "wanstop-tom-cartridge-r1"
-   ],
-   "cards": [
-    "c-wanstop-tom-cartridge-r1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG36Y6npk36bx3nyZj",
-   "title": "Fix the stopped video tom-controller",
-   "first": "2026-11-22T21:59:42Z",
-   "last": "2026-11-22T22:04:12Z",
-   "tags": [
-    "wanstop-tom-controller-r1",
-    "wan"
-   ],
-   "cards": [
-    "c-wanstop-tom-controller-r1",
-    "t-movestage-lab"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDg7gNwYBxxtNvKVfr",
-   "title": "Fix the stopped video tom-suitedoor",
-   "first": "2026-11-22T22:00:48Z",
-   "last": "2026-11-22T22:03:25Z",
-   "tags": [
-    "wanstop-tom-suitedoor-r1",
-    "wan"
-   ],
-   "cards": [
-    "c-wanstop-tom-suitedoor-r1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoj8QppoZXk7BZuyJ",
-   "title": "Fix the stopped video stage-tom-glare-vid",
-   "first": "2026-11-22T22:03:11Z",
-   "last": "2026-11-22T22:03:11Z",
-   "tags": [],
-   "cards": [
-    "c-wanstop-stage-tom-glare-vid-r1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFKPJKcJbcFBoaHKiC",
-   "title": "Fix the stopped video tom-konami",
-   "first": "2026-11-22T21:58:31Z",
-   "last": "2026-11-22T22:02:24Z",
-   "tags": [
-    "wanstop-tom-konami-r1",
-    "wan"
-   ],
-   "cards": [
-    "c-wanstop-tom-konami-r1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGi55KazH2KyFdeGKJ",
-   "title": "Fix the stopped video tom-porsche",
-   "first": "2026-11-22T21:58:18Z",
-   "last": "2026-11-22T22:01:45Z",
-   "tags": [
-    "wanstop-tom-porsche-r1"
-   ],
-   "cards": [
-    "c-wanstop-tom-porsche-r1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCfrWm6T1tT87CNc4b",
-   "title": "Fix the stopped video stage-tom-bluebang-vid",
-   "first": "2026-11-22T21:58:37Z",
-   "last": "2026-11-22T22:00:55Z",
-   "tags": [
-    "wanstop-stage-tom-bluebang-vid-r1"
-   ],
-   "cards": [
-    "c-wanstop-stage-tom-bluebang-vid-r1",
-    "t-movestage-lab"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDpcAAHuT63xEfxbh5",
-   "title": "Fix the stopped video stage-tom-suitedoor",
-   "first": "2026-11-22T21:59:49Z",
-   "last": "2026-11-22T21:59:49Z",
-   "tags": [
-    "wanstop-stage-tom-suitedoor-r1"
-   ],
-   "cards": [
-    "c-wanstop-stage-tom-suitedoor-r1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDVzicfuTvNDmrh5zu",
-   "title": "Build the one status file for Guide requests",
-   "first": "2026-11-22T19:31:52-08:00",
-   "last": "2026-11-22T21:30:52-08:00",
-   "tags": [
-    "guideflow4",
-    "guideflow4b"
-   ],
-   "cards": [
-    "c-guideflow-2",
-    "c-guideflow-3",
-    "c-guideflow-4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF5ozBCBFJDB1Fwtnw",
-   "title": "Battle stage 22: chapter 16 on Battle 3",
-   "first": "2026-11-22T20:03:43-08:00",
-   "last": "2026-11-22T21:08:25-08:00",
-   "tags": [
-    "b3s22ch16"
-   ],
-   "cards": [
-    "c-b3s22ch16"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCdg3iThUrSmL1Dbc3",
-   "title": "Battle stage 23: purge battle 2 and Kindness",
-   "first": "2026-11-22T20:45:36Z",
-   "last": "2026-11-22T20:45:36Z",
-   "tags": [],
-   "cards": [
-    "c-b3s23"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDNsLWPpd5nBjmXzvJ",
-   "title": "Battle stage 23: purge battle 2 and Kindness",
-   "first": "2026-11-22T20:41:22Z",
-   "last": "2026-11-22T20:41:22Z",
-   "tags": [],
-   "cards": [
-    "c-b3s23"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEafYMf3zc6pzB4QYi",
-   "title": "Battle stage 22: chapter 15 on Battle 3",
-   "first": "2026-11-22T18:31:50-08:00",
-   "last": "2026-11-22T19:57:20-08:00",
-   "tags": [
-    "b3s22ch15"
-   ],
-   "cards": [
-    "c-b3s22ch15",
-    "t-b3s22ch15"
-   ]
   }
  ],
  "seen": {
@@ -29820,8 +29667,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "1cea014126cf6d79018458581ae4cb7c096c9a02",
- "synced_at": "2026-12-06T19:42:17+00:00",
+ "synced": "9ecbcf32bc4fd84305dd7fcb7ff7573716c7203e",
+ "synced_at": "2026-12-07T00:23:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -30072,6 +29919,6 @@
     }
    ]
   },
-  "reported": "2026-12-05"
+  "reported": "2026-12-06"
  }
 }
