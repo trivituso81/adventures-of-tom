@@ -23514,29 +23514,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-07",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-07",
-   "changed": "2026-12-07"
-  },
-  {
    "id": "c-stage4pipe2",
    "tag": "stage4pipe2",
    "lane": "claude",
@@ -23568,6 +23545,29 @@
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json, the card c-stage4pipe2, and the Tom card t-stage4pipe-ch2 with its note and answer. Your first push is the commit board: start c-stage4pipe2. Build tag stage4pipe2, and nothing else.\n\nContext: stage4pipe1 rebuilt Script Studio Stage 4 (tools/script-studio, README section \"Stage 4 pipeline\", docs/CHANGES.md heading stage4pipe1). Tom has now drafted Chapter 2 scenes with it.\n\n1. If his note names a scene or a line, reproduce it from the saved text he gave and fix the smallest cause (a linter rule in src/lib/stage4lint.js, a sentence of the Writer system in src/lib/stage4.js or the Critic system in src/lib/critic.js). One change per try, keep everything he did not name.\n2. Soft style flags that fired on a line he liked: loosen that rule only, with a test in tools/script-studio/stage4_test.mjs.\n3. Check claude/delivery-lenses.json: the reference quotes were written from memory and were never checked line by line. Remove or reword any quote you cannot confirm from a real source (use web search), keep the file and the vault copy equal with python3 tools/script-studio/sync_vault.py, and keep BEST_FIT in src/lib/lens.js equal to its bestFit map.\n4. Run every Script Studio test (pipeline_test.mjs, stage4_test.mjs, stage4_e2e_test.py, pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py, e2e_test.py, providers_e2e_test.py, cloud_e2e_test.py), npm run build in tools/script-studio, a docs/CHANGES.md heading ## stage4pipe2 with one plain line, then python3 tools/ship.py stage4pipe2. Use no em dashes in anything you create. The full game test is skipped for a change that touches only Script Studio, docs and the board.\n\nWrite the result on the card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "waiting_on": "tom"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-07",
+   "changed": "2026-12-07"
   }
  ],
  "sessions": [
