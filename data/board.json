@@ -23639,6 +23639,10 @@
     {
      "d": "2026-12-06",
      "t": "Checked the 27 pictures (a contact-sheet look by this session, not a separate critic): faces and poses match the sheets except two flags, Sheet-Pan Bribe B has bent knees and Showstopper B is a head tilt not a bow. Fitted the 18 pictures of Tom onto his anchor (shift 0, feet row 1102, 0 pixels differ below the leg lock, 0 outside each mouth box) into art/raw/stage/. Wrote the 13 clips as batch-05 and the priced card t-polish7-clips."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as polishloop7d: Star Baker's 18 pictures of Tom fitted, and the 13 clips put on one priced card"
     }
    ],
    "prompt": {
@@ -25859,6 +25863,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
+   "title": "Star Baker: beat sheets, then the polish loop",
+   "first": "2026-12-06T10:12:50-08:00",
+   "last": "2026-12-06T18:06:50-08:00",
+   "tags": [
+    "polishloop7c",
+    "polishloop7d"
+   ],
+   "cards": [
+    "c-polishloop7",
+    "t-polish7-pics",
+    "t-polish7-clips"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDvbousQ8dxMzXP2yj",
    "title": "Remove the old Lounge Pass Flex video records",
    "first": "2026-12-06T18:05:13Z",
@@ -25866,19 +25885,6 @@
    "tags": [],
    "cards": [
     "c-loungepass-purge"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
-   "title": "Star Baker: beat sheets, then the polish loop",
-   "first": "2026-12-06T10:12:50-08:00",
-   "last": "2026-12-06T18:02:34-08:00",
-   "tags": [
-    "polishloop7c"
-   ],
-   "cards": [
-    "c-polishloop7",
-    "t-polish7-pics"
    ]
   },
   {
@@ -30243,18 +30249,6 @@
    "cards": [
     "c-guideflow-2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGgiU34ac3oUD1d61w",
-   "title": "Remove the Guide's $10 a day limit; check workflows",
-   "first": "2026-11-23T02:06:01Z",
-   "last": "2026-11-23T02:06:01Z",
-   "tags": [
-    "guideflow1"
-   ],
-   "cards": [
-    "c-guideflow-1"
-   ]
   }
  ],
  "seen": {
@@ -30408,8 +30402,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "e36915652ead988d152a5d9edebaaee26a396d1f",
- "synced_at": "2026-12-07T02:02:49+00:00",
+ "synced": "0737400b2a6cb6bcb60ba44bce44773874dad462",
+ "synced_at": "2026-12-07T02:07:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
