@@ -22690,12 +22690,26 @@
     ],
     "cap": 1.19,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "pictures",
+     "at": "2026-12-07T00:21:10Z",
+     "n": 27,
+     "est": 1.08,
+     "max": 1.08,
+     "cap": 1.19
+    }
    },
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
     "opening": "unknown"
-   }
+   },
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom approved in chat (16:20, 'Can you make the images? The board is not working for me'): Make the pictures (27 jobs, about $1.08, cap $1.19). The session saved the same request the button saves.",
+     "at": "2026-12-07T00:21:10Z"
+    }
+   ]
   },
   {
    "id": "c-polishloop7",
