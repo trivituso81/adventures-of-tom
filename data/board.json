@@ -22116,7 +22116,8 @@
     "effort": "high (22 clips checked frame by frame, then six moves wired and scored)",
     "text": "Card c-polishloop6, Gamer Geek, after t-polish6-clips. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures), claude/studio/polish-loop.md (sections 9 and 10), claude/animation-studio.md sections 3, 5, 6, 7 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, claude/studio/batch-03.md (what was made, the critic's scores, the redo and the clip plan), the six sheets claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on, konami_code (.json) and their drafts in claude/studio/drafts/. Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size, 951 x 648. Pull batch-03 (jobs 38 to 59 are the clips), extract every frame, measure and describe each clip by claude/animation-studio.md section 6 (first and last frame against their pictures, the foot row, the watch on its own wrist, the prop the same object all the way, the thrown controller gone after its release frame), then have a fresh general-purpose critic score the 22 on one contact sheet against the sheets' words. Clips under the bar go on ONE priced redo card, smallest change each (check the first and last pictures before the words, Clip pictures rule 1). Write the Bria cut-out jobs for the clips that pass (step matte, secs as made) and ONE priced Tom card for them, price first. Then wire the moves one at a time by claude/animation-studio.md section 13 from the drafts (Hold On only after c-pausehold1 has shipped), each with its own test, and run the critique loop to a PASS or a STOP. Every note Tom gives goes into Tom's eye the same day. Pay for nothing yourself. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, python3 tools/art-library/studiogen.py --check, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6d and so on), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish6-redo"
+   "after": "t-polish6-redo",
+   "quiet": true
   },
   {
    "id": "t-polish6-1",
@@ -23662,7 +23663,8 @@
     "url": "https://claude.ai/code/cse_01RXeukGrizTyha13tECTfS7",
     "prev": "https://claude.ai/code/session_01RXeukGooN4gmN1MNWqgEp2"
    },
-   "started_at": "2026-12-06T18:00:58+00:00"
+   "started_at": "2026-12-06T18:00:58+00:00",
+   "quiet": true
   },
   {
    "id": "c-rewritedir1",
@@ -30259,31 +30261,6 @@
    "cards": [
     "c-takes-38383a"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH6v1nJFP8pPYg3sw4",
-   "title": "Build the Guide worker and the picture line",
-   "first": "2026-11-23T04:04:05Z",
-   "last": "2026-11-23T04:18:41Z",
-   "tags": [
-    "guideflow3",
-    "guideflow3b"
-   ],
-   "cards": [
-    "c-guideflow-3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCePhzz1CQWD85xeEp",
-   "title": "Build the one status file for Guide requests",
-   "first": "2026-11-23T03:33:55Z",
-   "last": "2026-11-23T03:38:07Z",
-   "tags": [
-    "guideflow2"
-   ],
-   "cards": [
-    "c-guideflow-2"
-   ]
   }
  ],
  "seen": {
@@ -30437,8 +30414,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "0737400b2a6cb6bcb60ba44bce44773874dad462",
- "synced_at": "2026-12-07T02:07:04+00:00",
+ "synced": "52151fea00818028b517030e351a7abe965c8d76",
+ "synced_at": "2026-12-07T06:59:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
