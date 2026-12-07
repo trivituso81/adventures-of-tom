@@ -2,6 +2,16 @@
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).
 
+## polish6check2b (2026-12-07): Gamer Geek pictures remade on Buzzy: the blow works, 10 more filed, 13 of 22 clips ready
+
+Card c-polish6-check2. Tom (08:05): "Let's continue in this conversation" (read as t-polish6-fix's Buzzy choice, with the blow as a head bend down). Record: `claude/studio/batch-03.md`, Round 3.
+
+- **Made:** 23 pictures on Buzzy (Nano Banana Pro, his Buzzy credits), each fresh from the grey idle with the move's passed prop picture as a reference, or a face fix pasted onto its base (0 pixels changed outside the face box); feet on row 1102.
+- **Critic:** a fresh agent passed 9 of 18. Filed ct-B, ct-Bclosed, cb-P, cc-A, cc-Atalk, cc-C, cc-Ctalk, ho-S, ho-A and round 2's ho-Aopen; the rest kept as `-r3`. 13 of 22 clips have both pictures (all of Cartridge Blow and Konami Code).
+- **Prompts:** clips 42, 43 (the head bends down to the cartridge, which stays put), 53, 55 (the handheld stays where it is), one change each, rev 1. The Cartridge Blow sheet's blow lines match.
+- **Stop-loss:** sg-S, sg-B, ct-S, ho-B, the wave. Found: sg-A (passed in round 1) has three hands; the guide's design needs a one-arm hold. New Tom card t-polish6-fix2.
+- Game files: none changed (art/raw/stage is not loaded by the game), so the full game test was not run.
+
 ## ntfix-gate00-test (2026-12-07): the Gate 00 test dismisses the NEW QUEST banner and uses the Concourse's real west door; the top-right seats can be touched
 
 Card c-nt-gate00-test. The night run of 2026-12-05 saw three checks fail. Cause 1 (test out of date): arriving in Gate 00 shows a NEW QUEST banner that holds the game and swallows keys until A is pressed, so the podium never opened; the test's skip_intro now also dismisses a held banner. Cause 2 (test out of date): the Concourse's west exit is rows 12 and 13 (plate relayout), not row 7; the test now walks left from 1,12. Cause 3 (game): the top-right Gate seats (14,4, one row tall) sat behind the blocked row 5 and could not be touched from any walkable tile; the object is now two rows tall (14,4,4x2) so it is touched from row 6. No picture, voice or story line changed. Tests: python3 -I tools/gate00_test.py (all ok), smoke.
