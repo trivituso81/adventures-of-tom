@@ -11366,7 +11366,7 @@
    "id": "c-nt-guide-manifest-test",
    "tag": "ntfix-guide-manifest-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:guide_manifest_test",
    "theme": "Tools",
@@ -11398,6 +11398,10 @@
     {
      "d": "2026-12-07",
      "t": "Fixed: manifest regenerated and test updated for moves added after Stage 2A (build ntfix-guide-manifest-test)."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as ntfix-guide-manifest-test: guide_manifest_test passes again: the manifest file is regenerated and the test knows the game has moves added after Stage 2A"
     }
    ],
    "prompt": {
@@ -11410,7 +11414,8 @@
     "text": "Read CLAUDE.md and the card c-nt-guide-manifest-test in data/board.json with its history. Your first push is the commit board: start c-nt-guide-manifest-test.\n\nThe night test run (tools/night/tests.json) found that the test guide_manifest_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/guide_manifest_test.py\n\nLast lines of its output:\nok   data/guide-manifest.json is current\nok   every manifest move is in the file\nok   only the two team moves with no game skill are unmatched\nFAIL every game family move has a manifest entry  ['alcohol_swab_wipe', 'back_porch_scoville_dare', 'backup_lamby_snuggle_tuck', 'backyard_squirrel_lunge', 'bisque_shard_sling', 'bleacher_heckle_wave', 'brass_keyring_jingle', 'brick_oven_peel_toss', 'broiled_until_certain_salmon', 'cellblock_roll_call_whistle', 'cherry_cup_liquid_medicine', 'chum_b\nok   no green screen or gouache style in the file (pipeline lock)\nok   the Guide page loads the file (the Manifest panel) and the old What is done block is gone\nFAILS: ['every game family move has a manifest entry']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-guide-manifest-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-07T08:30:55+00:00"
+   "started_at": "2026-12-07T08:30:55+00:00",
+   "done": "2026-12-07"
   },
   {
    "id": "c-nt-justin-test",
@@ -23237,8 +23242,10 @@
    "url": "https://claude.ai/code/session_01RXeukFCtd34UjGVGrymouu",
    "title": "Fix the night test guide_manifest_test",
    "first": "2026-12-07T08:33:29Z",
-   "last": "2026-12-07T08:33:29Z",
-   "tags": [],
+   "last": "2026-12-07T08:34:40Z",
+   "tags": [
+    "ntfix-guide-manifest-test"
+   ],
    "cards": [
     "c-nt-guide-manifest-test"
    ]
@@ -27900,8 +27907,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "1bcb8fd1ceaf982d6029f6cd03218d7dd375a137",
- "synced_at": "2026-12-07T08:33:52+00:00",
+ "synced": "a4f27aa372ceb2a842f2ead9e7c143855e81149d",
+ "synced_at": "2026-12-07T08:34:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
