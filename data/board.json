@@ -25723,7 +25723,7 @@
     "c-polishloop7"
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-07",
+   "changed": "2026-12-06",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
     "opening": "unknown"
@@ -25739,7 +25739,14 @@
     ],
     "cap": 2.34,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "clips",
+     "at": "2026-12-07T06:59:03Z",
+     "n": 13,
+     "est": 1.56,
+     "max": 2.34,
+     "cap": 2.34
+    }
    },
    "next": "Tap the one button on this card, 'Make the clips (13 clips)', then tap it again to confirm (about $1.56, at most $2.34). These are the body clips your six approved Star Baker sheets need: two per move (take the prop out, then the payoff), plus Sheet-Pan Bribe's stand-up. They are made from the 18 pictures of you that were just made, checked and fitted. The studio-gen Action makes them in a few minutes and closes this card by itself; then c-polishloop7 looks at every frame and puts the cut-outs (about $3.0) on the next priced card. Nothing to copy or paste.\n\nTwo pictures are not exactly what your sheets say, and I used them anyway because a clip needs only the pose: Sheet-Pan Bribe's whisper picture has your knees bent (the sheet says a crouch to slide the pan, so it fits the slide), and the Showstopper's bow picture is a deep head tilt with arms swept low, not a bend from the waist. If the bow clip does not bow, that is the first thing to redo.",
    "steps": [
@@ -25751,6 +25758,11 @@
     {
      "d": "2026-12-06",
      "t": "Created by c-polishloop7: the 13 Star Baker clips of batch-05, jobs on data/studio-requests.json."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom approved: Make the clips (13 jobs, about $1.56, cap $2.34).",
+     "at": "2026-12-07T06:59:03.421Z"
     }
    ]
   },
