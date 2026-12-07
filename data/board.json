@@ -23566,7 +23566,7 @@
    "id": "c-gamemap1",
    "tag": "gamemap1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "title": "Game Map: pillar progress and a board of threads",
    "next": "A session builds ADMIN > GAME MAP from claude/gamemap-plan.md: seven pillars (Story, Battle, Cast, World, Sound, Game Shell, plus Tools without a %) with progress bars, parts under each, and a small kanban of threads (Backlog, Active with a limit of 4, Paused, Done) such as Tom: Star Baker. Each thread shows its next step, who it waits on and a Quiet flag, worked out from the board cards linked to it. You set each thread's stage and status by tap.",
@@ -23575,7 +23575,7 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukF5ytrPtHPgzGD5nCo",
+    "url": "https://claude.ai/code/session_01RXeukDfafxHN8pe8DekkUx",
     "opening": "\"I'm realizing that the Kanban board, although very useful for moving work along, doesn't quite cover another need\""
    },
    "prompt": {
@@ -23591,6 +23591,10 @@
     {
      "d": "2026-12-07",
      "t": "Made by board-gamemap from Tom's words (13:12): he loses track of meta items (Gamer Geek and Star Baker in parallel, the Star Baker thread lost) and wants a view of the bigger topics, progress against completion, and what is waiting or active, not as granular as the board. Structure decided in claude/gamemap-plan.md."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -23642,6 +23646,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDfafxHN8pe8DekkUx",
+   "title": "Game Map: pillar progress and a board of threads",
+   "first": "2026-12-07T13:38:22-08:00",
+   "last": "2026-12-07T13:38:22-08:00",
+   "tags": [],
+   "cards": [
+    "c-gamemap1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukF5ytrPtHPgzGD5nCo",
    "title": "Game Map: pillar progress and a board of threads",
@@ -28216,8 +28230,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "d8778816223de262318af6531d7d21761e5de8c7",
- "synced_at": "2026-12-07T21:19:30+00:00",
+ "synced": "ecb83169ddfb8ee3e7360203b675b33033f64d53",
+ "synced_at": "2026-12-07T21:38:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
