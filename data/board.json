@@ -23327,6 +23327,31 @@
       "why": "",
       "at": "2026-12-07T00:31:53Z",
       "charged": true
+     },
+     "25": {
+      "n": 25,
+      "name": "studio-prop-torchjet",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab56641/hf9EOqe8nc7Ivouoo4YnH_EafPm4Yi.png",
+      "file": "results/batch-04/studio-prop-torchjet.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "16:9",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 1376,
+      "h": 768,
+      "why": "",
+      "at": "2026-12-07T00:32:09Z",
+      "charged": true
      }
     }
    },
