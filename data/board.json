@@ -22182,7 +22182,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22269,14 +22269,21 @@
     {
      "d": "2026-12-07",
      "t": "Tom (11:44): \"everything fails\" (full note on t-polish6-fix4). Added the same day as E65 (faces natural, never cartoonish or manic; narrows E20 and E55), E66 (held props at a holdable real size; narrows E04), E67 (props look like the real thing: a Switch controller, a game strategy guide, a Game Boy), E68 (used the real way: the cartridge blown into its open end, the screen toward his face), E69 (the floor pad flat on the ground). E04 and E55 reworded to point at them. Why the critic passed what Tom fails: it scored against E04 (half his height) and E55 (exaggerated caricature), and had no picture of the game's look to compare with."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2g: Tom failed every Gamer Geek picture; his notes are rules E65 to E69"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2h: ledger note fixed"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-reset",
-   "waiting_on": "tom"
+   "after": "t-polish6-reset"
   },
   {
    "id": "t-polish6-clips",
@@ -23427,14 +23434,16 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T10:45:30-08:00",
+   "last": "2026-12-07T11:49:28-08:00",
    "tags": [
     "polish6check2a",
     "polish6check2b",
     "polish6check2c",
     "polish6check2d",
     "polish6check2e",
-    "polish6check2f"
+    "polish6check2f",
+    "polish6check2g",
+    "polish6check2h"
    ],
    "cards": [
     "c-polish6-check2"
@@ -27992,8 +28001,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "6966577104cf95f94f93aff5802775e1c3520da1",
- "synced_at": "2026-12-07T18:45:50+00:00",
+ "synced": "54449e69260bf1bc886cdbeef2aa7627ae9f4106",
+ "synced_at": "2026-12-07T19:52:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
