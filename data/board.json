@@ -22237,6 +22237,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped work (polish6check2b): Tom 08:05 \"Let's continue in this conversation\". 18 pictures remade on Buzzy, fresh from the grey idle with the passed prop picture as a reference; a fresh critic passed 9 of 18. Filed ct-B, ct-Bclosed, cb-P (the head bend down: the blow works now), cc-A, cc-Atalk, cc-C, cc-Ctalk, ho-S, ho-A, ho-Aopen. 13 of 22 clips have both pictures (all of Cartridge Blow and Konami Code). Clip prompts 42, 43, 53, 55 fixed to the new pictures. Stop-loss: sg-S, sg-B, ct-S, ho-B, the wave. Found: sg-A (passed in round 1) has three hands. Record: claude/studio/batch-03.md, Round 3."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2c: picture count corrected on the Gamer Geek round 3 record"
     }
    ],
    "chat": {
@@ -23312,10 +23316,11 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T08:47:30-08:00",
+   "last": "2026-12-07T08:49:09-08:00",
    "tags": [
     "polish6check2a",
-    "polish6check2b"
+    "polish6check2b",
+    "polish6check2c"
    ],
    "cards": [
     "c-polish6-check2"
@@ -27886,8 +27891,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "42c807904ae1a4b6b4f66e1d7e62fe6f756f3e0f",
- "synced_at": "2026-12-07T16:47:52+00:00",
+ "synced": "c761b377307e6173ccdbf8df04fd9a4e208cfe05",
+ "synced_at": "2026-12-07T16:49:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
