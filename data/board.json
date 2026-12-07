@@ -22245,6 +22245,10 @@
     {
      "d": "2026-12-07",
      "t": "Tom (09:38): \"ok next round\" (t-polish6-fix2 Go). The guide sheet now holds the book open on his wristwatch forearm, the other hand pointing (polish6check2d). Round 4 on Buzzy started."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2d: the Strategy-Guide Bookmark sheet holds the guide in one arm"
     }
    ],
    "chat": {
@@ -23303,11 +23307,12 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T08:49:09-08:00",
+   "last": "2026-12-07T09:41:17-08:00",
    "tags": [
     "polish6check2a",
     "polish6check2b",
-    "polish6check2c"
+    "polish6check2c",
+    "polish6check2d"
    ],
    "cards": [
     "c-polish6-check2"
@@ -27878,8 +27883,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c761b377307e6173ccdbf8df04fd9a4e208cfe05",
- "synced_at": "2026-12-07T16:49:27+00:00",
+ "synced": "c25f6f76d9a5a8e025334a4b808ca6d8c1c933b0",
+ "synced_at": "2026-12-07T17:41:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
