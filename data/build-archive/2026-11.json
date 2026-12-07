@@ -1,4 +1,8 @@
 [
+{"tag":"artbake1643","at":"2026-11-30T01:47:52+00:00","what":"","kind":"house"},
+{"tag":"guideuse-46336196280","at":"2026-11-30T01:44:27+00:00","what":"Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide","card":"b-guideuse-46336196280","theme":"Battle System"},
+{"tag":"guideuse-46331876712","at":"2026-11-30T01:02:03+00:00","what":"Lamb-Tuck Ankle Tackle (rose), The Floor Is Lava! (rose), \"Giddyup, Tata!\" Launch (rose), Double-Lamby Return-Cart Blitz (rose) now plays a video chosen in the Battle Guide","card":"b-guideuse-46331876712","theme":"Battle System"},
+{"tag":"movespec-46330878880","at":"2026-11-30T00:47:42+00:00","what":"1 animation finished in the Move Workbench is now in the game","card":"b-movespec-46330878880","theme":"Battle Animations"},
 {"tag":"vfxpaint2","at":"2026-11-29T12:05:18-08:00","what":"The ten approved painted effects are drawn in the game","card":"c-vfxpaint2","theme":"Battle Animations"},
 {"tag":"board-svcask","at":"2026-11-29T11:15:22-08:00","what":"The board moves cards again (a service card that needs a person had no ask)","card":"c-svcask","theme":"Project Ops","kind":"house"},
 {"tag":"guidequeue1","at":"2026-11-29T10:48:14-08:00","what":"Battle Guide: queue as many videos and prompt notes as you like, they all run","card":"c-guidequeue","theme":"Tools"},
