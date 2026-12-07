@@ -23858,7 +23858,7 @@
   {
    "id": "t-stage4pipe-ch2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Tools",
    "ask": "script",
    "title": "Run Chapter 2 through the new Stage 4",
@@ -23880,9 +23880,15 @@
     {
      "d": "2026-12-07",
      "t": "c-stage4pipe1 shipped (stage4pipe1). Steps rewritten. Your answer goes to c-stage4pipe2."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom answered with a written spec of what he saw in ch2_s3, ch2_s4 and ch2_s7 (moved to c-stage4pipe2). Done."
     }
    ],
-   "thread": "tool-script"
+   "thread": "tool-script",
+   "done": "2026-12-07",
+   "answer": "Something is wrong: written spec, see c-stage4pipe2"
   },
   {
    "id": "t-polish6-sheets",
@@ -23925,22 +23931,26 @@
    "id": "c-stage4pipe2",
    "tag": "stage4pipe2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Tools",
    "title": "Script Studio Stage 4: tune from the Chapter 2 run",
-   "next": "Starts after Tom presses All good on t-stage4pipe-ch2. Reads his note, removes linter flags that fired on good lines, checks the lens bank quotes, and tunes the Writer and Critic prompts by the smallest change.",
+   "next": "In progress: building the five upgrades from Tom's Chapter 2 spec.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-07",
    "changed": "2026-12-07",
    "chat": {
-    "url": "",
-    "opening": "created by c-stage4pipe1"
+    "url": "https://claude.ai/code/session_01RXeukG3JTDwTStePNF4hxx",
+    "opening": "\"Implement c-stage4pipe2 in tools/script-studio (trivituso81/adventures-of-tom) to fix the concrete issues observed across live Chapter 2 Stage 4 runs\""
    },
    "history": [
     {
      "d": "2026-12-07",
      "t": "Created by c-stage4pipe1. Waits for Tom card t-stage4pipe-ch2."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom sent a written spec from his Chapter 2 runs (ch2_s3, ch2_s4, ch2_s7): one-click Copy Diagnostic Summary, Copy Full Payload and Download JSON in Inspect Payload, fix the blank Writer reasoning chain, a Post-Critic linter guard, orange block and capitalized Door's checks, anchor vs editorial label, earned callbacks, human entry, summaryConflict banner, PAIRS PRESENT leak and 3468 strip, the Well well well conflict, lens quote check, tests. Started."
     }
    ],
    "prompt": {
@@ -23952,7 +23962,6 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json, the card c-stage4pipe2, and the Tom card t-stage4pipe-ch2 with its note and answer. Your first push is the commit board: start c-stage4pipe2. Build tag stage4pipe2, and nothing else.\n\nContext: stage4pipe1 rebuilt Script Studio Stage 4 (tools/script-studio, README section \"Stage 4 pipeline\", docs/CHANGES.md heading stage4pipe1). Tom has now drafted Chapter 2 scenes with it.\n\n1. If his note names a scene or a line, reproduce it from the saved text he gave and fix the smallest cause (a linter rule in src/lib/stage4lint.js, a sentence of the Writer system in src/lib/stage4.js or the Critic system in src/lib/critic.js). One change per try, keep everything he did not name.\n2. Soft style flags that fired on a line he liked: loosen that rule only, with a test in tools/script-studio/stage4_test.mjs.\n3. Check claude/delivery-lenses.json: the reference quotes were written from memory and were never checked line by line. Remove or reword any quote you cannot confirm from a real source (use web search), keep the file and the vault copy equal with python3 tools/script-studio/sync_vault.py, and keep BEST_FIT in src/lib/lens.js equal to its bestFit map.\n4. Run every Script Studio test (pipeline_test.mjs, stage4_test.mjs, stage4_e2e_test.py, pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py, e2e_test.py, providers_e2e_test.py, cloud_e2e_test.py), npm run build in tools/script-studio, a docs/CHANGES.md heading ## stage4pipe2 with one plain line, then python3 tools/ship.py stage4pipe2. Use no em dashes in anything you create. The full game test is skipped for a change that touches only Script Studio, docs and the board.\n\nWrite the result on the card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom",
    "thread": "tool-script"
   },
   {
