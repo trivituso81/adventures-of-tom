@@ -13,6 +13,10 @@ Decisions (one line each): saves made before this keep their Gemini defaults and
 
 Tests: `node tools/script-studio/stage4_test.mjs` (new, units), `python3 -I tools/script-studio/stage4_e2e_test.py` (new, 33 checks in the page with Anthropic mocked), plus the seven existing Script Studio tests updated for the new defaults; all pass and are in `tools/night/tests.json`. Also fixed first, as asked: `script_studio_read_test` was failing on main on a strict-mode locator (the test now matches exactly); nothing in the page changed for that. Full game test skipped: only Script Studio, its tests, docs and the board changed.
 
+## polish6check2j (2026-12-07): Tom approved the six rewritten Gamer Geek sheets
+
+Card c-polish6-check2, t-polish6-sheets (Tom 12:55: "ok i approve it"). The six sheets marked approved (by, when, his words). A look check of one picture per move is being made before the rest. No game file changed.
+
 ## ntfix-guide-manifest-test (2026-12-07): guide_manifest_test passes again: the manifest file is regenerated and the test knows the game has moves added after Stage 2A
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).

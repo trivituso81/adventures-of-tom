@@ -146,12 +146,11 @@
    "est": 0.05
   }
  ],
- "status": "draft",
+ "status": "approved",
  "approved": {
   "by": "Tom",
-  "when": "2026-12-06 01:01",
-  "words": "Vibe-wide expression rule for Gamer Geek (applies to all moves in this Vibe, including Strategy-Guide Bookmark): Drop all \"smug\" expressions.",
-  "line_ok": true
+  "when": "2026-12-07 12:55",
+  "words": "ok i approve it (t-polish6-sheets)"
  },
  "later": [
   {

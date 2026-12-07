@@ -22173,7 +22173,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-sheets (your approval of the six rewritten Gamer Geek sheets). Then about 35 pictures on Buzzy, checked against your hero picture, shown on your page before any clip.",
+   "next": "Look check running: one picture per move on Buzzy, to show on the Gamer Geek pictures page.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22272,6 +22272,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2i: the six Gamer Geek sheets rewritten by Tom's notes: natural faces, real props"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom (12:55): \"ok i approve it\" (t-polish6-sheets). Six sheets approved. A look check first: one key picture per move (6) on Buzzy, shown on his page before the other ~29."
     }
    ],
    "chat": {
@@ -23518,7 +23522,8 @@
     }
    ],
    "done": "2026-12-07",
-   "answer": "Go: approve all six"
+   "answer": "Go: approve all six (Recommended)",
+   "note": "Tom 12-07 12:55 in chat: \"ok i approve it\"."
   },
   {
    "id": "c-stage4pipe2",

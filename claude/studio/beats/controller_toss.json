@@ -129,11 +129,10 @@
    "est": 0.05
   }
  ],
- "status": "draft",
+ "status": "approved",
  "approved": {
   "by": "Tom",
-  "when": "2026-12-05 23:56",
-  "words": "Hold the flight-attendant boomerang version on c-polishloop6.",
-  "line_ok": true
+  "when": "2026-12-07 12:55",
+  "words": "ok i approve it (t-polish6-sheets)"
  }
 }
