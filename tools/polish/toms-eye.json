@@ -960,6 +960,18 @@
     "move": "Cartridge Blow",
     "words": "im really struggling with you not properly checking. what can we do to improve this process"
    }
+  },
+  {
+   "id": "E74",
+   "line": "L8",
+   "check": "looked",
+   "rule": "While he blows into something, gently closed eyes are fine (the classic blowing face).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 13:58",
+    "move": "Cartridge Blow",
+    "words": "closed is fine"
+   }
   }
  ]
 }

@@ -13,6 +13,10 @@ Decisions (one line each): saves made before this keep their Gemini defaults and
 
 Tests: `node tools/script-studio/stage4_test.mjs` (new, units), `python3 -I tools/script-studio/stage4_e2e_test.py` (new, 33 checks in the page with Anthropic mocked), plus the seven existing Script Studio tests updated for the new defaults; all pass and are in `tools/night/tests.json`. Also fixed first, as asked: `script_studio_read_test` was failing on main on a strict-mode locator (the test now matches exactly); nothing in the page changed for that. Full game test skipped: only Script Studio, its tests, docs and the board changed.
 
+## polish6check2m (2026-12-07): Cartridge Blow handoff and E74
+
+Tom (13:58): closed eyes are fine while blowing (E74). Handoff of the Cartridge Blow state in claude/studio/batch-03.md for a fresh session. Full game test skipped: docs and tools/polish only.
+
 ## polish6check2l (2026-12-07): every studio picture is checked before Tom sees it
 
 Tom (13:37): "im really struggling with you not properly checking." New `tools/polish/piccheck.py` (free: ghost shapes on the background, flat border, feet row; writes the whole picture at phone size for the critic) and `tools/polish/bgnorm.py` (sets the model's darkened background to flat grey before fitting, the cause of the ghost Tom saw). claude/studio/polish-loop.md section 5a: free checks, two fresh critics who see the whole picture first and get Tom's words and every Tom's eye line, no overruling a FAIL, stop after three tries. Full game test skipped: tools/polish and docs only.
