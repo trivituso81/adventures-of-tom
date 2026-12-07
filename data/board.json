@@ -25730,9 +25730,9 @@
     "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
     "opening": "unknown"
    },
-   "done": "2026-12-07",
+   "done": "2026-12-06",
    "id": "t-polish7-clips",
-   "col": "up",
+   "col": "done",
    "title": "Star Baker: make 13 clips (about $1.56)",
    "studio": {
     "batch": "batch-05",
@@ -25765,6 +25765,11 @@
      "d": "2026-12-06",
      "t": "Tom approved: Make the clips (13 jobs, about $1.56, cap $2.34).",
      "at": "2026-12-07T06:59:03.421Z"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom did this.",
+     "at": "2026-12-07T06:59:23.807Z"
     }
    ]
   },
