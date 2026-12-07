@@ -30141,33 +30141,6 @@
    "cards": [
     "c-guideflow-1"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFKevpxsstdftbq2RZ",
-   "title": "Fix the report backlog (1 open)",
-   "first": "2026-11-23T01:10:12Z",
-   "last": "2026-11-23T01:10:12Z",
-   "tags": [
-    "reports-2026-11-21c"
-   ],
-   "cards": [
-    "c-reports-10",
-    "c-reports-13",
-    "c-reports-8",
-    "c-reports-9"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEzhuFrYnaYCJgvWy7",
-   "title": "Fix the stopped video tom-controller",
-   "first": "2026-11-23T00:42:17Z",
-   "last": "2026-11-23T00:42:17Z",
-   "tags": [
-    "wanstop-tom-controller-r2"
-   ],
-   "cards": [
-    "c-wanstop-tom-controller-r2"
-   ]
   }
  ],
  "seen": {
@@ -30321,8 +30294,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "9ecbcf32bc4fd84305dd7fcb7ff7573716c7203e",
- "synced_at": "2026-12-07T00:23:46+00:00",
+ "synced": "dd1416c00b9f32e608d5d9707306e88f7777f65e",
+ "synced_at": "2026-12-07T02:00:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
