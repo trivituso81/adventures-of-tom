@@ -2013,3 +2013,9 @@ Card c-battlefix1. Tom (12-05 22:07, landscape only): "if an enemy does not have
 - **Double Team bar.** On the wide layout its track starts at the page's left margin (12 design px) instead of 35 plus the extra width of a bigger screen (`B3SB_D.turns.x` less the kit's own 40 px picture margin).
 - **Not done:** the same changes for the upright and short sideways layouts (Tom: landscape only). Short sideways screens get the left aligned undimmed card with the family's side kept clear by half the width, not measured.
 - **Tests.** New `python3 tools/battlefix_test.py` (F1 to F5, 951 x 648); `python3 tools/winitem_test.py`, `python3 tools/combogauge_test.py` and `python3 tools/smoke.py` pass.
+
+## board-gamemap (2026-12-07): plan for the Game Map, a big-picture view above the board
+
+- Tom (13:12) loses track of meta items (Gamer Geek and Star Baker in parallel) and wants pillars, progress against completion, and active or waiting threads, less granular than the board.
+- Structure decided in `claude/gamemap-plan.md`: Pillar > Part > Thread > board card; a five-step stage ladder per thread set by Tom; a thread kanban with a limit of 4 Active and a Quiet flag worked out from the linked board cards.
+- New card c-gamemap1 builds it. Board and docs only; smoke skipped (board and docs push).

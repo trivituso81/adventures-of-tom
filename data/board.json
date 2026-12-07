@@ -23607,6 +23607,38 @@
    "blocks": [],
    "created": "2026-12-07",
    "changed": "2026-12-07"
+  },
+  {
+   "id": "c-gamemap1",
+   "tag": "gamemap1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "title": "Game Map: pillar progress and a board of threads",
+   "next": "A session builds ADMIN > GAME MAP from claude/gamemap-plan.md: seven pillars (Story, Battle, Cast, World, Sound, Game Shell, plus Tools without a %) with progress bars, parts under each, and a small kanban of threads (Backlog, Active with a limit of 4, Paused, Done) such as Tom: Star Baker. Each thread shows its next step, who it waits on and a Quiet flag, worked out from the board cards linked to it. You set each thread's stage and status by tap.",
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "",
+    "opening": "\"I'm realizing that the Kanban board, although very useful for moving work along, doesn't quite cover another need\""
+   },
+   "prompt": {
+    "what": "Builds the Game Map page: pillar and part progress bars, and a thread kanban linked to the board cards.\nNew page, new data file, one new board field; no game file changes.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new admin tool whose code is not written yet; the structure is decided in the plan)",
+    "effort": "high (a new tool designed and built in one session, with nothing written to follow for the code)",
+    "text": "Read CLAUDE.md (the board sections), claude/gamemap-plan.md (the whole structure is decided there; build it, do not redesign it), then card c-gamemap1 in data/board.json. Your first push is the commit board: start c-gamemap1. Build section 2 of the plan: data/gamemap.json, gamemap.html (ADMIN > GAME MAP, linked from the top of board.html and as a pane choice in dashboard.html; saves Tom's taps the way board.html saves, with the blob fallback), the board field thread (board_check.py accepts it and refuses an unknown id), and the seed: every open board card and every Done card of the last 7 days gets a thread; every thread's starting stage is your estimate from the repo (claude/animation-studio.md section 8 for move kits, claude/build-plan.md for chapters), listed in the CHANGES entry. Tom: Gamer Geek and Tom: Star Baker start Active. Add one line to the board section of CLAUDE.md and to claude/handoff-rules.md (both the repo and the Project copy): a session that adds a board card sets thread when one fits. Tests: a new tools/gamemap_test.py (rollup maths, Quiet flag, the limit of 4 Active, unknown thread refused, screenshots at 951 x 648 and iPhone portrait that you look at), python3 tools/board_test.py /tmp/board, python3 tools/board_check.py, python3 tools/dashboard_test.py; this is a board and tools push, so python3 tools/smoke.py is skipped. Write the docs/CHANGES.md heading gamemap1, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py gamemap1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Made by board-gamemap from Tom's words (13:12): he loses track of meta items (Gamer Geek and Star Baker in parallel, the Star Baker thread lost) and wants a view of the bigger topics, progress against completion, and what is waiting or active, not as granular as the board. Structure decided in claude/gamemap-plan.md."
+    }
+   ]
   }
  ],
  "sessions": [
