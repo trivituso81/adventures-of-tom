@@ -11375,7 +11375,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-07",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukFCtd34UjGVGrymouu",
+    "url": "https://claude.ai/code/session_01RXeukFCtd34UjGVGrymouu",
     "opening": "not started"
    },
    "history": [
@@ -11390,6 +11390,10 @@
     {
      "d": "2026-12-07",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -23226,6 +23230,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukFCtd34UjGVGrymouu",
+   "title": "Fix the night test guide_manifest_test",
+   "first": "2026-12-07T08:33:29Z",
+   "last": "2026-12-07T08:33:29Z",
+   "tags": [],
+   "cards": [
+    "c-nt-guide-manifest-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEhcjnWHSvw8RwHzgA",
    "title": "Fix the night test gate00_test",
    "first": "2026-12-07T08:30:14Z",
@@ -27882,8 +27896,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "8db9efd4e52d4770379d1fd7d35e12707301438b",
- "synced_at": "2026-12-07T08:30:57+00:00",
+ "synced": "1bcb8fd1ceaf982d6029f6cd03218d7dd375a137",
+ "synced_at": "2026-12-07T08:33:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
