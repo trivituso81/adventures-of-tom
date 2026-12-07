@@ -22182,7 +22182,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22229,15 +22229,17 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped work (polish6check2b): Tom 08:05 \"Let's continue in this conversation\". 23 pictures remade on Buzzy, fresh from the grey idle with the passed prop picture as a reference; a fresh critic passed 9 of 18. Filed ct-B, ct-Bclosed, cb-P (the head bend down: the blow works now), cc-A, cc-Atalk, cc-C, cc-Ctalk, ho-S, ho-A, ho-Aopen. 13 of 22 clips have both pictures (all of Cartridge Blow and Konami Code). Clip prompts 42, 43, 53, 55 fixed to the new pictures. Stop-loss: sg-S, sg-B, ct-S, ho-B, the wave. Found: sg-A (passed in round 1) has three hands. Record: claude/studio/batch-03.md, Round 3."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2b: Gamer Geek pictures remade on Buzzy: the blow works, 10 more filed, 13 of 22 clips ready"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-fix2",
-   "quiet": true,
-   "waiting_on": "tom"
+   "after": "t-polish6-fix2"
   },
   {
    "id": "t-polish6-clips",
@@ -23303,6 +23305,19 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
+   "title": "Gamer Geek: check the 24 remade pictures",
+   "first": "2026-12-06T23:03:18-08:00",
+   "last": "2026-12-07T08:47:30-08:00",
+   "tags": [
+    "polish6check2a",
+    "polish6check2b"
+   ],
+   "cards": [
+    "c-polish6-check2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFCtd34UjGVGrymouu",
    "title": "Fix the night test guide_manifest_test",
    "first": "2026-12-07T08:33:29Z",
@@ -23348,18 +23363,6 @@
    ],
    "cards": [
     "c-nt-closeup-ch4-story-test"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
-   "title": "Gamer Geek: check the 24 remade pictures",
-   "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-06T23:59:37-08:00",
-   "tags": [
-    "polish6check2a"
-   ],
-   "cards": [
-    "c-polish6-check2"
    ]
   },
   {
@@ -27726,40 +27729,6 @@
     "c-b3s23a",
     "c-b3s23"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukSjhwv6A84RqoDUvYS",
-   "title": "Battle stage 23: purge battle 2 and Kindness",
-   "first": "2026-11-23T16:21:39-08:00",
-   "last": "2026-11-23T16:21:39-08:00",
-   "tags": [
-    "board-b3s23split"
-   ],
-   "cards": [
-    "c-b3s23"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHFArSRw6d9FDNzjut",
-   "title": "Build the move stage and Move Lab for Tom's eight moves",
-   "first": "2026-11-23T16:20:12Z",
-   "last": "2026-11-23T16:21:01Z",
-   "tags": [
-    "movestage2"
-   ],
-   "cards": [
-    "c-movestage-build"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukeSjhwv6A84RqoDUvYS",
-   "title": "Battle stage 23: purge battle 2 and Kindness",
-   "first": "2026-11-23T16:07:49-08:00",
-   "last": "2026-11-23T16:07:49-08:00",
-   "tags": [],
-   "cards": [
-    "c-b3s23"
-   ]
   }
  ],
  "seen": {
@@ -27913,8 +27882,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "ba0ec423ea94826706271bda72a2d3b48c3bab5d",
- "synced_at": "2026-12-07T15:26:39+00:00",
+ "synced": "42c807904ae1a4b6b4f66e1d7e62fe6f756f3e0f",
+ "synced_at": "2026-12-07T16:47:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
