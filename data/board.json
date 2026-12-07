@@ -6711,13 +6711,28 @@
     }
    ],
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-06",
    "history": [
     {
      "d": "2026-11-26",
      "t": "Made by listengroup1: the three new listening entries wait for you. After approval, installing them as listening frames is a later Claude card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom approved generating 2 pictures (about $0.12).",
+     "at": "2026-12-07T01:59:55.003Z"
     }
-   ]
+   ],
+   "gen": {
+    "want": true,
+    "at": "2026-12-07T01:59:55Z",
+    "ids": [
+     "amy-listen",
+     "justin-listen"
+    ],
+    "est": 0.12,
+    "mode": "review"
+   }
   },
   {
    "id": "c-tomframes4",
@@ -25118,7 +25133,7 @@
     "steps": [
      "clips"
     ],
-    "cap": 4.0,
+    "cap": 4,
     "done_when_made": true,
     "want": false
    },
