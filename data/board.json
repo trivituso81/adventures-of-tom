@@ -22182,7 +22182,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22253,14 +22253,17 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped work (polish6check2e): round 4, 15 Buzzy pictures and a free code fix for the wave. A fresh critic passed 3 of 11: cc-S, the thrown controller, the wave; sg-A filed after a face-only fix (a second critic: 7); both props baked and registered (tom/switchpad, tom/staticwave). 15 of 22 clips have both pictures. Stop-loss: ct-S, ct-A, sg-B, sg-S, ho-B (the prop changes size or an arm goes missing whenever the prop must move). Record: claude/studio/batch-03.md, Round 4."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2e: Gamer Geek round 4: the controller and the rainbow wave baked into the game, 15 of 22 clips ready"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-fix3",
-   "waiting_on": "tom"
+   "after": "t-polish6-fix3"
   },
   {
    "id": "t-polish6-clips",
@@ -23341,12 +23344,13 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T09:41:17-08:00",
+   "last": "2026-12-07T10:09:50-08:00",
    "tags": [
     "polish6check2a",
     "polish6check2b",
     "polish6check2c",
-    "polish6check2d"
+    "polish6check2d",
+    "polish6check2e"
    ],
    "cards": [
     "c-polish6-check2"
@@ -27917,8 +27921,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "c25f6f76d9a5a8e025334a4b808ca6d8c1c933b0",
- "synced_at": "2026-12-07T17:41:31+00:00",
+ "synced": "396f7ed9e1fb239e874ce4660c282bcba7a6d5cc",
+ "synced_at": "2026-12-07T18:10:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
