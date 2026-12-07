@@ -16666,6 +16666,1266 @@
      "t": "Retired: Tom (12-03 15:14) locked his own 6-move Pizza King in the battle spec, \"superseding card c-pizzaworkshop\". The moves are in claude/battle-spec-v12.1.md section 4.5; Stage A (card c-v12kits) renames the Vibe; each move's animation is made later in the Battle Guide's Build tab."
     }
    ]
+  },
+  {
+   "id": "b-board-guardnoshadow",
+   "title": "board only, a card to ask the animator for guard clips with no ground shadow",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-guardnoshadow",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-guardnoshadow. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-kits",
+   "title": "Ilan and Bobby each get their own kit design card, and their facts are written down",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-kits",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-kits. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-notenext1",
+   "title": "board-sync works again: the note card it makes now has its next step",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-notenext1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-notenext1. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-perfprompt1",
+   "title": "board only, the prompt of card c-perf-boardcheck1 no longer contradicts itself about board.html",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-perfprompt1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-perfprompt1. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-reservecard",
+   "title": "New card for Tom's Reserve Card Flex video bundle",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-reservecard",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-reservecard. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-talkjaw1",
+   "title": "batch 1's three talk pictures no longer cut the chin flat",
+   "theme": "Areas",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-talkjaw1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-talkjaw1. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-tomguard",
+   "title": "Tom's guard stays his own upload; the animator's Tom clips have a beige ground patch",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-tomguard",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-tomguard. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-zoneone",
+   "title": "New card for Tom's Zone One Blockade video bundle",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-zoneone",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-zoneone. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-zoneone1",
+   "title": "Zone One Blockade card waits for Reserve Card Flex",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-zoneone1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-zoneone1. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guardtom2",
+   "title": "Tom's guard is his own upload again; the colour cleanup is undone",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guardtom2",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardtom2. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-47446814763",
+   "title": "Dodge (tom), Getting hit (tom), Idle (standing and breathing) (tom), Knocked out (tom), Running in (tom), Victory (tom) now plays a video ch",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-47446814763",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guideuse-47446814763. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-perfaudit0",
+   "title": "board only, a card for the performance audit of saves, approvals, deploy and release tests",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "perfaudit0",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as perfaudit0. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-animstudio1",
+   "title": "Battle animations: one final production process",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "animstudio1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as animstudio1: one final process for making family battle animations (claude/animation-studio.md), 42 old Battle Animations cards retired, and the cards for the first steps"
+    }
+   ]
+  },
+  {
+   "id": "c-animstudio2",
+   "title": "Studio process: take in the outside review (GPT-6.2 Astra)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "animstudio2",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as animstudio2: the animation studio process takes in GPT-6.2 Astra's outside review before the pilot spends anything"
+    }
+   ]
+  },
+  {
+   "id": "c-bcc1",
+   "title": "Build Command Center: plan and live status header",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "bcc1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as bcc1: Builds screen: the header now names the Live build and this phone's build with a word status, checks the site every 10 seconds, and says honestly when it is stale or offline"
+    }
+   ]
+  },
+  {
+   "id": "c-bcc2",
+   "title": "Build Command Center: tabs, shared counts, Overview",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "bcc2",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as bcc2: Builds screen: four tabs (Overview, Pipeline, My Tests, History) and a new Overview with every number counted in one place"
+    }
+   ]
+  },
+  {
+   "id": "c-bcc3",
+   "title": "Build Command Center: Pipeline",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "bcc3",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as bcc3: Builds Pipeline tab: four sections (Publishing now, Being built, Queued, Failed or blocked), each count with its scope words and no invented progress"
+    }
+   ]
+  },
+  {
+   "id": "c-cardlinkrule",
+   "title": "Every reply links the card it names",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "cardlinkrule",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as cardlinkrule: every reply in this Project now links the board card it names"
+    }
+   ]
+  },
+  {
+   "id": "c-combos-ingest",
+   "title": "Battle combos: ingest the new combos spec into the stages",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "combosingest",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as combosingest: the new combos spec is in the battle spec and the stage cards"
+    }
+   ]
+  },
+  {
+   "id": "c-gracestage",
+   "title": "Grace's ten unwritten moves: real video prompts",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "gracestage1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: its eleven prompts are for the old way (one long video per move) and never reached main. Grace's moves are made by the studio process on her turn; they are a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "c-guardfps1",
+   "title": "Guard uploads at 24 pictures a second cut properly",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guardfps1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardfps1: a guard video from a 24 pictures a second camera cuts instead of failing"
+    }
+   ]
+  },
+  {
+   "id": "c-guardfresh1",
+   "title": "Fresh Tom guard animation, no ground shadow",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guardfresh1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardfresh1: Tom's start pictures for a fresh guard are made, and the animator message is on a card"
+    }
+   ]
+  },
+  {
+   "id": "c-guardpics1",
+   "title": "File the ten clean guard pictures from the animator",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guardpics1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"new guard poses\". Checked the 20 pictures (magenta background, clean feet, feet rows line up after scaling) and filed them. Shipped as guardpics1."
+    }
+   ]
+  },
+  {
+   "id": "c-idlereplay-measure",
+   "title": "Tom idle: measure the exact replay",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlereplay2",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), so the old idle experiments are closed. Nothing was spent. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "c-idletake8",
+   "title": "Tom idle: measure take 8 (prompt expansion off)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idletake8",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), so the old idle experiments are closed. Nothing was spent. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "c-ilan-kit",
+   "title": "Design Ilan's three Vibes and 18 moves",
+   "theme": "Characters",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ilankit1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ilankit1: Ilan's kit is designed and approved: Brain Doc, Red-Eye Pro and Future Pilot, 18 moves"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-art-library-keysecrets2-test",
+   "title": "Fix the night test art-library/keysecrets2_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-art-library-keysecrets2-test",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ntfix-art-library-keysecrets2-test: the Art Library video-request test no longer fails by chance"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-b3-test",
+   "title": "Fix the night test b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-b3-test",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ntfix-b3-test: the night run gives b3_test enough time"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-board-newcard-test",
+   "title": "Fix the night test board_newcard_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-board-newcard-test",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ntfix-board-newcard-test: the New card test finds archived cards"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-board-ux1-test",
+   "title": "Fix the night test board_ux1_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-board-ux1-test",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ntfix-board-ux1-test: the Being built chip on the board is 12px again"
+    }
+   ]
+  },
+  {
+   "id": "c-ownvideo-cut",
+   "title": "Put Tom's own Lounge Pass Flex video through the checks",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ownvideo1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: it waited for a fal video of the old Lounge Pass Flex. That move is now Reserve Card Flex, built from Tom's own clips on 12-04 (reservecard1). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "c-pass1final",
+   "title": "Wire the Pass-1 1080p finals and the counter clips",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "pass1final1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the Art Factory pipeline it finishes was purged on 12-01 (partsflow1; its baker bake_factory.py is gone), and every family move is remade on the new battle heroes. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "c-perf-triggers1",
+   "title": "Fewer board-sync, art-gen and voice-index runs",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "perftriggers1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "perftriggers1 AFTER, measured on GitHub after the push. First new board-sync run (47468181897, push event): checkout 1 s (was 39 s; the estimate was about 10 s), whole job 9 s, run 14 s (median before 60 s). Second new run (47468200999): checkout 1 s, job 13 s. The art-gen runs that did nothing now appear as board-sync runs that ended skipped with no job and no runner (47468186423, 47468186069). So a board-sync run that still starts costs about 46 s less (the estimate was about 28 s). Run counts and the median over a full day are not measured yet: run python3 -I claude/perf-audit-measure.py runs board-sync.yml 100 and runs voice-index.yml 100 after a day of normal use and compare with the BEFORE numbers above (board-sync 36 success and 64 cancelled in 1.6 h, median 60 s; voice-index median 127 s)."
+    }
+   ]
+  },
+  {
+   "id": "c-prankster2",
+   "title": "Build Rose's four Prankster moves from Tom's own clips",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "prankster2",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired with three of its parts shipped (prankster2a, prankster2b, prankster2c). What is left, the first turn of Backup-Lamby Bait & Switch and the pictures of Backup Lamby sitting and the sound rings, waited on files from the old make sheet; it is now a row of the ledger, section 8, and is made by the studio process. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "c-reservecard1",
+   "title": "Wire Tom's Reserve Card Flex from his new video bundle",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "reservecard1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as reservecard1: Tom's Lounge Pass Flex is now Reserve Card Flex, seven states in 3.80 s from his own videos"
+    }
+   ]
+  },
+  {
+   "id": "c-studiobatch1",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studiobatch1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as studiobatch1: Tom's Frequent Flier Suite Door Slide, Flight Canceled and Million-Miler Transfer are made, matted and handed off for wiring"
+    }
+   ]
+  },
+  {
+   "id": "c-studiopilot1",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studiopilot1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (02:15): \"it shoudl be renamed to Overweight Bag Bash\". Done in studiopilot1v: the move's name in the game and the Battle Guide, the spec, the studio list and a canon line; the id stays overhead_bin_bag_bash."
+    }
+   ]
+  },
+  {
+   "id": "c-throwstage2",
+   "title": "Thrown things in the other moves that have a video",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "throwstage2",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: patching old videos where a thing leaves the hand is replaced by remaking those moves on the new heroes. The three moves (Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl) are a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "c-v12kits",
+   "title": "Battle v12.1 Stage A last part: Amy, Justin, Olivia",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "v12kits",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12kits: Battle spec v12.1 Stage A, the last part: the 18 new moves of Amy, Justin and Olivia work in a fight, their marked moves follow the spec, and Double Team and Family Ruckus are now Tag Team and Super Tag Team"
+    }
+   ]
+  },
+  {
+   "id": "c-v12ledger",
+   "title": "Battle v12.1 Stage C: list, Extra Vibes Picker, stars, forks",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "v12ledger",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12ledger: Battle spec v12.1 Stage C: the move list with MAIN and MINOR, the Extra Vibes Picker, two stars at Rank 3, the 240 fork paths, the new Casual Mode and one counter badge"
+    }
+   ]
+  },
+  {
+   "id": "c-v12overpep",
+   "title": "Battle v12.1 Stage B: Overpep on the 120 Core Skills",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "v12overpep",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12overpep: Battle spec v12.1 Stage B: Overpep, a pill on the move's scroll that spends 2 more Pep for a wider or stronger version of any Core Skill"
+    }
+   ]
+  },
+  {
+   "id": "c-zoneone1",
+   "title": "Wire Tom's Zone One Blockade from his new video bundle",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "zoneone1",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as zoneone1: Tom's Zone One Blockade plays from his own videos, six parts in exactly 5.00 s, with the paper roller as a stage object"
+    }
+   ]
+  },
+  {
+   "id": "t-animux-decide",
+   "title": "Clip editor and new animation screen: say go",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: answered by the work itself. Tom said to continue, and both the clearer screen and the clip editor were built (animux1, animux2). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-animuxplay",
+   "title": "Look at the new animation screen on the Duo",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the tabs it lists (Video, Timing, Stage, Effects, Sound, Saves, Note) became five tabs on 11-30 (deskedit2), and Video became Build on 12-01 (partsflow5). The current layout is on card t-partsflow5-fyi. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-bagbashvoice",
+   "title": "Record Tom's Overhead-Bin Bag Bash line",
+   "theme": "Voice Clips",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom exported his kept take (local-clips-pending, 22:22) with two newer takes of Reserve Card Flex and Zone One Blockade; all three merged into data/voice/tom.js by studiopilot1t."
+    }
+   ]
+  },
+  {
+   "id": "t-combos-calls",
+   "title": "Combos spec: 7 calls before Stage E is written",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "The note was handed to Claude on card c-note-combos-calls."
+    }
+   ]
+  },
+  {
+   "id": "t-deskeditplay",
+   "title": "Look at animation editing on your computer",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: its tab list (Video, Cut, Timing, Effects & sound, More) is out of date since Video became Build on 12-01 (partsflow5). The current layout is on card t-partsflow5-fyi. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-gracestage-make",
+   "title": "Make Grace's eleven move videos",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the prompts it points to never shipped, and eleven $0.50 videos by the old way are no longer wanted. Grace's moves are made by the studio process on her turn. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-guardclips-paste",
+   "title": "Paste the guard clip message into the fal chat",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom pasted it; the animator made the ten clips and Tom sent them (guardclips1)."
+    }
+   ]
+  },
+  {
+   "id": "t-guardnoshadow",
+   "title": "Ask the animator for 10 guard clips with no ground shadow",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"new guard poses\" (a zip of 20 clean pictures: a guard pose and a start picture for amy, bobby, boppy, deedee, grace, ilan, justin, olivia, rose, tnb, all on flat magenta with no ground smear). Checked: every background is exact magenta (99.6 percent or more of the background pixels are exactly #FF00FF), the feet are clean in all ten, and the start picture scaled to 768 wide puts its feet on the guard picture's ground row. They are pictures, not clips: the clips are the next step. Saved as art/raw/studio/guard/ in build guardpics1."
+    }
+   ]
+  },
+  {
+   "id": "t-guideclear-try",
+   "title": "Look at the clearer take card in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the take card it describes moved into the Build tab's small tab Videos on 12-01 (partsflow5), and Tom's idle is now his own upload (take 12), so the words on this card no longer match the screen. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-guidecross-decide",
+   "title": "Battle Guide: four decisions the manifest crosswalk lists",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the four questions come from the Art Factory's manifests (clips longer than 5 s, effect matches), and that pipeline was purged on 12-01. Lengths are one table now, section 4. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-guideflow-phone",
+   "title": "Try the new animation flow on your phone",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: it asks for a $0.15 picture and a $0.50 video of Justin by the Guide's first flow of 11-22, which the Build tab replaced on 12-01 (partsflow5). Tom now uploads each character's standard poses himself. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-guidetakes-try",
+   "title": "Look at the Takes list in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the Takes list it describes moved into the Build tab's small tab Videos on 12-01 (partsflow5), and Tom's idle is now his own upload (take 12), so the words on this card no longer match the screen. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-hittrimplay",
+   "title": "Check the hit reactions of Tom, TNB and Rose",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the trims were made on the old videos. Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), and he is replacing every character's the same way. A pose that starts late after an upload is reported with the pencil tab. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-idlereplay",
+   "title": "Make the exact replay of Tom's first idle ($0.50)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired, and its $0.50 Generate button with it: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), so an exact replay of the 11-21 idle answers nothing. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-idletake8",
+   "title": "Make take 8 of Tom's idle (prompt expansion off)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.50 Make another is no longer asked for: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-idlewan-watch",
+   "title": "Watch the new Tom idle from the Art Factory",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the Art Factory page it points to was purged on 12-01, and Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-idlewords-take",
+   "title": "Make one idle take with the new motion words",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.50 Make another is no longer asked for: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-lamby-make",
+   "title": "Make Rose's Lamby Lover pictures and clips in fal",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: done. Lamby Bop, Lamby Launch, Fort Lamby and Lamby Group Hug were built from the files Tom made (cozyrosie2, cozyrosie3, lambyhug1 to lambyhug3), and this make sheet is the 12-01 recipe the studio process replaced. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-lambyhugplay",
+   "title": "Play the new Lamby Group Hug",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: replaced by Watch Rose's Lamby Group Hug on your phone (t-lambyhug3play), which checks the same move after its later fixes (lambyhug3). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-movebench-2-try",
+   "title": "Try the whole-move preview on your phone",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the preview it tests was redesigned twice since (animux1, deskedit2: it starts by itself now), and Lounge Pass Flex is now Reserve Card Flex with its own play card (t-reservecardplay). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-movebench-plan",
+   "title": "Approve the Move Workbench plan and drawings",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: answered by the work itself. The Move Workbench was built through all sixteen phases (movebench16) and is in use. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-movefile1-play",
+   "title": "Play Just One Lick and Don't Tell Mom as assembled moves",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Just One Lick is now Lollipop Whack and Don't Tell Mom became Ice Cream Fling, both rebuilt since. Their own cards cover them (t-partsflow4-assemble, t-icf-play). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-partsflow2-pictures",
+   "title": "Make one picture in the Pictures step and say if it is right",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.06 Make this picture is no longer asked for: it judges the 12-01 picture recipe (2K on magenta), which the studio process replaced. The Build tab gets the new recipe when the process is ported, section 7. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-prank-make",
+   "title": "Make Rose's Prankster pictures and clips in fal",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: this make sheet is the 12-01 recipe (about $5.10 for a first try of everything). The Prankster moves were built from the clips Tom did send; what is left is a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-reservecardplay",
+   "title": "Play Reserve Card Flex in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom (5:34 pm): \"his running animation is too fast\". Fixed by c-reservecard2."
+    }
+   ]
+  },
+  {
+   "id": "t-sharesies-play",
+   "title": "Play Chocolate Sharesies and judge it",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: replaced by Play Chocolate Sharesies again (t-sharesies-play2), which checks the same move after Tom's notes of 12-01 18:18 were built (sharesiesback, sharesiessmoke). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-stageapproachplay",
+   "title": "Watch Lounge Pass Flex run to the monster",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Lounge Pass Flex is now Reserve Card Flex, which runs to the monster as built (reservecard1). Its play card t-reservecardplay covers the run. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-start-v12ledger",
+   "title": "Start Battle Stage C by hand (Sonnet 5.5, xhigh)",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Closed by the v12ledger session: Stage C was started by hand from this card's text, so the card is no longer needed."
+    }
+   ]
+  },
+  {
+   "id": "t-start-v12pins",
+   "title": "Start Battle Stage D by hand (Sonnet 5.5, xhigh)",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Closed by the v12pins session: Stage D was started by hand from this card's text, so the card is no longer needed."
+    }
+   ]
+  },
+  {
+   "id": "t-stdposes11-ask",
+   "title": "Bobby, Ilan and Cast: what I need from you",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-04 19:19): \"Ilan is 5'8 and Bobby is 5'10 ... you dont need these because they are already saved to you as i started uploading their basic battle poses\"; personalities given. Cast not mentioned, kept by default. Retired by board-kits; work moved to c-ilan-kit and c-bobby-kit."
+    }
+   ]
+  },
+  {
+   "id": "t-stuck-gracestage",
+   "title": "Stuck twice: Grace's ten unwritten moves: real video prompts",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Not needed: card c-gracestage is retired, so there is nothing to start again. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-stuck-prankster2",
+   "title": "Stuck twice: Build Rose's four Prankster moves from Tom's ow",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Not needed: card c-prankster2 is retired and its leftover is a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-studiobatch1face",
+   "title": "Batch 1 faces: remake Tom's 9 pictures with a smug look",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Studio run, make the pictures: made 9 jobs (17, 18, 19, 20, 21, 22, 23, 24, 25); 9 already made. Booked about $0.36 (an estimate: fal reports no charge)."
+    }
+   ]
+  },
+  {
+   "id": "t-tomguardshadow",
+   "title": "Ask the animator for Tom's guard with no ground shadow",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Not needed: guardtom1 removed the patch itself."
+    }
+   ]
+  },
+  {
+   "id": "t-trimallplay",
+   "title": "Check dodge, guard, KO, victory and cast timing",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the trims were made on the old videos. Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), and he is replacing every character's the same way. A pose that starts late after an upload is reported with the pencil tab. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-boomerang-r2",
+   "title": "The video rose-boomerang did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-boop-r2",
+   "title": "The video rose-boop did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02 (Sneaky Nose Boop in prankster2a). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-citadel-r2",
+   "title": "The video rose-citadel did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-kingdom-r2",
+   "title": "The video rose-kingdom did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-pretzel-r2",
+   "title": "The video rose-pretzel did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-stage-tom-glare-vid-r2",
+   "title": "The video stage-tom-glare-vid did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Tom's moves are remade on the new hero, one Vibe at a time. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-stage-tom-jetwash-vid-r2",
+   "title": "The video stage-tom-jetwash-vid did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Tom's moves are remade on the new hero, one Vibe at a time; the jetwash belongs to his Capstone, which is in batch 1 of the studio process. Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wanwatch-rose-raspberry-r1",
+   "title": "Watch 1 new battle video",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired: both videos were replaced. Supersonic Raspberry was rebuilt from Tom's own clip (prankster2a) and Mega Whoopee-Cushion Trap as a full show (whoopee1, whoopee2); their own cards cover them (t-prank-watch, t-whoopeeplay). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wideframe-try",
+   "title": "Try Room for a reaching arm on Lounge Pass Flex",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.75 Make another is no longer asked for: the wide frame was a fix for the single Lounge Pass Flex video, which Reserve Card Flex replaced on 12-04 (reservecard1). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
+  },
+  {
+   "id": "t-wideroom-take",
+   "title": "Make Lounge Pass Flex in the wide frame",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.75 Make another is no longer asked for: the wide frame was a fix for the single Lounge Pass Flex video, which Reserve Card Flex replaced on 12-04 (reservecard1). Retired by c-animstudio1; the process is claude/animation-studio.md."
+    }
+   ]
   }
  ]
 }
