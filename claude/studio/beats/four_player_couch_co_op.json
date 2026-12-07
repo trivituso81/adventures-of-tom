@@ -4,7 +4,7 @@
  "who": "tom",
  "slot": "s3",
  "seconds": 7.0,
- "note": "Tom's own sheet (his note on t-polish6-4, 2026-12-06 00:37, the Mario Party and Party Star version), written in by polishloop6b (card c-polishloop6). His timings, two lines, faces, things and sizes; no spare controllers on the grass, no PLAYER tags. By his answer of 2026-12-06 01:16 (rule E53) the button mash is a clip (hunched, thumbs mashing, between two mash pictures, played forward and back to fill the frenzy), not a still jittered in code, and his Canvas blends into Frame A and out of Frame C are clips, so the move has five clips and one more picture. The party lights are coloured screen flashes over a slightly dimmed field and the confetti is the painted detonation-pops effect in rainbow colours (nothing drawn in code as a shape, rule E12). Joyful, hyped and earnest, never cold or cocky (rule E54). Rules: a Razzle and Racket hit on a row; the slowest other family member moves 15 ticks up the turn bar. Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together).",
+ "note": "Tom's own sheet (his note on t-polish6-4, 2026-12-06 00:37, the Mario Party and Party Star version), written in by polishloop6b (card c-polishloop6). His timings, two lines, faces, things and sizes; no spare controllers on the grass, no PLAYER tags. By his answer of 2026-12-06 01:16 (rule E53) the button mash is a clip (hunched, thumbs mashing, between two mash pictures, played forward and back to fill the frenzy), not a still jittered in code, and his Canvas blends into Frame A and out of Frame C are clips, so the move has five clips and one more picture. The party lights are coloured screen flashes over a slightly dimmed field and the confetti is the painted detonation-pops effect in rainbow colours (nothing drawn in code as a shape, rule E12). Joyful, hyped and earnest, never cold or cocky (rule E54). Rules: a Razzle and Racket hit on a row; the slowest other family member moves 15 ticks up the turn bar. Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together). Revised 2026-12-07 (c-polish6-check2) after Tom failed every picture (\"the expressions are so outlandishly cartoonish and sometimes scary\"; props too big and not like the real things): faces natural and warm in the game's painted look (E65), held props the real object at a holdable size (E66, E67), used the real way (E68), the floor pad flat (E69).",
  "idea": "A couch slides in, Tom challenges everyone to Mario Party, mashes his controller like crazy, and crowns himself Party Star while a rainbow blast hits every monster.",
  "beat": {
   "kind": "joke",
@@ -18,7 +18,7 @@
   "whose": "tom",
   "at": 0.15,
   "seconds": 4.75,
-  "pose": "two takes: Mario Party! Let's go! from 0.15 to 1.3 s holding the oversized controller up (Frame A); I'm the Party Star! from 3.5 to 4.9 s in the victory pose (Frame C); nothing is said during the mash",
+  "pose": "two takes: Mario Party! Let's go! from 0.15 to 1.3 s holding the game controller up (Frame A); I'm the Party Star! from 3.5 to 4.9 s in the victory pose (Frame C); nothing is said during the mash",
   "mouth": "mouth-oval swaps on Frame A for the first take and on Frame C for the second, pixel-locked to each still, closed during the mash, ending closed",
   "takes": [
    {
@@ -39,8 +39,8 @@
    "at": 0.0,
    "to": 1.4,
    "name": "The challenge",
-   "sees": "A nice modern brown leather couch slides in behind the whole family and stops with a soft bump; after a quick white flash Tom holds one chunky oversized controller, brings it up and shouts Mario Party! Let's go!",
-   "face": "wide hyped eyes, brows high, a big open challenge grin, mouth moving on the words",
+   "sees": "A nice modern brown leather couch slides in behind the whole family and stops with a soft bump; after a quick white flash Tom holds one game controller, a little oversized, brings it up and shouts Mario Party! Let's go!",
+   "face": "bright, excited eyes, a confident smile, mouth moving on the words",
    "body": "clip"
   },
   {
@@ -49,7 +49,7 @@
    "to": 3.4,
    "name": "Button-mash frenzy",
    "sees": "Tom hunches over the controller and mashes the buttons furiously while party lights flash across the field faster and faster.",
-   "face": "eyes wide and locked on the controller, brows knit hard, teeth clenched in total focus",
+   "face": "eyes locked on the controller, brows knit, lips pressed together in focus",
    "body": "clip",
    "sound": "frantic button clicks"
   },
@@ -58,8 +58,8 @@
    "at": 3.4,
    "to": 5.4,
    "name": "Party Star!",
-   "sees": "A giant gold star and confetti burst overhead with PARTY STAR! while a rainbow blast sweeps across every monster of the row one after another with the numbers, and Tom pops into an over-the-top victory pose and shouts I'm the Party Star!",
-   "face": "a huge triumphant grin, eyes wide, brows cranked high, mouth moving on the words",
+   "sees": "A giant gold star and confetti burst overhead with PARTY STAR! while a rainbow blast sweeps across every monster of the row one after another with the numbers, and Tom pops into a happy victory pose and shouts I'm the Party Star!",
+   "face": "a proud, happy smile, mouth moving on the words",
    "body": "clip",
    "sound": "a fanfare and a cheer"
   },
@@ -69,7 +69,7 @@
    "to": 6.3,
    "name": "Turn-bar boost",
    "sees": "The slowest family member moves up the turn bar, the party lights fade and the couch slides off the screen to the right.",
-   "face": "a big pleased grin held, mouth closed",
+   "face": "a pleased smile held, mouth closed",
    "body": "hold"
   },
   {
@@ -186,7 +186,7 @@
  ],
  "paid": [
   {
-   "what": "7 pictures of Tom (edits of his grey anchor): A, holding one chunky oversized controller up, a big open challenge grin (mouth closed); A with the mouth open (mouth only); B, hunched over the controller, thumbs on the buttons, teeth clenched; B2, the same hunch with both thumbs pressed down on other buttons; C, an over-the-top victory pose with the controller thrown up high, a huge triumphant grin (mouth closed); C with the mouth open (mouth only); S, his standing pose holding the oversized controller low in both hands (mouth closed)",
+   "what": "7 pictures of Tom (edits of his grey anchor): A, holding one game controller up in both hands, a confident smile (mouth closed); A with the mouth open (mouth only); B, hunched over the controller, thumbs on the buttons, lips pressed together in focus; B2, the same hunch with both thumbs pressed down on other buttons; C, a happy victory pose with the controller thrown up high, a proud, happy smile (mouth closed); C with the mouth open (mouth only); S, his standing pose holding the oversized controller low in both hands (mouth closed)",
    "est": 0.28
   },
   {
@@ -202,7 +202,7 @@
    "est": 0.05
   }
  ],
- "status": "approved",
+ "status": "draft",
  "approved": {
   "by": "Tom",
   "when": "2026-12-06 00:37",

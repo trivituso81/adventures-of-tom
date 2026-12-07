@@ -22169,11 +22169,11 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-reset. Tom viewed every picture (12-07 11:44) and failed them: faces too cartoonish, props too big and not like the real things. Nothing more is made until the sheets are rewritten by his notes.",
+   "next": "Waits on t-polish6-sheets (your approval of the six rewritten Gamer Geek sheets). Then about 35 pictures on Buzzy, checked against your hero picture, shown on your page before any clip.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22264,13 +22264,18 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2h: ledger note fixed"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom (12:28): \"go\". The face and prop lines of all six Gamer Geek sheets rewritten by E65 to E69 (polish6check2i); status back to draft. Waits on t-polish6-sheets."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-reset"
+   "after": "t-polish6-sheets",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-clips",
@@ -23369,7 +23374,7 @@
    "title": "Gamer Geek: redo the sheets by your notes, then the pictures",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "You looked at every picture and failed them. Your notes are now rules in Tom's eye (E65 to E69), and the two old rules that pushed this way (props at least half your height, faces as exaggerated caricatures) are reworded to match.\n\nWhy it happened: the six sheets and my critic both worked from those old rules, and the critic had no picture of the game's own look to compare against. So it passed what you fail.\n\nWhat I recommend:\n\n| Step | What |\n|---|---|\n| 1. Sheets | I rewrite the face and prop lines of all six sheets by your notes: natural, warm faces like your hero picture and Reserve Card Flex; real props at a size you hold in your hands (a red Nintendo Switch controller, an NES cartridge blown into its open end, a real game strategy guide, a Game Boy with its screen toward you); the floor pad flat on the ground. You approve the six on one card. |\n| 2. Pictures | About 35 pictures remade on Buzzy from your grey standing picture. The critic compares each against your hero picture, not only the rules. |\n| 3. Your look | Before any clip is paid for, the pictures go on your Gamer Geek pictures page, and you pass or fail the set on one card. |\n\nYour pick goes to c-polish6-check2.",
    "choices": [
@@ -23389,8 +23394,15 @@
     {
      "d": "2026-12-07",
      "t": "Made by polish6check2g (card c-polish6-check2) after Tom failed every picture (11:44)."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom (12:28, in chat): \"go\". The six sheets rewritten (polish6check2i); they wait on t-polish6-sheets."
     }
-   ]
+   ],
+   "done": "2026-12-07",
+   "answer": "Go: rewrite the sheets, remake, show you the page (Recommended)",
+   "note": "Tom 12-07 12:28 in chat: \"go\"."
   },
   {
    "id": "c-stage4pipe1",
@@ -23473,6 +23485,34 @@
    "blocks": [],
    "created": "2026-12-07",
    "changed": "2026-12-07"
+  },
+  {
+   "id": "t-polish6-sheets",
+   "title": "Gamer Geek: approve the six rewritten sheets",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "I rewrote the face and prop lines of all six Gamer Geek sheets by your notes. Timings, lines and jokes are unchanged. Set pieces stay big (couch, star, floor controller, dust cloud, wave).\n\n| Move | Prop now | Faces now |\n|---|---|---|\n| Controller Toss | a red Nintendo Switch Joy-Con, a little oversized (about forearm length), strap dangling | focused and playful, then a natural surprised uh-oh, then a sheepish smile |\n| Cartridge Blow | a grey NES cartridge, a little oversized, in both hands; he raises it and blows into its open end where the contacts are | eyes on the cartridge, cheeks puffed, a squint from the dust, a dry wry smile |\n| Strategy-Guide Bookmark | a thick glossy game strategy guide the size of a big magazine, bright game-art cover, colourful tabs | one brow raised, leaning in to read, a knowing half smile, a happy smile on this! |\n| Couch Co-Op | one game controller, a little oversized | a confident smile, focused with lips pressed, a proud happy smile |\n| Hold On | a classic grey Game Boy, a little oversized, its screen toward his face and its buttons showing | alarmed eyes on Hold on!, earnest focus, watchful |\n| Konami Code | the giant floor controller now lies flat on the ground in the floor's perspective | eager, a focused happy smile, a big happy smile at the win |\n\nThe sheets are in claude/studio/beats/. Your Go goes to c-polish6-check2.",
+   "choices": [
+    "Go: approve all six (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks the six sheets approved, remakes about 35 pictures on Buzzy with your Buzzy credits (each checked against your hero picture as well as the rules), lays the floor pad flat for free, and shows you the whole set on your Gamer Geek pictures page before any clip.",
+    "Nothing is made. Write what to change (any move, prop or face); Claude rewrites those lines first."
+   ],
+   "blocks": [
+    "c-polish6-check2"
+   ],
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Made by polish6check2i (card c-polish6-check2)."
+    }
+   ]
   }
  ],
  "sessions": [

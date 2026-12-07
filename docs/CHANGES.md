@@ -2,6 +2,10 @@
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).
 
+## polish6check2i (2026-12-07): the six Gamer Geek sheets rewritten by Tom's notes: natural faces, real props
+
+Card c-polish6-check2, after t-polish6-reset (Tom 12:28: "go"). The face and prop lines of the six sheets in claude/studio/beats/ rewritten by E65 to E69: warm natural faces; a red Nintendo Switch Joy-Con, an NES cartridge blown into its open end, a glossy game strategy guide, a classic Game Boy facing him, each a little oversized and held in the hands; the floor controller flat on the ground. Timings, lines, jokes and set pieces unchanged. Status back to draft; beatsheet check passes on all six. New Tom card t-polish6-sheets. Nothing made; no game file changed.
+
 ## polish6check2h (2026-12-07): ledger note fixed
 
 Card c-polish6-check2. The polish6check2g note on the Gamer Geek ledger rows (claude/animation-studio.md section 8) landed twice on one row and not on Hold On's; now once on each of the six.

@@ -4,8 +4,8 @@
  "who": "tom",
  "slot": "s2",
  "seconds": 5.0,
- "note": "Tom's own sheet (his note on t-polish6-3, 2026-12-06 00:25), written in by polishloop6b (card c-polishloop6). His timings, line, faces and sizes: a 1990s paperback brick of a guide at 0.65 of his height, bristling with neon pink, green and yellow sticky tabs, chunky GUIDE lettering and a small controller icon on the cover, a pixel-grid dungeon map and one glowing neon-yellow highlighted block on the inside spread, held at chest and rib height so it never hides his mouth or chin; a 90 degree pivot so both the monster and the player see the glowing page; no reads-on beat. His Canvas blend into the reading pose and out of the reveal is a clip each by his answer of 2026-12-06 01:16 (rule E53), so the move has three clips. The guide is in the pictures and clips, not drawn by the game; its size is checked on the pictures. His audio note: the take is cut so this! lands on 2.6 s, after the silent pivot. The faces are big caricature expressions settled in the pictures (rule E32); joyful, geeky and earnest, never cold or cocky (rule E54). Rules: light Razzle hit, Dazzled and Defense down 20% for 2 turns. Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together).",
- "idea": "Tom reads the monster's weakness out of a giant strategy guide, then swings the book round so its glowing highlighted page dazzles the monster.",
+ "note": "Tom's own sheet (his note on t-polish6-3, 2026-12-06 00:25), written in by polishloop6b (card c-polishloop6). His timings, line, faces and sizes: a 1990s paperback brick of a guide at 0.65 of his height, bristling with neon pink, green and yellow sticky tabs, chunky GUIDE lettering and a small controller icon on the cover, a pixel-grid dungeon map and one glowing neon-yellow highlighted block on the inside spread, held at chest and rib height so it never hides his mouth or chin; a 90 degree pivot so both the monster and the player see the glowing page; no reads-on beat. His Canvas blend into the reading pose and out of the reveal is a clip each by his answer of 2026-12-06 01:16 (rule E53), so the move has three clips. The guide is in the pictures and clips, not drawn by the game; its size is checked on the pictures. His audio note: the take is cut so this! lands on 2.6 s, after the silent pivot. The faces are big caricature expressions settled in the pictures (rule E32); joyful, geeky and earnest, never cold or cocky (rule E54). Rules: light Razzle hit, Dazzled and Defense down 20% for 2 turns. Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together). Revised 2026-12-07 (c-polish6-check2) after Tom failed every picture (\"the expressions are so outlandishly cartoonish and sometimes scary\"; props too big and not like the real things): faces natural and warm in the game's painted look (E65), held props the real object at a holdable size (E66, E67), used the real way (E68), the floor pad flat (E69).",
+ "idea": "Tom reads the monster's weakness out of a game strategy guide, then swings the book round so its glowing highlighted page dazzles the monster.",
  "beat": {
   "kind": "joke",
   "what": "He reads the monster its own weakness out of a strategy guide like homework, pauses on weak to, and on this swings the book round so the highlighted page blinds it",
@@ -18,8 +18,8 @@
   "whose": "tom",
   "at": 0.3,
   "seconds": 2.6,
-  "pose": "the reading pose (the giant open guide at his chest, finger jabbing the page) for Page forty-seven. Weak to, silent through the pivot, then the reveal pose for this!",
-  "mouth": "mouth-oval swaps on the reading still on the syllables, closed on the pause and through the pivot, then the reveal still's big open grin on this! (the take is cut so this! lands on 2.6 s), ending in a closed toothy grin"
+  "pose": "the reading pose (the open strategy guide at his chest, finger jabbing the page) for Page forty-seven. Weak to, silent through the pivot, then the reveal pose for this!",
+  "mouth": "mouth-oval swaps on the reading still on the syllables, closed on the pause and through the pivot, then the reveal still's big open grin on this! (the take is cut so this! lands on 2.6 s), ending in a closed smile"
  },
  "beats": [
   {
@@ -27,8 +27,8 @@
    "at": 0.0,
    "to": 0.5,
    "name": "Guide up",
-   "sees": "A quick white flash and Tom stands holding a massive, thick strategy guide, two thirds his height and bristling with neon sticky tabs, shut at his side; he snaps it open across his wristwatch forearm, cradled against his chest, and jabs a finger of the other hand at the page.",
-   "face": "wide focused eyes on the page, one brow cranked high, chin jutted forward, mouth opening on Page",
+   "sees": "A quick white flash and Tom stands holding a thick glossy game strategy guide, the size of a big magazine, with a bright game-art cover and colourful sticky tabs, shut at his side; he snaps it open across his wristwatch forearm, cradled against his chest, and jabs a finger of the other hand at the page.",
+   "face": "eyes on the page, one brow raised, leaning in, mouth opening on Page",
    "body": "clip"
   },
   {
@@ -37,7 +37,7 @@
    "to": 2.2,
    "name": "Weak to",
    "sees": "He reads out loud with his finger jabbing down the page, Page forty-seven, weak to, and stops on the pause.",
-   "face": "intense wide eyes on the page, one brow cranked high, chin jutted forward, mouth moving on the words, closed on the pause",
+   "face": "eyes on the page, one brow raised, leaning in, mouth moving on the words, closed on the pause",
    "body": "hold"
   },
   {
@@ -46,7 +46,7 @@
    "to": 2.6,
    "name": "The pivot",
    "sees": "His head snaps to the monster and he pivots his body a quarter turn, swinging the open guide round so its glowing neon-yellow page faces the monster and the player.",
-   "face": "head snapped to the monster, huge arched brow, eyes wide, mouth closed and poised",
+   "face": "looking up at the monster, brows raised, a knowing half smile",
    "body": "clip"
   },
   {
@@ -55,7 +55,7 @@
    "to": 3.9,
    "name": "THIS!",
    "sees": "On this! a blast of highlighter-yellow glare shoots off the page onto the monster with a camera punch and a short shake, the damage number pops and the monster reels, dazzled, while Tom holds the book out in triumph.",
-   "face": "a huge triumphant open grin on this!, eyes wide, huge arched brow, then a big toothy grin held",
+   "face": "a happy open smile on this!, then a warm smile held",
    "body": "hold",
    "sound": "a bright zing"
   },
@@ -64,8 +64,8 @@
    "at": 3.9,
    "to": 5.0,
    "name": "Stow",
-   "sees": "He lowers and shuts the giant guide back to his side in his standing pose, and a quick white flash takes it away, with no jump.",
-   "face": "a big pleased grin settling to neutral, mouth closed",
+   "sees": "He lowers and shuts the guide back to his side in his standing pose, and a quick white flash takes it away, with no jump.",
+   "face": "a pleased smile settling to neutral, mouth closed",
    "body": "clip"
   }
  ],
@@ -111,7 +111,7 @@
  ],
  "paid": [
   {
-   "what": "5 pictures of Tom (edits of his grey anchor): A, the reading pose, the giant tab-bristling guide held open on his wristwatch forearm against his chest, the other hand's finger jabbing the page, chin forward, one brow cranked high (mouth closed); A with the mouth open (mouth only); B, the reveal after a quarter pivot, the open guide held out toward the monster on his wristwatch forearm with its glowing yellow page showing, head turned to the monster, huge arched brow, a big toothy grin; B with a big open grin (mouth only); S, his standing pose with the giant guide shut, tucked under his wristwatch arm (mouth closed)",
+   "what": "5 pictures of Tom (edits of his grey anchor): A, the reading pose, the glossy strategy guide held open on his wristwatch forearm against his chest, the other hand's finger jabbing the page, leaning in, one brow raised (mouth closed); A with the mouth open (mouth only); B, the reveal after a quarter pivot, the open guide held out toward the monster on his wristwatch forearm with its glowing yellow page showing, head turned to the monster, brows raised, a warm smile; B with a big open grin (mouth only); S, his standing pose with the strategy guide shut, tucked under his wristwatch arm (mouth closed)",
    "est": 0.2
   },
   {
@@ -119,7 +119,7 @@
    "est": 1.08
   }
  ],
- "status": "approved",
+ "status": "draft",
  "approved": {
   "by": "Tom",
   "when": "2026-12-06 00:25",

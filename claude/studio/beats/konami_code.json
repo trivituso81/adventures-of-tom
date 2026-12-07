@@ -4,7 +4,7 @@
  "who": "tom",
  "slot": "cap",
  "seconds": 10.0,
- "note": "Tom's own sheet (his note on t-polish6-6, 2026-12-06 01:11, the sky-dropped floor controller version), written in by polishloop6b (card c-polishloop6). His timings, line, faces, things and sizes; the ten icons in two rows inside the top black bar (eight arrows, then B and A a little bigger). By his answer of 2026-12-06 01:16 (rule E53) the hops are clips, not a still moved in code: one hop clip (one-foot balance A to its landing A2) played forward and back for the ten hops while the game carries him from pad to pad, the way the run video is carried across the field; the hop onto the controller and the move back into standing are clips too, so the move has four clips and one more picture. The mouth on the hops is a mouth-open copy of the hop clip made for free (tools/clip-bake/mouth_open.py), swapped on each word. The white flash at 9.85 s only clears the controller and returns him to his spot; he is already standing. The floor controller is about twice as wide as it is tall on screen. Joyful, eager and beaming, never cold or cocky (rule E54). Rules: heavy Razzle hit on every monster, 2 Composure pips off each.",
+ "note": "Tom's own sheet (his note on t-polish6-6, 2026-12-06 01:11, the sky-dropped floor controller version), written in by polishloop6b (card c-polishloop6). His timings, line, faces, things and sizes; the ten icons in two rows inside the top black bar (eight arrows, then B and A a little bigger). By his answer of 2026-12-06 01:16 (rule E53) the hops are clips, not a still moved in code: one hop clip (one-foot balance A to its landing A2) played forward and back for the ten hops while the game carries him from pad to pad, the way the run video is carried across the field; the hop onto the controller and the move back into standing are clips too, so the move has four clips and one more picture. The mouth on the hops is a mouth-open copy of the hop clip made for free (tools/clip-bake/mouth_open.py), swapped on each word. The white flash at 9.85 s only clears the controller and returns him to his spot; he is already standing. The floor controller is about twice as wide as it is tall on screen. Joyful, eager and beaming, never cold or cocky (rule E54). Rules: heavy Razzle hit on every monster, 2 Composure pips off each. Revised 2026-12-07 (c-polish6-check2) after Tom failed every picture (\"the expressions are so outlandishly cartoonish and sometimes scary\"; props too big and not like the real things): faces natural and warm in the game's painted look (E65), held props the real object at a holdable size (E66, E67), used the real way (E68), the floor pad flat (E69).",
  "idea": "A giant controller drops from the sky, Tom hops the Konami Code across its buttons, and a rainbow wave of game static flattens every monster.",
  "beat": {
   "kind": "epic",
@@ -29,7 +29,7 @@
    "to": 0.9,
    "name": "Controller drop",
    "sees": "After the 1 second banner the fight's panels fade, black bars close in and the field goes dark with a blue TV glow; a giant retro controller drops from the sky onto the grass with a thud and a shake at 0.5 s, and Tom hops onto its D-pad.",
-   "face": "wide eager eyes, an excited grin, mouth closed",
+   "face": "eager eyes, an excited smile, mouth closed",
    "body": "clip",
    "sound": "a whistle down, then a thud"
   },
@@ -39,7 +39,7 @@
    "to": 4.6,
    "name": "Hopscotch code",
    "sees": "Tom hops on one foot from button to button across the floor controller, saying each one as he lands; each pad lights up under his shoe and its big painted icon pops into two rows across the top of the screen.",
-   "face": "a concentrated geeky grin, arms out for balance, mouth moving on each word, closed after A",
+   "face": "a focused, happy smile, arms out for balance, mouth moving on each word, closed after A",
    "body": "clip",
    "sound": "a click on each landing"
   },
@@ -67,7 +67,7 @@
    "to": 8.8,
    "name": "+30 LIVES",
    "sees": "+30 LIVES pops in gold storybook letters above Tom, who stands on top of the controller in a joyful two-arm victory pose.",
-   "face": "a huge beaming open-mouth grin, wide sparkling eyes, brows high",
+   "face": "a big happy open-mouth smile, bright eyes",
    "body": "hold"
   },
   {
@@ -89,7 +89,7 @@
    "layer": "back",
    "from": 0.2,
    "to": 9.85,
-   "where": "lying flat on the open grass between the family and the monsters, seen three quarters, about twice as wide as it is tall, its D-pad, B and A pads clearly apart; Tom stands on it, so it is drawn under him and clear of the family and the monsters",
+   "where": "lying flat on the open grass between the family and the monsters, flat on the ground in the floor's perspective (rule E69), about four times as wide as it looks deep, its D-pad, B and A pads clearly apart; Tom stands on it, so it is drawn under him and clear of the family and the monsters",
    "enters": "drops from above the screen and lands with a thud at 0.5 s",
    "leaves": "cleared by the white flash at 9.85 s",
    "key": true
@@ -196,7 +196,7 @@
  ],
  "paid": [
   {
-   "what": "3 pictures of Tom (edits of his grey anchor): A, a playful one-foot balance, arms out, a concentrated geeky grin (mouth closed); A2, the landing of a hop, the same foot down, knee bent, arms out; B, a joyful two-arm victory pose, wide sparkling eyes, a huge beaming open-mouth grin",
+   "what": "3 pictures of Tom (edits of his grey anchor): A, a playful one-foot balance, arms out, a focused, happy smile (mouth closed); A2, the landing of a hop, the same foot down, knee bent, arms out; B, a joyful two-arm victory pose, a big happy open-mouth smile",
    "est": 0.12
   },
   {
@@ -204,7 +204,7 @@
    "est": 1.44
   },
   {
-   "what": "the floor controller: one painted picture of a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
+   "what": "the floor controller: one painted picture of a giant retro game controller lying flat on the ground in the floor's perspective, with clearly separated D-pad, B and A pads",
    "est": 0.05
   },
   {
@@ -216,7 +216,7 @@
    "est": 0.05
   }
  ],
- "status": "approved",
+ "status": "draft",
  "approved": {
   "by": "Tom",
   "when": "2026-12-06 01:11",

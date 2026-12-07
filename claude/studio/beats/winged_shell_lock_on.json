@@ -4,8 +4,8 @@
  "who": "tom",
  "slot": "s4",
  "seconds": 7.0,
- "note": "Tom's own sheet (his note on t-polish6-5, 2026-12-06 01:01), written in by polishloop6b (card c-polishloop6). His timings, lines, faces, things and sizes: a kid scrambling to hit pause before dinner and guarding the controller so nobody ruins his save; the giant retro handheld at half his height, turned three quarters so a chunky red START button shows; a big decisive slam instead of a thumb press; he never lifts his thumb to unpause, so the counter makes sense. His Canvas blends into Frame A and out of Frame B are clips by his answer of 2026-12-06 01:16 (rule E53): the move has three clips, the counter starts with the first two played fast and ends with the third. Frame B is both the slam and the guard pose (his note), so the guarding needs no clip of its own. His Vibe-wide note is rule E54: joyful, geeky, earnest and childlike, never cold or cocky. Rules: standard Racket hit and the Paused mark (data/b3-status.js winged_shell): if the monster attacks before Tom's next turn, unpausing blasts it with a free heavy Razzle static surge that takes 1 Composure pip (the counter under later). The PAUSED sign is a painted picture (rule E38), shown on the move and on the counter, not for the whole mark (rule E40); the mark itself is the engine's pill (rule E35). Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together).",
- "idea": "Tom slams START on a giant handheld and the monster freezes under a PAUSED sign while he begs everyone not to touch anything.",
+ "note": "Tom's own sheet (his note on t-polish6-5, 2026-12-06 01:01), written in by polishloop6b (card c-polishloop6). His timings, lines, faces, things and sizes: a kid scrambling to hit pause before dinner and guarding the controller so nobody ruins his save; a classic grey Game Boy, a little oversized (about the size of his forearm and hand), turned three quarters so a chunky red START button shows; a big decisive slam instead of a thumb press; he never lifts his thumb to unpause, so the counter makes sense. His Canvas blends into Frame A and out of Frame B are clips by his answer of 2026-12-06 01:16 (rule E53): the move has three clips, the counter starts with the first two played fast and ends with the third. Frame B is both the slam and the guard pose (his note), so the guarding needs no clip of its own. His Vibe-wide note is rule E54: joyful, geeky, earnest and childlike, never cold or cocky. Rules: standard Racket hit and the Paused mark (data/b3-status.js winged_shell): if the monster attacks before Tom's next turn, unpausing blasts it with a free heavy Razzle static surge that takes 1 Composure pip (the counter under later). The PAUSED sign is a painted picture (rule E38), shown on the move and on the counter, not for the whole mark (rule E40); the mark itself is the engine's pill (rule E35). Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it, and back down to S, a second flash taking it away (polishloop6b, my call, under E53 and E58 together). Revised 2026-12-07 (c-polish6-check2) after Tom failed every picture (\"the expressions are so outlandishly cartoonish and sometimes scary\"; props too big and not like the real things): faces natural and warm in the game's painted look (E65), held props the real object at a holdable size (E66, E67), used the real way (E68), the floor pad flat (E69).",
+ "idea": "Tom hits START on a Game Boy and the monster freezes under a PAUSED sign while he begs everyone not to touch anything.",
  "beat": {
   "kind": "joke",
   "what": "He pauses a real monster like a video game before dinner, and on paused it freezes mid-move under a big PAUSED sign while he guards his save file",
@@ -27,8 +27,8 @@
    "at": 0.0,
    "to": 1.2,
    "name": "Hold on!",
-   "sees": "A quick white flash and Tom holds a giant retro handheld game, half his height; he scrambles it up in front of him, turned so its chunky red START button shows, raises his hand high over the button and calls Hold on!, then brings his hand down hard.",
-   "face": "urgent wide eyes, brows shot up high, a frantic open mouth on Hold on!",
+   "sees": "A quick white flash and Tom holds a classic grey Game Boy, a little oversized, its screen toward his face; he scrambles it up in front of him, turned three quarters so its screen faces him and its cross pad, A, B and START buttons show, raises his hand high over the button and calls Hold on!, then brings his hand down hard.",
+   "face": "alarmed eyes, brows up, mouth open on Hold on!",
    "body": "clip"
   },
   {
@@ -47,7 +47,7 @@
    "to": 4.2,
    "name": "Guarding the save",
    "sees": "Leaning a little over the handheld toward the monster, his hand still pressed on START, he warns Nobody touch anything!",
-   "face": "earnest, wide-eyed kid focus, brows raised, no smirk, mouth moving on the words, then closed",
+   "face": "earnest kid focus, no smirk, mouth moving on the words, then closed",
    "body": "hold"
   },
   {
@@ -56,7 +56,7 @@
    "to": 5.8,
    "name": "Watchful hold",
    "sees": "He keeps watch on the frozen monster under the PAUSED sign; the PAUSED pill locks onto it and at 5.2 s the music and the light ease back in, his hand never leaving START.",
-   "face": "alert, watchful wide eyes on the monster, mouth closed",
+   "face": "watchful eyes on the monster, mouth closed",
    "body": "hold"
   },
   {
@@ -134,7 +134,7 @@
  ],
  "paid": [
   {
-   "what": "5 pictures of Tom (edits of his grey anchor): A, the giant retro handheld held up and turned three quarters so its chunky red START button shows, his hand raised high over the button, urgent wide eyes (mouth closed); A with a frantic open mouth (mouth only); B, the decisive slam, hand pressed hard on START, leaning a little over the handheld, earnest wide-eyed guard (mouth closed); B with the mouth open (mouth only); S, his standing pose holding the giant handheld low in the wristwatch hand (mouth closed)",
+   "what": "5 pictures of Tom (edits of his grey anchor): A, the Game Boy held up with its screen toward his face, turned three quarters so its buttons show, his hand raised high over the button, alarmed eyes (mouth closed); A with an alarmed open mouth (mouth only); B, the decisive slam, hand pressed hard on START, leaning a little over the handheld, earnest wide-eyed guard (mouth closed); B with the mouth open (mouth only); S, his standing pose holding the Game Boy low in the wristwatch hand (mouth closed)",
    "est": 0.2
   },
   {
@@ -146,7 +146,7 @@
    "est": 0.05
   }
  ],
- "status": "approved",
+ "status": "draft",
  "approved": {
   "by": "Tom",
   "when": "2026-12-06 01:01",
@@ -173,7 +173,7 @@
      "at": 0.0,
      "to": 0.4,
      "name": "Snap up",
-     "sees": "As the monster moves to attack, a quick white flash puts the giant handheld back in Tom's hand at his spot; he snaps it up and slams START again.",
+     "sees": "As the monster moves to attack, a quick white flash puts the Game Boy back in Tom's hand at his spot; he snaps it up and slams START again.",
      "face": "indignant wide eyes, brows shot up, mouth opening on Hey",
      "body": "clip"
     },

@@ -4,8 +4,8 @@
  "who": "tom",
  "slot": "basic",
  "seconds": 4.0,
- "note": "Tom's own sheet (his note on t-polish6-1, 2026-12-05 23:56), written in by polishloop6b (card c-polishloop6). His timings, line, faces, things and sizes; kept from the earlier draft only what he did not name: the controller at half his height (the Vibe's one look, rule E04) and the burst at 0.40. Added by his answer of 2026-12-06 01:16 (rule E53, every movement of the body is a clip): the move out of standing into the wind-up is a clip too (he brings the controller round from behind his back), so the move has three clips. The bonk burst is the painted clobber-impact effect the game already has (rule E36), so it costs nothing. The chunky controller is bright red so it stands apart from his navy shirt and the grey (animation-studio.md section 3, Props). Gamer Geek is joyful, geeky, earnest and childlike, never cold or cocky (rule E54). Rules: light Clobber hit, then Foresee (the NEXT TARGET pill shows over the family member the monster will go for). Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it (polishloop6b, my call, under E53 and E58 together).",
- "idea": "Tom swings a giant game controller like a sword, it slips out of his hand and bonks the monster, and he says oops, no wrist strap.",
+ "note": "Tom's own sheet (his note on t-polish6-1, 2026-12-05 23:56), written in by polishloop6b (card c-polishloop6). His timings, line, faces, things and sizes; kept from the earlier draft only what he did not name: the controller a red Nintendo Switch Joy-Con a little oversized, about as long as his forearm (rules E66, E67) and the burst at 0.40. Added by his answer of 2026-12-06 01:16 (rule E53, every movement of the body is a clip): the move out of standing into the wind-up is a clip too (he brings the controller round from behind his back), so the move has three clips. The bonk burst is the painted clobber-impact effect the game already has (rule E36), so it costs nothing. The Switch controller is bright red so it stands apart from his navy shirt and the grey (animation-studio.md section 3, Props). Gamer Geek is joyful, geeky, earnest and childlike, never cold or cocky (rule E54). Rules: light Clobber hit, then Foresee (the NEXT TARGET pill shows over the family member the monster will go for). Rules E57 and E58 (Tom 2026-12-06 02:01, Star Baker) came after this sheet: no clip makes a big prop appear or vanish, so a 0.1 s white flash as the move starts puts the prop in his hand while he stands in his idle pose (one picture, S), and the clip only raises it (polishloop6b, my call, under E53 and E58 together). Revised 2026-12-07 (c-polish6-check2) after Tom failed every picture (\"the expressions are so outlandishly cartoonish and sometimes scary\"; props too big and not like the real things): faces natural and warm in the game's painted look (E65), held props the real object at a holdable size (E66, E67), used the real way (E68), the floor pad flat (E69).",
+ "idea": "Tom swings his red Switch controller like a sword, it slips out of his hand and bonks the monster, and he says oops, no wrist strap.",
  "beat": {
   "kind": "joke",
   "what": "He means to slash with the controller like a sword, it flies out of his hand instead and bonks the monster, and he admits he forgot the wrist strap",
@@ -28,8 +28,8 @@
    "at": 0.0,
    "to": 0.6,
    "name": "Wind-up",
-   "sees": "A quick white flash and Tom stands with a chunky bright red game controller, half his height, with a loose dangling wrist strap, hanging from his wristwatch hand; he pulls it back for a sword slash.",
-   "face": "brows knit, eyes focused on the monster, mouth closed",
+   "sees": "A quick white flash and Tom stands with a red Nintendo Switch controller (a Joy-Con, a little oversized, about as long as his forearm), with a loose dangling wrist strap, hanging from his wristwatch hand; he pulls it back for a sword slash.",
+   "face": "eyes on the monster, a focused, playful look, mouth closed",
    "body": "clip"
   },
   {
@@ -38,7 +38,7 @@
    "to": 1.2,
    "name": "Slip",
    "sees": "He swings forward like a sword; at full reach (1.0 s), his arm stretched forward and up at head height, the controller slips out of his hand and spins up over Grace's head toward the monster, its strap flapping loose.",
-   "face": "eyes wide, brows high, shocked open mouth",
+   "face": "surprised eyes, brows up, mouth open in a natural uh-oh",
    "body": "clip",
    "sound": "a whoosh"
   },
@@ -48,7 +48,7 @@
    "to": 1.7,
    "name": "Oops",
    "sees": "Tom holds his empty follow-through, arm still out, and starts Oops while the controller spins through the air toward the monster.",
-   "face": "eyes wide and tracking the controller, brows high, mouth moving on Oops",
+   "face": "eyes following the controller, brows up, mouth moving on Oops",
    "body": "hold"
   },
   {
@@ -57,7 +57,7 @@
    "to": 3.1,
    "name": "Bonk",
    "sees": "The controller bonks the monster with a painted burst, a hard shake and the damage number, then bounces off out of the screen; the NEXT TARGET pill shows, and Tom finishes No wrist strap in his empty follow-through.",
-   "face": "eyes wide, brows high, mouth moving on No wrist strap, then closed",
+   "face": "an embarrassed look, mouth moving on No wrist strap, then closed",
    "body": "hold",
    "sound": "a plastic bonk"
   },
@@ -67,13 +67,13 @@
    "to": 4.0,
    "name": "Settle",
    "sees": "He lowers his empty arm back into his standing pose, with no jump.",
-   "face": "sheepish, brows tipped up in the middle, mouth closed",
+   "face": "a sheepish smile, mouth closed",
    "body": "clip"
   }
  ],
  "things": [
   {
-   "name": "the chunky Switch controller",
+   "name": "the Switch controller",
    "asset": "tom/switchpad",
    "made": "picture",
    "h": 0.5,
@@ -117,7 +117,7 @@
  ],
  "paid": [
   {
-   "what": "4 pictures of Tom (edits of his grey anchor): A, the sword wind-up, the chunky red controller held back in his wristwatch hand, brows knit (mouth closed); B, the empty shocked follow-through, wristwatch arm stretched forward and up at head height, the hand open and empty, eyes wide, brows high, mouth open; B with the mouth closed (mouth only); S, his standing pose with the chunky red controller hanging from the wristwatch hand at his side (mouth closed)",
+   "what": "4 pictures of Tom (edits of his grey anchor): A, the sword wind-up, the red Switch controller held back in his wristwatch hand, brows knit (mouth closed); B, the empty shocked follow-through, wristwatch arm stretched forward and up at head height, the hand open and empty, surprised eyes, brows up, mouth open; B with the mouth closed (mouth only); S, his standing pose with the red Switch controller hanging from the wristwatch hand at his side (mouth closed)",
    "est": 0.16
   },
   {
@@ -125,11 +125,11 @@
    "est": 1.08
   },
   {
-   "what": "the chunky Switch controller: one painted picture of a chunky bright red game controller with a loose dangling wrist strap",
+   "what": "the Switch controller: one painted picture of a red Nintendo Switch controller (a Joy-Con, a little oversized, about as long as his forearm) with a loose dangling wrist strap",
    "est": 0.05
   }
  ],
- "status": "approved",
+ "status": "draft",
  "approved": {
   "by": "Tom",
   "when": "2026-12-05 23:56",
