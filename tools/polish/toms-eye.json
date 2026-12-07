@@ -117,7 +117,7 @@
    "line": "L7",
    "check": "measured",
    "tool": "record.py: height_share_of_mover",
-   "rule": "A prop the move is about is at least half the mover's height on screen. Where size is the joke it is comically big: taller than he is.",
+   "rule": "A prop the move is about reads clearly at 951 x 648. A set piece where size itself is the joke (luggage, a podium) is comically big; a prop he holds and uses stays the real object at a holdable size (E66).",
    "source": {
     "who": "Tom",
     "when": "2026-12-04 20:24, 2026-12-05 01:40 and 01:42",
@@ -736,7 +736,7 @@
    "id": "E55",
    "line": "L5",
    "check": "sheet",
-   "rule": "Every face is a big, exaggerated caricature expression baked into the pictures and readable at 951 x 648: never a small smile, a wobbly smile or half-closed eyes, and neither smug nor half-closed eyes is ever written in a video prompt.",
+   "rule": "Every face is a clear, warm expression baked into the pictures and readable at 951 x 648: never a blank face or half-closed eyes, never exaggerated into a cartoon (E65), and neither smug nor half-closed eyes is ever written in a video prompt.",
    "source": {
     "who": "Tom",
     "when": "2026-12-06 02:01",
@@ -852,6 +852,66 @@
     "words": "They need to stay for 1.5 seconds they go away too fast"
    },
    "tool": "capbanner_test.py C0, C1"
+  },
+  {
+   "id": "E65",
+   "line": "L5",
+   "check": "looked",
+   "rule": "Faces stay in the game's warm painted look: expressive and readable, but the way a real person makes the face, never outlandish, cartoonish, manic or scary. The bar is the approved hero picture and Reserve Card Flex, not a cartoon. This narrows E20 and E55: big means readable, not exaggerated.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 11:44",
+    "move": "Gamer Geek (Vibe-wide)",
+    "words": "the expressions are so outlandishly cartoonish and sometimes scary that's disturing and loses the look and feel of the game... Tom looks maniachal!... 4 playeyer cop ops is ok but his expressions are terrible"
+   }
+  },
+  {
+   "id": "E66",
+   "line": "L7",
+   "check": "looked",
+   "rule": "A held prop is the real object at a size a person can hold and use the real way, oversized only a little: he holds it in his hands, never hugs it in his arms. Comically giant only where the sheet names size itself as the joke. This narrows E04.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 11:44",
+    "move": "Cartridge Blow",
+    "words": "the catridge blow is waaay to big and hes just holding it in his arms"
+   }
+  },
+  {
+   "id": "E67",
+   "line": "L1",
+   "check": "looked",
+   "rule": "A real-world prop looks like the real thing a player knows at a glance: the Switch controller looks like a Nintendo Switch controller (not a generic red pad), the strategy guide like a game strategy guide (not an encyclopedia), the retro handheld like a Game Boy with its screen, cross pad and buttons.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 11:44",
+    "move": "Controller Toss, Strategy-Guide Bookmark, \"Hold On, It's Paused!\"",
+    "words": "its a red controller it doesnt look like a nitendo switch controller... strategy guide looks like an encylopedia... is he playing a gameboy with one button it"
+   }
+  },
+  {
+   "id": "E68",
+   "line": "L8",
+   "check": "looked",
+   "rule": "A prop is used the way it is really used: a cartridge is blown into its open end where the contacts are, not on its side; a handheld is held with its screen toward his face, never looking at its back.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 11:44",
+    "move": "Cartridge Blow, \"Hold On, It's Paused!\"",
+    "words": "looks like hes kissing or blowing on its side instead the part where you used to blow in... is he playing a gameboy with one button it and looking at the back of it?"
+   }
+  },
+  {
+   "id": "E69",
+   "line": "L8",
+   "check": "looked",
+   "rule": "A thing he steps or jumps on lies flat on the ground in the floor's perspective, under where his feet land.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 11:44",
+    "move": "Konami Code",
+    "words": "konami code looks ok but i can see the floor pad prompt isnt orietned correctly for him to jump on"
+   }
   }
  ]
 }

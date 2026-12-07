@@ -1105,7 +1105,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-critic2-brief.md | Critic brief: Gamer Geek pictures, round 2 (card c-polish6-check2) | 2026-12-07 |
 | studio/batch-03-critic3-brief.md | Critic brief: Gamer Geek pictures, round 3 (card c-polish6-check2) | 2026-12-07 |
 | studio/batch-03-critic4-brief.md | Critic brief: Gamer Geek pictures, round 4 (card c-polish6-check2) | 2026-12-07 |
-| studio/batch-03-critic5-brief.md | Critic brief: Gamer Geek pictures, round 5 (card c-polish6-check2) |  |
+| studio/batch-03-critic5-brief.md | Critic brief: Gamer Geek pictures, round 5 (card c-polish6-check2) | 2026-12-07 |
 | studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-07 |
 | studio/beats/cartridge_blow.json | { | 2026-12-07 |
 | studio/beats/controller_toss.json | { | 2026-12-07 |

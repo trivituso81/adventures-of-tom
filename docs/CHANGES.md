@@ -2,6 +2,10 @@
 
 Cause (fact): the game gained 61 family moves after the Stage 2A manifests (123 moves) and Baggage Blockade was renamed from Zone One Blockade, so `data/guide-manifest.json` was out of date and the test demanded a manifest entry for every game move. Fix: ran `python3 tools/guidegen/manifest_crosswalk.py`; the test now allows the renamed Zone One Blockade as unmatched and checks that the no-manifest list is only game moves no manifest move points at (test was out of date, the game changed on purpose). Full game test skipped under the Battle Guide rule (only a test, a Guide data file and docs changed).
 
+## polish6check2g (2026-12-07): Tom failed every Gamer Geek picture; his notes are rules E65 to E69
+
+Card c-polish6-check2. Tom (11:44), after viewing the page: the faces are too cartoonish and sometimes scary, the props too big and not like the real things (a Switch controller, a cartridge blown into its open end, a game strategy guide, a Game Boy facing him), the floor pad not flat. Added to Tom's eye as E65 to E69; E04 and E55 reworded to point at them (`tools/polish/toms-eye.json`, tables in claude/studio/polish-loop.md). New Tom card t-polish6-reset. Record and the spend so far: claude/studio/batch-03.md, "Tom's verdict". Nothing made; no game file changed.
+
 ## polish6check2f (2026-12-07): Gamer Geek round 5 on a second picture model: 2 more pictures filed, a page of every picture for Tom
 
 Card c-polish6-check2, after t-polish6-fix3 (Tom 10:28: "ok, i approve. but id like to view whats been done so far"). Record: `claude/studio/batch-03.md`, Round 5.
