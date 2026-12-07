@@ -186,6 +186,19 @@ For a move whose pictures and clips are baked. One round:
 
 Where the evidence is kept. The log (`claude/studio/polish/<move>.md`) is in the repo: every round's scores, the critic's sentence, each line under the bar with its frame, reason and fix, and what was changed before the round. The films and strips are in `tools/shots/` (not in the repo). One small picture per move is kept beside the log, by `loop.py score` itself when the move passes or stops: the sharp stills of its beats on one page (`claude/studio/polish/<move>-r<N>.jpg`).
 
+## 5a. Checking a picture before Tom sees it (Tom 2026-12-07 13:37, E73)
+
+Tom: "im really struggling with you not properly checking." Every studio picture, in this order; a FAIL at any step means fix or stop, never show:
+
+| Step | What | Rule |
+|---|---|---|
+| 0 | `python3 -I tools/polish/bgnorm.py <raw.png> <raw-n.png>` before fitting | Each edit darkens the model's background a little; without this the fit pastes the darker grey in as a ghost of the old pose. |
+| 1 | `python3 -I tools/polish/piccheck.py <fitted.png>` | Free: ghost shapes on the background, flat border, feet row. Exit 1 is a FAIL. It writes `full.png` (whole picture, phone size) and `zoom.png`. |
+| 2 | Two fresh critics, separately | Each gets `full.png` first, then `zoom.png`, the grey idle anchor as the face and outfit reference (never the old hero painting), the earlier failed versions of this picture, Tom's exact words for this move, and every line of Tom's eye as a yes or no. Each scores; both must PASS (every line 7 or more). |
+| 3 | Claude never overrules a critic's FAIL | Not with its own look, not from a crop. |
+| 4 | Three tries on one picture, then stop | Tell Tom what blocks it; do not show the best try. |
+| 5 | Only then the page for Tom | |
+
 ## 6. The polish kit (engine/b3-stage.js)
 
 Stage steps any move file may use (schema `tools/movebench/schema.py`, test `python3 -I tools/polish/kit_test.py`, docs/MOVE_FILES.md). They are what the four weak moves lacked.
