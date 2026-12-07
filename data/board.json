@@ -22292,6 +22292,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2m: Cartridge Blow handoff and E74"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2n: Cartridge Blow work pictures kept for the next session"
     }
    ],
    "chat": {
@@ -23662,7 +23666,7 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T13:58:54-08:00",
+   "last": "2026-12-07T14:00:29-08:00",
    "tags": [
     "polish6check2a",
     "polish6check2b",
@@ -23676,7 +23680,8 @@
     "polish6check2j",
     "polish6check2k",
     "polish6check2l",
-    "polish6check2m"
+    "polish6check2m",
+    "polish6check2n"
    ],
    "cards": [
     "c-polish6-check2"
@@ -28245,8 +28250,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "1abf78e04d3f3ff38ff5fcf82f048235ac833e18",
- "synced_at": "2026-12-07T21:59:10+00:00",
+ "synced": "39784069837d218ff984f0532e3fa794a3238d39",
+ "synced_at": "2026-12-07T22:00:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
