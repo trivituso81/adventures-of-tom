@@ -22182,7 +22182,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22261,14 +22261,17 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped work (polish6check2f): round 5, gpt-image-2 for the moving pictures and a free scale for ct-S. A fresh critic passed ct-S (7) and sg-Atalk (8). ct-A, ho-B, sg-B missed on the second model too (stop-loss). 15 of 22 clips have both pictures. A page of every picture so far was published for Tom (claude.ai artifact Gamer Geek pictures). Record: claude/studio/batch-03.md, Round 5."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2f: Gamer Geek round 5 on a second picture model: 2 more pictures filed, a page of every picture for Tom"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-fix4",
-   "waiting_on": "tom"
+   "after": "t-polish6-fix4"
   },
   {
    "id": "t-polish6-clips",
@@ -23384,13 +23387,14 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T10:09:50-08:00",
+   "last": "2026-12-07T10:45:30-08:00",
    "tags": [
     "polish6check2a",
     "polish6check2b",
     "polish6check2c",
     "polish6check2d",
-    "polish6check2e"
+    "polish6check2e",
+    "polish6check2f"
    ],
    "cards": [
     "c-polish6-check2"
@@ -27795,19 +27799,6 @@
     "c-b3s23b",
     "c-b3s23"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCY8BBw577QYm3s41d",
-   "title": "Stage 23a: Battle 3 gets its own shell (no battle 2 names)",
-   "first": "2026-11-23T16:43:15-08:00",
-   "last": "2026-11-23T18:33:10-08:00",
-   "tags": [
-    "b3s23a"
-   ],
-   "cards": [
-    "c-b3s23a",
-    "c-b3s23"
-   ]
   }
  ],
  "seen": {
@@ -27961,8 +27952,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "396f7ed9e1fb239e874ce4660c282bcba7a6d5cc",
- "synced_at": "2026-12-07T18:10:12+00:00",
+ "synced": "6966577104cf95f94f93aff5802775e1c3520da1",
+ "synced_at": "2026-12-07T18:45:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
