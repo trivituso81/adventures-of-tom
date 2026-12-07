@@ -25736,12 +25736,12 @@
     "c-polishloop7"
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-06",
+   "changed": "2026-12-07",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
     "opening": "unknown"
    },
-   "done": "2026-12-06",
+   "done": "2026-12-07",
    "id": "t-polish7-clips",
    "col": "done",
    "title": "Star Baker: make 13 clips (about $1.56)",
@@ -25754,12 +25754,32 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "clips",
-     "at": "2026-12-07T06:59:49Z",
+     "at": "2026-12-07T07:02:50Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47768138370",
-     "n": 13,
-     "est": 1.56
+     "made": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 1.69,
+     "cap": 2.34
     },
     "jobs": {
      "1": {
@@ -26135,6 +26155,14 @@
      "d": "2026-12-06",
      "t": "Tom did this.",
      "at": "2026-12-07T06:59:23.807Z"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Studio run, make the clips: made 13 jobs (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13). Booked about $1.69 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ]
   },
