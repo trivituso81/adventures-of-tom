@@ -22280,6 +22280,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped as polish6check2j: Tom approved the six rewritten Gamer Geek sheets"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2k: Tom's eye gets four new rules from the Cartridge Blow review"
     }
    ],
    "chat": {
@@ -23647,6 +23651,28 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
+   "title": "Gamer Geek: check the 24 remade pictures",
+   "first": "2026-12-06T23:03:18-08:00",
+   "last": "2026-12-07T13:39:21-08:00",
+   "tags": [
+    "polish6check2a",
+    "polish6check2b",
+    "polish6check2c",
+    "polish6check2d",
+    "polish6check2e",
+    "polish6check2f",
+    "polish6check2g",
+    "polish6check2h",
+    "polish6check2i",
+    "polish6check2j",
+    "polish6check2k"
+   ],
+   "cards": [
+    "c-polish6-check2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDfafxHN8pe8DekkUx",
    "title": "Game Map: pillar progress and a board of threads",
    "first": "2026-12-07T13:38:22-08:00",
@@ -23667,27 +23693,6 @@
    "cards": [
     "c-gamemap1",
     "b-board-gamemap"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
-   "title": "Gamer Geek: check the 24 remade pictures",
-   "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T12:57:00-08:00",
-   "tags": [
-    "polish6check2a",
-    "polish6check2b",
-    "polish6check2c",
-    "polish6check2d",
-    "polish6check2e",
-    "polish6check2f",
-    "polish6check2g",
-    "polish6check2h",
-    "polish6check2i",
-    "polish6check2j"
-   ],
-   "cards": [
-    "c-polish6-check2"
    ]
   },
   {
@@ -28230,8 +28235,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "ecb83169ddfb8ee3e7360203b675b33033f64d53",
- "synced_at": "2026-12-07T21:38:37+00:00",
+ "synced": "3bb112f7a22f24b3edd9ee58559b778b78a3f55b",
+ "synced_at": "2026-12-07T21:39:36+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
