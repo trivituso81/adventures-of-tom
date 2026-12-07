@@ -1,3 +1,7 @@
+## ntfix-foes-test (2026-12-07): foes_test passes again on main, no code change
+
+Card c-nt-foes-test. The night run of 2026-12-05 saw foes_test fail with `Cannot read properties of undefined (reading 'sprite')` in btThumb while a ch20 battle started. Run three times on main of 2026-12-07 it passes every time (all foes painted and ready, page errors [], FAILS []). A later push removed the cause; the earlier passing night is not known, so the exact commit was not found. Nothing to change in the game or the test.
+
 ## ntfix-closeup-ch4-story-test (2026-12-07): the chapter 4 close-up test waits for the party join banner
 
 Card c-nt-closeup-ch4-story-test. The test jumps to chapter 4, whose party join banner holds the world (`partyBannerHeld`, bannerhold1) until it is dismissed; its setup loop stopped as soon as no dialog was open, so the reveal scene never started and the wait timed out. The test is out of date, not the game: the setup loop now also waits for the banner to clear. Test only, no game file changed (full smoke skipped for this reason). All 3 sizes pass.
