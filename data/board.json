@@ -25866,11 +25866,11 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-redo (your tap). Then this card fits and checks the 24 remade pictures with a fresh critic, files them where the clip jobs read them, and opens t-polish6-clips.",
+   "next": "Waits on t-polish6-fix (your decision). Stopped by the stop-loss: 13 of 29 pictures pass, 6 missed the same way twice. Then this card writes the remakes on one priced card and checks them.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -25897,12 +25897,22 @@
     {
      "d": "2026-12-06",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Tom (23:44): \"Can we try using buzzy via the connector I installed\". Six pictures made again on Buzzy (Nano Banana Pro, his Buzzy credits): four came back better, one (cc-B2) passed, the blow missed again."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped work (polish6check2a): the 24 rev 2 pictures fitted (feet row 1102, 0 pixels changed below the leg lock or outside each mouth box) and scored with the 6 Buzzy ones by a fresh critic: 13 of 29 at 7 or more. Filed kc-A, kc-A2, cc-B and cc-B2 (the Buzzy one); the Konami Code clip sources are complete. STOPPED by the stop-loss: cb-P (three tries, two models: the cartridge never reaches his lips), ct-S and sg-S (prop smaller than in the next picture), sg-B (no pivot), ho-B (no flat slam), the wave (no fine static). Cause: an edit of a picture that already holds a prop keeps it and adds the change as a new thing (cc-A stacked two controllers, cb-P added a stick). Record and scores: claude/studio/batch-03.md, Round 2. t-polish6-clips stays closed. Nothing paid by this session on fal."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
-   }
+   },
+   "waiting_on": "tom",
+   "after": "t-polish6-fix"
   },
   {
    "id": "t-polish6-clips",
@@ -26876,6 +26886,36 @@
    ],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "id": "t-polish6-fix",
+   "title": "Gamer Geek pictures: how to remake the ones that missed",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "A fresh critic scored the 24 remade pictures and 6 I made again on Buzzy (your 23:44 ask): 13 of 29 pass. Filed: the two Konami hops, both Couch Co-Op mash pictures. Six missed the same way twice, so I stopped (stop-loss).\n\n| Move | What still misses |\n|---|---|\n| Controller Toss | the standing controller is smaller than in the wind-up; brows read angry, not shocked |\n| Cartridge Blow | the blow: three tries on two models, the cartridge never reaches his lips (a stick or bar appears at his mouth instead) |\n| Strategy-Guide Bookmark | the standing guide is smaller than the reading one; the reveal never pivots the book out |\n| Couch Co-Op | three different controllers across the move; the raised picture holds two stacked controllers |\n| Hold On | the slam grips START from behind instead of a flat palm; the hand-up picture has an open mouth |\n| Rainbow wave | coarse scribbles, not fine TV static |\n\nWhy: an edit of a picture that already holds a prop keeps that prop and adds the change as a new thing. The fix I recommend makes each one fresh from your grey standing picture with the move's good prop picture as a reference, so there is no old copy to keep. For the blow, a cartridge half your height cannot reach your lips without covering your face, so I recommend you bend your head down to blow across its top edge at your chest (your sheet says it comes up to your mouth). Your pick goes to c-polish6-check2, which writes and checks the remakes. Props stay about 0.4 of your height where the whole move matches (rule E04 says half; the pictures that passed are about 0.4).",
+   "choices": [
+    "Remake fresh, head bent down for the blow (Recommended)",
+    "Remake fresh on Buzzy instead",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude writes about 20 picture jobs (about $0.80) on one priced card for your two taps (the same studio route as before), each made from your grey standing picture with the move's good prop picture as a reference; the blow becomes a head bend down to the cartridge at your chest; then a fresh critic checks them before any clip.",
+    "Same pictures, made by a Claude session on Buzzy (Nano Banana Pro) with your Buzzy credits, no card tap. Today 4 of 5 Buzzy remakes looked better but only 1 reached the bar.",
+    "Nothing is made. Write what to change (the blow, the prop sizes, anything) in the note; Claude rewrites the plan from it first."
+   ],
+   "blocks": [
+    "c-polish6-check2"
+   ],
+   "created": "2026-12-06",
+   "changed": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Made by polish6check2a (card c-polish6-check2): the stop-loss after round 2 of the Gamer Geek pictures."
+    }
+   ]
   }
  ],
  "sessions": [
