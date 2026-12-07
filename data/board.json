@@ -11315,7 +11315,7 @@
    "id": "c-nt-gate00-test",
    "tag": "ntfix-gate00-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:gate00_test",
    "theme": "Tools",
@@ -11324,7 +11324,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-07",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukEhcjnWHSvw8RwHzgA",
+    "url": "https://claude.ai/code/session_01RXeukEhcjnWHSvw8RwHzgA",
     "opening": "not started"
    },
    "history": [
@@ -11339,6 +11339,14 @@
     {
      "d": "2026-12-07",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as ntfix-gate00-test: the Gate 00 test dismisses the NEW QUEST banner and uses the Concourse's real west door; the top-right seats can be touched"
     }
    ],
    "prompt": {
@@ -11351,28 +11359,37 @@
     "text": "Read CLAUDE.md and the card c-nt-gate00-test in data/board.json with its history. Your first push is the commit board: start c-nt-gate00-test.\n\nThe night test run (tools/night/tests.json) found that the test gate00_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/gate00_test.py\n\nLast lines of its output:\nok   in Gate 00\nok   painted plate is drawn\n{'badObjects': ['Gate seats@14,4'], 'badStands': [], 'tiles': 114}\nFAIL every object touchable\nok   spawn, podium front, doorway tiles walkable and connected\nFAIL podium text opens\nok   walked up the aisle\nok   east doorway leads to the Endless Concourse\nFAIL west door returns to Gate 00 on walkable floor\nok   amber flag reads true\nok   no page errors\nFAILS: ['every object touchable', 'podium text opens', 'west door returns to Gate 00 on walkable floor']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-gate00-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-07T08:16:25+00:00"
+   "started_at": "2026-12-07T08:16:25+00:00",
+   "done": "2026-12-07"
   },
   {
    "id": "c-nt-guide-manifest-test",
    "tag": "ntfix-guide-manifest-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:guide_manifest_test",
    "theme": "Tools",
    "title": "Fix the night test guide_manifest_test",
    "next": "The night test run found that guide_manifest_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-07",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukFCtd34UjGVGrymouu",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: guide_manifest_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -11384,7 +11401,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-guide-manifest-test in data/board.json with its history. Your first push is the commit board: start c-nt-guide-manifest-test.\n\nThe night test run (tools/night/tests.json) found that the test guide_manifest_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/guide_manifest_test.py\n\nLast lines of its output:\nok   data/guide-manifest.json is current\nok   every manifest move is in the file\nok   only the two team moves with no game skill are unmatched\nFAIL every game family move has a manifest entry  ['alcohol_swab_wipe', 'back_porch_scoville_dare', 'backup_lamby_snuggle_tuck', 'backyard_squirrel_lunge', 'bisque_shard_sling', 'bleacher_heckle_wave', 'brass_keyring_jingle', 'brick_oven_peel_toss', 'broiled_until_certain_salmon', 'cellblock_roll_call_whistle', 'cherry_cup_liquid_medicine', 'chum_b\nok   no green screen or gouache style in the file (pipeline lock)\nok   the Guide page loads the file (the Manifest panel) and the old What is done block is gone\nFAILS: ['every game family move has a manifest entry']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-guide-manifest-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-07T08:30:55+00:00"
   },
   {
    "id": "c-nt-justin-test",
@@ -23208,6 +23226,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEhcjnWHSvw8RwHzgA",
+   "title": "Fix the night test gate00_test",
+   "first": "2026-12-07T08:30:14Z",
+   "last": "2026-12-07T08:30:38Z",
+   "tags": [
+    "ntfix-gate00-test"
+   ],
+   "cards": [
+    "c-nt-gate00-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGJ7BuUcgVwMuMqSdr",
    "title": "Fix the night test foes_test",
    "first": "2026-12-07T08:12:31Z",
@@ -27852,8 +27882,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "346e1bc8576837f669b186bd9976fb58d01e5342",
- "synced_at": "2026-12-07T08:16:27+00:00",
+ "synced": "8db9efd4e52d4770379d1fd7d35e12707301438b",
+ "synced_at": "2026-12-07T08:30:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -28121,6 +28151,11 @@
     {
      "id": "c-nt-gate00-test",
      "at": "2026-12-07T08:16:25+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-guide-manifest-test",
+     "at": "2026-12-07T08:30:55+00:00",
      "kind": "fix"
     }
    ]
