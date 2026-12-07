@@ -128,7 +128,7 @@ LE_AREAS.push(
       ['infpodium',9,4,4,1,'Gate 00 podium','AREA 55, GATE 00. FLIGHT: ANY. TO: WHEREVER. STATUS: ON TIME. A sticky note on the counter: BACK IN FIVE MINUTES. It is dated tomorrow.'],
       ['inffids',3,4,1,2,'Departure board','DEPARTURES. Every flight: ON TIME. Every gate: PAUSED. Every town on the list is marked PAUSED, except two. Those two are blinking.'],
       ['infseats',4,6,3,1,'Gate seats','Four seats facing the window. Perfect for looking at two little glass towns and wondering which one has the bakery.'],
-      ['infseats',14,4,4,1,'Gate seats','Four seats. Rose has taken the one by the window. The window is eleven feet away. She says it counts.'],
+      ['infseats',14,4,4,2,'Gate seats','Four seats. Rose has taken the one by the window. The window is eleven feet away. She says it counts.'],
       ['infseats',14,9,5,1,'Gate seats','Four seats. A tiny pilot hat on one of them. It is exactly Rose’s size, and it is not Rose’s.'],
       ['infseats',3,9,4,1,'Gate seats','Four seats. Amy stretches her calves on one. Tom pretends not to know her.'],
       ['infmat',2,10,2,1,'Yoga mat','A rolled-up blue yoga mat and a green thermos, still cold. Somebody was stretching here a minute ago. Amy says it was not her. Her calves say it was.'],

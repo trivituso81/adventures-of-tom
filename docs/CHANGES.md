@@ -1,3 +1,7 @@
+## ntfix-gate00-test (2026-12-07): the Gate 00 test dismisses the NEW QUEST banner and uses the Concourse's real west door; the top-right seats can be touched
+
+Card c-nt-gate00-test. The night run of 2026-12-05 saw three checks fail. Cause 1 (test out of date): arriving in Gate 00 shows a NEW QUEST banner that holds the game and swallows keys until A is pressed, so the podium never opened; the test's skip_intro now also dismisses a held banner. Cause 2 (test out of date): the Concourse's west exit is rows 12 and 13 (plate relayout), not row 7; the test now walks left from 1,12. Cause 3 (game): the top-right Gate seats (14,4, one row tall) sat behind the blocked row 5 and could not be touched from any walkable tile; the object is now two rows tall (14,4,4x2) so it is touched from row 6. No picture, voice or story line changed. Tests: python3 -I tools/gate00_test.py (all ok), smoke.
+
 ## ntfix-foes-test (2026-12-07): foes_test passes again on main, no code change
 
 Card c-nt-foes-test. The night run of 2026-12-05 saw foes_test fail with `Cannot read properties of undefined (reading 'sprite')` in btThumb while a ch20 battle started. Run three times on main of 2026-12-07 it passes every time (all foes painted and ready, page errors [], FAILS []). A later push removed the cause; the earlier passing night is not known, so the exact commit was not found. Nothing to change in the game or the test.
