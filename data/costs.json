@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "timezone": "America/Los_Angeles",
  "about": "Every charge is taken from a receipt in email. Dates and times are Pacific time. Amounts are US dollars.",
  "services": [
@@ -2101,6 +2101,15 @@
    "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47721852253",
    "at": "2026-12-07T00:33:14Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47721852253"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-07",
+   "amount": 0.1471,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (justin-listen, amy-listen)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47732590954",
+   "at": "2026-12-07T02:00:51Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47732590954"
   }
  ],
  "balances": [
