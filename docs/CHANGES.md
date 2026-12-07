@@ -1,3 +1,13 @@
+## polish6check2o (2026-12-07): Gamer Geek pictures checked by two critics each: Konami Code done, the blow and the Game Boy stopped
+
+Tom (14:09): "Finish Cartridge Blow ... using the 5a process (piccheck, two fresh critics, whole picture first, nothing failed reaches me) ... Then fix the Hold On Game Boy screen to face him, then make the remaining Gamer Geek pictures the same way, each prop made alone first. Use Buzzy for pictures."
+
+- Props made alone first, each passed by two fresh critics, filed in `art/raw/stage/`: `studio-prop-gameboy.png` (no brand words), `studio-prop-nespad.png`, `studio-prop-joycon.png` (mirrored, plus repainted as a minus, rail patch repainted, all free), `studio-prop-guide.png` (crest in place of the blank box, shadow removed).
+- Pictures passed by two fresh critics and filed (the Tom-failed ones kept as `-tf`): `studio-tom-kc-A.png` (mouth closed by a mouth-only edit), `kc-A2`, `kc-B`, `ct-B`. Konami Code has all its pictures. No clip made.
+- Stopped: cb-P (three tries: a kissing read and a long flat cartridge; then the model put the contacts at the bottom twice, once with a copied Mario-style label) and ho-A (the screen toward the viewer twice, the second time with a magenta stand-in). Missed, to redo: cc-A (controller twice real size), ct-S (mouth open, strap broken), sg-S (guide sideways twice). Work pictures in `claude/studio/batch-03-wip/`.
+- New free tools: `tools/polish/picbrief.py` (a critic's packet for one picture, scored lines P1 to P8, every line of Tom's eye as a yes or no), `tools/polish/fithead.py` (fit by the head when the legs change), `piccheck.py --feet` (1090 for a one-foot balance). polish-loop.md 5a names them.
+- Tom's page "Gamer Geek Pictures" has a new top section with only the pictures both critics passed. Tom card t-polish6-fix5 asks for the method for the blow and the Hold On staging. 25 Buzzy pictures on his Buzzy credits (no price shown). Game files unchanged, so the full game test was not run.
+
 ## gamemap1 (2026-12-07): Game Map: ADMIN > GAME MAP shows seven pillars with progress, and a board of threads with a limit of 4 Active
 
 Tom (card c-gamemap1, plan `claude/gamemap-plan.md`): "the Kanban board ... doesn't quite cover another need I have ... the bigger topics that I have going on". Built section 2 of the plan, not redesigned.

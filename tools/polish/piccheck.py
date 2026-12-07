@@ -7,7 +7,7 @@ Checks (each PASS or FAIL, printed as one JSON line):
   ghost   : faint shapes on the background (a shadow or a silhouette of the old pose). Pixels 5 to 45 off flat grey,
             away from the figure, in flat neutral blobs of 400 px or more (painted parts have texture). Any blob fails.
   bg      : the background is flat #808080 where it touches the border.
-  feet    : the lowest foot row is the anchor's (1102).
+  feet    : the lowest foot row is the anchor's (1102; --feet 1090 for a one-foot balance, the anchor's near foot).
 Writes <out>/full.png (the whole picture at phone size, what Tom sees) and <out>/zoom.png (the upper body),
 which are what the critic is given, full picture first. A picture that fails here never goes to a critic or to Tom.
 """
@@ -20,6 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('pic')
 ap.add_argument('--anchor', default='art/raw/stage/studio-tom-idle-grey.png')
 ap.add_argument('--out', default=None)
+ap.add_argument('--feet', type=int, default=1102, help='expected lowest foot row: 1102 standing; 1090 for a one-foot balance (the anchor\'s near foot)')
 a = ap.parse_args()
 im = Image.open(a.pic).convert('RGB')
 p = np.asarray(im).astype(int)
@@ -43,7 +44,7 @@ res = {
     'pic': a.pic,
     'ghost': 'FAIL' if blobs else 'PASS', 'ghost_blobs': sorted(blobs, reverse=True)[:5],
     'bg': 'PASS' if (border <= 4).mean() > 0.98 else 'FAIL',
-    'feet': 'PASS' if abs(feet - 1102) <= 2 else 'FAIL', 'feet_row': feet,
+    'feet': 'PASS' if abs(feet - a.feet) <= 2 else 'FAIL', 'feet_row': feet,
 }
 res['verdict'] = 'PASS' if all(res[k] == 'PASS' for k in ('ghost', 'bg', 'feet')) else 'FAIL'
 out = a.out or os.path.splitext(a.pic)[0] + '-check'

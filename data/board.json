@@ -22515,11 +22515,11 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Finishing Cartridge Blow from cb-P9d by the 5a process (piccheck, two fresh critics), then the Hold On Game Boy screen, then the other Gamer Geek pictures, each prop made alone first.",
+   "next": "Evening run by the 5a process (two fresh critics each, whole picture first): 4 props and 4 pictures passed and filed (Konami Code all 3, the Controller Toss oops). Cartridge Blow's blow stopped after 3 tries and Hold On's Game Boy up stopped after the same miss twice: the picture model keeps the cartridge label upright and the Game Boy screen toward the viewer. Waits on t-polish6-fix5 (Tom picks the method and the Hold On staging). Notes: claude/studio/batch-03.md, last section.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22532,7 +22532,7 @@
     ],
     "model": "Claude Opus 5.5 (row D: faces and poses Tom judges by taste, checked by a critic)",
     "effort": "medium (the steps are written in claude/studio/batch-03.md; 24 pictures)",
-    "text": "Card c-polish6-check2, Gamer Geek, after t-polish6-redo. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures), claude/studio/polish-loop.md (sections 9 and 10), claude/animation-studio.md sections 3, 5, 6, 7 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, claude/studio/batch-03.md (what was made, the critic's scores, the redo and the clip plan), the six sheets claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on, konami_code (.json) and their drafts in claude/studio/drafts/. Your first push is the commit board: start c-polish6-check2. Pull batch-03 (python3 -I tools/art-library/studiogen.py --pull --batch batch-03); the rev 2 jobs are the 24 listed in batch-03.md. Fit each picture of Tom to the anchor art/raw/stage/studio-tom-idle-grey.png the way batch-03.md says (studio_fit.py pose, --from 1060 for the standing S pictures, the head-band fit for the two Konami hop pictures, the ghost cleanup, then studio_fit.py talk for every mouth picture onto its fitted base). Have a fresh general-purpose critic score the 24 on one contact sheet with the brief of tools/shots/polish/batch-03/critic/brief.md (rebuild it from batch-03.md if the folder is gone), each beside the pictures of its move that already passed, so a prop that changes between two pictures of one move is caught. A picture at 7 or more is copied to art/raw/stage/studio-tom-(its id).png (the path the clip jobs read; the -r1 files stay as the record); bake the remade controller and wave with bake_stage.py (crop to solid pixels first, flatkey) and register them in index.html. Read each of the 22 clip prompts in data/studio-requests.json against its first and last pictures and fix any hand or prop words the new pictures contradict (one change each, rev stays 1 because no clip was made). A picture still under the bar the same way twice is the stop-loss: write what is going wrong on the card and stop. When every clip source exists, move t-polish6-clips to Up next. Pay for nothing yourself. Tests: python3 tools/art-library/studiogen.py --check, python3 tools/board_check.py, python3 tools/smoke.py if a game file changed. Write a docs/CHANGES.md heading polish6check2, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Card c-polish6-check2, Gamer Geek pictures, after Tom's answer on t-polish6-fix5. Read CLAUDE.md (The polish loop), claude/studio/polish-loop.md section 5a (the tools line at its end), tools/polish/toms-eye.json E65 to E74, claude/studio/batch-03.md (the last section, 'This session ... the 5a process, props alone first') and the answer and note on t-polish6-fix5. Your first push is the commit board: start c-polish6-check2. Use Buzzy for pictures (Nano Banana Pro, 1K, project 6b172f9df7482c91085c37ac; upload with upload_file and curl). Every picture goes through 5a: bgnorm, studio_fit.py pose (or tools/polish/fithead.py when the legs change), piccheck, then two fresh critics built with tools/polish/picbrief.py; nothing a critic failed is shown to Tom; three tries on one picture, then stop and say what blocks it. The passed props are art/raw/stage/studio-prop-gameboy.png, studio-prop-nespad.png, studio-prop-joycon.png, studio-prop-guide.png. Do in this order: (1) Cartridge Blow cb-P by the method Tom picked (the recommended one: P9d's cartridge turned into a flat magenta block of the same size and place by a Buzzy edit, then claude/studio/batch-03-wip/cart_side_cut.png pasted into the block by code, fingers kept by the magenta key, the face from cb-P12 pasted in), then cb-R, cb-D, cb-Dtalk, cb-S from it; (2) Hold On ho-A by the staging Tom picked, then ho-Aopen, ho-B, ho-Btalk, ho-S; (3) the redo list: cc-A (the controller to real size, try 3), ct-S (mouth closed and a solid strap), sg-S (the guide upright), then each move's other pictures from its passed picture (ct-A, ct-Bclosed, sg-A, sg-Atalk, sg-B, sg-Bopen, cc-Atalk, cc-B, cc-B2, cc-C, cc-Ctalk, cc-S); the open guide prop still has 'Lorem' headings (remove them before sg-A). File each passed picture to art/raw/stage/studio-tom-(id).png (the old Tom-failed one kept as -tf), add it to Tom's page (claude.ai artifact 'Gamer Geek Pictures', section 'Passed two fresh critics'), read the clip prompts in data/studio-requests.json against the new pictures and fix hand or prop words (rev stays 1, no clip made). When every clip source exists, move t-polish6-clips to Up next. Pay for nothing outside Buzzy. Tests: python3 tools/art-library/studiogen.py --check, python3 tools/board_check.py. Write a docs/CHANGES.md heading polish6check2 plus one letter, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -22646,14 +22646,19 @@
     {
      "d": "2026-12-07",
      "t": "Tom (14:09): \"Finish Cartridge Blow from claude/studio/batch-03-wip/studio-tom-cb-P9d.png using the 5a process ... closed eyes are fine while blowing. Then fix the Hold On Game Boy screen to face him, then make the remaining Gamer Geek pictures the same way, each prop made alone first. Use Buzzy for pictures.\" New session started."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Evening (polish6check2o): props alone first, each passed by two fresh critics: Game Boy, classic controller, Switch controller, strategy guide. Filed after two critics passed: kc-A, kc-A2, kc-B, ct-B (the old ones kept as -tf). Stopped: cb-P (3 tries: kissing read and a long flat cartridge; then the model put the contacts at the bottom twice, once with a copied Mario-style label) and ho-A (screen to the viewer twice, the second time with a magenta stand-in). Missed and to redo: cc-A (controller twice real size), ct-S (mouth open, strap broken), sg-S (the guide sideways, twice). 25 Buzzy pictures. Tom card t-polish6-fix5 asks for the next method."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDkQtaV1qTTcgSJrNY",
     "opening": "\"Continue card c-polish6-check2 (Gamer Geek pictures).\""
    },
-   "after": "t-polish6-sheets",
-   "thread": "anim-tom-2"
+   "after": "t-polish6-fix5",
+   "thread": "anim-tom-2",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-clips",
@@ -24053,6 +24058,36 @@
    "created": "2026-12-07",
    "changed": "2026-12-07",
    "thread": "tool-voicelib"
+  },
+  {
+   "id": "t-polish6-fix5",
+   "title": "Gamer Geek: how to hold the cartridge and the Game Boy",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "I checked every picture with two fresh critics this evening (your 5a process). Passed and on your page \"Gamer Geek Pictures\": all three Konami Code pictures, the Controller Toss oops, and the four props made alone first (Switch controller, strategy guide, classic controller, a Game Boy with no brand words).\n\nTwo pictures stopped, the same way:\n\n| Picture | What keeps happening |\n|---|---|\n| Cartridge Blow, the blow | the face is right now (lips in a small O, cheeks puffed, eyes closed), but the model turns the cartridge so its label is upright and the open end with the contacts points down, not at his mouth |\n| Hold On, Game Boy up | the model turns the screen toward you and draws the Game Boy a third of his height |\n\nThe picture model paints a held object the way it is usually shown, whatever I tell it. So I recommend: for the blow, keep the picture where his hands and size are right, swap the cartridge for a flat magenta block by one edit, and paste the true cartridge into it by code (free, exact, the contacts at his lips). For Hold On, a real player's hold: the screen toward his face, so you see the Game Boy's grey back, and he jabs START with his thumb. Hold On is your staging, so it needs your word. Your pick goes to c-polish6-check2.",
+   "choices": [
+    "Go: the magenta block for the blow, the player's hold for Hold On (Recommended)",
+    "Go, but Hold On aims the Game Boy at the monster like a remote, screen toward you",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude makes the blow by the block method and the other four Cartridge Blow pictures from it, changes the Hold On lines of your sheet to the player's hold and makes its five pictures, then redoes the three standing pictures that missed; each picture is checked by two fresh critics before it reaches your page.",
+    "Same as the first, but in Hold On he holds the Game Boy out toward the monster with its screen toward you, eyes on the monster, and slams START; the Hold On lines of your sheet change to that.",
+    "Nothing is made. Write what to change; Claude rewrites the plan from it first."
+   ],
+   "blocks": [
+    "c-polish6-check2"
+   ],
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Made by c-polish6-check2 (polish6check2o): cb-P stopped after 3 tries, ho-A after the same miss twice."
+    }
+   ]
   }
  ],
  "sessions": [

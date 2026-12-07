@@ -279,3 +279,37 @@ Added the same day to Tom's eye: E65 (faces natural, never cartoonish, manic or 
 ## Cartridge Blow, 2026-12-07 afternoon (handoff)
 
 Best so far: claude/studio/batch-03-wip/studio-tom-cb-P9d.png (with the pose cb-P9 and the cartridge pictures cart2 and cart_level beside it). Built in parts per E70: Buzzy pose (raw cb-P9, from the idle anchor plus the cartridge picture turned level by code), the approved cartridge label pasted exactly (label crop 366,173 to 696,458 of the level cartridge, pasted at 219,538 to 272,576), eyes only edited and pasted back (box 270,440 to 410,505, feather 5). Tom 13:58: gently closed eyes are fine while blowing (E74). Open faults from the critics: action reads a little like kissing because the near hand hides the open end; cartridge slightly small and flat lit (looks pasted). The shirt patch is correct (half under his wrist). Cartridge pictures on Buzzy: alone https://res-prod.buzzy.now/file-service/75a663b8-8e70-4445-8831-a6a8b0455679.png, level https://res-prod.buzzy.now/file-service/3aae9b5a-e38a-4f44-9a56-f0aae29966b8.png. Process: claude/studio/polish-loop.md 5a (piccheck, bgnorm, two critics, whole picture first). Tom lifted the three-try limit for that conversation only.
+
+## This session (c-polish6-check2, build polish6check2o, 2026-12-07 evening): the 5a process, props alone first
+
+Tom (14:09): "Finish Cartridge Blow from claude/studio/batch-03-wip/studio-tom-cb-P9d.png using the 5a process (piccheck, two fresh critics, whole picture first, nothing failed reaches me); closed eyes are fine while blowing. Then fix the Hold On Game Boy screen to face him, then make the remaining Gamer Geek pictures the same way, each prop made alone first. Use Buzzy for pictures."
+
+New free tools: `tools/polish/picbrief.py` (the critic's packet for one picture: runs piccheck, copies the full and zoom views, the grey anchor, the failed and passed versions, writes the brief with Tom's words and every line of Tom's eye as a yes or no, eight scored lines P1 to P8), `tools/polish/fithead.py` (fits a picture whose legs change by the head band, no leg lock), `piccheck.py --feet 1090` (a one-foot balance stands on the anchor's near foot, row 1090).
+
+25 Buzzy pictures (Nano Banana Pro, 1K, his Buzzy credits; project 6b172f9df7482c91085c37ac; the connector shows no price). Every picture below went through 5a: bgnorm, the fit, piccheck, then two fresh critics each with the whole picture first. Nothing that a critic failed is on Tom's page.
+
+| Picture | Tries | Result | What the critics saw |
+|---|---|---|---|
+| prop: Game Boy (front) | 1 | PASS, PASS (filed `studio-prop-gameboy.png`) | the 1989 brick, no words |
+| prop: classic grey controller | 1 | PASS, PASS (filed `studio-prop-nespad.png`) | |
+| prop: red Switch controller | 1 + 3 free fixes | PASS, PASS (filed `studio-prop-joycon.png`) | mirrored so the light is upper left, its plus repainted as a left controller's minus, the rail patch repainted |
+| prop: strategy guide, shut | 2 + 2 free fixes | PASS, PASS (filed `studio-prop-guide.png`) | the blank yellow box became a painted crest with no letters; drop shadow removed keeping the page block |
+| kc-A one-foot balance | 2 (mouth-only edit) | PASS, PASS (filed) | first try showed teeth where the sheet says mouth closed |
+| kc-A2 hop landing | 1 | PASS, PASS (filed) | |
+| kc-B victory | 1 | PASS, PASS (filed) | |
+| ct-B empty-handed shock | 1 | PASS, PASS (filed) | |
+| cb-P the blow | 3 | STOPPED (5a step 4) | see below |
+| ho-A Game Boy up | 2 | STOPPED (stop-loss) | see below |
+| cc-A ready to play | 2 | PASS and FAIL | the controller about twice real size (the first try three times) |
+| ct-S standing with the controller | 2 | FAIL, FAIL | mouth open with teeth (sheet: closed), the strap a broken grey stroke, one critic: controller twice real size; the first try held it in the wrong hand |
+| sg-S standing with the guide | 2 | FAIL (both tries the same way) | the guide turned sideways under his arm, so it reads as an art book |
+
+Filed pictures replace the ones Tom failed at 11:44; those are kept as `-tf` (kc-A, kc-A2, kc-B, ct-B). The clip jobs read the new files; no clip was made.
+
+**Cartridge Blow (cb-P), stopped after three tries.** Try 1 (free plus one face edit from P9d: both eyes closed, one cheek puffed, the cartridge shaded): both critics FAIL, one reads it as a kiss (lips pursed on the top corner, the wristwatch hand over the contacts), both say the cartridge is too long and flat for an NES cartridge (1.4 to 1, the real one near square) and the label looks pasted. Try 2 (P9d with the true cartridge turned on its side as a second reference: cart2 rotated by code, contacts toward his mouth): the face is right at last (lips in a small O off the slot, both cheeks puffed, eyes closed) but the model laid the cartridge with its contacts along the bottom again. Try 3 (that picture with the true cartridge laid over it, asking the model to remove the old one and repaint the hands): it drew a copied Mario-style label, contacts at the bottom. Free composites of the true cartridge into try 2 (fingers pasted back on top) left visible pieces of the old cartridge and broken fingers, so none went to a critic. Kept in `claude/studio/batch-03-wip/`: cb-P11, cb-P12 (the good face), cb-P14, and `cart_side_cut.png` (the true cartridge on its side, cut out).
+
+**Hold On (ho-A), stopped (the same miss twice).** The Game Boy alone passed. Try 1 (the idle plus the Game Boy turned three quarters): the screen faces the viewer again and the Game Boy is about a third of his height. Try 2 (a plain magenta stand-in slab, to paste the Game Boy into by code): the slab came back clipboard-size and facing the viewer too.
+
+**What is going wrong (the same thing in both, and in sg-S).** The picture model paints a held object in its showroom position (an NES cartridge label upright with the contacts at the bottom, a Game Boy screen toward the viewer, a book turned to show itself) at a size of its own, whatever the reference picture and the words say. Every picture that passed today holds its prop the way it is usually shown (a controller in both hands, buttons out) or holds nothing.
+
+**Recommended next (Tom's word, card t-polish6-fix5).** A stand-in placed where the model already put the prop: for the blow, P9d edited so its cartridge becomes a flat magenta block of the same size and place (the model drew the level hold at the right size in P9d; only the label direction was wrong), then the true cartridge from `cart_side_cut.png` pasted into the block by code, the fingers kept because magenta keys cleanly. For Hold On, a staging change only Tom can make: the screen toward his face means the viewer sees the Game Boy's grey back, and he presses START with his thumb (a real player's hold); or the screen toward the viewer with his eyes on the monster, like aiming a remote at it.

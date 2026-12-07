@@ -200,6 +200,8 @@ Tom: "im really struggling with you not properly checking." Every studio picture
 | 4 | Three tries on one picture, then stop | Tell Tom what blocks it; do not show the best try. |
 | 5 | Only then the page for Tom | |
 
+Tools (polish6check2o): `python3 -I tools/polish/picbrief.py --pic <fitted.png> --id <id> --move "<move>" --words "<the sheet's words>" --tom "<Tom's words>" --failed ... --passed ... --out <dir>/c1` (and again for `c2`) builds each critic's packet (it runs piccheck first; scored lines P1 to P8; PASS needs every line 7 or more and no eye rule broken); each critic is a fresh agent told only "Read <dir>/brief.md and do exactly what it says. Reply with the path only." A picture whose legs change (a hop) is fitted with `tools/polish/fithead.py`, and a one-foot balance is checked with `piccheck.py --feet 1090` (the anchor's near foot). A prop is made alone first, on flat grey, and passes two critics of its own before any picture of Tom holds it.
+
 ## 6. The polish kit (engine/b3-stage.js)
 
 Stage steps any move file may use (schema `tools/movebench/schema.py`, test `python3 -I tools/polish/kit_test.py`, docs/MOVE_FILES.md). They are what the four weak moves lacked.
