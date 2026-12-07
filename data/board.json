@@ -23252,29 +23252,6 @@
    "changed": "2026-12-07"
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47781652441",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-07",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-07",
-   "changed": "2026-12-07"
-  },
-  {
    "id": "t-polish6-fix2",
    "title": "Gamer Geek: guide in one arm, one more picture round",
    "theme": "Battle Animations",
@@ -23301,6 +23278,29 @@
      "t": "Made by polish6check2b (card c-polish6-check2): the stop-loss after round 3 of the Gamer Geek pictures."
     }
    ]
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47870815472",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-07",
+   "changed": "2026-12-07"
   }
  ],
  "sessions": [
