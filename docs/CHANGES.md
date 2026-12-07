@@ -1,3 +1,7 @@
+## ntfix-closeup-ch4-story-test (2026-12-07): the chapter 4 close-up test waits for the party join banner
+
+Card c-nt-closeup-ch4-story-test. The test jumps to chapter 4, whose party join banner holds the world (`partyBannerHeld`, bannerhold1) until it is dismissed; its setup loop stopped as soon as no dialog was open, so the reveal scene never started and the wait timed out. The test is out of date, not the game: the setup loop now also waits for the banner to clear. Test only, no game file changed (full smoke skipped for this reason). All 3 sizes pass.
+
 ## polishloop7d (2026-12-06): Star Baker's 18 pictures of Tom fitted, and the 13 clips put on one priced card
 
 Card c-polishloop7. The 27 pictures of batch-04 were looked at against Tom's sheets (faces and props match; two pose flags in polish-loop.md "Star Baker pictures check"), the 18 of Tom were fitted onto his standing anchor with `studio_fit.py` (pose and talk) into `art/raw/stage/`, and batch-05 (13 clip jobs, 1.5 s each) plus the Tom card t-polish7-clips (about $1.56, at most $2.34) were written. Nothing paid, no game file changed.
