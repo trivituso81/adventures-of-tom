@@ -23621,7 +23621,7 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukF5ytrPtHPgzGD5nCo",
     "opening": "\"I'm realizing that the Kanban board, although very useful for moving work along, doesn't quite cover another need\""
    },
    "prompt": {
@@ -23639,9 +23639,45 @@
      "t": "Made by board-gamemap from Tom's words (13:12): he loses track of meta items (Gamer Geek and Star Baker in parallel, the Star Baker thread lost) and wants a view of the bigger topics, progress against completion, and what is waiting or active, not as granular as the board. Structure decided in claude/gamemap-plan.md."
     }
    ]
+  },
+  {
+   "id": "b-board-gamemap",
+   "tag": "board-gamemap",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-07",
+   "theme": "Tools",
+   "title": "plan for the Game Map, a big-picture view above the board",
+   "next": "Done: plan for the Game Map, a big-picture view above the board",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukF5ytrPtHPgzGD5nCo",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as board-gamemap. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-07",
+   "changed": "2026-12-07"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukF5ytrPtHPgzGD5nCo",
+   "title": "Game Map: pillar progress and a board of threads",
+   "first": "2026-12-07T13:18:16-08:00",
+   "last": "2026-12-07T13:19:04-08:00",
+   "tags": [
+    "board-gamemap"
+   ],
+   "cards": [
+    "c-gamemap1",
+    "b-board-gamemap"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -28203,8 +28239,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "5c4c33d0f58d1d60bf09516f31ebe7c7a0fbbfec",
- "synced_at": "2026-12-07T20:57:27+00:00",
+ "synced": "d8778816223de262318af6531d7d21761e5de8c7",
+ "synced_at": "2026-12-07T21:19:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
