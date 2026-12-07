@@ -11144,16 +11144,16 @@
    "id": "c-nt-closeup-ch4-story-test",
    "tag": "ntfix-closeup-ch4-story-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:closeup_ch4_story_test",
    "theme": "Tools",
    "title": "Fix the night test closeup_ch4_story_test",
    "next": "The night test run found that closeup_ch4_story_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-06",
+   "changed": "2026-12-07",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukEB4DEiFECKSPcHwL2",
+    "url": "https://claude.ai/code/session_01RXeukEB4DEiFECKSPcHwL2",
     "opening": "not started"
    },
    "history": [
@@ -11181,6 +11181,14 @@
     {
      "d": "2026-12-06",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as ntfix-closeup-ch4-story-test: the chapter 4 close-up test waits for the party join banner"
     }
    ],
    "prompt": {
@@ -11193,7 +11201,8 @@
     "text": "Read CLAUDE.md and the card c-nt-closeup-ch4-story-test in data/board.json with its history. Your first push is the commit board: start c-nt-closeup-ch4-story-test.\n\nThe night test run (tools/night/tests.json) found that the test closeup_ch4_story_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/closeup_ch4_story_test.py\n\nLast lines of its output:\nok   portrait: op registered\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/closeup_ch4_story_test.py\", line 33, in (module)\n    ok=pg.wait_for_function(\"()=)closeup.active&&closeup.reveal&&!dialog.active\",timeout=6000) is not None\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 21268, in wait_for_function\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-closeup-ch4-story-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-07T07:59:53+00:00"
+   "started_at": "2026-12-07T07:59:53+00:00",
+   "done": "2026-12-07"
   },
   {
    "id": "c-nt-dashboard-test",
@@ -11251,22 +11260,30 @@
    "id": "c-nt-foes-test",
    "tag": "ntfix-foes-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:foes_test",
    "theme": "Tools",
    "title": "Fix the night test foes_test",
    "next": "The night test run found that foes_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-07",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGJ7BuUcgVwMuMqSdr",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: foes_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -11278,7 +11295,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-foes-test in data/board.json with its history. Your first push is the commit board: start c-nt-foes-test.\n\nThe night test run (tools/night/tests.json) found that the test foes_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/foes_test.py\n\nLast lines of its output:\ncument.getElementById('splash').hidden=true;\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 16876, in evaluate\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 894, in evaluate\n    return await self._main_frame.evaluate(expression=expression, arg=arg)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 380, in evaluate\n    result = await self._channel.evaluateExpression(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'sprite')\n    at btThumb (http://127.0.0.1:43829/engine/bt-shell.js?v=deckfit2:61:28)\n    at http://127.0.0.1:43829/engine/battle2-ui.js?v=labsolo1:310:30\n    at Array.map ((anonymous))\n    at b2RenderRibbon (http://127.0.0.1:43829/engine/battle2-ui.js?v=labsolo1:308:61)\n    at b2Render (http://127.0.0.1:43829/engine/battle2-ui.js?v=labsolo1:569:3)\n    at b2Start (http://127.0.0.1:43829/engine/battle2.js?v=winitem1:81:19)\n    at b2Start (http://127.0.0.1:43829/engine/story.js?v=battlecmd1:1558:3)\n    at b2Start (http://127.0.0.1:43829/engine/benchcall.js:15:11)\n    at b2Start (http://127.0.0.1:43829/data/ch15-battle.js?v=bghdinst1:52:10)\n    at b2Start (http://127.0.0.1:43829/data/ch20-battle.js?v=gem-pillar-rhubarb:235:51)\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-foes-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-07T08:09:55+00:00"
   },
   {
    "id": "c-nt-gate00-test",
@@ -23168,6 +23186,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEB4DEiFECKSPcHwL2",
+   "title": "Fix the night test closeup_ch4_story_test",
+   "first": "2026-12-07T08:09:19Z",
+   "last": "2026-12-07T08:09:43Z",
+   "tags": [
+    "ntfix-closeup-ch4-story-test"
+   ],
+   "cards": [
+    "c-nt-closeup-ch4-story-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
@@ -27788,8 +27818,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "ea58f2eb8f8d8596d79c284572ac7f7943f231bf",
- "synced_at": "2026-12-07T08:00:09+00:00",
+ "synced": "f7e1ee89c81f81400a50a06d6c83a4fccdb1ddfd",
+ "synced_at": "2026-12-07T08:09:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -28047,6 +28077,11 @@
     {
      "id": "c-nt-closeup-ch4-story-test",
      "at": "2026-12-07T07:59:53+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-foes-test",
+     "at": "2026-12-07T08:09:55+00:00",
      "kind": "fix"
     }
    ]
