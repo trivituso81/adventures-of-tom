@@ -25187,6 +25187,33 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47768357685",
      "n": 24,
      "est": 0.96
+    },
+    "jobs": {
+     "1": {
+      "n": 1,
+      "name": "studio-tom-ct-A",
+      "step": "pictures",
+      "rev": 2,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab56f6f/3SvnIEJGkEbcA8NnXoa3Q_1ir0fpId.png",
+      "file": "results/batch-03/studio-tom-ct-A.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-07T07:03:51Z",
+      "charged": true
+     }
     }
    },
    "history": [
