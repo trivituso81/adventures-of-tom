@@ -1132,24 +1132,24 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/zone_one_blockade.json | { | 2026-12-06 |
 | studio/drafts/cartridge_blow.draft.json | { | 2026-12-06 |
 | studio/drafts/controller_toss.draft.json | { | 2026-12-06 |
-| studio/drafts/five_hundred_degree_boule.draft.json | { |  |
+| studio/drafts/five_hundred_degree_boule.draft.json | { | 2026-12-06 |
 | studio/drafts/four_player_couch_co_op.draft.json | { | 2026-12-06 |
 | studio/drafts/konami_code.draft.json | { | 2026-12-06 |
-| studio/drafts/pastry_torch_creme_brulee.draft.json | { |  |
+| studio/drafts/pastry_torch_creme_brulee.draft.json | { | 2026-12-06 |
 | studio/drafts/pick_me_up.draft.json | { | 2026-12-06 |
-| studio/drafts/proofing_drawer_warmth.draft.json | { |  |
-| studio/drafts/sheet_pan_bribe.draft.json | { |  |
-| studio/drafts/starter_splash.draft.json | { |  |
+| studio/drafts/proofing_drawer_warmth.draft.json | { | 2026-12-06 |
+| studio/drafts/sheet_pan_bribe.draft.json | { | 2026-12-06 |
+| studio/drafts/starter_splash.draft.json | { | 2026-12-06 |
 | studio/drafts/strategy_guide_bookmark.draft.json | { | 2026-12-06 |
-| studio/drafts/three_tier_showstopper.draft.json | { |  |
+| studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-06 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-06 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
 | studio/polish/cartridge_blow.json | { | 2026-12-06 |
 | studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-06 |
 | studio/polish/controller_toss.json | { | 2026-12-06 |
 | studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-06 |
-| studio/polish/five_hundred_degree_boule.json | { |  |
-| studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule |  |
+| studio/polish/five_hundred_degree_boule.json | { | 2026-12-06 |
+| studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-06 |
 | studio/polish/four_player_couch_co_op.json | { | 2026-12-06 |
 | studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op | 2026-12-06 |
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
@@ -1163,14 +1163,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/overhead_bin_bag_bash-r5.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-06 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-06 |
-| studio/polish/pastry_torch_creme_brulee.json | { |  |
-| studio/polish/pastry_torch_creme_brulee.md | Polish log: pastry_torch_creme_brulee |  |
-| studio/polish/proofing_drawer_warmth.json | { |  |
-| studio/polish/proofing_drawer_warmth.md | Polish log: proofing_drawer_warmth |  |
-| studio/polish/sheet_pan_bribe.json | { |  |
-| studio/polish/sheet_pan_bribe.md | Polish log: sheet_pan_bribe |  |
-| studio/polish/starter_splash.json | { |  |
-| studio/polish/starter_splash.md | Polish log: starter_splash |  |
+| studio/polish/pastry_torch_creme_brulee.json | { | 2026-12-06 |
+| studio/polish/pastry_torch_creme_brulee.md | Polish log: pastry_torch_creme_brulee | 2026-12-06 |
+| studio/polish/proofing_drawer_warmth.json | { | 2026-12-06 |
+| studio/polish/proofing_drawer_warmth.md | Polish log: proofing_drawer_warmth | 2026-12-06 |
+| studio/polish/sheet_pan_bribe.json | { | 2026-12-06 |
+| studio/polish/sheet_pan_bribe.md | Polish log: sheet_pan_bribe | 2026-12-06 |
+| studio/polish/starter_splash.json | { | 2026-12-06 |
+| studio/polish/starter_splash.md | Polish log: starter_splash | 2026-12-06 |
 | studio/polish/strategy_guide_bookmark.json | { | 2026-12-06 |
 | studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark | 2026-12-06 |
 | studio/polish/suite_door_slide-r5.jpg | ���� JFIF      �� C  | 2026-12-06 |
@@ -1179,8 +1179,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-06 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-06 |
-| studio/polish/three_tier_showstopper.json | { |  |
-| studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper |  |
+| studio/polish/three_tier_showstopper.json | { | 2026-12-06 |
+| studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper | 2026-12-06 |
 | studio/polish/winged_shell_lock_on.json | { | 2026-12-06 |
 | studio/polish/winged_shell_lock_on.md | Polish log: winged_shell_lock_on | 2026-12-06 |
 | studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-06 |

@@ -23571,7 +23571,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
-   "next": "Waits on t-polish7-pics (Tom's two taps, 27 pictures, about $1.08). Then this card checks the pictures with a critic against Tom's sheets, fits and region-pastes them, writes the 13 clips and cut-outs (about $4.68) on the next priced card, and wires the moves. Open: the formation finding (polish-loop.md section 10, finding 1) needs Tom's word before wiring.",
+   "next": "Waits on t-polish7-clips (Tom's two taps, 13 clips, about $1.56). Then this card looks at every clip frame, puts the cut-outs (about $3.0) on the next priced card, and wires the moves. Open: the formation finding (polish-loop.md section 10, finding 1) needs Tom's word before wiring.",
    "created": "2026-12-06",
    "changed": "2026-12-06",
    "blocks": [],
@@ -23635,6 +23635,10 @@
     {
      "d": "2026-12-06",
      "t": "Started: this conversation claimed the card (picture check and fit)."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Checked the 27 pictures (a contact-sheet look by this session, not a separate critic): faces and poses match the sheets except two flags, Sheet-Pan Bribe B has bent knees and Showstopper B is a head tilt not a bow. Fitted the 18 pictures of Tom onto his anchor (shift 0, feet row 1102, 0 pixels differ below the leg lock, 0 outside each mouth box) into art/raw/stage/. Wrote the 13 clips as batch-05 and the priced card t-polish7-clips."
     }
    ],
    "prompt": {
@@ -23646,7 +23650,7 @@
     "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
     "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish7-pics",
+   "after": "t-polish7-clips",
    "rescue": {
     "at": "2026-12-06T18:00:58+00:00",
     "n": 1,
@@ -25706,6 +25710,45 @@
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-06"
+  },
+  {
+   "lane": "tom",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "blocks": [
+    "c-polishloop7"
+   ],
+   "created": "2026-12-06",
+   "changed": "2026-12-07",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
+    "opening": "unknown"
+   },
+   "done": "2026-12-07",
+   "id": "t-polish7-clips",
+   "col": "up",
+   "title": "Star Baker: make 13 clips (about $1.56)",
+   "studio": {
+    "batch": "batch-05",
+    "steps": [
+     "clips"
+    ],
+    "cap": 2.34,
+    "done_when_made": true,
+    "want": false
+   },
+   "next": "Tap the one button on this card, 'Make the clips (13 clips)', then tap it again to confirm (about $1.56, at most $2.34). These are the body clips your six approved Star Baker sheets need: two per move (take the prop out, then the payoff), plus Sheet-Pan Bribe's stand-up. They are made from the 18 pictures of you that were just made, checked and fitted. The studio-gen Action makes them in a few minutes and closes this card by itself; then c-polishloop7 looks at every frame and puts the cut-outs (about $3.0) on the next priced card. Nothing to copy or paste.\n\nTwo pictures are not exactly what your sheets say, and I used them anyway because a clip needs only the pose: Sheet-Pan Bribe's whisper picture has your knees bent (the sheet says a crouch to slide the pan, so it fits the slide), and the Showstopper's bow picture is a deep head tilt with arms swept low, not a bend from the waist. If the bow clip does not bow, that is the first thing to redo.",
+   "steps": [
+    "Open this card on the board and find the button 'Make the clips (13 clips)'.",
+    "Tap it once, then again within 4 seconds to confirm (about $1.56, at most $2.34).",
+    "Nothing more. When the clips are made this card closes by itself and c-polishloop7 gets them checked."
+   ],
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Created by c-polishloop7: the 13 Star Baker clips of batch-05, jobs on data/studio-requests.json."
+    }
+   ]
   }
  ],
  "sessions": [

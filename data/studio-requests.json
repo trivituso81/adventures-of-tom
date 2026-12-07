@@ -2309,6 +2309,234 @@
      "max": 0.04
     }
    ]
+  },
+  "batch-05": {
+   "title": "Batch 5: Tom's Star Baker, the 13 clips (Tom's approved sheets of 12-06 02:01; the 18 pictures of batch 4 were fitted and checked first)",
+   "card": "t-polish7-clips",
+   "cap": 2.34,
+   "jobs": [
+    {
+     "n": 1,
+     "step": "clips",
+     "name": "studio-tom-ss-jarout",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ss-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he brings the giant glass jar of sourdough starter from behind his back to his chest in both hands, tilted toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 2,
+     "step": "clips",
+     "name": "studio-tom-ss-fling",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ss-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ss-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms swing out toward the left edge at shoulder height, flinging the jar forward with its open mouth tipped toward the left edge, and he leans forward with a cringe grin, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Teeth bared in a cringe grin.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 3,
+     "step": "clips",
+     "name": "studio-tom-spb-panout",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-spb-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he brings the giant silver sheet pan with the cinnamon roll from behind his back up to his chest in both hands, tilted toward the viewer, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 4,
+     "step": "clips",
+     "name": "studio-tom-spb-slide",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-spb-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-spb-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he crouches and both hands push the sheet pan forward along the ground toward the left edge so it slides out of his hands and away off the left edge of the frame, then his far hand comes up beside his mouth in a stage whisper while his near hand stays open and empty, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 5,
+     "step": "clips",
+     "name": "studio-tom-spb-stand",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-spb-B.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he rises from the crouch, the hand at his mouth lowers, and he settles back into standing, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Lips pressed together the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 6,
+     "step": "clips",
+     "name": "studio-tom-pdw-hook",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-pdw-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he bends forward at the waist and his forward hand reaches down to waist height in front of him, fingers hooked as if on a latch handle, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 7,
+     "step": "clips",
+     "name": "studio-tom-pdw-tug",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-pdw-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-pdw-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his hooked hand gives one quick tug, he lets go, rocks back upright and clasps both hands together at his chest with his eyes squeezed shut, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Huge warm grin.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 8,
+     "step": "clips",
+     "name": "studio-tom-ptb-torchout",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ptb-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he brings the giant orange kitchen blowtorch from behind his back to his chest, held upright in both hands, nozzle toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 9,
+     "step": "clips",
+     "name": "studio-tom-ptb-squeeze",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-ptb-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-ptb-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands squeeze the trigger, the nozzle swings to point straight toward the left edge at chest height, and he braces and leans back with a huge beaming grin, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Huge beaming grin.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 10,
+     "step": "clips",
+     "name": "studio-tom-hdb-lidout",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-hdb-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he brings the heavy red cast-iron pot lid from behind his back and holds it level in front of him at waist height in both hands, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 11,
+     "step": "clips",
+     "name": "studio-tom-hdb-lidoff",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-hdb-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-hdb-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he heaves the lid up to beside his head on the side away from the left edge and leans back, gazing down toward the left edge with misty eyes and a big emotional grin, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Big emotional grin.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 12,
+     "step": "clips",
+     "name": "studio-tom-tts-reveal",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-idle-grey.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-tts-A.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms are thrown open wide at waist height, palms up, like a showman presenting something, with a massive sparkling-eyed grin, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "est": 0.12,
+     "max": 0.18
+    },
+    {
+     "n": 13,
+     "step": "clips",
+     "name": "studio-tom-tts-bow",
+     "rev": 1,
+     "first": {
+      "repo": "art/raw/stage/studio-tom-tts-A.png"
+     },
+     "last": {
+      "repo": "art/raw/stage/studio-tom-tts-B.png"
+     },
+     "duration": 1.5,
+     "seed": 1,
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he bows deeply from the waist with his arms swept low out to his sides, eyes squeezed shut, huge beaming grin, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Huge beaming grin.",
+     "est": 0.12,
+     "max": 0.18
+    }
+   ]
   }
  }
 }
