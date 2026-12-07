@@ -22169,7 +22169,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22268,14 +22268,17 @@
     {
      "d": "2026-12-07",
      "t": "Tom (12:28): \"go\". The face and prop lines of all six Gamer Geek sheets rewritten by E65 to E69 (polish6check2i); status back to draft. Waits on t-polish6-sheets."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Part shipped as polish6check2i: the six Gamer Geek sheets rewritten by Tom's notes: natural faces, real props"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "after": "t-polish6-sheets",
-   "waiting_on": "tom"
+   "after": "t-polish6-sheets"
   },
   {
    "id": "t-polish6-clips",
@@ -23517,20 +23520,10 @@
  ],
  "sessions": [
   {
-   "url": "https://claude.ai/code/session_01RXeukH1ZYXF8Ca9Rs4apUw",
-   "title": "Script Studio Stage 4: structured 4-step pipeline",
-   "first": "2026-12-07T12:12:47-08:00",
-   "last": "2026-12-07T12:12:47-08:00",
-   "tags": [],
-   "cards": [
-    "c-stage4pipe1"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-07T11:49:28-08:00",
+   "last": "2026-12-07T12:31:14-08:00",
    "tags": [
     "polish6check2a",
     "polish6check2b",
@@ -23539,10 +23532,21 @@
     "polish6check2e",
     "polish6check2f",
     "polish6check2g",
-    "polish6check2h"
+    "polish6check2h",
+    "polish6check2i"
    ],
    "cards": [
     "c-polish6-check2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukH1ZYXF8Ca9Rs4apUw",
+   "title": "Script Studio Stage 4: structured 4-step pipeline",
+   "first": "2026-12-07T12:12:47-08:00",
+   "last": "2026-12-07T12:12:47-08:00",
+   "tags": [],
+   "cards": [
+    "c-stage4pipe1"
    ]
   },
   {
@@ -28097,8 +28101,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "4577df4e09be0fe90c08817a9cc76bc0d913fc3d",
- "synced_at": "2026-12-07T20:13:05+00:00",
+ "synced": "d466d7fdb1955d17f8b3301424ab293fce300a7c",
+ "synced_at": "2026-12-07T20:31:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
