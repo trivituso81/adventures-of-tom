@@ -3,6 +3,7 @@
 Pure: lastnight(board_dict, night_key, tests) returns {'next', 'sections', 'news'}; tools/board_sync.py (R14) puts it on the card t-lastnight.
 Ran = cards the night shift started; Shipped = builds named in history lines dated that night; Tests = branch `night` tests/latest.json (may be None);
 Closed for you = cards the night QA closed; Needs you = Tom cards that appeared overnight; Starts used = n of max."""
+import json
 import datetime, re
 
 SHIP = re.compile(r'^(?:Shipped as|Part shipped as|Ran as) ([^\s:]+):? ?(.*)$')
@@ -37,7 +38,14 @@ def lastnight(B, key, tests=None):
             if m and c.get('lane') == 'claude' and c['id'] in {e['id'] for e in (night.get('log') or {}).get(key, [])}:
                 shipped.append('%s: %s' % (m.group(1), m.group(2).strip() or c['title']))
             if h.get('t', '').startswith('Checked by the night QA'): closed.append('%s: %s' % (c['title'], h['t'].split(':', 1)[-1].strip()))
-    needs = [_need(c) for c in B['cards'] if c['lane'] == 'tom' and c['col'] != 'done' and c['id'] != 't-lastnight' and (c.get('created') in days) and not c.get('fyi')]
+    need_cards = [c for c in B['cards'] if c['lane'] == 'tom' and c['col'] != 'done' and c['id'] != 't-lastnight' and (c.get('created') in days) and not c.get('fyi')]
+    needs = [_need(c) for c in need_cards]
+    # the card's Library links: a Needs-you line may send Tom to a Library, and board_check wants the link on this card too
+    links, seen = [], set()
+    for c in need_cards:
+        for l in c.get('links') or []:
+            k = json.dumps(l, sort_keys=True)
+            if isinstance(l, dict) and k not in seen: seen.add(k); links.append(l)
     tl = None
     if tests:
         bad = [t.get('id') for t in tests.get('failed', [])] if isinstance(tests.get('failed'), list) else []
@@ -48,4 +56,4 @@ def lastnight(B, key, tests=None):
             ('Limits of the night QA', [QA_LIMITS])]
     text = 'Night of %s. ' % key + ' '.join('%s: %s.' % (h, '; '.join(x).rstrip('.')) for h, x in secs)
     news = bool(ran or shipped or closed or needs)
-    return {'next': text[:1500], 'sections': secs, 'news': news}
+    return {'next': text[:1500], 'sections': secs, 'news': news, 'links': links}

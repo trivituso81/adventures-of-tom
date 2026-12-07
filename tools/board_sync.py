@@ -704,6 +704,7 @@ def r14_report(B, n, key, tests):
              'next': '', 'done': key, 'chat': {'url': '', 'opening': 'board'}, 'history': []}
         B.add(c)
     c['next'] = r['next']; c['sections'] = r['sections']; c['night_key'] = key
+    c['links'] = r.get('links') or []   # the Library links of the Needs-you cards, so the card passes board_check when a line names a Library
     if r['news']:
         c['col'] = 'up'; c.pop('done', None); c.pop('waiting_on', None)
         B.hist(c, 'Night of %s: %s' % (key, r['next'][:160])); c['history'] = c['history'][-10:]; B.say('Last night card rewritten')
