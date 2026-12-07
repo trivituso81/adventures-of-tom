@@ -22696,7 +22696,7 @@
   {
    "id": "t-polish7-pics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Star Baker: make 27 pictures (about $1.08)",
@@ -22710,7 +22710,7 @@
     "c-polishloop7"
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-06",
+   "changed": "2026-12-07",
    "studio": {
     "batch": "batch-04",
     "steps": [
@@ -22720,12 +22720,46 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "pictures",
-     "at": "2026-12-07T00:22:00Z",
+     "at": "2026-12-07T00:33:16Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47721852253",
-     "n": 27,
-     "est": 1.08
+     "made": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 1.08,
+     "cap": 1.19
     },
     "jobs": {
      "1": {
@@ -23414,8 +23448,17 @@
      "d": "2026-12-06",
      "t": "Tom approved in chat (16:20, 'Can you make the images? The board is not working for me'): Make the pictures (27 jobs, about $1.08, cap $1.19). The session saved the same request the button saves.",
      "at": "2026-12-07T00:21:10Z"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Studio run, make the pictures: made 27 jobs (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27). Booked about $1.08 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
-   ]
+   ],
+   "done": "2026-12-07"
   },
   {
    "id": "c-polishloop7",
