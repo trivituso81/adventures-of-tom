@@ -13,6 +13,10 @@ Decisions (one line each): saves made before this keep their Gemini defaults and
 
 Tests: `node tools/script-studio/stage4_test.mjs` (new, units), `python3 -I tools/script-studio/stage4_e2e_test.py` (new, 33 checks in the page with Anthropic mocked), plus the seven existing Script Studio tests updated for the new defaults; all pass and are in `tools/night/tests.json`. Also fixed first, as asked: `script_studio_read_test` was failing on main on a strict-mode locator (the test now matches exactly); nothing in the page changed for that. Full game test skipped: only Script Studio, its tests, docs and the board changed.
 
+## polish6check2k (2026-12-07): Tom's eye gets four new rules from the Cartridge Blow review
+
+E70 to E73 (Tom 13:14 to 13:37): split a picture the AI cannot make into parts (prop alone first, then as a reference); a prop that sends something at the enemy points its output end at the enemy; real props match the real object with original label art; nothing a fresh critic failed reaches Tom and the critic judges the whole picture. Look-check pictures stay unfiled (tools/shots is not committed). Full game test skipped: docs and tools/polish only.
+
 ## polish6check2j (2026-12-07): Tom approved the six rewritten Gamer Geek sheets
 
 Card c-polish6-check2, t-polish6-sheets (Tom 12:55: "ok i approve it"). The six sheets marked approved (by, when, his words). A look check of one picture per move is being made before the rest. No game file changed.

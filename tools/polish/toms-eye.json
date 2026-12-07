@@ -912,6 +912,54 @@
     "move": "Konami Code",
     "words": "konami code looks ok but i can see the floor pad prompt isnt orietned correctly for him to jump on"
    }
+  },
+  {
+   "id": "E70",
+   "line": "L8",
+   "check": "looked",
+   "rule": "When the model cannot make a picture after two tries, break it into smaller parts (the prop alone first, checked, then given to the model as a reference picture) and follow current best practice for consistent characters holding objects; never a third reworded prompt.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 13:14",
+    "move": "Cartridge Blow",
+    "words": "my philosophy with this is any time the AI cant generate what we need, to break it into smaller parts or determine best practice for animation consistent characters with objects"
+   }
+  },
+  {
+   "id": "E71",
+   "line": "L8",
+   "check": "looked",
+   "rule": "A prop that sends something at the enemy is held so its output end points at the enemy: the cartridge is held level in both hands, long side toward the enemy, he blows into the near end and the dust leaves the far end.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 13:23",
+    "move": "Cartridge Blow",
+    "words": "the key missing part is how tom's blow will result in dust hitting the enemy - currently the end of the cartridge faces tom . he instead should hold it in both hands if possible, and the blown in end should be facing up, so tom blows horizontally into the cartridge and the dust can come out of the other end"
+   }
+  },
+  {
+   "id": "E72",
+   "line": "L8",
+   "check": "looked",
+   "rule": "A real-world prop matches the real object's shape exactly with its sticker the right way up, painted in the game's look (label art is original, never a copied brand label).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 13:23",
+    "move": "Cartridge Blow",
+    "words": "cartridge needs to be regernated to match exactl the SNES original super mario brothers cartridge with the sticker facing the right way and the cartridge looking identical, transposed into my games visual identity"
+   }
+  },
+  {
+   "id": "E73",
+   "line": "L8",
+   "check": "looked",
+   "rule": "Nothing reaches Tom that a fresh critic failed, and the critic always judges the whole picture at the size Tom sees it, never only a crop; Claude never overrules a critic's FAIL with its own look.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 13:37",
+    "move": "Cartridge Blow",
+    "words": "im really struggling with you not properly checking. what can we do to improve this process"
+   }
   }
  ]
 }
