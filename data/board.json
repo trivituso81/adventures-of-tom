@@ -3168,16 +3168,12 @@
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-12-06. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Make the new easy-going Battle music: 1. Open ADMIN > MUSIC LIBRARY (or tap Open the Battle track on this card) and find the Battle card (the first Core loop after the Title Theme). It holds the new easy-going prompt: 118 BPM, bouncy bass, marimba and glockenspiel melody, clarinet and flute. 2. ... (full steps on the card); Star Baker: make 27 pictures (about $1.08): Tap the one button on this card, 'Make the pictures (27 pictures)', then tap it again to confirm (about $1.08, at most $1.19). These are the pictures your six approved Star Baker sheets ask for: 3 of you per move (the prop pose, the payoff pose, and its ... (full steps on the card); Gamer Geek: make 24 pictures again (about $0.96): Tap the one button on this card, 'Make the pictures (24 pictures)', then tap it again to confirm (about $0.96, at most $0.96). A fresh critic checked all 37 pictures against your six sheets: 13 passed, 24 missed (scores in claude/studio/batch-03.md). Each one ... (full steps on the card); Gamer Geek: make the 22 clips (about $2.64): Not yet: this card waits for c-polish6-check2 to check the remade pictures, and moves to Up next by itself when they pass. Then tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every ... (full steps on the card); Look at Grace gua",
+   "next": "Night of 2026-12-07. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Gamer Geek: redo the sheets by your notes, then the pictures: You looked at every picture and failed them. Your notes are now rules in Tom's eye (E65 to E69), and the two old rules that pushed this way (props at least half your height, faces as exaggerated caricatures) are reworded to match. Why it happened: the six ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
     {
      "d": "2026-11-26",
      "t": "Ended without shipping: the work in Tom's note (steps in Needs you lines) shipped on 2026-11-22; this is the nightly report card, so the stale prompt was removed to stop the night shift and START from starting it again.",
@@ -3214,10 +3210,14 @@
     {
      "d": "2026-12-06",
      "t": "Night of 2026-12-06: Night of 2026-12-06. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Make"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Night of 2026-12-07: Night of 2026-12-07. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Game"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-12-06",
+   "changed": "2026-12-07",
    "sections": [
     [
      "Ran",
@@ -3246,12 +3246,7 @@
     [
      "Needs you",
      [
-      "Make the new easy-going Battle music: 1. Open ADMIN > MUSIC LIBRARY (or tap Open the Battle track on this card) and find the Battle card (the first Core loop after the Title Theme). It holds the new easy-going prompt: 118 BPM, bouncy bass, marimba and glockenspiel melody, clarinet and flute. 2. ... (full steps on the card)",
-      "Star Baker: make 27 pictures (about $1.08): Tap the one button on this card, 'Make the pictures (27 pictures)', then tap it again to confirm (about $1.08, at most $1.19). These are the pictures your six approved Star Baker sheets ask for: 3 of you per move (the prop pose, the payoff pose, and its ... (full steps on the card)",
-      "Gamer Geek: make 24 pictures again (about $0.96): Tap the one button on this card, 'Make the pictures (24 pictures)', then tap it again to confirm (about $0.96, at most $0.96). A fresh critic checked all 37 pictures against your six sheets: 13 passed, 24 missed (scores in claude/studio/batch-03.md). Each one ... (full steps on the card)",
-      "Gamer Geek: make the 22 clips (about $2.64): Not yet: this card waits for c-polish6-check2 to check the remade pictures, and moves to Up next by itself when they pass. Then tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every ... (full steps on the card)",
-      "Look at Grace guarding in battle: Open the game, tap RELOAD on the title, and check the build chip says gracefit1 or later. Start a Battle Lab fight with Grace (ADMIN > BATTLE LAB > NEW BATTLE > NEW 1), choose Guard for her, then let a monster hit her. Look at: she should stay the same size ... (full steps on the card)",
-      "Stuck twice: Pick-Me-Up: animatic and staging for the pilot: Card c-pickmeup1 (Pick-Me-Up: animatic and staging for the pilot) stalled again after its one automatic rescue. The rescue started 10:00 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it."
+      "Gamer Geek: redo the sheets by your notes, then the pictures: You looked at every picture and failed them. Your notes are now rules in Tom's eye (E65 to E69), and the two old rules that pushed this way (props at least half your height, faces as exaggerated caricatures) are reworded to match. Why it happened: the six ... (full steps on the card)"
      ]
     ],
     [
@@ -3267,18 +3262,10 @@
      ]
     ]
    ],
-   "night_key": "2026-12-06",
+   "night_key": "2026-12-07",
    "tag": "t-lastnight",
    "after": "nothing for Tom: end",
-   "links": [
-    {
-     "to": "music",
-     "ids": [
-      "battle"
-     ],
-     "label": "Open the Battle track"
-    }
-   ]
+   "links": []
   },
   {
    "id": "c-night-clean",
@@ -23432,7 +23419,7 @@
    "id": "c-stage4pipe1",
    "tag": "stage4pipe1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "title": "Script Studio Stage 4: structured 4-step pipeline",
    "next": "Build the Stage 4 pipeline (micro-context slicer with two new reference files, 10-step Writer pass, expanded linter, clean-room Critic with Auto-Polish, prompt caching, Delivery Lens grouping, Inspect Payload telemetry) in tools/script-studio, with tests. First fix the night test script_studio_read_test if it still fails on main.",
@@ -23440,7 +23427,7 @@
    "changed": "2026-12-07",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukH1ZYXF8Ca9Rs4apUw",
     "opening": "\"i approve full rep access for: Read CLAUDE.md and claude/handoff-rules.md, then data/board.json. This is a new card: add c-stage4pipe1\""
    },
    "after": "t-stage4pipe-ch2",
@@ -23448,6 +23435,10 @@
     {
      "d": "2026-12-07",
      "t": "Tom asked (attached SPEC): upgrade Stage 4 Draft Scene and Rewrite Unlocked Lines in tools/script-studio into a 4-step pipeline (local micro-context, 10-step Writer on claude-opus-5-5, deterministic linter, clean-room Critic on claude-sonnet-5-5), with relationship-dynamics.md and delivery-lenses.json, prompt caching, grouped Delivery Lens and run telemetry. New card; started. Fix card c-nt-script-studio-read-test is checked first in the same session."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -23485,6 +23476,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukH1ZYXF8Ca9Rs4apUw",
+   "title": "Script Studio Stage 4: structured 4-step pipeline",
+   "first": "2026-12-07T12:12:47-08:00",
+   "last": "2026-12-07T12:12:47-08:00",
+   "tags": [],
+   "cards": [
+    "c-stage4pipe1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -28056,8 +28057,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "54449e69260bf1bc886cdbeef2aa7627ae9f4106",
- "synced_at": "2026-12-07T19:52:21+00:00",
+ "synced": "4577df4e09be0fe90c08817a9cc76bc0d913fc3d",
+ "synced_at": "2026-12-07T20:13:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -28334,6 +28335,6 @@
     }
    ]
   },
-  "reported": "2026-12-06"
+  "reported": "2026-12-07"
  }
 }
