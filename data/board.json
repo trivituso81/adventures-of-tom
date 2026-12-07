@@ -3481,13 +3481,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
    "changed": "2026-12-06",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukCpjKCx4Vy2jU3wYHx",
+    "url": "",
     "opening": "not started"
    },
    "nightly": true,
@@ -3577,6 +3577,10 @@
     {
      "d": "2026-12-06",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
    "prompt": {
@@ -3591,8 +3595,7 @@
    "last_run": {
     "date": "2026-12-01",
     "build": ""
-   },
-   "started_at": "2026-12-07T07:00:58+00:00"
+   }
   },
   {
    "id": "c-night-qa",
@@ -14410,7 +14413,7 @@
    "id": "c-nt-closeup-ch4-story-test",
    "tag": "ntfix-closeup-ch4-story-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:closeup_ch4_story_test",
    "theme": "Tools",
@@ -14419,7 +14422,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukEB4DEiFECKSPcHwL2",
     "opening": "not started"
    },
    "history": [
@@ -14439,6 +14442,14 @@
     {
      "d": "2026-12-06",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -14450,7 +14461,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-closeup-ch4-story-test in data/board.json with its history. Your first push is the commit board: start c-nt-closeup-ch4-story-test.\n\nThe night test run (tools/night/tests.json) found that the test closeup_ch4_story_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/closeup_ch4_story_test.py\n\nLast lines of its output:\nok   portrait: op registered\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/closeup_ch4_story_test.py\", line 33, in (module)\n    ok=pg.wait_for_function(\"()=)closeup.active&&closeup.reveal&&!dialog.active\",timeout=6000) is not None\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 21268, in wait_for_function\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-closeup-ch4-story-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-07T07:59:53+00:00"
   },
   {
    "id": "c-nt-dashboard-test",
@@ -25866,7 +25878,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -25905,13 +25917,16 @@
     {
      "d": "2026-12-06",
      "t": "Part shipped work (polish6check2a): the 24 rev 2 pictures fitted (feet row 1102, 0 pixels changed below the leg lock or outside each mouth box) and scored with the 6 Buzzy ones by a fresh critic: 13 of 29 at 7 or more. Filed kc-A, kc-A2, cc-B and cc-B2 (the Buzzy one); the Konami Code clip sources are complete. STOPPED by the stop-loss: cb-P (three tries, two models: the cartridge never reaches his lips), ct-S and sg-S (prop smaller than in the next picture), sg-B (no pivot), ho-B (no flat slam), the wave (no fine static). Cause: an edit of a picture that already holds a prop keeps it and adds the change as a new thing (cc-A stacked two controllers, cb-P added a stick). Record and scores: claude/studio/batch-03.md, Round 2. t-polish6-clips stays closed. Nothing paid by this session on fal."
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Part shipped as polish6check2a: Gamer Geek's remade pictures checked: 13 of 29 pass, stopped on the ones that missed twice"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
     "opening": "unknown"
    },
-   "waiting_on": "tom",
    "after": "t-polish6-fix"
   },
   {
@@ -26923,8 +26938,10 @@
    "url": "https://claude.ai/code/session_01RXeukEUkaWYXuKWYerGBko",
    "title": "Gamer Geek: check the 24 remade pictures",
    "first": "2026-12-06T23:03:18-08:00",
-   "last": "2026-12-06T23:03:18-08:00",
-   "tags": [],
+   "last": "2026-12-06T23:59:37-08:00",
+   "tags": [
+    "polish6check2a"
+   ],
    "cards": [
     "c-polish6-check2"
    ]
@@ -31385,18 +31402,6 @@
    "cards": [
     "c-b3s22ch18"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDnTfUvQ6vBDjG5Rpt",
-   "title": "Merge 1 new voice take",
-   "first": "2026-11-23T07:46:40Z",
-   "last": "2026-11-23T07:47:56Z",
-   "tags": [
-    "takes-2026-11-23"
-   ],
-   "cards": [
-    "c-takes-38383a"
-   ]
   }
  ],
  "seen": {
@@ -31550,8 +31555,8 @@
    "takes/20261206T005227-0fs/state.json"
   ]
  },
- "synced": "ef8a30fe31957b70824e3262d8410cfb212a4e6f",
- "synced_at": "2026-12-07T07:03:31+00:00",
+ "synced": "73422e76072dee7b0cfcd5231abc34f778bd57a5",
+ "synced_at": "2026-12-07T07:59:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -31805,6 +31810,11 @@
      "id": "c-night-clean",
      "at": "2026-12-07T07:00:58+00:00",
      "kind": "standing"
+    },
+    {
+     "id": "c-nt-closeup-ch4-story-test",
+     "at": "2026-12-07T07:59:53+00:00",
+     "kind": "fix"
     }
    ]
   },
