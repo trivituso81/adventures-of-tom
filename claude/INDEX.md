@@ -831,7 +831,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | enemy-sheets.md | Enemy animation sheets: what Tom sends and what to do with it (2026-10-29) | 2026-10-29 |
 | family-lab-feedback.md | Family Move Lab feedback, ROUND 2 (Tom, 27 Oct 2026, 3pm): BUILD THESE NEXT | 2026-12-07 |
 | flight-makeover.md | Flight makeover (Long Island <-> Los Angeles), prompts sent 2026-10-30 | 2026-10-30 |
-| gamemap-plan.md | Game Map: the big-picture view above the board (card c-gamemap1) |  |
+| gamemap-plan.md | Game Map: the big-picture view above the board (card c-gamemap1) | 2026-12-07 |
 | gemini-ch1-feedback-closeout.md | The Adventures of Tom: what happened to your chapter 1 test report | 2026-12-07 |
 | grands3d-house.md | Deedee and Boppy's house (map `grands`), clear paths and 3D (`grands3d`, 2026-11-01) | 2026-11-01 |
 | grump-hollow-lettering.md | Grump Hollow: painted lettering pass (written 2026-10-30, revised 16:15) | 2026-10-30 |

@@ -1,3 +1,55 @@
+## gamemap1 (2026-12-07): Game Map: ADMIN > GAME MAP shows seven pillars with progress, and a board of threads with a limit of 4 Active
+
+Tom (card c-gamemap1, plan `claude/gamemap-plan.md`): "the Kanban board ... doesn't quite cover another need I have ... the bigger topics that I have going on". Built section 2 of the plan, not redesigned.
+
+- `data/gamemap.json`: 7 pillars (Tools has no percent), 37 parts, 164 threads, five-step ladders per part type (chapter, animation, standard poses, victory stances, general).
+- `gamemap.html`: pillar bars that open into parts and threads, a thread kanban (Active n of 4, Backlog, Paused, Done, pillar filter, Backlog shows only threads with open board cards unless asked), thread sheet with the ladder, status taps and its board cards (each links to its card), the limit-of-4 chooser (pause one, saved in one commit), Quiet flag, Tools strip. Saves like the board (sha, 409 retry, blob fallback over 1 MiB). Linked from the board header (Map), Admin (Game Map) and every Dashboard Change page menu.
+- Board field `thread`: `tools/board_check.py` accepts a known id and refuses an unknown one (a fault in the map file itself only warns in `--changed` mode, so it never blocks a card move). Seeded on all 376 open and Done-since-11-30 cards (every open card and every Done card of the last 7 days, 0 left over; `tools/gamemap_check.py`). Rule added to CLAUDE.md and `claude/handoff-rules.md` (repo and Project copy); facts in `docs/GAMEMAP.md`.
+- Tom: Gamer Geek (stage 1) and Tom: Star Baker (stage 2) start Active; Star Baker shows Quiet because its card is Stuck twice.
+- Tests: `python3 tools/gamemap_test.py` (rollup maths, Quiet, limit, unknown thread, saves through the stub, pictures, Dashboard menu), `python3 tools/board_test.py /tmp/board`, `python3 tools/board_check.py`, `python3 tools/board_shots.py` (the header with the Map button stays one row at 382). This is a board and tools push: `tools/smoke.py` skipped under the Battle Guide and board rule. `python3 tools/dashboard_test.py` fails the same way on the untouched main (the dash3 jump check and a `STORY is not defined` crash in the game frame), so it is not caused by this build.
+
+Starting stages (my estimate from claude/animation-studio.md section 8, claude/build-plan.md and the repo; each thread's reason is in its `est`; Tom corrects any by a tap):
+
+| Part | Stage of each thread |
+|---|---|
+| Story > Core (premise, themes, moral, arcs) | stage 2: Core story: premise, themes, moral, arcs |
+| Story > Structure (Part 1 and Part 2 chapter map) | stage 2: Structure: Part 1 and Part 2 chapter map |
+| Story > Chapters | stage 1: 17 threads (Chapter 4: Backlot Bedlam ... Chapter 20: The Forever Engine & The Open Sky); stage 3: Chapter 1: Muffin to See Here, Chapter 2: Smog on 2nd Avenue, Chapter 3: Paces & Peppers, Nine Scoops (bonus chapter) |
+| Battle > Rules (spec v12.1) | stage 1: Balance and bestiary; stage 2: Timeline and turns, Vibes and Ranks, Bonds and combos, Statuses, KO and Pick-Me-Up, Battle 3 in every story fight |
+| Battle > Screen design | stage 3: Battle screen look and layout, Deck and radial ability menu, HUD: party cards and enemy bars, Turn bar, Victory and level-up card, Capstone banner and cut-ins |
+| Battle > Animations | stage 0: 24 threads (Grace: Squishy Collector ... Olivia: Rope Champ); stage 1: Tom: Gamer Geek; stage 2: Tom: Frequent Flier, Tom: Star Baker; stage 3: Rose: Candy Crusher, Rose: Lamby Lover, Rose: Prankster |
+| Battle > Standard poses (idle, run, hit, dodge, guard, KO) | stage -: Standard poses: shared rules (guard, idle, size); stage 0: Nara: standard poses; stage 2: 9 threads (Tom: standard poses ... Olivia: standard poses) |
+| Battle > Victory stances | stage -: Victory stances: shared (all nine); stage 2: 9 threads (Tom: Arms Folded ... Olivia: Arms Folded) |
+| Cast > Tom | stage 3: Tom: hero, walk, feelings, talk, voice |
+| Cast > TNB | stage 2: TNB: hero, walk, feelings, talk, voice |
+| Cast > Grace | stage 2: Grace: hero, walk, feelings, talk, voice |
+| Cast > Rose | stage 2: Rose: hero, walk, feelings, talk, voice |
+| Cast > Amy | stage 2: Amy: hero, walk, feelings, talk, voice |
+| Cast > Justin | stage 2: Justin: hero, walk, feelings, talk, voice |
+| Cast > Deedee | stage 2: Deedee: hero, walk, feelings, talk, voice |
+| Cast > Boppy | stage 2: Boppy: hero, walk, feelings, talk, voice |
+| Cast > Olivia | stage 2: Olivia: hero, walk, feelings, talk, voice |
+| Cast > Nara | stage 2: Nara: hero, walk, feelings, talk, voice |
+| Cast > Michael | stage 2: Michael: hero, walk, feelings, talk, voice |
+| Cast > Jojo | stage 2: Jojo: hero, walk, feelings, talk, voice |
+| Cast > Aunt Ellie | stage 2: Aunt Ellie: hero, walk, feelings, talk, voice |
+| Cast > Ms Cathy | stage 1: Ms Cathy: hero, walk, feelings, talk, voice |
+| Cast > Bobby | stage 1: Bobby: hero, walk, feelings, talk, voice |
+| Cast > Ilan | stage 1: Ilan: hero, walk, feelings, talk, voice |
+| Cast > Shared cast work | stage -: Hero paintings, pose sizes and listening poses (several people) |
+| World > Long Island areas | stage 2: Rivituso Row, Cattail Pier, Whispering Marsh, Sundial Hollow, Long Island Elementary yard; stage 3: The Square, Grump Hollow |
+| World > Los Angeles areas | stage 2: Downtown LA, Jefferson Park, Griffith Park, Oak Park and the backlot |
+| World > Part 2 places | stage 2: Part 2 set pieces: airport gates, dome, concourse, dead-letter office |
+| World > Rooms | stage 2: Long Island shop interiors, Homes: Amy's, Aunt Ellie's, Tom's house and suite, Los Angeles interiors (cafes, lofts, cinema, tower, Casa), School interiors (cafetorium, stacks, classrooms) |
+| World > Monsters | stage 2: Monsters, chapters 1 to 5, Monsters, chapters 6 to 10, Monsters, chapters 11 to 15, Monsters, chapters 16 to 20 |
+| Sound > Voice | stage 2: 22 threads (Voice: chapter 1 ... Voice: battle lines and hit sounds) |
+| Sound > Music | stage 2: Music: core tracks (title, battle, boss), Music: Long Island, Music: Los Angeles, Music: Nine Scoops |
+| Sound > Sound effects | stage 2: Sound effects (battle and story) |
+| Game Shell > Menus | stage 3: Main menu book (Family, Vibes, Gear, Bag, System) |
+| Game Shell > Saves and title | stage 2: Saves, title screen and welcome page |
+| Game Shell > Onboarding (Chester) | stage 0: Chester tutorial overlay |
+| Tools > Tools | no stage (11 tools) |
+
 ## stage4pipe1 (2026-12-07): Script Studio Stage 4 is a four step pipeline: a structured Writer pass, a stricter linter, and a clean-room Showrunner Critic that polishes by default
 
 Tom (card c-stage4pipe1): upgrade Stage 4 (Draft Scene and Rewrite Unlocked Lines) to the spec. What changed, in the order a scene now runs:

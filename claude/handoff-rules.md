@@ -63,6 +63,8 @@ Between 11 pm and 3 am Los Angeles time the board job starts queued cards on Son
 
 ## A session that stops without shipping (attn1, 2026-11-20)
 
+- **Game Map thread (gamemap1, 2026-12-07).** A session that adds a board card sets `thread` to the id of the thread in `data/gamemap.json` it belongs to (Tools cards to a Tools thread) when one fits; a card with no fitting thread leaves it out. `board_check.py` refuses an id that is not on the map. A session never changes a thread's `stage` or `status`: those are Tom's taps on ADMIN > GAME MAP. Facts: docs/GAMEMAP.md.
+
 If a session stops without shipping its card, its last push must do one of two things: move the card to Queued behind a Tom card it creates (one action, with its ask), or write a history line containing "ended without shipping" with the reason. The board job rescues a card that goes quiet anyway (one automatic Sonnet 5.5 medium session per card, 4 a day, then a "Stuck twice" card for Tom): claude/attn-plan.md, claude/next-addendum-attn1.md. `tools/board_check.py` cannot see this rule, so the rescue is the backstop.
 
 ## How the before-steps are written (added 2026-11-18 15:13)

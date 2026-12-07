@@ -43,6 +43,10 @@ _bp = os.environ.get('STUB_BOARD') or os.path.join(os.path.dirname(os.path.abspa
 if os.path.exists(_bp):   # board1: the Board page saves data/board.json the same way
     _b = base64.b64encode(open(_bp, 'rb').read()).decode()
     FILES['data/board.json'] = {'sha': 'seedboard', 'content': '\n'.join(_b[i:i + 60] for i in range(0, len(_b), 60))}
+_gp = os.environ.get('STUB_GAMEMAP') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'gamemap.json')   # gamemap1: the Game Map page saves data/gamemap.json the same way (STUB_GAMEMAP: a test map)
+if os.path.exists(_gp):
+    _b = base64.b64encode(open(_gp, 'rb').read()).decode()
+    FILES['data/gamemap.json'] = {'sha': 'seedgamemap', 'content': '\n'.join(_b[i:i + 60] for i in range(0, len(_b), 60))}
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def _send(self, code, obj=None):

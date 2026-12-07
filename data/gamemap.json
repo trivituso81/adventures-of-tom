@@ -1,0 +1,1768 @@
+{
+ "version": 1,
+ "about": "The Game Map (card c-gamemap1, plan claude/gamemap-plan.md). Four levels: pillar, part, thread, task. A thread carries a status (backlog, active, paused, done) and a stage 0 to 4 that Tom sets by tap; a board card links to a thread with its `thread` field. by: claude means the stage is Claude's estimate from the repo until Tom taps it.",
+ "limit": 4,
+ "quiet_hours": 48,
+ "steps": {
+  "chapter": [
+   "Not started",
+   "Outlined (Story Break, Step Outline)",
+   "Scripted (Script Draft, Polish)",
+   "Built in the game",
+   "Played and final"
+  ],
+  "anim": [
+   "Not started",
+   "Sheets approved",
+   "Pictures and clips made",
+   "Wired, polish loop passed",
+   "On Tom's reel, final"
+  ],
+  "std": [
+   "Not started",
+   "Clips made",
+   "In the game",
+   "Checked in a fight",
+   "Final"
+  ],
+  "vic": [
+   "Not started",
+   "Sheet written",
+   "Sheet approved",
+   "Video made and in the game",
+   "Final"
+  ],
+  "gen": [
+   "Not started",
+   "Designed",
+   "Built",
+   "Polished",
+   "Final"
+  ]
+ },
+ "pillars": [
+  {
+   "id": "story",
+   "name": "Story",
+   "pct": true
+  },
+  {
+   "id": "battle",
+   "name": "Battle",
+   "pct": true
+  },
+  {
+   "id": "cast",
+   "name": "Cast",
+   "pct": true
+  },
+  {
+   "id": "world",
+   "name": "World",
+   "pct": true
+  },
+  {
+   "id": "sound",
+   "name": "Sound",
+   "pct": true
+  },
+  {
+   "id": "shell",
+   "name": "Game Shell",
+   "pct": true
+  },
+  {
+   "id": "tools",
+   "name": "Tools",
+   "pct": false
+  }
+ ],
+ "parts": [
+  {
+   "id": "story-core",
+   "pillar": "story",
+   "name": "Core (premise, themes, moral, arcs)",
+   "steps": "gen"
+  },
+  {
+   "id": "story-structure",
+   "pillar": "story",
+   "name": "Structure (Part 1 and Part 2 chapter map)",
+   "steps": "gen"
+  },
+  {
+   "id": "story-chapters",
+   "pillar": "story",
+   "name": "Chapters",
+   "steps": "chapter"
+  },
+  {
+   "id": "battle-rules",
+   "pillar": "battle",
+   "name": "Rules (spec v12.1)",
+   "steps": "gen"
+  },
+  {
+   "id": "battle-screen",
+   "pillar": "battle",
+   "name": "Screen design",
+   "steps": "gen"
+  },
+  {
+   "id": "battle-anim",
+   "pillar": "battle",
+   "name": "Animations",
+   "steps": "anim"
+  },
+  {
+   "id": "battle-std",
+   "pillar": "battle",
+   "name": "Standard poses (idle, run, hit, dodge, guard, KO)",
+   "steps": "std"
+  },
+  {
+   "id": "battle-vic",
+   "pillar": "battle",
+   "name": "Victory stances",
+   "steps": "vic"
+  },
+  {
+   "id": "cast-tom",
+   "pillar": "cast",
+   "name": "Tom",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-tnb",
+   "pillar": "cast",
+   "name": "TNB",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-grace",
+   "pillar": "cast",
+   "name": "Grace",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-rose",
+   "pillar": "cast",
+   "name": "Rose",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-amy",
+   "pillar": "cast",
+   "name": "Amy",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-justin",
+   "pillar": "cast",
+   "name": "Justin",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-deedee",
+   "pillar": "cast",
+   "name": "Deedee",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-boppy",
+   "pillar": "cast",
+   "name": "Boppy",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-olivia",
+   "pillar": "cast",
+   "name": "Olivia",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-nara",
+   "pillar": "cast",
+   "name": "Nara",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-michael",
+   "pillar": "cast",
+   "name": "Michael",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-jojo",
+   "pillar": "cast",
+   "name": "Jojo",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-ellie",
+   "pillar": "cast",
+   "name": "Aunt Ellie",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-cathy",
+   "pillar": "cast",
+   "name": "Ms Cathy",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-bobby",
+   "pillar": "cast",
+   "name": "Bobby",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-ilan",
+   "pillar": "cast",
+   "name": "Ilan",
+   "steps": "gen"
+  },
+  {
+   "id": "cast-shared",
+   "pillar": "cast",
+   "name": "Shared cast work",
+   "steps": "gen"
+  },
+  {
+   "id": "world-li",
+   "pillar": "world",
+   "name": "Long Island areas",
+   "steps": "gen"
+  },
+  {
+   "id": "world-la",
+   "pillar": "world",
+   "name": "Los Angeles areas",
+   "steps": "gen"
+  },
+  {
+   "id": "world-p2",
+   "pillar": "world",
+   "name": "Part 2 places",
+   "steps": "gen"
+  },
+  {
+   "id": "world-rooms",
+   "pillar": "world",
+   "name": "Rooms",
+   "steps": "gen"
+  },
+  {
+   "id": "world-monsters",
+   "pillar": "world",
+   "name": "Monsters",
+   "steps": "gen"
+  },
+  {
+   "id": "sound-voice",
+   "pillar": "sound",
+   "name": "Voice",
+   "steps": "gen"
+  },
+  {
+   "id": "sound-music",
+   "pillar": "sound",
+   "name": "Music",
+   "steps": "gen"
+  },
+  {
+   "id": "sound-sfx",
+   "pillar": "sound",
+   "name": "Sound effects",
+   "steps": "gen"
+  },
+  {
+   "id": "shell-menus",
+   "pillar": "shell",
+   "name": "Menus",
+   "steps": "gen"
+  },
+  {
+   "id": "shell-saves",
+   "pillar": "shell",
+   "name": "Saves and title",
+   "steps": "gen"
+  },
+  {
+   "id": "shell-onboarding",
+   "pillar": "shell",
+   "name": "Onboarding (Chester)",
+   "steps": "gen"
+  },
+  {
+   "id": "tools",
+   "pillar": "tools",
+   "name": "Tools",
+   "steps": "gen"
+  }
+ ],
+ "threads": [
+  {
+   "id": "story-core",
+   "part": "story-core",
+   "name": "Core story: premise, themes, moral, arcs",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Written in claude/story-bible.md and built into Part 1 and Part 2; Tom reopened it on 12-03 with three new story documents (ch1redraft).",
+   "by": "claude"
+  },
+  {
+   "id": "story-structure",
+   "part": "story-structure",
+   "name": "Structure: Part 1 and Part 2 chapter map",
+   "status": "backlog",
+   "stage": 2,
+   "est": "20 chapters in two Parts plus Nine Scoops are built (claude/build-plan.md status board); Tom wants chapters 4 to 20 rewritten so the structure is fully in place (12-01).",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch01",
+   "part": "story-chapters",
+   "name": "Chapter 1: Muffin to See Here",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Stage 3: rebuilt to the locked script 11-17 (ch1rebuild1); a draft 3 trial script waits for Tom to read (ch1redraft); Tom has not signed it off.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch02",
+   "part": "story-chapters",
+   "name": "Chapter 2: Smog on 2nd Avenue",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Stage 3: built to the locked script 11-13 (ch2build1); Tom has not played it (t-ch2play).",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch03",
+   "part": "story-chapters",
+   "name": "Chapter 3: Paces & Peppers",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Stage 3: built to the locked script 11-13 (ch3build1); Tom has not played it.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch04",
+   "part": "story-chapters",
+   "name": "Chapter 4: Backlot Bedlam",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built 11-14 (ch4build1)). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch05",
+   "part": "story-chapters",
+   "name": "Chapter 5: Parent-Teacher Conference of Doom",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built 11-14 (ch5build1)). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch06",
+   "part": "story-chapters",
+   "name": "Chapter 6: The Great Squirrel Conspiracy",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built, claude/story-ch06). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch07",
+   "part": "story-chapters",
+   "name": "Chapter 7: The Whispering Stacks",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built, claude/story-ch07). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch08",
+   "part": "story-chapters",
+   "name": "Chapter 8: Feast on Jefferson Park",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built, claude/story-ch08). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch09",
+   "part": "story-chapters",
+   "name": "Chapter 9: The Moon Club Invitation",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built, claude/story-ch09). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch10",
+   "part": "story-chapters",
+   "name": "Chapter 10: Boarding Group Zero",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built, claude/story-ch10). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch11",
+   "part": "story-chapters",
+   "name": "Chapter 11: The Layover Between Worlds",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C11-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch12",
+   "part": "story-chapters",
+   "name": "Chapter 12: Welcome to Jefferson Park, Girls",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C12-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch13",
+   "part": "story-chapters",
+   "name": "Chapter 13: The Subway Beneath the Sea of Clouds",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C13-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch14",
+   "part": "story-chapters",
+   "name": "Chapter 14: The Rikers Wall of Rivituso Row",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C14-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch15",
+   "part": "story-chapters",
+   "name": "Chapter 15: The Eight-Seat Dinner Table",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C15-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch16",
+   "part": "story-chapters",
+   "name": "Chapter 16: The Amber Eclipse",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C16-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch17",
+   "part": "story-chapters",
+   "name": "Chapter 17: Ascent of the Glass Tower",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C17-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch18",
+   "part": "story-chapters",
+   "name": "Chapter 18: No Touching, Please.",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C18-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch19",
+   "part": "story-chapters",
+   "name": "Chapter 19: The Unsent Dead-Letter Office.",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C19-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ch20",
+   "part": "story-chapters",
+   "name": "Chapter 20: The Forever Engine & The Open Sky",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Stage 1: the old script is built in the game (built Oct 2026, docs/C20-DONE.md). Tom decided on 12-01 to write chapters 4 to 20 again and the rewrite has not started, so Story Break and Step Outline are next.",
+   "by": "claude"
+  },
+  {
+   "id": "story-ns",
+   "part": "story-chapters",
+   "name": "Nine Scoops (bonus chapter)",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Built (data/bonus-nine-scoops.js, claude/bonus-chapter-nine-scoops.md); Tom has not played it on the new battle (t-milestonee).",
+   "by": "claude"
+  },
+  {
+   "id": "rules-timeline",
+   "part": "battle-rules",
+   "name": "Timeline and turns",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Battle 3 timeline turns run every story fight; Tom still has the milestone plays open (t-milestonec, t-milestoned, t-milestonee).",
+   "by": "claude"
+  },
+  {
+   "id": "rules-vibes",
+   "part": "battle-rules",
+   "name": "Vibes and Ranks",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Vibes, Ranks, Quirks and the Vibes screen are built (stages 5b, 9c, 19; learnup1); the v12.1 chapter gates and Tom's checks are open (t-v12milestone).",
+   "by": "claude"
+  },
+  {
+   "id": "rules-bonds",
+   "part": "battle-rules",
+   "name": "Bonds and combos",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Stage E built 12-04 (Bonds, Combo Attack, riders, aura); the combo calls (c-note-combos-calls) and Tom's milestone check are open.",
+   "by": "claude"
+  },
+  {
+   "id": "rules-status",
+   "part": "battle-rules",
+   "name": "Statuses, KO and Pick-Me-Up",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Statuses built in data/b3-status.js; the Pick-Me-Up pilot staging is stuck (c-pickmeup1).",
+   "by": "claude"
+  },
+  {
+   "id": "rules-balance",
+   "part": "battle-rules",
+   "name": "Balance and bestiary",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Designed (bestiary-v10.1, damage-balance); Tom deferred all bestiary and balance work until after the chapter rewrite (12-03).",
+   "by": "claude"
+  },
+  {
+   "id": "rules-rollout",
+   "part": "battle-rules",
+   "name": "Battle 3 in every story fight",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Chapters 2 to 20 and the bonus chapter are switched to Battle 3 (stages 17 to 22); removing the old engine (23c to 23e) and Tom's chapter plays are open.",
+   "by": "claude"
+  },
+  {
+   "id": "scr-style",
+   "part": "battle-screen",
+   "name": "Battle screen look and layout",
+   "status": "backlog",
+   "stage": 3,
+   "est": "The storybook screen, row layout, sizes and HD backgrounds are in the game; Tom's Duo checks are open (t-b3storyplay, t-bghdplay, t-b3famsize-play).",
+   "by": "claude"
+  },
+  {
+   "id": "scr-deck",
+   "part": "battle-screen",
+   "name": "Deck and radial ability menu",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Radial menu, command pills, Items and Double Team screens are built in the story fights (c-radialstory1); Tom's play checks are open.",
+   "by": "claude"
+  },
+  {
+   "id": "scr-hud",
+   "part": "battle-screen",
+   "name": "HUD: party cards and enemy bars",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Party cards, enemy HUD v2 and boss bars are built (c-herocards1, c-enemyhud2, c-hudboss1); Tom's Duo look is open (t-hudboss1-play).",
+   "by": "claude"
+  },
+  {
+   "id": "scr-turnbar",
+   "part": "battle-screen",
+   "name": "Turn bar",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Turn bar v2 built 12-05 (c-turnbar2); no open check card.",
+   "by": "claude"
+  },
+  {
+   "id": "scr-victory",
+   "part": "battle-screen",
+   "name": "Victory and level-up card",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Victory card, item and learned-move lines, level-up turns built (levelup1, levelup2, winitem1, learnup1); Tom's play checks are open.",
+   "by": "claude"
+  },
+  {
+   "id": "scr-capbanner",
+   "part": "battle-screen",
+   "name": "Capstone banner and cut-ins",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Every Capstone has the 1.5 s banner (capbanner, fix-capbanner-look); Tom's look is open (t-capbanner-look).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-tom-1",
+   "part": "battle-anim",
+   "name": "Tom: Frequent Flier",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Reserve Card Flex played and approved 12-04; the other five are wired but the polish loop stopped with lowest scores 3 to 6 (animation-studio.md section 8); c-polishloop5 waits.",
+   "by": "claude"
+  },
+  {
+   "id": "anim-tom-2",
+   "part": "battle-anim",
+   "name": "Tom: Gamer Geek",
+   "status": "active",
+   "stage": 1,
+   "est": "Six sheets approved 12-07 (t-polish6-sheets); pictures remade several times, 22 clips not made yet (t-polish6-clips).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-tom-3",
+   "part": "battle-anim",
+   "name": "Tom: Star Baker",
+   "status": "active",
+   "stage": 2,
+   "est": "Sheets approved 12-06, 27 pictures and 13 clips made 12-07; checks, cut-outs, wiring and the loop remain and c-polishloop7 is stuck.",
+   "by": "claude"
+  },
+  {
+   "id": "anim-grace-1",
+   "part": "battle-anim",
+   "name": "Grace: Squishy Collector",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero). Grace has eleven moves with only a filler prompt.",
+   "by": "claude"
+  },
+  {
+   "id": "anim-grace-2",
+   "part": "battle-anim",
+   "name": "Grace: Craft Artist",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-grace-3",
+   "part": "battle-anim",
+   "name": "Grace: Stage Performer",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-rose-1",
+   "part": "battle-anim",
+   "name": "Rose: Candy Crusher",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Lollipop Whack, Nerds Toss, Chocolate Sharesies and Ice Cream Fling are in the game; Tom played Ice Cream Fling and Sharesies 12-06; capstone banner look open.",
+   "by": "claude"
+  },
+  {
+   "id": "anim-rose-2",
+   "part": "battle-anim",
+   "name": "Rose: Lamby Lover",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Lamby Bop, Lamby Launch, Fort Lamby and the Group Hug are in the game from Tom's own clips; his look checks are open (t-lambyplay, t-lambyplay2, t-lambyhug3play).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-rose-3",
+   "part": "battle-anim",
+   "name": "Rose: Prankster",
+   "status": "backlog",
+   "stage": 3,
+   "est": "The four Prankster moves are in the game; Tom watched them 12-06; the Whoopee Trap play check is open (t-whoopeeplay).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-deedee-1",
+   "part": "battle-anim",
+   "name": "Deedee: Registered Nut",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-deedee-2",
+   "part": "battle-anim",
+   "name": "Deedee: Neat Freak",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-deedee-3",
+   "part": "battle-anim",
+   "name": "Deedee: Home Cook",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-tnb-1",
+   "part": "battle-anim",
+   "name": "TNB: Ceramicist",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-tnb-2",
+   "part": "battle-anim",
+   "name": "TNB: Longboarder",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-tnb-3",
+   "part": "battle-anim",
+   "name": "TNB: Pizza King",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-nara-1",
+   "part": "battle-anim",
+   "name": "Nara: Attached Pup",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-nara-2",
+   "part": "battle-anim",
+   "name": "Nara: Guard Dog",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-nara-3",
+   "part": "battle-anim",
+   "name": "Nara: Picky Princess",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-boppy-1",
+   "part": "battle-anim",
+   "name": "Boppy: The Dep",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-boppy-2",
+   "part": "battle-anim",
+   "name": "Boppy: Pepper Boss",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-boppy-3",
+   "part": "battle-anim",
+   "name": "Boppy: Boat Angler",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-amy-1",
+   "part": "battle-anim",
+   "name": "Amy: Classroom Boss",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-amy-2",
+   "part": "battle-anim",
+   "name": "Amy: Fitness Queen",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-amy-3",
+   "part": "battle-anim",
+   "name": "Amy: SuperMom",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-justin-1",
+   "part": "battle-anim",
+   "name": "Justin: Basement Boss",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-justin-2",
+   "part": "battle-anim",
+   "name": "Justin: Live Wire",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-justin-3",
+   "part": "battle-anim",
+   "name": "Justin: Armchair Ref",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-olivia-1",
+   "part": "battle-anim",
+   "name": "Olivia: News Anchor",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-olivia-2",
+   "part": "battle-anim",
+   "name": "Olivia: Working Mom",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "anim-olivia-3",
+   "part": "battle-anim",
+   "name": "Olivia: Rope Champ",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Old clips only or none; not started in the studio process (animation-studio.md section 8: everyone but Tom has not been made on the new hero).",
+   "by": "claude"
+  },
+  {
+   "id": "std-tom",
+   "part": "battle-std",
+   "name": "Tom: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-grace",
+   "part": "battle-std",
+   "name": "Grace: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-rose",
+   "part": "battle-std",
+   "name": "Rose: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-deedee",
+   "part": "battle-std",
+   "name": "Deedee: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-tnb",
+   "part": "battle-std",
+   "name": "TNB: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-nara",
+   "part": "battle-std",
+   "name": "Nara: standard poses",
+   "status": "backlog",
+   "stage": 0,
+   "est": "No standard clips uploaded: the studio process lists Nara as not made (four paws, no spoken line).",
+   "by": "claude"
+  },
+  {
+   "id": "std-boppy",
+   "part": "battle-std",
+   "name": "Boppy: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-amy",
+   "part": "battle-std",
+   "name": "Amy: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-justin",
+   "part": "battle-std",
+   "name": "Justin: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-olivia",
+   "part": "battle-std",
+   "name": "Olivia: standard poses",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Tom's idle, run, hit, dodge, guard, knocked out and victory videos are in the game (stdposes11, 12-04); his fight looks are open (t-stdposes11-play).",
+   "by": "claude"
+  },
+  {
+   "id": "std-shared",
+   "part": "battle-std",
+   "name": "Standard poses: shared rules (guard, idle, size)",
+   "status": "backlog",
+   "est": "Shared work across people (guard size, breathing and blink rules); no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-tom",
+   "part": "battle-vic",
+   "name": "Tom: Arms Folded",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-grace",
+   "part": "battle-vic",
+   "name": "Grace: Hands on Hips",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-rose",
+   "part": "battle-vic",
+   "name": "Rose: Puffed Up",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-deedee",
+   "part": "battle-vic",
+   "name": "Deedee: Proud Mom",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-tnb",
+   "part": "battle-vic",
+   "name": "TNB: Hands in Pockets",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-boppy",
+   "part": "battle-vic",
+   "name": "Boppy: Thumbs in Pockets",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-amy",
+   "part": "battle-vic",
+   "name": "Amy: Fists on Hips",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-justin",
+   "part": "battle-vic",
+   "name": "Justin: Thumbs in the Belt",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-olivia",
+   "part": "battle-vic",
+   "name": "Olivia: Arms Folded",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Sheet written 12-05 and approved by Tom in words (t-victory-stances); the pilot video (c-victory-pilot) is not made.",
+   "by": "claude"
+  },
+  {
+   "id": "vic-shared",
+   "part": "battle-vic",
+   "name": "Victory stances: shared (all nine)",
+   "status": "backlog",
+   "est": "Cards that cover all nine stances at once; no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-tom",
+   "part": "cast-tom",
+   "name": "Tom: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Hero painting, new walk, feelings, talking, listening, stretch and ride frames are installed (11-26); battle anchor Tom_Idle_Grey exists; his look checks are open (t-tomframesplay, t-tomframes4play).",
+   "by": "claude"
+  },
+  {
+   "id": "cast-tnb",
+   "part": "cast-tnb",
+   "name": "TNB: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "New walk, feelings and talk frames installed 11-26; listening poses still to generate (t-listengen); no battle anchor.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-grace",
+   "part": "cast-grace",
+   "name": "Grace: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "New walk, feelings, talk and listen frames installed 11-26; pose lines still to set (t-poselines); no grey battle anchor.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-rose",
+   "part": "cast-rose",
+   "name": "Rose: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "New walk, feelings, talk and listen frames installed 11-26; pose lines still to set; no grey battle anchor.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-amy",
+   "part": "cast-amy",
+   "name": "Amy: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Hero painting, walk and voice are in the game; listening poses still to generate (t-listengen); no grey battle anchor.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-justin",
+   "part": "cast-justin",
+   "name": "Justin: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Hero painting, walk and voice are in the game; listening poses still to generate (t-listengen); no grey battle anchor.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-deedee",
+   "part": "cast-deedee",
+   "name": "Deedee: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "New walk, feelings, talk and listen frames installed 11-26; pose lines still to set; no grey battle anchor.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-boppy",
+   "part": "cast-boppy",
+   "name": "Boppy: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "New walk, feelings, talk and listen frames installed 11-26; pose lines still to set; no grey battle anchor.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-olivia",
+   "part": "cast-olivia",
+   "name": "Olivia: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Hero painting, walk and voice are in the game; no new frame set or grey battle anchor yet.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-nara",
+   "part": "cast-nara",
+   "name": "Nara: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Hero painting and poses are in the game; she has no spoken voice (a dog).",
+   "by": "claude"
+  },
+  {
+   "id": "cast-michael",
+   "part": "cast-michael",
+   "name": "Michael: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Walk and poses exist (data/heights.json, art/poses/michael); recruit design is part of Olivia's family.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-jojo",
+   "part": "cast-jojo",
+   "name": "Jojo: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Portrait and poses exist (art/poses/jojo, art/emotions/jojo).",
+   "by": "claude"
+  },
+  {
+   "id": "cast-ellie",
+   "part": "cast-ellie",
+   "name": "Aunt Ellie: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Walk, emotion, talk and hires frames, quests and her own house are in the game.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-cathy",
+   "part": "cast-cathy",
+   "name": "Ms Cathy: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Battle ability sheet only (data/cathy-ab.js, height 64 inches); no walk set.",
+   "by": "claude"
+  },
+  {
+   "id": "cast-bobby",
+   "part": "cast-bobby",
+   "name": "Bobby: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Canon written (Olivia's brother, optional recruit); his three Vibes and 18 moves are not designed yet (c-bobby-kit is stuck).",
+   "by": "claude"
+  },
+  {
+   "id": "cast-ilan",
+   "part": "cast-ilan",
+   "name": "Ilan: hero, walk, feelings, talk, voice",
+   "status": "backlog",
+   "stage": 1,
+   "est": "Canon written (college friend, optional recruit); hero prompts written 12-04; Tom still has to make the hero painting (t-ilan-heroart).",
+   "by": "claude"
+  },
+  {
+   "id": "cast-shared",
+   "part": "cast-shared",
+   "name": "Hero paintings, pose sizes and listening poses (several people)",
+   "status": "backlog",
+   "est": "Cards that name several people at once; no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "area-town",
+   "part": "world-li",
+   "name": "The Square",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Approved Library painting live with a walk-behind layer (docs/AREA_PAINTINGS.md).",
+   "by": "claude"
+  },
+  {
+   "id": "area-row",
+   "part": "world-li",
+   "name": "Rivituso Row",
+   "status": "backlog",
+   "stage": 2,
+   "est": "v2 painting live; Tom is redoing every outdoor area and will upload them together.",
+   "by": "claude"
+  },
+  {
+   "id": "area-hollow",
+   "part": "world-li",
+   "name": "Grump Hollow",
+   "status": "backlog",
+   "stage": 3,
+   "est": "Approved 11-05 painting live with its own cutout layer and the chapter 1 trail stages.",
+   "by": "claude"
+  },
+  {
+   "id": "area-pier",
+   "part": "world-li",
+   "name": "Cattail Pier",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Original painting live, not redone yet.",
+   "by": "claude"
+  },
+  {
+   "id": "area-reeds",
+   "part": "world-li",
+   "name": "Whispering Marsh",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Original painting live, not redone yet.",
+   "by": "claude"
+  },
+  {
+   "id": "area-sundial",
+   "part": "world-li",
+   "name": "Sundial Hollow",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Original painting live, not redone yet.",
+   "by": "claude"
+  },
+  {
+   "id": "area-schoolyard",
+   "part": "world-li",
+   "name": "Long Island Elementary yard",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Original painting live, not redone yet.",
+   "by": "claude"
+  },
+  {
+   "id": "area-blvd",
+   "part": "world-la",
+   "name": "Downtown LA",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Painted plate (and a front layer) is in the game (art/blvd.webp); not redone for the new look.",
+   "by": "claude"
+  },
+  {
+   "id": "area-jpark",
+   "part": "world-la",
+   "name": "Jefferson Park",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Painted plate (and a front layer) is in the game (art/jpark.webp); not redone for the new look.",
+   "by": "claude"
+  },
+  {
+   "id": "area-griffith",
+   "part": "world-la",
+   "name": "Griffith Park",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Painted plate (and a front layer) is in the game (art/griffith.webp); not redone for the new look.",
+   "by": "claude"
+  },
+  {
+   "id": "area-oakpark",
+   "part": "world-la",
+   "name": "Oak Park and the backlot",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Painted plate (and a front layer) is in the game (art/oakpark.webp); not redone for the new look.",
+   "by": "claude"
+  },
+  {
+   "id": "area-p2",
+   "part": "world-p2",
+   "name": "Part 2 set pieces: airport gates, dome, concourse, dead-letter office",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Plates exist (art/gatezero, flightzero, gate00, dome, concourse, deadletter, foreverheart, crown); Gate Zero pictures installed 11-20, Tom's watch check open (t-gatezeroplay).",
+   "by": "claude"
+  },
+  {
+   "id": "rooms-shops",
+   "part": "world-rooms",
+   "name": "Long Island shop interiors",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Bakery, library, post, tea, greenhouse, Moon Club, shop, taxi installed 10-30 (ROOM_PAINTINGS batches 1 and 2).",
+   "by": "claude"
+  },
+  {
+   "id": "rooms-homes",
+   "part": "world-rooms",
+   "name": "Homes: Amy's, Aunt Ellie's, Tom's house and suite",
+   "status": "backlog",
+   "stage": 2,
+   "est": "amyhouse, elliehouse, tomhouse, tomsuite installed 10-30.",
+   "by": "claude"
+  },
+  {
+   "id": "rooms-la",
+   "part": "world-rooms",
+   "name": "Los Angeles interiors (cafes, lofts, cinema, tower, Casa)",
+   "status": "backlog",
+   "stage": 2,
+   "est": "rooms3 to rooms6 batches installed 10-30; Casa Alvarez walkers placed 11-20.",
+   "by": "claude"
+  },
+  {
+   "id": "rooms-school",
+   "part": "world-rooms",
+   "name": "School interiors (cafetorium, stacks, classrooms)",
+   "status": "backlog",
+   "stage": 2,
+   "est": "cafetorium and stacks plates exist (docs/NEXT.md); not all rooms confirmed in play.",
+   "by": "claude"
+  },
+  {
+   "id": "mon-1",
+   "part": "world-monsters",
+   "name": "Monsters, chapters 1 to 5",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Foes, sheets and fights are built (data/b3-foes-ch01..05.js); Tom deferred bestiary and balance work until after the chapter rewrite (12-03).",
+   "by": "claude"
+  },
+  {
+   "id": "mon-2",
+   "part": "world-monsters",
+   "name": "Monsters, chapters 6 to 10",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Foes, sheets and fights are built (data/b3-foes-ch06..10.js); Tom deferred bestiary and balance work until after the chapter rewrite (12-03).",
+   "by": "claude"
+  },
+  {
+   "id": "mon-3",
+   "part": "world-monsters",
+   "name": "Monsters, chapters 11 to 15",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Foes, sheets and fights are built (data/b3-foes-ch11..15.js); Tom deferred bestiary and balance work until after the chapter rewrite (12-03).",
+   "by": "claude"
+  },
+  {
+   "id": "mon-4",
+   "part": "world-monsters",
+   "name": "Monsters, chapters 16 to 20",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Foes, sheets and fights are built (data/b3-foes-ch16..20.js); Tom deferred bestiary and balance work until after the chapter rewrite (12-03).",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch01",
+   "part": "sound-voice",
+   "name": "Voice: chapter 1",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 235 of the 235 lines in the voice index have a baked clip (data/voice-index.json).",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch02",
+   "part": "sound-voice",
+   "name": "Voice: chapter 2",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 276 of the 276 lines in the voice index have a baked clip (data/voice-index.json).",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch03",
+   "part": "sound-voice",
+   "name": "Voice: chapter 3",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 228 of the 228 lines in the voice index have a baked clip (data/voice-index.json).",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch04",
+   "part": "sound-voice",
+   "name": "Voice: chapter 4",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 215 of the 215 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch05",
+   "part": "sound-voice",
+   "name": "Voice: chapter 5",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 264 of the 264 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch06",
+   "part": "sound-voice",
+   "name": "Voice: chapter 6",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 362 of the 362 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch07",
+   "part": "sound-voice",
+   "name": "Voice: chapter 7",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 374 of the 374 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch08",
+   "part": "sound-voice",
+   "name": "Voice: chapter 8",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 170 of the 170 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch09",
+   "part": "sound-voice",
+   "name": "Voice: chapter 9",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 182 of the 182 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch10",
+   "part": "sound-voice",
+   "name": "Voice: chapter 10",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 165 of the 165 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch11",
+   "part": "sound-voice",
+   "name": "Voice: chapter 11",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 159 of the 159 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch12",
+   "part": "sound-voice",
+   "name": "Voice: chapter 12",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 183 of the 183 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch13",
+   "part": "sound-voice",
+   "name": "Voice: chapter 13",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 160 of the 160 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch14",
+   "part": "sound-voice",
+   "name": "Voice: chapter 14",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 111 of the 111 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch15",
+   "part": "sound-voice",
+   "name": "Voice: chapter 15",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 71 of the 71 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch16",
+   "part": "sound-voice",
+   "name": "Voice: chapter 16",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 90 of the 90 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch17",
+   "part": "sound-voice",
+   "name": "Voice: chapter 17",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 69 of the 69 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch18",
+   "part": "sound-voice",
+   "name": "Voice: chapter 18",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 62 of the 62 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch19",
+   "part": "sound-voice",
+   "name": "Voice: chapter 19",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 103 of the 103 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ch20",
+   "part": "sound-voice",
+   "name": "Voice: chapter 20",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 102 of the 102 lines in the voice index have a baked clip (data/voice-index.json); the chapter rewrite will change lines.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-ns",
+   "part": "sound-voice",
+   "name": "Voice: Nine Scoops",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Built: 241 of 241 indexed lines have a baked clip.",
+   "by": "claude"
+  },
+  {
+   "id": "voice-battle",
+   "part": "sound-voice",
+   "name": "Voice: battle lines and hit sounds",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Clips for the six main voices are baked; Tom has 23 new hit sounds to record (t-hitvoice-take) and move lines for the new Vibes.",
+   "by": "claude"
+  },
+  {
+   "id": "music-core",
+   "part": "sound-music",
+   "name": "Music: core tracks (title, battle, boss)",
+   "status": "backlog",
+   "stage": 2,
+   "est": "7 of 8 core tracks have audio; Tom is making a new easy-going Battle track (t-battlemusic-make).",
+   "by": "claude"
+  },
+  {
+   "id": "music-li",
+   "part": "sound-music",
+   "name": "Music: Long Island",
+   "status": "backlog",
+   "stage": 2,
+   "est": "All 15 tracks have audio (music/).",
+   "by": "claude"
+  },
+  {
+   "id": "music-la",
+   "part": "sound-music",
+   "name": "Music: Los Angeles",
+   "status": "backlog",
+   "stage": 2,
+   "est": "All 12 tracks have audio (music/).",
+   "by": "claude"
+  },
+  {
+   "id": "music-ns",
+   "part": "sound-music",
+   "name": "Music: Nine Scoops",
+   "status": "backlog",
+   "stage": 2,
+   "est": "All 5 tracks have audio.",
+   "by": "claude"
+  },
+  {
+   "id": "sfx-all",
+   "part": "sound-sfx",
+   "name": "Sound effects (battle and story)",
+   "status": "backlog",
+   "stage": 2,
+   "est": "ElevenLabs effects made 12-02 (c-sfx2); Tom has not heard the whoopee fart and raspberry yet (t-sfxhear).",
+   "by": "claude"
+  },
+  {
+   "id": "shell-menus",
+   "part": "shell-menus",
+   "name": "Main menu book (Family, Vibes, Gear, Bag, System)",
+   "status": "backlog",
+   "stage": 3,
+   "est": "The new menu replaced the old one (menu4, 11-21); Tom's Duo and iPhone play check is open (t-menu4play).",
+   "by": "claude"
+  },
+  {
+   "id": "shell-saves",
+   "part": "shell-saves",
+   "name": "Saves, title screen and welcome page",
+   "status": "backlog",
+   "stage": 2,
+   "est": "Three slots plus autosave and the welcome page are built; no open work.",
+   "by": "claude"
+  },
+  {
+   "id": "shell-chester",
+   "part": "shell-onboarding",
+   "name": "Chester tutorial overlay",
+   "status": "backlog",
+   "stage": 0,
+   "est": "Tom asked for a proposal on 11-27; nothing is written in the repo yet.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-board",
+   "part": "tools",
+   "name": "Board and board sync",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-dashboard",
+   "part": "tools",
+   "name": "Admin Dashboard",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-guide",
+   "part": "tools",
+   "name": "Battle Guide and Move Workbench",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-studio",
+   "part": "tools",
+   "name": "Animation Studio and the polish loop",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-script",
+   "part": "tools",
+   "name": "Script Studio and Script Editor",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-art",
+   "part": "tools",
+   "name": "Art Library",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-voicelib",
+   "part": "tools",
+   "name": "Voice Library and Music Library",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-night",
+   "part": "tools",
+   "name": "Night shift and night tests",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-builds",
+   "part": "tools",
+   "name": "Builds screen",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-ci",
+   "part": "tools",
+   "name": "Tests, builds and performance",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  },
+  {
+   "id": "tool-gamemap",
+   "part": "tools",
+   "name": "Game Map",
+   "status": "backlog",
+   "est": "Tools are how the game is made, so they have no percent.",
+   "by": "claude"
+  }
+ ]
+}

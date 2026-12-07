@@ -15,6 +15,8 @@ is the repo's data/board.json and git can read origin/main; otherwise every open
 dash3 (docs/DASHBOARD.md "Take me there"): `jump` and `where` are only for a Tom card with ask play. `where` is "phone" (a check that needs touch, sound timing or speed;
 the board shows On your phone and the dashboard offers no Take me there), and a card with it has no `jump`. `jump` is {chapter: 1 to 20 or "B", map?: a map id (the dashboard test proves it opens),
 flags?: [story flag names]} or {fight: "new", i: an `i` of the b3 list of data/battle-lab-index.json}; exactly one of chapter or fight, and map and flags only with chapter.
+gamemap1 (claude/gamemap-plan.md): a card may carry `thread`, the id of a thread in data/gamemap.json (the Game Map); an id the map does not have is refused, and data/gamemap.json is checked with the file
+(tools/gamemap_check.py: unique ids, parts and pillars that exist, a stage 0 to 4, done only at stage 4, at most `limit` Active threads).
 perfboardcheck1 (claude/perf-audit.md 3.3): `--changed <before.json>` is the mode for a run that moves cards (the board-sync job and the night report). The same rules run on every card, but a
 failure BLOCKS (exit 1) only for: a file that is not valid JSON, merge-conflict markers, a duplicate id, a failure of the file as a whole (themes, columns, lanes, an archive overlap), and a card the run
 added or changed compared with <before.json> (the board as the run started; with --push also the card of the pushed build). A failure of any other card prints as a WARN line (and a GitHub
@@ -113,6 +115,20 @@ for c in d.get('cards', []):
                 nx = (c.get('next', '') + ' ' + str(c.get('first') or '')).lower()
                 if not any(x and x.lower() in nx for x in (k.get('title'), k.get('tag'), k.get('id'))):
                     bad.append('%s: blocks "%s" but its next step does not name that card' % (n, k.get('id')))
+# gamemap1 (plan claude/gamemap-plan.md): `thread` links a card to a thread of data/gamemap.json (the Game Map); an id the map does not have is refused, and so is a map that fails its own check.
+import gamemap_check
+GM_PATH = next((p for p in (os.path.join(os.path.dirname(os.path.abspath(path)), 'gamemap.json'), gamemap_check.DEFAULT) if os.path.exists(p)), None)
+GM_DOC = None
+if GM_PATH:
+    try: GM_DOC = json.load(open(GM_PATH, encoding='utf-8'))
+    except Exception as e: bad.append('data/gamemap.json cannot be read: %s' % e)
+    if GM_DOC is not None: bad += gamemap_check.check_doc(GM_DOC)
+GM_IDS = {t.get('id') for t in (GM_DOC or {}).get('threads', [])} if GM_DOC is not None else None
+for c in d['cards']:
+    if 'thread' not in c: continue
+    if not (isinstance(c['thread'], str) and c['thread']): bad.append('%s: thread is a thread id of data/gamemap.json' % c.get('id')); continue
+    if GM_IDS is None: bad.append('%s: thread %r but there is no data/gamemap.json to check it against' % (c.get('id'), c['thread']))
+    elif c['thread'] not in GM_IDS: bad.append('%s: thread %r is not a thread in data/gamemap.json (the Game Map); pick one of its ids or leave `thread` out' % (c.get('id'), c['thread']))
 # boardux2: titles and first lines (plan 3.7)
 import subprocess
 def baseline_titles():
@@ -268,6 +284,7 @@ if changed_base is not None:
     for m in bad:
         mm = re.match(r'(\S+): ', m)
         owner = mm.group(1) if mm and (mm.group(1) in _ids or mm.group(1) == '?') else None
+        if m.startswith('gamemap:') or m.startswith('data/gamemap.json'): warn.append(m); continue   # gamemap1: a fault in the Game Map's own file never stops a card move (a plain run and a push still fail on it)
         (warn if owner is not None and owner not in _changed else block).append(m)
     if warn:
         print('board WARN: %d failure(s) on cards this run did not change (not blocking; fix these cards):' % len(warn))

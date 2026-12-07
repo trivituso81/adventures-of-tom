@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14122b">
+<meta name="apple-mobile-web-app-title" content="AoT Game Map">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-board-180.png?v=adminicons1">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-board-32.png?v=adminicons1">
+<title>Adventures of Tom Game Map</title>
+<style>
+:root{--bg:#14122b;--surface:#1d1a3d;--card:#211d47;--line:#2c2852;--text:#f4f1ff;--muted:#a9a3d6;--accent:#ffd34d;--on-accent:#241b00;--good:#2fb06a;--prob:#b4414f;--prob-text:#ff9aa5;--amber:#f2b134;--btn:#3a3566;--well:#0f0d24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:var(--text)}
+header{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:0 8px 0 14px;height:56px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.brand{flex:1 1 auto;min-width:0;line-height:1.1;white-space:nowrap}
+.brand small{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.brand h1{font-size:20px;margin:0}
+#boardlink{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+#sync{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap;background:none;border:0;padding:0 4px;min-height:44px;font-weight:500;overflow:hidden}
+#sync i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+#sync.ok i{background:var(--good)}
+#menub{flex:none;width:44px;padding:0;font-size:22px;line-height:1;background:none;color:var(--text);letter-spacing:1px}
+#menu{position:fixed;top:calc(58px + env(safe-area-inset-top));right:8px;width:min(330px,calc(100vw - 16px));background:var(--surface);border:1px solid var(--btn);border-radius:14px;padding:6px;display:none;z-index:25;box-shadow:0 10px 30px #0008}
+#menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-weight:600;text-decoration:none}
+#menu .tk{padding:8px 12px 10px;border-top:1px solid var(--line);margin-top:4px}
+#menu .tk b{font-size:14px}
+#menu .tk .row2{display:flex;gap:8px;margin-top:8px}
+#menu .tk input{flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--btn);background:var(--well);color:var(--text);padding:0 10px;font:inherit}
+#menu .hint,#menu .src{color:var(--muted);font-size:13px;padding:0 12px 8px}
+#menu .tk .hint{padding:4px 0 0}
+main{max-width:1680px;margin:0 auto;padding:12px 16px 80px}
+button{font:inherit;border:0;border-radius:12px;padding:10px 14px;min-height:44px;background:var(--btn);color:#fff;font-weight:600;cursor:pointer}
+button.gold{background:var(--accent);color:var(--on-accent)}
+button:disabled{opacity:.5}
+h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px;font-weight:700}
+.cols{display:block}
+@media (min-width:860px){.cols{display:grid;grid-template-columns:minmax(330px,40%) minmax(0,1fr);gap:16px;align-items:start}.cols>section{min-width:0}}
+/* pillars */
+.pl{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 6px;overflow:hidden}
+.pl>button.ph{display:flex;align-items:center;gap:10px;width:100%;background:none;border-radius:0;padding:4px 12px;min-height:46px;text-align:left}
+.pl .pn{flex:0 0 92px;font-weight:700}
+.bar{flex:1 1 auto;height:12px;border-radius:7px;background:var(--well);overflow:hidden;min-width:40px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:7px}
+.pct{flex:0 0 46px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.chev{flex:none;width:14px;color:var(--muted);transition:transform .15s}
+.pl.open .chev{transform:rotate(90deg)}
+.pb{display:none;padding:0 12px 10px;border-top:1px solid var(--line)}
+.pl.open .pb{display:block}
+.pt{margin-top:10px}
+.pt .row{display:flex;align-items:center;gap:10px}
+.pt .row b{flex:0 1 46%;font-size:14px;min-width:0}
+.pt .row .bar{height:8px}
+.pt .row .pct{font-size:13px;flex-basis:40px}
+.th{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 8px;margin:2px 0 0;background:var(--card);border-radius:10px;text-align:left;font-weight:500;font-size:14px}
+.th span.nm{flex:1 1 auto;min-width:0}
+.th .pips{flex:none}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--btn)}
+.dot.active{background:var(--accent)}.dot.paused{background:var(--amber)}.dot.done{background:var(--good)}
+.pips{display:inline-flex;gap:3px;vertical-align:middle}
+.pips u{display:block;width:12px;height:6px;border-radius:3px;background:var(--well);text-decoration:none}
+.pips u.on{background:var(--accent)}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:8px;background:var(--btn);color:var(--text);vertical-align:middle}
+.chip.q{background:#4a3410;color:#ffd77a;border:1px solid #7a5d12}
+/* tools strip */
+.tools .tsub{flex:1 1 auto;color:var(--muted);font-size:13px;font-weight:400;min-width:0}
+.tools .tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tools .tl button{min-height:44px;font-size:14px;font-weight:600;padding:6px 10px}
+/* kanban */
+.seg{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto}
+.seg button{flex:1 0 auto;padding:8px 10px;font-size:14px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.filters{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
+.filters button{flex:none;min-height:36px;padding:4px 10px;font-size:13px;background:var(--surface);border:1px solid var(--line)}
+.filters button.on{background:var(--btn);border-color:var(--accent)}
+.tc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px;font-weight:400;color:var(--text);min-height:0}
+.tc.quiet{border-color:#7a5d12}
+.tc .tt{font-weight:700;font-size:16px}
+.tc .tm{color:var(--muted);font-size:13px;margin-top:1px}
+.tc .ts{font-size:13px;margin-top:6px;display:flex;align-items:center;gap:8px}
+.tc .tn,.tc .tw{font-size:14px;margin-top:6px}
+.tc .tw{color:var(--muted);font-size:13px}
+.tc a{color:var(--accent)}
+.empty{color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.togg{margin:0 0 10px;min-height:40px;font-size:13px;padding:6px 12px;background:var(--surface);border:1px solid var(--line)}
+/* sheet */
+#back{position:fixed;inset:0;background:#000a;z-index:30;display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--surface);border-top:1px solid var(--btn);border-radius:18px 18px 0 0;padding:14px 16px calc(24px + env(safe-area-inset-bottom));z-index:31;display:none}
+@media (min-width:700px){#sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:88vh;border-radius:18px;border:1px solid var(--btn)}}
+#sheet h3{margin:0 40px 2px 0;font-size:20px}
+#sheet .x{position:absolute;top:8px;right:8px;width:44px;background:none;font-size:24px;padding:0}
+#sheet .sub{color:var(--muted);font-size:14px;margin-bottom:10px}
+#sheet h4{margin:14px 0 6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lad{display:grid;gap:6px}
+.lad button{display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px}
+.lad button b{flex:none;width:44px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lad button.on{border-color:var(--accent);background:#3a3050}
+.lad button.on b{color:var(--accent)}
+.sts{display:flex;gap:6px;flex-wrap:wrap}
+.sts button{flex:1 0 auto;background:var(--card);border:1px solid var(--line);font-size:15px}
+.sts button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.cl{display:block;padding:8px 10px;margin:4px 0;background:var(--card);border-radius:10px;text-decoration:none;font-size:14px}
+.cl b{color:var(--accent)}
+.cl span{display:block;color:var(--muted);font-size:13px}
+.note{background:var(--well);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted);margin:6px 0}
+.note.warn{background:#3a2d0a;color:#ffe9a3}
+#serr{color:var(--prob-text);font-size:14px;margin-top:8px;min-height:1em}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--good);color:#04210f;font-weight:700;padding:10px 16px;border-radius:12px;z-index:40;display:none;max-width:92vw}
+#toast.bad{background:var(--prob);color:#fff}
+#cdlg button.pick{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card);border:1px solid var(--line);font-weight:500}
+#cdlg button.pick small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="brand"><small>Adventures of Tom</small><h1>Game Map</h1></div><a id="boardlink" href="board.html">Board</a><button id="sync" type="button" aria-label="Data source"><i></i><span id="synctxt">Loading...</span></button><button id="menub" type="button" aria-label="Menu" aria-expanded="false">&#8943;</button></header>
+<div id="menu" role="menu"><a href="index.html">Game</a><a href="board.html">Board</a><a href="admin.html">Admin</a><div class="tk"><b>GitHub token</b><div class="hint" id="tokstate"></div><div class="row2"><input type="text" id="tokin" placeholder="Paste the GitHub token" autocomplete="off"><button class="gold" type="button" id="toksave">Save</button></div></div><div class="src">Data: <span id="src"></span></div></div>
+<main id="main"><div class="empty">Loading the map...</div></main>
+<div id="back"></div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* Game Map (gamemap1, plan claude/gamemap-plan.md, card c-gamemap1). Reads data/gamemap.json (pillars, parts, threads) and data/board.json (the cards that carry a `thread`).
+   Tom's taps (a thread's stage and status) are written back to data/gamemap.json the way board.html saves: read the file again, apply the one change, PUT with the sha,
+   retry on 409; the contents API sends no content for a file over 1 MiB, so every read falls back to the git blob (ghFile). Everything shown beyond those two files is worked
+   out here (rollup, next step, waiting on, last touched, Quiet), nothing is kept by hand. The maths is on window.__GM for tools/gamemap_test.py. */
+const Q=new URLSearchParams(location.search);
+const REPO='trivituso81/adventures-of-tom',GMP='data/gamemap.json',BDP='data/board.json',TOKEN='aot-gh-token';
+const GH=()=>(Q.get('gh')||'https://api.github.com').replace(/\/+$/,'');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lsGet=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const b64t=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b);};
+const t64=s=>{const bin=atob(String(s).replace(/\s/g,'')),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);};
+const now=()=>window.__GM_NOW||Date.now();
+const hasTok=()=>!!(lsGet(TOKEN)||Q.get('gh'));
+const NOTOK='This browser has no GitHub token, so it can look but cannot save. Open the menu (the three dots at the top right), paste the token there, then try again.';
+const BOARD_LINK=id=>'board.html?card='+encodeURIComponent(id);
+
+/* ---------- reading and saving (the board.html pattern) ---------- */
+async function ghFile(path,tok){
+  const H={Authorization:'Bearer '+(tok||'test'),Accept:'application/vnd.github+json'};
+  const r=await fetch(GH()+'/repos/'+REPO+'/contents/'+path+'?ref=main&t='+Date.now(),{cache:'no-store',headers:H});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error('GitHub '+r.status);
+  const j=await r.json();let c=j.content||'';
+  if(!c.replace(/\s/g,'')){   // bigboard1: no content over 1 MiB, ask the blob
+    const b=await fetch(GH()+'/repos/'+REPO+'/git/blobs/'+j.sha+'?t='+Date.now(),{cache:'no-store',headers:H});
+    if(!b.ok)throw new Error('GitHub '+b.status);
+    c=(await b.json()).content||'';
+  }
+  return {sha:j.sha,doc:JSON.parse(t64(c))};
+}
+let G=null,BD=null,gsha=null,src='';
+async function loadAll(){
+  const tok=lsGet(TOKEN);let live=false;
+  if(tok||Q.get('gh')){
+    try{
+      const [g,b]=await Promise.all([ghFile(GMP,tok),ghFile(BDP,tok)]);
+      if(g&&b){G=g.doc;gsha=g.sha;BD=b.doc;live=true;}
+    }catch(e){}
+  }
+  if(!live){
+    const [r1,r2]=await Promise.all([fetch(GMP+'?t='+Date.now(),{cache:'no-store'}),fetch(BDP+'?t='+Date.now(),{cache:'no-store'})]);
+    if(!r1.ok)throw new Error('Could not load '+GMP+' ('+r1.status+')');
+    if(!r2.ok)throw new Error('Could not load '+BDP+' ('+r2.status+')');
+    G=await r1.json();BD=await r2.json();gsha=null;
+  }
+  src=live?'live':'site copy';
+  $('src').textContent=src;$('sync').className=live?'ok':'';$('synctxt').textContent=live?'Live':'Site copy';
+}
+async function save(msg,fn){
+  const tok=lsGet(TOKEN);
+  if(!tok&&!Q.get('gh'))throw new Error(NOTOK);
+  for(let tries=0;;tries++){
+    const g=await ghFile(GMP,tok);
+    let doc,s=null;
+    if(!g){doc=G;}else{s=g.sha;doc=g.doc;}
+    const next=fn(JSON.parse(JSON.stringify(doc)));
+    const body={message:msg,content:b64t(JSON.stringify(next,null,1)+'\n'),branch:'main'};if(s)body.sha=s;
+    const w=await fetch(GH()+'/repos/'+REPO+'/contents/'+GMP,{method:'PUT',headers:{Authorization:'Bearer '+(tok||'test'),Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(w.status===409&&tries<3)continue;
+    if(!w.ok)throw new Error('GitHub '+w.status);
+    const j=await w.json();gsha=(j.content||{}).sha||gsha;G=next;return;
+  }
+}
+
+/* ---------- the maths (pure; tools/gamemap_test.py calls these) ---------- */
+const STATUS_NAME={backlog:'Backlog',active:'Active',paused:'Paused',done:'Done'};
+const pillarOf=(g,t)=>{const p=g.parts.find(x=>x.id===t.part);return p?g.pillars.find(x=>x.id===p.pillar):null;};
+const partOf=(g,t)=>g.parts.find(x=>x.id===t.part);
+const hasStage=t=>typeof t.stage==='number';
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+/* A thread is worth stage x 25 %. A part is the mean of its staged threads (a planned thread counts at 0), a pillar the mean of its parts. A thread with no stage (a shared card
+   thread, a tool) is left out. The Tools pillar has no percent. */
+function rollup(g){
+  const parts={},pillars={};
+  g.parts.forEach(p=>{const ts=g.threads.filter(t=>t.part===p.id&&hasStage(t));parts[p.id]=ts.length?mean(ts.map(t=>t.stage*25)):null;});
+  g.pillars.forEach(pl=>{
+    if(!pl.pct){pillars[pl.id]=null;return;}
+    const ps=g.parts.filter(p=>p.pillar===pl.id&&parts[p.id]!=null).map(p=>parts[p.id]);
+    pillars[pl.id]=ps.length?mean(ps):null;
+  });
+  return {parts,pillars};
+}
+const pct=v=>v==null?'':Math.round(v)+'%';
+const dayEnd=d=>{const t=Date.parse(String(d||'')+'T23:59:59');return isNaN(t)?0:t;};
+function cardTime(c){   // the newest moment the card changed: its last history stamp, else the end of its `changed` day
+  let t=dayEnd(c.changed||c.created);
+  (c.history||[]).forEach(h=>{const x=Date.parse(h.at||'');if(!isNaN(x)&&x>t)t=x;});
+  return t;
+}
+const isOpen=c=>c.col!=='done'&&!c.backlog;
+function cardsOf(id,cards){return cards.filter(c=>c.thread===id);}
+function blockers(c,cards){return cards.filter(k=>(k.blocks||[]).indexOf(c.id)>=0&&k.col!=='done');}
+function waitingOn(c,cards){
+  if(c.lane==='tom')return 'you';
+  if(c.service)return 'a service';
+  if(c.col==='prog'||c.col==='up')return 'Claude';
+  const bl=blockers(c,cards);
+  if(bl.some(k=>k.lane==='tom'))return 'you';
+  if(bl.some(k=>k.service||k.lane==='xai'))return 'a service';
+  return 'Claude';
+}
+const firstLine=s=>String(s||'').split(/\n/)[0].replace(/\s+/g,' ').trim();
+/* What the board says about one thread. cards = every board card; nowMs and quietHours come from the caller. */
+function info(g,t,cards,nowMs){
+  const all=cardsOf(t.id,cards),open=all.filter(isOpen);
+  const newest=list=>list.slice().sort((a,b)=>cardTime(a)-cardTime(b)||0).pop()||null;
+  const lead=newest(open),last=newest(all);
+  const lastAt=last?cardTime(last):0;
+  const hours=lastAt?(nowMs-lastAt)/36e5:null;
+  const stuck=open.filter(c=>c.unstick);
+  let quiet='';
+  if(t.status==='active'){
+    if(stuck.length)quiet='Stuck twice: '+stuck[0].id;
+    else if(!all.length)quiet='No board card is linked to it';
+    else if(!open.length)quiet='Every board card is Done and nothing is waiting';
+    else if(hours>g.quiet_hours)quiet='No board card has changed for '+Math.floor(hours/24*10)/10+' days';
+  }
+  return {open,all,lead,next:lead?firstLine(lead.next):'',nextId:lead?lead.id:'',waiting:lead?waitingOn(lead,cards):'',lastAt,hours,quiet};
+}
+function agoText(ms,nowMs){
+  if(!ms)return 'never';
+  if(ms>nowMs)return 'today';   // a card that only says its day counts to the end of that day
+  const m=Math.max(0,Math.round((nowMs-ms)/6e4));
+  if(m<2)return 'just now';if(m<90)return m+' min ago';
+  const h=Math.round(m/60);if(h<36)return h+' h ago';
+  return Math.round(h/24)+' days ago';
+}
+/* The change one tap makes, on a fresh copy of the file. Throws {pause:[ids]} when it would be a fifth Active thread, so the page asks which to pause.
+   opts.pause is a thread id to pause in the same save. A done thread with a stage is stage 4 and a stage 4 thread is done (gamemap_check). */
+function applyPatch(g,id,patch,opts){
+  opts=opts||{};
+  const t=g.threads.find(x=>x.id===id);
+  if(!t)throw new Error('This thread is gone from the map.');
+  const pl=pillarOf(g,t);
+  const stamp=new Date(now()).toISOString();
+  if(patch.stage!=null){
+    if(!hasStage(t)&&!(pl&&pl.pct))throw new Error('This thread has no stage.');
+    t.stage=patch.stage;
+    if(t.stage===4)t.status='done';else if(t.status==='done')t.status='backlog';
+  }
+  if(patch.status){
+    const s=patch.status;
+    if(s==='active'){
+      const others=g.threads.filter(x=>x.status==='active'&&x.id!==id);
+      if(others.length>=g.limit){
+        if(opts.pause&&others.some(x=>x.id===opts.pause)){const o=g.threads.find(x=>x.id===opts.pause);o.status='paused';o.by='tom';o.at=stamp;}
+        else{const e=new Error('The limit is '+g.limit+' Active threads.');e.pause=others.map(x=>x.id);throw e;}
+      }
+    }
+    t.status=s;
+    if(hasStage(t)){if(s==='done')t.stage=4;else if(t.stage===4)t.stage=3;}
+  }
+  t.by='tom';t.at=stamp;
+  return g;
+}
+
+/* ---------- the page ---------- */
+let openP={},seg=lsGet('aot-gm-seg')||'active',fpil=lsGet('aot-gm-fp')||'',onlyWork=lsGet('aot-gm-work')!=='0',sheetId='',tapEl=null;
+const stepsOf=t=>{const p=partOf(G,t);return (p&&G.steps[p.steps])||null;};
+const pathOf=t=>{const p=partOf(G,t),pl=pillarOf(G,t);return (pl?pl.name:'')+(p&&p.name!==(pl&&pl.name)?' · '+p.name:'');};
+function pips(t){if(!hasStage(t))return '';let h='<span class="pips" aria-hidden="true">';for(let i=1;i<=4;i++)h+='<u'+(t.stage>=i?' class="on"':'')+'></u>';return h+'</span>';}
+function stageLabel(t){const s=stepsOf(t);return hasStage(t)?(s?s[t.stage]:'Stage '+t.stage):'';}
+function pillarsHtml(){
+  const R=rollup(G);let h='<h2>The game</h2>';
+  G.pillars.filter(p=>p.pct).forEach(pl=>{
+    const o=!!openP[pl.id],v=R.pillars[pl.id];
+    h+='<div class="pl'+(o?' open':'')+'" data-p="'+pl.id+'"><button class="ph" type="button" data-pt="'+pl.id+'" aria-expanded="'+o+'"><span class="chev">&#9656;</span><span class="pn">'+esc(pl.name)+'</span><span class="bar"><i style="width:'+(v||0)+'%"></i></span><span class="pct">'+pct(v||0)+'</span></button><div class="pb">';
+    G.parts.filter(p=>p.pillar===pl.id).forEach(p=>{
+      const ts=G.threads.filter(t=>t.part===p.id),pv=R.parts[p.id];
+      h+='<div class="pt"><div class="row"><b>'+esc(p.name)+'</b><span class="bar"><i style="width:'+(pv||0)+'%"></i></span><span class="pct">'+(pv==null?'':pct(pv))+'</span></div>';
+      ts.forEach(t=>{h+='<button class="th" type="button" data-t="'+t.id+'"><span class="dot '+t.status+'" title="'+STATUS_NAME[t.status]+'"></span><span class="nm">'+esc(t.name)+'</span>'+pips(t)+'</button>';});
+      h+='</div>';
+    });
+    h+='</div></div>';
+  });
+  const tp=G.pillars.find(p=>!p.pct);
+  if(tp){
+    const ts=G.threads.filter(t=>{const p=partOf(G,t);return p&&p.pillar===tp.id;}),oc=ts.reduce((n,t)=>n+info(G,t,BD.cards,now()).open.length,0),o=!!openP[tp.id];
+    h+='<div class="pl tools'+(o?' open':'')+'"><button class="ph" type="button" data-pt="'+tp.id+'" aria-expanded="'+o+'"><span class="chev">&#9656;</span><span class="pn">'+esc(tp.name)+'</span><span class="tsub">'+ts.length+' tools, '+oc+' open cards. No percent.</span></button><div class="pb"><div class="tl">';
+    G.threads.filter(t=>{const p=partOf(G,t);return p&&p.pillar===tp.id;}).forEach(t=>{
+      const i=info(G,t,BD.cards,now());
+      h+='<button type="button" data-t="'+t.id+'">'+esc(t.name.replace(/^Tool: /,''))+(i.open.length?' <span class="chip">'+i.open.length+'</span>':'')+'</button>';
+    });
+    h+='</div></div></div>';
+  }
+  return h;
+}
+function threadCard(t){
+  const i=info(G,t,BD.cards,now()),n=now();
+  let h='<button class="tc'+(i.quiet?' quiet':'')+'" type="button" data-t="'+t.id+'"><div class="tt">'+esc(t.name)+(i.quiet?' <span class="chip q" title="'+esc(i.quiet)+'">Quiet</span>':'')+'</div><div class="tm">'+esc(pathOf(t))+'</div>';
+  if(hasStage(t))h+='<div class="ts">'+pips(t)+'<span>'+esc(stageLabel(t))+'</span></div>';
+  if(i.lead)h+='<div class="tn">Next: '+esc(i.next.length>150?i.next.slice(0,147)+'...':i.next)+' <a href="'+BOARD_LINK(i.nextId)+'" data-card="'+esc(i.nextId)+'">'+esc(i.nextId)+'</a></div>';
+  else h+='<div class="tn" style="color:var(--muted)">No open board card.</div>';
+  h+='<div class="tw">'+(i.lead?'Waiting on: '+i.waiting+' · ':'')+'Last touched '+agoText(i.lastAt,n)+(i.quiet?'<br>'+esc(i.quiet):'')+'</div></button>';
+  return h;
+}
+function kanbanHtml(){
+  const act=G.threads.filter(t=>t.status==='active').length;
+  const cnt=s=>G.threads.filter(t=>t.status===s).length;
+  let h='<h2>Threads</h2><div class="seg" role="tablist">';
+  ['active','backlog','paused','done'].forEach(s=>{h+='<button type="button" role="tab" data-s="'+s+'"'+(seg===s?' class="on"':'')+'>'+STATUS_NAME[s]+' '+(s==='active'?act+' of '+G.limit:cnt(s))+'</button>';});
+  h+='</div><div class="filters"><button type="button" data-f=""'+(fpil?'':' class="on"')+'>All</button>';
+  G.pillars.forEach(p=>{h+='<button type="button" data-f="'+p.id+'"'+(fpil===p.id?' class="on"':'')+'>'+esc(p.name)+'</button>';});
+  h+='</div>';
+  let list=G.threads.filter(t=>t.status===seg&&(!fpil||(pillarOf(G,t)||{}).id===fpil));
+  if(seg==='backlog'){
+    const w=list.filter(t=>info(G,t,BD.cards,now()).open.length);
+    h+='<button type="button" class="togg" id="worktog">'+(onlyWork?'Showing '+w.length+' with open board cards. Show all '+list.length:'Showing all '+list.length+'. Show only the '+w.length+' with open board cards')+'</button>';
+    if(onlyWork)list=w;
+  }
+  const R=rollup(G);void R;
+  list=list.slice().sort((a,b)=>(info(G,b,BD.cards,now()).quiet?1:0)-(info(G,a,BD.cards,now()).quiet?1:0));
+  if(!list.length)h+='<div class="empty">Nothing here.</div>';
+  else list.forEach(t=>{h+=threadCard(t);});
+  return h;
+}
+function render(){
+  $('main').innerHTML='<div class="cols"><section id="pcol">'+pillarsHtml()+'</section><section id="kcol">'+kanbanHtml()+'</section></div>';
+  if(sheetId)drawSheet();
+}
+function toast(m,bad){const t=$('toast');t.textContent=m;t.className=bad?'bad':'';t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000);}
+const COLN={up:'Up next',prog:'In progress',wait:'Waiting',done:'Done'};
+function drawSheet(){
+  const t=G.threads.find(x=>x.id===sheetId);
+  if(!t){closeSheet();return;}
+  const i=info(G,t,BD.cards,now()),steps=stepsOf(t);
+  let h='<button class="x" type="button" data-x="1" aria-label="Close">&times;</button><h3>'+esc(t.name)+'</h3><div class="sub">'+esc(pathOf(t))+'</div>';
+  if(i.quiet)h+='<div class="note warn"><b>Quiet.</b> '+esc(i.quiet)+'.</div>';
+  if(hasStage(t)&&i.all.length&&!i.open.length&&t.stage<4)h+='<div class="note warn">All '+i.all.length+' board cards of this thread are Done. Is the stage still right?</div>';
+  if(hasStage(t)&&steps){
+    h+='<h4>Where it stands</h4><div class="lad">';
+    steps.forEach((s,k)=>{h+='<button type="button" data-st="'+k+'"'+(t.stage===k?' class="on"':'')+'><b>'+(k*25)+'%</b>'+esc(s)+'</button>';});
+    h+='</div>';
+  }
+  h+='<h4>Status</h4><div class="sts">';
+  ['backlog','active','paused','done'].forEach(s=>{h+='<button type="button" data-ss="'+s+'"'+(t.status===s?' class="on"':'')+'>'+STATUS_NAME[s]+'</button>';});
+  h+='</div>';
+  if(t.est)h+='<h4>'+(t.by==='tom'?'Set by you':'Starting estimate')+'</h4><div class="note">'+esc(t.by==='tom'?'You last changed this '+agoText(Date.parse(t.at||''),now())+'.':t.est)+'</div>';
+  const groups=[['up','Up next'],['prog','In progress'],['wait','Waiting'],['done','Done']];
+  const done7=i.all.filter(c=>c.col==='done');
+  h+='<h4>Board cards ('+i.all.length+')</h4>';
+  if(!i.all.length)h+='<div class="note">No board card is linked to this thread yet.</div>';
+  groups.forEach(([col,name])=>{
+    const cs=i.all.filter(c=>c.col===col&&!c.backlog);if(!cs.length)return;
+    h+='<div class="note" style="background:none;padding:6px 0 0">'+name+' ('+cs.length+')</div>';
+    cs.slice().sort((a,b)=>cardTime(b)-cardTime(a)).slice(0,col==='done'?8:30).forEach(c=>{h+='<a class="cl" href="'+BOARD_LINK(c.id)+'" data-card="'+esc(c.id)+'"><b>'+esc(c.id)+'</b>'+(c.lane==='tom'?' (for you)':'')+'<span>'+esc(c.title||'')+'</span></a>';});
+  });
+  void done7;
+  h+='<div id="serr"></div>';
+  $('sheet').innerHTML=h;
+  $('sheet').style.display='block';$('back').style.display='block';
+}
+function openSheet(id){sheetId=id;drawSheet();$('sheet').scrollTop=0;}
+function closeSheet(){sheetId='';$('sheet').style.display='none';$('back').style.display='none';$('cdlg')&&$('cdlg').remove();}
+async function doSave(msg,fn,okMsg){
+  const bb=tapEl;if(bb){bb.disabled=true;}
+  try{await save(msg,fn);toast(okMsg);render();return true;}
+  catch(e){if(e.pause)throw e;const er=$('serr');if(er)er.textContent=e.message;else toast(e.message,true);return false;}
+  finally{if(bb)bb.disabled=false;}
+}
+async function tap(id,patch,label){
+  const t=G.threads.find(x=>x.id===id);
+  try{
+    await doSave('gamemap: '+t.name+' '+label,doc=>applyPatch(doc,id,patch),'Saved');
+  }catch(e){
+    if(!e.pause)return;
+    askPause(id,patch,e.pause,label);
+  }
+}
+function askPause(id,patch,ids,label){
+  const t=G.threads.find(x=>x.id===id);
+  let h='<div id="cdlg"><h4>'+G.limit+' threads are Active</h4><div class="note warn">Which one do you pause to make room for <b>'+esc(t.name)+'</b>?</div>';
+  ids.forEach(o=>{const x=G.threads.find(y=>y.id===o);if(!x)return;const i=info(G,x,BD.cards,now());h+='<button class="pick" type="button" data-pause="'+o+'">Pause '+esc(x.name)+'<small>'+(hasStage(x)?esc(stageLabel(x))+' · ':'')+'Last touched '+agoText(i.lastAt,now())+(i.quiet?' · Quiet':'')+'</small></button>';});
+  h+='<button type="button" data-pausecancel="1">Keep them all active</button></div>';
+  const old=$('cdlg');if(old)old.remove();
+  const sub=document.querySelector('#sheet .sub');if(sub)sub.insertAdjacentHTML('afterend',h);
+  const d=$('cdlg');d.scrollIntoView({block:'nearest'});d.onclick=async ev=>{
+    const b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.pausecancel){d.remove();return;}
+    if(b.dataset.pause){
+      tapEl=b;const o=b.dataset.pause;const ot=G.threads.find(y=>y.id===o);
+      await doSave('gamemap: pause '+ot.name+', start '+t.name,doc=>applyPatch(doc,id,patch,{pause:o}),'Saved').catch(()=>{});
+    }
+  };
+}
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+  const el=ev.target;
+  const a=el.closest&&el.closest('a[data-card]');if(a){ev.stopPropagation();return;}   // a card link opens that card, not the sheet
+  const b=el.closest&&el.closest('button');
+  if(!b)return;
+  if(b.id==='menub'){const m=$('menu'),o=m.style.display!=='block';m.style.display=o?'block':'none';b.setAttribute('aria-expanded',o);tokState();return;}
+  if(b.id==='toksave'){const v=$('tokin').value.trim();if(v){lsSet(TOKEN,v);$('tokin').value='';tokState();toast('Token saved. Loading...');loadAll().then(render).catch(e=>toast(e.message,true));}return;}
+  if(b.id==='sync'){loadAll().then(render).catch(e=>toast(e.message,true));return;}
+  if(b.dataset.pt){openP[b.dataset.pt]=!openP[b.dataset.pt];render();return;}
+  if(b.dataset.s){seg=b.dataset.s;lsSet('aot-gm-seg',seg);render();return;}
+  if(b.dataset.f!=null&&b.parentElement.classList.contains('filters')){fpil=b.dataset.f;lsSet('aot-gm-fp',fpil);render();return;}
+  if(b.id==='worktog'){onlyWork=!onlyWork;lsSet('aot-gm-work',onlyWork?'1':'0');render();return;}
+  if(b.dataset.x){closeSheet();return;}
+  if(b.dataset.st!=null&&sheetId){tapEl=b;const k=+b.dataset.st;tap(sheetId,{stage:k},'stage '+k);return;}
+  if(b.dataset.ss&&sheetId){tapEl=b;tap(sheetId,{status:b.dataset.ss},b.dataset.ss);return;}
+  if(b.dataset.t){openSheet(b.dataset.t);return;}
+});
+$('back').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+function tokState(){$('tokstate').textContent=lsGet(TOKEN)?'A token is saved on this browser.':(Q.get('gh')?'Using the test GitHub.':'No token on this browser: the map can be read, not saved.');}
+window.__GM={rollup,info,applyPatch,cardTime,waitingOn,get G(){return G;},get BD(){return BD;},render,openSheet,tap};
+(async function(){
+  try{await loadAll();render();tokState();
+    const t=Q.get('thread');if(t&&G.threads.some(x=>x.id===t)){const p=partOf(G,G.threads.find(x=>x.id===t));if(p)openP[p.pillar]=true;render();openSheet(t);}
+    const pl=Q.get('pillar');if(pl){openP[pl]=true;render();}
+  }catch(e){$('main').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
+})();
+</script>
+</body>
+</html>
