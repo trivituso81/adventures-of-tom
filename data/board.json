@@ -23202,6 +23202,31 @@
       "why": "",
       "at": "2026-12-07T00:30:00Z",
       "charged": true
+     },
+     "20": {
+      "n": 20,
+      "name": "studio-prop-sheetpan",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab56636/JqpVVcrEBRDkI9jbKbyuB_EcRBhDJf.png",
+      "file": "results/batch-04/studio-prop-sheetpan.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "1:1",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 1024,
+      "h": 1024,
+      "why": "",
+      "at": "2026-12-07T00:30:22Z",
+      "charged": true
      }
     }
    },
