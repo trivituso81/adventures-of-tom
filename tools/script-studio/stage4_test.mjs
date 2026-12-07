@@ -333,7 +333,115 @@ console.log('\n# 7. Defaults, migration and the reference files');
   check(repoRel === docs.find((d) => d.name === 'relationship-dynamics.md').content && repoLens === docs.find((d) => d.name === 'delivery-lenses.json').content, 'the hosted copies are the repo files (sync_vault.py copies them)');
   check(!/—/.test(repoRel + repoLens + W.WRITER_SYSTEM + CR.CRITIC_SYSTEM), 'no em dashes in the reference files or the two prompts');
   check(W.WRITER_SYSTEM.includes(LN.CADENCE_RULE) && W.WRITER_SYSTEM.includes(LN.ROUTING_RULE) && W.WRITER_SYSTEM.includes('Cadence-Not-Impersonation'), 'the Writer system block carries the routing rule and the Cadence-Not-Impersonation Rule');
-  check(/ASSUME THE DRAFT HAS FLAWS/.test(CR.CRITIC_SYSTEM) && (CR.CRITIC_SYSTEM.match(/^\d\. /gm) || []).length === 6, 'the Critic is told to assume flaws and names the six failure modes');
+  check(/ASSUME THE DRAFT HAS FLAWS/.test(CR.CRITIC_SYSTEM) && (CR.CRITIC_SYSTEM.match(/^\d+\. /gm) || []).length === 10, 'the Critic is told to assume flaws and names its ten checks (six failure modes plus the four of stage4pipe2)');
+}
+
+
+// ---------------------------------------------------------------------------
+console.log('\n# 8. stage4pipe2: Post-Critic guard, tighter linter, slicer, summaryConflict, exports');
+{
+  const D = await lib('diagnostic.js');
+  const lint4 = await lib('stage4lint.js');
+  const open = () => false;
+  const codes = (lines) => L.lintScene(lines, [], { budgetMax: 8 }).map((e) => `${e.lineIndex}:${e.code}`);
+
+  // linter
+  check(lint4.commonNounContractions("Door's right there.").includes("Door's"), "a sentence-initial \"Door's right there\" is a common-noun 's contraction");
+  check(lint4.commonNounContractions("Okay. Door's open.").length === 1, "the check also catches it after a full stop");
+  check(lint4.commonNounContractions("Mom's right there. Grace's violin is loud. Door's handle is cold.").length === 0, 'names, family words and a plain possessive pass');
+  check(codes([line('Tom', 'The dragonfly is stuck in an orange block.')]).includes('0:ORANGE_CUBE'), '"orange block" in dialogue is flagged ORANGE_CUBE');
+  check(!codes([line('Tom', 'The dragonfly is stuck in an orange cube.')]).includes('0:ORANGE_CUBE'), '"orange cube" passes');
+  const ob = L.lintScene([line('Tom', 'An orange block.')], [], {}).find((e) => e.code === 'ORANGE_CUBE');
+  check(ob && ob.soft === false, 'ORANGE_CUBE is a hard lock');
+
+  // Post-Critic guard
+  const draft = [
+    line('TNB', 'Hey babe, you made it.'),
+    line('Tom', 'Barely. The smog followed me up the stairs.'),
+    line('TNB', 'Purple is not a good look on the hallway.'),
+    line('Tom', 'There is a dragonfly frozen in an orange cube by the door.'),
+    line('TNB', 'Then we leave it right where it is.'),
+  ];
+  const ask = (texts) => ({ lines: texts.map((t, i) => ({ lineNumber: i + 1, speaker: draft[i].speaker, mood: 'none', text: t })), showrunnerNotes: ['L4: tightened'], budgetWarning: '' });
+  const base = draft.map((l) => l.text);
+  const guard = (texts) => CR.sanitizeCritic({ draft, result: ask(texts), isProtected: open });
+
+  let g = guard(base.map((t, i) => (i === 2 ? 'Babe, purple is not a good look on the hallway.' : t)));
+  check(g.lines[2].text === draft[2].text && g.blocked.some((b) => b.code === 'BABE_OVERUSE' || b.code === 'NICKNAME_REPEAT'), 'a Critic edit that adds a second "babe" is rejected and the Writer line kept');
+  check(g.notes.some((n) => /Post-Critic guard: L3/.test(n)), 'the blocked regression is logged in showrunnerNotes');
+
+  g = guard(base.map((t, i) => (i === 4 ? 'Then babe, we leave it right where it is.' : t)));
+  check(g.lines[4].text === draft[4].text, 'a second "babe" flagged on the later line is traced back to the edited line');
+
+  g = guard(base.map((t, i) => (i === 3 ? 'There is a dragonfly frozen in an orange block by the door.' : t)));
+  check(g.lines[3].text === draft[3].text && g.blocked.some((b) => b.code === 'ORANGE_CUBE'), 'a Critic edit that changes "cube" to "block" is rejected');
+
+  g = guard(base.map((t, i) => (i === 3 ? 'Look. A dragonfly. Frozen. In a cube by the door.' : t)));
+  check(g.lines[3].text === draft[3].text && g.blocked.some((b) => b.code === 'STACCATO'), 'a Critic edit that splits a line into 4+ sentences is rejected');
+
+  g = guard(base.map((t, i) => (i === 4 ? "Door's right there, so we leave it." : t)));
+  check(g.lines[4].text === draft[4].text && g.blocked.some((b) => b.code === 'COMMON_NOUN_S'), 'a Critic edit that adds "Door\'s" is rejected');
+
+  g = guard(base.map((t, i) => (i === 1 ? 'Barely. The smog chased me all the way up the stairs.' : t)));
+  check(g.lines[1].text === 'Barely. The smog chased me all the way up the stairs.' && g.blocked.length === 0 && g.modified === 1, 'a clean Critic edit is kept and nothing is blocked');
+
+  const sc = CR.sanitizeCritic({ draft, result: { ...ask(base), summaryConflict: 'The summary has TNB dismiss the smog, but he texted Tom about it.' }, isProtected: open });
+  check(/texted Tom/.test(sc.summaryConflict), 'summaryConflict is read from the Critic answer');
+  check(CR.CRITIC_SCHEMA.properties.summaryConflict && !CR.CRITIC_SCHEMA.required.includes('summaryConflict'), 'summaryConflict is an optional field of the Critic schema');
+  check(/OUTLINE-SPEAK DETECTOR/.test(CR.CRITIC_SYSTEM) && /EARNED CALLBACKS/.test(CR.CRITIC_SYSTEM) && /HUMAN ENTRY/.test(CR.CRITIC_SYSTEM), 'the Critic carries the Outline-Speak Detector, Earned Callbacks and Human Entry checks');
+  check(/ANCHORS VS EDITORIAL LABELS/.test(W.WRITER_SYSTEM) && /EARNED CALLBACKS/.test(W.WRITER_SYSTEM) && /HUMAN ENTRY/.test(W.WRITER_SYSTEM) && /orange cube/.test(W.WRITER_SYSTEM), 'the Writer carries the anchor split, earned callbacks, human entry and orange cube rules');
+  check(!/\u2014/.test(CR.CRITIC_SYSTEM + W.WRITER_SYSTEM), 'no em dashes in the new prompt text');
+
+  // PAIRS PRESENT slicer
+  const pairsTT = V.pairNotes(docs, ['Tom', 'TNB'], 4000);
+  check(/Tom & TNB/.test(pairsTT) && !/Bernadette/.test(pairsTT), 'PAIRS PRESENT for Tom and TNB keeps Tom & TNB and drops Bernadette & Tom/TNB');
+  check(!/3468/.test(pairsTT), 'no "3468" in PAIRS PRESENT without Bernadette');
+  const pairsB = V.pairNotes(docs, ['Bernadette', 'Tom'], 4000);
+  check(/Bernadette & Tom\/TNB/.test(pairsB), 'Bernadette & Tom/TNB is kept when Bernadette and Tom are both in the scene');
+  check(V.pairRowApplies('Tom & the girls', ['Tom', 'Rose']) && !V.pairRowApplies('Tom & the girls', ['Tom', 'TNB']), '"the girls" means Grace or Rose');
+  check(V.pairRowApplies('Aunt Ellie & everyone', ['Ellie', 'Tom']) && !V.pairRowApplies('Aunt Ellie & everyone', ['Ellie']), '"everyone" needs Ellie and one more person');
+  const ch = fullChapter(1);
+  const p = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: ch.scenes[0].id, dials: {}, bannedWords: [] });
+  check(!/3468/.test(p.writer.text), 'the whole Writer request for a Tom and TNB scene carries no "3468"');
+  check(!/Bernadette & Tom/.test(p.writer.text), 'the whole Writer request carries no Bernadette pair row');
+  check(V.stripHouseNumber('Tom is "3468".', ['Bernadette', 'Tom']).includes('3468'), 'a scene with Bernadette keeps her "3468" bit');
+
+  // the Well, well, well conflict
+  const bible = docs.find((d) => d.id === 'comedy-bible.md').content;
+  const tnbSec = bible.split(/\n(?=#{2,3} )/).find((x) => /^###\s+2\.\d+\s+TNB/.test(x)) || '';
+  check(tnbSec && !/Well, well, well/.test(tnbSec), "TNB's comedy-bible profile no longer lists \"Well, well, well\" as a cadence or signature line");
+
+  // lens quotes: every archetype names its source
+  const bank = CTX.parseLensBank(docs.find((d) => d.id === 'delivery-lenses.json').content);
+  check(Object.values(bank.archetypes).every((a) => a.source && a.quotes.length >= 1), 'every archetype in delivery-lenses.json names the source its quotes were checked against');
+
+  // exports
+  const run = {
+    at: '2026-12-07T20:00:00Z', mode: 'draft',
+    chain: [{ lineNumber: 1, speaker: 'TNB', beat: 'b', genericLine: 'You arrived.', referenceQuote: 'Careful, man, there\'s a beverage here.', raw: 'Hey babe, you made it.', final: 'Hey babe, you made it.' }],
+    flags: [{ lineNumber: 1, speaker: 'TNB', severity: 'flag', code: 'REPEAT_OPENER', message: 'x' }],
+    flagsAfter: [],
+    polish: { on: true, ran: true, model: 'claude-sonnet-5-5', error: '', rejected: '', reverted: [3] },
+    showrunnerNotes: ['L2: reacted to the smog'], budgetWarning: 'Raise the budget.', summaryConflict: 'TNB texted Tom about the smog.',
+    blocked: [{ lineNumber: 3, code: 'BABE_OVERUSE', message: 'two babes' }],
+    finalLines: [{ speaker: 'TNB', mood: 'none', text: 'Hey babe, you made it.' }],
+    payload: { writerRequest: 'WRITER SYSTEM PROMPT TEXT', writerResponse: { lines: [] }, criticRequest: 'CRITIC REQUEST TEXT', criticResponse: { lines: [] } },
+    telemetry: TEL.runTelemetry({ calls: [{ role: 'Writer', model: 'claude-opus-5-5', usage: { input: 1000, output: 500, cacheWrite: 0, cacheRead: 4000 } }], flagCount: 1, flagsAfter: 0, modified: 1, spoken: 1 }),
+  };
+  const scene = { sceneId: 'ch2_s3', ledger: { singleBeat: 'Tom reaches the loft.' }, lines: [] };
+  const sum = D.diagnosticSummary({ scene, run });
+  check(/ch2_s3/.test(sum) && /Tom reaches the loft/.test(sum), 'the Diagnostic Summary opens with the scene id and title');
+  check(/FINAL POLISHED LINES[\s\S]*Hey babe, you made it/.test(sum), 'it lists the final polished lines');
+  check(/Estimated cost \$/.test(sum) && /cache savings/.test(sum) && /Lines changed by the Critic: 1/.test(sum) && /1 before polish, 0 after polish/.test(sum), 'it carries cost, tokens, cache savings, linter counts and lines changed');
+  check(/SUMMARY CONFLICT: TNB texted/.test(sum) && /BUDGET WARNING: Raise/.test(sum), 'it carries summaryConflict and budgetWarning');
+  check(/L2: reacted to the smog/.test(sum) && /REPEAT_OPENER/.test(sum) && /Blocked Critic regressions[\s\S]*BABE_OVERUSE/.test(sum), 'it carries Critic notes, Step 3 flags and the blocked Post-Critic regressions');
+  check(/genericLine: You arrived\./.test(sum) && /referenceQuote: Careful, man/.test(sum) && /raw draft: Hey babe/.test(sum), 'it carries genericLine -> referenceQuote -> raw draft for each line');
+  check(!/WRITER SYSTEM PROMPT TEXT/.test(sum) && !/CRITIC REQUEST TEXT/.test(sum) && !/STANDING VOICE LOCKS/.test(sum), 'it leaves out the system prompt and the reference doc boilerplate');
+  const full = D.fullPayloadText({ scene, run });
+  check(/WRITER SYSTEM PROMPT TEXT/.test(full) && /CRITIC REQUEST TEXT/.test(full) && /CALL #1 WRITER: RESPONSE/.test(full), 'Copy Full Payload carries both requests and both responses');
+  const js = JSON.parse(D.payloadJSON({ scene, run }));
+  check(js.sceneId === 'ch2_s3' && js.run.telemetry && js.run.payload.writerRequest === 'WRITER SYSTEM PROMPT TEXT', 'Download JSON carries the full run payload and telemetry');
+  check(D.payloadFileName(scene) === 'ch2_s3-payload.json', 'the download is named <sceneId>-payload.json');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

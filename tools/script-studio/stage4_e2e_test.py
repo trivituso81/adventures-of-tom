@@ -58,8 +58,9 @@ class Anthropic:
         body = json.loads(r.post_data); self.reqs.append(body)
         critic = isinstance(body.get('system'), list) and body['system'][0]['text'].startswith('You are the Showrunner')
         if critic:
-            out = {'lines': [{'lineNumber': 1, 'speaker': 'Tom', 'mood': 'none', 'text': 'Check the street first.'}, {'lineNumber': 2, 'speaker': 'TNB', 'mood': 'none', 'text': WRITER_LINES[1][1]}],
-                   'showrunnerNotes': ['L1: swapped the game word for the street'], 'budgetWarning': 'Raise the line budget for this scene.'}
+            out = {'lines': [{'lineNumber': 1, 'speaker': 'Tom', 'mood': 'none', 'text': 'Check the street first.'}, {'lineNumber': 2, 'speaker': 'TNB', 'mood': 'none', 'text': 'Purple. Since Tuesday. All day. Every day.'}],
+                   'showrunnerNotes': ['L1: swapped the game word for the street'], 'budgetWarning': 'Raise the line budget for this scene.',
+                   'summaryConflict': 'The summary has TNB dismiss the smog, but State Carried In says he texted Tom about it.'}
             usage = CU
         else:
             out = {'lines': [{'lineNumber': i + 1, 'speaker': s, 'beat': 'the beat', 'prevRead': 'prev', 'knowledgeState': 'knows', 'sceneGoalStep': 'step', 'relationshipFraming': 'frame', 'concreteDetails': 'detail',
@@ -71,7 +72,7 @@ def idle(pg): pg.wait_for_function("!document.querySelector('[data-testid=loadin
 def saved(pg): return json.loads(pg.evaluate("localStorage.getItem('%s')" % KEY))
 
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_context(viewport={'width': 1440, 'height': 1000}).new_page()
+    b = p.chromium.launch(); pg = b.new_context(viewport={'width': 1440, 'height': 1000}, permissions=['clipboard-read', 'clipboard-write'], accept_downloads=True).new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     m = Anthropic()
     pg.add_init_script("if(!sessionStorage.getItem('__s')){localStorage.setItem('%s', %s);sessionStorage.setItem('__s','1')}" % (KEY, json.dumps(state)))
@@ -109,6 +110,7 @@ with sync_playwright() as p:
     check(texts == ['Check the street first.', "It's been purple since Tuesday."], 'the polished lines are what Stage 4 shows: %s' % texts)
     check('Auto-Polish' in T('toast').inner_text() and 'changed 1 line' in T('toast').inner_text(), 'the toast says what Auto-Polish did: %s' % T('toast').inner_text())
     check('Raise the line budget' in T('budget-warning').inner_text(), 'the budgetWarning shows under the scene header')
+    check(T('summary-conflict').count() == 1 and 'texted Tom' in T('summary-conflict').inner_text() and 'Stage 2' in T('summary-conflict').inner_text(), 'the summaryConflict shows as an amber banner under the scene header')
 
     # ---- Inspect Payload: chain, flags, notes, telemetry
     T('inspect-payload').click(); pg.wait_for_timeout(400)
@@ -116,11 +118,31 @@ with sync_playwright() as p:
     rows = T('telemetry-call')
     check(rows.count() == 2 and rows.nth(0).get_by_test_id('tel-input').inner_text() == '4,200' and rows.nth(0).get_by_test_id('tel-output').inner_text() == '900' and rows.nth(1).get_by_test_id('tel-input').inner_text() == '1,300' and rows.nth(1).get_by_test_id('tel-output').inner_text() == '300', 'telemetry shows input, cached and output tokens per call (Writer 4,200 in, 900 out; Critic 1,300 in, 300 out)')
     check(T('run-flag').count() == 1 and 'FOURTH_WALL' in T('run-flag').inner_text() and 'L1' in T('run-flag').inner_text(), 'the linter flag is listed with its line and code')
-    check(T('run-notes').locator('li').count() == 1 and 'swapped the game word' in T('run-notes').inner_text(), 'the showrunnerNotes are listed, one bullet per fix')
+    check(T('run-notes').locator('li').count() == 2 and 'swapped the game word' in T('run-notes').locator('li').nth(0).inner_text() and 'Post-Critic guard: L2' in T('run-notes').locator('li').nth(1).inner_text(), 'the showrunnerNotes are listed, one bullet per fix, then the guard\'s blocked edit')
     check('Raise the line budget' in T('run-budget-warning').inner_text(), 'the budgetWarning is in the drawer too')
     cl = T('chain-line')
     check(cl.count() == 2, 'one reasoning chain per line')
-    cl.first.locator('summary').click(); pg.wait_for_timeout(150)
+    check(T('chain-generic').first.is_visible() and T('chain-quote').first.is_visible() and T('chain-raw').first.is_visible(), 'genericLine, referenceQuote and the raw draft are visible without a click')
+    dtext = T('run-chain').inner_text()
+    check(all(x in dtext for x in ('GENERIC-ZEBRA-1', 'QUOTE-ZEBRA-1', 'GENERIC-ZEBRA-2', 'QUOTE-ZEBRA-2', 'Check the map first.')), 'the rendered chain text carries every line\'s genericLine and referenceQuote (what copying the drawer picks up)')
+    check(T('run-blocked').count() == 1 and 'L2 (STACCATO)' in T('run-blocked').inner_text(), 'the Post-Critic guard shows the blocked L2 edit (4 sentences)')
+    check('texted Tom' in T('run-summary-conflict').inner_text(), 'the summaryConflict banner is in the drawer too')
+    # ---- the three export buttons
+    check(T('payload-actions').count() == 1 and T('copy-diagnostic').inner_text() == 'Copy Diagnostic Summary', 'Inspect Payload opens with the three export buttons')
+    T('copy-diagnostic').click(); pg.wait_for_timeout(250)
+    clip = pg.evaluate('navigator.clipboard.readText()')
+    check(T('copy-diagnostic').inner_text() == 'Copied!', 'Copy Diagnostic Summary shows Copied!')
+    check('FINAL POLISHED LINES' in clip and 'Check the street first.' in clip and 'genericLine: GENERIC-ZEBRA-1' in clip and 'referenceQuote: QUOTE-ZEBRA-1' in clip and 'SUMMARY CONFLICT' in clip and 'Post-Critic guard' in clip, 'the copied summary has the final lines, the chain, the conflict and the guard note')
+    check('STANDING VOICE LOCKS' not in clip and 'relationship-dynamics' not in clip and len(clip) < 6000, 'the copied summary leaves out the system prompt and the reference docs (%d characters)' % len(clip))
+    T('copy-full').click(); pg.wait_for_timeout(250)
+    full = pg.evaluate('navigator.clipboard.readText()')
+    check('CALL #1 WRITER: REQUEST' in full and 'STANDING VOICE LOCKS' in full and 'CALL #2 CRITIC: REQUEST' in full and 'You are the Showrunner' in full and 'CALL #2 CRITIC: RESPONSE' in full, 'Copy Full Payload copies both requests and both responses')
+    with pg.expect_download() as dl:
+        T('download-json').click()
+    d = dl.value
+    check(d.suggested_filename.endswith('_s1-payload.json'), 'Download JSON is named <sceneId>-payload.json (%s)' % d.suggested_filename)
+    dj = json.loads(open(d.path()).read())
+    check(dj['run']['telemetry']['flagCount'] == 1 and dj['run']['payload']['criticRequest'] and dj['run']['payload']['writerResponse']['lines'], 'the JSON carries the telemetry and the whole run payload')
     check('GENERIC-ZEBRA-1' in T('chain-generic').first.inner_text() and 'QUOTE-ZEBRA-1' in T('chain-quote').first.inner_text() and 'Check the map first.' in T('chain-raw').first.inner_text() and 'Check the street first.' in T('chain-final').first.inner_text(), 'the chain reads genericLine, then referenceQuote, then the raw draft, then the polished line')
     check('Tom <-> TNB' in T('payload-relationship').inner_text() and 'Leslie Knope' in T('payload-archetypes').inner_text() and 'The Dude' in T('payload-archetypes').inner_text() and T('payload-missing').count() == 0, 'Step 1 shows the relationship entry and the archetypes it sliced, nothing missing')
     check('cached system blocks' in T('payload-cache').inner_text(), 'the drawer says how much of the request is cached system blocks')

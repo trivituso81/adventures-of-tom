@@ -23939,9 +23939,9 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio Stage 4: tune from the Chapter 2 run",
-   "next": "In progress: building the five upgrades from Tom's Chapter 2 spec.",
+   "next": "Shipped stage4pipe2: Inspect Payload has Copy Diagnostic Summary, Copy Full Payload and Download JSON, and the reasoning chain shows open. A Post-Critic guard throws out a Critic edit that adds a linter problem (second babe, orange block, 4+ sentences, Door's) and keeps the Writer line. Writer and Critic carry the anchor vs label split, earned callbacks and human entry; the Critic flags a summary that fights State Carried In as an amber banner. PAIRS PRESENT no longer leaks Bernadette or 3468; Well, well, well is out of TNB's profile; 8 unconfirmed lens quotes replaced. All ten Script Studio suites pass. Waiting on your look: card t-stage4pipe2-ch2.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-stage4pipe2-ch2",
    "created": "2026-12-07",
    "changed": "2026-12-07",
    "chat": {
@@ -23956,6 +23956,10 @@
     {
      "d": "2026-12-07",
      "t": "Tom sent a written spec from his Chapter 2 runs (ch2_s3, ch2_s4, ch2_s7): one-click Copy Diagnostic Summary, Copy Full Payload and Download JSON in Inspect Payload, fix the blank Writer reasoning chain, a Post-Critic linter guard, orange block and capitalized Door's checks, anchor vs editorial label, earned callbacks, human entry, summaryConflict banner, PAIRS PRESENT leak and 3468 strip, the Well well well conflict, lens quote check, tests. Started."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Built all five parts of the spec. Decisions: 3468 stays only in scenes where Bernadette speaks (her canon name for Tom); orange block is a hard error; the 5,000 token test now measures the per-scene micro-context as the README defines it, with a 5,500 ceiling on the whole Writer request (the new rules made it about 5,030). Lens quotes: Deborah Vance, Selina, Ava, April, Ron, Leslie confirmed; David Rose, Larry, Sophia, Claire, Phil lines replaced or completed. Shipped as stage4pipe2."
     }
    ],
    "prompt": {
@@ -24088,6 +24092,65 @@
      "t": "Made by c-polish6-check2 (polish6check2o): cb-P stopped after 3 tries, ho-A after the same miss twice."
     }
    ]
+  },
+  {
+   "id": "t-stage4pipe2-ch2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "ask": "script",
+   "title": "Redraft ch2_s3, ch2_s4 and ch2_s7 in the tuned Stage 4",
+   "next": "1. Open ADMIN > Script Studio (https://trivituso81.github.io/adventures-of-tom/script-studio/) and open Chapter 2.\n2. Go to Stage 4 Script Draft, pick ch2_s3 and press Draft Scene. Do the same for ch2_s4 and ch2_s7.\n3. On each, press Inspect Payload, then Copy Diagnostic Summary at the top (it says Copied!). Paste the three summaries into the note box of this card.\n4. If a scene shows an amber Summary conflict banner, that scene's Stage 2 row or Stage 3 summary fights what came before: fix it there and draft again.\n5. Press All good if the lines sound like the family, or Something is wrong with the pasted summaries and what you saw.\nYour answer starts card c-stage4pipe3.",
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "blocks": [
+    "c-stage4pipe3"
+   ],
+   "chat": {
+    "url": "",
+    "opening": "created by c-stage4pipe2"
+   },
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Made by c-stage4pipe2 when stage4pipe2 shipped."
+    }
+   ],
+   "thread": "tool-script"
+  },
+  {
+   "id": "c-stage4pipe3",
+   "tag": "stage4pipe3",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Tools",
+   "title": "Script Studio Stage 4: tune from the second Chapter 2 run",
+   "next": "Starts after Tom answers t-stage4pipe2-ch2 with his three Diagnostic Summaries. Fixes what they show by the smallest change.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-07",
+   "changed": "2026-12-07",
+   "chat": {
+    "url": "",
+    "opening": "created by c-stage4pipe2"
+   },
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Created by c-stage4pipe2. Waits for Tom card t-stage4pipe2-ch2."
+    }
+   ],
+   "prompt": {
+    "what": "Tunes Script Studio Stage 4 again from the Diagnostic Summaries Tom pastes after redrafting ch2_s3, ch2_s4 and ch2_s7.",
+    "before": [
+     "Tom card t-stage4pipe2-ch2 must be answered, with the three Diagnostic Summaries pasted in its note. Nothing else."
+    ],
+    "model": "Claude Opus 5.5 (row D: Writer and Critic prompt wording, judged by how the dialogue sounds)",
+    "effort": "medium (small fixes from his notes, starting from the version that nearly worked)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json, the card c-stage4pipe3 and the Tom card t-stage4pipe2-ch2 with its note and answer (his three pasted Diagnostic Summaries). Your first push is the commit board: start c-stage4pipe3. Build tag stage4pipe3, and nothing else.\n\nContext: stage4pipe2 added Copy Diagnostic Summary, a Post-Critic guard, the anchor vs label, earned callback and human entry rules, summaryConflict, the PAIRS PRESENT fix and checked lens quotes (tools/script-studio/README.md section stage4pipe2, docs/CHANGES.md heading stage4pipe2).\n\n1. For each summary, read the final lines, the Critic notes, both flag lists, the blocked regressions and the per-line chain. Name each fault you see and its smallest cause: a linter rule (src/lib/stage4lint.js), a sentence of the Writer system (src/lib/stage4.js) or the Critic system (src/lib/critic.js), or the slicer (src/lib/vault.js, context.js). One change per fault; keep everything his note did not name.\n2. A flag that fired on a line he liked: loosen that rule only, with a test in tools/script-studio/stage4_test.mjs.\n3. If a summary shows a summaryConflict, say in the reply which Stage 2 or 3 text he should change; never edit his chapter.\n4. Run every Script Studio test (pipeline_test.mjs, stage4_test.mjs, stage4_e2e_test.py, pipeline_e2e_test.py, io_test.py, read_test.py, audit_test.py, e2e_test.py, providers_e2e_test.py, cloud_e2e_test.py), npm run build in tools/script-studio, a docs/CHANGES.md heading ## stage4pipe3 with one plain line, then python3 tools/ship.py stage4pipe3. Use no em dashes in anything you create. The full game test is skipped for a change that touches only Script Studio, docs and the board.\n\nWrite the result on the card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom",
+   "thread": "tool-script"
   }
  ],
  "sessions": [

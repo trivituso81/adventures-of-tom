@@ -241,16 +241,16 @@ export async function runCritic({ api, payload, lines, flags, scene, chapter, ba
   try {
     const r = await callModelJSON({ api, modelId: model, prompt: req.prompt, schema: CRITIC_SCHEMA, temperature: 0.4, effort: api.polishEffort, maxTokens: 8192, onUsage: sink.onUsage });
     const s = sanitizeCritic({ draft: lines, result: r, isProtected, bannedWords, budgetMax: budget.max, chapterNumber: chapter?.number });
-    return { ...s, model, usage: sink.list, request: req.text, error: null };
+    return { ...s, model, usage: sink.list, request: req.text, response: r, error: null };
   } catch (err) {
-    return { lines, modified: 0, notes: [], budgetWarning: '', rejected: null, reverted: [], model, usage: sink.list, request: req.text, error: err.message || 'The Critic call failed.' };
+    return { lines, modified: 0, notes: [], budgetWarning: '', summaryConflict: '', rejected: null, reverted: [], blocked: [], model, usage: sink.list, request: req.text, response: null, error: err.message || 'The Critic call failed.' };
   }
 }
 
 const plainLine = (e) => ({ id: uid('line'), type: 'dialogue', speaker: e.speaker, mood: e.mood || 'none', text: e.text, locked: false, flags: [], customNote: '' });
 
 // What the last run keeps for Inspect Payload (see setRunInfo). No scratchpad leaves this object except into the drawer.
-function runInfo({ mode, writerEntries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn, writerModel, writerUsage, spoken }) {
+function runInfo({ mode, writerEntries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn, writerModel, writerUsage, spoken, finalLines = [], writerRequest = '', writerResponse = null }) {
   const chain = writerEntries.map((e) => ({ lineNumber: e.lineNumber, speaker: e.speaker, ...e.chain, final: finalByNumber.get(e.lineNumber) ?? e.text }));
   const calls = [{ role: 'Writer', model: writerModel, usage: writerUsage }];
   if (critic && critic.usage.length) calls.push({ role: 'Critic', model: critic.model, usage: critic.usage.reduce((t, u) => ({ input: t.input + (u.input || 0), output: t.output + (u.output || 0), cacheWrite: t.cacheWrite + (u.cacheWrite || 0), cacheRead: t.cacheRead + (u.cacheRead || 0) }), { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 }) });
@@ -263,6 +263,11 @@ function runInfo({ mode, writerEntries, finalByNumber, flagsBefore, flagsAfter, 
     polish: { on: polishOn, ran: Boolean(critic && !critic.error && !critic.rejected), model: critic?.model || '', error: critic?.error || '', rejected: critic?.rejected || '', reverted: critic?.reverted || [] },
     showrunnerNotes: critic?.notes || [],
     budgetWarning: critic?.budgetWarning || '',
+    summaryConflict: critic?.summaryConflict || '',
+    blocked: critic?.blocked || [],
+    finalLines: finalLines.filter((l) => (l.type || 'dialogue') === 'dialogue').map((l) => ({ speaker: l.speaker, mood: l.mood || 'none', text: l.text })),
+    // The whole run as sent and received, for Copy Full Payload and Download JSON (stage4pipe2).
+    payload: { writerRequest, writerResponse, criticRequest: critic?.request || '', criticResponse: critic?.response ?? null },
     telemetry: runTelemetry({ calls, flagCount: flagsBefore.length, flagsAfter: flagsAfter.length, modified: critic?.modified || 0, spoken }),
   };
 }
@@ -297,7 +302,7 @@ export async function runDraft({ api, vaultDocs, chapter, sceneKey, dials, banne
   }
   const flagsAfter = deterministicFlags(lines, bannedWords, opts);
   const finalByNumber = new Map(entries.map((e, i) => [e.lineNumber, lines[i].text]));
-  const run = runInfo({ mode: 'draft', writerEntries: entries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn: Boolean(api.polishOn), writerModel: api.genModelId, writerUsage: sumList(sink.list), spoken: lines.length });
+  const run = runInfo({ mode: 'draft', writerEntries: entries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn: Boolean(api.polishOn), writerModel: api.genModelId, writerUsage: sumList(sink.list), spoken: lines.length, finalLines: lines, writerRequest: payload.writer.text, writerResponse: r });
   return { lines, dropped: all.length - entries.length, payload, run };
 }
 
@@ -364,7 +369,7 @@ export async function runRewrite({ api, vaultDocs, chapter, sceneKey, dials, ban
     patches.push({ lineNumber: e.lineNumber, speaker: scene.lines[e.lineNumber - 1].speaker, mood: f ? f.mood : 'none', text: f ? f.text : '' });
     finalByNumber.set(e.lineNumber, f ? f.text : '');
   }
-  const run = runInfo({ mode: 'rewrite', writerEntries: entries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn: Boolean(api.polishOn), writerModel: api.genModelId, writerUsage: sumList(sink.list), spoken: lines.length });
+  const run = runInfo({ mode: 'rewrite', writerEntries: entries, finalByNumber, flagsBefore, flagsAfter, critic, polishOn: Boolean(api.polishOn), writerModel: api.genModelId, writerUsage: sumList(sink.list), spoken: lines.length, finalLines: lines, writerRequest: payload.writer.text, writerResponse: r });
   return { patches, payload, run };
 }
 

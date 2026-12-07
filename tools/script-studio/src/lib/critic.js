@@ -31,13 +31,14 @@ export const CRITIC_SCHEMA = {
     },
     showrunnerNotes: { type: 'ARRAY', items: { type: 'STRING' } },
     budgetWarning: { type: 'STRING' },
+    summaryConflict: { type: 'STRING' },
   },
   required: ['lines', 'showrunnerNotes', 'budgetWarning'],
-  propertyOrdering: ['lines', 'showrunnerNotes', 'budgetWarning'],
+  propertyOrdering: ['lines', 'showrunnerNotes', 'budgetWarning', 'summaryConflict'],
 };
 
 export const CRITIC_SYSTEM = [
-  'You are the Showrunner of the family comedy JRPG "The Adventures of Tom". You are a fresh pair of eyes: you did not write this scene and you have never seen how it was written. A first draft of one micro-scene is below. ASSUME THE DRAFT HAS FLAWS. Return the cleaned scene, fixing every one of the six failure modes, and change nothing that is already good.',
+  'You are the Showrunner of the family comedy JRPG "The Adventures of Tom". You are a fresh pair of eyes: you did not write this scene and you have never seen how it was written. A first draft of one micro-scene is below. ASSUME THE DRAFT HAS FLAWS. Return the cleaned scene, fixing every one of the ten checks below, and change nothing that is already good. Code re-runs the linter on your answer: an edit that adds a new violation is thrown out and that line keeps the draft.',
   '',
   'THE SIX FAILURE MODES:',
   '1. HARD LOCKS AND LINTER FLAGS. Resolve every error and flag in LINTER FLAGS (an error is a hard lock: it must be gone; a flag is a style problem: fix it in the way that suits the speaker).',
@@ -47,10 +48,17 @@ export const CRITIC_SYSTEM = [
   '5. RELATIONSHIP FIDELITY AND CONCRETE OVER ABSTRACT. Enforce RELATIONSHIP DYNAMICS: kill unearned skepticism ("I believe you") and artificial friction ("Laugh all you want"). Replace abstract labels ("trouble", "monsters") with concrete canon specifics a person in this world would name.',
   '6. BEAT-BREATHING AND BUDGET. Strip AI crutches ("First... Second...", "Well, well, well", "Wait, hold on", the same speaker opening two lines with the same word). If the scene summary packs more beats than the line budget lets breathe naturally, do NOT cram: leave the scene as it is and put one sentence in budgetWarning advising the director to raise this scene\'s line budget. Otherwise budgetWarning is an empty string.',
   '',
+  'FOUR MORE CHECKS (stage4pipe2):',
+  '7. OUTLINE-SPEAK DETECTOR. The scene plan mixes Concrete Anchors (proper nouns, places, physical story objects: Griffith Park, Rose\'s coin, the frozen dragonfly) with Editorial Labels (outline shorthand for an attitude or a plot function: "supports him", "dismisses it as an East Coast fluke"). Anchors stay literal. A line that recites an Editorial Label, or a close paraphrase of one, as dialogue is a fault: rewrite it so the attitude shows through what the person does and says in the moment, with subtext.',
+  '8. EARNED CALLBACKS. A character trait from canon (skincare steps, sourdough, Delta, pottery) may appear only when there is a direct, literal cause-and-effect link to what the sentence is about. A trait bolted onto an unrelated line to force a joke is cut or replaced.',
+  '9. HUMAN ENTRY. When the scene opens a new conversation after travel or after walking into a room, L1 (and L2 if needed) shows the people arriving and greeting each other before any plot. A cold plot dump in L1 is a fault.',
+  '10. SUMMARY CONFLICT. If the locked SCENE PLAN tells a character to do or feel something that contradicts STATE CARRIED IN or RELATIONSHIP DYNAMICS (for example, dismissing trouble as an East Coast fluke right after STATE CARRIED IN says that same person texted about purple smog in LA), do not write the contradiction: play the scene so it fits the state and the relationship, and put ONE plain sentence in summaryConflict naming the clash and what the director should change in Stage 2 or 3. Otherwise leave summaryConflict out or empty.',
+  '',
   'RULES OF THE EDIT:',
   '- A line marked [LOCKED] is final. Return it exactly as it is, word for word. Never change, move or delete it.',
   '- Return EVERY line, in order, with the same lineNumber, the same speaker and the same count. You may change only the text and the mood of a line marked [OPEN]. You cannot add or delete lines.',
   `- Every line is ${MAX_LINE_CHARS} characters or fewer, zero em dashes, one natural thought per line, spoken English with contractions, no common-noun 's contractions ("the washer is", never "the washer's" for "is").`,
+  '- Say "orange cube", never "orange block" (the Voice Sheet word, whatever the summary says). TNB says "babe" at most once in a short scene. Never four or more sentences in one line.',
   '- TNB never uses "!" or ALL-CAPS words. Nara never speaks. Never "monster" or "monsters". Never put game jargon (map, boss, level, NPC, quest, checkpoint, cutscene, HP, XP) in a character\'s mouth.',
   '- Keep each speaker\'s own voice from SPEAKER PROFILES. Do not flatten everyone into one voice, and do not add jokes: fix, do not decorate.',
   '- showrunnerNotes: one short bullet (under 120 characters) per fix you actually made, naming the line, for example "L3: reacted to the muffin detail instead of the hobby". An empty array when you changed nothing.',
@@ -101,21 +109,27 @@ const clean = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 // Reads the Critic's answer against the draft and enforces the rules in code, whatever the model said:
 //   - the answer must have the same number of lines, or nothing is taken (the draft stands)
 //   - a locked line, a speaker and a line's type are never changed
-//   - a polished line that would add a NEW hard error (over 115, em dash, ...) is dropped: that line keeps its draft text
+//   - POST-CRITIC GUARD (stage4pipe2): the Step 3 linter runs again on the polished scene. An edit that adds a NEW hard error
+//     OR a new style flag that the draft did not have (a second "babe", "orange block", 4+ sentences, a common-noun 's) is
+//     thrown out: that line keeps its draft text and the block is logged in the notes. A flag that lands on a line the Critic
+//     did not touch (a second "babe" is flagged on the later line) is traced to the edited line that caused it.
 //   - an empty text keeps the draft
-// Returns { lines, modified, notes, budgetWarning, rejected: null | reason, reverted: [lineNumber] }.
+// Returns { lines, modified, notes, budgetWarning, summaryConflict, rejected: null | reason, reverted: [lineNumber],
+//           blocked: [{ lineNumber, code, message }] }.
 export function sanitizeCritic({ draft, result, isProtected, bannedWords = [], budgetMax = 8, chapterNumber = null }) {
-  const out = { lines: draft.map((l) => ({ ...l })), modified: 0, notes: [], budgetWarning: '', rejected: null, reverted: [] };
+  const out = { lines: draft.map((l) => ({ ...l })), modified: 0, notes: [], budgetWarning: '', summaryConflict: '', rejected: null, reverted: [], blocked: [] };
   const got = Array.isArray(result?.lines) ? result.lines : null;
   out.notes = (Array.isArray(result?.showrunnerNotes) ? result.showrunnerNotes : []).map(clean).filter(Boolean).slice(0, 20);
   out.budgetWarning = clean(result?.budgetWarning);
+  out.summaryConflict = clean(result?.summaryConflict);
   if (!got) return { ...out, rejected: 'the Critic returned no lines' };
   if (got.length !== draft.length) return { ...out, rejected: `the Critic returned ${got.length} lines for ${draft.length}` };
   const byNum = new Map(got.map((p, i) => [Number(p.lineNumber) || i + 1, p]));
 
   const opts = { budgetMax, chapterNumber };
-  const hard = (lines) => lintScene(lines, bannedWords, opts).filter((e) => !e.soft);
-  const before = new Set(hard(draft).map((e) => `${e.lineIndex}:${e.code}`));
+  const keyOf = (e) => `${e.lineIndex}:${e.code}`;
+  const lint = (lines) => lintScene(lines, bannedWords, opts);
+  const before = new Set(lint(draft).map(keyOf));
 
   const next = draft.map((l, i) => {
     const p = byNum.get(i + 1);
@@ -123,14 +137,31 @@ export function sanitizeCritic({ draft, result, isProtected, bannedWords = [], b
     if (!p || isProtected(l) || (l.type || 'dialogue') !== 'dialogue' || !text) return { ...l };
     return { ...l, text, mood: ALL_MOOD_POSE_OPTIONS.includes(p.mood) ? p.mood : l.mood || 'none' };
   });
-  // a new hard error on one line puts that line back (its speaker and neighbours are checked in the context of the whole scene)
-  for (const e of hard(next)) {
-    if (before.has(`${e.lineIndex}:${e.code}`)) continue;
-    if (!out.reverted.includes(e.lineIndex + 1)) {
-      out.reverted.push(e.lineIndex + 1);
-      next[e.lineIndex] = { ...draft[e.lineIndex] };
+  const edited = (i) => clean(next[i].text) !== clean(draft[i].text) || next[i].mood !== draft[i].mood;
+  const block = (i, e) => {
+    next[i] = { ...draft[i] };
+    if (!out.reverted.includes(i + 1)) out.reverted.push(i + 1);
+    out.blocked.push({ lineNumber: i + 1, code: e.code, message: e.message });
+    out.notes.push(`Post-Critic guard: L${i + 1} kept the Writer line (the Critic's edit added ${e.code}${e.lineIndex !== i ? ` on L${e.lineIndex + 1}` : ''})`);
+  };
+  const skip = new Set();
+  for (let round = 0; round < draft.length * 3 + 3; round++) {
+    const fresh = lint(next).filter((e) => !before.has(keyOf(e)) && !skip.has(keyOf(e)));
+    if (!fresh.length) break;
+    const e = fresh[0];
+    if (edited(e.lineIndex)) {
+      block(e.lineIndex, e);
+      continue;
     }
+    // the flag sits on an untouched line: find the edited line whose edit caused it
+    const cause = next.map((_, j) => j).filter((j) => edited(j)).find((j) => {
+      const trial = next.map((l, k) => (k === j ? { ...draft[k] } : l));
+      return !lint(trial).some((x) => keyOf(x) === keyOf(e));
+    });
+    if (cause === undefined) skip.add(keyOf(e));
+    else block(cause, e);
   }
+  out.reverted.sort((a, b) => a - b);
   out.lines = next;
   out.modified = next.filter((l, i) => clean(l.text) !== clean(draft[i].text)).length;
   return out;

@@ -85,6 +85,16 @@ Draft Scene and Rewrite Unlocked Lines run four steps (`src/lib/stage4.js`, `cri
 
 **Settings:** Auto-Polish Pass toggle and model, and three effort selectors (Writer medium, Planner low, Critic low). **Delivery Lens** dropdown groups each speaker's own comps first (`Best Fit for <Speaker>`, then `Other Archetypes`, then `Custom...`). **Inspect Payload** shows the Draft and Rewrite requests, the relationship and archetype slices, the cache split, the per-line chain (genericLine, referenceQuote, raw draft, polished line), flags, notes, the budget warning and Run Telemetry (input, cached and output tokens per call, cost, flags before and after, lines changed). The cost uses the price table in `telemetry.js` (`PRICES`); a model with no price shows no cost. Saves older than this keep their Gemini defaults and the Critic follows their Planner model; fresh projects default to Claude.
 
+### stage4pipe2 (Tom 2026-12-07, from his Chapter 2 runs ch2_s3, ch2_s4, ch2_s7)
+
+- **Inspect Payload exports** (`src/lib/diagnostic.js`): three buttons at the top of the drawer. Copy Diagnostic Summary (plain text: scene id and title, final lines, Run Telemetry, Critic notes, `summaryConflict`, `budgetWarning`, Step 3 and Post-Critic flags, blocked regressions, and genericLine -> referenceQuote -> raw draft per line; no system prompt, no reference docs). Copy Full Payload (both requests and both responses, kept on the run as `run4.payload`). Download JSON (`<sceneId>-payload.json`). The reasoning chain is always shown open, so copying the drawer picks it up.
+- **Post-Critic guard** (`sanitizeCritic`): the Step 3 linter runs again on the Critic's lines. An edit that adds a new hard error or a new style flag (a second "babe", "orange block", four or more sentences, a common-noun 's) is thrown out, that line keeps the Writer's text, and the block is logged in `showrunnerNotes` and `run4.blocked`. A flag that lands on an untouched line is traced to the edit that caused it.
+- **Linter:** `ORANGE_CUBE` (hard) for "orange block" in dialogue; the common-noun 's check also catches a capitalized noun that opens a sentence ("Door's right there").
+- **Prompts:** Writer and Critic carry the Anchor vs Editorial Label split (Critic: Outline-Speak Detector), Earned Callbacks and Human Entry. The Critic may return `summaryConflict` when the locked Stage 2 or 3 plan fights State Carried In or relationship-dynamics.md; Stage 4 shows it as an amber banner under the scene header and in the drawer.
+- **Slicer:** PAIRS PRESENT keeps a comedy-bible pair row only when every side of it is in the scene (`pairRowApplies`; "Tom/TNB" means either, "the girls" Grace or Rose, "everyone" anyone else). `stripHouseNumber` removes "3468" from every injected section unless Bernadette speaks in the scene (it is her name for Tom).
+- **Docs:** TNB's "Well, well, well..." is out of his comedy-bible cadence and signature lines (it was his first-ever greeting, already built). Every archetype in `delivery-lenses.json` names the source its quotes were checked against; eight quotes that could not be confirmed were replaced.
+- The 5,000 token target is the per-scene micro-context; the whole Writer request with the fixed rules stays under 5,500 (`pipeline_e2e_test.py`).
+
 ## Where the code is
 
 | File | What |
@@ -96,6 +106,7 @@ Draft Scene and Rewrite Unlocked Lines run four steps (`src/lib/stage4.js`, `cri
 | `src/lib/runners.js` | The model calls; each checks the gate and the mandatory sources first |
 | `src/lib/vault.js` | Hosted docs, mandatory sources, the speaker and map extracts |
 | `src/lib/lint.js` | The linter and the 5A Mechanical Check |
+| `src/lib/stage4.js`, `critic.js`, `stage4lint.js`, `context.js`, `telemetry.js`, `diagnostic.js` | The Stage 4 Writer, Critic and Post-Critic guard, Stage 4 lint rules, micro-context slicer, Run Telemetry, Inspect Payload exports |
 | `src/lib/storage.js`, `formats.js`, `gemini.js`, `providers.js`, `audits.js`, `constants.js`, `util.js` | Saved state and upgrade, parsers and exports, the Gemini call, the provider adapter (Gemini, Anthropic, OpenAI), chapter audit schemas |
 
 ## Tests (Gemini is mocked; the browser tests need playwright and chromium)
@@ -108,8 +119,8 @@ Draft Scene and Rewrite Unlocked Lines run four steps (`src/lib/stage4.js`, `cri
 | `python3 -I tools/script-studio/read_test.py` | Read Mode and manual line editing on an old save |
 | `python3 -I tools/script-studio/audit_test.py` | Chapter Audits and the model selectors on an old save |
 | `python3 -I tools/script-studio/e2e_test.py` | The Reference Library |
-| `node tools/script-studio/stage4_test.mjs` | Stage 4 pipeline units: micro-context slicing, the linter (hard and soft), Writer schema and locked-line pass-through, Critic isolation and sanitising, caching and telemetry math, lens ordering |
-| `python3 -I tools/script-studio/stage4_e2e_test.py` | Stage 4 in the page with Anthropic mocked: settings, two calls, caching, clean-room Critic, Inspect Payload, telemetry, lens groups, style flags, Auto-Polish off |
+| `node tools/script-studio/stage4_test.mjs` | Stage 4 pipeline units: micro-context slicing, the linter (hard and soft), Writer schema and locked-line pass-through, Critic isolation and sanitising, caching and telemetry math, lens ordering; section 8: Post-Critic guard, orange cube, Door's, PAIRS PRESENT, 3468, summaryConflict, the three exports |
+| `python3 -I tools/script-studio/stage4_e2e_test.py` | Stage 4 in the page with Anthropic mocked: settings, two calls, caching, clean-room Critic, Inspect Payload, telemetry, lens groups, style flags, Auto-Polish off, the three export buttons (clipboard and download), the open reasoning chain, the guard's blocked edit, the summaryConflict banner |
 | `python3 -I tools/script-studio/providers_e2e_test.py` | The two key boxes, the grouped selectors, Test Connection per provider (missing key, vendor error), a Claude-planned Stage 1, keys left out of exports |
 
 All nine run in the night shift (`tools/night/tests.json`).

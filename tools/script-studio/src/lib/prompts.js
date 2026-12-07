@@ -23,7 +23,7 @@ import {
   RECRUITABLE,
 } from './constants.js';
 import { approxTokens } from './util.js';
-import { worldFacts, comedyProfile, canonProfile, globalComedyNotes, pairNotes } from './vault.js';
+import { worldFacts, comedyProfile, canonProfile, globalComedyNotes, pairNotes, stripHouseNumber } from './vault.js';
 import { ROUTING_RULE, CADENCE_RULE, lensOverrides, buildLensText } from './lens.js';
 import { buildDirectionText, directionActive, DIRECTION_PRESETS, CHARACTER_FILTER_RULE } from './direction.js';
 import { ledgerOf, budgetOf, roomLabel, speakersOf, beatBullets, beatJoins, isProtectedLine, hasEx } from './pipeline.js';
@@ -370,6 +370,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
     { key: 'dials', title: 'GLOBAL COMEDY DIALS', text: `${dialsText(dials)}\n\n${globalComedyNotes(vaultDocs)}`.trim() },
     { key: 'facts', title: 'HARD WORLD-STATE FACTS', text: worldFacts(vaultDocs) },
   ];
+  for (const f of fixed) f.text = stripHouseNumber(f.text, speakers);
 
   // Speakers share whatever room is left under the token target.
   const budgetChars = PAYLOAD_TOKEN_TARGET * 4 - 240;
@@ -390,7 +391,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
       return `--- ${p.name} ---\n${body || '(No rows found for this speaker in the Reference Library.)'}`;
     })
     .join('\n\n');
-  const speakerText = [profiles || '(Nobody is listed in Who & Why.)', pairs && `--- PAIRS PRESENT ---\n${pairs}`].filter(Boolean).join('\n\n');
+  const speakerText = stripHouseNumber([profiles || '(Nobody is listed in Who & Why.)', pairs && `--- PAIRS PRESENT ---\n${pairs}`].filter(Boolean).join('\n\n'), speakers);
 
   const at = (key) => fixed.filter((f) => f.key === key);
   const sections = [

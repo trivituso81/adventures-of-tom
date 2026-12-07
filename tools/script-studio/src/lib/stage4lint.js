@@ -36,17 +36,30 @@ const firstWord = (text) => {
 const hasWord = (text, w) => new RegExp(`(?:^|[^a-z0-9'])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^a-z0-9'])`, 'i').test(String(text || ''));
 
 // A common noun in a "'s" contraction of "is" or "has" ("the washer's broken"). Names and pronouns are exempt, and so is a
-// plain possessive ("the washer's lid").
+// plain possessive ("the washer's lid"). stage4pipe2: a capitalized noun that opens a sentence counts too ("Door's right
+// there" reads "Door is"), unless it is a name, a family word or a pronoun.
+const NOUN_S_START_AFTER = "(?:right\\s+(?:there|here|behind|over|outside|next|in|by)|there|here|open|closed|locked|stuck|frozen|broken|empty|full|gone|done|not|still|already|just|really|so|too|very|ready|coming|going|been|got|gotten|[a-z]{2,}ing)";
+const NAME_EXEMPT = new Set([...FAMILY, 'mom', 'dad', 'nana', 'grandma', 'grandpa', 'uncle', 'aunt', 'tata', 'bernadette', 'chester', 'clara', 'julian', 'vance', 'marlowe', 'michael', 'lachlan', 'isla', 'jojo', 'ilan', 'bobby', 'pip', 'moss', 'dot', 'cathy', 'today', 'tonight', 'tomorrow', 'yesterday']);
 export function commonNounContractions(text) {
   const out = [];
+  const src = String(text || '');
   const re = new RegExp(`\\b${NOUN_S_DET}\\s+(?:[a-z]+\\s+)?([a-z]+)['\\u2019]s\\s+${NOUN_S_AFTER}\\b`, 'gi');
   let m;
-  while ((m = re.exec(String(text || '')))) {
+  while ((m = re.exec(src))) {
     const head = m[1].toLowerCase();
     if (!NOUN_S_EXEMPT.has(head)) out.push(`${m[1]}'s`);
   }
+  const start = new RegExp(`(?:^|[.?!]\\s+)["'(]*([A-Z][a-z]+)['\\u2019]s\\s+${NOUN_S_START_AFTER}\\b`, 'g');
+  while ((m = start.exec(src))) {
+    const head = m[1].toLowerCase();
+    if (!NOUN_S_EXEMPT.has(head) && !NAME_EXEMPT.has(head) && !out.includes(`${m[1]}'s`)) out.push(`${m[1]}'s`);
+  }
   return out;
 }
+
+// The Voice Sheet's word for the frozen dragonfly's prison is "cube". Spoken dialogue never says "orange block", even when a
+// Stage 2 or 3 summary says "block" (stage4pipe2).
+export const ORANGE_BLOCK = /\borange\s+blocks?\b/i;
 
 export function sentenceBreaks(text) {
   return (String(text || '').match(/[.?!]+(?=\s|$)/g) || []).length;
@@ -76,6 +89,7 @@ export function stage4Rules(lines) {
     if (lead) push(i, 'AI_CRUTCH', `Residual transition opener "${lead[1]}...". Start on the thought itself`, true);
     if (sentenceBreaks(text) >= 4) push(i, 'STACCATO', `Staccato plot-cramming: ${sentenceBreaks(text)} sentence breaks in one line. One thought per line`, true);
 
+    if (ORANGE_BLOCK.test(text)) push(i, 'ORANGE_CUBE', 'Say "orange cube", never "orange block" (Voice Sheet), even when the summary says block', false);
     const nouns = commonNounContractions(text);
     if (nouns.length) push(i, 'COMMON_NOUN_S', `Common-noun 's contraction (${nouns.join(', ')}). Write it out ("the washer is"), or use a plain possessive`, false);
 

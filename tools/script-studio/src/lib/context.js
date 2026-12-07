@@ -4,7 +4,7 @@
 // draft toast and Inspect Payload can say so (zero silent skips).
 
 import { RELATIONSHIP_DOC, LENS_BANK_DOC } from './constants.js';
-import { docText, comedyProfile } from './vault.js';
+import { docText, comedyProfile, stripHouseNumber } from './vault.js';
 import { LENS_PRESETS, BEST_FIT } from './lens.js';
 import { escapeRegExp } from './util.js';
 
@@ -34,7 +34,7 @@ export function relationshipSlice(md, speakers) {
   const has = (list) => list.some((n) => present.has(first(n)));
   const all = parseRelationships(md);
   const entries = all.filter((e) => has(e.left) && has(e.right));
-  return { entries, total: all.length, text: entries.map((e) => `- ${e.key}: ${e.text}`).join('\n') };
+  return { entries, total: all.length, text: stripHouseNumber(entries.map((e) => `- ${e.key}: ${e.text}`).join('\n'), speakers) };
 }
 
 // ---------------------------------------------------------------------------

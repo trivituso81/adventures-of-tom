@@ -146,19 +146,58 @@ export function globalComedyNotes(vaultDocs, max = 2100) {
   return clip(comedy.split(/\n(?=##\s+2\.)/)[0], max);
 }
 
-// Pair rows (section 3.1) only for pairs where both people are in the scene.
+// Pair rows (section 3.1) only when EVERY participant of the row is in the scene (stage4pipe2). A cell reads
+// "A & B": each side joined by "&" must have someone present. "Tom/TNB" on one side means either of them; "the girls" means
+// Grace or Rose; "everyone" is anyone else present. So "Bernadette & Tom/TNB" needs Bernadette AND Tom or TNB.
+const PAIR_GROUPS = { 'the girls': ['grace', 'rose'], girls: ['grace', 'rose'] };
+export function pairParticipants(cell) {
+  return String(cell || '')
+    .replace(/[`*]/g, '')
+    .split('&')
+    .map((side) =>
+      side
+        .split('/')
+        .map((n) => n.trim().toLowerCase())
+        .filter(Boolean)
+        .flatMap((n) => PAIR_GROUPS[n] || [n === 'everyone' ? '*' : n.replace(/^aunt\s+/, '').split(/\s+/)[0]])
+    )
+    .filter((side) => side.length);
+}
+export function pairRowApplies(cell, speakers) {
+  const present = new Set((speakers || []).map((n) => String(n).trim().split(/\s+/)[0].toLowerCase()).filter(Boolean));
+  const sides = pairParticipants(cell);
+  if (sides.length < 2) return false;
+  const used = new Set();
+  for (const side of sides) {
+    if (side.includes('*')) continue;
+    const hit = side.find((n) => present.has(n));
+    if (!hit) return false;
+    used.add(hit);
+  }
+  if (sides.some((side) => side.includes('*'))) return [...present].some((n) => !used.has(n));
+  return used.size >= 2;
+}
+
+// Tom's real house number. Only Bernadette says it (her name for him); every other scene's injected text drops it.
+export const HOUSE_NUMBER = '3468';
+export function stripHouseNumber(text, speakers) {
+  const hasBernadette = (speakers || []).some((n) => /^bernadette\b/i.test(String(n).trim()));
+  if (hasBernadette) return String(text || '');
+  return String(text || '')
+    .replace(/["\u201c]?3468["\u201d]?\s+2nd\s+Ave/gi, '2nd Ave')
+    .replace(/["\u201c]?\b3468\b["\u201d]?/g, 'his house number');
+}
+
 export function pairNotes(vaultDocs, speakers, max = 1200) {
   const comedy = docText(vaultDocs, 'comedy-bible.md');
   if (!comedy) return '';
   const sec = comedy.split(/\n(?=#{2,3} )/).find((s) => /^###\s+3\.1\b/.test(s));
   if (!sec) return '';
-  const names = (speakers || []).map((n) => String(n).trim().split(/\s+/)[0]).filter(Boolean);
   const rows = sec.split('\n').filter((ln) => {
     if (!/^\|/.test(ln) || /^\|\s*(Pair|---)/.test(ln)) return false;
-    const cell = ln.split('|')[1] || '';
-    return names.filter((n) => new RegExp(`\\b${escapeRegExp(n)}\\b`, 'i').test(cell)).length >= 2;
+    return pairRowApplies(ln.split('|')[1] || '', speakers);
   });
-  return clip(rows.map((r) => clip(r, 420)).join('\n'), max);
+  return stripHouseNumber(clip(rows.map((r) => clip(r, 420)).join('\n'), max), speakers);
 }
 
 // The playable map list: the "Playable maps" table of workshop-and-map-spec.md. Rows look like

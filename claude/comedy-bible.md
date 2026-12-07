@@ -208,10 +208,10 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 | Comedy engine | Super chill, go-with-the-flow, an unspoken stoner vibe (never said aloud in the game). Pun humor, dry asides, calm in a crisis. Horror-movie logic. |
 | Real-life lore | Wardrobe runner on film sets; part-time server at a Michelin-star restaurant (highly rated); training to become a project manager; potter; longboarder; horror fan; loves mass transit; hikes; likes sweet drinks (grape soda), not a tea person. Sister Jojo (frisbee golf). Spring Street loft in downtown LA. |
 | Blind spots | Underreacts. Will calmly walk toward the monster. |
-| Cadence | Low, even, deadpan. Short. "Well, well, well..." greeting, spoken and shown as the first dialogue page. |
+| Cadence | Low, even, deadpan. Short. |
 | Stress | Gets drier. "In a horror movie, this is where we split up. So we're not doing that." |
 | Mundane | Almost nothing moves him. |
-| Signature lines | "Warm, hard, not lemon. That's three facts." / "Rule one: we do NOT split up. Rule two: see rule one." / "Fresh look! Nobody tell continuity!" (the one battle bark that shouts; it is a move bark) / "Well, well, well..." |
+| Signature lines | "Warm, hard, not lemon. That's three facts." / "Rule one: we do NOT split up. Rule two: see rule one." / "Fresh look! Nobody tell continuity!" (the one battle bark that shouts; it is a move bark) |
 | Moves | Mug Toss, Foraged at Dawn, Don't Split Up, Scope Creep, Tasting Menu, Frisbee Golf (for Jojo), Baxter Street Bomb, Quick Change, Next Stop, Jump Scare, That's a Wrap |
 | Items | Transit Cap, Glaze Apron, Skate Shoes ("says he never brakes"), Lint Roller, Pottery Rib (starter) |
 | Rules | A few puns, yes. NEVER counted. Never banter implying one matters less than the other or less than the sourdough (Tom finds it hurtful and not funny). He and Tom do not say "I love you". Not a fixer or handyman. Tom is never dismissive of him. |
@@ -478,7 +478,7 @@ Other lore:
 | "You must be starving!" | Deedee's feeding line. | Never a skin-and-bones line. |
 | "Girls" | Deedee and family call Grace and Rose "girls". | Never "babies". |
 | "EVERYTHING gives you gas" | Three-beat gag, finished in Part 1. | Do not restart. |
-| TNB's "Well, well, well..." | Greeting, first dialogue page. | He drops "Well, well..." in battle and revisit chat. |
+| TNB's "Well, well, well..." | Retired: it was his first-ever greeting, already built in Chapter 1. | Never written in new dialogue (the Writer bans it as an AI crutch, stage4pipe2). |
 | Tom's "UNCALLED for!" | His outrage line. | One word capitalized. |
 | "No touching, please." | DEFEND line. | |
 | 3468 | Bernadette's name for Tom. | Read like a case number. |

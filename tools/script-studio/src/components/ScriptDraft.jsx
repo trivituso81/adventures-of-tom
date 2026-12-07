@@ -27,6 +27,7 @@ import { parseLensBank } from '../lib/context.js';
 import { docText } from '../lib/vault.js';
 import { LENS_BANK_DOC } from '../lib/constants.js';
 import { money } from '../lib/telemetry.js';
+import { diagnosticSummary, fullPayloadText, payloadJSON, payloadFileName } from '../lib/diagnostic.js';
 import { DIRECTIONS, DIRECTION_PRESETS, DIRECTION_MAX, emptyDirection, directionActive, toggleDirectionPill } from '../lib/direction.js';
 
 const DOT = {
@@ -54,6 +55,81 @@ const CHAIN = [
   ['relationshipFraming', 'Relationship'],
   ['concreteDetails', 'Concrete details'],
 ];
+
+// Copies text to the clipboard. Falls back to a hidden text box where the Clipboard API is blocked (older Safari, http).
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fall through */
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+// The three export buttons at the top of Inspect Payload (stage4pipe2).
+function PayloadActions({ scene, run, fallbackRequest, toast }) {
+  const [copied, setCopied] = useState('');
+  const flash = (id) => {
+    setCopied(id);
+    setTimeout(() => setCopied((c) => (c === id ? '' : c)), 1600);
+  };
+  const doCopy = async (id, text) => {
+    const ok = await copyText(text);
+    if (ok) flash(id);
+    else if (toast) toast('Copy was blocked by the browser. Use Download JSON instead.', 'error');
+  };
+  const download = () => {
+    const blob = new Blob([payloadJSON({ scene, run, fallbackRequest })], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = payloadFileName(scene);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const btn = 'px-2.5 py-1.5 rounded-md border text-[11px] font-semibold';
+  return (
+    <div className="flex flex-wrap items-center gap-2" data-testid="payload-actions">
+      <button type="button" onClick={() => doCopy('diag', diagnosticSummary({ scene, run }))} className={`${btn} border-emerald-400 bg-emerald-600/80 text-white`} data-testid="copy-diagnostic">
+        {copied === 'diag' ? 'Copied!' : 'Copy Diagnostic Summary'}
+      </button>
+      <button type="button" onClick={() => doCopy('full', fullPayloadText({ scene, run, fallbackRequest }))} className={`${btn} border-slate-600 text-slate-200`} data-testid="copy-full">
+        {copied === 'full' ? 'Copied!' : 'Copy Full Payload'}
+      </button>
+      <button type="button" onClick={download} className={`${btn} border-slate-600 text-slate-200`} data-testid="download-json">
+        Download JSON
+      </button>
+    </div>
+  );
+}
+
+// An amber banner when the Critic found the locked Stage 2 or 3 plan fighting State Carried In or a relationship.
+function ConflictBanner({ text, testId }) {
+  if (!text) return null;
+  return (
+    <div className="rounded-lg border border-amber-400/60 bg-amber-900/40 px-3 py-2 text-xs text-amber-100" data-testid={testId}>
+      <strong>Summary conflict:</strong> {text} <span className="text-amber-200/80">Adjust the Stage 2 row or the Stage 3 summary, then draft again.</span>
+    </div>
+  );
+}
 
 // What the last run did: the Writer's per-line chain, the linter, the Critic's notes and the run telemetry.
 function RunInfo({ run }) {
@@ -96,6 +172,8 @@ function RunInfo({ run }) {
         </div>
       </div>
 
+      <ConflictBanner text={run.summaryConflict} testId="run-summary-conflict" />
+
       {run.budgetWarning && (
         <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200" data-testid="run-budget-warning">
           <strong>Budget warning:</strong> {run.budgetWarning}
@@ -107,7 +185,13 @@ function RunInfo({ run }) {
         {!run.polish.on && <div className="text-[11px] text-violet-200/80">Off. The Writer's draft stands as written.</div>}
         {run.polish.error && <div className="text-[11px] text-amber-200" data-testid="run-polish-error">Skipped: {run.polish.error}. The draft was kept.</div>}
         {run.polish.rejected && <div className="text-[11px] text-amber-200">Not applied: {run.polish.rejected}. The draft was kept.</div>}
-        {run.polish.reverted.length > 0 && <div className="text-[11px] text-amber-200">Put back to the draft (the polish broke a hard rule): {run.polish.reverted.map((n) => `L${n}`).join(', ')}.</div>}
+        {(run.blocked || []).length > 0 ? (
+          <div className="text-[11px] text-amber-200" data-testid="run-blocked">
+            Post-Critic guard kept the Writer line: {run.blocked.map((b) => `L${b.lineNumber} (${b.code})`).join(', ')}.
+          </div>
+        ) : (
+          run.polish.reverted.length > 0 && <div className="text-[11px] text-amber-200">Put back to the draft (the polish broke a hard rule): {run.polish.reverted.map((n) => `L${n}`).join(', ')}.</div>
+        )}
         {run.polish.ran && (
           run.showrunnerNotes.length ? (
             <ul className="list-disc pl-4 text-[11px] space-y-0.5" data-testid="run-notes">
@@ -139,10 +223,10 @@ function RunInfo({ run }) {
       <div className="space-y-2" data-testid="run-chain">
         <div className="text-xs font-semibold text-slate-200">Writer reasoning chain, per line (genericLine, then referenceQuote, then the raw draft)</div>
         {run.chain.map((c) => (
-          <details key={c.lineNumber} className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2 text-xs" data-testid="chain-line">
-            <summary className="cursor-pointer text-slate-200">
+          <div key={c.lineNumber} className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2 text-xs" data-testid="chain-line">
+            <div className="text-slate-200">
               L{c.lineNumber} {c.speaker}: <span className="text-slate-400">{c.final}</span>
-            </summary>
+            </div>
             <div className="mt-2 space-y-1 text-[11px] text-slate-300">
               {CHAIN.map(([k, label]) => (
                 <div key={k}>
@@ -164,7 +248,7 @@ function RunInfo({ run }) {
                 </div>
               )}
             </div>
-          </details>
+          </div>
         ))}
       </div>
     </section>
@@ -351,6 +435,7 @@ export default function ScriptDraft({ ctx }) {
               {scene.summary || 'No functional summary yet (Stage 3).'}
             </p>
           </header>
+          <ConflictBanner text={scene.run4?.summaryConflict} testId="summary-conflict" />
           {scene.run4?.budgetWarning && (
             <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200" data-testid="budget-warning">
               <strong>Showrunner says:</strong> {scene.run4.budgetWarning}
@@ -671,6 +756,7 @@ export default function ScriptDraft({ ctx }) {
 
       {/* Inspect Payload: the exact micro-context and its token count */}
       <Drawer open={payloadOpen} onClose={() => setPayloadOpen(false)} title={`Payload for ${scene.sceneId}`} subtitle="Exactly what the Writer call sends to the model, and what the last run did. Nothing else is sent." wide testId="payload-drawer">
+        <PayloadActions scene={scene} run={scene.run4 || null} fallbackRequest={payload?.ok?.writer?.text || ''} toast={ctx.toast} />
         {payload?.error && <p className="text-xs text-rose-300">{payload.error}</p>}
         {scene.run4 && <RunInfo run={scene.run4} />}
         {payload?.ok && (

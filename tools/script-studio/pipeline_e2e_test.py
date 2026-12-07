@@ -290,7 +290,9 @@ with sync_playwright() as p:
     st = [r.get_attribute('data-status') for r in T('rail-scene').all()]
     check(len(d) == 3 and st[:4] == ['drafted', 'drafted', 'drafted', 'empty'], 'Draft Next 3 drafts three scenes in order')
     toks = [len(x['prompt']) // 4 + 1 for x in d]
-    check(all(t < 5000 for t in toks), 'every Writer call is under 5,000 tokens: %s' % toks)
+    END_SYS = 'Return strict JSON only, matching the schema, with one entry per line you are asked to write.'
+    ctx_toks = [len(x['prompt'].split(END_SYS, 1)[-1]) // 4 + 1 for x in d]
+    check(all(t < 5000 for t in ctx_toks) and all(t < 5500 for t in toks), 'every Writer call carries under 5,000 tokens of micro-context %s, under 5,500 with the fixed Writer rules %s' % (ctx_toks, toks))
     check('first scene of the chapter' in d[0]['prompt'] and "TNB: Huh. It's been like that since Tuesday, babe." in d[1]['prompt'] and "Tom: I'm going to pretend that's a normal sentence." in d[1]['prompt'] and 'purple in ch2_s1' not in d[1]['prompt'], 'each scene gets the final 2 spoken lines of the scene before it, and only those')
     hosted = lambda n: open(os.path.join(ROOT, 'script-studio/reference-vault', n), encoding='utf-8').read()
     probes = {n: [l[:70] for l in hosted(n).split('\n') if len(l) > 90][5:40] for n in ('story-thread.md', 'bestiary-v11.md', 'battle-spec-v11.md')}

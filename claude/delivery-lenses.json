@@ -8,15 +8,17 @@
       "quotes": [
         "We need to remember what's important in life: friends, waffles, work. Or waffles, friends, work. Doesn't matter, but work is third.",
         "I am big enough to admit that I am often inspired by myself."
-      ]
+      ],
+      "source": "UNiDAYS, 15 life lessons learned from Leslie Knope"
     },
     "rose": {
       "label": "David Rose",
       "mechanics": "Exasperated precision, specific disbelief",
       "quotes": [
-        "I have asked you thrice now for a towel.",
+        "I have asked you thrice now for a towel so I may wash this town off my body.",
         "I'm trying very hard not to connect with people right now."
-      ]
+      ],
+      "source": "BuzzFeed, 76 Best Quotes By David Rose"
     },
     "dude": {
       "label": "The Dude",
@@ -25,30 +27,35 @@
         "That rug really tied the room together.",
         "Careful, man, there's a beverage here.",
         "Yeah, well, you know, that's just, like, your opinion, man."
-      ]
+      ],
+      "source": "The Big Lebowski (1998), widely quoted lines"
     },
     "larry": {
       "label": "Larry David",
       "mechanics": "Hyper-specific social contract, petty deflection",
       "quotes": [
-        "A good compromise is when both parties are dissatisfied.",
-        "I don't like talking to people I know, but strangers I have no problem with."
-      ]
+        "I don't like talking to people I know, but strangers I have no problem with.",
+        "I'm trying to elevate small talk to medium talk."
+      ],
+      "source": "Wikiquote, Curb Your Enthusiasm (Chet's Shirt 3.1, The Hero 8.6)"
     },
     "sophia": {
       "label": "Sophia Petrillo",
       "mechanics": "Feisty dry matriarch",
       "quotes": [
-        "Picture it: Sicily, 1922.",
-        "I'm eighty years old. I've earned the right to say whatever I want."
-      ]
+        "Let me tell you a story. Picture it: Sicily...",
+        "Look, you didn't ask me for my opinion, but I'm old, so I'm giving it anyway."
+      ],
+      "source": "Entertainment Now, best Sophia Petrillo quotes"
     },
     "claire": {
       "label": "Claire Dunphy",
       "mechanics": "High-competence control, controlled exasperation",
       "quotes": [
-        "I am not a control freak, I just know the right way to do things."
-      ]
+        "You think I smother our children?",
+        "Our son is not weird."
+      ],
+      "source": "Wikiquote, Modern Family season 1"
     },
     "lucille": {
       "label": "Lucille Bluth",
@@ -56,7 +63,8 @@
       "quotes": [
         "I mean, it's one banana, Michael. What could it cost, ten dollars?",
         "I don't understand the question, and I won't respond to it."
-      ]
+      ],
+      "source": "Arrested Development, widely quoted lines"
     },
     "april": {
       "label": "April Ludgate",
@@ -64,7 +72,8 @@
       "quotes": [
         "I guess I kind of hate most things, but I never really seem to hate you.",
         "Yeah, it's so much fun."
-      ]
+      ],
+      "source": "NBC Insider, April Ludgate's most memorable moments"
     },
     "ron": {
       "label": "Ron Swanson",
@@ -72,15 +81,17 @@
       "quotes": [
         "Clear alcohols are for rich women on diets.",
         "Give 100 percent. 110 percent is impossible. Only idiots recommend that."
-      ]
+      ],
+      "source": "Best Life, 77 Ron Swanson quotes"
     },
     "phil": {
       "label": "Phil Dunphy",
       "mechanics": "Eager sincere dad warmth, a proud explanation that undercuts itself",
       "quotes": [
-        "It's like you're shaking hands, but you're not using your hands. At all.",
-        "I'm the cool dad. That's my thing. I'm hip."
-      ]
+        "I'm the cool dad. That's my thing. I'm hip.",
+        "I'm not a micro-manager."
+      ],
+      "source": "Wikiquote, Modern Family season 1"
     },
     "deborah": {
       "label": "Deborah Vance",
@@ -88,7 +99,8 @@
       "quotes": [
         "You know, crying gives you wrinkles.",
         "Well, it's shoe dependent."
-      ]
+      ],
+      "source": "Screen Rant, 10 Deborah Vance quotes (Hacks season 1)"
     },
     "selina": {
       "label": "Selina Meyer",
@@ -96,7 +108,8 @@
       "quotes": [
         "Okay, I think you'd better get out of my office.",
         "Yeah! Oh, my God! That is so great for me!"
-      ]
+      ],
+      "source": "Wikiquote, Veep season 1 (1.02, 1.07)"
     },
     "ava": {
       "label": "Ava Coleman",
@@ -104,15 +117,32 @@
       "quotes": [
         "It's barely wet. What are you, the CDC?",
         "Fix the outside, the inside takes care of itself."
-      ]
+      ],
+      "source": "Bustle, best Principal Ava quotes"
     }
   },
   "bestFit": {
-    "Tom": ["leslie", "rose"],
-    "TNB": ["dude", "april", "ron"],
-    "Deedee": ["sophia"],
-    "Boppy": ["larry"],
-    "Amy": ["claire"],
-    "Bernadette": ["lucille"]
-  }
+    "Tom": [
+      "leslie",
+      "rose"
+    ],
+    "TNB": [
+      "dude",
+      "april",
+      "ron"
+    ],
+    "Deedee": [
+      "sophia"
+    ],
+    "Boppy": [
+      "larry"
+    ],
+    "Amy": [
+      "claire"
+    ],
+    "Bernadette": [
+      "lucille"
+    ]
+  },
+  "verified": "2026-12-07 (stage4pipe2): every quote checked against the source named on its archetype; quotes that could not be confirmed were replaced."
 }

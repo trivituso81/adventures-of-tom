@@ -1,3 +1,18 @@
+## stage4pipe2 (2026-12-07): Script Studio Stage 4: one-click Diagnostic Summary, a Post-Critic guard, and the fixes from your Chapter 2 runs
+
+Tom (card c-stage4pipe2, his written spec from ch2_s3, ch2_s4 and ch2_s7). What changed:
+
+| # | Change | Where |
+|---|---|---|
+| 1 | Inspect Payload opens with Copy Diagnostic Summary (with a Copied! state), Copy Full Payload and Download JSON (`<sceneId>-payload.json`). The summary is plain text with the final lines, telemetry, Critic notes, summaryConflict, budgetWarning, both flag lists, blocked regressions and genericLine -> referenceQuote -> raw draft per line, and no system prompt or reference docs. The reasoning chain is no longer folded shut, which is why copying the drawer gave blank space. | `src/lib/diagnostic.js`, `ScriptDraft.jsx`, `runners.js` |
+| 2 | Post-Critic guard: the linter runs again on the Critic's lines; an edit that adds a new error or flag is thrown out, the Writer line is kept, and the block is logged in the notes. The ch2_s3 case (second "babe", cube to block) and the ch2_s7 case (L3 split into 5 sentences, "Door's") are tests. | `critic.js` `sanitizeCritic` |
+| 3 | Linter: "orange block" in dialogue is a hard error (say "orange cube"); "Door's right there" at the start of a sentence is caught as a common-noun 's. | `stage4lint.js` |
+| 4 | Writer and Critic: Anchors vs Editorial Labels (Critic: Outline-Speak Detector), Earned Callbacks, Human Entry. The Critic can return summaryConflict; Stage 4 shows it as an amber banner. | `stage4.js`, `critic.js`, `ScriptDraft.jsx` |
+| 5 | PAIRS PRESENT keeps a pair row only when everyone in it is in the scene, so Bernadette's row no longer leaks into Tom and TNB scenes; "3468" is stripped from every injected section unless Bernadette speaks. | `vault.js`, `prompts.js`, `context.js` |
+| 6 | "Well, well, well..." removed from TNB's comedy-bible cadence and signature lines (it was his first-ever greeting, already built in Chapter 1). | `claude/comedy-bible.md` |
+| 7 | Every delivery-lens quote checked against a real source, named on each archetype. 8 of 26 could not be confirmed and were swapped for found lines: David Rose (towel line now in full), Larry David (compromise line), Sophia (both), Claire (both), Phil (shaking hands). Deborah Vance, Selina Meyer, Ava, April, Ron and Leslie were confirmed as written. | `claude/delivery-lenses.json` |
+
+Decisions: "3468" stays in a scene where Bernadette speaks, because it is her name for Tom in canon. ORANGE_CUBE is a hard error (it blocks 5A), because it is Voice Sheet vocabulary. The Writer rules made the whole request about 5,030 tokens; the test now holds the README's 5,000 target on the per-scene micro-context and adds a 5,500 ceiling on the whole request. Tests: stage4_test.mjs section 8 (38 new checks), stage4_e2e_test.py (12 new checks), all ten Script Studio suites pass. The full game test is skipped: this push touches only Script Studio, docs and the board.
 ## polish6check2o (2026-12-07): Gamer Geek pictures checked by two critics each: Konami Code done, the blow and the Game Boy stopped
 
 Tom (14:09): "Finish Cartridge Blow ... using the 5a process (piccheck, two fresh critics, whole picture first, nothing failed reaches me) ... Then fix the Hold On Game Boy screen to face him, then make the remaining Gamer Geek pictures the same way, each prop made alone first. Use Buzzy for pictures."
