@@ -1,0 +1,9 @@
+{
+ "requirements": [
+  "Is there exactly one bright yellow referee penalty flag shown?",
+  "Is the flag centered and filling about 75 percent of the picture?",
+  "Is the flag shown in mid-air with its fabric visibly flapping?",
+  "Is there a small weight knotted in one corner of the flag?",
+  "Is the entire flag complete and not cropped?"
+ ]
+}

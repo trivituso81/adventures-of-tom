@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one popcorn bucket visible?",
+  "Is the popcorn bucket red and white striped?",
+  "Is the popcorn bucket complete and centered?",
+  "Does the popcorn bucket fill about 75 percent of the picture?",
+  "Is there popcorn bursting up out of the bucket?",
+  "Is the popcorn shown as if startled?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the object shown without any people or hands?",
+  "Is the object shown without any real brands, logos or copyrighted characters?"
+ ]
+}

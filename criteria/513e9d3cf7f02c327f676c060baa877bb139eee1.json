@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one bright red hard-shell rolling suitcase shown?",
+  "Does the suitcase have a telescoping handle and a white luggage tag?",
+  "Is the suitcase standing upright?",
+  "Is the suitcase seen from the side facing left?",
+  "Is the suitcase standing on its own?",
+  "Is the whole suitcase centered with a wide empty margin on every side?"
+ ]
+}

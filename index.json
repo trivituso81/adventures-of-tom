@@ -1,0 +1,1592 @@
+{
+ "results": [
+  {
+   "key": "room-gatezero-plane@20261120T075035",
+   "id": "room-gatezero-plane",
+   "file": "results/room-gatezero-plane/20261120T075035.png",
+   "t": 1795161035245,
+   "prompt": "IMAGE REQUEST: ONE SINGLE IMAGE. Return exactly one image, nothing else. Use the attached Gate Zero painting.\n\nCopy out only the white airplane seen through the big windows, whole: its body, nose, windows, wings, engines and tail, including the parts behind the window frames, painted complete as if the window frames were not in front of it. It stays exactly where it is in the painting, at exactly the same size, on the same canvas size and framing. Do not copy the jet bridge, the windows, the window frames or anything inside the room. Put it on a plain, flat, pure magenta #FF00FF background with crisp, clean edges. Deliver the image itself.",
+   "refs": [
+    "art/gatezero.webp"
+   ],
+   "card": "t-gatezeroart",
+   "cost": 0.05
+  },
+  {
+   "key": "room-gatezero-noplane@20261120T075037",
+   "id": "room-gatezero-noplane",
+   "file": "results/room-gatezero-noplane/20261120T075037.png",
+   "t": 1795161037338,
+   "prompt": "IMAGE REQUEST: ONE SINGLE IMAGE. Return exactly one image, nothing else. Use the attached Gate Zero painting.\n\nReturn the same painting, unchanged in every way, except: remove the white airplane outside the big windows (its body, wings, tail, engines and windows). Where the airplane was, paint what is behind it: the same wet airfield at dusk, the same distant runway lights, hills and evening sky, continuing naturally. Keep the gray jet bridge tunnel attached to the building where it is, simply ending in the open air.\n\nEverything else stays exactly where it is, at exactly the same size: the window frames, pillars, lamps, the departures board, the podium, the jet bridge door, every seat, the carpet, the plants, the posts and the railings. Same canvas size and framing, same colors and light, same painted brushwork. Do not add anything. No people, no words. Deliver the image itself.",
+   "refs": [
+    "art/gatezero.webp"
+   ],
+   "card": "t-gatezeroart",
+   "cost": 0.05
+  },
+  {
+   "key": "area-hollow-trail2@20261121T005221",
+   "id": "area-hollow-trail2",
+   "file": "results/area-hollow-trail2/20261121T005221.png",
+   "t": 1795222341462,
+   "prompt": "IMAGE REQUEST: ONE SINGLE PAINTING. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet or several states.\n\nATTACHED IMAGE\n1) The attached picture is the finished painting of Grump Hollow, a woodland area with a pond, from \"The Adventures of Tom\", a family role-playing game. Nine small paper muffin wrappers are already pasted onto its ground as a guide.\n\nPAINT THIS ONE PICTURE\nThe exact same painting, same size, same framing, same colors, same light, same brushwork, with ONE change: repaint each of the nine small muffin wrappers so it belongs in the painting. Keep every wrapper exactly where it is and exactly as small as it is in the attached picture: do not move, enlarge, add or remove any. They make a loose trail. The first wrapper is in the lower left part of the big muddy clearing. The rest run left and up to the old soggy wooden bench in the top left nook, then up the narrow path that leads into the trees at the top left corner of the clearing. The last one is where that narrow path ends.\n\nTHE WRAPPERS\nEach wrapper is a pleated paper muffin liner, cream and pale golden brown, crumpled and flattened, with a few cake crumbs and a smear of mud. Exactly nine, each crumpled a little differently, with crisp pleated edges so each one still reads at a glance. Each lies flat on the ground with a soft painted contact shadow, painted by hand in the same brushwork and warm light as the rest of the picture.\n\nKEEP\nEverything else in the picture stays exactly as painted: every tree, path, rock, bench, sign, the pond and the exit board keep their places, sizes and colors. No people, animals or monsters. No new words, letters or numbers.",
+   "refs": [
+    "art/raw/areas/hollow-trail2-guide.png"
+   ],
+   "card": "",
+   "cost": 0.05,
+   "qa": {
+    "score": 1.0,
+    "yes": 16,
+    "of": 16,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0103,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single cohesive painting, no collage, borders or frames."
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Smooth hand-painted style with soft shading, no outlines or pixel art."
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Only prompt-allowed text on sign; no extras."
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "All objects fully inside with surrounding space."
+     },
+     {
+      "id": "f_same",
+      "q": "Is the character or creature the same one as in the reference picture (same face, colors, proportions, outfit, finish)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Matches reference scene exactly except for wrappers."
+     },
+     {
+      "id": "f_anat",
+      "q": "Do faces, eyes and hands look right (no extra or missing fingers or limbs, no warped face)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No characters, faces, eyes or hands present."
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one single painting of Grump Hollow with a pond shown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly one painting of Grump Hollow with pond."
+     },
+     {
+      "id": "p2",
+      "q": "Are there exactly nine small muffin wrappers visible in the painting?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly nine muffin wrappers visible."
+     },
+     {
+      "id": "p3",
+      "q": "Is the first muffin wrapper located in the lower left part of the big muddy clearing?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "First wrapper in lower left of muddy clearing."
+     },
+     {
+      "id": "p4",
+      "q": "Do the nine muffin wrappers form a loose trail running from the lower left clearing toward the upper left?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Wrappers form loose trail from lower left toward upper left."
+     },
+     {
+      "id": "p5",
+      "q": "Do the muffin wrappers continue their trail up to the old soggy wooden bench in the top left nook?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Trail reaches wooden bench in top left nook."
+     },
+     {
+      "id": "p6",
+      "q": "Do the muffin wrappers continue from the bench up the narrow path leading into the trees at the top left corner?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Trail continues from bench up narrow path to top left."
+     },
+     {
+      "id": "p7",
+      "q": "Is the last muffin wrapper positioned where the narrow path ends in the top left?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Last wrapper at end of narrow path in top left."
+     },
+     {
+      "id": "p8",
+      "q": "Does each muffin wrapper appear as a pleated paper liner that is cream and pale golden brown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "All are cream and pale golden brown pleated liners."
+     },
+     {
+      "id": "p9",
+      "q": "Are the muffin wrappers crumpled and flattened with visible cake crumbs and a smear of mud?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Crumpled, flattened with visible crumbs and mud smears."
+     },
+     {
+      "id": "p10",
+      "q": "Does each muffin wrapper lie flat on the ground with a soft painted contact shadow?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Each lies flat with soft painted contact shadows."
+     }
+    ]
+   }
+  },
+  {
+   "key": "area-hollow-trail3@20261121T005224",
+   "id": "area-hollow-trail3",
+   "file": "results/area-hollow-trail3/20261121T005224.png",
+   "t": 1795222344510,
+   "prompt": "IMAGE REQUEST: ONE SINGLE PAINTING. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet or several states.\n\nATTACHED IMAGE\n1) The attached picture is the finished painting of Grump Hollow, a woodland area with a pond, from \"The Adventures of Tom\", a family role-playing game. Nine small paper muffin wrappers are already pasted onto its ground as a guide.\n\nPAINT THIS ONE PICTURE\nThe exact same painting, same size, same framing, same colors, same light, same brushwork, with ONE change: repaint each of the nine small muffin wrappers so it belongs in the painting. Keep every wrapper exactly where it is and exactly as small as it is in the attached picture: do not move, enlarge, add or remove any. They make a loose trail. The first wrapper is at the top left corner of the big muddy clearing, where the narrow path comes out of the trees. The rest run down and to the right across the clearing. The last one is in the exact middle of the clearing.\n\nTHE WRAPPERS\nEach wrapper is a pleated paper muffin liner, cream and pale golden brown, crumpled and flattened, with a few cake crumbs and a smear of mud. Exactly nine, each crumpled a little differently, with crisp pleated edges so each one still reads at a glance. Each lies flat on the ground with a soft painted contact shadow, painted by hand in the same brushwork and warm light as the rest of the picture.\n\nKEEP\nEverything else in the picture stays exactly as painted: every tree, path, rock, bench, sign, the pond and the exit board keep their places, sizes and colors. No people, animals or monsters. No new words, letters or numbers.",
+   "refs": [
+    "art/raw/areas/hollow-trail3-guide.png"
+   ],
+   "card": "",
+   "cost": 0.05,
+   "qa": {
+    "score": 0.938,
+    "yes": 15,
+    "of": 16,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0137,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single cohesive painting, no collage or added borders."
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Smooth hand-painted style with soft shading, no outlines or pixel art."
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Only sign text present, no extra letters/words/watermarks."
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "All elements fully inside with space around edges."
+     },
+     {
+      "id": "f_same",
+      "q": "Is the character or creature the same one as in the reference picture (same face, colors, proportions, outfit, finish)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Matches reference painting exactly except for specified wrapper changes."
+     },
+     {
+      "id": "f_anat",
+      "q": "Do faces, eyes and hands look right (no extra or missing fingers or limbs, no warped face)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No characters or creatures present."
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one painting shown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly one painting shown."
+     },
+     {
+      "id": "p2",
+      "q": "Is there exactly nine small muffin wrappers visible?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Only 8 muffin wrappers visible."
+     },
+     {
+      "id": "p3",
+      "q": "Are all nine wrappers located in the big muddy clearing?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "All wrappers are in the big muddy clearing."
+     },
+     {
+      "id": "p4",
+      "q": "Does the first wrapper appear at the top left of the clearing where the narrow path emerges from the trees?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "First wrapper at top left where path emerges from trees."
+     },
+     {
+      "id": "p5",
+      "q": "Do the wrappers form a loose trail running down and to the right across the clearing?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Wrappers form loose trail down and to the right."
+     },
+     {
+      "id": "p6",
+      "q": "Is the last wrapper positioned in the exact middle of the clearing?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Last wrapper in middle of clearing."
+     },
+     {
+      "id": "p7",
+      "q": "Does each wrapper look like a pleated paper muffin liner that is cream and pale golden brown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "All are cream and pale golden brown pleated liners."
+     },
+     {
+      "id": "p8",
+      "q": "Are the wrappers crumpled and flattened with visible cake crumbs and a smear of mud?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Crumpled, flattened with crumbs and mud smears visible."
+     },
+     {
+      "id": "p9",
+      "q": "Do all wrappers lie flat on the ground with a soft painted contact shadow?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "All lie flat with soft contact shadows."
+     },
+     {
+      "id": "p10",
+      "q": "Are the wrappers kept exactly the same size as in the attached picture?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "All kept exactly the same small size."
+     }
+    ]
+   }
+  },
+  {
+   "key": "area-hollow-trail1@20261121T005228",
+   "id": "area-hollow-trail1",
+   "file": "results/area-hollow-trail1/20261121T005228.png",
+   "t": 1795222348039,
+   "prompt": "IMAGE REQUEST: ONE SINGLE PAINTING. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet or several states.\n\nATTACHED IMAGE\n1) The attached picture is the finished painting of Grump Hollow, a woodland area with a pond, from \"The Adventures of Tom\", a family role-playing game. Nine small paper muffin wrappers are already pasted onto its ground as a guide.\n\nPAINT THIS ONE PICTURE\nThe exact same painting, same size, same framing, same colors, same light, same brushwork, with ONE change: repaint each of the nine small muffin wrappers so it belongs in the painting. Keep every wrapper exactly where it is and exactly as small as it is in the attached picture: do not move, enlarge, add or remove any. They make a loose trail. The first wrapper is on the stone path just inside the gate, under the green exit board. The rest climb the path and curve into the lower left part of the big muddy clearing. The last one is a little left of the middle of the clearing.\n\nTHE WRAPPERS\nEach wrapper is a pleated paper muffin liner, cream and pale golden brown, crumpled and flattened, with a few cake crumbs and a smear of mud. Exactly nine, each crumpled a little differently, with crisp pleated edges so each one still reads at a glance. Each lies flat on the ground with a soft painted contact shadow, painted by hand in the same brushwork and warm light as the rest of the picture.\n\nKEEP\nEverything else in the picture stays exactly as painted: every tree, path, rock, bench, sign, the pond and the exit board keep their places, sizes and colors. No people, animals or monsters. No new words, letters or numbers.",
+   "refs": [
+    "art/raw/areas/hollow-trail1-guide.png"
+   ],
+   "card": "",
+   "cost": 0.05,
+   "qa": {
+    "score": 0.938,
+    "yes": 15,
+    "of": 16,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0135,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "One single cohesive image"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Smooth hand-painted style with soft shading"
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Only prompt-allowed text on sign"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "All elements fully inside with space"
+     },
+     {
+      "id": "f_same",
+      "q": "Is the character or creature the same one as in the reference picture (same face, colors, proportions, outfit, finish)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Matches reference painting exactly except for wrappers."
+     },
+     {
+      "id": "f_anat",
+      "q": "Do faces, eyes and hands look right (no extra or missing fingers or limbs, no warped face)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No faces, eyes or hands depicted"
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one single painting shown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly one single painting"
+     },
+     {
+      "id": "p2",
+      "q": "Is there exactly nine muffin wrappers visible?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly nine muffin wrappers visible."
+     },
+     {
+      "id": "p3",
+      "q": "Are all nine wrappers located on the ground in the painting?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Visible wrappers are on the ground"
+     },
+     {
+      "id": "p4",
+      "q": "Do the nine wrappers form a loose trail starting on the stone path just inside the gate under the green exit board?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Trail starts on stone path inside gate under sign."
+     },
+     {
+      "id": "p5",
+      "q": "Do the nine wrappers continue climbing the path and curving into the lower left part of the big muddy clearing?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Wrappers climb path and curve into lower left of clearing."
+     },
+     {
+      "id": "p6",
+      "q": "Is the last wrapper positioned a little left of the middle of the clearing?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Last wrapper is left of middle in clearing."
+     },
+     {
+      "id": "p7",
+      "q": "Does each wrapper appear as a small pleated paper muffin liner?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Visible items appear as pleated liners"
+     },
+     {
+      "id": "p8",
+      "q": "Are the wrappers cream and pale golden brown in color?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Cream and golden brown colors"
+     },
+     {
+      "id": "p9",
+      "q": "Does each wrapper look crumpled and flattened with visible cake crumbs and a smear of mud?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Lack visible crumbs and mud smears"
+     },
+     {
+      "id": "p10",
+      "q": "Does each wrapper lie flat on the ground with a soft painted contact shadow?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Each lies flat with soft painted contact shadow."
+     }
+    ]
+   }
+  },
+  {
+   "key": "area-hollow-trail4@20261121T005253",
+   "id": "area-hollow-trail4",
+   "file": "results/area-hollow-trail4/20261121T005253.png",
+   "t": 1795222373545,
+   "prompt": "IMAGE REQUEST: ONE SINGLE PAINTING. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet or several states.\n\nATTACHED IMAGE\n1) The attached picture is the finished painting of Grump Hollow, a woodland area with a pond, from \"The Adventures of Tom\", a family role-playing game. Nine small paper muffin wrappers are already pasted onto its ground as a guide.\n\nPAINT THIS ONE PICTURE\nThe exact same painting, same size, same framing, same colors, same light, same brushwork, with ONE change: repaint each of the nine small muffin wrappers so it belongs in the painting. Keep every wrapper exactly where it is and exactly as small as it is in the attached picture: do not move, enlarge, add or remove any. They make a loose trail. The first wrapper is in the middle of the big muddy clearing. The rest run to the right along the path toward the pond shore. The last one is on the shore path a few steps in front of Boppy's small fishing bench with the thermos and the bucket, and none lie on the bench or in the water.\n\nTHE WRAPPERS\nEach wrapper is a pleated paper muffin liner, cream and pale golden brown, crumpled and flattened, with a few cake crumbs and a smear of mud. Exactly nine, each crumpled a little differently, with crisp pleated edges so each one still reads at a glance. Each lies flat on the ground with a soft painted contact shadow, painted by hand in the same brushwork and warm light as the rest of the picture.\n\nKEEP\nEverything else in the picture stays exactly as painted: every tree, path, rock, bench, sign, the pond and the exit board keep their places, sizes and colors. No people, animals or monsters. No new words, letters or numbers.",
+   "refs": [
+    "art/raw/areas/hollow-trail4-guide.png"
+   ],
+   "card": "",
+   "cost": 0.05,
+   "qa": {
+    "score": 1.0,
+    "yes": 16,
+    "of": 16,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0098,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "single cohesive painting"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "smooth painted style with soft shading"
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "only prompt-allowed sign text present"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "all elements fully framed with space"
+     },
+     {
+      "id": "f_same",
+      "q": "Is the character or creature the same one as in the reference picture (same face, colors, proportions, outfit, finish)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "matches reference painting exactly except wrappers"
+     },
+     {
+      "id": "f_anat",
+      "q": "Do faces, eyes and hands look right (no extra or missing fingers or limbs, no warped face)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "no characters or faces present"
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one single painting of Grump Hollow woodland with a pond?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "exact Grump Hollow woodland with pond"
+     },
+     {
+      "id": "p2",
+      "q": "Are there exactly nine small crumpled paper muffin wrappers visible in the scene?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly nine small crumpled muffin wrappers visible."
+     },
+     {
+      "id": "p3",
+      "q": "Do all nine wrappers appear as pleated cream and pale golden brown paper liners with cake crumbs and mud smears?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "All appear as pleated cream/golden brown liners with crumbs and mud."
+     },
+     {
+      "id": "p4",
+      "q": "Is the first wrapper located in the middle of the big muddy clearing?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "First wrapper is in middle of big muddy clearing."
+     },
+     {
+      "id": "p5",
+      "q": "Do the wrappers form a loose trail running to the right along the path toward the pond shore?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Wrappers form loose trail to right along path to pond shore."
+     },
+     {
+      "id": "p6",
+      "q": "Is the last wrapper positioned on the shore path a few steps in front of Boppy's small fishing bench?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Last wrapper on shore path in front of fishing bench."
+     },
+     {
+      "id": "p7",
+      "q": "Are none of the wrappers lying on the bench or in the water?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "None on bench or in water."
+     },
+     {
+      "id": "p8",
+      "q": "Does each wrapper lie flat on the ground with a soft painted contact shadow?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Each lies flat with soft painted contact shadow."
+     },
+     {
+      "id": "p9",
+      "q": "Are all wrappers kept exactly the same size and in their original positions without any moved, enlarged, added or removed?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "All same size, original positions, none moved/enlarged/added/removed."
+     },
+     {
+      "id": "p10",
+      "q": "Are there no people, animals or monsters visible anywhere in the painting?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "no people, animals or monsters visible"
+     }
+    ]
+   }
+  },
+  {
+   "key": "stage-rose-nerd@20261201T214830",
+   "id": "stage-rose-nerd",
+   "file": "results/stage-rose-nerd/20261201T214830.png",
+   "t": 1796161710536,
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne single Nerds candy pebble: a small, lumpy, crunchy candy nugget in pale grey-white with a speckled sugar crust and a few glittering sugar crystals. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from slightly above, flat to the viewer. The whole candy is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The candy has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
+   "refs": [],
+   "card": "",
+   "cost": 0.04,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 1.0,
+    "yes": 13,
+    "of": 13,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0077,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single image with no collage, borders or frames"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Hand-drawn style with soft shading, no thick outlines, not pixel art"
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No letters, words, numbers, watermarks or signatures"
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Flat solid magenta background with no gradient, floor, shadow or scenery"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Whole candy fully inside with space around it, nothing cut off"
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one single Nerds candy pebble shown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly one single candy pebble shown"
+     },
+     {
+      "id": "p2",
+      "q": "Is the candy small, lumpy and nugget-shaped?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Small, lumpy and nugget-shaped"
+     },
+     {
+      "id": "p3",
+      "q": "Is the candy colored pale grey-white?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Colored pale grey-white"
+     },
+     {
+      "id": "p4",
+      "q": "Does the candy have a speckled sugar crust?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Has speckled sugar crust texture"
+     },
+     {
+      "id": "p5",
+      "q": "Are a few glittering sugar crystals visible on the candy?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Several glittering sugar crystals visible"
+     },
+     {
+      "id": "p6",
+      "q": "Is the candy viewed from slightly above and flat to the viewer?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Viewed from slightly above and flat to the viewer"
+     },
+     {
+      "id": "p7",
+      "q": "Is the whole candy centered in the picture?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Whole candy centered in the picture"
+     },
+     {
+      "id": "p8",
+      "q": "Is there a wide empty margin on every side around the candy?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Wide empty margin on every side around the candy"
+     }
+    ]
+   }
+  },
+  {
+   "key": "stage-tom-bagred@20261205T103434",
+   "id": "stage-tom-bagred",
+   "file": "results/stage-tom-bagred/20261205T103434.png",
+   "t": 1796466874596,
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA bright red hard-shell rolling suitcase with a telescoping handle and a white luggage tag, standing upright. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
+   "refs": [],
+   "card": "",
+   "cost": 0.04,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 0.818,
+    "yes": 9,
+    "of": 11,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0055,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "single image of one object"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": false,
+      "why": "has thick black outlines, not soft hand-painted"
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No text, letters or numbers visible"
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "flat solid magenta background"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "object fully inside with margins"
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one bright red hard-shell rolling suitcase shown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "one bright red suitcase shown"
+     },
+     {
+      "id": "p2",
+      "q": "Does the suitcase have a telescoping handle and a white luggage tag?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "has telescoping handle and white tag"
+     },
+     {
+      "id": "p3",
+      "q": "Is the suitcase standing upright?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "suitcase is standing upright"
+     },
+     {
+      "id": "p4",
+      "q": "Is the suitcase seen from the side facing left?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "facing right, not left"
+     },
+     {
+      "id": "p5",
+      "q": "Is the suitcase standing on its own?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "standing on its own"
+     },
+     {
+      "id": "p6",
+      "q": "Is the whole suitcase centered with a wide empty margin on every side?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "centered with wide margins"
+     }
+    ]
+   }
+  },
+  {
+   "key": "stage-tom-airstairs@20261205T104606",
+   "id": "stage-tom-airstairs",
+   "file": "results/stage-tom-airstairs/20261205T104606.png",
+   "t": 1796467566253,
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA private jet's mobile boarding staircase standing on its own: a white staircase with polished gold handrails on both sides and a small square platform at the top, on a low white base with four small black wheels. A plush red carpet runs down every step, from the platform to the bottom step. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen exactly from the side: the platform is at the top left, the steps go down toward the right, and the bottom step reaches the ground at the right. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo airplane, no people, no hands, no logos or badges, no text, letters or numbers anywhere.",
+   "refs": [],
+   "card": "t-milertransferpics",
+   "cost": 0.04,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 0.923,
+    "yes": 12,
+    "of": 13,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0061,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single image, no collage or frames"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": false,
+      "why": "Has visible thick black outlines, not purely soft painted."
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No text, letters, numbers or signatures present"
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Flat solid magenta background, no gradient, floor, shadow or scenery"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Entire object fully visible with wide margins around it"
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one private jet mobile boarding staircase shown?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly one mobile boarding staircase shown"
+     },
+     {
+      "id": "p2",
+      "q": "Is the staircase white with polished gold handrails on both sides?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "White staircase with gold handrails on both sides"
+     },
+     {
+      "id": "p3",
+      "q": "Is there a small square platform at the top of the staircase?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Small square platform present at the top"
+     },
+     {
+      "id": "p4",
+      "q": "Is the staircase on a low white base with four small black wheels?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Low white base with four small black wheels"
+     },
+     {
+      "id": "p5",
+      "q": "Does a plush red carpet run down every step from the platform to the bottom?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Plush red carpet runs down every step"
+     },
+     {
+      "id": "p6",
+      "q": "Is the staircase seen exactly from the side with the platform at the top left and the steps going down toward the right?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Side view with platform top left, steps descending right"
+     },
+     {
+      "id": "p7",
+      "q": "Does the bottom step reach the ground at the right side of the image?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Bottom step reaches ground at the right side"
+     },
+     {
+      "id": "p8",
+      "q": "Is the whole staircase centered with a wide empty margin on every side?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Whole staircase centered with wide empty margins"
+     }
+    ]
+   }
+  },
+  {
+   "key": "stage-tom-porschefront@20261205T104616",
+   "id": "stage-tom-porschefront",
+   "file": "results/stage-tom-porschefront/20261205T104616.png",
+   "t": 1796467576868,
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the black car (the reference, for the car's exact look and the drawing style). Nothing else.\n\nMake one new picture: the same black car as the reference (a sleek black luxury SUV with tinted windows and polished silver wheels), now seen from a three-quarter front view: the front of the car faces the viewer and is turned toward the left edge, so the whole front with both headlights and the near side of the car show. Both headlights are switched on as bright white lamps. The front wheels are turned a little toward the left, as if the car is steering. The same hand-drawn colored pencil and ink drawing style as the reference, with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Flat pure magenta (hex FF00FF) background, edge to edge, the car centered with a wide empty margin on every side. Crisp, clean edges all the way around so it can be cut out. No people, nobody visible inside, no hands, no logos or badges, no license plate, no light beams or glow around the car, no shadow, no floor, no text.\n\nFamily friendly for ages 6 and up.",
+   "refs": [
+    "art/raw/stage/tom-porsche.png"
+   ],
+   "card": "t-milertransferpics",
+   "cost": 0.05,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 0.867,
+    "yes": 13,
+    "of": 15,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0088,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single image with no collage, borders or frames."
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Smooth hand-drawn style with soft shading, no thick outlines or pixel art."
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": false,
+      "why": "Small Porsche badge visible on hood."
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Flat pure magenta background edge to edge, no gradient or scenery."
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Car fully inside with wide margins on all sides, nothing cut off."
+     },
+     {
+      "id": "p1",
+      "q": "Is the image of a sleek black luxury SUV with tinted windows and polished silver wheels matching the reference car?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Matches reference: sleek black luxury SUV, tinted windows, silver wheels."
+     },
+     {
+      "id": "p2",
+      "q": "Is the car shown from a three-quarter front view with the front facing the viewer and turned toward the left?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Shown in three-quarter front view facing viewer, turned left."
+     },
+     {
+      "id": "p3",
+      "q": "Are both headlights switched on and visible as bright white lamps?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Both headlights on as bright white lamps."
+     },
+     {
+      "id": "p4",
+      "q": "Are the front wheels turned a little toward the left as if the car is steering?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Front wheels turned slightly left as if steering."
+     },
+     {
+      "id": "p5",
+      "q": "Is the car centered with a wide empty margin on every side?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Car centered with wide empty margins on every side."
+     },
+     {
+      "id": "p6",
+      "q": "Are there no people visible anywhere in the image?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "No people visible anywhere."
+     },
+     {
+      "id": "p7",
+      "q": "Is nobody visible inside the car?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "No one visible inside through windows."
+     },
+     {
+      "id": "p8",
+      "q": "Are there no hands visible in the image?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "No hands visible."
+     },
+     {
+      "id": "p9",
+      "q": "Are there no logos or badges visible on the car?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Porsche badge logo on hood."
+     },
+     {
+      "id": "p10",
+      "q": "Is there no license plate visible on the car?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "No license plate visible."
+     }
+    ]
+   }
+  },
+  {
+   "key": "stage-tom-porscheopen@20261205T104621",
+   "id": "stage-tom-porscheopen",
+   "file": "results/stage-tom-porscheopen/20261205T104621.png",
+   "t": 1796467581011,
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the black car (the reference, for the car's exact look, its view and the drawing style). Nothing else.\n\nMake one new picture: the same black car exactly as in the reference, seen exactly from the side, the front of the car facing left, both wheels on one level line, at the same size and in the same place. The one change: the rear door nearest the viewer is swung wide open, hinged at its front edge, standing out toward the viewer at an angle, so the dark interior and a tan leather back seat show through the opening. The small white card reading TOM stands propped inside the window of the open door. Everything else stays exactly as in the reference: the body, the tinted windows, the polished silver wheels and the headlights switched on. The same hand-drawn colored pencil and ink drawing style as the reference, with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Flat pure magenta (hex FF00FF) background, edge to edge, the car centered with a wide empty margin on every side. Crisp, clean edges all the way around so it can be cut out. No people, nobody sitting in the car, no hands, no logos or badges, no license plate, no light beams or glow around the car, no shadow, no floor, no other text.\n\nFamily friendly for ages 6 and up.",
+   "refs": [
+    "art/raw/stage/tom-porsche.png"
+   ],
+   "card": "t-milertransferpics",
+   "cost": 0.05,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 0.733,
+    "yes": 11,
+    "of": 15,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0091,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single image, no collage or frames."
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": false,
+      "why": "Thick black outlines visible, not smooth soft shading."
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Only 'TOM' as specified in prompt."
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Flat pure magenta background, no gradients or scenery."
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Car fully inside with wide margins around."
+     },
+     {
+      "id": "p1",
+      "q": "Is the black car exactly the same as in the reference picture?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Car body and details differ from reference."
+     },
+     {
+      "id": "p2",
+      "q": "Is the car viewed exactly from the side with the front facing left?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Viewed exactly from side, front facing left."
+     },
+     {
+      "id": "p3",
+      "q": "Are both wheels resting on one level line?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Both wheels on one level line."
+     },
+     {
+      "id": "p4",
+      "q": "Is the car the same size and in the same place as in the reference?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Different size and position vs reference."
+     },
+     {
+      "id": "p5",
+      "q": "Is the rear door nearest the viewer swung wide open hinged at its front edge and standing out toward the viewer at an angle?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Rear door open, hinged front, angled out."
+     },
+     {
+      "id": "p6",
+      "q": "Is the dark interior and a tan leather back seat visible through the open door?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Dark interior and tan seat visible."
+     },
+     {
+      "id": "p7",
+      "q": "Is a small white card reading TOM propped inside the window of the open door?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "White 'TOM' card in open door window."
+     },
+     {
+      "id": "p8",
+      "q": "Are the tinted windows, polished silver wheels, and headlights switched on exactly as in the reference?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Headlights not switched on, other details differ."
+     },
+     {
+      "id": "p9",
+      "q": "Is the car shown with no people inside or around it?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "No people inside or around car."
+     },
+     {
+      "id": "p10",
+      "q": "Are there no shadows, no floor, and no light beams or glow around the car?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "No shadows, floor, beams or glow."
+     }
+    ]
+   }
+  },
+  {
+   "key": "justin-listen@20261207T020036",
+   "id": "justin-listen",
+   "file": "results/justin-listen/20261207T020036.png",
+   "t": 1796608836567,
+   "prompt": "IMAGE REQUEST: ONE SINGLE PAINTING. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet or several poses.\n\nATTACHED IMAGES\n1) The approved full-body hero painting of Justin from \"The Adventures of Tom\", a family role-playing game. This is exactly how Justin looks.\n2) The approved talking sheet of Justin, for the size of the head against the body and the painted finish.\n\nPAINT THIS ONE POSE\nJustin, alone, standing, full body from the top of the head to the shoes, facing the viewer at a slight three-quarter angle. Listening closely to someone who stands off to the left of the picture: the three-quarter turn is toward the left, the eyes on that person, the head tipped slightly forward, both hands loosely clasped in front at the waist, the mouth closed in a small attentive smile, the eyebrows a little raised. Interested and warm, not sad, not bored.\n- Keep the face, hair, build, age, clothes and colors exactly as in the attachments. The pose matches the attached talking sheet in size and finish, so it can sit next to those four poses.\n- The figure fills about 85 percent of the picture height, centered, with an even empty margin all round.\n- Background: one flat solid color, pure magenta #FF00FF, edge to edge, with no gradient, no floor, no shadow shape and no magenta anywhere on the figure. The game cuts the figure out of this color.\n- No words, letters or numbers anywhere.\n\nART STYLE\n- Painted by hand in the style of the attached paintings: visible brushwork, matte painted surfaces, rich warm colors, crisp painted edges, realistic caricature proportions (a large head on a slim body, as in the attachments).\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT anime, NOT flat cartoon shading. No pixelation, no dithering, no glossy plastic look.\n- Warm golden light from the upper left, soft shadow falling to the lower right.\n- Family friendly for children aged 6 and up.",
+   "refs": [
+    "art/raw/characters/justin-hero-ref-v1.png",
+    "art/raw/characters/justin-talk-v1.png"
+   ],
+   "card": "t-listengen",
+   "cost": 0.06,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 1.0,
+    "yes": 17,
+    "of": 17,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0135,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single image of one pose"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Smooth hand-painted with soft shading, no thick black outlines"
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Free of any letters, words or numbers"
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Flat solid magenta background, no gradient or other elements"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Full figure visible with even margin around it"
+     },
+     {
+      "id": "f_count",
+      "q": "Does the picture show exactly the number of poses, cells or items the prompt asks for, laid out as asked?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Exactly one pose as requested"
+     },
+     {
+      "id": "f_same",
+      "q": "Is the character or creature the same one as in the reference picture (same face, colors, proportions, outfit, finish)? Judge only the parts the prompt shows: a figure the prompt crops (for example waist up) is not faulted for legs, shoes or pants that are out of the picture.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Matches reference face, colors, proportions, outfit and finish"
+     },
+     {
+      "id": "f_anat",
+      "q": "Do faces, eyes and hands look right (no extra or missing fingers or limbs, no warped face)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Face, eyes and hands look correct with no anomalies"
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one full-body figure of Justin centered in the image?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "One full-body Justin centered"
+     },
+     {
+      "id": "p2",
+      "q": "Is Justin standing and facing the viewer at a slight three-quarter angle turned toward the left?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Standing at slight three-quarter angle turned left"
+     },
+     {
+      "id": "p3",
+      "q": "Is Justin's head tipped slightly forward with eyes looking toward the left?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Head tipped forward, eyes toward left"
+     },
+     {
+      "id": "p4",
+      "q": "Are both of Justin's hands loosely clasped in front at the waist?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Hands loosely clasped at waist"
+     },
+     {
+      "id": "p5",
+      "q": "Is Justin's mouth closed in a small attentive smile?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Mouth closed in small attentive smile"
+     },
+     {
+      "id": "p6",
+      "q": "Are Justin's eyebrows slightly raised?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Eyebrows slightly raised"
+     },
+     {
+      "id": "p7",
+      "q": "Does Justin fill about 85 percent of the picture height with an even margin around the figure?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Fills about 85% height with even margin"
+     },
+     {
+      "id": "p8",
+      "q": "Is the pose and painted finish matching the size and style of the attached talking sheet for consistency?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Pose and painted finish match talking sheet style"
+     },
+     {
+      "id": "p9",
+      "q": "Do Justin's face, hair, build, age, clothes, and colors exactly match the approved reference images?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Face, hair, build, age, clothes and colors match references"
+     }
+    ]
+   }
+  },
+  {
+   "key": "amy-listen@20261207T020038",
+   "id": "amy-listen",
+   "file": "results/amy-listen/20261207T020038.png",
+   "t": 1796608838859,
+   "prompt": "IMAGE REQUEST: ONE SINGLE PAINTING. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet or several poses.\n\nATTACHED IMAGES\n1) The approved full-body hero painting of Amy from \"The Adventures of Tom\", a family role-playing game. This is exactly how Amy looks.\n2) The approved talking sheet of Amy, for the size of the head against the body and the painted finish.\n\nPAINT THIS ONE POSE\nAmy, alone, standing, full body from the top of the head to the shoes, facing the viewer at a slight three-quarter angle. Listening closely to someone who stands off to the left of the picture: the three-quarter turn is toward the left, the eyes on that person, the head tipped slightly forward, both hands loosely clasped in front at the waist, the mouth closed in a small attentive smile, the eyebrows a little raised. Interested and warm, not sad, not bored.\n- Keep the face, hair, build, age, clothes and colors exactly as in the attachments. The pose matches the attached talking sheet in size and finish, so it can sit next to those four poses.\n- The figure fills about 85 percent of the picture height, centered, with an even empty margin all round.\n- Background: one flat solid color, pure magenta #FF00FF, edge to edge, with no gradient, no floor, no shadow shape and no magenta anywhere on the figure. The game cuts the figure out of this color.\n- No words, letters or numbers anywhere.\n\nART STYLE\n- Painted by hand in the style of the attached paintings: visible brushwork, matte painted surfaces, rich warm colors, crisp painted edges, realistic caricature proportions (a large head on a slim body, as in the attachments).\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT anime, NOT flat cartoon shading. No pixelation, no dithering, no glossy plastic look.\n- Warm golden light from the upper left, soft shadow falling to the lower right.\n- Family friendly for children aged 6 and up.",
+   "refs": [
+    "art/raw/characters/amy-hero-ref-v1.png",
+    "art/raw/characters/amy-talk-v1.png"
+   ],
+   "card": "t-listengen",
+   "cost": 0.06,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 0.944,
+    "yes": 17,
+    "of": 18,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0136,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single full image, no collage or added frames"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Smooth hand-painted with soft shading, no thick black outlines, not pixel art"
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No letters, words, numbers, watermarks or signatures"
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Flat solid magenta background, no gradient, floor, shadow or scenery"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Full figure visible with space around, nothing cut off"
+     },
+     {
+      "id": "f_count",
+      "q": "Does the picture show exactly the number of poses, cells or items the prompt asks for, laid out as asked?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Exactly one pose as requested"
+     },
+     {
+      "id": "f_same",
+      "q": "Is the character or creature the same one as in the reference picture (same face, colors, proportions, outfit, finish)? Judge only the parts the prompt shows: a figure the prompt crops (for example waist up) is not faulted for legs, shoes or pants that are out of the picture.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Matches reference in face, hair, build, age, clothes and colors"
+     },
+     {
+      "id": "f_anat",
+      "q": "Do faces, eyes and hands look right (no extra or missing fingers or limbs, no warped face)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Faces, eyes and hands look correct, no distortions"
+     },
+     {
+      "id": "p1",
+      "q": "Is there exactly one full-body painting of Amy and nothing else?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Exactly one full-body painting of Amy"
+     },
+     {
+      "id": "p2",
+      "q": "Is Amy standing full body from the top of her head to her shoes?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Full body from head to shoes"
+     },
+     {
+      "id": "p3",
+      "q": "Is Amy facing the viewer at a slight three-quarter angle turned toward the left?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Slight three-quarter angle turned toward the left"
+     },
+     {
+      "id": "p4",
+      "q": "Are Amy's eyes directed toward the left as if listening to someone off-screen?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Eyes directed toward the left"
+     },
+     {
+      "id": "p5",
+      "q": "Is Amy's head tipped slightly forward?",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Head not tipped slightly forward"
+     },
+     {
+      "id": "p6",
+      "q": "Are both of Amy's hands loosely clasped in front at her waist?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Both hands loosely clasped at waist"
+     },
+     {
+      "id": "p7",
+      "q": "Is Amy's mouth closed in a small attentive smile?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Mouth closed in small attentive smile"
+     },
+     {
+      "id": "p8",
+      "q": "Are Amy's eyebrows slightly raised?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Eyebrows slightly raised"
+     },
+     {
+      "id": "p9",
+      "q": "Does the figure fill about 85 percent of the picture height and is it centered with an even empty margin all around?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Fills about 85% height, centered with even margin"
+     },
+     {
+      "id": "p10",
+      "q": "Does the face, hair, build, age, clothes and colors match the attached reference images exactly?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Matches references exactly in face, hair, build, age, clothes, colors"
+     }
+    ]
+   }
+  },
+  {
+   "key": "ilan-hero@20261207T020136",
+   "id": "ilan-hero",
+   "file": "results/ilan-hero/20261207T020136.png",
+   "t": 1796608896677,
+   "prompt": "Draw the character in the attached picture as one hero painting: a single full-body character picture. This picture becomes the reference for every other picture of this person in the game, so the likeness and the details matter more than anything else.\n\nART STYLE\n- A whimsical storybook illustration of a real person, shown full body, painted by hand in a rich, dense, jewel-toned style with visible painted texture and fine, detailed brushwork. Gently simplified shapes. Slightly stylized features that keep a clear likeness. Clothing prints and patterns are drawn in clear detail so every motif is readable.\n- Caricature proportions: an oversized head about one third of the full body height, a slim body, small hands and small feet, large expressive eyes and a warm, slightly exaggerated expression. The face keeps a clear likeness of the person in the attached picture.\n- Warm golden light from the upper left, a soft warm glow, a gentle rim light, deep saturated colors with rich contrast and fine surface texture.\n- Clean, crisp edges with fine detail. No thick or black outlines.\n- NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT anime, NOT flat cartoon shading. No pixelation, no dithering, no limited color palette.\n\nPICTURE FIDELITY\n- The attached picture shows the person, already painted in this art style. Copy him exactly and paint him again at higher detail.\n- The FACE must be a faithful likeness of the face in the picture: the exact face shape, jawline, cheeks, forehead, nose shape and size, lip shape, smile and teeth, eyebrows (shape, thickness, spacing), eye shape, eye color and eye spacing, freckles, moles, dimples, skin tone, and any glasses or facial hair. Do not beautify, slim, age up or age down the face, and do not turn it into a generic face.\n- The HAIR must match the picture exactly: color (including any highlights, roots or gray), length, parting, volume, texture and how it falls.\n- The BODY must match the picture: height impression, build, shoulder width, arm and leg proportions, posture.\n- The OUTFIT, shoes, jewelry and accessories must match the picture exactly: every color, print, pattern, trim, seam, button and logo. Do not simplify or invent clothing details.\n- If something is not visible in the picture (the back of the outfit, the shoes), extend it plausibly and consistently with what is visible. Never invent a new accessory, hairstyle or color.\n\nTHE PICTURE (strict)\n- One single image with one character and no grid. Portrait orientation, the biggest size you can make.\n- Full body from the top of the head to the feet, all inside the frame with a little space around. Standing neutral and relaxed, the body turned a little (three-quarter) toward the viewer, a warm natural smile, the face clear and readable, hands empty and relaxed at the sides, both feet flat and fully visible.\n- This is the highest-detail picture of the set: hair strands, skin, fabric prints and shoes all painted with care.\n- Background: one flat solid pure magenta #FF00FF filling the whole image. No magenta anywhere on the character. No magenta glow, tint or fringe on edges or hair. No ground shadow, no props, no other people, no text, no border.\n- Family friendly for ages 6 and up.",
+   "refs": [
+    "art/raw/studio/guard/ilan-start.png"
+   ],
+   "card": "t-ilan-heroart",
+   "cost": 0.05,
+   "svc": "xai",
+   "try": 1,
+   "qa": {
+    "score": 1.0,
+    "yes": 18,
+    "of": 18,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0113,
+    "items": [
+     {
+      "id": "f_one",
+      "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Single full-body image, no collage or added frames"
+     },
+     {
+      "id": "f_paint",
+      "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Smooth hand-painted with soft shading, no thick black outlines"
+     },
+     {
+      "id": "f_text",
+      "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "No letters, words, numbers, watermarks or signatures"
+     },
+     {
+      "id": "f_bg",
+      "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Flat solid magenta background with no gradient, shadow or scenery"
+     },
+     {
+      "id": "f_crop",
+      "q": "Is every figure and object fully inside the picture with space around it, nothing cut off at an edge? A cut that the prompt asks for (for example a figure shown from the waist up) is fine; hands, heads, hair and props cut off by accident are not.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Full figure from head to feet fully inside with space around"
+     },
+     {
+      "id": "f_count",
+      "q": "Does the picture show exactly the number of poses, cells or items the prompt asks for, laid out as asked?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Exactly one single full-body character as requested"
+     },
+     {
+      "id": "f_same",
+      "q": "Is the character or creature the same one as in the reference picture (same face, colors, proportions, outfit, finish)? Judge only the parts the prompt shows: a figure the prompt crops (for example waist up) is not faulted for legs, shoes or pants that are out of the picture.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Matches reference in face, colors, proportions, outfit and finish"
+     },
+     {
+      "id": "f_anat",
+      "q": "Do faces, eyes and hands look right (no extra or missing fingers or limbs, no warped face)?",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Face, eyes and hands look correct, no deformities"
+     },
+     {
+      "id": "p1",
+      "q": "Is the image a single full-body character with the entire figure from head to feet visible inside the frame?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Single full-body character from head to feet visible in frame"
+     },
+     {
+      "id": "p2",
+      "q": "Does the character have an oversized head about one third of the body height, slim body, small hands and feet, and large expressive eyes?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Oversized head, slim body, small hands/feet, large expressive eyes"
+     },
+     {
+      "id": "p3",
+      "q": "Does the face exactly match the reference picture in shape, jawline, nose, lips, smile, eyes, eyebrows, skin tone, and any other facial details without changes?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Face matches reference in shape, features, skin tone and details"
+     },
+     {
+      "id": "p4",
+      "q": "Does the hair exactly match the reference picture in color, length, parting, volume, texture, and how it falls?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Hair matches reference in color, length, volume, texture and style"
+     },
+     {
+      "id": "p5",
+      "q": "Does the body match the reference picture in build, shoulder width, arm and leg proportions, height impression, and posture?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Body matches reference in build, proportions and posture"
+     },
+     {
+      "id": "p6",
+      "q": "Does the outfit, including every color, print, pattern, trim, seam, button, and logo, exactly match the reference picture?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Outfit matches reference in colors, patterns, details and logos"
+     },
+     {
+      "id": "p7",
+      "q": "Are the shoes, jewelry, and accessories exactly matching the reference picture with no new items invented?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Shoes and accessories match reference, no new items added"
+     },
+     {
+      "id": "p8",
+      "q": "Is the character standing neutral and relaxed, body turned slightly three-quarter toward the viewer, with a warm natural smile?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Neutral relaxed stance, three-quarter turn, warm natural smile"
+     },
+     {
+      "id": "p9",
+      "q": "Are the hands empty and relaxed at the sides with both feet flat and fully visible?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "Hands empty at sides, both feet flat and fully visible"
+     },
+     {
+      "id": "p10",
+      "q": "Is the character free of any added props, other people, ground shadow, or extra elements?",
+      "kind": "prompt",
+      "yes": true,
+      "why": "No added props, people, shadows or extra elements"
+     }
+    ]
+   }
+  }
+ ]
+}

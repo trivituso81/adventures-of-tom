@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one private jet mobile boarding staircase shown?",
+  "Is the staircase white with polished gold handrails on both sides?",
+  "Is there a small square platform at the top of the staircase?",
+  "Is the staircase on a low white base with four small black wheels?",
+  "Does a plush red carpet run down every step from the platform to the bottom?",
+  "Is the staircase seen exactly from the side with the platform at the top left and the steps going down toward the right?",
+  "Does the bottom step reach the ground at the right side of the image?",
+  "Is the whole staircase centered with a wide empty margin on every side?"
+ ]
+}

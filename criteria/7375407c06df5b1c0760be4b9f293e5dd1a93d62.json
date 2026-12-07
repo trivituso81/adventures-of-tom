@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one oversized golden-baked waffle cone visible?",
+  "Is the cone empty with nothing inside or on it?",
+  "Is the cone standing upside-down with its wide scalloped open rim at the bottom facing straight down?",
+  "Is the cone's pointed tip at the top of the picture facing straight up?",
+  "Is the cone seen from the front?",
+  "Is the whole cone centered in the picture?",
+  "Is there a wide empty margin on every side of the cone?"
+ ]
+}

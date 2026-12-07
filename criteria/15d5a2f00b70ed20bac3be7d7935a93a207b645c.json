@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one wooden longboard shown?",
+  "Is the longboard viewed at a tilt from above?",
+  "Does the longboard have bright orange wheels?",
+  "Is the deck of the longboard plain with no logo?",
+  "Is the longboard complete and centered?",
+  "Does the longboard fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the longboard?",
+  "Is the object the only thing shown with nothing else present?",
+  "Are there no people or hands visible?",
+  "Are there no words, letters, numbers, brands, or logos visible?"
+ ]
+}

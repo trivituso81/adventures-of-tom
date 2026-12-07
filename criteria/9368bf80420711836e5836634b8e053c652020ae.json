@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells?",
+  "Is there exactly one small bright teal chevron in the first frame?",
+  "Are there exactly two chevrons in the second frame?",
+  "Does the third frame show three large glowing teal and white chevron arrows in a row filling about 70 percent of the cell?",
+  "Do the chevrons slide on and fade at the back in the fourth frame?",
+  "Are there two chevrons that are dimmer in the fifth frame?",
+  "Is there one dim chevron in the sixth frame?",
+  "Is there a faint chevron ghost in the seventh frame?",
+  "Is the eighth frame almost nothing?",
+  "Are all chevrons centered in their cells on the same center point without touching any cell edges?"
+ ]
+}

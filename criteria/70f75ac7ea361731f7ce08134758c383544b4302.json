@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a single grid with exactly 4 columns and 2 rows of equal square cells in reading order?",
+  "Are all 8 frames of the fiery breath animation present and in the correct sequence from frame 1 to frame 8?",
+  "Is frame 1 a small hot flame at one point centered in its cell?",
+  "Is frame 2 a tongue of flame shooting out centered in its cell?",
+  "Is frame 3 a wide horizontal cone of roaring red and orange flame with a white-yellow core, curling tongues and sparks filling about 70 percent of the cell?",
+  "Is frame 4 a flickering and thinning flame with sparks centered in its cell?",
+  "Is frame 5 a shorter flame with red embers centered in its cell?",
+  "Is frame 6 a low red glow centered in its cell?",
+  "Is frame 7 a few embers centered in its cell?",
+  "Is frame 8 one or two embers centered in its cell?"
+ ]
+}

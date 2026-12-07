@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible in the image?",
+  "Is the object a tall pair of sliding pod doors that are half open?",
+  "Are the doors smooth white and brushed-steel in appearance?",
+  "Does the object have a rounded frame?",
+  "Is there a soft warm light visible inside the gap of the half-open doors?",
+  "Is there a small amber indicator light on the frame?",
+  "Is the object seen straight on?",
+  "Is the object centered with a clear margin around it?",
+  "Does the object fill about 80 percent of the picture width?",
+  "Is the object complete with crisp clean edges and fully inside the picture?"
+ ]
+}

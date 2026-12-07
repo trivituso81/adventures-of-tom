@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one scoop of ice cream visible?",
+  "Is the ice cream colored pastel mint-green?",
+  "Are there dark-brown chocolate chips visible in the ice cream?",
+  "Does the bottom edge of the ice cream scoop have curly ridges?",
+  "Is the ice cream shown from the front?",
+  "Is the ice cream scoop centered in the picture?",
+  "Is there a wide empty margin on every side around the ice cream?",
+  "Is the entire ice cream scoop fully visible and uncropped?"
+ ]
+}

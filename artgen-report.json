@@ -1,0 +1,79 @@
+[
+ {
+  "card": "t-listengen",
+  "auto": false,
+  "approved": [],
+  "held": [],
+  "state": "done",
+  "estimate": 0.12,
+  "cap": 1.0,
+  "dry_run": false,
+  "made": [
+   "justin-listen",
+   "amy-listen"
+  ],
+  "already": [],
+  "skipped": [],
+  "failed": [],
+  "spent": 0.15,
+  "svc": {
+   "justin-listen": "xai",
+   "amy-listen": "xai"
+  },
+  "qa": {
+   "justin-listen": {
+    "file": "results/justin-listen/20261207T020036.png",
+    "yes": 17,
+    "of": 17,
+    "failed": []
+   },
+   "amy-listen": {
+    "file": "results/amy-listen/20261207T020038.png",
+    "yes": 17,
+    "of": 18,
+    "failed": [
+     {
+      "id": "p5",
+      "q": "Is Amy's head tipped slightly forward?",
+      "why": "Head not tipped slightly forward"
+     }
+    ]
+   }
+  },
+  "stopped": []
+ },
+ {
+  "card": "t-ilan-heroart",
+  "auto": false,
+  "approved": [],
+  "held": [],
+  "state": "done",
+  "estimate": 0.05,
+  "cap": 1.0,
+  "dry_run": false,
+  "made": [
+   "ilan-hero"
+  ],
+  "already": [],
+  "skipped": [
+   {
+    "id": "ilan-walking-sheet",
+    "why": "reference picture art/raw/characters/ilan-hero-ref-v1.png is missing"
+   }
+  ],
+  "failed": [],
+  "spent": 0.06,
+  "svc": {
+   "ilan-hero": "xai"
+  },
+  "qa": {
+   "ilan-hero": {
+    "file": "results/ilan-hero/20261207T020136.png",
+    "yes": 18,
+    "of": 18,
+    "failed": []
+   }
+  },
+  "stopped": []
+ }
+]

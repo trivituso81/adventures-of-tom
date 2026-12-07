@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one single object shown with nothing else?",
+  "Is the object a set of wooden gym bleachers that is three rows high?",
+  "Are there neon pink and cyan strip lights along the edges of the bleachers?",
+  "Is there a round glowing crest-shaped emblem in the middle of the bleachers containing a heart and no letters?",
+  "Is the object seen from the front?",
+  "Does the object fill about 80 percent of the picture width and is it centered with a clear margin around it?",
+  "Is the object empty with nobody in it or on it?",
+  "Is the wooden bleachers color clearly different from the background color and not magenta, pink or purple except for the intended neon pink parts which use a lighter warmer pink?"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one scoop of chocolate ice cream visible?",
+  "Does the ice cream have dark fudge chunks?",
+  "Does the ice cream have curly ridges along its bottom edge?",
+  "Is the ice cream seen from the front?",
+  "Is the whole ice cream scoop centered in the picture?",
+  "Is there a wide empty margin on every side around the ice cream?"
+ ]
+}

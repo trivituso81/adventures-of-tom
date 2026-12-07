@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible?",
+  "Is the object a pair of tall gates with thick bars and ornate round fittings?",
+  "Are the gates closed and seen from the front?",
+  "Are the gates made of brass and black iron with a gleaming appearance?",
+  "Do the gates fill about 80 percent of the picture width?",
+  "Is the object centered with a clear margin all around and fully inside the picture?",
+  "Are there no people visible in or on the gates?",
+  "Is there no ground, floor, or shadow visible?",
+  "Is there no scenery visible?",
+  "Does the image contain no logo, brand, lettering, or numbers?"
+ ]
+}

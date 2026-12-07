@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one handheld news microphone shown?",
+  "Is the microphone the only object in the image with nothing else present?",
+  "Is the microphone centered in the image?",
+  "Does the microphone fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the microphone?",
+  "Does the microphone have a plain square cube on its handle?",
+  "Is the entire object complete with no cropping?",
+  "Is the image exactly one single icon picture with nothing else returned?"
+ ]
+}

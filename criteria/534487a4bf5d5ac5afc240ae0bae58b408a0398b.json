@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one tall plastic cup of iced coffee centered in the image?",
+  "Does the cup have a straw?",
+  "Is there a small red cape tied around the cup like a superhero?",
+  "Does the cup fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the object shown completely with no cropping?",
+  "Is the object shown as one bold shape with a clear silhouette?",
+  "Does the image contain no people or hands of any kind?",
+  "Does the image contain no words, letters, numbers or print anywhere?",
+  "Does the image contain no real brands, logos or copyrighted characters?"
+ ]
+}

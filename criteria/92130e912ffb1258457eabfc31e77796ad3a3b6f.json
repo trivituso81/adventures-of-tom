@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one object shown?",
+  "Is the object a soft squishy toy shaped like a plump white soup dumpling?",
+  "Does the dumpling have visible pleated top folds?",
+  "Does the dumpling have a small happy face?",
+  "Is the object complete and fully visible?",
+  "Is the object centered in the picture?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the object shown without any people or hands?"
+ ]
+}

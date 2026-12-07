@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image exactly one grid of 4 columns by 2 rows of equal square cells?",
+  "Are the 8 animation frames arranged in reading order from left to right, top to bottom?",
+  "Is frame 1 a small soft green glow low in its cell?",
+  "Is frame 2 a gentle emerald glow that has grown with a few sparkles rising?",
+  "Is frame 3 a tall soft column of emerald and white light with many round glowing sparkles, tiny leaf-shaped lights rising, and a gentle ring of light at the base, filling about 70 percent of the cell?",
+  "Is frame 4 a softer column of light with sparkles continuing to rise?",
+  "Is frame 5 a faint green glow with sparkles positioned higher up?",
+  "Is frame 6 a faint ghost of the glow with a few sparkles?",
+  "Is frame 7 a few fading sparkles?",
+  "Is frame 8 one or two sparkles?"
+ ]
+}

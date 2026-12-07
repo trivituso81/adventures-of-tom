@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is the image exactly one wide horizontal banner?",
+  "Does the person fill the right third of the image seen from the waist up facing the viewer?",
+  "Is the left two thirds a plain painted ribbon of warm cream parchment with a thin gold edge and no words or letters?",
+  "Are both of the person's arms raised in a happy cheer?",
+  "Does the person have a big open smile?",
+  "Are both hands fully inside the picture with clear space above the fingers?",
+  "Is there clear space between the hands and the right edge?",
+  "Does none of the hair or arms touch an edge?",
+  "Does the person's face, hair, proportions, visible outfit exactly match the attached reference picture?"
+ ]
+}

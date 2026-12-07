@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one striped diaper bag visible?",
+  "Is a baby bottle peeking out of the top of the diaper bag?",
+  "Is the diaper bag complete and centered?",
+  "Does the diaper bag fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is only the diaper bag and baby bottle shown with no people or hands?",
+  "Is the object shown as a single bold shape with a clear silhouette?",
+  "Does the image contain nothing else besides the diaper bag and baby bottle?"
+ ]
+}

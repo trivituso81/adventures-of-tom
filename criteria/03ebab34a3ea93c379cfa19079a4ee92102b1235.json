@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one ornate carved wooden dining chair visible?",
+  "Is the chair seen from the side?",
+  "Does the chair have a tall curved back?",
+  "Does the chair have a velvet seat cushion?",
+  "Does the chair have gold trim?",
+  "Is the chair empty with nobody in it or on it?",
+  "Is the chair centered in the picture?",
+  "Is the chair complete with a clear margin around it?",
+  "Does the chair fill about 80 percent of the picture width?"
+ ]
+}

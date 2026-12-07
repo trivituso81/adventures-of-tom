@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one image showing a grid of 4 columns by 2 rows of equal square cells?",
+  "Is the effect in each cell a beam of light painted as described for that specific frame from 1 to 8 in reading order?",
+  "Does frame 1 show one narrow white beam of light that is flat and horizontal?",
+  "Does frame 2 show the beam widening along with a small flash?",
+  "Does frame 3 show a wide bright white-gold spotlight beam that is soft edged with a big starburst flashbulb pop and tiny dust specks?",
+  "Does frame 3 fill about 70 percent of its cell?",
+  "Does frame 4 show the beam steady with a second small flash?",
+  "Does frame 5 show the beam dimming with specks that drift?",
+  "Does frame 6 show a faint beam?",
+  "Do frames 7 and 8 show a very faint beam and then almost nothing?"
+ ]
+}

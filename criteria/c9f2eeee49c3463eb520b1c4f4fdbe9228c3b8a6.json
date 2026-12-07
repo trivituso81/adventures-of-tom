@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells?",
+  "Is the image exactly one sheet containing all eight animation frames?",
+  "Does frame 1 show only a faint pale blue glow?",
+  "Does frame 2 show a soft round halo that has grown from frame 1?",
+  "Does frame 3 show the strongest large soft round halo of silver-blue moonlight with a gentle cone of light and many tiny floating motes filling about 70 percent of the cell?",
+  "Does frame 4 show the halo steady with motes that have drifted from their positions in frame 3?",
+  "Does frame 5 show the halo glowing warmer than in frame 4?",
+  "Does frame 6 show the halo dimmer than in frame 5?",
+  "Does frame 7 show only a faint halo?",
+  "Does frame 8 show almost nothing visible?"
+ ]
+}

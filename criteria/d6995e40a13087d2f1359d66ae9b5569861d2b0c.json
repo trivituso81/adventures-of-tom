@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells in reading order?",
+  "Is there a tiny hot white-yellow flash point with no ring in the first frame?",
+  "Is there a bright white core with a thin amber shock ring just starting to spread in the second frame?",
+  "Does the third frame show a blazing white-gold core, a wide round amber-orange shockwave ring with a bright edge, fine streaks of light radiating outward, and a scatter of small bright sparks filling about 70 percent of the cell?",
+  "Does the fourth frame show a wider and thinner ring, a gold core, and sparks further out with short light trails?",
+  "Does the fifth frame show a large and faint ring, a soft amber glow core, and a few loose sparks drifting outward?",
+  "Does the sixth frame show only a ghost of the ring, a dim orange glow in the middle, and a few slow sparks?",
+  "Does the seventh frame show a faint warm glow and a handful of fading embers?",
+  "Does the eighth frame show almost nothing with only three or four tiny dying embers?",
+  "Are all frames centered in their cells on the same center point, seen straight on from the front, with nothing touching a cell edge?"
+ ]
+}

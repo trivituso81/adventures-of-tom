@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one single object centered in the image?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the object a coil of copper electrical wire?",
+  "Is there a bright yellow lightning bolt crackling out of the end of the wire?",
+  "Is the object shown complete with no cropping?",
+  "Are there no people or hands visible anywhere?",
+  "Are there no words, letters, numbers, print, brands, logos, or copyrighted characters visible?"
+ ]
+}

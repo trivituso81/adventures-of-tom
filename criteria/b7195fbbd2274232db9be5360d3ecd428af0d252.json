@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one complete object centered in the picture?",
+  "Does the object fill about 75 percent of the picture with at least 12 percent empty margin on every side?",
+  "Is the object a shiny red apple sitting on top of a closed blue school binder?",
+  "Is there a gold star sticker on the cover of the binder?",
+  "Are there no people or hands visible anywhere?",
+  "Is the entire picture free of any words, letters, numbers or print?",
+  "Does the image contain no real brands, logos or copyrighted characters?"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible, which is a rolling brass party cart carrying a three-tier frosted cake?",
+  "Does the cart have exactly two small wheels and is it seen from the side?",
+  "Is the cake composed of pink, cream, and pale blue tiers with sugar flowers and lit sparklers on top?",
+  "Is the cart completely empty with nobody in it or on it?",
+  "Does the image show the full object with a clear margin all around it and no cropping of any part of the cart or cake?",
+  "Does the object fill about 80 percent of the picture width?",
+  "Is the cake pink a clearly different, lighter and warmer pink than a pure magenta background?",
+  "Is there no ground, floor or shadow visible anywhere?"
+ ]
+}

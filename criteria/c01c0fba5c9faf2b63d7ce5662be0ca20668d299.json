@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a single wide 16:9 landscape picture with the back scenery facing the camera straight on?",
+  "Does the camera view show a high distant perspective looking down at about 35 degrees with vertical edges staying vertical?",
+  "Does the top third contain tall windows showing a big airliner's nose and wing against a violet and orange sky?",
+  "Is there a hanging gate sign with a simple painted jet icon in the top third?",
+  "Is there a flight board with amber rows in the top third?",
+  "Is the very top edge a calm plain band of plain ceiling panels?",
+  "Does one level ground line run straight across the whole picture one third of the way down?",
+  "Along the ground line at the foot of the backdrop, is there a boarding desk with a small lamp and a row of blue seats along the glass?",
+  "Does the bottom two thirds consist of a wide gate area floor of matte blue-grey carpet tile that is solid open flat and evenly lit?",
+  "Is the main landmark positioned near the middle with everything important staying inside the middle 70 percent of the width?"
+ ]
+}

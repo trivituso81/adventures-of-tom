@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a single wide 16:9 landscape picture?",
+  "Is the scene set in a family dining room at night?",
+  "Is the top third of the image occupied by a window showing a starry sky with red curtains, a wooden hutch with plates, four framed abstract pastel paintings, and a string of small warm party lights?",
+  "Is there a calm plain band of warm dim ceiling along the very top edge?",
+  "Does a single straight ground line run horizontally across the image approximately one third of the way down from the top?",
+  "Is there a long dining table with a white tablecloth, red runner, two candles, plates, and a bowl of food positioned along the ground line against the back wall?",
+  "Does the bottom two thirds of the image consist of a wide flat floor made of matte medium-brown wooden planks?",
+  "Is the wooden floor evenly lit with mid brightness and gentle low-contrast texture?",
+  "Is there a thin slightly darker fringe of floorboards in soft shade running along the bottom edge?",
+  "Does the main landmark sit near the middle of the image with all important elements contained inside the middle 70 percent of the width?"
+ ]
+}

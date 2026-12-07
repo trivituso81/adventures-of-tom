@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a single full-body character with the entire figure from head to feet visible inside the frame?",
+  "Does the character have an oversized head about one third of the body height, slim body, small hands and feet, and large expressive eyes?",
+  "Does the face exactly match the reference picture in shape, jawline, nose, lips, smile, eyes, eyebrows, skin tone, and any other facial details without changes?",
+  "Does the hair exactly match the reference picture in color, length, parting, volume, texture, and how it falls?",
+  "Does the body match the reference picture in build, shoulder width, arm and leg proportions, height impression, and posture?",
+  "Does the outfit, including every color, print, pattern, trim, seam, button, and logo, exactly match the reference picture?",
+  "Are the shoes, jewelry, and accessories exactly matching the reference picture with no new items invented?",
+  "Is the character standing neutral and relaxed, body turned slightly three-quarter toward the viewer, with a warm natural smile?",
+  "Are the hands empty and relaxed at the sides with both feet flat and fully visible?",
+  "Is the character free of any added props, other people, ground shadow, or extra elements?"
+ ]
+}

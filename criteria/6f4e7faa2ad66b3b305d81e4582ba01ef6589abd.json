@@ -1,0 +1,9 @@
+{
+ "requirements": [
+  "Is there exactly one complete fishing rod with a reel and a round red and white bobber hanging from its line?",
+  "Is the fishing rod and bobber the single centered object filling about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the bobber round, red, and white?",
+  "Is the entire object shown with a clear bold silhouette that would be readable at a glance when scaled to 40 pixels wide?"
+ ]
+}

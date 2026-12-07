@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells in reading order?",
+  "Is every frame centered in its cell on the same center point with nothing touching a cell edge?",
+  "Does frame 1 show only a tiny bright dot?",
+  "Does frame 2 show a small round badge that has popped up?",
+  "Does frame 3 show the strongest and largest round glowing badge of light filling about 70 percent of the cell with a soft bright arrow shape in the middle and a ring of tiny sparkles?",
+  "Does frame 4 show the badge floated up a little with sparkles faded?",
+  "Does frame 5 show the badge higher up and dimmer?",
+  "Does frame 6 show a ghost of the badge?",
+  "Does frame 7 show only a faint ring?",
+  "Does frame 8 show almost nothing?"
+ ]
+}

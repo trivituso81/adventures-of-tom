@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible in the image?",
+  "Is the object a tall castle made entirely of colorful folded blankets?",
+  "Does the castle have towers?",
+  "Does the castle have pennants?",
+  "Does the castle have tiny lit windows?",
+  "Are there small glowing stars scattered on the castle?",
+  "Is the castle seen from the front?",
+  "Is the castle centered in the picture?",
+  "Is the castle complete with a clear margin around it?",
+  "Does the castle fill about 80 percent of the picture width?"
+ ]
+}

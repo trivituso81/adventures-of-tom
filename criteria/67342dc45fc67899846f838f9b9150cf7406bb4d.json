@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one full-body painting of Amy and nothing else?",
+  "Is Amy standing full body from the top of her head to her shoes?",
+  "Is Amy facing the viewer at a slight three-quarter angle turned toward the left?",
+  "Are Amy's eyes directed toward the left as if listening to someone off-screen?",
+  "Is Amy's head tipped slightly forward?",
+  "Are both of Amy's hands loosely clasped in front at her waist?",
+  "Is Amy's mouth closed in a small attentive smile?",
+  "Are Amy's eyebrows slightly raised?",
+  "Does the figure fill about 85 percent of the picture height and is it centered with an even empty margin all around?",
+  "Does the face, hair, build, age, clothes and colors match the attached reference images exactly?"
+ ]
+}

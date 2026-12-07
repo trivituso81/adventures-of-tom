@@ -1,0 +1,9 @@
+{
+ "requirements": [
+  "Is there exactly one complete object shown and nothing else?",
+  "Is the object a yellow rubber chicken dog toy with a knotted tug rope tied to its feet?",
+  "Is the object centered and filling about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the object shown as one bold shape with a clear silhouette that would read at a glance if scaled to 40 pixels wide?"
+ ]
+}

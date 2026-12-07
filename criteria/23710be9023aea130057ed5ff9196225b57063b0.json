@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one wide horizontal banner image?",
+  "Does the dog occupy the right third of the image?",
+  "Is the dog shown from the front with head and front paws visible?",
+  "Is the dog facing directly toward the viewer?",
+  "Is the dog sitting with one front paw raised in a waving gesture?",
+  "Is the dog's head tilted?",
+  "Is the left two thirds a plain painted ribbon of warm cream parchment with a thin gold edge?",
+  "Is the left two thirds completely empty with no words or letters?",
+  "Does the dog exactly match the attached reference picture in face, fur, and markings?"
+ ]
+}

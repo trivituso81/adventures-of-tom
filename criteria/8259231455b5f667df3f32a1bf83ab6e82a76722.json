@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one airport split-flap departures board?",
+  "Is the board a wide dark charcoal rectangle in a thick metal frame?",
+  "Does the board hold one single row of big black flip tiles?",
+  "Is the board standing upright on its own on two short black legs?",
+  "Is the board seen straight from the front?",
+  "Is the whole object centered with a wide empty margin on every side?",
+  "Is every other part of the board plain dark and empty?",
+  "Is the board on a short black stand?",
+  "Is the board the only object in the picture?",
+  "Is there nothing else in the picture besides the board?"
+ ]
+}

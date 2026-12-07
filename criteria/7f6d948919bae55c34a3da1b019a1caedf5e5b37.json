@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one object shown, which is a tall wooden painter's easel holding a big canvas?",
+  "Is the canvas showing a bright neon-colored abstract portrait of a smiling face with drips of paint?",
+  "Are a few jeweled gems visible on the frame of the canvas?",
+  "Is the easel and canvas seen from the front?",
+  "Does the object fill about 80 percent of the picture width?",
+  "Is the object centered with a clear margin around it and fully inside the picture with crisp clean edges?",
+  "Is there no ground, floor or shadow visible?",
+  "Are there no people visible in or on the object or anywhere else?",
+  "Is there no scenery visible?"
+ ]
+}

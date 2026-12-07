@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one fluffy white toy lamb shown?",
+  "Is the lamb centered and filling about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the lamb?",
+  "Does the lamb have a pink bow around its neck?",
+  "Does the lamb have a sweet sleepy face?",
+  "Is the lamb shown as a complete object with a clear full-body silhouette?"
+ ]
+}

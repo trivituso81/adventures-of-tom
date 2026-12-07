@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image exactly one grid of 4 columns by 2 rows of equal square cells?",
+  "Does the image show exactly eight animation frames of a huge curling wave of sparkling soapy water?",
+  "Is frame 1 a low swell of pale water with a few bubbles?",
+  "Is frame 2 a swell that has grown taller?",
+  "Is frame 3 a tall curling wave crest of glassy pale blue and white water with thick foam and glowing soap bubbles?",
+  "Does frame 3 fill about 70 percent of its cell?",
+  "Is frame 4 the crest curling over with spray and bubbles?",
+  "Is frame 5 the wave collapsing forward into foam?",
+  "Is frame 6 low foam and bubbles?",
+  "Are frames 7 and 8 just a few bubbles reducing to one or two bubbles?"
+ ]
+}

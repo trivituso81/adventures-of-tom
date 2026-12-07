@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one scoop of ice cream visible?",
+  "Is the ice cream colored pastel pink with strawberry swirl?",
+  "Are there glossy red berry ribbons visible in the ice cream?",
+  "Does the bottom edge of the scoop have curly ridges?",
+  "Is the scoop seen from the front?",
+  "Is the whole scoop centered in the picture?",
+  "Is there a wide empty margin on every side of the scoop?",
+  "Is there no cone present?",
+  "Is there no bowl present?",
+  "Are there no people, hands, or other objects present?"
+ ]
+}
