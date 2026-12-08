@@ -449,6 +449,46 @@
    "what": "ct-B irises normal size, slightly wider opening (2 pictures)",
    "endpoint": "fal-ai/nano-banana-pro/edit",
    "n": 2
+  },
+  {
+   "at": "2026-12-08T19:07Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "ho-B thumb on START (Tom's fix9 pick), edit of ho-A, try 1",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T19:07Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "ho-B thumb on START, try 2 (hand at bottom corner, thumb across)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T19:10Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "ho-B thumb on START, try 3 (fingers behind, thumb across)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T19:11Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "ho-B thumb on START, try 4 (hand at bottom corner, fingers behind)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T19:13Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "ho-B try 5: clean repaint of a code thumb guide (hand bent 12 degrees at the wrist)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
   }
  ]
 }

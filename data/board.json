@@ -22483,7 +22483,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-fix9 (how to finish the Hold On slam). Then ho-B, ho-Btalk; sg-A and sg-Atalk are filed (Tom picked try 7). Ready: ho-A for a thumb-only edit; claude/studio/batch-03.md Round 7 has every try.",
+   "next": "Done (polish6check2): every Gamer Geek picture passed two fresh critics and is filed; all 22 clips have both pictures. Next: Tom taps Make the clips on t-polish6-clips.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22713,13 +22713,17 @@
     {
      "d": "2026-12-08",
      "t": "Tom (10:59) pasted the card prompt with \"i approve full rep access\" and \"im also open to other animation ideas that have a greater chance of success\". New session: ho-B by Tom's t-polish6-fix9 pick (thumb press on START, other hand stays raised; it replaces the prompt's arm-guide repaint), then ho-Btalk. sg-A and sg-Atalk are already filed (r9)."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Shipped as polish6check2 (every letter a to z was used, and the card is finished, so the closing name). ho-B made by Tom's fix9 pick (thumb press on START, other hand raised): 5 tries on fal; tries 6 to 9 missed (index finger, a grip across the front FAIL FAIL, the thumb a thumb's width above START twice); try 10, the hand bent at the wrist by code then one clean repaint, PASS PASS. ho-Btalk free (mouth box from the passed ho-Aopen), PASS PASS. Clip prompts ho-slam, ho-down, sg-up, sg-pivot fixed (rev 1). All 22 clips have both pictures; t-polish6-clips to Up next. fal: Hold On $4.80 (over $2, +$1.50 today), Strategy Guide $3.60 (over $2). Page Gamer Geek Pictures updated. Record: claude/studio/batch-03.md Round 9."
     }
    ],
    "chat": {
     "url": "",
     "opening": "pasted by Tom from the board"
    },
-   "after": "t-polish6-fix9",
+   "after": "t-polish6-clips",
    "thread": "anim-tom-2",
    "waiting_on": "tom"
   },
@@ -22756,14 +22760,12 @@
   {
    "id": "t-polish6-clips",
    "lane": "tom",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Gamer Geek: make the 22 clips (about $2.64)",
-   "next": "Not yet: this card waits for c-polish6-check2 to check the remade pictures (18 of 22 clips ready; ho-B and sg-A left), and moves to Up next by itself when they pass. Then tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every movement of your body in the six moves is one of these clips (rule E53), 1.5 s each, from one checked picture to another. After they are made c-polishloop6 checks every frame, then one more card cuts out the clips that pass (about $5, priced there) and the moves are wired.\n\n| Move | Clips | What moves |\n|---|---|---|\n| Controller Toss | 3 | up into the wind-up; the slash and the slip; the empty arm down |\n| Cartridge Blow | 4 | up to the chest; up to the lips and the blow; lowered under the chin; down |\n| Strategy-Guide Bookmark | 3 | up and open; the quarter pivot; shut and down |\n| Four-Player Couch Co-Op | 5 | up; the hunch; the mash (played forward and back); the victory pop; down |\n| \"Hold On, It's Paused!\" | 3 | up with the hand high; the slam on START (also the counter); down |\n| Konami Code | 4 | the hop onto the controller; one hop (played forward and back for the ten words); the victory V; down |\n\nSped up to fit your timings, no part runs faster than about 4 times (rule E57). I lengthened five quick parts inside your seconds: Cartridge Blow's raise (0.3 to 0.5 s, your sheet's own 0.5), the guide's pivot (0.40 to 0.45 s, out of the silent pause before it), Couch Co-Op's raise, hunch and pop (0.3 to 0.4 s each), Hold On's slam (0.25 to 0.4 s, starting 0.15 s earlier) and the Konami hop onto the controller (0.3 to 0.4 s, starting as it lands). The ten Konami hops stay at your 0.37 s a word (4.4 times).",
+   "next": "Ready: every picture passed two fresh critics (c-polish6-check2, 12-08). Tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every movement of your body in the six moves is one of these clips (rule E53), 1.5 s each, from one checked picture to another. After they are made c-polishloop6 checks every frame, then one more card cuts out the clips that pass (about $5, priced there) and the moves are wired.\n\n| Move | Clips | What moves |\n|---|---|---|\n| Controller Toss | 3 | up into the wind-up; the slash and the slip; the empty arm down |\n| Cartridge Blow | 4 | up to the chest; up to the lips and the blow; lowered under the chin; down |\n| Strategy-Guide Bookmark | 3 | up and open; the quarter pivot; shut and down |\n| Four-Player Couch Co-Op | 5 | up; the hunch; the mash (played forward and back); the victory pop; down |\n| \"Hold On, It's Paused!\" | 3 | up with the hand high; the slam on START (also the counter); down |\n| Konami Code | 4 | the hop onto the controller; one hop (played forward and back for the ten words); the victory V; down |\n\nSped up to fit your timings, no part runs faster than about 4 times (rule E57). I lengthened five quick parts inside your seconds: Cartridge Blow's raise (0.3 to 0.5 s, your sheet's own 0.5), the guide's pivot (0.40 to 0.45 s, out of the silent pause before it), Couch Co-Op's raise, hunch and pop (0.3 to 0.4 s each), Hold On's slam (0.25 to 0.4 s, starting 0.15 s earlier) and the Konami hop onto the controller (0.3 to 0.4 s, starting as it lands). The ten Konami hops stay at your 0.37 s a word (4.4 times).",
    "steps": [
-    "Wait until this card is in Up next (c-polish6-check2 moves it).",
     "Open it on the board and find the button 'Make the clips (22 clips)'.",
     "Tap it once, then again within 4 seconds to confirm (about $2.64, at most $3.96).",
     "Nothing more. When the clips are made this card closes by itself and c-polishloop6 checks them."
@@ -22772,7 +22774,7 @@
     "c-polishloop6"
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-06",
+   "changed": "2026-12-08",
    "studio": {
     "batch": "batch-03",
     "steps": [
@@ -22786,6 +22788,10 @@
     {
      "d": "2026-12-06",
      "t": "Made by polishloop6c (card c-polishloop6): the 22 clips of the six sheets' paid lists, jobs 38 to 59 of batch-03."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Unblocked by c-polish6-check2 (polish6check2): all 22 clips have both pictures. Hold On's slam is now a thumb press on START by Tom's pick, its clip prompts rewritten."
     }
    ],
    "chat": {

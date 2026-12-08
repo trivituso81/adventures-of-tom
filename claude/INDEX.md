@@ -1123,9 +1123,17 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/cb-upright-paste.py | import numpy as np, cv2 | 2026-12-08 |
 | studio/batch-03-wip/defringe.py | import sys, numpy as np | 2026-12-08 |
 | studio/batch-03-wip/facepaste.py | import sys, numpy as np | 2026-12-08 |
+| studio/batch-03-wip/hoB-t1b.png | �PNG |  |
+| studio/batch-03-wip/hoB-t2a-box.png | �PNG |  |
+| studio/batch-03-wip/hoB-t2a.png | �PNG |  |
+| studio/batch-03-wip/hoB-t3a-box.png | �PNG |  |
+| studio/batch-03-wip/hoB-t3a.png | �PNG |  |
+| studio/batch-03-wip/hoB-t4a.png | �PNG |  |
+| studio/batch-03-wip/hoB-t5b.png | �PNG |  |
 | studio/batch-03-wip/magkey.py | import sys, numpy as np, cv2 | 2026-12-08 |
 | studio/batch-03-wip/mkcritics.sh | !/bin/bash | 2026-12-08 |
 | studio/batch-03-wip/prop-gameboy-turned.png | �PNG | 2026-12-08 |
+| studio/batch-03-wip/rothand.py | import sys, numpy as np, cv2 |  |
 | studio/batch-03-wip/studio-tom-cb-D-stopped.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-cb-P11.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-cb-P12.png | �PNG | 2026-12-08 |
@@ -1157,6 +1165,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-ho-B-armguide.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-ho-B-noarm.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-ho-B-r7-overtop.png | �PNG | 2026-12-08 |
+| studio/batch-03-wip/studio-tom-ho-B-thumbguide.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-ho-M1raw.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-sg-A-r7-down.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-sg-A-split7.png | �PNG | 2026-12-08 |

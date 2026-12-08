@@ -421,3 +421,19 @@ Spend after this round: Hold On $3.30, Strategy Guide $3.60. Stopped: two misses
 | ct-B | 1 the staring face (Tom: scary); 2 eyes from ct-S (Tom 10:20: not even normal, let alone surprised); 3 eyes slightly wider (critics: irises shrank); 4 irises normal, eyes slightly wider (`studio-tom-ct-B-try4.png`) | try 4 split (PASS, FAIL on eye-opening shape); its mouth-shut twin `studio-tom-ct-Bclosed-try4.png` PASS, PASS. Shown to Tom on the page (Stuck pictures), waits on his look. Not filed: the filed ct-B and ct-Bclosed are still try 2. |
 
 fal after this round: Controller Toss $1.95, Cartridge Blow $0.60.
+
+## Round 9 (polish6check2, 2026-12-08 11:00 to 11:20): the slam as a thumb press, every picture made
+
+Tom (t-polish6-fix9, 10:58): "Thumb press on START, other hand stays raised". His pasted prompt still named the Round 6 arm-guide repaint; his card answer is newer and replaced it. Every try is an edit of `art/raw/stage/studio-tom-ho-A.png` on fal Nano Banana Pro (1K, 9:16, 2 pictures, $0.30 each), then bgnorm, `studio_fit.py pose --from 1060`, and `boxpaste.py` of the hand box (195, 615, 400, 800) onto ho-A, so every other pixel is ho-A's.
+
+| Try | Asked for | Result |
+|---|---|---|
+| 6 | the wristwatch hand's thumb across the front onto START | the index finger points at the cross pad; not sent to critics |
+| 7 | hand at the bottom corner, thumb across (`hoB-t2a-box.png`) | FAIL, FAIL (P5 3 and 6, P8 3 and 6): fingers across the front read as a grip, no thumb on START |
+| 8, 9 | fingers behind, only the thumb on the front (`hoB-t3a-box.png`); then also the hand lower | the thumb lands beside the cross pad, a thumb's width above START, both times; not sent to critics |
+| 10 | the try 8 hand bent 12 degrees down at the wrist by code (`rothand.py`, guide `studio-tom-ho-B-thumbguide.png`), then one clean repaint of the guide with ho-A as the style reference (`hoB-t5b.png`, image 2) | PASS, PASS (all lines 7 or more; told the earlier try failed only on the press). Filed as `art/raw/stage/studio-tom-ho-B.png` |
+| ho-Btalk | free: the mouth box (266, 492, 426, 611) of the passed `studio-tom-ho-Aopen.png` copied onto ho-B (ho-B is ho-A's pixels there, 0 pixels changed outside the box) | PASS, PASS. Filed |
+
+Clip prompts fixed to the pictures (rev stays 1): ho-slam (the raised hand stays; the wristwatch hand's thumb presses START), ho-down (the thumb lifts, the raised hand drops, the Game Boy stays at his chest as in ho-S), sg-up (the guide opens in front of his waist, finger on the left page), sg-pivot (his eyes glance to the right edge, as in sg-B). Every one of the 22 clips has both pictures; t-polish6-clips moved to Up next. fal: Hold On $4.80 after this round ($1.50 here), Strategy Guide $3.60.
+
+Lesson: when the model keeps a hand in the right shape but the wrong place, move it by code (a wrist bend about the watch) and have the model only clean the guide. It took one try after four misses.

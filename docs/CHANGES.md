@@ -1,3 +1,14 @@
+## polish6check2 (2026-12-08): Hold On's slam is a thumb press on START; every Gamer Geek picture made
+
+Card c-polish6-check2. Tom picked on t-polish6-fix9 (10:58): "Thumb press on START, other hand stays raised"; that replaced the arm-guide repaint his pasted prompt named.
+
+- ho-B: five edits of ho-A on fal (Nano Banana Pro, 1K, 9:16), each hand box pasted onto ho-A so every other pixel is ho-A's. Tries 6 to 9 missed (an index finger; fingers across the front, critics FAIL FAIL as a grip; the thumb landed a thumb's width above START twice). Try 10: the try 8 hand bent 12 degrees at the wrist by code (`claude/studio/batch-03-wip/rothand.py`), then one clean repaint: two fresh critics PASS, PASS. Filed `art/raw/stage/studio-tom-ho-B.png`.
+- ho-Btalk: free, the mouth box of the passed ho-Aopen copied onto ho-B (0 pixels changed outside it): PASS, PASS. Filed.
+- sg-A and sg-Atalk were already filed (polish6check2-r9), so nothing was made for them.
+- Clip prompts fixed to the pictures, rev 1 kept, no clip made: ho-slam, ho-down, sg-up, sg-pivot (`data/studio-requests.json`). All 22 clips have both pictures; t-polish6-clips is in Up next for Tom's tap.
+- fal spend (`claude/studio/fal-spend.json`): Hold On $4.80 (+$1.50 here, over Tom's $2), Strategy Guide $3.60 (over $2, nothing spent here). Every try is on the Gamer Geek Pictures page (Stuck pictures) and in claude/studio/batch-03.md Round 9.
+- Tests: `studiogen.py --check`, `board_check.py`. Full game test skipped: no file the game loads changed (pictures in `art/raw/`, words in `data/studio-requests.json` and the board).
+
 ## board-polish6retro (2026-12-08): a retro card for the Gamer Geek pictures
 
 Tom (10:49) asked for a retro. New card c-polish6-retro holds the prompt (timeline, counts, root causes, what worked, up to 6 process changes, a decide card for Tom). Board and docs only, so the full game test was skipped.
