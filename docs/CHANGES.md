@@ -1,3 +1,7 @@
+## polish6check2-r12 (2026-12-08): Controller Toss surprise faces filed (try 4, Tom approved)
+
+Tom 10:42 approved try 4: ct-B and ct-Bclosed in art/raw/stage now carry it (normal-size irises, eyes slightly wide). Controller Toss fal spend $2.25. Gamer Geek: only Hold On ho-B and ho-Btalk left, waiting on t-polish6-fix9.
+
 ## polish6check2-r11 (2026-12-08): the Controller Toss surprise face, tries 3 and 4, shown to Tom
 
 Card c-polish6-check2. Tom (10:20): "cartridge toss - his eyes should slightly wider , they dont even look normal let along slightly surprised". Two fal tries: try 3 (eyes slightly wider) both critics failed (the irises shrank); try 4 (irises normal size, eyes slightly wider) split, one PASS and one FAIL on the eye openings, and its mouth-shut twin passed both. Under the three-fails rule every try is on the Gamer Geek Pictures page (Stuck pictures) for Tom's look; nothing new filed (kept in `claude/studio/batch-03-wip/`). Eye rule E79 reworded: surprise sits between plain and staring (eyes slightly wider, a thin line of white above normal-size irises), also in the critic checklist. fal Controller Toss $1.95. Words and tools only, game files unchanged, so the full game test was not run.
