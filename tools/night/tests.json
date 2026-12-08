@@ -2077,6 +2077,12 @@
    "minutes": 2
   },
   {
+   "id": "itemspanel_test",
+   "cmd": "python3 -I tools/itemspanel_test.py",
+   "group": "g1",
+   "minutes": 4
+  },
+  {
    "id": "radialstory_test",
    "cmd": "python3 -I tools/radialstory_test.py",
    "group": "g1",

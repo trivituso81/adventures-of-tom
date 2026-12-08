@@ -24363,7 +24363,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle Items: compact glass panel with a targeting step",
-   "next": "Building the new Items panel (browse state, scroll, description strip) and the lightweight targeting state that uses the real party cards, in the landscape battle on the Duo and desktop.",
+   "next": "Built and tested: the Items panel (browse with tabs, two columns, overflow scrolling, description strip) and the targeting step on the real party cards and enemy plates. Judging the look and touch feel is Tom's card t-itemspanel1.",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],
@@ -24388,9 +24388,14 @@
     {
      "d": "2026-12-08",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Built: engine/b3-items.js and b3-items.css replace the radial Items screen (purged from b3-radial.js and its CSS); tools/itemspanel_test.py (I1 to I10 at 951 x 648 and 1440 x 900) passes; radial, battlecmd and b3 checks pass. Not matched: no dedicated Pep icon (buff icon on an orange block, TODO in b3-items.js)."
     }
    ],
-   "thread": "scr-deck"
+   "thread": "scr-deck",
+   "after": "t-itemspanel1"
   },
   {
    "id": "c-sstoken1",
@@ -24428,6 +24433,28 @@
     "text": "Read CLAUDE.md and the card c-sstoken1 in data/board.json. Your first push is the commit board: start c-sstoken1. In tools/script-studio add a GitHub token field to API Settings (saved to the browser key aot-gh-token, same as the Art Library, with Show and Hide and a Clear button), make the Cloud chip open it, and start the cloud sync as soon as a token is saved. Rebuild script-studio/ with npm run build, run python3 -I tools/script-studio/cloud_e2e_test.py, ship as sstoken1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "t-itemspanel1",
+   "title": "Judge the new battle Items panel on your device",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open a fight (Battle Lab > SOLO, or any story fight) in landscape on the Duo or your desktop, then tap Items. You should see ONE dark glass panel: Back chip, tabs (All, Heal, Pep, Wake Up, Boost, Throw) with counts, two columns of item rows, and a strip at the bottom with the item name, TARGET, WAIT and a Use button. Tap a heal item twice (focus, then pick): the panel folds into a chip at the top and every family card that can take it shows a gold ring, a 'Tap to use' tag and the new HP; tap one to use it. Judge the look, the fade and scroll of a long bag, and how the taps feel. Report anything off with the REPORT tab.",
+   "blocks": [],
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "thread": "scr-deck",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Added by c-itemspanel1: the one look-and-feel check for the new Items panel; every yes or no fact is tested by tools/itemspanel_test.py."
+    }
+   ],
+   "first": "Wait until card c-itemspanel1 has shipped (this card then moves to Up next by itself)."
   }
  ],
  "sessions": [

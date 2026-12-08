@@ -4,7 +4,7 @@ Checks, on a map-monster fight started the way the game starts it (startBattle) 
 sideways (951x648) and the desktop (1440x900), then upright on a phone (430x860):
  S1 wide: cfg.radial is on, the radial menu shows, the storybook list is hidden, the first menu is five pills (Moves, Combo, Items, Guard, Escape)
  S2 wide: Moves opens the radial Abilities columns (pills, headers, every picture loaded)
- S3 wide: Items opens the radial Items screen from the real Family Bag (the bag is not the Lab's test bag)
+ S3 wide: Items opens the glass Items panel (itemspanel1) from the real Family Bag (the bag is not the Lab's test bag)
  S4 wide: Escape is allowed on a map monster and is greyed in a scene fight (canRun)
  S5 wide: a move used from the radial menu plays and the turn passes on; the fight can be played to its end with no page error
  S6 upright phone: the storybook ribbons and list stay (the radial menu is for wide screens)
@@ -67,8 +67,9 @@ with sync_playwright() as p:
         pg.click('#b3-rad .rp.cmd[data-cmd=items]'); pg.wait_for_timeout(700)
         s = pg.evaluate(STATE); pg.screenshot(path=os.path.join(OUT, f'radialstory-{name}-items.png'))
         real_bag = pg.evaluate("()=>!B3.cfg.bag&&b3Bag()===bag&&b3BagIds().includes('juice')")
-        check(s['menu'] == 'items' and s['on'] and s['pills'] >= 1 and s['imgs'] == 0 and not s['list'] and real_bag, f'{name} S3: Items is the radial screen over the real Family Bag {s} real_bag={real_bag}')
-        pg.click('#b3-rad .ctl .bk'); pg.wait_for_timeout(500)
+        pan = pg.evaluate("()=>({on:document.getElementById('b3-itp').classList.contains('on'),rows:document.querySelectorAll('#b3-itp .itw').length})")
+        check(s['menu'] == 'items' and pan['on'] and pan['rows'] >= 1 and not s['list'] and real_bag, f'{name} S3: Items is the glass panel over the real Family Bag {s} {pan} real_bag={real_bag}')
+        pg.click('#b3-itp .itbk'); pg.wait_for_timeout(500)
         # S5: use a move from the radial menu, then play the fight out
         pg.click('#b3-rad .rp.cmd[data-cmd=moves]'); pg.wait_for_timeout(500)
         who0 = pg.evaluate("()=>B3.actor.id")

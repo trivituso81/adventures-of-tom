@@ -97,16 +97,17 @@ function b3CmdPick(k) {
   B3.cmdSel=B3_CMD.indexOf(k);
   if(k==='guard') { const S=b3GuardSkill(); B3.say=B3.actor.name+' guards.'; b3Sfx('select'); b3Commit(S.id,B3.actor.key); return; }
   B3.menu=k; B3.sel=-1; B3.over=null; B3.look=null; B3.note=''; B3.aimK=null; B3.runSel=1; BL.shown=false; b3Sfx('select');
-  if(k==='items'&&typeof b3RadItemStart==='function') b3RadItemStart();   // radialitems1: on the radial Items screen the cursor opens on the right heal
+  if(k==='items'&&typeof b3itStart==='function') b3itStart();   // itemspanel1: the Items panel opens on the first tab, focused on the last item used
   b3Render();
 }
 // Back to the ribbons (Back tag, Esc, B). A free Skill's list has no way back.
 function b3CmdBack() {
   if(!b3MenuOpen()||B3.menu==='cmd'||b3Granted()===B3.actor) return false;
+  if(B3.menu==='items'&&typeof b3itBack==='function'&&b3itBack()) return true;   // itemspanel1: Back from picking a target returns to the panel
   B3.menu='cmd'; B3.sel=-1; B3.over=null; B3.aimK=null; B3.look=null; B3.note=''; BL.shown=false; b3Sfx('move'); b3Render(); return true;
 }
 // The deck indexes the list on screen shows, in order.
-const b3MenuIdx=()=>{ const r=B3.menu==='items'&&typeof b3RadItemIdx==='function'?b3RadItemIdx():null;   // radialitems1: the radial Items screen's own order (Heal column, then Boost and Throw)
+const b3MenuIdx=()=>{ const r=B3.menu==='items'&&typeof b3itIdx==='function'&&b3itOn()?b3itIdx():null;   // itemspanel1: the Items panel's own order (the tab's rows, usable first)
   return r||B3.deck.map((e,i)=>e.menu===B3.menu?i:-1).filter(i=>i>=0); };
 
 const B3_CMD_ICON={

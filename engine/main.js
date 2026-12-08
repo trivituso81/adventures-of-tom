@@ -14,12 +14,13 @@ function pollGamepad() {
   const dirEdge=dir!==gp.dir; gp.dir=dir;
   const back=dir==='up'||dir==='left';
   if(typeof partyBannerHeld==='function'&&partyBannerHeld()) { input.padDir=null; if(A||B) partyBannerDismiss(); return; }   // a join or leave banner holds the game (bannerhold1)
-  if(L) toggleLayout();
+  const itp=battle.active&&battle.v3&&typeof b3itOn==='function'&&b3itOn();   // itemspanel1: on the Items panel the pad's L and R switch tabs
+  if(L&&!itp) toggleLayout();
   if(typeof M2!=='undefined'&&M2.open&&M2.lab) { input.padDir=null; m2Pad({dir,dirEdge,A,B,prev:L2,next:R1||R2}); return; }   // the Battle Lab's Vibes page: engine/m2-core.js
   if(splash.active) { input.padDir=null; splashPad(dir,dirEdge,A,B); return; }
   if(battle.active) {
     input.padDir=null;
-    if(battle.v3) { b3Pad(dir,dirEdge,A,B,Y); if(R1) b3Speed(); return; }   // Battle 3: engine/b3-ui.js
+    if(battle.v3) { if(itp&&(L||R1)) b3itPadTabs(L,R1); b3Pad(dir,dirEdge,A,B,Y); if(R1&&!itp) b3Speed(); return; }   // Battle 3: engine/b3-ui.js
     b2Pad(dir,dirEdge,A,B);
     if(R1) b7ToggleSpeed(); if(Y) b7ToggleAuto(); if(SEL) b7SetToggle();   // engine/feel.js: 1x / 2x and Smart Repeat
     return;

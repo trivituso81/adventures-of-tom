@@ -659,6 +659,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | next-addendum-introride1.md | next-addendum-introride1.md (2026-11-12 ~23:10 PT, main 3fcd019, CHANGES "introride1", tag introride1) | 2026-11-12 |
 | next-addendum-introzoom.md | Arrival zoom (`introzoom1` CHANGES 346, `introzoom2` 350, `introzoom3`, 2026-11-06): DONE, watch for Tom's pho | 2026-11-06 |
 | next-addendum-item1.md | item1 and item1b (2026-11-12 23:11 to 2026-11-13, main 83a02c8): the party stands around the object a scene is | 2026-11-12 |
+| next-addendum-itemspanel1.md | itemspanel1 (2026-12-08): the battle Items panel | 2026-12-08 |
 | next-addendum-jojo.md | Jojo: walk sheet and her frisbee golf ability sheet (Tom 2026-11-06): Art Library entries only | 2026-11-06 |
 | next-addendum-jojo2.md | jojo2 (2026-11-11 12:3x, main e53ee56; admin and data only, no tag). Read with claude/next.md (not edited ther | 2026-11-11 |
 | next-addendum-jpark-cutouts.md | Jefferson Park v2: INSTALLED and pushed (CHANGES 398, `jpark2`, 177bb29, 2026-11-06 about 16:20) | 2026-11-06 |
@@ -1139,7 +1140,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-cb-S-magenta-low.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-S-stopped.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-S-stopped2.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-cb-S-stopped3.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-cb-S-stopped3.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-cc-A-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cc-B-t1.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cc-B-t2.png | �PNG | 2026-12-07 |
@@ -1154,7 +1155,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-ho-M1raw.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-07 |
-| studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-07 |
+| studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-08 |
 | studio/beats/cartridge_blow.json | { | 2026-12-07 |
 | studio/beats/controller_toss.json | { | 2026-12-07 |
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-07 |

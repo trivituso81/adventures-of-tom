@@ -96,6 +96,7 @@ const b3AimOpt=()=>{ const e=b3Entry(); return e?(e.opts.find(o=>o.key===B3.aimK
 // Everyone the aim is on, for the picture's marker (engine/b3-play.js b3Draw): the keys of the aimed option's units.
 function b3AimUnits() {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||B3.look) return [];
+  if(typeof b3itOn==='function'&&b3itOn()&&B3IT.stage==='browse'&&!(b3itCards())) return [];   // itemspanel1: browsing items marks nobody (an everyone item shows its previews on the cards instead)
   const all=typeof b3dtAimAll==='function'?b3dtAimAll():null; if(all) return all;   // doubleteam1: Super Double Team marks every monster
   const o=b3AimOpt(); return o?o.units.map(u=>u.key):[];
 }
@@ -189,6 +190,7 @@ function b3Continue() {
 // A tap on a monster or a family member (the picture, a party card): aim the highlighted move there when it can be aimed there, else show that unit (a monster on its plate, a member as All details).
 function b3TapUnit(t) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!t) return;
+  if(typeof b3itTap==='function'&&b3itTap(t)) return;   // itemspanel1: picking a target for an item
   if(B3.sheet) { B3.sheet=t.key; b3Sfx('move'); b3Render(); return; }
   const e=b3Entry(),os=e?e.opts:[]; let k=-1;
   if(os.length>1) { k=os.findIndex(o=>o.units[0]===t); if(k<0) k=os.findIndex(o=>o.units.includes(t)); }
@@ -217,6 +219,7 @@ function b3IKey() {
 function b3Dir(d) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck') return;
   if(B3.sheet) { const K=b3SheetKeys(),i=Math.max(0,K.indexOf(B3.sheet)); B3.sheet=K[(i+(d==='up'||d==='left'?K.length-1:1))%K.length]; b3Sfx('move'); b3Render(); return; }
+  if(typeof b3itDir==='function'&&b3itDir(d)) return;   // itemspanel1: the Items panel's grid and target cycling
   if(b3CmdDir(d)) return;   // battlecmd1: the command ribbons and Run away?
   if(d==='up'||d==='down') { const L=b3MenuIdx(),n=L.length,k=L.indexOf(B3.sel); if(n) b3Select(L[k<0?(d==='up'?n-1:0):(k+(d==='up'?n-1:1))%n]); }
   else b3AimStep(d);
@@ -226,7 +229,7 @@ function b3A() {
   if(typeof B7!=='undefined'&&B7.card) { b7CloseCard(); return; }   // ntfix-ch13-b3-test: a victory card that holds for an item or a new move closes on Enter or A too, not only on a tap
   if(B3.ui==='done') { b3Continue(); return; }
   if(battle.state!=='command'||B3.ui!=='deck') return;
-  if(B3.sheet) b3Back(); else if(!b3CmdA()) b3Use();
+  if(B3.sheet) b3Back(); else if(typeof b3itA==='function'&&b3itA()) return; else if(!b3CmdA()) b3Use();
 }
 function b3Key(e) {
   const c=e.code,dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right'};
@@ -234,6 +237,7 @@ function b3Key(e) {
   if(c==='KeyF') { if(!e.repeat) b3Speed(); return; }
   B3.keys=true;
   if(c==='KeyI') { if(!e.repeat) b3IKey(); return; }
+  if((c==='KeyQ'||c==='KeyE')&&typeof b3itTabKey==='function'&&b3itTabKey(c==='KeyE'?1:-1)) { e.preventDefault(); return; }   // itemspanel1: tabs
   const dg=/^(Digit|Numpad)([1-9])$/.exec(c);
   if(dg) { e.preventDefault(); if(!e.repeat&&B3.ui==='deck'&&battle.state==='command'&&!B3.sheet) { const n=Number(dg[2])-1; if(B3.menu==='cmd') { if(B3_CMD[n]) b3CmdPick(B3_CMD[n]); } else if(B3.menu!=='run') { const L=b3MenuIdx(); if(L[n]!=null) b3Select(L[n]); } } return; }
   if(dirs[c]) { e.preventDefault(); b3Dir(dirs[c]); }

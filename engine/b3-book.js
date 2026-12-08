@@ -490,11 +490,12 @@ function b3RenderCards() {
   const el=$('b3-cards'),g=B3SB.g; if(!el||!g||!B3.F||!B3.view) return;
   const W=B3_FORECAST,det=b3Details(),wide=g.mode==='wide',over=!!B3.F.over,cmd=B3.active&&battle.state==='command'&&B3.ui==='deck';
   const e=cmd?b3Entry():null,P=cmd&&B3.pvNow?B3.pvNow.P:null,aimed=b3AimUnits(),act=B3.actor;
-  let spend=0,gain=0; if(e&&e.can.ok) { if(e.S&&e.S.slot==='basic') gain=B3_RULES.pep.basic; else if(e.S) spend=e.cost; }
+  const IT=typeof b3itCards==='function'?b3itCards():null,itq=typeof b3itOn==='function'&&b3itOn();   // itemspanel1: the Items panel's targets and previews (null on every other screen); itq: the panel is open (no aim glow or forecast chips on the cards)
+  let spend=0,gain=0; if(e&&e.can.ok&&!IT) { if(e.S&&e.S.slot==='basic') gain=B3_RULES.pep.basic; else if(e.S) spend=e.cost; }
   el.style.display=''; el.classList.toggle('two',!!g.two); const app=$('b3-app'); if(app) app.classList.toggle('sb-two',!!g.two&&g.mode==='up');
   let h='';
   B3.F.party.forEach((u,i)=>{
-    const v=B3.view.u[u.key],ko=!!v.ko,now=u===act&&!over,aim=aimed.includes(u.key),pep=v.pep,max=B3_RULES.pep.max;
+    const v=B3.view.u[u.key],ko=!!v.ko,now=u===act&&!over,aim=aimed.includes(u.key)&&!itq,pep=v.pep,max=B3_RULES.pep.max;
     const sp=now?spend:0,gn=now?gain:0,after=Math.max(0,Math.min(max,pep-sp+gn));
     let p='',pf='';
     if((now||wide)&&!ko) { let pp='<span class="pp2">'; for(let k=0;k<max;k++) pp+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+'"></i>'; pp+='</span>';
@@ -507,17 +508,18 @@ function b3RenderCards() {
     const sts=ko?'':b3ViewIcons(u.key).slice(0,mk||nx?2:3).map(id=>bcStChip(id,'st')).join('');   // a Mark or a Next target takes the third icon's place: a card never shows more than 3
     // herocards1 (Tom 12-05 18:03, his hero card kit): on the wide screen each member is the kit's card (plate, HP fill clipped to the HP share, the face in its ring
     // over the top-left corner, name, HP, Pep pips); the one who is up gets the glowing plate. No Pep tab (the kit: "No Pep tab: removed by design").
-    if(wide) { const r=v.maxHp?Math.max(0,Math.min(1,v.hp/v.maxHp)):0,st=now?'selected':'normal';
-      let pips=''; if(!ko) for(let k=0;k<max;k++) pips+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+'"></i>';
-      h+='<div class="pc hc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'
-        +'<i class="hcp '+st+'"></i><span class="hpw'+(r<=B3_RULES.lowHp?' low':'')+'" style="width:'+(94.78*r).toFixed(2)+'px"><i></i></span>'
+    if(wide) { const r=v.maxHp?Math.max(0,Math.min(1,v.hp/v.maxHp)):0,st=now?'selected':'normal',ix=typeof b3itCardFx==='function'?b3itCardFx(IT,u):null;
+      let pips=''; if(!ko||(ix&&ix.pep1!=null)) for(let k=0;k<max;k++) pips+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+(ix&&ix.pep1!=null&&k>=pep&&k<ix.pep1?' gh':'')+'"></i>';   // itemspanel1: the Items panel's preview adds ghost dots
+      const gr=ix&&ix.hp1!=null&&ix.hp1>ix.hp0&&v.maxHp?'<span class="hpg" style="left:'+(7.65+94.78*r).toFixed(2)+'px;width:'+(94.78*(Math.min(1,ix.hp1/v.maxHp)-r)).toFixed(2)+'px"></span>':'';
+      h+='<div class="pc hc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+(ix?ix.cls:'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'
+        +(ix&&ix.ring||'')+'<i class="hcp '+st+'"></i><span class="hpw'+(r<=B3_RULES.lowHp?' low':'')+'" style="width:'+(94.78*r).toFixed(2)+'px"><i></i></span>'+gr+(ix&&ix.tag||'')
         +'<div class="f">'+bxFace(u)+'</div><i class="hcr '+st+'"></i>'+ctr
         +(mk?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
         +'<div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'
-        +'<div class="ht">'+(det?Math.max(0,v.hp)+'/'+v.maxHp:Math.max(0,v.hp)+' HP')+(v.sh&&!ko?'<span class="sh"> +'+v.sh+'</span>':'')+'</div>'
-        +(ko?'':'<div class="p"><b>'+W.pepWord+'</b><span class="pp2">'+pips+'</span></div>')
-        +(sts?'<div class="sts dx">'+sts+'</div>':'')+(chips.length?'<div class="ch">'+chips.join('')+'</div>':'')
-        +(fc.length?'<div class="fc2">'+fc.slice(0,2).map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join(' ')+'</div>':'')+'</div>';
+        +'<div class="ht">'+(ix&&ix.ht?ix.ht:(det?Math.max(0,v.hp)+'/'+v.maxHp:Math.max(0,v.hp)+' HP')+(v.sh&&!ko?'<span class="sh"> +'+v.sh+'</span>':''))+'</div>'
+        +(ko&&!(ix&&ix.pep1!=null)?'':'<div class="p"><b>'+W.pepWord+'</b><span class="pp2">'+pips+'</span></div>')
+        +(sts?'<div class="sts dx">'+sts+'</div>':'')+(chips.length?'<div class="ch">'+chips.join('')+'</div>':'')+(ix&&ix.badges||'')
+        +(fc.length&&!itq?'<div class="fc2">'+fc.slice(0,2).map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join(' ')+'</div>':'')+'</div>';
       return; }
     h+='<div class="pc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'+(mk&&wide?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
       +'<div class="f">'+bxFace(u)+ctr+'</div><div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'
@@ -646,9 +648,11 @@ function b3HudRows(g,live,pos,af,lookF) {
     for(const l0 of [p.cx-r.w/2,p.cx+p.w*.36-r.w/2,p.x+p.w-r.w]) { const l=Math.max(g.x0+4,Math.min(g.W-4-r.w,l0)); if(!bodyHit(l,r.t,r.w,r.h,r.x)) { r.l=l; break; } } }
   const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
   let h='';
-  for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);
-    h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
-      +'<div class="ehs" style="width:'+r.w1+'px;height:'+r.h1+'px;transform:scale('+r.s+')">'+r.html+'</div>'
+  const IT=typeof b3itCards==='function'?b3itCards():null,itq=typeof b3itOn==='function'&&b3itOn();   // itemspanel1: a thrown item's targets, damage preview and ghost HP segment
+  for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key),ix=IT?b3itFoeFx(IT,r.x):null;
+    let gh=''; if(ix&&ix.dmg&&r.x.max&&IT.foes[r.x.key]&&IT.foes[r.x.key].dmg>0) { const fr=Math.max(0,Math.min(1,r.x.hp/r.x.max)),lo=Math.max(0,(r.x.hp-IT.foes[r.x.key].dmg)/r.x.max); gh='<span class="ehg" style="left:'+(EH.fill[0]-8+EH.fill[1]*lo).toFixed(2)+'px;top:-8px;width:'+(EH.fill[1]*(fr-lo)).toFixed(2)+'px;height:72px"></span>'; }
+    h+='<div class="eh'+(tgt&&!itq?' aimd':'')+(ix?ix.cls:'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
+      +(ix&&ix.ring||'')+'<div class="ehs" style="width:'+r.w1+'px;height:'+r.h1+'px;transform:scale('+r.s+')">'+r.html+gh+'</div>'+(ix&&ix.tag||'')+(ix&&ix.dmg||'')
       +(r.x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(r.x.wind.name)+'</b></span>':'')+'</div>'; }
   const I=B3.hudInfo&&rows.find(r=>r.x.key===B3.hudInfo); if(I) h+=ehPanel(I,g);
   return h;

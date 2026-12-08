@@ -18,12 +18,9 @@
 // the outer column as in the mockup. The turn halo is Tom's own picture, drawn on the floor (turnhalo1). The flavor icons and the ability card are still the first set:
 // art/ui/radial/ (cut from Tom's pictures in art/raw/ui-radial/ by tools/radial/cut_assets.py). Every rule and number comes from the deck
 // (B3.deck, engine/b3-deck.js) and the preview (b3Preview); nothing here changes a rule.
-// radialitems1 (Tom 12-05 19:40): the Items list is radial too, in the same style: two curved columns, Heal (Heal one, Heal everyone, Wake up) inside and Boost and Throw
-// (Pep, Team boost, Damage, Weaken) outside, a thin label opens each group, a header plate with the Items icon (no Vibe emblem, no stars), pills with the count and the amount.
-// One tap uses an item; a Heal one, Wake up or Pep item with more than one family member to pick first highlights (the aim step picks who), then a second tap uses it.
-// A column that does not fit compresses its gaps, then scrolls (drag, wheel, the arrow keys) with the kit's chevron showing more above or below.
+// itemspanel1 (Tom 12-07): the Items list is no longer drawn here; engine/b3-items.js draws the Items panel (b3RenderRadial hands over).
 
-const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:84,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false,sc:[0,0],scMax:[0,0],scSel:null,drag:null};   // ov: the Overpep switch of the Moves list (radialmenu3)
+const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:84,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
 const B3R_V='turnbar1';
@@ -39,10 +36,7 @@ const B3R_FL={clobber:'fl-clobber',sizzle:'fl-sizzle',drench:'fl-drench',razzle:
 const B3R_TGT={foe:'One foe',ally:'One family member',family:'One family member',self:'Self',random_foes:'Random foes',all_foes:'All foes',ko_ally:'A knocked-out member',
   adjacent_allies:'The members beside',field:'The whole field',ally_pair:'Two family members',family_or_ko:'One family member',foe_row:'Enemy row',either:'Anyone',foe_front:'Front row',whole_family:'Whole family'};
 const B3R_W={main:'Main Vibe',minor:'Minor Vibe',any:'Anytime',locked:'Unlocks at Rank {n}',trig:'Triggers',on:'on',over:'Overpep Upgrade',overOn:'Overpep is ON',ovt:'Overpep',ovtOn:'Overpep on: the next move you tap gets +{n} Pep of power',ovtOff:'Overpep off',
-  tapUse:'Tap the move to use it',runBoss:'Not from a boss',runNo:'Not this fight',turn:"{n}'s Turn!",abil:'Abilities',composure:'−{n} Composure',rec:'{n}t Rec',
-  // radialitems1: the Items screen's own words (the bag's counts and reasons come from B3_FORECAST: itLeft, itAllFull, itNoKo, itAllPep)
-  itHeal:'Heal',itBoost:'Boost and Throw',gOne:'Heal one',gAll:'Heal everyone',gWake:'Wake up',gPep:'Pep',gTeam:'Team boost',gDmg:'Damage',gWeak:'Weaken',
-  hp:'HP',dmg:'dmg',power:'power',inBag:'{n} in the bag',effect:'Effect',tapItem:'Tap the item to use it',itFull:'All at full HP',itNoKo:'No one is down',itAllPep:'All at full Pep'};
+  tapUse:'Tap the move to use it',runBoss:'Not from a boss',runNo:'Not this fight',turn:"{n}'s Turn!",abil:'Abilities',composure:'−{n} Composure',rec:'{n}t Rec'};
 
 const b3rSent=t=>{ t=String(t||''); t=t[0]?t[0].toUpperCase()+t.slice(1):t; return /[.!?]$/.test(t)?t:t+'.'; };
 const b3rImg=f=>B3R_ART+f+'.webp?v='+B3R_V;
@@ -85,7 +79,7 @@ function b3RadEl() {
   if(!el) { el=document.createElement('div'); el.id='b3-rad'; bar.appendChild(el); b3rWireHold(el); b3rPreload(); }
   return el;
 }
-function b3RadHide() { const el=$('b3-rad'); if(el&&el.innerHTML) { el.innerHTML=''; el.className=''; } B3RAD.shownFor=null; B3RAD.peek=null; B3RAD.halo=null; }
+function b3RadHide() { const el=$('b3-rad'); if(el&&el.innerHTML) { el.innerHTML=''; el.className=''; } B3RAD.shownFor=null; B3RAD.peek=null; B3RAD.halo=null; if(typeof b3itHide==='function'&&!(typeof b3itOn==='function'&&b3itOn())) b3itHide(); }
 // turnhalo1 (Tom 12-05 14:06: "use this for the active characters turn instead of the halo you currently have. also all characters should overlay the hero
 // - you incorrectly currently have it as a top layer"): Tom's gold halo (art/ui/radial3/turn-halo.webp, tools/radial/bake_v3.py) under the acting member's feet.
 // It is drawn on the battle canvas right after the floor hazards and before any monster or member (b3Draw, engine/b3-play.js), so every character stands on it.
@@ -116,30 +110,7 @@ function b3rWireHold(el) {
     B3RAD.hold={i,x:e.clientX,y:e.clientY,t:setTimeout(()=>{ B3RAD.hold=null; B3RAD.swallow=true; b3RadPeek(i); },B3RAD_HOLD)}; });
   el.addEventListener('pointermove',e=>{ const H=B3RAD.hold; if(H&&Math.hypot(e.clientX-H.x,e.clientY-H.y)>12) stop(); });
   el.addEventListener('pointerup',stop); el.addEventListener('pointercancel',stop);
-  b3rWireScroll(el);
   el.addEventListener('contextmenu',e=>{ if(e.target.closest('.rp')) e.preventDefault(); });
-}
-// radialitems1: a scrolling Items column moves by dragging it (a touch or the mouse), by the wheel, and by the arrow keys (they move the highlight and the column follows).
-// The stage turns on the rotated iPhone, so a finger's travel along the screen is converted to design px through the clip box's own layout size.
-function b3rScrollK(box,e) {
-  const r=box.getBoundingClientRect(),rot=document.documentElement.classList.contains('rotated'),len=rot?r.width:r.height;
-  return len?box.offsetHeight/len:1;
-}
-function b3rWireScroll(el) {
-  el.addEventListener('pointerdown',e=>{
-    const box=e.target.closest('.isb'); B3RAD.drag=null; if(!box) return;
-    B3RAD.drag={box,ci:Number(box.dataset.ci),x:e.clientX,y:e.clientY,k:b3rScrollK(box,e),moved:false,id:e.pointerId}; });
-  el.addEventListener('pointermove',e=>{
-    const D=B3RAD.drag; if(!D||(e.pointerId!==D.id&&D.id!=null)) return;
-    const rot=document.documentElement.classList.contains('rotated'),raw=rot?-(e.clientX-D.x):(e.clientY-D.y),dd=raw*D.k;
-    if(!D.moved&&Math.abs(dd)<8) return;
-    D.moved=true; B3RAD.swallow=true; if(e.cancelable) e.preventDefault();
-    D.x=e.clientX; D.y=e.clientY;
-    const g=B3SB.on?B3SB.g:null; if(g&&b3RadScroll(D.ci,-dd)) { const nb=el.querySelector('.isb[data-ci="'+D.ci+'"]'); if(nb) D.box=nb; } });
-  const end=()=>{ B3RAD.drag=null; };   // a drag leaves `swallow` on: the click that may follow is eaten, and the next press clears it
-  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
-  el.addEventListener('wheel',e=>{ const box=e.target.closest&&e.target.closest('.isb'); if(!box) return; e.preventDefault();
-    b3RadScroll(Number(box.dataset.ci),e.deltaY*b3rScrollK(box,e)); },{passive:false});
 }
 // Open the card of move i (it is highlighted, so the aim ring shows where it would land).
 function b3RadPeek(i) {
@@ -149,7 +120,6 @@ function b3RadPeek(i) {
 // One tap on a move pill: use it. Aimed at the monster tapped before, when the move can reach it.
 function b3RadTap(i) {
   if(B3.menu==='combo') return b3dtTap(i);   // doubleteam1
-  if(B3.menu==='items') { b3RadItemTap(i); return; }
   if(B3RAD.swallow) { B3RAD.swallow=false; return; }
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
   const look=B3.look; B3RAD.peek=null;
@@ -169,149 +139,6 @@ function b3RadOvToggle() {
 }
 // Tapping the open card (not its Overpep box) closes it.
 function b3RadCloseCard() { if(B3RAD.peek==null) return; B3RAD.peek=null; b3Sfx('move'); b3Render(); }
-
-// ---------- radialitems1: the Items screen ----------
-// The groups: which column, the label, the kit icon (fx-<name>; null is the Items icon on the grey well), how an item is aimed ('pick' a family member through the aim step,
-// 'all' fires at once, 'throw' a monster) and how the group is ordered (heals smallest first, Pep and damage biggest first, the rest by name). The section data is the
-// item row's own (b3ItemRow in engine/b3-command.js: cat, target, effects).
-const B3R_IG=[
-  {k:'one',col:0,w:'gOne',fx:'heal',kind:'pick',sort:'asc',ok:S=>S.cat==='heal'&&S.target==='item_hurt'},
-  {k:'all',col:0,w:'gAll',fx:'heal',kind:'all',sort:'asc',ok:S=>S.cat==='heal'&&S.target==='all_family'},
-  {k:'wake',col:0,w:'gWake',fx:'heal',kind:'pick',sort:'name',ok:S=>S.cat==='revive'},
-  {k:'pep',col:1,w:'gPep',fx:'buffs',kind:'pick',sort:'desc',ok:S=>S.cat==='boost'&&S.target==='item_pep'},
-  {k:'team',col:1,w:'gTeam',fx:'buffs',kind:'all',sort:'name',ok:S=>S.cat==='boost'&&S.target==='all_family'},
-  {k:'dmg',col:1,w:'gDmg',fx:null,kind:'throw',sort:'desc',ok:S=>S.cat==='throw'&&S.effects.some(e=>e.op==='itemHit')},
-  {k:'weak',col:1,w:'gWeak',fx:'debuffs',kind:'throw',sort:'name',ok:S=>S.cat==='throw'&&!S.effects.some(e=>e.op==='itemHit')}];
-const B3R_LH=17,B3R_CHV=15;   // a group label's row height, and the strip a scrolling column keeps for each chevron
-const b3rItemGroupOf=x=>x&&x.item&&x.S?(B3R_IG.find(G=>G.ok(x.S))||null):null;
-// The amount an item does, as a number to order by (a Wake up and a status have no amount to order by)
-function b3rItemAmt(x) { const E=(x.S.effects||[])[0]||{}; return E.op==='heal'?E.flat:E.op==='pep'||E.op==='itemHit'?E.n:0; }
-// The cap of a pill: the amount and its word (+96 HP, 64 dmg, +3 Pep). Wake up says what it gives back, a status says the percentage the rules hold for it.
-function b3rItemCap(x) {
-  const E=(x.S.effects||[])[0]||{},W=B3R_W;
-  if(E.op==='heal') return {n:'+'+E.flat,w:W.hp};
-  if(E.op==='pep') return {n:'+'+E.n,w:B3_FORECAST.pepWord};
-  if(E.op==='itemHit') return {n:String(E.n),w:W.dmg};
-  if(E.op==='revive') return {n:Math.round((E.hp||0)*100)+'%',w:W.hp};
-  if(E.op==='status') { const st=B3_STATUS[E.id],m=st&&(st.mods||[]).find(k=>k.v); if(m) { const pc=Math.round(m.v*100); return {n:(pc>0?'+':'-')+Math.abs(pc)+'%',w:st.kind==='buff'?W.power:W.dmg}; } return {n:'',w:st?st.name:''}; }
-  return {n:'',w:''};
-}
-// The reason a greyed pill gives where the count would be: the rules' reason in the radial menu's short words
-function b3rItemWhy(why) { const W=B3_FORECAST; return b3rSent(why===W.itAllFull?B3R_W.itFull:why===W.itNoKo?B3R_W.itNoKo:why===W.itAllPep?B3R_W.itAllPep:why); }
-// The two columns: [{side, head:{items,word}, rows:[{lbl}|{i,x,G,a}]}]. A group with nothing in the bag is not drawn; a column with nothing in it is not drawn,
-// and the one that is left stands inside, beside the acting member.
-function b3rItemCols() {
-  const by={}; B3R_IG.forEach(G=>{ by[G.k]=[]; });
-  B3.deck.forEach((x,i)=>{ const G=x.menu==='items'?b3rItemGroupOf(x):null; if(G) by[G.k].push({i,x,G,a:b3rItemAmt(x)}); });
-  const cols=[[],[]];
-  B3R_IG.forEach(G=>{ const rs=by[G.k]; if(!rs.length) return;
-    rs.sort((p,q)=>(G.sort==='asc'?p.a-q.a:G.sort==='desc'?q.a-p.a:0)||p.x.name.localeCompare(q.x.name));
-    cols[G.col].push({lbl:B3R_W[G.w]},...rs); });
-  const heads=[B3R_W.itHeal,B3R_W.itBoost],out=[];
-  cols.forEach((rows,k)=>{ if(rows.length) out.push({side:'inner',head:{items:true,word:heads[k]},rows}); });
-  if(out.length===2) out[1].side='outer';
-  return out;
-}
-// The deck indexes of the Items screen in the order they stand on it (inner column top to bottom, then the outer one): what the up and down keys step through.
-function b3RadItemIdx() {
-  if(!b3RadWant(B3SB.on?B3SB.g:null)) return null;
-  return b3rItemCols().flatMap(C=>C.rows.filter(r=>r.i!=null).map(r=>r.i));
-}
-// The cursor when Items opens: the smallest Heal one that would fully heal the family member to heal (the one with the least HP that a usable Heal one reaches),
-// else the biggest one; nobody hurt, no cursor. The aim starts on that member, so the ring shows who it is for.
-function b3RadItemStart() {
-  if(B3.menu!=='items'||!b3RadWant(B3SB.on?B3SB.g:null)) return;
-  B3.deck=b3DeckBuild();
-  const E=B3.deck.map((x,i)=>({x,i,G:b3rItemGroupOf(x)})).filter(o=>o.x.menu==='items'&&o.x.can.ok&&o.G&&o.G.k==='one');
-  let T=null; for(const o of E) for(const op of b3AimOpts(o.x)) { const t=op.units[0]; if(t&&t.hp<t.maxHp&&(!T||bxShare(t)<bxShare(T))) T=t; }
-  if(!T) return;
-  const need=T.maxHp-T.hp,c=E.filter(o=>b3AimOpts(o.x).some(op=>op.units[0]===T)).map(o=>Object.assign({a:b3rItemAmt(o.x)},o));
-  c.sort((p,q)=>p.a-q.a||p.x.name.localeCompare(q.x.name));
-  const pick=c.find(o=>o.a>=need)||c[c.length-1]; if(!pick) return;
-  B3.sel=pick.i; b3AimDefault(pick.x);
-  const op=b3AimOpts(pick.x).find(o=>o.units[0]===T); if(op) B3.aimK=op.key;
-}
-// One tap on an item pill. Heal everyone, Team boost and the throws are used at once (a throw aims at the monster tapped before when it can be reached, else the usual
-// pick); Heal one, Wake up and Pep use the aim step to pick the family member: a tap on the highlighted pill uses it, a tap on another pill highlights it (the ring shows
-// who it is for; left and right or a tap on a family card change that) and the next tap uses it. With nobody to pick between it is used at once.
-function b3RadItemTap(i) {
-  if(B3RAD.swallow) { B3RAD.swallow=false; return; }
-  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
-  const e=B3.deck[i],G=b3rItemGroupOf(e),look=B3.look,already=B3.sel===i; B3RAD.peek=null;
-  const aimLook=()=>{ if(!look) return; const os=e.opts||[]; let k=os.findIndex(o=>o.units[0]&&o.units[0].key===look); if(k<0) k=os.findIndex(o=>o.units.some(t=>t.key===look)); if(k>=0&&!os[k].no) B3.aimK=os[k].key; };
-  if(!already) { b3Select(i); if(G&&G.kind==='throw') aimLook(); }
-  const pick=G&&G.kind==='pick'&&!already&&b3AimOpts(B3.deck[i]).length>1;
-  if(!pick) b3Use();
-}
-function b3rItemPill(r) {
-  const x=r.x,i=r.i,G=r.G,hi=i===B3.sel,off=!x.can.ok,c=b3rItemCap(x),state=off?'disabled':'normal',well=off||!G.fx?B3R_FC.off:B3R_FX[G.fx],
-    ic='<img class="cr" src="'+b3r3Img(G.fx?'fx-'+G.fx:'ic-items')+'" alt="">',
-    sub=off?'<i class="sub why">'+btEsc(b3rItemWhy(x.can.why))+'</i>':'<i class="sub">'+btEsc(bxW(B3_FORECAST.itLeft,{n:x.n}))+'</i>';
-  return '<div class="rp itm one '+state+(hi?' hi':'')+(off?' off':'')+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'
-    +b3rTile(state,[well])+'<span class="wl">'+ic+'</span><span class="nm"><b'+(x.name.length>15?' class="sm"':'')+'>'+btEsc(x.name)+'</b>'+sub+'</span>'
-    +'<span class="cp'+(c.n.length>3?' sm':'')+'">'+(c.n?'<b>'+btEsc(c.n)+'</b>':'')+(c.w?'<i>'+btEsc(c.w)+'</i>':'')+'</span></div>';
-}
-// The header plate: the existing plate with the Items icon on the badge, no Vibe emblem and no Rank strip or stars
-function b3rItemHead(h) {
-  const nm=String(h.word||'');
-  return '<div class="hd itm"><i class="hpl"></i><span class="va"><i style="--ic:url('+b3r3Img('ic-items')+')"></i></span><b class="hn'+(nm.length>13?' long':'')+'">'+btEsc(nm)+'</b></div>';
-}
-// The card of a held item pill: the icon, name, group and how many are in the bag, the amount, what the item is, what it does
-function b3rItemCard(x) {
-  const G=b3rItemGroupOf(x),c=b3rItemCap(x),it=items[x.item]||{},W=B3R_W;
-  const ic='<img src="'+b3r3Img(G&&G.fx?'fx-'+G.fx:'ic-items')+'" alt="">';
-  return '<div class="rc itc">'
-    +'<div class="ctop"><span class="cwl" style="--c:'+(G&&G.fx?B3R_FX[G.fx]:B3R_FC.off)+'">'+ic+'</span>'
-    +'<span class="cn"><b>'+btEsc(x.name)+'</b><i>'+btEsc(G?W[G.w]:'')+'</i><i>'+btEsc(bxW(W.inBag,{n:x.n}))+'</i></span>'
-    +(c.n?'<span class="cb"><b>'+btEsc(c.n)+'</b>'+(c.w?'<i>'+btEsc(c.w)+'</i>':'')+'</span>':'')+'</div>'
-    +'<img class="cdv" src="'+b3rImg('card-divider')+'" alt="">'
-    +'<p class="cd">'+btEsc(it.desc||'')+'</p><p class="cd ce"><b>'+btEsc(W.effect)+'</b> '+btEsc(x.S.desc||x.S.short||'')+'</p>'
-    +(x.can.ok?'<p class="rtap">'+btEsc(W.tapItem)+'</p>':'')+'</div>';
-}
-// A column of the Items screen, laid out in design px: label rows and pills along the bow, as the Abilities columns. It fits at the full gap, else the gap compresses
-// (down to 1 px), else it scrolls: a clipped viewport between two chevron strips, the offset kept in B3RAD.sc. The highlighted pill is brought into view when it changes.
-function b3rItemLay(cols,fa,top,bottom,cy,xr0) {
-  const P=B3RAD,room=bottom-top-P.HH,out=[];
-  cols.forEach((C,ci)=>{
-    const R=P.R+ci*(P.PW+P.CG),xr=xr0-ci*(P.PW+P.CG),hs=C.rows.map(r=>r.lbl?B3R_LH:P.PH),n=hs.length,sum=hs.reduce((a,b)=>a+b,0);
-    const rowX=(y,h)=>{ const dy=y+h/2-cy,dx=R-Math.sqrt(Math.max(0,R*R-dy*dy)); let right=xr+dx; if(ci===0&&y+h>fa.y+8&&y<fa.feet) right=Math.min(right,fa.x-8); return right-P.PW; };
-    let gap=P.GAP,scroll=false,y0=top+P.HH; const hy=y0,full=sum+(n-1)*gap,L={C,ci,rows:[],items:true,xr,R,cy};
-    if(full<=room) y0=Math.max(top+P.HH,Math.min(bottom-full,cy-full/2));
-    else { const g2=(room-sum)/Math.max(1,n-1); if(g2>=1) gap=g2; else { scroll=true; gap=3; } }
-    if(!scroll) {
-      let y=y0; C.rows.forEach((r,k)=>{ L.rows.push({r,x:rowX(y,hs[k]),y,h:hs[k]}); y+=hs[k]+gap; });
-      Object.assign(L,{scroll:false,y0,hy:y0,pillsH:y-gap-y0,hx:L.rows[0].x});
-    } else {
-      const vtop=hy+B3R_CHV,vh=room-2*B3R_CHV,max=Math.max(0,sum+(n-1)*gap-vh);
-      let sc=Math.max(0,Math.min(max,P.sc[ci]||0));
-      if(P.scSel!==B3.sel&&B3.sel>=0) { let vy=0; C.rows.forEach((r,k)=>{ if(r.i===B3.sel) { const t=vy-(k>0&&C.rows[k-1].lbl?B3R_LH+gap:0); if(t<sc) sc=t; else if(vy+hs[k]>sc+vh) sc=vy+hs[k]-vh; } vy+=hs[k]+gap; }); sc=Math.max(0,Math.min(max,sc)); }
-      P.sc[ci]=sc; P.scMax[ci]=max;
-      let vy=0; C.rows.forEach((r,k)=>{ const y=vtop+vy-sc; if(y+hs[k]>vtop&&y<vtop+vh) L.rows.push({r,x:rowX(y,hs[k]),y,h:hs[k]}); vy+=hs[k]+gap; });
-      const sx=[rowX(vtop,P.PH),rowX(vtop+vh-P.PH,P.PH),rowX(cy-P.PH/2,P.PH)],bl=Math.min(...sx)-10,br=Math.max(...sx)+P.PW+10;
-      Object.assign(L,{scroll:true,y0:vtop,hy,pillsH:vh,vh,sc,max,hx:sx[0],bx:sx[1],boxL:bl,boxW:br-bl});
-    }
-    out.push(L);
-  });
-  return out;
-}
-// The HTML of one column's rows (offsets move them into a scrolling column's clip box), and a scrolling column's two chevrons
-function b3rItemRows(L,ox,oy) {
-  const P=B3RAD; let h='';
-  L.rows.forEach(o=>{
-    if(o.r.lbl) h+='<div class="rpw lbw" style="left:'+(o.x-ox)+'px;top:'+(o.y-oy)+'px;width:'+P.PW+'px;height:'+o.h+'px"><span class="lb">'+btEsc(o.r.lbl)+'</span></div>';
-    else h+='<div class="rpw" style="left:'+(o.x-ox)+'px;top:'+(o.y-oy)+'px;width:'+P.PW+'px;height:'+P.PH+'px">'+b3rItemPill(o.r)+'</div>';
-  });
-  return h;
-}
-function b3rItemChev(L) {
-  const P=B3RAD,c=(cls,on,x,y)=>'<i class="cvr '+cls+(on?' on':'')+'" style="left:'+(x+P.PW/2-19)+'px;top:'+y+'px"><img src="'+b3r3Img('ic-chevron')+'" alt=""></i>';
-  return c('up',L.sc>1,L.hx,L.hy+.5)+c('dn',L.sc<L.max-1,L.bx,L.y0+L.vh+.5);
-}
-// Scroll a scrolling column of the Items screen by d design px (wheel and drag); false when that column does not scroll or the offset did not change
-function b3RadScroll(ci,d) {
-  const P=B3RAD,max=P.scMax[ci]||0,v=Math.max(0,Math.min(max,(P.sc[ci]||0)+d)); if(!max||v===P.sc[ci]) return false;
-  P.sc[ci]=v; const g=B3SB.on?B3SB.g:null; if(g&&b3RadWant(g)) b3RenderRadial(g); return true;
-}
 
 // The columns: [{side:'inner'|'outer', head:{vid,v,rank}|null, rows:[{i,x}|{lock:n}]}]
 function b3rColumns(u) {
@@ -367,7 +194,6 @@ function b3rEmblem(vid) { return typeof VIBE_EMBLEMS!=='undefined'&&VIBE_EMBLEMS
 // badge, the Rank stars and the Rank title.
 function b3rHead(h) {
   if(h&&h.turn) return b3rTurnHead(h.u);
-  if(h&&h.items) return b3rItemHead(h);
   if(!h||!h.v) return '';
   // radialfix1 (Tom 12-05 14:45): "the rank ribbons show only 3 filled stars. They should show 5 slots, with the unearned ones as hollow outlines". The ribbon is
   // its own 3-slice piece under the plate, so it runs longer when a Rank title needs the room (it may pass the plate's right end).
@@ -430,18 +256,20 @@ function b3rCmdPill(k,i) {
 
 function b3RenderRadial(g) {
   if(B3.menu==='combo') return b3RenderDT(g);   // doubleteam1: engine/b3-radial-dt.js
+  if(B3.menu==='items') return b3RenderItems(g);   // itemspanel1: the Items panel (engine/b3-items.js)
+  if(typeof b3itHide==='function') b3itHide();
   const el=b3RadEl(); if(!el) return;
   const u=B3.actor,fa=b3StoryFamBoxes(g)[u.key]; if(!fa) { b3RadHide(); return; }
-  const cmd=B3.menu==='cmd',its=B3.menu==='items',mkey=u.key+(cmd?':cmd':its?':items':':moves'),fresh=B3RAD.shownFor!==mkey;
-  if(fresh) { B3RAD.peek=null; B3RAD.ov=false; B3RAD.sc=[0,0]; B3RAD.scMax=[0,0]; B3RAD.scSel=null; }
+  const cmd=B3.menu==='cmd',mkey=u.key+(cmd?':cmd':':moves'),fresh=B3RAD.shownFor!==mkey;
+  if(fresh) { B3RAD.peek=null; B3RAD.ov=false; }
   const v=B3.view&&B3.view.u[u.key],have=v?v.pep:u.pep,pv=B3.pvNow,os=cmd?null:b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[];
-  const cols=cmd?[{side:'inner',head:{turn:true,u},rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:its?b3rItemCols():b3rColumns(u),P=B3RAD;
+  const cols=cmd?[{side:'inner',head:{turn:true,u},rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:b3rColumns(u),P=B3RAD;
   const top=g.TB+P.TT+6,bottom=g.cards.y-8,cy=Math.max(top+P.HH+120,Math.min(bottom-120,fa.y+fa.h*.42));
   const xr0=fa.x-54;   // the inner column's right edge at the bow's middle (radialfix1: 24 px more room, for the bracket between the column and the member)
   b3rPlaceHalo(u,fa,g);   // turnhalo1: the turn halo is drawn on the floor by the canvas, under every character
   let h='';
-  const lay=its?b3rItemLay(cols,fa,top,bottom,cy,xr0):[];
-  if(!its) cols.forEach((C,ci)=>{
+  const lay=[];
+  cols.forEach((C,ci)=>{
     const R=P.R+ci*(P.PW+P.CG),xr=xr0-ci*(P.PW+P.CG),n=C.rows.length;
     let pillsH=n*P.PH+(n-1)*P.GAP,gap=P.GAP; const room=bottom-top-P.HH;
     if(pillsH>room) { gap=Math.max(1,(room-n*P.PH)/Math.max(1,n-1)); pillsH=n*P.PH+(n-1)*gap; }
@@ -456,19 +284,14 @@ function b3RenderRadial(g) {
   // headers and pills
   lay.forEach(L=>{ const f=L.rows[0];
     if(L.C.head) h+='<div class="hdw" style="left:'+((L.hx!=null?L.hx:f.x)-30)+'px;top:'+((L.hy!=null?L.hy:L.y0)-(L.C.head.turn?56:P.HH-6))+'px">'+b3rHead(L.C.head)+'</div>';   // the turn plate has no Rank strip, so it sits closer (radialmenu5)
-    if(L.items) {   // radialitems1: label rows and item pills; a scrolling column's rows sit in a clip box (the drag, wheel and chevrons act on it)
-      if(L.scroll) { const bl=L.boxL,bt=L.y0-4,bw=L.boxW,bh=L.vh+8;
-        h+='<div class="isb" data-ci="'+L.ci+'" style="left:'+bl+'px;top:'+bt+'px;width:'+bw+'px;height:'+bh+'px">'+b3rItemRows(L,bl,bt)+'</div>'+b3rItemChev(L); }
-      else h+=b3rItemRows(L,0,0);
-      return; }
     L.rows.forEach(o=>{ h+='<div class="rpw" style="left:'+o.x+'px;top:'+o.y+'px;width:'+P.PW+'px;height:'+P.PH+'px">'+(o.r.cmd?b3rCmdPill(o.r.cmd,o.r.ci):b3rPill(o.r,have,af,pv,u))+'</div>'; }); });
   // radialmenu4: Back and the Overpep switch are Tom's two navy chips under the outer column (b3rControls); the switch shows once Overpep is open for a move on the list
-  if(!cmd) h+=b3rControls(lay,P,g,!its&&B3.deck.some(x=>(!x.menu||x.menu==='moves')&&x.ov));
+  if(!cmd) h+=b3rControls(lay,P,g,B3.deck.some(x=>(!x.menu||x.menu==='moves')&&x.ov));
   // the ability card: after a tap and hold (or while the keys move the highlight), directly left of that move's pill
   const sel=B3.deck[B3.sel],hiO=cmd?null:lay.flatMap(L=>L.rows).find(o=>!o.r.lock&&!o.r.lbl&&o.r.i===B3.sel),showCard=!cmd&&sel&&sel.S&&hiO&&(B3RAD.peek===B3.sel||B3.keys);
-  if(showCard) h+='<div class="rcw" data-cy="'+(hiO.y+P.PH/2)+'" style="left:'+Math.max(6,hiO.x-P.CARD-12)+'px;top:'+top+'px;width:'+P.CARD+'px">'+(its?b3rItemCard(sel):b3rCard(sel,u,have,cols))+'</div>';
-  B3RAD.shownFor=mkey; B3RAD.scSel=B3.sel;
-  el.innerHTML=h; el.className='on'+(fresh?' in':'')+(cmd?' cmdm':'')+(its?' itm':'');
+  if(showCard) h+='<div class="rcw" data-cy="'+(hiO.y+P.PH/2)+'" style="left:'+Math.max(6,hiO.x-P.CARD-12)+'px;top:'+top+'px;width:'+P.CARD+'px">'+b3rCard(sel,u,have,cols)+'</div>';
+  B3RAD.shownFor=mkey;
+  el.innerHTML=h; el.className='on'+(fresh?' in':'')+(cmd?' cmdm':'');
   // the card: centred on its pill, kept between the turn bar and the party cards
   const cw=el.querySelector('.rcw');
   if(cw) { const ch=cw.offsetHeight,want=Number(cw.dataset.cy)-ch/2; cw.style.top=Math.max(g.TB+4,Math.min(g.cards.y-8-ch,want))+'px'; }
@@ -480,7 +303,7 @@ function b3RenderRadial(g) {
 // radialmenu4: a beaded bracket beside a column (Tom's v3 bracket bows away from the tiles; right=true is the flipped one between the inner column and the member).
 // It is scaled whole (Tom's note: the beads distort when stretched), the short one for up to three tiles, the long one for more.
 function b3rBracket(L,right,fa) {
-  const S=B3R3.S,n=L.rows.length,k=(L.items?L.pillsH<=200:n<=3)?'short':'long',src=B3R3[k],hh=L.pillsH+10,ww=src[0]*hh/src[1];
+  const S=B3R3.S,n=L.rows.length,k=(n<=3)?'short':'long',src=B3R3[k],hh=L.pillsH+10,ww=src[0]*hh/src[1];
   const xs=L.rows.map(o=>o.x),ends=Math.max(xs[0],xs[n-1]);
   let x;
   if(!right) x=Math.min(...xs)-ww*.55;   // the bulge sits a little left of the column's farthest-out tile; the tips reach the end tiles
@@ -496,7 +319,7 @@ function b3rBracket(L,right,fa) {
 // or left of the last tile when there is no room under it. The switch itself is drawn by the game.
 function b3rControls(lay,P,g,ovOpen) {
   const S=B3R3.S,C=B3R3.ctl,cw=C[0]*S,ch=C[1]*S,L=lay[lay.length-1];
-  const last=L.items?{x:L.scroll?L.bx:L.rows[L.rows.length-1].x,y:L.y0+L.pillsH-P.PH}:L.rows[L.rows.length-1];   // an Items column ends where its pills do (a scrolling one at its clip box)
+  const last=L.rows[L.rows.length-1];
   let x=last.x+P.PW-cw+4,y=last.y+P.PH+8;
   if(y+ch>g.cards.y-6) { x=Math.min(...L.rows.map(o=>o.x))-cw-10; y=last.y+(P.PH-ch)/2; }
   const bx=B3R3.back,ox=B3R3.ovp;
