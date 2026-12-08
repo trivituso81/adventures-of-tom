@@ -110,7 +110,8 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Dry, calm, video-game themed. Exclamation: "That was UNCALLED for!" |
 | Comedy engine | Dry competence in a ridiculous situation. Pedant of small systems (SkyMiles, sourdough hydration, Japanese flashcards, skincare steps). Gamer metaphors. |
-| Real-life lore | Product director. Delta SkyMiles obsession ("2,475 miles" pedantry). Sourdough starter Bready Mercury. Eleven-step skincare. Delta One lie-flat seat 1A is his prized comfort flex: six hours went by fast and he arrived rested, though Aunt Ellie still spots a travel wrinkle. It is NEVER a cramped economy flight or anything that hurts his back. Owns a house. Final Fantasy IV beaten "eleven times" (Lucky Controller). |
+| Real-life lore | Product director. Delta SkyMiles obsession ("2,475 miles" pedantry). Sourdough starter Bready Mercury. Eleven-step skincare. Delta One lie-flat seat 1A is his prized comfort flex: six hours went by fast and he arrived rested, though Aunt Ellie still spots a travel wrinkle. It is NEVER a cramped economy flight or anything that hurts his back. Owns a house (a quiet point of pride). Final Fantasy IV beaten "eleven times" (Lucky Controller). |
+| Attitude polarity | Tom's systems and upgrades (lie-flat seat 1A, SkyMiles optimization, eleven-step skincare, sourdough) are prized comforts he is quietly pleased with, so he treats them as working right and never as a chore to complain about. A six-hour flight in 1A goes by fast and leaves him rested; any minor travel stiffness comes from the cab or from standing back up, never from 1A failing him. The one thing he is pedantic about is a system doing less than it promised, and 1A does not. |
 | Blind spots | Process over people. Thinks a spreadsheet solves a family. Wants to be in two places at once (the foil theme, 6.x). |
 | Cadence | Calm declaratives. Short. Trails with "..." on unease. ALL CAPS on exactly one word when truly outraged ("UNCALLED"). Special DEFEND line: "No touching, please." |
 | Stress | Gets quieter and more precise. Over-polite to bystanders who might overhear. |
@@ -118,7 +119,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 | Signature lines | "That was UNCALLED for!" / "No touching, please." / "I own a house." / "Six years he's waved at me. I've never once come up these steps." |
 | Moves (comedy DNA) | Disconnected Controller, Starter Splash, Sourdough Snob, Retail Therapy, Seat 1A Peasants, 10-Step Skincare, Konami Code, Know-It-All, Cartridge Tilt |
 | Rules | Never condescending, never the judge, never "I'm so annoyed" or repeating back disbelief. Never sarcastic straight man. Never announces a trait. Girls call him "Tata" in speech and on screen (never "Ta-Ta"; hyphenated spellings are TTS-only), "Tom" in every interface. |
-| Items | Lucky Controller; Lie-Flat Slippers ("Delta One amenity kit. Tom has kept them since 2019."); Mechanical Keyboard (starter) |
+| Items | Lucky Controller; Lie-Flat Slippers ("Delta One amenity kit. Tom has kept them since 2019.", a prized keepsake); Mechanical Keyboard (starter) |
 
 ### 2.2 Grace (9, 4'2)
 
@@ -156,7 +157,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Tom's sister, the girls' mom. Patient and specific with kids. Competitive with Tom, the clock and her own PR. |
 | Comedy engine | Special Ed teacher calm used as a weapon. Accuses Tom with perfect recall. Competitive in exactly one lane (running). Sings too loudly. |
-| Real-life lore | Special Education teacher (resource room, "my room", "my kids", twelve kids pulled from every grade, "thirty parents" on conference night). Runner (Boston Qualifier). Book club, a book a week. Only drinks iced coffee, never hot. Almond milk, never oat. SuperMom. Sings loudly. Gregori is her married name. |
+| Real-life lore | Special Education teacher (resource room, "my room", "my kids", twelve kids pulled from every grade, "thirty parents" on conference night). Runner (Boston Qualifier). Book club, a book a week. Only drinks iced coffee, never hot (a firm preference she is particular about; iced coffee never steams). Almond milk, never oat (the same kind of firm preference). SuperMom. Sings loudly. Gregori is her married name. |
 | Blind spots | Cannot rest. Turns everything into a lesson or a PR. |
 | Cadence | Teacher voice: calm, specific, redirects. "And what did we learn?" Counts things out loud. |
 | Stress | Gets calmer and more procedural. "Nobody touch it. There's a form for this and I don't know which one." |
@@ -189,7 +190,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Sweet, fun-loving jokester and complainer. NOT gruff. Voice not deep. |
 | Comedy engine | Retired Rikers warden's habits applied to family life (headcounts, lining up, "nobody got past me"). Fish exaggeration that shrinks under questioning. Stomach complaints. People walking too fast. |
-| Real-life lore | Assistant Deputy Warden at Rikers. College cross country champion (entered college 1970). Fishes. Loves spicy peppers (homegrown, pickled 1989). Gold fillings ("gold like my teeth"). Calls Deedee "Deary" once in a while. `[REAL-LIFE ONLY]` real name Angelo. |
+| Real-life lore | Assistant Deputy Warden at Rikers. College cross country champion (entered college 1970). Fishes. Loves spicy peppers (homegrown, pickled 1989). Gold fillings ("gold like my teeth", a point of pride, not a dental complaint). Calls Deedee "Deary" once in a while. `[REAL-LIFE ONLY]` real name Angelo. |
 | Blind spots | Cannot hear the same story twice as old. Refuses to slow his stories, demands everyone else slow down. |
 | Cadence | Warm run-ons that wind to a point. Self-correcting numbers. "Did I ever tell you..." |
 | Stress | Protective headcount mode: "At Rikers we did headcounts." "Nobody gets past me." |
@@ -236,7 +237,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Direct and serious, not warm, but laughs out loud when the moment is right. Thick NY accent on every line. |
 | Comedy engine | Electrician practicality. Yells at sports like a man at a courtroom. Always at work. Designer clothes. |
-| Real-life lore | Electrician. Refinishing the basement (hallway light "almost done since June"). Watches sports and yells at the screen. Designer clothes. Extremely ticklish feet (screams if tapped). Giant sneeze. Long Island born, country music raised ("Don't ask me how. Nobody knows."). Note: Tom has said both 6'4" and 6'5"; current is 6'4". |
+| Real-life lore | Electrician. Refinishing the basement (hallway light "almost done since June": a gentle running tease, not a real failure). Watches sports and yells at the screen. Designer clothes (he likes dressing well; a mild family tease, never a flaw). Extremely ticklish feet (screams if tapped). Giant sneeze. Long Island born, country music raised ("Don't ask me how. Nobody knows."). Note: Tom has said both 6'4" and 6'5"; current is 6'4". |
 | Cadence | Flat, clipped, then a sudden shout. "I've got twenty minutes. What do you need lifted?" |
 | Stress | Practical: "Tell the basement I loved it." |
 | Mundane | Screams at a bad call. "ARE YOU KIDDING ME WITH THAT CALL?" |

@@ -24690,6 +24690,39 @@
     }
    ],
    "links": []
+  },
+  {
+   "id": "c-ssphys1",
+   "tag": "ssphys1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: object physics and attitude polarity rules",
+   "next": "Shipped as ssphys1. Writer, Critic, comedy bible and Stage 2 prompts carry the new rules. Tom: Stage 1 card 1 has no Sal and says Tom is alone, so edit it and use Regenerate Row, then Draft Scene.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"Fix three systemic pipeline bugs exposed by ch1_s16: (1) Writer field 6/7 and Critic check 8 become physical reality and attitude polarity, (2) explicit attitude polarity in comedy-bible.md 2.1 Tom pl\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom said: Fix three systemic pipeline bugs exposed by ch1_s16: (1) Writer field 6/7 and Critic check 8 become physical reality and attitude polarity, (2) explicit attitude polarity in comedy-bible.md 2.1 Tom plus a scan of the other cast rows, (3) check Stage 2 for dropped NPC interlocutors (solo exposition). Do not hand-edit ch1_s16; verify with a fresh Draft Scene. New card; started in this session, shipped as ssphys1. The live Draft Scene check needs the Gemini key in Tom's browser, so only the request was exported."
+    }
+   ],
+   "prompt": {
+    "what": "Three Script Studio rule fixes: physics and polarity in Writer and Critic, polarity in the comedy bible, and a Stage 2 no-solo-collapse rule.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: prompt and doc edits in known files)",
+    "effort": "medium (prompt text and one doc)",
+    "text": "Read CLAUDE.md and the card c-ssphys1 in data/board.json. Your first push is the commit board: start c-ssphys1. In tools/script-studio/src/lib: Writer field 7 and the EARNED CALLBACKS rule (stage4.js) and Critic check 8 (critic.js) get the object physics and attitude polarity rule; claude/comedy-bible.md 2.1 Tom gets an Attitude polarity row and the other cast rows are disambiguated, then run tools/script-studio/sync_vault.py; ROW_RULES in prompts.js forbids collapsing a two-speaker beat into a solo monologue. Test with node tools/script-studio/stage4_test.mjs, rebuild with npm run build, ship as ssphys1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
