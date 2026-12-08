@@ -996,6 +996,18 @@
     "move": "Cartridge Blow",
     "words": "Stop retrying phrases that are no good for image generators"
    }
+  },
+  {
+   "id": "E77",
+   "line": "L8",
+   "check": "looked",
+   "rule": "Before any picture prompt is sent, rewrite it once: say each thing once, name every part of the picture in plain shapes (pose, hands, prop, face, what stays unchanged), leave out beat-sheet and mood words, and check nothing is missing. Explicit, concise, exhaustive.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 20:29",
+    "move": "Gamer Geek pictures",
+    "words": "we should always revise image prompts before submitting them to be explicit and concise yet exhaustive"
+   }
   }
  ]
 }

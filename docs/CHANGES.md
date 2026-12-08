@@ -1,3 +1,7 @@
+## polish6check2v (2026-12-07): every picture prompt is revised once before it is sent
+
+Tom (20:29): "we should always revise image prompts before submitting them to be explicit and concise yet exhaustive". Added as eye rule E77 and a line in CLAUDE.md. Words only, game files unchanged, so the full game test was not run.
+
 ## polish6check2u (2026-12-07): no mood words from the beat sheet in a picture prompt
 
 Tom (18:31): "Why would an image prompt use dusty eyes that's idiotic". The cb-D picture prompt and the card prompt say eyes gently closed, mouth closed. Words only, game files unchanged, so the full game test was not run.
