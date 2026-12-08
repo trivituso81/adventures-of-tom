@@ -621,11 +621,11 @@
    "id": "anim-tom-1",
    "part": "battle-anim",
    "name": "Tom: Frequent Flier",
-   "status": "paused",
+   "status": "backlog",
    "stage": 2,
    "est": "Reserve Card Flex played and approved 12-04; the other five are wired but the polish loop stopped with lowest scores 3 to 6 (animation-studio.md section 8); c-polishloop5 waits.",
    "by": "tom",
-   "at": "2026-12-08T00:14:02.868Z"
+   "at": "2026-12-08T00:14:04.449Z"
   },
   {
    "id": "anim-tom-2",
