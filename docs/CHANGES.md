@@ -1,6 +1,10 @@
+## board-polish6retro (2026-12-08): a retro card for the Gamer Geek pictures
+
+Tom (10:49) asked for a retro. New card c-polish6-retro holds the prompt (timeline, counts, root causes, what worked, up to 6 process changes, a decide card for Tom). Board and docs only, so the full game test was skipped.
+
 ## polish6check2-r12 (2026-12-08): Controller Toss surprise faces filed (try 4, Tom approved)
 
-Tom 10:42 approved try 4: ct-B and ct-Bclosed in art/raw/stage now carry it (normal-size irises, eyes slightly wide). Controller Toss fal spend $2.25. Gamer Geek: only Hold On ho-B and ho-Btalk left, waiting on t-polish6-fix9.
+Tom 10:42 approved try 4: ct-B and ct-Bclosed in art/raw/stage now carry it (normal-size irises, eyes slightly wide). Controller Toss fal spend $1.95 (corrected: the ledger was right, the reply said $2.25 by mistake). Gamer Geek: only Hold On ho-B and ho-Btalk left, waiting on t-polish6-fix9.
 
 ## polish6check2-r11 (2026-12-08): the Controller Toss surprise face, tries 3 and 4, shown to Tom
 

@@ -22708,7 +22708,7 @@
     },
     {
      "d": "2026-12-08",
-     "t": "Build polish6check2-r12. Tom (10:42): \"for controller toss, i approve Try 4 (10:30): irises back to normal size, eyes slightly wide\". Filed ct-B and ct-Bclosed from try 4. fal Controller Toss $2.25, over $2. Left: Hold On ho-B and ho-Btalk, waiting on t-polish6-fix9."
+     "t": "Build polish6check2-r12. Tom (10:42): \"for controller toss, i approve Try 4 (10:30): irises back to normal size, eyes slightly wide\". Filed ct-B and ct-Bclosed from try 4. fal Controller Toss $1.95 (the ledger is right; an earlier reply said $2.25 by mistake). Left: Hold On ho-B and ho-Btalk, waiting on t-polish6-fix9."
     }
    ],
    "chat": {
@@ -24768,6 +24768,34 @@
     "text": "Read CLAUDE.md and the card c-ssboppy1 in data/board.json. Your first push is the commit board: start c-ssboppy1. Sync Boppy canon in claude/ source docs to claude/world-state-facts.md and run tools/script-studio/sync_vault.py; add the Chapter Ending Cutscene field in tools/script-studio/src/lib/pipeline.js and components/StoryBreak.jsx; ship as ssboppy1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "c-polish6-retro",
+   "tag": "polish6retro",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Retro: why the Gamer Geek pictures took three days and $11",
+   "next": "Paste the prompt into a new conversation. It writes the retro (timeline, counts, root causes, what worked, up to 6 process changes) and a decide card for Tom.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "thread": "anim-tom-2",
+   "prompt": {
+    "what": "A written retro on the Gamer Geek pictures and a short list of process changes for Tom to pick from.",
+    "before": [
+     "Nothing: it can run now, beside the Hold On work."
+    ],
+    "model": "Claude Opus 5.5 (reading many records and judging causes)",
+    "effort": "medium (reading and writing, no pictures)",
+    "text": "Card c-polish6-retro: a retro on the Gamer Geek pictures (card c-polish6-check2, 2026-12-06 to 12-08). No paid runs in this session. Read CLAUDE.md (The polish loop; Fix a miss with the smallest change; Three fails: show Tom every try; Pictures on fal, spend tracked per move; Image and video prompts), claude/studio/polish-loop.md, every round of claude/studio/batch-03.md, tools/polish/toms-eye.json E65 to E79, the output of python3 tools/polish/spend.py report, the history lines of c-polish6-check2 and of every t-polish6-* card in data/board.json and data/board-archive.json, and the docs/CHANGES.md headings that start polish6check2. Your first push is the commit board: start c-polish6-retro. Write claude/studio/retro-gamer-geek.md with five parts. 1 Timeline: one table row per round (date, what was made, tries, filed, money, each time Tom was asked to look). 2 Counts: pictures the Vibe needed, tries made, pictures filed, Tom's notes, the times Tom judged a single picture (the polish loop gives him only beat sheets and one reel per Vibe), money by move and by route (fal, Buzzy, Midjourney). 3 Root causes: for every picture that took 3 or more tries, one line on why, sorted into these buckets or new ones you find: a whole-picture model asked for a small local change; a critic rule Tom does not hold (eye direction, now E78); a rule worded unlike Tom's answer (E71); a swing between extremes (the eye notes of 12-08 10:11 and 10:20); a pose that is hard to draw at all (the Hold On flat-hand slam on a Game Boy held in the other hand); route trouble (Buzzy out of credit, Midjourney edit returning the picture unchanged); critics split with no tie rule; spend logged after the fact; a wrong number told to Tom (Controller Toss $2.25, really $1.95). 4 What worked, with examples: region paste so untouched pixels stay identical, props alone first, critics catching real faults. 5 At most 6 process changes, each with the rows of parts 1 to 3 it fixes, the file it would change and its cost in money and in Tom's time. Change no rule, eye or process file. Make the Tom decide card t-polish6-retro (ask decide, 2 to 4 choices, the first ends (Recommended), one leads line each) that picks which changes to make, and a Claude card c-polish6-rules (Sonnet 5.5 medium) that it blocks, which applies the chosen changes. Set after on this card to t-polish6-retro. Ship with python3 tools/ship.py polish6retro (docs and board only, so the full game test is skipped). Reply to Tom in his format with the counts and the root causes as two short tables. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Build board-polish6retro. Tom (10:49): \"so Hold On is the only move pending? create a prompt for us to retro on what has happened here adn then propose a plan for how to resolve\". Card made with the retro prompt."
+    }
+   ]
   }
  ],
  "sessions": [
