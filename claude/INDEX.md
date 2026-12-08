@@ -818,7 +818,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | closeup-plan.md | Close-up screens: master build plan (2026-11-12 15:35, updated 22:40 PT 11-12) | 2026-11-12 |
 | coin-closeup-spec.md | Coin close-up screen: assessment and build spec (2026-11-12, Tom approved the direction 12:54) | 2026-11-12 |
 | comedy-audition-scene5.md | Scene 5 comedy audition: three takes (2026-11-13) | 2026-11-13 |
-| comedy-bible.md | The Adventures of Tom: Master Comedy, Backstory & Inside-Jokes Bible | 2026-12-07 |
+| comedy-bible.md | The Adventures of Tom: Master Comedy, Backstory & Inside-Jokes Bible | 2026-12-08 |
 | costs-duo-plan.md | AI Costs on the iPhone Duo: assessment and design (costsduoplan, 2026-11-21; BUILT as costsduo1, both parts in | 2026-11-21 |
 | cozy-rosie-plan.md | Rose's moves: design rules and the approved Lamby Lover plans (Tom 2026-12-01) | 2026-12-01 |
 | crispfix1-voice-lines.md | crispfix1: spoken lines changed from crisp to apple muffins (2026-11-22) | 2026-11-22 |
@@ -1154,9 +1154,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-ho-A5.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ho-B-armguide.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-ho-B-noarm.png | �PNG | 2026-12-08 |
-| studio/batch-03-wip/studio-tom-ho-B-r7-overtop.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-ho-B-r7-overtop.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-ho-M1raw.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-sg-A-r7-down.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-sg-A-r7-down.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-sg-A-split7.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-07 |

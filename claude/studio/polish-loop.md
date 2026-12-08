@@ -192,6 +192,8 @@ Where the evidence is kept. The log (`claude/studio/polish/<move>.md`) is in the
 
 ## 5a. Checking a picture before Tom sees it (Tom 2026-12-07 13:37, E73)
 
+**Three fails (Tom 2026-12-08 10:02):** a picture that fails three times goes on the Vibe's picture page under "Stuck pictures: every try", each try with why it failed and the plan after it (CLAUDE.md, "Three fails: show Tom every try").
+
 **Paid route and spend (Tom 2026-12-08 09:41):** pictures are made on fal (Buzzy is gone for good); every paid fal request is a row in `claude/studio/fal-spend.json` (`python3 tools/polish/spend.py add ...`), and Tom is told when one move passes $2 (CLAUDE.md, "Pictures on fal, spend tracked per move").
 
 Tom: "im really struggling with you not properly checking." Every studio picture, in this order; a FAIL at any step means fix or stop, never show:

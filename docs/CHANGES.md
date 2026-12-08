@@ -1,3 +1,7 @@
+## polish6check2-r8 (2026-12-08): after three fails, Tom sees every try with why it failed and the plan
+
+Tom (10:02): "we need a new rule that after you fail 3 times that you show me each fail and explain why it failed and what your plan was/is to correct it". New standing rule in CLAUDE.md ("Three fails: show Tom every try") and a line in polish-loop.md 5a. Applied at once: the Gamer Geek Pictures page has a new section, Stuck pictures: every try, with the Hold On slam's 5 tries and the reading face's 8, each with why it failed and the plan after it. Card t-polish6-fix9 points to it. Words only, game files unchanged, so the full game test was not run.
+
 ## polish6check2-r7 (2026-12-08): the last two Gamer Geek pictures stop; Tom picks how to finish
 
 Card c-polish6-check2. On fal (Tom 09:41): Hold On's slam and the strategy guide reading face, four tries of two pictures; both critics failed every one (the slam's free arm wraps or hides; the critics disagree on the reading face's eyes). fal spent: Hold On $3.30, Strategy Guide $3.60, both over Tom's $2 line. Stopped by the stop-loss; Tom decide card t-polish6-fix9 (recommended: the slam as a thumb press on START, and file the reading face one critic passed). The best tries are kept in `claude/studio/batch-03-wip/`; record `claude/studio/batch-03.md` Round 7. `tools/polish/spend.py` writes its time without the deprecated call. Words and tools only, game files unchanged, so the full game test was not run.

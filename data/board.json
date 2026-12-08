@@ -22689,6 +22689,10 @@
     {
      "d": "2026-12-08",
      "t": "Build polish6check2-r7 (words only). Tom (09:51): \"cotninue the next step in this conversation\". On fal: ho-B, the Round 6 arm-guide repaint (2) and the arm from below (2); sg-A, eyes-only edits of split7 (4). Both critics failed every one: ho-B arm over the top or hand hidden (P5 3), sg-A eyes (critics ask for opposite fixes: lids lower or not, pupils left or centred). fal now: Hold On $3.30, Strategy Guide $3.60, both over $2. Stopped by the stop-loss; Tom card t-polish6-fix9."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom (10:02): \"we need a new rule that after you fail 3 times that you show me each fail and explain why it failed and what your plan was/is to correct it\". Rule added to CLAUDE.md; the slam (5 tries) and the reading face (8 tries) are on the Gamer Geek Pictures page under Stuck pictures: every try (build polish6check2-r8)."
     }
    ],
    "chat": {
@@ -24652,7 +24656,7 @@
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "Two of the last four pictures will not pass, after many tries on fal this morning. (1) Hold On's slam: every model wraps his free arm around the Game Boy or hides the hand; the critics fail each one. (2) The strategy guide reading face: the face is right, but the two critics disagree every time on exactly where his eyes point (one passed it once). fal spent so far: Hold On $3.30, Strategy Guide $3.60 (both over your $2 line). I recommend changing the slam to a thumb press on START by the hand holding the Game Boy, while his other hand stays raised flat (the 'hold on' gesture he already makes in the picture before it), and filing the reading face one critic passed. Your pick goes to c-polish6-check2.",
+   "next": "Two of the last four pictures will not pass, after many tries on fal this morning. (1) Hold On's slam: every model wraps his free arm around the Game Boy or hides the hand; the critics fail each one. (2) The strategy guide reading face: the face is right, but the two critics disagree every time on exactly where his eyes point (one passed it once). fal spent so far: Hold On $3.30, Strategy Guide $3.60 (both over your $2 line). I recommend changing the slam to a thumb press on START by the hand holding the Game Boy, while his other hand stays raised flat (the 'hold on' gesture he already makes in the picture before it), and filing the reading face one critic passed. Every try, with why it failed and what I planned next, is on your Gamer Geek Pictures page under \"Stuck pictures: every try\". Your pick goes to c-polish6-check2.",
    "choices": [
     "Thumb press for the slam, file the reading face one critic passed (Recommended)",
     "Thumb press for the slam, keep trying the reading face",
@@ -24674,7 +24678,8 @@
      "d": "2026-12-08",
      "t": "Made by c-polish6-check2 (polish6check2-r7): ho-B and sg-A failed again on fal after Tom's 09:41 go-ahead."
     }
-   ]
+   ],
+   "links": []
   }
  ],
  "sessions": [

@@ -189,6 +189,15 @@ Tom (12-05 09:49): "the results of every single move other than reserve card and
 - **The polish kit** (`engine/b3-stage.js`, steps `punch`, `impact`, `beat`, `slow`, `takeover`, `paint`, a shake's `curve` and `freq`, `words` with `style: story`): docs/MOVE_FILES.md. No family move uses rings, puffs, ribbons, hearts or pixel words drawn in code from now on. Never a `beat` or `slow` while a line is spoken.
 - Tests: `python3 -I tools/polish/kit_test.py`, `reel_test.py`, `loop_test.py`; `python3 tools/polish/eye.py check`.
 
+## Three fails: show Tom every try (standing rule, Tom 2026-12-08)
+
+Tom (12-08 10:02): "we need a new rule that after you fail 3 times that you show me each fail and explain why it failed and what your plan was/is to correct it".
+
+- **A fail** is any try that misses: a picture or clip a critic or check failed, a fix that did not work, a test that still fails, a prompt Tom rejected. Count per thing being made (one picture, one clip, one bug), across sessions.
+- **On the third fail**, before trying a fourth time, show Tom every try so far, oldest first, each with: what was tried, **why it failed** (in plain words, from the critic or check), and **the plan after it** (what was changed next and why). The last row says the plan now.
+- **Where:** for pictures and clips, a "Stuck pictures: every try" section on the move's page (the Vibe's picture page; for the Gamer Geek Vibe the artifact "Gamer Geek Pictures"), each try's picture shown with its two lines; for anything else, a table in the reply. The reply's first lines say it is there. Keep the tries in the record (e.g. `claude/studio/batch-03.md`) so a later session can continue the list.
+- Keep showing the full list on each later fail of the same thing (new rows added). This sits beside the stop-loss: after two misses the same way, stop and say so; after three fails of any kind, Tom sees the whole list.
+
 ## Pictures on fal, spend tracked per move (standing rule, Tom 2026-12-08)
 
 Tom (12-08 09:41): "remove that Buzzy command - im permanently of out of credits for Buzzy. You may use fal.ai connector going forward, but you must keep track of how much you have spent for a given ability and alert me when it iexceeds $2".
