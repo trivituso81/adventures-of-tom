@@ -25528,12 +25528,24 @@
     ],
     "cap": 1.5,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "clips",
+     "at": "2026-12-08T23:12:16Z",
+     "n": 8,
+     "est": 0.96,
+     "max": 1.44,
+     "cap": 1.5
+    }
    },
    "history": [
     {
      "d": "2026-12-08",
      "t": "Made by polishloop6d (card c-polishloop6): the 8 clips a fresh critic scored under 7, jobs 38, 39, 42, 50, 51, 52, 53, 54 at rev 2, one change to the motion words each."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom approved: Make the clips (8 jobs, about $0.96, cap $1.50).",
+     "at": "2026-12-08T23:12:16.546Z"
     }
    ]
   },
