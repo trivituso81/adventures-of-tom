@@ -24355,6 +24355,42 @@
     "text": "Read CLAUDE.md and the card c-nt-smoke in data/board.json with its history. Your first push is the commit board: start c-nt-smoke.\n\nThe night test run (tools/night/tests.json) found that the test smoke newly fails on main (run of 2026-12-08, https://github.com/trivituso81/adventures-of-tom/actions/runs/47955559793). Command: python3 tools/smoke.py\n\nLast lines of its output:\nv\":1}   r1 t  50.0  Boppy          Crushed-Flake Finger Flick -) Mudling A         ko {\"tgt\":\"f0\"}   r1 t  43.5  Grace          Open-String Violin Screech   r1 t  43.5  Amy            Green-Pen Checkmark -) Mudling B         ko {\"tgt\":\"f1\"}         counter {\"tgt\":\"p3\",\"id\":\"reps\",\"v\":1}   r1 t  50.0  TNB            Brick-Oven Peel Toss -) front row         passive {\"src\":\"p0\",\"id\":\"dont_look_behind_you\",\"name\":\"Never Met a Bad Slice\"}         ko {\"tgt\":\"f0\"}   r1 t  43.5  Grace          Open-String Violin Screech   r1 t  43.5  Amy            Green-Pen Checkmark -) Mudling B         ko {\"tgt\":\"f1\"}         counter {\"tgt\":\"p3\",\"id\":\"reps\",\"v\":1}   r1 t  50.0  Nara           Floor-Kibble Nose Shove -) Mudling A         ko {\"tgt\":\"f0\"}   r1 t  43.5  Justin         Bleacher Heckle Wave -) front row         push {\"tgt\":\"f0\",\"n\":10}         push {\"tgt\":\"f1\",\"n\":10}   r1 t  43.5  Grace          Open-String Violin Screech         ko {\"tgt\":\"f1\"}   r1 t  43.5  Amy            Green-Pen Checkmark -) Mudling A         ko {\"tgt\":\"f0\"}         counter {\"tgt\":\"p3\",\"id\":\"reps\",\"v\":1}   r1 t  43.5  Grace          Open-String Violin Screech   r1 t  43.5  Amy            Green-Pen Checkmark -) Mudling B         ko {\"tgt\":\"f1\"}         counter {\"tgt\":\"p3\",\"id\":\"reps\",\"v\":1}   r1 t  50.0  Olivia         Dutch-Rope Relay Pass -) Mudling A         ko {\"tgt\":\"f0\"}         counter {\"tgt\":\"p0\",\"id\":\"cadence\",\"v\":1}         counter {\"tgt\":\"p0\",\"id\":\"momprep\",\"v\":1} CHECKS: 6333 FAILS: []\nb3 lineup FAILS: []\nboard ok (436 cards, 5 lanes)\nboard_sync_test: FAILED: pt2: every data and docs file the scripts name is in the list, pt2: board_check passes on the real board with only those files, pt2: the stage-job check of a card with a video job still runs on only those files\ndata/move-specs.js is fresh (267 animations)\nnight manifest FAIL:\n  tools/gamemap_test.py is not in tools/night/tests.json (add a row, or add it to skip with a reason)\nFAILS: ['board_sync_test: ent call last):\\n  File \"/tmp/tmp44zvi9s7/tools/board_check.py\", line 119, in (module)\\n    import gamemap_check\\nModuleNotFoundError: No module named \\'gamemap_check\\'\\n\\nboard_sync_test: FAILED: pt2: every data and docs file the scripts name is in the list, pt2: board_check passes on the real board with only those files, pt2: the stage-job check of a card with a video job still runs on only those files', 'night manifest FAIL:\\n  tools/gamemap_test.py is not in tools/night/tests.json (add a row, or add it to skip with a reason)']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-smoke a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-itemspanel1",
+   "tag": "itemspanel1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle Items: compact glass panel with a targeting step",
+   "next": "Building the new Items panel (browse state, scroll, description strip) and the lightweight targeting state that uses the real party cards, in the landscape battle on the Duo and desktop.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "prompt": {
+    "what": "Replace the radial Items screen with one compact smoky-glass Items panel plus a targeting state.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: steps not written)",
+    "effort": "xhigh (crosses the deck, radial menu, aim step and party cards with shared state)",
+    "text": "Read CLAUDE.md, then card c-itemspanel1 in data/board.json and engine/b3-radial.js, engine/b3-deck.js and engine/b3-command.js. Build the Items panel from Tom's spec, run the radial, battlecmd and b3 tests and tools/smoke.py, ship itemspanel1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"Implement the new battle Items panel\""
+   },
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom (chat, 2026-12-07 20:45): Implement the new battle Items panel. Replace the current Items screen (two vibe-style columns) with one compact smoky-glass panel built for browsing, plus a lightweight targeting state that uses the real party cards and enemy. Landscape only."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Started: the conversation claimed this card."
+    }
+   ],
+   "thread": "scr-deck"
   }
  ],
  "sessions": [
