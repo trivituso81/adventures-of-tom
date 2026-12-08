@@ -313,3 +313,17 @@ Filed pictures replace the ones Tom failed at 11:44; those are kept as `-tf` (kc
 **What is going wrong (the same thing in both, and in sg-S).** The picture model paints a held object in its showroom position (an NES cartridge label upright with the contacts at the bottom, a Game Boy screen toward the viewer, a book turned to show itself) at a size of its own, whatever the reference picture and the words say. Every picture that passed today holds its prop the way it is usually shown (a controller in both hands, buttons out) or holds nothing.
 
 **Recommended next (Tom's word, card t-polish6-fix5).** A stand-in placed where the model already put the prop: for the blow, P9d edited so its cartridge becomes a flat magenta block of the same size and place (the model drew the level hold at the right size in P9d; only the label direction was wrong), then the true cartridge from `cart_side_cut.png` pasted into the block by code, the fingers kept because magenta keys cleanly. For Hold On, a staging change only Tom can make: the screen toward his face means the viewer sees the Game Boy's grey back, and he presses START with his thumb (a real player's hold); or the screen toward the viewer with his eyes on the monster, like aiming a remote at it.
+
+### Continued after Tom's answer (same conversation, 2026-12-07 15:46 to evening, build polish6check2p)
+
+Tom (15:44): "The game boy is fine as is, yes to the cartridge"; (15:46): "Can't you continue here". 12 more Buzzy pictures.
+
+| Picture | Result |
+|---|---|
+| ct-Bclosed (oops, mouth shut) | 2 tries (the first a teeth grimace); PASS, PASS, filed |
+| cb-P the blow, magenta block method | 3 tries, STOPPED. The block method worked for the cartridge itself: P9d's cartridge became a magenta block by one edit, the true cartridge (`cart_side_cut.png`) went in by code (`batch-03-wip/cb-magenta-paste.py`), and one touch-up edit made it painted, kept only inside the cartridge box (the touch-up had also turned his forearms into sleeves). Critics then failed it three ways in turn: a kissing read (lips on the corner, cheeks flat), then balloon cheeks and the contacts drawn as a window on the label face, then a drawn slot line that looks pasted. Every critic said the same root fault: held level and seen from the front, the open end is edge-on, so at phone size the blow into it cannot show and it reads as a kiss. Kept: cb-Pmagenta, cb-P23, cb-P25. |
+| ho-A Game Boy up, screen to the viewer | 3 tries, stopped. Size accepted by Tom's 15:44 answer (critics told so). Faults left: bug-eyed eyes (white all round, irises crossing) and the raised hand hovers over the top edge, not over START; the hand edit did not move the hand. Kept: ho-A3, ho-A4. |
+| ct-S standing with the controller | 3 tries, stopped: the third has a solid strap and closed mouth, but one critic sees no thumbstick on the controller, the other a sly smirk. |
+| sg-S standing with the guide | 3 tries, stopped: the guide is turned sideways under his arm every time (the third try was a reworded prompt; it should not have been sent). |
+
+Recommended next (Tom card t-polish6-fix6): hold the cartridge upright under his mouth with the open end up (his own 13:23 words, "the blown in end should be facing up"), made by the same block method, so the slot faces up and shows; the game sends the dust out of its far end toward the monster.

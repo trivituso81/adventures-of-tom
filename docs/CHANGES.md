@@ -1,3 +1,12 @@
+## polish6check2p (2026-12-07): Controller Toss's mouth-shut oops passes; the blow stops again on the level hold
+
+Tom (15:44): "The game boy is fine as is, yes to the cartridge"; (15:46): "Can't you continue here".
+
+- Filed after two fresh critics passed it: `art/raw/stage/studio-tom-ct-Bclosed.png` (the Tom-failed one kept as `-tf`). Controller Toss now has 2 of its 4 pictures.
+- Cartridge Blow's blow by the approved magenta block method: the true cartridge is now in his hands the right way round, painted, but three critic rounds failed it; held level and seen from the front, its open end cannot show, so it reads as a kiss. Stopped after three tries; Tom card t-polish6-fix6 asks to hold it upright with the open end up.
+- Hold On's Game Boy (screen to the viewer, size as Tom accepted) and the two standing pictures (controller, guide) stopped after three tries each. Work pictures and the paste script in `claude/studio/batch-03-wip/`.
+- E68 in Tom's eye: Hold On's Game Boy may show its screen to the viewer. 12 Buzzy pictures. Game files unchanged, so the full game test was not run.
+
 ## stage4pipe2 (2026-12-07): Script Studio Stage 4: one-click Diagnostic Summary, a Post-Critic guard, and the fixes from your Chapter 2 runs
 
 Tom (card c-stage4pipe2, his written spec from ch2_s3, ch2_s4 and ch2_s7). What changed:
