@@ -24670,7 +24670,7 @@
    "title": "Gamer Geek: how to finish the Hold On slam?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "One picture is left: Hold On's slam (you picked the reading face, 10:07, and it is filed with its talking picture). Every model wraps his free arm around the Game Boy or hides the hand; all 5 tries, with why each failed and what I planned next, are on your Gamer Geek Pictures page under Stuck pictures: every try. fal spent on Hold On: $3.30 (over your $2 line). I recommend a thumb press on START by the hand that holds the Game Boy, while his other hand stays raised flat (the 'hold on' gesture from the picture before). Your pick goes to c-polish6-check2.",
    "choices": [
@@ -24695,9 +24695,16 @@
     {
      "d": "2026-12-08",
      "t": "Tom (10:07): \"straetgy guide try 7 looks fine to me. dont over fixate on which direction a characters eyes look going forward\". Reading face filed (try 7), sg-Atalk passed two critics and filed; card now asks only about the slam."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom chose: Thumb press on START, other hand stays raised",
+     "at": "2026-12-08T18:58:57.784Z"
     }
    ],
-   "links": []
+   "links": [],
+   "done": "2026-12-08",
+   "answer": "Thumb press on START, other hand stays raised"
   },
   {
    "id": "c-ssphys1",
