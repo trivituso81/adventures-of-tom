@@ -22519,7 +22519,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-fix6: hold the cartridge upright, open end up. Passed so far: 4 props, Konami Code (3 of 3), Controller Toss oops and oops mouth shut. Stopped: the blow, the Game Boy up, the two standing pictures (notes: claude/studio/batch-03.md, last two sections).",
+   "next": "cb-P passed (upright). Making cb-R, cb-D, cb-Dtalk, cb-S the same way, then Hold On and the three standing redos.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22666,6 +22666,10 @@
     {
      "d": "2026-12-07",
      "t": "Tom 16:04 in chat: \"Yes\" (hold the cartridge upright, open end up) on t-polish6-fix6; continuing in the same conversation."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "polish6check2q: cb-P upright, open end up, passed two critics and filed. Next: cb-R, cb-D, cb-Dtalk, cb-S the same way."
     }
    ],
    "chat": {

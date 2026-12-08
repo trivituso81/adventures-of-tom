@@ -1112,25 +1112,29 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/cart2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cart_level.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cart_side_cut.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/cb-magenta-paste.py | import numpy as np |  |
+| studio/batch-03-wip/cart_up_paint.png | �PNG |  |
+| studio/batch-03-wip/cartbox_up.npy | �NUMPY v {'descr': '<i8', 'fortran_order': False, 'shape': (4,), } |  |
+| studio/batch-03-wip/cb-magenta-paste.py | import numpy as np | 2026-12-07 |
+| studio/batch-03-wip/cb-upright-paste.py | import numpy as np, cv2 |  |
 | studio/batch-03-wip/prop-gameboy-turned.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P11.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P12.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P14.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-cb-P23.png | �PNG |  |
-| studio/batch-03-wip/studio-tom-cb-P25.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-cb-P23.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-cb-P25.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P9.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P9d.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-cb-Pmagenta.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-cb-Pmagenta.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-cb-Pupright-magenta.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-cc-A-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ct-S-e2.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-ct-S-e3.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-ct-S-e3.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ho-A1.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-ho-A3.png | �PNG |  |
-| studio/batch-03-wip/studio-tom-ho-A4.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-ho-A3.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-ho-A4.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ho-M1raw.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-07 |
 | studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-07 |
 | studio/beats/cartridge_blow.json | { | 2026-12-07 |
 | studio/beats/controller_toss.json | { | 2026-12-07 |

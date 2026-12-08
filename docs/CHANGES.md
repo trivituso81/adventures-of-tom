@@ -1,3 +1,10 @@
+## polish6check2q (2026-12-07): Cartridge Blow's blow passes: the cartridge upright, open end up
+
+Tom (16:04, asked whether to hold the cartridge upright with the open end up): "Yes".
+
+- Filed after two fresh critics passed it: `art/raw/stage/studio-tom-cb-P.png` (the Tom-failed one kept as `-tf`). Made by the block method: one Buzzy edit put an upright magenta card in his hands under his mouth, a second shortened it to a cartridge's shape, then the true cartridge (`cart2.png` turned upside down so the contacts are up, its bottom tab trimmed, painted by code into the game look: `claude/studio/batch-03-wip/cart_up_paint.png`, `cb-upright-paste.py`) went in by code with his real fingers on top. A Buzzy touch-up that redrew the cartridge without its label was not used.
+- 4 Buzzy pictures. Game files unchanged, so the full game test was not run.
+
 ## polish6check2p (2026-12-07): Controller Toss's mouth-shut oops passes; the blow stops again on the level hold
 
 Tom (15:44): "The game boy is fine as is, yes to the cartridge"; (15:46): "Can't you continue here".
