@@ -1,3 +1,7 @@
+## polish6check2-r9 (2026-12-08): reading face filed by Tom's pick; eye direction is never judged
+
+Card c-polish6-check2. Tom (10:07): "straetgy guide try 7 looks fine to me. dont over fixate on which direction a characters eyes look going forward". Filed sg-A (try 7) and sg-Atalk (try 7 with the open mouth; two fresh critics PASS, PASS), old ones kept as `-tf`. New eye rule E78 (never judge or fail a picture on which way the eyes point) in `tools/polish/toms-eye.json` and the polish-loop table, and in the critic checklist line P2 of `tools/polish/picbrief.py`. Strategy-Guide Bookmark now has all its pictures; 20 of 22 clips have both. Card t-polish6-fix9 now asks only about the Hold On slam. Tom's page updated. Pictures and tools only, game files unchanged, so the full game test was not run.
+
 ## polish6check2-r8 (2026-12-08): after three fails, Tom sees every try with why it failed and the plan
 
 Tom (10:02): "we need a new rule that after you fail 3 times that you show me each fail and explain why it failed and what your plan was/is to correct it". New standing rule in CLAUDE.md ("Three fails: show Tom every try") and a line in polish-loop.md 5a. Applied at once: the Gamer Geek Pictures page has a new section, Stuck pictures: every try, with the Hold On slam's 5 tries and the reading face's 8, each with why it failed and the plan after it. Card t-polish6-fix9 points to it. Words only, game files unchanged, so the full game test was not run.

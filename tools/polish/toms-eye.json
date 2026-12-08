@@ -1008,6 +1008,18 @@
     "move": "Gamer Geek pictures",
     "words": "we should always revise image prompts before submitting them to be explicit and concise yet exhaustive"
    }
+  },
+  {
+   "id": "E78",
+   "line": "L8",
+   "check": "looked",
+   "rule": "Do not judge which way a character's eyes point. A face passes on its expression (calm, natural, not cartoonish or scary); where the pupils sit, left, right, down or at the page, is never a reason to fail a picture or to make another try. Only a face that stares at the viewer when the move is about something else may be flagged.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-08 10:07",
+    "move": "Strategy-Guide Bookmark",
+    "words": "straetgy guide try 7 looks fine to me. dont over fixate on which direction a characters eyes look going forward"
+   }
   }
  ]
 }

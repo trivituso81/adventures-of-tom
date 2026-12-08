@@ -22483,7 +22483,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-fix9 (how to finish the slam and the reading face). Ready: ho-A for a thumb-only edit; the reading face one critic passed is claude/studio/batch-03-wip/studio-tom-sg-A-split7.png; claude/studio/batch-03.md Round 7 has every try.",
+   "next": "Waits on t-polish6-fix9 (how to finish the Hold On slam). Then ho-B, ho-Btalk; sg-A and sg-Atalk are filed (Tom picked try 7). Ready: ho-A for a thumb-only edit; claude/studio/batch-03.md Round 7 has every try.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22693,6 +22693,10 @@
     {
      "d": "2026-12-08",
      "t": "Tom (10:02): \"we need a new rule that after you fail 3 times that you show me each fail and explain why it failed and what your plan was/is to correct it\". Rule added to CLAUDE.md; the slam (5 tries) and the reading face (8 tries) are on the Gamer Geek Pictures page under Stuck pictures: every try (build polish6check2-r8)."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Build polish6check2-r9. Tom (10:07) picked try 7 for sg-A and said not to fixate on eye direction (eye rule E78, also in the critic checklist P2). Filed sg-A (try 7) and sg-Atalk (mouth only, PASS, PASS). 20 of 22 clips have both pictures; only ho-slam and ho-down wait on ho-B."
     }
    ],
    "chat": {
@@ -24651,21 +24655,19 @@
   },
   {
    "id": "t-polish6-fix9",
-   "title": "Gamer Geek: two stuck pictures, how to finish them?",
+   "title": "Gamer Geek: how to finish the Hold On slam?",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "Two of the last four pictures will not pass, after many tries on fal this morning. (1) Hold On's slam: every model wraps his free arm around the Game Boy or hides the hand; the critics fail each one. (2) The strategy guide reading face: the face is right, but the two critics disagree every time on exactly where his eyes point (one passed it once). fal spent so far: Hold On $3.30, Strategy Guide $3.60 (both over your $2 line). I recommend changing the slam to a thumb press on START by the hand holding the Game Boy, while his other hand stays raised flat (the 'hold on' gesture he already makes in the picture before it), and filing the reading face one critic passed. Every try, with why it failed and what I planned next, is on your Gamer Geek Pictures page under \"Stuck pictures: every try\". Your pick goes to c-polish6-check2.",
+   "next": "One picture is left: Hold On's slam (you picked the reading face, 10:07, and it is filed with its talking picture). Every model wraps his free arm around the Game Boy or hides the hand; all 5 tries, with why each failed and what I planned next, are on your Gamer Geek Pictures page under Stuck pictures: every try. fal spent on Hold On: $3.30 (over your $2 line). I recommend a thumb press on START by the hand that holds the Game Boy, while his other hand stays raised flat (the 'hold on' gesture from the picture before). Your pick goes to c-polish6-check2.",
    "choices": [
-    "Thumb press for the slam, file the reading face one critic passed (Recommended)",
-    "Thumb press for the slam, keep trying the reading face",
-    "Keep trying both as they are"
+    "Thumb press on START, other hand stays raised (Recommended)",
+    "Keep trying the flat-hand slam"
    ],
    "leads": [
-    "Claude makes the slam as one small edit of the passed raised-hand picture (only the thumb moves onto START), checks it with two critics, files the reading face, makes the two talking faces, then the 22 clips card opens for your tap. About $0.30 to $0.90 more.",
-    "Claude makes the thumb-press slam as above and keeps trying the reading face's eyes on fal until both critics pass; the clips card opens when it does. Cost not known in advance.",
-    "Claude keeps trying the flat-hand slam and the reading face on fal until both critics pass. Ten tries on the slam have not got there; cost not known in advance."
+    "Claude makes the slam as one small edit of the passed raised-hand picture (only the thumb moves onto START), checks it with two critics, makes the talking picture, then the 22 clips card opens for your tap. About $0.30 to $0.90 more.",
+    "Claude keeps trying the flat-hand slam on fal until both critics pass. Five tries have not got there; cost not known in advance."
    ],
    "blocks": [
     "c-polish6-check2"
@@ -24677,6 +24679,10 @@
     {
      "d": "2026-12-08",
      "t": "Made by c-polish6-check2 (polish6check2-r7): ho-B and sg-A failed again on fal after Tom's 09:41 go-ahead."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom (10:07): \"straetgy guide try 7 looks fine to me. dont over fixate on which direction a characters eyes look going forward\". Reading face filed (try 7), sg-Atalk passed two critics and filed; card now asks only about the slam."
     }
    ],
    "links": []
