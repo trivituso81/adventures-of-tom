@@ -1152,10 +1152,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-ho-A3.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ho-A4.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ho-A5.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-ho-B-armguide.png | �PNG |  |
-| studio/batch-03-wip/studio-tom-ho-B-noarm.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-ho-B-armguide.png | �PNG | 2026-12-08 |
+| studio/batch-03-wip/studio-tom-ho-B-noarm.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-ho-M1raw.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-sg-A-split7.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-sg-A-split7.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-07 |
 | studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-08 |
@@ -1199,6 +1199,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/strategy_guide_bookmark.draft.json | { | 2026-12-07 |
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-07 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-07 |
+| studio/fal-spend.json | { |  |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
 | studio/polish/cartridge_blow.json | { | 2026-12-07 |
 | studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-07 |

@@ -189,6 +189,16 @@ Tom (12-05 09:49): "the results of every single move other than reserve card and
 - **The polish kit** (`engine/b3-stage.js`, steps `punch`, `impact`, `beat`, `slow`, `takeover`, `paint`, a shake's `curve` and `freq`, `words` with `style: story`): docs/MOVE_FILES.md. No family move uses rings, puffs, ribbons, hearts or pixel words drawn in code from now on. Never a `beat` or `slow` while a line is spoken.
 - Tests: `python3 -I tools/polish/kit_test.py`, `reel_test.py`, `loop_test.py`; `python3 tools/polish/eye.py check`.
 
+## Pictures on fal, spend tracked per move (standing rule, Tom 2026-12-08)
+
+Tom (12-08 09:41): "remove that Buzzy command - im permanently of out of credits for Buzzy. You may use fal.ai connector going forward, but you must keep track of how much you have spent for a given ability and alert me when it iexceeds $2".
+
+- **Buzzy is gone.** Never plan, try or write a prompt that uses Buzzy, and never let a card wait on Buzzy credit.
+- **fal is the paid route** for a family move's pictures (the fal connector, `fal-ai/nano-banana-pro/edit` at 1K and 9:16, `fal-ai/flux-pro/v1/fill` for a masked repaint); every picture still goes through polish-loop.md 5a.
+- **Every paid fal request is a row in `claude/studio/fal-spend.json`**, written right after it is sent: `python3 tools/polish/spend.py add <move id> <usd> "<what>" --endpoint <id> --n <results>` (the move id as in the ledger of `claude/animation-studio.md`; the price from `spend.py price <endpoint> <n>`; a new endpoint gets its price in `PRICES` first).
+- **Over $2 for one move:** when `add` prints ALERT, the first line of the reply says so with the move's total, and the history line the session writes on its card says it too. After that each reply that spends more on that move gives its running total. The alert does not stop the work unless Tom says so.
+- `python3 tools/polish/spend.py report` lists every move's total. Test: `python3 tools/polish/spend_test.py`.
+
 ## Designing a move (standing rule, Tom 2026-12-01, the Lamby Lover review)
 
 Tom reviewed Rose's moves one at a time on 12-01; the rules he set, in force for every move design. Worked example and the full record: `claude/cozy-rosie-plan.md`.

@@ -1,0 +1,382 @@
+{
+ "about": "fal spend per battle move, one row per paid fal request (tools/polish/spend.py; Tom 2026-12-08 09:41: alert him when a move passes $2). Rows before 2026-12-08 17:41 UTC were backfilled from the fal request history at list price.",
+ "limit": 2.0,
+ "rows": [
+  {
+   "at": "2026-12-08T08:14Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Repaint only his raised arm, the one without the wristwatch, as one sm",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:14Z",
+   "move": "cartridge_blow",
+   "usd": 0.15,
+   "what": "picture try (backfill): Repaint only the outline of the grey cartridge and the edges of the fi",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:15Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:17Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Repaint only his wristwatch hand so it holds the flat magenta block at",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:17Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his mouth: open in a happy shout, as if cheering a word, upp",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:17Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his face. Eyes at their normal size and almond shape, irises",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:19Z",
+   "move": "cartridge_blow",
+   "usd": 0.15,
+   "what": "picture try (backfill): Recolour only the cartridge's plastic body to a warm tan grey, like ol",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:21Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his face: a small determined smile with lips closed, both mo",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:22Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his mouth: open in a small happy smile as if saying a word, ",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:25Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Move only his raised hand down onto the front of the Game Boy: the ope",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:25Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his mouth: open in a small urgent oval as if saying a word, ",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:25Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Lower only his raised arm: it hangs relaxed at his side, hand open bes",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:27Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his face: both eyes looking straight down at the controller ",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:28Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): The wristwatch hand keeps holding the Game Boy upright and away from h",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:28Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his mouth: a small rounded open oval, taller than it is wide",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:29Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:29Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:29Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:31Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Paint the magenta strip as his bare forearm, the same skin, arm hair a",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:33Z",
+   "move": "controller_toss",
+   "usd": 0.15,
+   "what": "picture try (backfill): In the first picture, edit only the wristwatch hand and the red contro",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:37Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only the thumb of the hand WITHOUT the wristwatch. Move that thum",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:38Z",
+   "move": "controller_toss",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his mouth. Make it a small, soft, even closed-mouth smile wi",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:40Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.15,
+   "what": "picture try (backfill): Paint the bright magenta shape as his bare hairy forearm, in the same ",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:41Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "picture try (backfill): Change only the small area around the bright magenta shape and the fla",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:43Z",
+   "move": "controller_toss",
+   "usd": 0.3,
+   "what": "picture try (backfill): The same man, same size and same spot, feet planted exactly as now, no",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:44Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "picture try (backfill): Paint the bright magenta bar as his bare forearm in front of his body,",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:46Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.05,
+   "what": "picture try (backfill): a man's bare hairy forearm, hand-painted caricature illustration, warm",
+   "endpoint": "fal-ai/flux-pro/v1/fill",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:47Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.05,
+   "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
+   "endpoint": "fal-ai/flux-pro/v1/fill",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:47Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.05,
+   "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
+   "endpoint": "fal-ai/flux-pro/v1/fill",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:48Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.05,
+   "what": "picture try (backfill): hand-painted caricature illustration of a man's flat hand pressing on ",
+   "endpoint": "fal-ai/flux-pro/v1/fill",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:49Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only the face in the first picture. Give him the face from the se",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:50Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his two pupils and irises: move them to the left side of eac",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:52Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.05,
+   "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
+   "endpoint": "fal-ai/flux-pro/v1/fill",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:52Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.05,
+   "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
+   "endpoint": "fal-ai/flux-pro/v1/fill",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:53Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "picture try (backfill): The same man, same size, same spot, same legs and feet. He holds an op",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:54Z",
+   "move": "controller_toss",
+   "usd": 0.15,
+   "what": "picture try (backfill): Show only the small red controller that hangs from his hand in this pi",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T08:55Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only the face in the first picture, using the face of the second ",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:56Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): The man of the first picture, same size, same spot, same standing pose",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:58Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only his eyes: he looks down at the open book, at the fingertip p",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:59Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only his head and face: he has just found the answer. His head tu",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T08:59Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his mouth: he is speaking, mouth open in a natural talking s",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T09:00Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T09:00Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only his eyes and mouth. Eyes fully open, upper lids raised so th",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T09:01Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T09:03Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.15,
+   "what": "picture try (backfill): Edit only his mouth: the same happy smile, now open as he speaks, uppe",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-08T09:04Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only the face of the first picture. Give him exactly the eyes of ",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T09:07Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "picture try (backfill): Edit only the eyes and brows of the first picture. Upper eyelids at th",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  }
+ ]
+}
