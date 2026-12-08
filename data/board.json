@@ -18575,9 +18575,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: beat sheets, then the polish loop",
-   "next": "Part shipped as polishloop6c. Waits on t-polish6-redo (your tap, 24 pictures, about $0.96), then c-polish6-check2 checks them, then t-polish6-clips (your tap, 22 clips, about $2.64). Then this card checks every clip frame, writes the cut-out card and wires the moves; Hold On also waits on c-pausehold1 (two engine changes).",
+   "next": "Part shipped as polishloop6d: 22 clips checked, 12 pass (one by a free recut). Waits on three of your cards: t-polish6-matte (cut out the 12, about $2.76), t-polish6-clipfix (8 clips again, about $0.96) and t-polish6-pivot (the guide's reveal). Then this card wires Konami Code first, checks the 8 new clips, writes one cut-out card for the rest, and wires the other moves; Hold On also waits on c-pausehold1.",
    "created": "2026-12-05",
-   "changed": "2026-12-06",
+   "changed": "2026-12-08",
    "blocks": [],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
@@ -18692,20 +18692,28 @@
     {
      "d": "2026-12-06",
      "t": "Part shipped as polishloop6c: 37 pictures checked by a fresh critic (13 pass), 24 made again with one change each on t-polish6-redo (about $0.96), the 22 clips written on t-polish6-clips (about $2.64) after c-polish6-check2, the stage pictures in the game, animatic round 3 on Couch Co-Op and Konami Code (layer lines pass, both STOPPED), engine limits 4 and 5 on c-pausehold1. Nothing paid."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Started by this conversation (Tom pasted the card's prompt): check the 22 clips made on t-polish6-clips."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "polishloop6d: every frame of the 22 clips extracted and measured (all 1.625 s, feet steady, first and last frames within 2 percent of their pictures, joins under 0.5 percent); a fresh critic scored them on one contact sheet: 12 pass (11 at 7 or 8, and the Konami hop at 7 from a second fresh critic after a free recut to frames 4 to 31, about 3.2 times speed), 10 under 7. 8 of them get one motion-word change each on t-polish6-clipfix (about $0.96); the guide's pivot (4) needs a picture, so it is Tom's decision on t-polish6-pivot, and its stow waits with it. The 12 that pass are on t-polish6-matte (about $2.76). Nothing paid; no new note from Tom."
     }
    ],
    "prompt": {
-    "what": "Checks Gamer Geek's 22 clips made on t-polish6-clips, writes the cut-out card, then wires the moves and runs the critique loop.\nSpends nothing; cut-outs only through one priced Tom card.",
+    "what": "Wires Konami Code from its cut-out clips and runs the critique loop; checks the 8 clips made again on t-polish6-clipfix; writes one cut-out card for those that pass (and the guide's reveal and stow by Tom's answer on t-polish6-pivot); wires the other moves.\nSpends nothing; cut-outs only through one priced Tom card.",
     "before": [
-     "Tom taps Make the pictures on t-polish6-redo.",
-     "c-polish6-check2 checks them and opens t-polish6-clips.",
-     "Tom taps Make the clips on t-polish6-clips (the card closes itself when they are made)."
+     "Tom taps Cut out the clips on t-polish6-matte (Konami Code can be wired once it is done).",
+     "Tom taps Make the clips on t-polish6-clipfix.",
+     "Tom answers t-polish6-pivot."
     ],
     "model": "Claude Opus 5.5 (row D: motion Tom judges by taste, checked frame by frame and by a critic)",
     "effort": "high (22 clips checked frame by frame, then six moves wired and scored)",
-    "text": "Card c-polishloop6, Gamer Geek, after t-polish6-clips. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures), claude/studio/polish-loop.md (sections 9 and 10), claude/animation-studio.md sections 3, 5, 6, 7 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, claude/studio/batch-03.md (what was made, the critic's scores, the redo and the clip plan), the six sheets claude/studio/beats/controller_toss, cartridge_blow, strategy_guide_bookmark, four_player_couch_co_op, winged_shell_lock_on, konami_code (.json) and their drafts in claude/studio/drafts/. Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size, 951 x 648. Pull batch-03 (jobs 38 to 59 are the clips), extract every frame, measure and describe each clip by claude/animation-studio.md section 6 (first and last frame against their pictures, the foot row, the watch on its own wrist, the prop the same object all the way, the thrown controller gone after its release frame), then have a fresh general-purpose critic score the 22 on one contact sheet against the sheets' words. Clips under the bar go on ONE priced redo card, smallest change each (check the first and last pictures before the words, Clip pictures rule 1). Write the Bria cut-out jobs for the clips that pass (step matte, secs as made) and ONE priced Tom card for them, price first. Then wire the moves one at a time by claude/animation-studio.md section 13 from the drafts (Hold On only after c-pausehold1 has shipped), each with its own test, and run the critique loop to a PASS or a STOP. Every note Tom gives goes into Tom's eye the same day. Pay for nothing yourself. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, python3 tools/art-library/studiogen.py --check, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6d and so on), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Card c-polishloop6, Gamer Geek, after t-polish6-matte, t-polish6-clipfix and t-polish6-pivot. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures), claude/studio/polish-loop.md (sections 5, 9 and 10), claude/animation-studio.md sections 3, 5, 6 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, claude/studio/batch-03.md (section 'The clips checked', with the clip critic's scores and the frame picks), the six sheets in claude/studio/beats/ and their drafts in claude/studio/drafts/, and the answer on t-polish6-pivot. Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size, 951 x 648. 1) Pull batch-03 (studiogen.py --pull). Konami Code: its four cut-outs are jobs 68, 71, 69, 70; check each matte by claude/animation-studio.md section 6 (corners transparent, holes inside the body, light and dark background), then wire the move by section 13 from claude/studio/drafts/konami_code.draft.json (the hop baked from frames 4 to 31 only, played forward and backward one word a play; the free stage fixes listed under 'Animatic round 3' in batch-03.md), with its own test, and run the critique loop to a PASS or a STOP. 2) The 8 clips at rev 2 (jobs 38, 39, 42, 50, 51, 52, 53, 54): extract every frame, measure and describe them by section 6, a fresh general-purpose critic on one contact sheet against the sheets' words. Clips still under the bar: the smallest change again (two misses the same way is the stop-loss; three fails of one clip go on the Gamer Geek Pictures page with every try). 3) One priced Tom card for the cut-outs of the clips that now pass, plus sg-pivot and sg-stow if Tom kept the reveal on t-polish6-pivot (if he chose the turned page, make that picture by the 5a process first). 4) Wire the other moves one at a time by section 13 as their cut-outs arrive (Hold On only after c-pausehold1 has shipped), each with its own test, and the critique loop to a PASS or a STOP. Every note Tom gives goes into Tom's eye the same day. Pay for nothing yourself. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, python3 tools/art-library/studiogen.py --check, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6e and so on), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish6-redo",
+   "after": "t-polish6-matte",
    "quiet": true,
    "thread": "anim-tom-2"
   },
@@ -25493,6 +25501,105 @@
     "text": "Read CLAUDE.md and the card c-ssbeatiso1 in data/board.json. Your first push is the commit board: start c-ssbeatiso1. In tools/script-studio/src/lib: ROW_RULES and buildFunctionalPrompt in prompts.js, isolateRow in runners.js, mergeHostedDefaults in vault.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssbeatiso1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "t-polish6-clipfix",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Gamer Geek: make 8 clips again (about $0.96)",
+   "next": "Tap 'Make the clips (8 clips)' and again to confirm: about $0.96, at most $1.50 (a clip can come back up to 0.7 s longer). A fresh critic scored the 22 clips you paid for: 12 pass (7 or 8) and one more passes free by playing only the middle of it (the Konami hop, now about 3 times speed). These 8 missed on how they move, not on their pictures, so each keeps both pictures and gets one change to its motion words. When they are made c-polishloop6 checks them the same way.\n\n| Clip | Critic | What went wrong | The one change |\n|---|---|---|---|\n| Controller Toss, up | 3 | he tossed the controller up and caught it | his fingers keep their grip as he carries it up beside his head |\n| Controller Toss, slip | 4 | the arm swung down and behind him first, face turned away | one overhand arc straight forward, head and chest to the monster |\n| Cartridge Blow, blow | 5 | the video drew its own grey smoke | the air around him stays plain grey (the game draws the dust) |\n| Couch Co-Op, mash | 6 | almost no movement | thumbs hammer hard, controller jolting, elbows pumping |\n| Couch Co-Op, victory pop | 5 | a deep crouch, then the controller blurred out for a frame | he rises straight up, the hand keeps hold of it |\n| Couch Co-Op, down | 6 | the controller blurred as it changed hands | it comes down in front of his chest and both hands turn it flat |\n| Hold On, up | 5 | the free arm swung out wide like a wave | it comes straight up close to his chest |\n| Hold On, slam | 4 | the thumb press on START too small to see | the thumb lifts high and jabs down hard, the Game Boy dipping |",
+   "steps": [
+    "Open it on the board and find the button 'Make the clips (8 clips)'.",
+    "Tap it once, then again within 4 seconds to confirm (about $0.96, at most $1.50).",
+    "Nothing more. When they are made this card closes by itself and c-polishloop6 checks them."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "thread": "anim-tom-2",
+   "studio": {
+    "batch": "batch-03",
+    "steps": [
+     "clips"
+    ],
+    "cap": 1.5,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Made by polishloop6d (card c-polishloop6): the 8 clips a fresh critic scored under 7, jobs 38, 39, 42, 50, 51, 52, 53, 54 at rev 2, one change to the motion words each."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-matte",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Gamer Geek: cut out the 12 clips that passed (about $2.76)",
+   "next": "Tap 'Cut out the clips (12 clips)' and again to confirm: about $2.76, at most $4.00. Bria takes the grey background off each clip that passed the critic, so the game can draw your body over the battle field. With these cut out, Konami Code (all four of its clips passed) is wired next on c-polishloop6 and goes through the critique loop.\n\n| Move | Clips cut out |\n|---|---|\n| Controller Toss | the empty arm down |\n| Cartridge Blow | up to the chest; lowered after the blow; down |\n| Strategy-Guide Bookmark | up and open |\n| Four-Player Couch Co-Op | up; the hunch |\n| \"Hold On, It's Paused!\" | down |\n| Konami Code | the hop on; one hop; the victory V; down (all four) |\n\nNot in this card: the 8 clips being made again (t-polish6-clipfix) and the guide's reveal and stow (t-polish6-pivot). They get their cut-outs on one card after they pass.",
+   "steps": [
+    "Open it on the board and find the button 'Cut out the clips (12 clips)'.",
+    "Tap it once, then again within 4 seconds to confirm (about $2.76, at most $4.00).",
+    "Nothing more. When they are cut out this card closes by itself and c-polishloop6 wires the moves."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "thread": "anim-tom-2",
+   "studio": {
+    "batch": "batch-03",
+    "steps": [
+     "matte"
+    ],
+    "cap": 4.0,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Made by polishloop6d (card c-polishloop6): Bria cut-outs (jobs 60 to 71) of the 12 clips that passed the clip critic (11 at 7 or 8, the Konami hop at 7 after a free recut to its frames 4 to 31)."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-pivot",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "title": "Gamer Geek: the guide's reveal without the turn?",
+   "next": "Your Strategy-Guide sheet says he pivots a quarter turn so the glowing page faces the monster and you. That picture failed every try (7 tries on three picture models, rounds 1 to 5), so the reveal picture that passed keeps the book where it is in the reading pose and only his head turns to the monster with a pleased smile. The clip between them is clean, but the critic scored it 4: nothing turns, so the reveal does not read from his body. The game still blasts the yellow glare off the page with the camera punch on 'this!'. fal spent on this move so far: $3.60 (over your $2 line). Your pick goes to c-polishloop6.",
+   "choices": [
+    "Keep the reveal in the reading pose; the glare and camera punch sell it (Recommended)",
+    "Try the turned page once more"
+   ],
+   "leads": [
+    "Nothing more is made for it: the reveal and stow clips are cut out with the 8 remade clips on one later card (about $0.46 of that), and the move is wired as it is.",
+    "Claude moves the open book up and turned toward you by code and has fal clean it (the method that finally worked for the Hold On slam), checks it with two critics, shows you every earlier try on your Gamer Geek Pictures page first (the three-fails rule), then the reveal and stow clips are made again. About $0.30 to $0.90 for the picture plus $0.24 for two clips."
+   ],
+   "blocks": [
+    "c-polishloop6"
+   ],
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "thread": "anim-tom-2",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Made by polishloop6d (card c-polishloop6): the clip critic scored sg-pivot 4 because its last picture has no turn, which no change to the clip's words can fix."
+    }
+   ]
   }
  ],
  "sessions": [

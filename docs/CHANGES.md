@@ -1,3 +1,15 @@
+## polishloop6d (2026-12-08): Gamer Geek's 22 clips checked: 12 pass, 8 made again, the guide's turn is your call
+
+Card c-polishloop6 (Tom pasted its prompt, 12:42). Nothing in the game changed and nothing was paid.
+
+- Pulled the 22 clips made on t-polish6-clips (batch-03 jobs 38 to 59, run 48151659324), extracted all 858 frames and measured each clip (claude/animation-studio.md section 6): every clip 1.625 s, 39 frames; first and last frames within 0.9 to 1.9 percent of their pictures; the foot row steady except in the hops; the grey even; the 20 joins under 0.5 percent.
+- A fresh critic scored them on one contact sheet against Tom's sheets: 12 pass. The Konami hop failed at first (two bends at 4.4 times) and passes (7, a second fresh critic) when played from its frames 4 to 31 only, a free recut at about 3.2 times.
+- 8 clips made again with one change to their motion words each, rev 2: Controller Toss up (he tossed and caught the controller) and slip (it swung backward first), Cartridge Blow's blow (the video drew smoke), Couch Co-Op's mash (barely moved), pop and down (the controller blurred out), Hold On up (a wave) and slam (the thumb press too small; still Tom's thumb press). Tom card t-polish6-clipfix, about $0.96.
+- The 12 that pass get their Bria cut-outs (jobs 60 to 71): Tom card t-polish6-matte, about $2.76. Konami Code has all four and is wired first.
+- The guide's pivot clip is clean but its last picture never turns the book (seven tries failed), so the critic scored it 4: Tom card t-polish6-pivot (keep the reveal in the reading pose, or one more try at the turned page). Its stow clip waits with it.
+- Record: claude/studio/batch-03.md "The clips checked", the ledger rows (claude/animation-studio.md section 8), claude/studio/polish-loop.md section 10.
+- Tests: `python3 tools/polish/eye.py check`, `python3 -I tools/polish/loop_test.py`, `python3 tools/board_check.py`, `python3 tools/art-library/studiogen.py --check`, `python3 tools/board_studio_test.py`. The full game test was skipped: no game file changed (board, studio jobs and docs only).
+
 ## polish6check2 (2026-12-08): Hold On's slam is a thumb press on START; every Gamer Geek picture made
 
 Card c-polish6-check2. Tom picked on t-polish6-fix9 (10:58): "Thumb press on START, other hand stays raised"; that replaced the arm-guide repaint his pasted prompt named.
