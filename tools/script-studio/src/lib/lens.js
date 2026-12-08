@@ -104,3 +104,13 @@ export function buildLensText(overrides) {
     `CADENCE-NOT-IMPERSONATION RULE: ${CADENCE_RULE}`,
   ].join('\n');
 }
+
+// What the Critic may know about a director-chosen Delivery Lens: the archetype name and its delivery mechanics, nothing of the
+// Writer's own reasoning (no scratchpad, no cadence rule, no instruction to reshape the line).
+export function criticLensText(overrides) {
+  if (!overrides || !overrides.length) return '';
+  return [
+    'The director chose these Delivery Lenses for the OPEN lines below. The sentence architecture is deliberate.',
+    ...overrides.map((o) => `- L${o.lineNumber} (${o.speaker || 'speaker'}): ${o.kind === 'preset' ? `${o.label} archetype. Delivery mechanics: ${o.desc}` : `custom delivery type: "${o.text}"`}`),
+  ].join('\n');
+}

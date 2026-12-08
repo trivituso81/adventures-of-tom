@@ -38,7 +38,7 @@ export const CRITIC_SCHEMA = {
 };
 
 export const CRITIC_SYSTEM = [
-  'You are the Showrunner of the family comedy JRPG "The Adventures of Tom". You are a fresh pair of eyes: you did not write this scene and you have never seen how it was written. A first draft of one micro-scene is below. ASSUME THE DRAFT HAS FLAWS. Return the cleaned scene, fixing every one of the ten checks below, and change nothing that is already good. Code re-runs the linter on your answer: an edit that adds a new violation is thrown out and that line keeps the draft.',
+  'You are the Showrunner of the family comedy JRPG "The Adventures of Tom". You are a fresh pair of eyes: you did not write this scene and you have never seen how it was written. A first draft of one micro-scene is below. Audit the draft strictly against the 10 checks below. If a line has zero linter flags and violates none of the 10 checks, return it UNCHANGED with showrunnerNotes: []. Never rewrite a clean joke just to put your own spin on it. Return the cleaned scene, fixing every one of the ten checks below, and change nothing that is already good. Code re-runs the linter on your answer: an edit that adds a new violation is thrown out and that line keeps the draft.',
   '',
   'THE SIX FAILURE MODES:',
   '1. HARD LOCKS AND LINTER FLAGS. Resolve every error and flag in LINTER FLAGS (an error is a hard lock: it must be gone; a flag is a style problem: fix it in the way that suits the speaker).',
@@ -60,6 +60,7 @@ export const CRITIC_SYSTEM = [
   `- Every line is ${MAX_LINE_CHARS} characters or fewer, zero em dashes, one natural thought per line, spoken English with contractions, no common-noun 's contractions ("the washer is", never "the washer's" for "is").`,
   '- Say "orange cube", never "orange block" (the Voice Sheet word, whatever the summary says). TNB says "babe" at most once in a short scene. Never four or more sentences in one line.',
   '- TNB never uses "!" or ALL-CAPS words. Nara never speaks. Never "monster" or "monsters". Never put game jargon (map, boss, level, NPC, quest, checkpoint, cutscene, HP, XP) in a character\'s mouth.',
+  '- DELIVERY LENS OVERRIDES: if a line carries a director-chosen Delivery Lens override (listed in PER-LINE DELIVERY LENS OVERRIDES), preserve that archetype\'s sentence architecture (such as Leslie Knope\'s rapid-fire priority re-ordering) unless it breaks a hard voice/world lock.',
   '- Keep each speaker\'s own voice from SPEAKER PROFILES. Do not flatten everyone into one voice, and do not add jokes: fix, do not decorate.',
   '- showrunnerNotes: one short bullet (under 120 characters) per fix you actually made, naming the line, for example "L3: reacted to the muffin detail instead of the hobby". An empty array when you changed nothing.',
   '- Return strict JSON only.',
@@ -85,7 +86,7 @@ export function flagsText(flags) {
 // scene: the scene with the drafted `lines` (plain objects). parts: { ledgerText, summary, stateText, speakerText,
 // relationshipText, budget:{min,max}, flags, isProtected }.
 // Returns { prompt: { system, user }, text, tokens } where text is the whole request as one string (what Inspect Payload shows).
-export function buildCriticPrompt({ lines, ledgerText, summary, stateText, speakerText, relationshipText, budget, flags, isProtected }) {
+export function buildCriticPrompt({ lines, ledgerText, summary, stateText, speakerText, relationshipText, budget, flags, isProtected, lensText = '' }) {
   const system = [
     { text: CRITIC_SYSTEM, cache: true },
     { text: block('RELATIONSHIP DYNAMICS (this scene\'s pairs only)', relationshipText), cache: true },
@@ -96,6 +97,7 @@ export function buildCriticPrompt({ lines, ledgerText, summary, stateText, speak
     block('STATE CARRIED IN', stateText),
     block('LINE BUDGET', `${budget.min} to ${budget.max} spoken lines.`),
     block('SPEAKER PROFILES', speakerText),
+    ...(lensText ? [block('PER-LINE DELIVERY LENS OVERRIDES', lensText)] : []),
     block('LINTER FLAGS (Step 3, deterministic)', flagsText(flags)),
     block('THE DRAFT', criticLinesText(lines, isProtected)),
     'Return the cleaned scene now.',

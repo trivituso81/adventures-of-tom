@@ -333,7 +333,7 @@ console.log('\n# 7. Defaults, migration and the reference files');
   check(repoRel === docs.find((d) => d.name === 'relationship-dynamics.md').content && repoLens === docs.find((d) => d.name === 'delivery-lenses.json').content, 'the hosted copies are the repo files (sync_vault.py copies them)');
   check(!/—/.test(repoRel + repoLens + W.WRITER_SYSTEM + CR.CRITIC_SYSTEM), 'no em dashes in the reference files or the two prompts');
   check(W.WRITER_SYSTEM.includes(LN.CADENCE_RULE) && W.WRITER_SYSTEM.includes(LN.ROUTING_RULE) && W.WRITER_SYSTEM.includes('Cadence-Not-Impersonation'), 'the Writer system block carries the routing rule and the Cadence-Not-Impersonation Rule');
-  check(/ASSUME THE DRAFT HAS FLAWS/.test(CR.CRITIC_SYSTEM) && (CR.CRITIC_SYSTEM.match(/^\d+\. /gm) || []).length === 10, 'the Critic is told to assume flaws and names its ten checks (six failure modes plus the four of stage4pipe2)');
+  check(!/ASSUME THE DRAFT HAS FLAWS/.test(CR.CRITIC_SYSTEM) && /UNCHANGED with showrunnerNotes: \[\]/.test(CR.CRITIC_SYSTEM) && /Never rewrite a clean joke/.test(CR.CRITIC_SYSTEM) && (CR.CRITIC_SYSTEM.match(/^\d+\. /gm) || []).length === 10, 'the Critic audits against its ten checks and returns a clean line unchanged (no assume-flaws order)');
 }
 
 
@@ -442,6 +442,24 @@ console.log('\n# 8. stage4pipe2: Post-Critic guard, tighter linter, slicer, summ
   const js = JSON.parse(D.payloadJSON({ scene, run }));
   check(js.sceneId === 'ch2_s3' && js.run.telemetry && js.run.payload.writerRequest === 'WRITER SYSTEM PROMPT TEXT', 'Download JSON carries the full run payload and telemetry');
   check(D.payloadFileName(scene) === 'ch2_s3-payload.json', 'the download is named <sceneId>-payload.json');
+}
+
+// ssfixs16: Critic gets the director's lenses, never rewrites a clean line; Tom's profile is Tom's alone; Delta One polarity.
+{
+  const ov = LN.lensOverrides([line('Tom', 'a'), line('TNB', 'b', { lens: 'preset:' + LN.LENS_PRESETS[0].id })], () => false);
+  const lt = LN.criticLensText(ov);
+  const rq = CR.buildCriticPrompt({ lines: [line('Tom', 'a'), line('TNB', 'b')], ledgerText: 'x', summary: 's', stateText: 'st', speakerText: 'sp', relationshipText: 'r', budget: { min: 2, max: 4 }, flags: [], isProtected: () => false, lensText: lt });
+  check(ov.length === 1 && rq.text.includes('=== PER-LINE DELIVERY LENS OVERRIDES ===') && rq.text.includes('Delivery mechanics:') && !/CADENCE-NOT-IMPERSONATION|reshape this line/i.test(lt), 'the Critic request carries the lens archetype name and delivery mechanics, not the Writer instructions');
+  check(/preserve that archetype's sentence architecture/.test(CR.CRITIC_SYSTEM) && /Leslie Knope/.test(CR.CRITIC_SYSTEM) && /hard voice\/world lock/.test(CR.CRITIC_SYSTEM), 'the Critic is told to keep a director-chosen lens unless it breaks a hard lock');
+  const none = CR.buildCriticPrompt({ lines: [line('Tom', 'a')], ledgerText: 'x', summary: 's', stateText: 'st', speakerText: 'sp', relationshipText: 'r', budget: { min: 1, max: 2 }, flags: [], isProtected: () => false });
+  check(!none.text.includes('=== PER-LINE DELIVERY LENS OVERRIDES ==='), 'no lens block when no line has a lens');
+  const tomOnly = V.canonProfile(docs, 'Tom', 900, ['Tom', 'Grace']);
+  check(/\*\*Tom\*\*/.test(tomOnly) && !/\*\*TNB\*\*/.test(tomOnly) && !/Tom and TNB read as caring/.test(tomOnly), "Tom's canon profile has his own row and not TNB's row or the Tom and TNB note when TNB is not present");
+  const both = V.canonProfile(docs, 'Tom', 900, ['Tom', 'TNB']);
+  check(!/\*\*TNB\*\*/.test(both) && /Tom and TNB read as caring/.test(both), 'with TNB present the pair note is kept (and TNB\'s row is still not Tom\'s)');
+  check(/\*\*TNB\*\*/.test(V.canonProfile(docs, 'TNB', 900, ['Tom', 'TNB'])), "TNB's own profile still has TNB's row");
+  const cp = V.comedyProfile(docs, 'Tom', 2400);
+  check(/prized comfort flex/.test(cp) && /NEVER a cramped economy flight/.test(cp) && /arrived rested/.test(cp) && /Aunt Ellie still spots a travel wrinkle/.test(cp), "Tom's voice profile says seat 1A is a comfort flex, never a cramped flight");
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

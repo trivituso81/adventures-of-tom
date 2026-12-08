@@ -378,7 +378,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const pairs = pairNotes(vaultDocs, speakers, 900);
   const room = Math.max(0, budgetChars - used - pairs.length - 120);
   const per = speakers.length ? Math.floor(room / speakers.length) : 0;
-  const full = speakers.map((name) => ({ name, comedy: comedyProfile(vaultDocs, name, 2400), canon: canonProfile(vaultDocs, name, 900) }));
+  const full = speakers.map((name) => ({ name, comedy: comedyProfile(vaultDocs, name, 2400), canon: canonProfile(vaultDocs, name, 900, speakers) }));
   let trimmed = false;
   const profiles = full
     .map((p) => {

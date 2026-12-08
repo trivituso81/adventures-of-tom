@@ -46,7 +46,7 @@ import {
   formatStateIn,
   numberedLines,
 } from './prompts.js';
-import { buildLensText, lensOverrides } from './lens.js';
+import { buildLensText, lensOverrides, criticLensText } from './lens.js';
 
 const stageName = (id) => {
   const s = STAGES.find((x) => x.id === id);
@@ -235,6 +235,7 @@ export async function runCritic({ api, payload, lines, flags, scene, chapter, ba
     budget,
     flags,
     isProtected,
+    lensText: criticLensText(lensOverrides(lines, isProtected)),
   });
   const sink = usageSink();
   const model = api.polishModelId;

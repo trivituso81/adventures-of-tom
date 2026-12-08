@@ -24606,6 +24606,39 @@
     "text": "Read CLAUDE.md and the card c-ssmapgroups1 in data/board.json. Your first push is the commit board: start c-ssmapgroups1. In tools/script-studio/src/components/StepOutline.jsx the Map Room select lists about 70 maps flat. Add src/lib/mapgroups.js (map id to category and subcategory) and a grouped searchable picker that keeps data-testid edit-map semantics, rebuild script-studio/ with npm run build, run python3 -I tools/script-studio/pipeline_e2e_test.py, ship as ssmapgroups1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "c-ssfixs16",
+   "tag": "ssfixs16",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: Critic lenses, Delta One note, Tom slicer",
+   "next": "Shipped as ssfixs16. Critic sees per-line lens archetypes and returns clean lines unchanged; Tom's profile says seat 1A is a comfort flex; Tom's canon slice no longer picks up TNB. Nothing for Tom.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"Fix three issues exposed by ch1_s16-payload.json: (1) pass Director Lens overrides to the Critic and stop gratuitous rewrites, (2) fix Delta One semantic polarity in Tom's profile, (3) tighten the can\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom said: Fix three issues exposed by ch1_s16-payload.json: (1) pass Director Lens overrides to the Critic and stop gratuitous rewrites, (2) fix Delta One semantic polarity in Tom's profile, (3) tighten the canon-and-characters.md regex slicer for Tom. New card; started in this session, shipped as ssfixs16."
+    }
+   ],
+   "prompt": {
+    "what": "Three Script Studio Stage 4 prompt and profile fixes from one payload.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: three small edits in known files)",
+    "effort": "medium (three small edits)",
+    "text": "Read CLAUDE.md and the card c-ssfixs16 in data/board.json. Your first push is the commit board: start c-ssfixs16. In tools/script-studio/src/lib: pass the per-line lens archetype names and mechanics to the Critic request (critic.js, lens.js criticLensText, runners.js runCritic) and replace the assume-flaws line with the audit-and-return-unchanged rule; fix the Delta One seat 1A line in claude/comedy-bible.md then run tools/script-studio/sync_vault.py; make canonProfile in vault.js match the cast table row on its bold name only and keep a pair note only when everyone it names is present. Test with node tools/script-studio/stage4_test.mjs, rebuild with npm run build, ship as ssfixs16. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [

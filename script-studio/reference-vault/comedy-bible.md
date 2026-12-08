@@ -110,7 +110,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Dry, calm, video-game themed. Exclamation: "That was UNCALLED for!" |
 | Comedy engine | Dry competence in a ridiculous situation. Pedant of small systems (SkyMiles, sourdough hydration, Japanese flashcards, skincare steps). Gamer metaphors. |
-| Real-life lore | Product director. Delta SkyMiles obsession ("2,475 miles" pedantry). Sourdough starter Bready Mercury. Eleven-step skincare. Lie-flat seat 1A. Owns a house. Final Fantasy IV beaten "eleven times" (Lucky Controller). |
+| Real-life lore | Product director. Delta SkyMiles obsession ("2,475 miles" pedantry). Sourdough starter Bready Mercury. Eleven-step skincare. Delta One lie-flat seat 1A is his prized comfort flex: six hours went by fast and he arrived rested, though Aunt Ellie still spots a travel wrinkle. It is NEVER a cramped economy flight or anything that hurts his back. Owns a house. Final Fantasy IV beaten "eleven times" (Lucky Controller). |
 | Blind spots | Process over people. Thinks a spreadsheet solves a family. Wants to be in two places at once (the foil theme, 6.x). |
 | Cadence | Calm declaratives. Short. Trails with "..." on unease. ALL CAPS on exactly one word when truly outraged ("UNCALLED"). Special DEFEND line: "No touching, please." |
 | Stress | Gets quieter and more precise. Over-polite to bystanders who might overhear. |

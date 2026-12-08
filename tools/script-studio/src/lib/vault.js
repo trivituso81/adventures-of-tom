@@ -119,19 +119,33 @@ export function comedyProfile(vaultDocs, name, max = 1700) {
 }
 
 // One speaker's rows from canon-and-characters.md: the cast table row, plus the character notes that name them.
-export function canonProfile(vaultDocs, name, max = 900) {
+// `present` is everyone in the scene's Who & Why. Two guards keep another person's lines out of a profile:
+//   - a cast table row is matched on its bold name only, never on the words in brackets ("**TNB** (Tom B)" is TNB's row, not Tom's);
+//   - a note that opens with several names ("Tom and TNB read as caring...") is a pair note: it is kept only when every one of
+//     those names is present. Without `present` the pair filter is off.
+const NOTE_NAMES = /^\s*-\s+(?:\d{4}-\d\d-\d\d[^:]*:\s*)?(?:RUNNING GAG[^:]*:\s*)?([A-Z][A-Za-z']*(?:\s+(?:and|&)\s+[A-Z][A-Za-z']*)*)/;
+const firstName = (n) => String(n || '').trim().split(/\s+/)[0].replace(/['\u2019]s$/i, '').toLowerCase();
+export function canonProfile(vaultDocs, name, max = 900, present = null) {
   const canon = docText(vaultDocs, 'canon-and-characters.md');
   if (!canon || !String(name || '').trim()) return '';
   const re = nameRegex(name);
   const first = String(name).trim().split(/\s+/)[0];
   const lead = new RegExp(`^\\s*-\\s+(?:\\d{4}-\\d\\d-\\d\\d[^:]*:\\s*)?(?:RUNNING GAG[^:]*:\\s*)?${escapeRegExp(first)}\\b`, 'i');
+  const here = present ? new Set(present.map(firstName)) : null;
   const rows = [];
   const notes = [];
   let inNotes = false;
   for (const ln of canon.split('\n')) {
     if (/^#{1,3}\s/.test(ln)) inNotes = /characters and tone|voice and tone/i.test(ln);
-    if (/^\|\s*\*\*/.test(ln) && re.test(ln.split('|')[1] || '')) rows.push(clip(ln, 420));
-    else if (inNotes && /^\s*-\s/.test(ln) && lead.test(ln)) notes.push(clip(ln, 260));
+    if (/^\|\s*\*\*/.test(ln)) {
+      const cell = ln.split('|')[1] || '';
+      const bold = (cell.match(/\*\*([^*]+)\*\*/) || [])[1] || cell.replace(/\([^)]*\)/g, '');
+      if (re.test(bold)) rows.push(clip(ln, 420));
+    } else if (inNotes && /^\s*-\s/.test(ln) && lead.test(ln)) {
+      const names = ((ln.match(NOTE_NAMES) || [])[1] || '').split(/\s+(?:and|&)\s+/).map(firstName).filter(Boolean);
+      if (here && names.some((n) => n !== firstName(name) && !here.has(n))) continue;
+      notes.push(clip(ln, 260));
+    }
   }
   return clip([...rows, ...notes].join('\n'), max);
 }
