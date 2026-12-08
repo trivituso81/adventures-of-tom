@@ -1,4 +1,11 @@
 [
+{"tag":"candylick","at":"2026-11-30T21:12:48-08:00","what":"Just One Lick's video prompt is rebuilt from the take that passed","card":"c-candylick","theme":"Battle Animations"},
+{"tag":"board-animreset","at":"2026-11-30T20:49:27-08:00","what":"A card for a fresh approach to battle videos; nothing in the game changed","kind":"house","card":"b-board-animreset","theme":"Battle System"},
+{"tag":"b3storyu2","at":"2026-11-30T20:45:14-08:00","what":"The battle screen mock's two Vibe crests are whole and drawn clean","card":"c-b3story-u2","theme":"Battle System"},
+{"tag":"candyfit","at":"2026-11-30T20:43:42-08:00","what":"Rose's Candy Crusher prompts fit their video lengths","card":"c-candyfit","theme":"Battle Animations"},
+{"tag":"candylen","at":"2026-11-30T20:37:17-08:00","what":"Rose's four Candy Crusher videos get the right lengths","card":"c-candylen","theme":"Battle Animations"},
+{"tag":"board-pizzabuildplan","at":"2026-11-30T20:35:39-08:00","what":"Written build instructions for TNB's pizza Vibe, so a smaller model can build it; nothing in the game changed","card":"b-board-pizzabuildplan","theme":"Game Shell","kind":"house"},
+{"tag":"guardhold1","at":"2026-11-30T20:33:30-08:00","what":"Grace's guard holds her crossed arms until the guard ends","card":"c-gracehold1","theme":"Battle Animations"},
 {"tag":"throwstage1","at":"2026-11-30T20:21:54-08:00","what":"NeeDoh Stretch Pass: the toy flies from Grace's hand to the family member, and the result shows on them when it lands","card":"c-throwstage1","theme":"Battle Animations"},
 {"tag":"cutdraft1","at":"2026-11-30T20:03:41-08:00","what":"A cut is part of the animation's draft and plays in the whole move at once; a take can be watched in the whole move before Use this one","card":"c-cutdraft","theme":"Battle Animations"},
 {"tag":"runalways1","at":"2026-11-30T19:35:03-08:00","what":"A family member who crosses to a monster is always drawn running, out and back, and a test fails if it ever glides","card":"c-runalways1","theme":"Battle Animations"},
