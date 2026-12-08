@@ -26018,6 +26018,31 @@
       "why": "",
       "at": "2026-12-08T23:17:00Z",
       "charged": true
+     },
+     "67": {
+      "n": 67,
+      "name": "studio-tom-ho-down-matte",
+      "step": "matte",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab5a800/1sfScrNiFf1Y41l8r0X0e_ecd25826-c20b-48cf-8d2d-d367cf40ee59.webm",
+      "file": "results/batch-03/studio-tom-ho-down-matte.webm",
+      "endpoint": "bria/video/background-removal",
+      "settings": {
+       "background_color": "Transparent",
+       "output_container_and_codec": "webm_vp9",
+       "preserve_audio": false
+      },
+      "charge": 0.2275,
+      "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-08T23:17:17Z",
+      "charged": true
      }
     }
    },
