@@ -36,7 +36,10 @@ export function mergeHostedDefaults(vaultDocs, hosted) {
     const doc = next[idx];
     const untouched = doc.content === doc.uploadedContent;
     // Saves made before `source` existed: the two built docs carry the builder's signature, so an untouched copy is known to be hosted.
-    const hostedCopy = doc.source === 'hosted' || (!doc.source && untouched && String(doc.content || '').includes(SYNC_SIGNATURE));
+    // The five straight copies carry no signature: an untouched copy that opens with the hosted file's first line is also the hosted
+    // copy (a browser that saved before `source` existed kept an old comedy bible forever, so rows added later never reached it).
+    const firstLine = (t) => String(t || '').trim().split('\n', 1)[0].trim();
+    const hostedCopy = doc.source === 'hosted' || (!doc.source && untouched && (String(doc.content || '').includes(SYNC_SIGNATURE) || (firstLine(doc.content) !== '' && firstLine(doc.content) === firstLine(text))));
     if (!doc.content || !doc.content.trim()) {
       next[idx] = { ...doc, content: text, uploadedContent: text, inject: true, source: 'hosted' };
     } else if (hostedCopy && untouched) {

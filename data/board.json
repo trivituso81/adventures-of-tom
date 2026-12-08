@@ -25468,7 +25468,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: beat isolation, map from card, vault refresh",
-   "next": "In progress: Beat Isolation Rule in Stage 2 and 3, map from the beat card, and a stale comedy bible in the browser.",
+   "next": "Shipped as ssbeatiso1. Tom: Reference Library > Sync Hosted Defaults, then Regenerate Row on ch1_s16, ch1Goal, ch1Theft, ch1Spot (and Stage 3 for them), then Draft Scene on ch1_s16.",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],

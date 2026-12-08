@@ -925,5 +925,32 @@ console.log('\n# Chapter Ending Cutscene hands silent facts to the next chapter'
   check(PR.formatPrior(auto).includes('Tom has not read the text yet'), 'the next chapter\'s prompts carry the facts as already-revealed facts');
 }
 
+console.log('\n# Beat isolation and the hosted vault refresh');
+{
+  const mp = [['taxi', 'Taxi Office'], ['town', 'The Square'], ['grands', 'Grandparents house'], ['row', 'Rivituso Row']].map(([id, name]) => ({ id, name, chapters: [] }));
+  const b1 = { header: 'Tom Arrives', bullets: ['Outside the Long Island Taxi Co. office (taxi), Tom stretches after his 6-hour Delta One flight.'], joins: [] };
+  const r1 = RUN.isolateRow({ mapId: 'town', who: [{ name: 'Tom' }], newFacts: ['The nieces who were waiting for Tom are Grace and Rose.', 'Tom flew Delta One.'] }, b1, mp, 'Tom (solo)');
+  check(r1.mapId === 'taxi', 'an id in the card\'s opening clause sets the Map Room (taxi, not town)');
+  check(r1.newFacts.length === 1 && r1.newFacts[0] === 'Tom flew Delta One.' && r1.droppedFacts === 1, 'a new fact naming Grace and Rose, who this card never mentions, is dropped');
+  const b3 = { header: "Grace's List", bullets: ['Grace reads her written list. #2: muffins wait. Both girls walk with Tom toward Rivituso Row (row).'], joins: [] };
+  check(RUN.isolateRow({ mapId: 'town', newFacts: [] }, b3, mp, '').mapId === 'town', 'an id later in the card is a destination, not the room');
+  const b5 = { header: 'Kitchen', bullets: ["In Deedee and Boppy's kitchen (grands, door RIVITUSO), Rose hops off."], joins: [] };
+  check(RUN.isolateRow({ mapId: 'row', newFacts: ['Rose licked a muffin.'] }, b5, mp, 'Tom, Grace').mapId === 'grands', 'an id followed by a door note still resolves');
+  check(RUN.isolateRow({ mapId: 'row', newFacts: ['Grace joins.'] }, b5, mp, 'Tom, Grace').newFacts.length === 1, 'a name already in the party or story is kept');
+  check(RUN.isolateRow({ mapId: 'x' }, { header: 'h', bullets: ['In the void (nowhere), Tom waits.'] }, mp, '').mapId === 'x', 'an id that is not a playable map is ignored');
+  check(/BEAT ISOLATION RULE/.test(PR.buildOutlinePrompt({ chapter: chapterWith(2), prior: P.priorOf(chapterWith(2)), maps: mp, facts: 'f' })), 'Stage 2 (outline) carries the Beat Isolation Rule');
+  const ch2f = P.applyOutline(P.approveStage(chapterWith(2), 'break'), [row(1), row(2)], maps);
+  check(/BEAT ISOLATION RULE/.test(PR.buildRowPrompt({ chapter: ch2f, sceneIndex: 0, beat: ch2f.pipeline.beats[0], state: P.chainStates(ch2f, P.priorOf(ch2f))[0], nextScene: ch2f.scenes[1], maps: mp, facts: 'f' })), 'Stage 2 (Regenerate Row) carries it');
+  check(/BEAT ISOLATION RULE/.test(PR.buildFunctionalPrompt({ chapter: ch2f, states: P.chainStates(ch2f, P.priorOf(ch2f)) })), 'Stage 3 carries it');
+  // hosted vault: an old browser copy with no `source` that is untouched follows the hosted file
+  const old = [{ name: 'comedy-bible.md', content: '# Comedy Bible\nold rows', uploadedContent: '# Comedy Bible\nold rows', inject: true }];
+  const merged = V.mergeHostedDefaults(old, { 'comedy-bible.md': '# Comedy Bible\nnew rows with Attitude polarity' });
+  check(/Attitude polarity/.test(merged.find((d) => d.name === 'comedy-bible.md').content), 'an untouched old copy of a straight-copy doc is refreshed from the hosted file');
+  const edited = [{ name: 'comedy-bible.md', content: '# Comedy Bible\nmy own edit', uploadedContent: '# Comedy Bible\nold rows', inject: true }];
+  check(/my own edit/.test(V.mergeHostedDefaults(edited, { 'comedy-bible.md': '# Comedy Bible\nnew' }).find((d) => d.name === 'comedy-bible.md').content), 'an edited doc is never overwritten');
+  const other = [{ name: 'comedy-bible.md', content: '# My notes\nsomething', uploadedContent: '# My notes\nsomething', inject: true }];
+  check(/something/.test(V.mergeHostedDefaults(other, { 'comedy-bible.md': '# Comedy Bible\nnew' }).find((d) => d.name === 'comedy-bible.md').content), 'an upload with another opening line is left alone');
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

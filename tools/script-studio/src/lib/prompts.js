@@ -214,6 +214,8 @@ const ROW_RULES = [
   '- newFacts: the facts this row establishes on screen (short plain statements; an empty list when it establishes none). Never list a fact that is already known.',
   '- leaves: party members who leave the party at the end of this row (usually an empty list).',
   '- No in-transit rows (airplane, flight attendant, airport terminal, routine cab ride). Nobody appears in a room the state says they are not in without a reason.',
+  '- BEAT ISOLATION RULE: who, newFacts and every other field of a row come ONLY from THIS beat card, the state carried in, and a natural spoken wayfinding cue (only when wayfinding changes the map). Never read ahead into the next beat card to pre-announce off-screen characters or later events in this row. A character the beat card does not mention is not in "who" and not in newFacts unless they are already in the party carried in. Never list a fact that would make a solo speaker name off-screen people out loud to empty air.',
+  '- MAP FROM THE CARD: when the card\'s opening clause names its room with an id in parentheses (for example "Outside the Long Island Taxi Co. office (taxi)", or "In Deedee and Boppy\'s kitchen (grands, door RIVITUSO)"), that id is the mapId, copied exactly. A parenthesised id later in the card (a place the party walks toward) is a destination: it goes in wayfinding, not mapId.',
   '- The HARD WORLD-STATE FACTS are locks.',
 ];
 
@@ -289,6 +291,7 @@ export function buildFunctionalPrompt({ chapter, states, only = null }) {
     '- Exactly ONE plain-English sentence per scene.',
     '- Say strictly what the conversation ACCOMPLISHES: who learns, decides, gives, joins or is sent where. Not how it is said.',
     '- ZERO dialogue, ZERO jokes, ZERO quotation marks, ZERO formatting tags or labels.',
+    '- BEAT ISOLATION RULE: the sentence may only accomplish what THIS scene\'s SINGLE BEAT says (plus a natural spoken wayfinding cue only when WAYFINDING changes map destinations). Never peek ahead into another scene to pre-announce off-screen characters or later events, and never make a solo speaker name off-screen people to empty air. If a NEW FACTS line names a character or event the SINGLE BEAT does not mention, ignore that line.',
     '- Use the sceneNumber shown for each scene. One entry per scene listed, none skipped.',
     '',
     block('LOCKED SCENE LEDGER (STAGE 2)', rows),

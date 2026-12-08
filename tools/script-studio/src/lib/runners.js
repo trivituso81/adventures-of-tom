@@ -117,6 +117,27 @@ function fixMapId(row, maps) {
   return { ...row, mapId: hit ? hit.id : raw };
 }
 
+const CAST_NAMES = ['Tom', 'TNB', 'Grace', 'Rose', 'Amy', 'Justin', 'Deedee', 'Boppy', 'Olivia', 'Michael', 'Lachlan', 'Isla', 'Nara', 'Jojo', 'Ellie', 'Bobby', 'Ilan', 'Pip', 'Moss', 'Dot', 'Sal', 'Bernadette'];
+const hasName = (text, name) => new RegExp(`\\b${name}\\b`, 'i').test(String(text || ''));
+
+// Beat isolation, in code: a row's own fields come from its own card. (1) The room named in the card's opening clause
+// ("Outside the Long Island Taxi Co. office (taxi)") is the Map Room when it is a playable id. (2) A new fact that names a
+// cast member the card does not mention, who is not already in the party or the story so far, was read from another card
+// and is dropped.
+export function isolateRow(row, beat, maps, known = '') {
+  const out = { ...row };
+  const first = (Array.isArray(beat?.bullets) ? beat.bullets[0] : beat?.text) || '';
+  const m = String(first).match(/^\s*(?:Outside|Inside|In|At|By|On|Near)\b[^()]*\(\s*([A-Za-z0-9_-]+)\s*(?:,[^)]*)?\)/);
+  if (m && maps.some((x) => x.id === m[1])) out.mapId = m[1];
+  const own = `${beat?.header || ''} ${(beat?.bullets || []).join(' ')} ${(beat?.joins || []).join(' ')} ${known}`;
+  if (Array.isArray(out.newFacts)) {
+    const keep = out.newFacts.filter((f) => !CAST_NAMES.some((n) => hasName(f, n) && !hasName(own, n)));
+    out.droppedFacts = out.newFacts.length - keep.length;
+    out.newFacts = keep;
+  }
+  return out;
+}
+
 export async function runOutline({ api, vaultDocs, chapters, chapter }) {
   requireMandatoryDocs(vaultDocs);
   requireGate(chapter, 'outline');
@@ -134,7 +155,15 @@ export async function runOutline({ api, vaultDocs, chapters, chapter }) {
   if (new Set(nums).size === rows.length && nums.every((n) => n >= 1 && n <= rows.length)) {
     rows = [...rows].sort((a, b) => Number(a.beatNumber) - Number(b.beatNumber));
   }
-  return { rows: rows.map((row) => fixMapId(row, maps)), maps };
+  const seen = [String(prior?.party || ''), String(prior?.known || '')];
+  return {
+    rows: rows.map((row, i) => {
+      const fixed = isolateRow(fixMapId(row, maps), beats[i], maps, seen.join(' '));
+      seen.push(...(Array.isArray(fixed.who) ? fixed.who.map((w) => (typeof w === 'string' ? w : w?.name || '')) : []));
+      return fixed;
+    }),
+    maps,
+  };
 }
 
 export async function runRow({ api, vaultDocs, chapter, sceneKey }) {
@@ -147,7 +176,8 @@ export async function runRow({ api, vaultDocs, chapter, sceneKey }) {
   const states = chainStates(chapter, priorOf(chapter));
   const prompt = buildRowPrompt({ chapter, sceneIndex: index, beat, state: states[index], nextScene: chapter.scenes[index + 1], maps, facts: worldFacts(vaultDocs) });
   const row = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: ROW_SCHEMA, temperature: 0.3 });
-  return { beatId: beat.id, row: fixMapId(row || {}, maps), maps };
+  const inState = states[index]?.in || {};
+  return { beatId: beat.id, row: isolateRow(fixMapId(row || {}, maps), beat, maps, `${(inState.party || []).join(' ')} ${(inState.known || []).join(' ')}`), maps };
 }
 
 // ---------------------------------------------------------------------------
