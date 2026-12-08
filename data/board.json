@@ -22471,7 +22471,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22659,6 +22659,11 @@
     {
      "d": "2026-12-08",
      "t": "Tom (00:13): \"You can also use Fal.ain connector as well, whatever will get you better results\". Part shipped (polish6check2x): 12 pictures passed two fresh critics on fal and filed: cb-S, cc-B, cc-B2, cc-Ctalk, ho-S, ho-A, ho-Aopen, ct-S, ct-A (a real Switch controller), sg-S, sg-B, sg-Bopen. Stopped: ho-B (ten tries, the arm wraps round the Game Boy) and sg-A (critics split on the eyes six times). Clip prompts ct-up, ct-slip, sg-pivot, sg-stow, ho-up, ho-slam matched to the new pictures. 18 of 22 clips have both pictures. No longer waits on Buzzy (t-polish6-fix7 retired)."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-08T16:20:36.541Z"
     }
    ],
    "chat": {
