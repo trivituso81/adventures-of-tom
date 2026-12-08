@@ -10193,7 +10193,7 @@
    "id": "c-bobby-kit",
    "tag": "bobbykit1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Characters",
    "night": false,
    "title": "Design Bobby's three Vibes and 18 moves",
@@ -10201,9 +10201,9 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-08",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukH11K2wA1erNzRtGtB",
+    "url": "https://claude.ai/code/session_01RXeukCZeCwwG2Z9XvH7KHu",
     "opening": "\"I approve full repo access for: Read CLAUDE.md (the sections Designing a move, Battle Guide pushes skip the full game test...\""
    },
    "history": [
@@ -10240,6 +10240,10 @@
     {
      "d": "2026-12-05",
      "t": "Stuck twice: The rescue started 2:03 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-bobby-kit)."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Back in progress in its first conversation: Tom is designing the kit there (12-04 to 12-08). Vibes now Out of Office (Guard), Weekend Golfer (Striker), Fun Dad (Tempo, replaces Family Man, Tom 12-08: every move features Baby Bobby, 3, or Genevieve, 1). Waiting on his go for the full kit."
     }
    ],
    "prompt": {
@@ -10259,7 +10263,6 @@
     "prev": "https://claude.ai/code/session_01RXeukCZeCwwG2Z9XvH7KHu"
    },
    "started_at": "2026-12-05T10:03:47+00:00",
-   "waiting_on": "tom",
    "thread": "cast-bobby"
   },
   {
@@ -14928,7 +14931,7 @@
   {
    "id": "t-stuck-bobby-kit",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Characters",
    "ask": "unstick",
    "unstick": {
@@ -14948,11 +14951,16 @@
     {
      "d": "2026-12-05",
      "t": "Added by board-sync: card c-bobby-kit stalled after its rescue"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Not needed: c-bobby-kit is active again in its first conversation."
     }
    ],
    "created": "2026-12-05",
-   "changed": "2026-12-05",
-   "thread": "cast-bobby"
+   "changed": "2026-12-08",
+   "thread": "cast-bobby",
+   "done": "2026-12-08"
   },
   {
    "id": "c-musicfight1",
