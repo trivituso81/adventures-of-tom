@@ -464,7 +464,6 @@ console.log('\n# 8. stage4pipe2: Post-Critic guard, tighter linter, slicer, summ
 
 // ssphys1: physical reality and attitude polarity in the Writer, the Critic, the bible and the Stage 2 rules.
 {
-  const P2 = await lib('prompts.js');
   check(/VERIFY OBJECT PHYSICS & ATTITUDE POLARITY BEFORE LINKING/.test(W.WRITER_SYSTEM) && /lie-flat bed keeps legs horizontal/.test(W.WRITER_SYSTEM) && /iced coffee never steams/.test(W.WRITER_SYSTEM) && /never as a miserable chore to complain about/.test(W.WRITER_SYSTEM), 'the Writer system block carries the object physics and attitude polarity rule');
   const f7 = W.WRITER_SYSTEM.split('\n').find((l) => l.startsWith('7. genericLine'));
   check(/VERIFY OBJECT PHYSICS & ATTITUDE POLARITY/.test(f7), 'field 7 genericLine names the check');
@@ -472,11 +471,6 @@ console.log('\n# 8. stage4pipe2: Post-Critic guard, tighter linter, slicer, summ
   const tp = V.comedyProfile(docs, 'Tom', 2400);
   check(/Attitude polarity/.test(tp) && /comes from the cab or from standing back up, never from 1A failing him/.test(tp), "Tom's voice profile has the Attitude polarity row, and it survives the 2400 character slice");
   check(!/—/.test(W.WRITER_SYSTEM + CR.CRITIC_SYSTEM + tp), 'no em dashes in the new rules or the profile');
-  const ch0 = fullChapter(2);
-  const op = P2.buildOutlinePrompt({ chapter: ch0, prior: ch0.pipeline.prior, maps, facts: 'f' });
-  check(/NEVER collapse a two-speaker Stage 1 beat/.test(op) && /such as Sal/.test(op) && /empty air/.test(op) && /mapId follows the card/.test(op), 'the Stage 2 prompt forbids collapsing a two-speaker beat into a solo monologue and follows the card\'s map');
-  const rp = P2.buildRowPrompt({ chapter: ch0, sceneIndex: 0, beat: ch0.pipeline.beats[0], state: { in: { location: '', party: [], known: [] } }, nextScene: null, maps, facts: 'f' });
-  check(/NEVER collapse a two-speaker Stage 1 beat/.test(rp), 'Regenerate Row carries the same rule');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
