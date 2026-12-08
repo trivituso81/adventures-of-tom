@@ -24399,7 +24399,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: set the GitHub token in API Settings",
-   "next": "Adding a GitHub token box to Script Studio's API Settings so the cloud copy can sync without visiting the Art Library first.",
+   "next": "Shipped as sstoken1. Script Studio > API Settings > GitHub Token (cloud copy): paste the token, press Save, and the cloud copy starts syncing at once. The Cloud chip opens that box when it says no GitHub token. Nothing for Tom except pasting the token once per device.",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],
@@ -24412,6 +24412,10 @@
     {
      "d": "2026-12-08",
      "t": "Tom asked: \"I approve full repo access for you to implement a way to set the GitHub token in script studio\". New card; started."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Shipped as sstoken1: GitHub token box in Script Studio API Settings, saved under the Art Library's key, sync starts without a reload."
     }
    ],
    "prompt": {

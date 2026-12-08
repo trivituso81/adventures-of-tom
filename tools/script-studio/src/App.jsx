@@ -67,7 +67,7 @@ import FunctionalPass from './components/FunctionalPass.jsx';
 import ScriptDraft from './components/ScriptDraft.jsx';
 import PolishQA from './components/PolishQA.jsx';
 
-import { PUSH_DELAY_MS, snapshotOf, hashOf, isFresh, loadCloud, saveCloud, deviceName, readRemote, writeRemote, decideOnOpen, statusText } from './lib/cloudsync.js';
+import { PUSH_DELAY_MS, snapshotOf, hashOf, isFresh, loadCloud, saveCloud, deviceName, readRemote, writeRemote, decideOnOpen, statusText, readToken, writeToken } from './lib/cloudsync.js';
 import { normalizeChaptersOnLoad } from './lib/storage.js';
 import StageWorkspace, { CopyBtn } from './components/StageRead.jsx';
 import { toText, chapterScript } from './lib/readtext.js';
@@ -130,6 +130,9 @@ export default function App() {
   const [cloudClash, setCloudClash] = useState(null);
   const cloudBusy = useRef(false);
   const cloudReady = useRef(false);
+  const [cloudKick, setCloudKick] = useState(0);
+  const [tokenDraft, setTokenDraft] = useState('');
+  const [hasToken, setHasToken] = useState(() => !!readToken());
   const snapHash = useMemo(() => hashOf(JSON.stringify(snapshotOf(state))), [state.chapters, state.auditReports, state.activeChapterId]);
 
   const applyRemote = (remote) => {
@@ -207,7 +210,34 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [cloudKick]);
+
+  // API Settings: keep the GitHub token on this device and start (or stop) the cloud copy at once.
+  const saveGithubToken = () => {
+    const v = tokenDraft.trim();
+    if (!v) return;
+    if (!writeToken(v)) {
+      showToast('This browser would not keep the GitHub token (private or restricted storage).');
+      return;
+    }
+    setTokenDraft('');
+    setHasToken(true);
+    cloudReady.current = false;
+    setCloudClash(null);
+    setCloudStatus('checking');
+    setCloudKick((k) => k + 1);
+    showToast('GitHub token saved on this device. Checking the cloud copy.');
+  };
+  const clearGithubToken = () => {
+    writeToken('');
+    setHasToken(false);
+    setTokenDraft('');
+    cloudReady.current = false;
+    setCloudClash(null);
+    setCloudStatus('off');
+    setCloudKick((k) => k + 1);
+    showToast('GitHub token removed from this device. The cloud copy is off here.');
+  };
 
   // After edits stop for a few seconds, save. Paused while a clash waits for a choice.
   useEffect(() => {
@@ -905,14 +935,16 @@ export default function App() {
               ))}
             </select>
           </div>
-          <span
+          <button
+            type="button"
+            onClick={() => (cloudStatus === 'off' || cloudStatus === 'error') && setSettingsOpen(true)}
             data-testid="cloud-chip"
             data-status={cloudStatus}
-            title={cloudStatus === 'off' ? 'Open ADMIN > Art Library > Setup and save the GitHub token once on this device. Script Studio then syncs by itself.' : cloudStatus === 'conflict' ? 'The cloud has progress this browser has not seen.' : 'Your script is kept in the cloud on the studio branch of the repo.'}
-            className={`hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium border ${cloudStatus === 'conflict' ? 'text-amber-300 border-amber-500/50 bg-amber-500/10' : cloudStatus === 'error' ? 'text-rose-300 border-rose-500/40' : cloudStatus === 'saved' ? 'text-emerald-300 border-emerald-500/30' : 'text-slate-400 border-slate-800'}`}
+            title={cloudStatus === 'off' ? 'Open API Settings and paste the GitHub token once on this device. Script Studio then syncs by itself.' : cloudStatus === 'conflict' ? 'The cloud has progress this browser has not seen.' : 'Your script is kept in the cloud on the studio branch of the repo.'}
+            className={`hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium border ${cloudStatus === 'off' || cloudStatus === 'error' ? 'cursor-pointer hover:bg-slate-800/60' : 'cursor-default'} ${cloudStatus === 'conflict' ? 'text-amber-300 border-amber-500/50 bg-amber-500/10' : cloudStatus === 'error' ? 'text-rose-300 border-rose-500/40' : cloudStatus === 'saved' ? 'text-emerald-300 border-emerald-500/30' : 'text-slate-400 border-slate-800'}`}
           >
             {statusText(cloudStatus, cloudWhen) || 'Cloud: ready'}
-          </span>
+          </button>
           <nav className="flex items-center gap-0.5 shrink-0" aria-label="Utilities">
             {NAV.map((n) => {
               const Icon = n.icon;
@@ -1866,6 +1898,46 @@ export default function App() {
                 </div>
               ))}
               <p className="text-[11px] text-slate-500 -mt-3">Keys stay in this browser only. Each model below can use a different provider.</p>
+
+              <div data-testid="gh-token-box">
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1.5">
+                  GitHub Token (cloud copy) <span className="normal-case tracking-normal text-slate-500">{hasToken ? '- saved on this device' : '- not set'}</span>
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type={showApiKey ? 'text' : 'password'}
+                    value={tokenDraft}
+                    data-testid="gh-token"
+                    onChange={(e) => setTokenDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') saveGithubToken();
+                    }}
+                    placeholder={hasToken ? 'Paste a new token to replace it' : 'github_pat_... or ghp_...'}
+                    autoComplete="off"
+                    className="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={saveGithubToken}
+                    disabled={!tokenDraft.trim()}
+                    data-testid="gh-token-save"
+                    className="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-40 disabled:hover:bg-indigo-600"
+                  >
+                    Save
+                  </button>
+                  {hasToken && (
+                    <button
+                      type="button"
+                      onClick={clearGithubToken}
+                      data-testid="gh-token-clear"
+                      className="px-3 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1.5">Needs write access to the repo's contents. It stays in this browser (the Art Library uses the same one) and is never in the project export. Saving it turns the cloud copy on right away.</p>
+              </div>
 
               <div className="space-y-2">
                 <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">

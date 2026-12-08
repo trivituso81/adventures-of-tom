@@ -1,3 +1,7 @@
+## sstoken1 (2026-12-08): Script Studio has a GitHub token box in API Settings
+
+Card c-sstoken1. Tom: "I approve full repo access for you to implement a way to set the GitHub token in script studio". API Settings now has GitHub Token (cloud copy): paste it, press Save (or Enter), and the cloud copy turns on at once with no reload; Clear removes it and turns the cloud copy off. It is saved under `aot-gh-token`, the Art Library's own key, so one box serves both pages, and it is never part of the saved or exported project. The Cloud chip says "no GitHub token" and now opens API Settings when clicked (also on a sync error). Tests: `python3 -I tools/script-studio/cloud_e2e_test.py` (section 6 is new: chip off, box opens, Save keeps the key and pulls the cloud copy, Clear turns it off), `pipeline_e2e_test.py` and `pipeline_test.mjs` still pass; looked at API Settings at 951 x 648 and 390 x 844. Game files untouched, so the full game test was not run.
+
 ## nightclean-1208 (2026-12-08): night cleanup, bucket C: one-off story moved out of the working agreement
 
 CLAUDE.md lost one line (the story of the first Boop prompt under "Fix a miss with the smallest change"; the rule stays). Text that left, kept here:
