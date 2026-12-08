@@ -24389,12 +24389,12 @@
   },
   {
    "id": "c-itemspanel1",
-   "tag": "itemspanel1",
+   "tag": "itemspanel2",
    "lane": "claude",
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle Items: compact glass panel with a targeting step",
-   "next": "Built and tested: the Items panel (browse with tabs, two columns, overflow scrolling, description strip) and the targeting step on the real party cards and enemy plates. Judging the look and touch feel is Tom's card t-itemspanel1.",
+   "next": "Revised after Tom's feedback (larger tiles, panel sized to the bag). Judging the look and touch feel again is Tom's card t-itemspanel1.",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],
@@ -24423,6 +24423,10 @@
     {
      "d": "2026-12-08",
      "t": "Built: engine/b3-items.js and b3-items.css replace the radial Items screen (purged from b3-radial.js and its CSS); tools/itemspanel_test.py (I1 to I10 at 951 x 648 and 1440 x 900) passes; radial, battlecmd and b3 checks pass. Not matched: no dedicated Pep icon (buff icon on an orange block, TODO in b3-items.js)."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Feedback on t-itemspanel1, Tom (12-08 09:00): \"It's not really matching the design - eg I think the item tiles could be larger - it's hard to tap them on a phone\". Revised (itemspanel2): rows drawn 1.3 times larger (about 47 px tall, one every 48 px, so each tap box is 48), 5 whole rows show, a small bag gets a panel just tall enough for its rows (no empty glass), bigger tabs and Use button."
     }
    ],
    "thread": "scr-deck",
@@ -24474,7 +24478,7 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "next": "Open a fight (Battle Lab > SOLO, or any story fight) in landscape on the Duo or your desktop, then tap Items. You should see ONE dark glass panel: Back chip, tabs (All, Heal, Pep, Wake Up, Boost, Throw) with counts, two columns of item rows, and a strip at the bottom with the item name, TARGET, WAIT and a Use button. Tap a heal item twice (focus, then pick): the panel folds into a chip at the top and every family card that can take it shows a gold ring, a 'Tap to use' tag and the new HP; tap one to use it. Judge the look, the fade and scroll of a long bag, and how the taps feel. Report anything off with the REPORT tab.",
+   "next": "Open a fight (Battle Lab > SOLO, or any story fight) in landscape on the Duo or your desktop, then tap Items. You should see ONE dark glass panel: Back chip, tabs (All, Heal, Pep, Wake Up, Boost, Throw) with counts, two columns of item rows, and a strip at the bottom with the item name, TARGET, WAIT and a Use button. Tap a heal item twice (focus, then pick): the panel folds into a chip at the top and every family card that can take it shows a gold ring, a 'Tap to use' tag and the new HP; tap one to use it. Judge the look, the fade and scroll of a long bag, and how the taps feel. Report anything off with the REPORT tab. (itemspanel2: rows are now about 30 percent larger and the panel is only as tall as your bag needs.)",
    "blocks": [],
    "created": "2026-12-08",
    "changed": "2026-12-08",
@@ -24483,6 +24487,10 @@
     {
      "d": "2026-12-08",
      "t": "Added by c-itemspanel1: the one look-and-feel check for the new Items panel; every yes or no fact is tested by tools/itemspanel_test.py."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Your note: \"tiles could be larger, hard to tap on a phone\". itemspanel2 enlarged the rows and fitted the panel to the bag; look again on your phone."
     }
    ],
    "first": "Wait until card c-itemspanel1 has shipped (this card then moves to Up next by itself)."

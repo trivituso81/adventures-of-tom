@@ -140,14 +140,14 @@ def run(pg, name, w, h):
     for _ in range(14): key(pg, 'ArrowDown'); pg.wait_for_timeout(50)
     pg.wait_for_timeout(350); v = pg.evaluate(LOOK); shot(pg, name, 'overflow-mid')
     foc = [r for r in v['rows'] if r['hi']][0]
-    inside = foc['y'] >= v['view']['y'] + 36 * v['z'] - 2 and foc['b'] <= v['view']['b'] - 36 * v['z'] + 2
-    check(v['sc'] % 36 == 0 and v['sc'] > k0 and inside, f'{name} I4: arrow keys scroll whole rows and the focused row is whole, clear of both fades (sc {v["sc"]})')
+    inside = foc['y'] >= v['view']['y'] + 34 * v["z"] - 2 and foc['b'] <= v['view']['b'] - 34 * v["z"] + 2
+    check(v["sc"] % 48 == 0 and v['sc'] > k0 and inside, f'{name} I4: arrow keys scroll whole rows and the focused row is whole, clear of both fades (sc {v["sc"]})')
     check(len(v['chev']) == 2 and 'ftb' in v['vcls'] and abs(v['panel']['h'] - v0['panel']['h']) < 1 and abs(v['tabs'][0]['r']['y'] - v0['tabs'][0]['r']['y']) < 1, f'{name} I4: in the middle both chevrons show, the panel and its tabs have not moved')
     sc1 = v['sc']; key(pg, 'ArrowRight'); key(pg, 'ArrowLeft'); pg.wait_for_timeout(250)
     check(pg.evaluate("()=>B3IT.sc") == sc1, f'{name} I4: moving between columns never scrolls')
     pg.evaluate("()=>{ const ch=document.querySelector('#b3-itp .chv.dn'); }");
     pg.mouse.move(w / 2, h / 2); pg.mouse.wheel(0, 120); pg.wait_for_timeout(350)
-    check(pg.evaluate("()=>B3IT.sc") == sc1 + 36 or pg.evaluate("()=>B3IT.sc") == sc1, f'{name} I4: the mouse wheel moves one row per notch ({sc1} to {pg.evaluate("()=>B3IT.sc")})')
+    check(pg.evaluate("()=>B3IT.sc") == sc1 + 48 or pg.evaluate("()=>B3IT.sc") == sc1, f'{name} I4: the mouse wheel moves one row per notch ({sc1} to {pg.evaluate("()=>B3IT.sc")})')
     pg.evaluate("()=>b3itSetTab('heal')"); pg.wait_for_timeout(250)
     check(pg.evaluate("()=>B3IT.sc") == 0, f'{name} I4: a tab switch resets the scroll')
     pg.evaluate("()=>b3itSetTab('all')"); pg.evaluate("()=>{ const L=b3itList('all'); b3Select(L[30].i); b3itReveal(30,L.length); b3Render(); }"); pg.wait_for_timeout(300)
@@ -168,7 +168,7 @@ def run(pg, name, w, h):
     vb = pg.evaluate(LOOK); r = vb['rows'][4]; x0, y0 = r['x'] + 60, r['y'] + 10
     pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(x0, y0 - 60, steps=6); pg.mouse.move(x0, y0 - 160, steps=6); pg.mouse.up(); pg.wait_for_timeout(500)
     check(pg.evaluate("()=>B3IT.sc") > sc_before and pg.evaluate(BAG) == bag0 and pg.evaluate("()=>B3IT.stage==='browse'"), f'{name} I8: a drag scrolls to a row boundary and never picks ({sc_before} to {pg.evaluate("()=>B3IT.sc")})')
-    v = pg.evaluate(LOOK); check(v['sc'] % 36 == 0, f'{name} I8: the drag settled on a row boundary ({v["sc"]})')
+    v = pg.evaluate(LOOK); check(v["sc"] % 48 == 0, f'{name} I8: the drag settled on a row boundary ({v["sc"]})')
     pg.evaluate("()=>{ B3IT.sc=0; B3IT.prevSc=null; b3Render(); }"); pg.wait_for_timeout(300)
     # mouse hover focuses
     v = pg.evaluate(LOOK); r = [q for q in v['rows'] if q['y'] > v['view']['y'] + 40 * v['z'] and q['b'] < v['view']['b'] - 40 * v['z'] and not q['hi']][3]; pg.mouse.move(r['x'] + r['w'] / 2, r['y'] + r['h'] / 2); pg.wait_for_timeout(200)

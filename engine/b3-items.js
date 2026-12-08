@@ -17,7 +17,9 @@
 const B3IT={tab:'all',stage:'browse',sc:0,prevSc:null,last:null,drag:null,wheelAt:0,tgtIdx:null};
 // Sizes in design px (1x of the kit). A row is the kit's 230 x 36 canvas; its visible tile is 224 x 28 inside it. The row pitch is 36, and a row's hit box is 44 high (the
 // boxes overlap by 4 px and a tap goes to the nearest row). The viewport shows VR whole rows with half a row of peek above and below (PEEK px each).
-const B3IT_L={RW:230,RH:36,P:36,CW:272,CGAP:10,PADX:22,PADT:8,TABH:44,GAPV:6,VR:7,PEEK:36,STRIPH:56,PADB:10};
+// itemspanel2 (Tom 12-08: "the item tiles could be larger, it's hard to tap them on a phone"): rows are drawn at S = 1.3 times the kit (a tile about 47 high), one row every P = 48 px, so a row's tap box is
+// the whole 48 and rows never overlap; 5 whole rows show; a small bag gets a panel just tall enough for its rows.
+const B3IT_L={RW:230,RH:36,S:1.3,P:48,CW:326,CGAP:10,PADX:20,PADT:8,TABH:46,GAPV:6,VR:5,PEEK:34,STRIPH:62,PADB:10};
 const B3IT_C={cream:'#F1E7CF',off:'#B9B9B9',gold:'#C9A24A',goldB:'#D9B25A',navy:'#22305A',text:'#F3E6C8',muted:'#A9A39A',ring:'#E2BC62',
   heal:'#3E8E4E',dmg:'#C0392B',debuff:'#7A3E8E',buff:'#2A9D8F',pep:'#E0852B',offFx:'#8F8F8F'};
 const B3IT_W={all:'All',back:'Back',use:'Use',useAll:'Use on everyone',tTgt:'TARGET',tWait:'WAIT',tDur:'DURATION',one:'One ally',foe:'One enemy',every:'Everyone',quick:'Quick',normal:'Normal',
@@ -102,6 +104,8 @@ function b3itStart() {
   B3.sel=pick.i; b3AimDefault(pick.x); b3itReveal(L.indexOf(pick),L.length);
 }
 const b3itRows=n=>Math.ceil(n/2);
+const b3itOver=()=>b3itRows(b3itEntries().length)>B3IT_L.VR;   // the panel's size follows the bag (the All tab), so it never changes between tabs
+const b3itBase=()=>b3itOver()?B3IT_L.PEEK:5;   // where the first row sits in the viewport
 const b3itMaxK=n=>Math.max(0,b3itRows(n)-B3IT_L.VR);
 const b3itK=()=>Math.round(B3IT.sc/B3IT_L.P);
 // Bring grid position p into the whole rows of the viewport, moving by whole rows only.
@@ -260,7 +264,7 @@ function b3itEl() {
   return el;
 }
 function b3itGeo(g) {
-  const L=B3IT_L,W=L.PADX*2+L.CW*2+L.CGAP,vh=L.VR*L.P+2*L.PEEK,H=L.PADT+L.TABH+L.GAPV+vh+L.GAPV+L.STRIPH+L.PADB;
+  const L=B3IT_L,W=L.PADX*2+L.CW*2+L.CGAP,vh=b3itOver()?L.VR*L.P+2*L.PEEK:Math.max(1,b3itRows(b3itEntries().length))*L.P+10,H=L.PADT+L.TABH+L.GAPV+vh+L.GAPV+L.STRIPH+L.PADB;
   let left=(g.W-W)/2; const fam=Object.values(b3StoryFamBoxes(g)); if(fam.length) left=Math.min(left,Math.min(...fam.map(f=>f.x))-14-W);
   return {W,H,vh,left:Math.max(10,left),top:g.TB+8,vtop:L.PADT+L.TABH+L.GAPV};
 }
@@ -268,7 +272,7 @@ const b3itTag=(cls,html)=>'<i class="'+cls+'"></i>'+(html||'');
 function b3itIcon(G,off) { return '<i class="ric" style="-webkit-mask-image:url('+b3itFx(G.fx)+');mask-image:url('+b3itFx(G.fx)+')"></i>'; }
 function b3itRow(o,p) {
   const L=B3IT_L,x=o.x,G=o.G,off=!x.can.ok,hi=o.i===B3.sel,c=p%2,r=Math.floor(p/2);
-  const left=L.PADX+c*(L.CW+L.CGAP),top=L.PEEK+r*L.P,col=off?B3IT_C.offFx:G.col;
+  const left=L.PADX+c*(L.CW+L.CGAP),top=b3itBase()+r*L.P,col=off?B3IT_C.offFx:G.col;
   return '<div class="itw'+(off?' off':'')+(hi?' hi':'')+'" data-i="'+o.i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'" style="left:'+left+'px;top:'+top+'px">'
     +'<i class="L sh"></i><i class="L bd" style="--c:'+(off?B3IT_C.off:B3IT_C.cream)+'"></i><i class="L is" style="--c:'+col+'"></i>'+(off?'<i class="L rr"></i>':'')+'<i class="L bo"></i>'
     +b3itIcon(G,off)+'<b class="rn'+(x.name.length>15?' sm':'')+'">'+btEsc(x.name)+'</b>'
@@ -312,7 +316,7 @@ function b3RenderItems(g) {
   h='<div class="itg" style="left:'+geo.left+'px;top:'+geo.top+'px;width:'+geo.W+'px;height:'+geo.H+'px">'
     +'<i class="itgl"></i><i class="itgs"></i><i class="itgf"></i>'
     +b3itBackChip(10,L.PADT-2)+'<div class="ittabs" role="tablist" style="left:'+(L.PADX+50)+'px;top:'+L.PADT+'px">'+tabH+'</div>'
-    +'<div class="itv'+(ft&&fb?' ftb':ft?' ft':fb?' fb':'')+'" style="top:'+geo.vtop+'px;height:'+geo.vh+'px"><div class="itrows" style="height:'+(L.PEEK*2+rows*L.P)+'px">'+rowsH+'</div></div>'
+    +'<div class="itv'+(ft&&fb?' ftb':ft?' ft':fb?' fb':'')+'" style="top:'+geo.vtop+'px;height:'+geo.vh+'px"><div class="itrows" style="height:'+(b3itBase()+(b3itOver()?L.PEEK:5)+rows*L.P)+'px">'+rowsH+'</div></div>'
     +(ft?chev('up',geo.vtop+L.PEEK*.5-14):'')+(fb?chev('dn',geo.vtop+geo.vh-L.PEEK*.5-16):'')+sb
     +'<div class="itstrip" style="top:'+(geo.vtop+geo.vh+L.GAPV)+'px">'+tx+'</div></div>';
   el.innerHTML=h; el.className='on'; el.dataset.stage='browse';
@@ -326,7 +330,7 @@ function b3RenderItems(g) {
 // The row nearest to a screen point (a row's hit box is 44 high, overlapping its neighbours by 4: the nearest centre wins), or null outside every row.
 function b3itRowAt(el,x,y) {
   let best=null,bd=1e9;
-  for(const w of el.querySelectorAll('.itw')) { const r=w.getBoundingClientRect(),cx=r.left+r.width*.48,cy=r.top+r.height*.5,hh=Math.min(r.height*1.22,r.height+8)/2; if(x<r.left-4||x>r.right+34||y<cy-hh||y>cy+hh) continue; const d=Math.abs(y-cy)+Math.abs(x-cx)*.05; if(d<bd) { bd=d; best=w; } }
+  for(const w of el.querySelectorAll('.itw')) { const r=w.getBoundingClientRect(),cx=r.left+r.width*.48,cy=r.top+r.height*.5,hh=Math.min(r.height*1.22,r.height+8)/2; if(x<r.left-4||x>r.right+60||y<cy-hh||y>cy+hh) continue; const d=Math.abs(y-cy)+Math.abs(x-cx)*.05; if(d<bd) { bd=d; best=w; } }
   return best;
 }
 function b3itViewK(box) { const r=box.getBoundingClientRect(),rot=document.documentElement.classList.contains('rotated'),len=rot?r.width:r.height; return len?box.offsetHeight/len:1; }
