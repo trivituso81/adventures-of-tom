@@ -22760,7 +22760,7 @@
   {
    "id": "t-polish6-clips",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Gamer Geek: make the 22 clips (about $2.64)",
@@ -22784,12 +22784,41 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "clips",
-     "at": "2026-12-08T20:16:03Z",
+     "at": "2026-12-08T20:20:54Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48151659324",
-     "n": 22,
-     "est": 2.64
+     "made": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 2.86,
+     "cap": 4.0
     },
     "jobs": {
      "38": {
@@ -23401,13 +23430,22 @@
      "d": "2026-12-08",
      "t": "Tom approved: Make the clips (22 jobs, about $2.64, cap $4.00).",
      "at": "2026-12-08T20:15:27.292Z"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Studio run, make the clips: made 22 jobs (38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59). Booked about $2.86 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
     "opening": "unknown"
    },
-   "thread": "anim-tom-2"
+   "thread": "anim-tom-2",
+   "done": "2026-12-08"
   },
   {
    "id": "c-pausehold1",
