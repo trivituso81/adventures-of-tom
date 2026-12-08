@@ -25842,6 +25842,33 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183",
      "n": 12,
      "est": 2.73
+    },
+    "jobs": {
+     "60": {
+      "n": 60,
+      "name": "studio-tom-ct-down-matte",
+      "step": "matte",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab5a7f4/QA1c1Eoo-y5YcG-ZGQ9Dp_24076c22-758f-412c-aa08-ff0565875a19.webm",
+      "file": "results/batch-03/studio-tom-ct-down-matte.webm",
+      "endpoint": "bria/video/background-removal",
+      "settings": {
+       "background_color": "Transparent",
+       "output_container_and_codec": "webm_vp9",
+       "preserve_audio": false
+      },
+      "charge": 0.2275,
+      "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-08T23:15:22Z",
+      "charged": true
+     }
     }
    },
    "history": [
