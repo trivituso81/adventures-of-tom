@@ -25600,6 +25600,39 @@
      "t": "Made by polishloop6d (card c-polishloop6): the clip critic scored sg-pivot 4 because its last picture has no turn, which no change to the clip's words can fix."
     }
    ]
+  },
+  {
+   "id": "c-ssanchors1",
+   "tag": "ssanchors1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: Stage 3 anchors, polarity slice, drift rule",
+   "next": "In progress: no trope inference and no editorial labels in Stage 3, polarity slice into Stage 2 and 3, upstream drift rule in Stage 4.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"Task: Fix the Stage 3 (Functional Pass) prompt and context slice so Stage 3 stops stripping Concrete Anchors (like Delta One) and inventing unstated Editorial Labels\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom said: Fix the Stage 3 prompt and context so it stops stripping Concrete Anchors like Delta One and inventing unstated emotional states (no trope inference, no editorial labels), pass Attitude polarity and world facts into Stage 2 and 3, and add an upstream-conflict escape hatch in Stage 4. New card; started in this session."
+    }
+   ],
+   "prompt": {
+    "what": "Stage 3 no trope inference and no editorial labels, polarity slice into Stage 2 and 3, Stage 4 upstream drift rule.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and the card c-ssanchors1 in data/board.json. Your first push is the commit board: start c-ssanchors1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssanchors1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
