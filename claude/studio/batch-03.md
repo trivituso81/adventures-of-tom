@@ -334,3 +334,5 @@ Recommended next (Tom card t-polish6-fix6): hold the cartridge upright under his
 - cb-D stopped (3 tries): hard squint = scrunched or snarl with teeth; mild wince = sly or smug (P2 3, P8 4 from both critics). Next: a gently closed-eyes face (E74), or the face from a passed picture. Last candidate: `batch-03-wip/studio-tom-cb-D-stopped.png`.
 - cb-S stopped (3 tries): cartridge 102 px wide, ghost 475 in piccheck. Next: small steps from cb-R, or a magenta stand-in at exactly 133x147. Last candidate: `batch-03-wip/studio-tom-cb-S-stopped.png`. Scripts: `cartpaste.py`, `mkcritics.sh`.
 - Not started: all Hold On pictures, the redos cc-A, ct-S, sg-S and their dependents.
+
+- Tom (12-07 18:30): "Stop retrying phrases that are no good for image generators." Eye rule E76. The squint wording for cb-D is dropped for good (it failed in four wordings); the next session describes plain shapes only (eyes closed, mouth closed) and never rewords a failed mood phrase.

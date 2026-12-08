@@ -984,6 +984,18 @@
     "move": "Cartridge Blow",
     "words": "from a distance it looks too black inside the cartridge. once addressed this will pass imo"
    }
+  },
+  {
+   "id": "E76",
+   "line": "L8",
+   "check": "looked",
+   "rule": "When a phrase has failed twice in a picture prompt (a squint, a dusty look, any mood word the generator turns into a snarl, smirk or scrunch), drop that phrase for good and describe the plain shape instead (eyes closed, eyes down, mouth closed). Never send a third wording of the same phrase.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 18:30",
+    "move": "Cartridge Blow",
+    "words": "Stop retrying phrases that are no good for image generators"
+   }
   }
  ]
 }

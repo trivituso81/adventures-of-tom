@@ -1112,16 +1112,16 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/cart2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cart_level.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cart_side_cut.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/cart_up_lifted_133.png | �PNG |  |
+| studio/batch-03-wip/cart_up_lifted_133.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cart_up_paint.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cartbox_up.npy | �NUMPY v {'descr': '<i8', 'fortran_order': False, 'shape': (4,), } | 2026-12-07 |
-| studio/batch-03-wip/cartpaste.py | import sys, numpy as np |  |
+| studio/batch-03-wip/cartpaste.py | import sys, numpy as np | 2026-12-07 |
 | studio/batch-03-wip/cb-magenta-paste.py | import numpy as np | 2026-12-07 |
 | studio/batch-03-wip/cb-upright-paste.py | import numpy as np, cv2 | 2026-12-07 |
-| studio/batch-03-wip/facepaste.py | import sys, numpy as np |  |
-| studio/batch-03-wip/mkcritics.sh | !/bin/bash |  |
+| studio/batch-03-wip/facepaste.py | import sys, numpy as np | 2026-12-07 |
+| studio/batch-03-wip/mkcritics.sh | !/bin/bash | 2026-12-07 |
 | studio/batch-03-wip/prop-gameboy-turned.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-cb-D-stopped.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-cb-D-stopped.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P11.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P12.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-P14.png | �PNG | 2026-12-07 |
@@ -1131,8 +1131,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-cb-P9d.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-Pmagenta.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-Pupright-magenta.png | �PNG | 2026-12-07 |
-| studio/batch-03-wip/studio-tom-cb-R-raw1.png | �PNG |  |
-| studio/batch-03-wip/studio-tom-cb-S-stopped.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-cb-R-raw1.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-cb-S-stopped.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cc-A-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ct-S-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ct-S-e3.png | �PNG | 2026-12-07 |

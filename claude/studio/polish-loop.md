@@ -41,7 +41,7 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 | L5 | The face | Does the face act at every pose, and does it read at 951 x 648? | E20, E32, E54, E55, E65 |
 | L6 | The body | Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame? | E21, E22, E42, E53, E60 |
 | L7 | Size of what the game draws | Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke? | E04, E66 |
-| L8 | Placement and contact | Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits? | E03, E05, E07, E10, E49, E51, E59, E68, E69, E70, E71, E72, E73, E74, E75 |
+| L8 | Placement and contact | Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits? | E03, E05, E07, E10, E49, E51, E59, E68, E69, E70, E71, E72, E73, E74, E75, E76 |
 | L9 | In front and behind | Is each thing drawn on the right side of the body, covering the hand that holds or pushes it? | E01, E02, E39 |
 | L10 | Stays in view | Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648? | E08, E11, E27, E28, E29, E40, E48 |
 | L11 | Painted, finished look | Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box? | E09, E12, E13, E35, E38, E45, E50 |
@@ -126,6 +126,7 @@ Every note Tom has given on a family battle move, as a rule that can be checked,
 | E73 | L8 | Nothing reaches Tom that a fresh critic failed, and the critic always judges the whole picture at the size Tom sees it, never only a crop; Claude never overrules a critic's FAIL with its own look. | looked at on the frames | Tom, 2026-12-07 13:37, Cartridge Blow: "im really struggling with you not properly checking. what can we do to improve this process" |
 | E74 | L8 | While he blows into something, gently closed eyes are fine (the classic blowing face). | looked at on the frames | Tom, 2026-12-07 13:58, Cartridge Blow: "closed is fine" |
 | E75 | L8 | An opening on a prop (a cartridge slot, a mouth of a bag) is painted a readable dark grey with its inside detail showing, never solid black, so it reads at phone distance. | looked at on the frames | Tom, 2026-12-07 16:58, Cartridge Blow: "from a distance it looks too black inside the cartridge. once addressed this will pass imo" |
+| E76 | L8 | When a phrase has failed twice in a picture prompt (a squint, a dusty look, any mood word the generator turns into a snarl, smirk or scrunch), drop that phrase for good and describe the plain shape instead (eyes closed, eyes down, mouth closed). Never send a third wording of the same phrase. | looked at on the frames | Tom, 2026-12-07 18:30, Cartridge Blow: "Stop retrying phrases that are no good for image generators" |
 <!-- eye:end -->
 
 ## 3. The beat sheet

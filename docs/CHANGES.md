@@ -1,3 +1,7 @@
+## polish6check2t (2026-12-07): E76, a failed picture phrase is dropped, not reworded
+
+Tom (18:30): "Stop retrying phrases that are no good for image generators." Added to Tom's eye as E76 and to the batch-03 notes. Words only, game files unchanged, so the full game test was not run.
+
 ## polish6check2s (2026-12-07): Cartridge Blow's first picture (cb-R) passes; cb-D and cb-S stop after three tries
 
 cb-R (cartridge upright in both hands, eyes down, mouth closed) is filed: cb-P's body with a new face pasted in by code (`claude/studio/batch-03-wip/facepaste.py`), the same cartridge size; both fresh critics passed it (old one kept as -tf). cb-D stopped: the model's squint came out scrunched, snarling or smug (E54, E55). cb-S stopped: the model shrinks the cartridge to about 100 px when the pose changes a lot, and the pasted version looked pasted. The four Cartridge Blow clip prompts in `data/studio-requests.json` now say upright, open end up, belt height (rev stays 1, no clip made). Nothing paid outside Buzzy. Game files unchanged, so the full game test was not run.
