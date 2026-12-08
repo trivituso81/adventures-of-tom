@@ -25540,7 +25540,7 @@
   {
    "id": "t-polish6-matte",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Gamer Geek: cut out the 12 clips that passed (about $2.76)",
@@ -25581,8 +25581,14 @@
      "d": "2026-12-08",
      "t": "Tom approved: Cut out the clips (12 jobs, about $2.76, cap $4.00).",
      "at": "2026-12-08T23:11:51.931Z"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom did this.",
+     "at": "2026-12-08T23:11:59.384Z"
     }
-   ]
+   ],
+   "done": "2026-12-08"
   },
   {
    "id": "t-polish6-pivot",
