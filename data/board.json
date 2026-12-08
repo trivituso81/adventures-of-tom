@@ -25611,7 +25611,7 @@
   {
    "id": "t-polish6-pivot",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "title": "Gamer Geek: the guide's reveal without the turn?",
@@ -25634,8 +25634,15 @@
     {
      "d": "2026-12-08",
      "t": "Made by polishloop6d (card c-polishloop6): the clip critic scored sg-pivot 4 because its last picture has no turn, which no change to the clip's words can fix."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom chose: Keep the reveal in the reading pose; the glare and camera punch sell it",
+     "at": "2026-12-08T23:12:49.393Z"
     }
-   ]
+   ],
+   "done": "2026-12-08",
+   "answer": "Keep the reveal in the reading pose; the glare and camera punch sell it"
   },
   {
    "id": "c-ssanchors1",
