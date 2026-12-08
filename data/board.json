@@ -22782,7 +22782,14 @@
     ],
     "cap": 4,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "clips",
+     "at": "2026-12-08T20:15:27Z",
+     "n": 22,
+     "est": 2.64,
+     "max": 3.96,
+     "cap": 4
+    }
    },
    "history": [
     {
@@ -22792,6 +22799,11 @@
     {
      "d": "2026-12-08",
      "t": "Unblocked by c-polish6-check2 (polish6check2): all 22 clips have both pictures. Hold On's slam is now a thumb press on START by Tom's pick, its clip prompts rewritten."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom approved: Make the clips (22 jobs, about $2.64, cap $4.00).",
+     "at": "2026-12-08T20:15:27.292Z"
     }
    ],
    "chat": {
