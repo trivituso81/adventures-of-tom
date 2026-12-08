@@ -1,4 +1,10 @@
 [
+{"tag":"fix-b3storyv-play","at":"2026-12-01T17:08:12+00:00","what":"The ability list in the battle screen mock is 25% wider, right edge unchanged","card":"c-fix-b3storyv-play","theme":"Battle System"},
+{"tag":"movenames2","at":"2026-12-01T09:04:45-08:00","what":"Rose's Candy Crusher names are shorter and cuter","card":"c-movenames2","theme":"Battle Animations"},
+{"tag":"board-b3storyvok","at":"2026-12-01T08:59:39-08:00","what":"Tom's okay on the battle screen mock is recorded, so the game card c-b3port2b can start","kind":"house","card":"b-board-b3storyvok","theme":"Battle System"},
+{"tag":"board-partsflow","at":"2026-12-01T08:56:39-08:00","what":"The plan for making battle animations from parts in the Battle Guide, and new move length limits; nothing in the game changed","kind":"house","card":"b-board-partsflow","theme":"Battle Animations"},
+{"tag":"board-chainstart","at":"2026-12-01T08:55:22-08:00","what":"A card set to start by itself now starts the moment the Claude card before it ships","kind":"house","card":"b-board-chainstart","theme":"Game Shell"},
+{"tag":"movenames1","at":"2026-12-01T08:54:39-08:00","what":"Rose's four Candy Crusher moves are named for what they do","card":"c-movenames1","theme":"Battle Animations"},
 {"tag":"board-pizzaname2a","at":"2026-12-01T08:36:42-08:00","what":"One motion in TNB's pizza build file trimmed to pass the prompt checker","card":"b-board-pizzaname2","theme":"Game Shell","kind":"house"},
 {"tag":"board-pizzaname2","at":"2026-12-01T08:35:46-08:00","what":"TNB's pizza Vibe will be named Pizza King; nothing in the game changed","card":"b-board-pizzaname2","theme":"Game Shell","kind":"house"},
 {"tag":"board-b3portw","at":"2026-12-01T08:34:38-08:00","what":"The battle screen parity test reports the list of moves rows as WAITING for c-b3port2b instead of failing","card":"c-b3port3","theme":"Battle System","kind":"house"},
