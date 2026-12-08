@@ -1144,6 +1144,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-cc-A-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cc-B-t1.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cc-B-t2.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-ct-B-try4.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-ct-Bclosed-try4.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-ct-S-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ct-S-e3.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ct-S-e4.png | �PNG | 2026-12-07 |

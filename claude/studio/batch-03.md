@@ -412,3 +412,12 @@ Tom (09:41) made fal the only paid route and asked to be told when a move passes
 | sg-A | two eyes-only edits of `studio-tom-sg-A-split7.png` (down and left; straight down), best kept as `studio-tom-sg-A-r7-down.png` | FAIL, FAIL both times on the eyes, the two critics asking for opposite fixes (lids lowered or not; pupils left or centred) |
 
 Spend after this round: Hold On $3.30, Strategy Guide $3.60. Stopped: two misses the same way after many earlier ones. Tom card t-polish6-fix9 asks how to finish: (recommended) the slam as a thumb press on START by the hand that holds the Game Boy while the other hand stays raised flat (one small edit of ho-A), and file split7, which one critic passed.
+
+## Round 8 (2026-12-08 10:11 to 10:35): Tom's notes on cb-P and the Controller Toss surprise
+
+| Picture | Tries | Result |
+|---|---|---|
+| cb-P | 1: from cb-R, cartridge upright below his chin, cheeks puffed, eyes closed | filed (PASS, PASS after E71 was reworded to Tom's 12-07 16:04 upright hold) |
+| ct-B | 1 the staring face (Tom: scary); 2 eyes from ct-S (Tom 10:20: not even normal, let alone surprised); 3 eyes slightly wider (critics: irises shrank); 4 irises normal, eyes slightly wider (`studio-tom-ct-B-try4.png`) | try 4 split (PASS, FAIL on eye-opening shape); its mouth-shut twin `studio-tom-ct-Bclosed-try4.png` PASS, PASS. Shown to Tom on the page (Stuck pictures), waits on his look. Not filed: the filed ct-B and ct-Bclosed are still try 2. |
+
+fal after this round: Controller Toss $1.95, Cartridge Blow $0.60.

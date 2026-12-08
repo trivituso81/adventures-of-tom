@@ -1025,12 +1025,12 @@
    "id": "E79",
    "line": "L8",
    "check": "looked",
-   "rule": "Surprise and shock faces are subtle: brows up a little, eyes only a little wider than normal with normal-size irises, a small open mouth. Never wide staring eyes with white all round small pupils; that reads scary. Write the face that way in every picture prompt.",
+   "rule": "Surprise and shock faces sit between plain and staring: brows up a little, eyes slightly wider than normal (the upper lids lifted so a thin line of white shows above the irises, irises normal size), a small open mouth. Plain normal eyes do not read as surprised; wide staring eyes with white all round small pupils read scary. Write the face that way in every picture prompt.",
    "source": {
     "who": "Tom",
     "when": "2026-12-08 10:11",
     "move": "Controller Toss",
-    "words": "empty handed shock and shock mouth shot - his eyes look scary, the eye instruction should be much more subtle"
+    "words": "empty handed shock and shock mouth shot - his eyes look scary, the eye instruction should be much more subtle | 10:20: his eyes should slightly wider , they dont even look normal let along slightly surprised"
    }
   }
  ]

@@ -433,6 +433,22 @@
    "what": "ct-B eyes from ct-S, mild surprise (2 pictures)",
    "endpoint": "fal-ai/nano-banana-pro/edit",
    "n": 2
+  },
+  {
+   "at": "2026-12-08T18:20Z",
+   "move": "controller_toss",
+   "usd": 0.3,
+   "what": "ct-B eyes slightly wider, Tom 10:20 (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T18:23Z",
+   "move": "controller_toss",
+   "usd": 0.3,
+   "what": "ct-B irises normal size, slightly wider opening (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
   }
  ]
 }
