@@ -1,4 +1,8 @@
 [
+{"tag":"board-partsflow3card","at":"2026-12-01T14:10:59-08:00","what":"The Tom card of phase 3 names Chocolate Sharesies, because Nerds Toss was built by hand meanwhile","kind":"house","card":"b-board-partsflow3card","theme":"Game Shell"},
+{"tag":"partsflow3","at":"2026-12-01T14:08:35-08:00","what":"Step 3 of the Build tab, a video for each part of a move, with free checks on every take","card":"c-partsflow3","theme":"Battle Animations"},
+{"tag":"nerdstoss1b","at":"2026-12-01T14:01:28-08:00","what":"Nerds Toss gets three Nerd pictures, one per flavour","card":"c-nerdstoss1","theme":"Battle Animations"},
+{"tag":"nerdstoss1","at":"2026-12-01T13:46:09-08:00","what":"Nerds Toss is a timeline of parts built from Tom's two videos","card":"c-nerdstoss1","theme":"Battle Animations"},
 {"tag":"board-histfix","at":"2026-12-01T12:49:23-08:00","what":"The board job works again after history lines with the wrong keys stopped it","kind":"house","card":"b-board-histfix","theme":"Tools"},
 {"tag":"partsflow2","at":"2026-12-01T12:40:14-08:00","what":"The Pictures step of the Build tab, the Settings screen, and a new kind of picture row","card":"c-partsflow2","theme":"Battle Animations"},
 {"tag":"b3port2b","at":"2026-12-01T19:41:42+00:00","what":"The battle screen's list of moves follows the acting member, with a title, a gold row and a detail scroll with Use","card":"c-b3port2b","theme":"Battle System"},
