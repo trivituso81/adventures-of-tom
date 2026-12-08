@@ -1,3 +1,9 @@
+## nightclean-1208 (2026-12-08): night cleanup, bucket C: one-off story moved out of the working agreement
+
+CLAUDE.md lost one line (the story of the first Boop prompt under "Fix a miss with the smallest change"; the rule stays). Text that left, kept here:
+
+> What happened, so it is not repeated: the first Boop prompt was about 330 words and said one reach three ways (finger went up; then two pokes). Tom asked for "concise clean and only describe the exact motion". Claude swung to 49 words, which dropped the facing and the planted feet (she pointed at the viewer and moved off her spot), then swung again to a different method (pictures pinned into the video, another model, 2 seconds), which also missed. A 158 word prompt written by Gemini, the same three-part shape as the original with the repeats cut, worked on the next try.
+
 ## polish6check2w (2026-12-07): six more Gamer Geek pictures pass; Buzzy is out of credit
 
 Card c-polish6-check2. Filed after two fresh critics passed each: Cartridge Blow cb-D (eyes closed after the blow, cartridge lowered) and cb-Dtalk; Couch Co-Op cc-A (the real-size classic controller, cord hanging down), cc-Atalk, cc-S and cc-C (the Tom-failed ones kept as `-tf` in `art/raw/stage/`). Stopped after three tries: cb-S (only its pasted edge fails) and ho-A (the critics want the raised hand over START; the model will not draw it there), Tom card t-polish6-fix7. Buzzy answered "insufficient credit" on the 17th picture, so cc-B, ct-S and the rest wait. Clip prompts 43, 44 and 48 in `data/studio-requests.json` fixed to the new pictures (rev stays 1, no clip made). Free tools kept in `claude/studio/batch-03-wip/`: `boxpaste.py`, `magkey.py`, `defringe.py`, `armlift.py`. Record: `claude/studio/batch-03.md`, Round 4 (polish6check2w). Tom's page updated. Nothing paid outside Buzzy. Game files unchanged, so the full game test was not run.
