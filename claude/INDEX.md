@@ -1109,6 +1109,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-critic3-brief.md | Critic brief: Gamer Geek pictures, round 3 (card c-polish6-check2) | 2026-12-07 |
 | studio/batch-03-critic4-brief.md | Critic brief: Gamer Geek pictures, round 4 (card c-polish6-check2) | 2026-12-07 |
 | studio/batch-03-critic5-brief.md | Critic brief: Gamer Geek pictures, round 5 (card c-polish6-check2) | 2026-12-07 |
+| studio/batch-03-wip/armlift.py | import sys, numpy as np |  |
+| studio/batch-03-wip/boxpaste.py | import sys, numpy as np |  |
 | studio/batch-03-wip/cart2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cart_level.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/cart_side_cut.png | �PNG | 2026-12-07 |
@@ -1118,7 +1120,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/cartpaste.py | import sys, numpy as np | 2026-12-07 |
 | studio/batch-03-wip/cb-magenta-paste.py | import numpy as np | 2026-12-07 |
 | studio/batch-03-wip/cb-upright-paste.py | import numpy as np, cv2 | 2026-12-07 |
+| studio/batch-03-wip/defringe.py | import sys, numpy as np |  |
 | studio/batch-03-wip/facepaste.py | import sys, numpy as np | 2026-12-07 |
+| studio/batch-03-wip/magkey.py | import sys, numpy as np, cv2 |  |
 | studio/batch-03-wip/mkcritics.sh | !/bin/bash | 2026-12-07 |
 | studio/batch-03-wip/prop-gameboy-turned.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-D-stopped.png | �PNG | 2026-12-07 |
@@ -1132,13 +1136,20 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-cb-Pmagenta.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-Pupright-magenta.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-cb-R-raw1.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-cb-S-magenta-low.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-cb-S-stopped.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-cb-S-stopped2.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-cc-A-e2.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-cc-B-t1.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-cc-B-t2.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-ct-S-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ct-S-e3.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-ct-S-e4.png | �PNG |  |
+| studio/batch-03-wip/studio-tom-ct-S-magenta.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-ho-A1.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ho-A3.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-ho-A4.png | �PNG | 2026-12-07 |
+| studio/batch-03-wip/studio-tom-ho-A5.png | �PNG |  |
 | studio/batch-03-wip/studio-tom-ho-M1raw.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-07 |
 | studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-07 |

@@ -338,3 +338,24 @@ Recommended next (Tom card t-polish6-fix6): hold the cartridge upright under his
 - Tom (12-07 18:30): "Stop retrying phrases that are no good for image generators." Eye rule E76. The squint wording for cb-D is dropped for good (it failed in four wordings); the next session describes plain shapes only (eyes closed, mouth closed) and never rewords a failed mood phrase.
 
 - The word 'dusty' never goes in a picture prompt: dust is a cloud the game draws (Tom 18:31: "Why would an image prompt use dusty eyes that's idiotic"). Beat-sheet words describe the move, not the picture; picture prompts get plain shapes only.
+
+## Round 4 (polish6check2w, 2026-12-07 late evening): 6 filed, Buzzy out of credit
+
+16 Buzzy pictures (Nano Banana Pro, 1k, 9:16), then the 17th came back "insufficient credit". Every picture below went through 5a (bgnorm, fit, piccheck, two fresh critics on the whole picture first).
+
+| Picture | Tries | Result | How, or what the critics saw |
+|---|---|---|---|
+| cb-D | 2 | PASS, PASS, filed | Try 1: a face-only edit of cb-R (eyes closed, small calm smile) pasted by box (`boxpaste.py`); both critics: the cartridge still touches his beard, reads as nuzzling. Try 2: one small edit moved hands and cartridge down by about a chin height; the cartridge kept its size (116 px wide, the same as cb-R). |
+| cb-Dtalk | 1 | PASS, PASS, filed | mouth-only edit, `studio_fit.py talk` (0 px outside the mouth box) |
+| cb-S | 3 | STOPPED | Try 1 and 2: cb-S-stopped with its cartridge painted magenta at 133x147, one edit repainted the hands on the block, the true cartridge keyed in (`magkey.py`, `defringe.py`). Critics: a green and magenta fringe (fixed), then "the cartridge sits too high, not at the belt" and "same as the failed one". Try 3: the idle anchor with a magenta block lower (middle at the belt), one edit painted the arms to it, cartridge keyed in, holes filled from the anchor (`HOLEFROM`). Both critics pass pose, face, prop size (P1 to P6, P8) and fail only P7: the cartridge edge is crisper than the painting and a pale rim shows at its right and bottom right (E13). Kept: `batch-03-wip/studio-tom-cb-S-stopped2.png`, `studio-tom-cb-S-magenta-low.png`. |
+| ho-A | 3 | STOPPED | Eyes: two face edits barely changed them; the idle anchor's eyes pasted by code (same place, same size) fixed them (both critics P2 7). Hand: lifted 45 px by code (`armlift.py`); both critics read it as a salute and want the palm over START on the front. Two edits (a magenta oval over START, then the hand pasted there with a magenta forearm) both came back with the hand lying on the Game Boy, holding it. Kept: `batch-03-wip/studio-tom-ho-A5.png`. Tom card t-polish6-fix7. |
+| cc-A | 2 | PASS, PASS, filed | cc-A-e2 (real-size controller); one critic failed the cord ending in the air; one edit made it hang down and pass behind his leg. |
+| cc-Atalk | 1 | PASS, PASS, filed | |
+| cc-S | 1 | PASS, PASS, filed | one edit from cc-A: controller lowered to the belt, calm face to the left |
+| cc-C | 2 | PASS, PASS, filed | try 1 failed one critic on the eyes (white below the irises); an eyes-only edit pasted by box |
+| cc-B | 2 | FAIL, FAIL | pose right; face read angry (deep V brows), then sad (brows up in the middle, corners down). Kept: `studio-tom-cc-B-t1.png`, `-t2.png`. |
+| ct-S | 2 edits, no critic | missed by eye | mouth made even (`studio-tom-ct-S-e4.png`); two hand edits kept the hand over the top of the Joy-Con (the first also turned it into a gamepad). The magenta stand-in (`studio-tom-ct-S-magenta.png`) was not sent: out of credit. |
+
+Clip prompts changed (rev stays 1, no clip made): 43 cb-lower (eyes stay closed, the cartridge comes down to his upper chest), 44 cb-down (he lifts his head and opens his eyes), 48 cc-up (the controller comes up from the belt to his stomach). 9 of 22 clips now have both pictures passed in the new style (Konami Code 4, Cartridge Blow 2, Couch Co-Op 2, Controller Toss 1).
+
+Learned: a face that will not change by edit is fixed by pasting the same face part from a passed picture or the anchor (cb-R, ho-A). A pose the model will not draw is reached with a magenta block placed by code at the exact size, the model painting only the limbs to it. A picture that failed only one thing must be named as such to the next critics, or they fail the new one for looking like it.

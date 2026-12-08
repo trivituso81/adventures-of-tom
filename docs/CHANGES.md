@@ -1,3 +1,7 @@
+## polish6check2w (2026-12-07): six more Gamer Geek pictures pass; Buzzy is out of credit
+
+Card c-polish6-check2. Filed after two fresh critics passed each: Cartridge Blow cb-D (eyes closed after the blow, cartridge lowered) and cb-Dtalk; Couch Co-Op cc-A (the real-size classic controller, cord hanging down), cc-Atalk, cc-S and cc-C (the Tom-failed ones kept as `-tf` in `art/raw/stage/`). Stopped after three tries: cb-S (only its pasted edge fails) and ho-A (the critics want the raised hand over START; the model will not draw it there), Tom card t-polish6-fix7. Buzzy answered "insufficient credit" on the 17th picture, so cc-B, ct-S and the rest wait. Clip prompts 43, 44 and 48 in `data/studio-requests.json` fixed to the new pictures (rev stays 1, no clip made). Free tools kept in `claude/studio/batch-03-wip/`: `boxpaste.py`, `magkey.py`, `defringe.py`, `armlift.py`. Record: `claude/studio/batch-03.md`, Round 4 (polish6check2w). Tom's page updated. Nothing paid outside Buzzy. Game files unchanged, so the full game test was not run.
+
 ## polish6check2v (2026-12-07): every picture prompt is revised once before it is sent
 
 Tom (20:29): "we should always revise image prompts before submitting them to be explicit and concise yet exhaustive". Added as eye rule E77 and a line in CLAUDE.md. Words only, game files unchanged, so the full game test was not run.
