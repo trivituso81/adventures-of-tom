@@ -22519,7 +22519,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22686,11 +22686,16 @@
     {
      "d": "2026-12-07",
      "t": "Session ended without shipping the whole card: cb-R passed two critics and is filed; cb-D (face read as sly or smug, squint scrunched) and cb-S (cartridge shrank to 102 px, pose broke) stopped after 3 tries each; Hold On and the redos not started. Four Cartridge Blow clip prompts fixed for the upright cartridge. Card stays In progress, next session continues (polish6check2s)."
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-08T04:36:32.079Z"
     }
    ],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDkQtaV1qTTcgSJrNY",
-    "opening": "\"Continue card c-polish6-check2 (Gamer Geek pictures).\""
+    "url": "",
+    "opening": "pasted by Tom from the board"
    },
    "after": "t-polish6-fix6",
    "thread": "anim-tom-2"
