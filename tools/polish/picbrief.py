@@ -14,7 +14,7 @@ import argparse, json, os, shutil, subprocess, sys
 
 LINES = [
     ('P1', 'Same man as the grey anchor: face, head size against his body, hair, beard, outfit, shoes, painted look.'),
-    ('P2', 'Face natural and warm, the way a real person makes it; readable at phone size; never cartoonish, manic, sly or scary (E65, E54). Never judge which way the eyes point (E78).'),
+    ('P2', 'Face natural and warm, the way a real person makes it; readable at phone size; never cartoonish, manic, sly or scary (E65, E54). Never judge which way the eyes point (E78). Surprise is subtle: brows up a little, eyes only a little wider, never staring with white all round (E79).'),
     ('P3', 'The prop is the real object a player knows at a glance, original label art, no copied brand words (E67, E72).'),
     ('P4', 'The prop is a size a person holds in the hands, oversized only a little (E66).'),
     ('P5', 'The prop is held and used the real way the words say (E68, E71).'),

@@ -929,7 +929,7 @@
    "id": "E71",
    "line": "L8",
    "check": "looked",
-   "rule": "A prop that sends something at the enemy is held so its output end points at the enemy: the cartridge is held level in both hands, long side toward the enemy, he blows into the near end and the dust leaves the far end.",
+   "rule": "A prop that sends something at the enemy is held so it can send it there. For Cartridge Blow Tom settled the hold on 2026-12-07 16:04 (card t-polish6-fix6, 'Yes, hold it upright, open end up'): the cartridge is upright in both hands, open end at the top, and he blows down into it; the dust is drawn by the game.",
    "source": {
     "who": "Tom",
     "when": "2026-12-07 13:23",
@@ -1019,6 +1019,18 @@
     "when": "2026-12-08 10:07",
     "move": "Strategy-Guide Bookmark",
     "words": "straetgy guide try 7 looks fine to me. dont over fixate on which direction a characters eyes look going forward"
+   }
+  },
+  {
+   "id": "E79",
+   "line": "L8",
+   "check": "looked",
+   "rule": "Surprise and shock faces are subtle: brows up a little, eyes only a little wider than normal with normal-size irises, a small open mouth. Never wide staring eyes with white all round small pupils; that reads scary. Write the face that way in every picture prompt.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-08 10:11",
+    "move": "Controller Toss",
+    "words": "empty handed shock and shock mouth shot - his eyes look scary, the eye instruction should be much more subtle"
    }
   }
  ]

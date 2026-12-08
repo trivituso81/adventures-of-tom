@@ -409,6 +409,30 @@
    "what": "sg-A: eyes straight down (2 pictures)",
    "endpoint": "fal-ai/nano-banana-pro/edit",
    "n": 2
+  },
+  {
+   "at": "2026-12-08T18:12Z",
+   "move": "cartridge_blow",
+   "usd": 0.3,
+   "what": "cb-P remake from cb-R, Tom 10:11 (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T18:12Z",
+   "move": "controller_toss",
+   "usd": 0.3,
+   "what": "ct-B subtle surprise face, Tom 10:11 (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T18:13Z",
+   "move": "controller_toss",
+   "usd": 0.3,
+   "what": "ct-B eyes from ct-S, mild surprise (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
   }
  ]
 }

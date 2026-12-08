@@ -22697,6 +22697,10 @@
     {
      "d": "2026-12-08",
      "t": "Build polish6check2-r9. Tom (10:07) picked try 7 for sg-A and said not to fixate on eye direction (eye rule E78, also in the critic checklist P2). Filed sg-A (try 7) and sg-Atalk (mouth only, PASS, PASS). 20 of 22 clips have both pictures; only ho-slam and ho-down wait on ho-B."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Build polish6check2-r10. Tom (10:11): \"cartridge blow - the blow is wrong, needs to be remade; controller toss - empty handed shock and shock mouth shot - his eyes look scary, the eye instruction should be much more subtle\". Remade on fal and passed two fresh critics each, filed (old ones kept as -tf): cb-P (from cb-R: cartridge upright below his chin, cheeks puffed, eyes closed; E71 corrected to Tom 12-07 16:04 upright hold, the first critic pair had read the old wording), ct-B (eyes from ct-S, mild surprise), ct-Bclosed (mouth closed). New eye rule E79 (surprise is subtle), also in the critic checklist. fal: Cartridge Blow $0.60, Controller Toss $1.35."
     }
    ],
    "chat": {
