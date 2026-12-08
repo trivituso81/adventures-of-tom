@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "timezone": "America/Los_Angeles",
  "about": "Every charge is taken from a receipt in email. Dates and times are Pacific time. Amounts are US dollars.",
  "services": [
@@ -2137,6 +2137,15 @@
    "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47768357685",
    "at": "2026-12-07T07:15:11Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47768357685"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-08",
+   "amount": 2.86,
+   "what": "Animation Studio clips (batch batch-03: jobs 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/48151659324",
+   "at": "2026-12-08T20:20:52Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48151659324"
   }
  ],
  "balances": [
