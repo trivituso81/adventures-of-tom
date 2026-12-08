@@ -1,3 +1,7 @@
+## polish6check2r (2026-12-07): the cartridge slot in the blow is no longer black
+
+Tom (16:58, on the filed blow picture): "from a distance it looks too black inside the cartridge. once addressed this will pass imo". The slot's inside in `art/raw/stage/studio-tom-cb-P.png` lifted to a warm dark grey with the green contacts showing (free, by code, only the slot changed). Tom's eye E75 added. Game files unchanged, so the full game test was not run.
+
 ## polish6check2q (2026-12-07): Cartridge Blow's blow passes: the cartridge upright, open end up
 
 Tom (16:04, asked whether to hold the cartridge upright with the open end up): "Yes".

@@ -972,6 +972,18 @@
     "move": "Cartridge Blow",
     "words": "closed is fine"
    }
+  },
+  {
+   "id": "E75",
+   "line": "L8",
+   "check": "looked",
+   "rule": "An opening on a prop (a cartridge slot, a mouth of a bag) is painted a readable dark grey with its inside detail showing, never solid black, so it reads at phone distance.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-07 16:58",
+    "move": "Cartridge Blow",
+    "words": "from a distance it looks too black inside the cartridge. once addressed this will pass imo"
+   }
   }
  ]
 }
