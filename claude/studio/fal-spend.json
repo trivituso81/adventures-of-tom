@@ -377,6 +377,38 @@
    "what": "picture try (backfill): Edit only the eyes and brows of the first picture. Upper eyelids at th",
    "endpoint": "fal-ai/nano-banana-pro/edit",
    "n": 2
+  },
+  {
+   "at": "2026-12-08T17:52Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "ho-B: repaint of the arm guide (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T17:52Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "sg-A: eyes-only edit of split7 (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T17:54Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.3,
+   "what": "ho-B: free hand flat on START, arm from below (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-08T17:54Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.3,
+   "what": "sg-A: eyes straight down (2 pictures)",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
   }
  ]
 }

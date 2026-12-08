@@ -51,7 +51,7 @@ def totals(d):
 
 def add(d, move, usd, what, endpoint='', n=1, at=None):
     before = totals(d).get(move, 0)
-    d['rows'].append({'at': at or datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
+    d['rows'].append({'at': at or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                       'move': move, 'usd': round(float(usd), 2), 'what': what,
                       'endpoint': endpoint, 'n': n})
     after = round(before + float(usd), 2)

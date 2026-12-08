@@ -22479,11 +22479,11 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Four pictures left on fal: ho-B, ho-Btalk, sg-A, sg-Atalk. Both first steps are written (claude/studio/batch-03.md, Round 6): ho-B is ONE repaint of studio-tom-ho-B-armguide.png; sg-A is ONE eyes-only edit of studio-tom-sg-A-split7.png. fal spent so far (claude/studio/fal-spend.json): Strategy-Guide Bookmark $3.00 and Hold On $2.70, both over Tom's $2 alert line already (he was told 12-08 09:41); every new request is a row in the ledger and each reply gives the running total.",
+   "next": "Waits on t-polish6-fix9 (how to finish the slam and the reading face). Ready: ho-A for a thumb-only edit; the reading face one critic passed is claude/studio/batch-03-wip/studio-tom-sg-A-split7.png; claude/studio/batch-03.md Round 7 has every try.",
    "blocks": [
     "t-polish6-clips"
    ],
@@ -22492,7 +22492,7 @@
    "prompt": {
     "what": "Makes the last four Gamer Geek pictures (ho-B, ho-Btalk, sg-A, sg-Atalk), checks each with two fresh critics and files it, so the 22 clip jobs of batch-03 can run. Read claude/studio/batch-03.md Round 6 first.",
     "before": [
-     "Nothing: fal is set up on your account."
+     "Answer t-polish6-fix9."
     ],
     "model": "Claude Opus 5.5 (row D: faces and poses Tom judges by taste, checked by a critic)",
     "effort": "medium (the steps are written in claude/studio/batch-03.md; 24 pictures)",
@@ -22685,14 +22685,19 @@
     {
      "d": "2026-12-08",
      "t": "Tom (09:41): fal from now on, Buzzy never; keep track of fal spend per move and alert him past $2. Ledger claude/studio/fal-spend.json backfilled from the fal request history: Strategy-Guide Bookmark $3.00, Hold On $2.70, Couch Co-Op $1.80, Controller Toss $0.75, Cartridge Blow $0.30 ($8.55 in all). No longer waits on t-polish6-fix8."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Build polish6check2-r7 (words only). Tom (09:51): \"cotninue the next step in this conversation\". On fal: ho-B, the Round 6 arm-guide repaint (2) and the arm from below (2); sg-A, eyes-only edits of split7 (4). Both critics failed every one: ho-B arm over the top or hand hidden (P5 3), sg-A eyes (critics ask for opposite fixes: lids lower or not, pupils left or centred). fal now: Hold On $3.30, Strategy Guide $3.60, both over $2. Stopped by the stop-loss; Tom card t-polish6-fix9."
     }
    ],
    "chat": {
     "url": "",
     "opening": "pasted by Tom from the board"
    },
-   "after": "nothing for Tom: c-polish6-check2",
-   "thread": "anim-tom-2"
+   "after": "t-polish6-fix9",
+   "thread": "anim-tom-2",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-fix7",
@@ -24639,6 +24644,37 @@
     "text": "Read CLAUDE.md and the card c-ssfixs16 in data/board.json. Your first push is the commit board: start c-ssfixs16. In tools/script-studio/src/lib: pass the per-line lens archetype names and mechanics to the Critic request (critic.js, lens.js criticLensText, runners.js runCritic) and replace the assume-flaws line with the audit-and-return-unchanged rule; fix the Delta One seat 1A line in claude/comedy-bible.md then run tools/script-studio/sync_vault.py; make canonProfile in vault.js match the cast table row on its bold name only and keep a pair note only when everyone it names is present. Test with node tools/script-studio/stage4_test.mjs, rebuild with npm run build, ship as ssfixs16. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "t-polish6-fix9",
+   "title": "Gamer Geek: two stuck pictures, how to finish them?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Two of the last four pictures will not pass, after many tries on fal this morning. (1) Hold On's slam: every model wraps his free arm around the Game Boy or hides the hand; the critics fail each one. (2) The strategy guide reading face: the face is right, but the two critics disagree every time on exactly where his eyes point (one passed it once). fal spent so far: Hold On $3.30, Strategy Guide $3.60 (both over your $2 line). I recommend changing the slam to a thumb press on START by the hand holding the Game Boy, while his other hand stays raised flat (the 'hold on' gesture he already makes in the picture before it), and filing the reading face one critic passed. Your pick goes to c-polish6-check2.",
+   "choices": [
+    "Thumb press for the slam, file the reading face one critic passed (Recommended)",
+    "Thumb press for the slam, keep trying the reading face",
+    "Keep trying both as they are"
+   ],
+   "leads": [
+    "Claude makes the slam as one small edit of the passed raised-hand picture (only the thumb moves onto START), checks it with two critics, files the reading face, makes the two talking faces, then the 22 clips card opens for your tap. About $0.30 to $0.90 more.",
+    "Claude makes the thumb-press slam as above and keeps trying the reading face's eyes on fal until both critics pass; the clips card opens when it does. Cost not known in advance.",
+    "Claude keeps trying the flat-hand slam and the reading face on fal until both critics pass. Ten tries on the slam have not got there; cost not known in advance."
+   ],
+   "blocks": [
+    "c-polish6-check2"
+   ],
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "thread": "anim-tom-2",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Made by c-polish6-check2 (polish6check2-r7): ho-B and sg-A failed again on fal after Tom's 09:41 go-ahead."
+    }
+   ]
   }
  ],
  "sessions": [

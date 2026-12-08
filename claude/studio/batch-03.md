@@ -401,3 +401,14 @@ The ho-B repaint prompt, revised once (E77), ready for the next session (first p
 The sg-A fix both critics point to (one face edit of `studio-tom-sg-A-split7.png`, pasted back by `boxpaste.py`): "Edit only the eyes. Eyelids at a relaxed, normal opening resting on the top of each iris, no white above or below the irises. Both irises at the bottom of the eyes, aimed down and to the left at the fingertip on the left page. Mouth closed with both corners level. Brows, face, hair, beard, hands, the open book, clothes, painted style and flat grey background stay exactly the same." Then sg-Atalk (mouth only, `studio_fit.py talk`), and ho-Btalk from ho-B.
 
 Waits on Tom card t-polish6-fix8: which paid route (fal now, or Buzzy after a top-up).
+
+## Round 7 (polish6check2-r7, 2026-12-08 10:00): fal, stopped by the stop-loss
+
+Tom (09:41) made fal the only paid route and asked to be told when a move passes $2; both moves were already over. Every request is in `claude/studio/fal-spend.json`.
+
+| Picture | Tries (each 2 pictures, Nano Banana Pro) | Critics |
+|---|---|---|
+| ho-B | the Round 6 repaint of `studio-tom-ho-B-armguide.png` (best kept as `studio-tom-ho-B-r7-overtop.png`: arm over the top, hand flat on the lower front); ho-A with the critic's own fix (arm from below the Game Boy): the hand went under or behind it | FAIL, FAIL (P5 3): the arm over the top reads as wrapping; both ask for the arm from in front of his body, which the model draws as a wrap every time |
+| sg-A | two eyes-only edits of `studio-tom-sg-A-split7.png` (down and left; straight down), best kept as `studio-tom-sg-A-r7-down.png` | FAIL, FAIL both times on the eyes, the two critics asking for opposite fixes (lids lowered or not; pupils left or centred) |
+
+Spend after this round: Hold On $3.30, Strategy Guide $3.60. Stopped: two misses the same way after many earlier ones. Tom card t-polish6-fix9 asks how to finish: (recommended) the slam as a thumb press on START by the hand that holds the Game Boy while the other hand stays raised flat (one small edit of ho-A), and file split7, which one critic passed.
