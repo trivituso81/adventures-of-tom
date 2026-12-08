@@ -25608,7 +25608,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: Stage 3 anchors, polarity slice, drift rule",
-   "next": "In progress: no trope inference and no editorial labels in Stage 3, polarity slice into Stage 2 and 3, upstream drift rule in Stage 4.",
+   "next": "Shipped as ssanchors1. Tom: Regenerate Row on ch1_s16 (Stage 2), regenerate its Stage 3 summary, then Draft Scene.",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],

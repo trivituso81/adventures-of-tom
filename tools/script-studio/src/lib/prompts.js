@@ -216,10 +216,11 @@ const ROW_RULES = [
   '- No in-transit rows (airplane, flight attendant, airport terminal, routine cab ride). Nobody appears in a room the state says they are not in without a reason.',
   '- BEAT ISOLATION RULE: who, newFacts and every other field of a row come ONLY from THIS beat card, the state carried in, and a natural spoken wayfinding cue (only when wayfinding changes the map). Never read ahead into the next beat card to pre-announce off-screen characters or later events in this row. A character the beat card does not mention is not in "who" and not in newFacts unless they are already in the party carried in. Never list a fact that would make a solo speaker name off-screen people out loud to empty air.',
   '- MAP FROM THE CARD: when the card\'s opening clause names its room with an id in parentheses (for example "Outside the Long Island Taxi Co. office (taxi)", or "In Deedee and Boppy\'s kitchen (grands, door RIVITUSO)"), that id is the mapId, copied exactly. A parenthesised id later in the card (a place the party walks toward) is a destination: it goes in wayfinding, not mapId.',
+  '- NO TROPE INFERENCE: who reasons and newFacts state only what the card says. Never turn an action into an unstated feeling or complaint ("stretches after a 6-hour Delta One flight" is NOT "he is tired"), and keep Concrete Anchors (Delta One, twelve-cup pan) word for word instead of generic nouns. Respect SPEAKER ATTITUDE POLARITY and the HARD WORLD-STATE FACTS: never write a fact or a reason that contradicts them.',
   '- The HARD WORLD-STATE FACTS are locks.',
 ];
 
-export function buildOutlinePrompt({ chapter, prior, maps, facts }) {
+export function buildOutlinePrompt({ chapter, prior, maps, facts, polarity = '' }) {
   const beats = chapter.pipeline.beats;
   return [
     `[STAGE 2: STEP OUTLINE] You are the narrative designer of ${GAME}. Turn the locked beat cards into a Scene and State Ledger: map assignments, physical staging, party joins and line budgets. Write ZERO dialogue.`,
@@ -235,13 +236,14 @@ export function buildOutlinePrompt({ chapter, prior, maps, facts }) {
     '',
     block('PLAYABLE MAPS (id | room name | region)', formatMapList(maps, chapter.number)),
     '',
+    ...(polarity ? [block('SPEAKER ATTITUDE POLARITY (how each person feels about their own upgrades and rituals)', polarity), ''] : []),
     block('HARD WORLD-STATE FACTS', facts),
     '',
     'Return strict JSON only: {"rows":[...]}.',
   ].join('\n');
 }
 
-export function buildRowPrompt({ chapter, sceneIndex, beat, state, nextScene, maps, facts }) {
+export function buildRowPrompt({ chapter, sceneIndex, beat, state, nextScene, maps, facts, polarity = '' }) {
   return [
     `[STAGE 2: REGENERATE ROW] You are the narrative designer of ${GAME}. Write ONE row of the Scene and State Ledger for the beat card below. Write ZERO dialogue.`,
     'RULES:',
@@ -257,6 +259,7 @@ export function buildRowPrompt({ chapter, sceneIndex, beat, state, nextScene, ma
     '',
     block('PLAYABLE MAPS (id | room name | region)', formatMapList(maps, chapter.number)),
     '',
+    ...(polarity ? [block('SPEAKER ATTITUDE POLARITY (how each person feels about their own upgrades and rituals)', polarity), ''] : []),
     block('HARD WORLD-STATE FACTS', facts),
     '',
     'Return strict JSON only (one row object).',
@@ -278,7 +281,7 @@ export const SUMMARIES_SCHEMA = {
   required: ['summaries'],
 };
 
-export function buildFunctionalPrompt({ chapter, states, only = null }) {
+export function buildFunctionalPrompt({ chapter, states, only = null, facts = '', polarity = '' }) {
   const scenes = chapter.scenes;
   const rows = scenes
     .map((sc, i) => ({ sc, i }))
@@ -292,10 +295,15 @@ export function buildFunctionalPrompt({ chapter, states, only = null }) {
     '- Say strictly what the conversation ACCOMPLISHES: who learns, decides, gives, joins or is sent where. Not how it is said.',
     '- ZERO dialogue, ZERO jokes, ZERO quotation marks, ZERO formatting tags or labels.',
     '- BEAT ISOLATION RULE: the sentence may only accomplish what THIS scene\'s SINGLE BEAT says (plus a natural spoken wayfinding cue only when WAYFINDING changes map destinations). Never peek ahead into another scene to pre-announce off-screen characters or later events, and never make a solo speaker name off-screen people to empty air. If a NEW FACTS line names a character or event the SINGLE BEAT does not mention, ignore that line.',
+    '- NO TROPE INFERENCE: NEVER infer or invent unstated emotional or physical states from an action (for example, NEVER translate "stretches after a 6-hour Delta One flight" into "he is tired", "exhausted" or "sore", and NEVER invent attitudes not explicitly stated in the beat). Describe ONLY the observable facts and concrete anchors established by SINGLE BEAT and NEW FACTS THIS SCENE ESTABLISHES.',
+    '- NO EDITORIAL LABELS: NEVER write abstract mood or attitude summaries ("notes that he is tired", "supports him", "is cautiously curious") into a summary. Keep Concrete Anchors intact (Delta One, twelve-cup pan, Sparkling Diamond Gold Soup Dumpling Squishy) instead of abstracting them into generic nouns ("his long flight", "a pan", "a toy").',
+    '- Respect SPEAKER ATTITUDE POLARITY and the HARD WORLD-STATE FACTS below: never write a summary that contradicts them (Tom\'s lie-flat seat 1A is a prized comfort that leaves him rested, never a tiring or cramped flight).',
     '- Use the sceneNumber shown for each scene. One entry per scene listed, none skipped.',
     '',
     block('LOCKED SCENE LEDGER (STAGE 2)', rows),
     '',
+    ...(polarity ? [block('SPEAKER ATTITUDE POLARITY', polarity), ''] : []),
+    ...(facts ? [block('HARD WORLD-STATE FACTS', facts), ''] : []),
     'Return strict JSON only: {"summaries":[{"sceneNumber":1,"summary":"..."}]}.',
   ].join('\n');
 }

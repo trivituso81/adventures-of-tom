@@ -33,6 +33,15 @@ Tom 10:42 approved try 4: ct-B and ct-Bclosed in art/raw/stage now carry it (nor
 
 Card c-polish6-check2. Tom (10:20): "cartridge toss - his eyes should slightly wider , they dont even look normal let along slightly surprised". Two fal tries: try 3 (eyes slightly wider) both critics failed (the irises shrank); try 4 (irises normal size, eyes slightly wider) split, one PASS and one FAIL on the eye openings, and its mouth-shut twin passed both. Under the three-fails rule every try is on the Gamer Geek Pictures page (Stuck pictures) for Tom's look; nothing new filed (kept in `claude/studio/batch-03-wip/`). Eye rule E79 reworded: surprise sits between plain and staring (eyes slightly wider, a thin line of white above normal-size irises), also in the critic checklist. fal Controller Toss $1.95. Words and tools only, game files unchanged, so the full game test was not run.
 
+## ssanchors1 (2026-12-08): Stage 3 keeps concrete anchors and invents no feelings, Stages 2 and 3 read Attitude polarity, Stage 4 can overrule a drifted summary
+
+Card c-ssanchors1. From `ch1_s16`: Stage 3 turned "stretches after his 6-hour Delta One flight" into "notes to himself that he is tired from his long flight", which Stage 4 was then told to obey.
+
+- **Stage 3 prompt:** NO TROPE INFERENCE (no unstated emotional or physical state from an action; only observable facts and anchors from the SINGLE BEAT and NEW FACTS) and NO EDITORIAL LABELS (no mood summaries; keep Delta One, twelve-cup pan, Sparkling Diamond Gold Soup Dumpling Squishy word for word).
+- **Polarity slice upstream:** `polarityBlock` (`vault.js`) pulls each active speaker's `Attitude polarity` row from the comedy bible. Stage 3 now also receives it with the HARD WORLD-STATE FACTS; Stage 2 (Step Outline and Regenerate Row) gets the slice (facts it already had) and the same no-trope rule for who reasons and newFacts.
+- **Stage 4 escape hatch:** the Writer rule UPSTREAM DRIFT and Critic check 10 (SUMMARY CONFLICT): a FUNCTIONAL SUMMARY that invents an attitude or physical complaint that contradicts SPEAKER PROFILES or is absent from the SINGLE BEAT is overruled by the SINGLE BEAT and the profiles, and the Critic names the Stage 3 drift in `summaryConflict` (the Writer has no such field, so only the Critic reports it).
+- Tests: `pipeline_test.mjs` (new section), `stage4_test.mjs`. Prompt text only, no screen changed, so no browser tests.
+
 ## ssbeatiso1 (2026-12-08): Stage 2 and 3 stay inside their own beat card, the room follows the card, and an old browser copy of the comedy bible refreshes
 
 Card c-ssbeatiso1. From `ch1_s16-payload(2).json`: Stage 2 gave scene 1 "the nieces waiting for Tom are Grace and Rose" although card 1 never mentions them, Stage 3 copied it into the summary, and the row's room came out as `town` for a card that says `(taxi)`.

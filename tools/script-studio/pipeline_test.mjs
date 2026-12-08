@@ -12,6 +12,8 @@ const PR = await lib('prompts.js');
 const L = await lib('lint.js');
 const S = await lib('storage.js');
 const RUN = await lib('runners.js');
+const S4 = await lib('stage4.js');
+const CR = await lib('critic.js');
 const C = await lib('constants.js');
 const PRV = await lib('providers.js');
 const AU = await lib('audits.js');
@@ -950,6 +952,22 @@ console.log('\n# Beat isolation and the hosted vault refresh');
   check(/my own edit/.test(V.mergeHostedDefaults(edited, { 'comedy-bible.md': '# Comedy Bible\nnew' }).find((d) => d.name === 'comedy-bible.md').content), 'an edited doc is never overwritten');
   const other = [{ name: 'comedy-bible.md', content: '# My notes\nsomething', uploadedContent: '# My notes\nsomething', inject: true }];
   check(/something/.test(V.mergeHostedDefaults(other, { 'comedy-bible.md': '# Comedy Bible\nnew' }).find((d) => d.name === 'comedy-bible.md').content), 'an upload with another opening line is left alone');
+}
+
+console.log('\n# Stage 3 anchors, polarity slice and the Stage 4 upstream-drift rule');
+{
+  const ch = P.applyOutline(P.approveStage(chapterWith(2), 'break'), [row(1), row(2)], maps);
+  const states = P.chainStates(ch, P.priorOf(ch));
+  const pol = V.polarityBlock(realDocs(), ['Tom', 'TNB']);
+  check(/Tom:/.test(pol) && /lie-flat|1A/i.test(pol), 'the polarity block carries Tom\'s Attitude polarity row from the comedy bible');
+  const p3 = PR.buildFunctionalPrompt({ chapter: ch, states, facts: 'FACT-X', polarity: pol });
+  check(/NO TROPE INFERENCE/.test(p3) && /NEVER translate "stretches after a 6-hour Delta One flight"/.test(p3) && /NO EDITORIAL LABELS/.test(p3) && /Sparkling Diamond Gold Soup Dumpling Squishy/.test(p3), 'Stage 3 forbids invented states and editorial labels and names the anchors to keep');
+  check(/SPEAKER ATTITUDE POLARITY/.test(p3) && /FACT-X/.test(p3), 'Stage 3 carries the polarity slice and the hard world-state facts');
+  const p2 = PR.buildOutlinePrompt({ chapter: ch, prior: P.priorOf(ch), maps: [{ id: 'jpark', name: 'x', chapters: [] }], facts: 'f', polarity: pol });
+  check(/NO TROPE INFERENCE/.test(p2) && /SPEAKER ATTITUDE POLARITY/.test(p2), 'Stage 2 (outline) carries the no-trope rule and the polarity slice');
+  const p2r = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: states[0], nextScene: ch.scenes[1], maps: [{ id: 'jpark', name: 'x', chapters: [] }], facts: 'f', polarity: pol });
+  check(/SPEAKER ATTITUDE POLARITY/.test(p2r), 'Stage 2 (Regenerate Row) carries the polarity slice');
+  check(/UPSTREAM DRIFT/.test(S4.WRITER_SYSTEM) && /absent from the SINGLE BEAT/.test(CR.CRITIC_SYSTEM) && /Stage 3 drift in summaryConflict/.test(CR.CRITIC_SYSTEM), 'Stage 4 Writer and Critic check 10 put the beat and the speaker profiles over a drifted summary');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

@@ -121,6 +121,27 @@ export function comedyProfile(vaultDocs, name, max = 1700) {
   return '';
 }
 
+// One speaker's `Attitude polarity` row from the comedy bible (how they feel about their own upgrades, rituals and traits).
+export function attitudePolarity(vaultDocs, name) {
+  const sec = comedyProfile(vaultDocs, name, 100000);
+  const row = sec.split('\n').find((ln) => /^\|\s*Attitude polarity\s*\|/i.test(ln));
+  return row ? row.split('|').slice(2, -1).join('|').trim() : '';
+}
+
+// The compact block Stages 2 and 3 read so they cannot lock a falsehood Stage 4 is later forced to obey.
+export function polarityBlock(vaultDocs, names) {
+  const seen = new Set();
+  const out = [];
+  for (const n of names || []) {
+    const key = String(n || '').trim().split(/\s+/)[0].toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    const t = attitudePolarity(vaultDocs, n);
+    if (t) out.push(`- ${String(n).trim()}: ${t}`);
+  }
+  return out.join('\n');
+}
+
 // One speaker's rows from canon-and-characters.md: the cast table row, plus the character notes that name them.
 // `present` is everyone in the scene's Who & Why. Two guards keep another person's lines out of a profile:
 //   - a cast table row is matched on its bold name only, never on the words in brackets ("**TNB** (Tom B)" is TNB's row, not Tom's);

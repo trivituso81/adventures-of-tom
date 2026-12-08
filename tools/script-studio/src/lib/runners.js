@@ -3,7 +3,7 @@
 
 import { STAGES, RECRUITABLE, isTransitText } from './constants.js';
 import { callModelJSON, callModelText } from './providers.js';
-import { requireMandatoryDocs, requirePlayableMaps, worldFacts } from './vault.js';
+import { requireMandatoryDocs, requirePlayableMaps, worldFacts, polarityBlock } from './vault.js';
 import { microContext } from './context.js';
 import { WRITER_SCHEMA, buildWriterPrompt, readWriter } from './stage4.js';
 import { CRITIC_SCHEMA, buildCriticPrompt, sanitizeCritic } from './critic.js';
@@ -145,7 +145,8 @@ export async function runOutline({ api, vaultDocs, chapters, chapter }) {
   const beats = chapter.pipeline.beats;
   if (!beats.length) throw new Error(`Stopped. ${stageName('break')} has no beat cards.`);
   const prior = requirePrior(chapters, chapter);
-  const prompt = buildOutlinePrompt({ chapter, prior, maps, facts: worldFacts(vaultDocs) });
+  const names = [...new Set([...String(prior?.party || '').split(/[,;]/), ...CAST_NAMES.filter((n) => beats.some((b) => hasName(`${b.header} ${(b.bullets || []).join(' ')} ${(b.joins || []).join(' ')}`, n)))].map((n) => n.replace(/\(.*?\)/g, '').trim()).filter(Boolean))];
+  const prompt = buildOutlinePrompt({ chapter, prior, maps, facts: worldFacts(vaultDocs), polarity: polarityBlock(vaultDocs, names) });
   const r = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: OUTLINE_SCHEMA, temperature: 0.3 });
   let rows = Array.isArray(r.rows) ? r.rows : [];
   if (rows.length !== beats.length) {
@@ -174,7 +175,7 @@ export async function runRow({ api, vaultDocs, chapter, sceneKey }) {
   const beat = chapter.pipeline.beats.find((b) => b.id === scene.beatId);
   if (!beat) throw new Error(`Stopped. ${scene.sceneId} has no beat card. Restore its beat first.`);
   const states = chainStates(chapter, priorOf(chapter));
-  const prompt = buildRowPrompt({ chapter, sceneIndex: index, beat, state: states[index], nextScene: chapter.scenes[index + 1], maps, facts: worldFacts(vaultDocs) });
+  const prompt = buildRowPrompt({ chapter, sceneIndex: index, beat, state: states[index], nextScene: chapter.scenes[index + 1], maps, facts: worldFacts(vaultDocs), polarity: polarityBlock(vaultDocs, [...new Set([...(states[index]?.in?.party || []), ...ledgerOf(scene).who.map((w) => w.name), ...CAST_NAMES.filter((n) => hasName(`${beat.header} ${(beat.bullets || []).join(' ')}`, n))])]) });
   const row = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: ROW_SCHEMA, temperature: 0.3 });
   const inState = states[index]?.in || {};
   return { beatId: beat.id, row: isolateRow(fixMapId(row || {}, maps), beat, maps, `${(inState.party || []).join(' ')} ${(inState.known || []).join(' ')}`), maps };
@@ -196,7 +197,9 @@ export async function runSummaries({ api, vaultDocs, chapter, only = null }) {
   requireGate(chapter, 'functional');
   if (!chapter.scenes.length) throw new Error(`Stopped. ${stageName('outline')} has no scene rows.`);
   const states = chainStates(chapter, priorOf(chapter));
-  const prompt = buildFunctionalPrompt({ chapter, states, only });
+  const shown = chapter.scenes.filter((sc) => !only || only.includes(sc.id));
+  const polarity = polarityBlock(vaultDocs, [...new Set(shown.flatMap((sc) => ledgerOf(sc).who.map((w) => w.name)))]);
+  const prompt = buildFunctionalPrompt({ chapter, states, only, facts: worldFacts(vaultDocs), polarity });
   const r = await callModelJSON({ api, modelId: api.auditModelId, effort: api.plannerEffort, prompt, schema: SUMMARIES_SCHEMA, temperature: 0.2 });
   const byNum = new Map((r.summaries || []).map((s) => [Number(s.sceneNumber), cleanSummary(s.summary)]));
   const wanted = chapter.scenes.map((sc, i) => ({ sc, n: i + 1 })).filter(({ sc }) => !only || only.includes(sc.id));

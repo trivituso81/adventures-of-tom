@@ -69,6 +69,7 @@ export const WRITER_SYSTEM = [
   '- VERIFY OBJECT PHYSICS & ATTITUDE POLARITY BEFORE LINKING. Never attach a generic cliché to a canon detail that physically contradicts it (e.g., a lie-flat bed keeps legs horizontal, never folded or cramped; iced coffee never steams). Respect the speaker\'s attitude polarity toward their own rituals and upgrades: if a character prizes an upgrade or routine (Tom\'s lie-flat seat 1A, skincare, sourdough), they treat it as working right, never as a miserable chore to complain about.',
   '- HUMAN ENTRY. After travel or entering a room, L1 (and L2 if needed) is arrival and greeting, not a plot dump.',
   '- Where the summary contradicts STATE CARRIED IN or RELATIONSHIP DYNAMICS, follow the state and the relationship.',
+  '- UPSTREAM DRIFT: if the FUNCTIONAL SUMMARY invents an attitude or physical complaint (for example "tired from his flight") that contradicts SPEAKER PROFILES (Attitude polarity, object physics) or is absent from the SINGLE BEAT, obey the SINGLE BEAT and SPEAKER PROFILES over the summary (the Critic flags the Stage 3 drift in summaryConflict).',
   '',
   'STANDING VOICE LOCKS:',
   '- Spoken dialogue only. No narrator, no action boxes, no stage directions. Nara never speaks.',
