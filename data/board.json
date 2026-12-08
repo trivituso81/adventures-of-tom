@@ -24731,6 +24731,39 @@
     "text": "Read CLAUDE.md and the card c-ssphys1 in data/board.json. Your first push is the commit board: start c-ssphys1. In tools/script-studio/src/lib: Writer field 7 and the EARNED CALLBACKS rule (stage4.js) and Critic check 8 (critic.js) get the object physics and attitude polarity rule; claude/comedy-bible.md 2.1 Tom gets an Attitude polarity row and the other cast rows are disambiguated, then run tools/script-studio/sync_vault.py; ROW_RULES in prompts.js forbids collapsing a two-speaker beat into a solo monologue. Test with node tools/script-studio/stage4_test.mjs, rebuild with npm run build, ship as ssphys1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "c-ssboppy1",
+   "tag": "ssboppy1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: Boppy skiff canon and ending cutscene",
+   "next": "In progress: align Boppy canon in all vault sources, fix Chapter 1 beats 3, 5 and 8, add the Chapter Ending Cutscene handoff into the next chapter prior state.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"Task: Align Boppy's Long Island Sound skiff canon across all Script Studio reference files + Chapter 1 beats, and add a non-dialogue Chapter Ending State handoff\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom said: Align Boppy's Long Island Sound skiff canon across all Script Studio reference files and Chapter 1 beats, and add a non-dialogue Chapter Ending State handoff so silent chapter-end cutscenes feed the next chapter's Prior Chapter Ending State. New card; started in this session."
+    }
+   ],
+   "prompt": {
+    "what": "Boppy canon sync plus a Chapter Ending Cutscene field feeding the next chapter's Prior Chapter Ending State.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and the card c-ssboppy1 in data/board.json. Your first push is the commit board: start c-ssboppy1. Sync Boppy canon in claude/ source docs to claude/world-state-facts.md and run tools/script-studio/sync_vault.py; add the Chapter Ending Cutscene field in tools/script-studio/src/lib/pipeline.js and components/StoryBreak.jsx; ship as ssboppy1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
