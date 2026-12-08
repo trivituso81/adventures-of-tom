@@ -24560,6 +24560,39 @@
     "text": "Read CLAUDE.md and the card c-sstextsel1 in data/board.json. Your first push is the commit board: start c-sstextsel1. In tools/script-studio/src/components/StoryBreak.jsx the whole beat card is draggable, which stops mouse text selection in Firefox. Make only the grip handle draggable, keep drag reorder working, add a test that double and triple click select text in a card's bullet box, rebuild script-studio/ with npm run build, run python3 -I tools/script-studio/pipeline_e2e_test.py, ship as sstextsel1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "c-ssmapgroups1",
+   "tag": "ssmapgroups1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: Map Room list grouped in categories",
+   "next": "In progress. Grouping the Step Outline Map Room list into categories and subcategories.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"in the step outline - map room drop down - it's an extremeley long list - it needs categories and subcategories\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom said: \"in the step outline - map room drop down - it's an extremeley long list - it needs categories and subcategories\". New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Replaces the flat Map Room select in the Stage 2 row drawer with a searchable picker grouped by category and subcategory.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: one component and one lib)",
+    "effort": "medium (one component)",
+    "text": "Read CLAUDE.md and the card c-ssmapgroups1 in data/board.json. Your first push is the commit board: start c-ssmapgroups1. In tools/script-studio/src/components/StepOutline.jsx the Map Room select lists about 70 maps flat. Add src/lib/mapgroups.js (map id to category and subcategory) and a grouped searchable picker that keeps data-testid edit-map semantics, rebuild script-studio/ with npm run build, run python3 -I tools/script-studio/pipeline_e2e_test.py, ship as ssmapgroups1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
