@@ -327,3 +327,10 @@ Tom (15:44): "The game boy is fine as is, yes to the cartridge"; (15:46): "Can't
 | sg-S standing with the guide | 3 tries, stopped: the guide is turned sideways under his arm every time (the third try was a reworded prompt; it should not have been sent). |
 
 Recommended next (Tom card t-polish6-fix6): hold the cartridge upright under his mouth with the open end up (his own 13:23 words, "the blown in end should be facing up"), made by the same block method, so the slot faces up and shows; the game sends the dust out of its far end toward the monster.
+
+## Round 3 (polish6check2s, 2026-12-07)
+- Passed: cb-R (face-only Buzzy edit, then the face region pasted onto the filed cb-P by `batch-03-wip/facepaste.py`; both critics PASS).
+- Learned: the model keeps the cartridge's size and design only for a tiny pose change (an 18 px lowering kept it 133 wide). A bigger change shrinks it to 95 to 102 px or breaks the arms. Pasting a cartridge over the model's own leaves halos. A face-only edit plus a code paste of the face keeps all else identical.
+- cb-D stopped (3 tries): hard squint = scrunched or snarl with teeth; mild wince = sly or smug (P2 3, P8 4 from both critics). Next: a gently closed-eyes face (E74), or the face from a passed picture. Last candidate: `batch-03-wip/studio-tom-cb-D-stopped.png`.
+- cb-S stopped (3 tries): cartridge 102 px wide, ghost 475 in piccheck. Next: small steps from cb-R, or a magenta stand-in at exactly 133x147. Last candidate: `batch-03-wip/studio-tom-cb-S-stopped.png`. Scripts: `cartpaste.py`, `mkcritics.sh`.
+- Not started: all Hold On pictures, the redos cc-A, ct-S, sg-S and their dependents.
