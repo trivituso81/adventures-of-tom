@@ -157,17 +157,12 @@ export default function StoryBreak({ ctx }) {
               <li
                 key={b.id}
                 data-testid="beat-card"
-                draggable={!approved}
-                onDragStart={() => setDragId(b.id)}
                 onDragOver={(e) => {
+                  if (!dragId) return;
                   e.preventDefault();
                   setOverId(b.id);
                 }}
                 onDrop={() => onDrop(b.id)}
-                onDragEnd={() => {
-                  setDragId(null);
-                  setOverId(null);
-                }}
                 className={`group flex flex-wrap items-start gap-2 rounded-xl border p-3 transition ${
                   overId === b.id && dragId && dragId !== b.id
                     ? 'border-indigo-400 bg-indigo-950/30'
@@ -178,7 +173,32 @@ export default function StoryBreak({ ctx }) {
                     : 'border-slate-800 bg-slate-900/60'
                 } ${dragId === b.id ? 'opacity-50' : ''}`}
               >
-                {!approved && <GripVertical className="w-4 h-4 mt-2 text-slate-600 cursor-grab shrink-0" />}
+                {/* Only the grip drags the card. A draggable card would swallow mouse selection in its text boxes (Firefox). */}
+                {!approved && (
+                  <span
+                    draggable
+                    data-testid="beat-grip"
+                    title="Drag to reorder"
+                    onDragStart={(e) => {
+                      setDragId(b.id);
+                      try {
+                        e.dataTransfer.setData('text/plain', b.id);
+                        e.dataTransfer.effectAllowed = 'move';
+                        const li = e.currentTarget.closest('li');
+                        if (li) e.dataTransfer.setDragImage(li, 14, 22);
+                      } catch {
+                        // drag still works without the custom image
+                      }
+                    }}
+                    onDragEnd={() => {
+                      setDragId(null);
+                      setOverId(null);
+                    }}
+                    className="mt-1.5 -ml-1 p-1 shrink-0 cursor-grab"
+                  >
+                    <GripVertical className="w-4 h-4 text-slate-600" />
+                  </span>
+                )}
                 <span className="mt-1.5 w-7 shrink-0 text-center font-mono text-xs font-bold text-indigo-300">{i + 1}</span>
                 <div className="flex-1 min-w-[12rem] space-y-1">
                   {/* Header (bold) and the Party Join picker */}

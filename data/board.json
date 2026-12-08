@@ -24530,8 +24530,8 @@
    "lane": "claude",
    "col": "prog",
    "theme": "Tools",
-   "title": "Script Studio: text boxes select and place the cursor like a normal editor",
-   "next": "Fixing Story Break cards so clicking, double-clicking and triple-clicking inside their text boxes works (the whole card was draggable, which blocks text selection in Firefox).",
+   "title": "Script Studio: text boxes select like a normal editor",
+   "next": "Shipped as sstextsel1. In Script Studio, click, double click and triple click now work in the Story Break text boxes; only the grip handle drags a card. Nothing for Tom.",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],
@@ -24544,6 +24544,10 @@
     {
      "d": "2026-12-08",
      "t": "Tom said: \"in the script studio text boxes, i can change the cursor position or double/triple click on words like a standard text editor - fix this\" (read as: he cannot). New card; started."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Shipped as sstextsel1: cause was a draggable card (Firefox); only the grip drags now."
     }
    ],
    "prompt": {

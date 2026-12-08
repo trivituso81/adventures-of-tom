@@ -162,7 +162,17 @@ with sync_playwright() as p:
     c0 = T('beat-card').nth(0); c1 = T('beat-card').nth(1)
     check(c0.get_by_test_id('beat-join-chip').all_inner_texts() == ['TNB'] and c1.get_by_test_id('beat-join-none').count() == 1, 'Party Join: the card shows who joins (TNB on card 1), None by default')
     check('### 2.1 Tom' not in s1 and 'PLAYABLE MAPS' not in s1 and len(s1) < 8000, 'Stage 1 sends no vault dump (%d chars)' % len(s1))
-    T('beat-card').nth(2).drag_to(T('beat-card').nth(0), source_position={'x': 14, 'y': 22}, target_position={'x': 300, 'y': 20}); pg.wait_for_timeout(250)
+    # Text selection (Tom 12-08): the card itself is not draggable, so a click, double click or triple click in a text box works like a normal editor.
+    check(T('beat-card').nth(0).get_attribute('draggable') in (None, 'false'), 'a card is not draggable as a whole (it would block text selection)')
+    bx = T('beat-bullet').nth(0); orig = bx.input_value(); bx.fill('alpha beta gamma\ndelta epsilon'); bx.click()
+    sel = lambda: pg.evaluate("() => { const e = document.activeElement; return e.value.slice(e.selectionStart, e.selectionEnd); }")
+    bx.dblclick(position={'x': 12, 'y': 10}); check(sel().strip() == 'alpha', 'double click selects a word in a text box: %r' % sel())
+    pos = pg.evaluate("() => document.activeElement.selectionStart")
+    bx.click(position={'x': 60, 'y': 10}); check(pg.evaluate("() => document.activeElement.selectionStart") == pg.evaluate("() => document.activeElement.selectionEnd") and pg.evaluate("() => document.activeElement.selectionStart") != pos, 'a click moves the cursor')
+    bx.click(click_count=3, position={'x': 12, 'y': 10}); check(sel().startswith('alpha beta gamma'), 'triple click selects the line or paragraph: %r' % sel())
+    hd = T('beat-header').nth(0); hv = hd.input_value(); hd.dblclick(); check(len(sel().strip()) > 0 and sel().strip() in hv, 'double click selects a word in the header box: %r' % sel())
+    bx.fill(orig)
+    T('beat-grip').nth(2).drag_to(T('beat-card').nth(0), target_position={'x': 300, 'y': 20}); pg.wait_for_timeout(250)
     dragged = T('beat-bullet').nth(0).input_value()
     check('number 3' in dragged, 'cards reorder by drag and drop: %s' % dragged[:40])
     T('beat-down').nth(0).click(); T('beat-down').nth(1).click(); pg.wait_for_timeout(150)
@@ -560,5 +570,20 @@ with sync_playwright() as p:
     check(not errs, 'no page errors %s' % errs)
     if os.environ.get('DUMP'): open(os.environ['DUMP'], 'w').write(json.dumps(pg.evaluate('() => localStorage.getItem("aot_script_studio_state_v2")')))
     b.close()
+
+    # Firefox is where the bug was (a draggable card swallows mouse selection in its text boxes): run the same check there when it is installed.
+    try:
+        fb = p.firefox.launch()
+    except Exception:
+        fb = None; print('SKIP Firefox text selection (Firefox is not installed for Playwright)')
+    if fb:
+        fp = fb.new_context(viewport={'width': 1440, 'height': 900}).new_page(); fp.goto(URL); fp.wait_for_timeout(1500)
+        fp.get_by_test_id('add-beat').click(); fp.wait_for_timeout(300)
+        fbx = fp.get_by_test_id('beat-bullet').first; fbx.fill('alpha beta gamma\ndelta epsilon'); fbx.click(position={'x': 60, 'y': 10})
+        fsel = lambda: fp.evaluate("() => { const e = document.activeElement; return [e.selectionStart, e.selectionEnd, e.value.slice(e.selectionStart, e.selectionEnd)]; }")
+        c = fsel(); check(c[0] == c[1] and c[0] < 30, 'Firefox: a click places the cursor where clicked: %r' % (c,))
+        fbx.dblclick(position={'x': 12, 'y': 10}); check(fsel()[2].strip() == 'alpha', 'Firefox: double click selects a word: %r' % (fsel(),))
+        fbx.click(click_count=3, position={'x': 12, 'y': 10}); check(fsel()[2].startswith('alpha beta gamma'), 'Firefox: triple click selects the line: %r' % (fsel(),))
+        fb.close()
 srv.shutdown()
 print('FAILED %d' % len(fails) if fails else 'ALL PASS'); sys.exit(1 if fails else 0)
