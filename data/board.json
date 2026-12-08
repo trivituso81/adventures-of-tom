@@ -24515,6 +24515,39 @@
      "t": "Made by c-polish6-check2 (polish6check2y): Buzzy out of credit, fal not allowed by the pasted prompt."
     }
    ]
+  },
+  {
+   "id": "c-sstextsel1",
+   "tag": "sstextsel1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: text boxes select and place the cursor like a normal editor",
+   "next": "Fixing Story Break cards so clicking, double-clicking and triple-clicking inside their text boxes works (the whole card was draggable, which blocks text selection in Firefox).",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"in the script studio text boxes, i can change the cursor position or double/triple click on words like a standard text editor - fix this\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom said: \"in the script studio text boxes, i can change the cursor position or double/triple click on words like a standard text editor - fix this\" (read as: he cannot). New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Makes Script Studio text boxes behave like a normal editor (cursor placement, double and triple click) by making only the card's grip handle draggable.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: small UI fix, cause found in the session)",
+    "effort": "medium (one component)",
+    "text": "Read CLAUDE.md and the card c-sstextsel1 in data/board.json. Your first push is the commit board: start c-sstextsel1. In tools/script-studio/src/components/StoryBreak.jsx the whole beat card is draggable, which stops mouse text selection in Firefox. Make only the grip handle draggable, keep drag reorder working, add a test that double and triple click select text in a card's bullet box, rebuild script-studio/ with npm run build, run python3 -I tools/script-studio/pipeline_e2e_test.py, ship as sstextsel1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
