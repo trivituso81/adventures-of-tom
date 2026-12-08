@@ -25530,12 +25530,42 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "clips",
-     "at": "2026-12-08T23:13:11Z",
+     "at": "2026-12-08T23:15:14Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183",
-     "n": 8,
-     "est": 0.96
+     "made": [
+      38,
+      39,
+      42,
+      50,
+      51,
+      52,
+      53,
+      54
+     ],
+     "already": [
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      55,
+      56,
+      57,
+      58,
+      59
+     ],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 1.04,
+     "cap": 1.5
     },
     "jobs": {
      "38": {
@@ -25770,6 +25800,10 @@
      "d": "2026-12-08",
      "t": "Tom did this.",
      "at": "2026-12-08T23:12:23.489Z"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Studio run, make the clips: made 8 jobs (38, 39, 42, 50, 51, 52, 53, 54); 14 already made. Booked about $1.04 (an estimate: fal reports no charge)."
     }
    ],
    "done": "2026-12-08"
