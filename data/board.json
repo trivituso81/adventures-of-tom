@@ -25633,6 +25633,39 @@
     "text": "Read CLAUDE.md and the card c-ssanchors1 in data/board.json. Your first push is the commit board: start c-ssanchors1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssanchors1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "c-ssslim1",
+   "tag": "ssslim1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: slim Stage 4 prompts, warm Tom",
+   "next": "Working: removing overlapping clauses, example gags and battle noise from the Stage 4 prompts, lens bank and comedy bible.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"Task: Simplify and de-conflict Script Studio's Stage 4 prompts, delivery-lenses.json, and comedy-bible.md by REMOVING overlapping clauses\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom said: Simplify and de-conflict Stage 4 prompts, delivery-lenses.json and comedy-bible.md: warm Tom, no battle move names in story prompts, Warmth 8, one physical-reality sentence, each lock once, plain rewrite head. New card; started in this session."
+    }
+   ],
+   "prompt": {
+    "what": "Slim Stage 4 prompts, de-conflict lens bank and comedy bible.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and the card c-ssslim1 in data/board.json. Your first push is the commit board: start c-ssslim1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssslim1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
