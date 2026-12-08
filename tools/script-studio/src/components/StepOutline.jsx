@@ -28,6 +28,7 @@ import {
   unlockStage,
 } from '../lib/pipeline.js';
 import { runOutline, runRow } from '../lib/runners.js';
+import MapPicker from './MapPicker.jsx';
 
 function StateBox({ title, st, testId }) {
   return (
@@ -346,16 +347,7 @@ export default function StepOutline({ ctx }) {
                 <input className={INPUT} value={open.title || ''} disabled={!canEdit} onChange={(e) => edit({ title: e.target.value })} data-testid="edit-title" />
               </Field>
               <Field label="Map Room">
-                <select className={INPUT} value={open.mapId || ''} disabled={!canEdit} onChange={(e) => edit({ mapId: e.target.value })} data-testid="edit-map">
-                  <option value="">Choose a playable map</option>
-                  {open.mapId && !maps.some((m) => m.id === open.mapId) && <option value={open.mapId}>{open.mapId} (not a playable map)</option>}
-                  {maps.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.id} · {m.name}
-                      {m.region ? ` (${m.region})` : ''}
-                    </option>
-                  ))}
-                </select>
+                <MapPicker value={open.mapId || ''} maps={maps} disabled={!canEdit} onChange={(id) => edit({ mapId: id })} />
               </Field>
             </div>
 

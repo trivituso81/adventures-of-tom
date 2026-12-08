@@ -24577,7 +24577,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: Map Room list grouped in categories",
-   "next": "In progress. Grouping the Step Outline Map Room list into categories and subcategories.",
+   "next": "Shipped as ssmapgroups1. In Script Studio's Step Outline, the Map Room is a grouped, searchable list (Long Island, Los Angeles, Beyond the towns). Nothing for Tom.",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],
@@ -24590,6 +24590,10 @@
     {
      "d": "2026-12-08",
      "t": "Tom said: \"in the step outline - map room drop down - it's an extremeley long list - it needs categories and subcategories\". New card; started."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Shipped as ssmapgroups1: grouped, searchable Map Room picker."
     }
    ],
    "prompt": {
