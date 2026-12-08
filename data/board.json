@@ -22479,7 +22479,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22709,6 +22709,10 @@
     {
      "d": "2026-12-08",
      "t": "Build polish6check2-r12. Tom (10:42): \"for controller toss, i approve Try 4 (10:30): irises back to normal size, eyes slightly wide\". Filed ct-B and ct-Bclosed from try 4. fal Controller Toss $1.95 (the ledger is right; an earlier reply said $2.25 by mistake). Left: Hold On ho-B and ho-Btalk, waiting on t-polish6-fix9."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom (10:59) pasted the card prompt with \"i approve full rep access\" and \"im also open to other animation ideas that have a greater chance of success\". New session: ho-B by Tom's t-polish6-fix9 pick (thumb press on START, other hand stays raised; it replaces the prompt's arm-guide repaint), then ho-Btalk. sg-A and sg-Atalk are already filed (r9)."
     }
    ],
    "chat": {
