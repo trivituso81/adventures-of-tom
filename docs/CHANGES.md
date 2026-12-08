@@ -1,3 +1,7 @@
+## polish6check2u (2026-12-07): no mood words from the beat sheet in a picture prompt
+
+Tom (18:31): "Why would an image prompt use dusty eyes that's idiotic". The cb-D picture prompt and the card prompt say eyes gently closed, mouth closed. Words only, game files unchanged, so the full game test was not run.
+
 ## polish6check2t (2026-12-07): E76, a failed picture phrase is dropped, not reworded
 
 Tom (18:30): "Stop retrying phrases that are no good for image generators." Added to Tom's eye as E76 and to the batch-03 notes. Words only, game files unchanged, so the full game test was not run.

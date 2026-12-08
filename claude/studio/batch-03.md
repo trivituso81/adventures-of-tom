@@ -336,3 +336,5 @@ Recommended next (Tom card t-polish6-fix6): hold the cartridge upright under his
 - Not started: all Hold On pictures, the redos cc-A, ct-S, sg-S and their dependents.
 
 - Tom (12-07 18:30): "Stop retrying phrases that are no good for image generators." Eye rule E76. The squint wording for cb-D is dropped for good (it failed in four wordings); the next session describes plain shapes only (eyes closed, mouth closed) and never rewords a failed mood phrase.
+
+- The word 'dusty' never goes in a picture prompt: dust is a cloud the game draws (Tom 18:31: "Why would an image prompt use dusty eyes that's idiotic"). Beat-sheet words describe the move, not the picture; picture prompts get plain shapes only.
