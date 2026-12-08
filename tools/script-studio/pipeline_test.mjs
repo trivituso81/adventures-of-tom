@@ -341,7 +341,7 @@ console.log('\n# 5. Stage 4 micro-context payload (no full-vault dump)');
   check(pay.prompt.includes('Humor density') && pay.prompt.includes('### 1.2 The Brief'), 'the global comedy dials are included');
   check(/This is the first scene of the chapter/.test(pay.prompt), 'scene 1 has no previous lines');
   check(big.prompt.includes('TNB: Second line of scene one.') && big.prompt.includes('Tom: Third line of scene one.') && !big.prompt.includes('First line of scene one.'), 'scene 2 carries exactly the last 2 spoken lines of scene 1');
-  check(/write between 2 and 4 spoken lines/.test(pay.prompt) && /Spoken dialogue lines ONLY/.test(pay.prompt) && /ONE natural conversational thought per line/.test(pay.prompt), 'the writer rules: dialogue only, line budget, one thought per line');
+  check(/write between 2 and 4 spoken lines/.test(pay.prompt) && /ONE natural conversational thought per line/.test(pay.prompt) && /Spoken dialogue only/.test(S4.WRITER_SYSTEM), 'the writer rules: line budget and one thought per line (dialogue only is a standing lock)');
   {
     const shortCh = { ...ch, scenes: ch.scenes.map((s, i) => (i === 0 ? { ...s, ledger: { ...P.ledgerOf(s), budget: 'short' } } : s)) };
     check(C.BUDGETS.short.min === 1 && C.BUDGETS.short.max === 2 && P.budgetOf(shortCh.scenes[0]).max === 2 && P.budgetOf(shortCh.scenes[1]).max === 4, 'the 1 to 2 Line Budget exists and only the scene set to it gets it');
@@ -967,7 +967,7 @@ console.log('\n# Stage 3 anchors, polarity slice and the Stage 4 upstream-drift 
   check(/NO TROPE INFERENCE/.test(p2) && /SPEAKER ATTITUDE POLARITY/.test(p2), 'Stage 2 (outline) carries the no-trope rule and the polarity slice');
   const p2r = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: states[0], nextScene: ch.scenes[1], maps: [{ id: 'jpark', name: 'x', chapters: [] }], facts: 'f', polarity: pol });
   check(/SPEAKER ATTITUDE POLARITY/.test(p2r), 'Stage 2 (Regenerate Row) carries the polarity slice');
-  check(/UPSTREAM DRIFT/.test(S4.WRITER_SYSTEM) && /absent from the SINGLE BEAT/.test(CR.CRITIC_SYSTEM) && /Stage 3 drift in summaryConflict/.test(CR.CRITIC_SYSTEM), 'Stage 4 Writer and Critic check 10 put the beat and the speaker profiles over a drifted summary');
+  check(/UPSTREAM DRIFT/.test(S4.WRITER_SYSTEM) && /absent from the SINGLE BEAT/.test(CR.CRITIC_SYSTEM) && /Stage 3 drift/.test(CR.CRITIC_SYSTEM), 'Stage 4 Writer and Critic check 10 put the beat and the speaker profiles over a drifted summary');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

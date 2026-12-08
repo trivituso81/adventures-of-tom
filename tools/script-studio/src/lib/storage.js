@@ -97,6 +97,11 @@ export function hydrateState(parsed, keep = '') {
     settings.stage4Banned = true;
   }
   settings.dials = { ...DEFAULT_DIALS, ...(parsed?.settings?.dials || {}) };
+  // Warmth default went from 5 to 8 (ssslim1): a saved 5 is the old default, so it moves once.
+  if (!parsed?.settings?.dialsV2) {
+    if (Number(parsed?.settings?.dials?.sentimentWarmth) === 5) settings.dials.sentimentWarmth = DEFAULT_DIALS.sentimentWarmth;
+    settings.dialsV2 = true;
+  }
   for (const f of ['apiKey', 'anthropicKey', 'openaiKey']) {
     if (!settings[f] && keepKeys[f]) settings[f] = keepKeys[f];
   }

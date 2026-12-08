@@ -6,7 +6,7 @@ Read before writing any dialogue, move, scene, monster or joke. If a request con
 
 | Who | Real-life basis | Voice and traits | Special |
 |---|---|---|---|
-| **Tom** (player, "Uncle") | Tom | Dry, calm. Video games, sourdough, Japanese study, gadgets, Delta One flying, skincare. Exclamations are emphatic ("That was UNCALLED for!"). | DEFEND: bodyguard stance, steps in front of whoever is attacked, says "No touching, please." |
+| **Tom** (player, "Uncle") | Tom | Warm, upbeat, earnest. Loves video games, sourdough, Japanese study, gadgets, Delta One flying, skincare. Dry underreaction only when real chaos hits ("That was UNCALLED for!"). | DEFEND: bodyguard stance, steps in front of whoever is attacked, says "No touching, please." |
 | **Grace** (9) | Tom's niece | Bright and bossy. Gymnastics, dance, YouTube, nail polish, squishies, fashion. | DANCE (party heal) |
 | **Rose** (6) | Tom's niece | Silly. Her gingham dress, Lamby (plush lamb), jumping on people, scaring them. Boop is her free move and Tom loves it. Sits on Tom's shoulders. | SILLY / RASPBERRY (confuses enemy) |
 | **Amy** | Tom's sister, the girls' mom | Teacher, runner, fiercely competitive, loves her daughters. Fitness and classroom attacks. Husband Justin is always at work: mention lightly, never hammer it. (Justin's voice, Tom 2026-11-01 21:08: direct and serious, not warm; he laughs out loud only when the moment is right.) | PEP TALK (next hit +50%) |

@@ -175,11 +175,33 @@ export function canonProfile(vaultDocs, name, max = 900, present = null) {
 }
 
 // The global comedy notes every Writer call carries: The Brief and The Voice Sheet (sections 1.2 and 1.3).
+// Battle-only rows and sentences never reach a story prompt: the Moves and Items rows of a comedy profile, and any note about the
+// DEFEND combat special (a canon table cell that opens with DEFEND, or a sentence that names it).
+export function storySafe(text) {
+  const sentences = (c) => c.split(/(?<=[.!?])\s+/).filter((s) => !/\bDEFEND\b/.test(s)).join(' ');
+  return String(text || '')
+    .split('\n')
+    .filter((ln) => !/^\|\s*(?:Moves|Items)\b/i.test(ln))
+    .map((ln) => {
+      if (!/\bDEFEND\b/.test(ln)) return ln;
+      if (!ln.startsWith('|')) return sentences(ln);
+      return ln
+        .split('|')
+        .filter((c) => !/^\s*DEFEND\b/.test(c))
+        .map((c) => (c.trim() ? ` ${sentences(c.replace(/\s*Special DEFEND line:\s*"[^"]*"\.?/g, '').trim())} ` : c))
+        .join('|');
+    })
+    .join('\n');
+}
+
+// Brief rules about attacks and the Workshop packet are about battle and tooling, not about writing a story scene.
+const NOT_FOR_STORY = /^\s*1[01]\.\s+(?:Every attack has|The Workshop packet)/;
+
 export function globalComedyNotes(vaultDocs, max = 2100) {
   const comedy = docText(vaultDocs, 'comedy-bible.md');
   if (!comedy) return '';
   const sections = comedy.split(/\n(?=#{2,3} )/);
-  const picked = sections.filter((s) => /^###\s+1\.[23]\b/.test(s));
+  const picked = sections.filter((s) => /^###\s+1\.[23]\b/.test(s)).map((s) => s.split('\n').filter((ln) => !NOT_FOR_STORY.test(ln)).join('\n'));
   if (picked.length) return clip(picked.join('\n\n'), max);
   return clip(comedy.split(/\n(?=##\s+2\.)/)[0], max);
 }

@@ -5,9 +5,9 @@ export const CADENCE_RULE =
   "Adopt ONLY the reference archetype's delivery mechanics (sentence length, pacing, where the pause or turn lands, how the thought escalates). Keep 100% of the AoT character's own identity, vocabulary, canon facts, and character locks (e.g., TNB uses zero exclamation marks and zero ALL-CAPS). NEVER use the reference character's catchphrases or write a literal impersonation.";
 
 export const ROUTING_RULE = [
-  "For every line, determine the line's emotional intent and sentiment, then route its phrasing and comedic rhythm through the fictional reference character (comp) that this speaker's profile in comedy-bible.md and canon-and-characters.md ties to that sentiment. Treat each speaker's comps as active delivery blueprints, not trivia.",
+  "For every line, determine the line's emotional intent and sentiment, then route its phrasing and comedic rhythm through the fictional reference character (comp) that this speaker's profile in comedy-bible.md and canon-and-characters.md ties to that sentiment. Treat each speaker's comps as delivery blueprints, not trivia. Route a line through a comp ONLY when the beat's genuine mood matches that comp's sentiment: a speaker who is simply happy, relaxed or warm is not exasperated or petty, so when no comp fits, write plainly in the speaker's own voice. A Delivery Lens the director chose on a line is always followed. David Rose is for real external absurdity or chaos, never a normal arrival or a family scene.",
   'Examples of the mapping: petty or nitpicky logic -> Larry David cadence; exasperated precision -> David Rose cadence; deadpan calm restraint -> April Ludgate or Ron Swanson cadence; earnest steamroll -> Leslie Knope cadence; sharp dry warmth -> Deborah Vance cadence.',
-  "Use only comps that belong to that speaker's profile. If the profile names no comp for a sentiment, write plainly in the speaker's own voice.",
+  "Use only comps that belong to that speaker's profile. If the profile names no comp for a sentiment, or no Best Fit quote matches the beat's mood, referenceQuote is exactly \"none (plain speaker voice)\" and the line is written plainly in the speaker's own voice.",
 ].join('\n');
 
 export const LENS_PRESETS = [

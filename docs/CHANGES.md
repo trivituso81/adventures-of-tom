@@ -1,3 +1,16 @@
+## ssslim1 (2026-12-08): Script Studio Stage 4 prompts slimmed, Tom written warm, no battle names in story prompts
+
+Card c-ssslim1. Tom: "Simplify and de-conflict Script Studio's Stage 4 prompts, delivery-lenses.json, and comedy-bible.md by REMOVING overlapping clauses." Nothing in the game changed; no live Draft Scene was run (the Gemini key lives in Tom's browser).
+
+- Tom (comedy bible 2.1, CANON): warm, upbeat, earnest; loves small systems as enthusiasm; dry underreaction only for real chaos. "Pedant", "process over people" and the cab/stiffness lines are gone. Cast profiles lost their ssphys1 fallback-joke parentheticals.
+- Stage 4 and punch-up speaker profiles drop Moves, Items and DEFEND rows (`storySafe`); brief rules 10 and 11 are not sent to story prompts.
+- Warmth default 5 to 8 with the plain wording (a saved 5 is migrated once).
+- One sentence replaces the ssphys1 examples in Writer, Critic check 8 and Stage 3: match physical reality and character attitude, never invent a complaint, ache or negative attitude not in SINGLE BEAT.
+- Each hard lock is stated once; the linter is the authority for banned words (the list is no longer in WRITER RULES).
+- referenceQuote may be "none (plain speaker voice)"; David Rose only for real external chaos; Leslie Knope's "work is third" quote replaced with "I care. I care a lot. It's kind of my thing."
+- Rewrite head: "Write a fresh take on SINGLE BEAT and FUNCTIONAL SUMMARY that fits cleanly around any [LOCKED] lines..."
+- Writer request (Tom, Grace, Rose scene) 5231 to 4866 tokens; Critic system 5955 to 5236 characters. Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS.
+
 ## polishloop6d (2026-12-08): Gamer Geek's 22 clips checked: 12 pass, 8 made again, the guide's turn is your call
 
 Card c-polishloop6 (Tom pasted its prompt, 12:42). Nothing in the game changed and nothing was paid.

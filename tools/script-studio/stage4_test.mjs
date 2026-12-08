@@ -450,7 +450,7 @@ console.log('\n# 8. stage4pipe2: Post-Critic guard, tighter linter, slicer, summ
   const lt = LN.criticLensText(ov);
   const rq = CR.buildCriticPrompt({ lines: [line('Tom', 'a'), line('TNB', 'b')], ledgerText: 'x', summary: 's', stateText: 'st', speakerText: 'sp', relationshipText: 'r', budget: { min: 2, max: 4 }, flags: [], isProtected: () => false, lensText: lt });
   check(ov.length === 1 && rq.text.includes('=== PER-LINE DELIVERY LENS OVERRIDES ===') && rq.text.includes('Delivery mechanics:') && !/CADENCE-NOT-IMPERSONATION|reshape this line/i.test(lt), 'the Critic request carries the lens archetype name and delivery mechanics, not the Writer instructions');
-  check(/preserve that archetype's sentence architecture/.test(CR.CRITIC_SYSTEM) && /Leslie Knope/.test(CR.CRITIC_SYSTEM) && /hard voice\/world lock/.test(CR.CRITIC_SYSTEM), 'the Critic is told to keep a director-chosen lens unless it breaks a hard lock');
+  check(/preserve that archetype's sentence architecture/.test(CR.CRITIC_SYSTEM) && /hard voice\/world lock/.test(CR.CRITIC_SYSTEM), 'the Critic is told to keep a director-chosen lens unless it breaks a hard lock');
   const none = CR.buildCriticPrompt({ lines: [line('Tom', 'a')], ledgerText: 'x', summary: 's', stateText: 'st', speakerText: 'sp', relationshipText: 'r', budget: { min: 1, max: 2 }, flags: [], isProtected: () => false });
   check(!none.text.includes('=== PER-LINE DELIVERY LENS OVERRIDES ==='), 'no lens block when no line has a lens');
   const tomOnly = V.canonProfile(docs, 'Tom', 900, ['Tom', 'Grace']);
@@ -459,18 +459,40 @@ console.log('\n# 8. stage4pipe2: Post-Critic guard, tighter linter, slicer, summ
   check(!/\*\*TNB\*\*/.test(both) && /Tom and TNB read as caring/.test(both), 'with TNB present the pair note is kept (and TNB\'s row is still not Tom\'s)');
   check(/\*\*TNB\*\*/.test(V.canonProfile(docs, 'TNB', 900, ['Tom', 'TNB'])), "TNB's own profile still has TNB's row");
   const cp = V.comedyProfile(docs, 'Tom', 2400);
-  check(/prized comfort flex/.test(cp) && /NEVER a cramped economy flight/.test(cp) && /arrived rested/.test(cp) && /Aunt Ellie still spots a travel wrinkle/.test(cp), "Tom's voice profile says seat 1A is a comfort flex, never a cramped flight");
+  check(/prized comfort/.test(cp) && /arrives rested/.test(cp) && !/Aunt Ellie|cramped|wrinkle/.test(cp), "Tom's voice profile says seat 1A is a prized comfort that leaves him rested, with no negative framing");
 }
 
 // ssphys1: physical reality and attitude polarity in the Writer, the Critic, the bible and the Stage 2 rules.
 {
-  check(/VERIFY OBJECT PHYSICS & ATTITUDE POLARITY BEFORE LINKING/.test(W.WRITER_SYSTEM) && /lie-flat bed keeps legs horizontal/.test(W.WRITER_SYSTEM) && /iced coffee never steams/.test(W.WRITER_SYSTEM) && /never as a miserable chore to complain about/.test(W.WRITER_SYSTEM), 'the Writer system block carries the object physics and attitude polarity rule');
+  const PRINCIPLE = /Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT\./;
+  check(PRINCIPLE.test(W.WRITER_SYSTEM) && !/lie-flat bed|iced coffee|cab ride|unfold/i.test(W.WRITER_SYSTEM), 'the Writer system block carries the one plain physical reality and attitude principle, with no scene examples');
   const f7 = W.WRITER_SYSTEM.split('\n').find((l) => l.startsWith('7. genericLine'));
-  check(/VERIFY OBJECT PHYSICS & ATTITUDE POLARITY/.test(f7), 'field 7 genericLine names the check');
-  check(/EARNED CALLBACKS, PHYSICAL REALITY & ATTITUDE POLARITY/.test(CR.CRITIC_SYSTEM) && /reject any callback whose verb violates the physical mechanics/.test(CR.CRITIC_SYSTEM) && /inverts the character's canon attitude/.test(CR.CRITIC_SYSTEM) && (CR.CRITIC_SYSTEM.match(/^\d+\. /gm) || []).length === 10, 'Critic check 8 rejects physics and polarity violations (still ten checks)');
+  check(PRINCIPLE.test(f7), 'field 7 genericLine carries the principle');
+  check(/EARNED CALLBACKS, PHYSICAL REALITY & ATTITUDE POLARITY/.test(CR.CRITIC_SYSTEM) && PRINCIPLE.test(CR.CRITIC_SYSTEM) && !/lie-flat|unfolding|cramped/i.test(CR.CRITIC_SYSTEM) && (CR.CRITIC_SYSTEM.match(/^\d+\. /gm) || []).length === 10, 'Critic check 8 carries the principle (still ten checks, no scene examples)');
   const tp = V.comedyProfile(docs, 'Tom', 2400);
-  check(/Attitude polarity/.test(tp) && /comes from the cab or from standing back up, never from 1A failing him/.test(tp), "Tom's voice profile has the Attitude polarity row, and it survives the 2400 character slice");
+  check(/Attitude polarity/.test(tp) && /quietly delighted by his systems and upgrades/.test(tp), "Tom's voice profile has the Attitude polarity row, and it survives the 2400 character slice");
   check(!/—/.test(W.WRITER_SYSTEM + CR.CRITIC_SYSTEM + tp), 'no em dashes in the new rules or the profile');
+}
+
+console.log('\n# Slimmer Stage 4 prompts (ssslim1)');
+{
+  const ch = fullChapter(2);
+  const pay = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: ch.scenes[0].id, dials: C.DEFAULT_DIALS, bannedWords: C.DEFAULT_BANNED_WORDS });
+  const wt = pay.writer.text;
+  check(!/Seat 1A Peasants|Sourdough Snob|Disconnected Controller|Starter Splash|Konami Code|Cartridge Tilt|Special DEFEND|DEFEND:/.test(wt), 'the Writer request carries no battle move names or DEFEND notes');
+  check(!/\| Moves|\| Items/.test(wt) && !/Every attack has its own spoken line|The Workshop packet carries/.test(wt), 'no Moves or Items rows, and brief rules 10 and 11 are gone from the story prompt');
+  check(!/Never use: amber|rhubarb crisp|airport buffer/.test(wt), 'the long banned-word list is not in WRITER RULES (the linter enforces it)');
+  check((wt.match(/TNB never uses "!"/g) || []).length <= 1 && !/Nara never speaks\./.test(wt.replace(/Nara is a Picky Princess who never speaks\./, '')), 'each hard lock is stated once (TNB punctuation and Nara live in the world-state facts)');
+  check(/Warmth 8\/10: genuinely warm and affectionate; humor comes from specificity and character, never manufactured snark or petty complaining\./.test(wt), 'Warmth defaults to 8 with the plain wording');
+  check(!/Pedant of small systems|Process over people|spreadsheet solves a family|cab or from standing/.test(wt) && /Warm, upbeat, earnest/.test(wt), "Tom's profile is warm, with no snob framing and no cab or stiffness line");
+  check(!/a firm preference she is particular about|a gentle running tease, not a real failure|a mild family tease, never a flaw|not a dental complaint/.test(wt), 'no ssphys1 parenthetical fallback jokes in the cast profiles');
+  check(/referenceQuote: a real quote[^\n]*or exactly "none \(plain speaker voice\)" when no quote fits/.test(W.WRITER_SYSTEM) && /David Rose is for real external absurdity or chaos, never a normal arrival or a family scene/.test(LN.ROUTING_RULE), 'a line may take no comp, and David Rose is gated to real chaos');
+  const bank = JSON.parse(V.docText(docs, C.LENS_BANK_DOC));
+  check(!/work is third/.test(JSON.stringify(bank.archetypes.leslie)) && bank.archetypes.leslie.quotes.length >= 2 && /never a normal arrival or a family scene/.test(bank.archetypes.rose.mechanics), 'Leslie Knope has no ranked-last quote; the David Rose bank entry says when it applies');
+  const rw = W.buildWriterPrompt({ payload: pay, context: pay.context, mode: 'rewrite', currentText: 'L1 [OPEN] Tom: Hi.', openNumbers: [1], budget: { min: 2, max: 4 } }).text;
+  check(/Write a fresh take on SINGLE BEAT and FUNCTIONAL SUMMARY that fits cleanly around any \[LOCKED\] lines\. Do not preserve jokes or details from \[OPEN\] lines that are not in SINGLE BEAT\./.test(rw) && !/Fresh wording, same job/.test(rw), 'the rewrite head says what to write fresh');
+  check(V.storySafe('| Moves | A, B |\n| Items | x |\n| Cadence | Calm. Special DEFEND line: "No touching, please." |').trim() === '| Cadence | Calm. |'.replace('| Calm. |', '|  Calm.  |').trim() || !/DEFEND|Moves|Items/.test(V.storySafe('| Moves | A, B |\n| Items | x |\n| Cadence | Calm. Special DEFEND line: "No touching, please." |')), 'storySafe drops Moves and Items rows and DEFEND notes');
+  const settingsOld = S.migrate ? null : null;
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

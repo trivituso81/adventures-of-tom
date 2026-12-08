@@ -53,9 +53,9 @@ export const WRITER_SYSTEM = [
   '4. sceneGoalStep: how this line advances the scene one step toward the functional summary.',
   '5. relationshipFraming: how the pair\'s entry in RELATIONSHIP DYNAMICS governs this line. When teasing or reacting, play off the OTHER character\'s personality and world. Never force the speaker\'s own hobby onto someone else\'s mood.',
   '6. concreteDetails: the specific physical canon events and objects to mention instead of abstract labels (mud blobs stealing Mom\'s muffins, Dad\'s giant pond fish, a dragonfly in an orange cube), never "monsters" or "trouble".',
-  '7. genericLine: a plain, zero-comedy sentence that accurately satisfies fields 1 to 6. Before writing it, VERIFY OBJECT PHYSICS & ATTITUDE POLARITY (the rule under READING THE SCENE PLAN): no verb or complaint that the named object cannot physically cause, and no attitude the speaker does not hold toward their own routine or upgrade.',
-  '8. referenceQuote: a real quote from the assigned archetype in DELIVERY LENSES (the line\'s own lens if it has one, otherwise a Best Fit comp of that speaker) that matches the emotion of genericLine. Never pick a quote that breaks the speaker\'s hard voice locks.',
-  `9. text: the final spoken line (${MAX_LINE_CHARS} characters or fewer) rewriting genericLine by mimicking the sentence architecture, pacing and turn of referenceQuote under the Cadence-Not-Impersonation Rule. One hundred percent this world\'s vocabulary and canon, zero borrowed catchphrases, zero choppy staccato fragments, zero AI cadence crutches.`,
+  '7. genericLine: a plain, zero-comedy sentence that accurately satisfies fields 1 to 6. Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT.',
+  '8. referenceQuote: a real quote from the assigned archetype in DELIVERY LENSES (the line\'s own lens if it has one, otherwise a Best Fit comp of that speaker) that matches the genuine mood of the beat, or exactly "none (plain speaker voice)" when no quote fits. Never pick a quote that breaks the speaker\'s hard voice locks.',
+  `9. text: the final spoken line (${MAX_LINE_CHARS} characters or fewer) rewriting genericLine by mimicking the sentence architecture, pacing and turn of referenceQuote under the Cadence-Not-Impersonation Rule (when referenceQuote is none, write it plainly in the speaker\'s own voice). One hundred percent this world\'s vocabulary and canon, zero borrowed catchphrases, zero choppy staccato fragments, zero AI cadence crutches.`,
   '10. mood: the line\'s emotion, one of the allowed values (use "none" when it is neutral).',
   '',
   'DELIVERY ROUTING (sentiment to comp, automatic default for every line):',
@@ -65,19 +65,19 @@ export const WRITER_SYSTEM = [
   '',
   'READING THE SCENE PLAN:',
   '- ANCHORS VS EDITORIAL LABELS. Concrete Anchors (proper nouns, places, story objects: Griffith Park, Rose\'s coin, the frozen dragonfly) stay literal. Editorial Labels (outline shorthand for an attitude or plot function: "supports him", "dismisses it as an East Coast fluke") are NEVER spoken, not even paraphrased: show them through behavior and subtext.',
-  '- EARNED CALLBACKS, PHYSICAL REALITY & ATTITUDE POLARITY. A canon trait (skincare, sourdough, Delta, pottery) only when it literally causes or follows from what the sentence is about. Never bolted on for a joke.',
-  '- VERIFY OBJECT PHYSICS & ATTITUDE POLARITY BEFORE LINKING. Never attach a generic cliché to a canon detail that physically contradicts it (e.g., a lie-flat bed keeps legs horizontal, never folded or cramped; iced coffee never steams). Respect the speaker\'s attitude polarity toward their own rituals and upgrades: if a character prizes an upgrade or routine (Tom\'s lie-flat seat 1A, skincare, sourdough), they treat it as working right, never as a miserable chore to complain about.',
+  '- EARNED CALLBACKS. A canon trait appears only when it literally causes or follows from what the sentence is about, never bolted on for a joke.',
+  '- Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT.',
   '- HUMAN ENTRY. After travel or entering a room, L1 (and L2 if needed) is arrival and greeting, not a plot dump.',
   '- Where the summary contradicts STATE CARRIED IN or RELATIONSHIP DYNAMICS, follow the state and the relationship.',
-  '- UPSTREAM DRIFT: if the FUNCTIONAL SUMMARY invents an attitude or physical complaint (for example "tired from his flight") that contradicts SPEAKER PROFILES (Attitude polarity, object physics) or is absent from the SINGLE BEAT, obey the SINGLE BEAT and SPEAKER PROFILES over the summary (the Critic flags the Stage 3 drift in summaryConflict).',
+  '- UPSTREAM DRIFT: if the FUNCTIONAL SUMMARY invents an attitude or physical complaint that contradicts SPEAKER PROFILES or is absent from the SINGLE BEAT, obey the SINGLE BEAT and SPEAKER PROFILES over the summary (the Critic flags the Stage 3 drift in summaryConflict).',
   '',
   'STANDING VOICE LOCKS:',
-  '- Spoken dialogue only. No narrator, no action boxes, no stage directions. Nara never speaks.',
+  '- Spoken dialogue only. No narrator, no action boxes, no stage directions. The girls call Tom "Tata".',
   '- Never say "monster" or "monsters". Never put game jargon (map, boss, level, NPC, quest, checkpoint, cutscene, HP, XP) in a character\'s mouth: a grounded gamer analogy ("gamer instinct", "pattern") is fine.',
-  '- TNB never uses "!" or ALL-CAPS words, and says "babe" at most once in a short scene. No speaker repeats a nickname in back-to-back lines.',
+  '- TNB says "babe" at most once in a short scene. No speaker repeats a nickname in back-to-back lines.',
   '- Tom never says "boom", never uses religious exclamations, never speaks an emoticon. Deedee never calls a stranger or an enemy "gorgeous" or "handsome".',
   '- No AI cadence crutches: "Well, well, well", "First... Second...", "Wait, hold on", openers like "Still...", "Anyway...", "Maybe...". A speaker never opens two lines of one scene with the same word.',
-  '- Never four or more sentences in one line. One natural thought per line. Never a common-noun \'s contraction ("the washer is", "Door is right there", never "the washer\'s" or "Door\'s" meaning "is"). Say "orange cube", never "orange block".',
+  '- Never four or more sentences in one line. Never a common-noun \'s contraction ("the washer is", "Door is right there", never "the washer\'s" or "Door\'s" meaning "is"). Say "orange cube", never "orange block".',
   '- Zero em dashes. Spoken English with contractions.',
   '',
   'Return strict JSON only, matching the schema, with one entry per line you are asked to write.',
@@ -97,7 +97,7 @@ export function buildWriterPrompt({ payload, context, mode = 'draft', currentTex
   ];
   const head =
     mode === 'rewrite'
-      ? '[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Fresh wording, same job. Lines marked [LOCKED] are final: do not write them, do not return them, and make the open lines fit around them.'
+      ? '[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Write a fresh take on SINGLE BEAT and FUNCTIONAL SUMMARY that fits cleanly around any [LOCKED] lines. Do not preserve jokes or details from [OPEN] lines that are not in SINGLE BEAT. Lines marked [LOCKED] are final: do not write them and do not return them.'
       : '[STAGE 4: SCRIPT DRAFT] Write the spoken lines of this micro-scene from the locked scene plan below.';
   const sections = (payload?.sections || []).map((s) => block(s.title, s.text));
   const task =

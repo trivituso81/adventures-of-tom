@@ -129,7 +129,7 @@ export const DEFAULT_DIALS = {
   humorDensity: 7,
   banterSpeed: 8,
   groundedVsGoofy: 6,
-  sentimentWarmth: 5,
+  sentimentWarmth: 8,
 };
 
 // Micro-scene line caps. A scene's own Line Budget decides its cap; nothing ever goes above 8, and only one scene

@@ -23,7 +23,7 @@ import {
   RECRUITABLE,
 } from './constants.js';
 import { approxTokens } from './util.js';
-import { worldFacts, comedyProfile, canonProfile, globalComedyNotes, pairNotes, stripHouseNumber } from './vault.js';
+import { worldFacts, comedyProfile, canonProfile, storySafe, globalComedyNotes, pairNotes, stripHouseNumber } from './vault.js';
 import { ROUTING_RULE, CADENCE_RULE, lensOverrides, buildLensText } from './lens.js';
 import { buildDirectionText, directionActive, DIRECTION_PRESETS, CHARACTER_FILTER_RULE } from './direction.js';
 import { ledgerOf, budgetOf, roomLabel, speakersOf, beatBullets, beatJoins, isProtectedLine, hasEx } from './pipeline.js';
@@ -297,7 +297,7 @@ export function buildFunctionalPrompt({ chapter, states, only = null, facts = ''
     '- BEAT ISOLATION RULE: the sentence may only accomplish what THIS scene\'s SINGLE BEAT says (plus a natural spoken wayfinding cue only when WAYFINDING changes map destinations). Never peek ahead into another scene to pre-announce off-screen characters or later events, and never make a solo speaker name off-screen people to empty air. If a NEW FACTS line names a character or event the SINGLE BEAT does not mention, ignore that line.',
     '- NO TROPE INFERENCE: NEVER infer or invent unstated emotional or physical states from an action (for example, NEVER translate "stretches after a 6-hour Delta One flight" into "he is tired", "exhausted" or "sore", and NEVER invent attitudes not explicitly stated in the beat). Describe ONLY the observable facts and concrete anchors established by SINGLE BEAT and NEW FACTS THIS SCENE ESTABLISHES.',
     '- NO EDITORIAL LABELS: NEVER write abstract mood or attitude summaries ("notes that he is tired", "supports him", "is cautiously curious") into a summary. Keep Concrete Anchors intact (Delta One, twelve-cup pan, Sparkling Diamond Gold Soup Dumpling Squishy) instead of abstracting them into generic nouns ("his long flight", "a pan", "a toy").',
-    '- Respect SPEAKER ATTITUDE POLARITY and the HARD WORLD-STATE FACTS below: never write a summary that contradicts them (Tom\'s lie-flat seat 1A is a prized comfort that leaves him rested, never a tiring or cramped flight).',
+    '- Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT. Respect SPEAKER ATTITUDE POLARITY and the HARD WORLD-STATE FACTS below.',
     '- Use the sceneNumber shown for each scene. One entry per scene listed, none skipped.',
     '',
     block('LOCKED SCENE LEDGER (STAGE 2)', rows),
@@ -319,7 +319,7 @@ export function dialsText(dials) {
     `Humor density ${d.humorDensity}/10: ${band(d.humorDensity, 'restrained, the plot leads', 'steady, about half the lines carry a dry turn', 'nearly every exchange lands a dry turn')}.`,
     `Banter speed ${d.banterSpeed}/10: ${band(d.banterSpeed, 'unrushed', 'brisk and natural', 'snappy and clipped, no throat-clearing')}.`,
     `Grounded vs goofy ${d.groundedVsGoofy}/10 (0 is deadpan realism, 10 is heightened silliness).`,
-    `Warmth ${d.sentimentWarmth}/10: ${band(d.sentimentWarmth, 'affection stays understated, shown by teasing that is buffered by care', 'warm and natural, feelings come out sideways', 'open family warmth, never a speech')}.`,
+    `Warmth ${d.sentimentWarmth}/10: ${band(d.sentimentWarmth, 'affection stays understated, shown by teasing that is buffered by care', 'warm and natural, feelings come out sideways', 'genuinely warm and affectionate; humor comes from specificity and character, never manufactured snark or petty complaining')}.`,
   ].join('\n');
 }
 
@@ -330,16 +330,14 @@ function writerRules({ scene, bannedWords, exceptions = [] }) {
   const joins = l.joins;
   const count = (scene.lines || []).filter((x) => (x.type || 'dialogue') === 'dialogue').length;
   const overBudget = hasEx(scene, 'LINE_BUDGET');
-  const never = [...new Set([...(bannedWords || []), ...DEPRECATED_TERMS, ...AI_COMEDY_CLICHES])];
   return [
     'WRITER RULES:',
-    '- Spoken dialogue lines ONLY. Zero narrator lines, zero action or cutscene boxes, zero stage directions.',
     overBudget
       ? `- LINE BUDGET: the budget is ${b.min} to ${b.max} spoken lines, and this scene has an APPROVED EXCEPTION to run over it${count > b.max ? ` (it has ${count})` : ''}. Never cut lines to fit the budget.`
       : `- LINE BUDGET: write between ${b.min} and ${b.max} spoken lines. Never more than ${b.max}.`,
     '- ONE natural conversational thought per line. Never write a "smashed conversation" that crams two or three unrelated topics into one maxed-out line. If a line needs "and also", cut one half.',
     '- Each line answers the line before it. Never two lines in a row from the same speaker.',
-    '- Only the people in WHO & WHY may speak. Nara never speaks.',
+    '- Only the people in WHO & WHY may speak.',
     '- Deliver the SINGLE BEAT and exactly what the FUNCTIONAL SUMMARY says the conversation accomplishes. Nothing more. Never repeat an ALREADY KNOWN FACT as if it were news.',
     '- Follow each speaker\'s actual voice in SPEAKER PROFILES and the warmth dial. Warm, natural spoken English with contractions (I\'m, it\'s, don\'t). Jokes come from character.',
     moving
@@ -349,8 +347,7 @@ function writerRules({ scene, bannedWords, exceptions = [] }) {
       ? `- JOIN: ${joins.join(' and ')} ${joins.length === 1 ? 'joins' : 'join'} the party in this scene. Make that clear in what is said. Nobody else joins.`
       : '- JOIN: nobody joins the party in this scene.',
     ...(exceptions.length ? ['- APPROVED EXCEPTIONS: the director approved the exceptions listed below. Honor every one of them. Never undo, cut or "fix" one.'] : []),
-    `- Every line is ${MAX_LINE_CHARS} characters or fewer. Zero em dashes. TNB never uses "!" or ALL-CAPS words. The girls call Tom "Tata".`,
-    `- Never use: ${never.join(', ')}. Never "Rosie" alone.`,
+    `- Every line is ${MAX_LINE_CHARS} characters or fewer.`,
     '- The HARD WORLD-STATE FACTS are locks. Obey every line.',
   ];
 }
@@ -392,7 +389,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const pairs = pairNotes(vaultDocs, speakers, 900);
   const room = Math.max(0, budgetChars - used - pairs.length - 120);
   const per = speakers.length ? Math.floor(room / speakers.length) : 0;
-  const full = speakers.map((name) => ({ name, comedy: comedyProfile(vaultDocs, name, 2400), canon: canonProfile(vaultDocs, name, 900, speakers) }));
+  const full = speakers.map((name) => ({ name, comedy: storySafe(comedyProfile(vaultDocs, name, 2400)), canon: storySafe(canonProfile(vaultDocs, name, 900, speakers)) }));
   let trimmed = false;
   const profiles = full
     .map((p) => {
@@ -455,7 +452,7 @@ export function buildRewritePrompt({ payload, scene, issues = null }) {
         '[STAGE 5B: FIX FLAGGED ISSUES] The logic and continuity audit flagged the issues below. Fix them by rewriting ONLY lines marked [OPEN].',
         block('FLAGGED ISSUES', issues.map((x) => `- L${x.lineNumber || 0} [${x.mode}]: ${x.problem}${x.fix ? ` FIX: ${x.fix}` : ''}`).join('\n')),
       ]
-    : ['[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Fresh wording, same job.'];
+    : ['[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Write a fresh take on SINGLE BEAT and FUNCTIONAL SUMMARY that fits cleanly around any [LOCKED] lines. Do not preserve jokes or details from [OPEN] lines that are not in SINGLE BEAT.'];
   return [
     ...task,
     'REWRITE RULES:',
@@ -550,7 +547,7 @@ export function buildPunchPrompt({ vaultDocs, scene }) {
   const speakers = [...new Set(scene.lines.map((l) => String(l.speaker || '').trim()).filter(Boolean))];
   const per = Math.max(400, Math.floor(9000 / Math.max(1, speakers.length)));
   const profiles = speakers
-    .map((n) => `--- ${n} ---\n${comedyProfile(vaultDocs, n, Math.min(2400, per)) || '(No voice profile found in comedy-bible.md.)'}`)
+    .map((n) => `--- ${n} ---\n${storySafe(comedyProfile(vaultDocs, n, Math.min(2400, per))) || '(No voice profile found in comedy-bible.md.)'}`)
     .join('\n\n');
   return [
     `[STAGE 5C: COMEDY AND WARMTH PUNCH-UP] You are the punch-up writer of ${GAME}. Polish the warmth, rhythm and sitcom snap of the drafted lines below.`,
