@@ -359,3 +359,7 @@ Recommended next (Tom card t-polish6-fix6): hold the cartridge upright under his
 Clip prompts changed (rev stays 1, no clip made): 43 cb-lower (eyes stay closed, the cartridge comes down to his upper chest), 44 cb-down (he lifts his head and opens his eyes), 48 cc-up (the controller comes up from the belt to his stomach). 9 of 22 clips now have both pictures passed in the new style (Konami Code 4, Cartridge Blow 2, Couch Co-Op 2, Controller Toss 1).
 
 Learned: a face that will not change by edit is fixed by pasting the same face part from a passed picture or the anchor (cb-R, ho-A). A pose the model will not draw is reached with a magenta block placed by code at the exact size, the model painting only the limbs to it. A picture that failed only one thing must be named as such to the next critics, or they fail the new one for looking like it.
+
+## Round 4b (2026-12-08, 00:58): Tom "Just go until it's finished"
+
+Three-try stop dropped for this card; Hold On staging taken as recommended (hand raised above the Game Boy). Buzzy still refused ("insufficient credit"). Two free tries, both FAIL from both critics: cb-S with the edge softened by code (`studio-tom-cb-S-stopped3.png`; only P7, the edge reads cut out, a dark block at the upper left corner and a notch on the right), ho-A5 with the raised-hand staging (the hand sits at his forehead like a salute; a seam band shows in the lifted arm). Both need one model repaint: cb-S its cartridge outline only, ho-A the raised arm with the palm a hand's width above the Game Boy's top edge.

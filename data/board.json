@@ -22523,20 +22523,20 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits on t-polish6-fix7 (Buzzy credit and the Hold On hand). Done tonight: cb-D, cb-Dtalk, cc-A, cc-Atalk, cc-S, cc-C. Next session: cb-S edge fix, cc-B face, cc-B2, cc-Ctalk, ct-S, then Hold On by Tom's pick, then the guide pictures and ct-A.",
+   "next": "Waits only on Buzzy credit (t-polish6-fix7). Then, without stopping: cb-S edge repaint, ho-A arm repaint (hand a hand's width above the Game Boy), cc-B face, cc-B2, cc-Ctalk, ct-S, ho-Aopen, ho-B, ho-Btalk, ho-S, the guide pictures, ct-A.",
    "blocks": [
     "t-polish6-clips"
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-07",
+   "changed": "2026-12-08",
    "prompt": {
     "what": "Checks the 24 pictures made again on t-polish6-redo and files them, so the 22 clip jobs of batch-03 can run.\nSpends nothing.",
     "before": [
-     "Top up your Buzzy credits and answer t-polish6-fix7."
+     "Top up your Buzzy credits."
     ],
     "model": "Claude Opus 5.5 (row D: faces and poses Tom judges by taste, checked by a critic)",
     "effort": "medium (the steps are written in claude/studio/batch-03.md; 24 pictures)",
-    "text": "Card c-polish6-check2, Gamer Geek pictures. Read CLAUDE.md (The polish loop), claude/studio/polish-loop.md section 5a with its tools line, tools/polish/toms-eye.json E65 to E77, claude/studio/batch-03.md from 'This session ... the 5a process, props alone first' to the end (read 'Round 4 (polish6check2w)' first: what failed and the free tools that worked), and Tom's answer on t-polish6-fix7. Your first push is the commit board: start c-polish6-check2. Use Buzzy for pictures (Nano Banana Pro, 1k, 9:16, project 6b172f9df7482c91085c37ac; upload local files with upload_file and curl). Every picture goes through 5a: bgnorm, studio_fit.py pose (fithead.py when the legs change), piccheck, then two fresh critics built with claude/studio/batch-03-wip/mkcritics.sh (picbrief.py); tell a critic when a failed picture failed only on one named fault; nothing a critic failed is shown to Tom; three tries on one picture, then stop and say what blocks it. Revise every picture prompt once before sending (E77). Filed (new style, passed two critics): props gameboy, nespad, joycon, guide; kc-A, kc-A2, kc-B, ct-B, ct-Bclosed, cb-P, cb-R, cb-D, cb-Dtalk, cc-A, cc-Atalk, cc-C, cc-S (the Tom-failed versions kept as -tf). Do in this order: (1) cb-S: start from claude/studio/batch-03-wip/studio-tom-cb-S-stopped2.png (pose and cartridge size passed); only its edge fails (E13): one Buzzy touch-up that repaints the cartridge outline and the finger edges into the painted look, kept inside the cartridge box by code, or start again from studio-tom-cb-S-magenta-low.png with magkey.py (HOLEFROM=the idle anchor) and a 1 to 2 px eroded, softened cartridge edge. (2) Couch Co-Op: cc-B from claude/studio/batch-03-wip/studio-tom-cc-B-t1.png (pose passed; face read angry, then sad in -t2): a face-only edit for a focused look (inner brows slightly lowered, mouth corners level), pasted with batch-03-wip/boxpaste.py; then cc-B2 (thumbs on other buttons), cc-Ctalk (studio_fit.py talk on cc-C). (3) ct-S: start from claude/studio/batch-03-wip/studio-tom-ct-S-e4.png (even smile done); the thumbstick: try studio-tom-ct-S-magenta.png (a magenta block, the hand to be repainted holding its lower half), then key the Joy-Con prop in with magkey.py. (4) Hold On by Tom's pick on t-polish6-fix7, from claude/studio/batch-03-wip/studio-tom-ho-A5.png (eyes fixed, hand lifted by armlift.py); then ho-Aopen, ho-B, ho-Btalk, ho-S. (5) The guide: sg-S (upright under his arm, magenta stand-in method), sg-A, sg-Atalk, sg-B, sg-Bopen; ct-A. File each passed picture to art/raw/stage/studio-tom-(id).png (the old one kept as -tf), add it to Tom's page (claude.ai artifact 'Gamer Geek Pictures', https://claude.ai/artifact/ENak2Chb9AvSZBGYXvkv9A, section 'Passed two fresh critics', and the move's row; if the Artifact tool is missing say so), read the clip prompts in data/studio-requests.json against the new pictures and fix hand or prop words (rev stays 1, no clip made). When every clip source exists, move t-polish6-clips to Up next. Pay for nothing outside Buzzy. Tests: python3 tools/art-library/studiogen.py --check, python3 tools/board_check.py. Write a docs/CHANGES.md heading polish6check2 plus the next unused letter, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Card c-polish6-check2, Gamer Geek pictures. Read CLAUDE.md (The polish loop), claude/studio/polish-loop.md section 5a with its tools line, tools/polish/toms-eye.json E65 to E77, claude/studio/batch-03.md from 'This session ... the 5a process, props alone first' to the end (read 'Round 4 (polish6check2w)' first: what failed and the free tools that worked), and Tom's answer on t-polish6-fix7. Your first push is the commit board: start c-polish6-check2. Use Buzzy for pictures (Nano Banana Pro, 1k, 9:16, project 6b172f9df7482c91085c37ac; upload local files with upload_file and curl). Every picture goes through 5a: bgnorm, studio_fit.py pose (fithead.py when the legs change), piccheck, then two fresh critics built with claude/studio/batch-03-wip/mkcritics.sh (picbrief.py); tell a critic when a failed picture failed only on one named fault; nothing a critic failed is shown to Tom; no try limit on this card (Tom 12-07 23:57: \"Just go until it's finished\"); keep going until every picture passes or Buzzy runs out of credit. Revise every picture prompt once before sending (E77). Filed (new style, passed two critics): props gameboy, nespad, joycon, guide; kc-A, kc-A2, kc-B, ct-B, ct-Bclosed, cb-P, cb-R, cb-D, cb-Dtalk, cc-A, cc-Atalk, cc-C, cc-S (the Tom-failed versions kept as -tf). Do in this order: (1) cb-S: start from claude/studio/batch-03-wip/studio-tom-cb-S-stopped2.png (pose and cartridge size passed); only its edge fails (E13): one Buzzy touch-up that repaints the cartridge outline and the finger edges into the painted look, kept inside the cartridge box by code, or start again from studio-tom-cb-S-magenta-low.png with magkey.py (HOLEFROM=the idle anchor) and a 1 to 2 px eroded, softened cartridge edge. (2) Couch Co-Op: cc-B from claude/studio/batch-03-wip/studio-tom-cc-B-t1.png (pose passed; face read angry, then sad in -t2): a face-only edit for a focused look (inner brows slightly lowered, mouth corners level), pasted with batch-03-wip/boxpaste.py; then cc-B2 (thumbs on other buttons), cc-Ctalk (studio_fit.py talk on cc-C). (3) ct-S: start from claude/studio/batch-03-wip/studio-tom-ct-S-e4.png (even smile done); the thumbstick: try studio-tom-ct-S-magenta.png (a magenta block, the hand to be repainted holding its lower half), then key the Joy-Con prop in with magkey.py. (4) Hold On with the hand raised a hand's width above the Game Boy (taken as recommended on 12-08; both critics wanted it clear of his forehead and the arm seam repainted), from claude/studio/batch-03-wip/studio-tom-ho-A5.png (eyes fixed, hand lifted by armlift.py); then ho-Aopen, ho-B, ho-Btalk, ho-S. (5) The guide: sg-S (upright under his arm, magenta stand-in method), sg-A, sg-Atalk, sg-B, sg-Bopen; ct-A. File each passed picture to art/raw/stage/studio-tom-(id).png (the old one kept as -tf), add it to Tom's page (claude.ai artifact 'Gamer Geek Pictures', https://claude.ai/artifact/ENak2Chb9AvSZBGYXvkv9A, section 'Passed two fresh critics', and the move's row; if the Artifact tool is missing say so), read the clip prompts in data/studio-requests.json against the new pictures and fix hand or prop words (rev stays 1, no clip made). When every clip source exists, move t-polish6-clips to Up next. Pay for nothing outside Buzzy. Tests: python3 tools/art-library/studiogen.py --check, python3 tools/board_check.py. Write a docs/CHANGES.md heading polish6check2 plus the next unused letter, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -22699,6 +22699,10 @@
     {
      "d": "2026-12-07",
      "t": "Part shipped work (polish6check2w): 16 Buzzy pictures, then Buzzy said insufficient credit. Passed two fresh critics and filed: cb-D (cb-R with a closed-eyes face, then the cartridge lowered by one small edit), cb-Dtalk, cc-A (from cc-A-e2, the cord made to hang down), cc-Atalk, cc-S, cc-C (old ones kept as -tf). Stopped after 3 tries: cb-S (pose and cartridge size right by a low magenta stand-in; both critics fail only the pasted edge, E13) and ho-A (eyes fixed by pasting the idle's eyes; both critics read the raised hand as a salute and want it over START, and the model will not put a hand in front of the held Game Boy). Missed and not checked: ct-S thumbstick (two edits, the hand always grips the top), cc-B face (angry, then sad). Clip prompts 43, 44, 48 fixed to the new pictures. 9 of 22 clips have both pictures. Tom card t-polish6-fix7: top up Buzzy and pick where the Hold On hand goes."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom (12-07 23:57): \"Why does this process keep happening over and over . Just go until it's finished\". Three-try stop dropped for this card; Hold On staging taken as recommended (hand raised above the Game Boy), no longer waits on Tom. Buzzy still refused with insufficient credit (00:58). Free tries: cb-S edge softened by code (both critics still fail only P7, the cartridge edge looks cut out; fix needs one repaint), ho-A with the raised-hand staging (both fail: the hand sits at his forehead like a salute, and a seam shows in the lifted arm; fix needs one repaint with the hand a hand's width above the Game Boy). Nothing filed. Waits only on Buzzy credit."
     }
    ],
    "chat": {
@@ -22711,30 +22715,26 @@
   },
   {
    "id": "t-polish6-fix7",
-   "title": "Gamer Geek: top up Buzzy, place the Hold On hand",
+   "title": "Top up Buzzy credits for the Gamer Geek pictures",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
-   "ask": "decide",
-   "next": "Two things. First, Buzzy said \"insufficient credit\" tonight, so no more pictures can be made until you top it up (Buzzy, your account, add credits).\n\nSecond, Hold On: the eyes are fixed. Both checkers read the raised hand above the top of the Game Boy as a salute and want it hovering over START on the front. The picture model will not put a hand in front of a Game Boy someone is holding (3 tries, two methods).\n\nI recommend keeping the hand raised above the Game Boy as it is now; the slam clip then brings it down onto START, and ho-B shows the palm on START. Your pick goes to c-polish6-check2.",
-   "choices": [
-    "Keep the hand raised above the Game Boy; the slam brings it down onto START (Recommended)",
-    "He presses START with the thumb of the hand holding it, no raised hand"
-   ],
-   "leads": [
-    "Claude files ho-A as it is now (checked again with that staging) and makes ho-Aopen, ho-B, ho-Btalk and ho-S.",
-    "Claude remakes ho-A and ho-B as a thumb press and rewrites the Hold On clip prompts."
-   ],
+   "ask": "setup",
+   "next": "Buzzy refuses every picture with \"insufficient credit\" (checked again at 00:58). Add credits in your Buzzy account, then start c-polish6-check2 from its Copy prompt. I took the Hold On call myself (hand raised above the Game Boy), so this is the only thing it waits on.",
    "blocks": [
     "c-polish6-check2"
    ],
    "created": "2026-12-07",
-   "changed": "2026-12-07",
+   "changed": "2026-12-08",
    "thread": "anim-tom-2",
    "history": [
     {
      "d": "2026-12-07",
      "t": "Made by c-polish6-check2 (polish6check2w): Buzzy out of credit; ho-A stopped after 3 tries on the hand."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom 23:57: \"Just go until it's finished\". Claude took the Hold On staging as recommended; card now only asks for Buzzy credit."
     }
    ]
   },
