@@ -22471,24 +22471,24 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Four pictures left, all made on fal (Tom 00:13 go-ahead): ho-B (the slam; ten tries wrap the free arm around the Game Boy: try FLUX Fill with the forearm coming down from above in front of the Game Boy, see claude/studio/batch-03.md Round 5), then ho-Btalk; sg-A (six face tries, critics split on the eyes: tell both critics the rule they disagree on and run once more), then sg-Atalk (mouth box only). File each pass, update Tom's page, then move t-polish6-clips to Up next.",
+   "next": "Four pictures left: ho-B, ho-Btalk, sg-A, sg-Atalk. Both first steps are written and ready (claude/studio/batch-03.md, Round 6): ho-B is ONE repaint of the rough arm guide studio-tom-ho-B-armguide.png; sg-A is ONE eyes-only edit of studio-tom-sg-A-split7.png. Waits on t-polish6-fix8: which paid route (fal now, or Buzzy after a top-up).",
    "blocks": [
     "t-polish6-clips"
    ],
    "created": "2026-12-06",
    "changed": "2026-12-08",
    "prompt": {
-    "what": "Makes the last four Gamer Geek pictures on fal (ho-B, ho-Btalk, sg-A, sg-Atalk), checks each with two fresh critics and files it, so the 22 clip jobs of batch-03 can run. Read claude/studio/batch-03.md Round 5 first.",
+    "what": "Makes the last four Gamer Geek pictures (ho-B, ho-Btalk, sg-A, sg-Atalk), checks each with two fresh critics and files it, so the 22 clip jobs of batch-03 can run. Read claude/studio/batch-03.md Round 6 first.",
     "before": [
-     "Top up your Buzzy credits."
+     "Answer t-polish6-fix8 (fal, or top up Buzzy)."
     ],
     "model": "Claude Opus 5.5 (row D: faces and poses Tom judges by taste, checked by a critic)",
     "effort": "medium (the steps are written in claude/studio/batch-03.md; 24 pictures)",
-    "text": "Card c-polish6-check2, Gamer Geek pictures. Read CLAUDE.md (The polish loop), claude/studio/polish-loop.md section 5a with its tools line, tools/polish/toms-eye.json E65 to E77, claude/studio/batch-03.md from 'This session ... the 5a process, props alone first' to the end (read 'Round 4 (polish6check2w)' first: what failed and the free tools that worked), and Tom's answer on t-polish6-fix7. Your first push is the commit board: start c-polish6-check2. Use Buzzy for pictures (Nano Banana Pro, 1k, 9:16, project 6b172f9df7482c91085c37ac; upload local files with upload_file and curl). Every picture goes through 5a: bgnorm, studio_fit.py pose (fithead.py when the legs change), piccheck, then two fresh critics built with claude/studio/batch-03-wip/mkcritics.sh (picbrief.py); tell a critic when a failed picture failed only on one named fault; nothing a critic failed is shown to Tom; no try limit on this card (Tom 12-07 23:57: \"Just go until it's finished\"); keep going until every picture passes or Buzzy runs out of credit. Revise every picture prompt once before sending (E77). Filed (new style, passed two critics): props gameboy, nespad, joycon, guide; kc-A, kc-A2, kc-B, ct-B, ct-Bclosed, cb-P, cb-R, cb-D, cb-Dtalk, cc-A, cc-Atalk, cc-C, cc-S (the Tom-failed versions kept as -tf). Do in this order: (1) cb-S: start from claude/studio/batch-03-wip/studio-tom-cb-S-stopped2.png (pose and cartridge size passed); only its edge fails (E13): one Buzzy touch-up that repaints the cartridge outline and the finger edges into the painted look, kept inside the cartridge box by code, or start again from studio-tom-cb-S-magenta-low.png with magkey.py (HOLEFROM=the idle anchor) and a 1 to 2 px eroded, softened cartridge edge. (2) Couch Co-Op: cc-B from claude/studio/batch-03-wip/studio-tom-cc-B-t1.png (pose passed; face read angry, then sad in -t2): a face-only edit for a focused look (inner brows slightly lowered, mouth corners level), pasted with batch-03-wip/boxpaste.py; then cc-B2 (thumbs on other buttons), cc-Ctalk (studio_fit.py talk on cc-C). (3) ct-S: start from claude/studio/batch-03-wip/studio-tom-ct-S-e4.png (even smile done); the thumbstick: try studio-tom-ct-S-magenta.png (a magenta block, the hand to be repainted holding its lower half), then key the Joy-Con prop in with magkey.py. (4) Hold On with the hand raised a hand's width above the Game Boy (taken as recommended on 12-08; both critics wanted it clear of his forehead and the arm seam repainted), from claude/studio/batch-03-wip/studio-tom-ho-A5.png (eyes fixed, hand lifted by armlift.py); then ho-Aopen, ho-B, ho-Btalk, ho-S. (5) The guide: sg-S (upright under his arm, magenta stand-in method), sg-A, sg-Atalk, sg-B, sg-Bopen; ct-A. File each passed picture to art/raw/stage/studio-tom-(id).png (the old one kept as -tf), add it to Tom's page (claude.ai artifact 'Gamer Geek Pictures', https://claude.ai/artifact/ENak2Chb9AvSZBGYXvkv9A, section 'Passed two fresh critics', and the move's row; if the Artifact tool is missing say so), read the clip prompts in data/studio-requests.json against the new pictures and fix hand or prop words (rev stays 1, no clip made). When every clip source exists, move t-polish6-clips to Up next. Pay for nothing outside Buzzy. Tests: python3 tools/art-library/studiogen.py --check, python3 tools/board_check.py. Write a docs/CHANGES.md heading polish6check2 plus the next unused letter, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Card c-polish6-check2, Gamer Geek pictures. Read CLAUDE.md (The polish loop), claude/studio/polish-loop.md section 5a with its tools line, tools/polish/toms-eye.json E65 to E77, claude/studio/batch-03.md Rounds 5 and 6, and Tom's answer on t-polish6-fix8 (it names the paid route: fal or Buzzy; pay for nothing on any other service). Your first push is the commit board: start c-polish6-check2. Pictures on Nano Banana Pro (on Buzzy: 1k, 9:16, project 6b172f9df7482c91085c37ac, upload local files with upload_file and curl; on fal: fal-ai/nano-banana-pro/edit, 1K, 9:16). Every picture goes through 5a: bgnorm, studio_fit.py pose --from 1060 (talk for mouths), piccheck, then two fresh critics built with claude/studio/batch-03-wip/mkcritics.sh (picbrief.py, MOVE and TOM set for the move); tell a critic when a failed picture failed only on one named fault; nothing a critic failed is shown to Tom; no try limit (Tom 12-07 23:57: \"Just go until it's finished\"). Revise every picture prompt once before sending (E77). Do in this order: (1) ho-B: one repaint of claude/studio/batch-03-wip/studio-tom-ho-B-armguide.png with ho-A as the arm reference (prompt written in Round 6), then the arm region box-pasted onto the guide (boxpaste.py) so every other pixel is ho-A's; then ho-Btalk (mouth only). (2) sg-A: one eyes-only edit of claude/studio/batch-03-wip/studio-tom-sg-A-split7.png (prompt in Round 6), pasted with boxpaste.py; tell both critics the earlier tries failed only on the eyes; then sg-Atalk (mouth only). File each passed picture to art/raw/stage/studio-tom-(id).png (the old one kept as -tf), add it to Tom's page (claude.ai artifact 'Gamer Geek Pictures', https://claude.ai/artifact/ENak2Chb9AvSZBGYXvkv9A, section 'Passed two fresh critics', and the move's row; if the Artifact tool is missing say so), read the clip prompts ho-slam, ho-down, sg-up, sg-pivot in data/studio-requests.json against the new pictures and fix hand or prop words (rev stays 1, no clip made). When every clip source exists, move t-polish6-clips to Up next. Tests: python3 tools/art-library/studiogen.py --check, python3 tools/board_check.py. Write a docs/CHANGES.md heading polish6check2 plus the next unused letter, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -22669,14 +22669,19 @@
      "d": "2026-12-08",
      "t": "Scheduled run (16:20 UTC) ended without shipping: this session has no fal or Buzzy connector and no FAL key in its environment, so it cannot make the four pictures left (ho-B, ho-Btalk, sg-A, sg-Atalk). Nothing changed. The card needs a session that has the fal connector (the one Tom allowed at 00:13).",
      "at": "2026-12-08T16:25:00.000Z"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom (08:23) pasted the older prompt (Use Buzzy, pay for nothing outside Buzzy). Part shipped (polish6check2y): Buzzy answered insufficient credit (08:31) and the fal upload was refused under that prompt, so nothing was paid. Free: the last fal sg-A try went to two fresh critics and split again (PASS, FAIL on the eyes; both say the gaze lands on the right page, not the fingertip), not filed; ho-B's slam drawn as a rough arm guide on ho-A, ready for one repaint. Both prompts written in claude/studio/batch-03.md Round 6. Waits on t-polish6-fix8."
     }
    ],
    "chat": {
     "url": "",
     "opening": "pasted by Tom from the board"
    },
-   "after": "nothing for Tom: c-polish6-check2",
-   "thread": "anim-tom-2"
+   "after": "t-polish6-fix8",
+   "thread": "anim-tom-2",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-fix7",
@@ -24473,6 +24478,35 @@
     }
    ],
    "first": "Wait until card c-itemspanel1 has shipped (this card then moves to Up next by itself)."
+  },
+  {
+   "id": "t-polish6-fix8",
+   "title": "Gamer Geek: fal or Buzzy for the last four pictures?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Four Gamer Geek pictures are left (Hold On's slam and its talking face; the guide's reading face and its talking face). Buzzy says \"insufficient credit\" again (checked 08:31 today). Your pasted prompt said to pay for nothing outside Buzzy, so I did not use fal, and nothing was paid.\n\nBoth first steps are ready: the slam is one repaint of an arm I drew in the right place by code, and the reading face is one eye fix (one checker passed it, the other read the eyes as a side glance). About 4 to 10 pictures, each a few cents.\n\nI recommend fal now: it is set up on your account and made 12 passing pictures last night. Your pick goes to c-polish6-check2.",
+   "choices": [
+    "Use fal for these four pictures (Recommended)",
+    "I topped up Buzzy: use Buzzy only"
+   ],
+   "leads": [
+    "Claude makes the four pictures on fal (Nano Banana Pro), each checked by two fresh critics before your page; then the 22 clips card opens for your tap.",
+    "Claude makes the four pictures on Buzzy only, each checked by two fresh critics before your page; then the 22 clips card opens for your tap."
+   ],
+   "blocks": [
+    "c-polish6-check2"
+   ],
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "thread": "anim-tom-2",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Made by c-polish6-check2 (polish6check2y): Buzzy out of credit, fal not allowed by the pasted prompt."
+    }
+   ]
   }
  ],
  "sessions": [
