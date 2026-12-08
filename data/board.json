@@ -25836,12 +25836,31 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "matte",
-     "at": "2026-12-08T23:15:19Z",
+     "at": "2026-12-08T23:18:42Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183",
-     "n": 12,
-     "est": 2.73
+     "made": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 2.73,
+     "cap": 4.0
     },
     "jobs": {
      "60": {
@@ -26160,6 +26179,14 @@
      "d": "2026-12-08",
      "t": "Tom did this.",
      "at": "2026-12-08T23:11:59.384Z"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Studio run, cut out the clips: made 12 jobs (60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71). Booked about $2.73 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ],
    "done": "2026-12-08"
