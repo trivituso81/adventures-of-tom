@@ -22471,18 +22471,18 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
-   "next": "Waits only on Buzzy credit (t-polish6-fix7). Then, without stopping: cb-S edge repaint, ho-A arm repaint (hand a hand's width above the Game Boy), cc-B face, cc-B2, cc-Ctalk, ct-S, ho-Aopen, ho-B, ho-Btalk, ho-S, the guide pictures, ct-A.",
+   "next": "Four pictures left, all made on fal (Tom 00:13 go-ahead): ho-B (the slam; ten tries wrap the free arm around the Game Boy: try FLUX Fill with the forearm coming down from above in front of the Game Boy, see claude/studio/batch-03.md Round 5), then ho-Btalk; sg-A (six face tries, critics split on the eyes: tell both critics the rule they disagree on and run once more), then sg-Atalk (mouth box only). File each pass, update Tom's page, then move t-polish6-clips to Up next.",
    "blocks": [
     "t-polish6-clips"
    ],
    "created": "2026-12-06",
    "changed": "2026-12-08",
    "prompt": {
-    "what": "Checks the 24 pictures made again on t-polish6-redo and files them, so the 22 clip jobs of batch-03 can run.\nSpends nothing.",
+    "what": "Makes the last four Gamer Geek pictures on fal (ho-B, ho-Btalk, sg-A, sg-Atalk), checks each with two fresh critics and files it, so the 22 clip jobs of batch-03 can run. Read claude/studio/batch-03.md Round 5 first.",
     "before": [
      "Top up your Buzzy credits."
     ],
@@ -22655,22 +22655,25 @@
     {
      "d": "2026-12-08",
      "t": "Tom (12-07 23:57): \"Why does this process keep happening over and over . Just go until it's finished\". Three-try stop dropped for this card; Hold On staging taken as recommended (hand raised above the Game Boy), no longer waits on Tom. Buzzy still refused with insufficient credit (00:58). Free tries: cb-S edge softened by code (both critics still fail only P7, the cartridge edge looks cut out; fix needs one repaint), ho-A with the raised-hand staging (both fail: the hand sits at his forehead like a salute, and a seam shows in the lifted arm; fix needs one repaint with the hand a hand's width above the Game Boy). Nothing filed. Waits only on Buzzy credit."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Tom (00:13): \"You can also use Fal.ain connector as well, whatever will get you better results\". Part shipped (polish6check2x): 12 pictures passed two fresh critics on fal and filed: cb-S, cc-B, cc-B2, cc-Ctalk, ho-S, ho-A, ho-Aopen, ct-S, ct-A (a real Switch controller), sg-S, sg-B, sg-Bopen. Stopped: ho-B (ten tries, the arm wraps round the Game Boy) and sg-A (critics split on the eyes six times). Clip prompts ct-up, ct-slip, sg-pivot, sg-stow, ho-up, ho-slam matched to the new pictures. 18 of 22 clips have both pictures. No longer waits on Buzzy (t-polish6-fix7 retired)."
     }
    ],
    "chat": {
     "url": "",
     "opening": "pasted by Tom from the board"
    },
-   "after": "t-polish6-fix7",
-   "thread": "anim-tom-2",
-   "waiting_on": "tom"
+   "after": "nothing for Tom: c-polish6-check2",
+   "thread": "anim-tom-2"
   },
   {
    "id": "t-polish6-fix7",
    "title": "Top up Buzzy credits for the Gamer Geek pictures",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "setup",
    "next": "Buzzy refuses every picture with \"insufficient credit\" (checked again at 00:58). Add credits in your Buzzy account, then start c-polish6-check2 from its Copy prompt. I took the Hold On call myself (hand raised above the Game Boy), so this is the only thing it waits on.",
    "blocks": [
@@ -22687,8 +22690,13 @@
     {
      "d": "2026-12-08",
      "t": "Tom 23:57: \"Just go until it's finished\". Claude took the Hold On staging as recommended; card now only asks for Buzzy credit."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Retired by c-polish6-check2: Tom said use fal (00:13), so Buzzy credit is no longer needed."
     }
-   ]
+   ],
+   "done": "2026-12-08"
   },
   {
    "id": "t-polish6-clips",
@@ -22698,7 +22706,7 @@
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Gamer Geek: make the 22 clips (about $2.64)",
-   "next": "Not yet: this card waits for c-polish6-check2 to check the remade pictures, and moves to Up next by itself when they pass. Then tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every movement of your body in the six moves is one of these clips (rule E53), 1.5 s each, from one checked picture to another. After they are made c-polishloop6 checks every frame, then one more card cuts out the clips that pass (about $5, priced there) and the moves are wired.\n\n| Move | Clips | What moves |\n|---|---|---|\n| Controller Toss | 3 | up into the wind-up; the slash and the slip; the empty arm down |\n| Cartridge Blow | 4 | up to the chest; up to the lips and the blow; lowered under the chin; down |\n| Strategy-Guide Bookmark | 3 | up and open; the quarter pivot; shut and down |\n| Four-Player Couch Co-Op | 5 | up; the hunch; the mash (played forward and back); the victory pop; down |\n| \"Hold On, It's Paused!\" | 3 | up with the hand high; the slam on START (also the counter); down |\n| Konami Code | 4 | the hop onto the controller; one hop (played forward and back for the ten words); the victory V; down |\n\nSped up to fit your timings, no part runs faster than about 4 times (rule E57). I lengthened five quick parts inside your seconds: Cartridge Blow's raise (0.3 to 0.5 s, your sheet's own 0.5), the guide's pivot (0.40 to 0.45 s, out of the silent pause before it), Couch Co-Op's raise, hunch and pop (0.3 to 0.4 s each), Hold On's slam (0.25 to 0.4 s, starting 0.15 s earlier) and the Konami hop onto the controller (0.3 to 0.4 s, starting as it lands). The ten Konami hops stay at your 0.37 s a word (4.4 times).",
+   "next": "Not yet: this card waits for c-polish6-check2 to check the remade pictures (18 of 22 clips ready; ho-B and sg-A left), and moves to Up next by itself when they pass. Then tap 'Make the clips (22 clips)' and again to confirm (about $2.64, at most $3.96: a clip can come back up to 0.7 s longer). Every movement of your body in the six moves is one of these clips (rule E53), 1.5 s each, from one checked picture to another. After they are made c-polishloop6 checks every frame, then one more card cuts out the clips that pass (about $5, priced there) and the moves are wired.\n\n| Move | Clips | What moves |\n|---|---|---|\n| Controller Toss | 3 | up into the wind-up; the slash and the slip; the empty arm down |\n| Cartridge Blow | 4 | up to the chest; up to the lips and the blow; lowered under the chin; down |\n| Strategy-Guide Bookmark | 3 | up and open; the quarter pivot; shut and down |\n| Four-Player Couch Co-Op | 5 | up; the hunch; the mash (played forward and back); the victory pop; down |\n| \"Hold On, It's Paused!\" | 3 | up with the hand high; the slam on START (also the counter); down |\n| Konami Code | 4 | the hop onto the controller; one hop (played forward and back for the ten words); the victory V; down |\n\nSped up to fit your timings, no part runs faster than about 4 times (rule E57). I lengthened five quick parts inside your seconds: Cartridge Blow's raise (0.3 to 0.5 s, your sheet's own 0.5), the guide's pivot (0.40 to 0.45 s, out of the silent pause before it), Couch Co-Op's raise, hunch and pop (0.3 to 0.4 s each), Hold On's slam (0.25 to 0.4 s, starting 0.15 s earlier) and the Konami hop onto the controller (0.3 to 0.4 s, starting as it lands). The ten Konami hops stay at your 0.37 s a word (4.4 times).",
    "steps": [
     "Wait until this card is in Up next (c-polish6-check2 moves it).",
     "Open it on the board and find the button 'Make the clips (22 clips)'.",

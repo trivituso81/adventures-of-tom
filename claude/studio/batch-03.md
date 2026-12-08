@@ -363,3 +363,25 @@ Learned: a face that will not change by edit is fixed by pasting the same face p
 ## Round 4b (2026-12-08, 00:58): Tom "Just go until it's finished"
 
 Three-try stop dropped for this card; Hold On staging taken as recommended (hand raised above the Game Boy). Buzzy still refused ("insufficient credit"). Two free tries, both FAIL from both critics: cb-S with the edge softened by code (`studio-tom-cb-S-stopped3.png`; only P7, the edge reads cut out, a dark block at the upper left corner and a notch on the right), ho-A5 with the raised-hand staging (the hand sits at his forehead like a salute; a seam band shows in the lifted arm). Both need one model repaint: cb-S its cartridge outline only, ho-A the raised arm with the palm a hand's width above the Game Boy's top edge.
+
+## Round 5 (2026-12-08): fal, with Tom's go-ahead (00:13)
+
+Buzzy kept answering "insufficient credit"; the Acedata Midjourney edit returned the input picture unchanged as a 2x2 grid twice, so it was dropped. Tom (00:13): "You can also use Fal.ain connector as well, whatever will get you better results". Every picture below went through 5a (bgnorm, `studio_fit.py pose`, `--from 1060` for standing, `talk` or a boxed paste for mouths and faces, piccheck, two fresh critics).
+
+| Picture | Made how | Result |
+|---|---|---|
+| ho-A | magenta forearm stand-in with the real hand pasted, Nano Banana Pro paints the arm | PASS, PASS |
+| cb-S | cartridge repaint, warm-tan recolour, a slight warm shift so piccheck stops reading flat grey plastic as a ghost | PASS, PASS |
+| cc-B, cc-Ctalk, ho-S, ho-Aopen | face or mouth edits from the passed pictures | PASS, PASS |
+| cc-B2 | thumbs moved; two red glow smudges replaced with cc-B pixels; then the other thumb moved onto SELECT/START so the loop changes | PASS, PASS on the third |
+| ct-S | the controller hangs from its strap (thumbstick shows), then a mouth edit for an even smile | PASS, PASS on the second |
+| ct-A | made from ct-S: raised beside his head to throw, other arm reaching left; face edit with ct-S as the face model | PASS, PASS on the second |
+| sg-S | from the idle with sg-A as the book reference, carried at his side; cover repainted twice (a mirrored title and barcode, then a star with eyes), final cover a world map, no characters or words | PASS, PASS on the third |
+| sg-B | sg-A with the head turned to the left edge and a pleased closed smile (the reveal stays in the reading pose; the game draws the glow) | PASS, PASS |
+| sg-Bopen | sg-B with the mouth open | PASS, PASS |
+| sg-A | from the idle: a real magazine-size guide, wristwatch hand holding it, finger on the page; six face and eye tries | stopped: the critics split every time (one passes, one fails the eyes as too heavy or too wide) |
+| ho-B | Nano Banana Pro from ho-A (arm wraps under or around), magenta stand-ins (the model redraws the whole arm around the Game Boy), FLUX Fill in a mask (a good bent arm, but the critics read the elbow out to the side as wrapping round) | stopped after ten tries |
+
+The Joy-Con prop alone on magenta was made once (`w/fal/joycon.png` in the scratch folder) and not filed: the page's existing Switch controller prop already matches.
+
+**Next (card c-polish6-check2):** ho-B: try the forearm coming down from above in front of the Game Boy's screen side (FLUX Fill with the mask over the screen's left edge), or ask Tom to change the slam to a thumb jab by the wristwatch hand. sg-A: tell both critics the face rule they disagree on (E65 against E22) and run once more; then sg-Atalk from the passed sg-A (mouth box only). ho-Btalk from ho-B.
