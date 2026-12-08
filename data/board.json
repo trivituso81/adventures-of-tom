@@ -24391,6 +24391,39 @@
     }
    ],
    "thread": "scr-deck"
+  },
+  {
+   "id": "c-sstoken1",
+   "tag": "sstoken1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: set the GitHub token in API Settings",
+   "next": "Adding a GitHub token box to Script Studio's API Settings so the cloud copy can sync without visiting the Art Library first.",
+   "created": "2026-12-08",
+   "changed": "2026-12-08",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+    "opening": "\"I approve full repo access for you to implement a way to set the GitHub token in script studio\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom asked: \"I approve full repo access for you to implement a way to set the GitHub token in script studio\". New card; started."
+    }
+   ],
+   "prompt": {
+    "what": "Adds a GitHub token box to Script Studio's API Settings that saves the token on this device and starts the cloud sync.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: small UI build, steps worked out in the session)",
+    "effort": "medium (one small screen change)",
+    "text": "Read CLAUDE.md and the card c-sstoken1 in data/board.json. Your first push is the commit board: start c-sstoken1. In tools/script-studio add a GitHub token field to API Settings (saved to the browser key aot-gh-token, same as the Art Library, with Show and Hide and a Clear button), make the Cloud chip open it, and start the cloud sync as soon as a token is saved. Rebuild script-studio/ with npm run build, run python3 -I tools/script-studio/cloud_e2e_test.py, ship as sstoken1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
