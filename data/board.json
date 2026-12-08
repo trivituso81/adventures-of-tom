@@ -26118,6 +26118,31 @@
       "why": "",
       "at": "2026-12-08T23:18:07Z",
       "charged": true
+     },
+     "71": {
+      "n": 71,
+      "name": "studio-tom-kc-hop-matte",
+      "step": "matte",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab5a807/lJCeu1pWz0FblYMBhVh3C_2c82dcd5-43d2-4ef7-90bf-307a342e3cf3.webm",
+      "file": "results/batch-03/studio-tom-kc-hop-matte.webm",
+      "endpoint": "bria/video/background-removal",
+      "settings": {
+       "background_color": "Transparent",
+       "output_container_and_codec": "webm_vp9",
+       "preserve_audio": false
+      },
+      "charge": 0.2275,
+      "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-08T23:18:23Z",
+      "charged": true
      }
     }
    },
