@@ -22664,6 +22664,11 @@
      "d": "2026-12-08",
      "t": "Tom copied the prompt to paste it into a new conversation.",
      "at": "2026-12-08T16:20:36.541Z"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "ended without shipping: a scheduled Sonnet 5.5 run fired this Opus card; this environment has no fal or Buzzy picture tools and the card needs Opus judgment of faces, so nothing was made or paid. The card stays In progress with its prompt unchanged; start it from the board on Opus with fal.",
+     "at": "2026-12-08T16:30:00.000Z"
     }
    ],
    "chat": {
