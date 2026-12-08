@@ -7,6 +7,7 @@ import {
   effectivePrior,
   setPrior,
   resetPriorToAuto,
+  setEndingCutscene,
   setBeats,
   addBeat,
   updateBeat,
@@ -116,6 +117,18 @@ export default function StoryBreak({ ctx }) {
             )}
           </div>
         )}
+      </section>
+
+      {/* Chapter Ending Cutscene / Outgoing State: silent, engine-played facts that feed the next chapter's prior state */}
+      <section className="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-2" data-testid="ending-cutscene-section">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">Chapter Ending Cutscene / Outgoing State</span>
+          <span className="text-[10px] text-slate-500">Silent, no dialogue scene</span>
+        </div>
+        <p className="text-[11px] text-slate-500">
+          What the game shows after this chapter's last scene without spoken lines (a ride, a text left unread). One fact per line. The next chapter's Prior Chapter Ending State picks these lines up as already-revealed facts.
+        </p>
+        <AutoText value={p.endingCutscene || ''} onChange={(v) => ctx.apply((ch) => setEndingCutscene(ch, v))} minRows={2} data-testid="ending-cutscene" placeholder="For example: TNB texted Tom about the purple smog. Tom has not read it yet." />
       </section>
 
       {/* Chapter Arc Goal */}

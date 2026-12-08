@@ -47,6 +47,12 @@ export function stage1Doc(chapters, chapter) {
   if (priorLines.length) priorLines.forEach((t) => b.push({ k: 'b', text: t }));
   else b.push({ k: 'note', text: '(not set)' });
   b.push({ k: 'gap' }, { k: 'label', text: 'Chapter Arc Goal' }, { k: 'p', text: flat(chapter.purpose) || '(not set)' }, { k: 'gap' });
+  const cut = String(chapter.pipeline?.endingCutscene || '').split(/\r?\n/).map(flat).filter(Boolean);
+  if (cut.length) {
+    b.push({ k: 'label', text: 'Chapter Ending Cutscene / Outgoing State (silent)' });
+    cut.forEach((t) => b.push({ k: 'b', text: t }));
+    b.push({ k: 'gap' });
+  }
   const beats = chapter.pipeline?.beats || [];
   if (!beats.length) b.push({ k: 'note', text: 'No beat cards yet.' });
   beats.forEach((beat, i) => {

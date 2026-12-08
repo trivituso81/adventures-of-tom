@@ -893,5 +893,37 @@ console.log('\n# 5e. Cloud copy: pull on open, push after edits, never over prog
   check(CS.CLOUD.branch === 'studio' && CS.CLOUD.branch !== 'main', 'the cloud copy lives on the studio branch, not main');
 }
 
+console.log('\n# Chapter Ending Cutscene hands silent facts to the next chapter');
+{
+  const mk = (n, label) => ({ id: `c${n}`, number: n, label, title: label, purpose: 'x', disabledBannedWords: [], scenes: [], pipeline: P.emptyPipeline() });
+  const CUT = "TNB texted Tom: the smog over 2nd Ave turned purple this morning.\nTom has not read the text yet.";
+  let c1 = P.setPrior(mk(1, 'Chapter 1'), { location: 'Taxi', party: 'Tom', known: 'Nobody knows about the grey grass.' });
+  c1 = P.setBeats(c1, ['One.', 'Two.']);
+  c1 = P.approveStage(c1, 'break');
+  c1 = P.applyOutline(c1, [row(1), row(2)], maps);
+  c1 = P.setEndingCutscene(c1, CUT);
+  check(P.emptyPipeline().endingCutscene === '' && P.endingCutsceneLines(c1).length === 2, 'a chapter has an ending cutscene note, one fact per line');
+  // unlocked last scene, chapter 2 prior typed by hand: the lines are added once
+  let c2 = P.setPrior(mk(2, 'Chapter 2'), { location: 'LA', hook: 'TNB texted come to the loft', party: 'Tom', known: 'Tom saw the monsters.' });
+  c2 = P.setBeats(c2, ['A.']);
+  let out = P.syncAutoPrior([c1, c2], c2);
+  check(out.pipeline.prior.known.split('\n').length === 3 && /not read the text yet/.test(out.pipeline.prior.known) && out.pipeline.prior.edited === true, 'a typed prior state gets the cutscene facts added to its known facts');
+  check(P.syncAutoPrior([c1, out], out) === out, 'the merge settles (idempotent)');
+  // user deletes one: it stays gone until the cutscene text changes
+  const trimmed = P.setPrior(out, { known: 'Tom saw the monsters.' });
+  check(P.syncAutoPrior([c1, trimmed], trimmed).pipeline.prior.known === 'Tom saw the monsters.', 'a fact the user removed is not put back');
+  const c1b = P.setEndingCutscene(c1, CUT + '\nTom left it unread on the seat.');
+  check(/unread on the seat/.test(P.syncAutoPrior([c1b, trimmed], trimmed).pipeline.prior.known), 'a changed cutscene text adds its lines again');
+  // automatic prior (last scene locked): the lines are part of the automatic known facts
+  let locked = c1;
+  for (const sc of locked.scenes) locked = P.applyDraft(locked, sc.id, [line('Tom', 'Hi.')]);
+  locked = { ...locked, scenes: locked.scenes.map((sc, i) => (i === locked.scenes.length - 1 ? { ...sc, draftLocked: true } : sc)) };
+  let blank = mk(2, 'Chapter 2');
+  const auto = P.effectivePrior([locked, blank], blank);
+  check(auto.auto === true && /smog over 2nd Ave/.test(auto.known) && /Nobody knows about the grey grass/.test(auto.known), 'an automatic prior carries the cutscene facts after the last scene state');
+  check(/CHAPTER ENDING CUTSCENE/.test(PR.buildBreakPrompt({ chapter: locked, prior: auto, facts: 'f' })) && !/CHAPTER ENDING CUTSCENE/.test(PR.buildBreakPrompt({ chapter: blank, prior: auto, facts: 'f' })), 'Stage 1 shows the chapter its own silent ending, only when there is one');
+  check(PR.formatPrior(auto).includes('Tom has not read the text yet'), 'the next chapter\'s prompts carry the facts as already-revealed facts');
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

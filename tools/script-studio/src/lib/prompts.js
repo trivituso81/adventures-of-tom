@@ -151,6 +151,9 @@ export function buildBreakPrompt({ chapter, prior, facts }) {
     '',
     block('CHAPTER ARC GOAL', chapter.purpose),
     '',
+    ...(String(chapter.pipeline?.endingCutscene || '').trim()
+      ? [block('CHAPTER ENDING CUTSCENE (silent, played by the engine after the last card; do NOT write a card or a line that plays it out, and do not contradict it)', chapter.pipeline.endingCutscene), '']
+      : []),
     block('HARD WORLD-STATE FACTS', facts),
     '',
     'Return strict JSON only: {"beats":[{"header":"...","bullets":["..."],"joins":[]}]}.',

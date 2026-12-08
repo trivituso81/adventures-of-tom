@@ -24743,7 +24743,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Script Studio: Boppy skiff canon and ending cutscene",
-   "next": "In progress: align Boppy canon in all vault sources, fix Chapter 1 beats 3, 5 and 8, add the Chapter Ending Cutscene handoff into the next chapter prior state.",
+   "next": "Shipped as ssboppy1. In Script Studio, press Regenerate Row on rows ch1Goal, ch1Theft and ch1Spot (their cards changed), and check Chapter 2 scene 1, which says Tom saw the smog as TNB texted (he has not read it).",
    "created": "2026-12-08",
    "changed": "2026-12-08",
    "blocks": [],

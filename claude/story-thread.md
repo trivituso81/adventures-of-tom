@@ -15,11 +15,11 @@ How this page was reached matters: Tom rejected every explanation that was an id
 | The orange block | Part of that color sets hard around the thing. Whatever is inside cannot move and does not get older. A person inside can still see and hear. The family never says "amber". |
 | Only what is in front | The camera only freezes what is in front of the lens. Whoever stands behind or beside it is left out. That is why Julian is never frozen, and why Boppy is the one person walking around inside the frozen town. |
 | The block stays put | A block is stuck where it formed. It cannot be picked up or carried. |
-| The coin | The camera punches one small round piece out of the block. It drops to the ground as a gold coin stamped with the picture just taken (a dragonfly, a fish, a rosebush). The block is left with a round dent exactly the size of a coin. |
+| The coin | The camera punches one small round piece out of the block. It drops to the ground as a gold coin stamped with the picture just taken (a dragonfly, a fish, a rosebush). The block is left with a little round hole exactly the size of a coin. |
 | Monsters | The rest of the color soaks into whatever is nearby and wakes it up: animals, plants and objects become monsters. A monster is far too bright (the brownest mud, the greenest catfish). The boss is the nearest and biggest thing that woke up, and it grabs the coin because it is shiny. |
 | A person can be soaked too | It happens once in the game: Boppy, standing beside the camera for its biggest picture and holding the coin. The color grows over him as gold armor (chapters 13 and 14). |
 | The flashbulb | A burnt-out flashbulb is left on the ground next to every grey patch. |
-| Breaking a block | Put its own coin back in the dent. It clicks in like the last piece of a puzzle, gold cracks spread from that spot, and the block falls apart. The coin is used up. Rose: "It's a gumball machine!" |
+| Breaking a block | Put its own coin back in the little round hole. It clicks in like the last piece of a puzzle, gold cracks spread from that spot, and the block falls apart. The coin is used up. Rose: "It's a gumball machine!" |
 | Only its own coin | The coin carries that block's picture and is the piece that came out of that block. Any other coin will not click in. |
 | What breaking does | The color runs back into the grey patch, every monster in that area shrinks back to the normal animal, plant or object it was, and the boss shrinks back too. That area has no monsters from then on, unless a new picture is taken there. |
 | Growth | Each picture the camera takes is bigger than the last, whether Julian wants it or not. (Holds strictly through chapter 11. After the town, pictures are no longer in size order.) |
@@ -78,7 +78,7 @@ The object in each block is a draft and must be checked against what is built in
 | 3 | Fish | Boppy: "That's a small one. Mine was double." |
 | 4 | Hat on a stand | |
 | 5 | Kickball | Amy: "Nobody touch it. There's a form for this and I don't know which one." Clara is seen at school. Julian is in the parking lot. |
-| 6 | Picnic basket | THE DISCOVERY: Nara is carrying the coin in her mouth and drops it because she wants it thrown. It rolls into the dent. The block breaks, color returns, monsters and boss shrink back. The family then goes back and unfreezes chapters 1 to 5. |
+| 6 | Picnic basket | THE DISCOVERY: Nara is carrying the coin in her mouth and drops it because she wants it thrown. It rolls into the little round hole. The block breaks, color returns, monsters and boss shrink back. The family then goes back and unfreezes chapters 1 to 5. |
 | 7 | Book cart | Grace lines up the clues: every monster had a grey patch, an orange block and a burnt flashbulb next to it. |
 | 8 | Whole rosebush | Mr. Washington: "Who took the red out of my roses? Tom. Was this you?" |
 | 9 | Piano | |
@@ -115,7 +115,7 @@ What is built today in each of these chapters is in the "Built today" column of 
 - Chapter 15. Everyone has dinner together for the first time. Julian has now seen the town come back and the neighbors come back. Only Clara has not. He wants to know what happens to a nine-year-old girl, and Grace is nine and in Clara's class. He aims at Grace through the window, misses, and freezes the radio on the windowsill.
 - Chapter 16. In the town square he aims at Grace again. Deedee and Boppy jump in front of her and are frozen together in one block. Julian sees the family scramble for the coin. For the first time he wonders if the coins matter. He grabs it ("Why do you want this?") and leaves for Los Angeles.
 - Chapter 17. The family climbs his building in Los Angeles to get that coin back.
-- Chapter 18. On the top floor is his studio, with Clara frozen in it. Julian is pushing the grandparents' coin into the dent in her block, and it will not click in. Now the family understands why he did all of it. Tom tells him the truth: nothing ever melted, it was us, and every block needs its own coin. The flashback plays here (Julian visiting his old tests and finding them open). Clara's coin is gone, because he mailed it home to her inside an apology card, thinking it was junk. He offers Tom the camera ("You'd never miss anything again") and Tom says no. Then Julian turns on them: he only thought it was safe because of what they did. He raises the camera at the family, Tom steps in front ("No touching, please.") and Tom is frozen. The coins go down the mail chute.
+- Chapter 18. On the top floor is his studio, with Clara frozen in it. Julian is pushing the grandparents' coin into the little round hole in her block, and it will not click in. Now the family understands why he did all of it. Tom tells him the truth: nothing ever melted, it was us, and every block needs its own coin. The flashback plays here (Julian visiting his old tests and finding them open). Clara's coin is gone, because he mailed it home to her inside an apology card, thinking it was junk. He offers Tom the camera ("You'd never miss anything again") and Tom says no. Then Julian turns on them: he only thought it was safe because of what they did. He raises the camera at the family, Tom steps in front ("No touching, please.") and Tom is frozen. The coins go down the mail chute.
 - Chapter 19. Without Tom, the family goes down to the lost-mail office to find the coins. They find Tom's, the grandparents', and a third inside a returned card addressed to Clara. It came back because Long Island was closed under the dome when it was sent. They unfreeze Deedee and Boppy.
 - Chapter 20. They go back up and unfreeze Tom. Grace goes to put Clara's coin in her block. The thing that came from the meteor comes out of the camera and fights them, and all eight beat it. Then they get through to Julian with kindness alone. Clara wakes up and speaks to her dad.
 
@@ -165,7 +165,7 @@ Built Part 2 pieces and what happens to them:
 | Block-breaking and color-return animation | One reusable animation |
 | Boss shrink animation, plus a normal-sized painting of each boss | New art for about 10 bosses |
 | Monsters turning back, encounters switched off per area | Engine work, a few "normal" props per area |
-| Coins for chapters 1 and 2, new stamped coin art, the dent on each block | Small |
+| Coins for chapters 1 and 2, new stamped coin art, the little round hole on each block | Small |
 | Going back to free chapters 1 to 5 | New short scenes |
 | Alarm in chapters 1 to 6, the traces, the Tom beats, Clara at school | Dialogue, part of the planned overhaul |
 | The gold knight (chapters 13 and 14) | The armor and the no-hitting fight exist. New: first knight fight, helmet reveal scene, Part 1 monsters and bosses returning on Long Island (reuses Part 1 art), armor-breaking animation. |

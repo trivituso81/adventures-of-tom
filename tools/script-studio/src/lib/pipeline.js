@@ -74,6 +74,8 @@ export function emptyPipeline() {
   return {
     v: PIPELINE_VERSION,
     prior: emptyPrior(),
+    // Chapter Ending Cutscene / Outgoing State: silent, engine-played facts after the last scene (no dialogue scene exists for them).
+    endingCutscene: '',
     beats: [],
     approved: { break: false, outline: false, functional: false },
   };
@@ -383,12 +385,27 @@ export function chainStates(chapter, prior) {
   });
 }
 
-// The previous chapter's ending, taken from its final scene when that scene is locked in Stage 4.
-export function autoPrior(chapters, chapter) {
-  const prev = [...(chapters || [])]
+function prevChapterOf(chapters, chapter) {
+  return [...(chapters || [])]
     .filter((c) => c.number < chapter.number && (c.scenes || []).length > 0)
     .sort((a, b) => a.number - b.number)
     .pop();
+}
+
+// The previous chapter's silent ending (cab ride, text left unread, and so on), one fact per line.
+export function endingCutsceneLines(chapter) {
+  return splitLines(chapter?.pipeline?.endingCutscene);
+}
+
+const addMissing = (known, lines) => {
+  const out = splitLines(known);
+  for (const l of lines) if (!out.some((k) => sameName(k, l))) out.push(l);
+  return out;
+};
+
+// The previous chapter's ending, taken from its final scene when that scene is locked in Stage 4.
+export function autoPrior(chapters, chapter) {
+  const prev = prevChapterOf(chapters, chapter);
   if (!prev) return null;
   const last = prev.scenes[prev.scenes.length - 1];
   if (!last?.draftLocked) return null;
@@ -398,7 +415,7 @@ export function autoPrior(chapters, chapter) {
   return {
     location: out.location,
     hook: /^stay in current area$/i.test(way) ? '' : way,
-    known: out.known.join('\n'),
+    known: addMissing(out.known, endingCutsceneLines(prev)).join('\n'),
     party: out.party.join(', '),
     from: `${prev.label}, ${last.sceneId}`,
   };
@@ -409,14 +426,23 @@ export function autoPrior(chapters, chapter) {
 // nothing changed).
 export function syncAutoPrior(chapters, chapter) {
   const stored = priorOf(chapter);
-  if (stored.edited) return chapter;
+  // The previous chapter's silent ending is layered onto whatever prior state stands (typed, automatic or empty): each
+  // time its text changes, the lines not yet present are added to the known facts once (`cutSig` remembers the text
+  // already merged, so a fact the user deletes is not put back until the cutscene text changes).
+  const lines = endingCutsceneLines(prevChapterOf(chapters, chapter));
+  const cutSig = lines.join('\n').toLowerCase();
+  const withCut = (c) => {
+    const s = priorOf(c);
+    if (!lines.length || s.cutSig === cutSig) return c;
+    return withPrior(c, { ...s, known: addMissing(s.known, lines).join('\n'), cutSig });
+  };
+  if (stored.edited) return withCut(chapter);
   const auto = autoPrior(chapters, chapter);
   if (!auto) {
-    if (!stored.from) return chapter;
-    return withPrior(chapter, { ...stored, from: '' });
+    return withCut(stored.from ? withPrior(chapter, { ...stored, from: '' }) : chapter);
   }
   const same = ['location', 'hook', 'known', 'party', 'from'].every((k) => (stored[k] || '') === (auto[k] || ''));
-  return same ? chapter : withPrior(chapter, { ...stored, ...auto, edited: false });
+  return same ? withCut(chapter) : withCut(withPrior(chapter, { ...stored, ...auto, edited: false }));
 }
 
 function withPrior(chapter, prior) {
@@ -716,6 +742,10 @@ export function normalizeWayfinding(chapter) {
 
 export function setPrior(chapter, patch) {
   return withPipeline(chapter, { prior: { ...priorOf(chapter), ...patch, edited: true, from: '' } });
+}
+
+export function setEndingCutscene(chapter, text) {
+  return withPipeline(chapter, { endingCutscene: String(text || '') });
 }
 
 export function resetPriorToAuto(chapter) {

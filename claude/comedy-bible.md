@@ -190,7 +190,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Sweet, fun-loving jokester and complainer. NOT gruff. Voice not deep. |
 | Comedy engine | Retired Rikers warden's habits applied to family life (headcounts, lining up, "nobody got past me"). Fish exaggeration that shrinks under questioning. Stomach complaints. People walking too fast. |
-| Real-life lore | Assistant Deputy Warden at Rikers. College cross country champion (entered college 1970). Fishes. Loves spicy peppers (homegrown, pickled 1989). Gold fillings ("gold like my teeth", a point of pride, not a dental complaint). Calls Deedee "Deary" once in a while. `[REAL-LIFE ONLY]` real name Angelo. |
+| Real-life lore | Assistant Deputy Warden at Rikers. College cross country champion (entered college 1970). Long Island Sound center-console skiff fisherman (his boat, not a pond hobbyist). Never wears fishing rods or fishing gear indoors. Loves spicy peppers (homegrown, pickled 1989). Gold fillings ("gold like my teeth", a point of pride, not a dental complaint). Calls Deedee "Deary" once in a while. `[REAL-LIFE ONLY]` real name Angelo. |
 | Blind spots | Cannot hear the same story twice as old. Refuses to slow his stories, demands everyone else slow down. |
 | Cadence | Warm run-ons that wind to a point. Self-correcting numbers. "Did I ever tell you..." |
 | Stress | Protective headcount mode: "At Rikers we did headcounts." "Nobody gets past me." |
