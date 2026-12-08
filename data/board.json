@@ -25536,6 +25536,35 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183",
      "n": 8,
      "est": 0.96
+    },
+    "jobs": {
+     "38": {
+      "n": 38,
+      "name": "studio-tom-ct-up",
+      "step": "clips",
+      "rev": 2,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab5a7e9/lyTe9ctBjC8sGOWNbMt_f_minimax-h3.mp4",
+      "file": "results/batch-03/studio-tom-ct-up.mp4",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "settings": {
+       "resolution": "768P",
+       "prompt_expansion_mode": "disabled",
+       "duration": 1.5,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.13,
+      "charge_basis": "estimate, $0.08: the higher of the planned unit price and fal's own ($0.08) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-08T23:13:20Z",
+      "charged": true
+     }
     }
    },
    "history": [
