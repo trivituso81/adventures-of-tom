@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """movebench/konami_test.py (polishloop6e, card c-polishloop6): Tom's Konami Code (Gamer Geek Capstone) as a studio assembly: the engine's 1.5 s banner, then 9.75 s of parts
 (claude/studio/beats/konami_code.json; batch-03 clips 56 to 59 cut out by Bria, jobs 68 to 71).
-  K1 the parts in order (stand, hopon, ten hops, breath, wavehold, victory, lives, down, home) with their clips, and their engine durations plus pads add to 9.750 s (plus or minus 0.01);
+  K1 the parts in order (stand, hopon, ten hops, breath, wavehold, victory, four fist pumps, lives, down, home) with their clips, and their engine durations plus pads add to 9.750 s (plus or minus 0.01);
   K2 every part at home with pad 0; the hops alternate forward and backward; every sped part shows at least 8 pictures a second and none is faster than 4 times;
   K3 the engine's own play (B3BENCH.golden): the video states start within 0.04 s of the plan, one hit at 5.18 s on the move clock and none before, the line said at 0.90 s, no fault;
   K4 the mouth: every hop names the mouth-open copy tom_kc_hop_talk (the same picture count), ten windows one per word, the last one (A!) the longest, closed after A;
   K5 seams with no pop (outline overlap at least 0.95 on the keyed frames from the mattes): hop on end to hop start, hop start to the victory start (the A hold), victory end to the lives hold,
      the lives hold to the down start, the down end to the standing pose;
   K6 index.html loads the seven clips; the line is Tom's in data/lines.js; no animatic stand-in (pose/...) is left in the file; every stage object has its picture;
-  K7 the clips' picture counts and lengths, and their sizes on disk and decoded (printed).
+  K7 the clips' picture counts and lengths, and their sizes on disk and decoded (printed);
+  K8 (polishloop6f) each hop's step-out puts Tom's front foot on its own button of the floor controller (up, up, down, down, left, right, left, right, B, A).
 Usage (repo root): python3 -I tools/movebench/konami_test.py. Prints FAILS: [] when all pass."""
 import os, sys, re, json, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -24,8 +25,8 @@ def check(m, c, extra=''):
 ID = 'move:konami_code'; TICK = .017
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-konami-code.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; steps = A['stage']['steps']; objs = A['stage']['objects']
-ORDER = ['stand', 'hopon'] + ['hop%d' % i for i in range(1, 11)] + ['breath', 'wavehold', 'victory', 'lives', 'down', 'home']
-CLIPS = {'stand': 'tom_idle', 'hopon': 'tom_kc_hopon', 'breath': 'tom_kc_balance', 'wavehold': 'tom_kc_balance', 'victory': 'tom_kc_victory', 'lives': 'tom_kc_lives', 'down': 'tom_kc_down', 'home': 'tom_idle'}
+ORDER = ['stand', 'hopon'] + ['hop%d' % i for i in range(1, 11)] + ['breath', 'wavehold', 'victory', 'pump1', 'pump2', 'pump3', 'pump4', 'lives', 'down', 'home']   # polishloop6f: the spring at 5.20 s (critic round 2, L2 and L3), the pumps under +30 LIVES (L6)
+CLIPS = {'stand': 'tom_idle', 'hopon': 'tom_kc_hopon', 'breath': 'tom_kc_balance', 'wavehold': 'tom_kc_balance', 'victory': 'tom_kc_victory', 'pump1': 'tom_kc_victory', 'pump2': 'tom_kc_victory', 'pump3': 'tom_kc_victory', 'pump4': 'tom_kc_victory', 'lives': 'tom_kc_lives', 'down': 'tom_kc_down', 'home': 'tom_idle'}
 check('K1 the parts in order', [p['id'] for p in parts] == ORDER, [p['id'] for p in parts])
 check('K1 each part plays its clip', all(p['clip'] == CLIPS.get(p['id'], 'tom_kc_hop') for p in parts), [(p['id'], p['clip']) for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
@@ -50,6 +51,7 @@ for pid in ORDER:
     check('K1 %s lasts its planned %.2f s (is %.3f)' % (pid, b, e - s), abs((e - s) - b) <= .02, (s, e))
 # K2
 check('K2 every part at home with pad 0', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts))
+check('K2 the pumps alternate backward and forward (pumps 1 and 3 reversed)', all(bool(p.get('reverse')) == (int(p['id'][4:]) % 2 == 1) for p in parts if p['id'].startswith('pump')))
 check('K2 the hops alternate forward and backward (even hops reversed)', all(bool(p.get('reverse')) == (int(p['id'][3:]) % 2 == 0) for p in parts if re.match(r'hop\d', p['id'])))
 for p in parts:
     if 'speed' in p and p['clip'] != 'tom_idle':
@@ -59,7 +61,7 @@ for p in parts:
 segs = [(s['label'], s['a'] - TICK - BANNER, s['b'] - TICK - BANNER) for s in g['video']]
 labs = [s[0] for s in segs]
 check('K3 the real play shows the Konami clips (hop on, hops, victory, down)', all(any(x in l for l in labs) for x in ('kc hopon', 'kc hop', 'kc victory', 'kc down')), labs)
-for lab, want in (('kc hopon', 0.6), ('kc victory', 5.95), ('kc down', 8.55)):
+for lab, want in (('kc hopon', 0.6), ('kc victory', 5.2), ('kc down', 8.55)):
     s = [x for x in segs if x[0].endswith(lab)]
     check('K3 %s starts at %.2f s (is %s)' % (lab, want, ['%.3f' % x[1] for x in s]), s and abs(s[0][1] - want) <= .04, s)
 hits = [b for b in g['beats'] if b['b'] == 'hit']
@@ -87,7 +89,8 @@ def fr(k, i): a, h, gp = sm.repair(mats[k][i], raws[k][i]); return a[..., 3] > 1
 def iou(a, b): return float((a & b).sum()) / max(1, float((a | b).sum()))
 for lab, a, b in [('hop on end (frame 31) to hop start (frame 4)', fr('hopon', 31), fr('hop', 4)),
                   ('hop start, the A hold (frame 4), to the victory start (frame 0)', fr('hop', 4), fr('win', 0)),
-                  ('victory end (frame 22) to the lives hold (frame 38)', fr('win', 22), fr('win', 38)),
+                  ('victory end (frame 22) to the first pump (frame 16)', fr('win', 22), fr('win', 16)),
+                  ('the last pump (frame 16) to the lives hold (frame 38)', fr('win', 16), fr('win', 38)),
                   ('lives hold (frame 38) to the down start (frame 0)', fr('win', 38), fr('down', 0)),
                   ('down end (frame 38) to the standing pose (hop on frame 0)', fr('down', 38), fr('hopon', 0))]:
     v = iou(a, b); check('K5 seam no pop: %s  overlap %.3f' % (lab, v), v >= .95, v)
@@ -100,7 +103,18 @@ check('K6 no animatic stand-in is left (no pose/ object or step)', not any(k.sta
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js')
     check('K6 the stage object %s has its picture (%s)' % (k, os.path.relpath(f, ROOT)), os.path.exists(f) and ('data/stage/%s.js' % k.replace('/', '-')) in idx)
-check('K6 the floor controller is 1.4 times its animatic size (h 0.84)', objs['tom/floorpad']['size'] == {'h': 0.84})
+check('K6 the floor controller at the sheet\'s 0.60 of Tom (polishloop6f)', objs['tom/floorpad']['size'] == {'h': 0.6})
+# K8 (polishloop6f, critic round 1 line 8: "his feet land on the rim or the grass"): each hop's step-out (px, py) puts Tom's front foot on its own button of the floor controller.
+# The picture (art/stage/tom-floorpad.webp, 386 x 239) is drawn centred rest[0]*sc left of Tom's home with its bottom rest[1]*sc below his feet; Tom's scale 1.14356 and standing height 116.64
+# are the reel's fight at 951 x 648 (measured by the probe of round 2). Button areas in the picture's pixels, measured on a 10 px grid.
+SC, TH = 1.14356, 116.64
+BTN = {'up': ('box', 80, 114, 34, 60), 'down': ('box', 80, 114, 76, 98), 'left': ('box', 60, 86, 52, 82), 'right': ('box', 108, 136, 52, 82), 'B': ('dot', 230, 117, 22), 'A': ('dot', 280, 132, 22)}
+roll = [x for x in steps if x['do'] == 'roll' and x.get('id') == 'pad'][0]; ps = TH * objs['tom/floorpad']['size']['h'] / 239.0
+outs = [x for x in steps if x['do'] == 'stepout' and x['at'] < 9][:10]
+for want, x in zip(['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'B', 'A'], outs):
+    u = (roll['rest'][0] * SC - x['px'] + 193 * ps) / ps; v = (239 * ps + roll['rest'][1] * SC + x.get('py', 0)) / ps
+    b = BTN[want]; on = (b[1] <= u <= b[2] and b[3] <= v <= b[4]) if b[0] == 'box' else ((u - b[1]) ** 2 + (v - b[2]) ** 2) ** .5 <= b[3]
+    check('K8 hop at %.2f s lands on %s (foot at %.0f, %.0f in the picture)' % (x['at'] + .3, want, u, v), on, (u, v, b))
 # K7
 def clip(cid):
     js = open(os.path.join(ROOT, 'data', 'clips', cid + '.js'), encoding='utf-8').read()

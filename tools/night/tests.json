@@ -2136,6 +2136,18 @@
    "cmd": "python3 -I tools/polish/loop_test.py",
    "group": "g3",
    "minutes": 1
+  },
+  {
+   "id": "gamemap_test",
+   "cmd": "python3 tools/gamemap_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "polish_spend_test",
+   "cmd": "python3 tools/polish/spend_test.py",
+   "group": "g1",
+   "minutes": 1
   }
  ]
 }

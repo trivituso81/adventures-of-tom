@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:konami_code",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "tom_konami",
@@ -669,10 +669,10 @@
     {
      "id": "wavehold",
      "clip": "tom_kc_balance",
-     "budget": 0.95,
+     "budget": 0.2,
      "at": "home",
      "pad": 0,
-     "action": "A held while the wave breaks.",
+     "action": "A held while the wave leaves the controller.",
      "cut": {
       "n": 2,
       "lo": 0,
@@ -682,11 +682,11 @@
         "from": 0,
         "to": 1,
         "speed": 1,
-        "hold": 21
+        "hold": 4
        }
       ]
      },
-     "speed": 1.0158
+     "speed": 1.255
     },
     {
      "id": "victory",
@@ -695,15 +695,105 @@
      "at": "home",
      "speed": 1.1979,
      "pad": 0,
-     "action": "A to B: he springs off one foot into the victory pose as the wave crests."
+     "action": "A to B: he springs off one foot into the victory pose as the wave crests over the monster."
+    },
+    {
+     "id": "pump1",
+     "clip": "tom_kc_victory",
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.6467,
+     "cut": {
+      "n": 23,
+      "lo": 10,
+      "hi": 16,
+      "parts": [
+       {
+        "from": 0,
+        "to": 22,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "action": "Fist pump 1 under +30 LIVES (the victory clip's arms-up frames 10 to 16, arms dipping, played backward).",
+     "reverse": true
+    },
+    {
+     "id": "pump2",
+     "clip": "tom_kc_victory",
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.6467,
+     "cut": {
+      "n": 23,
+      "lo": 10,
+      "hi": 16,
+      "parts": [
+       {
+        "from": 0,
+        "to": 22,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "action": "Fist pump 2 under +30 LIVES (the victory clip's arms-up frames 10 to 16, arms rising again)."
+    },
+    {
+     "id": "pump3",
+     "clip": "tom_kc_victory",
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.6467,
+     "cut": {
+      "n": 23,
+      "lo": 10,
+      "hi": 16,
+      "parts": [
+       {
+        "from": 0,
+        "to": 22,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "action": "Fist pump 3 under +30 LIVES (the victory clip's arms-up frames 10 to 16, arms dipping, played backward).",
+     "reverse": true
+    },
+    {
+     "id": "pump4",
+     "clip": "tom_kc_victory",
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.6467,
+     "cut": {
+      "n": 23,
+      "lo": 10,
+      "hi": 16,
+      "parts": [
+       {
+        "from": 0,
+        "to": 22,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "action": "Fist pump 4 under +30 LIVES (the victory clip's arms-up frames 10 to 16, arms rising again)."
     },
     {
      "id": "lives",
      "clip": "tom_kc_lives",
-     "budget": 1.8,
+     "budget": 0.75,
      "at": "home",
      "pad": 0,
-     "action": "B held: the joyful two-arm victory pose under +30 LIVES (the victory clip's own last picture).",
+     "action": "B held: the victory pose, the last of +30 LIVES (the victory clip's own last picture).",
      "cut": {
       "n": 2,
       "lo": 0,
@@ -713,11 +803,11 @@
         "from": 0,
         "to": 1,
         "speed": 1,
-        "hold": 41
+        "hold": 17
        }
       ]
      },
-     "speed": 1.0028
+     "speed": 1.0627
     },
     {
      "id": "down",
@@ -788,8 +878,8 @@
       "asset": "tom/floorpad",
       "home": true,
       "rest": [
-       112,
-       -6
+       114,
+       -33
       ],
       "keys": [
        {
@@ -834,8 +924,9 @@
      {
       "at": 0.6,
       "do": "stepout",
-      "px": 138,
-      "in": 0.3
+      "px": 158,
+      "in": 0.3,
+      "py": -18
      },
      {
       "at": 0.9,
@@ -861,15 +952,16 @@
       "do": "pop",
       "asset": "tom/konamiup",
       "on": "screen_center",
-      "dx": -150,
-      "dy": -80,
-      "hold": 7.55
+      "dx": -194,
+      "dy": -106,
+      "hold": 7.25
      },
      {
       "at": 1.27,
       "do": "stepout",
-      "px": 138,
-      "in": 0.3
+      "px": 158,
+      "in": 0.3,
+      "py": -18
      },
      {
       "at": 1.57,
@@ -890,15 +982,16 @@
       "do": "pop",
       "asset": "tom/konamiup",
       "on": "screen_center",
-      "dx": -107,
-      "dy": -80,
-      "hold": 7.18
+      "dx": -150,
+      "dy": -106,
+      "hold": 6.88
      },
      {
       "at": 1.64,
       "do": "stepout",
-      "px": 130,
-      "in": 0.3
+      "px": 158,
+      "in": 0.3,
+      "py": -6
      },
      {
       "at": 1.94,
@@ -919,15 +1012,16 @@
       "do": "pop",
       "asset": "tom/konamidown",
       "on": "screen_center",
-      "dx": -64,
-      "dy": -80,
-      "hold": 6.81
+      "dx": -108,
+      "dy": -106,
+      "hold": 6.51
      },
      {
       "at": 2.01,
       "do": "stepout",
-      "px": 130,
-      "in": 0.3
+      "px": 158,
+      "in": 0.3,
+      "py": -6
      },
      {
       "at": 2.31,
@@ -948,15 +1042,16 @@
       "do": "pop",
       "asset": "tom/konamidown",
       "on": "screen_center",
-      "dx": -21,
-      "dy": -80,
-      "hold": 6.44
+      "dx": -64,
+      "dy": -106,
+      "hold": 6.14
      },
      {
       "at": 2.38,
       "do": "stepout",
-      "px": 146,
-      "in": 0.3
+      "px": 166,
+      "in": 0.3,
+      "py": -12
      },
      {
       "at": 2.68,
@@ -977,15 +1072,16 @@
       "do": "pop",
       "asset": "tom/konamileft",
       "on": "screen_center",
-      "dx": 21,
-      "dy": -80,
-      "hold": 6.07
+      "dx": -22,
+      "dy": -106,
+      "hold": 5.77
      },
      {
       "at": 2.75,
       "do": "stepout",
-      "px": 124,
-      "in": 0.3
+      "px": 150,
+      "in": 0.3,
+      "py": -12
      },
      {
       "at": 3.05,
@@ -1006,15 +1102,16 @@
       "do": "pop",
       "asset": "tom/konamiright",
       "on": "screen_center",
-      "dx": 64,
-      "dy": -80,
-      "hold": 5.7
+      "dx": 22,
+      "dy": -106,
+      "hold": 5.4
      },
      {
       "at": 3.12,
       "do": "stepout",
-      "px": 146,
-      "in": 0.3
+      "px": 166,
+      "in": 0.3,
+      "py": -12
      },
      {
       "at": 3.42,
@@ -1035,15 +1132,16 @@
       "do": "pop",
       "asset": "tom/konamileft",
       "on": "screen_center",
-      "dx": 107,
-      "dy": -80,
-      "hold": 5.33
+      "dx": 64,
+      "dy": -106,
+      "hold": 5.03
      },
      {
       "at": 3.49,
       "do": "stepout",
-      "px": 124,
-      "in": 0.3
+      "px": 150,
+      "in": 0.3,
+      "py": -12
      },
      {
       "at": 3.79,
@@ -1064,15 +1162,16 @@
       "do": "pop",
       "asset": "tom/konamiright",
       "on": "screen_center",
-      "dx": 150,
-      "dy": -80,
-      "hold": 4.96
+      "dx": 108,
+      "dy": -106,
+      "hold": 4.66
      },
      {
       "at": 3.86,
       "do": "stepout",
-      "px": 100,
-      "in": 0.3
+      "px": 119,
+      "in": 0.3,
+      "py": 2
      },
      {
       "at": 4.16,
@@ -1093,15 +1192,16 @@
       "do": "pop",
       "asset": "tom/konamib",
       "on": "screen_center",
-      "dx": -78,
-      "dy": -44,
-      "hold": 4.59
+      "dx": 150,
+      "dy": -106,
+      "hold": 4.29
      },
      {
       "at": 4.23,
       "do": "stepout",
-      "px": 86,
-      "in": 0.3
+      "px": 105,
+      "in": 0.3,
+      "py": 7
      },
      {
       "at": 4.53,
@@ -1122,9 +1222,20 @@
       "do": "pop",
       "asset": "tom/konamia",
       "on": "screen_center",
-      "dx": -30,
-      "dy": -44,
-      "hold": 4.22
+      "dx": 194,
+      "dy": -106,
+      "hold": 3.92
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamiup",
+      "on": "screen_center",
+      "dx": -194,
+      "dy": -106,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
      },
      {
       "at": 4.6,
@@ -1132,7 +1243,7 @@
       "asset": "tom/konamiup",
       "on": "screen_center",
       "dx": -150,
-      "dy": -80,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
@@ -1140,10 +1251,10 @@
      {
       "at": 4.6,
       "do": "pop",
-      "asset": "tom/konamiup",
+      "asset": "tom/konamidown",
       "on": "screen_center",
-      "dx": -107,
-      "dy": -80,
+      "dx": -108,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
@@ -1154,18 +1265,7 @@
       "asset": "tom/konamidown",
       "on": "screen_center",
       "dx": -64,
-      "dy": -80,
-      "hold": 0.4,
-      "tint": "#ffd84a",
-      "scale": 1.12
-     },
-     {
-      "at": 4.6,
-      "do": "pop",
-      "asset": "tom/konamidown",
-      "on": "screen_center",
-      "dx": -21,
-      "dy": -80,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
@@ -1175,8 +1275,8 @@
       "do": "pop",
       "asset": "tom/konamileft",
       "on": "screen_center",
-      "dx": 21,
-      "dy": -80,
+      "dx": -22,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
@@ -1185,20 +1285,20 @@
       "at": 4.6,
       "do": "pop",
       "asset": "tom/konamiright",
+      "on": "screen_center",
+      "dx": 22,
+      "dy": -106,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamileft",
       "on": "screen_center",
       "dx": 64,
-      "dy": -80,
-      "hold": 0.4,
-      "tint": "#ffd84a",
-      "scale": 1.12
-     },
-     {
-      "at": 4.6,
-      "do": "pop",
-      "asset": "tom/konamileft",
-      "on": "screen_center",
-      "dx": 107,
-      "dy": -80,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
@@ -1208,8 +1308,8 @@
       "do": "pop",
       "asset": "tom/konamiright",
       "on": "screen_center",
-      "dx": 150,
-      "dy": -80,
+      "dx": 108,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
@@ -1219,8 +1319,8 @@
       "do": "pop",
       "asset": "tom/konamib",
       "on": "screen_center",
-      "dx": -78,
-      "dy": -44,
+      "dx": 150,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
@@ -1230,17 +1330,11 @@
       "do": "pop",
       "asset": "tom/konamia",
       "on": "screen_center",
-      "dx": -30,
-      "dy": -44,
+      "dx": 194,
+      "dy": -106,
       "hold": 0.4,
       "tint": "#ffd84a",
       "scale": 1.12
-     },
-     {
-      "at": 4.6,
-      "do": "flash",
-      "color": "#ffd84a",
-      "dur": 0.2
      },
      {
       "at": 4.6,
@@ -1256,13 +1350,14 @@
       "at": 5.0,
       "do": "fly",
       "asset": "tom/staticwave",
-      "from": "self_feet",
+      "from": "padedge",
       "to": "foes_body",
       "dur": 0.18,
       "grow": [
        0.45,
        1.0
-      ]
+      ],
+      "under": true
      },
      {
       "at": 5.0,
@@ -1298,7 +1393,8 @@
       "do": "pop",
       "asset": "tom/staticwave",
       "on": "foes_body",
-      "hold": 1.57
+      "hold": 1.0,
+      "under": true
      },
      {
       "at": 5.18,
@@ -1336,7 +1432,8 @@
       "size": 2.6,
       "hold": 1.8,
       "style": "story",
-      "color": "#ffd84a"
+      "color": "#ffd84a",
+      "dx": 30
      },
      {
       "at": 8.55,
@@ -1366,7 +1463,8 @@
       "at": 9.72,
       "do": "stepout",
       "px": 0,
-      "in": 0.05
+      "in": 0.05,
+      "py": 0
      }
     ],
     "objects": {
@@ -1375,7 +1473,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.84
+       "h": 0.6
       },
       "words": "a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
       "entry": "stage-tom-floorpad"
@@ -1452,13 +1550,9 @@
      }
     },
     "anchors": {
-     "pad": [
-      6,
-      58
-     ],
-     "padc": [
-      112,
-      -6
+     "padedge": [
+      72,
+      19
      ]
     }
    }

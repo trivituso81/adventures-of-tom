@@ -60,6 +60,7 @@ function b3sdCam(t) {
 }
 // ---------- the mover's step out of the line ----------
 function b3sdStepDx(key,t) { const s=B3SD.step; if(!s||s.key!==key) return 0; if(t==null) t=B3P.t; return s.from+(s.to-s.from)*b3sdEase((t-s.t0)/s.dur); }
+function b3sdStepDy(key,t) { const s=B3SD.step; if(!s||s.key!==key||!(s.fy||s.ty)) return 0; if(t==null) t=B3P.t; return (s.fy||0)+((s.ty||0)-(s.fy||0))*b3sdEase((t-s.t0)/s.dur); }   // polishloop6f: `py` on a step-out moves the mover down (plus) or up (minus) the field too, so his feet land on a spot of a thing lying on the floor (Konami Code's floor controller)
 
 // ---------- where a monster's stack stands, and how big its sundae is ----------
 // The scoops are 35% and the cone 55% of the monster's width (with a floor and a ceiling in pixels, so a tiny monster still gets a scoop that reads and a huge one does not
@@ -94,7 +95,7 @@ function b3sdDo(a,ctx,now) {
     case 'stepout': { const cur=b3sdStepDx(ctx.src,now); let px=a.px||0;
       // lambyhug3: `clear: N` steps the mover out far enough that she stands at least N px from every family member (the slots of a small party can sit 20 px apart), never more than 200 px
       if(px&&a.clear) try { const me=B3.F.party.find(u=>u.key===ctx.src),h0=b3PartyHome0(me).cx; for(const u of B3.F.party) if(u.key!==ctx.src) { const x=b3PartyHome0(u).cx; if(x<=h0) px=Math.max(px,h0-x+a.clear); } px=Math.min(200,px); } catch(e) {}
-      B3SD.step={key:ctx.src,from:cur,to:-px,t0:now,dur:Math.max(.01,a.in||.3)}; B3SD.log.push({do:'stepout',t:now,px}); return true; }
+      B3SD.step={key:ctx.src,from:cur,to:-px,fy:b3sdStepDy(ctx.src,now),ty:a.py||0,t0:now,dur:Math.max(.01,a.in||.3)}; B3SD.log.push({do:'stepout',t:now,px,py:a.py||0}); return true; }
     case 'wash': { const w=B3SD.wash,cur=w?w.from+(w.to-w.from)*b3sdEase((now-w.t0)/w.dur):0; B3SD.wash={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||.3),rgb:a.rgb||(w&&w.rgb)||'255,196,214'}; return true; }
     case 'launch': { const p=b3gPt(a.from||'above_self',ctx),h=b3gHomeOf(ctx.src),w=8*h.sc+10;
       B3SD_ORDER.forEach((fl,i)=>B3SD.fx.push({kind:'launch',key:B3SD_PIC[fl],x:p.x,y:p.y+(2-i)*w*.62,w,t0:now+(4-i)*.018,dur:a.dur||.3}));
@@ -157,7 +158,7 @@ function b3sdDamage(key,text,scale,k) { let x=200,y=120; try { const s=b3Spot(ke
 // the move is over (or was cut short): nothing of it stays on screen
 function b3sdEnd() { const t=B3P.t; B3SD.stacks={}; B3SD.fall=[]; B3SD.hat=null; B3SD.labels=B3SD.labels.filter(l=>l.kind!=='count'); for(const s of B3SD.shadows) if(s.end==null) s.end=t;
   if(Math.abs(b3sdZoomAt(t)-1)>.001) { const cur=b3sdCam(t); B3SD.cam=Object.assign({},B3SD.cam,{from:cur?cur.z:1,to:1,t0:t,dur:.2,f0:cur?{fx:cur.fx,fy:cur.fy}:null}); }
-  if(B3SD.step&&b3sdStepDx(B3SD.step.key,t)) B3SD.step={key:B3SD.step.key,from:b3sdStepDx(B3SD.step.key,t),to:0,t0:t,dur:.2};
+  if(B3SD.step&&(b3sdStepDx(B3SD.step.key,t)||b3sdStepDy(B3SD.step.key,t))) B3SD.step={key:B3SD.step.key,from:b3sdStepDx(B3SD.step.key,t),to:0,fy:b3sdStepDy(B3SD.step.key,t),ty:0,t0:t,dur:.2};
   if(B3SD.wash&&B3SD.wash.to) B3SD.wash=Object.assign({},B3SD.wash,{from:B3SD.wash.to,to:0,t0:t,dur:.2}); }
 
 // ---------- drawing ----------

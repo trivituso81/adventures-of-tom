@@ -196,6 +196,7 @@ def check_stage(st,path,C,E,W):
             if 'style' in s and s.get('do')=='words' and s['style'] not in ('story','pill'): E.append(q+'.style: story (storybook lettering) or pill (the status pill over a head, polishloop3a), on a words step')
             if s.get('do')=='hop' and not(s.get('on') in ('carrier','self','target') and isnum(s.get('px')) and 4<=s['px']<=24 and (s.get('dur') is None or (isnum(s['dur']) and .1<=s['dur']<=1))): E.append(q+': a hop names who (carrier, self or target), px (4 to 24) and dur (0.1 to 1 second)')
             if s.get('do')=='stepout' and not(isnum(s.get('px')) and -320<=s['px']<=200): E.append(q+'.px: -320 to 200 pixels out of the line (a negative px backs away, milertransfer1)')   # lambyhug3: a Capstone steps its mover well out (150), 60 was the old top
+            if 'py' in s and not(s.get('do')=='stepout' and isnum(s['py']) and -60<=s['py']<=60): E.append(q+'.py: -60 to 60 pixels up (minus) or down (plus) the field, on a stepout step (polishloop6f)')
             if 'clear' in s and not(s.get('do')=='stepout' and isnum(s['clear']) and 0<s['clear']<=300): E.append(q+'.clear: up to 300 pixels, on a stepout step (the least space kept between the mover and each family member)')
             if s.get('do')=='wash' and 'rgb' in s and not(isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the wash colour as r,g,b')
             if 'big' in s and not(s.get('do')=='shadow' and s['big'] is True): E.append(q+'.big: true, on a shadow step')

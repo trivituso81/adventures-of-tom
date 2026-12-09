@@ -73,7 +73,7 @@ function b3ViewIcons(key) {
 // ---------- Where everyone stands (576 x 324) ----------
 // Someone in the Back row stands a little further from the monsters.
 // icfinisher1: a mover who has stepped out of the line (engine/b3-sundae.js, step `stepout`) stands that far toward the monsters; the spotlight, her hand points and her idle video follow.
-function b3PartyHome(u) { const h=b3PartyHome0(u),dx=typeof b3sdStepDx==='function'?b3sdStepDx(u.key):0; return dx?Object.assign({},h,{cx:h.cx+dx}):h; }
+function b3PartyHome(u) { const h=b3PartyHome0(u),dx=typeof b3sdStepDx==='function'?b3sdStepDx(u.key):0,dy=typeof b3sdStepDy==='function'?b3sdStepDy(u.key):0; return dx||dy?Object.assign({},h,{cx:h.cx+dx,base:h.base+dy}):h; }
 function b3PartyHome0(u) { const sh=b3StoryHome(u); if(sh) return sh; const T=[null,BATTLE_POS1,BATTLE_POS2,BATTLE_POS3][B3.F.party.length]||BATTLE_POS4,p=T[u.slot]; return {cx:p.x*3+(u.row==='back'?14:0),base:p.base*3}; }
 // Enemy slots: the front row stands around the old centre spot, the back row behind it further left. Slots stay put when someone falls.
 function b3LayoutFoes() {
@@ -598,7 +598,7 @@ function b3DrawMember(u,t) {
     // A move played by a clip: run over to the monster, play the clip where they stand, run home.
     const e=t-B.t0,cd=B.C.dur/1000,pd=B.pad!=null?B.pad:.12,ease=q=>{ q=Math.max(0,Math.min(1,q)); return q*q*(3-2*q); },R=b3cGet(u.id,'run');   // reservecard1: a part may hold its last picture for less than the usual .12 s (B.pad)
     if(e<B.T0) { const s=ease(e/B.T0); cx=home.cx+(B.jx-home.cx)*s; base=home.base+(B.jy-home.base)*s; if(B.slide) CF=b3cOnce(B.C,0); else if(R) CF=bclipLoopFrame(R,e*1000); else fk=B3_BODY.dash; }   // polishloop3b (rule E37): a slide glides on the part's first picture
-    else if(e<B.T0+cd+pd) { cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy;   // icfinisher1: a mover who stepped out of the line plays her clip there
+    else if(e<B.T0+cd+pd) { cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy+(typeof b3sdStepDy==='function'&&!B.T0&&!B.back?b3sdStepDy(u.key,t):0);   // icfinisher1: a mover who stepped out of the line plays her clip there
       CF=b3cOnce(B.C,(e-B.T0)*1000); }
     else { const s=ease((e-B.T0-cd-pd)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(B.slide) CF=b3cOnce(B.C,Math.max(0,cd*1000-1)); else if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
   } else if(B&&B.kind==='pose') fk=B.f;
