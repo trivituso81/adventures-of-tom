@@ -18575,7 +18575,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: beat sheets, then the polish loop",
-   "next": "Part shipped as polishloop6f: Konami Code critique rounds 2 to 4, all free (feet on each button, the wave over the monsters, eyes open, home under the flash); round 4 STOP, 6 of 14 lines pass, lowest 5; what is left needs paid hop pictures or Tom's eye on the reel. Waits on t-polish6-cut2 (2 clips made in reverse and 6 cut-outs, about $1.62). Then, in the same conversation (Tom 18:26): check the 2 new clips and the cut-outs, wire Controller Toss, Cartridge Blow, the Guide and Couch Co-Op one at a time; Hold On after c-pausehold1.",
+   "next": "Part shipped as polishloop6g: the 6 cut-outs are made (run from the chat, Tom 12-09); cut-outs 78 and 79 next, then wire Controller Toss, Cartridge Blow, the Guide and Couch Co-Op one at a time in this conversation; Hold On after c-pausehold1.",
    "created": "2026-12-05",
    "changed": "2026-12-08",
    "blocks": [],
@@ -18712,6 +18712,10 @@
     {
      "d": "2026-12-08",
      "t": "polishloop6f: Tom 18:26: \"Why do we have to keep remaking clips and starting new threads please let's just finish this here once and for all\". Konami Code rounds 2 to 4 done free in this conversation: round 2 STOP (lowest 5), round 3 STOP (4), round 4 STOP (5, 6 of 14 pass: reads 8, payoff 7, timing 7, layers 8, in view 8, impact 7). Engine: step-out `py`, fly and pop `flip`; stage baker `--feather`; hop eyes and mouth fixed by paste (kc_facefix.py). Left: the hop pictures' narrowed eyes and the controller's sketch look (paid), the wave 1.1 not 1.6 of Tom, the B icon a beat early. Nothing paid. t-polish6-cut2 not tapped yet."
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Tom 08:34: \"I don't want to go to the board to tap anything anymore for this vibe\"; asked in chat he chose \"Yes, for all of Gamer Geek\". polishloop6g: the session ran t-polish6-cut2's two steps itself (runs 48351076757 and 48351147125, $1.64). Alert: Controller Toss $2.18, Couch Co-Op $2.39. cc-pop and ho-up rev 3 failed (third fail each): their clean end frames are used behind a flash, cut-outs jobs 78 and 79."
     }
    ],
    "prompt": {
@@ -18723,7 +18727,7 @@
     "effort": "high (22 clips checked frame by frame, then six moves wired and scored)",
     "text": "Card c-polishloop6, Gamer Geek, after t-polish6-cut2. Read CLAUDE.md (The polish loop, The Animation Studio, Clip pictures, Three fails), claude/studio/polish-loop.md (sections 5, 9 and 10), claude/animation-studio.md sections 3, 5, 6 and 13, docs/STUDIO_API.md, tools/polish/toms-eye.json, claude/studio/batch-03.md (the last section, 'The second clip check, the cut-outs and Konami Code wired': the frame picks, the free cuts, the tries table and Konami's STOP table), the six sheets in claude/studio/beats/ and their drafts in claude/studio/drafts/, claude/studio/polish/konami_code.md, and data/moves/move-konami-code.json with tools/movebench/konami_test.py as the worked example. Your first push is the commit board: start c-polishloop6. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size, 951 x 648. 1) Konami Code round 2, free changes of method from its STOP table: measure the D-pad, B and A centres on the floor controller picture and set each hop's step-out and the controller's rest from them (his landing foot on each pad, his hand clear of Grace); the wave in the back layer (under: true), from the controller's far edge toward the monsters only, about 0.8 s of cover; the wave picture's hard edges feathered by code. Record (tools/polish/record.py konami_code --round 2 --beats claude/studio/beats/konami_code.json), facts, packet, a fresh critic, score, to a PASS or a STOP; a paid fix (a hop clip with his eyes open, a painted floor controller) goes on one priced Tom card. 2) Pull batch-03 (studiogen.py --pull). The 2 clips at rev 3 made in reverse (jobs 51 cc-pop and 53 ho-up): extract every frame, measure and describe them by section 6 played BACKWARD as the game will, a fresh general-purpose critic; a third miss of either goes on the Gamer Geek Pictures page with every try (CLAUDE.md, Three fails). One priced Tom card for the cut-outs of those that pass. 3) Check the 6 cut-outs of t-polish6-cut2 (jobs 72 to 77) and the 8 of the first card (60 to 67) by section 6, then wire the moves one at a time by section 13 from the drafts as all their parts are cut out: Controller Toss (no wind-up clip: the opening flash cuts to a hold of ct-slip's first picture), Cartridge Blow (the blow from frames 0 to 15 only, its join under the dust burst), the Strategy-Guide Bookmark (Tom kept the reveal in the reading pose), Couch Co-Op (the pop played backward); Hold On only after c-pausehold1 has shipped (the hand up played backward, the thumb press as a cut between the ho-A and ho-B holds under the PAUSED flash). Each with its own test and the critique loop to a PASS or a STOP. Every note Tom gives goes into Tom's eye the same day. Pay for nothing yourself. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/board_check.py, python3 tools/art-library/studiogen.py --check, each move's own test, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop6f and so on), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-polish6-cut2",
+   "after": "nothing for Tom: c-polishloop6",
    "quiet": true,
    "thread": "anim-tom-2"
   },
@@ -26590,6 +26594,10 @@
     {
      "d": "2026-12-09",
      "t": "Studio run, cut out the clips: made 6 jobs (72, 73, 74, 75, 76, 77); 12 already made. Booked about $1.36 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Run from the chat by c-polishloop6 (Tom 08:34: no more board taps for this Vibe): clips run 48351076757 ($0.26) and cut-out run 48351147125 ($1.38), both done. Nothing left for Tom on this card."
     }
    ]
   },

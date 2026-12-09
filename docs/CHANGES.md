@@ -8,6 +8,19 @@ Card c-ssclarity1. Nothing in the game changed; no live Draft Scene was run (the
 - Approved LINE_BUDGET exception: the linter raises no LINE_BUDGET, and the Critic's budget warning, line-count conflict and line-count notes are dropped, so the Showrunner says banner stays quiet (`budgetApproved`, `ABOUT_LINE_COUNT`).
 - Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (12 new checks).
 
+## polishloop6g (2026-12-09): Gamer Geek's paid runs started from the chat; the 6 cut-outs made; 2 reverse clips failed, used in part
+
+Card c-polishloop6. Tom 12-09 08:34: "I don't want to go to the board to tap anything anymore for this vibe"; asked in chat, he chose "Yes, for all of Gamer Geek". So the session started the runs itself (studio-gen by workflow dispatch, after a dry run gave the price):
+
+| Run | What | Cost |
+|---|---|---|
+| 48351076757 | cc-pop and ho-up rev 3, made in reverse (jobs 51, 53) | $0.26 |
+| 48351147125 | Bria cut-outs of ct-slip, cb-blow, sg-pivot, sg-stow, cc-mash, cc-down (jobs 72 to 77) | $1.38 |
+
+- Spend per move (claude/studio/fal-spend.json): Controller Toss $2.18 and Couch Co-Op $2.39 passed the $2 alert (Tom told); the Guide $4.06 and Hold On $4.93 were already over.
+- The two reverse clips failed a fresh critic (cc-pop 5: the controller goes see-through for sources 15 to 13; ho-up 3: the free arm still swings out wide). Third fail of each, so no fourth paid try: only their clean end frames play (cc-pop sources 12 to 0, ho-up 6 to 0), the join behind a game-drawn flash. Their cut-outs are jobs 78 and 79 (about $0.46). Every try is in claude/studio/batch-03.md.
+- Tests: `studiogen.py --check`, `board_check.py`; Battle Guide and board files only, so the full game test was skipped (CLAUDE.md, Battle Guide pushes).
+
 ## polishloop6f (2026-12-08): Konami Code: feet on the buttons, the wave over the monsters, eyes open, home at the end; critique round 4 STOP
 
 Card c-polishloop6 (Tom 18:26: "Why do we have to keep remaking clips and starting new threads please let's just finish this here once and for all"). Nothing was paid; every change below is free.

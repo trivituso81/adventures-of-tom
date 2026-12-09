@@ -2110,6 +2110,32 @@
      "secs": 1.625,
      "est": 0.23,
      "max": 0.33
+    },
+    {
+     "n": 78,
+     "step": "matte",
+     "name": "studio-tom-cc-pop-matte",
+     "rev": 1,
+     "source": {
+      "job": 51
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33,
+     "plan": "the clip failed its critic (rev 3); only its clean end frames are played (cc-pop sources 12 to 0, ho-up 6 to 0), joined behind a game-drawn flash (polishloop6g)"
+    },
+    {
+     "n": 79,
+     "step": "matte",
+     "name": "studio-tom-ho-up-matte",
+     "rev": 1,
+     "source": {
+      "job": 53
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33,
+     "plan": "the clip failed its critic (rev 3); only its clean end frames are played (cc-pop sources 12 to 0, ho-up 6 to 0), joined behind a game-drawn flash (polishloop6g)"
     }
    ]
   },

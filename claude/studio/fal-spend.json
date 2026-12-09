@@ -489,6 +489,70 @@
    "what": "ho-B try 5: clean repaint of a code thumb guide (hand bent 12 degrees at the wrist)",
    "endpoint": "fal-ai/nano-banana-pro/edit",
    "n": 2
+  },
+  {
+   "at": "2026-12-09T16:39Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.13,
+   "what": "cc-pop clip rev 3, made in reverse (studio-gen run 48351076757, job 51)",
+   "endpoint": "minimax-h3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:39Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.13,
+   "what": "ho-up clip rev 3, made in reverse (studio-gen run 48351076757, job 53)",
+   "endpoint": "minimax-h3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:44Z",
+   "move": "controller_toss",
+   "usd": 0.23,
+   "what": "Bria cut-out of ct-slip (job 72), studio-gen run 48351147125",
+   "endpoint": "bria-matte",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:44Z",
+   "move": "cartridge_blow",
+   "usd": 0.23,
+   "what": "Bria cut-out of cb-blow (job 73), studio-gen run 48351147125",
+   "endpoint": "bria-matte",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:44Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.23,
+   "what": "Bria cut-out of sg-pivot (job 74), studio-gen run 48351147125",
+   "endpoint": "bria-matte",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:44Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.23,
+   "what": "Bria cut-out of sg-stow (job 75), studio-gen run 48351147125",
+   "endpoint": "bria-matte",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:44Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.23,
+   "what": "Bria cut-out of cc-mash (job 76), studio-gen run 48351147125",
+   "endpoint": "bria-matte",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:44Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.23,
+   "what": "Bria cut-out of cc-down (job 77), studio-gen run 48351147125",
+   "endpoint": "bria-matte",
+   "n": 1
   }
  ]
 }

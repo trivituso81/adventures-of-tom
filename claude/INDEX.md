@@ -1225,7 +1225,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-08 |
 | studio/polish/gate_podium_mic_change.json | { | 2026-12-08 |
 | studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-08 |
-| studio/polish/konami_code-r4.jpg | ���� JFIF      �� C  |  |
+| studio/polish/konami_code-r4.jpg | ���� JFIF      �� C  | 2026-12-08 |
 | studio/polish/konami_code.json | { | 2026-12-08 |
 | studio/polish/konami_code.md | Polish log: konami_code | 2026-12-08 |
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-08 |

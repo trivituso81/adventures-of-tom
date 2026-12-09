@@ -541,3 +541,18 @@ All free. Every round recorded at 951 x 648 in both fights, scored by a fresh cr
 | 4 | 5 | wave mirrored over the monsters, icons with the words and gone at 5.0 s, two slower pumps, arms down at 8.0 s, home under the flash | 6 of 14 pass. Under: face 6 and mouth 6 (the hop pictures have narrowed eyes), the controller's sketch look 6, the wave 1.1 not 1.6 of Tom 6, the B icon pops before his foot reaches B 6, the cheer held 6, the return 5 | STOP (round 4 is the last). What is left needs paid pictures (the hop pictures with bright open eyes, the controller painted) or Tom's eye on the reel |
 
 Round 4 scores: L1 8, L2 7, L3 7, L4 6, L5 6, L6 6, L7 6, L8 6, L9 8, L10 8, L11 6, L12 5, L13 7, L14 6.
+
+## Paid runs from the chat, and the two reverse clips (polishloop6g, 2026-12-09)
+
+Tom 12-09 08:34: "I don't want to go to the board to tap anything anymore for this vibe"; in chat he chose "Yes, for all of Gamer Geek". The session dispatches studio-gen itself after a dry run.
+
+Every try of the two clips that failed three times (the three-fails rule):
+
+| Clip | Try | What was tried | Why it failed | Plan after it |
+|---|---|---|---|---|
+| cc-pop | rev 1 | spring from the hunch to the V, motion words | critic 5: the controller blurred out at the spring | name the hand holding it, one change to the words |
+| cc-pop | rev 2 | the same with the controller held in the raised hand | critic 3: the controller blurred out again (same miss twice, stop-loss) | new method: make it in reverse (arms coming down) and play it backward |
+| cc-pop | rev 3 | made in reverse from cc-C to cc-B | critic 5: the controller goes see-through for sources 15 to 13 and the spring is a jump | free: play only sources 12 to 0 (the arms finishing their rise into the V) and hide the jump from the hunch behind a game-drawn flash; no fourth paid try |
+| ho-up | rev 1 | free hand comes up over the handheld, motion words | critic 5: the free arm swung out wide like a wave | one change to the words (straight up, close to the body) |
+| ho-up | rev 2 | the same with "close to his chest" | critic 3: it still waved out wide (same miss twice, stop-loss) | new method: make it in reverse (a lowering arm) and play it backward |
+| ho-up | rev 3 | made in reverse from ho-A to ho-S | critic 3: the arm still swings out wide (sources 12 to 6) | free: play only sources 6 to 0 (the hand settling flat over the top) after a cut under the PAUSED flash, as the slam does; no fourth paid try |
