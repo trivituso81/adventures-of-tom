@@ -417,6 +417,145 @@
      "fix": "Put Tom back at his spot under the 9.85 s flash and layer the wave over the monsters (see L9 and L12)."
     }
    ]
+  },
+  {
+   "round": 4,
+   "when": "2026-12-08 19:11",
+   "changed": "free fixes by a new method: Tom steps home under the white flash before the move ends; the wave mirrored and drawn over the monsters, crest breaking on them, clear of the family; the icons pop with the words and leave as the wave starts; two slower fist pumps and the arms down at 8.0 s",
+   "saw": "After a KONAMI CODE banner with Tom's grinning bust, the screen goes dark with black bars, a giant grey retro controller falls onto the grass, Tom hops one-footed across it while arrow, B and A icons pop up one by one across the top, then a rainbow wave of static rolls out of the controller over the monsters, damage numbers pop, Tom throws both fists up under +30 LIVES, and the panels come back. Tom's poses: 'standing idle relaxed' (home, 0 s and 8.8 s), 'one-foot airplane hop' (0.9 to 5.0 s), 'arms-down neutral stand' (5.5 s), 'two-fist victory cheer' (6.0 to 8.5 s); banner bust: 'eyes-closed smile', 'grinning thumbs-up'.",
+   "scores": {
+    "L1": 8,
+    "L2": 7,
+    "L3": 7,
+    "L4": 6,
+    "L5": 6,
+    "L6": 6,
+    "L7": 6,
+    "L8": 6,
+    "L9": 8,
+    "L10": 8,
+    "L11": 6,
+    "L12": 5,
+    "L13": 7,
+    "L14": 6
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L8, L14 under the bar two rounds running with no gain (L8 6 then 6, L14 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 8,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.6,
+     "why": "The controller is a grey NES-style pad with a D-pad and B and A buttons facing the viewer, Tom stands on its A pad, and the ten icons up, up, down, down, left, right, left, right, B, A sit in a row across the top: the Konami Code reads at once, and the following wave and +30 LIVES match the sheet's idea.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 7,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.5,
+     "why": "Setup (ten hops filling the icon row) and payoff (the rainbow wave over the monster with a camera punch-in at 5.5 s and the monster's eyes-shut, mouth-open reaction at 6.0 s) are clear, with +30 LIVES and 2 s of room after. The payoff is softened because at 5.0 s the wave is only a small curl at the controller's edge (sharp-4) and it covers only the left half of the screen, not the whole screen.",
+     "fix": ""
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 7.0,
+     "why": "Banner runs -1.54 to 0 s, the controller lands by 0.98 s, icons pop on each hop from about 1.0 to 4.3 s, Tom holds on A at 4.6 s, the wave starts at 5.0 s and the move ends at 10.12 s. +30 LIVES is not on screen at 7.0 s (it is there at 7.5 s), and the icons vanish at 5.0 s rather than staying up into the return.",
+     "fix": ""
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.5,
+     "why": "The hopping pose fits a button-by-button chant and the mouth is closed at 4.6 s (sharp-3), but at 951 x 648 the mouth changes are hard to see: at 1.5 s and 3.5 s a slightly parted grin shows teeth, while 0.9, 2.0, 2.5 and 4.0 s show the same closed smile, so a viewer cannot tell he is saying a word on every hop. The sound itself cannot be judged from frames.",
+     "fix": "Make the mouth-open copy of the hop clip a clearly open oval (about twice the current opening) so each word reads at 951 x 648."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.5,
+     "why": "The banner grin, the warm closed-mouth smile on the hops and the big open-mouth smile in the cheer all read and stay in the painted look. But at the payoff, in the punched-in frame at 5.5 s, Tom's face is neutral with a closed mouth while the wave hits, and at 5.0 s his face is still the hop smile, not wide expectant eyes.",
+     "fix": "Start the spring-into-victory clip so its open-mouth delight is already on his face by 5.4 s, replacing the neutral stand shown at 5.5 s."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 8.0,
+     "why": "The one-foot hop with arms out reads as balancing at once, the leg changes between hop frames, the fists-up cheer has natural bent elbows, and it is the same Tom throughout. But the cheer is held frozen with no visible change from 6.0 to 8.0 s (frames at 6.0, 6.5, 7.0, 7.5 and 8.0 s are the same pose), about 2.5 s with only text changing.",
+     "fix": "Start the arms-down clip at about 7.9 s instead of about 8.6 s so the cheer is held about 1.8 s."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.0,
+     "why": "The controller (about 0.6 of Tom tall, wider than him) and the icons (58 px) read clearly. The rainbow wave is about 1.1 of Tom tall: the monster's head and hat stick out above it at 6.0 s and it fills only the left half of the field, so it does not read as a screen-filling eruption.",
+     "fix": "Scale the rainbow wave picture up to about 1.6 of Tom so it crests over the top of the tallest monster."
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "The controller lies flat in the floor's perspective on open grass between the family and the monsters, the arrow hops land on the D-pad and the A hop lands on the A pad, and the wave travels from the controller to the monsters. But when the B icon pops (about 3.9 s) Tom's foot and the gold pad light are on the D-pad end of the controller, not on the B pad (same in the trio capture at 4.0 s).",
+     "fix": "Move the hop and pad light for the B word onto the B pad (beside A) so the B landing happens there."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.9,
+     "why": "The controller is drawn under Tom's shoes and behind his legs, never over a family member, the pad lights sit over his shoe, and the wave is drawn in front of the monsters.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 8,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 4.5,
+     "why": "All ten icons show whole in one row at the top of the field (the facts' 'never drawn' flag is for a sheet name; each icon is drawn), the controller is only cut by the top edge while falling, the wave shows about 1.5 s, +30 LIVES sits whole above Tom, and no panel covers anything while it plays.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 7.0,
+     "why": "The controller, icons, wave and +30 LIVES lettering are painted in one look. But Tom's ground shadow is a translucent dark green oval that lies over the controller's top around his shoes at 7.0 and 8.8 s like a stain, and at 0.9 s it sits on the grass beside the controller instead of under him; a faint pink fringe runs along the controller's left top edge.",
+     "fix": "While Tom stands on the controller, draw his shadow on the controller's top in a neutral dark grey, sized to his feet, or hide it."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 10.0,
+     "why": "It starts on the standing idle at home, but in the big fight at 10.0 s the controller is gone and Tom is still standing in mid-field, left of Grace, not back at his spot (in the trio fight he is home under the flash). Between 5.0 s (arms-out hop) and 6.0 s (fists up) he shows an arms-down neutral stand at 5.5 s, which looks like a snap to idle and back out.",
+     "fix": "Make the 9.85 s white flash put Tom at his home spot in every fight, as it does in the trio capture."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-trio-strip-4.jpg",
+     "second": 5.5,
+     "why": "At 5.5 s the camera is visibly punched in, the painted wave covers the monsters, and the numbers 30, 29 and 30 sit apart from each other and from Tom; DAZZLED pills follow at 6.0 s and the monsters' own videos react. At the 5.0 s hit frame itself the wave is still a small curl, so the weight arrives about 0.4 s after the payoff second.",
+     "fix": ""
+    },
+    {
+     "id": "L14",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 10.0,
+     "why": "The 1.5 s banner with Tom's bust and KONAMI CODE shows, the panels fade, black bars and a dark blue dim take over, and the controller, hops and wave really happen on screen; music cannot be judged from frames. The return is not clean in the big fight: at 10.0 s the panels are back but Tom stands in mid-field instead of at his spot.",
+     "fix": "Make the 9.85 s white flash put Tom at his home spot in every fight, as it does in the trio capture."
+    }
+   ]
   }
  ],
  "animatic": [

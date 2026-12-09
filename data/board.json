@@ -18575,7 +18575,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: beat sheets, then the polish loop",
-   "next": "Part shipped as polishloop6e: Konami Code is wired in the game (critique round 1 STOP on placement and the wave); 3 of the 8 remade clips pass, 5 fixed free or made a new way. Waits on t-polish6-cut2 (2 clips made in reverse and 6 cut-outs, about $1.62). Next session: Konami round 2 with the free method changes, then check the 2 new clips, wire Controller Toss, Cartridge Blow, the Guide and Couch Co-Op; Hold On after c-pausehold1.",
+   "next": "Part shipped as polishloop6f: Konami Code critique rounds 2 to 4, all free (feet on each button, the wave over the monsters, eyes open, home under the flash); round 4 STOP, 6 of 14 lines pass, lowest 5; what is left needs paid hop pictures or Tom's eye on the reel. Waits on t-polish6-cut2 (2 clips made in reverse and 6 cut-outs, about $1.62). Then, in the same conversation (Tom 18:26): check the 2 new clips and the cut-outs, wire Controller Toss, Cartridge Blow, the Guide and Couch Co-Op one at a time; Hold On after c-pausehold1.",
    "created": "2026-12-05",
    "changed": "2026-12-08",
    "blocks": [],
@@ -18708,6 +18708,10 @@
     {
      "d": "2026-12-08",
      "t": "polishloop6e: Konami Code wired from its 4 cut-outs (rev 4, 18 parts, 9.75 s, mouth-open hop copy made free) and recorded in real time; critique round 1 STOP (L2 5, L8 4, two rounds with animatic 3): next round free (measured pad spots, the wave behind the family, feathered edges). The 8 rev 2 clips: 3 pass, 5 missed the same way twice (stop-loss): 3 fixed free (wind-up dropped, blow cut before its smoke, thumb press a cut under the flash), cc-pop and ho-up made in reverse on t-polish6-cut2 with the 6 cut-outs (about $1.62). Engine: a move made of parts waits 8 s for its clips. Nothing paid; no new note from Tom."
+    },
+    {
+     "d": "2026-12-08",
+     "t": "polishloop6f: Tom 18:26: \"Why do we have to keep remaking clips and starting new threads please let's just finish this here once and for all\". Konami Code rounds 2 to 4 done free in this conversation: round 2 STOP (lowest 5), round 3 STOP (4), round 4 STOP (5, 6 of 14 pass: reads 8, payoff 7, timing 7, layers 8, in view 8, impact 7). Engine: step-out `py`, fly and pop `flip`; stage baker `--feather`; hop eyes and mouth fixed by paste (kc_facefix.py). Left: the hop pictures' narrowed eyes and the controller's sketch look (paid), the wave 1.1 not 1.6 of Tom, the B icon a beat early. Nothing paid. t-polish6-cut2 not tapped yet."
     }
    ],
    "prompt": {

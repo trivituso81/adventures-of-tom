@@ -1,3 +1,18 @@
+## polishloop6f (2026-12-08): Konami Code: feet on the buttons, the wave over the monsters, eyes open, home at the end; critique round 4 STOP
+
+Card c-polishloop6 (Tom 18:26: "Why do we have to keep remaking clips and starting new threads please let's just finish this here once and for all"). Nothing was paid; every change below is free.
+
+- **Placement (round 1's worst line):** the floor controller at the sheet's 0.60 of Tom, set lower and left so his front foot lands on its own button each hop (up, up, down, down, left, right, left, right, B, A), measured on the picture; his arms clear Grace. New engine field: `py` on a step-out moves the mover up or down the field too (`b3sdStepDy`, engine/b3-sundae.js, b3-play.js; schema -60 to 60; docs/MOVE_FILES.md). New check K8 in `tools/movebench/konami_test.py`.
+- **The wave:** feathered edges (new `--feather N` in `tools/clip-bake/bake_stage.py`, the wave rebaked from its own source at 28 px), mirrored so its crest curls toward the monsters and drawn over them, clear of the family (new `flip: true` on a fly or pop, engine/b3-stage.js), 1.1 of Tom (the sheet says 1.6; at 1.6 it covered the family), shown 1.0 s.
+- **Face:** the hop clip's shut eyes (video frames 8 to 15 and 25 to 30) replaced by its own open eyes from frame 4, following the face, and the talking copy given a dropped-jaw open mouth (`tools/clip-bake/kc_facefix.py`; the unchanged rebake reproduced the old webp byte for byte first). Round 3 scored the mouth 7.
+- **Timing and staging:** the ten icons in one row under the top bar, popping with each word and leaving as the wave starts (no more crop by the camera punch or the returning turn bar); the flat yellow wash at 4.6 s removed; the spring into victory at 5.2 s (was 5.95), two fist pumps under +30 LIVES, the arms down at 8.0 s; Tom steps home under the closing white flash before the move ends (he used to slide home after it). 20 parts, still 9.75 s after the banner.
+- **Critique: rounds 2, 3 and 4 all STOP** (lowest 5, 4, 5; round 4 passes 6 of 14 lines: reads 8, payoff 7, timing 7, layers 8, in view 8, impact 7). Left under the bar in round 4: the face 6 and the mouth 6 (the hop pictures themselves have narrowed eyes and a closed smile, a paid repaint), the controller's sketch look 6 (a paid repaint), the wave's size 6, the B icon popping before his foot reaches B 6 (from moving the icons onto the words), the held cheer 6, the return 5 (one frame of the big fight films him before he is home). Round 4 is the last round the loop allows.
+- **Also:** the night list gets `gamemap_test.py` and `polish/spend_test.py`; two old cards of mine get their Game Map thread.
+- **Not done:** the other five Gamer Geek moves (their cut-outs wait on Tom's two taps on t-polish6-cut2; Hold On also waits on c-pausehold1).
+- Record: claude/studio/batch-03.md "Konami Code, critique rounds 2 to 4"; the polish log claude/studio/polish/konami_code.md; the ledger row.
+- Tests: `konami_test.py` (K1 to K8), `eye.py check`, `loop_test.py`, `board_check.py`, `studiogen.py --check`, `bagbash_test.py`, `smoke.py`. `milertransfer_test.py` and `lambyhug_test.py` fail the same way on main (the 1.0 s banner, a deck check).
+- Looked at: every probe frame of the hops, the wave and the end; the face sheet of the fixed eyes and the open mouth; the recordings of rounds 2 to 4.
+
 ## polishloop6e (2026-12-08): Konami Code plays its new animation; 3 of the 8 remade clips pass, the rest fixed free or made a new way
 
 Card c-polishloop6 (Tom 15:13: "Ok I did all 3"). Nothing was paid.

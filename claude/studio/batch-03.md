@@ -528,3 +528,16 @@ Engine (found while recording): a move made of parts waited at most 2.5 s for it
 Not done: the old Konami set piece (`tom_konami`, the fireball, star beam and meteor pictures) stays in the move file for now: `tools/movebench/lasting_test.py` tests the Workbench's set piece editor on it and it is the last move with a set piece; the purge goes with that test's change.
 
 Paid in this session: nothing.
+
+## Konami Code, critique rounds 2 to 4 (c-polishloop6, build polishloop6f, 2026-12-08)
+
+All free. Every round recorded at 951 x 648 in both fights, scored by a fresh critic that had not seen the plan.
+
+| Round | Lowest | What was changed | Why it still failed | Plan after it |
+|---|---|---|---|---|
+| 1 | 4 | first real round from the four cut-outs | his feet on the controller's rim or the grass (L8 4); the wave over the family | measure each button and land his foot on it; the wave behind the family |
+| 2 | 5 | feet on each button (step-out `px` and new `py`), controller 0.60, wave behind the family, feathered | eyes shut in half the hop frames (L5 5), the mouth barely opens (L4 5), icons over the monster, victory 1.3 s late | a new method for the face (paste the clip's own open eyes, drop the jaw); icons to the top; spring at 5.2 s with fist pumps |
+| 3 | 4 | open eyes and open mouth pasted (free), icons in a top row, spring 5.2 s, fist pumps, yellow wash removed | the wave read as a carpet under the monsters (L9 6); icons cropped by the camera punch; he slid home after the flash (L12 4) | wave mirrored and drawn over the monsters; icons gone before the punch; home under the flash |
+| 4 | 5 | wave mirrored over the monsters, icons with the words and gone at 5.0 s, two slower pumps, arms down at 8.0 s, home under the flash | 6 of 14 pass. Under: face 6 and mouth 6 (the hop pictures have narrowed eyes), the controller's sketch look 6, the wave 1.1 not 1.6 of Tom 6, the B icon pops before his foot reaches B 6, the cheer held 6, the return 5 | STOP (round 4 is the last). What is left needs paid pictures (the hop pictures with bright open eyes, the controller painted) or Tom's eye on the reel |
+
+Round 4 scores: L1 8, L2 7, L3 7, L4 6, L5 6, L6 6, L7 6, L8 6, L9 8, L10 8, L11 6, L12 5, L13 7, L14 6.
