@@ -23808,6 +23808,10 @@
     {
      "d": "2026-12-06",
      "t": "Made by the night test run: radial_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47691298613"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "The night test run: radial_test passes again on main (2026-12-09)."
     }
    ],
    "prompt": {
@@ -26334,6 +26338,105 @@
      "t": "Made by polishloop6e (card c-polishloop6): cc-pop and ho-up at rev 3 made in reverse (jobs 51 and 53, the stop-loss method change), and the Bria cut-outs of the 6 clips that now pass (jobs 72 to 77)."
     }
    ]
+  },
+  {
+   "id": "c-nt-portraits-test",
+   "tag": "ntfix-portraits-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:portraits_test",
+   "theme": "Tools",
+   "title": "Fix the night test portraits_test",
+   "next": "The night test run found that portraits_test newly fails (2026-12-09). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-09",
+   "changed": "2026-12-09",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-09",
+     "t": "Made by the night test run: portraits_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/48177009933"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test portraits_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-portraits-test in data/board.json with its history. Your first push is the commit board: start c-nt-portraits-test.\n\nThe night test run (tools/night/tests.json) found that the test portraits_test newly fails on main (run of 2026-12-09, https://github.com/trivituso81/adventures-of-tom/actions/runs/48177009933). Command: python3 -I tools/portraits_test.py\n\nLast lines of its output:\n^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/server.py\", line 683, in do_GET\n    self.copyfile(f, self.wfile)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/server.py\", line 882, in copyfile\n    shutil.copyfileobj(source, outputfile)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/shutil.py\", line 204, in copyfileobj\n    fdst_write(buf)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socketserver.py\", line 845, in write\n    self._sock.sendall(b)\nBrokenPipeError: [Errno 32] Broken pipe\n----------------------------------------\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/portraits_test.py\", line 38, in (module)\n    p.goto(URL); p.evaluate(\"localStorage.setItem('aot-gh-token','test'); localStorage.removeItem('aot-portraits-draft')\"); p.reload()\n                                                                                                                            ^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 19915, in reload\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 615, in reload\n    await self._channel.reload(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.reload: Timeout 30000ms exceeded.\nCall log:\n  - waiting for navigation until \"load\"\n    - navigated to \"http://127.0.0.1:36425/portraits.html?gh=http://127.0.0.1:36425\"\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-portraits-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-script-studio-cloud-e2e-test",
+   "tag": "ntfix-script-studio-cloud-e2e-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:script_studio_cloud_e2e_test",
+   "theme": "Tools",
+   "title": "Fix the night test script_studio_cloud_e2e_test",
+   "next": "The night test run found that script_studio_cloud_e2e_test newly fails (2026-12-09). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-09",
+   "changed": "2026-12-09",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-09",
+     "t": "Made by the night test run: script_studio_cloud_e2e_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/48177009933"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test script_studio_cloud_e2e_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-script-studio-cloud-e2e-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-cloud-e2e-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_cloud_e2e_test newly fails on main (run of 2026-12-09, https://github.com/trivituso81/adventures-of-tom/actions/runs/48177009933). Command: python3 -I tools/script-studio/cloud_e2e_test.py\n\nLast lines of its output:\nPASS a new browser shows the cloud chip as saved after pulling\nPASS the cloud script is loaded into the new browser, with nothing written back\nPASS no page errors []\nPASS with no GitHub token the chip says so and nothing is sent\nPASS a new browser with nothing written does not save an empty project\nFAIL typing saves the project once, a few seconds later, to the studio branch\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/cloud_e2e_test.py\", line 70, in (module)\n    saved_text = base64.b64decode(gh.puts[0]['content']).decode()\n                                  ~~~~~~~^^^\nIndexError: list index out of range\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-cloud-e2e-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-script-studio-pipeline-e2e-test",
+   "tag": "ntfix-script-studio-pipeline-e2e-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:script_studio_pipeline_e2e_test",
+   "theme": "Tools",
+   "title": "Fix the night test script_studio_pipeline_e2e_test",
+   "next": "The night test run found that script_studio_pipeline_e2e_test newly fails (2026-12-09). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-09",
+   "changed": "2026-12-09",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-09",
+     "t": "Made by the night test run: script_studio_pipeline_e2e_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/48177009933"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test script_studio_pipeline_e2e_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-script-studio-pipeline-e2e-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-pipeline-e2e-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_pipeline_e2e_test newly fails on main (run of 2026-12-09, https://github.com/trivituso81/adventures-of-tom/actions/runs/48177009933). Command: python3 -I tools/script-studio/pipeline_e2e_test.py\n\nLast lines of its output:\nd until Stage 2 is fixed\nPASS Stage 4: only scene 2 is Out of Sync ['locked', 'stale', 'locked', 'empty']\nPASS no drafted dialogue was deleted\nPASS the scene keeps its lines and says why it is Out of Sync\nPASS Generate Outline rewrites only the Out of Sync row\nPASS row 2 is back in step with its beat\nPASS Generate Summaries rewrites only the Out of Sync summary\nPASS the old lines of scene 2 wait for a decision: redraft, or keep them\nPASS keeping the lines clears the flag in Stage 4; Stage 5 asks for a new audit of that scene: ['approved', 'approved', 'approved', 'progress', 'outofsync']\nPASS a hand edit of row 6 flags only summary 6\nPASS marking the summary up to date clears it\nPASS deleting beat 3 keeps its drafted scene and lines\nPASS the row shows Out of Sync until the user decides\nPASS Restore its beat card puts everything back in step: ['approved', 'approved', 'approved', 'progress', 'outofsync']\nPASS Stage break opens in Edit with the toggle at the top\nPASS Stage break Read: a plain document with no inputs, dropdowns or buttons\nPASS Stage break Read text can be selected\nPASS Stage break Copy Text copies the document and says Copied!\nPASS Stage outline opens in Edit with the toggle at the top\nPASS Stage outline Read: a plain document with no inputs, dropdowns or buttons\nPASS Stage outline Read text can be selected\nPASS Stage outline Copy Text copies the document and says Copied!\nPASS Stage functional opens in Edit with the toggle at the top\nPASS Stage functional Read: a plain document with no inputs, dropdowns or buttons\nPASS Stage functional Read text can be selected\nPASS Stage functional Copy Text copies the document and says Copied!\nPASS Stage 4 Read: scope toggle, Copy Scene and Copy Scene + Context, no line cards\nPASS Copy Scene copies clean screenplay lines\nPASS Copy Scene + Context copies plan, direction, lenses and dialogue\nPASS Full Chapter scope shows every scene and the button says Copy Chapter\nPASS Copy Chapter copies every scene\nPASS Stage 5 Read shows 5A, 5B and 5C\nPASS Stage 5A Copy Text copies that QA report\nPASS Stage 5B Copy Text copies that QA report\nPASS Stage 5C Copy Text copies that QA report\nPASS Read Mode has Copy Full Chapter Script\nPASS Copy Full Chapter Script copies the whole chapter script\nPASS a reload keeps the stages, the beats and the approvals\nPASS Read Mode opens as a full view\nPASS the same link returns to the stage\nPASS no page errors []\nSKIP Firefox text selection (Firefox is not installed for Playwright)\nFAILED 1\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-pipeline-e2e-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
