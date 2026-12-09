@@ -278,6 +278,145 @@
      "fix": ""
     }
    ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-08 19:00",
+   "changed": "free fixes by a new method: the hop's shut eyes replaced by its own open eyes and the talking copy given a dropped-jaw open mouth (L4, L5); the icon row in the scene's top band (L8, L13); the spring into victory at 5.2 s with four fist pumps under +30 LIVES (L2, L3, L6); the flat yellow wash removed (L11)",
+   "saw": "A giant grey game controller drops onto the grass, Tom hops on one foot across its buttons while arrow, B and A icons pop in one by one across the top, a rainbow swirl bursts out, the monster recoils with a damage number, and Tom cheers under '+30 LIVES' before the battle screen comes back. Tom's poses: relaxed standing idle; one-foot arms-out balance; bent-knee hop landing; upright arms-down stand; two-fist victory cheer.",
+   "scores": {
+    "L1": 7,
+    "L2": 6,
+    "L3": 6,
+    "L4": 7,
+    "L5": 5,
+    "L6": 7,
+    "L7": 8,
+    "L8": 6,
+    "L9": 6,
+    "L10": 6,
+    "L11": 5,
+    "L12": 4,
+    "L13": 6,
+    "L14": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L5, L8, L11, L12, L13 under the bar two rounds running with no gain (L2 6 then 6, L3 6 then 6, L5 5 then 5, L8 6 then 6, L11 6 then 5, L12 6 then 4, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.6,
+     "why": "The controller reads as a big NES-style pad (cross pad, B and A) with Tom balanced on it under a full row of up-up-down-down-left-right-left-right-B-A icons, so a stranger can name 'he enters the cheat code'; the rainbow swirl and +30 LIVES then say what it did. The controller's B and A pads are pale grey while the icons' B and A are red, so the prop is a washed-out version of the real thing.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.5,
+     "why": "The setup (ten hops filling the icon row, then gold icons at 4.6 s) is clear and the payoff comes on A with a camera push, but at 5.5 s the swirl stands behind Tom with its crest beside him and its flat tail sliding under the monster, which is drawn on top of it; nothing is seen breaking over or flattening the monsters, and Tom stands arms-down with a blank face in the middle of the payoff.",
+     "fix": "Draw the wave layer in front of the monsters and flip or shift it so its crest curls over the monster side at 5.2 to 5.6 s; time the A-to-victory clip so the arms-down middle frame is off screen by 5.1 s."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 8.0,
+     "why": "Beats start near their seconds (controller down by 0.5 s, gold at 4.6, wave at 5.0, +30 LIVES at 7.0, panels back by 9.5, 10.12 s total), but the first icon only appears at 1.18 s for a line said from 0.9 s and each icon trails its hop by about a quarter second; Tom then holds the same fists-up pose from about 6.0 to 9.0 s with only the words arriving at 7.0.",
+     "fix": "Pop each icon on its hop's landing (about 0.25 s earlier, first one at 0.9 s) and start the arms-down clip at about 8.0 s instead of 8.8 s so the victory pose is let go sooner."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.0,
+     "why": "Across the hop frames the mouth alternates: closed smile at 0.98, 2.00, 3.50 and 5.00 s, open at 1.50, 2.50, 3.00, 4.00 and 4.50 s, and closed again at 4.60 s after A, in the hopping pose that fits the line. At 951 x 648 the open mouth is a small dark oval under the nose that reads partly like a moustache shadow rather than an open mouth.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.9,
+     "why": "In the hop pose, held for almost four seconds, the face is a closed-lip smile with the head tilted and the eyes narrowed to slits looking down, which reads sly rather than eager and earnest; at 5.5 s, the payoff, the face goes neutral with the mouth closed, looking off to the left. The victory face (big open grin, bright open eyes) at 6.0 to 8.8 s is strong and reads well.",
+     "fix": "Repaint hop picture A (and A2) with the eyes open and bright, upper lids normal, keeping the closed-lip happy smile, so the hop face reads eager; this also fixes the mouth-open copies made from it."
+    },
+    {
+     "id": "L6",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.5,
+     "why": "The one-foot balance with both arms straight out and the far knee lifted reads at once as hopping across pads, and the fists-up cheer reads as victory with natural reach on the big head; it is the same Tom, same size and clothes, in every frame. The hops barely travel (he stays around the cross pad until B) and at 5.5 s he passes through a plain upright stand with arms at his sides that reads as idle, not springing.",
+     "fix": ""
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.9,
+     "why": "The controller is about 140 px tall and wider than Tom is tall, comically giant and easy to read; the icons are about 58 px coins with clear arrows and letters, the swirl is taller than Tom, and +30 LIVES is large gold lettering that reads at a glance.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "The controller lies flat on the grass in the floor's perspective between the family and the monster, and Tom's shoes land on the cross pad, then B and A, with the glow under the shoe. But the swirl starts at the controller and its flat tail passes under the monster while its crest stays beside Tom, so it never reaches over the thing it hits; at 0.9 s his first landing foot is on the controller's upper-left rim above the cross pad, not on it.",
+     "fix": "Move or mirror the wave picture so its crest travels left and breaks over the monsters (crest above them at 5.3 to 5.6 s) rather than standing beside Tom."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-trio-strip-4.jpg",
+     "second": 5.47,
+     "why": "Tom is correctly drawn on top of the controller and the pad glow over his shoe; but all three monsters are drawn in front of the rainbow swirl, so the wave reads as a carpet sliding under them instead of a wave rolling over them, and Tom stands in front of the swirl's crest.",
+     "fix": "Put the wave layer above the monsters' layer (keep Tom above it or below it as the sheet wants, but over every monster)."
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "During the camera push at 5.0 to 5.6 s the icon row is scaled with the field, so its top is cut by the black bar and the A icon is cut off at the right screen edge right on the payoff; at the end the icon row overlaps the returning turn bar for about 0.6 s as the panels fade in. The icons sit in one row over the treeline under the bar, not inside it, but are otherwise whole.",
+     "fix": "Draw the icon row in screen space so the camera punch does not scale or crop it, and fade the icons out before the turn bar starts fading in."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 7.0,
+     "why": "The controller is a pale, cold grey picture with pencil-hatched sides and hard outlines, closer to a sketch than to the warm painted grass and family around it; Tom's green-tinted ground shadow shows as a translucent oval on the controller's top under his feet and, at 0.9 s, as a dark oval on the grass beside the controller. The pad glow and swirl are painted effects and no code shapes or pixel words appear.",
+     "fix": "Turn off Tom's ground shadow while he stands on the controller, and give the controller picture a free warm colour grade to match the scene's golden light."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 10.0,
+     "why": "He leaves his spot between Grace and Deedee at 0.5 s and is already mid-field in the hop pose at 0.98 s with no trip seen; at 10.0 s, after the white flash clears the controller, he is still standing mid-field where the controller was, not back at his spot, so the next turn starts with him out of place or snapping home. At 5.0 to 5.5 s the balance pose drops into a plain arms-down stand before the cheer, a visible dead pose in the spring.",
+     "fix": "At the 9.85 s white flash, put Tom back at his own spot in the formation (the flash hides the jump), so the move ends on the standing idle at home."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.5,
+     "why": "The hit has weight: the camera pushes in, the monster's eyes flash white with lightning and it flings its arms and lure, and numbers pop (52 on the big monster, 29, 30 and 30 on the trio, clear of each other). But on the big monster the 52 sits over its eye at 5.5 s and over its open mouth at 6.0 s, and at 6.5 s the DAZZLED pill is half under the second up-arrow icon.",
+     "fix": "Place the damage number above the monster's head instead of on its face, and drop the DAZZLED pill below the icon row."
+    },
+    {
+     "id": "L14",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": -1.0,
+     "why": "The banner (portrait and KONAMI CODE in the navy and cream of the turn label) shows before the move, the panels go and black bars and a blue dim take over, and a big rainbow burst really happens on screen; music cannot be judged from frames. The return is not clean: Tom ends mid-field instead of at his spot, and the wave never visibly flattens the monsters it is named for.",
+     "fix": "Put Tom back at his spot under the 9.85 s flash and layer the wave over the monsters (see L9 and L12)."
+    }
+   ]
   }
  ],
  "animatic": [

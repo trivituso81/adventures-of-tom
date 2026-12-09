@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """movebench/konami_test.py (polishloop6e, card c-polishloop6): Tom's Konami Code (Gamer Geek Capstone) as a studio assembly: the engine's 1.5 s banner, then 9.75 s of parts
 (claude/studio/beats/konami_code.json; batch-03 clips 56 to 59 cut out by Bria, jobs 68 to 71).
-  K1 the parts in order (stand, hopon, ten hops, breath, wavehold, victory, four fist pumps, lives, down, home) with their clips, and their engine durations plus pads add to 9.750 s (plus or minus 0.01);
+  K1 the parts in order (stand, hopon, ten hops, breath, wavehold, victory, two fist pumps, lives, down, home) with their clips, and their engine durations plus pads add to 9.750 s (plus or minus 0.01);
   K2 every part at home with pad 0; the hops alternate forward and backward; every sped part shows at least 8 pictures a second and none is faster than 4 times;
   K3 the engine's own play (B3BENCH.golden): the video states start within 0.04 s of the plan, one hit at 5.18 s on the move clock and none before, the line said at 0.90 s, no fault;
   K4 the mouth: every hop names the mouth-open copy tom_kc_hop_talk (the same picture count), ten windows one per word, the last one (A!) the longest, closed after A;
@@ -25,8 +25,8 @@ def check(m, c, extra=''):
 ID = 'move:konami_code'; TICK = .017
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-konami-code.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; steps = A['stage']['steps']; objs = A['stage']['objects']
-ORDER = ['stand', 'hopon'] + ['hop%d' % i for i in range(1, 11)] + ['breath', 'wavehold', 'victory', 'pump1', 'pump2', 'pump3', 'pump4', 'lives', 'down', 'home']   # polishloop6f: the spring at 5.20 s (critic round 2, L2 and L3), the pumps under +30 LIVES (L6)
-CLIPS = {'stand': 'tom_idle', 'hopon': 'tom_kc_hopon', 'breath': 'tom_kc_balance', 'wavehold': 'tom_kc_balance', 'victory': 'tom_kc_victory', 'pump1': 'tom_kc_victory', 'pump2': 'tom_kc_victory', 'pump3': 'tom_kc_victory', 'pump4': 'tom_kc_victory', 'lives': 'tom_kc_lives', 'down': 'tom_kc_down', 'home': 'tom_idle'}
+ORDER = ['stand', 'hopon'] + ['hop%d' % i for i in range(1, 11)] + ['breath', 'wavehold', 'victory', 'pump1', 'pump2', 'lives', 'down', 'home']   # polishloop6f: the spring at 5.20 s (critic round 2, L2 and L3), two fist pumps under +30 LIVES (L6), the arms down at 8.00 s (round 3, L3)
+CLIPS = {'stand': 'tom_idle', 'hopon': 'tom_kc_hopon', 'breath': 'tom_kc_balance', 'wavehold': 'tom_kc_balance', 'victory': 'tom_kc_victory', 'pump1': 'tom_kc_victory', 'pump2': 'tom_kc_victory', 'lives': 'tom_kc_lives', 'down': 'tom_kc_down', 'home': 'tom_idle'}
 check('K1 the parts in order', [p['id'] for p in parts] == ORDER, [p['id'] for p in parts])
 check('K1 each part plays its clip', all(p['clip'] == CLIPS.get(p['id'], 'tom_kc_hop') for p in parts), [(p['id'], p['clip']) for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
@@ -51,7 +51,7 @@ for pid in ORDER:
     check('K1 %s lasts its planned %.2f s (is %.3f)' % (pid, b, e - s), abs((e - s) - b) <= .02, (s, e))
 # K2
 check('K2 every part at home with pad 0', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts))
-check('K2 the pumps alternate backward and forward (pumps 1 and 3 reversed)', all(bool(p.get('reverse')) == (int(p['id'][4:]) % 2 == 1) for p in parts if p['id'].startswith('pump')))
+check('K2 the pumps go backward then forward (pump 1 reversed), so the last ends on the V', all(bool(p.get('reverse')) == (int(p['id'][4:]) % 2 == 1) for p in parts if p['id'].startswith('pump')))
 check('K2 the hops alternate forward and backward (even hops reversed)', all(bool(p.get('reverse')) == (int(p['id'][3:]) % 2 == 0) for p in parts if re.match(r'hop\d', p['id'])))
 for p in parts:
     if 'speed' in p and p['clip'] != 'tom_idle':
@@ -61,7 +61,7 @@ for p in parts:
 segs = [(s['label'], s['a'] - TICK - BANNER, s['b'] - TICK - BANNER) for s in g['video']]
 labs = [s[0] for s in segs]
 check('K3 the real play shows the Konami clips (hop on, hops, victory, down)', all(any(x in l for l in labs) for x in ('kc hopon', 'kc hop', 'kc victory', 'kc down')), labs)
-for lab, want in (('kc hopon', 0.6), ('kc victory', 5.2), ('kc down', 8.55)):
+for lab, want in (('kc hopon', 0.6), ('kc victory', 5.2), ('kc down', 8.0)):
     s = [x for x in segs if x[0].endswith(lab)]
     check('K3 %s starts at %.2f s (is %s)' % (lab, want, ['%.3f' % x[1] for x in s]), s and abs(s[0][1] - want) <= .04, s)
 hits = [b for b in g['beats'] if b['b'] == 'hit']
@@ -69,6 +69,7 @@ check('K3 one hit at 5.18 s on the move clock and none before', hits and all(abs
 SS = [(s['do'], round(s['t'] - TICK - BANNER, 2)) for s in g['stage']]
 check('K3 the line is said at 0.90 s', any(d == 'say' and abs(b - .9) <= .05 for d, b in SS), SS)
 check('K3 the closing white flash at 9.70 s', any(d == 'flash' and abs(b - 9.7) <= .05 for d, b in SS), SS)
+check('K3 he steps home under the flash, done before the move ends (9.68 s in 0.05 s; critic round 3, L12)', [(x['at'], x.get('in'), x['px'], x.get('py', 0)) for x in steps if x['do'] == 'stepout'][-1] == (9.68, 0.05, 0, 0))
 check('K3 no fault in the play', not g.get('faults'), g.get('faults'))
 # K4
 hp = [p for p in parts if re.match(r'hop\d', p['id'])]

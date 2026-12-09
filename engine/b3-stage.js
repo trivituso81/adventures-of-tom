@@ -281,7 +281,7 @@ function b3gDo(a,ctx0,t0) {
       for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage=a.react==='squash'&&a.sy?{t0:now,dur:a.dur||.14,kind:'squash',sy:a.sy,sx:a.sx||1,dy:a.dy||0}:{t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }   // icfinisher1: a squash may name its own shape (sy, sx: how flat and how wide at the hit; dy: pixels down) and springs back over dur
     case 'pop': {
       const pts=a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on,ctx),sz=k=>b3gSize(a.asset,R.assets[a.asset].size,ctx);
-      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0),dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale),grow:Array.isArray(a.grow)?a.grow:null}); break; }   // cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
+      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0),dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale),grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true}); break; }   // cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
     case 'place': case 'hover': case 'surround': {   // movebench10: the three lasting actions as timed steps: the object stands in front of, floats over or closes around each one for `hold` seconds
       const asset=a.asset; if(!asset||!R.assets[asset]) break;
       const sz=b3gSize(asset,R.assets[asset].size,ctx);
@@ -317,7 +317,7 @@ function b3gDo(a,ctx0,t0) {
         const y=a.lane?b3gLane(a.lane,ctx):b3gPt(a.from,ctx).y; const f=b3gPt(a.from||'screen_right',ctx),tt=b3gPt(a.stop||a.to||'screen_left',ctx);
         from={x:f.x,y}; to={x:tt.x,y}; }
       else { from=fromP; to=toP; if(toName==='top') to={x:from.x,y:-60}; if(a.dx||a.dy) { to={x:to.x+(a.dx||0),y:to.y+(a.dy||0)}; from={x:from.x+(a.dx||0)*.2,y:from.y}; } }
-      const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz,a.scale),back:a.back||null,skid:a.skid||0,id:a.id,grow:Array.isArray(a.grow)?a.grow:null};
+      const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz,a.scale),back:a.back||null,skid:a.skid||0,id:a.id,grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true};   // polishloop6f: `flip: true` on a fly or pop draws the picture mirrored (Konami's wave curls toward the monsters)
       if(a.back===true) o.back={to:a.from||'self_front'}; else if(a.back&&a.back.to) o.back={to:a.back.to,at:a.back.at};
       if(a.hide&&ctx.el) ctx.el.hideUntil=now+(a.dur||.4)*(o.back?2:1)+.2;
       if(o.back) { o.backTo=b3gPt(o.back.to,ctx);
@@ -612,14 +612,14 @@ function b3gDrawIns(t,under) {   // polishloop7c: the back pass (under true) dra
     if(i.kind==='heart') { const q=b3gEase(Math.min(1,e/i.dur)),hx=i.from.x+(i.to.x-i.from.x)*q,hy=i.from.y+(i.to.y-i.from.y)*q-Math.sin(Math.PI*q)*i.arc,hs=i.size.h*(.8+.3*Math.sin(q*Math.PI)),al=e>i.dur-.15?Math.max(0,(i.dur-e)/.15):1;
       gfx.save(); gfx.globalAlpha=al; gfx.translate(hx,hy); gfx.scale(hs/14,hs/14); gfx.fillStyle=i.color; gfx.strokeStyle='#fff'; gfx.lineWidth=1.5; gfx.beginPath(); gfx.moveTo(0,5); gfx.bezierCurveTo(-12,-3,-6,-12,0,-5); gfx.bezierCurveTo(6,-12,12,-3,0,5); gfx.closePath(); gfx.fill(); gfx.stroke(); gfx.restore(); keep.push(i); continue; }
     if(i.kind==='place'||i.kind==='hover'||i.kind==='surround') { b3gDrawHeld(i,t,e); keep.push(i); continue; }
-    if(i.kind==='pop') { x=i.x; y=i.y; alpha=e<.08?e/.08:1; const fo=i.fadeOut||.12; if(i.dur>0&&e>i.dur-fo) alpha=Math.max(0,(i.dur-e)/fo); if(i.grow) { const gk=.4+.6*b3gEase(Math.min(1,e/(i.dur*.4))); drawSz={w:i.size.w*gk,h:i.size.h*gk}; } }
+    if(i.kind==='pop') { x=i.x; y=i.y; flip=!!i.flip; alpha=e<.08?e/.08:1; const fo=i.fadeOut||.12; if(i.dur>0&&e>i.dur-fo) alpha=Math.max(0,(i.dur-e)/fo); if(i.grow) { const gk=.4+.6*b3gEase(Math.min(1,e/(i.dur*.4))); drawSz={w:i.size.w*gk,h:i.size.h*gk}; } }
     else if(i.kind==='fall') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); rot=q*2; }
     else if(i.kind==='drop') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); if(q>.9) sq=1-(q-.9)*1.2; }
     else if(i.kind==='cross') { const q=b3gEase(Math.min(1,e/i.dur)); x=i.from.x+(i.to.x-i.from.x)*(i.skid?1-Math.pow(1-Math.min(1,e/i.dur),2):q); y=i.from.y; flip=i.to.x>i.from.x; }
     else { // fly (and back)
       const out=e<i.dur,hd=i.hold||0,held=!out&&e<i.dur+hd; const q=out?b3gEase(e/i.dur):held?1:b3gEase((e-i.dur-hd)/i.dur);
       if(out) ({x,y}=b3gPosOf(i,q)); else if(held) { x=i.to.x; y=i.to.y; } else { const f=i.to,t2=i.backTo||i.from; x=f.x+(t2.x-f.x)*q; y=f.y+(t2.y-f.y)*q-Math.sin(Math.PI*q)*(i.arc||0); }
-      rot=i.spin?i.spin*Math.PI*2*(e/total):0; }
+      rot=i.spin?i.spin*Math.PI*2*(e/total):0; if(i.flip) flip=true; }
     let isz=i.size; if(i.grow){ const g=i.grow[0]+(i.grow[1]-i.grow[0])*b3gEase(Math.min(1,e/Math.max(.01,i.dur))); isz={w:i.size.w*g,h:i.size.h*g}; }
     if(!b3gDraw1(i.asset,x,y,isz,e*1000,{blend:i.blend,alpha,rot,sq,flip,tint:i.tint})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(Object.assign({},i,{size:isz}),x,y,rot,sq,alpha);
     keep.push(i);

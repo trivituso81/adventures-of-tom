@@ -700,10 +700,10 @@
     {
      "id": "pump1",
      "clip": "tom_kc_victory",
-     "budget": 0.45,
+     "budget": 0.675,
      "at": "home",
      "pad": 0,
-     "speed": 0.6467,
+     "speed": 0.4311,
      "cut": {
       "n": 23,
       "lo": 10,
@@ -723,10 +723,10 @@
     {
      "id": "pump2",
      "clip": "tom_kc_victory",
-     "budget": 0.45,
+     "budget": 0.675,
      "at": "home",
      "pad": 0,
-     "speed": 0.6467,
+     "speed": 0.4311,
      "cut": {
       "n": 23,
       "lo": 10,
@@ -743,57 +743,12 @@
      "action": "Fist pump 2 under +30 LIVES (the victory clip's arms-up frames 10 to 16, arms rising again)."
     },
     {
-     "id": "pump3",
-     "clip": "tom_kc_victory",
-     "budget": 0.45,
-     "at": "home",
-     "pad": 0,
-     "speed": 0.6467,
-     "cut": {
-      "n": 23,
-      "lo": 10,
-      "hi": 16,
-      "parts": [
-       {
-        "from": 0,
-        "to": 22,
-        "speed": 1,
-        "hold": 0
-       }
-      ]
-     },
-     "action": "Fist pump 3 under +30 LIVES (the victory clip's arms-up frames 10 to 16, arms dipping, played backward).",
-     "reverse": true
-    },
-    {
-     "id": "pump4",
-     "clip": "tom_kc_victory",
-     "budget": 0.45,
-     "at": "home",
-     "pad": 0,
-     "speed": 0.6467,
-     "cut": {
-      "n": 23,
-      "lo": 10,
-      "hi": 16,
-      "parts": [
-       {
-        "from": 0,
-        "to": 22,
-        "speed": 1,
-        "hold": 0
-       }
-      ]
-     },
-     "action": "Fist pump 4 under +30 LIVES (the victory clip's arms-up frames 10 to 16, arms rising again)."
-    },
-    {
      "id": "lives",
      "clip": "tom_kc_lives",
-     "budget": 0.75,
+     "budget": 0.65,
      "at": "home",
      "pad": 0,
-     "action": "B held: the victory pose, the last of +30 LIVES (the victory clip's own last picture).",
+     "action": "B held: the victory pose, the end of +30 LIVES (the victory clip's own last picture).",
      "cut": {
       "n": 2,
       "lo": 0,
@@ -803,11 +758,11 @@
         "from": 0,
         "to": 1,
         "speed": 1,
-        "hold": 17
+        "hold": 14
        }
       ]
      },
-     "speed": 1.0627
+     "speed": 1.0323
     },
     {
      "id": "down",
@@ -821,13 +776,13 @@
     {
      "id": "home",
      "clip": "tom_idle",
-     "budget": 0.2,
+     "budget": 0.75,
      "at": "home",
      "pad": 0,
      "cut": {
       "n": 301,
       "lo": 0,
-      "hi": 3,
+      "hi": 12,
       "parts": [
        {
         "from": 0,
@@ -837,8 +792,8 @@
        }
       ]
      },
-     "speed": 1.35,
-     "action": "Standing at his spot after the white flash."
+     "speed": 1.2827,
+     "action": "Standing on the controller, then home at his spot under the white flash."
     }
    ],
    "timing": {
@@ -943,18 +898,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 1.2,
+      "at": 0.95,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 1.2,
+      "at": 0.95,
       "do": "pop",
       "asset": "tom/konamiup",
       "on": "screen_center",
       "dx": -194,
       "dy": -106,
-      "hold": 7.25
+      "hold": 4.05
      },
      {
       "at": 1.27,
@@ -973,18 +928,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 1.57,
+      "at": 1.32,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 1.57,
+      "at": 1.32,
       "do": "pop",
       "asset": "tom/konamiup",
       "on": "screen_center",
       "dx": -150,
       "dy": -106,
-      "hold": 6.88
+      "hold": 3.68
      },
      {
       "at": 1.64,
@@ -1003,18 +958,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 1.94,
+      "at": 1.69,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 1.94,
+      "at": 1.69,
       "do": "pop",
       "asset": "tom/konamidown",
       "on": "screen_center",
       "dx": -108,
       "dy": -106,
-      "hold": 6.51
+      "hold": 3.31
      },
      {
       "at": 2.01,
@@ -1033,18 +988,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 2.31,
+      "at": 2.06,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 2.31,
+      "at": 2.06,
       "do": "pop",
       "asset": "tom/konamidown",
       "on": "screen_center",
       "dx": -64,
       "dy": -106,
-      "hold": 6.14
+      "hold": 2.94
      },
      {
       "at": 2.38,
@@ -1063,18 +1018,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 2.68,
+      "at": 2.43,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 2.68,
+      "at": 2.43,
       "do": "pop",
       "asset": "tom/konamileft",
       "on": "screen_center",
       "dx": -22,
       "dy": -106,
-      "hold": 5.77
+      "hold": 2.57
      },
      {
       "at": 2.75,
@@ -1093,18 +1048,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 3.05,
+      "at": 2.8,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 3.05,
+      "at": 2.8,
       "do": "pop",
       "asset": "tom/konamiright",
       "on": "screen_center",
       "dx": 22,
       "dy": -106,
-      "hold": 5.4
+      "hold": 2.2
      },
      {
       "at": 3.12,
@@ -1123,18 +1078,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 3.42,
+      "at": 3.17,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 3.42,
+      "at": 3.17,
       "do": "pop",
       "asset": "tom/konamileft",
       "on": "screen_center",
       "dx": 64,
       "dy": -106,
-      "hold": 5.03
+      "hold": 1.83
      },
      {
       "at": 3.49,
@@ -1153,18 +1108,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 3.79,
+      "at": 3.54,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 3.79,
+      "at": 3.54,
       "do": "pop",
       "asset": "tom/konamiright",
       "on": "screen_center",
       "dx": 108,
       "dy": -106,
-      "hold": 4.66
+      "hold": 1.46
      },
      {
       "at": 3.86,
@@ -1183,18 +1138,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 4.16,
+      "at": 3.91,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 4.16,
+      "at": 3.91,
       "do": "pop",
       "asset": "tom/konamib",
       "on": "screen_center",
       "dx": 150,
       "dy": -106,
-      "hold": 4.29
+      "hold": 1.09
      },
      {
       "at": 4.23,
@@ -1213,18 +1168,18 @@
       "tint": "#ffd84a"
      },
      {
-      "at": 4.53,
+      "at": 4.28,
       "do": "sfx",
       "sfx": "select"
      },
      {
-      "at": 4.53,
+      "at": 4.28,
       "do": "pop",
       "asset": "tom/konamia",
       "on": "screen_center",
       "dx": 194,
       "dy": -106,
-      "hold": 3.92
+      "hold": 0.72
      },
      {
       "at": 4.6,
@@ -1354,10 +1309,11 @@
       "to": "foes_body",
       "dur": 0.18,
       "grow": [
-       0.45,
+       0.3,
        1.0
       ],
-      "under": true
+      "flip": true,
+      "dx": -60
      },
      {
       "at": 5.0,
@@ -1394,7 +1350,8 @@
       "asset": "tom/staticwave",
       "on": "foes_body",
       "hold": 1.0,
-      "under": true
+      "flip": true,
+      "dx": -60
      },
      {
       "at": 5.18,
@@ -1430,7 +1387,7 @@
       "text": "+30 LIVES",
       "where": "over:self",
       "size": 2.6,
-      "hold": 1.8,
+      "hold": 1.25,
       "style": "story",
       "color": "#ffd84a",
       "dx": 30
@@ -1460,7 +1417,7 @@
       "dur": 0.15
      },
      {
-      "at": 9.72,
+      "at": 9.68,
       "do": "stepout",
       "px": 0,
       "in": 0.05,
@@ -1483,7 +1440,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 1.6
+       "h": 1.1
       },
       "words": "a wide wave of rainbow game static",
       "entry": "stage-tom-staticwave"
