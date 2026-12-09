@@ -13,6 +13,7 @@ const L = await lib('lint.js');
 const S = await lib('storage.js');
 const C = await lib('constants.js');
 const PRV = await lib('providers.js');
+const PR = await lib('prompts.js');
 const CTX = await lib('context.js');
 const LN = await lib('lens.js');
 const W = await lib('stage4.js');
@@ -573,6 +574,23 @@ console.log('\n# Stage 4 plausibility, audibility and kid voice (ssaudible1)');
   check(pay.writer.text.includes(A1) && CR.CRITIC_SYSTEM.includes(A1), 'audibility rule is in WRITER RULES and Critic check 3');
   check(CR.CRITIC_SYSTEM.includes(K1), 'Critic check 5 names the kid voices');
   check([P1, A1, K1].every((r) => !/[()]|\u2014/.test(r)), 'the added rules have no parentheses and no em dash');
+}
+
+console.log('\n# Silent staging stays out of dialogue quotas (sssilent1)');
+{
+  const S1 = "SILENT ON-SCREEN STAGING: Routine physical movement, sprite transitions, and seating or room posture mentioned in the scene plan are silent visual context already shown on screen by the game engine, never dialogue quotas. Never write radio-play lines where characters announce their own routine movements or describe how someone is sitting or standing in the room.";
+  const ch = fullChapter(2);
+  const pay = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: ch.scenes[0].id, dials: C.DEFAULT_DIALS, bannedWords: C.DEFAULT_BANNED_WORDS });
+  const row = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: { in: {} }, nextScene: null, maps: [], facts: 'f' });
+  const fn = PR.buildFunctionalPrompt({ chapter: ch, states: P.chainStates(ch, P.priorOf(ch)), facts: 'f' });
+  const out = PR.buildOutlinePrompt({ chapter: ch, prior: null, maps: [], facts: 'f' });
+  const NF = /newFacts: only narrative or world facts the player learns through the scene[^\n]*Never list routine physical movement, sprite transitions, or seating and room posture that the player sees directly on screen/;
+  check(NF.test(row) && NF.test(out), 'Stage 2 newFacts keeps routine blocking out (Regenerate Row and Step Outline)');
+  check(/SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes\. Leave out silent physical movement, seating or room posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state\./.test(fn), 'Stage 3 summarizes only the spoken exchange');
+  check(W.WRITER_SYSTEM.includes(S1) && CR.CRITIC_SYSTEM.includes(S1), 'silent staging rule is in the Writer scene-plan section and Critic check 7');
+  check(pay.writer.text.includes('Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Silent staging in the SINGLE BEAT is visual context, not dialogue.') && !/Deliver the SINGLE BEAT and exactly/.test(pay.writer.text), 'the Writer delivers the spoken goal and treats staging as visual context');
+  const added = [S1, NF.source, 'SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes. Leave out silent physical movement, seating or room posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state.', 'Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Silent staging in the SINGLE BEAT is visual context, not dialogue.'];
+  check(!/[()]|\u2014|except when/i.test(S1 + added[2] + added[3] + 'newFacts: only narrative or world facts the player learns through the scene, as short plain statements, or an empty list when there are none. Never list routine physical movement, sprite transitions, or seating and room posture that the player sees directly on screen, and never list a fact that is already known.'), 'the added rules have no parentheses, no except-when clause and no em dash');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

@@ -1,3 +1,12 @@
+## sssilent1 (2026-12-09): Script Studio keeps silent on-screen staging out of facts, summaries and dialogue quotas
+
+Card c-sssilent1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.
+
+- Stage 2: `newFacts` records only narrative or world facts the player learns through the scene, never routine movement, sprite transitions or seating and room posture (the old parenthetical in that rule is gone).
+- Stage 3: a SPOKEN ONLY rule limits the summary to what the spoken conversation accomplishes, with no silent movement, posture, map or door tags, or stay-in-area clauses.
+- Stage 4: SILENT ON-SCREEN STAGING is in the Writer's scene-plan section (beside ANCHORS VS EDITORIAL LABELS) and Critic check 7. The Writer rule now reads "Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Silent staging in the SINGLE BEAT is visual context, not dialogue."
+- Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (5 new checks, including no parentheses, no except-when clause and no em dash in the added rules).
+
 ## ssaudible1 (2026-12-09): Script Studio Stage 4 gets plausibility, shared-room audibility and a kid-voice check
 
 Card c-ssaudible1. No Stage 4 line was edited; nothing in the game changed; no live Draft was run.

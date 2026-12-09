@@ -212,7 +212,7 @@ const ROW_RULES = [
   '- The beat itself and its PARTY JOIN are already set on the card (Stage 1). Do not restate or change them. Anyone under PARTY JOIN must be in "who", with the reason they are there to join.',
   '- budget: "short" (1 to 2 spoken lines, only for a quick beat such as a one-beat reaction or a door), "standard" (2 to 4 spoken lines, the default for most rows), "major" (5 to 6, only for a major or boss beat), or "turning" (7 to 8, AT MOST ONE row in the whole chapter: the Chapter Turning Point).',
   '- wayfinding: the next playable destination when the player moves to another map after this row, or exactly "Stay in current area".',
-  '- newFacts: the facts this row establishes on screen (short plain statements; an empty list when it establishes none). Never list a fact that is already known.',
+  '- newFacts: only narrative or world facts the player learns through the scene, as short plain statements, or an empty list when there are none. Never list routine physical movement, sprite transitions, or seating and room posture that the player sees directly on screen, and never list a fact that is already known.',
   '- leaves: party members who leave the party at the end of this row (usually an empty list).',
   '- No in-transit rows (airplane, flight attendant, airport terminal, routine cab ride). Nobody appears in a room the state says they are not in without a reason.',
   '- BEAT ISOLATION RULE: who, newFacts and every other field of a row come ONLY from THIS beat card, the state carried in, and a natural spoken wayfinding cue (only when wayfinding changes the map). Never read ahead into the next beat card to pre-announce off-screen characters or later events in this row. A character the beat card does not mention is not in "who" and not in newFacts unless they are already in the party carried in. Never list a fact that would make a solo speaker name off-screen people out loud to empty air.',
@@ -296,6 +296,7 @@ export function buildFunctionalPrompt({ chapter, states, only = null, facts = ''
     '- Exactly ONE plain-English sentence per scene.',
     '- Say strictly what the conversation ACCOMPLISHES: who learns, decides, gives, joins or is sent where. Not how it is said.',
     '- ZERO dialogue, ZERO jokes, ZERO quotation marks, ZERO formatting tags or labels.',
+    '- SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes. Leave out silent physical movement, seating or room posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state.',
     '- BEAT ISOLATION RULE: the sentence may only accomplish what THIS scene\'s SINGLE BEAT says (plus a natural spoken wayfinding cue only when WAYFINDING changes map destinations). Never peek ahead into another scene to pre-announce off-screen characters or later events, and never make a solo speaker name off-screen people to empty air. If a NEW FACTS line names a character or event the SINGLE BEAT does not mention, ignore that line.',
     '- NO TROPE INFERENCE: NEVER infer or invent unstated emotional or physical states from an action (for example, NEVER translate "stretches after a 6-hour Delta One flight" into "he is tired", "exhausted" or "sore", and NEVER invent attitudes not explicitly stated in the beat). Describe ONLY the observable facts and concrete anchors established by SINGLE BEAT and NEW FACTS THIS SCENE ESTABLISHES.',
     '- NO EDITORIAL LABELS: NEVER write abstract mood or attitude summaries ("notes that he is tired", "supports him", "is cautiously curious") into a summary. Keep Concrete Anchors intact (Delta One, twelve-cup pan, Sparkling Diamond Gold Soup Dumpling Squishy) instead of abstracting them into generic nouns ("his long flight", "a pan", "a toy").',
@@ -341,7 +342,7 @@ function writerRules({ scene, bannedWords, exceptions = [] }) {
     '- Each line answers the line before it. Never two lines in a row from the same speaker.',
     '- Only the people in WHO & WHY may speak.',
     '- SHARED-ROOM AUDIBILITY AND LIVE ACTION: Every character in WHO & WHY hears every spoken line in the room; never write a speaker guessing about a fact another speaker just stated aloud, and never spend a later line re-explaining it. Characters react in the present moment and never narrate another character\'s physical movement in the past tense.',
-    '- Deliver the SINGLE BEAT and exactly what the FUNCTIONAL SUMMARY says the conversation accomplishes. Nothing more. Never repeat an ALREADY KNOWN FACT as if it were news.',
+    '- Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Silent staging in the SINGLE BEAT is visual context, not dialogue. Nothing more. Never repeat an ALREADY KNOWN FACT as if it were news.',
     '- Follow each speaker\'s actual voice in SPEAKER PROFILES and the warmth dial. Warm, natural spoken English with contractions (I\'m, it\'s, don\'t). Jokes come from character.',
     moving
       ? `- WAYFINDING: the player moves next. One line gives a natural spoken cue that sends them toward "${l.wayfinding.trim()}" (said the way a person would say it, never a map id or a menu label).`
