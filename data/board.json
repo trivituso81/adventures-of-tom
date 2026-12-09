@@ -26342,12 +26342,40 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "matte",
-     "at": "2026-12-09T16:46:45Z",
+     "at": "2026-12-09T16:47:25Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48353171355",
-     "n": 2,
-     "est": 0.46
+     "made": [
+      78,
+      79
+     ],
+     "already": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+     ],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.455,
+     "cap": 0.7
     },
     "jobs": {
      "51": {
@@ -26622,6 +26650,10 @@
     {
      "d": "2026-12-09",
      "t": "Run from the chat by c-polishloop6 (Tom 08:34: no more board taps for this Vibe): clips run 48351076757 ($0.26) and cut-out run 48351147125 ($1.38), both done. Nothing left for Tom on this card."
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Studio run, cut out the clips: made 2 jobs (78, 79); 18 already made. Booked about $0.46 (an estimate: fal reports no charge)."
     }
    ]
   },
