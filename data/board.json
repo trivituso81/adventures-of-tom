@@ -26891,6 +26891,39 @@
         "text": "Read CLAUDE.md and the card c-ssplausible1 in data/board.json. Your first push is the commit board: start c-ssplausible1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssplausible1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
       "thread": "tool-script"
+    },
+    {
+      "id": "c-ssaudible1",
+      "tag": "ssaudible1",
+      "lane": "claude",
+      "col": "prog",
+      "theme": "Tools",
+      "title": "Script Studio: Stage 4 plausibility and audibility",
+      "next": "Working: plausibility, shared-room audibility and kid-voice rules in Stage 4 Writer and Critic.",
+      "created": "2026-12-09",
+      "changed": "2026-12-09",
+      "blocks": [],
+      "chat": {
+        "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+        "opening": "\"Work Order: Stage 4 Plausibility Gate, Shared-Room Audibility, and Live-Action Guardrail\""
+      },
+      "after": "nothing for Tom: end",
+      "history": [
+        {
+          "d": "2026-12-09",
+          "t": "Tom said: add real-world plausibility, shared-room audibility and live action rules to the Stage 4 Writer and Critic, and kid-voice visibility to Critic check 5. New card; started in this session."
+        }
+      ],
+      "prompt": {
+        "what": "Stage 4 plausibility, audibility, kid voice.",
+        "before": [
+          "Nothing to do first."
+        ],
+        "model": "Claude Sonnet 5.5 (row C)",
+        "effort": "medium",
+        "text": "Read CLAUDE.md and the card c-ssaudible1 in data/board.json. Your first push is the commit board: start c-ssaudible1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssaudible1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+      },
+      "thread": "tool-script"
     }
   ],
   "sessions": [
