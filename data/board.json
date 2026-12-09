@@ -26326,7 +26326,7 @@
     "c-polishloop6"
    ],
    "created": "2026-12-08",
-   "changed": "2026-12-08",
+   "changed": "2026-12-09",
    "thread": "anim-tom-2",
    "studio": {
     "batch": "batch-03",
@@ -26338,12 +26338,42 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "clips",
-     "at": "2026-12-09T16:37:54Z",
+     "at": "2026-12-09T16:38:27Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48351076757",
-     "n": 2,
-     "est": 0.24
+     "made": [
+      51,
+      53
+     ],
+     "already": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      52,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+     ],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.26,
+     "cap": 0.5
     },
     "jobs": {
      "51": {
@@ -26406,6 +26436,10 @@
     {
      "d": "2026-12-08",
      "t": "Made by polishloop6e (card c-polishloop6): cc-pop and ho-up at rev 3 made in reverse (jobs 51 and 53, the stop-loss method change), and the Bria cut-outs of the 6 clips that now pass (jobs 72 to 77)."
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Studio run, make the clips: made 2 jobs (51, 53); 20 already made. Booked about $0.26 (an estimate: fal reports no charge)."
     }
    ]
   },
