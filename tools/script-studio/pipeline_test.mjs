@@ -970,5 +970,16 @@ console.log('\n# Stage 3 anchors, polarity slice and the Stage 4 upstream-drift 
   check(/UPSTREAM DRIFT/.test(S4.WRITER_SYSTEM) && /absent from the SINGLE BEAT/.test(CR.CRITIC_SYSTEM) && /Precedence: HARD WORLD-STATE FACTS first/.test(CR.CRITIC_SYSTEM) && /HARD WORLD-STATE FACTS outrank the SINGLE BEAT/.test(S4.WRITER_SYSTEM), 'Stage 4 Writer and Critic check 10 put the hard world-state facts over the beat, new facts and the summary');
 }
 
+console.log('\n# Real-world plausibility rule (ssplausible1)');
+{
+  const RULE = "REAL-WORLD PLAUSIBILITY: Outside the game's explicit supernatural mystery, all human behavior, workplaces, institutions, and character anecdotes must obey everyday real-world common sense and physical reality. Never invent cartoon slapstick props, absurd coincidences, or forced thematic segues just to connect a character's anecdote to an object in the room. If canon does not specify the exact prop of a background story, keep the beat's premise plain and believable rather than inventing bizarre micro-details.";
+  const ch = fullChapter(2);
+  const brk = PR.buildBreakPrompt({ chapter: ch, prior: null, facts: 'f' });
+  const out = PR.buildOutlinePrompt({ chapter: ch, prior: null, maps, facts: 'f' });
+  const row = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: { in: {} }, nextScene: null, maps, facts: 'f' });
+  check(brk.includes(RULE) && out.includes(RULE) && row.includes(RULE), 'Stage 1, Stage 2 and Regenerate Row carry the real-world plausibility rule');
+  check(!/\(|\u2014/.test(RULE), 'the rule has no parenthetical example and no em dash');
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

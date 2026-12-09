@@ -1,3 +1,11 @@
+## ssplausible1 (2026-12-09): Script Studio Stage 1 and 2 get a real-world plausibility rule, the ch1Theft card is cleaned
+
+Card c-ssplausible1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.
+
+- The REAL-WORLD PLAUSIBILITY rule (your wording, no examples, no em dash) is in the Story Break prompt and in the Step Outline rules, so Regenerate Row carries it too.
+- Chapter 1 card "Deedee's Kitchen and Boppy's Story" (cloud copy on `studio`): bullet 1 now reads that Deedee, having baked twelve cinnamon-topped apple muffins at 6 AM and kept them waiting, greets her favorite son (the ssprec1 edit had made Tom the baker); bullet 2 is Boppy at the table with his back to the door launching into an everyday old Rikers work story before the next scene interrupts. No bread, hat or smuggling.
+- Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (2 new checks).
+
 ## ssboppyvoice1 (2026-12-09): Script Studio Boppy re-anchored to Jack Geller and Norm Scully, Larry David removed
 
 Card c-ssboppyvoice1. The slicer fix, the hard-facts precedence, the Critic's facts and exceptions and the Chapter 1 beat edit were already shipped as ssprec1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.

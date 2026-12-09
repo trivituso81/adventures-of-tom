@@ -144,6 +144,7 @@ export function buildBreakPrompt({ chapter, prior, facts }) {
     `- joins: the recruitable party members who JOIN THE PARTY on this card, from this list: ${RECRUITABLE.join(', ')}. An empty list on most cards. Someone who is only mentioned or present does not join. NO CLUMPED JOINS: at most one name per card; each join gets its own card.`,
     '- HANDOFF CONTINUITY: Beat 1 starts at the destination or hook in PRIOR CHAPTER ENDING STATE (if the last chapter ended with a text telling Tom to come to the loft, Beat 1 begins at the loft). Nobody re-learns an ALREADY-REVEALED fact.',
     '- The HARD WORLD-STATE FACTS are locks. Never write a beat that breaks one.',
+    "- REAL-WORLD PLAUSIBILITY: Outside the game's explicit supernatural mystery, all human behavior, workplaces, institutions, and character anecdotes must obey everyday real-world common sense and physical reality. Never invent cartoon slapstick props, absurd coincidences, or forced thematic segues just to connect a character's anecdote to an object in the room. If canon does not specify the exact prop of a background story, keep the beat's premise plain and believable rather than inventing bizarre micro-details.",
     '',
     `CHAPTER: ${chapter.label}${chapter.title && chapter.title !== chapter.label ? `: ${chapter.title}` : ''}`,
     '',
@@ -218,6 +219,7 @@ const ROW_RULES = [
   '- MAP FROM THE CARD: when the card\'s opening clause names its room with an id in parentheses (for example "Outside the Long Island Taxi Co. office (taxi)", or "In Deedee and Boppy\'s kitchen (grands, door RIVITUSO)"), that id is the mapId, copied exactly. A parenthesised id later in the card (a place the party walks toward) is a destination: it goes in wayfinding, not mapId.',
   '- NO TROPE INFERENCE: who reasons and newFacts state only what the card says. Never turn an action into an unstated feeling or complaint ("stretches after a 6-hour Delta One flight" is NOT "he is tired"), and keep Concrete Anchors (Delta One, twelve-cup pan) word for word instead of generic nouns. Respect SPEAKER ATTITUDE POLARITY and the HARD WORLD-STATE FACTS: never write a fact or a reason that contradicts them.',
   '- The HARD WORLD-STATE FACTS are locks.',
+  "REAL-WORLD PLAUSIBILITY: Outside the game's explicit supernatural mystery, all human behavior, workplaces, institutions, and character anecdotes must obey everyday real-world common sense and physical reality. Never invent cartoon slapstick props, absurd coincidences, or forced thematic segues just to connect a character's anecdote to an object in the room. If canon does not specify the exact prop of a background story, keep the beat's premise plain and believable rather than inventing bizarre micro-details.",
 ];
 
 export function buildOutlinePrompt({ chapter, prior, maps, facts, polarity = '' }) {

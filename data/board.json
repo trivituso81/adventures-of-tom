@@ -26866,7 +26866,7 @@
       "col": "prog",
       "theme": "Tools",
       "title": "Script Studio: real-world plausibility rule",
-      "next": "Working: plausibility rule in Stage 1 and 2 prompts, clean the ch1Theft card.",
+      "next": "Shipped as ssplausible1. Tom: take the cloud copy, Regenerate Row on ch1Theft in Stage 2, Stage 3, then Draft in Stage 4.",
       "created": "2026-12-09",
       "changed": "2026-12-09",
       "blocks": [],
