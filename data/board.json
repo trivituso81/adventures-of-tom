@@ -26825,6 +26825,39 @@
         "text": "Read CLAUDE.md and the card c-ssprec1 in data/board.json. Your first push is the commit board: start c-ssprec1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssprec1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
       "thread": "tool-script"
+    },
+    {
+      "id": "c-ssboppyvoice1",
+      "tag": "ssboppyvoice1",
+      "lane": "claude",
+      "col": "prog",
+      "theme": "Tools",
+      "title": "Script Studio: Boppy voice, Jack Geller and Norm Scully",
+      "next": "Working: Boppy comps Jack Geller and Norm Scully, direct warm literal polarity, no dry wit, Larry David removed.",
+      "created": "2026-12-09",
+      "changed": "2026-12-09",
+      "blocks": [],
+      "chat": {
+        "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+        "opening": "\"Work Order: Boppy Voice Re-Anchor (Jack Geller + Norm Scully), Profile Slicer Fix, Stage 4 World-State Precedence, and Ch. 1 Beat Hygiene\""
+      },
+      "after": "nothing for Tom: end",
+      "history": [
+        {
+          "d": "2026-12-09",
+          "t": "Tom said: re-anchor Boppy to Jack Geller and Norm Scully, drop Larry David, lock Boppy's polarity (direct, warm, literal, never dry), remove 'dryly'; slicer, precedence and beat hygiene were already shipped as ssprec1. New card; started in this session."
+        }
+      ],
+      "prompt": {
+        "what": "Boppy comps and polarity, Larry David removed.",
+        "before": [
+          "Nothing to do first."
+        ],
+        "model": "Claude Sonnet 5.5 (row C)",
+        "effort": "medium",
+        "text": "Read CLAUDE.md and the card c-ssboppyvoice1 in data/board.json. Your first push is the commit board: start c-ssboppyvoice1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssboppyvoice1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+      },
+      "thread": "tool-script"
     }
   ],
   "sessions": [
