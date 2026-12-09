@@ -562,5 +562,18 @@ console.log('\n# Boppy re-anchored to Jack Geller and Norm Scully (ssboppyvoice1
   check(!/dryly/.test(V.docText(docs, 'comedy-bible.md')), 'the comedy bible no longer routes Boppy to dry wit');
 }
 
+console.log('\n# Stage 4 plausibility, audibility and kid voice (ssaudible1)');
+{
+  const P1 = "REAL-WORLD PLAUSIBILITY AND NO FORCED MIRRORING: All workplaces, human behavior, and character anecdotes must obey everyday physical and institutional common sense. When a speaker starts an anecdote whose details are not specified in canon, keep the premise plain and believable; never mirror the current room's physical blocking or foreshadow upcoming plot beats inside the anecdote.";
+  const A1 = "SHARED-ROOM AUDIBILITY AND LIVE ACTION: Every character in WHO & WHY hears every spoken line in the room; never write a speaker guessing about a fact another speaker just stated aloud, and never spend a later line re-explaining it. Characters react in the present moment and never narrate another character's physical movement in the past tense.";
+  const K1 = "Nine-year-old Grace and six-year-old Rose speak like kids using concrete facts, never adult filler idioms or editorial cliches.";
+  const ch = fullChapter(2);
+  const pay = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: ch.scenes[0].id, dials: C.DEFAULT_DIALS, bannedWords: C.DEFAULT_BANNED_WORDS });
+  check(W.WRITER_SYSTEM.includes(P1) && CR.CRITIC_SYSTEM.includes(P1), 'plausibility rule is in the Writer scene-plan section and Critic check 4');
+  check(pay.writer.text.includes(A1) && CR.CRITIC_SYSTEM.includes(A1), 'audibility rule is in WRITER RULES and Critic check 3');
+  check(CR.CRITIC_SYSTEM.includes(K1), 'Critic check 5 names the kid voices');
+  check([P1, A1, K1].every((r) => !/[()]|\u2014/.test(r)), 'the added rules have no parentheses and no em dash');
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

@@ -340,6 +340,7 @@ function writerRules({ scene, bannedWords, exceptions = [] }) {
     '- ONE natural conversational thought per line. Never write a "smashed conversation" that crams two or three unrelated topics into one maxed-out line. If a line needs "and also", cut one half.',
     '- Each line answers the line before it. Never two lines in a row from the same speaker.',
     '- Only the people in WHO & WHY may speak.',
+    '- SHARED-ROOM AUDIBILITY AND LIVE ACTION: Every character in WHO & WHY hears every spoken line in the room; never write a speaker guessing about a fact another speaker just stated aloud, and never spend a later line re-explaining it. Characters react in the present moment and never narrate another character\'s physical movement in the past tense.',
     '- Deliver the SINGLE BEAT and exactly what the FUNCTIONAL SUMMARY says the conversation accomplishes. Nothing more. Never repeat an ALREADY KNOWN FACT as if it were news.',
     '- Follow each speaker\'s actual voice in SPEAKER PROFILES and the warmth dial. Warm, natural spoken English with contractions (I\'m, it\'s, don\'t). Jokes come from character.',
     moving

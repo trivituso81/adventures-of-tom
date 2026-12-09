@@ -1,3 +1,12 @@
+## ssaudible1 (2026-12-09): Script Studio Stage 4 gets plausibility, shared-room audibility and a kid-voice check
+
+Card c-ssaudible1. No Stage 4 line was edited; nothing in the game changed; no live Draft was run.
+
+- REAL-WORLD PLAUSIBILITY AND NO FORCED MIRRORING: in the Writer's scene-plan section and Critic check 4.
+- SHARED-ROOM AUDIBILITY AND LIVE ACTION: in the Writer's WRITER RULES and Critic check 3.
+- Critic check 5 says nine-year-old Grace and six-year-old Rose speak like kids using concrete facts, never adult filler idioms or editorial cliches.
+- All three added rules have no parentheses and no em dash (a test checks it). Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (4 new checks).
+
 ## ssplausible1 (2026-12-09): Script Studio Stage 1 and 2 get a real-world plausibility rule, the ch1Theft card is cleaned
 
 Card c-ssplausible1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.
