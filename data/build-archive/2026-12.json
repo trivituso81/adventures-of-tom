@@ -1,4 +1,10 @@
 [
+{"tag":"vlmerge3","at":"2026-12-02T11:56:19-08:00","what":"Deedee's two apple muffin lines and five Rose lines (Boo, Shh Lamby, pillow fort, raspberry, sit down) merged into the game.","card":"b-vlmerge3","theme":"Voice Clips"},
+{"tag":"rosepace1","at":"2026-12-02T11:53:17-08:00","what":"Rose's twelve moves run to their lengths (4, 5, 7 and 1 + 10 seconds), Capstone banners sit above everything, and callouts stay clear of the Winding up bars and the Turn Scroll","card":"c-rosepace1","theme":"Battle Animations"},
+{"tag":"battlecmd1","at":"2026-12-02T11:24:34-08:00","what":"A turn now opens on Moves, Combo, Items, Guard and Escape; Items uses the Family Bag; Escape asks Run away? first","card":"c-battlecmd1","theme":"Battle System"},
+{"tag":"labstay","at":"2026-12-02T11:21:51-08:00","what":"Solo and test fights opened from the Battle Lab page go back to that page","card":"c-labstay","theme":"Game Shell"},
+{"tag":"sfx2","at":"2026-12-02T11:19:19-08:00","what":"The whoopee fart and the raspberry are real ElevenLabs sounds","card":"c-sfx2","theme":"Battle Animations"},
+{"tag":"sfx-4","at":"2026-12-02T19:16:24+00:00","what":"ElevenLabs sound effects made: raspberry","card":"b-sfx-4","theme":"Game Shell"},
 {"tag":"sfx-3","at":"2026-12-02T19:10:57+00:00","what":"ElevenLabs sound effects made: whoopeeFart","card":"b-sfx-3","theme":"Game Shell"},
 {"tag":"sfx1","at":"2026-12-02T10:15:23-08:00","what":"ElevenLabs sound effects work in battle and inside voice clips (Rose's whoopee fart and raspberry first)","card":"c-sfx1","theme":"Battle Animations"},
 {"tag":"bghdinst1","at":"2026-12-02T09:36:11-08:00","what":"The battle screen now uses the 30 HD backgrounds, loads only the fight's picture, and draws sharper on the Duo","card":"c-bghd-install","theme":"Areas"},
