@@ -612,6 +612,12 @@
    "minutes": 1
   },
   {
+   "id": "movebench_konami_test",
+   "cmd": "python3 -I tools/movebench/konami_test.py",
+   "group": "g2",
+   "minutes": 2
+  },
+  {
    "id": "movebench_suitedoor_pinhole_test",
    "cmd": "python3 -I tools/movebench/suitedoor_pinhole_test.py",
    "group": "g2",
@@ -2044,8 +2050,18 @@
    "minutes": 2,
    "outdir": true
   },
-  {"id": "battlefix_test", "cmd": "python3 -I tools/battlefix_test.py", "group": "g6", "minutes": 3},
-  {"id": "hudboss_test", "cmd": "python3 -I tools/hudboss_test.py", "group": "g6", "minutes": 3},
+  {
+   "id": "battlefix_test",
+   "cmd": "python3 -I tools/battlefix_test.py",
+   "group": "g6",
+   "minutes": 3
+  },
+  {
+   "id": "hudboss_test",
+   "cmd": "python3 -I tools/hudboss_test.py",
+   "group": "g6",
+   "minutes": 3
+  },
   {
    "id": "winitem_test",
    "cmd": "python3 -I tools/winitem_test.py",

@@ -479,3 +479,52 @@ My calls, one line each:
 - Rejected: recutting the blow before its smoke (frame 16 is 0.93 in outline against the next clip's first frame, under the 0.95 join rule) and dropping the smeared frames of the pop and the down (the prop would jump).
 
 Paid in this session: nothing.
+
+## The second clip check, the cut-outs and Konami Code wired (c-polishloop6, build polishloop6e, 2026-12-08)
+
+Tom (15:13): "Ok I did all 3". t-polish6-matte made the 12 cut-outs (jobs 60 to 71, run 48184279183, booked $2.73), t-polish6-clipfix the 8 clips at rev 2 (same run, booked $1.04), and on t-polish6-pivot he chose "Keep the reveal in the reading pose; the glare and camera punch sell it".
+
+**The 8 clips at rev 2.** Pulled (`--out tools/shots/polish/batch-03/clips2`), every frame extracted and measured as in the first check (all 1.625 s, 39 frames; first and last frames within 1.0 to 1.4 percent of their pictures; feet on rows 1163 to 1165). My read below was written before the critic's card; the critic was a fresh general-purpose agent with the earlier fault and the one change named under each clip (`tools/shots/polish/batch-03/clipcritic3/`).
+
+| Job | Clip | Measured | What I saw | Critic | Verdict |
+|---|---|---|---|---|---|
+| 38 | ct-up | feet 1163 to 1164, first 1.2%, last 1.3% | f0 = ct-S. f11 to f13 the controller drops from the hand and smears red across his arm and face; f14 to f16 it is in the air above an empty raised fist; f17 caught beside his head. Ends ct-A. | 2: Same fault as before, worse: the controller leaves the hand and is caught again (free in the air f14 to f16), with red smears f11 to f12 and a smeared face under the arm at f13 | stop-loss (second toss and catch): dropped; the move's opening white flash cuts from idle to the ct-A hold and ct-slip's own wind-up carries the throw (free) |
+| 39 | ct-slip | feet 1164 to 1165, first 1.4%, last 1.2% | f0 = ct-A. The reaching arm lowers f8 to f12; f15 to f16 the throwing arm comes forward over his head, the controller and strap across his face; f17 it flies off to the left; gone from f18. Ends ct-Bclosed. | 7 | passes; cut-out job 72 |
+| 42 | cb-blow | feet 1163 to 1165, first 1.1%, last 1.0% | f0 = cb-R. Head dips and cheeks puff by f14; from f16 a pale grey puff leaves his lips at the cartridge's top edge and drifts left until about f28. Ends cb-P. | 4: The video still makes its own smoke: a grey puff appears at f15 and drifts left until about f29 (f17 to f24 clearest) | stop-loss (second miss, smoke): played from frames 0 to 15 only, before the puff, the join to cb-lower (0.94 in outline) under the game's dust burst (free); cut-out job 73 |
+| 50 | cc-mash | feet 1164 to 1165, first 1.4%, last 1.4% | f0 = cc-B. The controller and forearms bob up and down about four times (f4 to f33), cable swaying; thumbs too small to read. Ends cc-B2. | 7 | passes; cut-out job 76 |
+| 51 | cc-pop | feet 1163 to 1165, first 1.4%, last 1.3% | f0 = cc-B. A crouch f1 to f9, the controller turns edge on at f9, blurs out at f10 and is back high in one hand at f11 in the V. Ends cc-C. | 3: Same fault as rev 1: he crouches first (f1 to f9) although the words say not to, then the controller vanishes in a blur at f10 and pops back up at f11 (E30, E58) | stop-loss (second blur at the spring): rev 3 made in reverse, cc-C to cc-B, played backward; on t-polish6-cut2 |
+| 52 | cc-down | feet 1164 to 1165, first 1.4%, last 1.2% | f0 = cc-C. Arms come down f9 to f12, the controller turns edge on at the shoulder (f12 to f14), the free hand meets it at f15, flat at the belt by f19. Ends cc-S. | 7 | passes; cut-out job 77 |
+| 53 | ho-up | feet 1164 to 1165, first 1.2%, last 1.2% | f0 = ho-S. The free arm swings out wide to the left (f5 to f9), up beside his head like a wave (f10 to f15), then down flat over the handheld (f16 to f18). Ends ho-A. | 3: Same fault as rev 1: the free arm swings out wide and up into a wave (f6 to f15, eyes closed smile) before coming over the handheld, so the move goes out and comes back | stop-loss (second wave): rev 3 made in reverse, ho-A to ho-S, played backward; on t-polish6-cut2 |
+| 54 | ho-slam | feet 1164 to 1165, first 1.2%, last 1.2% | f0 = ho-A. Almost still: the wristwatch hand shifts down the handheld in small steps (f5 to f9, f19 to f26); no thumb lift or jab. Ends ho-B. | 3: The press on START still does not read: the whole clip changes about 3 percent of the figure, the thumb never visibly lifts or jabs and the handheld does not dip (f19 to f26 is the only motion) | stop-loss (second too small): dropped; the ho-A hold cuts to the ho-B hold under the PAUSED sign's flash (free) |
+
+Five clips missed the same way twice with motion words, so the stop-loss holds: no third word change. Three are fixed free by how the game plays them, two by a new method (made in reverse, played backward, the way cc-down and ho-down already pass) on ONE priced card, t-polish6-cut2 (2 clips about $0.24, 6 cut-outs about $1.38). The tries so far, for the three-fails rule (each has 2 fails; a third goes on the Gamer Geek Pictures page with all of them):
+
+| Clip | Try 1 (rev 1) | Why it failed | Try 2 (rev 2) | Why it failed | Plan now |
+|---|---|---|---|---|---|
+| ct-up | ct-S to ct-A, "raises the controller up beside his head" | tossed and caught (critic 3) | "his fingers keep their grip ... carries it straight up" | tossed and caught again (2) | dropped: the opening flash cuts to the ct-A hold (free) |
+| cb-blow | "eyes close as he blows into it" | video smoke (5) | "the air around him stays plain empty grey" | video smoke again (4) | frames 0 to 15 only, before the smoke (free) |
+| cc-pop | "springs up tall, arms shoot up into a wide V" | crouch, controller blurred out (5) | "without bending down first, rises straight up" | crouch, blur again (3) | rev 3 in reverse, cc-C to cc-B, played backward |
+| ho-up | "the other hand rises and holds flat above the handheld" | waved out wide (5) | "comes straight up in front of his chest, close to his body" | waved again (3) | rev 3 in reverse, ho-A to ho-S, played backward |
+| ho-slam | "thumb presses down on START" | too small to see (4) | "thumb lifts high and jabs down hard" | too small again (3) | dropped: the ho-A hold cuts to ho-B under the PAUSED flash (free) |
+
+Critic notes across the 8: the Hold On faces from ho-A and ho-B read sad and worried, not alarmed (E79; passed pictures, not changed); cc-mash's face is a soft smile.
+
+**The 12 cut-outs.** Konami Code's four (jobs 68, 71, 69, 70) were checked by section 6: corners fully transparent in every frame, 0 to 9 enclosed hole pixels filled (studio_matte.py repair), the grey jeans solid (under 12 percent partial alpha at the edges, all at the outline), on light and dark at 1x and 3x with no fringe. The other eight wait for their moves' wiring.
+
+**Konami Code wired** (section 13, spec `data/moves/move-konami-code.json` rev 4, test `tools/movebench/konami_test.py`): stand (idle 0.6 s), hop on (`tom_kc_hopon`, frames 4 to 31 at 3.89x, 0.30 s), ten hops (`tom_kc_hop`, frames 4 to 31 at 3.15x, 0.37 s each, every second one played backward), breath and wave hold (`tom_kc_balance`, the hop's own first picture held 0.40 and 0.95 s), victory (`tom_kc_victory`, frames 0 to 22 at 1.20x, 0.80 s), lives (`tom_kc_lives`, the victory clip's last picture held 1.80 s), down (`tom_kc_down`, 1.63x, 1.00 s), home (idle 0.20 s): 9.75 s after the 1.5 s banner. The mouth: `tom_kc_hop_talk`, the hop's own 28 pictures with the open grin of the victory clip's last frame pasted on the mouth, following the face (free, cv2 template match on the eyes and nose band); ten windows, one per word, the A! longest. Joins 0.96 to 0.99 in outline. The free stage fixes of animatic round 3: the floor controller 1.4 times bigger (h 0.84), the icon rows 24 px lower, B and A moved left so +30 LIVES clears them (and off the monster's face, found on the recording), a gold flash on the ten icons at 4.6 s, the closing flash at 9.70 s. Lights `select` (there is no sound `click`), the paint lights at h 0.2 (the schema's floor).
+
+Engine (found while recording): a move made of parts waited at most 2.5 s for its clips and then played without them; Konami's seven clips took longer on the test machine, so it played plain and its banner was skipped. Now `B3C.waitAsm` (8 s) for a move made of parts, the banner's wait the same. A words step takes `dx`/`dy`. The schema allows 24 parts (was 6) and `windows` on a part's talk. record.py waits 90 s for the move to start.
+
+**Critique round 1** (`tools/shots/polish/konami_code/r1`, both fights real time, banner shown): STOP by the stop-loss on L2 (6 then 5) and L8 (4 then 4), counted from animatic 3. Scores: L1 7, L2 5, L3 7, L4 6, L5 4, L6 7, L7 7, L8 4, L9 6, L10 6, L11 3, L12 5, L13 6, L14 6 (log `claude/studio/polish/konami_code.md`). What is going wrong and what changes next:
+
+| Line | Going wrong | The change (a different method) | Cost |
+|---|---|---|---|
+| L8 placement | his landing foot is on the controller's rim or the grass; the hop spots are guessed step-out pixels and the pad a guessed offset; his reaching hand crosses Grace | measure the D-pad, B and A centres on the pad picture and set each hop's step-out and the pad's rest from them; the pad left so his arm clears Grace | free |
+| L2, L9, L10, L14 the wave | drawn over the family, it hides his spring for 2 s and covers the monsters | the wave in the back layer (`under: true`, engine polishloop7c), from the controller's far edge toward the monsters only, 0.8 s of cover | free |
+| L11 the wave's edges | a hard rectangle with grain | feather the stage picture's alpha into a wave shape by code | free |
+| L5 faces | the hop video closes his eyes on most hop frames | a hop clip made again with eyes open on the controller, or Tom's word that it reads fine | about $0.35 (clip and cut-out), only if the free round still flags it |
+| L11 controller style | a grey pencil sketch beside the painted scene | a repaint of the floor controller by the 5a process | about $0.05 to $0.15 |
+
+Not done: the old Konami set piece (`tom_konami`, the fireball, star beam and meteor pictures) stays in the move file for now: `tools/movebench/lasting_test.py` tests the Workbench's set piece editor on it and it is the last move with a set piece; the purge goes with that test's change.
+
+Paid in this session: nothing.

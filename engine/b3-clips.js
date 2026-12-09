@@ -7,7 +7,7 @@
 // loops loaded for the whole fight (b3cWanted). Every other clip is asked for the moment it is about to be needed (b3cWant) and is
 // released a few seconds after its last picture (engine/painted.js paintedTick). A move waits up to 2.5 s for its clip, then plays its
 // default animation instead; a body state with no loaded clip shows the painted frame.
-const B3C={need:new Map(),peak:0,waitMax:2.5,over:null,gs:{}};
+const B3C={need:new Map(),peak:0,waitMax:2.5,waitAsm:8,over:null,gs:{}};   // polishloop6e: waitAsm, the most a move made of parts waits for its clips (Konami Code loads seven at once; at 2.5 s the test fight played it without them)
 const B3C_KEEP=4500;   // ms a clip stays wanted after it was last asked for
 
 // wanproof: a fight may carry its own clips on top of the body specs (msStateClip) (B3C.over={F, map:{owner:{state:id}}}, set by the Lab row

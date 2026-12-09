@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:konami_code",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "tom_konami",
@@ -16,12 +16,1452 @@
    }
   },
   "timing": {
+   "budget": 9.75,
    "contact": {
-    "step": "rain"
+    "sec": 5.18
    },
-   "budget": 7.5,
-   "impactMs": 3100,
-   "hitStop": 7
+   "impactMs": 5180,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 9.75,
+   "parts": [
+    {
+     "id": "stand",
+     "clip": "tom_idle",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "cut": {
+      "n": 301,
+      "lo": 0,
+      "hi": 8,
+      "parts": [
+       {
+        "from": 0,
+        "to": 300,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "speed": 1.09,
+     "action": "He stands on his idle video while the controller drops."
+    },
+    {
+     "id": "hopon",
+     "clip": "tom_kc_hopon",
+     "budget": 0.3,
+     "at": "home",
+     "speed": 3.8889,
+     "pad": 0,
+     "action": "Standing pose to A: the hop onto the D-pad."
+    },
+    {
+     "id": "hop1",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2) onto up."
+    },
+    {
+     "id": "hop2",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2, played backward) onto up.",
+     "reverse": true
+    },
+    {
+     "id": "hop3",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2) onto down."
+    },
+    {
+     "id": "hop4",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2, played backward) onto down.",
+     "reverse": true
+    },
+    {
+     "id": "hop5",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2) onto left."
+    },
+    {
+     "id": "hop6",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2, played backward) onto right.",
+     "reverse": true
+    },
+    {
+     "id": "hop7",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2) onto left."
+    },
+    {
+     "id": "hop8",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2, played backward) onto right.",
+     "reverse": true
+    },
+    {
+     "id": "hop9",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2) onto B."
+    },
+    {
+     "id": "hop10",
+     "clip": "tom_kc_hop",
+     "budget": 0.37,
+     "at": "home",
+     "speed": 3.1532,
+     "pad": 0,
+     "talk": {
+      "clip": "tom_kc_hop_talk",
+      "line": "tom|Up, up, down, down, left, right, left, right, B, A!",
+      "at": 0.9,
+      "sec": 3.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.04,
+        0.26
+       ],
+       [
+        0.41,
+        0.63
+       ],
+       [
+        0.78,
+        1.0
+       ],
+       [
+        1.15,
+        1.37
+       ],
+       [
+        1.52,
+        1.74
+       ],
+       [
+        1.89,
+        2.11
+       ],
+       [
+        2.26,
+        2.48
+       ],
+       [
+        2.63,
+        2.85
+       ],
+       [
+        3.0,
+        3.22
+       ],
+       [
+        3.37,
+        3.67
+       ]
+      ]
+     },
+     "action": "One hop (A to A2, played backward) onto A.",
+     "reverse": true
+    },
+    {
+     "id": "breath",
+     "clip": "tom_kc_balance",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "action": "A held: the breath on A while the icons and the controller flash gold (a still of the hop's own first picture, both pictures closed).",
+     "cut": {
+      "n": 2,
+      "lo": 0,
+      "hi": 1,
+      "parts": [
+       {
+        "from": 0,
+        "to": 1,
+        "speed": 1,
+        "hold": 8
+       }
+      ]
+     },
+     "speed": 1.0475
+    },
+    {
+     "id": "wavehold",
+     "clip": "tom_kc_balance",
+     "budget": 0.95,
+     "at": "home",
+     "pad": 0,
+     "action": "A held while the wave breaks.",
+     "cut": {
+      "n": 2,
+      "lo": 0,
+      "hi": 1,
+      "parts": [
+       {
+        "from": 0,
+        "to": 1,
+        "speed": 1,
+        "hold": 21
+       }
+      ]
+     },
+     "speed": 1.0158
+    },
+    {
+     "id": "victory",
+     "clip": "tom_kc_victory",
+     "budget": 0.8,
+     "at": "home",
+     "speed": 1.1979,
+     "pad": 0,
+     "action": "A to B: he springs off one foot into the victory pose as the wave crests."
+    },
+    {
+     "id": "lives",
+     "clip": "tom_kc_lives",
+     "budget": 1.8,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: the joyful two-arm victory pose under +30 LIVES (the victory clip's own last picture).",
+     "cut": {
+      "n": 2,
+      "lo": 0,
+      "hi": 1,
+      "parts": [
+       {
+        "from": 0,
+        "to": 1,
+        "speed": 1,
+        "hold": 41
+       }
+      ]
+     },
+     "speed": 1.0028
+    },
+    {
+     "id": "down",
+     "clip": "tom_kc_down",
+     "budget": 1.0,
+     "at": "home",
+     "speed": 1.625,
+     "pad": 0,
+     "action": "B to the standing pose, on the controller."
+    },
+    {
+     "id": "home",
+     "clip": "tom_idle",
+     "budget": 0.2,
+     "at": "home",
+     "pad": 0,
+     "cut": {
+      "n": 301,
+      "lo": 0,
+      "hi": 3,
+      "parts": [
+       {
+        "from": 0,
+        "to": 300,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "speed": 1.35,
+     "action": "Standing at his spot after the white flash."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     5.18
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": 0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.5
+     },
+     {
+      "at": 0,
+      "do": "dim",
+      "amount": 0.45,
+      "in": 0.4
+     },
+     {
+      "at": 0,
+      "do": "wash",
+      "rgb": "90,140,255",
+      "amount": 0.35,
+      "in": 0.5
+     },
+     {
+      "id": "pad",
+      "at": 0.2,
+      "do": "roll",
+      "asset": "tom/floorpad",
+      "home": true,
+      "rest": [
+       112,
+       -6
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 300,
+        "a": 1
+       },
+       {
+        "t": 0.3,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 9.35,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 9.4,
+        "x": 0,
+        "y": 0,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.5,
+      "do": "shake",
+      "dur": 0.15,
+      "amp": 4,
+      "curve": "jolt"
+     },
+     {
+      "at": 0.5,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 0.6,
+      "do": "stepout",
+      "px": 138,
+      "in": 0.3
+     },
+     {
+      "at": 0.9,
+      "do": "say",
+      "kind": "konami_code"
+     },
+     {
+      "at": 1.2,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 1.2,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 1.2,
+      "do": "pop",
+      "asset": "tom/konamiup",
+      "on": "screen_center",
+      "dx": -150,
+      "dy": -80,
+      "hold": 7.55
+     },
+     {
+      "at": 1.27,
+      "do": "stepout",
+      "px": 138,
+      "in": 0.3
+     },
+     {
+      "at": 1.57,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 1.57,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 1.57,
+      "do": "pop",
+      "asset": "tom/konamiup",
+      "on": "screen_center",
+      "dx": -107,
+      "dy": -80,
+      "hold": 7.18
+     },
+     {
+      "at": 1.64,
+      "do": "stepout",
+      "px": 130,
+      "in": 0.3
+     },
+     {
+      "at": 1.94,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 1.94,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 1.94,
+      "do": "pop",
+      "asset": "tom/konamidown",
+      "on": "screen_center",
+      "dx": -64,
+      "dy": -80,
+      "hold": 6.81
+     },
+     {
+      "at": 2.01,
+      "do": "stepout",
+      "px": 130,
+      "in": 0.3
+     },
+     {
+      "at": 2.31,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 2.31,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 2.31,
+      "do": "pop",
+      "asset": "tom/konamidown",
+      "on": "screen_center",
+      "dx": -21,
+      "dy": -80,
+      "hold": 6.44
+     },
+     {
+      "at": 2.38,
+      "do": "stepout",
+      "px": 146,
+      "in": 0.3
+     },
+     {
+      "at": 2.68,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 2.68,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 2.68,
+      "do": "pop",
+      "asset": "tom/konamileft",
+      "on": "screen_center",
+      "dx": 21,
+      "dy": -80,
+      "hold": 6.07
+     },
+     {
+      "at": 2.75,
+      "do": "stepout",
+      "px": 124,
+      "in": 0.3
+     },
+     {
+      "at": 3.05,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 3.05,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 3.05,
+      "do": "pop",
+      "asset": "tom/konamiright",
+      "on": "screen_center",
+      "dx": 64,
+      "dy": -80,
+      "hold": 5.7
+     },
+     {
+      "at": 3.12,
+      "do": "stepout",
+      "px": 146,
+      "in": 0.3
+     },
+     {
+      "at": 3.42,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 3.42,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 3.42,
+      "do": "pop",
+      "asset": "tom/konamileft",
+      "on": "screen_center",
+      "dx": 107,
+      "dy": -80,
+      "hold": 5.33
+     },
+     {
+      "at": 3.49,
+      "do": "stepout",
+      "px": 124,
+      "in": 0.3
+     },
+     {
+      "at": 3.79,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 3.79,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 3.79,
+      "do": "pop",
+      "asset": "tom/konamiright",
+      "on": "screen_center",
+      "dx": 150,
+      "dy": -80,
+      "hold": 4.96
+     },
+     {
+      "at": 3.86,
+      "do": "stepout",
+      "px": 100,
+      "in": 0.3
+     },
+     {
+      "at": 4.16,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 4.16,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 4.16,
+      "do": "pop",
+      "asset": "tom/konamib",
+      "on": "screen_center",
+      "dx": -78,
+      "dy": -44,
+      "hold": 4.59
+     },
+     {
+      "at": 4.23,
+      "do": "stepout",
+      "px": 86,
+      "in": 0.3
+     },
+     {
+      "at": 4.53,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.2,
+      "dur": 0.3,
+      "tint": "#ffd84a"
+     },
+     {
+      "at": 4.53,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 4.53,
+      "do": "pop",
+      "asset": "tom/konamia",
+      "on": "screen_center",
+      "dx": -30,
+      "dy": -44,
+      "hold": 4.22
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamiup",
+      "on": "screen_center",
+      "dx": -150,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamiup",
+      "on": "screen_center",
+      "dx": -107,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamidown",
+      "on": "screen_center",
+      "dx": -64,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamidown",
+      "on": "screen_center",
+      "dx": -21,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamileft",
+      "on": "screen_center",
+      "dx": 21,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamiright",
+      "on": "screen_center",
+      "dx": 64,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamileft",
+      "on": "screen_center",
+      "dx": 107,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamiright",
+      "on": "screen_center",
+      "dx": 150,
+      "dy": -80,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamib",
+      "on": "screen_center",
+      "dx": -78,
+      "dy": -44,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "pop",
+      "asset": "tom/konamia",
+      "on": "screen_center",
+      "dx": -30,
+      "dy": -44,
+      "hold": 0.4,
+      "tint": "#ffd84a",
+      "scale": 1.12
+     },
+     {
+      "at": 4.6,
+      "do": "flash",
+      "color": "#ffd84a",
+      "dur": 0.2
+     },
+     {
+      "at": 4.6,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "self_feet",
+      "h": 0.6,
+      "dur": 0.4,
+      "tint": "#ffd84a"
+     },
+     {
+      "id": "wave",
+      "at": 5.0,
+      "do": "fly",
+      "asset": "tom/staticwave",
+      "from": "self_feet",
+      "to": "foes_body",
+      "dur": 0.18,
+      "grow": [
+       0.45,
+       1.0
+      ]
+     },
+     {
+      "at": 5.0,
+      "do": "impact",
+      "frames": 2,
+      "style": "invert"
+     },
+     {
+      "at": 5.0,
+      "do": "punch",
+      "zoom": 1.14,
+      "on": "targets",
+      "in": 0.08,
+      "hold": 0.35,
+      "out": 0.45
+     },
+     {
+      "at": 5.0,
+      "do": "shake",
+      "dur": 1.3,
+      "amp": 8,
+      "axis": "y",
+      "curve": "rumble"
+     },
+     {
+      "at": 5.05,
+      "do": "slow",
+      "rate": 0.5,
+      "sec": 0.5
+     },
+     {
+      "at": 5.18,
+      "do": "pop",
+      "asset": "tom/staticwave",
+      "on": "foes_body",
+      "hold": 1.57
+     },
+     {
+      "at": 5.18,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.8,
+      "dur": 0.8,
+      "tint": "#d88cff"
+     },
+     {
+      "at": 5.18,
+      "do": "freeze",
+      "ms": 110
+     },
+     {
+      "at": 5.18,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.8,
+      "sx": 1.08,
+      "dy": 5,
+      "dur": 0.45
+     },
+     {
+      "at": 5.18,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 6.75,
+      "do": "words",
+      "text": "+30 LIVES",
+      "where": "over:self",
+      "size": 2.6,
+      "hold": 1.8,
+      "style": "story",
+      "color": "#ffd84a"
+     },
+     {
+      "at": 8.55,
+      "do": "takeover",
+      "end": true,
+      "out": 0.4
+     },
+     {
+      "at": 8.55,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.45
+     },
+     {
+      "at": 8.55,
+      "do": "wash",
+      "amount": 0,
+      "in": 0.45
+     },
+     {
+      "at": 9.7,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.15
+     },
+     {
+      "at": 9.72,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.05
+     }
+    ],
+    "objects": {
+     "tom/floorpad": {
+      "name": "Floor controller",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.84
+      },
+      "words": "a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
+      "entry": "stage-tom-floorpad"
+     },
+     "tom/staticwave": {
+      "name": "Rainbow wave",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 1.6
+      },
+      "words": "a wide wave of rainbow game static",
+      "entry": "stage-tom-staticwave"
+     },
+     "tom/konamiup": {
+      "name": "Arrow up icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow up",
+      "entry": "stage-tom-konamiup"
+     },
+     "tom/konamidown": {
+      "name": "Arrow down icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow down",
+      "entry": "stage-tom-konamidown"
+     },
+     "tom/konamileft": {
+      "name": "Arrow left icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow left",
+      "entry": "stage-tom-konamileft"
+     },
+     "tom/konamiright": {
+      "name": "Arrow right icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: arrow right",
+      "entry": "stage-tom-konamiright"
+     },
+     "tom/konamib": {
+      "name": "B button icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: b button",
+      "entry": "stage-tom-konamib"
+     },
+     "tom/konamia": {
+      "name": "A button icon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.25
+      },
+      "words": "a painted round game button icon: a button",
+      "entry": "stage-tom-konamia"
+     }
+    },
+    "anchors": {
+     "pad": [
+      6,
+      58
+     ],
+     "padc": [
+      112,
+      -6
+     ]
+    }
+   }
   },
   "stage": {
    "setpiece": {
@@ -170,12 +1610,7 @@
      "motion": "tools/art-library/prompts/stage-tom-meteor-motion-v1.txt"
     }
    }
-  },
-  "effects": [
-   {
-    "fx": "setpiece_giant_sky_controller"
-   }
-  ]
+  }
  },
  "draft": null,
  "finished": null,
@@ -197,6 +1632,11 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "at": "2026-12-08",
+   "who": "claude",
+   "what": "polishloop6e: the studio assembly (c-polishloop6): the four studio clips cut out by Bria, the hop with a free mouth-open copy, holds from the clips own pictures, the animatic stand-ins removed; free stage fixes: floor controller 1.4 times bigger, icon rows 24 px lower, +30 LIVES 40 px lower, the closing flash at 9.70 s."
   }
  ]
 }

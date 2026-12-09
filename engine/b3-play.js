@@ -354,7 +354,8 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   // Clips (engine/b3-clips.js): ask for what this move will show. A move whose clip is still loading waits for it (2.5 s at most), then plays its default animation.
   b3cWarmBeats(beats);
   const SR=typeof b3gRowFor==='function'?b3gRowFor(head):null;   // movestage2: a staged move (its spec's stage section, engine/b3-spec.js msStageRow) waits for its body clip and stage assets like any clip, then plays its row
-  if(SR) { b3gWarm(SR); if(!b3gReady(SR)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; } }
+  if(SR) { b3gWarm(SR); if(!b3gReady(SR)&&(waited||0)<(b3gPartsOf(SR)?B3C.waitAsm:B3C.waitMax)) {   // polishloop6e: a move made of parts waits up to B3C.waitAsm (8 s) for all its clips
+    b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; } }
   let PR=b3cPair(head);   // pairmove1: a two-person video when the partner is standing (engine/b3-clips.js)
   const AN=head.t==='act'?msAnimOf(head):null,own=AN?AN.clip:null,cid=PR?PR.clip:own;   // movebench12: the spec's body (clip, pair, sound, cut)
   if(cid&&BCLIPS[cid]&&!b3cReady(cid)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
@@ -366,7 +367,8 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   if(head.t==='telegraph') { for(const b of beats) if(b.t!=='over') b3Show(b); B3P.fa[head.src].hold=B3P.t+.8; b3After(1.15,done); return; }
   // capbanner1: a family Capstone opens with its banner (engine/b3-stage.js b3gCapBanner); the move starts when the banner has gone. Its bust waits to load like a clip, 2.5 s at most, then the banner is skipped.
   if(!head.capb&&typeof b3gCapBanner==='function') { const CB=b3gCapBanner(head);
-    if(CB) { if(!b3gCapBannerReady(CB)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
+    if(CB) { if(!b3gCapBannerReady(CB)&&(waited||0)<(SR&&b3gPartsOf(SR)?B3C.waitAsm:B3C.waitMax)) {   // polishloop6e: the wait above counts toward this one, so a move made of parts gives its banner the same 8 s
+      b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
       head.capb=true; if(b3gCapBannerReady(CB)) { b3gCapBannerShow(CB); b3After(CB.dur,()=>b3PlayMove(beats,done,mid,waited)); return; } } }
   const pre=beats.filter(b=>b.g==='pre'),post=beats.filter(b=>b.g==='post'&&b.t!=='over'),swings=beats.filter(b=>b.t==='swing');
   // Reactions, each a group of beats that share a `g` ('r0', 'r1'...), and what the turn's end wrote ('end').

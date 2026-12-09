@@ -307,7 +307,7 @@ def check_stage(st,path,C,E,W):
         if a not in objs: E.append('%s: the object %r is not in objects'%(q,a))
 def check_parts(parts,path,C,E,W):
     """movefile1: body.parts, the clips of a move in the order they play. Each is ONE action of one video."""
-    if not isinstance(parts,list) or not 1<=len(parts)<=6: E.append(path+': a list of 1 to 6 parts'); return
+    if not isinstance(parts,list) or not 1<=len(parts)<=24: E.append(path+': a list of 1 to 24 parts'); return   # polishloop6e: 24 (was 6): Konami Code is 18 parts, ten of them one hop each
     seen=set(); lastAt='home'
     for i,p in enumerate(parts):
         q='%s[%d]'%(path,i)
@@ -341,10 +341,13 @@ def check_parts(parts,path,C,E,W):
         # studiowire1: talk swaps each picture of the part for the same picture of a mouth-open copy while the line's mouth timeline says open: {clip: the copy's clip id (same number of pictures), line: "<voice>|<text>", at: the second the line starts, sec, toggle}
         if 'talk' in p:
             tk=p['talk']
-            if not(isinstance(tk,dict) and set(tk)<={'clip','line','at','sec','toggle'} and isinstance(tk.get('clip'),str) and re.match(r'^[a-z][a-z0-9_]*$',tk['clip']) and isinstance(tk.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',tk['line']) and isnum(tk.get('at'))): E.append(q+'.talk: {clip, line: "<voice>|<text>", at: seconds the line starts, sec, toggle}')
+            if not(isinstance(tk,dict) and set(tk)<={'clip','line','at','sec','toggle','windows'} and isinstance(tk.get('clip'),str) and re.match(r'^[a-z][a-z0-9_]*$',tk['clip']) and isinstance(tk.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',tk['line']) and isnum(tk.get('at'))): E.append(q+'.talk: {clip, line: "<voice>|<text>", at: seconds the line starts, sec, toggle}')
             else:
                 for k,lo,hi in (('at',0,10),('sec',0.1,10),('toggle',0.04,0.5)):
                     if k in tk: _rng(tk[k],lo,hi,q+'.talk.'+k,E)
+                if 'windows' in tk:   # polishloop6e: a line not baked yet may name the windows the mouth is open, seconds from the line's start (b3cLipSeq; Konami Code: one per word)
+                    w=tk['windows']
+                    if not(isinstance(w,list) and 1<=len(w)<=12 and all(isinstance(x,list) and len(x)==2 and isnum(x[0]) and isnum(x[1]) and 0<=x[0]<x[1]<=6 for x in w) and all(w[i][1]<=w[i+1][0] for i in range(len(w)-1))): E.append(q+'.talk.windows: up to 12 [from, to] pairs in seconds from the line start, in order, not overlapping')
         if 'smooth' in p and not isinstance(p['smooth'],bool): E.append(q+'.smooth: true or false (a free recut of the part\'s clip at every picture)')
         # partsflow1 (claude/parts-flow-plan.md section 4): the plan's words for the part, the pictures it starts and ends on and what to ask the video model for
         if 'action' in p and not(isinstance(p['action'],str) and 3<=len(p['action'])<=200): E.append(q+'.action: ONE action in plain words, 3 to 200 letters')

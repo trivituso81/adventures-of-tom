@@ -901,7 +901,7 @@
    ]
   },
   "batch-03": {
-   "title": "Batch 3: Tom's Gamer Geek, all six moves (Tom's own sheets): 29 pictures of Tom and 8 things the game draws (24 made again at rev 2 after the critic), then the 22 clips; 8 clips made again at rev 2 after the clip critic, and the cut-outs of the 12 clips that passed (jobs 60 to 71)",
+   "title": "Batch 3: Tom's Gamer Geek, all six moves (Tom's own sheets): 29 pictures of Tom and 8 things the game draws (24 made again at rev 2 after the critic), then the 22 clips; 8 clips made again at rev 2 after the clip critic, and the cut-outs of the 12 clips that passed (jobs 60 to 71); then cc-pop and ho-up made in reverse (rev 3) and the cut-outs of the 6 clips that passed the second clip check (jobs 72 to 77)",
    "card": "t-polish6-pics",
    "cap": 1.63,
    "jobs": [
@@ -1732,21 +1732,21 @@
     {
      "step": "clips",
      "name": "studio-tom-cc-pop",
-     "rev": 2,
+     "rev": 3,
      "first": {
-      "repo": "art/raw/stage/studio-tom-cc-B.png"
+      "repo": "art/raw/stage/studio-tom-cc-C.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-cc-C.png"
+      "repo": "art/raw/stage/studio-tom-cc-B.png"
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: without bending down first, he rises straight up tall and both arms go up into a wide V, the hand without the wristwatch keeping hold of the controller as it rises high, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms come down from the wide V; the raised hand brings the controller down in front of his chest, the wristwatch hand meets it there, and he hunches forward over it holding it in both hands, eyes on the controller, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 51,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)",
-     "redo": "clip critic 5: a deep crouch first, then the controller vanished in a smear at f7 and came back at f8"
+     "plan": "made in reverse, from cc-C to cc-B, and played BACKWARD by the game (the hunch springing up into the V); on screen 0.40 s, about 4.1 times (made 1.625 s)",
+     "redo": "stop-loss after two misses the same way with motion words (the controller blurred out at the spring, critic 5 then 3): a new method, the clip made in reverse (arms coming down, which cc-down shows this model does cleanly) and played backward"
     },
     {
      "step": "clips",
@@ -1770,21 +1770,21 @@
     {
      "step": "clips",
      "name": "studio-tom-ho-up",
-     "rev": 2,
+     "rev": 3,
      "first": {
-      "repo": "art/raw/stage/studio-tom-ho-S.png"
+      "repo": "art/raw/stage/studio-tom-ho-A.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-ho-A.png"
+      "repo": "art/raw/stage/studio-tom-ho-S.png"
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand keeps the handheld where it is, its screen toward the viewer, and the other hand comes straight up in front of his chest, close to his body, and holds flat, palm down, just above the top of the handheld, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand keeps the handheld where it is, its screen toward the viewer, while the raised flat hand drops straight down in front of his body to hang at his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 53,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)",
-     "redo": "clip critic 5: the free arm swung out wide and up like a wave before it came over the handheld"
+     "plan": "made in reverse, from ho-A to ho-S, and played BACKWARD by the game (the hand coming up over the handheld); on screen 0.40 s, about 4.1 times (made 1.625 s)",
+     "redo": "stop-loss after two misses the same way with motion words (the free arm waved out wide before coming over the handheld, critic 5 then 3): a new method, the clip made in reverse (a lowering arm has no reason to wave) and played backward"
     },
     {
      "step": "clips",
@@ -2034,6 +2034,78 @@
      "rev": 1,
      "source": {
       "job": 57
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 72,
+     "step": "matte",
+     "name": "studio-tom-ct-slip-matte",
+     "rev": 1,
+     "source": {
+      "job": 39
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 73,
+     "step": "matte",
+     "name": "studio-tom-cb-blow-matte",
+     "rev": 1,
+     "source": {
+      "job": 42
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 74,
+     "step": "matte",
+     "name": "studio-tom-sg-pivot-matte",
+     "rev": 1,
+     "source": {
+      "job": 46
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 75,
+     "step": "matte",
+     "name": "studio-tom-sg-stow-matte",
+     "rev": 1,
+     "source": {
+      "job": 47
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 76,
+     "step": "matte",
+     "name": "studio-tom-cc-mash-matte",
+     "rev": 1,
+     "source": {
+      "job": 50
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 77,
+     "step": "matte",
+     "name": "studio-tom-cc-down-matte",
+     "rev": 1,
+     "source": {
+      "job": 52
      },
      "secs": 1.625,
      "est": 0.23,

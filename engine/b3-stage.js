@@ -275,7 +275,7 @@ function b3gDo(a,ctx0,t0) {
         break; }
       const where=b3gWordsAt(a.where,ctx); const sc=a.size||2;
       if(a.glyphs) { const p=where[0]||{x:288,y:162}; B3G.words.push({glyphs:a.glyphs,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,each:a.each||.2,hold:a.hold||.6}); }
-      else for(const p of where) B3G.words.push({text:a.text,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,hold:a.hold||1,style:a.style==='story'?'story':null});   // polishloop1: `style: story` is the Capstone banner's storybook lettering with an ink outline, popped in, instead of pixel letters
+      else for(const p of where) B3G.words.push({text:a.text,x:p.x+(a.dx||0),y:p.y+(a.dy||0),sc,color:a.color||'#fff1cb',t0:now,hold:a.hold||1,style:a.style==='story'?'story':null});   // polishloop1: `style: story` is the Capstone banner's storybook lettering with an ink outline, popped in, instead of pixel letters; polishloop6e: dx and dy move the words that many pixels (Konami Code's +30 LIVES sits 40 px lower)
       break; }
     case 'foe': { const ks=a.on==='attacker'&&ctx.attacker?[ctx.attacker]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:(ctx.tgts||[]).filter(k=>k[0]==='f'); const aim=ctx.attacker&&!ks.length?[ctx.attacker]:ks;
       for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage=a.react==='squash'&&a.sy?{t0:now,dur:a.dur||.14,kind:'squash',sy:a.sy,sx:a.sx||1,dy:a.dy||0}:{t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }   // icfinisher1: a squash may name its own shape (sy, sx: how flat and how wide at the hit; dy: pixels down) and springs back over dur

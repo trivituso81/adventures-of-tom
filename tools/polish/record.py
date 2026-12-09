@@ -98,7 +98,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
         pass
     await cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 82, 'everyNthFrame': 1, 'maxWidth': W * dsf, 'maxHeight': H * dsf})
     try:
-        await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move", timeout=30000)
+        await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move", timeout=90000)   # polishloop6e: 90 s (a fight that loads several new clips first took over 30 s to start the move on the test machine)
         await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move&&B3G.run.end!=null", timeout=40000)
         await pg.wait_for_timeout(700)
     except Exception as e:
