@@ -26924,6 +26924,39 @@
         "text": "Read CLAUDE.md and the card c-ssaudible1 in data/board.json. Your first push is the commit board: start c-ssaudible1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssaudible1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
       "thread": "tool-script"
+    },
+    {
+      "id": "c-sssilent1",
+      "tag": "sssilent1",
+      "lane": "claude",
+      "col": "prog",
+      "theme": "Tools",
+      "title": "Script Studio: silent staging out of dialogue quotas",
+      "next": "Working: keep routine blocking out of newFacts and summaries, and out of Stage 4 dialogue.",
+      "created": "2026-12-09",
+      "changed": "2026-12-09",
+      "blocks": [],
+      "chat": {
+        "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+        "opening": "\"Work Order: Separate Silent Visual Staging From Spoken Dialogue Quotas (Stages 2, 3, and 4)\""
+      },
+      "after": "nothing for Tom: end",
+      "history": [
+        {
+          "d": "2026-12-09",
+          "t": "Tom said: keep silent visual staging out of newFacts, the functional summary and Stage 4 dialogue quotas. New card; started in this session."
+        }
+      ],
+      "prompt": {
+        "what": "Silent staging rules in Stages 2, 3 and 4.",
+        "before": [
+          "Nothing to do first."
+        ],
+        "model": "Claude Sonnet 5.5 (row C)",
+        "effort": "medium",
+        "text": "Read CLAUDE.md and the card c-sssilent1 in data/board.json. Your first push is the commit board: start c-sssilent1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as sssilent1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+      },
+      "thread": "tool-script"
     }
   ],
   "sessions": [
