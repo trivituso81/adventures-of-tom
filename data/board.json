@@ -26858,6 +26858,39 @@
         "text": "Read CLAUDE.md and the card c-ssboppyvoice1 in data/board.json. Your first push is the commit board: start c-ssboppyvoice1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssboppyvoice1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
       "thread": "tool-script"
+    },
+    {
+      "id": "c-ssplausible1",
+      "tag": "ssplausible1",
+      "lane": "claude",
+      "col": "prog",
+      "theme": "Tools",
+      "title": "Script Studio: real-world plausibility rule",
+      "next": "Working: plausibility rule in Stage 1 and 2 prompts, clean the ch1Theft card.",
+      "created": "2026-12-09",
+      "changed": "2026-12-09",
+      "blocks": [],
+      "chat": {
+        "url": "https://claude.ai/code/session_01RXeukExg6ty2WrUXFF6RFP",
+        "opening": "\"Work Order: Real-World Plausibility Gate in Stage 1-2 & ch1Theft Upstream Beat Cleanup\""
+      },
+      "after": "nothing for Tom: end",
+      "history": [
+        {
+          "d": "2026-12-09",
+          "t": "Tom said: add a Real-World Plausibility rule to Stage 1 and 2 and clean the ch1Theft card (dangling modifier, no bread-under-a-hat gag). New card; started in this session."
+        }
+      ],
+      "prompt": {
+        "what": "Plausibility rule in Stage 1 and 2, ch1Theft card cleanup.",
+        "before": [
+          "Nothing to do first."
+        ],
+        "model": "Claude Sonnet 5.5 (row C)",
+        "effort": "medium",
+        "text": "Read CLAUDE.md and the card c-ssplausible1 in data/board.json. Your first push is the commit board: start c-ssplausible1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssplausible1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+      },
+      "thread": "tool-script"
     }
   ],
   "sessions": [
