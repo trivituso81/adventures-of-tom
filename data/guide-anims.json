@@ -2237,6 +2237,96 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "up",
+     "clip": "tom_cb_up",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "blow",
+     "clip": "tom_cb_blow",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "puff",
+     "clip": "tom_cb_blow",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "tom_cb_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "cough",
+     "clip": "tom_cb_cough",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "tom_cb_cough",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "settle",
+     "clip": "tom_cb_settle",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "tom/dustcloud",
+     "name": "Dust cloud",
+     "entry": "stage-tom-dustcloud",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -2280,6 +2370,75 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "windup",
+     "clip": "tom_ct_windup",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "slip",
+     "clip": "tom_ct_slip",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "hold",
+     "clip": "tom_ct_hold",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "settle",
+     "clip": "tom_ct_settle",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "stand",
+     "clip": "tom_idle",
+     "own": true,
+     "job": "tom-idle",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-tom-idle-v3.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: STANDING STILL\nHe holds his starting relaxed stance, almost motionless. His chest moves very slightly as he breathes quietly, and he blinks once. His head, shoulders, arms and feet stay exactly where they are for the whole clip.",
+     "seconds": 5,
+     "speed": null,
+     "price": 0.5
+    }
+   ],
+   "stills": [
+    {
+     "key": "tom/joycon",
+     "name": "Red Joy-Con",
+     "entry": "stage-tom-joycon",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.65,
@@ -2563,6 +2722,29 @@
     },
     {
      "id": "victory",
+     "clip": "tom_kc_victory",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "pump1",
+     "clip": "tom_kc_victory",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "pump2",
      "clip": "tom_kc_victory",
      "job": null,
      "made": true,
@@ -3081,7 +3263,7 @@
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: STRATEGY-GUIDE BOOKMARK\nFrom his starting relaxed stance, he lunges forward once with one arm in one quick, clear motion, as if making the move \"Strategy-Guide Bookmark\". Without repeating the motion, he steps back onto the same spot. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: STRATEGY-GUIDE BOOKMARK\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -3090,6 +3272,64 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "up",
+     "clip": "tom_sg_up",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "read",
+     "clip": "tom_sg_read",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "pivot",
+     "clip": "tom_sg_pivot",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "this",
+     "clip": "tom_sg_this",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "stow",
+     "clip": "tom_sg_stow",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -3102,7 +3342,7 @@
     "flavor": [
      "razzle"
     ],
-    "shape": "",
+    "shape": "cast",
     "target": "one monster",
     "does": "Tom flips open a walkthrough: a light Razzle hit that leaves the monster Dazzled and cuts its Defense by 20% for 2 turns. (1 hit)"
    },
@@ -3119,7 +3359,7 @@
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: FOUR-PLAYER COUCH CO-OP\nFrom his starting relaxed stance, he lunges forward once with one arm in one quick, clear motion, as if making the move \"Four-Player Couch Co-Op\". Without repeating the motion, he steps back onto the same spot. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: FOUR-PLAYER COUCH CO-OP\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -3128,6 +3368,129 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "in",
+     "clip": "tom_cc_in",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "hype",
+     "clip": "tom_cc_hype",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "drop",
+     "clip": "tom_cc_drop",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "mash1",
+     "clip": "tom_cc_mash",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "mash2",
+     "clip": "tom_cc_mash",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "mash3",
+     "clip": "tom_cc_mash",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "pop",
+     "clip": "tom_cc_pop",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "star",
+     "clip": "tom_cc_star",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "out",
+     "clip": "tom_cc_out",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "tom/couch",
+     "name": "Leather couch",
+     "entry": "stage-tom-couch",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "tom/partystar",
+     "name": "Party Star",
+     "entry": "stage-tom-partystar",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -3141,7 +3504,7 @@
      "razzle",
      "racket"
     ],
-    "shape": "",
+    "shape": "cast",
     "target": "one row of monsters",
     "does": "Tom passes spare controllers down the couch: a Razzle and Racket hit on a row. The slowest other family member moves 15 ticks up the turn bar. (1 hit)"
    },

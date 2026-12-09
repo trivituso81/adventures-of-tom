@@ -1171,7 +1171,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-sg-A-split7.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-08 |
 | studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-08 |
-| studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-08 |
+| studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-09 |
 | studio/beats/cartridge_blow.json | { | 2026-12-08 |
 | studio/beats/controller_toss.json | { | 2026-12-08 |
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-08 |
@@ -1212,14 +1212,17 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/strategy_guide_bookmark.draft.json | { | 2026-12-08 |
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-08 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-08 |
-| studio/fal-spend.json | { | 2026-12-08 |
+| studio/fal-spend.json | { | 2026-12-09 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
+| studio/polish/cartridge_blow-r3.jpg | ���� JFIF      �� C  |  |
 | studio/polish/cartridge_blow.json | { | 2026-12-08 |
 | studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-08 |
+| studio/polish/controller_toss-r4.jpg | ���� JFIF      �� C  |  |
 | studio/polish/controller_toss.json | { | 2026-12-08 |
 | studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-08 |
 | studio/polish/five_hundred_degree_boule.json | { | 2026-12-08 |
 | studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-08 |
+| studio/polish/four_player_couch_co_op-r3.jpg | ���� JFIF      �� C  |  |
 | studio/polish/four_player_couch_co_op.json | { | 2026-12-08 |
 | studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op | 2026-12-08 |
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-08 |
@@ -1242,6 +1245,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/sheet_pan_bribe.md | Polish log: sheet_pan_bribe | 2026-12-08 |
 | studio/polish/starter_splash.json | { | 2026-12-08 |
 | studio/polish/starter_splash.md | Polish log: starter_splash | 2026-12-08 |
+| studio/polish/strategy_guide_bookmark-r2.jpg | ���� JFIF      �� C  |  |
 | studio/polish/strategy_guide_bookmark.json | { | 2026-12-08 |
 | studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark | 2026-12-08 |
 | studio/polish/suite_door_slide-r5.jpg | ���� JFIF      �� C  | 2026-12-08 |

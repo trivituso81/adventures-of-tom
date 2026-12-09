@@ -1,6 +1,397 @@
 {
  "move": "four_player_couch_co_op",
- "rounds": [],
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-09 09:20",
+   "changed": "first real round: seven cut-outs wired (the victory pop's clean frames behind a white flash), two lip-synced lines, the couch, star, lights and bursts drawn by the game",
+   "saw": "A brown leather couch slides in behind the family, Tom stands holding a corded game controller, hunches over it, then throws his arms up as a big gold star and PARTY STAR! appear over him and the monster is zapped, and the couch slides back out. Tom's poses: holding controller low; hunched over controller; arms up cheering.",
+   "scores": {
+    "L1": 7,
+    "L2": 6,
+    "L3": 5,
+    "L4": 6,
+    "L5": 7,
+    "L6": 6,
+    "L7": 8,
+    "L8": 6,
+    "L9": 8,
+    "L10": 6,
+    "L11": 6,
+    "L12": 5,
+    "L13": 6
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L3, L8 under the bar two rounds running with no gain (L3 5 then 5, L8 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.4,
+     "why": "A stranger can say 'Tom plays a video game, wins, and a Party Star zaps the monster': the controller (grey pad with cross pad, red buttons and a cord) faces the viewer at 1.40 s and the star plus PARTY STAR! sits right over his raised arms. The couch reads as a couch but only stands behind them; nobody sits on it, so 'couch co-op' is not shown, only a couch backdrop.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "The payoff lands on time (star and hit at about 3.5 to 4.0 s) with room after, but at 4.00 s a second title, the gold SENSORY OVERLOAD! banner, sits on top of the star's left arm and two status pills (OVERLOAD, DAZZLED) float by the fish, so three word blocks compete with PARTY STAR!. The setup build is thin: the mash at 2.00 and 3.00 s is the same hunched picture with one green screen tint between.",
+     "fix": "Move the SENSORY OVERLOAD! label so it shows after the star fades (from 5.6 s) or below the star, so PARTY STAR! is the only title during 3.4 to 5.4 s."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "Beats start on their seconds and the move fills 7.03 s, but the arms-up victory pose is the same still in every frame from 3.40 to 6.50 s (about 3.4 s); the star is gone by 5.6 s and he still holds the pose with nothing happening, and the sheet's 'lowers the controller' from 6.3 s has not started at 6.50 s.",
+     "fix": "Start the C to S clip (controller comes down) at about 5.4 s, right after the second line ends, so he is back to holding it low by about 6.5 s before the closing flash."
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 1.0,
+     "why": "The mouth is open at 1.00 s and at 4.00 s and closed during the mash (2.00, 3.00 s) and at the end (5.40 s on), which matches the two takes, and the controller never covers the mouth. But for the first take the controller stays at belt height (1.00 s, and 1.40 s in the sharp still), not brought up as the challenge pose, so 'Let's go!' is said in the plain standing pose.",
+     "fix": "Play the S to A clip so the controller is up at chest height by 0.5 s and hold Frame A for the first take until 1.3 s."
+    },
+    {
+     "id": "L5",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.4,
+     "why": "Each pose has a readable warm face: a bright closed smile at 1.40 s, an open excited mouth at 1.00 s, head down with eyes on the controller and mouth shut at 2.00 to 3.00 s, and a big happy grin with open eyes in the victory pose; none is cartoonish. At 1.50 s his eyes are briefly closed in a smile (a blink in the clip).",
+     "fix": ""
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.0,
+     "why": "My three poses (holding controller low, hunched over controller, arms up cheering) agree with the sheet and it is the same Tom throughout; the arms in the victory pose reach only to the top of his head, which looks natural. But the victory pose is frozen for about 3.4 s (3.40 to 6.50 s), and the 'mash' at 2.00 and 3.00 s shows the same hunch with no visible thumb change between samples.",
+     "fix": "Shorten the victory hold by starting the controller-down clip at about 5.4 s (same change as L3)."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.4,
+     "why": "The couch is about shoulder high and spans the whole family, the gold star is about as tall as Tom's torso and head, and PARTY STAR! is wide, bold storybook lettering; all read at once. The controller is a real, holdable size with its cross pad and buttons visible.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 4.0,
+     "why": "Both hands grip the controller in the standing and hunched poses, and the couch stands upright on the grass with its legs on the ground behind the family. But nothing travels from Tom or the star to the monsters: at 4.00 s white bursts simply appear on the two mud monsters while the star sits over Tom, and the fly swarm at top left gets no burst and no number, so the blast does not reach 'every monster'.",
+     "fix": "Add one painted burst on the fly swarm in the sweep order, and start the sweep from the star's side (nearest monster to Tom first) a tenth of a second apart so it reads as travelling from the star."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "The couch is drawn behind all four family members, never covering anyone; the controller is in front of his hands; the star and PARTY STAR! are drawn in front of the people as the sheet wants.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "The couch's edge cuts are its slide in and out (allowed). But the gold SENSORY OVERLOAD! banner covers the left arm of the star from 4.00 to 5.00 s, the camera push at 3.49 to 4.00 s cuts Deedee and the couch at the right edge, and in the trio fight at 4.00 s the white bursts cover the damage numbers (only '3!' and part of '22' show).",
+     "fix": "Keep the move's label off the star (show it after 5.6 s or below the turn order row) and place the painted bursts below the damage numbers instead of on them."
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.5,
+     "why": "The couch, star, lettering and bursts are painted and match the game's look, and statuses show as pills. But the 'party lights' are a flat full-screen colour tint: at 2.50 s the whole picture, sky, fish, family and couch, is washed solid green, and at 3.00 s (trio) the screen goes a dull purple; it reads as a filter, not lights.",
+     "fix": "Replace the full-screen tint with painted coloured spotlight beams or light spots on the ground (a paint step), leaving the figures their own colours."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "It starts and ends with Tom standing holding the controller low, and the hunch to victory join at 3.00 to 3.40 s is clean. But at 6.50 s he is still in the arms-up pose and by 7.00 s he is back standing low, so the controller-down motion is either crushed into about 0.35 s or replaced by a snap under the closing flash.",
+     "fix": "Start the C to S clip at about 5.4 s so it plays at its own speed and finishes before the 6.85 s flash."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 4.0,
+     "why": "The hit has weight: a white flash at 3.40 to 3.52 s, a camera push at 3.49 to 4.00 s, painted white bursts and the fish throwing its arms up with eyes shut and mouth open. But the numbers are not clean: in the trio the bursts sit on top of '33!' and '22', and SENSORY OVERLOAD!, two status pills and PARTY STAR! are all on screen at 4.00 s.",
+     "fix": "Offset each painted burst down so it sits on the monster's body below where its damage number pops."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-09 09:31",
+   "changed": "the arm-down clip from 5.4 s (no 3 s frozen V), the party lights as a coloured spotlight instead of a whole-screen tint, the star and PARTY STAR! moved clear of the combo banner",
+   "saw": "A brown leather couch appears behind the family, Tom hunches over a grey corded game controller playing it while coloured light pools flicker on the grass, then he throws his arms up cheering as a gold star with PARTY STAR! appears overhead and the fish monster flinches with its mouth open and takes 18 damage, and the couch slides away. Tom's poses: standing holding controller; hunched over controller; cheering arms raised.",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 7,
+    "L4": 6,
+    "L5": 6,
+    "L6": 6,
+    "L7": 8,
+    "L8": 5,
+    "L9": 8,
+    "L10": 5,
+    "L11": 6,
+    "L12": 6,
+    "L13": 6
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L4, L6, L8, L10, L11, L13 under the bar two rounds running with no gain (L2 6 then 6, L4 6 then 6, L6 6 then 6, L8 6 then 5, L10 6 then 5, L11 6 then 6, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.01,
+     "why": "A stranger reads 'Tom plays a video game in front of a couch, wins, and a star hurts the monster', which is close to the idea, but nothing says four-player or co-op: Grace, Rose and Deedee stand idle beside the couch with no controllers (Grace has her eyes closed at 0.49 and 4.01) and nobody sits on it. The controller is a grey corded NES-style pad, so 'Mario Party' does not read; only the gold star hints at it.",
+     "fix": "Have the three other family members react during the mash and payoff (a cheer pose or a controller in hand) so the couch reads as a shared game night, not a backdrop."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.4,
+     "why": "There is one payoff (gold star, PARTY STAR!, monster hit at 3.5 to 4.0 s) with about 1.5 s of room after, but the setup that should make it funny, the frantic button mashing, reads as a calm head-down hunch with a slight smile in every sampled frame from 1.99 to 3.40 s, so the win has no comic build.",
+     "fix": "Make the mash visibly frantic: alternate the B and B2 thumb pictures fast enough to see across the sampled frames, with the party lights speeding up, so the payoff answers a visible struggle."
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.99,
+     "why": "The move runs 7.05 s, the couch is in place by 0.49 s, the star and hit land at about 3.5 s and the couch is gone by 6.49 s, all near their seconds; the hunch starts a little late (still upright at 1.48 s) and beat 4 shows nothing new: the turn-order portraits at the top are in the same order at 4.99, 5.49 and 6.49 s as at 0.04 s.",
+     "fix": ""
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.99,
+     "why": "The mouth shows open at 0.99 s in the first pose and open in a grin at 4.01 and 4.51 s in the victory pose, closed in the hunch at 3.40 s and closed at 6.30 s, which fits the two takes, but the 'controller up' pose for the first take holds the pad at belly height, almost the same as the standing pose at 0.00 s, and the frames cannot show the mouth moving through every word.",
+     "fix": "Raise the controller to chest height with the elbows lifted in picture A so the first take is said in a pose clearly different from standing."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.4,
+     "why": "The standing face (confident smile) and the victory face (big open grin, happy eyes) read warmly at this size, but the hunch face has eyes down and a lopsided closed half-smile with no knit brows, which reads as a sly smirk rather than intense focus, and it is the face held longest in the setup.",
+     "fix": "Repaint picture B's face as brows drawn together, eyes on the controller, lips pressed flat (no smile), keeping everything else."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.49,
+     "why": "The three poses read (standing with controller, hunched playing, cheering with the pad held up and the other hand waving), the limbs look natural and it is the same Tom throughout, but the hunch looks identical at 1.99, 2.49 and 2.99 s (no visible thumb or shoulder motion for about 1.5 s), and the opening pose at 0.49 to 1.40 s barely differs from standing.",
+     "fix": "Play the B to B2 mash clip forward and back through the whole frenzy so the thumbs and shoulders visibly move in every sampled frame."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.4,
+     "why": "The couch stands about shoulder high on Tom and spans the whole family, the gold star is about chest-to-head size and the PARTY STAR! lettering is large and legible; the controller is a real holdable size in both hands and reads as a game pad in the sharp stills.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 3.99,
+     "why": "Hands hold the controller and the couch stands on the grass, but nothing travels from the star or Tom to the monsters: the bursts simply appear on them, a pink glow ball floats in the sky by the banner (trio 3.99 s, big 3.53 and 4.01 s) touching nothing, and in the trio fight only the two sprouts are hit while the fly swarm on the far left gets no burst, number or reaction.",
+     "fix": "Put the pink burst on the monsters' bodies instead of the sky, and add the fly swarm to the sweep so every monster in the row is hit in turn."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "The couch is drawn behind all four family members, the controller sits in front of Tom's torso with his fingers over it, and the star and PARTY STAR! are drawn in front of everything.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-trio-strip-2.jpg",
+     "second": 3.56,
+     "why": "During the camera push the exclamation mark of PARTY STAR! is cut by the right edge (trio 3.56 s) or touches it (big 4.01 s) and Deedee is cut in half at the right edge; the couch is parked behind the four people so most of its seat is covered, and it is cut by the right edge for about 1.1 s as it slides in and out.",
+     "fix": "Move the star and PARTY STAR! left so they stay whole inside the pushed-in view (or push in less on the family side)."
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.49,
+     "why": "The couch, star and lettering are painted and match the scene, but the party lights are flat coloured gradient pools on the grass (pink, yellow, green) that look code-drawn, the pink burst is a soft fuzzy glow ball rather than a painted burst, and the hit on the fish belly is a white lens-flare style sparkle.",
+     "fix": "Replace the coloured ground pools with painted light beams or confetti flashes, in the same painted look as the star."
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.53,
+     "why": "It starts and ends on the same standing pose (0.00 s and 6.30 s match) and the trio capture shows an in-between lowering pose at 5.99 s, but the change from the hunch (3.40 s) to the full arms-up victory pose (3.53 s) happens in about 0.13 s under a full-screen pale wash, which reads as a cut hidden by a flash rather than a pop.",
+     "fix": "Start the B to C victory clip about 0.4 s earlier so the rise into the cheer is seen before the star burst instead of under the wash."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.01,
+     "why": "The hit has weight: the camera pushes in, the fish throws its arms out with eyes shut and mouth wide, and 18 shows beside its mouth; but the top of the screen is crowded, with the SENSORY OVERLOAD banner butting into the star, the OVERLOAD and DAZZLED pills printed over the fish's hat, and in the trio the lower sprout's pills sit over the upper sprout's body.",
+     "fix": "Hold the SENSORY OVERLOAD banner and status pills until the star has settled (about 4.4 s) so the payoff and the number read alone first."
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-09 09:39",
+   "changed": "the mash as three quicker passes, faster and faster; the star and PARTY STAR! back in from the right edge",
+   "saw": "A brown leather couch slides in behind the family, Tom hunches over a grey corded game controller while coloured light glows on the grass, then a big gold star and PARTY STAR! pop up as he throws his arms up and the fish monster flinches under a white burst for 18 damage, and the couch slides away. Tom's poses: standing holding controller; hunched mashing buttons; arms up cheering; hand on head (6.00 s, eyes closed).",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 6,
+    "L4": 6,
+    "L5": 6,
+    "L6": 6,
+    "L7": 8,
+    "L8": 7,
+    "L9": 8,
+    "L10": 6,
+    "L11": 6,
+    "L12": 7,
+    "L13": 6
+   },
+   "lowest": 6,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L4, L5, L6, L11, L13 under the bar two rounds running with no gain (L1 6 then 6, L2 6 then 6, L4 6 then 6, L5 6 then 6, L6 6 then 6, L11 6 then 6, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "A stranger can say 'Tom plays a video game, wins, and the monster gets hit', which is close to the sheet, and the NES-style corded pad reads as a real controller. But nobody sits on the couch or holds a controller besides Tom, so the 'four-player co-op / challenge everyone' idea does not read, and nothing links the star to the fish: the hit is a white burst that appears on the fish with no rainbow and nothing travelling to it.",
+     "fix": "Launch the rainbow sweep from the gold star and let it arc onto each monster (and tint the burst rainbow), so the win visibly causes the hit."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "The payoff is clear: a giant gold star, PARTY STAR! and the arms-up pose at 3.48 s, the hit at 4.00 s, and room from 5.5 s. The setup is weak: from 2.01 to 3.00 Tom looks calmly down at the pad with near-identical frames and the 'lights' are a soft tint on the grass, not a frenzy; and at 4.00 a second banner, SENSORY OVERLOAD!, sits on top of the star and competes with PARTY STAR!.",
+     "fix": "Hold the SENSORY OVERLOAD! banner back until the star has faded (after 5.6 s) so PARTY STAR! is the only words at the payoff."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.51,
+     "why": "Most beats land near their seconds (couch in by 0.50, hunch by about 1.5, star at 3.43, burst at 4.00, couch out 5.5 to 6.3) and the move runs 7.03 s. Beat 4 has nothing on screen: the turn order portraits at the top are the same at 4.00, 5.51 and 6.00, so no family member visibly moves up; the party lights are already gone by 3.48 instead of fading at 5.4.",
+     "fix": "Show the turn-bar boost at 5.4 s: slide the slowest member's portrait forward in the top turn order with a short glow."
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.98,
+     "why": "The mouth is open at 0.98 s and again at 3.48 to 4.00 s in the victory pose, and closed during the hunch (1.51 to 3.00), so both takes appear to sit in their poses and the controller never covers the mouth. The first take is said with the controller at belt height, not brought up, and at 0.5 s frame spacing I cannot confirm the mouth moves from first word to last or that it starts by 0.3 s.",
+     "fix": "Play clip S to A so the controller is raised to chest height by 0.5 s, under the first take."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.0,
+     "why": "The victory face (3.48 to 5.40) is a warm, big grin that reads, and 0.98 is an excited open smile. The hunch face (sharp 1.40, strip 2.01 to 3.00) is eyes down and nearly half-lidded with a faint smile, not knit brows and pressed lips, so 'focus' barely reads; at 6.00 his eyes are fully closed with a hand on his head, which reads as a wince or headache, not a grin settling.",
+     "fix": "Re-time the C to S clip so the closed-eyes frames are skipped (start it later or play it faster through that stretch), landing on the open-eyed grin."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.0,
+     "why": "The hunch reads as playing a game and the arms-up pose reads as cheering, with natural limbs and the same Tom throughout. But the victory pose is frozen near pixel-identical from 4.00 to 5.51 (about 2 s with no movement), and the 6.00 transition pose (controller up by his head, other hand on his head, eyes closed) reads as scratching his head.",
+     "fix": "Hold the victory pose for about 1 s, then start the C to S clip at about 5.0 s so the pose is let go sooner."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.4,
+     "why": "The couch is about 0.8 of Tom's height and spans the whole family, the gold star is larger than Tom's head and torso, PARTY STAR! is large storybook lettering, and the controller is a holdable, slightly oversized pad that reads at this size.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "Both of Tom's hands are on the controller with its cord hanging, the couch stands on the grass with its legs just above the family's feet line behind them, and the star sits high over Tom. The burst pops on the monster rather than travelling to it, and in the trio fight the mosquito swarm at the back left gets no burst or number.",
+     "fix": ""
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 1.4,
+     "why": "The couch is drawn behind Tom, Grace, Rose and Deedee in every frame; the controller is in front of Tom's body in his hands; the star, words and bursts are drawn in front.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "During the camera push (3.48 to about 4.5 s) the couch's right end and Deedee are cut off by the right screen edge, the star's top point touches the top edge, and the SENSORY OVERLOAD! banner covers the star's left arm from 4.00 to 5.00. At 3.40 (sharp) the screen is washed white and the star is not yet visible. The couch entry and exit off the right edge are proper slides.",
+     "fix": "Centre the punch-in nearer the middle of the screen (or push in less) so the star, couch and family stay whole, and move the SENSORY OVERLOAD! banner off the star."
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-trio-strip-2.jpg",
+     "second": 3.5,
+     "why": "The couch, star, lettering and hit bursts are painted and in one look. The party lights are flat coloured tints (teal, yellow, purple, green) laid on the grass under the family with a straight, hard bottom edge, which reads as a code-drawn box of colour rather than painted light; a small stray glowing dot floats near the church at 3.40 (sharp).",
+     "fix": "Feather the bottom edge of the party-light tint (or replace it with a painted light pool) so no straight edge shows."
+    },
+    {
+     "id": "L12",
+     "score": 7,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.0,
+     "why": "It starts and ends on Tom standing with the controller low (0.03 and 6.50 to 7.00), the hunch to victory change between 3.00 and 3.48 shows no snap, and the couch slides out cleanly. The 6.00 in-between pose (eyes closed, hand on head) is an awkward stop on the way down, but no size pop or teleport is visible.",
+     "fix": ""
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 4.0,
+     "why": "The hit has a camera push, a white painted burst and a clear flinch on the fish, and in the big fight the 18 sits clear beside the burst. In the trio fight the 22 numbers are partly washed out by the white burst and stacked under the OVERLOAD and DAZZLED pills, and the burst is white rather than the rainbow the move is about.",
+     "fix": "Offset the damage number above or beside the burst so it clears both the burst and the status pills."
+    }
+   ]
+  }
+ ],
  "animatic": [
   {
    "round": 1,

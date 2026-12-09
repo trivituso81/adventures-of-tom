@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:controller_toss",
- "rev": 3,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "tom_controller",
@@ -73,7 +73,209 @@
     }
    }
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 4.0,
+   "parts": [
+    {
+     "id": "windup",
+     "clip": "tom_ct_windup",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.625,
+     "action": "A: a quick white flash and he steps out in front of the family with the red Joy-Con, drawing it back by his head for a sword slash (the slip clip's frames 0 to 8)."
+    },
+    {
+     "id": "slip",
+     "clip": "tom_ct_slip",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1806,
+     "marks": {
+      "release": {
+       "pic": 9
+      }
+     },
+     "action": "A to B: the whole sword swing on screen; the Joy-Con slips out of his hand at full reach (0.92 s) and the game draws it from the release."
+    },
+    {
+     "id": "hold",
+     "clip": "tom_ct_hold",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Oops! No wrist strap...",
+      "sec": 1.7,
+      "hold": 1.0,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true
+     },
+     "action": "B held for a second: the empty shocked follow-through, saying Oops! No wrist strap... (the mouth follows his voice)."
+    },
+    {
+     "id": "settle",
+     "clip": "tom_ct_settle",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.8056,
+     "action": "B to the standing pose from 2.20 s (critic round 2: the empty arm held too long), finishing the line as the arm comes down.",
+     "talk": {
+      "clip": "tom_ct_settle_talk",
+      "line": "tom|Oops! No wrist strap...",
+      "at": 1.2,
+      "sec": 1.7,
+      "toggle": 0.1
+     }
+    },
+    {
+     "id": "stand",
+     "clip": "tom_idle",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9833,
+     "cut": {
+      "n": 301,
+      "lo": 0,
+      "hi": 11,
+      "parts": [
+       {
+        "from": 0,
+        "to": 300,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "action": "He stands at ease on his idle video, walking back to his place."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.7
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "reach": [
+      28,
+      72
+     ]
+    },
+    "objects": {
+     "tom/joycon": {
+      "name": "Red Joy-Con",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "stage-tom-joycon",
+      "words": "the red Joy-Con of the clip, painted (studio-prop-joycon.png), leaves the hand at the clip size and grows in flight"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.1
+     },
+     {
+      "at": 0.0,
+      "do": "stepout",
+      "px": 90,
+      "in": 0.3
+     },
+     {
+      "at": 2.2,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.9
+     },
+     {
+      "at": 0.95,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "toss",
+      "at": 0.95,
+      "do": "fly",
+      "asset": "tom/joycon",
+      "from": "reach",
+      "to": "target",
+      "arc": 60,
+      "spin": 3,
+      "dur": 0.75,
+      "grow": [
+       0.48,
+       1.0
+      ]
+     },
+     {
+      "at": 1.2,
+      "do": "say",
+      "kind": "controller_toss"
+     },
+     {
+      "at": 1.68,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.7,
+      "dur": 0.35
+     },
+     {
+      "at": 1.7,
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 1.7,
+      "do": "foe",
+      "react": "knock",
+      "px": 14
+     },
+     {
+      "at": 1.7,
+      "do": "shake",
+      "dur": 0.22,
+      "amp": 8,
+      "curve": "jolt"
+     },
+     {
+      "at": 1.7,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 1.7,
+      "do": "fly",
+      "asset": "tom/joycon",
+      "from": "target",
+      "to": "screen_left",
+      "arc": 70,
+      "spin": 4,
+      "dur": 0.6
+     },
+     {
+      "at": 1.75,
+      "do": "status"
+     }
+    ]
+   }
+  }
  },
  "draft": null,
  "finished": null,

@@ -553,6 +553,22 @@
    "what": "Bria cut-out of cc-down (job 77), studio-gen run 48351147125",
    "endpoint": "bria-matte",
    "n": 1
+  },
+  {
+   "at": "2026-12-09T16:57Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.23,
+   "what": "Bria cut-out of cc-pop (job 78), studio-gen run 48353171355",
+   "endpoint": "bria-matte",
+   "n": 1
+  },
+  {
+   "at": "2026-12-09T16:57Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.23,
+   "what": "Bria cut-out of ho-up (job 79), studio-gen run 48353171355",
+   "endpoint": "bria-matte",
+   "n": 1
   }
  ]
 }

@@ -1,6 +1,397 @@
 {
  "move": "cartridge_blow",
- "rounds": [],
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-09 09:19",
+   "changed": "first real round: five cut-outs wired (the video's own smoke removed by the cut-out), the cough lip-synced, the cloud and PFFFFT drawn by the game",
+   "saw": "Tom steps forward holding a grey NES game cartridge, puffs his cheeks and blows into it, a big grey dust cloud with PFFFFT flies across and swallows the fish monster for damage, a little puff of dust then drifts onto Tom's face, and he stands with his eyes closed smiling before going back to his spot. Tom's poses in three words: 'cartridge at chest' (0.26 to 0.76 s), 'cheeks puffed blowing' (1.0 to 1.5 s), 'eyes-closed contented smile' (1.7 to 4.5 s), 'cartridge lowered, grinning' (4.74 to 4.99 s). Against the sheet: the first two and the last agree; the third does not (the sheet wants a dusty squint and a cough; the frames show a calm closed-eye smile and no cough).",
+   "scores": {
+    "L1": 7,
+    "L2": 6,
+    "L3": 6,
+    "L4": 5,
+    "L5": 5,
+    "L6": 6,
+    "L7": 8,
+    "L8": 4,
+    "L9": 8,
+    "L10": 8,
+    "L11": 5,
+    "L12": 6,
+    "L13": 5
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L8 under the bar two rounds running with no gain (L2 6 then 6, L3 6 then 6, L8 6 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The cartridge reads as a grey NES cartridge, upright, label to the viewer, and Tom's puffed cheeks over its top plus the cloud with PFFFFT on the monster say 'he blew dust out of an old game' in one look. The cough half (dust coming back at him) does not read: the puff just sits on his face.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.74,
+     "why": "Setup (the blow) and payoff (the cloud swallows the monster at about 1.2 s with PFFFFT and a camera push) are clear, with room after. But the payoff is muddied by the damage number jammed into the PFFFFT word, and the tag joke (dust drifts back, he coughs) fails: at 2.74 s the puff covers his whole face and no cough pose is ever seen.",
+     "fix": "Send the wisp past Tom's face above his eyes and fade it out by 2.5 s so the cough and line are seen, and move the damage number clear of PFFFFT."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The cloud arrives on the monster on time (about 1.23 s) and the move fills 5.03 s, but the big cloud is still fully on the monster at 2.10 s and only leaves at about 2.8 s, so it overlaps the wisp and the cough beat; in the big capture the cloud first shows mid-air at about 0.83 s, not on the blow. Tom then holds one closed-eye pose from about 2.0 to 4.5 s.",
+     "fix": "Fade the big cloud off the monster so it is gone by 2.1 s, before the wisp starts."
+    },
+    {
+     "id": "L4",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.74,
+     "why": "The line pose is right (cartridge at chest, mouth clear of it) and the mouth shows small openings around 3.0 to 4.0 s and is closed by 4.24 s. But at the line's start (2.5 to 2.74 s) the dust puff sits over his nose and mouth, so the first words come out of a cloud, and his eyes stay closed through the whole line.",
+     "fix": "Keep the wisp off his face from 2.4 s on (path above his head, faded by 2.5 s) so the mouth is visible from the first word."
+    },
+    {
+     "id": "L5",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The focused look at the cartridge (0 to 0.5 s) and the blowing face (puffed cheeks, eyes closed, 1.3 s) read well. From about 1.7 to 4.5 s the face is eyes fully closed with a soft closed-mouth smile, which reads pleased or sleepy, not dusty or coughing, and it is held for most of the move.",
+     "fix": "Repaint only the eyes of the lowered D still: eyes open, looking down at the cartridge, brows drawn slightly together (keep mouth and everything else pixel-locked)."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.3,
+     "why": "It is the same Tom in every frame and the holding and blowing poses read at once with natural arms. But the silhouette barely changes from 0.26 to 4.49 s: the cartridge stays at chest height the whole time and the only change for the cough beat is the head tipping and eyes closing, so there is no visible cough.",
+     "fix": "Add a small cough to the P to D clip (shoulders hunch and head jerks forward once) so the beat has a body action."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The cartridge is a little oversized but holdable in two hands and reads clearly. The cloud is comically big, about 0.8 of Tom tall, and covers the monster from hat to belly. The wisp near his face around 2.5 s is about the size of his head (roughly 0.2 of Tom), as planned; PFFFFT is large and legible.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.74,
+     "why": "Hands hold the cartridge and his mouth is right over its open top on the blow. But in the big capture the cloud first appears in mid-air at head height about a body-width in front of Tom (1.01 s), not out of the cartridge, and PFFFFT floats ahead by the monster's face, not on the cloud. The wisp then parks squarely over Tom's face at 2.74 s (2.51 s in the trio), the opposite of 'clear of his mouth'.",
+     "fix": "Anchor the cloud's first frame on the cartridge's top end (as the trio capture does at 0.74 s) and route the wisp above his head, fading before it reaches his face."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The cartridge is in front of his chest with his fingers wrapped on its sides; the cloud is drawn in front of the monster and above the family's heads; the wisp is drawn in front of Tom. Nothing sits on the wrong side.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The cloud, PFFFFT, the burst and the wisp are all whole on screen, none cut by an edge and none behind the monster plate, turn bar or family cards, each up long enough to read.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The cloud has a thin pink-magenta fringe all along its outline (clear on the zoom at 1.30 and 2.10 s), leftover keying colour, and it is drawn as grey pencil hatching that looks more sketched than painted next to the painted field. The hit burst is a plain white glare spot.",
+     "fix": "Re-cut the cloud picture with the pink edge removed (shrink its outline a couple of pixels or re-key it) and use the same picture for the wisp."
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.26,
+     "why": "Under the opening flash Tom jumps from his place in the family line (0.03 s, behind Grace and Rose) to a spot in front of them (0.26 s) with no visible step, and jumps back at 5.24 s. Between those the clips join without visible pops and the cartridge stays in his hands.",
+     "fix": "Play the move at Tom's own line spot, or slide him forward and back instead of jumping."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "The hit has a camera push (zoomed frame at 1.5 to 1.74 s), a white glare burst on the cloud and the monster's arms-up reaction. But the damage number is jammed against PFFFFT in every capture ('51PFFFFT' at 1.74 s, '76!PFFFFT' at 2.10 s, and in the trio only a '5' shows, the rest hidden behind the word), so neither reads cleanly.",
+     "fix": "Place the damage number below or to the left of the cloud, clear of the PFFFFT word."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-09 09:28",
+   "changed": "PFFFFT nearer Tom and clear of the number, the cloud small out of the cartridge and off the monster by 2.1 s, the wisp over his head, the cloud picture feathered, a slide out of the line",
+   "saw": "A man holding a small grey game cartridge at his chest purses his lips and puffs, a pencil-shaded dust cloud with the word PFFFFT rolls across the field and swallows the fish monster with a zoom-in, a white glow and a 51, the monster recoils with its mouth wide open, and the man just stands smiling with his eyes closed until he lowers the cartridge. Poses of Tom: cartridge at chin (0.00, under the flash); studying cartridge closely (0.24 to 0.6); puffing at air (0.7 to 1.3, cartridge still at chest); eyes-closed contented smile (2.0 to 4.5, same arms as before); standing holding cartridge (4.76 to 5.01).",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 6,
+    "L4": 6,
+    "L5": 6,
+    "L6": 4,
+    "L7": 7,
+    "L8": 3,
+    "L9": 8,
+    "L10": 8,
+    "L11": 5,
+    "L12": 5,
+    "L13": 7
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L6, L8, L11, L12 under the bar two rounds running with no gain (L2 6 then 6, L3 6 then 6, L6 6 then 4, L8 4 then 3, L11 5 then 5, L12 6 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "A stranger reads 'he puffs and a dust cloud flattens the monster', and the grey box with a ridged base and a rainbow label passes for an NES cartridge in the sharp stills. But at 1.30 s the cartridge sits at his chest with its top about half a head below his pursed lips, so nobody sees him blowing into the cartridge, and the cough beat (2.1 to 4.3 s) never reads: he just smiles with his eyes closed.",
+     "fix": "Use the P picture (cartridge raised so its open top end is at his lips) for 0.5 to 1.3 s, so the blow is visibly into the cartridge."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.27,
+     "why": "The payoff lands: at 1.27 s the cloud covers the monster from its hat to its feet and the camera pushes in by 1.51 s, with room after while the monster recoils at 2.01 s. The setup is weak because the blow is into the air above the cartridge, and the tag (the drift-back cough) does not land: the wisp floats a head-height above him and his face stays a calm eyes-closed smile.",
+     "fix": "Put the blow into the cartridge's top end (P picture), and swap the 2.5 s face to the mouth-open dusty still for the cough so the tag reads as a cough."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.76,
+     "why": "The move runs 5.03 s, PFFFFT pops at 0.72 s with the pucker, the cloud reaches the monster at 1.27 s and the wisp passes 2.26 to 2.6 s, all on time. But the settle starts late (he is still in the chest hold at 4.51 s and only stands at 4.76 s), the prop is still in his hands at 5.01 s with no closing flash, and the cartridge never rises to his mouth between 0.5 and 1.3 s, so the blow beat has no body action driving it.",
+     "fix": "Start the D-to-S clip at 4.3 s so he is standing by about 4.7 s, and let the 4.85 s flash take the cartridge before the last frame."
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.76,
+     "why": "A small mouth oval shows at 2.76, 3.51 and 3.74 s and the mouth is closed from 4.0 s, with the cartridge at chest height clear of his chin and no jitter of the prop. But there is no visible cough (no open mouth or head dip around 2.5 s), the openings are small and sparse, and the line is said in the same chest hold as the blow, with eyes shut and a smile, so the pose does not set up '1989 dust'.",
+     "fix": "Open the mouth wide for about 0.2 s at 2.5 s as the cough, then keep the syllable swaps; the mouth-open still already exists."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "0.50 s: eyes down on the cartridge, focused, reads well; 1.30 s: lips pursed, cheeks out, eyes gently closed, a clear blowing face. From 2.0 to 4.5 s his eyes stay fully closed with a soft smile for about 2.5 s, which reads as content or sleepy, not dust in the face or a cough.",
+     "fix": "Use the dusty-squint picture (eyes open or narrowed with brows down) for 2.1 to 4.3 s instead of the closed-eye smile."
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "From 0.24 to 4.51 s his arms and the cartridge stay in one place at chest height, about 4.3 s with only the face changing, longer than the 3.8 s that was already too long. The blow pose reads as 'puffing at air' because the cartridge is not raised to the mouth; limbs look natural and it is the same Tom throughout.",
+     "fix": "Play the R-to-P clip so the cartridge comes up to his lips for the blow and the P-to-D clip brings it down at 1.3 s; that also breaks the 4 s freeze."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The cloud is comically big, covering the whole monster from hat brim to tail at 1.3 s, and PFFFFT is large and legible. The cartridge is about a fifth of Tom's height, a holdable real size that reads in the sharp stills but looks like a phone in the strips; the wisp near Tom at 2.26 to 2.51 s is roughly a fifth of his height, small but readable as a little cloud.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "At the blow his pursed lips are a clear gap (about half a head) above the cartridge's top end, which is held upright at chest height, so he is not blowing into its open end. In the big capture the cloud is first seen mid-field at 1.01 s rather than leaving the cartridge (the trio does show a puff at the cartridge at 0.77 s), and the wisp at 2.51 s floats a head-height above his hair over the dock instead of past his face. He also slides about 140 px forward between 0.04 and 0.24 s instead of acting at his spot.",
+     "fix": "Raise the cartridge so its open top end touches his lips during the blow (the P picture), and lower the wisp's path to pass in front of his face at mouth height."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "The cartridge is in front of his chest with his fingers wrapped over its edges, the cloud is drawn in front of the monster, and PFFFFT sits over the background, never over a family member.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 8,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.27,
+     "why": "The cloud, PFFFFT, the burst and the 51 are whole and clear of the monster plate, the turn bar and the family cards; PFFFFT is on screen from 0.72 to about 1.5 s and fades out. Only Deedee, a person not a drawn thing, is cut by the right edge during the zoom at 1.51 to 1.81 s.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The cloud's right and lower edges carry a pink-magenta fringe, and a lavender band shows on the monster's belly just under it at 1.30 s. The cloud is drawn in grey pencil hatching, a sketchier look than the soft painted characters, and the 'dusty burst' reads as a white lens glow rather than a painted burst of dust.",
+     "fix": "Re-key the cloud picture's cut-out (shrink the matte one or two pixels) to remove the magenta fringe."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 5.01,
+     "why": "Under the opening flash at 0.04 s he is at his home spot holding the cartridge up at his chin; by 0.24 s he is about 140 px forward with it at his chest, a fast change of place and pose. The last frame at 5.01 s still shows him at the forward spot holding the cartridge low, with no closing flash, so the move does not end on the empty-handed standing idle and the prop must vanish after the move.",
+     "fix": "Make the 4.85 s flash fire and swap to the standing idle without the cartridge before 5.0 s."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.51,
+     "why": "The camera pushes in on the cloud-covered monster at 1.51 to 1.81 s, a white burst flares in the cloud, the 51 sits beside it cleanly in the big capture, and the monster recoils with its mouth wide open at 2.01 s. In the trio capture the 53 sits on top of the white glow at 1.53 s, and the burst is a white flare rather than dust.",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-09 09:39",
+   "changed": "the blow held until the cloud lands (1.3 s), the line finished while the cartridge comes down on a mouth-open copy of the settle, the wisp past his forehead",
+   "saw": "Tom blows into an old grey game cartridge, a grey dust cloud with PFFFFT on it rolls across the field and swallows the fish monster for 76, the monster flings its arms up and coughs with its mouth wide open, a small cloud floats over Tom's head while he smiles with his eyes closed and then talks, and he ends holding the cartridge low at his waist. Tom's poses: holds cartridge up (0.0 to 0.5 s); blows into cartridge (0.75 to 1.67 s); smiles, eyes closed (2.0 to 3.75 s); talks, cartridge low (4.27 to 5.25 s).",
+   "scores": {
+    "L1": 7,
+    "L2": 6,
+    "L3": 6,
+    "L4": 6,
+    "L5": 6,
+    "L6": 5,
+    "L7": 7,
+    "L8": 6,
+    "L9": 8,
+    "L10": 7,
+    "L11": 5,
+    "L12": 4,
+    "L13": 7
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L4, L5, L11, L12 under the bar two rounds running with no gain (L2 6 then 6, L3 6 then 6, L4 6 then 6, L5 6 then 6, L11 5 then 5, L12 5 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.23,
+     "why": "The grey cartridge with its ridged label reads as an old game cartridge, and the cloud with PFFFFT going from it onto the monster says 'blew the dust out at him' at once. The second half of the idea (the dust coming back makes Tom cough) does not read: Tom smiles with his eyes closed and the only cougher on screen is the monster.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.5,
+     "why": "The setup (blow at 0.75 s) and the payoff (the cloud swallows the monster at 1.23 s with a camera punch) are clear and get room. The tag fails: the small cloud passes above Tom's head (by the dock at 2.50 s, sitting on his hair at 2.75 s, on his head in trio 2.51 s) like a little rain cloud, and his face is a contented closed-eye smile, so there is no dust-in-the-face cough; the monster's open-mouth cough at 2.00 to 2.50 s takes the cough beat instead.",
+     "fix": "Lower the wisp's path to pass in front of his nose and eyes (clear of the mouth) and have it arrive on the D picture with a squeezed-eye cough face (mouth open on the cough) instead of the smile."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.0,
+     "why": "Blow, cloud release (0.69 s) and contact (1.24 s) sit on their seconds, and the move fills 5.03 s. After that it drifts: the wisp shows from about 2.25 to 2.95 s instead of 2.1 to 2.7 s, the mouth first opens at about 3.0 s instead of 2.5 s, Tom holds one chest-height pose with the same closed-eye smile from 2.0 to about 4.2 s, and the take-away flash planned at 4.85 s never shows (the cartridge is still in his hands at 5.00 and 5.25 s).",
+     "fix": "Start the wisp at 2.1 s and the cough and line at 2.5 s, and fire the end flash so the cartridge is gone before 5.0 s."
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.0,
+     "why": "The line is said in the lowered hold with the cartridge at his chest and the mouth clear (good), and the mouth shows open at 3.00, 3.75 and 4.00 s and closed at 3.25, 3.50 and 4.27 s, ending closed. But no open mouth shows between 2.0 and 2.75 s where the cough and the start of the line belong, and the mouth oval is small and hard to see at this size against the beard.",
+     "fix": "Begin the mouth swaps at 2.5 s with one wide cough-open frame first, then the syllables."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.1,
+     "why": "Two faces act well: eyes on the cartridge at 0.00 s and puffed cheeks with closed eyes at 1.30 s. The Dusted and Cough face is a relaxed closed-eye smile (sharp 2.10 s) that reads as pleased, not as dust in the eyes or a cough, and at 4.30 s he talks with his eyes almost shut; only at 4.75 to 5.25 s are his eyes open with a small smile.",
+     "fix": "Repaint the D still's eyes and brows as a dusty wince (eyes shut tight, brows pinched, the plain shape) so the cough beat has a face; leave the rest of the picture."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 4.3,
+     "why": "Each pose reads as its action (holds up, blows, holds at chest, holds low), with natural arms and both hands on the cartridge. But it is not the same Tom throughout: from about 4.4 s his plain navy T-shirt suddenly has a large NES controller patch on the chest (sharp 4.30 s, strip 4.50 to 5.25 s) that is absent at 0.00, 1.30 and 2.10 s, and the cartridge is held lower and looks larger in those frames.",
+     "fix": "Paste the plain shirt and the cartridge size from the D picture onto the S picture (a free region paste) so the last clip matches the rest."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.23,
+     "why": "The cloud is comically big, covering the whole monster from hat to fins; PFFFFT is about knee high on Tom and reads clearly; the cartridge is a holdable, slightly oversized real object. The wisp near Tom at 2.50 to 2.75 s is about a fifth of his height (roughly one and a half heads wide), small but readable as a little cloud, so the measured 0.34 does not show as too big on screen.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-trio-strip-3.jpg",
+     "second": 2.51,
+     "why": "Both hands hold the cartridge in every frame, it is upright with its open end at his lips on the blow (sharp 1.30 s), and the cloud travels from the cartridge (0.75 s) across the field (0.98 s) onto the monster (1.23 s). The wisp does not pass his face: it rides above his head and in the trio sits on top of his hair. Tom also leaves his spot: at 0.03 s he stands in front of Grace, by 0.20 s he is at a spot left of her, and he is still there at 5.25 s.",
+     "fix": "Move the wisp's path down to face height, passing in front of his eyes and nose."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The cartridge is in front of his body with his fingers over its front edges, the cloud is drawn in front of the monster, PFFFFT is in front of the cloud, and the wisp is drawn over his hair, not behind his head.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.77,
+     "why": "The cloud, PFFFFT, the number and the wisp are all whole, inside the screen and clear of the monster plate, family cards and turn bar while they matter; the wisp is on screen about 0.7 s, enough to see. The planned dusty burst is barely there: only a small white glint and ring inside the cloud at 1.67 to 1.77 s.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.3,
+     "why": "The cloud is a grey pencil-hatched painting that sits a little sketchier than the soft painted figures but holds together, and the words are storybook lettering. On the payoff frame the cloud has a pink-magenta fringe along its right side and lower right edge (sharp 1.30 s, also strip 1.23 s), and Tom's shirt changes design at about 4.4 s.",
+     "fix": "Clean the cloud picture's edge (remove the magenta spill and shave the fringe a pixel or two) and rebake it; the shirt is fixed under L6."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 5.25,
+     "why": "It starts on a white flash with the cartridge already in hand, and the blow and lowered poses join smoothly. The last join pops: between 4.27 and 4.50 s the shirt gains an NES patch and the cartridge jumps lower and bigger, and the move does not end on the standing idle: at 5.00 and 5.25 s he still holds the cartridge, with no flash taking it away, standing at the forward spot he slid to by 0.20 s.",
+     "fix": "Make the S picture match the D picture (same shirt, same cartridge size) and play the 0.1 s take-away flash at 4.85 s so the last frames show his empty-handed idle."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.77,
+     "why": "The hit has weight: the whole screen pushes in at 1.67 to 1.77 s (Deedee cut at the right edge), jolts at 2.00 s, and the monster flings its arms up with its mouth open. The number pops from a tiny 76 to a big '76!' inside the cloud, clear of PFFFFT; the painted burst is weak, only a small white glint, and at 2.25 s the fading 76 sits over the monster's open red mouth.",
+     "fix": ""
+    }
+   ]
+  }
+ ],
  "animatic": [
   {
    "round": 1,

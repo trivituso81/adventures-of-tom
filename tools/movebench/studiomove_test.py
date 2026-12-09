@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""movebench/studiomove_test.py (polishloop6h, card c-polishloop6): one test for a Gamer Geek studio assembly, driven by the table MOVES below
+(Controller Toss has its own, ct_test.py; Konami Code konami_test.py). For the move named on the command line:
+  S1 the parts in order with their clips, the schema passes, and their engine durations add to the move's seconds (each its planned seconds, 0.02 s);
+  S2 every part at home with pad 0; every sped part with no cut shows at least 8 pictures a second and none is faster than 4 times;
+  S3 the engine's own play (B3BENCH.golden): each video state starts on time, the hits at their seconds and none before, the line said on time,
+     the flashes and step-outs on time, no fault;
+  S4 the mouth: each lip sync part plays two pictures that differ only at the mouth (pixel-locked, rule E55); the line ends by the part after it;
+  S5 seams with no pop (outline overlap on the baked frames, 0.95, or 0.90 against the idle video, whose first picture carries a ground shadow);
+  S6 index.html loads the clips; the line is Tom's in data/lines.js; no animatic stand-in is left; every stage object has its picture;
+  S7 the clips' picture counts and lengths, and their sizes on disk and decoded (printed).
+Usage (repo root): python3 -I tools/movebench/studiomove_test.py cartridge_blow. Prints FAILS: [] when all pass."""
+import os, sys, re, json
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import golden, schema
+import numpy as np
+from PIL import Image
+from playwright.sync_api import sync_playwright
+MOVES = {
+    'cartridge_blow': {
+        'file': 'move-cartridge-blow.json', 'sec': 5.0, 'line': ('cartridge_blow', '1989 dust...', 2.5),
+        'order': [('up', 'tom_cb_up'), ('blow', 'tom_cb_blow'), ('puff', 'tom_cb_blow'), ('lower', 'tom_cb_lower'), ('cough', 'tom_cb_cough'), ('talk', 'tom_cb_cough'), ('settle', 'tom_cb_settle')],
+        'starts': [('cb up', 0.0), ('cb blow', 0.5), ('cb lower', 1.3), ('cb cough', 2.1), ('cb settle', 3.7)],
+        'hits': [1.3], 'flashes': [0.0, 4.93], 'stepouts': [(0.0, 70), (4.93, 0)], 'fly': [0.7, 2.0],
+        'seams': [('up end to the blow start', 'tom_cb_up', -1, 'tom_cb_blow', 0), ('the puff end to the lower start', 'tom_cb_blow', -1, 'tom_cb_lower', 0),
+                  ('the lower end to the cough', 'tom_cb_lower', -1, 'tom_cb_cough', 0), ('the cough to the settle start', 'tom_cb_cough', 0, 'tom_cb_settle', 0), ('the settle talk copy keeps the settle outline (first)', 'tom_cb_settle_talk', 0, 'tom_cb_settle', 0), ('the settle talk copy keeps the settle outline (last)', 'tom_cb_settle_talk', -1, 'tom_cb_settle', -1)],
+        'clips': [('tom_cb_settle_talk', 39, 1625), ('tom_cb_up', 28, 1167), ('tom_cb_blow', 39, 1625), ('tom_cb_lower', 39, 1625), ('tom_cb_cough', 2, 83), ('tom_cb_settle', 39, 1625)],
+        'lip': ['tom_cb_cough'], 'end_flash': True,
+    },
+    'four_player_couch_co_op': {
+        'file': 'move-four-player-couch-co-op.json', 'sec': 7.0, 'line': ('four_player_couch_co_op', "Mario Party! Let\\'s go!", 0.15), 'line2': ('couch_party_star', "I\\'m the Party Star!", 3.5),
+        'order': [('in', 'tom_cc_in'), ('hype', 'tom_cc_hype'), ('drop', 'tom_cc_drop'), ('mash1', 'tom_cc_mash'), ('mash2', 'tom_cc_mash'), ('mash3', 'tom_cc_mash'), ('pop', 'tom_cc_pop'), ('star', 'tom_cc_star'), ('out', 'tom_cc_out')],
+        'starts': [('cc in', 0.0), ('cc hype', 0.3), ('cc drop', 1.4), ('cc mash', 1.82), ('cc pop', 3.4), ('cc star', 3.7), ('cc out', 5.4)],
+        'hits': [3.5], 'flashes': [0.0, 3.4, 6.93],   # the 3.40 s flash hides the jump from the hunch into the V (cc-pop's frames 13 to 15 failed three times, batch-03.md)
+        'stepouts': [(0.0, 70), (6.93, 0)], 'fly': [],
+        'seams': [('in end to the hype', 'tom_cc_in', -1, 'tom_cc_hype', 0), ('hype to the drop start', 'tom_cc_hype', 0, 'tom_cc_drop', 0), ('drop end to the mash start', 'tom_cc_drop', -1, 'tom_cc_mash', 0),
+                  ('pop end (played backward: its frame 0) to the star', 'tom_cc_pop', 0, 'tom_cc_star', 0), ('star to the out start', 'tom_cc_star', 0, 'tom_cc_out', 0)],
+        'clips': [('tom_cc_in', 26, 1083), ('tom_cc_hype', 2, 83), ('tom_cc_drop', 39, 1625), ('tom_cc_mash', 39, 1625), ('tom_cc_pop', 13, 542), ('tom_cc_star', 2, 83), ('tom_cc_out', 39, 1625)],
+        'lip': ['tom_cc_hype', 'tom_cc_star'], 'end_flash': True,
+    },
+    'strategy_guide_bookmark': {
+        'file': 'move-strategy-guide-bookmark.json', 'sec': 5.0, 'line': ('strategy_guide_bookmark', 'Page forty-seven. Weak to... this!', 0.3),
+        'order': [('up', 'tom_sg_up'), ('read', 'tom_sg_read'), ('pivot', 'tom_sg_pivot'), ('this', 'tom_sg_this'), ('stow', 'tom_sg_stow')],
+        'starts': [('sg up', 0.0), ('sg read', 0.5), ('sg pivot', 2.2), ('sg this', 2.6), ('sg stow', 3.3)],
+        'hits': [2.6], 'flashes': [0.0, 2.6, 4.93], 'stepouts': [(0.0, 70), (4.93, 0)], 'fly': [],
+        'seams': [('up end to the read', 'tom_sg_up', -1, 'tom_sg_read', 0), ('read to the pivot start', 'tom_sg_read', 0, 'tom_sg_pivot', 0), ('pivot end to the this', 'tom_sg_pivot', -1, 'tom_sg_this', 0),
+                  ('this to the stow start', 'tom_sg_this', 0, 'tom_sg_stow', 0)],
+        'clips': [('tom_sg_up', 39, 1625), ('tom_sg_read', 2, 83), ('tom_sg_pivot', 38, 1583), ('tom_sg_this', 2, 83), ('tom_sg_stow', 39, 1625)],
+        'lip': ['tom_sg_read', 'tom_sg_this'], 'end_flash': True,
+    },
+}
+MV = sys.argv[1] if len(sys.argv) > 1 else 'cartridge_blow'; M = MOVES[MV]
+fails = []
+def check(m, c, extra=''):
+    print(('ok   ' if c else 'FAIL ') + m + ('' if c else '  ' + str(extra)[:400]), flush=True)
+    if not c: fails.append(m)
+ID = 'move:' + MV; TICK = .017
+spec = json.load(open(os.path.join(ROOT, 'data', 'moves', M['file']), encoding='utf-8'))
+A = spec['live']['assembly']; parts = A['parts']; steps = A['stage']['steps']; objs = A['stage']['objects']
+check('S1 the parts in order with their clips', [(p['id'], p['clip']) for p in parts] == M['order'], [(p['id'], p['clip']) for p in parts])
+E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
+check('S1 the assembly passes the move file schema', not E, E)
+CL = [c for c, n, d in M['clips']]
+with sync_playwright() as pw:
+    srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
+    g = pg.evaluate('(id)=>B3BENCH.golden(id)', ID)
+    P = pg.evaluate("""(id)=>{ const R=msStageRow0(id).alt,out=[];
+        for(const p of R.parts){ const base=BCLIPS[p.clip]; let V;
+          if(p.lipsync) V=b3cLip(base,p.lipsync,null); else { const cv=b3cCut(base,p.cut||null),rv=p.reverse?b3cRev(cv):cv; V=b3cSpeed(rv,p.speed); }
+          out.push({id:p.id,dur:V.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,n:V.n,pps:V.n/(V.dur/1000)}); }
+        return out; }""", ID)
+    PIC = pg.evaluate("""(ks)=>{ const o={}; for(const k of ks){ const c=BCLIPS[k]; o[k]={n:c.n,src:c.src,rects:c.rects,w:c.w,h:c.h,k:c.k}; } return o; }""", CL + ['tom_idle'])
+    br.close(); srv.shutdown()
+t = 0.0
+for p in P:
+    b = [q for q in parts if q['id'] == p['id']][0]['budget']; d = p['dur'] + p['pad']
+    check('S1 %s lasts its planned %.2f s (is %.3f)' % (p['id'], b, d), abs(d - b) <= .02, d); t += d
+check('S1 the parts add to %.2f s (is %.3f)' % (M['sec'], t), abs(t - M['sec']) <= .01, t)
+check('S2 every part at home with pad 0', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts))
+for p in parts:
+    if 'speed' in p and not p.get('cut'):
+        pp = [q for q in P if q['id'] == p['id']][0]
+        check('S2 %s at %.2fx shows %.0f pictures a second (8 or more) and is not over 4 times' % (p['id'], p['speed'], pp['pps']), p['speed'] <= 4 and pp['pps'] >= 8, (p['speed'], pp['pps']))
+segs = [(s['label'], s['a'] - TICK) for s in g['video']]
+for lab, want in M['starts']:
+    s = [x for x in segs if x[0].endswith(lab)]
+    check('S3 %s starts at %.2f s (is %s)' % (lab, want, ['%.3f' % x[1] for x in s]), s and abs(s[0][1] - want) <= .04, segs)
+hits = sorted(set(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'))   # a row move hits each monster on the same beat
+check('S3 the hits at %s s and none before' % M['hits'], len(hits) == len(M['hits']) and all(abs(a - b) <= .05 for a, b in zip(hits, M['hits'])), g['beats'])
+SS = [(s['do'], round(s['t'] - TICK, 2)) for s in g['stage']]
+kind, text, at = M['line']
+check('S3 the line is said at %.2f s' % at, any(d == 'say' and abs(b - at) <= .05 for d, b in SS), SS)
+if M.get('line2'):
+    k2, x2, a2 = M['line2']; check('S3 the second line is said at %.2f s' % a2, any(d == 'say' and abs(b - a2) <= .05 for d, b in SS), SS)
+    check("S6 the second line is Tom's in data/lines.js (%s)" % k2, "%s:['%s']" % (k2, x2) in open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read())
+for f in M['flashes']: check('S3 a white flash at %.2f s' % f, any(d == 'flash' and abs(b - f) <= .05 for d, b in SS), SS)
+for f in M['fly']: check('S3 a flight leaves at %.2f s' % f, any(d == 'fly' and abs(b - f) <= .05 for d, b in SS), SS)
+check('S3 the step-outs %s' % M['stepouts'], [(x['at'], x['px']) for x in steps if x['do'] == 'stepout'] == M['stepouts'])
+check('S3 no fault in the play', not g.get('faults'), g.get('faults'))
+def pics(cid):
+    c = PIC[cid]; im = Image.open(os.path.join(ROOT, c['src'].split('?')[0])).convert('RGBA'); out = []
+    for r in c['rects']:
+        x, y, w, h, ox, oy = r[:6]; cell = Image.new('RGBA', (900, 600)); cell.paste(im.crop((x, y, x + w, y + h)), (450 - c['w'] * c['k'] // 2 + ox, 560 - c['h'] * c['k'] + oy)); out.append(cell)   # middles and feet lined up
+    return out
+def mask(im): return np.asarray(im)[..., 3] > 127
+def iou(a, b): return float((a & b).sum()) / max(1, float((a | b).sum()))
+for cid in M['lip']:
+    H = pics(cid); h0, h1 = np.asarray(H[0]).astype(int), np.asarray(H[1]).astype(int)
+    d = (np.abs(h0[..., :3] - h1[..., :3]).sum(2) > 90) & (h0[..., 3] > 200) & (h1[..., 3] > 200); ys, xs = np.where(d)
+    fig = int(mask(H[0]).sum()); box = (np.percentile(ys, 98) - np.percentile(ys, 2) + 1) * (np.percentile(xs, 98) - np.percentile(xs, 2) + 1) if len(ys) else 0
+    check('S4 %s: the two pictures differ only at the mouth (%d pixels changed, 96 percent in a %d px box, %.1f percent of the figure)' % (cid, d.sum(), box, 100.0 * box / fig), 0 < box < 0.20 * fig, (d.sum(), box, fig))   # a shouted open mouth moves the jaw and chin too
+for i, p in enumerate(parts):
+    if p.get('lipsync'):
+        start = sum(q['budget'] for q in parts[:i]); end = start + p['budget']
+        later = any(q.get('lipsync', {}).get('line') == p['lipsync']['line'] or q.get('talk', {}).get('line') == p['lipsync']['line'] for q in parts[i + 1:])   # or carried on by a later part's mouth-open copy   # a line split over two held poses (the Guide's "this!") is checked on its last part
+        if not later: check('S4 the line of %s (%.1f s, %.2f s of it already said) ends by %.2f s' % (p['id'], p['lipsync']['sec'], p['lipsync'].get('skip', 0), end), p['lipsync']['sec'] - p['lipsync'].get('skip', 0) <= p['budget'] + 1e-6)
+        check('S4 the lip sync of %s names one of the move\'s lines' % p['id'], p['lipsync']['line'] in ['tom|' + text.replace("\\'", "'")] + (['tom|' + M['line2'][1].replace("\\'", "'")] if M.get('line2') else []), p['lipsync']['line'])
+if M.get('end_flash'):   # the last part ends holding the prop; a white flash at the very end takes it away (rule E58), so the cut to the idle is hidden by design
+    check('S5 a white flash covers the cut to the idle (at %.2f s or later)' % (M['sec'] - .1), any(d == 'flash' and b >= M['sec'] - .1 for d, b in SS), SS)
+for lab, a, ia, b, ib in M['seams'] + ([] if M.get('end_flash') else [('the last part to the standing idle', parts[-1]['clip'], -1, 'tom_idle', 0)]):
+    v = iou(mask(pics(a)[ia]), mask(pics(b)[ib])); need = .9 if b == 'tom_idle' else .95
+    check('S5 seam no pop: %s  overlap %.3f (%.2f or more)' % (lab, v, need), v >= need, v)
+idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+check('S6 index.html loads the clips', all(('data/clips/%s.js' % c) in idx for c in CL))
+lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
+check("S6 the line is Tom's in data/lines.js (%s)" % kind, "%s:['%s']" % (kind, text) in lines)
+check('S6 no animatic stand-in is left (no pose/ object or step)', not any(k.startswith('pose/') for k in objs) and not any(str(s.get('asset', '')).startswith('pose/') for s in steps))
+for k in objs:
+    f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js')
+    check('S6 the stage object %s has its picture' % k, os.path.exists(f) and ('data/stage/%s.js' % k.replace('/', '-')) in idx)
+def clip(cid):
+    js = open(os.path.join(ROOT, 'data', 'clips', cid + '.js'), encoding='utf-8').read()
+    return json.loads(re.search(r'bclipDefine\("%s",(\{.*\})\);' % cid, js).group(1))
+for cid, n, dur in M['clips']:
+    dd = clip(cid); check('S7 %s has %d pictures and runs %d ms' % (cid, n, dur), dd['n'] == n and len(dd['rects']) == n and abs(dd['dur'] - dur) <= 1, (dd['n'], dd['dur']))
+    kb = (os.path.getsize(os.path.join(ROOT, 'data', 'clips', cid + '.js')) + os.path.getsize(os.path.join(ROOT, 'art', 'clips', cid + '.webp'))) / 1024
+    iw, ih = Image.open(os.path.join(ROOT, 'art', 'clips', cid + '.webp')).size; mb = iw * ih * 4 / 1048576.0
+    print('size %s: %.0f KB on disk, %.1f MB decoded (packed picture %dx%d)' % (cid, kb, mb, iw, ih))
+    check('S7 %s is under 700 KB on disk and under 24 MB decoded' % cid, kb < 700 and mb < 24, (kb, mb))
+print('FAILS:', fails); sys.exit(1 if fails else 0)

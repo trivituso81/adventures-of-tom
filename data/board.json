@@ -18575,9 +18575,9 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Gamer Geek: beat sheets, then the polish loop",
-      "next": "Part shipped as polishloop6g: the 6 cut-outs are made (run from the chat, Tom 12-09); cut-outs 78 and 79 next, then wire Controller Toss, Cartridge Blow, the Guide and Couch Co-Op one at a time in this conversation; Hold On after c-pausehold1.",
+      "next": "Part shipped as polishloop6h: all of Gamer Geek but Hold On plays its new animation (BATTLE LAB > SOLO > Tom > REEL: GAMER GEEK); every critique loop ran to STOP. Next, in this conversation: Tom's reel notes, or the paid picture fixes if he says go; Hold On after c-pausehold1.",
       "created": "2026-12-05",
-      "changed": "2026-12-08",
+      "changed": "2026-12-09",
       "blocks": [],
       "chat": {
         "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
@@ -18716,6 +18716,10 @@
         {
           "d": "2026-12-09",
           "t": "Tom 08:34: \"I don't want to go to the board to tap anything anymore for this vibe\"; asked in chat he chose \"Yes, for all of Gamer Geek\". polishloop6g: the session ran t-polish6-cut2's two steps itself (runs 48351076757 and 48351147125, $1.64). Alert: Controller Toss $2.18, Couch Co-Op $2.39. cc-pop and ho-up rev 3 failed (third fail each): their clean end frames are used behind a flash, cut-outs jobs 78 and 79."
+        },
+        {
+          "d": "2026-12-09",
+          "t": "polishloop6h: Controller Toss, Cartridge Blow, the Strategy Guide (new move file) and Couch Co-Op (new move file) wired from their cut-outs, each with its own test; critique to STOP: Controller Toss 4 rounds (5 of 13, lowest 4), Cartridge Blow 3 (5 of 13, lowest 4), the Guide 2 (4 of 13, lowest 4), Couch Co-Op 3 (4 of 13, lowest 6). What is left is in the pictures (paid repaints) or Tom's eye on the reel. Paid this build: cut-outs 78 and 79 ($0.46). Hold On still waits on c-pausehold1."
         }
       ],
       "prompt": {

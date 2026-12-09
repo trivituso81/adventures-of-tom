@@ -1,0 +1,476 @@
+{
+ "v": 1,
+ "id": "move:four_player_couch_co_op",
+ "rev": 3,
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 7.0,
+   "contact": {
+    "sec": 3.5
+   },
+   "impactMs": 3500,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "in",
+     "clip": "tom_cc_in",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.61,
+     "action": "A quick white flash and he brings the game controller up in both hands (rule E58)."
+    },
+    {
+     "id": "hype",
+     "clip": "tom_cc_hype",
+     "budget": 1.1,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Mario Party! Let's go!",
+      "sec": 1.15,
+      "hold": 1.1,
+      "toggle": 0.1,
+      "skip": 0.15,
+      "trim": true
+     },
+     "action": "A held: Mario Party! Let's go! (the mouth follows his voice)."
+    },
+    {
+     "id": "drop",
+     "clip": "tom_cc_drop",
+     "budget": 0.42,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.869,
+     "action": "A to B: he drops into the hunch over the controller."
+    },
+    {
+     "id": "mash1",
+     "clip": "tom_cc_mash",
+     "budget": 0.62,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.621,
+     "action": "B to B2: thumbs mashing, leaning in."
+    },
+    {
+     "id": "mash2",
+     "clip": "tom_cc_mash",
+     "budget": 0.52,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.125,
+     "reverse": true,
+     "action": "B2 back to B, faster."
+    },
+    {
+     "id": "mash3",
+     "clip": "tom_cc_mash",
+     "budget": 0.44,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.693,
+     "action": "B to B2 again, faster still: the frenzy (critic round 2: the mash looked like one calm hunch)."
+    },
+    {
+     "id": "pop",
+     "clip": "tom_cc_pop",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.8067,
+     "reverse": true,
+     "action": "Into C, the victory V, behind the white flash of the Party Star burst (the clip's clean last frames, played backward)."
+    },
+    {
+     "id": "star",
+     "clip": "tom_cc_star",
+     "budget": 1.7,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|I'm the Party Star!",
+      "sec": 1.4,
+      "hold": 1.7,
+      "toggle": 0.1,
+      "skip": 0.2,
+      "trim": true
+     },
+     "action": "C held: I'm the Party Star! (the mouth follows his voice, then closed), until 5.40 s."
+    },
+    {
+     "id": "out",
+     "clip": "tom_cc_out",
+     "budget": 1.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0156,
+     "action": "C to his standing pose from 5.40 s (critic round 1: the victory held 3.4 s), the controller low; the closing white flash takes it away."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     3.5
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "pad": [
+      8,
+      58
+     ],
+     "star": [
+      10,
+      150
+     ],
+     "starword": [
+      10,
+      112
+     ],
+     "conf_l": [
+      110,
+      140
+     ],
+     "conf_r": [
+      -20,
+      140
+     ]
+    },
+    "objects": {
+     "tom/couch": {
+      "name": "Leather couch",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.8
+      },
+      "words": "a long modern brown leather couch with clean mid-century lines",
+      "entry": "stage-tom-couch"
+     },
+     "tom/partystar": {
+      "name": "Party Star",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.7
+      },
+      "words": "a giant shining gold star",
+      "entry": "stage-tom-partystar"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.1
+     },
+     {
+      "at": 0.0,
+      "do": "stepout",
+      "px": 70,
+      "in": 0.05
+     },
+     {
+      "at": 6.93,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.05
+     },
+     {
+      "at": 0.15,
+      "do": "say",
+      "kind": "four_player_couch_co_op"
+     },
+     {
+      "at": 3.5,
+      "do": "say",
+      "kind": "couch_party_star"
+     },
+     {
+      "at": 3.4,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.1
+     },
+     {
+      "id": "couch",
+      "at": 0.0,
+      "do": "roll",
+      "asset": "tom/couch",
+      "rest": [
+       22,
+       10
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": -300,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.4,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 5.4,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 6.2,
+        "x": -300,
+        "y": 0,
+        "a": 1,
+        "ease": "in"
+       }
+      ],
+      "home": true
+     },
+     {
+      "at": 0.4,
+      "do": "shake",
+      "dur": 0.12,
+      "amp": 2,
+      "curve": "jolt"
+     },
+     {
+      "at": 0.4,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 1.4,
+      "do": "dim",
+      "amount": 0.25,
+      "in": 0.3
+     },
+     {
+      "at": 1.6,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "255,79,216",
+      "wide": true
+     },
+     {
+      "at": 1.95,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "64,200,255",
+      "wide": true
+     },
+     {
+      "at": 2.25,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "255,225,74",
+      "wide": true
+     },
+     {
+      "at": 2.5,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "125,255,106",
+      "wide": true
+     },
+     {
+      "at": 2.7,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "255,122,60",
+      "wide": true
+     },
+     {
+      "at": 2.88,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "176,123,255",
+      "wide": true
+     },
+     {
+      "at": 3.03,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "255,79,216",
+      "wide": true
+     },
+     {
+      "at": 3.15,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "64,200,255",
+      "wide": true
+     },
+     {
+      "at": 3.25,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "255,225,74",
+      "wide": true
+     },
+     {
+      "at": 3.33,
+      "do": "spot",
+      "amount": 0.55,
+      "in": 0.05,
+      "rgb": "125,255,106",
+      "wide": true
+     },
+     {
+      "at": 3.4,
+      "do": "pop",
+      "asset": "tom/partystar",
+      "on": "star",
+      "hold": 2.2,
+      "grow": [
+       1.25,
+       1.0
+      ]
+     },
+     {
+      "at": 3.4,
+      "do": "words",
+      "text": "PARTY STAR!",
+      "where": "starword",
+      "size": 2.6,
+      "hold": 2.2,
+      "style": "story",
+      "color": "#ffd84a"
+     },
+     {
+      "at": 3.4,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "conf_l",
+      "h": 0.7,
+      "dur": 1.0,
+      "tint": "#ff5fd2"
+     },
+     {
+      "at": 3.45,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "conf_r",
+      "h": 0.7,
+      "dur": 0.95,
+      "tint": "#5fd2ff"
+     },
+     {
+      "at": 3.4,
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "targets",
+      "in": 0.08,
+      "hold": 0.3,
+      "out": 0.4
+     },
+     {
+      "at": 3.5,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.7,
+      "dur": 0.8,
+      "tint": "#ff7ad9"
+     },
+     {
+      "at": 3.6,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.7,
+      "dur": 0.8,
+      "tint": "#7ad9ff"
+     },
+     {
+      "at": 3.7,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_target",
+      "h": 0.7,
+      "dur": 0.8,
+      "tint": "#ffe27a"
+     },
+     {
+      "at": 3.5,
+      "do": "shake",
+      "dur": 1.0,
+      "amp": 5,
+      "curve": "rumble"
+     },
+     {
+      "at": 3.5,
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 3.5,
+      "do": "foe",
+      "react": "knock",
+      "px": 12
+     },
+     {
+      "at": 3.5,
+      "do": "sfx",
+      "sfx": "fanfare"
+     },
+     {
+      "at": 5.4,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.4
+     },
+     {
+      "at": 5.4,
+      "do": "status"
+     },
+     {
+      "at": 6.93,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.1
+     },
+     {
+      "at": 3.4,
+      "do": "spot",
+      "amount": 0,
+      "out": 0.15
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": []
+}

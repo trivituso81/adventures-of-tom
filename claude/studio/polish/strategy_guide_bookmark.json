@@ -1,6 +1,267 @@
 {
  "move": "strategy_guide_bookmark",
- "rounds": [],
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-09 09:31",
+   "changed": "first real round: five cut-outs wired, the line lip-synced over two held poses, the reveal kept in the reading pose with a yellow flash, glare and camera punch",
+   "saw": "Tom pops in front of Grace and reads aloud from an open game guide while the fish monster waits; then, with no move from Tom but a grin, a screen-wide yellow flash and a thin green-yellow zap streak hit the monster's mouth for 25, the camera pushes in, the monster flings its arms up and is DAZZLED, and Tom shuts the guide and stands. Poses: 'guide tucked, standing' (0.00, 4.49), 'reads open guide' (0.24 to 3.99, the same pose throughout, only the face changes), 'shuts guide, lowering' (4.24).",
+   "scores": {
+    "L1": 5,
+    "L2": 5,
+    "L3": 6,
+    "L4": 7,
+    "L5": 6,
+    "L6": 4,
+    "L7": 6,
+    "L8": 3,
+    "L9": 8,
+    "L10": 6,
+    "L11": 7,
+    "L12": 4,
+    "L13": 6
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L8 under the bar two rounds running with no gain (L8 3 then 3). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.74,
+     "why": "The guide reads as a game strategy guide (open pages with game screenshots and coloured sticky tabs, a game-art cover when shut) and the reading half reads at once. But at the payoff nothing leaves the book: the streak sits on the monster's own body running from its back hair to its mouth, and in the trio fight it looks like a yellow lightning zap, so a stranger sees 'Tom reads, then the monster gets zapped', not 'the page's glare dazzles it'. No highlighted or glowing page is ever visible on the book.",
+     "fix": "Start the glare at the open pages and run it to the monster's face, and tint the open page highlighter yellow for 2.6 to 3.3 s so the light visibly comes from the book."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.6,
+     "why": "The setup (reading like homework, a closed-mouth pause at 2.20) is clear, the payoff lands at 2.6 with a yellow screen wash and the monster reacts big, and there is room after (monster reels and frowns until 3.9). But Tom's body does nothing on 'this!': he is in the exact reading pose with only a side glance and a smile, so the punchline has no gesture and the hit looks disconnected from him.",
+     "fix": "Give 'this!' a body beat inside the kept reading orientation: a short clip where he thrusts the open guide a little toward the monster on 2.6 s and settles back, with the glare starting from that thrust."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.49,
+     "why": "Length is 5.03 s for a 5 s Skill and the reading, payoff (glare 2.66 to 3.26) and stow (4.0 to 4.5) start near their seconds. The pivot beat 2.2 to 2.6 shows no body change at all (2.24 and 2.49 are the same pose), and the glare starts with no action driving it. 4.5 to 5.0 is Tom standing still with the guide.",
+     "fix": "Put a body action on 2.5 to 2.6 (the guide pushed out toward the monster) and start the glare on that action's full-reach frame."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "At 0.50 the mouth is open in the reading pose with the finger on the page and the book at chest height, clear of the chin; at 2.20 the mouth is closed for the pause; at 2.74 and 2.99 it is a big open grin; by 3.24 a closed smile. Syllable-by-syllable swaps between 0.5 and 2.0 cannot be confirmed from the 0.25 s samples.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "The reading face (sharp 0.50: brows up, mouth open, eyes on the page) and the 2.74 open grin are warm and read. But the standing pose at 0.00 has both eyes fully closed, the stow frame at 4.24 has eyes closed again, and the held face at 2.60 and 3.90 is a closed-lip half smile with a sideways glance that reads sly rather than joyful and earnest.",
+     "fix": "Use an eyes-open standing picture for the start and stow frames, and make the held face after 'this!' the open warm smile (like 2.74) instead of the closed-lip half smile."
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.49,
+     "why": "The reading pose reads at once (open guide on the forearm, finger on the page, natural arms) and it is the same Tom throughout. But he is frozen in that one pose from 0.24 to 3.99, about 3.7 s, through the setup, the payoff and the room after; only the face changes.",
+     "fix": "Add one short clip in the middle (the guide pushed out toward the monster on 'this!' and back) so the reading pose is broken at the payoff."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.74,
+     "why": "The guide is a real magazine-sized book held in the hands, and its screenshots and tabs read. The glare, though measured 149 px tall, shows as a thin streak about as wide as the lure, lying across the monster's side; for the move's payoff it is small and easy to miss next to the 25.",
+     "fix": "Draw the glare wider (a fan or burst covering the monster's face and upper body) rather than a thin streak."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.74,
+     "why": "The hands touch the guide (forearm under it, fingertip on the page). The glare does not travel from the book: it appears on the far side of the monster, from its back hairline down to its mouth, so it comes from the wrong side and from nowhere; there is no light between the page and the monster at any sampled frame. Tom also ends the move parked in front of Grace at the strike spot.",
+     "fix": "Anchor the glare's start to the open pages (Tom's hand point) and its end to the monster's face, so it crosses the gap from right to left."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "The open guide is in front of his chest with the pointing finger over the page and the holding forearm under it; the shut guide at 4.49 is tucked in front of his hip. The glare is drawn over the monster. Nothing covers Grace.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.74,
+     "why": "The glare, the 25 and the DAZZLED pill are whole and clear of the panels. But the end flash that should take the guide away is not seen in any frame and the guide is still in his hand at the last frame of the move; the open page's glow named on the sheet never shows.",
+     "fix": "Make sure the 4.85 s flash plays and the guide is gone on the frame after it."
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.6,
+     "why": "Tom's cut-out is clean with no halo, the streak is a painted effect, DAZZLED is a status pill, and the number is storybook lettering. The yellow full-screen wash at 2.60 is a flat tint but brief. The streak's green-yellow forked look reads as electricity more than light from a page.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.24,
+     "why": "At 0.03 Tom is in his home spot behind Grace under the white flash; at 0.24 he is already at the spot in front of Grace in the full reading pose, so he pops forward and the guide coming up and opening is never seen. The stow (4.24 to 4.49) joins cleanly to the standing pose, but the move ends with him still at the forward spot holding the guide.",
+     "fix": "Slide him to the spot instead of popping (or play the move at his home spot), and let the guide-up clip play visibly after the flash so the reading pose peaks at about 0.5 s."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 2.99,
+     "why": "The hit has a yellow screen flash at 2.60, a clear camera push-in at 2.74 to 2.99 and a big monster reaction (arms flung up, eyes shut, mouth wide). But the 25 sits on the end of the streak and over the lure at the monster's mouth, overlapping the effect, and in the sharp still at 2.60 the number is tiny and washed out by the yellow tint.",
+     "fix": "Place the damage number above the monster's head, clear of the glare, and start it after the flash wash fades."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-09 09:40",
+   "changed": "the glare starts on the open page and then lands on the monster, the guide comes down from 3.3 s (no 3.7 s frozen pose), a slide out of the line",
+   "saw": "Tom, behind a white flash, appears holding a green-covered book, opens it and reads it aloud with a finger on the page, glances sideways at the fish monster with a closed-mouth smirk, a yellow-green sparkle crackles on the page and on the monster's mouth as the camera pushes in and a 25 pops, the monster gasps and throws its arms out with its eyes shut (DAZZLED), and Tom shuts the book and stands holding it at his hip. Tom's poses: 0.00 'book shut, standing'; 0.27-3.5 'reading, finger jabbing'; 2.5-3.0 'sidelong smirk, reading' (head turn only); 3.75-4.0 'shutting book, eyes-closed'; 4.27-5.0 'standing, book hip'.",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 6,
+    "L4": 6,
+    "L5": 5,
+    "L6": 6,
+    "L7": 7,
+    "L8": 5,
+    "L9": 8,
+    "L10": 7,
+    "L11": 7,
+    "L12": 4,
+    "L13": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L5, L12, L13 under the bar two rounds running with no gain (L2 5 then 5, L3 6 then 6, L5 6 then 5, L12 4 then 4, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.8,
+     "why": "The book reads as a glossy guide (colour screenshots, sticky tabs, game-art cover) and the monster clearly gets dazzled, but nothing joins the two: at 2.80 there is a small sparkle on the page and a separate glow dot at the monster's mouth with empty grass between, so a stranger says 'Tom reads and the fish gets zapped' without seeing the page cause it.",
+     "fix": "Make the razzle-arc visibly start on the open page and sweep across to the monster's face in the first 0.15 s (one continuous streak from page to mouth), so the page is seen to cause the dazzle."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.6,
+     "why": "Setup (2.3 s of reading) is clear and the payoff has room after it (3.0 to 5.0), but the payoff moment itself has no gesture change: at 2.60 Tom is in the same reading pose as at 0.50, only his eyes slide toward the monster with a closed-lip smirk, so 'this!' lands on a sparkle, not on a visible action.",
+     "fix": "On this! swap to a payoff still within the reading pose: book lifted a few inches toward the monster with the page tipped further toward the viewer and the big open grin, held 2.6 to 3.3."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.27,
+     "why": "The move fills 5.03 s and the glare starts at 2.59, but the 0 to 0.5 'guide up' beat is gone: at 0.03 he holds the shut book at his chest and by 0.27 he is already fully in the open reading pose; the stow starts on time at 3.75 but the 4.85 flash never happens (book still in hand at 5.00).",
+     "fix": "Let the S-to-A clip play across 0.05 to 0.5 so the book is seen coming up and opening, and add the 0.1 s flash at 4.85 that takes the book away."
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 2.2,
+     "why": "The mouth is open on the reading still at 0.50 and the book sits at chest height clear of the chin; but at 2.20, the pause, the mouth is still open, and in the big capture the payoff face at 2.60 to 3.00 is a closed-lip smirk instead of the open grin (the trio capture does show an open grin at 2.76), so the mouth timing differs between fights. Mouth ends closed from 4.27.",
+     "fix": "Close the mouth from 2.15 to 2.6 and put the open-grin still on exactly 2.6 in every fight (check the swap is keyed to the line, not to the clip clock)."
+    },
+    {
+     "id": "L5",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.9,
+     "why": "Reading face reads (eyes on page, mouth open, leaning in), but the payoff face at 2.60 is eyes slid sideways with a closed-lip half smirk, which reads sly and smug rather than joyful, and from 3.75 to 4.00 his eyes are fully shut and head bowed while he closes the book (also eyes shut at 0.00).",
+     "fix": "Use the reveal still's warm open grin with eyes open on the monster from 2.6, and re-pick the stow clip's frames (or its end picture) so his eyes stay open while he shuts the book."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.57,
+     "why": "The reading pose reads at once (guide cradled on the watch forearm, other finger on the page), limbs are natural and it is the same Tom throughout; but he stays in that one pose with no body change from 0.27 to 3.75, about 3.5 s, with only a head turn at 2.5.",
+     "fix": "Break the hold with the payoff still at 2.6 (book lifted toward the monster) so the reading pose lasts 0.3 to 2.6 only."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "The guide is magazine-sized in his hands, about a quarter of his height wide, with screenshot pages and coloured tabs readable at this size; the glare is 140 px tall but drawn as thin crackle lines, which still read.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.0,
+     "why": "Hands touch the book well (spine on the forearm, fingertip on the page). But the glare does not travel: sparkles on the page and a crackle at the monster's mouth with nothing between; and at 3.00 the 25 sits right on the crackle and over the monster's gasping mouth instead of clear of it.",
+     "fix": "Draw the arc as one stroke from the page to the monster's face, and move the damage number up and right of the monster's head so it clears the crackle and the mouth."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.5,
+     "why": "The book is in front of his chest with the forearm under it and the jabbing hand over the page; the closed book at 4.27 to 5.00 is in front of his near hip; the glare is drawn in front of the monster. Nothing covers Grace or the others.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.0,
+     "why": "The glare shows 2.59 to 3.47, whole and clear of every panel; the book stays whole on screen. During the camera push at 3.00 the DAZZLED pill is half hidden behind the monster's hat ('DAZZLE' cut) and in the trio at 2.76 it is faint; it reads cleanly from 3.25.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.6,
+     "why": "Book, people and effect are painted with no code shapes, boxes or halos on Tom or the book; the glare is a painted yellow-green lightning crackle, which reads more as electricity than highlighter glare but keeps one look.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 5.0,
+     "why": "At 0.00 Tom stands at his home spot beside Grace and by 0.27 he is about 100 px further left already in the reading pose, with only the white flash frame between; at 5.00, the last frame, he is still at that forward spot holding the shut book, with no closing flash in either capture, so the book must vanish or he must snap home after the move. The monster also snaps from arms-out, eyes-shut (4.00) to idle with the lure across its chest (4.27).",
+     "fix": "Add the 0.1 s flash at 4.85 that removes the book, and return him to his home spot (slide) inside the 5 s; give the S-to-A clip its full 0.45 s so the start is seen."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.8,
+     "why": "The hit has weight: at 2.80 the camera has pushed in (monster and Tom larger), a crackle bursts at the monster's mouth, 25 pops and the monster gasps, then reels with arms out and the DAZZLED pill. But the 25 is placed on the monster's open mouth, covering the reaction face, and touches the crackle at 3.00.",
+     "fix": "Offset the damage number above and right of the monster's head so the gasp and the crackle stay clear."
+    }
+   ]
+  }
+ ],
  "animatic": [
   {
    "round": 1,

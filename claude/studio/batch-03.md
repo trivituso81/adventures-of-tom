@@ -556,3 +556,24 @@ Every try of the two clips that failed three times (the three-fails rule):
 | ho-up | rev 1 | free hand comes up over the handheld, motion words | critic 5: the free arm swung out wide like a wave | one change to the words (straight up, close to the body) |
 | ho-up | rev 2 | the same with "close to his chest" | critic 3: it still waved out wide (same miss twice, stop-loss) | new method: make it in reverse (a lowering arm) and play it backward |
 | ho-up | rev 3 | made in reverse from ho-A to ho-S | critic 3: the arm still swings out wide (sources 12 to 6) | free: play only sources 6 to 0 (the hand settling flat over the top) after a cut under the PAUSED flash, as the slam does; no fourth paid try |
+
+## The four moves wired, and their critique rounds (polishloop6h, 2026-12-09)
+
+All free after the last two cut-outs (jobs 78 and 79, $0.46). Frame picks: tools/clip-bake/ct_frames.py, cb_frames.py, sg_frames.py, cc_frames.py; mouths: mouthpaste.py.
+
+| Move | Round | Lowest | What changed | What still failed |
+|---|---|---|---|---|
+| Controller Toss | 1 | 3 | first real round | his arms land on Grace; no swing on screen; a generic pad flies |
+| Controller Toss | 2 | 4 | steps out of the line; the whole swing; the painted Joy-Con | the Joy-Con starts at his belly; the arm held 2 s |
+| Controller Toss | 3 | 5 | arm comes down at 2.2 s, finishing the line on a mouth-open settle | the Joy-Con still at his belly (the `hand` point was the old clip's) |
+| Controller Toss | 4 | 4 | the Joy-Con leaves his real hand (`reach`); slide out; full burst | STOP. Wind-up picture reads as a throw; no embarrassed face; burst faint |
+| Cartridge Blow | 1 | 4 | first real round | cloud from mid-air; number on PFFFFT; wisp on his face; magenta fringe |
+| Cartridge Blow | 2 | 3 | PFFFFT and wisp moved, cloud small at the cartridge, feathered | blow too short to see; one frozen chest hold |
+| Cartridge Blow | 3 | 4 | blow held to 1.3 s; line finished on a mouth-open settle | STOP. Eyes shut in a calm smile (pictures D); shirt changes in the settle (pictures R, P, D lack the controller tee) |
+| Couch Co-Op | 1 | 5 | first real round | V held 3.4 s; party lights a flat tint; star under the combo banner |
+| Couch Co-Op | 2 | 5 | arms down from 5.4 s; spotlight lights; star moved right | star cut at the right edge; the mash looks calm |
+| Couch Co-Op | 3 | 6 | three quicker mash passes; star back in | STOP. Controller at his belt for the first line (picture A); the combo banner still meets the star |
+| Strategy Guide | 1 | 3 | first real round | glare starts on the monster, not the page; one pose 3.7 s |
+| Strategy Guide | 2 | 4 | glare starts on the page; stow from 3.3 s | STOP. No gesture on "this!"; the glare does not cross the gap |
+
+What is left on all four is in their pictures (a paid repaint and the clip remade), or is Tom's to judge on the reel.

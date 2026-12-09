@@ -1,0 +1,199 @@
+{
+ "v": 1,
+ "id": "move:strategy_guide_bookmark",
+ "rev": 2,
+ "live": {
+  "body": {
+   "motion": "cast"
+  },
+  "timing": {
+   "budget": 5.0,
+   "contact": {
+    "sec": 2.6
+   },
+   "impactMs": 2600,
+   "hitStop": 3
+  },
+  "stage": {
+   "steps": []
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "up",
+     "clip": "tom_sg_up",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.25,
+     "action": "A quick white flash and he holds the thick strategy guide; it comes up and snaps open across his wristwatch arm (rule E58)."
+    },
+    {
+     "id": "read",
+     "clip": "tom_sg_read",
+     "budget": 1.7,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Page forty-seven. Weak to... this!",
+      "sec": 2.6,
+      "hold": 1.7,
+      "toggle": 0.1,
+      "skip": 0.2,
+      "trim": true
+     },
+     "action": "A held: finger jabbing the page, he reads Page forty-seven. Weak to... and stops on the pause."
+    },
+    {
+     "id": "pivot",
+     "clip": "tom_sg_pivot",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.9575,
+     "action": "A to B: his head snaps to the monster, the open guide still in his reading hold (Tom kept the reveal in the reading pose, t-polish6-pivot)."
+    },
+    {
+     "id": "this",
+     "clip": "tom_sg_this",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Page forty-seven. Weak to... this!",
+      "sec": 2.6,
+      "hold": 0.7,
+      "toggle": 0.1,
+      "skip": 2.3,
+      "trim": true
+     },
+     "action": "B held: this! on the big open grin while the glare leaves the page for the monster."
+    },
+    {
+     "id": "stow",
+     "clip": "tom_sg_stow",
+     "budget": 1.7,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9559,
+     "action": "B to his standing pose from 3.30 s (critic round 1: one pose held 3.7 s): the guide shuts and comes down; a quick white flash takes it away."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     2.6
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "book": [
+      10,
+      58
+     ]
+    },
+    "objects": {},
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.1
+     },
+     {
+      "at": 0.0,
+      "do": "stepout",
+      "px": 70,
+      "in": 0.3
+     },
+     {
+      "at": 4.93,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.05
+     },
+     {
+      "at": 0.3,
+      "do": "say",
+      "kind": "strategy_guide_bookmark"
+     },
+     {
+      "at": 2.55,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "book",
+      "h": 0.45,
+      "dur": 0.35,
+      "tint": "#f4ff3c"
+     },
+     {
+      "at": 2.6,
+      "do": "flash",
+      "color": "#f4ff3c",
+      "dur": 0.08
+     },
+     {
+      "at": 2.68,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.7,
+      "tint": "#f4ff3c"
+     },
+     {
+      "at": 2.6,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.25,
+      "out": 0.3
+     },
+     {
+      "at": 2.6,
+      "do": "shake",
+      "dur": 0.15,
+      "amp": 5,
+      "curve": "jolt"
+     },
+     {
+      "at": 2.6,
+      "do": "freeze",
+      "ms": 80
+     },
+     {
+      "at": 2.6,
+      "do": "foe",
+      "react": "knock",
+      "px": 10
+     },
+     {
+      "at": 2.6,
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": 2.65,
+      "do": "status"
+     },
+     {
+      "at": 4.93,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": []
+}

@@ -6061,6 +6061,92 @@
      "frames": 39,
      "charge": 0.2275,
      "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one."
+    },
+    "78": {
+     "n": 78,
+     "name": "studio-tom-cc-pop-matte",
+     "step": "matte",
+     "rev": 1,
+     "endpoint": "bria/video/background-removal",
+     "seed": null,
+     "at": "2026-12-09T16:46:48Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48353171355",
+     "settings": {
+      "background_color": "Transparent",
+      "output_container_and_codec": "webm_vp9",
+      "preserve_audio": false
+     },
+     "sources": {
+      "source": "https://v3b.fal.media/files/b/0ab5c064/RB7A1qnqoUxOG2dz2_V4u_minimax-h3.mp4"
+     },
+     "prompt": null,
+     "body": {
+      "background_color": "Transparent",
+      "output_container_and_codec": "webm_vp9",
+      "preserve_audio": false,
+      "video_url": "https://v3b.fal.media/files/b/0ab5c064/RB7A1qnqoUxOG2dz2_V4u_minimax-h3.mp4"
+     },
+     "state": "done",
+     "pend": {
+      "rid": "01a25bb3-538e-73d0-a0bb-71d9801c6983",
+      "status_url": "https://queue.fal.run/bria/video/requests/01a25bb3-538e-73d0-a0bb-71d9801c6983/status",
+      "response_url": "https://queue.fal.run/bria/video/requests/01a25bb3-538e-73d0-a0bb-71d9801c6983"
+     },
+     "charged": true,
+     "booked": 0.3255,
+     "why": "",
+     "url": "https://v3b.fal.media/files/b/0ab5c099/1QTMqC34SGNi-TiPVuP6j_23123345-43f5-47a5-8620-1f097538ad87.webm",
+     "file": "results/batch-03/studio-tom-cc-pop-matte.webm",
+     "w": 768,
+     "h": 1344,
+     "fps": 24.0,
+     "secs": 1.625,
+     "frames": 39,
+     "charge": 0.2275,
+     "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one."
+    },
+    "79": {
+     "n": 79,
+     "name": "studio-tom-ho-up-matte",
+     "step": "matte",
+     "rev": 1,
+     "endpoint": "bria/video/background-removal",
+     "seed": null,
+     "at": "2026-12-09T16:47:06Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48353171355",
+     "settings": {
+      "background_color": "Transparent",
+      "output_container_and_codec": "webm_vp9",
+      "preserve_audio": false
+     },
+     "sources": {
+      "source": "https://v3b.fal.media/files/b/0ab5c065/Md6YWVE9Ufqkg7ZdhyRh9_minimax-h3.mp4"
+     },
+     "prompt": null,
+     "body": {
+      "background_color": "Transparent",
+      "output_container_and_codec": "webm_vp9",
+      "preserve_audio": false,
+      "video_url": "https://v3b.fal.media/files/b/0ab5c065/Md6YWVE9Ufqkg7ZdhyRh9_minimax-h3.mp4"
+     },
+     "state": "done",
+     "pend": {
+      "rid": "01a25bb3-97a8-70f1-895c-639bbea1664c",
+      "status_url": "https://queue.fal.run/bria/video/requests/01a25bb3-97a8-70f1-895c-639bbea1664c/status",
+      "response_url": "https://queue.fal.run/bria/video/requests/01a25bb3-97a8-70f1-895c-639bbea1664c"
+     },
+     "charged": true,
+     "booked": 0.3255,
+     "why": "",
+     "url": "https://v3b.fal.media/files/b/0ab5c09b/2hWZTybF0GoSlN8POVdpT_25e49c51-609e-4f80-9a68-0b5b15c83b83.webm",
+     "file": "results/batch-03/studio-tom-ho-up-matte.webm",
+     "w": 768,
+     "h": 1344,
+     "fps": 24.0,
+     "secs": 1.625,
+     "frames": 39,
+     "charge": 0.2275,
+     "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one."
     }
    }
   },

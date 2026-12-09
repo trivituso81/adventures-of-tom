@@ -19,6 +19,25 @@ Card c-ssclarity1. Nothing in the game changed; no live Draft Scene was run (the
 - Approved LINE_BUDGET exception: the linter raises no LINE_BUDGET, and the Critic's budget warning, line-count conflict and line-count notes are dropped, so the Showrunner says banner stays quiet (`budgetApproved`, `ABOUT_LINE_COUNT`).
 - Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (12 new checks).
 
+## polishloop6h (2026-12-09): Controller Toss, Cartridge Blow, the Strategy Guide and Couch Co-Op wired from their cut-outs; critique rounds run to STOP
+
+Card c-polishloop6 (Tom 12-09 08:34: no more board taps for this Vibe; "Yes, for all of Gamer Geek"). Paid this build: the last two cut-outs, jobs 78 and 79 (run 48353171355, $0.46). Everything below is free.
+
+| Move | Parts (seconds) | New clips | Critique |
+|---|---|---|---|
+| Controller Toss (Basic, 4.0 s) | windup 0.6, slip 0.6 (release 0.92 s), hold 1.0 (lip sync), settle 0.9 (talk copy), idle 0.9 | tom_ct_windup, tom_ct_slip, tom_ct_hold, tom_ct_settle, tom_ct_settle_talk | 4 rounds, STOP: 5 of 13 pass, lowest 4 |
+| Cartridge Blow (Skill 1, 5.0 s) | up 0.5, blow 0.2, puff 0.6, lower 0.8, cough 0.4, talk 1.2 (lip sync), settle 1.3 (talk copy) | tom_cb_up, tom_cb_blow, tom_cb_lower, tom_cb_cough, tom_cb_settle, tom_cb_settle_talk | 3 rounds, STOP (stop-loss): 5 of 13 pass, lowest 4 |
+| Strategy-Guide Bookmark (Skill 2, 5.0 s, new move file) | up 0.5, read 1.7 (lip sync), pivot 0.4, this 0.7 (lip sync), stow 1.7 | tom_sg_up, tom_sg_read, tom_sg_pivot, tom_sg_this, tom_sg_stow | 2 rounds, STOP (stop-loss): 4 of 13 pass, lowest 4 |
+| Four-Player Couch Co-Op (Skill 3, 7.0 s, new move file) | in 0.3, hype 1.1 (lip sync), drop 0.42, mash x3 1.58, pop 0.3 (behind a flash), star 1.7 (lip sync), out 1.6 | tom_cc_in, tom_cc_hype, tom_cc_drop, tom_cc_mash, tom_cc_pop, tom_cc_star, tom_cc_out | 3 rounds, STOP (stop-loss): 4 of 13 pass, lowest 6 |
+
+- **How the clips were cut:** `tools/clip-bake/ct_frames.py`, `cb_frames.py`, `sg_frames.py`, `cc_frames.py` pick the frames from the Bria cut-outs; `tools/clip-bake/mouthpaste.py` makes every mouth-open picture by pasting the studio talk picture's mouth where the closed and open pictures differ, found on the frame (pixel-locked, rule E55), also on every frame of a settle so a line can finish while the arms come down. The Bria cut-out removed the smoke the cartridge clip had drawn, so the whole blow clip is used.
+- **Free fixes the critic rounds led to:** Tom steps out of the family line under the opening flash (his arms used to land on Grace), the whole sword swing on screen, the painted Joy-Con (`art/stage/tom-joycon.webp`, from studio-prop-joycon.png) leaving his real hand (the point `hand` names the old body clip's hand at belly height; the move now uses its own `reach`), the follow-through shortened, the dust cloud feathered and starting small at the cartridge, PFFFFT clear of the damage number, the party lights a coloured spotlight instead of a whole-screen tint, the star clear of the combo banner, the mash three quicker passes, the guide's glare starting on the page.
+- **What only new pictures can fix (the critics' lowest lines):** Controller Toss's wind-up picture reads as a throw, not a sword pull-back, and his face never turns embarrassed; Cartridge Blow's held pictures have his eyes shut in a calm smile and a plain shirt where his standing picture has the controller tee (the shirt changes in the last clip); Couch Co-Op's first picture holds the controller at his belt, not raised; the Guide has no gesture on "this!". Each needs a repainted picture and its clip remade.
+- **Lines:** controller_toss, cartridge_blow, four_player_couch_co_op, couch_party_star and strategy_guide_bookmark added to data/lines.js, each wired to its move's `say` (they play through speech until recorded).
+- **Not done:** "Hold On, It's Paused!" waits on c-pausehold1. The old body clips (tom_controller, tom_cartridge) stay as each move's fallback while its parts load, like Konami's.
+- Tests: `tools/movebench/ct_test.py` (new), `tools/movebench/studiomove_test.py` (new: cartridge_blow, four_player_couch_co_op, strategy_guide_bookmark), `konami_test.py`, `eye.py check`, `loop_test.py`, `studiogen.py --check`, `board_check.py`, `smoke.py` (its remaining fails are the tags ship.py bumps and board_sync_test pt2, which fails the same way on main), `unused_voice.py` (its two findings are on main too). The four new tests are on the night list.
+- Looked at: every cut-out on light and dark, every mouth pair, the probe frames of each move, every recording.
+
 ## polishloop6g (2026-12-09): Gamer Geek's paid runs started from the chat; the 6 cut-outs made; 2 reverse clips failed, used in part
 
 Card c-polishloop6. Tom 12-09 08:34: "I don't want to go to the board to tap anything anymore for this vibe"; asked in chat, he chose "Yes, for all of Gamer Geek". So the session started the runs itself (studio-gen by workflow dispatch, after a dry run gave the price):

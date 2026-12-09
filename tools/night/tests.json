@@ -2148,6 +2148,30 @@
    "cmd": "python3 tools/polish/spend_test.py",
    "group": "g1",
    "minutes": 1
+  },
+  {
+   "id": "movebench_ct",
+   "cmd": "python3 -I tools/movebench/ct_test.py",
+   "group": "g2",
+   "minutes": 2
+  },
+  {
+   "id": "movebench_studio_cartridge_blow",
+   "cmd": "python3 -I tools/movebench/studiomove_test.py cartridge_blow",
+   "group": "g2",
+   "minutes": 2
+  },
+  {
+   "id": "movebench_studio_four_player_couch_co_op",
+   "cmd": "python3 -I tools/movebench/studiomove_test.py four_player_couch_co_op",
+   "group": "g2",
+   "minutes": 2
+  },
+  {
+   "id": "movebench_studio_strategy_guide_bookmark",
+   "cmd": "python3 -I tools/movebench/studiomove_test.py strategy_guide_bookmark",
+   "group": "g2",
+   "minutes": 2
   }
  ]
 }
