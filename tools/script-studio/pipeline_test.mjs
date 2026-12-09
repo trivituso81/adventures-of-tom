@@ -967,7 +967,7 @@ console.log('\n# Stage 3 anchors, polarity slice and the Stage 4 upstream-drift 
   check(/NO TROPE INFERENCE/.test(p2) && /SPEAKER ATTITUDE POLARITY/.test(p2), 'Stage 2 (outline) carries the no-trope rule and the polarity slice');
   const p2r = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: states[0], nextScene: ch.scenes[1], maps: [{ id: 'jpark', name: 'x', chapters: [] }], facts: 'f', polarity: pol });
   check(/SPEAKER ATTITUDE POLARITY/.test(p2r), 'Stage 2 (Regenerate Row) carries the polarity slice');
-  check(/UPSTREAM DRIFT/.test(S4.WRITER_SYSTEM) && /absent from the SINGLE BEAT/.test(CR.CRITIC_SYSTEM) && /Stage 3 drift/.test(CR.CRITIC_SYSTEM), 'Stage 4 Writer and Critic check 10 put the beat and the speaker profiles over a drifted summary');
+  check(/UPSTREAM DRIFT/.test(S4.WRITER_SYSTEM) && /absent from the SINGLE BEAT/.test(CR.CRITIC_SYSTEM) && /Precedence: HARD WORLD-STATE FACTS first/.test(CR.CRITIC_SYSTEM) && /HARD WORLD-STATE FACTS outrank the SINGLE BEAT/.test(S4.WRITER_SYSTEM), 'Stage 4 Writer and Critic check 10 put the hard world-state facts over the beat, new facts and the summary');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

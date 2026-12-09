@@ -527,5 +527,27 @@ console.log('\n# Keep Current Lines, approved budget exceptions, first-mention c
   check(/track both what this speaker knows and what the player knows/.test(W.WRITER_SYSTEM) && /ALREADY KNOWN FACTS are things the player already knows/.test(W.WRITER_SYSTEM), 'Writer field 3 tracks speaker and player knowledge');
 }
 
+console.log('\n# World-state precedence, Boppy slicer, critic facts and exceptions (ssprecedence1)');
+{
+  const bop = V.comedyProfile(docs, 'Boppy', 2400), dee = V.comedyProfile(docs, 'Deedee', 2400);
+  check(/^### 2\.6 Boppy/.test(bop) && /^### 2\.5 Deedee/.test(dee), 'Boppy gets his own 2.6 section and Deedee her 2.5 section');
+  const ch = fullChapter(1);
+  const sc = ch.scenes[0];
+  const sp = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sc.id, dials: C.DEFAULT_DIALS, bannedWords: C.DEFAULT_BANNED_WORDS });
+  const crit = CR.buildCriticPrompt({ lines: [], ledgerText: 'x', summary: 's', stateText: 'st', speakerText: 'sp', relationshipText: 'r', budget: { min: 1, max: 2 }, flags: [], isProtected: () => false, factsText: 'FACT-Z', exceptionsText: '- approved thing' }).text;
+  check(/=== HARD WORLD-STATE FACTS ===\nFACT-Z/.test(crit) && /=== APPROVED EXCEPTIONS ===\n- approved thing/.test(crit), 'the Critic request carries the hard facts and the approved exceptions');
+  const none = CR.buildCriticPrompt({ lines: [], ledgerText: 'x', summary: 's', stateText: 'st', speakerText: 'sp', relationshipText: 'r', budget: { min: 1, max: 2 }, flags: [], isProtected: () => false }).text;
+  check(!/=== HARD WORLD-STATE FACTS ===|=== APPROVED EXCEPTIONS ===/.test(none), 'empty facts and exceptions add no block');
+  check(/leave budgetWarning empty for it/.test(CR.CRITIC_SYSTEM), 'Critic check 6 is told an approved line count is correct');
+  check(!/rhubarb|Robert\./i.test(V.docText(docs, 'comedy-bible.md')) || /Rhubarb Crisp/.test(V.docText(docs, 'comedy-bible.md')), 'the comedy bible has no rhubarb crisp lore or "Robert." line');
+  let c2 = fullChapter(1);
+  c2 = P.applyOutline(c2, [row(1, { who: [{ name: 'Deedee', why: 'x' }, { name: 'Boppy', why: 'y' }] })], maps);
+  const pay2 = RUN.scenePayload({ vaultDocs: docs, chapter: c2, sceneKey: c2.scenes[0].id, dials: C.DEFAULT_DIALS, bannedWords: C.DEFAULT_BANNED_WORDS });
+  const spk = (pay2.writer.text.match(/=== SPEAKER PROFILES[\s\S]*?=== END SPEAKER PROFILES ===/) || [pay2.writer.text])[0];
+  check((spk.match(/2\.5 Deedee/g) || []).length <= 1 && (spk.match(/--- Deedee ---/g) || []).length === 1 && (spk.match(/--- Boppy ---/g) || []).length === 1, 'SPEAKER PROFILES for Deedee and Boppy: one Deedee block, one Boppy block');
+  const bsec = spk.split('--- Boppy ---')[1] || '';
+  check(/Boppy \(5'7"\)|2\.6 Boppy/.test(bsec) && !/Boppy's wife/.test(bsec), "Boppy's block is his own comedy-bible table, not Deedee's");
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

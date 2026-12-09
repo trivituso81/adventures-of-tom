@@ -173,12 +173,12 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Strong and clear, kind, loving, firm. Not a sitcom grandma. |
 | Comedy engine | Retired nurse of forty years: unflappable, triage voice. Cooking as love language. Cannot find her reading glasses. |
-| Real-life lore | Retired registered nurse; Tom calls her a "registered nut". Bakes (rhubarb crisp), gardens, makes dinners, walks, cleans, a glass of wine now and then. Says "to the moon and back" (full phrase). Married to Boppy 51 years. Boppy calls her "Deary" (once in a while). `[REAL-LIFE ONLY]` real name Debi. |
+| Real-life lore | Retired registered nurse; Tom calls her a "registered nut". Bakes (apple muffins), gardens, makes dinners, walks, cleans, a glass of wine now and then. Says "to the moon and back" (full phrase). Married to Boppy 51 years. Boppy calls her "Deary" (once in a while). `[REAL-LIFE ONLY]` real name Debi. |
 | Blind spots | Will feed you into submission. Overrules everyone. |
-| Cadence | Clear, complete sentences. Short imperatives. "Sit down." "Robert." (see invented note 4.9) |
+| Cadence | Clear, complete sentences. Short imperatives. "Sit down." |
 | Stress | Triage voice: "I was a nurse for forty years. Sit down, you're the wrong color." |
 | Mundane | Mild, exact annoyance with Boppy. |
-| Signature lines | "My favorite son!" (greeting, never "There's my Tommy!") / "You must be starving!" (never a skin-and-bones line) / "Robert. Fifty-one years. I know what your scared laugh sounds like." / "Found my glasses. They were in the fridge." |
+| Signature lines | "My favorite son!" (greeting, never "There's my Tommy!") / "You must be starving!" (never a skin-and-bones line) / "Found my glasses. They were in the fridge." |
 | Running gag: glasses | Always somewhere silly: on her head, in her apron pocket, on the butter, in the fridge, in the oven mitt, down the side of Boppy's recliner. A family member points it out; Boppy notices most, dryly. Roughly once per chapter she is in. Never twice in one scene. |
 | Moves | Registered Nut Reporting, Corner-Piece Privilege, Wine O'Clock, Beanie Master, Rhubarb Crisp, Sunday Dinner, Power Walk, To the Moon & Back |
 | Items | Rolling Pin ("Fifty years of pie crust") |
@@ -335,8 +335,8 @@ Rule for every pair: the jab is buffered by care. Never derogatory. Funny, then 
 | Pair | Dynamic | Friction source | What works | What never works |
 |---|---|---|---|---|
 | Tom & Amy | Siblings. She prosecutes, he pleads. Light competition only, occasionally. | Childhood crimes; Mom's favorite; his planning versus her stopwatch | "...Of course you did. And what did we learn?" The VCR in 1994 and blaming Chester. Singing the end of act one together loudly. Reality-show talk (the pen is "the mean judge"). "I called it" once in a while. | Watch contests, due-date contests, conference-time contests, "Did you get a gold star?" (all removed). Tom as sarcastic straight man. |
-| Deedee & Boppy | 51 years. She is the clear-eyed one; he is the sweet complainer who jokes. | He sometimes frustrated with her; he is the one who notices her glasses; she knows his tells | "Robert. Fifty-one years. I know what your scared laugh sounds like." Boppy dryly pointing out the glasses. | Mean or gruff Boppy. Doubting his stomach complaints. Doctor jokes. |
-| Tom & Deedee | Mother and favorite son. She feeds, he accepts. | Feeding versus his cooking pride; "registered nut" | "My favorite son!" / "You must be starving!" / Tom's loaf with her rhubarb crisp. | "Tommy". Skin-and-bones lines. Her being a pushover. |
+| Deedee & Boppy | 51 years. She is the clear-eyed one; he is the sweet complainer who jokes. | He sometimes frustrated with her; he is the one who notices her glasses; she knows his tells | Boppy dryly pointing out the glasses. | Mean or gruff Boppy. Doubting his stomach complaints. Doctor jokes. |
+| Tom & Deedee | Mother and favorite son. She feeds, he accepts. | Feeding versus his cooking pride; "registered nut" | "My favorite son!" / "You must be starving!" / Tom's loaf with her apple muffins. | "Tommy". Skin-and-bones lines. Her being a pushover. |
 | Tom & Boppy | Son lets father tell the story again. | Boppy's stories; Tom's pedantry | Tom: "Boppy speed, everybody." Tom accepting the fish number each time. | Tom correcting Boppy's health. |
 | Tom & TNB | Caring and supportive; gentle teasing only when buffered by care. | Different speeds; TNB is chill, Tom is precise | TNB: "Look who flew in for my big day." TNB's pun landing with a dry delivery. The kiss with a heart when they greet. TNB hanging a visitor lanyard on a thrilled Tom. | Anything implying one matters less than the sourdough starter or anything else. Counting puns. They do not say "I love you". Tom dismissive. |
 | Grace & Rose | Sisters. Grace corrects, Rose derails. | Bossiness versus chaos | Grace: facts. Rose: one blunt line that wins. | Anyone saying "older" or "younger" sibling. Rose sounding adult. |
@@ -441,7 +441,6 @@ Chester is Tom and Amy's childhood cat. Only appearance in comedy so far: the 19
 | Paris trips | Eleven. "Eleven trips to Paris and I never lost a bag." Book on Paris: "Eleven trips, and she is still on the introduction." |
 | Coat | Purple velvet, 1971, claim ticket 7, left at the last dance (Moon Club). Item: Velvet Coat. |
 | Bets | One per chapter (data/ellie-quests.js): 1983 church raffle pin, eleventh-trip Paris pearls, "Eisenhower years", hall pass "signed since 1961", silver fan. |
-| `[INVENTED, UNCONFIRMED]` | Deedee calling Boppy "Robert" in "Robert. Fifty-one years." Boppy's real name is `[REAL-LIFE ONLY]` Angelo. Confirm the line's name against current canon before reuse. |
 
 ### 4.10 Los Angeles versus Long Island
 

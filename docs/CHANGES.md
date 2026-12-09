@@ -1,3 +1,14 @@
+## ssprec1 (2026-12-09): Script Studio hard facts outrank the beat, Boppy gets his own profile, dead tokens out of the vault
+
+Card c-ssprec1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run (the Gemini key lives in Tom's browser).
+
+- Profile slicer (`comedyProfile`, vault.js): a `### 2.x` heading matches on its primary name before any `(`. Boppy no longer pulls Deedee's section ("Boppy's wife"). Test: Deedee and Boppy each get one block, and Boppy's is his own.
+- Precedence: HARD WORLD-STATE FACTS sit above the SINGLE BEAT, NEW FACTS and the FUNCTIONAL SUMMARY in the Writer's UPSTREAM DRIFT rule and the Critic's check 10. A violating claim is left out of the dialogue and reported in summaryConflict.
+- The Critic request now carries HARD WORLD-STATE FACTS and, when there are any, APPROVED EXCEPTIONS; check 6 says an approved line count leaves budgetWarning empty.
+- Vault: Deedee's "rhubarb crisp" is "apple muffins" (bio and the Tom and Deedee pair); the "Robert." cadence, signature line, pair line and its invented-note row are removed. Left alone: the Rhubarb Crisp battle-move name (stripped from story prompts) and a monster joke row in the Baking table.
+- Chapter 1 source card for Deedee's Kitchen: "having guarded ... from Boppy" is now "who baked twelve cinnamon-topped apple muffins at 6 AM and kept them waiting for Tom" (cloud copy on `studio`).
+- Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS.
+
 ## ssclarity1 (2026-12-08): Script Studio keeps existing lines in sync, tells the player first, and stops nagging on approved budgets
 
 Card c-ssclarity1. Nothing in the game changed; no live Draft Scene was run (the Gemini key lives in Tom's browser).

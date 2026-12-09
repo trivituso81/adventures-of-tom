@@ -46,13 +46,13 @@ export const CRITIC_SYSTEM = [
   '3. DIRECT EMOTIONAL HANDOFF. Line N+1 must react directly to Line N\'s emotion and its concrete detail. When one line is a hurried, jumbled overshare, the next reacts to the pace and latches onto ONE specific detail.',
   '4. WORLD-STATE AND TONE CONSISTENCY. Cross-check STATE CARRIED IN: nobody acts incredulous about a fact they already know. Cut isolated jokes that clash with the scene\'s tone. Strip leftover transition words. FIRST-MENTION PLAYER CLARITY: Even when characters already know a piece of family history, a local place, or an ongoing claim, anything in NEW FACTS THIS SCENE ESTABLISHES is brand-new to the player. Introduce new concepts naturally with enough plain context that a first-time player understands what is being talked about on first hearing, never as cryptic insider shorthand.',
   '5. RELATIONSHIP FIDELITY AND CONCRETE OVER ABSTRACT. Enforce RELATIONSHIP DYNAMICS: kill unearned skepticism ("I believe you") and artificial friction ("Laugh all you want"). Replace abstract labels ("trouble", "monsters") with concrete canon specifics a person in this world would name.',
-  '6. BEAT-BREATHING AND BUDGET. Strip AI crutches ("First... Second...", "Well, well, well", "Wait, hold on", the same speaker opening two lines with the same word). If the scene summary packs more beats than the line budget lets breathe naturally, do NOT cram: leave the scene as it is and put one sentence in budgetWarning advising the director to raise this scene\'s line budget. Otherwise budgetWarning is an empty string.',
+  '6. BEAT-BREATHING AND BUDGET. Strip AI crutches ("First... Second...", "Well, well, well", "Wait, hold on", the same speaker opening two lines with the same word). If the scene summary packs more beats than the line budget lets breathe naturally, do NOT cram: leave the scene as it is and put one sentence in budgetWarning advising the director to raise this scene\'s line budget. A line count listed under APPROVED EXCEPTIONS is correct: leave budgetWarning empty for it. Otherwise budgetWarning is an empty string.',
   '',
   'FOUR MORE CHECKS (stage4pipe2):',
   '7. OUTLINE-SPEAK DETECTOR. The scene plan mixes Concrete Anchors (proper nouns, places, physical story objects: Griffith Park, Rose\'s coin, the frozen dragonfly) with Editorial Labels (outline shorthand for an attitude or a plot function: "supports him", "dismisses it as an East Coast fluke"). Anchors stay literal. A line that recites an Editorial Label, or a close paraphrase of one, as dialogue is a fault: rewrite it so the attitude shows through what the person does and says in the moment, with subtext.',
   '8. EARNED CALLBACKS, PHYSICAL REALITY & ATTITUDE POLARITY. A character trait from canon may appear only when there is a direct, literal cause-and-effect link to what the sentence is about; a trait bolted on to force a joke is cut or replaced. Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT.',
   '9. HUMAN ENTRY. When the scene opens a new conversation after travel or after walking into a room, L1 (and L2 if needed) shows the people arriving and greeting each other before any plot. A cold plot dump in L1 is a fault.',
-  '10. SUMMARY CONFLICT. If the locked SCENE PLAN tells a character to do or feel something that contradicts STATE CARRIED IN or RELATIONSHIP DYNAMICS, or its FUNCTIONAL SUMMARY invents an attitude or physical complaint that contradicts SPEAKER PROFILES or is absent from the SINGLE BEAT, do not write the contradiction: obey the SINGLE BEAT, the state, the relationship and SPEAKER PROFILES, and put ONE plain sentence in summaryConflict naming the clash (a Stage 3 drift included) and what the director should change in Stage 2 or 3. Otherwise leave summaryConflict out or empty.',
+  '10. SUMMARY CONFLICT. Precedence: HARD WORLD-STATE FACTS first, then STATE CARRIED IN, RELATIONSHIP DYNAMICS, SPEAKER PROFILES and the SINGLE BEAT, then NEW FACTS and the FUNCTIONAL SUMMARY. If any Stage 2 or Stage 3 field violates a higher source, or the FUNCTIONAL SUMMARY invents an attitude or physical complaint absent from the SINGLE BEAT, do not write the contradiction: omit the violating claim and put ONE plain sentence in summaryConflict naming the clash and what the director should change in Stage 2 or 3. Otherwise leave summaryConflict out or empty.',
   '',
   'RULES OF THE EDIT:',
   '- A line marked [LOCKED] is final. Return it exactly as it is, word for word. Never change, move or delete it.',
@@ -85,7 +85,7 @@ export function flagsText(flags) {
 // scene: the scene with the drafted `lines` (plain objects). parts: { ledgerText, summary, stateText, speakerText,
 // relationshipText, budget:{min,max}, flags, isProtected }.
 // Returns { prompt: { system, user }, text, tokens } where text is the whole request as one string (what Inspect Payload shows).
-export function buildCriticPrompt({ lines, ledgerText, summary, stateText, speakerText, relationshipText, budget, flags, isProtected, lensText = '' }) {
+export function buildCriticPrompt({ lines, ledgerText, summary, stateText, speakerText, relationshipText, budget, flags, isProtected, lensText = '', factsText = '', exceptionsText = '' }) {
   const system = [
     { text: CRITIC_SYSTEM, cache: true },
     { text: block('RELATIONSHIP DYNAMICS (this scene\'s pairs only)', relationshipText), cache: true },
@@ -93,7 +93,9 @@ export function buildCriticPrompt({ lines, ledgerText, summary, stateText, speak
   const user = [
     block('SCENE PLAN: LEDGER ROW', ledgerText),
     block('SCENE PLAN: FUNCTIONAL SUMMARY', summary),
+    ...(factsText ? [block('HARD WORLD-STATE FACTS', factsText)] : []),
     block('STATE CARRIED IN', stateText),
+    ...(exceptionsText ? [block('APPROVED EXCEPTIONS', exceptionsText)] : []),
     block('LINE BUDGET', `${budget.min} to ${budget.max} spoken lines.`),
     block('SPEAKER PROFILES', speakerText),
     ...(lensText ? [block('PER-LINE DELIVERY LENS OVERRIDES', lensText)] : []),

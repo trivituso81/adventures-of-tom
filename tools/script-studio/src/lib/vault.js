@@ -111,7 +111,9 @@ export function comedyProfile(vaultDocs, name, max = 1700) {
   const sections = comedy.split(/\n(?=#{2,3} )/);
   for (const sec of sections) {
     const head = sec.split('\n', 1)[0];
-    if (/^###\s+2\.\d+/.test(head) && re.test(head)) return clip(sec, max);
+    const m = head.match(/^###\s+2\.\d+\s+([^(]*)/);
+    // match the primary name only, never a parenthetical such as "(5'5", Boppy's wife)"
+    if (m && re.test(m[1])) return clip(sec, max);
   }
   for (const sec of sections) {
     if (!/^###\s+2\.\d+/.test(sec)) continue;

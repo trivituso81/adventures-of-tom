@@ -70,7 +70,7 @@ export const WRITER_SYSTEM = [
   '- Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT.',
   '- HUMAN ENTRY. After travel or entering a room, L1 (and L2 if needed) is arrival and greeting, not a plot dump.',
   '- Where the summary contradicts STATE CARRIED IN or RELATIONSHIP DYNAMICS, follow the state and the relationship.',
-  '- UPSTREAM DRIFT: if the FUNCTIONAL SUMMARY invents an attitude or physical complaint that contradicts SPEAKER PROFILES or is absent from the SINGLE BEAT, obey the SINGLE BEAT and SPEAKER PROFILES over the summary (the Critic flags the Stage 3 drift in summaryConflict).',
+  '- UPSTREAM DRIFT: the HARD WORLD-STATE FACTS outrank the SINGLE BEAT, NEW FACTS THIS SCENE ESTABLISHES and the FUNCTIONAL SUMMARY. If any Stage 2 or Stage 3 field violates the HARD WORLD-STATE FACTS, or the FUNCTIONAL SUMMARY invents an attitude or physical complaint that contradicts SPEAKER PROFILES or is absent from the SINGLE BEAT, omit that claim from the dialogue and obey the facts, then the SINGLE BEAT and SPEAKER PROFILES (the Critic reports the Stage 2 or 3 conflict in summaryConflict).',
   '',
   'STANDING VOICE LOCKS:',
   '- Spoken dialogue only. No narrator, no action boxes, no stage directions. The girls call Tom "Tata".',

@@ -266,6 +266,8 @@ export async function runCritic({ api, payload, lines, flags, scene, chapter, ba
     stateText: formatStateIn(payload.state).join('\n'),
     speakerText,
     relationshipText: payload.context.relationship.text,
+    factsText: (payload.sections.find((x) => x.key === 'facts') || {}).text || '',
+    exceptionsText: (payload.sections.find((x) => x.key === 'exceptions') || {}).text || '',
     budget,
     flags,
     isProtected,
