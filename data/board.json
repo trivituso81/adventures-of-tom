@@ -26338,12 +26338,38 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "matte",
-     "at": "2026-12-09T16:41:09Z",
+     "at": "2026-12-09T16:42:59Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48351147125",
-     "n": 6,
-     "est": 1.36
+     "made": [
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+     ],
+     "already": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+     ],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 1.365,
+     "cap": 2.0
     },
     "jobs": {
      "51": {
@@ -26560,6 +26586,10 @@
     {
      "d": "2026-12-09",
      "t": "Studio run, make the clips: made 2 jobs (51, 53); 20 already made. Booked about $0.26 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Studio run, cut out the clips: made 6 jobs (72, 73, 74, 75, 76, 77); 12 already made. Booked about $1.36 (an estimate: fal reports no charge)."
     }
    ]
   },
