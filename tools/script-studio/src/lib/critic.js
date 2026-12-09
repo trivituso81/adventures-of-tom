@@ -44,7 +44,7 @@ export const CRITIC_SYSTEM = [
   '1. HARD LOCKS AND LINTER FLAGS. Resolve every error and flag in LINTER FLAGS (an error is a hard lock: it must be gone; a flag is a style problem: fix it in the way that suits the speaker).',
   '2. LISTENER-FOCUSED FRAMING. Catch any line where a speaker forces their own hobby or interest onto another person\'s mood. Rewrite it to play off the LISTENER\'s world and personality.',
   '3. DIRECT EMOTIONAL HANDOFF. Line N+1 must react directly to Line N\'s emotion and its concrete detail. When one line is a hurried, jumbled overshare, the next reacts to the pace and latches onto ONE specific detail.',
-  '4. WORLD-STATE AND TONE CONSISTENCY. Cross-check STATE CARRIED IN: nobody acts incredulous about a fact they already know. Cut isolated jokes that clash with the scene\'s tone. Strip leftover transition words.',
+  '4. WORLD-STATE AND TONE CONSISTENCY. Cross-check STATE CARRIED IN: nobody acts incredulous about a fact they already know. Cut isolated jokes that clash with the scene\'s tone. Strip leftover transition words. FIRST-MENTION PLAYER CLARITY: Even when characters already know a piece of family history, a local place, or an ongoing claim, anything in NEW FACTS THIS SCENE ESTABLISHES is brand-new to the player. Introduce new concepts naturally with enough plain context that a first-time player understands what is being talked about on first hearing, never as cryptic insider shorthand.',
   '5. RELATIONSHIP FIDELITY AND CONCRETE OVER ABSTRACT. Enforce RELATIONSHIP DYNAMICS: kill unearned skepticism ("I believe you") and artificial friction ("Laugh all you want"). Replace abstract labels ("trouble", "monsters") with concrete canon specifics a person in this world would name.',
   '6. BEAT-BREATHING AND BUDGET. Strip AI crutches ("First... Second...", "Well, well, well", "Wait, hold on", the same speaker opening two lines with the same word). If the scene summary packs more beats than the line budget lets breathe naturally, do NOT cram: leave the scene as it is and put one sentence in budgetWarning advising the director to raise this scene\'s line budget. Otherwise budgetWarning is an empty string.',
   '',
@@ -117,17 +117,25 @@ const clean = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 //   - an empty text keeps the draft
 // Returns { lines, modified, notes, budgetWarning, summaryConflict, rejected: null | reason, reverted: [lineNumber],
 //           blocked: [{ lineNumber, code, message }] }.
-export function sanitizeCritic({ draft, result, isProtected, bannedWords = [], budgetMax = 8, chapterNumber = null }) {
+export const ABOUT_LINE_COUNT = /line budget|over budget|over the budget|budget of|\d+\s+(spoken\s+)?lines|too many (spoken )?lines|line count|over the (scene )?line/i;
+
+export function sanitizeCritic({ draft, result, isProtected, bannedWords = [], budgetMax = 8, chapterNumber = null, budgetApproved = false }) {
   const out = { lines: draft.map((l) => ({ ...l })), modified: 0, notes: [], budgetWarning: '', summaryConflict: '', rejected: null, reverted: [], blocked: [] };
   const got = Array.isArray(result?.lines) ? result.lines : null;
   out.notes = (Array.isArray(result?.showrunnerNotes) ? result.showrunnerNotes : []).map(clean).filter(Boolean).slice(0, 20);
   out.budgetWarning = clean(result?.budgetWarning);
   out.summaryConflict = clean(result?.summaryConflict);
+  if (budgetApproved) {
+    // An approved line-budget exception is settled: no warning, conflict or note may keep complaining about the line count.
+    if (ABOUT_LINE_COUNT.test(out.budgetWarning)) out.budgetWarning = '';
+    if (ABOUT_LINE_COUNT.test(out.summaryConflict)) out.summaryConflict = '';
+    out.notes = out.notes.filter((n) => !ABOUT_LINE_COUNT.test(n));
+  }
   if (!got) return { ...out, rejected: 'the Critic returned no lines' };
   if (got.length !== draft.length) return { ...out, rejected: `the Critic returned ${got.length} lines for ${draft.length}` };
   const byNum = new Map(got.map((p, i) => [Number(p.lineNumber) || i + 1, p]));
 
-  const opts = { budgetMax, chapterNumber };
+  const opts = { budgetMax, chapterNumber, budgetApproved };
   const keyOf = (e) => `${e.lineIndex}:${e.code}`;
   const lint = (lines) => lintScene(lines, bannedWords, opts);
   const before = new Set(lint(draft).map(keyOf));

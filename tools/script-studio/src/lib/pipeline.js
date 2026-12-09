@@ -1062,6 +1062,19 @@ export function markDraftSynced(chapter, sceneKey) {
   return mapScenes(chapter, sceneKey, (s) => ({ ...s, draftSig: draftInputSig({ ...s }, stateIn) }));
 }
 
+// Keep Current Lines (Mark Synced): stamps every drafted or locked scene whose draft is Out Of Sync only because of an upstream
+// tweak as in step with the current Stage 2 and 3 state. No line is touched and no model is called. A scene whose own row or
+// summary is still stale is left alone (that is Stage 2 or 3 work). Pass a sceneKey for one scene.
+export function keepCurrentLines(chapter, sceneKey = null) {
+  const rep = syncReport(chapter);
+  let next = chapter;
+  for (const r of rep) {
+    if (sceneKey && r.id !== sceneKey) continue;
+    if (r.draft === 'stale' && r.ledger === 'ok' && r.summary === 'ok') next = markDraftSynced(next, r.id);
+  }
+  return next;
+}
+
 export function setSceneLock(chapter, sceneKey, locked) {
   return mapScenes(chapter, sceneKey, (s) => ({ ...s, draftLocked: Boolean(locked) }));
 }

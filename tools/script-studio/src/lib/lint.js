@@ -165,7 +165,7 @@ export function lintLine(line, activeBannedWords, opts = {}) {
 export function lintScene(lines, activeBannedWords, opts = {}) {
   const errors = [];
   const push = (idx, line, code, message, ex = null) =>
-    errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message, ex, soft: false });
+    !(ex === 'LINE_BUDGET' && opts.budgetApproved) && errors.push({ lineIndex: idx, speaker: line.speaker || '', code, message, ex, soft: false });
 
   const banned = [...new Set([...bannedFor(activeBannedWords, opts.chapterNumber), ...DEPRECATED_TERMS])]
     .map((w) => w.trim())

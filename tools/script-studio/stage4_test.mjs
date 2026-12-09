@@ -495,5 +495,37 @@ console.log('\n# Slimmer Stage 4 prompts (ssslim1)');
   const settingsOld = S.migrate ? null : null;
 }
 
+console.log('\n# Keep Current Lines, approved budget exceptions, first-mention clarity (ssclarity1)');
+{
+  let ch = fullChapter(3);
+  check(P.syncReport(ch).every((r) => r.draft === 'drafted'), 'fixture: three drafted scenes in sync');
+  // an upstream tweak: change a Stage 2 field's input without regenerating the row, then the summary stays ok but the draft goes stale
+  const stale = (c, id) => P.mapScenesForTest ? c : { ...c, scenes: c.scenes.map((s) => (s.id === id ? { ...s, draftSig: 'old' } : s)) };
+  ch = stale(stale(ch, ch.scenes[0].id), ch.scenes[1].id);
+  check(P.syncReport(ch).filter((r) => r.draft === 'stale').length === 2, 'two scenes are Out of Sync');
+  const before = JSON.stringify(ch.scenes.map((s) => s.lines));
+  const one = P.keepCurrentLines(ch, ch.scenes[0].id);
+  check(P.syncReport(one)[0].draft === 'drafted' && P.syncReport(one)[1].draft === 'stale', 'Keep Current Lines on one scene clears only that scene');
+  const all = P.keepCurrentLines(ch);
+  check(P.syncReport(all).every((r) => r.draft === 'drafted') && JSON.stringify(all.scenes.map((s) => s.lines)) === before, 'Keep Current Lines on the chapter clears every Out of Sync scene and changes no word');
+  const locked = P.setSceneLock(P.keepCurrentLines(ch, ch.scenes[0].id), ch.scenes[0].id, true);
+  check(P.syncReport(locked)[0].draft === 'locked', 'Lock Scene on an Out of Sync scene ends Locked (green)');
+  const upstream = { ...ch, scenes: ch.scenes.map((s, i) => (i === 0 ? { ...s, summarySig: 'old' } : s)) };
+  check(P.syncReport(P.keepCurrentLines(upstream, ch.scenes[0].id))[0].draft === 'stale', 'a scene whose own summary is stale is not marked synced (that is Stage 3 work)');
+  // approved line-budget exception
+  const nine = Array.from({ length: 6 }, (_, i) => line(i % 2 ? 'TNB' : 'Tom', `Line number ${i + 1} is here.`));
+  check(hard(nine, { budgetMax: 4 }).includes('LINE_BUDGET'), 'an over-budget scene raises LINE_BUDGET');
+  check(!hard(nine, { budgetMax: 4, budgetApproved: true }).includes('LINE_BUDGET'), 'with the exception approved the linter raises no LINE_BUDGET');
+  const crit = CR.sanitizeCritic({ draft: nine, isProtected: () => false, bannedWords: C.DEFAULT_BANNED_WORDS, budgetMax: 4, budgetApproved: true,
+    result: { lines: nine.map((l, i) => ({ lineNumber: i + 1, text: l.text, mood: 'none' })), showrunnerNotes: ['Scene runs 6 lines over its 4 line budget.', 'L2 is flat.'], budgetWarning: 'Over the line budget: 6 spoken lines.', summaryConflict: 'The scene has 6 spoken lines, above budget.' } });
+  check(crit.budgetWarning === '' && crit.summaryConflict === '' && crit.notes.length === 1 && crit.notes[0] === 'L2 is flat.', 'an approved exception strips the Critic budget warning, line-count conflict and line-count note');
+  const crit2 = CR.sanitizeCritic({ draft: nine, isProtected: () => false, bannedWords: C.DEFAULT_BANNED_WORDS, budgetMax: 4,
+    result: { lines: nine.map((l, i) => ({ lineNumber: i + 1, text: l.text, mood: 'none' })), showrunnerNotes: [], budgetWarning: 'Over the line budget: 6 spoken lines.', summaryConflict: '' } });
+  check(crit2.budgetWarning !== '', 'without the exception the budget warning stays');
+  const RULE = /FIRST-MENTION PLAYER CLARITY: Even when characters already know a piece of family history, a local place, or an ongoing claim, anything in NEW FACTS THIS SCENE ESTABLISHES is brand-new to the player\./;
+  check(RULE.test(W.WRITER_SYSTEM) && RULE.test(CR.CRITIC_SYSTEM), 'the first-mention rule is in the Writer scene-plan section and Critic check 4');
+  check(/track both what this speaker knows and what the player knows/.test(W.WRITER_SYSTEM) && /ALREADY KNOWN FACTS are things the player already knows/.test(W.WRITER_SYSTEM), 'Writer field 3 tracks speaker and player knowledge');
+}
+
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

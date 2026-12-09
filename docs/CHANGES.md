@@ -1,3 +1,13 @@
+## ssclarity1 (2026-12-08): Script Studio keeps existing lines in sync, tells the player first, and stops nagging on approved budgets
+
+Card c-ssclarity1. Nothing in the game changed; no live Draft Scene was run (the Gemini key lives in Tom's browser).
+
+- Player first-mention clarity: Writer field 3 tracks what the speaker knows and what the player knows; the FIRST-MENTION PLAYER CLARITY rule is in the Writer's scene-plan section and Critic check 4.
+- Chapter 1 Card 3 (Grace's List) no longer says "twenty years" (cloud copy on `studio`); Regenerate Row on `ch1_s16`'s neighbour scene (Grace's List) clears it from Stages 2 and 3.
+- Stage 4 Out of Sync: Lock Scene on an Out of Sync scene keeps every line, stamps it in sync and locks it with no model call. Each Out of Sync scene and the chapter header show Keep Current Lines (Mark Synced). A scene whose own row or summary is stale is left for Stages 2 and 3 (`keepCurrentLines`, pipeline.js).
+- Approved LINE_BUDGET exception: the linter raises no LINE_BUDGET, and the Critic's budget warning, line-count conflict and line-count notes are dropped, so the Showrunner says banner stays quiet (`budgetApproved`, `ABOUT_LINE_COUNT`).
+- Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (12 new checks).
+
 ## polishloop6f (2026-12-08): Konami Code: feet on the buttons, the wave over the monsters, eyes open, home at the end; critique round 4 STOP
 
 Card c-polishloop6 (Tom 18:26: "Why do we have to keep remaking clips and starting new threads please let's just finish this here once and for all"). Nothing was paid; every change below is free.

@@ -24,6 +24,7 @@ import {
   exceptionNotes,
   isProtectedLine,
   speakersOf,
+  hasEx,
 } from './pipeline.js';
 import {
   BEATS_SCHEMA,
@@ -274,7 +275,7 @@ export async function runCritic({ api, payload, lines, flags, scene, chapter, ba
   const model = api.polishModelId;
   try {
     const r = await callModelJSON({ api, modelId: model, prompt: req.prompt, schema: CRITIC_SCHEMA, temperature: 0.4, effort: api.polishEffort, maxTokens: 8192, onUsage: sink.onUsage });
-    const s = sanitizeCritic({ draft: lines, result: r, isProtected, bannedWords, budgetMax: budget.max, chapterNumber: chapter?.number });
+    const s = sanitizeCritic({ draft: lines, result: r, isProtected, bannedWords, budgetMax: budget.max, chapterNumber: chapter?.number, budgetApproved: hasEx(scene, 'LINE_BUDGET') });
     return { ...s, model, usage: sink.list, request: req.text, response: r, error: null };
   } catch (err) {
     return { lines, modified: 0, notes: [], budgetWarning: '', summaryConflict: '', rejected: null, reverted: [], blocked: [], model, usage: sink.list, request: req.text, response: null, error: err.message || 'The Critic call failed.' };
@@ -324,7 +325,7 @@ export async function runDraft({ api, vaultDocs, chapter, sceneKey, dials, banne
   if (!entries.length) throw new Error(`The model returned no spoken lines for ${scene.sceneId}. Nothing was changed.`);
   const draft = entries.map(plainLine);
   const budget = budgetOf(scene);
-  const opts = { budgetMax: budget.max, chapterNumber: chapter.number };
+  const opts = { budgetMax: budget.max, chapterNumber: chapter.number, budgetApproved: hasEx(scene, 'LINE_BUDGET') };
   // Step 3: the deterministic linter.
   const flagsBefore = deterministicFlags(draft, bannedWords, opts);
   // Step 4: the Critic and Auto-Polish.
@@ -384,7 +385,7 @@ export async function runRewrite({ api, vaultDocs, chapter, sceneKey, dials, ban
     draft.push({ ...ln, speaker: ln.speaker, mood: e.mood || ln.mood || 'none', text: e.text });
   });
   const budget = budgetOf(scene);
-  const opts = { budgetMax: budget.max, chapterNumber: chapter.number };
+  const opts = { budgetMax: budget.max, chapterNumber: chapter.number, budgetApproved: hasEx(scene, 'LINE_BUDGET') };
   const flagsBefore = deterministicFlags(draft, bannedWords, opts);
   let critic = null;
   let lines = draft;
@@ -439,8 +440,8 @@ export function checkPunchUp(scene, candidate, bannedWords) {
   const problems = [];
   if (candidate.length !== scene.lines.length) problems.push(`it returned ${candidate.length} lines for ${scene.lines.length}`);
   else {
-    const errs = lintScene(candidate, bannedWords, { budgetMax: budgetOf(scene).max }).filter((e) => !e.soft);
-    const before = new Set(lintScene(scene.lines, bannedWords, { budgetMax: budgetOf(scene).max }).filter((e) => !e.soft).map((e) => `${e.lineIndex}:${e.code}`));
+    const errs = lintScene(candidate, bannedWords, { budgetMax: budgetOf(scene).max, budgetApproved: hasEx(scene, 'LINE_BUDGET') }).filter((e) => !e.soft);
+    const before = new Set(lintScene(scene.lines, bannedWords, { budgetMax: budgetOf(scene).max, budgetApproved: hasEx(scene, 'LINE_BUDGET') }).filter((e) => !e.soft).map((e) => `${e.lineIndex}:${e.code}`));
     for (const e of errs) if (!before.has(`${e.lineIndex}:${e.code}`)) problems.push(`L${e.lineIndex + 1} ${e.code}`);
   }
   return problems;

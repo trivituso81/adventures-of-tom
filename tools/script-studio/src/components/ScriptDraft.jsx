@@ -15,12 +15,14 @@ import {
   applyLinePatches,
   setRunInfo,
   markDraftSynced,
+  keepCurrentLines,
   setSceneLock,
   hasEx,
   isProtectedLine,
   allowSceneException,
   allowLineException,
 } from '../lib/pipeline.js';
+import { ABOUT_LINE_COUNT } from '../lib/critic.js';
 import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
 import { LENS_CUSTOM_MAX, lensGroups, lensSelectValue, presetLens, customLens } from '../lib/lens.js';
 import { parseLensBank } from '../lib/context.js';
@@ -259,6 +261,7 @@ export default function ScriptDraft({ ctx }) {
   const { chapter, busy, sync, bannedWords } = ctx;
   const gate = generateGate(chapter, 'draft');
   const scenes = chapter.scenes;
+  const keepable = sync.filter((r) => r.draft === 'stale' && r.ledger === 'ok' && r.summary === 'ok').length;
   const activeIdx = Math.max(0, scenes.findIndex((s) => s.id === ctx.activeSceneId));
   const scene = scenes[activeIdx] || null;
   const rep = scene ? sync[activeIdx] : null;
@@ -361,7 +364,12 @@ export default function ScriptDraft({ ctx }) {
     });
 
   const toggleLock = () => {
-    if (!locked && rep.draft === 'stale') return ctx.setError(`${scene.sceneId} is Out of Sync. Bring it up to date before locking it.`);
+    if (!locked && rep.draft === 'stale') {
+      // Lock Scene on an Out of Sync scene keeps every line and stamps it as in step with the current Stage 2 and 3 state.
+      if (!upstreamOk) return ctx.setError(`${scene.sceneId} is Out of Sync because its row or summary is stale. Bring them up to date in Stages 2 and 3 first.`);
+      ctx.apply((ch) => setSceneLock(keepCurrentLines(ch, scene.id), scene.id, true));
+      return ctx.toast(`${scene.sceneId} locked and marked in sync. No line was changed.`);
+    }
     ctx.apply((ch) => setSceneLock(ch, scene.id, !locked));
     return ctx.toast(locked ? `${scene.sceneId} unlocked.` : `${scene.sceneId} locked. It is ready for Polish & QA.`);
   };
@@ -376,6 +384,16 @@ export default function ScriptDraft({ ctx }) {
   return (
     <div className="space-y-4" data-testid="stage-draft">
       <GateBanner gate={gate} />
+      {keepable > 0 && (
+        <div className="rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2" data-testid="draft-chapter-outofsync">
+          <span>
+            Out of Sync: {sync.filter((r) => r.draft === 'stale').length} drafted scene{sync.filter((r) => r.draft === 'stale').length === 1 ? '' : 's'} changed upstream after the lines were written. The lines are kept.
+          </span>
+          <Btn kind="warn" icon={Check} onClick={() => { ctx.apply((ch) => keepCurrentLines(ch)); ctx.toast(`Marked ${keepable} scene${keepable === 1 ? '' : 's'} in sync. No line was changed.`); }} data-testid="keep-all-lines">
+            Keep Current Lines (Mark Synced)
+          </Btn>
+        </div>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-[12.5rem_1fr] gap-4">
         {/* Slim left rail */}
         <nav className="bg-slate-900/60 border border-slate-800 rounded-xl p-2 flex md:block items-center gap-2 md:space-y-2 md:sticky md:top-28 md:self-start md:max-h-[calc(100vh-9rem)] md:overflow-y-auto min-w-0" data-testid="scene-rail">
@@ -435,8 +453,8 @@ export default function ScriptDraft({ ctx }) {
               {scene.summary || 'No functional summary yet (Stage 3).'}
             </p>
           </header>
-          <ConflictBanner text={scene.run4?.summaryConflict} testId="summary-conflict" />
-          {scene.run4?.budgetWarning && (
+          <ConflictBanner text={hasEx(scene, 'LINE_BUDGET') && ABOUT_LINE_COUNT.test(scene.run4?.summaryConflict || '') ? '' : scene.run4?.summaryConflict} testId="summary-conflict" />
+          {scene.run4?.budgetWarning && !(hasEx(scene, 'LINE_BUDGET') && ABOUT_LINE_COUNT.test(scene.run4.budgetWarning)) && (
             <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200" data-testid="budget-warning">
               <strong>Showrunner says:</strong> {scene.run4.budgetWarning}
             </div>
@@ -462,8 +480,8 @@ export default function ScriptDraft({ ctx }) {
                 {!upstreamOk && ' Bring its row and summary up to date in Stages 2 and 3 first.'}
               </span>
               {upstreamOk && (
-                <Btn kind="warn" icon={Check} onClick={() => ctx.apply((ch) => markDraftSynced(ch, scene.id))} data-testid="mark-draft-synced">
-                  Lines still fit: mark up to date
+                <Btn kind="warn" icon={Check} onClick={() => ctx.apply((ch) => keepCurrentLines(ch, scene.id))} data-testid="mark-draft-synced">
+                  Keep Current Lines (Mark Synced)
                 </Btn>
               )}
             </div>
