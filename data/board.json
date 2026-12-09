@@ -26449,6 +26449,31 @@
       "why": "",
       "at": "2026-12-09T16:41:30Z",
       "charged": true
+     },
+     "74": {
+      "n": 74,
+      "name": "studio-tom-sg-pivot-matte",
+      "step": "matte",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab5c07b/tFhk9YKdPOn-tGJ5tgP5b_8c8082fb-0464-4c49-854e-e507a6c3618d.webm",
+      "file": "results/batch-03/studio-tom-sg-pivot-matte.webm",
+      "endpoint": "bria/video/background-removal",
+      "settings": {
+       "background_color": "Transparent",
+       "output_container_and_codec": "webm_vp9",
+       "preserve_audio": false
+      },
+      "charge": 0.2275,
+      "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-09T16:41:47Z",
+      "charged": true
      }
     }
    },
