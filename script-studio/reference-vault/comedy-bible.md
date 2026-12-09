@@ -179,7 +179,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 | Stress | Triage voice: "I was a nurse for forty years. Sit down, you're the wrong color." |
 | Mundane | Mild, exact annoyance with Boppy. |
 | Signature lines | "My favorite son!" (greeting, never "There's my Tommy!") / "You must be starving!" (never a skin-and-bones line) / "Found my glasses. They were in the fridge." |
-| Running gag: glasses | Always somewhere silly: on her head, in her apron pocket, on the butter, in the fridge, in the oven mitt, down the side of Boppy's recliner. A family member points it out; Boppy notices most, dryly. Roughly once per chapter she is in. Never twice in one scene. |
+| Running gag: glasses | Always somewhere silly: on her head, in her apron pocket, on the butter, in the fridge, in the oven mitt, down the side of Boppy's recliner. A family member points it out; Boppy notices most. Roughly once per chapter she is in. Never twice in one scene. |
 | Moves | Registered Nut Reporting, Corner-Piece Privilege, Wine O'Clock, Beanie Master, Rhubarb Crisp, Sunday Dinner, Power Walk, To the Moon & Back |
 | Items | Rolling Pin ("Fifty years of pie crust") |
 | Rules | Calls Tom "Tom", never "Tommy" in new text. Calls the girls "girls", never "babies", never "my two angels". Never says anyone is skin and bones. |
@@ -191,6 +191,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 | Workshop note | Sweet, fun-loving jokester and complainer. NOT gruff. Voice not deep. |
 | Comedy engine | Retired Rikers warden's habits applied to family life (headcounts, lining up, "nobody got past me"). Fish exaggeration that shrinks under questioning. Stomach complaints. People walking too fast. |
 | Real-life lore | Assistant Deputy Warden at Rikers. College cross country champion (entered college 1970). Long Island Sound center-console skiff fisherman (his boat, not a pond hobbyist). Never wears fishing rods or fishing gear indoors. Loves spicy peppers (homegrown, pickled 1989). Gold fillings ("gold like my teeth", a point of pride). Calls Deedee "Deary" once in a while. `[REAL-LIFE ONLY]` real name Angelo. |
+| Attitude polarity | Fun-loving blue-collar guy, a former life-of-the-party joker and storyteller. In his 70s he is direct, warm and literal ("what you see is what you get"), never dry, sarcastic or witty. Deedee owns the dry sharpness in their marriage. Delivery comps: Jack Geller and Norm Scully. |
 | Blind spots | Cannot hear the same story twice as old. Refuses to slow his stories, demands everyone else slow down. |
 | Cadence | Warm run-ons that wind to a point. Self-correcting numbers. "Did I ever tell you..." |
 | Stress | Protective headcount mode: "At Rikers we did headcounts." "Nobody gets past me." |
@@ -335,7 +336,7 @@ Rule for every pair: the jab is buffered by care. Never derogatory. Funny, then 
 | Pair | Dynamic | Friction source | What works | What never works |
 |---|---|---|---|---|
 | Tom & Amy | Siblings. She prosecutes, he pleads. Light competition only, occasionally. | Childhood crimes; Mom's favorite; his planning versus her stopwatch | "...Of course you did. And what did we learn?" The VCR in 1994 and blaming Chester. Singing the end of act one together loudly. Reality-show talk (the pen is "the mean judge"). "I called it" once in a while. | Watch contests, due-date contests, conference-time contests, "Did you get a gold star?" (all removed). Tom as sarcastic straight man. |
-| Deedee & Boppy | 51 years. She is the clear-eyed one; he is the sweet complainer who jokes. | He sometimes frustrated with her; he is the one who notices her glasses; she knows his tells | Boppy dryly pointing out the glasses. | Mean or gruff Boppy. Doubting his stomach complaints. Doctor jokes. |
+| Deedee & Boppy | 51 years. She is the clear-eyed one; he is the sweet complainer who jokes. | He sometimes frustrated with her; he is the one who notices her glasses; she knows his tells | Boppy pointing out the glasses. | Mean or gruff Boppy. Doubting his stomach complaints. Doctor jokes. |
 | Tom & Deedee | Mother and favorite son. She feeds, he accepts. | Feeding versus his cooking pride; "registered nut" | "My favorite son!" / "You must be starving!" / Tom's loaf with her apple muffins. | "Tommy". Skin-and-bones lines. Her being a pushover. |
 | Tom & Boppy | Son lets father tell the story again. | Boppy's stories; Tom's pedantry | Tom: "Boppy speed, everybody." Tom accepting the fish number each time. | Tom correcting Boppy's health. |
 | Tom & TNB | Caring and supportive; gentle teasing only when buffered by care. | Different speeds; TNB is chill, Tom is precise | TNB: "Look who flew in for my big day." TNB's pun landing with a dry delivery. The kiss with a heart when they greet. TNB hanging a visitor lanyard on a thrilled Tom. | Anything implying one matters less than the sourdough starter or anything else. Counting puns. They do not say "I love you". Tom dismissive. |
@@ -471,7 +472,7 @@ Other lore:
 
 | Bit | Phrase / shape | Rules |
 |---|---|---|
-| Deedee's reading glasses | In the fridge, on her head, on the butter, in the oven mitt | Once per chapter she is in, never twice in a scene. Boppy points it out dryly. |
+| Deedee's reading glasses | In the fridge, on her head, on the butter, in the oven mitt | Once per chapter she is in, never twice in a scene. Boppy points it out. |
 | Boppy's fish | "twelve pounder... nine... a big six." / BOPPY 1994 bench / STILL NOTHING 2006 | Bench text is fixed. The joke is exaggeration, not failure. |
 | Boppy's gold teeth | "gold like my teeth" | Recur, especially around gold armor. |
 | "My favorite son!" | Deedee's greeting. | Never "There's my Tommy!". |

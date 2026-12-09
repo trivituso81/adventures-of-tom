@@ -1,3 +1,11 @@
+## ssboppyvoice1 (2026-12-09): Script Studio Boppy re-anchored to Jack Geller and Norm Scully, Larry David removed
+
+Card c-ssboppyvoice1. The slicer fix, the hard-facts precedence, the Critic's facts and exceptions and the Chapter 1 beat edit were already shipped as ssprec1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.
+
+- `delivery-lenses.json`: Larry David removed (no other speaker used him); Jack Geller and Norm Scully added with the director's quotes and set as Boppy's Best Fit. The lens menu, the built-in Best Fit table and the DELIVERY ROUTING example line lost "petty or nitpicky logic -> Larry David cadence".
+- `comedy-bible.md` Boppy 2.6: new `Attitude polarity` row (fun-loving blue-collar guy, a former life-of-the-party joker and storyteller; in his 70s direct, warm and literal, never dry, sarcastic or witty; Deedee owns the dry sharpness; comps Jack Geller and Norm Scully). It also feeds the Stage 2 and 3 polarity slice. "Dryly" is gone from Boppy's glasses notes (Deedee's row, the pair row and the running-gag row). `docs/CANON.md` Boppy row says the same, so `canon-and-characters.md` follows.
+- Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (4 new checks: lenses for Tom, Rose, Grace, Deedee and Boppy carry both new comps and no Larry David; Deedee and Boppy each render once). `pipeline_e2e_test.py` has one failure, "Stage 3 sends only the locked ledger", which also fails without this change.
+
 ## ssprec1 (2026-12-09): Script Studio hard facts outrank the beat, Boppy gets his own profile, dead tokens out of the vault
 
 Card c-ssprec1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run (the Gemini key lives in Tom's browser).

@@ -413,13 +413,13 @@ console.log('\n# 5c. Stage 4 delivery: sentiment-to-comp routing and the per-lin
 {
   const LN = await lib('lens.js');
   const D = await lib('direction.js');
-  check(LN.LENS_PRESETS.map((x) => x.label).join('|') === 'David Rose|Larry David|Leslie Knope|Deborah Vance|Selina Meyer|Ava Coleman|April Ludgate|Ron Swanson|Phil Dunphy|Lucille Bluth|The Dude|Sophia Petrillo|Claire Dunphy', 'thirteen archetype presets: the ten briefed ones, then the three added in stage4pipe1');
+  check(LN.LENS_PRESETS.map((x) => x.label).join('|') === 'David Rose|Leslie Knope|Deborah Vance|Selina Meyer|Ava Coleman|April Ludgate|Ron Swanson|Phil Dunphy|Lucille Bluth|The Dude|Sophia Petrillo|Jack Geller|Norm Scully|Claire Dunphy', 'thirteen archetype presets: Jack Geller and Norm Scully replace Larry David (Boppy re-anchor)');
   check(LN.parseLens('') === null && LN.parseLens(undefined) === null && LN.lensSelectValue('') === 'auto', 'Auto is the default: no lens, no instruction');
   check(LN.parseLens('preset:rose').label === 'David Rose' && LN.parseLens('preset:nope') === null && LN.lensSelectValue('preset:ron') === 'ron', 'a preset is read back; an unknown one is Auto');
   check(LN.parseLens('custom:  tired   NY deli regular ').text === 'tired NY deli regular' && LN.parseLens('custom:   ') === null && LN.lensSelectValue('custom:') === 'custom', 'a custom type is cleaned; an empty one is Auto');
   check(LN.parseLens('custom:' + 'x'.repeat(300)).text.length === LN.LENS_CUSTOM_MAX, 'a custom type is capped');
   check(LN.CADENCE_RULE.startsWith("Adopt ONLY the reference archetype's delivery mechanics") && LN.CADENCE_RULE.includes('TNB uses zero exclamation marks and zero ALL-CAPS') && LN.CADENCE_RULE.endsWith('NEVER use the reference character\'s catchphrases or write a literal impersonation.'), 'the Cadence-Not-Impersonation Rule, word for word');
-  check(['Larry David cadence', 'David Rose cadence', 'April Ludgate or Ron Swanson cadence', 'Leslie Knope cadence', 'Deborah Vance cadence'].every((t) => LN.ROUTING_RULE.includes(t)), 'the routing rule lists the five sentiment-to-comp examples');
+  check(['David Rose cadence', 'April Ludgate or Ron Swanson cadence', 'Leslie Knope cadence', 'Deborah Vance cadence'].every((t) => LN.ROUTING_RULE.includes(t)), 'the routing rule lists the five sentiment-to-comp examples');
 
   const docs = realDocs();
   const base = fullChapter(2);

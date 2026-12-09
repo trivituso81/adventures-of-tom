@@ -68,7 +68,7 @@ console.log('\n# 1. Step 1: context slicing (relationship-dynamics.md and delive
   const ls = CTX.lensSlice({ bank, speakers: ['Tom', 'TNB'], vaultDocs: docs });
   const ids = ls.archetypes.map((a) => a.id);
   check(['leslie', 'rose', 'dude', 'april', 'ron'].every((i) => ids.includes(i)), `Tom and TNB get their Best Fit comps (${ids.join(', ')})`);
-  check(!ids.includes('sophia') && !ids.includes('larry') && !ids.includes('lucille') && !ids.includes('claire'), 'comps of speakers who are not in the scene are left out');
+  check(!ids.includes('sophia') && !ids.includes('jack') && !ids.includes('norm') && !ids.includes('lucille') && !ids.includes('claire'), 'comps of speakers who are not in the scene are left out');
   check(/BEST FIT BY SPEAKER/.test(ls.text) && ls.archetypes.every((a) => a.quotes.every((q) => ls.text.includes(q))), 'the slice carries every quote of the archetypes it keeps');
   const chosen = CTX.lensSlice({ bank, speakers: ['Tom', 'TNB'], vaultDocs: docs, lenses: [{ kind: 'preset', id: 'ava' }, { kind: 'custom', text: 'tired deli regular' }] });
   check(chosen.archetypes.some((a) => a.id === 'ava') && !chosen.text.includes('tired deli'), 'a lens chosen on a line adds its archetype; a custom type adds no quotes');
@@ -301,7 +301,7 @@ console.log('\n# 6. Character-first Delivery Lens dropdown ordering');
   const g = (sp, bf) => LN.lensGroups(sp, bf).map((x) => `${x.label}: ${x.presets.map((p) => p.label).join(', ')}`);
   const tom = LN.lensGroups('Tom');
   check(tom.length === 2 && tom[0].label === 'Best Fit for Tom' && tom[0].presets.map((p) => p.label).join() === 'Leslie Knope,David Rose' && tom[1].label === 'Other Archetypes', 'Tom: Best Fit for Tom (Leslie Knope, David Rose), then Other Archetypes');
-  check(LN.lensGroups('TNB')[0].presets.map((p) => p.label).join() === 'The Dude,April Ludgate,Ron Swanson' && LN.lensGroups('Deedee')[0].presets.map((p) => p.label).join() === 'Sophia Petrillo' && LN.lensGroups('Boppy')[0].presets.map((p) => p.label).join() === 'Larry David' && LN.lensGroups('Amy')[0].presets.map((p) => p.label).join() === 'Claire Dunphy' && LN.lensGroups('Bernadette')[0].presets.map((p) => p.label).join() === 'Lucille Bluth', 'TNB: The Dude, April Ludgate, Ron Swanson; Deedee: Sophia Petrillo; Boppy: Larry David; Amy: Claire Dunphy; Bernadette: Lucille Bluth');
+  check(LN.lensGroups('TNB')[0].presets.map((p) => p.label).join() === 'The Dude,April Ludgate,Ron Swanson' && LN.lensGroups('Deedee')[0].presets.map((p) => p.label).join() === 'Sophia Petrillo' && LN.lensGroups('Boppy')[0].presets.map((p) => p.label).join() === 'Jack Geller,Norm Scully' && LN.lensGroups('Amy')[0].presets.map((p) => p.label).join() === 'Claire Dunphy' && LN.lensGroups('Bernadette')[0].presets.map((p) => p.label).join() === 'Lucille Bluth', 'TNB: The Dude, April Ludgate, Ron Swanson; Deedee: Sophia Petrillo; Boppy: Jack Geller, Norm Scully; Amy: Claire Dunphy; Bernadette: Lucille Bluth');
   check(LN.lensGroups('tnb')[0].label === 'Best Fit for TNB' && LN.lensGroups(' tom ')[0].label === 'Best Fit for Tom', 'the speaker is matched without regard to case or spaces');
   const all = LN.LENS_PRESETS.length;
   check(tom[0].presets.length + tom[1].presets.length === all && !tom[1].presets.some((p) => tom[0].presets.some((q) => q.id === p.id)), 'every archetype appears once: the Best Fit comps are not repeated under Other Archetypes');
@@ -547,6 +547,19 @@ console.log('\n# World-state precedence, Boppy slicer, critic facts and exceptio
   check((spk.match(/2\.5 Deedee/g) || []).length <= 1 && (spk.match(/--- Deedee ---/g) || []).length === 1 && (spk.match(/--- Boppy ---/g) || []).length === 1, 'SPEAKER PROFILES for Deedee and Boppy: one Deedee block, one Boppy block');
   const bsec = spk.split('--- Boppy ---')[1] || '';
   check(/Boppy \(5'7"\)|2\.6 Boppy/.test(bsec) && !/Boppy's wife/.test(bsec), "Boppy's block is his own comedy-bible table, not Deedee's");
+}
+
+console.log('\n# Boppy re-anchored to Jack Geller and Norm Scully (ssboppyvoice1)');
+{
+  let c3 = fullChapter(1);
+  c3 = P.applyOutline(c3, [row(1, { who: ['Tom', 'Rose', 'Grace', 'Deedee', 'Boppy'].map((n) => ({ name: n, why: 'x' })) })], maps);
+  const pay3 = RUN.scenePayload({ vaultDocs: docs, chapter: c3, sceneKey: c3.scenes[0].id, dials: C.DEFAULT_DIALS, bannedWords: C.DEFAULT_BANNED_WORDS });
+  const wt = pay3.writer.text;
+  check(/Jack Geller/.test(wt) && /Norm Scully/.test(wt) && /drove right through a manger scene/.test(wt) && /Not a problem\. I hate moving\./.test(wt), 'the Delivery Lenses for the scene carry Jack Geller and Norm Scully quotes for Boppy');
+  check(!/Larry David|petty or nitpicky/.test(wt) && !/Larry David/.test(JSON.stringify(JSON.parse(V.docText(docs, C.LENS_BANK_DOC)))), 'no Larry David anywhere in the Writer request or the lens bank');
+  const spk = (wt.match(/=== SPEAKER PROFILES[\s\S]*?=== END SPEAKER PROFILES ===/) || [wt])[0];
+  check((spk.match(/--- Deedee ---/g) || []).length === 1 && (spk.match(/--- Boppy ---/g) || []).length === 1 && /never dry, sarcastic or witty/.test(spk.split('--- Boppy ---')[1] || ''), "Deedee renders once and Boppy's profile once, with his polarity row");
+  check(!/dryly/.test(V.docText(docs, 'comedy-bible.md')), 'the comedy bible no longer routes Boppy to dry wit');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

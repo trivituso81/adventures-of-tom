@@ -30,14 +30,25 @@
       ],
       "source": "The Big Lebowski (1998), widely quoted lines"
     },
-    "larry": {
-      "label": "Larry David",
-      "mechanics": "Hyper-specific social contract, petty deflection",
+    "jack": {
+      "label": "Jack Geller",
+      "mechanics": "Gregarious blue-collar storyteller, cheerful dad-joke warmth, unfiltered literal overshare, zero sarcasm",
       "quotes": [
-        "I don't like talking to people I know, but strangers I have no problem with.",
-        "I'm trying to elevate small talk to medium talk."
+        "Five years ago, if somebody'd said to me, 'Here's a tomato that looks like a prune,' I'd have said, 'Get out of my office.'",
+        "Last winter, I went up on a church lawn and drove right through a manger scene.",
+        "Son, I had to shave my ears for tonight. You can do this."
       ],
-      "source": "Wikiquote, Curb Your Enthusiasm (Chet's Shirt 3.1, The Hero 8.6)"
+      "source": "Friends (Jack Geller), quotes supplied by the director"
+    },
+    "norm": {
+      "label": "Norm Scully",
+      "mechanics": "Blunt literal physical-ache or chair-comfort truth, sweet blue-collar plainness, zero irony or cleverness",
+      "quotes": [
+        "For some reason all the fries and gravy and cheese upset my stomach.",
+        "Not a problem. I hate moving.",
+        "Well, that's when they're on."
+      ],
+      "source": "Brooklyn Nine-Nine (Norm Scully), quotes supplied by the director"
     },
     "sophia": {
       "label": "Sophia Petrillo",
@@ -135,7 +146,8 @@
       "sophia"
     ],
     "Boppy": [
-      "larry"
+      "jack",
+      "norm"
     ],
     "Amy": [
       "claire"
@@ -144,5 +156,5 @@
       "lucille"
     ]
   },
-  "verified": "2026-12-07 (stage4pipe2): every quote checked against the source named on its archetype; quotes that could not be confirmed were replaced."
+  "verified": "2026-12-07 (stage4pipe2): every quote checked against the source named on its archetype; quotes that could not be confirmed were replaced. 2026-12-09 (ssboppyvoice1): Jack Geller and Norm Scully are now Boppy's comps; their quotes were supplied by the director."
 }

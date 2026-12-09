@@ -386,7 +386,7 @@ with sync_playwright() as p:
     check(T('line-lens').nth(0).input_value() == 'rose' and T('line-lens-custom').input_value() == 'tired NY deli regular', 'the lenses are still there when you come back to the scene')
     T('inspect-payload').click(); pg.wait_for_timeout(300)
     rt = T('payload-routing').inner_text()
-    check('Sentiment-to-Comp routing' in rt and 'Larry David cadence' in rt and 'Cadence-Not-Impersonation Rule' in rt and 'zero exclamation marks' in rt, 'Inspect Payload shows the sentiment-to-comp rule and the Cadence-Not-Impersonation Rule')
+    check('Sentiment-to-Comp routing' in rt and 'David Rose cadence' in rt and 'Cadence-Not-Impersonation Rule' in rt and 'zero exclamation marks' in rt, 'Inspect Payload shows the sentiment-to-comp rule and the Cadence-Not-Impersonation Rule')
     check(T('payload-lens').count() == 2 and 'David Rose' in T('payload-lens').nth(0).inner_text() and 'Custom: tired NY deli regular' in T('payload-lens').nth(1).inner_text(), 'Inspect Payload lists the per-line Delivery Lens overrides')
     check('CADENCE-NOT-IMPERSONATION RULE' in T('payload-text').inner_text() and 'DELIVERY ROUTING' in T('payload-text').inner_text(), 'the routing rules are in the text that is sent')
     pg.screenshot(path=SHOTS + '/studio-4-lens.png')
