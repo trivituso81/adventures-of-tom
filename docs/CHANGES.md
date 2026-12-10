@@ -1,3 +1,13 @@
+## kfpass2 (2026-12-10): Controller Toss ct-A fixed, ct-S and props copied, Cartridge Blow cb-S replaced
+
+Card t-keyframes-tom (Tom's card; nothing for Claude started). Nothing was spent on fal. No game file changed; the full test was not needed.
+
+- `ct-A.png` shifted down 3 px, the top 3 rows filled with #808080: the foot row went from 1099 to 1102 and all five `ct` pictures pass `python3 -I tools/polish/piccheck.py`.
+- Copied from `art/raw/stage/`: `studio-tom-ct-S.png` as `ct-S.png`, `studio-prop-joycon.png` as `ct-prop-joycon.png` (896 x 1200, not the 720 x 1280 canvas), `studio-prop-dustcloud.png` as `cb-prop-dustcloud.png` (1264 x 848, not the canvas).
+- Side by side, `ct-S` and `ct-A` both have the NES shirt print and the wristwatch on the near wrist, but the Joy-Con differs: in `ct-S` it hangs by a long strap and is about 35 x 85 px of red (area 2235) in a mean red of (213, 89, 71); in `ct-A` it is about 103 x 150 px (area 5735) in (237, 97, 79). So `ct-S` shows it at about 57 percent of the height and a darker red. Controller Toss stops here, no spend, until Tom replaces `ct-S`.
+- `cb-S.png` is Tom's new picture at 720 x 1280; the foot row is 1102 so no shift was needed.
+- The 400 to 509 px "ghost" that piccheck flags on `cb-S` (x 219 to 255, y 724 to 744), `cb-R` and `cb-D` and `cb-Dopen` (x 171 to 208, y 579 to 602) is inside the cartridge, a flat warm grey (mean about 150, 130, 122, not 128), with no background around it. It is the cartridge body, so it was not painted over. `cb-Dopen` against `cb-D` still differs only in x 272 to 418, y 482 to 601.
+
 ## kfcb1 (2026-12-10): Cartridge Blow keyframes committed
 
 Card t-keyframes-tom (Tom's card; nothing for Claude started). No game file changed; the full test was not needed.

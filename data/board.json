@@ -27186,6 +27186,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10): approved Claude to convert and commit his four Cartridge Blow keyframes. Build kfcb1: cb-R, cb-P, cb-D, cb-Dopen are in art/raw/keyframes/gamer-geek/ (720 x 1280 PNG, cb-Dopen is cb-D with only the mouth region from his open-mouth picture). Kept cb-S is still art/raw/stage/studio-tom-cb-S.png. Gamer Geek so far: Controller Toss (5 of 6 frames, no ct-S) and Cartridge Blow (4 of 5, cb-S kept); the other four moves and Star Baker are still to come."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10): asked for a free pass on both moves before any fal spend. Build kfpass2: ct-A shifted down 3 px (all 5 ct pictures pass piccheck); ct-S and ct-prop-joycon copied from art/raw/stage; cb-S replaced with his new picture; cb-prop-dustcloud copied. Nothing spent. ct-S does not match ct-A (its Joy-Con is about 57 percent of the height and a darker red), so Controller Toss stops until he replaces ct-S. The grey patch piccheck flags on cb-S, cb-R, cb-D and cb-Dopen is the flat grey body of the cartridge, not background, so it was not painted over; Cartridge Blow waits on his call."
         }
       ]
     },
