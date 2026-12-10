@@ -1,3 +1,12 @@
+## kfsgcc1 (2026-12-10): Strategy-Guide Bookmark and Four-Player Couch Co-Op keyframes in the repo, 8 bridge clips made
+
+Cards t-keyframes-tom and c-polishloop6. Tom approved the quote at 14:14: one pass per bridge, bridges only, Bria matting held. No game file changed; the full test was not needed.
+
+- His 12 keyframes were not on main, so they were taken from his two zips and prepped: resized to 720 x 1280 PNG against `art/raw/stage/studio-tom-idle-grey.png`, background flat #808080, feet row 1101 on all 12 and x-centre within 0.5 px (no shift needed), `piccheck` 12 of 12. The four open-mouth pictures (sg-Aopen, sg-Bopen, cc-Aopen, cc-Copen) were lined up to their closed twin on the upper face first (they were separate renders, a straight paste cut the mouth), then only the mouth and jaw (80 x 85 px) was pasted: 0 pixels differ from the closed picture outside it.
+- Bridges on `minimax/h3-max/image-to-video`, 768P, prompt expansion off, seed 1, first and last frame locked, 1.5 s asked (1.625 s made, 39 frames, 768 x 1344, 24 fps): sg-S to sg-A, sg-A to sg-B, sg-B to sg-S, cc-S to cc-A, cc-A to cc-B, cc-B to cc-B2, cc-B2 to cc-C, cc-C to cc-S. Files and a contact sheet are in `art/raw/keyframes/gamer-geek/bridges/`.
+- Booked: Strategy-Guide Bookmark $0.39, Four-Player Couch Co-Op $0.65 (`claude/studio/fal-spend.json`); totals $4.45 and $3.27.
+- First and last frames match their keyframes (mean difference 4.4 to 4.8 of 255 against 7.6 to 10.7 for the wrong end picture) and the feet stay within 2 px on every clip. Flags for Tom's eye: cc3 (the mash) moves the hunch more than the thumbs, and in cc5 the controller passes in front of his face on the way down.
+
 ## kfwire1 (2026-12-10): Controller Toss and Cartridge Blow play on Tom's keyframe videos
 
 The 7 bridge clips were cut out by Bria ($1.59 booked, 11.375 s at $0.14), the frames picked and baked by `tools/clip-bake/gg_bake.py` (replaces `ct_frames.py` and `cb_frames.py`), and both moves rewired with their painted props (tom/joycon, tom/dustcloud). Controller Toss: the Joy-Con leaves the hand at picture 14 (1.07 s); the video's 4 blurred frames of it flying off are cut out. Cartridge Blow: speeds re-set for the new picture counts. Tests `ct_test.py` and `studiomove_test.py` updated; the settle-to-idle seam in Controller Toss is 0.62 (standing pose 3 rows left of the idle's first picture), allowed at 0.6 because the stand part slides home at that moment. No re-rolls, no extra spend.

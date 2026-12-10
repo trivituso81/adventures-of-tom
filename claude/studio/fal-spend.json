@@ -601,6 +601,22 @@
    "what": "Bria matte cb1-cb4, 4 x 1.625 s at $0.14/s",
    "endpoint": "bria-matte",
    "n": 4
+  },
+  {
+   "at": "2026-12-10T22:15Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.39,
+   "what": "H3 Max bridges sg1-sg3, 3 x 1.625 s at $0.08/s (kfsgcc1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 3
+  },
+  {
+   "at": "2026-12-10T22:15Z",
+   "move": "four_player_couch_co_op",
+   "usd": 0.65,
+   "what": "H3 Max bridges cc1-cc5, 5 x 1.625 s at $0.08/s (kfsgcc1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 5
   }
  ]
 }
