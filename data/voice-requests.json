@@ -50,6 +50,23 @@
    "script": "[excited] Mario Party! Let's-a go!",
    "at": 1796937365543,
    "rid": "r1796937365543-2fo"
+  },
+  {
+   "kind": "tts",
+   "line": "b|tom|Page forty-seven. Weak to... this!",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[focused] Page forty-seven. Weak to... [excited, emphasized]this!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[focused] Page forty-seven. Weak to... [excited, emphasized]this!",
+   "at": 1796937368841,
+   "rid": "r1796937368841-qk9"
   }
  ],
  "cancel": []
