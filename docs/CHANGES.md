@@ -1,3 +1,12 @@
+## kfcb1 (2026-12-10): Cartridge Blow keyframes committed
+
+Card t-keyframes-tom (Tom's card; nothing for Claude started). No game file changed; the full test was not needed.
+
+- Tom asked Claude to convert and commit his four Cartridge Blow pictures (JPEG, 1530 x 2720, exactly 9:16) as 720 x 1280 PNG in `art/raw/keyframes/gamer-geek/`: `cb-R.png` (cartridge up at his chest, wide focused eyes, mouth closed), `cb-P.png` (cartridge at his lips, cheeks puffed, eyes shut), `cb-D.png` (cartridge lowered, squint, wrinkled nose, mouth closed), `cb-Dopen.png`.
+- `cb-Dopen` is `cb-D` with only the mouth region (x 272 to 418, y 482 to 601) from Tom's open-mouth picture. Checked: 0 pixels differ outside the region.
+- `python3 -I tools/polish/piccheck.py`: feet row and flat background pass on all four (feet 1101 or 1102). The ghost check passes on `cb-P` and fails on `cb-R`, `cb-D` and `cb-Dopen` (one faint 509 px blob on the grey just below the cartridge's lower left corner, x 171 to 208, y 579 to 602). Nothing was changed to force a pass.
+- Kept `cb-S` stays `art/raw/stage/studio-tom-cb-S.png` (not copied). Its cartridge is tan with a green and blue landscape label; the cartridge in `cb-R`, `cb-P`, `cb-D` and `cb-Dopen` is grey with a black label. The prop `cb-prop-dustcloud` is `art/raw/stage/studio-prop-dustcloud.png` (kept).
+
 ## kfct1 (2026-12-10): Controller Toss keyframes committed, both Vibe keyframe folders created
 
 Card t-keyframes-tom (Tom's card; nothing for Claude started). No game file changed; the full test was not needed.

@@ -27182,6 +27182,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10): approved Claude to convert and commit his five Controller Toss keyframes. Build kfct1: ct-A, ct-B, ct-Bopen, ct-C, ct-Copen are in art/raw/keyframes/gamer-geek/ (720 x 1280 PNG, mouth and face edits composited so every pixel outside them matches the closed picture). No ct-S yet; the other five Gamer Geek moves and Star Baker are still to come."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10): approved Claude to convert and commit his four Cartridge Blow keyframes. Build kfcb1: cb-R, cb-P, cb-D, cb-Dopen are in art/raw/keyframes/gamer-geek/ (720 x 1280 PNG, cb-Dopen is cb-D with only the mouth region from his open-mouth picture). Kept cb-S is still art/raw/stage/studio-tom-cb-S.png. Gamer Geek so far: Controller Toss (5 of 6 frames, no ct-S) and Cartridge Blow (4 of 5, cb-S kept); the other four moves and Star Baker are still to come."
         }
       ]
     },
