@@ -27281,6 +27281,40 @@
         "text": "Read CLAUDE.md and the card c-ssspoken1 in data/board.json. Your first push is the commit board: start c-ssspoken1. In tools/script-studio/src/lib: buildFunctionalPrompt, ROW_RULES, buildOutlinePrompt and buildRowPrompt in prompts.js; polarityBlock in vault.js; runSummaries, runOutline and runRow in runners.js; UPSTREAM DRIFT in stage4.js and check 10 in critic.js; test with node tools/script-studio/pipeline_test.mjs, rebuild with npm run build, ship as ssspoken1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
       "thread": "tool-script"
+    },
+    {
+      "id": "c-voicemerge-1210",
+      "tag": "voicemerge1210",
+      "lane": "claude",
+      "col": "up",
+      "theme": "Voice Clips",
+      "night": false,
+      "title": "Merge Tom's 5 kept Gamer Geek takes",
+      "next": "Merging the 5 kept takes from local-clips-pending (12-10 15:46) into data/voice/tom.js with their scripts, rebuilding the Voice Library list, testing, pushing.",
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "blocks": [],
+      "after": "nothing for Tom: end",
+      "chat": {
+        "url": "",
+        "opening": "\"i approve full repo access for:\" with local-clips-pending (15).json"
+      },
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Tom (15:46): \"i approve full repo access for:\" (message cut off) with local-clips-pending (15).json: five kept battle takes for Tom (Cartridge Blow 1989 dust..., Controller Toss Oops! No wrist strap..., Four-Player Couch Co-Op Mario Party! Let's go!, Couch Party Star I'm the Party Star!, Strategy-Guide Bookmark Page forty-seven. Weak to... this!), all new, none merged before. Read as: merge them like the 12-05 exports. No session link was in context, so chat url is blank."
+        }
+      ],
+      "prompt": {
+        "what": "Merges the five voice takes Tom exported from his phone for the Gamer Geek moves.",
+        "before": [
+          "Nothing to do first."
+        ],
+        "model": "Claude Sonnet 5.5 (row B: the merge steps are written in the repo docs)",
+        "effort": "medium (steps are known)",
+        "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+      },
+      "thread": "voice-battle"
     }
   ],
   "sessions": [

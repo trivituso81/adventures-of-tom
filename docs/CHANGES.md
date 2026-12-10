@@ -1,3 +1,7 @@
+## board-vm1210 (2026-12-10): Card c-voicemerge-1210 started: merge Tom's 5 kept Gamer Geek takes
+
+Board only. Nothing in the game changed.
+
 ## kfkc3 (2026-12-10): Konami Code, one batched free fix pass on the round 2 flags
 
 Card c-polishloop6. Tom (15:22): fix the four round 2 flags in one pass, $0.00 on fal, run konami_test.py, one more critique round, push. Nothing spent (Konami Code total stays $1.43).
