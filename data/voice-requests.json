@@ -33,6 +33,23 @@
    "script": "[disgusted] 1989 dust...",
    "at": 1796937363944,
    "rid": "r1796937363944-r63"
+  },
+  {
+   "kind": "tts",
+   "line": "b|tom|Mario Party! Let's go!",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[excited] Mario Party! Let's-a go!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[excited] Mario Party! Let's-a go!",
+   "at": 1796937365543,
+   "rid": "r1796937365543-2fo"
   }
  ],
  "cancel": []
