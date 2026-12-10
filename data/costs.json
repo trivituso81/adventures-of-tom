@@ -2536,6 +2536,25 @@
    "date": "2026-12-08",
    "at": "2026-12-09T00:49:57Z",
    "read": true
+  },
+  {
+   "service": "elevenlabs",
+   "left": 389890,
+   "limit": 600000,
+   "unit": "credits",
+   "source": "Read from ElevenLabs by the costs-sync job (pro plan, 210,110 credits used).",
+   "date": "2026-12-09",
+   "at": "2026-12-10T05:05:15Z",
+   "read": true
+  },
+  {
+   "service": "fal",
+   "left": 41.55,
+   "unit": "usd",
+   "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
+   "date": "2026-12-09",
+   "at": "2026-12-10T05:05:15Z",
+   "read": true
   }
  ]
 }
