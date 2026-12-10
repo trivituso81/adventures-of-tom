@@ -20327,6 +20327,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 09:03): \"i've decided to take key frame production away from you and the pipeline we created because it has cost too much money and i believe its being done poorly. my new strategy is to get all the outputs i need from you to create keyframes myself. i will then put them on the repo somewhere where you could do the animation process.\" Keyframe making moved to Tom; the brief covers Star Baker (18 keyframes, 9 props). The old 13 clips on t-polish7-clips are retired unpaid. This card waits on t-keyframes-tom."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Starter Splash (Tom 12-10 15:51, go): keyframes ingested (720x1280, aligned within 1 px, mouth-only ss-Bopen) and two H3 Max bridges made, one pass each, $0.26 booked (move total $0.26): sb-idle to ss-A and ss-A to ss-B, raw MP4s in art/raw/clips/ss-bridge1-idle-A-t1.mp4 and ss-bridge2-A-B-t1.mp4. No matte yet: Tom inspects both raw clips first, then approves matting spend. The other five Star Baker moves still wait on keyframes."
         }
       ],
       "prompt": {
