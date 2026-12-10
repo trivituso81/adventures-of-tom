@@ -27190,6 +27190,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10): asked for a free pass on both moves before any fal spend. Build kfpass2: ct-A shifted down 3 px (all 5 ct pictures pass piccheck); ct-S and ct-prop-joycon copied from art/raw/stage; cb-S replaced with his new picture; cb-prop-dustcloud copied. Nothing spent. ct-S does not match ct-A (its Joy-Con is about 57 percent of the height and a darker red), so Controller Toss stops until he replaces ct-S. The grey patch piccheck flags on cb-S, cb-R, cb-D and cb-Dopen is the flat grey body of the cartridge, not background, so it was not painted over; Cartridge Blow waits on his call."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10): replaced ct-S with his new picture (build kfpass3); piccheck passes. The Joy-Con is the same red as ct-A but much smaller (83 px against 202 px of visible red), so Controller Toss still waits on his call. He waived the Cartridge Blow ghost check (the warm-grey flags sit inside the cartridge). Live fal quote for H3 Max clips at 768P: $0.12 a clip as requested at 1.5 s, $0.13 made at 1.625 s; Controller Toss 3 clips, Cartridge Blow 4. Nothing spent."
         }
       ]
     },

@@ -1,3 +1,12 @@
+## kfpass3 (2026-12-10): Controller Toss ct-S replaced, Cartridge Blow ghost check waived, live clip quote
+
+Card t-keyframes-tom (Tom's card; nothing for Claude started). Nothing was spent on fal. No game file changed; the full test was not needed.
+
+- `ct-S.png` is now Tom's new picture at 720 x 1280 (foot row 1101, no shift needed); `piccheck.py` passes. Against `ct-A.png`: the NES shirt print, the wristwatch on the near wrist and the strap loop are present; the red matches (mean 237, 103, 82 against 237, 103, 85); the size does not (visible red 83 px long against 202 px, so the Joy-Con in `ct-S` is about 40 percent of the one in `ct-A`, partly hidden by the hand).
+- Tom waived the `piccheck.py` ghost check for `cb-S`, `cb-R`, `cb-D` and `cb-Dopen`: the flagged warm-grey patch is inside the cartridge body. No picture was changed.
+- Props: the bridges send only the first and last keyframe, so the prop pictures never go to fal. `tools/clip-bake/bake_stage.py` crops a prop to its pixels and scales its long side, so the size of the file does not matter; it keys a magenta, black or transparent background. `art/raw/keyframes/gamer-geek/cb-prop-dustcloud.png` is on magenta; `ct-prop-joycon.png` is on grey, and `tom/joycon` and `tom/dustcloud` are already baked in `art/stage/` and `data/stage/`.
+- Live fal estimate (`estimate_cost`, `minimax/h3-max/image-to-video`, 768P): $0.08 a second, so $0.12 for a 1.5 s request and $0.13 made at 1.625 s. Controller Toss has 3 bridges ($0.36 to $0.39), Cartridge Blow 4 ($0.48 to $0.52). Matte not included.
+
 ## kfpass2 (2026-12-10): Controller Toss ct-A fixed, ct-S and props copied, Cartridge Blow cb-S replaced
 
 Card t-keyframes-tom (Tom's card; nothing for Claude started). Nothing was spent on fal. No game file changed; the full test was not needed.
