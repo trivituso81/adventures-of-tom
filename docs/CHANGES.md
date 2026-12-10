@@ -1,3 +1,11 @@
+## kfhoh1 (2026-12-10): Hold On, It's Paused! keyframes in the repo, 3 bridge clips made
+
+Cards t-keyframes-tom and c-polishloop6. Tom approved the 3 bridges ($0.39), one pass each, Bria matting held until he sees the frame check and contact sheet. No game file changed; the full test was not needed.
+
+- His 5 keyframes (ho-S, ho-A, ho-Aopen, ho-B, ho-Bopen) were not on main, so they were taken from his zip and prepped: 720 x 1280 PNG against `art/raw/stage/studio-tom-idle-grey.png`, background flat #808080, feet row 1102 and x-centre 361.0 to 361.5 (anchor 1102 and 361.5), only ho-B and ho-Bopen shifted (1 px down). Mouth and jaw only pasted onto ho-A and ho-B: 0 pixels changed outside the mouth and jaw.
+- Bridges on `minimax/h3-max/image-to-video`, 768P, prompt expansion off, seed 1, first and last frame locked, 1.625 s made (39 frames, 768 x 1344, 24 fps), in `art/raw/keyframes/gamer-geek/bridges/`: ho1-S-A, ho2-A-B, ho3-B-S. Booked $0.39 (`claude/studio/fal-spend.json`); Hold On total now $5.55, over the $2 alert.
+- All three end on their keyframes (outline overlap 0.99, feet within 2 px). ho2 has a raised open palm before the press (frames 4 to 12); wiring plays the A to B slam at 0.15 s (1.2 to 1.35 s), not 0.40 s.
+
 ## kfsgcc1 (2026-12-10): Strategy-Guide Bookmark and Four-Player Couch Co-Op keyframes in the repo, 8 bridge clips made
 
 Cards t-keyframes-tom and c-polishloop6. Tom approved the quote at 14:14: one pass per bridge, bridges only, Bria matting held. No game file changed; the full test was not needed.
