@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:controller_toss",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "tom_controller",
@@ -84,7 +84,7 @@
      "budget": 0.6,
      "at": "home",
      "pad": 0,
-     "speed": 0.625,
+     "speed": 2.1528,
      "action": "A: a quick white flash and he steps out in front of the family with the red Joy-Con, drawing it back by his head for a sword slash (the slip clip's frames 0 to 8)."
     },
     {
@@ -93,13 +93,13 @@
      "budget": 0.6,
      "at": "home",
      "pad": 0,
-     "speed": 1.1806,
+     "speed": 1.25,
      "marks": {
       "release": {
-       "pic": 9
+       "pic": 14
       }
      },
-     "action": "A to B: the whole sword swing on screen; the Joy-Con slips out of his hand at full reach (0.92 s) and the game draws it from the release."
+     "action": "A to B: the sword swing on screen; the Joy-Con is last whole in his hand at 1.07 s (the video's blur of it flying off is cut out) and the game draws it from the release."
     },
     {
      "id": "hold",
@@ -123,7 +123,7 @@
      "budget": 0.9,
      "at": "home",
      "pad": 0,
-     "speed": 1.8056,
+     "speed": 1.0185,
      "action": "B to the standing pose from 2.20 s (critic round 2: the empty arm held too long), finishing the line as the arm comes down.",
      "talk": {
       "clip": "tom_ct_settle_talk",
@@ -168,8 +168,8 @@
    "stage": {
     "anchors": {
      "reach": [
-      28,
-      72
+      26,
+      76
      ]
     },
     "objects": {
@@ -204,20 +204,20 @@
       "in": 0.9
      },
      {
-      "at": 0.95,
+      "at": 1.0667,
       "do": "sfx",
       "sfx": "whoosh"
      },
      {
       "id": "toss",
-      "at": 0.95,
+      "at": 1.0667,
       "do": "fly",
       "asset": "tom/joycon",
       "from": "reach",
       "to": "target",
       "arc": 60,
       "spin": 3,
-      "dur": 0.75,
+      "dur": 0.63,
       "grow": [
        0.48,
        1.0
@@ -297,6 +297,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-10T20:30:00Z",
+   "by": "claude",
+   "what": "kfclips1: windup, slip and settle rebuilt from the keyframe bridge clips (31, 18 and 22 pictures); release at picture 14"
   }
  ]
 }

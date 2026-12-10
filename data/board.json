@@ -27198,6 +27198,11 @@
         {
           "d": "2026-12-10",
           "t": "Tom (11:45): accepted ct-S as is and said go on Controller Toss and Cartridge Blow, one pass per bridge, matting held. Made the 7 H3 Max bridge clips (build kfclips1), $0.91 booked ($0.39 + $0.52). All 7 end on their keyframes; no matte run."
+        },
+        {
+          "at": "2026-12-10T12:30:00-08:00",
+          "by": "claude",
+          "what": "kfwire1: Controller Toss and Cartridge Blow wired to the matted keyframe clips and recorded in a real fight; no re-rolls"
         }
       ]
     },

@@ -1,3 +1,7 @@
+## kfwire1 (2026-12-10): Controller Toss and Cartridge Blow play on Tom's keyframe videos
+
+The 7 bridge clips were cut out by Bria ($1.59 booked, 11.375 s at $0.14), the frames picked and baked by `tools/clip-bake/gg_bake.py` (replaces `ct_frames.py` and `cb_frames.py`), and both moves rewired with their painted props (tom/joycon, tom/dustcloud). Controller Toss: the Joy-Con leaves the hand at picture 14 (1.07 s); the video's 4 blurred frames of it flying off are cut out. Cartridge Blow: speeds re-set for the new picture counts. Tests `ct_test.py` and `studiomove_test.py` updated; the settle-to-idle seam in Controller Toss is 0.62 (standing pose 3 rows left of the idle's first picture), allowed at 0.6 because the stand part slides home at that moment. No re-rolls, no extra spend.
+
 ## kfclips1 (2026-12-10): Controller Toss and Cartridge Blow bridge clips made (7 H3 Max clips, one pass each)
 
 Card t-keyframes-tom. Tom approved the spend at 11:45: one pass per bridge, no retries, Bria matting held. No game file changed; the full test was not needed.

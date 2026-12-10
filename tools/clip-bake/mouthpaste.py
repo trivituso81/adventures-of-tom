@@ -2,7 +2,7 @@
 paste_mouth(frame, open_png, closed_png): the two studio pictures differ only at the mouth (the closed one is a mouth-only edit of the open one);
 the closed picture's lower face is found in the frame (template match over scales 1.00 to 1.12, the video is 768 wide from a 720 wide picture),
 and the open picture's pixels are pasted where the two pictures differ, softened at the edge. Returns (open frame, scale, match score).
-Used by ct_frames.py (Controller Toss) and cb_frames.py (Cartridge Blow)."""
+Used by gg_bake.py (Controller Toss and Cartridge Blow)."""
 import numpy as np, cv2
 from PIL import Image
 MAG = np.array([255, 0, 255])

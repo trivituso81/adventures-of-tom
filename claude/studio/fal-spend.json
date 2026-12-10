@@ -585,6 +585,22 @@
    "what": "H3 Max 768P bridge clips cb1-cb4, 1.625 s each, one pass",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 4
+  },
+  {
+   "at": "2026-12-10T19:54Z",
+   "move": "controller_toss",
+   "usd": 0.68,
+   "what": "Bria matte ct1-ct3, 3 x 1.625 s at $0.14/s",
+   "endpoint": "bria-matte",
+   "n": 3
+  },
+  {
+   "at": "2026-12-10T19:54Z",
+   "move": "cartridge_blow",
+   "usd": 0.91,
+   "what": "Bria matte cb1-cb4, 4 x 1.625 s at $0.14/s",
+   "endpoint": "bria-matte",
+   "n": 4
   }
  ]
 }

@@ -25,7 +25,7 @@ MOVES = {
         'hits': [1.3], 'flashes': [0.0, 4.93], 'stepouts': [(0.0, 70), (4.93, 0)], 'fly': [0.7, 2.0],
         'seams': [('up end to the blow start', 'tom_cb_up', -1, 'tom_cb_blow', 0), ('the puff end to the lower start', 'tom_cb_blow', -1, 'tom_cb_lower', 0),
                   ('the lower end to the cough', 'tom_cb_lower', -1, 'tom_cb_cough', 0), ('the cough to the settle start', 'tom_cb_cough', 0, 'tom_cb_settle', 0), ('the settle talk copy keeps the settle outline (first)', 'tom_cb_settle_talk', 0, 'tom_cb_settle', 0), ('the settle talk copy keeps the settle outline (last)', 'tom_cb_settle_talk', -1, 'tom_cb_settle', -1)],
-        'clips': [('tom_cb_settle_talk', 39, 1625), ('tom_cb_up', 28, 1167), ('tom_cb_blow', 39, 1625), ('tom_cb_lower', 39, 1625), ('tom_cb_cough', 2, 83), ('tom_cb_settle', 39, 1625)],
+        'clips': [('tom_cb_settle_talk', 25, 1042), ('tom_cb_up', 23, 958), ('tom_cb_blow', 39, 1625), ('tom_cb_lower', 29, 1208), ('tom_cb_cough', 2, 83), ('tom_cb_settle', 25, 1042)],
         'lip': ['tom_cb_cough'], 'end_flash': True,
     },
     'four_player_couch_co_op': {
