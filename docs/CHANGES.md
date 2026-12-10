@@ -1,3 +1,12 @@
+## kfkc1 (2026-12-10): Konami Code keyframes prepared, four bridges made and cut out
+
+Cards t-keyframes-tom and c-polishloop6. Tom (14:20 and 14:51): approved the plan and the $1.43 quote. No game file changed; the full test was not needed.
+
+- Keyframes: `kc-A`, `kc-Aopen`, `kc-A2`, `kc-B`, `kc-prop-floorpad` in `art/raw/keyframes/gamer-geek/` came from the zip as 1530 x 2720 JPEGs (they were not on main). Resized to 720x1280 PNG on flat #808080 by `tools/polish/kc_prep.py`; the four characters locked to the anchor (feet row 1102, x shift at most 6 px: A 0, A2 +6, B +3); `kc-Aopen` composited onto `kc-A` so every pixel outside the mouth and jaw is identical; the floor pad centered whole.
+- Bridges (`minimax/h3-max/image-to-video`, 768P, first and last frame locked, one seed): kc1-S-A, kc2-A-A2, kc3-A-B, kc4-B-S in `bridges/`. All four reach their last frame within 1 px sideways; frames checked by eye, no broken pose. kc2 lands about 76 px sideways of kc-A (the hop travels); the pad is near flat-on, not in perspective.
+- Mattes: `bria/video/background-removal`, Transparent, webm_vp9, no audio, `<name>-matte.webm` (768 x 1344, 39 frames, alpha steady). Contact sheet `contact-sheet-kc.png`.
+- Booked $0.52 (bridges) and $0.91 (mattes); Konami Code total $1.43. Not baked or wired yet.
+
 ## kfhoh2 (2026-12-10): Hold On bridges cut out with Bria
 
 Cards t-keyframes-tom and c-polishloop6. Tom approved the matte after seeing the frame check and contact sheets. No game file changed; the full test was not needed.

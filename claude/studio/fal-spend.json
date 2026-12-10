@@ -649,6 +649,22 @@
    "what": "Bria matte ho1-ho3, 1.625 s each, Transparent webm_vp9, Tom approved 12-10",
    "endpoint": "bria/video/background-removal",
    "n": 3
+  },
+  {
+   "at": "2026-12-10T22:54Z",
+   "move": "konami_code",
+   "usd": 0.52,
+   "what": "H3 Max bridges kc1-kc4, 4 x 1.625 s at $0.08/s (kfkc1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 4
+  },
+  {
+   "at": "2026-12-10T22:54Z",
+   "move": "konami_code",
+   "usd": 0.91,
+   "what": "Bria video matte kc1-kc4, 4 x 1.625 s (kfkc1)",
+   "endpoint": "bria-matte",
+   "n": 4
   }
  ]
 }
