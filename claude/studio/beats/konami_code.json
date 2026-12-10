@@ -85,7 +85,7 @@
    "name": "the floor controller",
    "asset": "tom/floorpad",
    "made": "picture",
-   "h": 0.75,
+   "h": 0.65,
    "layer": "back",
    "from": 0.2,
    "to": 9.85,
@@ -95,8 +95,8 @@
    "key": true
   },
   {
-   "name": "the ten button icons",
-   "asset": "tom/konamiicons",
+   "name": "the ten button icons (six pictures: up, down, left, right, B, A)",
+   "asset": "tom/konamiup",
    "made": "picture",
    "h": 0.25,
    "layer": "front",

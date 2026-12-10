@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:konami_code",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "tom_konami",
@@ -745,7 +745,7 @@
     {
      "id": "lives",
      "clip": "tom_kc_lives",
-     "budget": 0.65,
+     "budget": 0.55,
      "at": "home",
      "pad": 0,
      "action": "B held: the victory pose, the end of +30 LIVES (the victory clip's own last picture).",
@@ -762,21 +762,21 @@
        }
       ]
      },
-     "speed": 1.0323
+     "speed": 1.22
     },
     {
      "id": "down",
      "clip": "tom_kc_down",
-     "budget": 1.0,
+     "budget": 0.7,
      "at": "home",
-     "speed": 1.0,
+     "speed": 1.4286,
      "pad": 0,
      "action": "B to the standing pose, on the controller."
     },
     {
      "id": "home",
      "clip": "tom_idle",
-     "budget": 0.75,
+     "budget": 1.15,
      "at": "home",
      "pad": 0,
      "cut": {
@@ -792,7 +792,7 @@
        }
       ]
      },
-     "speed": 1.2827,
+     "speed": 0.8365,
      "action": "Standing on the controller, then home at his spot under the white flash."
     }
    ],
@@ -833,8 +833,8 @@
       "asset": "tom/floorpad",
       "home": true,
       "rest": [
-       92,
-       -33
+       101,
+       -18
       ],
       "keys": [
        {
@@ -853,14 +853,14 @@
         "sy": 0.55
        },
        {
-        "t": 9.35,
+        "t": 7.95,
         "x": 0,
         "y": 0,
         "a": 1,
         "sy": 0.55
        },
        {
-        "t": 9.4,
+        "t": 8.2,
         "x": 0,
         "y": 0,
         "a": 0,
@@ -883,79 +883,93 @@
      {
       "at": 0.6,
       "do": "stepout",
-      "px": 163,
+      "px": 165,
       "in": 0.3,
-      "py": 11
+      "py": -2
      },
      {
       "at": 0.9,
       "do": "stepout",
-      "px": 175,
+      "px": 178,
       "in": 0.3,
-      "py": 6
+      "py": -7
      },
      {
       "at": 1.27,
       "do": "stepout",
-      "px": 163,
+      "px": 165,
       "in": 0.3,
-      "py": 6
+      "py": -7
      },
      {
       "at": 1.64,
       "do": "stepout",
-      "px": 175,
+      "px": 178,
       "in": 0.3,
-      "py": 17
+      "py": 3
      },
      {
       "at": 2.01,
       "do": "stepout",
-      "px": 163,
+      "px": 165,
       "in": 0.3,
-      "py": 17
+      "py": 3
      },
      {
       "at": 2.38,
       "do": "stepout",
-      "px": 189,
+      "px": 190,
       "in": 0.3,
-      "py": 11
+      "py": -2
      },
      {
       "at": 2.75,
       "do": "stepout",
-      "px": 152,
+      "px": 156,
       "in": 0.3,
-      "py": 11
+      "py": -2
      },
      {
       "at": 3.12,
       "do": "stepout",
-      "px": 189,
+      "px": 190,
       "in": 0.3,
-      "py": 11
+      "py": -2
      },
      {
       "at": 3.49,
       "do": "stepout",
-      "px": 152,
+      "px": 156,
       "in": 0.3,
-      "py": 11
+      "py": -2
      },
      {
       "at": 3.86,
       "do": "stepout",
-      "px": 77,
+      "px": 93,
       "in": 0.3,
-      "py": 16
+      "py": 2
      },
      {
       "at": 4.23,
       "do": "stepout",
-      "px": 39,
+      "px": 58,
       "in": 0.3,
-      "py": 16
+      "py": 2
+     },
+     {
+      "at": 5.0,
+      "do": "stepout",
+      "px": 116,
+      "in": 0.25,
+      "py": -3
+     },
+     {
+      "at": 8.0,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.3,
+      "py": 0
      },
      {
       "at": 0.9,
@@ -1324,7 +1338,7 @@
        1.0
       ],
       "flip": true,
-      "dx": -60
+      "dx": 20
      },
      {
       "at": 5.0,
@@ -1362,7 +1376,7 @@
       "on": "foes_body",
       "hold": 1.0,
       "flip": true,
-      "dx": -60
+      "dx": 20
      },
      {
       "at": 5.18,
@@ -1441,7 +1455,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.75
+       "h": 0.65
       },
       "words": "a giant retro game controller lying flat on the floor, with a D-pad, B and A buttons",
       "entry": "stage-tom-floorpad"
@@ -1519,8 +1533,8 @@
     },
     "anchors": {
      "padedge": [
-      179,
-      -12
+      176,
+      0
      ]
     }
    }
@@ -1704,6 +1718,11 @@
    "at": "2026-12-10",
    "who": "claude",
    "what": "kfkc2: wired on Tom's keyframe bridges kc1 to kc4 (free): the seven clips rebaked, speeds and the pump cut set, the floor controller is his flat picture drawn at sy 0.55, the ten step-outs put each landing in the middle of its pad (the hop travels about 12.5 game px sideways between A and A2)."
+  },
+  {
+   "at": "2026-12-10",
+   "who": "claude",
+   "what": "kfkc3 (free): the controller is 0.65 and 18 rows up, Tom lands further from the family, the wave dx +20, he steps to the middle of the controller under the flash, the arms are down by 8.48 s and the controller clears by 8.55 s; kfkc2: wired on Tom's keyframe bridges kc1 to kc4 (free): the seven clips rebaked, speeds and the pump cut set, the floor controller is his flat picture drawn at sy 0.55, the ten step-outs put each landing in the middle of its pad (the hop travels about 12.5 game px sideways between A and A2)."
   }
  ]
 }

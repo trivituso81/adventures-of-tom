@@ -62,7 +62,7 @@ for p in parts:
 segs = [(s['label'], s['a'] - TICK - BANNER, s['b'] - TICK - BANNER) for s in g['video']]
 labs = [s[0] for s in segs]
 check('K3 the real play shows the Konami clips (hop on, hops, victory, down)', all(any(x in l for l in labs) for x in ('kc hopon', 'kc hop', 'kc victory', 'kc down')), labs)
-for lab, want in (('kc hopon', 0.6), ('kc victory', 5.2), ('kc down', 8.0)):
+for lab, want in (('kc hopon', 0.6), ('kc victory', 5.2), ('kc down', 7.9)):
     s = [x for x in segs if x[0].endswith(lab)]
     check('K3 %s starts at %.2f s (is %s)' % (lab, want, ['%.3f' % x[1] for x in s]), s and abs(s[0][1] - want) <= .04, s)
 hits = [b for b in g['beats'] if b['b'] == 'hit']
@@ -107,7 +107,7 @@ check('K6 no animatic stand-in is left (no pose/ object or step)', not any(k.sta
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js')
     check('K6 the stage object %s has its picture (%s)' % (k, os.path.relpath(f, ROOT)), os.path.exists(f) and ('data/stage/%s.js' % k.replace('/', '-')) in idx)
-check('K6 the floor controller at 0.75 of Tom (kfkc2: his flat picture, 514 x 227)', objs['tom/floorpad']['size'] == {'h': 0.75})
+check('K6 the floor controller at 0.65 of Tom (kfkc2: his flat picture, 514 x 227; kfkc3 smaller)', objs['tom/floorpad']['size'] == {'h': 0.65})
 # K8 (kfkc2): the picture (art/stage/tom-floorpad.webp, 514 x 227) is drawn flat (sy) on the floor, centred rest[0]*SC left of Tom's home with its bottom rest[1]*SC below his feet, squashed about its bottom edge.
 # Tom's scale 1.14356 and standing height 116.64 are the reel's fight at 951 x 648. A hop's landing is its step-out (px, py) plus where the hop's own video leaves his feet: the forward hop (kc2, A to A2) lands C_A2 px to the right of
 # where the backward hop lands (C_A), both measured below (K9). Button centres in the picture's pixels are in tools/polish/kc_wire.py.

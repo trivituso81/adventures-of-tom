@@ -16,6 +16,7 @@ The critique loop (section 5): every line, on the move as it plays in the game.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-10 15:16 | first recording | 8 | 7 | 7 | 5 | 6 | 7 | 6 | 6 | 7 | 4 | 7 | 6 | 7 | 7 | 4 | STOP |
 | 2 | 2026-12-10 15:16 | the rainbow wave drawn at 1.6 of Tom (was 1.1; the sheet says 1.60) | 8 | 7 | 6 | 3 | 6 | 7 | 7 | 6 | 7 | 5 | 7 | 6 | 8 | 7 | 3 | STOP |
+| 3 | 2026-12-10 15:35 | kfkc3 batched free pass: backward hops swap the matching open-mouth pictures, wave dx +20, pad 0.65 and 18 rows up, Tom steps to mid pad under the flash, arms down and pad clear earlier | 7 | 6 | 6 | 3 | 5 | 6 | 7 | 5 | 5 | 7 | 7 | 6 | 5 | 6 | 3 | STOP |
 
 
 ## Animatic 1 (2026-12-06 02:43): FIX
@@ -90,3 +91,22 @@ The critic saw: After a KONAMI CODE banner, a giant game controller lands on the
 | L12 Motion and joins | 6 | 951x648-big-strip-6.jpg at 9.0 s | The controller drop is fine and the move ends in a standing Tom, but at 8.5 s he is still in victory pose and the controller stays through 9.5 s, and the flash at 9.85 s leaves a washed frame at 10.0 s. | Lower his arms by 8.8 s as planned and clear the controller earlier. |
 
 Stopped: stop-loss: L4, L5, L8, L12 under the bar two rounds running with no gain (L4 5 then 3, L5 6 then 6, L8 6 then 6, L12 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).
+
+## Round 3 (2026-12-10 15:35): STOP
+
+The critic saw: Tom hopped across a giant game controller on the grass while button icons lined up along the top, then a huge rainbow wave swept over the blue fish monster, Tom threw his arms up, '+30 LIVES' appeared, and everything went back to normal. Poses: standing neutral; one-foot arms-out hop; arms-up victory.
+
+| Line | Score | Frame | Why | Fix |
+|---|---|---|---|---|
+| L2 The joke or the epic beat lands | 6 | 951x648-big-strip-4.jpg at 5.5 s | The wave fills the left half, but the monster is mostly hidden and only a small '52' shows; no monster looks flattened, and Tom's torso is swallowed by the wave at 5.5 s. | Draw the wave behind Tom, keep the monster visible with a big hit squash, and show a damage number on it. |
+| L3 Timing | 6 | 951x648-big-strip-3.jpg at 3.0 s | Icons pop in on hops through 4.25 s and the gold flash and wave land at 5 s, but the hops look identical and the controller is already landed at 0.5 s so no drop is seen. | Show the controller falling in the 0.2 to 0.5 s window and vary hop timing so each lands on its pad. |
+| L4 The line and the mouth | 3 | 951x648-big-sharp-3.jpg at 4.6 s | Tom's mouth is closed or only a faint grin in the hop frames; no open-mouth word shapes alternate with the hops, so no line reads. | Swap the mouth-open copy on each hop so the mouth visibly opens on every word and closes after A. |
+| L5 The face | 5 | 951x648-big-sharp-5.jpg at 7.0 s | The 7 s victory face is a clear open-mouth grin, but during the hops the face is small and nearly unchanged, and at 5.5 s only his head shows above the wave. | Hold the grin larger during hops and keep Tom's face unobstructed during the wave. |
+| L6 The body | 6 | 951x648-big-strip-3.jpg at 3.5 s | The one-foot arms-out hop reads, but the pose repeats on every hop and in the 4.5 s lunge he is drifting off the controller toward Grace; the victory pose is clean and same Tom. | Keep Tom on the pads and add a distinct crouch and spring between hops. |
+| L8 Placement and contact | 5 | 951x648-big-strip-4.jpg at 4.5 s | The 4.5 s lunge puts Tom overlapping Grace instead of the B and A pads, the pad glow sits off his shoe at 2.0 s, and the wave starts at the controller's left, not travelling to the monster. | Keep Tom's feet on the pad being lit and move the controller or Grace so he never overlaps her. |
+| L9 In front and behind | 5 | 951x648-big-strip-4.jpg at 5.5 s | The wave is drawn in front of Tom, hiding his body up to the chest, and the monster appears behind it. | Draw the wave behind Tom and in front of the monsters. |
+| L12 Motion and joins | 6 | 951x648-big-strip-6.jpg at 9.0 s | It ends back on the idle standing pose with the panels returning, but the controller is lingering at 8.5 s while the bars open, and the pose jumps from arms-out to standing at the flash. | Fade the controller out as the bars open and finish the arms-down pose before the flash. |
+| L13 Impact and feel | 5 | 951x648-big-strip-4.jpg at 6.0 s | The wave has weight and shows '52' and a razzle arc, with the monster thrown up top-left, but the number is small and no camera push or negative flash is visible. | Make the damage number larger on the monster and show the negative flash and camera punch at 5 s. |
+| L14 Capstone: epic and full screen | 6 | 951x648-big-strip-2.jpg at 0.5 s | The banner appears and panels and bars go dark with a blue tint, and the return is clean, but the controller drop is not seen and the wave happens in a dark scene with little visible takeover beat. | Show the controller drop and lift the wave burst brightness for a bigger full-screen beat. |
+
+Stopped: stop-loss: L3, L4, L5, L8, L12 under the bar two rounds running with no gain (L3 6 then 6, L4 3 then 3, L5 6 then 5, L8 6 then 5, L12 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).

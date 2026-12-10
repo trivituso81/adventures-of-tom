@@ -1,3 +1,14 @@
+## kfkc3 (2026-12-10): Konami Code, one batched free fix pass on the round 2 flags
+
+Card c-polishloop6. Tom (15:22): fix the four round 2 flags in one pass, $0.00 on fal, run konami_test.py, one more critique round, push. Nothing spent (Konami Code total stays $1.43).
+
+- L4 mouth: the open-mouth copy was baked and swapped in on 17 of 28 pictures of every hop (checked in a real fight with `KC_TALKLOG=1 python3 -I tools/polish/record.py ...`, a new opt-in log of `b3cTalk`). One real fault found: a backward hop (hops 2, 4, 6, 8, 10) swapped in the FORWARD open-mouth pictures. `engine/b3-stage.js` now cuts, reverses and speeds the open-mouth copy the same way as the part's own clip. At the phone's size the head is about 30 px, so the mouth is a few pixels and a critic could not see it.
+- L8: the wave is drawn at dx +20 (was -60), so its left edge stays inside the screen. The pad is 0.65 of Tom (was 0.75) and sits 15 rows further out, so every landing is further from the family, and under the negative flash he steps to the middle of the controller, away from Grace.
+- L10: the pad is 15 px higher (bottom 18 rows under his feet, was 33); every landing y moved with it. The tool's flag that the controller sat behind the party cards is gone.
+- L12: the arms start down at 7.90 s and are down by about 8.5 s, he walks home from 8.0 s, and the controller fades out by about 8.4 s (it was 9.55 s).
+- Wired by `tools/polish/kc_wire.py` (new defaults and steps); `konami_test.py` K3, K6 pass; the beat sheet's controller is 0.65 and its icon row names the real pictures.
+- Critique round 3 (a third critic that had seen nothing): STOP, lowest 3 (L4). The flags the tool measures are gone, but this critic scored most lines lower than the last one (L2 to L14 mostly 5 to 7), mainly on the wave covering the monster and Tom, and the mouth. Log: claude/studio/polish/konami_code.md.
+
 ## kfkc2 (2026-12-10): Konami Code baked and wired on Tom's own keyframe bridges, free
 
 Card c-polishloop6. Tom (15:00): bake and wire Konami Code from the kc1 to kc4 mattes, free animatic and critique round, no new fal spend ($1.43 total, unchanged).
