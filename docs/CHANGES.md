@@ -1,3 +1,7 @@
+## voicemerge1210 (2026-12-10): Tom's five kept takes play in the game: Cartridge Blow, Controller Toss, Four-Player Couch Co-Op, Party Star, Strategy-Guide Bookmark
+
+Card c-voicemerge-1210. Tom (15:46): "i approve full repo access for:" (the message was cut off) with local-clips-pending (15).json: five kept battle takes for Tom, all new lines with no earlier clip: "1989 dust..." (`[disgusted, fast]`, kept after 2), "Oops! No wrist strap..." (no tag), "Mario Party! Let's go!" (`[excited]`, "Let's-a go" in the script), "I'm the Party Star!" (`[victorious]`) and "Page forty-seven. Weak to... this!" (`[excited, emphasized]` on "this", kept after 4). Merged into data/voice/tom.js with `merge-local.js`; his scripts are recorded in tools/voice-library/battle-overrides.json; Voice Library list rebuilt; data/merged-takes.json updated so the phone clears them from Pending. No line was reworded. unused_voice.py reports the same two older Rose items as before. tools/voice-library/test.py passes up to its click step, which times out the same way on main without this change (not caused by this build).
+
 ## board-vm1210 (2026-12-10): Card c-voicemerge-1210 started: merge Tom's 5 kept Gamer Geek takes
 
 Board only. Nothing in the game changed.

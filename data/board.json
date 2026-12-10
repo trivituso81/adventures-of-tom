@@ -27294,7 +27294,7 @@
       "theme": "Voice Clips",
       "night": false,
       "title": "Merge Tom's 5 kept Gamer Geek takes",
-      "next": "Merging the 5 kept takes from local-clips-pending (12-10 15:46) into data/voice/tom.js with their scripts, rebuilding the Voice Library list, testing, pushing.",
+      "next": "Shipped as voicemerge1210: Tom's five kept Gamer Geek takes play in battle.",
       "created": "2026-12-10",
       "changed": "2026-12-10",
       "blocks": [],
@@ -27307,6 +27307,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (15:46): \"i approve full repo access for:\" (message cut off) with local-clips-pending (15).json: five kept battle takes for Tom (Cartridge Blow 1989 dust..., Controller Toss Oops! No wrist strap..., Four-Player Couch Co-Op Mario Party! Let's go!, Couch Party Star I'm the Party Star!, Strategy-Guide Bookmark Page forty-seven. Weak to... this!), all new, none merged before. Read as: merge them like the 12-05 exports. No session link was in context, so chat url is blank."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Shipped as voicemerge1210: Tom's five kept takes play in the game (Cartridge Blow, Controller Toss, Four-Player Couch Co-Op, Party Star, Strategy-Guide Bookmark), scripts recorded as he sent them."
         }
       ],
       "prompt": {
