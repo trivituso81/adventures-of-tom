@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|tom|Page forty-seven. Weak to... this!",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[focused] Page forty-seven. Weak to... [excited, emphasized]this!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[focused] Page forty-seven. Weak to... [excited, emphasized]this!",
+   "at": 1796937648966,
+   "rid": "r1796937648966-bq0"
+  }
+ ],
  "cancel": []
 }
