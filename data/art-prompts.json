@@ -35943,6 +35943,78 @@
     "bg": "magenta",
     "px": 384
    }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-dustcloud",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Dust cloud (tom, cartridge blow)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA big billowing cloud of grey game dust. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/dustcloud",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-joycon",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Red Joy-Con (tom, controller toss)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nThe red Joy-Con of the clip, painted (studio-prop-joycon.png), leaves the hand at the clip size and grows in flight. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/joycon",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-couch",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Leather couch (tom, four player couch co op)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA long modern brown leather couch with clean mid-century lines. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/couch",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-partystar",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Party Star (tom, four player couch co op)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant shining gold star. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/partystar",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
   }
  ]
 }
