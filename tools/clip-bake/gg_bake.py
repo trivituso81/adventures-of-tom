@@ -26,6 +26,7 @@ import mouthpaste
 MAG = np.array([255, 0, 255])
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'gamer-geek'); BR = os.path.join(KF, 'bridges')
 TAG = 'kfclips1'
+if len(sys.argv) > 2 and sys.argv[2] in ('sg', 'cc'): TAG = 'kfsgcc2'
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def figure_only(a):
@@ -89,8 +90,44 @@ def cb(work):
                             ('settle_talk', 'tom_cb_settle_talk', 'the mouth-open copy of tom_cb_settle: cb-Dopen\'s mouth pasted on every frame, following the face')):
         bake(out, part, cid, stand, 'kfclips1: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
 
+def sg(work):
+    d1, d2, d3 = (decode(work, n) for n in ('sg1-S-A', 'sg2-A-B', 'sg3-B-S')); out = os.path.join(work, 'sg'); fr = lambda d, i: load(f'{d}/k{i + 1:04d}.png')
+    put(out, 'up', [fr(d1, i) for i in range(0, 31)])
+    closed = fr(d1, 38); op, s, mv = mouthpaste.paste_mouth(closed, f'{KF}/sg-Aopen.png', f'{KF}/sg-A.png'); print('sg read: face at scale %.3f, score %.3f' % (s, mv)); put(out, 'read', [closed, op])
+    put(out, 'pivot', [fr(d2, i) for i in range(0, 19)])
+    closed = fr(d2, 38); op, s, mv = mouthpaste.paste_mouth(closed, f'{KF}/sg-Bopen.png', f'{KF}/sg-B.png'); print('sg this: face at scale %.3f, score %.3f' % (s, mv)); put(out, 'this', [closed, op])
+    put(out, 'stow', [fr(d3, i) for i in range(0, 39)])
+    stand = f'{out}/up/k%04d.png:0'
+    for part, cid, what in (('up', 'tom_sg_up', 'sg1-S-A video frames 0 to 30: the guide comes up and snaps open (A reached by 28)'),
+                            ('read', 'tom_sg_read', 'sg1-S-A last frame (A, mouth closed) and sg-Aopen\'s mouth pasted (two pictures for the lip sync)'),
+                            ('pivot', 'tom_sg_pivot', 'sg2-A-B video frames 0 to 18, the active first half of the turn (B reached by 19; the rest of the clip is a hold)'),
+                            ('this', 'tom_sg_this', 'sg2-A-B last frame (B, mouth closed) and sg-Bopen\'s mouth pasted (two pictures for the lip sync)'),
+                            ('stow', 'tom_sg_stow', 'sg3-B-S video frames 0 to 38: the guide shuts and comes down')):
+        bake(out, part, cid, stand, 'kfsgcc2: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
+
+def cc(work):
+    d1, d2, d3, d4, d5 = (decode(work, n) for n in ('cc1-S-A', 'cc2-A-B', 'cc3-B-B2', 'cc4-B2-C', 'cc5-C-S')); out = os.path.join(work, 'cc'); fr = lambda d, i: load(f'{d}/k{i + 1:04d}.png')
+    put(out, 'in', [fr(d1, i) for i in range(0, 15)])
+    closed = fr(d1, 38); op, s, mv = mouthpaste.paste_mouth(closed, f'{KF}/cc-Aopen.png', f'{KF}/cc-A.png'); print('cc hype: face at scale %.3f, score %.3f' % (s, mv)); put(out, 'hype', [closed, op])
+    put(out, 'drop', [fr(d2, i) for i in range(0, 13)])
+    put(out, 'mash', [fr(d3, i) for i in range(0, 33)])
+    put(out, 'pop', [fr(d4, i) for i in range(0, 27)])
+    closed = fr(d4, 38); op, s, mv = mouthpaste.paste_mouth(closed, f'{KF}/cc-Copen.png', f'{KF}/cc-C.png'); print('cc star: face at scale %.3f, score %.3f' % (s, mv)); put(out, 'star', [closed, op])
+    put(out, 'out', [fr(d5, i) for i in range(0, 39)])
+    stand = f'{out}/in/k%04d.png:0'
+    for part, cid, what in (('in', 'tom_cc_in', 'cc1-S-A video frames 0 to 14: the controller comes up in both hands (A reached by 12)'),
+                            ('hype', 'tom_cc_hype', 'cc1-S-A last frame (A, mouth closed) and cc-Aopen\'s mouth pasted (two pictures for the lip sync)'),
+                            ('drop', 'tom_cc_drop', 'cc2-A-B video frames 0 to 12: the drop into the hunch (B reached by 12)'),
+                            ('mash', 'tom_cc_mash', 'cc3-B-B2 video frames 0 to 32: thumbs mashing B to B2; the move plays it forward, back, forward'),
+                            ('pop', 'tom_cc_pop', 'cc4-B2-C video frames 0 to 26: B2 up into the victory V (C reached by 22), behind the flash'),
+                            ('star', 'tom_cc_star', 'cc4-B2-C last frame (C, mouth closed) and cc-Copen\'s mouth pasted (two pictures for the lip sync)'),
+                            ('out', 'tom_cc_out', 'cc5-C-S video frames 0 to 38: the victory comes down to the standing pose')):
+        bake(out, part, cid, stand, 'kfsgcc2: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
+
 if __name__ == '__main__':
     work = os.path.abspath(sys.argv[1]); which = sys.argv[2] if len(sys.argv) > 2 else 'all'
     os.makedirs(work, exist_ok=True)
     if which in ('ct', 'all'): ct(work)
     if which in ('cb', 'all'): cb(work)
+    if which in ('sg', 'all'): sg(work)
+    if which in ('cc', 'all'): cc(work)

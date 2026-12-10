@@ -625,6 +625,22 @@
    "what": "H3 Max 768P bridge clips ho1-ho3, 1.625 s each, one pass, Tom's 12-10 keyframes",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 3
+  },
+  {
+   "at": "2026-12-10T22:23Z",
+   "move": "strategy_guide_bookmark",
+   "usd": 0.68,
+   "what": "Bria matte x3",
+   "endpoint": "bria/video/background-removal",
+   "n": 3
+  },
+  {
+   "at": "2026-12-10T22:23Z",
+   "move": "four_player_couch_co_op",
+   "usd": 1.14,
+   "what": "Bria matte x5",
+   "endpoint": "bria/video/background-removal",
+   "n": 5
   }
  ]
 }

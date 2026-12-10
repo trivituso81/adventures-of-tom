@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:strategy_guide_bookmark",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "motion": "cast"
@@ -28,7 +28,7 @@
      "budget": 0.5,
      "at": "home",
      "pad": 0,
-     "speed": 3.25,
+     "speed": 2.5833,
      "action": "A quick white flash and he holds the thick strategy guide; it comes up and snaps open across his wristwatch arm (rule E58)."
     },
     {
@@ -53,7 +53,7 @@
      "budget": 0.4,
      "at": "home",
      "pad": 0,
-     "speed": 3.9575,
+     "speed": 1.9792,
      "action": "A to B: his head snaps to the monster, the open guide still in his reading hold (Tom kept the reveal in the reading pose, t-polish6-pivot)."
     },
     {

@@ -1,3 +1,12 @@
+## kfsgcc2 (2026-12-10): Strategy-Guide Bookmark and Four-Player Couch Co-Op play on Tom's keyframe videos
+
+Cards t-keyframes-tom and c-polishloop6. Tom (14:22): "matte all 8 ... on sg2 sample only the active first ~40-45% of the clip before the hold so the book turn lands right on 'this!' at 2.6 s ... baking, and wiring both sg and cc."
+
+- The 8 bridges were cut out by Bria ($1.82 booked at $0.14 a second: sg $0.68, cc $1.14). All 8 mattes have fully transparent corners and about 85 percent of each frame see-through. Mattes are saved beside the bridges as `<bridge>-matte.webm`.
+- `tools/clip-bake/gg_bake.py` now also bakes `sg` and `cc` (same clip names as before, so the move files only changed speeds). Frame picks, measured against the keyframe each clip ends on: sg up 0 to 30, sg pivot 0 to 18 (the active turn; B is reached at frame 19 and the rest of the clip is a hold, so the turn lands on B at 2.6 s and the grin stills carry "this!"), sg stow 0 to 38; cc in 0 to 14, drop 0 to 12, mash 0 to 32 (forward, back, forward as before), pop 0 to 26 (B2 up to the V, now forward and no longer played backward), out 0 to 38. The four talk pairs are the closed frame plus Tom's open keyframe mouth pasted pixel-locked (`mouthpaste.py`, face match 0.96 to 0.98).
+- Move files: only part speeds changed (the budgets, lines, lipsync and stage steps are as they were), `reverse` removed from cc pop. `data/move-specs.js` rebuilt. `studiomove_test.py` frame counts updated; both moves pass it (`four_player_couch_co_op`, `strategy_guide_bookmark`), including every seam.
+- Not done: no recording in a real fight and no critique round yet (the polish loop's scoring is a separate step). The full smoke test was run: the only fails are ones that were already failing before this change (Ice Cream Fling and speed checks in `assembly_test.py`, `board_sync_test.py` pt2 missing `gamemap_check`), plus the tag bumps that `ship.py` does.
+
 ## kfhoh1 (2026-12-10): Hold On, It's Paused! keyframes in the repo, 3 bridge clips made
 
 Cards t-keyframes-tom and c-polishloop6. Tom approved the 3 bridges ($0.39), one pass each, Bria matting held until he sees the frame check and contact sheet. No game file changed; the full test was not needed.

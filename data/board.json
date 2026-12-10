@@ -18736,6 +18736,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10): \"Go on the 3 bridges only ($0.39), and hold Bria matting until I see the frame check and contact sheet.\" Build kfhoh1: his 5 Hold On keyframes prepped from his zip and committed (feet row 1102, mouth-only pastes, 0 pixels outside) and the 3 H3 Max bridges made, one pass each (ho1 S to A, ho2 A to B, ho3 B to S, 1.625 s). Booked $0.39; Hold On total $5.55, over the $2 alert. No matte run. Tom: wire the A to B slam at 0.15 s (1.2 to 1.35 s), not 0.40 s. Hold On also waits on c-pausehold1."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 14:22): \"matte all 8 ... Proceed with Bria matting (~$1.82), baking, and wiring both sg and cc.\" Build kfsgcc2: matted all 8 (corners transparent), booked $0.68 (sg) and $1.14 (cc), baked and wired both moves from his keyframe videos; sg2 uses only its active first 19 frames so the turn lands on B at 2.6 s. Move tests pass. Totals now sg $5.13 and cc $4.41, both over the $2 alert. No recording in a real fight or critique round yet."
         }
       ],
       "prompt": {
@@ -27214,6 +27218,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 14:14): \"approved\" the quote for Strategy-Guide Bookmark and Four-Player Couch Co-Op bridges (bridges only; matting not yet approved). Build kfsgcc1: his 12 keyframes (sg-S, sg-A, sg-Aopen, sg-B, sg-Bopen, cc-S, cc-A, cc-Aopen, cc-B, cc-B2, cc-C, cc-Copen) were not on main, so they were prepped from his two zips (720 x 1280 PNG, flat grey, feet row 1101 on all 12, no shift needed, mouth and jaw only pasted onto the 4 closed pictures, 0 pixels changed outside; piccheck 12 of 12). Made the 8 H3 Max bridges (768P, 1.5 s asked, 1.625 s made, seed 1, one pass each): sg 3 and cc 5. All end on their keyframes, feet within 2 px. Booked $0.39 (sg) and $0.65 (cc); totals now $4.45 and $3.27, both over the $2 alert. No matte run."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 14:22): \"matte all 8 ... Proceed with Bria matting (~$1.82), baking, and wiring both sg and cc.\" Build kfsgcc2: matted all 8 (corners transparent), booked $0.68 (sg) and $1.14 (cc), baked and wired both moves from his keyframe videos; sg2 uses only its active first 19 frames so the turn lands on B at 2.6 s. Move tests pass. Totals now sg $5.13 and cc $4.41, both over the $2 alert. No recording in a real fight or critique round yet."
         }
       ]
     },

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:four_player_couch_co_op",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "motion": "cast"
@@ -25,7 +25,7 @@
      "budget": 0.3,
      "at": "home",
      "pad": 0,
-     "speed": 3.61,
+     "speed": 2.0833,
      "action": "A quick white flash and he brings the game controller up in both hands (rule E58)."
     },
     {
@@ -50,7 +50,7 @@
      "budget": 0.42,
      "at": "home",
      "pad": 0,
-     "speed": 3.869,
+     "speed": 1.2897,
      "action": "A to B: he drops into the hunch over the controller."
     },
     {
@@ -59,7 +59,7 @@
      "budget": 0.62,
      "at": "home",
      "pad": 0,
-     "speed": 2.621,
+     "speed": 2.2177,
      "action": "B to B2: thumbs mashing, leaning in."
     },
     {
@@ -68,7 +68,7 @@
      "budget": 0.52,
      "at": "home",
      "pad": 0,
-     "speed": 3.125,
+     "speed": 2.6442,
      "reverse": true,
      "action": "B2 back to B, faster."
     },
@@ -78,7 +78,7 @@
      "budget": 0.44,
      "at": "home",
      "pad": 0,
-     "speed": 3.693,
+     "speed": 3.125,
      "action": "B to B2 again, faster still: the frenzy (critic round 2: the mash looked like one calm hunch)."
     },
     {
@@ -87,8 +87,7 @@
      "budget": 0.3,
      "at": "home",
      "pad": 0,
-     "speed": 1.8067,
-     "reverse": true,
+     "speed": 3.75,
      "action": "Into C, the victory V, behind the white flash of the Party Star burst (the clip's clean last frames, played backward)."
     },
     {

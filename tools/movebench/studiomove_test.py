@@ -35,8 +35,8 @@ MOVES = {
         'hits': [3.5], 'flashes': [0.0, 3.4, 6.93],   # the 3.40 s flash hides the jump from the hunch into the V (cc-pop's frames 13 to 15 failed three times, batch-03.md)
         'stepouts': [(0.0, 70), (6.93, 0)], 'fly': [],
         'seams': [('in end to the hype', 'tom_cc_in', -1, 'tom_cc_hype', 0), ('hype to the drop start', 'tom_cc_hype', 0, 'tom_cc_drop', 0), ('drop end to the mash start', 'tom_cc_drop', -1, 'tom_cc_mash', 0),
-                  ('pop end (played backward: its frame 0) to the star', 'tom_cc_pop', 0, 'tom_cc_star', 0), ('star to the out start', 'tom_cc_star', 0, 'tom_cc_out', 0)],
-        'clips': [('tom_cc_in', 26, 1083), ('tom_cc_hype', 2, 83), ('tom_cc_drop', 39, 1625), ('tom_cc_mash', 39, 1625), ('tom_cc_pop', 13, 542), ('tom_cc_star', 2, 83), ('tom_cc_out', 39, 1625)],
+                  ('pop end to the star', 'tom_cc_pop', -1, 'tom_cc_star', 0), ('star to the out start', 'tom_cc_star', 0, 'tom_cc_out', 0)],
+        'clips': [('tom_cc_in', 15, 625), ('tom_cc_hype', 2, 83), ('tom_cc_drop', 13, 542), ('tom_cc_mash', 33, 1375), ('tom_cc_pop', 27, 1125), ('tom_cc_star', 2, 83), ('tom_cc_out', 39, 1625)],
         'lip': ['tom_cc_hype', 'tom_cc_star'], 'end_flash': True,
     },
     'strategy_guide_bookmark': {
@@ -46,7 +46,7 @@ MOVES = {
         'hits': [2.6], 'flashes': [0.0, 2.6, 4.93], 'stepouts': [(0.0, 70), (4.93, 0)], 'fly': [],
         'seams': [('up end to the read', 'tom_sg_up', -1, 'tom_sg_read', 0), ('read to the pivot start', 'tom_sg_read', 0, 'tom_sg_pivot', 0), ('pivot end to the this', 'tom_sg_pivot', -1, 'tom_sg_this', 0),
                   ('this to the stow start', 'tom_sg_this', 0, 'tom_sg_stow', 0)],
-        'clips': [('tom_sg_up', 39, 1625), ('tom_sg_read', 2, 83), ('tom_sg_pivot', 38, 1583), ('tom_sg_this', 2, 83), ('tom_sg_stow', 39, 1625)],
+        'clips': [('tom_sg_up', 31, 1292), ('tom_sg_read', 2, 83), ('tom_sg_pivot', 19, 792), ('tom_sg_this', 2, 83), ('tom_sg_stow', 39, 1625)],
         'lip': ['tom_sg_read', 'tom_sg_this'], 'end_flash': True,
     },
 }
