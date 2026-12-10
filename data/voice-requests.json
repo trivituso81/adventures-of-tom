@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|tom|1989 dust...",
-   "voice_id": "cjVigY5qzO86Huf0OWal",
-   "fallback_ids": [],
-   "text": "[disgusted, fast] 1989 dust...",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[disgusted, fast] 1989 dust...",
-   "at": 1796937406727,
-   "rid": "r1796937406727-bta"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
