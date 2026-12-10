@@ -1,3 +1,12 @@
+## kfct1 (2026-12-10): Controller Toss keyframes committed, both Vibe keyframe folders created
+
+Card t-keyframes-tom (Tom's card; nothing for Claude started). No game file changed; the full test was not needed.
+
+- Tom asked Claude to convert and commit his five Controller Toss pictures (JPEG, 1530 x 2720, exactly 9:16) as 720 x 1280 PNG in `art/raw/keyframes/gamer-geek/`: `ct-A.png` (red Joy-Con cocked back), `ct-B.png` (empty arm, wide surprised eyes, mouth closed), `ct-Bopen.png`, `ct-C.png` (pinched embarrassed brows, mouth closed), `ct-Copen.png`.
+- Mouth and face pairs were composited at 720 x 1280 so the rest of each picture is the same pixels: `ct-Bopen` is `ct-B` with only the mouth region (x 273 to 411, y 507 to 595) from Tom's open-mouth picture; `ct-C` is `ct-B` with only the face region (x 267 to 420, y 398 to 582) from his embarrassed picture; `ct-Copen` is the new `ct-C` with only the mouth region (x 270 to 418, y 489 to 596) from his open picture. Checked: 0 pixels differ outside the region in all three pairs.
+- `python3 -I tools/polish/piccheck.py` on all five: background and ghost checks pass on all; feet row passes on B, Bopen, C, Copen (1101) and fails on A (1099, the check expects 1102). Nothing was changed to force a pass.
+- Created `art/raw/keyframes/star-baker/` with a `.gitkeep`. `ct-S` and the other five Gamer Geek moves are not in yet.
+
 ## ssspoken1 (2026-12-10): Script Studio Stage 4 reads the spoken summary, not the raw beat
 
 Card c-ssspoken1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.

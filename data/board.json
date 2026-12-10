@@ -27178,6 +27178,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 09:03): \"i've decided to take key frame production away from you and the pipeline we created because it has cost too much money and i believe its being done poorly. my new strategy is to get all the outputs i need from you to create keyframes myself. i will then put them on the repo somewhere where you could do the animation process.\" Brief written: claude/studio/keyframe-brief.md."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10): approved Claude to convert and commit his five Controller Toss keyframes. Build kfct1: ct-A, ct-B, ct-Bopen, ct-C, ct-Copen are in art/raw/keyframes/gamer-geek/ (720 x 1280 PNG, mouth and face edits composited so every pixel outside them matches the closed picture). No ct-S yet; the other five Gamer Geek moves and Star Baker are still to come."
         }
       ]
     },
