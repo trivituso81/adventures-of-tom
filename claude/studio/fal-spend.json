@@ -569,6 +569,22 @@
    "what": "Bria cut-out of ho-up (job 79), studio-gen run 48353171355",
    "endpoint": "bria-matte",
    "n": 1
+  },
+  {
+   "at": "2026-12-10T19:47Z",
+   "move": "controller_toss",
+   "usd": 0.39,
+   "what": "H3 Max 768P bridge clips ct1-ct3, 1.625 s each, one pass",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 3
+  },
+  {
+   "at": "2026-12-10T19:47Z",
+   "move": "cartridge_blow",
+   "usd": 0.52,
+   "what": "H3 Max 768P bridge clips cb1-cb4, 1.625 s each, one pass",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 4
   }
  ]
 }

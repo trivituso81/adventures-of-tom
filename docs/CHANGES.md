@@ -1,3 +1,11 @@
+## kfclips1 (2026-12-10): Controller Toss and Cartridge Blow bridge clips made (7 H3 Max clips, one pass each)
+
+Card t-keyframes-tom. Tom approved the spend at 11:45: one pass per bridge, no retries, Bria matting held. No game file changed; the full test was not needed.
+
+- Made on `minimax/h3-max/image-to-video`, 768P, prompt expansion off, first and last frame locked, 1.5 s requested (made 1.625 s, 39 frames, 768 x 1344, 24 fps): ct-S to ct-A, ct-A to ct-B, ct-C to standing, cb-S to cb-R, cb-R to cb-P, cb-P to cb-D, cb-D to cb-S. Files and a contact sheet are in `art/raw/keyframes/gamer-geek/bridges/`.
+- Booked: Controller Toss $0.39, Cartridge Blow $0.52 (`claude/studio/fal-spend.json`); totals $2.57 and $1.35.
+- First and last frames match their keyframes (mean difference 6 to 7 of 255 on every clip, the same as the codec and rescale floor).
+
 ## kfpass3 (2026-12-10): Controller Toss ct-S replaced, Cartridge Blow ghost check waived, live clip quote
 
 Card t-keyframes-tom (Tom's card; nothing for Claude started). Nothing was spent on fal. No game file changed; the full test was not needed.
