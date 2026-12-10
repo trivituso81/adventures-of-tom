@@ -63,6 +63,15 @@ function b3vHold(head,t0,T){
   B3V.holds=B3V.holds.filter(h=>h.src!==head.src);
   B3V.holds.push({src:head.src,keys,t0,dur,start:null,r:Math.random()});   // r: the one shake the held picture keeps
 }
+// pausehold1 (card c-pausehold1, Hold On): a stage step `pause` holds the monsters a move is aimed at on the picture they show for `dur` seconds (up to B3V_PAUSE_MAX), far longer than a hit stop. The same hold list, so
+// the held picture, its fixed shake and the let-go after are the hit stop's own; its `src` is its own name, so a later hit stop of the move does not drop it.
+const B3V_PAUSE_MAX=6;
+function b3vPause(keys,t0,dur,id){
+  if(!isFinite(t0)||!isFinite(dur)||!(dur>0)||!keys||!keys.length) return;
+  const d=Math.min(B3V_PAUSE_MAX,dur),src='pause:'+(id||'x');
+  B3V.holds=B3V.holds.filter(h=>h.src!==src);
+  B3V.holds.push({src,keys:keys.slice(),t0,dur:d,start:null,r:Math.random()});
+}
 // The time a unit is drawn at: the held moment while a hold of theirs is on, else the clock. A hold starts at the first frame drawn at or after its hit moment (so the hit's own state is already
 // set), and one that the clock has already passed (a long stall) is dropped, never played late. Returns {t, h} where h is the hold that is on, or null.
 function b3vTimeOf(key,t){

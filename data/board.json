@@ -18579,7 +18579,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Gamer Geek: beat sheets, then the polish loop",
-      "next": "Waits on t-keyframes-tom (Tom makes the keyframes from claude/studio/keyframe-brief.md and uploads them to art/raw/keyframes/gamer-geek/). Per move, as its set arrives: check every keyframe against the brief's rules (feet row, size, outfit, mouth pairs), make the bridges named in the brief on fal (MiniMax H3 Max image to video, 768p, first and last frame locked; Tom said yes in chat to Gamer Geek spending), cut them out (Bria), bake, rewire the move file, its test, the critique loop, then the reel. Hold On also waits on c-pausehold1.",
+      "next": "Hold On is baked and wired (kfhoh3) and plays in Battle Lab with sg and cc; its counter Unpaused still waits on c-pausehold1 limit 5. Per move, as sets arrive: keyframes, bridges on fal, cut-outs, bake, wire, critique loop, then the reel.",
       "created": "2026-12-05",
       "changed": "2026-12-10",
       "blocks": [],
@@ -18748,6 +18748,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 14:20 and 14:51): keyframes up for Konami Code, then \"approve\". Build kfkc1: the 5 keyframes were resized to 720x1280 and locked to the anchor (feet row, x shift up to 6 px), the Aopen mouth composited onto A (bit-identical outside the mouth); the 4 bridges (idle to A, A to A2, A to B, B to idle) made once each on H3 Max 768p and all pass the frame check, then cut out with Bria (Transparent, webm_vp9). Booked $1.43; Konami Code total $1.43, under the $2 alert. Not baked or wired yet; no real-fight recording."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 14:57): \"Bake and wire Hold On ... Strictly $0.00 fal.ai spend ... Keep the ho-A to ho-B slam at 0.15 s ... Run the ho move test and push to main so I can test sg, cc, and ho together in Battle Lab.\" Build kfhoh3: 5 ho clips baked ($0.00), move file wired (slam 0.15 s at 1.20 to 1.35 s, hit at 1.25 s, raised-palm frames cut, monster pause 1.25 to 5.2 s), studiomove_test passes. No critique round yet."
         }
       ],
       "prompt": {
@@ -23519,10 +23523,10 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Engine: pause hold and counter steps for Hold On",
-      "next": "Two engine changes Hold On, It's Paused! needs before it is wired (polish-loop.md section 10, limits 4 and 5). Nothing waits on Tom.",
+      "next": "Limit 4 (a monster held on one picture for seconds) is built as the stage step `pause` (kfhoh3). Still open: limit 5, a counter staged from the move's answer through b3gAnswer so Unpaused can be staged from its sheet (polish-loop.md section 10). Nothing waits on Tom.",
       "blocks": [],
       "created": "2026-12-06",
-      "changed": "2026-12-06",
+      "changed": "2026-12-10",
       "prompt": {
         "what": "Two engine changes for Gamer Geek's Hold On, It's Paused! and its counter Unpaused, each with a test.\nSpends nothing.",
         "before": [
@@ -23536,6 +23540,10 @@
         {
           "d": "2026-12-06",
           "t": "Made by polishloop6c (card c-polishloop6): the two engine limits found on Hold On's animatic, as their own card."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 14:57): \"Check c-pausehold1 first and confirm or fix the monster pause-hold staging before wiring the new clips.\" Build kfhoh3: limit 4 built (step `pause`, up to 6 s, `python3 -I tools/polish/pause_test.py` passes, seen in a real fight: the monster frozen 1.25 to 5.2 s). Limit 5 (counter staging) not built; this card stays open for it."
         }
       ],
       "thread": "anim-tom-2"

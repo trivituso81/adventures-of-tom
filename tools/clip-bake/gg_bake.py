@@ -16,7 +16,7 @@ Frame picks (measured on the cut-outs, outline overlap against the picture the n
                    lower   cb3-P-D 0 to 28 (to the squint under his chin, reached by 27)
                    cough   cb3-P-D frame 38 (D, mouth closed) and the same frame with cb-Dopen's mouth pasted
                    settle  cb4-D-S 0 to 24 (the cartridge comes down, reached by 21) and settle_talk: the same with cb-Dopen's mouth pasted
-Usage (repo root): python3 -I tools/clip-bake/gg_bake.py <work dir> [ct|cb|all]   (writes art/clips/tom_ct_*.webp, tom_cb_*.webp and their data/clips/*.js)"""
+Usage (repo root): python3 -I tools/clip-bake/gg_bake.py <work dir> [ct|cb|sg|cc|ho|all]   (writes art/clips/tom_ct_*.webp, tom_cb_*.webp and their data/clips/*.js)"""
 import sys, os, subprocess, glob, shutil
 import numpy as np
 from PIL import Image
@@ -27,6 +27,7 @@ MAG = np.array([255, 0, 255])
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'gamer-geek'); BR = os.path.join(KF, 'bridges')
 TAG = 'kfclips1'
 if len(sys.argv) > 2 and sys.argv[2] in ('sg', 'cc'): TAG = 'kfsgcc2'
+if len(sys.argv) > 2 and sys.argv[2] == 'ho': TAG = 'kfhoh3'
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def figure_only(a):
@@ -124,6 +125,21 @@ def cc(work):
                             ('out', 'tom_cc_out', 'cc5-C-S video frames 0 to 38: the victory comes down to the standing pose')):
         bake(out, part, cid, stand, 'kfsgcc2: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
 
+def ho(work):
+    d1, d2, d3 = (decode(work, n) for n in ('ho1-S-A', 'ho2-A-B', 'ho3-B-S')); out = os.path.join(work, 'ho'); fr = lambda d, i: load(f'{d}/k{i + 1:04d}.png')
+    put(out, 'in', [fr(d1, i) for i in range(0, 23)])
+    closed = fr(d1, 38); op, s, mv = mouthpaste.paste_mouth(closed, f'{KF}/ho-Aopen.png', f'{KF}/ho-A.png'); print('ho hold: face at scale %.3f, score %.3f' % (s, mv)); put(out, 'hold', [closed, op])
+    put(out, 'slam', [fr(d2, i) for i in (0, 1, 15, 16, 17, 20, 22, 24, 26)])
+    closed = fr(d2, 38); op, s, mv = mouthpaste.paste_mouth(closed, f'{KF}/ho-Bopen.png', f'{KF}/ho-B.png'); print('ho guard: face at scale %.3f, score %.3f' % (s, mv)); put(out, 'guard', [closed, op])
+    put(out, 'out', [fr(d3, i) for i in range(0, 39)])
+    stand = f'{out}/in/k%04d.png:0'
+    for part, cid, what in (('in', 'tom_ho_in', 'ho1-S-A video frames 0 to 22: the handheld comes up, the other hand goes up over START (A reached by 14, 0.997 at 22)'),
+                            ('hold', 'tom_ho_hold', 'ho1-S-A last frame (A, mouth closed) and ho-Aopen\'s mouth pasted (two pictures for the lip sync)'),
+                            ('slam', 'tom_ho_slam', 'ho2-A-B video frames 0, 1, 15, 16, 17, 20, 22, 24, 26: the hover, then the press on START and the lean into B. Frames 2 to 14 (the raised open palm, a wave) are cut: one sharp slam'),
+                            ('guard', 'tom_ho_guard', 'ho2-A-B last frame (B, mouth closed) and ho-Bopen\'s mouth pasted (two pictures for the lip sync)'),
+                            ('out', 'tom_ho_out', 'ho3-B-S video frames 0 to 38: the hand lifts off and the handheld comes down to his side')):
+        bake(out, part, cid, stand, 'kfhoh3: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
+
 if __name__ == '__main__':
     work = os.path.abspath(sys.argv[1]); which = sys.argv[2] if len(sys.argv) > 2 else 'all'
     os.makedirs(work, exist_ok=True)
@@ -131,3 +147,4 @@ if __name__ == '__main__':
     if which in ('cb', 'all'): cb(work)
     if which in ('sg', 'all'): sg(work)
     if which in ('cc', 'all'): cc(work)
+    if which in ('ho', 'all'): ho(work)

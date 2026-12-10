@@ -1,3 +1,15 @@
+## kfhoh3 (2026-12-10): Hold On, It's Paused! baked from Tom's keyframe videos and wired, with a monster pause step
+
+Cards c-pausehold1 and c-polishloop6. Tom (14:57): bake and wire Hold On from the ho1 to ho3 mattes, $0.00 on fal, check c-pausehold1 first, keep the A to B slam at 0.15 s (1.2 to 1.35 s), trim the raised-palm wind-up of ho2, run the move test and push for sg, cc and ho in Battle Lab.
+
+- c-pausehold1 limit 4 (a monster held on one picture for seconds) is built: the stage step `pause` (`engine/b3-stage.js`, `b3vPause` in `engine/b3-vfx.js`, `pause` in `tools/movebench/schema.py`, docs/MOVE_FILES.md). The old `freeze` is capped at half a second; `pause` holds the monsters the move is aimed at for `dur` seconds (up to 6) and lets them go. Test `python3 -I tools/polish/pause_test.py`: held from the step to the second, one fixed picture moment the whole hold, the family not held, the monsters on the clock before and after, a 9 s ask cut to 6 s, nothing held without the step.
+- Limit 5 (a counter staged from the move's answer, so Unpaused can be staged) is NOT built; c-pausehold1 stays open for it.
+- `tools/clip-bake/gg_bake.py ho` bakes `tom_ho_in` (ho1 frames 0 to 22), `tom_ho_hold` (ho1 last frame, A, and ho-Aopen's mouth), `tom_ho_slam` (ho2 frames 0, 1, 15, 16, 17, 20, 22, 24, 26: the hover, then the press and the lean; frames 2 to 14, the raised open palm, are cut), `tom_ho_guard` (ho2 last frame, B, and ho-Bopen's mouth) and `tom_ho_out` (ho3 frames 0 to 38). Spend $0.00.
+- `data/moves/move-winged-shell-lock-on.json` (rev 4) is now Hold On: in 0.40 s, hold 0.80 s (Hold on!), slam 0.15 s (1.20 to 1.35 s), guard 4.45 s (It's paused! Nobody touch anything!), out 1.20 s, 7.00 s in all. The hit lands at 1.25 s, where the hand is flat on START; the monster pause runs 1.25 to 5.2 s (3.95 s) under the PAUSED sign, the dim eases out at 5.2 s, white flashes at 0 and 6.93 s. The line is in `data/lines.js` (`winged_shell_lock_on`), the clips in `index.html`, `data/move-specs.js` rebuilt.
+- The move file schema now allows a part from 0.1 to 6 s (was 0.2 to 4) and a lip sync hold up to 6 s, for the 0.15 s slam and the 4.45 s guard.
+- `tools/movebench/studiomove_test.py winged_shell_lock_on` passes (parts, hits, line, flashes, mouths, seams 0.993 to 0.997, picture counts). Recorded once in a real Battle Lab fight at 951 x 648 (`tools/polish/record.py`): the monster is frozen with its mouth open from 1.2 s to 4.2 s and plays on at 5.8 s.
+- Not done: no critique round, the voice clip for the line is not baked (speech synthesis plays until it is), and the PAUSED sign sits to the right of the monster's head, not over it.
+
 ## kfkc1 (2026-12-10): Konami Code keyframes prepared, four bridges made and cut out
 
 Cards t-keyframes-tom and c-polishloop6. Tom (14:20 and 14:51): approved the plan and the $1.43 quote. No game file changed; the full test was not needed.

@@ -4,7 +4,7 @@
 // row, timed to marks on the body clip) and, for a Capstone, a SET PIECE (the row's `setpiece`: dim, the stage fills the screen, restore).
 // Drawing and timing only: nothing here changes the fight (Battle 3 resolved the whole result before this plays). A move whose row exists but whose body clip or
 // assets are not ready plays what the move plays today (b3PlayMove). Times in a row are seconds at 1x on the BATTLE CLOCK: B3_TEMPO is not applied.
-// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx (and, since movefile1, candystagea and candystageb: freeze cutin say status guest spot sprinkles music; since polishloop1 the polish kit at the end of this file: punch impact beat slow takeover paint). No move has code of its own.
+// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx (and, since movefile1, candystagea and candystageb: freeze cutin say status guest spot sprinkles music; since pausehold1 pause; since polishloop1 the polish kit at the end of this file: punch impact beat slow takeover paint). No move has code of its own.
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
@@ -258,6 +258,8 @@ function b3gDo(a,ctx0,t0) {
     case 'say': try { const u=b3Unit(B3.F,ctx.src); if(u&&a.kind&&typeof say==='function') say(a.who||u.id,a.kind); } catch(e) {} break;   // candystagea: `who` names another speaker of data/lines.js (Ms. Cathy)
     // movefile1: a freeze marker. The mover and the monsters of that moment are held on the picture they show for `ms` (the same hold a move's first hit has, engine/b3-vfx.js b3vHold), so each hit of a many-hit move can have its own.
     case 'freeze': try { if(typeof b3vHold==='function'&&ctx.head) b3vHold(Object.assign({},ctx.head,{tgts:ctx.tgts||ctx.head.tgts}),now,{hitStop:Math.max(1,Math.round((a.ms||70)/1000*24))}); } catch(e) {} break;
+    // pausehold1: a monster pause. The monsters the move is aimed at are held on the picture they show for `dur` seconds and then let go; nothing else changes. Hold On's PAUSED.
+    case 'pause': try { if(typeof b3vPause==='function'){ const ks=(ctx.tgts||(ctx.head&&ctx.head.tgts)||[]).filter(k=>{ const u=b3Unit(B3.F,k); return u&&u.side==='foe'; }); b3vPause(ks,now,a.dur||1,a.id); } } catch(e) {} break;
     // movefile1: a cut-in. A diagonal banner slides across the middle with a close-up picture of the mover (an object of the row) and the move's name; the mover's standing picture keeps breathing under it, so a join of two body clips can hide behind it.
     case 'cutin': { b3Sfx('banner'); if(a.story===true) { const V=b3gVictoryOf(a.asset); if(V) b3cWant(V.cid,B3G_KEEP); }   // capvictory1   // icfbanner1 (Tom: "a cool sound effect for this and all capstone banners")
       const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',story:a.story===true,color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }

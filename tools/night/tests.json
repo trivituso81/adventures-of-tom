@@ -2126,6 +2126,12 @@
    "minutes": 2
   },
   {
+   "id": "polish_pause_test",
+   "cmd": "python3 -I tools/polish/pause_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
    "id": "polish_reel_test",
    "cmd": "python3 -I tools/polish/reel_test.py",
    "group": "g3",

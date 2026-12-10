@@ -39,6 +39,16 @@ MOVES = {
         'clips': [('tom_cc_in', 15, 625), ('tom_cc_hype', 2, 83), ('tom_cc_drop', 13, 542), ('tom_cc_mash', 33, 1375), ('tom_cc_pop', 27, 1125), ('tom_cc_star', 2, 83), ('tom_cc_out', 39, 1625)],
         'lip': ['tom_cc_hype', 'tom_cc_star'], 'end_flash': True,
     },
+    'winged_shell_lock_on': {
+        'file': 'move-winged-shell-lock-on.json', 'sec': 7.0, 'line': ('winged_shell_lock_on', "Hold on! It\\'s paused! Nobody touch anything!", 0.15),
+        'order': [('in', 'tom_ho_in'), ('hold', 'tom_ho_hold'), ('slam', 'tom_ho_slam'), ('guard', 'tom_ho_guard'), ('out', 'tom_ho_out')],
+        'starts': [('ho in', 0.0), ('ho hold', 0.4), ('ho slam', 1.2), ('ho guard', 1.35), ('ho out', 5.8)],
+        'hits': [1.25], 'flashes': [0.0, 6.93], 'stepouts': [(0.0, 70), (6.93, 0)], 'fly': [],
+        'seams': [('in end to the hold', 'tom_ho_in', -1, 'tom_ho_hold', 0), ('hold to the slam start', 'tom_ho_hold', 0, 'tom_ho_slam', 0), ('slam end to the guard', 'tom_ho_slam', -1, 'tom_ho_guard', 0),
+                  ('guard to the out start', 'tom_ho_guard', 0, 'tom_ho_out', 0)],
+        'clips': [('tom_ho_in', 23, 958), ('tom_ho_hold', 2, 83), ('tom_ho_slam', 9, 375), ('tom_ho_guard', 2, 83), ('tom_ho_out', 39, 1625)],
+        'lip': ['tom_ho_hold', 'tom_ho_guard'], 'end_flash': True,
+    },
     'strategy_guide_bookmark': {
         'file': 'move-strategy-guide-bookmark.json', 'sec': 5.0, 'line': ('strategy_guide_bookmark', 'Page forty-seven. Weak to... this!', 0.3),
         'order': [('up', 'tom_sg_up'), ('read', 'tom_sg_read'), ('pivot', 'tom_sg_pivot'), ('this', 'tom_sg_this'), ('stow', 'tom_sg_stow')],
