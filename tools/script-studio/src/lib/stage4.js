@@ -53,7 +53,7 @@ export const WRITER_SYSTEM = [
   '4. sceneGoalStep: how this line advances the scene one step toward the functional summary.',
   '5. relationshipFraming: how the pair\'s entry in RELATIONSHIP DYNAMICS governs this line. When teasing or reacting, play off the OTHER character\'s personality and world. Never force the speaker\'s own hobby onto someone else\'s mood.',
   '6. concreteDetails: the specific physical canon events and objects to mention instead of abstract labels (mud blobs stealing Mom\'s muffins, Dad\'s giant pond fish, a dragonfly in an orange cube), never "monsters" or "trouble".',
-  '7. genericLine: a plain, zero-comedy sentence that accurately satisfies fields 1 to 6. Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT.',
+  '7. genericLine: a plain, zero-comedy sentence that accurately satisfies fields 1 to 6. Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in the FUNCTIONAL SUMMARY or NEW FACTS THIS SCENE ESTABLISHES.',
   '8. referenceQuote: a real quote from the assigned archetype in DELIVERY LENSES (the line\'s own lens if it has one, otherwise a Best Fit comp of that speaker) that matches the genuine mood of the beat, or exactly "none (plain speaker voice)" when no quote fits. Never pick a quote that breaks the speaker\'s hard voice locks.',
   `9. text: the final spoken line (${MAX_LINE_CHARS} characters or fewer) rewriting genericLine by mimicking the sentence architecture, pacing and turn of referenceQuote under the Cadence-Not-Impersonation Rule (when referenceQuote is none, write it plainly in the speaker\'s own voice). One hundred percent this world\'s vocabulary and canon, zero borrowed catchphrases, zero choppy staccato fragments, zero AI cadence crutches.`,
   '10. mood: the line\'s emotion, one of the allowed values (use "none" when it is neutral).',
@@ -69,10 +69,10 @@ export const WRITER_SYSTEM = [
   '- SILENT ON-SCREEN STAGING: Routine physical movement, sprite transitions, and seating or room posture mentioned in the scene plan are silent visual context already shown on screen by the game engine, never dialogue quotas. Never write radio-play lines where characters announce their own routine movements or describe how someone is sitting or standing in the room.',
   '- ANCHORS VS EDITORIAL LABELS. Concrete Anchors (proper nouns, places, story objects: Griffith Park, Rose\'s coin, the frozen dragonfly) stay literal. Editorial Labels (outline shorthand for an attitude or plot function: "supports him", "dismisses it as an East Coast fluke") are NEVER spoken, not even paraphrased: show them through behavior and subtext.',
   '- EARNED CALLBACKS. A canon trait appears only when it literally causes or follows from what the sentence is about, never bolted on for a joke.',
-  '- Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT.',
+  '- Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in the FUNCTIONAL SUMMARY or NEW FACTS THIS SCENE ESTABLISHES.',
   '- HUMAN ENTRY. After travel or entering a room, L1 (and L2 if needed) is arrival and greeting, not a plot dump.',
   '- Where the summary contradicts STATE CARRIED IN or RELATIONSHIP DYNAMICS, follow the state and the relationship.',
-  '- UPSTREAM DRIFT: the HARD WORLD-STATE FACTS outrank the SINGLE BEAT, NEW FACTS THIS SCENE ESTABLISHES and the FUNCTIONAL SUMMARY. If any Stage 2 or Stage 3 field violates the HARD WORLD-STATE FACTS, or the FUNCTIONAL SUMMARY invents an attitude or physical complaint that contradicts SPEAKER PROFILES or is absent from the SINGLE BEAT, omit that claim from the dialogue and obey the facts, then the SINGLE BEAT and SPEAKER PROFILES (the Critic reports the Stage 2 or 3 conflict in summaryConflict).',
+  '- UPSTREAM DRIFT: the HARD WORLD-STATE FACTS, STATE CARRIED IN, RELATIONSHIP DYNAMICS and SPEAKER PROFILES outrank NEW FACTS THIS SCENE ESTABLISHES and the FUNCTIONAL SUMMARY. If any Stage 2 or Stage 3 field violates a higher source, or the FUNCTIONAL SUMMARY invents an attitude or physical complaint that contradicts SPEAKER PROFILES, omit that claim from the dialogue and obey the higher source (the Critic reports the Stage 2 or 3 conflict in summaryConflict).',
   '',
   'STANDING VOICE LOCKS:',
   '- Spoken dialogue only. No narrator, no action boxes, no stage directions. The girls call Tom "Tata".',
@@ -100,7 +100,7 @@ export function buildWriterPrompt({ payload, context, mode = 'draft', currentTex
   ];
   const head =
     mode === 'rewrite'
-      ? '[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Write a fresh take on SINGLE BEAT and FUNCTIONAL SUMMARY that fits cleanly around any [LOCKED] lines. Do not preserve jokes or details from [OPEN] lines that are not in SINGLE BEAT. Lines marked [LOCKED] are final: do not write them and do not return them.'
+      ? '[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Write a fresh take on FUNCTIONAL SUMMARY that fits cleanly around any [LOCKED] lines. Do not preserve jokes or details from [OPEN] lines that are not in FUNCTIONAL SUMMARY or NEW FACTS THIS SCENE ESTABLISHES. Lines marked [LOCKED] are final: do not write them and do not return them.'
       : '[STAGE 4: SCRIPT DRAFT] Write the spoken lines of this micro-scene from the locked scene plan below.';
   const sections = (payload?.sections || []).map((s) => block(s.title, s.text));
   const task =

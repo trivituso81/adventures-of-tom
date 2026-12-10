@@ -80,14 +80,15 @@ export function formatStateIn(state, { knownMax = 1800 } = {}) {
   ];
 }
 
-export function formatLedgerRow(scene, state, { knownMax = 1800 } = {}) {
+// Stage 4 reads the spoken-only FUNCTIONAL SUMMARY, so its ledger row leaves out the raw SINGLE BEAT once a summary exists.
+export function formatLedgerRow(scene, state, { knownMax = 1800, stage4 = false } = {}) {
   const l = ledgerOf(scene);
   const b = budgetOf(scene);
   const lines = [
     `SCENE: ${scene.sceneId} | ${scene.title || '(untitled)'}`,
     `MAP ROOM: ${roomLabel(scene) || '(not set)'}`,
     `WHO & WHY:\n${l.who.length ? l.who.map((w) => `  - ${w.name}: ${w.why || '(no reason given)'}`).join('\n') : '  (nobody listed)'}`,
-    `SINGLE BEAT: ${l.singleBeat || '(not set)'}`,
+    ...(stage4 && scene.summary ? [] : [`SINGLE BEAT: ${l.singleBeat || '(not set)'}`]),
     `JOIN: ${l.joins.join(', ') || 'None'}`,
     `LINE BUDGET: ${b.min} to ${b.max} spoken lines`,
     `WAYFINDING: ${l.wayfinding || '(not set)'}`,
@@ -208,7 +209,7 @@ const ROW_RULES = [
   '- STRICT 1 TO 1 TO 1: one Beat Card is one Scene Row is one Playable Map Room. Never merge two beats or two locations into one row, and never skip a beat.',
   '- title: a short plain scene title.',
   '- mapId: the EXACT id of one map from PLAYABLE MAPS (the id column, copied letter for letter). Nothing that is not in the list.',
-  '- who: EVERY character on screen, each with the concrete, logical reason they are there. Honor the relationship links in the world-state facts (Olivia deals with Tom, never with TNB while Tom is away).',
+  '- who: EVERY character on screen, each with only the concrete, logical reason they are in the room and their conversational stake, never routine movement, sprite transitions, seating, or facing direction. Honor the relationship links in the world-state facts (Olivia deals with Tom, never with TNB while Tom is away).',
   '- The beat itself and its PARTY JOIN are already set on the card (Stage 1). Do not restate or change them. Anyone under PARTY JOIN must be in "who", with the reason they are there to join.',
   '- budget: "short" (1 to 2 spoken lines, only for a quick beat such as a one-beat reaction or a door), "standard" (2 to 4 spoken lines, the default for most rows), "major" (5 to 6, only for a major or boss beat), or "turning" (7 to 8, AT MOST ONE row in the whole chapter: the Chapter Turning Point).',
   '- wayfinding: the next playable destination when the player moves to another map after this row, or exactly "Stay in current area".',
@@ -296,7 +297,7 @@ export function buildFunctionalPrompt({ chapter, states, only = null, facts = ''
     '- Exactly ONE plain-English sentence per scene.',
     '- Say strictly what the conversation ACCOMPLISHES: who learns, decides, gives, joins or is sent where. Not how it is said.',
     '- ZERO dialogue, ZERO jokes, ZERO quotation marks, ZERO formatting tags or labels.',
-    '- SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes. Leave out silent physical movement, seating or room posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state.',
+    '- SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes. Keep every spoken Concrete Anchor from the SINGLE BEAT. Leave out silent physical movement, seating or facing posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state.',
     '- BEAT ISOLATION RULE: the sentence may only accomplish what THIS scene\'s SINGLE BEAT says (plus a natural spoken wayfinding cue only when WAYFINDING changes map destinations). Never peek ahead into another scene to pre-announce off-screen characters or later events, and never make a solo speaker name off-screen people to empty air. If a NEW FACTS line names a character or event the SINGLE BEAT does not mention, ignore that line.',
     '- NO TROPE INFERENCE: NEVER infer or invent unstated emotional or physical states from an action (for example, NEVER translate "stretches after a 6-hour Delta One flight" into "he is tired", "exhausted" or "sore", and NEVER invent attitudes not explicitly stated in the beat). Describe ONLY the observable facts and concrete anchors established by SINGLE BEAT and NEW FACTS THIS SCENE ESTABLISHES.',
     '- NO EDITORIAL LABELS: NEVER write abstract mood or attitude summaries ("notes that he is tired", "supports him", "is cautiously curious") into a summary. Keep Concrete Anchors intact (Delta One, twelve-cup pan, Sparkling Diamond Gold Soup Dumpling Squishy) instead of abstracting them into generic nouns ("his long flight", "a pan", "a toy").',
@@ -342,7 +343,7 @@ function writerRules({ scene, bannedWords, exceptions = [] }) {
     '- Each line answers the line before it. Never two lines in a row from the same speaker.',
     '- Only the people in WHO & WHY may speak.',
     '- SHARED-ROOM AUDIBILITY AND LIVE ACTION: Every character in WHO & WHY hears every spoken line in the room; never write a speaker guessing about a fact another speaker just stated aloud, and never spend a later line re-explaining it. Characters react in the present moment and never narrate another character\'s physical movement in the past tense.',
-    '- Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Silent staging in the SINGLE BEAT is visual context, not dialogue. Nothing more. Never repeat an ALREADY KNOWN FACT as if it were news.',
+    '- Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Nothing more. Never repeat an ALREADY KNOWN FACT as if it were news.',
     '- Follow each speaker\'s actual voice in SPEAKER PROFILES and the warmth dial. Warm, natural spoken English with contractions (I\'m, it\'s, don\'t). Jokes come from character.',
     moving
       ? `- WAYFINDING: the player moves next. One line gives a natural spoken cue that sends them toward "${l.wayfinding.trim()}" (said the way a person would say it, never a map id or a menu label).`
@@ -374,7 +375,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const directionText = buildDirectionText(direction);
   const fixed = [
     ...(directionText ? [{ key: 'direction', title: 'DIRECTOR REWRITE DIRECTION (top priority steering)', text: directionText }] : []),
-    { key: 'ledger', title: 'SCENE LEDGER ROW (locked, Stage 2)', text: formatLedgerRow(scene, state) },
+    { key: 'ledger', title: 'SCENE LEDGER ROW (locked, Stage 2)', text: formatLedgerRow(scene, state, { stage4: true }) },
     { key: 'summary', title: 'FUNCTIONAL SUMMARY (locked, Stage 3)', text: scene.summary || '' },
     ...(exceptions.length ? [{ key: 'exceptions', title: 'APPROVED EXCEPTIONS (honor these, never undo them)', text: exceptions.map((x) => `- ${x}`).join('\n') }] : []),
     {
@@ -456,7 +457,7 @@ export function buildRewritePrompt({ payload, scene, issues = null }) {
         '[STAGE 5B: FIX FLAGGED ISSUES] The logic and continuity audit flagged the issues below. Fix them by rewriting ONLY lines marked [OPEN].',
         block('FLAGGED ISSUES', issues.map((x) => `- L${x.lineNumber || 0} [${x.mode}]: ${x.problem}${x.fix ? ` FIX: ${x.fix}` : ''}`).join('\n')),
       ]
-    : ['[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Write a fresh take on SINGLE BEAT and FUNCTIONAL SUMMARY that fits cleanly around any [LOCKED] lines. Do not preserve jokes or details from [OPEN] lines that are not in SINGLE BEAT.'];
+    : ['[STAGE 4: REWRITE UNLOCKED LINES] Rewrite the lines marked [OPEN] so the scene plays better. Write a fresh take on FUNCTIONAL SUMMARY that fits cleanly around any [LOCKED] lines. Do not preserve jokes or details from [OPEN] lines that are not in FUNCTIONAL SUMMARY or NEW FACTS THIS SCENE ESTABLISHES.'];
   return [
     ...task,
     'REWRITE RULES:',
@@ -517,7 +518,7 @@ export function buildAuditPrompt({ scene, state, facts, exceptions = [] }) {
       : []),
     'For each problem give lineNumber (the L number; 0 when it is about the whole scene), the mode, what is wrong and a concrete fix. Return an empty list when the scene is clean.',
     '',
-    block('SCENE LEDGER ROW (Stage 2)', formatLedgerRow(scene, state)),
+    block('SCENE LEDGER ROW (Stage 2)', formatLedgerRow(scene, state, { stage4: true })),
     '',
     block('DRAFTED LINES', numberedLines(scene.lines)),
     '',

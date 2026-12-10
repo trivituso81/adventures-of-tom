@@ -261,7 +261,7 @@ export async function runCritic({ api, payload, lines, flags, scene, chapter, ba
   const isProtected = (l) => isProtectedLine(l);
   const req = buildCriticPrompt({
     lines,
-    ledgerText: formatLedgerRow(scene, null),
+    ledgerText: formatLedgerRow(scene, null, { stage4: true }),
     summary: scene.summary || '',
     stateText: formatStateIn(payload.state).join('\n'),
     speakerText,

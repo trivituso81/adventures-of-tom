@@ -465,7 +465,7 @@ console.log('\n# 8. stage4pipe2: Post-Critic guard, tighter linter, slicer, summ
 
 // ssphys1: physical reality and attitude polarity in the Writer, the Critic, the bible and the Stage 2 rules.
 {
-  const PRINCIPLE = /Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in SINGLE BEAT\./;
+  const PRINCIPLE = /Match physical reality and character attitude: never invent a complaint, ache, or negative attitude that is not in the FUNCTIONAL SUMMARY or NEW FACTS THIS SCENE ESTABLISHES\./;
   check(PRINCIPLE.test(W.WRITER_SYSTEM) && !/lie-flat bed|iced coffee|cab ride|unfold/i.test(W.WRITER_SYSTEM), 'the Writer system block carries the one plain physical reality and attitude principle, with no scene examples');
   const f7 = W.WRITER_SYSTEM.split('\n').find((l) => l.startsWith('7. genericLine'));
   check(PRINCIPLE.test(f7), 'field 7 genericLine carries the principle');
@@ -491,7 +491,7 @@ console.log('\n# Slimmer Stage 4 prompts (ssslim1)');
   const bank = JSON.parse(V.docText(docs, C.LENS_BANK_DOC));
   check(!/work is third/.test(JSON.stringify(bank.archetypes.leslie)) && bank.archetypes.leslie.quotes.length >= 2 && /never a normal arrival or a family scene/.test(bank.archetypes.rose.mechanics), 'Leslie Knope has no ranked-last quote; the David Rose bank entry says when it applies');
   const rw = W.buildWriterPrompt({ payload: pay, context: pay.context, mode: 'rewrite', currentText: 'L1 [OPEN] Tom: Hi.', openNumbers: [1], budget: { min: 2, max: 4 } }).text;
-  check(/Write a fresh take on SINGLE BEAT and FUNCTIONAL SUMMARY that fits cleanly around any \[LOCKED\] lines\. Do not preserve jokes or details from \[OPEN\] lines that are not in SINGLE BEAT\./.test(rw) && !/Fresh wording, same job/.test(rw), 'the rewrite head says what to write fresh');
+  check(/Write a fresh take on FUNCTIONAL SUMMARY that fits cleanly around any \[LOCKED\] lines\. Do not preserve jokes or details from \[OPEN\] lines that are not in FUNCTIONAL SUMMARY or NEW FACTS THIS SCENE ESTABLISHES\./.test(rw) && !/Fresh wording, same job/.test(rw), 'the rewrite head says what to write fresh');
   check(V.storySafe('| Moves | A, B |\n| Items | x |\n| Cadence | Calm. Special DEFEND line: "No touching, please." |').trim() === '| Cadence | Calm. |'.replace('| Calm. |', '|  Calm.  |').trim() || !/DEFEND|Moves|Items/.test(V.storySafe('| Moves | A, B |\n| Items | x |\n| Cadence | Calm. Special DEFEND line: "No touching, please." |')), 'storySafe drops Moves and Items rows and DEFEND notes');
   const settingsOld = S.migrate ? null : null;
 }
@@ -586,11 +586,25 @@ console.log('\n# Silent staging stays out of dialogue quotas (sssilent1)');
   const out = PR.buildOutlinePrompt({ chapter: ch, prior: null, maps: [], facts: 'f' });
   const NF = /newFacts: only narrative or world facts the player learns through the scene[^\n]*Never list routine physical movement, sprite transitions, or seating and room posture that the player sees directly on screen/;
   check(NF.test(row) && NF.test(out), 'Stage 2 newFacts keeps routine blocking out (Regenerate Row and Step Outline)');
-  check(/SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes\. Leave out silent physical movement, seating or room posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state\./.test(fn), 'Stage 3 summarizes only the spoken exchange');
+  check(/SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes\. Keep every spoken Concrete Anchor from the SINGLE BEAT\. Leave out silent physical movement, seating or facing posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state\./.test(fn), 'Stage 3 summarizes only the spoken exchange');
   check(W.WRITER_SYSTEM.includes(S1) && CR.CRITIC_SYSTEM.includes(S1), 'silent staging rule is in the Writer scene-plan section and Critic check 7');
-  check(pay.writer.text.includes('Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Silent staging in the SINGLE BEAT is visual context, not dialogue.') && !/Deliver the SINGLE BEAT and exactly/.test(pay.writer.text), 'the Writer delivers the spoken goal and treats staging as visual context');
-  const added = [S1, NF.source, 'SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes. Leave out silent physical movement, seating or room posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state.', 'Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Silent staging in the SINGLE BEAT is visual context, not dialogue.'];
+  check(pay.writer.text.includes('Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Nothing more.') && !/Deliver the SINGLE BEAT and exactly/.test(pay.writer.text), 'the Writer delivers the spoken goal of the summary');
+  const added = [S1, NF.source, 'SPOKEN ONLY: the sentence states only what the spoken conversation accomplishes. Keep every spoken Concrete Anchor from the SINGLE BEAT. Leave out silent physical movement, seating or facing posture, map and door tags, and stay-in-area wayfinding clauses; WAYFINDING already carries that state.', 'Deliver the spoken conversational goal of the FUNCTIONAL SUMMARY. Nothing more.'];
   check(!/[()]|\u2014|except when/i.test(S1 + added[2] + added[3] + 'newFacts: only narrative or world facts the player learns through the scene, as short plain statements, or an empty list when there are none. Never list routine physical movement, sprite transitions, or seating and room posture that the player sees directly on screen, and never list a fact that is already known.'), 'the added rules have no parentheses, no except-when clause and no em dash');
+}
+
+console.log('\n# Stage 4 reads the summary, not the raw beat (ssspoken1)');
+{
+  const ch = fullChapter(2);
+  const sc = ch.scenes[0];
+  const pay = RUN.scenePayload({ vaultDocs: docs, chapter: ch, sceneKey: sc.id, dials: C.DEFAULT_DIALS, bannedWords: C.DEFAULT_BANNED_WORDS });
+  check(!/SINGLE BEAT:/.test(pay.writer.text) && /FUNCTIONAL SUMMARY/.test(pay.writer.text), 'the Writer request has no SINGLE BEAT line while the summary is present');
+  check(!/SINGLE BEAT/.test(W.WRITER_SYSTEM) && !/SINGLE BEAT/.test(CR.CRITIC_SYSTEM), 'no Stage 4 system rule names SINGLE BEAT');
+  check(!/SINGLE BEAT:/.test(PR.formatLedgerRow(sc, null, { stage4: true })) && /SINGLE BEAT:/.test(PR.formatLedgerRow({ ...sc, summary: '' }, null, { stage4: true })) && /SINGLE BEAT:/.test(PR.formatLedgerRow(sc, null)), 'the Critic ledger row drops the beat only with a summary; Stage 2 and 3 keep it');
+  const who = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: { in: {} }, nextScene: null, maps: [], facts: 'f' });
+  check(/who: EVERY character on screen, each with only the concrete, logical reason they are in the room and their conversational stake, never routine movement, sprite transitions, seating, or facing direction\./.test(who), 'Stage 2 who and why keeps staging out');
+  const added = 'never invent a complaint, ache, or negative attitude that is not in the FUNCTIONAL SUMMARY or NEW FACTS THIS SCENE ESTABLISHES. Keep every spoken Concrete Anchor from the SINGLE BEAT. Leave out silent physical movement, seating or facing posture, map and door tags, and stay-in-area wayfinding clauses; each with only the concrete, logical reason they are in the room and their conversational stake, never routine movement, sprite transitions, seating, or facing direction.';
+  check(!/[()]|\u2014|except when/i.test(added), 'the modified rules have no parentheses, no except-when clause and no em dash');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

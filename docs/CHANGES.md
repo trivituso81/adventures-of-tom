@@ -1,3 +1,14 @@
+## ssspoken1 (2026-12-10): Script Studio Stage 4 reads the spoken summary, not the raw beat
+
+Card c-ssspoken1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.
+
+- The Stage 4 Writer request and the Critic's scene plan no longer carry `SINGLE BEAT:` once a FUNCTIONAL SUMMARY exists (`formatLedgerRow` with `stage4`). Stages 2 and 3 still show it, and a scene with no summary keeps it.
+- Every Stage 4 rule that named SINGLE BEAT (genericLine, Match physical reality, UPSTREAM DRIFT, WRITER RULES, the rewrite heads, Critic checks 8 and 10) now names the FUNCTIONAL SUMMARY and NEW FACTS THIS SCENE ESTABLISHES, under HARD WORLD-STATE FACTS, STATE CARRIED IN, RELATIONSHIP DYNAMICS and SPEAKER PROFILES.
+- Stage 3 SPOKEN ONLY now says to keep every spoken Concrete Anchor from the SINGLE BEAT while dropping silent movement, seating or facing posture, map and door tags, and stay-in-area clauses.
+- Stage 2 `who` entries give only why the character is in the room and their conversational stake, never movement, sprite transitions, seating or facing.
+- Chapter 1 card "Deedee's Kitchen and Boppy's Story" (cloud copy on `studio`): "with his back to the door" removed.
+- Tests: pipeline_test.mjs and stage4_test.mjs ALL PASS (5 new checks, including no parentheses, no except-when clause and no em dash in the modified rules).
+
 ## polishloop6i (2026-12-10): Tom makes the keyframes himself; a brief for Gamer Geek and Star Baker
 
 Tom (12-10 09:03): "i've decided to take key frame production away from you and the pipeline we created because it has cost too much money and i believe its being done poorly."
