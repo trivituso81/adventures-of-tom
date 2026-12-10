@@ -16,18 +16,25 @@ Frame picks (measured on the cut-outs, outline overlap against the picture the n
                    lower   cb3-P-D 0 to 28 (to the squint under his chin, reached by 27)
                    cough   cb3-P-D frame 38 (D, mouth closed) and the same frame with cb-Dopen's mouth pasted
                    settle  cb4-D-S 0 to 24 (the cartridge comes down, reached by 21) and settle_talk: the same with cb-Dopen's mouth pasted
-Usage (repo root): python3 -I tools/clip-bake/gg_bake.py <work dir> [ct|cb|sg|cc|ho|all]   (writes art/clips/tom_ct_*.webp, tom_cb_*.webp and their data/clips/*.js)"""
+  Konami Code      hopon   kc1-S-A 0 to 25 (S to the one-foot balance A, reached by 24)
+                   hop     kc2-A-A2 0 to 27 (one hop, A to A2, reached by 26; the move plays it forward and backward, the foot travels about 76 px in the 720 wide frame) and hop_talk: the same with kc-Aopen's mouth pasted
+                   balance kc1-S-A frames 30 and 38 (the A hold, two pictures)
+                   victory kc3-A-B 0 to 29 (the spring to the V, reached by 29; the pumps are a cut of it, frames 12 to 26)
+                   lives   kc3-A-B frames 34 and 38 (the V hold, two pictures)
+                   down    kc4-B-S 0 to 23 (the arms come down, the standing pose reached by 20)
+Usage (repo root): python3 -I tools/clip-bake/gg_bake.py <work dir> [ct|cb|sg|cc|ho|kc|all]   (writes art/clips/tom_ct_*.webp, tom_cb_*.webp, tom_sg_*, tom_cc_*, tom_ho_*, tom_kc_* and their data/clips/*.js)"""
 import sys, os, subprocess, glob, shutil
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
-import mouthpaste
+import mouthpaste, eyepaste
 MAG = np.array([255, 0, 255])
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'gamer-geek'); BR = os.path.join(KF, 'bridges')
 TAG = 'kfclips1'
 if len(sys.argv) > 2 and sys.argv[2] in ('sg', 'cc'): TAG = 'kfsgcc2'
 if len(sys.argv) > 2 and sys.argv[2] == 'ho': TAG = 'kfhoh3'
+if len(sys.argv) > 2 and sys.argv[2] == 'kc': TAG = 'kfkc2'
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def figure_only(a):
@@ -139,6 +146,29 @@ def ho(work):
                             ('guard', 'tom_ho_guard', 'ho2-A-B last frame (B, mouth closed) and ho-Bopen\'s mouth pasted (two pictures for the lip sync)'),
                             ('out', 'tom_ho_out', 'ho3-B-S video frames 0 to 38: the hand lifts off and the handheld comes down to his side')):
         bake(out, part, cid, stand, 'kfhoh3: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
+def kc(work):
+    d1, d2, d3, d4 = (decode(work, n) for n in ('kc1-S-A', 'kc2-A-A2', 'kc3-A-B', 'kc4-B-S')); out = os.path.join(work, 'kc'); fr = lambda d, i: load(f'{d}/k{i + 1:04d}.png')
+    put(out, 'hopon', [fr(d1, i) for i in range(0, 26)])
+    KA = load(f'{KF}/kc-A.png'); SHUT = set(range(2, 6)) | set(range(18, 24))   # hop frames where the video shuts the eyes (measured, eyepaste.eyes_open under .9); kc1's blink is kept as made
+    hop = [eyepaste.paste_eyes(fr(d2, i), KA)[0] if i in SHUT else fr(d2, i) for i in range(0, 28)]
+    put(out, 'hop', hop)
+    talk, worst = [], 1
+    for i in range(0, 28):
+        o, s, mv = mouthpaste.paste_mouth(hop[i], f'{KF}/kc-Aopen.png', f'{KF}/kc-A.png'); worst = min(worst, mv); talk.append(o)
+    print('kc hop_talk %d pictures, worst face match %.3f' % (len(talk), worst)); put(out, 'hop_talk', talk)
+    put(out, 'balance', [fr(d1, 30), fr(d1, 38)])
+    put(out, 'victory', [fr(d3, i) for i in range(0, 30)])
+    put(out, 'lives', [fr(d3, 34), fr(d3, 38)])
+    put(out, 'down', [fr(d4, i) for i in range(0, 24)])
+    stand = f'{out}/hopon/k%04d.png:0'
+    for part, cid, what in (('hopon', 'tom_kc_hopon', 'kc1-S-A video frames 0 to 25: the hop onto the pad, S to the one-foot balance A (reached by 24)'),
+                            ('hop', 'tom_kc_hop', 'kc2-A-A2 video frames 0 to 27: one hop, A to A2 (reached by 26); the open eyes of kc-A pasted on frames 2 to 5 and 18 to 23 where the video shuts them; the move plays it forward and backward'),
+                            ('hop_talk', 'tom_kc_hop_talk', 'the mouth-open copy of tom_kc_hop: kc-Aopen\'s mouth pasted on every frame, following the face'),
+                            ('balance', 'tom_kc_balance', 'kc1-S-A frames 30 and 38 (the A hold, two pictures)'),
+                            ('victory', 'tom_kc_victory', 'kc3-A-B video frames 0 to 29: the spring to the V (reached by 29)'),
+                            ('lives', 'tom_kc_lives', 'kc3-A-B frames 34 and 38 (the V hold, two pictures)'),
+                            ('down', 'tom_kc_down', 'kc4-B-S video frames 0 to 23: the arms come down to the standing pose (reached by 20)')):
+        bake(out, part, cid, stand, 'kfkc2: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
 
 if __name__ == '__main__':
     work = os.path.abspath(sys.argv[1]); which = sys.argv[2] if len(sys.argv) > 2 else 'all'
@@ -148,3 +178,4 @@ if __name__ == '__main__':
     if which in ('sg', 'all'): sg(work)
     if which in ('cc', 'all'): cc(work)
     if which in ('ho', 'all'): ho(work)
+    if which in ('kc', 'all'): kc(work)

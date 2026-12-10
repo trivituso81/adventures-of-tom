@@ -1,3 +1,13 @@
+## kfkc2 (2026-12-10): Konami Code baked and wired on Tom's own keyframe bridges, free
+
+Card c-polishloop6. Tom (15:00): bake and wire Konami Code from the kc1 to kc4 mattes, free animatic and critique round, no new fal spend ($1.43 total, unchanged).
+
+- Clips: `tools/clip-bake/gg_bake.py kc` cuts the seven Konami clips from the four mattes (hop on = kc1 frames 0 to 25; hop = kc2 frames 0 to 27 with the open eyes of kc-A pasted on the shut-eye frames by the new `tools/clip-bake/eyepaste.py`; hop talk adds the open mouth of kc-Aopen; balance and lives = two held frames; victory = kc3 0 to 29; down = kc4 0 to 23). The 2 frame blink of kc1 is untouched. Clip names unchanged.
+- Floor controller: his flat picture `kc-prop-floorpad.png` (514 x 227) is drawn on the floor with vertical foreshortening (roll keys carry `sy` 0.55, drawn at 0.75 of Tom's height; the sheet says 0.75 now).
+- Landings: the hop clip travels about 12.5 game px sideways between A and A2 (76 px in the video). `tools/polish/kc_wire.py` writes eleven step-outs (the hop on and ten hops) that cancel that travel, so each landing is centred on its pad: D-pad, up, up, down, down, left, right, left, right, B, A.
+- Speeds: hop on 3.61, victory 1.5625, down 1.0, pump cut 12 to 26 of 30 pictures. Test: `python3 -I tools/movebench/konami_test.py` (K5 seams on the new bridges, K7 counts, K8 landings, K9 offsets and sy).
+- Critique (free, two rounds, a separate critic that had not seen the plan, 951 x 648, big and trio fights): round 1 lowest 4 (L10), round 2 (one change: the rainbow wave at 1.6 of Tom, the sheet's size) lowest 3 (L4). Wave size line L7 6 to 7, impact L13 7 to 8. STOP by the stop-loss: L4 mouth (the critic saw closed mouths on the hops), L5 face, L8 (a family member's ponytail behind Tom, wave cut by the left edge), L10 (the wave leaves the screen, the controller sits 0.8 s behind the party cards), L12 (controller and raised arms still there at 8.8 to 9.5 s). Log: claude/studio/polish/konami_code.md.
+- Not changed: no fal call, no new matte.
 ## kfhoh3 (2026-12-10): Hold On, It's Paused! baked from Tom's keyframe videos and wired, with a monster pause step
 
 Cards c-pausehold1 and c-polishloop6. Tom (14:57): bake and wire Hold On from the ho1 to ho3 mattes, $0.00 on fal, check c-pausehold1 first, keep the A to B slam at 0.15 s (1.2 to 1.35 s), trim the raised-palm wind-up of ho2, run the move test and push for sg, cc and ho in Battle Lab.

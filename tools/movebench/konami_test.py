@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """movebench/konami_test.py (polishloop6e, card c-polishloop6): Tom's Konami Code (Gamer Geek Capstone) as a studio assembly: the engine's 1.5 s banner, then 9.75 s of parts
-(claude/studio/beats/konami_code.json; batch-03 clips 56 to 59 cut out by Bria, jobs 68 to 71).
+(claude/studio/beats/konami_code.json). kfkc2 (2026-12-10): the clips are Tom's own keyframe bridges kc1 to kc4 (H3 Max, Bria cut-outs; tools/clip-bake/gg_bake.py kc), the floor controller is his flat picture drawn in floor perspective (sy), and the step-outs are tools/polish/kc_wire.py's.
   K1 the parts in order (stand, hopon, ten hops, breath, wavehold, victory, two fist pumps, lives, down, home) with their clips, and their engine durations plus pads add to 9.750 s (plus or minus 0.01);
   K2 every part at home with pad 0; the hops alternate forward and backward; every sped part shows at least 8 pictures a second and none is faster than 4 times;
   K3 the engine's own play (B3BENCH.golden): the video states start within 0.04 s of the plan, one hit at 5.18 s on the move clock and none before, the line said at 0.90 s, no fault;
@@ -9,7 +9,8 @@
      the lives hold to the down start, the down end to the standing pose;
   K6 index.html loads the seven clips; the line is Tom's in data/lines.js; no animatic stand-in (pose/...) is left in the file; every stage object has its picture;
   K7 the clips' picture counts and lengths, and their sizes on disk and decoded (printed);
-  K8 (polishloop6f) each hop's step-out puts Tom's front foot on its own button of the floor controller (up, up, down, down, left, right, left, right, B, A).
+  K8 (polishloop6f, kfkc2) each hop's landing, with the hop's own sideways travel inside its video added, is in the middle of its button of the floor controller (hop on: the D-pad; then up, up, down, down, left, right, left, right, B, A);
+  K9 (kfkc2) the landing offsets the wiring uses are the ones measured on the baked bridge frames, and the floor controller is drawn squashed (sy 0.5 to 0.6) at every key.
 Usage (repo root): python3 -I tools/movebench/konami_test.py. Prints FAILS: [] when all pass."""
 import os, sys, re, json, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -83,17 +84,19 @@ check('K4 each word opens as its hop starts (0.37 s apart, from 0.04 s)', all(ab
 # K5
 def load(name, path):
     sp = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
-sm = load('studio_matte', 'tools/clip-bake/studio_matte.py'); RAW = os.path.join(ROOT, 'art', 'raw', 'clips')
+sm = load('studio_matte', 'tools/clip-bake/studio_matte.py'); BR = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'gamer-geek', 'bridges')
 mats, raws = {}, {}
-for k in ('hopon', 'hop', 'win', 'down'): mats[k], raws[k] = sm.decode(os.path.join(RAW, 'studio-tom-kc-%s-matte.webm' % k), os.path.join(RAW, 'studio-tom-kc-%s.mp4' % k))
-def fr(k, i): a, h, gp = sm.repair(mats[k][i], raws[k][i]); return a[..., 3] > 127
+for k in ('kc1-S-A', 'kc2-A-A2', 'kc3-A-B', 'kc4-B-S'): mats[k], raws[k] = sm.decode(os.path.join(BR, k + '-matte.webm'), os.path.join(BR, k + '.mp4'))
+def fm(k, i):
+    a, h, gp = sm.repair(mats[k][i], raws[k][i]); return a[..., 3] > 127
 def iou(a, b): return float((a & b).sum()) / max(1, float((a | b).sum()))
-for lab, a, b in [('hop on end (frame 31) to hop start (frame 4)', fr('hopon', 31), fr('hop', 4)),
-                  ('hop start, the A hold (frame 4), to the victory start (frame 0)', fr('hop', 4), fr('win', 0)),
-                  ('victory end (frame 22) to the first pump (frame 16)', fr('win', 22), fr('win', 16)),
-                  ('the last pump (frame 16) to the lives hold (frame 38)', fr('win', 16), fr('win', 38)),
-                  ('lives hold (frame 38) to the down start (frame 0)', fr('win', 38), fr('down', 0)),
-                  ('down end (frame 38) to the standing pose (hop on frame 0)', fr('down', 38), fr('hopon', 0))]:
+for lab, a, b in [('hop on end (kc1 frame 25) to hop start (kc2 frame 0)', fm('kc1-S-A', 25), fm('kc2-A-A2', 0)),
+                  ('the A hold (kc1 frame 38) to hop start (kc2 frame 0)', fm('kc1-S-A', 38), fm('kc2-A-A2', 0)),
+                  ('hop start, the A hold (kc2 frame 0), to the victory start (kc3 frame 0)', fm('kc2-A-A2', 0), fm('kc3-A-B', 0)),
+                  ('victory end (frame 29) to the first pump (frame 26)', fm('kc3-A-B', 29), fm('kc3-A-B', 26)),
+                  ('the last pump (frame 26) to the lives hold (frame 34)', fm('kc3-A-B', 26), fm('kc3-A-B', 34)),
+                  ('lives hold (kc3 frame 38) to the down start (kc4 frame 0)', fm('kc3-A-B', 38), fm('kc4-B-S', 0)),
+                  ('down end (kc4 frame 23) to the standing pose (kc1 frame 0)', fm('kc4-B-S', 23), fm('kc1-S-A', 0))]:
     v = iou(a, b); check('K5 seam no pop: %s  overlap %.3f' % (lab, v), v >= .95, v)
 # K6
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -104,23 +107,34 @@ check('K6 no animatic stand-in is left (no pose/ object or step)', not any(k.sta
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js')
     check('K6 the stage object %s has its picture (%s)' % (k, os.path.relpath(f, ROOT)), os.path.exists(f) and ('data/stage/%s.js' % k.replace('/', '-')) in idx)
-check('K6 the floor controller at the sheet\'s 0.60 of Tom (polishloop6f)', objs['tom/floorpad']['size'] == {'h': 0.6})
-# K8 (polishloop6f, critic round 1 line 8: "his feet land on the rim or the grass"): each hop's step-out (px, py) puts Tom's front foot on its own button of the floor controller.
-# The picture (art/stage/tom-floorpad.webp, 386 x 239) is drawn centred rest[0]*sc left of Tom's home with its bottom rest[1]*sc below his feet; Tom's scale 1.14356 and standing height 116.64
-# are the reel's fight at 951 x 648 (measured by the probe of round 2). Button areas in the picture's pixels, measured on a 10 px grid.
-SC, TH = 1.14356, 116.64
-BTN = {'up': ('box', 80, 114, 34, 60), 'down': ('box', 80, 114, 76, 98), 'left': ('box', 60, 86, 52, 82), 'right': ('box', 108, 136, 52, 82), 'B': ('dot', 230, 117, 22), 'A': ('dot', 280, 132, 22)}
-roll = [x for x in steps if x['do'] == 'roll' and x.get('id') == 'pad'][0]; ps = TH * objs['tom/floorpad']['size']['h'] / 239.0
-outs = [x for x in steps if x['do'] == 'stepout' and x['at'] < 9][:10]
-for want, x in zip(['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'B', 'A'], outs):
-    u = (roll['rest'][0] * SC - x['px'] + 193 * ps) / ps; v = (239 * ps + roll['rest'][1] * SC + x.get('py', 0)) / ps
-    b = BTN[want]; on = (b[1] <= u <= b[2] and b[3] <= v <= b[4]) if b[0] == 'box' else ((u - b[1]) ** 2 + (v - b[2]) ** 2) ** .5 <= b[3]
-    check('K8 hop at %.2f s lands on %s (foot at %.0f, %.0f in the picture)' % (x['at'] + .3, want, u, v), on, (u, v, b))
+check('K6 the floor controller at 0.75 of Tom (kfkc2: his flat picture, 514 x 227)', objs['tom/floorpad']['size'] == {'h': 0.75})
+# K8 (kfkc2): the picture (art/stage/tom-floorpad.webp, 514 x 227) is drawn flat (sy) on the floor, centred rest[0]*SC left of Tom's home with its bottom rest[1]*SC below his feet, squashed about its bottom edge.
+# Tom's scale 1.14356 and standing height 116.64 are the reel's fight at 951 x 648. A hop's landing is its step-out (px, py) plus where the hop's own video leaves his feet: the forward hop (kc2, A to A2) lands C_A2 px to the right of
+# where the backward hop lands (C_A), both measured below (K9). Button centres in the picture's pixels are in tools/polish/kc_wire.py.
+SC, TH, PW, PH = 1.14356, 116.64, 514, 227
+kw = load('kc_wire', 'tools/polish/kc_wire.py'); BTN, C_A, C_A2 = kw.BTN, kw.C_A, kw.C_A2
+roll = [x for x in steps if x['do'] == 'roll' and x.get('id') == 'pad'][0]; ps = TH * objs['tom/floorpad']['size']['h'] / PH; sy = roll['keys'][1]['sy']
+outs = [x for x in steps if x['do'] == 'stepout' and x['at'] < 9][:11]
+check('K8 eleven step-outs: the hop on and ten hops, each at its hop\'s start', [x['at'] for x in outs] == [.6] + [round(.9 + .37 * k, 2) for k in range(10)], [x['at'] for x in outs])
+hopp = [q for q in parts if q['id'] == 'hopon' or re.match(r'hop\d', q['id'])]
+for want, x, q in zip(['dpad', 'up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'B', 'A'], outs, hopp):
+    c = C_A if (q['id'] == 'hopon' or q.get('reverse')) else C_A2          # a backward hop ends at A, a forward one at A2
+    relx = roll['rest'][0] * SC - x['px'] + c; u = PW / 2 + relx / ps
+    v = PH - (-roll['rest'][1] * SC - x.get('py', 0)) / (ps * sy)
+    bu, bv = BTN[want]
+    check('K8 %s lands on %s (foot at %.0f, %.0f in the picture; button %.0f, %.0f)' % (q['id'], want, u, v, bu, bv), abs(u - bu) <= 6 and abs(v - bv) <= 8, (u, v, bu, bv))
+# K9
+def feetx(m):
+    ys, xs = np.where(m); sel = ys > ys.max() - .04 * (ys.max() - ys.min()); return float(xs[sel].mean()), float(ys.max() - ys.min())
+f0, H0 = feetx(fm('kc1-S-A', 0)); gs = TH / H0
+cA = (feetx(fm('kc2-A-A2', 0))[0] - f0) * gs; cA2 = (feetx(fm('kc2-A-A2', 27))[0] - f0) * gs
+check('K9 the hop lands at A %.1f px (wired %.1f) and at A2 %.1f px (wired %.1f) from the standing feet, within 1 px' % (cA, C_A, cA2, C_A2), abs(cA - C_A) <= 1 and abs(cA2 - C_A2) <= 1, (cA, cA2))
+check('K9 the floor controller is drawn squashed to 0.5 to 0.6 at every key', all(.5 <= k.get('sy', 1) <= .6 for k in roll['keys']), [k.get('sy') for k in roll['keys']])
 # K7
 def clip(cid):
     js = open(os.path.join(ROOT, 'data', 'clips', cid + '.js'), encoding='utf-8').read()
     return json.loads(re.search(r'bclipDefine\("%s",(\{.*\})\);' % cid, js).group(1))
-for cid, n, dur in (('tom_kc_hopon', 28, 1167), ('tom_kc_hop', 28, 1167), ('tom_kc_hop_talk', 28, 1167), ('tom_kc_balance', 2, 83), ('tom_kc_victory', 23, 958), ('tom_kc_lives', 2, 83), ('tom_kc_down', 39, 1625)):
+for cid, n, dur in (('tom_kc_hopon', 26, 1083), ('tom_kc_hop', 28, 1167), ('tom_kc_hop_talk', 28, 1167), ('tom_kc_balance', 2, 83), ('tom_kc_victory', 30, 1250), ('tom_kc_lives', 2, 83), ('tom_kc_down', 24, 1000)):
     d = clip(cid); check('K7 %s has %d pictures and runs %d ms' % (cid, n, dur), d['n'] == n and len(d['rects']) == n and abs(d['dur'] - dur) <= 1, (d['n'], d['dur']))
     kb = (os.path.getsize(os.path.join(ROOT, 'data', 'clips', cid + '.js')) + os.path.getsize(os.path.join(ROOT, 'art', 'clips', cid + '.webp'))) / 1024
     iw, ih = Image.open(os.path.join(ROOT, 'art', 'clips', cid + '.webp')).size; mb = iw * ih * 4 / 1048576.0

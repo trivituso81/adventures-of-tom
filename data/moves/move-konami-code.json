@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:konami_code",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "tom_konami",
@@ -55,7 +55,7 @@
      "clip": "tom_kc_hopon",
      "budget": 0.3,
      "at": "home",
-     "speed": 3.8889,
+     "speed": 3.61,
      "pad": 0,
      "action": "Standing pose to A: the hop onto the D-pad."
     },
@@ -693,7 +693,7 @@
      "clip": "tom_kc_victory",
      "budget": 0.8,
      "at": "home",
-     "speed": 1.1979,
+     "speed": 1.5625,
      "pad": 0,
      "action": "A to B: he springs off one foot into the victory pose as the wave crests over the monster."
     },
@@ -703,15 +703,15 @@
      "budget": 0.675,
      "at": "home",
      "pad": 0,
-     "speed": 0.4311,
+     "speed": 0.9259,
      "cut": {
-      "n": 23,
-      "lo": 10,
-      "hi": 16,
+      "n": 30,
+      "lo": 12,
+      "hi": 26,
       "parts": [
        {
         "from": 0,
-        "to": 22,
+        "to": 29,
         "speed": 1,
         "hold": 0
        }
@@ -726,15 +726,15 @@
      "budget": 0.675,
      "at": "home",
      "pad": 0,
-     "speed": 0.4311,
+     "speed": 0.9259,
      "cut": {
-      "n": 23,
-      "lo": 10,
-      "hi": 16,
+      "n": 30,
+      "lo": 12,
+      "hi": 26,
       "parts": [
        {
         "from": 0,
-        "to": 22,
+        "to": 29,
         "speed": 1,
         "hold": 0
        }
@@ -769,7 +769,7 @@
      "clip": "tom_kc_down",
      "budget": 1.0,
      "at": "home",
-     "speed": 1.625,
+     "speed": 1.0,
      "pad": 0,
      "action": "B to the standing pose, on the controller."
     },
@@ -833,7 +833,7 @@
       "asset": "tom/floorpad",
       "home": true,
       "rest": [
-       114,
+       92,
        -33
       ],
       "keys": [
@@ -841,26 +841,30 @@
         "t": 0,
         "x": 0,
         "y": 300,
-        "a": 1
+        "a": 1,
+        "sy": 0.55
        },
        {
         "t": 0.3,
         "x": 0,
         "y": 0,
         "a": 1,
-        "ease": "in"
+        "ease": "in",
+        "sy": 0.55
        },
        {
         "t": 9.35,
         "x": 0,
         "y": 0,
-        "a": 1
+        "a": 1,
+        "sy": 0.55
        },
        {
         "t": 9.4,
         "x": 0,
         "y": 0,
-        "a": 0
+        "a": 0,
+        "sy": 0.55
        }
       ]
      },
@@ -879,9 +883,79 @@
      {
       "at": 0.6,
       "do": "stepout",
-      "px": 158,
+      "px": 163,
       "in": 0.3,
-      "py": -18
+      "py": 11
+     },
+     {
+      "at": 0.9,
+      "do": "stepout",
+      "px": 175,
+      "in": 0.3,
+      "py": 6
+     },
+     {
+      "at": 1.27,
+      "do": "stepout",
+      "px": 163,
+      "in": 0.3,
+      "py": 6
+     },
+     {
+      "at": 1.64,
+      "do": "stepout",
+      "px": 175,
+      "in": 0.3,
+      "py": 17
+     },
+     {
+      "at": 2.01,
+      "do": "stepout",
+      "px": 163,
+      "in": 0.3,
+      "py": 17
+     },
+     {
+      "at": 2.38,
+      "do": "stepout",
+      "px": 189,
+      "in": 0.3,
+      "py": 11
+     },
+     {
+      "at": 2.75,
+      "do": "stepout",
+      "px": 152,
+      "in": 0.3,
+      "py": 11
+     },
+     {
+      "at": 3.12,
+      "do": "stepout",
+      "px": 189,
+      "in": 0.3,
+      "py": 11
+     },
+     {
+      "at": 3.49,
+      "do": "stepout",
+      "px": 152,
+      "in": 0.3,
+      "py": 11
+     },
+     {
+      "at": 3.86,
+      "do": "stepout",
+      "px": 77,
+      "in": 0.3,
+      "py": 16
+     },
+     {
+      "at": 4.23,
+      "do": "stepout",
+      "px": 39,
+      "in": 0.3,
+      "py": 16
      },
      {
       "at": 0.9,
@@ -912,13 +986,6 @@
       "hold": 4.05
      },
      {
-      "at": 1.27,
-      "do": "stepout",
-      "px": 158,
-      "in": 0.3,
-      "py": -18
-     },
-     {
       "at": 1.57,
       "do": "paint",
       "fx": "shield-ward",
@@ -940,13 +1007,6 @@
       "dx": -150,
       "dy": -106,
       "hold": 3.68
-     },
-     {
-      "at": 1.64,
-      "do": "stepout",
-      "px": 158,
-      "in": 0.3,
-      "py": -6
      },
      {
       "at": 1.94,
@@ -972,13 +1032,6 @@
       "hold": 3.31
      },
      {
-      "at": 2.01,
-      "do": "stepout",
-      "px": 158,
-      "in": 0.3,
-      "py": -6
-     },
-     {
       "at": 2.31,
       "do": "paint",
       "fx": "shield-ward",
@@ -1000,13 +1053,6 @@
       "dx": -64,
       "dy": -106,
       "hold": 2.94
-     },
-     {
-      "at": 2.38,
-      "do": "stepout",
-      "px": 166,
-      "in": 0.3,
-      "py": -12
      },
      {
       "at": 2.68,
@@ -1032,13 +1078,6 @@
       "hold": 2.57
      },
      {
-      "at": 2.75,
-      "do": "stepout",
-      "px": 150,
-      "in": 0.3,
-      "py": -12
-     },
-     {
       "at": 3.05,
       "do": "paint",
       "fx": "shield-ward",
@@ -1060,13 +1099,6 @@
       "dx": 22,
       "dy": -106,
       "hold": 2.2
-     },
-     {
-      "at": 3.12,
-      "do": "stepout",
-      "px": 166,
-      "in": 0.3,
-      "py": -12
      },
      {
       "at": 3.42,
@@ -1092,13 +1124,6 @@
       "hold": 1.83
      },
      {
-      "at": 3.49,
-      "do": "stepout",
-      "px": 150,
-      "in": 0.3,
-      "py": -12
-     },
-     {
       "at": 3.79,
       "do": "paint",
       "fx": "shield-ward",
@@ -1122,13 +1147,6 @@
       "hold": 1.46
      },
      {
-      "at": 3.86,
-      "do": "stepout",
-      "px": 119,
-      "in": 0.3,
-      "py": 2
-     },
-     {
       "at": 4.16,
       "do": "paint",
       "fx": "shield-ward",
@@ -1150,13 +1168,6 @@
       "dx": 150,
       "dy": -106,
       "hold": 1.09
-     },
-     {
-      "at": 4.23,
-      "do": "stepout",
-      "px": 105,
-      "in": 0.3,
-      "py": 7
      },
      {
       "at": 4.53,
@@ -1430,9 +1441,9 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.6
+       "h": 0.75
       },
-      "words": "a giant retro game controller lying flat, seen three quarters, with clearly separated D-pad, B and A pads",
+      "words": "a giant retro game controller lying flat on the floor, with a D-pad, B and A buttons",
       "entry": "stage-tom-floorpad"
      },
      "tom/staticwave": {
@@ -1440,7 +1451,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 1.1
+       "h": 1.6
       },
       "words": "a wide wave of rainbow game static",
       "entry": "stage-tom-staticwave"
@@ -1508,8 +1519,8 @@
     },
     "anchors": {
      "padedge": [
-      72,
-      19
+      179,
+      -12
      ]
     }
    }
@@ -1688,6 +1699,11 @@
    "at": "2026-12-08",
    "who": "claude",
    "what": "polishloop6e: the studio assembly (c-polishloop6): the four studio clips cut out by Bria, the hop with a free mouth-open copy, holds from the clips own pictures, the animatic stand-ins removed; free stage fixes: floor controller 1.4 times bigger, icon rows 24 px lower, +30 LIVES 40 px lower, the closing flash at 9.70 s."
+  },
+  {
+   "at": "2026-12-10",
+   "who": "claude",
+   "what": "kfkc2: wired on Tom's keyframe bridges kc1 to kc4 (free): the seven clips rebaked, speeds and the pump cut set, the floor controller is his flat picture drawn at sy 0.55, the ten step-outs put each landing in the middle of its pad (the hop travels about 12.5 game px sideways between A and A2)."
   }
  ]
 }

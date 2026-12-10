@@ -85,7 +85,7 @@
    "name": "the floor controller",
    "asset": "tom/floorpad",
    "made": "picture",
-   "h": 0.6,
+   "h": 0.75,
    "layer": "back",
    "from": 0.2,
    "to": 9.85,
