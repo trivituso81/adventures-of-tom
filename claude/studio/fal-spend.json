@@ -641,6 +641,14 @@
    "what": "Bria matte x5",
    "endpoint": "bria/video/background-removal",
    "n": 5
+  },
+  {
+   "at": "2026-12-10T22:51Z",
+   "move": "winged_shell_lock_on",
+   "usd": 0.69,
+   "what": "Bria matte ho1-ho3, 1.625 s each, Transparent webm_vp9, Tom approved 12-10",
+   "endpoint": "bria/video/background-removal",
+   "n": 3
   }
  ]
 }

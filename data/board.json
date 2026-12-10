@@ -18740,6 +18740,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 14:22): \"matte all 8 ... Proceed with Bria matting (~$1.82), baking, and wiring both sg and cc.\" Build kfsgcc2: matted all 8 (corners transparent), booked $0.68 (sg) and $1.14 (cc), baked and wired both moves from his keyframe videos; sg2 uses only its active first 19 frames so the turn lands on B at 2.6 s. Move tests pass. Totals now sg $5.13 and cc $4.41, both over the $2 alert. No recording in a real fight or critique round yet."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 14:50): \"approved\" (Bria matting on the 3 Hold On bridges). Build kfhoh2: ho1, ho2, ho3 cut out (Transparent webm_vp9, alpha steady, hand, console and feet intact on magenta). Booked $0.69; Hold On total $6.24, over the $2 alert. Next: bake and wire with the A to B slam at 0.15 s; waits on c-pausehold1."
         }
       ],
       "prompt": {

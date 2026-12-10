@@ -1,3 +1,9 @@
+## kfhoh2 (2026-12-10): Hold On bridges cut out with Bria
+
+Cards t-keyframes-tom and c-polishloop6. Tom approved the matte after seeing the frame check and contact sheets. No game file changed; the full test was not needed.
+
+- `bria/video/background-removal`, Transparent, webm_vp9, no audio, on ho1-S-A, ho2-A-B, ho3-B-S: `art/raw/keyframes/gamer-geek/bridges/<name>-matte.webm` (768 x 1344, 39 frames). Alpha is steady across frames (about 13% opaque, under 0.8% partial); on magenta the hand, console and feet are intact. Booked $0.69 (Hold On total $6.24).
+- Not baked or wired yet: the A to B slam plays at 0.15 s (1.2 to 1.35 s); the raised palm of ho2 (frames 4 to 12) is to be cut or hidden by that speed. Hold On also waits on c-pausehold1.
 ## kfsgcc2 (2026-12-10): Strategy-Guide Bookmark and Four-Player Couch Co-Op play on Tom's keyframe videos
 
 Cards t-keyframes-tom and c-polishloop6. Tom (14:22): "matte all 8 ... on sg2 sample only the active first ~40-45% of the clip before the hold so the book turn lands right on 'this!' at 2.6 s ... baking, and wiring both sg and cc."
