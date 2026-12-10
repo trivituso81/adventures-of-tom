@@ -18575,13 +18575,13 @@
    "id": "c-polishloop6",
    "tag": "polishloop6",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: beat sheets, then the polish loop",
-   "next": "Part shipped as polishloop6h: all of Gamer Geek but Hold On plays its new animation (BATTLE LAB > SOLO > Tom > REEL: GAMER GEEK); every critique loop ran to STOP. Next, in this conversation: Tom's reel notes, or the paid picture fixes if he says go; Hold On after c-pausehold1.",
+   "next": "Waits on t-keyframes-tom (Tom makes the keyframes from claude/studio/keyframe-brief.md and uploads them to art/raw/keyframes/gamer-geek/). Per move, as its set arrives: check every keyframe against the brief's rules (feet row, size, outfit, mouth pairs), make the bridges named in the brief on fal (MiniMax H3 Max image to video, 768p, first and last frame locked; Tom said yes in chat to Gamer Geek spending), cut them out (Bria), bake, rewire the move file, its test, the critique loop, then the reel. Hold On also waits on c-pausehold1.",
    "created": "2026-12-05",
-   "changed": "2026-12-09",
+   "changed": "2026-12-10",
    "blocks": [],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukH93WUkJ5wnNgPnxsp",
@@ -18724,6 +18724,10 @@
     {
      "d": "2026-12-09",
      "t": "polishloop6h: Controller Toss, Cartridge Blow, the Strategy Guide (new move file) and Couch Co-Op (new move file) wired from their cut-outs, each with its own test; critique to STOP: Controller Toss 4 rounds (5 of 13, lowest 4), Cartridge Blow 3 (5 of 13, lowest 4), the Guide 2 (4 of 13, lowest 4), Couch Co-Op 3 (4 of 13, lowest 6). What is left is in the pictures (paid repaints) or Tom's eye on the reel. Paid this build: cut-outs 78 and 79 ($0.46). Hold On still waits on c-pausehold1."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 09:03): \"i've decided to take key frame production away from you and the pipeline we created because it has cost too much money and i believe its being done poorly. my new strategy is to get all the outputs i need from you to create keyframes myself. i will then put them on the repo somewhere where you could do the animation process.\" Keyframe making moved to Tom; the brief is claude/studio/keyframe-brief.md (32 keyframes, 10 props for Gamer Geek). This card waits on t-keyframes-tom: per move, check his keyframes, make the bridges on fal (Tom's yes in chat covers Gamer Geek), cut out, wire, test, critique, reel."
     }
    ],
    "prompt": {
@@ -18737,7 +18741,8 @@
    },
    "after": "nothing for Tom: c-polishloop6",
    "quiet": true,
-   "thread": "anim-tom-2"
+   "thread": "anim-tom-2",
+   "waiting_on": "tom"
   },
   {
    "id": "t-polish6-1",
@@ -20210,9 +20215,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
-   "next": "Waits on t-polish7-clips (Tom's two taps, 13 clips, about $1.56). Then this card looks at every clip frame, puts the cut-outs (about $3.0) on the next priced card, and wires the moves. Open: the formation finding (polish-loop.md section 10, finding 1) needs Tom's word before wiring.",
+   "next": "Waits on t-keyframes-tom (Tom makes the keyframes from claude/studio/keyframe-brief.md and uploads them to art/raw/keyframes/star-baker/). Per move: check the keyframes, give Tom the price of its bridges in the chat (Star Baker spending is not yet okayed), then bridges, cut-outs, bake, wire, test, critique loop, reel.",
    "created": "2026-12-06",
-   "changed": "2026-12-06",
+   "changed": "2026-12-10",
    "blocks": [],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
@@ -20286,6 +20291,10 @@
     {
      "d": "2026-12-06",
      "t": "Stuck twice: The rescue started 10:00 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-polishloop7)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 09:03): \"i've decided to take key frame production away from you and the pipeline we created because it has cost too much money and i believe its being done poorly. my new strategy is to get all the outputs i need from you to create keyframes myself. i will then put them on the repo somewhere where you could do the animation process.\" Keyframe making moved to Tom; the brief covers Star Baker (18 keyframes, 9 props). The old 13 clips on t-polish7-clips are retired unpaid. This card waits on t-keyframes-tom."
     }
    ],
    "prompt": {
@@ -22509,7 +22518,7 @@
    "id": "c-polish6-check2",
    "tag": "polish6check2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gamer Geek: check the 24 remade pictures",
@@ -22518,7 +22527,7 @@
     "t-polish6-clips"
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-08",
+   "changed": "2026-12-10",
    "prompt": {
     "what": "Makes the last four Gamer Geek pictures (ho-B, ho-Btalk, sg-A, sg-Atalk), checks each with two fresh critics and files it, so the 22 clip jobs of batch-03 can run. Read claude/studio/batch-03.md Round 6 first.",
     "before": [
@@ -22747,6 +22756,10 @@
     {
      "d": "2026-12-08",
      "t": "Shipped as polish6check2 (every letter a to z was used, and the card is finished, so the closing name). ho-B made by Tom's fix9 pick (thumb press on START, other hand raised): 5 tries on fal; tries 6 to 9 missed (index finger, a grip across the front FAIL FAIL, the thumb a thumb's width above START twice); try 10, the hand bent at the wrist by code then one clean repaint, PASS PASS. ho-Btalk free (mouth box from the passed ho-Aopen), PASS PASS. Clip prompts ho-slam, ho-down, sg-up, sg-pivot fixed (rev 1). All 22 clips have both pictures; t-polish6-clips to Up next. fal: Hold On $4.80 (over $2, +$1.50 today), Strategy Guide $3.60 (over $2). Page Gamer Geek Pictures updated. Record: claude/studio/batch-03.md Round 9."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Closed: its work shipped (polish6check2) and the clips it fed were made; keyframe making has since moved to Tom."
     }
    ],
    "chat": {
@@ -22755,7 +22768,8 @@
    },
    "after": "t-polish6-clips",
    "thread": "anim-tom-2",
-   "waiting_on": "tom"
+   "waiting_on": "tom",
+   "done": "2026-12-10"
   },
   {
    "id": "t-polish6-fix7",
@@ -24390,7 +24404,7 @@
   {
    "id": "t-stuck-polishloop7",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "unstick",
    "unstick": {
@@ -24410,11 +24424,16 @@
     {
      "d": "2026-12-06",
      "t": "Added by board-sync: card c-polishloop7 stalled after its rescue"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Retired: c-polishloop7 now waits on t-keyframes-tom (Tom makes the keyframes)."
     }
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-06",
-   "thread": "anim-tom-3"
+   "changed": "2026-12-10",
+   "thread": "anim-tom-3",
+   "done": "2026-12-10"
   },
   {
    "id": "t-polish6-fix",
@@ -26328,7 +26347,7 @@
   {
    "id": "t-polish6-cut2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Gamer Geek: 2 clips a new way, cut out 6 (about $1.62)",
@@ -26342,7 +26361,7 @@
     "c-polishloop6"
    ],
    "created": "2026-12-08",
-   "changed": "2026-12-09",
+   "changed": "2026-12-10",
    "thread": "anim-tom-2",
    "studio": {
     "batch": "batch-03",
@@ -26666,8 +26685,13 @@
     {
      "d": "2026-12-09",
      "t": "Studio run, cut out the clips: made 2 jobs (78, 79); 18 already made. Booked about $0.46 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Done from the chat on 12-09: Tom said yes to Gamer Geek spending in chat and Claude started both runs (clips $0.26, cut-outs $1.84)."
     }
-   ]
+   ],
+   "done": "2026-12-10"
   },
   {
    "id": "c-nt-portraits-test",
@@ -27134,6 +27158,28 @@
     "text": "Read CLAUDE.md and the card c-nt-tap-test in data/board.json with its history. Your first push is the commit board: start c-nt-tap-test.\n\nThe night test run (tools/night/tests.json) found that the test tap_test newly fails on main (run of 2026-12-10, https://github.com/trivituso81/adventures-of-tom/actions/runs/48449808700). Command: python3 -I tools/tap_test.py\n\nLast lines of its output:\nne\np1x OK  tomhouse k 2 from [8, 14] want [8, 12] now [8, 12, 'tomhouse']\n   fps 62 TW after None\np1x OK  bakery k 2 from [8, 14] want [8, 12] now [8, 12, 'bakery']\n   fps 62 TW after None\np1x OK  library k 2 from [8, 14] want [8, 12] now [8, 12, 'library']\n   fps 62 TW after None\np1x OK  greenhouse k 2 from [8, 14] want [8, 12] now [8, 12, 'greenhouse']\n   fps 62 TW after None\np1x OK  post k 2 from [8, 14] want [8, 12] now [8, 12, 'post']\n   fps 62 TW after None\np1x OK  tea k 2 from [8, 14] want [8, 12] now [8, 12, 'tea']\n   fps 61 TW after None\np1x OK  observatory k 2 from [8, 14] want [8, 12] now [8, 12, 'observatory']\n   fps 62 TW after None\np1x OK  shop k 2 from [8, 14] want [8, 12] now [8, 12, 'shop']\n   fps 61 TW after None\np1x OK  taxi k 2 from [8, 14] want [8, 12] now [8, 12, 'taxi']\n   fps 62 TW after None\np1x OK  grands k 2 from [8, 14] want [8, 12] now [8, 12, 'grands']\n   fps 62 TW after None\np1x OK  elliehouse k 2 from [8, 14] want [8, 12] now [8, 12, 'elliehouse']\n   fps 62 TW after None\np1x OK  coffee k 2 from [8, 14] want [8, 12] now [8, 12, 'coffee']\n   fps 62 TW after None\np1x OK  ramen k 2 from [8, 14] want [8, 12] now [8, 12, 'ramen']\n   fps 62 TW after None\np1x OK  juicebar k 2 from [8, 14] want [8, 12] now [8, 12, 'juicebar']\n   fps 61 TW after None\np1x OK  nickels k 2 from [8, 14] want [8, 12] now [8, 12, 'nickels']\n   fps 62 TW after None\np1x OK  wardrobe k 2 from [8, 14] want [8, 12] now [8, 12, 'wardrobe']\n   fps 61 TW after None\np1x OK  cinema k 2 from [8, 14] want [8, 12] now [8, 12, 'cinema']\n   fps 62 TW after None\np1x OK  boards k 2 from [8, 14] want [8, 12] now [8, 12, 'boards']\n   fps 62 TW after None\np1x OK  lacab k 2 from [8, 14] want [8, 12] now [8, 12, 'lacab']\n   fps 62 TW after None\np1x OK  casa k 2 from [8, 14] want [8, 12] now [8, 12, 'casa']\n   fps 62 TW after None\np1x OK  loftlobby k 2 from [8, 14] want [8, 12] now [8, 12, 'loftlobby']\n   fps 61 TW after None\np1x OK  lofts k 2 from [8, 14] want [8, 12] now [8, 12, 'lofts']\n   fps 62 TW after None\np1x OK  tower k 2 from [8, 14] want [8, 12] now [8, 12, 'tower']\n   fps 62 TW after None\np1x OK  creole k 2 from [8, 14] want [8, 12] now [8, 12, 'creole']\n   fps 61 TW after None\np1x OK  pupuseria k 2 from [8, 14] want [8, 12] now [8, 12, 'pupuseria']\n   fps 62 TW after None\np1x OK  jordansam k 2 from [8, 14] want [8, 12] now [8, 12, 'jordansam']\n   fps 62 TW after None\np1x OK  dakota k 2 from [8, 14] want [8, 12] now [8, 12, 'dakota']\np1x bad [] errors []\nTAP TEST FAIL\n\nCommits on main since this test last passed (newest first):\n517de09 move-apply: Art Library entries for new objects and start pictures: stage-tom-dustcloud, stage-tom-joycon, stage-tom-couch, stage-tom-partystar [skip ci]\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-tap-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "t-keyframes-tom",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-tom-2",
+   "title": "Make Tom's Gamer Geek and Star Baker keyframes",
+   "next": "Make the keyframes yourself from the brief claude/studio/keyframe-brief.md (the doc 'Gamer Geek and Star Baker keyframe brief'): 50 keyframes and 19 prop pictures, 720 x 1280 on flat grey #808080, edits of art/raw/stage/studio-tom-idle-grey.png. Upload them on github.com to art/raw/keyframes/gamer-geek/ and art/raw/keyframes/star-baker/, named <code>-<frame>.png (for example ct-A.png). One move at a time is fine. Then say in the chat: Keyframes are up for <move>. That starts c-polishloop6 (Gamer Geek) and c-polishloop7 (Star Baker).",
+   "blocks": [
+    "c-polishloop6",
+    "c-polishloop7"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 09:03): \"i've decided to take key frame production away from you and the pipeline we created because it has cost too much money and i believe its being done poorly. my new strategy is to get all the outputs i need from you to create keyframes myself. i will then put them on the repo somewhere where you could do the animation process.\" Brief written: claude/studio/keyframe-brief.md."
+    }
+   ]
   }
  ],
  "sessions": [

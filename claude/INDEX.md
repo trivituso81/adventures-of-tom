@@ -818,7 +818,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | closeup-plan.md | Close-up screens: master build plan (2026-11-12 15:35, updated 22:40 PT 11-12) | 2026-11-12 |
 | coin-closeup-spec.md | Coin close-up screen: assessment and build spec (2026-11-12, Tom approved the direction 12:54) | 2026-11-12 |
 | comedy-audition-scene5.md | Scene 5 comedy audition: three takes (2026-11-13) | 2026-11-13 |
-| comedy-bible.md | The Adventures of Tom: Master Comedy, Backstory & Inside-Jokes Bible | 2026-12-08 |
+| comedy-bible.md | The Adventures of Tom: Master Comedy, Backstory & Inside-Jokes Bible | 2026-12-09 |
 | costs-duo-plan.md | AI Costs on the iPhone Duo: assessment and design (costsduoplan, 2026-11-21; BUILT as costsduo1, both parts in | 2026-11-21 |
 | cozy-rosie-plan.md | Rose's moves: design rules and the approved Lamby Lover plans (Tom 2026-12-01) | 2026-12-01 |
 | crispfix1-voice-lines.md | crispfix1: spoken lines changed from crisp to apple muffins (2026-11-22) | 2026-11-22 |
@@ -1213,18 +1213,19 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-08 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-08 |
 | studio/fal-spend.json | { | 2026-12-09 |
+| studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief |  |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
-| studio/polish/cartridge_blow-r3.jpg | ���� JFIF      �� C  |  |
-| studio/polish/cartridge_blow.json | { | 2026-12-08 |
-| studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-08 |
-| studio/polish/controller_toss-r4.jpg | ���� JFIF      �� C  |  |
-| studio/polish/controller_toss.json | { | 2026-12-08 |
-| studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-08 |
+| studio/polish/cartridge_blow-r3.jpg | ���� JFIF      �� C  | 2026-12-09 |
+| studio/polish/cartridge_blow.json | { | 2026-12-09 |
+| studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-09 |
+| studio/polish/controller_toss-r4.jpg | ���� JFIF      �� C  | 2026-12-09 |
+| studio/polish/controller_toss.json | { | 2026-12-09 |
+| studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-09 |
 | studio/polish/five_hundred_degree_boule.json | { | 2026-12-08 |
 | studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-08 |
-| studio/polish/four_player_couch_co_op-r3.jpg | ���� JFIF      �� C  |  |
-| studio/polish/four_player_couch_co_op.json | { | 2026-12-08 |
-| studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op | 2026-12-08 |
+| studio/polish/four_player_couch_co_op-r3.jpg | ���� JFIF      �� C  | 2026-12-09 |
+| studio/polish/four_player_couch_co_op.json | { | 2026-12-09 |
+| studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op | 2026-12-09 |
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-08 |
 | studio/polish/gate_podium_mic_change.json | { | 2026-12-08 |
 | studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-08 |
@@ -1245,9 +1246,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/sheet_pan_bribe.md | Polish log: sheet_pan_bribe | 2026-12-08 |
 | studio/polish/starter_splash.json | { | 2026-12-08 |
 | studio/polish/starter_splash.md | Polish log: starter_splash | 2026-12-08 |
-| studio/polish/strategy_guide_bookmark-r2.jpg | ���� JFIF      �� C  |  |
-| studio/polish/strategy_guide_bookmark.json | { | 2026-12-08 |
-| studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark | 2026-12-08 |
+| studio/polish/strategy_guide_bookmark-r2.jpg | ���� JFIF      �� C  | 2026-12-09 |
+| studio/polish/strategy_guide_bookmark.json | { | 2026-12-09 |
+| studio/polish/strategy_guide_bookmark.md | Polish log: strategy_guide_bookmark | 2026-12-09 |
 | studio/polish/suite_door_slide-r5.jpg | ���� JFIF      �� C  | 2026-12-08 |
 | studio/polish/suite_door_slide.json | { | 2026-12-08 |
 | studio/polish/suite_door_slide.md | Polish log: suite_door_slide | 2026-12-08 |

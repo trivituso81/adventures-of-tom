@@ -1,3 +1,10 @@
+## polishloop6i (2026-12-10): Tom makes the keyframes himself; a brief for Gamer Geek and Star Baker
+
+Tom (12-10 09:03): "i've decided to take key frame production away from you and the pipeline we created because it has cost too much money and i believe its being done poorly."
+
+- New `claude/studio/keyframe-brief.md` (also the Docs artifact "Gamer Geek and Star Baker keyframe brief"): the rules every keyframe follows (720 x 1280, flat #808080, edits of `art/raw/stage/studio-tom-idle-grey.png`, feet row, outfit, hands by position, one held prop, mouth pairs), where to upload (`art/raw/keyframes/gamer-geek/`, `art/raw/keyframes/star-baker/`, names `<code>-<frame>.png`), and per move: the story, length and line, every keyframe, every bridge with its one action and screen time, the prop pictures, and what the last critic said. Gamer Geek 32 keyframes and 10 props; Star Baker 18 keyframes and 9 props.
+- Board: new Tom card t-keyframes-tom blocks c-polishloop6 and c-polishloop7; t-polish7-clips retired unpaid (13 clips from the old pictures); t-stuck-polishloop7 retired; t-polish6-cut2 closed (run from the chat on 12-09); c-polish6-check2 closed.
+- No game file changed; the full test was not needed.
 ## sssilent1 (2026-12-09): Script Studio keeps silent on-screen staging out of facts, summaries and dialogue quotas
 
 Card c-sssilent1. No Stage 4 line was edited; nothing in the game changed; no live regenerate was run.
