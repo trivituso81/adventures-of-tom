@@ -33062,7 +33062,7 @@
    "title": "Good-Scrunchie Pirouette: look at 3 raw bridges",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Claude made the three bridges once each ($0.2656 quote, $0.26 in the ledger, under your $0.45 cap) and sent the clips in chat (art/raw/clips/gsp-bridge1-stand-A-t1.mp4, gsp-bridge2-A-B-t1.mp4, gsp-bridge3-B-stand-t1.mp4; frames in claude/studio/gsp-bridge-1-stand-A-t1-sheet.jpg, gsp-bridge-2-A-B-t1-sheet.jpg, gsp-bridge-3-B-stand-t1-sheet.jpg). Your two prompt fixes are in. All three end on their locked pictures. gsp1: hands go behind her back, the scrunchie comes out and up to chest height. gsp2: one full turn on one foot, scrunchie kept in the far hand, ends feet together with arms open facing gsp-B's way. gsp3: arms lower, scrunchie goes behind her back, feet step apart into the standing stance. Flags: her eyes are closed for most of the gsp2 spin and for a slow blink in gsp3 (and a short one in gsp1); gsp2 and gsp3 run 1.625 s against 1.0 s and 1.4 s windows (trim or speed is free, no new video). Nothing more is spent. A retry of one bridge is $0.0736 to $0.112; the Bria matte quote comes next, quoted before anything is paid. Claude's card c-gspkf3 waits on this card.",
@@ -33075,15 +33075,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by gspkf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered: All good, no retries. Used by gspkf3."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good",
+   "note": "Tom (12:24): \"All good on t-gspbridge-qa: gsp1, gsp2, and gsp3 all PASS visual QA on pass 1. No retries needed.\" Bake notes: gsp2 keep the pass-1 spin as is (the closed-eye smile during the twirl reads naturally), trim dead wind-up and tail hold so the turn plays near 1.0x to 1.2x in its 1.0 s window. gsp3 the step-apart and hand-lower finish by f22 (0.88 s), before the slow blink in f25 to f34: check during bake whether ending around f22 to f23 then holding standing idle removes the blink without a visible pop, otherwise keep the full clip. Proceed with c-gspkf3: quote Bria matting for gsp1, gsp2, gsp3 with exact per-clip and total cost and stop for GO before spending."
   },
   {
    "id": "c-gspkf3",
    "tag": "gspkf3",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace gsp: quote the Bria matte for the bridges",
@@ -33091,7 +33097,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Starts after Tom's look at t-gspbridge-qa. If the bridges pass: quotes the Bria matte (stills and clips) and stops for his GO, nothing paid.",
+   "next": "In progress (gspkf3): quoting the Bria matte for gsp1, gsp2 and gsp3 (trims decided from the frames), then stopping for Tom's GO. Nothing paid.",
    "prompt": {
     "what": "Quotes the Bria matte for Grace's Good-Scrunchie Pirouette bridges and stills after Tom's QA, and stops for his GO.",
     "before": [
@@ -33105,6 +33111,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by gspkf2. Waits on t-gspbridge-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by gspkf3: Tom (12:24) passed all three bridges (t-gspbridge-qa All good, no retries) and asked for the Bria matte quote with exact per-clip and total cost, stopping for GO before any spend. Chat link not in context, so no session link on this card."
     }
    ]
   },
