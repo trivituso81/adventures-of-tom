@@ -31564,10 +31564,10 @@
    "thread": "anim-grace-1",
    "id": "c-mpmkf6",
    "title": "Grace Portrait Makeover (mpm) finish and lock",
-   "col": "prog",
+   "col": "done",
    "tag": "mpmkf6",
    "night": false,
-   "next": "In progress: remove the old Portrait Mode placeholder, mark the move finished, run checks.",
+   "next": "Portrait Makeover finished and locked.",
    "after": "nothing for Tom: end",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -31579,6 +31579,10 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-mpmkf6. Tom (11:36): All good on t-mpmsignoff2; finish and lock. $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "mpmkf6: nothing of the old placeholder left in the move file (Battle 2 portrait_mode is a separate live move, kept); ledger marked FINISHED; smoke 6333 checks pass. $0.00. Shipped as mpmkf6."
     }
    ],
    "prompt": {
@@ -31589,7 +31593,8 @@
     "model": "Claude Sonnet 5.5 (row B: the steps follow the ovs finish card)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/mpm-bridges-plan.md (Built) and the answer and note on t-mpmsignoff2. Your first push is the commit board: start c-mpmkf6. If Tom said All good: remove the old Battle 2 Portrait Mode placeholder body and effect for this move if anything of it is left, mark masterpiece_portrait_makeover finished in the ledger of claude/animation-studio.md section 8, run python3 tools/clip-audit/unused_voice.py (must report 0) and python3 tools/smoke.py. If he said Something is wrong: change only what his note names, by free changes (the wiring file, the stage steps, game-drawn dabs and timing), re-record at 951x648 with KC_PEP='grace:5,tom:0,rose:0,deedee:0' python3 -I tools/polish/record.py masterpiece_portrait_makeover, and put a new sign-off card in the same push. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "c-basfix1",
