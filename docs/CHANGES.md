@@ -45,6 +45,10 @@ Board only. Card c-stdanim2. Tom's GO (09:23) for the Bria matte of the 15 raw C
 
 Card c-scbkf4. Tom (12-11 09:22, t-scbwatch): All good on scbkf3. Marked the move finished (`finished.build` scbkf3), ledger row locked. It is already on Grace's Craft Artist REEL (the reel lists the Vibe's moves from the kit). No critic was run: the session that built a move never scores it. The Ivy voice take of the line waits for the next voice batch; nothing is spent. Full game test skipped (studio-only rule).
 
+## mpmkf3 (2026-12-11): Portrait Makeover: Gemini middle picture prepped, bridge 2 split into two clips and made once each, $0.1472
+
+Card c-mpmkf3. Tom (12-11 10:02, t-mpmb2-look): middle picture approved, bridges 1, 3, 4 stay passed. Prepped `mpm-mid2.png` for free (shift +6, -5 px, piccheck PASS, `tools/polish/mpm_mid_prep.py`). Made bridge 2a (A to mid2) and 2b (mid2 to B) once each with minimax/h3-max/image-to-video (768P, seed 1, 0.92 s, expansion off), $0.0736 each booked, move total $0.53. `art/raw/clips/mpm-bridge2a-A-mid2-t1.mp4`, `mpm-bridge2b-mid2-B-t1.mp4`. Both still show the brush rising beside her cheek with her eyes shut in the middle; Tom's QA decides. No matte, no wiring. Full game test skipped (no file the game loads changed).
+
 ## mpmkf2b (2026-12-11): Portrait Makeover bridge 2 retried once, missed the same way, stopped
 
 Card c-mpmkf2. Tom passed bridges 1, 3 and 4 and failed bridge 2 (eyes shut, brush beside her cheek, freeze). One retry with his rewritten prompt, seed 1, $0.0736 booked (move total $0.39): `art/raw/clips/mpm-bridge2-A-B-t2.mp4` missed the same way. Stopped after two misses; Tom's decision card is t-mpmb2-look. No matte, no third pass.

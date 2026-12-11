@@ -66,3 +66,7 @@ All four corners of every picture read exactly (128, 128, 128). Side by side wit
 * The hands do what the work order says: A holds the brush up at chest height, B reaches it forward with the body leaning, C throws both arms wide with the brush still gripped. The bangle hand is on the hip in A and B.
 * mpm-C's mouth is open and there is no closed-mouth C. It is held 5.5 to 8.6 s in the plan, so the mouth stays open about 2 s after "Ta-da!". Flagged in `mpm-bridges.json`; a closed-mouth C would be one more Gemini picture.
 * The slippers are white fuzzy ones in every frame, the same as gca-idle (the brief's older outfit lock says cream sneakers; the anchor wins).
+
+## mpm-mid2 (mpmkf3, 12-11, Gemini middle picture for bridge 2)
+
+Saved as `art/raw/keyframes/grace-craft-artist/mpm-mid2.png` from the Gemini picture Tom attached (1530x2720). Box resize to 720x1280, border grey within 14 snapped to #808080, shifted by dx +6, dy -5 (limit 6, so inside; before: figure top 342, feet 1100, height 759, feet x-centre 364.0; after: top 337, feet 1095, x-centre 370.0). Script `tools/polish/mpm_mid_prep.py`. piccheck: ghost PASS, bg PASS, feet PASS (row 1094 by its off-30 rule), corners exact (128, 128, 128). Seen by eye: near bangle hand on the hip, far hand holds the brush half way out at mid-chest below the chin, eyes open, closed-lip smile.

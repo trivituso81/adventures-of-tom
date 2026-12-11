@@ -1129,6 +1129,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 
 | File | First line | Date |
 |---|---|---|
+| studio/bas-bridges.json | { | 2026-12-11 |
+| studio/bas-keyframes-prep.md | Backup-Lamby Bait & Switch (turn 1) keyframes: prep record (2026-12-11) | 2026-12-11 |
+| studio/bas-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bas-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/batch-00-mouthtrack.json | {"brace7": [16.7, "anc", 0, 1], "brace8": [16.7, "anc", 0, 1], "brace9": [16.7, "anc", 0, 1], "brace10": [16.5 | 2026-12-11 |
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-11 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-11 |
@@ -1307,6 +1311,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/idle-breath/frames-1-8-16-24.png | �PNG | 2026-12-11 |
 | studio/idle-breath/frames-32-40-48-56.png | �PNG | 2026-12-11 |
 | studio/idle-breath/keyframes-idle-breath-diff.png | �PNG | 2026-12-11 |
+| studio/jhc-bridges-plan.md | Jazz-Hands Cartwheel: bridge plan and quote (jhckf1, 2026-12-11) | 2026-12-11 |
+| studio/jhc-bridges.json | { | 2026-12-11 |
+| studio/jhc-keyframes-prep.md | Jazz-Hands Cartwheel keyframes: prep record (jhckf1, 2026-12-11) | 2026-12-11 |
+| studio/jhc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
 | studio/lwh-bridges-plan.md | Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-bridges-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
@@ -1318,7 +1326,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/mpm-bridge1-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/mpm-bridge1-t1-zoom-f5-14.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/mpm-bridge2-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
-| studio/mpm-bridge2-t2-strip.jpg | ���� JFIF      �� C 				 |  |
+| studio/mpm-bridge2-t2-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/mpm-bridge2a-t1-strip.jpg | ���� JFIF      �� C 				 |  |
+| studio/mpm-bridge2b-t1-strip.jpg | ���� JFIF      �� C 				 |  |
 | studio/mpm-bridge3-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/mpm-bridge4-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/mpm-bridge4-t1-zoom-f15-39.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
@@ -1329,8 +1339,12 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/nara-keyframe-brief.md | Nara keyframe brief | 2026-12-11 |
 | studio/njb-bridge1-sheet-t2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridge1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/njb-bridge1a-stand-mid1-sheet-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/njb-bridge1b-mid1-A-sheet-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridge2-sheet-t2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridge2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/njb-bridge2a-A-mid2-sheet-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/njb-bridge2b-mid2-B-sheet-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridges.json | { | 2026-12-11 |
 | studio/njb-keyframes-prep.md | Nana's Joy-Buzzer High-Five keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/njb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |

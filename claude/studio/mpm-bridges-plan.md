@@ -69,3 +69,22 @@ Tom's QA of run 1 (t-mpmbridge-qa): bridges 1, 3, 4 PASS; bridge 2 FAILS (at 0.1
 What the frames show: **the same miss.** Pictures 1 and 2 hold the start pose; 3 to 7 the brush lifts up beside her cheek and temple and her eyes shut (4 to 6); 8 and 9 the arm reaches forward; 10 to 22 hold still with the brush straight out. The prompt's "never lifts toward her face" did not change the route. Cause I think: the start picture A has the brush up near her face and the end picture B has it straight out; the model rotates the brush up and round between them, and the last 13 pictures are a hold because the move finishes early.
 
 Second miss the same way, so: stop-loss. No third pass. Options are on t-mpmb2-look.
+
+## Bridge 2 split passes 2a and 2b (mpmkf3, 12-11)
+
+Tom (10:02, t-mpmb2-look): middle picture approved; bridges 1, 3, 4 stay locked as passed. Gemini made `mpm-mid2` (brush half way out at mid-chest below her chin, eyes open, closed-lip smile). Prep (free): `tools/polish/mpm_mid_prep.py`, box resize to 720x1280, grey snapped, shifted +6 px x and -5 px y (inside the 6 px limit; feet row 1095, x-centre 370.0 against 369.5, height 759), piccheck PASS, corners exact grey. Files: `art/raw/keyframes/grace-craft-artist/mpm-mid2.png`, A / mid2 / B side by side checked by eye (same outfit, hair, slippers; mid2's face is more open than A's).
+
+Run: one pass each, seed 1, 768P, 0.92 s, expansion off, Tom's two prompts word for word. `art/raw/clips/mpm-bridge2a-A-mid2-t1.mp4` (request 01a26646-4d38-7421-b6ee-b41495d42b8c) and `mpm-bridge2b-mid2-B-t1.mp4` (01a26646-4d39-7273-b51a-1e718f0506e3), 22 pictures each at 768x1344, $0.0736 each booked (move total $0.53, no alert). First and last pictures match their keyframes as closely as before (mean difference 4.9 to 5.3 of 255). Strips: `mpm-bridge2a-t1-strip.jpg`, `mpm-bridge2b-t1-strip.jpg`.
+
+What the frames show (Tom's eye decides): both clips still contain the same detour in their middle. 2a: pictures 1 to 3 brush out at the hand, 4 to 10 the brush goes up beside her cheek with her eyes shut (6 to 10), 11 to 22 it comes down and out and holds. 2b: pictures 1 to 3 the brush is out at chest height, 4 to 9 it rises beside her cheek with her eyes shut (6 to 9), 10 to 22 it returns out and holds. The two clips end on the right pictures. If Tom's QA fails them, this is the fourth and fifth miss of bridge 2 and every try is in the table below.
+
+### Bridge 2: every try
+
+| Try | Pictures | Prompt change | What it did | Plan after |
+| --- | --- | --- | --- | --- |
+| t1 | A to B | first prompt | Brush swings up beside her cheek, eyes shut (3 to 9), reaches out at 10, then freezes (10 to 22). Tom: FAIL. | Rewrite: eyes open, brush stays at chest height. |
+| t2 | A to B | Tom's rewrite | Same: brush beside her cheek, eyes shut (4 to 6), reach at 8 and 9, freeze 10 to 22. | Stop. Add a middle picture so each clip has a shorter way to go. |
+| 2a | A to mid2 | new, two clips | Brush still rises beside her cheek, eyes shut 6 to 10, then down and out. | Waits on Tom. |
+| 2b | mid2 to B | new, two clips | Starts out at chest height, then rises beside her cheek 4 to 9, eyes shut, returns. | Waits on Tom. |
+
+Pattern across all four: the model inserts the same lift of the brush to her face with the eyes shut about a third of the way in, whatever the prompt says and whatever the pictures are. It does not look like a prompt problem or a picture problem alone.

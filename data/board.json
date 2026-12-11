@@ -28450,7 +28450,7 @@
    "id": "c-mpmkf3",
    "tag": "mpmkf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Portrait Makeover (mpm) matte, bake and wiring",
@@ -28458,11 +28458,11 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: mpm-mid2 prepped; bridge 2 split passes (2a A to mid2, 2b mid2 to B) running once each. Then Tom's raw QA (t-mpmb2split-qa) before any matte.",
+   "next": "Waits on t-mpmb2split-qa (Tom's look at bridge 2a and 2b). Then prices the Bria matte exactly, asks for Go, mattes, bakes and wires.",
    "prompt": {
     "what": "Takes Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone) from the QA-approved raw bridges to the matted, baked and wired 10.0 s move.",
     "before": [
-     "Answer t-mpmb2-look (and give Go on the matte number)."
+     "Answer t-mpmb2split-qa (and give Go on the matte number)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps follow gbf_wire.py and the gbf plan, checks catch mistakes)",
     "effort": "medium (the steps are known)",
@@ -28480,9 +28480,14 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-mpmkf3. Tom (10:02): mid2 approved, run the two bridge 2 split passes (up to $0.16), matte stays $0.00 until raw QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "mpmkf3: mpm-mid2 prepped; bridge 2a and 2b made once each ($0.1472, $0.53 for the move). Raw only; waits on t-mpmb2split-qa. No matte."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-mpmb2split-qa",
+   "waiting_on": "tom"
   },
   {
    "id": "t-njb-qa2",
@@ -28769,6 +28774,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-mpmb2split-qa",
+   "title": "Portrait Makeover bridge 2a and 2b: look, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude prepped your Gemini middle picture (mpm-mid2, shift +6, -5 px, piccheck PASS) and made the two split clips once each ($0.1472, move total $0.53): mpm-bridge2a-A-mid2-t1.mp4 and mpm-bridge2b-mid2-B-t1.mp4 (in the chat, in art/raw/clips/ on main; frames claude/studio/mpm-bridge2a-t1-strip.jpg and mpm-bridge2b-t1-strip.jpg). Claude's reading of the frames: both still have the brush rising beside her cheek with her eyes shut in the middle (2a pictures 4 to 10, 2b pictures 4 to 9), then coming back out; both end on the right pictures. That is the same miss as the two earlier tries; the table of all four tries is in claude/studio/mpm-bridges-plan.md. Bridges 1, 3 and 4 passed. Bria matte is still $0.00 and not priced. Claude's card c-mpmkf3 waits on this card.",
+   "choices": [
+    "Both OK: price the matte for all five bridges, then matte (Recommended if they look fine to you)",
+    "Use only the held part: skip the detour and play from the reach to the end, game draws the rest",
+    "Still wrong: my note says what to change (nothing is spent until you say Go)"
+   ],
+   "leads": [
+    "Claude prices the Bria matte exactly for all five bridges and the stills, tells you the number and waits for your Go.",
+    "Claude plays 2b from its picture 10 on (brush out, eyes open) and wires the four strokes with game-drawn dabs; no new generation.",
+    "Nothing is spent. Claude reads your note and plans the smallest change; a fifth try needs your word."
+   ],
+   "blocks": [
+    "c-mpmkf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf3."
+    }
+   ]
   }
  ],
  "sessions": [
