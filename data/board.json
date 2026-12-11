@@ -25419,7 +25419,7 @@
    "id": "c-gbfopen",
    "tag": "gbfopen",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Craft Artist: apron idle and Ivy line",
@@ -25427,11 +25427,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-grace-1",
-   "backlog": {
-    "at": "2026-12-11",
-    "from": "up"
-   },
-   "next": "Two open items after Glitter-Brush Flick: (1) Grace's battle idle video is still the pink floral outfit, so the apron changes at a Craft Artist move's start and end (join overlap 0.876); needs a Craft Artist idle video, a paid run that waits for Tom's go. (2) 'Do NOT smudge it!' has no recorded Ivy voice take; the mouth follows estimated syllables until it is made.",
+   "next": "gbfopena: breath keyframe prepped (gca-idle-breath.png), one raw idle bridge made (art/raw/clips/grace-craft-artist-idle-t1.mp4, $0.16). Waits on t-gbfidle-look; then Bria matte (about $0.135 quoted), bake and wire as the ping-pong Craft Artist idle. The Ivy take is made by the voice-gen job (card t-gbfvoice).",
    "prompt": {
     "what": "Tracks the two open Craft Artist items: apron idle video and the Ivy take of Do NOT smudge it.",
     "before": [
@@ -25445,8 +25441,13 @@
     {
      "d": "2026-12-11",
      "t": "Made by gracekf4g from Tom's 00:12 sign-off: tracked as open Vibe/audio items, not blockers for gbf."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (00:29): start c-gbfopen; breath frame supplied as the inhale peak, one idle bridge under a $0.50 cap, Ivy take for Do NOT smudge it!, transitions handled in chat. gbfopena: bridge made once (seed 1, 2 s requested, 2.33 s delivered), spend $0.16 booked, board moves done in chat."
     }
-   ]
+   ],
+   "after": "t-gbfidle-look"
   },
   {
    "id": "c-rosekf5",
@@ -25625,6 +25626,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-gbfidle-look",
+   "title": "Craft Artist idle breath: look at the raw clip",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Open the raw clip art/raw/clips/grace-craft-artist-idle-t1.mp4 (sent in chat) and the two frame sheets in claude/studio/idle-breath/. You should see Grace in the apron breathe in once with her arms floating slightly outward, feet planted, eyes open all the time, ending on the inhale picture. Known: the arms are at their widest around 1.5 s and settle a little by the last frame, so the loop is in, a small out, ping-pong back.",
+   "choices": [
+    "All good: matte it for about $0.135 (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude mattes the clip with Bria, bakes it and wires it as the ping-pong Craft Artist idle.",
+    "Nothing more is spent; Claude reads your note and plans the smallest change (a different prompt is one more paid try, your Go)."
+   ],
+   "blocks": [
+    "c-gbfopen"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gbfopena."
+    }
+   ]
   }
  ],
  "sessions": [

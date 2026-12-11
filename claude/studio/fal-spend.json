@@ -1697,6 +1697,14 @@
    "what": "Bria matte lwh3 (t2), 0.917 s at 0.05/s (rosekf4c)",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T08:31Z",
+   "move": "craft_artist_idle",
+   "usd": 0.16,
+   "what": "idle breath bridge gca-idle to gca-idle-breath, 2 s requested (2.33 s delivered), seed 1, t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
