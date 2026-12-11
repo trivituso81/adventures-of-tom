@@ -25772,7 +25772,7 @@
    "id": "c-voicemerge-1211",
    "tag": "voicemerge1211",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Voice Clips",
    "night": false,
    "title": "Merge Tom's 19 kept takes: Grace, Rose and Star Baker lines",
@@ -25789,6 +25789,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (00:44) sent local-clips-pending (16).json with no words: 19 kept battle takes, all new (7 Grace, 3 Rose, 9 Tom). Read as: merge them like the 12-10 export. No session link was in context, so chat url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -25801,6 +25805,29 @@
     "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "voice-battle"
+  },
+  {
+   "id": "b-board-vm1211",
+   "tag": "board-vm1211",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Voice Clips",
+   "title": "Card c-voicemerge-1211 started: merge Tom's 19 kept takes",
+   "next": "Done: Card c-voicemerge-1211 started: merge Tom's 19 kept takes",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-vm1211. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -29678,16 +29705,6 @@
    "cards": [
     "c-movebench-6"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDoRTv4JhJghg7amKk",
-   "title": "voice-gen run finished (skipped, nothing to do)",
-   "first": "2026-11-27T08:48:25Z",
-   "last": "2026-11-27T08:48:25Z",
-   "tags": [],
-   "cards": [
-    "svc-voice-gen"
-   ]
   }
  ],
  "seen": {
@@ -29849,8 +29866,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "dd66a24d462a69ff33fcf9219903f7c8c728e2d1",
- "synced_at": "2026-12-11T08:47:15+00:00",
+ "synced": "212e7297b33d2541285c720cf1010055705301a5",
+ "synced_at": "2026-12-11T08:49:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
