@@ -1,3 +1,7 @@
+## jhcb2run (2026-12-11): Grace's Jazz-Hands Cartwheel bridges 2a and 2b re-run once each with the revised jhc-B2, $0.1472, waiting on Tom's look
+
+Card c-jhcb2run, Tom's Go on t-jhcb2-go. The split, arm swap and fused leg of the first try are gone. 2a's far foot still touches the left frame edge in frames 16 to 20, and the first 13 frames hold still. No Bria, no retry, bridges 1a, 1b and 3 untouched. Docs, art and board only: full game test skipped under the 11-28 rule.
+
 ## jhcb2fix (2026-12-11): Grace's Jazz-Hands Cartwheel revised jhc-B2 prepared, bridges 2a and 2b re-quoted $0.1472, nothing spent
 
 Tom's revised jhc-B2.png resized, background snapped, same 0.9869 scale, planted palm on row 1095, piccheck PASS; keyframe sheet rebuilt; bridge plan and json carry the new 2a and 2b prompts. Bridges 1a, 1b, 3 and the other keyframes untouched. Docs, art and board only: full game test skipped under the 11-28 rule.

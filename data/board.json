@@ -30106,7 +30106,7 @@
    "id": "c-jhcb2run",
    "tag": "jhcb2run",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel: re-run bridges 2a and 2b",
@@ -30115,7 +30115,7 @@
    "thread": "anim-grace-1",
    "blocks": [],
    "after": "t-jhcb2-qa",
-   "next": "In progress: running bridges 2a and 2b once each.",
+   "next": "Shipped as jhcb2run: 2a and 2b made once each with the revised B2 ($0.1472 list, move total $0.63). Waits on t-jhcb2-qa.",
    "prompt": {
     "what": "Re-runs Jazz-Hands Cartwheel bridges 2a and 2b once each with Tom's revised jhc-B2 and sends them raw.",
     "before": [
@@ -30133,8 +30133,13 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-jhcb2run. Tom's Go received."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "jhcb2run: ran 2a and 2b once each on Tom's Go (seed 1, $0.0736 each). My look: no split, arm swap or fused leg; 2a far foot touches the left frame edge in frames 16 to 20 and holds the V for 13 frames; 2b clean. No retry, no Bria."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-jhcb2-go",
@@ -30182,7 +30187,7 @@
    "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
-   "next": "Waits for c-jhcb2run to make and send bridges 2a and 2b. Then you play them and choose: matte the five bridges (1a, 1b, 2a, 2b, 3) and the five stills, retry one, or something else. Claude's card c-jhckf3 waits on this card.",
+   "next": "Claude made bridges 2a and 2b once each with your revised jhc-B2 ($0.1472 list, move total $0.63) and sent them in the chat (jhc-bridge2a-B-B2-t2.mp4, jhc-bridge2b-B2-C-t2.mp4, also in art/raw/clips/ on main; strips in claude/studio/). 1a, 1b and 3 are unchanged. The split, the arm swap and the fused leg are gone. Claude's look: 2a holds the V for the first 13 pictures, and its far foot touches the left frame edge in pictures 16 to 20 (zoom: claude/studio/jhc-bridges-t2-zoom.jpg). 2b looks clean; her eyes are shut in pictures 5 to 16. Bria matte quote, not run: five bridges (1a, 1b, 2a, 2b, 3) about $0.2292 plus five stills (A, B, B2, C, Copen) about $0.09, about $0.32 in all, carried from the ovs quote, not re-priced. A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-jhckf3 waits on this card.",
    "choices": [
     "Bridges OK: matte all five, up to $0.35 (Recommended)",
     "Retry one bridge once: my note says which and what to change (up to $0.10)",
@@ -30206,6 +30211,10 @@
     {
      "d": "2026-12-11",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "c-jhcb2run made 2a and 2b; Tom looks."
     }
    ]
   },

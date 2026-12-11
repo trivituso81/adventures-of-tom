@@ -107,3 +107,14 @@ Prep (free): `tools/polish/jhc_mid_prep.py` with the same 0.9869 scale; backgrou
 Changes against the failed prompts: 2a now says both hands stay on the floor, both legs rotate together in a compact open V, close to the body and clear of both arms (the failed one said one foot lands and one arm lifts, which invited the split and the arm swap). 2b keeps its wording and adds that the legs stay clear of both arms and both feet stay well inside the frame. Both: minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, first and last frame locked, 0.92 s. Exact quote $0.1472 ($0.0736 each, list); worst case $0.2592. Spent so far on this move $0.49; $0.64 if both run. Nothing is run until Tom's Go.
 
 Risk: the first pass of 2a went wrong in the middle of the swing where no picture pins the legs; a closer end picture helps but a prompt cannot force the path, so 2a can still fail. Fail count on 2a and 2b: one each so far.
+
+## Revised-B2 run result (jhcb2run, 12-11 11:08)
+
+Tom's Go on t-jhcb2-go (10:59): prepped jhc-B2 and the new 2a and 2b prompts approved as written. Two H3 Max passes, seed 1, 0.92 s, 768x1344, 22 frames at 24 fps, no retry, no Bria. List price $0.1472; ledger $0.07 each, move total $0.63 (list $0.64), no ALERT. Files `art/raw/clips/jhc-bridge2a-B-B2-t2.mp4`, `jhc-bridge2b-B2-C-t2.mp4` (the t1 files of both stay as the failed record); strips `jhc-bridge2a-t2-strip.jpg`, `jhc-bridge2b-t2-strip.jpg`; zoom `jhc-bridges-t2-zoom.jpg`. 1a, 1b, 3 untouched.
+
+| Bridge | What I saw (Tom's eye decides) |
+| --- | --- |
+| 2a jhc-B to new jhc-B2 | No flat split, no arm swap, no hand crossing a leg, no extra limb. Frames 1 to 13 are a still hold of the V, the turn is frames 14 to 22. **Possible edge issue:** the far foot touches the left frame edge in frames 16 to 20 (slightly clipped at 16 to 18), far smaller than the first try. |
+| 2b new jhc-B2 to jhc-C | No leg fusing onto the arm and no vanishing limb. Trailing leg lowers beside the planted hands, crouch frames 7 to 12, hands to shoulder height from frame 15, ends on jhc-C. Nearest edge is frame 5 to 6 at x 21 of 768 (not clipped). Eyes shut frames 5 to 16 (not asked). |
+
+Wiring note: 2a holds the V for more than half its length; the game can start it at frame 13 (free, parts[].start or a trim) so the turn fills the window. Decided after QA.
