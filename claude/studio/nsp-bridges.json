@@ -407,7 +407,8 @@
       768,
       1344
      ]
-    }
+    },
+    "approved": "Tom 2026-12-10 19:23: 3a approved"
    },
    {
     "name": "nsp3b-B1-C",
@@ -440,6 +441,31 @@
       768,
       1344
      ]
+    },
+    "retry2": {
+     "status": "QUOTED, waiting for Tom's Go (2026-12-10 19:23)",
+     "try": 2,
+     "changes": "Prompt only, per Tom: both open hands stay below her chin and away from her face, mouth and cheeks the whole clip; ball rises straight up and out of the top; hands sweep outward to her sides and up to shoulder height; eyes stay open looking upward. Pictures, settings, ending unchanged. Dropped from try 1: 'lift outward' (the model lifted the bangle hand to her cheek).",
+     "out": "art/raw/clips/nsp-bridge3b-B1-C-t2.mp4",
+     "prompt_t1_kept": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts with both open palms held at belly height and a round teal ball floating a hand's length above them. The ball rises straight up and out of the picture. Both open empty palms lift outward to shoulder height while she keeps looking upward with her eyes open. The motion ends with both hands held open and empty at shoulder height.",
+     "input": {
+      "duration": 0.92,
+      "resolution": "768P",
+      "prompt_expansion_mode": "disabled",
+      "seed": 1,
+      "enable_safety_checker": true,
+      "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts with both open palms held at belly height and a round teal ball floating a hand's length above them. The ball rises straight up and out of the top of the picture. Both open empty hands stay below her chin and well away from her face, mouth and cheeks the whole time. Both open empty hands sweep smoothly outward to her sides and up to shoulder height. Her eyes stay open and look upward. The motion ends with both hands held open and empty at shoulder height.",
+      "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B1.png>",
+      "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-C.png>"
+     },
+     "price": {
+      "usd": 0.0736,
+      "confidence": "exact (same endpoint, 0.92 s, 768P; fal estimate_cost $0.0736 per clip)",
+      "worst_case_usd": 0.13,
+      "move_if_run_usd": 0.8096,
+      "move_to_date_usd": 0.736,
+      "alert_at": 2.0
+     }
     }
    }
   ]

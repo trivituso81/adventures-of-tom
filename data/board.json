@@ -20494,7 +20494,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): bridges 2 and 3 approved and matted (gracekf1m), smb-A0 prepped, bridge 1 split into 1a idle to A0 and 1b A0 to A and quoted ($0.1472, one pass each); waits for Tom's Go. Then run 1a and 1b and check the frames (if 1b brings a ball in from above again, stop: the game draws the ball instead); bake bridge 2 (cut at release frame 5, wind-up slowed so the release lands at 0.85 s, squishy erased from frame 5 on) and bridge 3; bake the prop; write the move file; wire Battle 3 on the 5.0 s timeline; tests; record at 951x648; Battle Lab SOLO Grace REEL. Rest of this card: nsp: bridges 2, 4 and 3a pass (by my frames), 1a passes (1b dropped, game flash). Bridge 3b ends right but her bangle hand goes to her near cheek in frames 5 to 9: Tom QA of 3a and 3b, then Bria quote. Spent $0.736 on nsp. See claude/studio/nsp-tries.md.",
+   "next": "nsp: 3a approved. Waiting for Tom's Go on one prompt-only retry of bridge 3b ($0.0736, hands stay below her chin). Bria only after 3b passes. See claude/studio/nsp-bridges.json.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20644,6 +20644,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 19:15: fix the double bun. Round 4: one bun on every frame (0 of 118 big, 0 of 114 trio frames with two; round 3 had 1 each). Roll now starts on the monster (engine: roll on target_feet with y 'face' and x 'near'; schema updated). Critic round 4 scored STOP: L4 0 (silent clips), L1 6, L2 5, L3 5, L5 6, L6 5, L7 5, L8 6, L10 6, L11 5, L12 6, L13 6. The rest needs new pictures (paid), waiting for Tom."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 19:23: 3a approved, 3b retry (bangle hand across her mouth, eyes shut). Prompt rewritten with hands strictly below the chin; quote $0.0736, waiting for Go. Nothing spent."
     }
    ],
    "chat": {

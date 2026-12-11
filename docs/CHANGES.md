@@ -1,3 +1,6 @@
+## gracekf1l (2026-12-10): Grace's NeeDoh Stretch Pass, bridge 3a approved, 3b retry prompt quoted (nothing spent)
+
+Card c-gracekf1. Tom (19:23): 3a approved, 3b retry with both hands strictly below her chin. Prompt written in `claude/studio/nsp-bridges.json` (`split_bridge3`, `retry2`), $0.0736 quoted. No video, no Bria, nothing wired.
 ## gracekf1k (2026-12-10): Bao-Bun Squishy Pop round 4, one bun on every frame (roll starts on the monster), critic round 4 logged
 
 Tom 12-10 19:15. New roll anchor `on: target_feet` with key `y: face` and `x: near` (engine/b3-stage.js, tools/movebench/schema.py); fly shortened to 0.24 s so it is gone before the roll starts.
