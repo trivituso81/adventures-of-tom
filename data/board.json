@@ -22078,7 +22078,7 @@
     "url": "",
     "opening": "\"Make Rose's keyframe brief, the same way the Grace one was made\""
    },
-   "next": "In progress: write claude/studio/rose-keyframe-brief.md (the moves with no clip of Tom's, plus the first turn of Backup-Lamby Bait & Switch), make art/raw/stage/studio-rose-idle-grey.png from frame 0 of own-rose-idle-t1.mp4, fix one Grace line (mpm), add t-keyframes-rose and c-rosekf1. Nothing paid.",
+   "next": "Shipped rosebrief1: claude/studio/rose-keyframe-brief.md (7 entries: gbp, phc, bst, fil, njb, rst and bas turn 1; 25 keyframes, 13 prop pictures, 23 paid bridges, about $4.60 with cut-outs) and art/raw/stage/studio-rose-idle-grey.png (frame 0 of her battle idle video on #808080; feet row 1097, top 334, 764 px tall, feet x-centre 356.5, figure x-centre 354.5; piccheck PASS). Grace's mpm line fixed. Nothing spent. Tom makes the keyframes on t-keyframes-rose.",
    "prompt": {
     "what": "Writes Rose's keyframe brief for the moves that still need making and makes her grey anchor picture. Spends nothing.",
     "before": [
@@ -22092,6 +22092,62 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 18:39, in chat): asked for Rose's keyframe brief made the same way as Grace's, only for the moves that still need making, plus her grey anchor from her idle video, a fix to one Grace line in mpm, and a Tom card and a Claude card copied from t-keyframes-grace and c-gracekf1. Nothing paid. No session link in context, so chat.url is blank."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped rosebrief1: brief and anchor on main; kept Rose's 12 moves from Tom's own clips; decided no Vibe outfits for Rose, her near hand is the ear-side hand (she wears no wrist mark), one lamb per new Lamby Lover move. New cards t-keyframes-rose and c-rosekf1."
+    }
+   ],
+   "after": "t-keyframes-rose"
+  },
+  {
+   "id": "t-keyframes-rose",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-rose-1",
+   "title": "Make Rose's keyframes, one move at a time",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf1"
+   ],
+   "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/rose-keyframe-brief.md (the file Rose keyframe brief.md), attaching Rose's anchor art/raw/stage/studio-rose-idle-grey.png. Zip that move's approved pictures and attach the zip in a Claude chat with the words Keyframes for gbp attached (use that move's code). Start with Giant Bubble-Gum POP! (gbp). That starts c-rosekf1.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosebrief1: the brief and the anchor are on main. Seven entries: gbp, phc, bst, fil, njb, rst and the first turn of Backup-Lamby Bait & Switch (bas); Rose's 12 moves from Tom's own clips are kept."
+    }
+   ]
+  },
+  {
+   "id": "c-rosekf1",
+   "tag": "rosekf1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Rose: prep her keyframes, quote and make the bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-rose-1",
+   "next": "Waits for Tom's first zip (t-keyframes-rose). Then prep that move free, write its bridges JSON and a priced plan, and stop for his Go.",
+   "prompt": {
+    "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
+    "before": [
+     "Attach the zip of that move's keyframes and props (named as in the brief) to the chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in Grace's prep scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Keyframes for one of Rose's moves are attached as a zip (card c-rosekf1, brief claude/studio/rose-keyframe-brief.md, anchor art/raw/stage/studio-rose-idle-grey.png: feet row 1097, feet x-centre 356.5, 764 px tall). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/nsp-keyframes-prep.md with tools/polish/nsp_prep.py (the pattern to copy for a rose prep script). Your first push is the commit board: start c-rosekf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for crouches, lunges, hops and one-foot poses; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-rose-idle-grey.png --feet 1097 on each figure, look at the set, commit to the Vibe's folder in the brief (art/raw/keyframes/rose-candy-crusher, rose-lamby-lover or rose-prankster), and write a keyframes-prep record in claude/studio/ named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right; bridges the brief plays backward are not paid for) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update Rose's ledger rows in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (rosekf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosebrief1; waits on Tom's first zip (t-keyframes-rose)."
     }
    ]
   },

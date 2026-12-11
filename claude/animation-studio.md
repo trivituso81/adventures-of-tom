@@ -207,7 +207,7 @@ Victory videos (redone, Tom 12-05 23:05: the old victory videos become the level
 |---|---|---|---|
 | Tom | Arms Folded | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; the pilot (c-victory-pilot) |
 | Grace | Hands on Hips | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; grey anchor made 12-10 (gracebrief1): art/raw/stage/studio-grace-idle-grey.png |
-| Rose | Puffed Up | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Rose | Puffed Up | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; grey anchor made 12-10 (rosebrief1): art/raw/stage/studio-rose-idle-grey.png |
 | Deedee | Proud Mom | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
 | Boppy | Thumbs in Pockets | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
 | TNB | Hands in Pockets | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
@@ -221,8 +221,9 @@ Left over from before this process, so the thread is not lost:
 
 | Who | What | State |
 |---|---|---|
-| Rose | Her 12 moves, built 12-01 and 12-02 from Tom's own clips | In the game. Whether they are remade on the new hero is Tom's call when her turn comes. |
-| Rose | Backup-Lamby Bait & Switch, first turn (the lob), and the pictures of Backup Lamby sitting and the sound rings | Still the old video and a stand-in. Was card c-prankster2. |
+| Rose | Her 12 moves, built 12-01 and 12-02 from Tom's own clips | In the game and kept (Tom 12-10, rosebrief1: they stay, not remade). Listed in the kept table of claude/studio/rose-keyframe-brief.md. |
+| Rose | Her 6 moves with no clip of Tom's: Giant Bubble-Gum POP! (gbp), Piping-Hot Cocoa Splash (phc), Backup-Lamby Snuggle Tuck (bst), The Floor Is Lava! (fil), Nana's Joy-Buzzer High-Five (njb), Rubber-Snake Toss (rst) | Keyframe brief written 12-10 (rosebrief1): claude/studio/rose-keyframe-brief.md, anchor art/raw/stage/studio-rose-idle-grey.png (feet row 1097, feet x-centre 356.5, 764 px tall). Tom makes the keyframes on t-keyframes-rose; c-rosekf1 preps and prices each move. Nothing made or paid yet. |
+| Rose | Backup-Lamby Bait & Switch, first turn (the lob), and the pictures of Backup Lamby sitting and the sound rings | First turn briefed 12-10 (rosebrief1, code bas): the lob and the hide as keyframes, Backup Lamby sitting painted once as bst-prop-backuplambysit; turn 2 (Tom's leap-out video) kept. The sound rings belong to turn 2 and are not made (Tom's eye E12). Was card c-prankster2. |
 | Grace | All 18 moves of her three Vibes | Keyframe brief written 12-10 (gracebrief1): claude/studio/grace-keyframe-brief.md, anchor art/raw/stage/studio-grace-idle-grey.png (feet row 1095, feet x-centre 369.5). Tom makes the keyframes on t-keyframes-grace; c-gracekf1 preps and prices each move. bbp (Bao-Bun Squishy Pop, soup_dumpling_squeeze): keyframes prepped (gracekf1a), four bridges made, matted, baked and wired into Battle 3 12-10 (gracekf1b, gracekf1g; fal $0.81), recorded for critique, not scored yet. nsp (NeeDoh Stretch Pass, move:needoh_stretch_pass): keyframes prepped (gracekf1c); bridges run 12-10 ($0.35 ledger, gracekf1d and gracekf1f): bridge 2 and 4 made, bridge 3 made on try 2 (try 1 declined by the content filter), bridge 1 missed the same way twice (the ball falls in from above) so it is stopped and waits for Tom's extra keyframe nsp-A0; no matte, not wired (claude/studio/nsp-bridges.json). smb (Sparkle-Gel Mochi Bounce, move:sparkle_gel_mochi_bounce): keyframes prepped (gracekf1h), three bridges quoted at $0.2208 (claude/studio/smb-bridges.json), waits for Tom's Go; nothing paid. Was card c-gracestage. |
 | Grace, TNB | Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl: a thing leaves the hand inside the old video | Remade by this process, not patched. Was card c-throwstage2. |
 

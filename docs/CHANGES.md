@@ -1,3 +1,13 @@
+## rosebrief1 (2026-12-10): Rose's keyframe brief for her moves still to make, and her grey anchor picture
+
+Card c-rosebrief1; new Tom card t-keyframes-rose, new Claude card c-rosekf1. Tom (12-10 18:39): Rose's keyframe brief made the same way as Grace's, only for the moves that still need making, plus her grey anchor from her idle video, and one Grace line fixed. No game file changed, so the full test was not needed. Nothing spent.
+
+- `claude/studio/rose-keyframe-brief.md` (the file Tom has as Rose keyframe brief.md): kept and briefed tables (her 12 moves from Tom's own clips stay), character lock, per-Vibe outfit locks, keyframe rules, staging constraints from the real fight (she stands third, Tom behind her far side, the fourth member in front of her near side, about 130 px tall at 951 x 648), delivery by zip in chat, the master move table and seven entries: Giant Bubble-Gum POP! (gbp), Piping-Hot Cocoa Splash (phc), Backup-Lamby Snuggle Tuck (bst), The Floor Is Lava! (fil), Nana's Joy-Buzzer High-Five (njb), Rubber-Snake Toss (rst) and the first turn of Backup-Lamby Bait & Switch (bas). 25 keyframes, 13 prop pictures, 23 paid bridges, about $4.60 with cut-outs. Two lines are Rose's own (★); the other lines are drafts until Tom approves them.
+- `art/raw/stage/studio-rose-idle-grey.png`: frame 0 of her battle idle video (`art/raw/clips/own-rose-idle-t1.mp4`) keyed from magenta onto flat #808080 by `tools/clip-bake/grace_anchor.py`, nothing moved or scaled (the tool reproduces the file byte for byte). Feet row 1097, top 334, 764 px tall, feet x-centre 356.5, figure x-centre 354.5. `piccheck --feet 1097` PASS.
+- Decisions (mine): no Vibe outfits for Rose (her idle video is in the hoodie at both ends of every move); she wears no wrist mark, so her near hand is the ear-side hand (her visible ear) and the far hand the bow-side hand (her hairband's bow and flower); one lamb per new Lamby Lover move (one held prop).
+- `claude/studio/grace-keyframe-brief.md`: Masterpiece Portrait Makeover's line is now "Hold that pose. Perfect, don't move." (her game line exactly).
+- Rose's ledger rows in `claude/animation-studio.md` section 8 updated.
+
 ## gracekf1j (2026-12-10): Bao-Bun Squishy Pop round 3, bun 0.4, bigger lower burst, bun gone by 3.2 s (free, no new video)
 
 Tom 12-10 18:44: 'fix bbp'. Changed in `tools/polish/bbp_wire.py` only; move file rev 5.

@@ -382,7 +382,7 @@ Prop: **bgt-prop-glue**, a long wavy line of clear shiny hot glue lying flat in 
 
 ### Masterpiece Portrait Makeover (mpm), Capstone, 10.0 s
 
-The stage dims, an easel stands between Grace and the monster, she paints its portrait, turns the canvas round to show a sparkly glamour version, and the monster is blasted with a glitter makeover. Line: "Hold that pose. Perfect. Don't move." from 0.8 s for 2.0 s, then "Ta-da!" at 5.5 s.
+The stage dims, an easel stands between Grace and the monster, she paints its portrait, turns the canvas round to show a sparkly glamour version, and the monster is blasted with a glitter makeover. Line: "Hold that pose. Perfect, don't move." from 0.8 s for 2.0 s, then "Ta-da!" at 5.5 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
