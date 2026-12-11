@@ -25608,7 +25608,6 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf5 and t-nts-bridges-go in data/board.json, claude/studio/nts-bridges-plan.md, claude/studio/nts-bridges.json and claude/studio/nts-keyframes-prep.md. Your first push is the commit board: start c-rosekf5. Tom has said GO on the two Nerds Toss bridges (his note is on t-nts-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/nts-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add the_floor_is_lava 0.0736 \"bridge nts1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (closed eyes, a hand swap, the box changing colour or a second box, the back foot lifting). Verdict only after looking. 3. Do not run Bria. Write the result into the plan, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf5a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "quiet": true,
    "done": "2026-12-11"
   },
   {
@@ -30892,8 +30891,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "7cf65b3f4737bcda40e33b7503d3a08c43300459",
- "synced_at": "2026-12-11T16:31:00+00:00",
+ "synced": "3901045962400feb4f1d17c83305a0d5a1564beb",
+ "synced_at": "2026-12-11T16:35:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
