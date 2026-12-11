@@ -30712,7 +30712,7 @@
   {
    "id": "t-fsewatch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-grace-1",
@@ -30727,8 +30727,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by fsekf3 (card c-fsekf3)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 11:20): Something is wrong on t-fsewatch. Two free staging fixes: (1) the painted burst fires on the monster's hat, anchor it at Grace's kicked slipper and, if it clears her clapping hands from the monster's weapon, stand her about 20 px back with the slipper still connecting; (2) pull the EIGHT open mouth earlier, from about 2.1 s to 1.95 s. ElevenLabs stays $0. Then a critic round on the big-monster recording at 951x648, push fsekf4, return the mp4 and the score."
     }
-   ]
+   ],
+   "answer": "Something is wrong",
+   "note": "Burst anchored on the monster's hat, not her slipper (and her hands overlap the monster's weapon); EIGHT mouth opens at about 2.1 s, should be 1.95 s. Character animation, mattes, clap timing, kick and landing pass.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-fsekf4",
@@ -30742,7 +30749,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on Tom's watch t-fsewatch (All good locks fse, Something is wrong gives the notes to fix).",
+   "next": "Both fixes made (burst at her slipper, 20 px stand-off, open-mouth kick clip so EIGHT opens at 1.95 s); critic round 1 FIX (lowest 0 for the unrecorded line, 3 and 6 and 12 low). Waits on Tom's decision t-fselock.",
    "prompt": {
     "what": "Closes Grace's Five-Six-Seven-Eight! (fse) after Tom's look at it in Battle 3.",
     "before": [
@@ -30752,7 +30759,7 @@
     "effort": "medium (the steps are known)",
     "text": "Grace's Five-Six-Seven-Eight! (fse) is wired in data/moves/move-five-six-seven-eight.json by tools/polish/fse_wire.py (clips baked by tools/clip-bake/fse_bake.py, test tools/movebench/fse_test.py). Read the answer and note on t-fsewatch in data/board.json, claude/studio/fse-bridges-plan.md (last section) and CLAUDE.md (The polish loop, Three fails, Pictures on fal). Your first push is the commit board: start c-fsekf4. If Tom said All good: mark the move finished in data/moves/move-five-six-seven-eight.json and the fse sentence in the Grace ledger row of claude/animation-studio.md, and push. If he said what is wrong: make the smallest free change for each note in fse_wire.py (no new fal request without his Go; a mouth, timing or burst note is free), run python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/fse_test.py, record again with python3 -I tools/polish/record.py five_six_seven_eight, and hand back to him. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end",
+   "after": "t-fselock",
    "history": [
     {
      "d": "2026-12-11",
@@ -30761,6 +30768,14 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 11:20): Something is wrong on t-fsewatch. Two free staging fixes: (1) the painted burst fires on the monster's hat, anchor it at Grace's kicked slipper and, if it clears her clapping hands from the monster's weapon, stand her about 20 px back with the slipper still connecting; (2) pull the EIGHT open mouth earlier, from about 2.1 s to 1.95 s. ElevenLabs stays $0. Then a critic round on the big-monster recording at 951x648, push fsekf4, return the mp4 and the score. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "fsekf4: burst moved to stand_feet with dx -38, dy -34, h .6; reachTall px -20 (Grace 20 px farther from a tall monster; the Big One has it); new clip grace_fse_kicko (kick with the open mouth pasted on pictures 0 to 9) wired as the kick's talk, so EIGHT opens at move 1.95 s; $0 spent; recorded big fight real time (41 fps, stall 0.07 s); critic round 1 by a separate agent: FIX, lowest 0 (line 4, no recording), L3 5, L6 5, L12 4, rest 6 to 8. Hands to Tom (t-fselock)."
     }
    ]
   },
@@ -31656,6 +31671,36 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-fselock",
+   "title": "Five-Six-Seven-Eight!: lock it, or what to fix next?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "fyi": true,
+   "next": "Open BATTLE LAB > SOLO > Grace > Five-Six-Seven-Eight! (or the mp4 in the chat) and look at the burst on her slipper, her hands clear of the monster's coin, and EIGHT opening at the kick. A separate critic scored it FIX: L4 the line has no recording (0), L3 pace 5 (about 1.3 s of near-stillness 0.5 to 1.8 s), L6 5 and L12 4 (a pink-top run clip and the purple clap clips read as two outfits and pop at the swap), L11 6 (dark disc under her). Pick one.",
+   "choices": [
+    "Lock it as it is (Recommended)",
+    "Fix the pace and the outfit pop next (free changes, no new video)",
+    "Something else is off: my note says what"
+   ],
+   "leads": [
+    "The move is finished and stays as wired; the Ivy recording is a separate card whenever you want it.",
+    "Claude shortens the clap stretch and hides the outfit swap, free, as one more card.",
+    "Claude reads your note and fixes that."
+   ],
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by fsekf4 (card c-fsekf4)."
+    }
+   ]
   }
  ],
  "sessions": [

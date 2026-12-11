@@ -7,6 +7,7 @@ Picks (Tom 12-11 10:40; frames count from 0 at 24 a second; the trim is already 
   clapo   the same six pictures with the open mouth of fse-Bopen pasted on (tools/clip-bake/mouthpaste.py): the mouth swap for the count words
   holdb   fse2 picture 5 held 3 times, holdbo the same with the open mouth
   kick    fse3 0 to 13   (B to C, the knee dip and the kick; the eyes pop open)
+  kicko   (fsekf4) the same 14 pictures, the open mouth of fse-Bopen pasted on pictures 0 to 9 (10 to 13 already show the kick's own open grin): EIGHT opens at 1.95 s
   holdc   fse3 picture 13 held 8 times (C, the leg out and the mouth open)
   land    fse4 0 to 14   (C to standing, the leg comes down, the settled picture is the last)
   holdi   fse4 picture 14 held 5 times (standing, settled)
@@ -20,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 from mouthpaste import paste_mouth
 BR = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'grace-stage-performer', 'bridges')
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'grace-stage-performer')
-TAG = 'fsekf3'; MAG = np.array([255, 0, 255])
+TAG = 'fsekf3'; MAG = np.array([255, 0, 255])   # fsekf4: a clip added later is baked alone with `--only <part> --tag <tag>`, so the nine fsekf3 clips are not rebaked
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def decode(work, name):
@@ -44,12 +45,18 @@ def bake(out, part, cid, stand, what):
                     '--kind', 'state', '--fig-rows', '90', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/fse_bake.py; Tom's keyframes, Bria cut-outs)"], check=True, cwd=ROOT)
 
 if __name__ == '__main__':
-    work = os.path.abspath(sys.argv[1]); os.makedirs(work, exist_ok=True); out = os.path.join(work, 'fse')
+    args = [a for a in sys.argv[1:]]; only = None
+    if '--only' in args: i = args.index('--only'); only = args[i + 1]; del args[i:i + 2]
+    if '--tag' in args: i = args.index('--tag'); TAG = args[i + 1]; del args[i:i + 2]
+    work = os.path.abspath(args[0]); os.makedirs(work, exist_ok=True); out = os.path.join(work, 'fse')
     d1, d2, d3, d4 = (decode(work, n) for n in ('fse1-stand-A', 'fse2-A-B', 'fse3-B-C', 'fse4-C-stand'))
     fr = lambda d, i: biggest(load(f'{d}/k{i + 1:04d}.png'))
     Bo, Bc = os.path.join(KF, 'fse-Bopen.png'), os.path.join(KF, 'fse-B.png')
     mo = lambda f: paste_mouth(f, Bo, Bc)[0]
     stand = [fr(d1, i) for i in range(11)]; clap = [fr(d2, i) for i in range(6)]; kick = [fr(d3, i) for i in range(14)]; land = [fr(d4, i) for i in range(15)]
+    if only == 'kicko':
+        put(out, 'stand', stand); put(out, 'kicko', [mo(f) if i < 10 else f for i, f in enumerate(kick)])
+        bake(out, 'kicko', 'grace_fse_kicko', f'{out}/stand/k%04d.png:0', 'fse3 video frames 0 to 13 with the open mouth of fse-Bopen pasted on pictures 0 to 9 (EIGHT opens at 1.95 s)'); sys.exit(0)
     put(out, 'stand', stand); put(out, 'clap', clap); put(out, 'clapo', [mo(f) for f in clap])
     put(out, 'holdb', [clap[5]] * 3); put(out, 'holdbo', [mo(clap[5])] * 3)
     put(out, 'kick', kick); put(out, 'holdc', [kick[13]] * 8)
