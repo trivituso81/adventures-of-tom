@@ -148,8 +148,8 @@
     "retries": "none until Tom says"
   },
   "spent": {
-    "usd": 0.2944,
-    "requests": 4,
+    "usd": 0.368,
+    "requests": 5,
     "logged_in": "claude/studio/fal-spend.json"
   },
   "delivered": {
@@ -162,5 +162,14 @@
       "rst4": 1.83
     },
     "eyes_closed_midclip": "all four show a closed-eye stretch mid-clip despite no-blink wording; open at first and last frame"
+  },
+  "retry_bridge2": {
+    "when": "2026-12-11 09:4x",
+    "seed": 2,
+    "usd": 0.0736,
+    "file": "art/raw/clips/rst-bridge2-A-A2-t2.mp4",
+    "frames": 22,
+    "prompt_changes": "removed \"no blinking\" and \"closed\"; added \"Her eyelids stay completely still with eyes wide open and fixed ahead on every frame\"; replaced the motion with \"The nose-side hand drops and shakes briskly up and down while the dangling rubber snake whips wide side to side into a pronounced S-curve\"; ear-side arm hangs loose; mouth stays shut; held-still ending sentence dropped",
+    "result": "eyes open on all 22 frames; snake whips wide in frames 4 to 10 then settles; motion is front-loaded (mean frame change about 1.0 early, 0.2 to 0.6 in the last half)"
   }
 }

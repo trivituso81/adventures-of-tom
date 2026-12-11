@@ -1,3 +1,7 @@
+## rosekf8c (2026-12-11): Rose's Rubber-Snake Toss bridge 2 retry made once (seed 2), $0.0736, waiting on Tom's look
+
+Tom kept bridges 1, 3, 4. Retry has eyes open on all 22 frames and a wider snake whip; motion is front-loaded. No Bria.
+
 ## ovskf4 (2026-12-11): Violin Screech: Grace drawn over her teammates, a bold lime and purple wave over every monster, free fixes
 
 Cards c-ovskf4 and t-ovssignoff2. Tom (12-11 09:17), Something is wrong on t-ovssignoff: Tom hid Grace's violin and bangle hand, the wave was pale and small on one monster, the rings were pink. Fixes, all free (no fal, no Bria, no voice): a move file may say `timing.lift: true`, which draws the mover over the family standing beside her while the move runs (`lift` on the run in engine/b3-stage.js, the draw order in engine/b3-play.js); a stage anchor `each_target_near` and a roll `on: each_target_near` send one copy of the wave over every target; the wave's picture is a copy of Tom's PNG with saturation raised 1.7x (his file is unchanged), drawn 1.67x bigger, with rings and glow lime (#c6f03c) and the pops purple (#7a2fd0) on every target. Move test passes; recorded in real fights at 951x648 (round 7).
