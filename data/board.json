@@ -3209,16 +3209,12 @@
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-12-10. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Make Tom's Gamer Geek and Star Baker keyframes: Make the keyframes yourself from the brief claude/studio/keyframe-brief.md (the doc 'Gamer Geek and Star Baker keyframe brief'): 50 keyframes and 19 prop pictures, 720 x 1280 on flat grey #808080, edits of art/raw/stage/studio-tom-idle-grey.png. Upload them ... (full steps on the card); Sheet-Pan Bribe: watch the new recording, sign off?: Open the Battle Lab recording attached in the chat (951x648-big.mp4, and 951x648-trio.mp4 with three small monsters). Watch Sheet-Pan Bribe, 5.0 s: pan pull-out, a quick flick where the bun lifts off and flies as a game-drawn arc to the healed ally, the empty ... (full steps on the card); Make Grace's keyframes, one move at a time: In Gemini, make one move's keyframes and props from the brief claude/studio/grace-keyframe-brief.md (the file Grace keyframe brief.md), attaching Grace's anchor art/raw/stage/studio-grace-idle-grey.png. Zip that move's approved pictures and attach the zip in ... (full steps on the card); Boule: watch the recording, sign off?: Open the Battle Lab recording attached in the chat (951x648-big.mp4, and 951x648-trio.mp4 with three small monsters). Watch Five-Hundred-Degree Boule, 7.0 s: the pot slides in under the lid, he lifts it, a heat wave hits every monster at 1.4 s (Toasty), he ... (full steps on the card); Three-",
+   "next": "Night of 2026-12-11. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: TNB's new third Vibe, Frisbee Golfer: go or notes?: Read the Frisbee Golfer proposal in the chat that starts \"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets\" (the same text is the repo file claude/tnb-skill-games-proposal.md). It replaces Pizza King with six moves: Chain-Rattle ... (full steps on the card); Glue Trap: watch the bridge 2 retry t3: Watch art/raw/clips/bgt-bridge2-A-B-t3.mp4 (sent in chat; sheet claude/studio/bgt-bridge2-t3-strip.jpg). Bridges 1 and 3 are your PASS. Look at: the pink rope is gone; is the faint grey puff at the nozzle (about 0.5 s) acceptable after matting; is the ... (full steps on the card); Good-Scrunchie Pirouette: spend $0.27 on 3 bridges?: Look at the sheet (claude/studio/gsp-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/gsp-A.png, gsp-Aopen.png, gsp-B.png, gsp-Bopen.png) and the two mouth zooms (claude/studio/gsp-mouth-zoom-A.jpg, gsp-mouth-zoom-B.jpg). Exact fal quote ... (full steps on the card); Showstopper Ringmaster Belt: look at 3 bridges, then matte?: Claude made the three Showstopper Ringmaster Belt bridges once each ($0.25 booked, $0.2592 list) and sent them in the chat (srb-bridge1-stand-A-t1.mp4, srb-bridge2-A-B-t1.mp4, srb-bridge3-B-stand-t1.mp4, also in art/raw/clips/ on main; frame strips in ... (full steps on the card); Tr",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-28",
-     "t": "Back in Tom's lane, where the board job writes it. In Claude's lane with no prompt it failed the board check each time the job reopened it, so the job saved nothing since about noon on 2026-11-28. His old note, already handled on 2026-11-22, is kept here: \"The what to do doesn't tell me what to do\""
-    },
     {
      "d": "2026-11-28",
      "t": "Night of 2026-11-28: Night of 2026-11-28. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Batt"
@@ -3254,10 +3250,14 @@
     {
      "d": "2026-12-10",
      "t": "Night of 2026-12-10: Night of 2026-12-10. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Make"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Night of 2026-12-11: Night of 2026-12-11. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: TNB'"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "sections": [
     [
      "Ran",
@@ -3286,12 +3286,11 @@
     [
      "Needs you",
      [
-      "Make Tom's Gamer Geek and Star Baker keyframes: Make the keyframes yourself from the brief claude/studio/keyframe-brief.md (the doc 'Gamer Geek and Star Baker keyframe brief'): 50 keyframes and 19 prop pictures, 720 x 1280 on flat grey #808080, edits of art/raw/stage/studio-tom-idle-grey.png. Upload them ... (full steps on the card)",
-      "Sheet-Pan Bribe: watch the new recording, sign off?: Open the Battle Lab recording attached in the chat (951x648-big.mp4, and 951x648-trio.mp4 with three small monsters). Watch Sheet-Pan Bribe, 5.0 s: pan pull-out, a quick flick where the bun lifts off and flies as a game-drawn arc to the healed ally, the empty ... (full steps on the card)",
-      "Make Grace's keyframes, one move at a time: In Gemini, make one move's keyframes and props from the brief claude/studio/grace-keyframe-brief.md (the file Grace keyframe brief.md), attaching Grace's anchor art/raw/stage/studio-grace-idle-grey.png. Zip that move's approved pictures and attach the zip in ... (full steps on the card)",
-      "Boule: watch the recording, sign off?: Open the Battle Lab recording attached in the chat (951x648-big.mp4, and 951x648-trio.mp4 with three small monsters). Watch Five-Hundred-Degree Boule, 7.0 s: the pot slides in under the lid, he lifts it, a heat wave hits every monster at 1.4 s (Toasty), he ... (full steps on the card)",
-      "Three-Tier Showstopper: watch the Capstone: Claude card c-polishloop7 (Star Baker) waits on this. Open BATTLE LAB > SOLO > Tom > REEL (or ADMIN > BATTLE GUIDE > Animations > Three-Tier Showstopper Cake) and watch the 10 second Capstone against the big monster and against three small ones: the cake ... (full steps on the card)",
-      "Stuck twice: Design Bobby's three Vibes and 18 moves: Card c-bobby-kit (Design Bobby's three Vibes and 18 moves) stalled again after its one automatic rescue. The rescue started 2:03 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it."
+      "TNB's new third Vibe, Frisbee Golfer: go or notes?: Read the Frisbee Golfer proposal in the chat that starts \"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets\" (the same text is the repo file claude/tnb-skill-games-proposal.md). It replaces Pizza King with six moves: Chain-Rattle ... (full steps on the card)",
+      "Glue Trap: watch the bridge 2 retry t3: Watch art/raw/clips/bgt-bridge2-A-B-t3.mp4 (sent in chat; sheet claude/studio/bgt-bridge2-t3-strip.jpg). Bridges 1 and 3 are your PASS. Look at: the pink rope is gone; is the faint grey puff at the nozzle (about 0.5 s) acceptable after matting; is the ... (full steps on the card)",
+      "Good-Scrunchie Pirouette: spend $0.27 on 3 bridges?: Look at the sheet (claude/studio/gsp-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/gsp-A.png, gsp-Aopen.png, gsp-B.png, gsp-Bopen.png) and the two mouth zooms (claude/studio/gsp-mouth-zoom-A.jpg, gsp-mouth-zoom-B.jpg). Exact fal quote ... (full steps on the card)",
+      "Showstopper Ringmaster Belt: look at 3 bridges, then matte?: Claude made the three Showstopper Ringmaster Belt bridges once each ($0.25 booked, $0.2592 list) and sent them in the chat (srb-bridge1-stand-A-t1.mp4, srb-bridge2-A-B-t1.mp4, srb-bridge3-B-stand-t1.mp4, also in art/raw/clips/ on main; frame strips in ... (full steps on the card)",
+      "Triple-Threat bridges: spend $0.29 on fal?: The Triple-Threat keyframes are prepped and pass the checks (tte-A, tte-Aopen, tte-B, tte-C, both props). Four bridge clips would cost $0.2944 in total on fal (four passes at 0.92 s, $0.0736 each, 768P). Tap one answer below. Card c-gracekftte1 waits on your ... (full steps on the card)"
      ]
     ],
     [
@@ -3307,7 +3306,7 @@
      ]
     ]
    ],
-   "night_key": "2026-12-10",
+   "night_key": "2026-12-11",
    "tag": "t-lastnight",
    "after": "nothing for Tom: end",
    "links": [],
@@ -32680,46 +32679,6 @@
    ]
   },
   {
-   "id": "svc-art-bake",
-   "tag": "svc-art-bake-fix",
-   "service": "art-bake",
-   "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
-   "theme": "Tools",
-   "title": "art-bake failed",
-   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48863412042",
-   "prompt": {
-    "what": "Finds why the art-bake run failed and fixes it.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
-    "effort": "medium (steps are known)",
-    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/48863412042, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "art-bake failed: finished as cancelled"
-    },
-    {
-     "d": "2026-12-11",
-     "t": "Re-run failed to start: GitHub answered 403"
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "reruns": 1,
-   "rerun_at": "2026-12-11T19:59:09+00:00"
-  },
-  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -36679,8 +36638,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "0b725c52a159b774d35b9547d9fe425a602396bb",
- "synced_at": "2026-12-11T19:59:09+00:00",
+ "synced": "4ecc947109b98d039b745d85782f02dbda86e00b",
+ "synced_at": "2026-12-11T20:00:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -36921,6 +36880,6 @@
     }
    ]
   },
-  "reported": "2026-12-10"
+  "reported": "2026-12-11"
  }
 }
