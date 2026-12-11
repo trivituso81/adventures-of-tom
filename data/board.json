@@ -8780,8 +8780,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 22,
-   "title": "Merge 22 new voice takes",
+   "count": 24,
+   "title": "Merge 24 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -8828,6 +8828,10 @@
     {
      "d": "2026-12-10",
      "t": "6 more take file(s) arrived."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "2 more take file(s) arrived."
     },
     {
      "d": "2026-12-11",
@@ -38157,11 +38161,13 @@
    "takes/20261210T213506-poa/part-001.json",
    "takes/20261210T213506-poa/state.json",
    "takes/20261211T084600-a17/part-001.json",
-   "takes/20261211T084600-a17/state.json"
+   "takes/20261211T084600-a17/state.json",
+   "takes/20261211T215352-e8m/part-001.json",
+   "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "4515d8339129d6d55f720907721d398b33fd5865",
- "synced_at": "2026-12-11T21:37:31+00:00",
+ "synced": "84894e066eb4701ee29cee8942da508830b64cd3",
+ "synced_at": "2026-12-11T21:56:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
