@@ -33676,29 +33676,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-ttepolish3",
    "tag": "ttepolish3",
    "title": "Triple-Threat finale (tte): fix the three critic faults",
@@ -33722,6 +33699,29 @@
     "effort": "medium",
     "text": "Fix Grace Triple-Threat Encore Finale (tte, live id grand_jete_spotlight_finale) round 3 per claude/studio/polish/grand_jete_spotlight_finale.md and the critic card claude/studio/recordings/tte/critic-r2-card.json. Three faults: hide the party cards, Double Team bar and top HUD during this Capstone and dim the field; remove the flat grey box behind Grace at 1.5 to 3.0 s and replace the square pixel dust at 7.5 s with a painted spark; add a travelling rose from her hand to the monster and lift her back foot into the airborne split at the hit. Keep the move 10.0 s on screen. Run python3 -I tools/movebench/tte_test.py and python3 tools/smoke.py, record at 951x648 with tools/polish/record.py grand_jete_spotlight_finale --round 3, score with a separate critic, and attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
