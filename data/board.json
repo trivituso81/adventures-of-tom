@@ -20686,6 +20686,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 19:27: 'bbp is finished.' Bao-Bun Squishy Pop is locked at build gracekf1k, no further spend on it. Damage-number offset is c-dmgnum1 (does not block this card)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1o: Bao-Bun Squishy Pop finished and locked at gracekf1k; card c-dmgnum1 added (docs only)"
     }
    ],
    "chat": {
@@ -26376,8 +26380,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "72e9137a181e7db1cbe9c6524f9df09bb77445d9",
- "synced_at": "2026-12-11T03:32:21+00:00",
+ "synced": "bea7b408ea623122dd8e57c113cab5211055577e",
+ "synced_at": "2026-12-11T03:33:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
