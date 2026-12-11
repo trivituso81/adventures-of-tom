@@ -27479,9 +27479,16 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 09:24): GO up to $0.26, mapping confirmed. Handled by Claude in chat."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom (12-11 09:24): GO, cap raised to $0.26. File mapping and anchor confirmed, poses kept as is. One pass each of the two paid bridges in this chat, no Bria, no retries, raw videos back for visual QA. Lines Up top! and Gotcha! stay held and unbaked. Tom does not use the board.",
+   "note_seen": true
   },
   {
    "id": "t-snb-watch",
