@@ -31317,6 +31317,77 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-gspkf1",
+   "tag": "gspkf1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Good-Scrunchie Pirouette keyframes and bridge quote",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-gspb-x. Keyframes are not prepped yet: gsp-A fits exactly, gsp-B's feet x-centre is 26 px off the anchor (stance, not drift), so Tom's 6 px rule stopped the run. Then Claude preps the four PNGs, commits them and quotes the three bridges.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started by gspkf1: Tom sent 520ef495-gsp.zip (four Gemini keyframes, closed and open mouth for A and B), approved repo access, asked for free prep, a mouth-only composite for A and B, piccheck, and a three-bridge fal quote with no spend. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gspkf1 ended without shipping: stopped at Tom's rule (a pose frame more than 6 px off the anchor: stop, report exact offsets, no redraw). After the anchor's own transform (scale 0.9869, +7, +9) gsp-A and gsp-Aopen need residual 0, 0; gsp-B needs dx +26.0, dy 0 and gsp-Bopen dx +26.0, dy -1 on the feet x-centre. Head and shorts match A within 2 px, so it is stance (feet together against apart). Nothing redrawn, nothing committed to art/, $0.00 spent. Record: claude/studio/gsp-keyframes-prep.md. Waits on t-gspb-x."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access for: Keyframes for gsp (Grace Stage Performer Move 5: Good-Scrunchie Pirouette, Skill 4, 7.0 s)\""
+   },
+   "prompt": {
+    "what": "Preps Grace's Good-Scrunchie Pirouette (gsp, Stage Performer Skill 4, 7.0 s) keyframes free and writes the three-bridge plan with a fal quote; no spend.",
+    "before": [
+     "Answer t-gspb-x (keeping gsp-B as drawn is the recommended answer).",
+     "Attach the zip 520ef495-gsp.zip and studio-grace-performer-idle-grey.jpeg again if this is a new conversation; in the original conversation nothing to attach."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: scripted prep with checks, the steps are written in srb_prep.py)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Good-Scrunchie Pirouette (gsp, Stage Performer Skill 4, 7.0 s) keyframes stopped at the 6 px alignment rule: read claude/studio/gsp-keyframes-prep.md first, it has the mapping of the four Gemini files, the anchor transform and the measured offsets. Tom's answer on t-gspb-x decides gsp-B's feet x. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/srb-keyframes-prep.md (the pattern). The four files are in the chat: 520ef495-gsp.zip (iljwegiljwegiljw.jpeg is gsp-A, iljwegiljwegiljw(1).jpeg is gsp-B, v29bl7v29bl7v29b.jpeg is gsp-Aopen, v29bl7v29bl7v29b(1).jpeg is gsp-Bopen) and the attached studio-grace-performer-idle-grey.jpeg. Copy tools/polish/srb_prep.py to tools/polish/gsp_prep.py with a second mouth-only paste for Bopen onto B, apply the anchor transform (scale 0.9869 about the feet row, then +7, +9), keep B's x as drawn if Tom chose that, run piccheck on all four, write claude/studio/gsp-keyframes-prep.md and commit the four PNGs to art/raw/keyframes/grace-stage-performer/. Then write claude/studio/gsp-bridges.json for three bridges on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion disabled, first and last frame locked, physical motion words only, no left or right words, no emotion words): B1 standing to gsp-A (0.0 to 0.6 s), B2 gsp-A to gsp-B (1.9 to 2.9 s, one full 360 degree spin in place ending in gsp-B's facing direction, arms opening to shoulder height as the feet come together), B3 gsp-B to standing (5.6 to 7.0 s). Quote them with fal estimate_cost, spend nothing, and create the Tom card for the Go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-gspb-x"
+  },
+  {
+   "id": "t-gspb-x",
+   "title": "Pirouette: keep gsp-B's feet where Gemini drew them?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet claude/studio/gsp-keyframes-sheet.jpg (anchor, gsp-A, gsp-B as drawn, gsp-B shifted 26 px right; magenta line is the feet row, cyan line the feet centre). Your 6 px rule stopped the run: gsp-B's two feet are together, so their middle sits 26 px left of the anchor's, while her head and hips are within 2 px of gsp-A. Shifting 26 px to hit the line would move her head 26 px right. Nothing is committed or spent. Claude's card c-gspkf1 waits on this card.",
+   "choices": [
+    "Keep gsp-B as drawn: no x shift, feet row aligned (Recommended)",
+    "Shift gsp-B and gsp-Bopen 26 px right to put the feet centre on the line",
+    "Redraw: I will send a new gsp-B"
+   ],
+   "leads": [
+    "Claude preps all four PNGs with B's x untouched, commits them, then writes the bridges file and the three-bridge quote.",
+    "Claude does the same with B moved 26 px right (head 26 px right of gsp-A), and says so in the record.",
+    "Nothing is prepped. Claude waits for your new gsp-B."
+   ],
+   "blocks": [
+    "c-gspkf1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gspkf1."
+    }
+   ]
   }
  ],
  "sessions": [
