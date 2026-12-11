@@ -33275,7 +33275,7 @@
    "tag": "ttewire1",
    "title": "Grace Triple-Threat finale (tte): wire in Battle 3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -33292,7 +33292,13 @@
     "model": "Claude Sonnet 5.5 (row B: the bake and wire scripts exist: sb_bake.py, ss_wire.py, konami_test.py)",
     "effort": "high (a new move in a large engine; each step is checked on frames)",
     "text": "Wire Grace Stage Performer Move 6 (tte, Triple-Threat Encore Finale, Capstone, 10.0 s after the 1.5 s banner) per claude/studio/grace-keyframe-brief.md. Inputs: normalized alpha bridges art/raw/clips/tte-bridge1-norm.mov to tte-bridge4-norm.mov (720x1280, feet row 1095), held pictures art/raw/keyframes/grace-stage-performer/tte-A.png, tte-Aopen.png, tte-B.png, tte-C.png, props tte-prop-curtain.png and tte-prop-rose.png, and the reused srb-prop-spotlight. Bake the clips with tools/clip-bake/bake_clip.py (key exact, stand from the first picture) and the props with tools/clip-bake/bake_stage.py. Write the move in data/move-specs.js with the timings in the brief. Add tests, run python3 tools/smoke.py, check Battle Lab SOLO and the Stage Performer REEL, record at 951 x 648 and run the critic. Spend nothing on fal.ai. Stop before the sign-off. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
+    }
+   ]
   }
  ],
  "sessions": [
@@ -37231,8 +37237,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "a5433bea4cebbf685a591aaf87ed6fd3ed04d8ec",
- "synced_at": "2026-12-11T20:17:18+00:00",
+ "synced": "e7b2768950501ce0b47968a16690badf36e8c9ed",
+ "synced_at": "2026-12-11T20:23:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
