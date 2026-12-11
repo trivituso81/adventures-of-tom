@@ -30011,7 +30011,7 @@
    "id": "c-hipkf1",
    "tag": "hipkf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Hip-Hop Isolation Pop (hip) keyframes and bridge quote",
@@ -30019,7 +30019,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: Tom sent hip.zip (four Gemini keyframes) at 12-11 10:49 and approved repo access; prepping hip-A, hip-B, hip-C and hip-Copen free, then writing the four bridges and their fal quote. Nothing is spent.",
+   "next": "hipkf1 shipped: hip-A, hip-B, hip-C and hip-Copen prepped free (piccheck PASS), mouth-only Copen composite (0 changed outside), four bridges quoted at $0.2944 (worst case $0.5184). Nothing spent. Waits on t-hipbridge-go.",
    "prompt": {
     "what": "Preps Grace's Hip-Hop Isolation Pop (hip, Stage Performer Skill 2, 5.0 s) keyframes and writes the bridge plan with a cost quote; no fal spend.",
     "before": [
@@ -30033,11 +30033,75 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 10:49) sent hip.zip (four raw Gemini keyframes) and approved repo access, asking for free prep (resize, grey snap, alignment, mouth-only Copen composite, piccheck) and a bridge plan on fal H3 Max with a quote, no spend. New card (no earlier card covers hip). Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "hipkf1: the four Gemini files were matched by what they show (A elbows down and fists, B arms out, C stomp closed mouth, Copen stomp open mouth). Raw files match the raw anchor to within 1 px; each got the anchor's own scale 0.987 and shift +7, +9, residual 0 (B: 1 px up; C and Copen feet row only). piccheck PASS on all four, re-run reproduces them byte for byte. Copen pasted mouth only (1,860 px hull, 1,801 px changed, 0 outside). Quote $0.2944 exact (worst case $0.5184). $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as hipkf1: Grace's Hip-Hop Isolation Pop keyframes prepped and four bridges quoted, nothing spent"
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for: Keyframes for Grace Stage Performer Move 3: Hip-Hop Isolation Pop (hip, Skill 2, 5.0 s, 0 props)\""
+   },
+   "done": "2026-12-11",
+   "after": "t-hipbridge-go"
+  },
+  {
+   "id": "t-hipbridge-go",
+   "title": "Hip-Hop Isolation Pop: spend $0.29 on 4 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet in chat (claude/studio/hip-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/hip-A.png, hip-B.png, hip-C.png, hip-Copen.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each, 0.92 s): 4 bridges $0.0736 each = $0.2944 (worst case $0.5184 if billed on delivered length). Flags: hip-A is a mild pop (slight knee bend, fists out at hip height); bridge 3 is the stomp and must stay on her spot, and if the model steps forward or breaks it Claude stops with no second seed; bridge 4 plays slower than its clip (0.77x). The performer idle still (gpf-idle.png) is the standing frame of bridges 1 and 4. Nothing is spent until you tap Go. Claude's card c-hipkf2 waits on this card. Plan: claude/studio/hip-bridges.json.",
+   "choices": [
+    "Go: 4 bridges, up to $0.52 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the four bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-hipkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf1."
+    }
+   ]
+  },
+  {
+   "id": "c-hipkf2",
+   "tag": "hipkf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Hip-Hop Isolation Pop bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-hipbridge-go (Tom's Go on $0.29, up to $0.52). Then runs the four bridges once each and returns the raw clips.",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Takes Grace's Hip-Hop Isolation Pop (hip, Skill 2) from the priced bridges to the made raw bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-hipbridge-go (up to $0.52), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/hip-bridges.json and the fse and jhc runs, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Hip-Hop Isolation Pop (hip) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ (hip-A, hip-B, hip-C, hip-Copen, gpf-idle) and its four bridges are quoted in claude/studio/hip-bridges.json; read it and claude/studio/hip-keyframes-prep.md, then continue from Tom's Go on t-hipbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/fse-bridges-plan.md (the pattern for the run). Your first push is the commit board: start c-hipkf2. Run the four bridges once each on minimax/h3-max/image-to-video with the exact inputs in hip-bridges.json, book each cost with python3 tools/polish/spend.py add hip_hop_isolation_pop ..., stop with no retry and no second seed if bridge 3 breaks the stomp (steps forward off her spot, turns her to face the camera, lifts the near foot, an extra limb), and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {
