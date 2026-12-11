@@ -1,3 +1,4 @@
+## board-bgtresend (2026-12-11): Tom re-sent the bgt keyframes; prep reproduces the committed files byte for byte, quote unchanged at $0.2976, docs and board only
 ## fsekf2 (2026-12-11): Grace Five-Six-Seven-Eight! four raw bridges made once each, $0.28 booked ($0.2944 list), waiting on Tom's look
 
 Card c-fsekf2. Tom (10:27) said Go on t-fsebridge-go. minimax/h3-max/image-to-video, 768P, seed 1, 0.92 s, four requests once each, gpf-idle.png as the standing endpoint of bridges 1 and 4. Delivered 768x1344, 22 frames at 24 fps. No retry, no second seed, no Bria. Bridge 2: the clap does not fill the clip (palms meet at 0.21 s), so the free bake trim is frames 0 to 5. Files and the frame-by-frame look: claude/studio/fse-bridges-plan.md "Run 1 result". Raw clips in art/raw/clips/. Docs, art/raw and the board only; the full game test was skipped under the Battle Guide rule.

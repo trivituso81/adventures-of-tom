@@ -55,3 +55,7 @@ All four corners of every picture read exactly (128, 128, 128). Side by side wit
 * bgt-A and bgt-B: one glue gun in both hands, both frames; A holds it at the chest, B swung lower and nearer with the body leaning more.
 * The leggings show a faint pixel stair-step at the edge in the source pictures (the same in gca-idle). Not touched.
 * A has a serious mouth and B a smile, so bridge 2 changes her face as well as the arc.
+
+## Re-sent zip (2026-12-11 10:32, fce44f27-bgt2.zip)
+
+Tom sent the same four Gemini JPEGs again (names (3), (4), (5) and (1), same sizes). The same prep gave PNGs with 0 differing pixels against the committed bgt-A, bgt-B, bgt-Bopen and bgt-prop-glue, the same alignment (shift +6, -5, height 756), the same mouth-only result (0 changed pixels outside the hull) and the same piccheck verdicts. Nothing was re-committed. fal spend $0.00; the price of the three bridges re-read from fal's estimate: $0.0736 + $0.112 + $0.112 = $0.2976 (exact, list price).

@@ -27854,6 +27854,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by bgtkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom re-sent the bgt keyframes (zip fce44f27-bgt2). Prepped again: all four PNGs are byte-identical to the ones committed in bgtkf1, piccheck the same, fal estimate re-read at $0.2976 (exact). Nothing new to commit; still waiting on Tom's go."
     }
    ]
   },
