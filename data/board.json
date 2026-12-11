@@ -24347,7 +24347,7 @@
    "id": "c-rosekf3",
    "tag": "rosekf3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Rose: phc Bria matte, wiring, candy idle video",
@@ -24371,6 +24371,10 @@
     {
      "d": "2026-12-10",
      "t": "Created by rosekf3a."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf3a: Rose's four phc bridges made once each ($0.2944), wave picture still clipped"
     }
    ],
    "after": "t-phc-qa"
@@ -28413,8 +28417,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "c3ec3e12527b4e9248d3f3a56295d2cd93330a8e",
- "synced_at": "2026-12-11T06:30:52+00:00",
+ "synced": "a605ed82f18dfa8ae66633909fb580063a446952",
+ "synced_at": "2026-12-11T06:33:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
