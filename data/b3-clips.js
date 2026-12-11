@@ -9,9 +9,12 @@
 // throw, give) plays their give video, a dodge slides their idle video, a knock-out whose video is not loaded yet holds the deepest wince
 // of their hit video, dimmed, with stars; everything else is the idle, guard or victory video. Until a video is loaded they are not drawn at all.
 const B3_VIDEO_ONLY=['tom','grace','rose','deedee'];
-// gbfopenc (Tom 2026-12-11, card c-gbfopen): a Vibe may have its own idle loop, so a move that starts and ends in that Vibe's outfit meets the idle with no outfit pop. Vibe id (the unit's main Vibe) to the idle clip id.
-// Only the idle state; hit, run, guard, knock-out and victory stay as the owner's body specs say until that Vibe has its own videos for them.
-const B3C_VIBE_IDLE={grace_craft:'grace_ca_idle'};
+// gbfopenc, stdanim3 (Tom 2026-12-11, cards c-gbfopen, c-stdanim3): a Vibe may have its own clip for a body state, so a move that starts and ends in that Vibe's outfit meets the idle with no outfit pop.
+// Vibe id (the unit's main Vibe) to {state: clip id}. A state not listed keeps the owner's body spec clip (data/moves/body-<owner>-<state>.json). Grace's Craft Artist has only its idle; Tom's Frequent Flier and Star Baker
+// have the 13 standard clips of the Animation Studio (idle, guard, guardidle, hit, dodge, ko, run, give, cast; runstart and tired are baked and not wired; victory and levelup stay Tom's own).
+const B3C_VIBE_STATE={grace_craft:{idle:'grace_ca_idle'},
+  tom_flier:{idle:'tom_ff_std_idle',guard:'tom_ff_std_guard',guardidle:'tom_ff_std_guardidle',hit:'tom_ff_std_hit',dodge:'tom_ff_std_dodge',ko:'tom_ff_std_ko',run:'tom_ff_std_run',give:'tom_ff_std_give',cast:'tom_ff_std_cast'},
+  tom_baker:{idle:'tom_sb_std_idle',guard:'tom_sb_std_guard',guardidle:'tom_sb_std_guardidle',hit:'tom_sb_std_hit',dodge:'tom_sb_std_dodge',ko:'tom_sb_std_ko',run:'tom_sb_std_run',give:'tom_sb_std_give',cast:'tom_sb_std_cast'}};
 // levelup1 (Tom 2026-12-05 22:39: "each character who levels up will perform a level up animation while their level up music plays"): `levelup` is a standard body state beside victory,
 // body:<owner>:levelup, played once on the battle screen while the victory card runs its level-up sequence (engine/feel.js b7ShowCard, engine/b3-play.js b3LvBegin). The states, in the order the Battle Guide lists them:
 // levelupswap1: the family members whose new proud-stance victory video is not baked yet; their victory state shows their levelup clip (engine/b3-clips.js b3cVictoryFallback). Remove an id when that person's victory is baked; delete this list with the fallback when it is empty.

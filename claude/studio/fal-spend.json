@@ -2481,6 +2481,246 @@
    "what": "bridge njb2 retry t2",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T17:05Z",
+   "move": "std_tom_ff",
+   "usd": 0.0736,
+   "what": "clip runab t2 retake (seed 2, torso locked 3/4)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:05Z",
+   "move": "std_tom_ff",
+   "usd": 0.0736,
+   "what": "clip runba t2 retake (seed 2, torso locked 3/4)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:05Z",
+   "move": "std_tom_baker",
+   "usd": 0.0736,
+   "what": "clip runab t2 retake (seed 2, torso locked 3/4)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:05Z",
+   "move": "std_tom_baker",
+   "usd": 0.0736,
+   "what": "clip runba t2 retake (seed 2, torso locked 3/4)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.23,
+   "what": "Bria matte cast (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.13,
+   "what": "Bria matte dodge (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.23,
+   "what": "Bria matte give (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.23,
+   "what": "Bria matte guard (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.62,
+   "what": "Bria matte guardidle (4.459 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.13,
+   "what": "Bria matte hit (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.62,
+   "what": "Bria matte idle (4.459 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.23,
+   "what": "Bria matte ko1 (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.23,
+   "what": "Bria matte ko2 (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.13,
+   "what": "Bria matte runab (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.13,
+   "what": "Bria matte runba (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.13,
+   "what": "Bria matte runstart (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_baker",
+   "usd": 0.62,
+   "what": "Bria matte tired (4.459 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.23,
+   "what": "Bria matte cast (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.13,
+   "what": "Bria matte dodge (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.23,
+   "what": "Bria matte give (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.23,
+   "what": "Bria matte guard (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.62,
+   "what": "Bria matte guardidle (4.459 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.13,
+   "what": "Bria matte hit (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.62,
+   "what": "Bria matte idle (4.459 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.23,
+   "what": "Bria matte ko1 (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.23,
+   "what": "Bria matte ko2 (1.625 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.13,
+   "what": "Bria matte runab (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.13,
+   "what": "Bria matte runba (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.13,
+   "what": "Bria matte runstart (0.917 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:08Z",
+   "move": "std_tom_ff",
+   "usd": 0.62,
+   "what": "Bria matte tired (4.459 s delivered x $0.14)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
   }
  ]
 }

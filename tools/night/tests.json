@@ -1606,6 +1606,12 @@
    "minutes": 1
   },
   {
+   "id": "stdanim3_test",
+   "cmd": "python3 -I tools/stdanim3_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
    "id": "guardwin_test",
    "cmd": "python3 -I tools/guardwin_test.py",
    "group": "g5",
@@ -2185,7 +2191,7 @@
    "group": "g3",
    "minutes": 2
   },
- {
+  {
    "id": "polish_tom_answers_test",
    "cmd": "python3 -I tools/polish/tom_answers_test.py",
    "group": "g3",

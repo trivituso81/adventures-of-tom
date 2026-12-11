@@ -26618,7 +26618,7 @@
   {
    "id": "t-stdanim-ffsb-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "std-shared",
@@ -26645,8 +26645,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim2f (card c-stdanim2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by stdanim3 under Tom's 09:04 directive: \"Do NOT wait for manual board taps. Update t-stdanim-ffsb-qa and c-stdanim3 yourself\". Run clips retaken, all four cleared the torso gate, Bria run on 26 clips."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Tom (09:04): \"Do NOT wait for manual board taps.\" Retake the 4 run clips (seed 2), gate, Bria on the 22 clean clips plus passing retakes, bake and wire, cap about $7.60."
   },
   {
    "id": "c-stdanim3",
@@ -26657,7 +26663,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's Frequent Flier and Star Baker clips: matte and wire",
-   "next": "Waits on Tom's answer to t-stdanim-ffsb-qa. Then: Bria matting of the approved raw clips, cut-outs, bake and wire.",
+   "next": "Shipped as stdanim3: 4 run clips retaken (all 4 pass the torso gate), 26 Bria mattes, both Vibes baked (13 clips each, 11 wired as states) and wired in Battle 3 per Vibe. Tom looks in Battle Lab (t-stdanim-ffsb-look).",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -26670,7 +26676,7 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim3 and t-stdanim-ffsb-qa in data/board.json. Matte only the clips Tom's answer allows, with bria/video/background-removal through the fal connector, once each, log every request with tools/polish/spend.py, look at the real frames, then cut, bake and wire per the Animation Studio. Never run fal image generation. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end",
+   "after": "t-stdanim-ffsb-look",
    "history": [
     {
      "d": "2026-12-11",
@@ -26695,6 +26701,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim3d: Rose Cozy matte blocked, fal balance is out of credits, $0.00 spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim3 shipped: retakes $0.2944 (requested-length price), Bria $7.304 (26 clips, 52.17 s delivered at $0.14), total $7.598; each Tom Vibe is at $5.57 on the ledger, over the $2 alert."
     }
    ]
   },
@@ -28313,6 +28323,26 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-ffsb-look",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "std-shared",
+   "title": "Look at Frequent Flier and Star Baker battle states",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Open Battle Lab > SOLO > Tom > Frequent Flier, then again for Star Baker (Gamer keeps the old clips). In the fight watch: the idle, tap Guard (rise, hold, drop), take a hit, a dodge, run to a foe on a move, a give or cast ability, and a knock-out (he should sit on his shadow). Look for size pops between the idle and the states, and grey blotches or halos around him. Tap All good, or Something is wrong and say what.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by stdanim3 (card c-stdanim3): the one look-and-feel check for both Tom Vibes; every yes or no fact is tested by tools/stdanim3_test.py."
+    }
+   ]
   }
  ],
  "sessions": [
