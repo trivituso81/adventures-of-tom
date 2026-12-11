@@ -27234,13 +27234,17 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as scbkf3a: Sticker-Book Collage Bomb: Bria matte quoted, trims cut, nothing run"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started on Tom's Go (12-11 09:02): matte, bake, wire."
     }
    ]
   },
   {
    "id": "t-scbmatte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-grace-1",
@@ -27263,8 +27267,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by scbkf3a."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: Go."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Go: trimmed clips and 4 stills, up to $0.30 (Recommended)",
+   "note": "Tom (12-11 09:02): Go. Matte the four trimmed bridges and four stills within $0.30; keep 768x1344 through the matte, lock scb-Copen's outer alpha to scb-C, check slippers, cream pages and the white googly prop for grey halo or missing alpha before baking and wiring."
   },
   {
    "id": "t-svc-voice-gen",
