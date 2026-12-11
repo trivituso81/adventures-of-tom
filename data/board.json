@@ -22838,6 +22838,29 @@
    ],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-kfptb6",
+   "tag": "kfptb6",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Pastry-Torch Creme Brulee round 5, two timing fixes (free)",
+   "next": "Done: Pastry-Torch Creme Brulee round 5, two timing fixes (free)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as kfptb6. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -26850,8 +26873,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "74c4f3ea8ee8e6b7ca7445cdc922acd9a9f63251",
- "synced_at": "2026-12-11T01:21:21+00:00",
+ "synced": "1be08506ad7729ab76206e169e68f54d98b56a6d",
+ "synced_at": "2026-12-11T01:23:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
