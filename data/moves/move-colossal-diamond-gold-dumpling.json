@@ -1,23 +1,262 @@
 {
  "v": 1,
  "id": "move:colossal_diamond_gold_dumpling",
- "rev": 4,
+ "rev": 7,
  "live": {
-  "body": {
-   "clip": "pf_grace_sc_cap",
-   "motion": "give"
-  },
   "timing": {
    "noHit": true,
-   "impactMs": 3400,
-   "shake": 5,
-   "approach": "stay"
+   "contact": {
+    "step": "land"
+   },
+   "budget": 10.0
   },
-  "effects": [
-   {
-    "fx": "setpiece_diamond_gold_dumpling"
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 10.0,
+   "parts": [
+    {
+     "id": "lift",
+     "clip": "grace_gss_lift",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5212,
+     "action": "Standing pose to gss-A: she lifts the golden dumpling from her hip to her chest in both hands (bridge gss1, pictures 0 to 9 of 22; the still tail after 0.42 s is cut)."
+    },
+    {
+     "id": "held",
+     "clip": "grace_gss_held",
+     "budget": 2.7,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Only two in the whole world. Be GENTLE.",
+      "sec": 2.4,
+      "hold": 2.7,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.2,
+        0.55
+       ],
+       [
+        0.62,
+        0.85
+       ],
+       [
+        0.92,
+        1.18
+       ],
+       [
+        1.24,
+        1.52
+       ],
+       [
+        1.58,
+        1.95
+       ],
+       [
+        2.15,
+        2.3
+       ],
+       [
+        2.36,
+        2.6
+       ]
+      ]
+     },
+     "action": "gss-A held, the golden dumpling at her chest in both hands, a proud smile: Only two in the whole world. Be GENTLE. from 1.0 s for 2.4 s on the gss-A / gss-Aopen mouth swap, ending closed."
+    },
+    {
+     "id": "squeeze",
+     "clip": "grace_gss_squeeze",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.5283,
+     "action": "gss-A to gss-B: both thumbs press the golden dumpling at her chest (bridge gss2, all 22 pictures)."
+    },
+    {
+     "id": "hold",
+     "clip": "grace_gss_hold",
+     "budget": 2.2,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.3409,
+     "action": "The squeeze held: gss2's last picture, thumbs pressed into the dumpling, 4.1 to 6.3 s while the game's golden copy flies to the chosen member."
+    },
+    {
+     "id": "cheek",
+     "clip": "grace_gss_cheek",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5357,
+     "action": "gss-B to gss-C: she lifts the dumpling to her cheek and tilts her head onto it (bridge gss3, pictures 0 to 8 of 22; the still tail after 0.38 s is cut)."
+    },
+    {
+     "id": "hug",
+     "clip": "grace_gss_hug",
+     "budget": 1.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.3387,
+     "action": "The cheek hug held: gss3's last picture, 7.0 to 8.6 s, while the chosen member's glow plays."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_gss_lower",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0121,
+     "action": "gss-C to standing: the dumpling goes down behind her hip, the arms come down and she stands (bridge gss4, pictures 0 to 33 of 39; the idle tail is cut)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false
+   },
+   "stage": {
+    "anchors": {
+     "squeeze": [
+      10.9,
+      51.0
+     ]
+    },
+    "objects": {
+     "grace/gss_dumpling": {
+      "name": "the golden light-copy of the dumpling",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.8,
+       "ar": 1.07
+      },
+      "entry": "stage-grace-gss_dumpling",
+      "words": "Tom's gss-prop-dumpling.png: the Ultra-Rare golden squishy dumpling, flown over the family as a glowing copy of itself"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "dim",
+      "amount": 0.65,
+      "in": 0.3,
+      "solo": true
+     },
+     {
+      "at": 0.0,
+      "do": "spot",
+      "amount": 0.95,
+      "in": 0.3,
+      "rgb": "255,214,120"
+     },
+     {
+      "at": 0.7,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 1.0,
+      "do": "say",
+      "kind": "colossal_diamond_gold_dumpling"
+     },
+     {
+      "at": 3.7,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 4.0,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "squeeze",
+      "h": 0.34,
+      "dur": 0.3,
+      "tint": "#ffe38a"
+     },
+     {
+      "id": "rise",
+      "at": 4.0,
+      "do": "fly",
+      "asset": "grace/gss_dumpling",
+      "from": "squeeze",
+      "to": "target",
+      "arc": 130,
+      "spin": 0,
+      "dur": 2.0,
+      "grow": [
+       0.5,
+       1.0
+      ],
+      "blend": "add"
+     },
+     {
+      "at": 4.05,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "land",
+      "at": 6.0,
+      "do": "glow",
+      "on": "target",
+      "color": "#ffd24a",
+      "dur": 1.5
+     },
+     {
+      "at": 6.0,
+      "do": "pop",
+      "asset": "grace/gss_dumpling",
+      "on": "target",
+      "hold": 0.5,
+      "squish": true
+     },
+     {
+      "at": 6.0,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.5,
+      "tint": "#ffd25a"
+     },
+     {
+      "at": 6.0,
+      "do": "hop",
+      "on": "target",
+      "px": 14,
+      "dur": 0.3
+     },
+     {
+      "at": 6.0,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 9.6,
+      "do": "dim",
+      "amount": 0,
+      "in": 0.4
+     },
+     {
+      "at": 9.6,
+      "do": "spot",
+      "amount": 0,
+      "out": 0.4
+     }
+    ]
    }
-  ]
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": {
@@ -50,6 +289,27 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T06:10:00Z",
+   "by": "claude",
+   "what": "gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
+   "build": "gracekf2d"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T06:10:00Z",
+   "by": "claude",
+   "what": "gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
+   "build": "gracekf2d"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T06:10:00Z",
+   "by": "claude",
+   "what": "gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
+   "build": "gracekf2d"
   }
  ]
 }

@@ -100,3 +100,9 @@ Free bake trims from Tom (applied after the matte, no new generation):
 - Bridge 3 (window 6.3 to 7.0 s): keep about the first 0.38 s so the cheek-hug lift paces across the 0.7 s window instead of snapping early and freezing. The motion is in pictures 0 to 6.
 - Bridge 4 (window 8.6 to 10.0 s): trim about 0.225 s off the static idle tail (she settles on idle by about 1.17 s) so it fills 1.4 s at 1.0x.
 - Decision (mine): the 7.0 to 8.6 s hold is the last matted picture of bridge 3 (no extra still); the trimmed lengths are what is matted, which saves $0.06. If the bake needs more length than a trim keeps, the whole clip is inside the $0.28 cap.
+
+## gracekf2d: matte, bake, wiring and recording (2026-12-10 22:10)
+- Bria run (Tom's Go, cap $0.28): four trimmed clips (10, 22, 9, 34 pictures) and three stills, $0.2103 booked in fal-spend.json (gss move total about $0.56). Edges clean.
+- Bake: tools/clip-bake/gss_bake.py. Seams 0.989, 0.990, 0.996, 0.975 (bridge 3 end to bridge 4 start, the trim has not reached the gss-C pose), 0.992. Squeeze anchor [10.9, 51.0] rows.
+- Wiring: tools/polish/gss_wire.py. Parts lift 0.8, held 2.7 (line 1.0 s to 3.4 s), squeeze 0.6, hold 2.2, cheek 0.7, hug 1.6, lower 1.4 = 10.0 s.
+- Recording at 951x648: round 1 flagged the copy leaving the top bar; round 2 critic: nothing 7 or more (L2 3, L7 3, L8 3, L13 2; mouth not judged from frames); round 3 copy enlarged to 0.8 and arc 130, stays in view. Not yet fixed (free, Tom's call): no contact burst or camera push on the landing, Grace holds one pose 6.3 to 9 s as ordered, no monster reaction (the move has no damage).

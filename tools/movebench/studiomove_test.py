@@ -79,6 +79,16 @@ MOVES = {
         'clips': [('grace_nsp_reach', 11, 458), ('grace_nsp_stretch', 22, 917), ('grace_nsp_gather', 21, 875), ('grace_nsp_beat', 1, 42), ('grace_nsp_held', 2, 83), ('grace_nsp_lower', 22, 917)],
         'lip': ['grace_nsp_held'], 'idle_loop': True,
     },
+    'colossal_diamond_gold_dumpling': {   # gracekf2d: Grace's Ultra-Rare Golden Squishy Share (Squishy Collector Capstone, 10.0 s after the 1.5 s banner), Tom's keyframe bridges gss1 to gss4 and the stills gss-A, gss-Aopen; bridges trimmed to 0.42, 0.917, 0.38 and 1.417 s; two held clips (4.1 to 6.3 s, 7.0 to 8.6 s) are one picture repeated
+        'file': 'move-colossal-diamond-gold-dumpling.json', 'sec': 10.0, 'banner': 1.5, 'who': 'grace', 'idle': 'grace_idle', 'line': ('colossal_diamond_gold_dumpling', 'Only two in the whole world. Be GENTLE.', 1.0),
+        'order': [('lift', 'grace_gss_lift'), ('held', 'grace_gss_held'), ('squeeze', 'grace_gss_squeeze'), ('hold', 'grace_gss_hold'), ('cheek', 'grace_gss_cheek'), ('hug', 'grace_gss_hug'), ('lower', 'grace_gss_lower')],
+        'starts': [('gss lift', 0.0), ('gss held', 0.8), ('gss squeeze', 3.5), ('gss hold', 4.1), ('gss cheek', 6.3), ('gss hug', 7.0), ('gss lower', 8.6)],
+        'hits': [], 'flashes': [], 'stepouts': [], 'fly': [4.0],
+        'seams': [('lift end to the held A', 'grace_gss_lift', -1, 'grace_gss_held', 0), ('held to the squeeze start', 'grace_gss_held', 0, 'grace_gss_squeeze', 0), ('squeeze end to the hold', 'grace_gss_squeeze', -1, 'grace_gss_hold', 0),
+                  ('hold to the cheek start', 'grace_gss_hold', -1, 'grace_gss_cheek', 0), ('cheek end to the hug', 'grace_gss_cheek', -1, 'grace_gss_hug', 0), ('hug to the lower start', 'grace_gss_hug', -1, 'grace_gss_lower', 0)],
+        'clips': [('grace_gss_lift', 10, 417), ('grace_gss_held', 2, 83), ('grace_gss_squeeze', 22, 917), ('grace_gss_hold', 18, 750), ('grace_gss_cheek', 9, 375), ('grace_gss_hug', 13, 542), ('grace_gss_lower', 34, 1417)],
+        'lip': ['grace_gss_held'], 'idle_loop': True,
+    },
     'crunchy_sugar_cube_pop': {   # gracekf3a: Grace's Crunchy Sugar-Cube Pop (Squishy Collector Skill 3, 7.0 s), Tom's keyframe bridges csp1, csp2 (the 12-picture trim, also played backward for the pullback), csp3 and the stills csp-C, csp-Copen; the punch's last picture is held 1.1 to 2.2 s as its own 9-picture clip (Tom 12-10 20:55; a pad stops at 0.5 s)
         'file': 'move-crunchy-sugar-cube-pop.json', 'sec': 7.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('crunchy_sugar_cube_pop', 'Crunchy ones are the BEST.', 3.1),
         'order': [('lift', 'grace_csp_lift'), ('punch', 'grace_csp_punch'), ('hit', 'grace_csp_hit'), ('pull', 'grace_csp_punch'), ('talk', 'grace_csp_held'), ('lower', 'grace_csp_lower')],
@@ -141,13 +151,14 @@ for p in parts:
     if 'speed' in p and not p.get('cut'):
         pp = [q for q in P if q['id'] == p['id']][0]
         check('S2 %s at %.2fx shows %.0f pictures a second (8 or more) and is not over 4 times' % (p['id'], p['speed'], pp['pps']), p['speed'] <= 4 and pp['pps'] >= 8, (p['speed'], pp['pps']))
-segs = [(s['label'], s['a'] - TICK) for s in g['video']]
+OFF = M.get('banner', 0)   # gracekf2d: a Capstone's timeline starts after the engine's 1.5 s banner
+segs = [(s['label'], s['a'] - TICK - OFF) for s in g['video']]
 for lab, want in M['starts']:
     s = [x for x in segs if x[0].endswith(lab)]
     check('S3 %s starts at %.2f s (is %s)' % (lab, want, ['%.3f' % x[1] for x in s]), s and abs(s[0][1] - want) <= .04, segs)
 hits = sorted(set(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'))   # a row move hits each monster on the same beat
 check('S3 the hits at %s s and none before' % M['hits'], len(hits) == len(M['hits']) and all(abs(a - b) <= .05 for a, b in zip(hits, M['hits'])), g['beats'])
-SS = [(s['do'], round(s['t'] - TICK, 2)) for s in g['stage']]
+SS = [(s['do'], round(s['t'] - TICK - OFF, 2)) for s in g['stage']]
 kind, text, at = M['line']
 check('S3 the line is said at %.2f s' % at, any(d == 'say' and abs(b - at) <= .05 for d, b in SS), SS)
 if M.get('line2'):
