@@ -22312,7 +22312,7 @@
    "id": "c-deedeebrief1",
    "tag": "deedeebrief1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Deedee keyframe brief and her grey anchor",
@@ -22334,8 +22334,16 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 19:31, in chat): \"now make a prompt so i can do this process for deedee\". Made by the rosebrief1 chat as a board-only push. Deedee has no move clips of Tom's in art/raw/clips today (only her standard poses), so all 18 moves are likely briefed; the session checks."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 19:35, in chat): pasted the card prompt. Session started; no session link in context, so chat.url is blank."
     }
-   ]
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"Make Deedee's keyframe brief, the same way the Grace and Rose ones were made\""
+   }
   },
   {
    "id": "b-board-deedeebrief",
