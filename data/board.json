@@ -22332,7 +22332,7 @@
    "id": "c-deedeebrief1",
    "tag": "deedeebrief1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Deedee keyframe brief and her grey anchor",
@@ -22362,13 +22362,18 @@
     {
      "d": "2026-12-10",
      "t": "Shipped deedeebrief1: brief and anchor on main; none of her 18 moves is kept (her own videos are standard poses only); four old generated videos (windex, wet floor, scrub, the Power-Washer draft) are retired by the set. Decided: no Vibe outfits, her near hand is the earring-side hand (silver hoop on the near ear, nothing on her wrists), the alcohol swab comes from her trouser pocket. New cards t-keyframes-deedee and c-deedeekf1."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as deedeebrief1: Deedee's keyframe brief for all 18 battle moves, and her grey anchor picture"
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"Make Deedee's keyframe brief, the same way the Grace and Rose ones were made\""
    },
-   "after": "t-keyframes-deedee"
+   "after": "t-keyframes-deedee",
+   "done": "2026-12-10"
   },
   {
    "id": "t-keyframes-deedee",
@@ -26578,8 +26583,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "fcd09993f36cec21a2f27466bdb0be2292d2827d",
- "synced_at": "2026-12-11T03:44:50+00:00",
+ "synced": "737f11739db1d437c8bf0b3b287df1e9683ab55b",
+ "synced_at": "2026-12-11T03:53:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
