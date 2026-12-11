@@ -3161,6 +3161,38 @@
    "what": "bridge bgt2 retry t3, 1.4 s, prompt-only",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T18:27Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.05,
+   "what": "Bria video matte mpm bridge 1 (0.917 s x 0.05 list)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:27Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.05,
+   "what": "Bria video matte mpm bridge 3 (0.917 s x 0.05 list)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:27Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.08,
+   "what": "Bria video matte mpm bridge 4 (1.625 s x 0.05 list)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:27Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.14,
+   "what": "Bria still cut-outs mpm-A, Aopen, mid2, B, C, easel, portrait, glitterblast (8 x 0.018)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 8
   }
  ]
 }

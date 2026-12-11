@@ -119,3 +119,22 @@ Prices read from fal (`get_pricing`, 12-11; the estimator does not cover these t
 Worst case if each clip is billed as whole seconds (1 + 1 + 2 s): $0.2000 + $0.1440 = $0.3440. Cap to approve: $0.35. Move total after the matte: $0.53 + $0.32 = about $0.85 (at most $0.88), under the $2 alert. One pass each, no retry; a matte that fails its check is a Tom card, not a second try.
 
 Not bought: any bridge 2 matte, any retry, any image generation (Gemini made every picture). After a Go: matte, bake, wire (banner 1.5 s, easel from 0.3 s, line with the A/Aopen swap 0.8 to 2.8 s, painting 2.9 to 5.0 s from the stills, canvas swap to the portrait at 5.4 s, "Ta-da!" at 5.5 s, glitterblast at 5.8 s, easel gone by 9.0 s), then test and record.
+
+
+## Built (mpmkf4, 2026-12-11)
+
+Tom's Go (10:25, t-mpmbria-go): up to $0.35. One Bria pass each, all 11 jobs accepted and completed, none retried.
+
+| Job | Request id | Booked |
+| --- | --- | --- |
+| Video matte bridge 1 (0.917 s) | 01a2665b-7a05-7593-8e9f-0b507a7d70db | $0.0459 |
+| Video matte bridge 3 (0.917 s) | 01a2665b-7abb-73a2-a907-569a63eaff0b | $0.0459 |
+| Video matte bridge 4 (1.625 s) | 01a2665b-7aae-7472-94dc-a517c9e9dd5a | $0.0813 |
+| Eight still cut-outs (A, Aopen, mid2, B, C, easel, portrait, glitterblast) | 01a2665b-7a9b..., 7aa7..., 7ab0..., 7af7..., 7a99..., 7dca..., 7da3..., 7da4... | $0.1440 |
+| **Matte total** | | **$0.3171** (cap $0.35) |
+
+Move total on fal: $0.85 (the bridges $0.5328 plus the matte $0.3171), no $2 alert. Saved under `art/raw/keyframes/grace-craft-artist/bridges/` as `mpm1-stand-A`, `mpm3-B-C`, `mpm4-C-stand` (`.mp4`, `-matte.webm`) and `<still>-cut.png`.
+
+Baked by `tools/clip-bake/mpm_bake.py`, wired by `tools/polish/mpm_wire.py` (six parts, 10.0 s: reach 0.0 to 0.6, hold A with the line from 0.8 s, painting 2.9 to 5.0 s from the mid2 and B stills with no video, close 5.0 to 5.5, Ta-da held 5.5 to 8.6, lower 8.6 to 10.0). Props: the blank easel, the same easel with the portrait fitted over its canvas (the swap at 5.4 s is a cross-fade between the two, so it is clean), the glitter blast. Four paint dabs (game-drawn splash pictures in pink, teal, gold, lilac) land on the canvas at 3.16, 3.69, 4.21 and 4.74 s, the beat each time Grace is on B. The glitter blast flies in from 5.5 s and hits every monster at 5.8 s with a punch, slow motion 0.4x for 0.5 s, shake and glow.
+
+Recorded at 951 x 648, one big monster and the trio, 10.32 s on screen (clock 10.02 s): `tools/shots/polish/masterpiece_portrait_makeover/r3/`. The first recordings showed no Grace: a main-branch engine bug (the `else if(!fm)` that sets the mover's home was swallowed by a comment in `b3gPlan`) that upstream fixed in the meantime; after rebasing onto it she draws.

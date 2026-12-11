@@ -1,20 +1,496 @@
 {
  "v": 1,
  "id": "move:masterpiece_portrait_makeover",
- "rev": 2,
+ "rev": 3,
  "live": {
-  "body": {
-   "motion": "cast"
-  },
   "timing": {
-   "impactMs": 3150,
+   "lift": true,
+   "budget": 10.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 5800,
    "hitStop": 6
   },
-  "effects": [
-   {
-    "fx": "setpiece_giant_easel_portrait"
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 10.0,
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_mpm_reach",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.5283,
+     "action": "Standing pose to A: the brush comes up (bridge 1, all 22 pictures)."
+    },
+    {
+     "id": "holda",
+     "clip": "grace_mpm_holda",
+     "budget": 2.3,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Hold that pose. Perfect. Don't move.",
+      "sec": 2.1,
+      "hold": 2.3,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.2,
+        0.4
+       ],
+       [
+        0.45,
+        0.6
+       ],
+       [
+        0.62,
+        0.9
+       ],
+       [
+        1.0,
+        1.15
+       ],
+       [
+        1.2,
+        1.4
+       ],
+       [
+        1.55,
+        1.75
+       ],
+       [
+        1.8,
+        2.1
+       ]
+      ]
+     },
+     "action": "A held on the mpm-A / mpm-Aopen mouth swap: Hold that pose. Perfect. Don't move. from 0.8 s."
+    },
+    {
+     "id": "paint",
+     "clip": "grace_mpm_paint",
+     "budget": 2.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9524,
+     "action": "Four painting dabs: the mpm-mid2 and mpm-B stills alternate, ending on B at 5.0 s; the game draws the brush strokes on the easel."
+    },
+    {
+     "id": "close",
+     "clip": "grace_mpm_close",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.834,
+     "action": "B to C: the arms swing out for the reveal (bridge 3, all 22 pictures)."
+    },
+    {
+     "id": "heldc",
+     "clip": "grace_mpm_heldc",
+     "budget": 3.1,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Ta-da!",
+      "sec": 0.6,
+      "hold": 3.1,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.0,
+        0.6
+       ]
+      ]
+     },
+     "action": "C held, mouth open as drawn: Ta-da! The glitter blast hits the monsters."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_mpm_lower",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1607,
+     "action": "C to standing: the brush comes down and she stands (bridge 4, all 39 pictures)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     5.8
+    ]
+   },
+   "stage": {
+    "anchors": {},
+    "objects": {
+     "grace/mpm_easel": {
+      "name": "the blank easel",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 1.25,
+       "ar": 0.447
+      },
+      "entry": "stage-grace-mpm_easel",
+      "words": "Tom's Gemini mpm-prop-easel.png: a wooden easel with a blank white canvas"
+     },
+     "grace/mpm_easel_done": {
+      "name": "the easel with the finished portrait",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 1.25,
+       "ar": 0.447
+      },
+      "entry": "stage-grace-mpm_easel_done",
+      "words": "the same easel with Tom's mpm-prop-portrait.png (a teal monster with a pink bow) fitted over its canvas"
+     },
+     "grace/mpm_glitter": {
+      "name": "the glitter blast",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.6,
+       "ar": 1.0
+      },
+      "entry": "stage-grace-mpm_glitter",
+      "words": "Tom's Gemini mpm-prop-glitterblast.png: a pink and silver glitter swirl"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.5
+     },
+     {
+      "at": 0.0,
+      "do": "dim",
+      "amount": 0.5,
+      "in": 0.4
+     },
+     {
+      "at": 0.0,
+      "do": "spot",
+      "radial": true,
+      "amount": 0.8,
+      "rgb": "255,226,150",
+      "cx": 330,
+      "cy": 175,
+      "r": 205,
+      "in": 0.8
+     },
+     {
+      "at": 0.1,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 0.3,
+      "do": "roll",
+      "asset": "grace/mpm_easel",
+      "rest": [
+       0,
+       0
+      ],
+      "front": false,
+      "keys": [
+       {
+        "t": 0,
+        "x": 95.0,
+        "y": 0,
+        "a": 0
+       },
+       {
+        "t": 0.5,
+        "x": 95.0,
+        "y": 0,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 5.1,
+        "x": 95.0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 5.2,
+        "x": 95.0,
+        "y": 0,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 0.8,
+      "do": "say",
+      "kind": "mpm_hold"
+     },
+     {
+      "at": 3.16,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "self_feet",
+      "h": 0.3,
+      "dur": 0.55,
+      "tint": "#ff6fae",
+      "dx": -103.0,
+      "dy": -50.0
+     },
+     {
+      "at": 3.16,
+      "do": "sfx",
+      "sfx": "tap"
+     },
+     {
+      "at": 3.69,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "self_feet",
+      "h": 0.3,
+      "dur": 0.55,
+      "tint": "#5fd4c8",
+      "dx": -88.0,
+      "dy": -56.0
+     },
+     {
+      "at": 3.69,
+      "do": "sfx",
+      "sfx": "tap"
+     },
+     {
+      "at": 4.21,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "self_feet",
+      "h": 0.3,
+      "dur": 0.55,
+      "tint": "#ffd34a",
+      "dx": -99.0,
+      "dy": -70.0
+     },
+     {
+      "at": 4.21,
+      "do": "sfx",
+      "sfx": "tap"
+     },
+     {
+      "at": 4.74,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "self_feet",
+      "h": 0.3,
+      "dur": 0.55,
+      "tint": "#b58cf0",
+      "dx": -89.0,
+      "dy": -65.0
+     },
+     {
+      "at": 4.74,
+      "do": "sfx",
+      "sfx": "tap"
+     },
+     {
+      "at": 5.4,
+      "do": "roll",
+      "asset": "grace/mpm_easel_done",
+      "rest": [
+       0,
+       0
+      ],
+      "front": false,
+      "keys": [
+       {
+        "t": 0,
+        "x": 95.0,
+        "y": 0,
+        "a": 0
+       },
+       {
+        "t": 0.1,
+        "x": 95.0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 3.0,
+        "x": 95.0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 3.6,
+        "x": 95.0,
+        "y": 0,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 5.4,
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": 5.5,
+      "do": "say",
+      "kind": "mpm_tada"
+     },
+     {
+      "at": 5.5,
+      "do": "roll",
+      "asset": "grace/mpm_glitter",
+      "on": "each_target",
+      "front": true,
+      "rest": [
+       0,
+       20
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 330,
+        "y": 0,
+        "a": 0,
+        "sx": 0.5,
+        "sy": 0.5,
+        "rot": 0
+       },
+       {
+        "t": 0.1,
+        "x": 280,
+        "y": 0,
+        "a": 1,
+        "sx": 0.5,
+        "sy": 0.5,
+        "rot": 120
+       },
+       {
+        "t": 0.3,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "sx": 0.9,
+        "sy": 0.9,
+        "rot": 360,
+        "ease": "in"
+       },
+       {
+        "t": 0.8,
+        "x": -10,
+        "y": 0,
+        "a": 1,
+        "sx": 1.9,
+        "sy": 1.9,
+        "rot": 540,
+        "ease": "out"
+       },
+       {
+        "t": 1.3,
+        "x": -10,
+        "y": 0,
+        "a": 0,
+        "sx": 2.4,
+        "sy": 2.4,
+        "rot": 640
+       }
+      ]
+     },
+     {
+      "at": 5.5,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "hit",
+      "at": 5.8,
+      "do": "sfx",
+      "sfx": "fanfare"
+     },
+     {
+      "at": 5.8,
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "foes_body",
+      "hold": 0.5,
+      "out": 0.6,
+      "in": 0.1
+     },
+     {
+      "at": 5.8,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "each_target",
+      "h": 0.6,
+      "dur": 0.5,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 5.8,
+      "do": "shake",
+      "amp": 5,
+      "dur": 0.5,
+      "curve": "rumble"
+     },
+     {
+      "at": 5.8,
+      "do": "glow",
+      "on": "each_target",
+      "color": "#ffd34a",
+      "dur": 0.8
+     },
+     {
+      "at": 5.8,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.86,
+      "sx": 1.08,
+      "dy": 4,
+      "dur": 0.35
+     },
+     {
+      "at": 5.819999999999999,
+      "do": "slow",
+      "rate": 0.4,
+      "sec": 0.5
+     },
+     {
+      "at": 9.6,
+      "do": "takeover",
+      "end": true,
+      "out": 0.35
+     },
+     {
+      "at": 9.6,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.35
+     },
+     {
+      "at": 9.6,
+      "do": "spot",
+      "amount": 0,
+      "in": 0.35
+     }
+    ]
    }
-  ]
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": null,
@@ -30,6 +506,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T11:00:00Z",
+   "by": "claude",
+   "what": "mpmkf4: Masterpiece Portrait Makeover on Tom's keyframes and the three passed bridges (reach 0.0 to 0.6, hold A with the line from 0.8 s, four dabs on the mid2 / B stills 2.9 to 5.0 s with no video, close 5.0 to 5.5, Ta-da at 5.5 s held to 8.6 s, lower 8.6 to 10.0; the easel stands 0.3 to 9.0 s and swaps to the portrait at 5.4 s; the glitter blast hits at 5.8 s)."
   }
  ]
 }
