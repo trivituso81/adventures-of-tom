@@ -27607,7 +27607,7 @@
    "id": "c-bgtkf1",
    "tag": "bgtkf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Bedazzle-Gun Glue Trap keyframes and bridge quote",
@@ -27641,13 +27641,18 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as bgtkf1: Grace's Bedazzle-Gun Glue Trap keyframes prepped and three bridges quoted, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as bgtkf1: Grace's Bedazzle-Gun Glue Trap keyframes prepped and three bridges quoted, nothing spent"
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "@\"/mnt/user-data/uploads/13eee676-bgt.zip\" i approve repo access for"
    },
-   "after": "t-bgtbridge-go"
+   "after": "t-bgtbridge-go",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf8",
@@ -31718,8 +31723,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "802184bbfda386743a7f87123b67ba84c9b7ea62",
- "synced_at": "2026-12-11T17:17:29+00:00",
+ "synced": "153534c3c5027e392cdd8f4269e0edfa253b712d",
+ "synced_at": "2026-12-11T17:21:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
