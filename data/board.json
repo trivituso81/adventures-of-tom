@@ -24723,7 +24723,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf4b: Tom held t-gbfbridge-go (apron outfit). Needs his studio-grace-artist-idle-grey.jpeg re-attached; then prep gca-idle.png, re-check gbf-A, gbf-B, gbf-Bopen against it, lock bridges 1 and 3 to it, quote, repost the Go card. Nothing spent.",
+   "next": "gracekf4c: gca-idle.png prepped (piccheck PASS), gbf poses re-checked against it (B unchanged), bridges 1 and 3 locked to it, quote reposted on t-gbfbridge-go ($0.2208 bridges, optional idle video $0.16). Waits for Tom's Go; nothing spent.",
    "prompt": {
     "what": "Takes Grace's Glitter-Brush Flick (gbf, Basic) from priced bridges to the made, matted, baked and wired 4.0 s move after Tom's Go.",
     "before": [
@@ -24749,6 +24749,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf4b: Tom held the Go card; waiting for the Craft Artist standing anchor (file did not arrive). Nothing spent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf4c: Craft Artist anchor prepped and bridges re-locked, quote reposted, nothing spent"
     }
    ],
    "chat": {
@@ -24759,19 +24763,21 @@
   },
   {
    "id": "t-gbfbridge-go",
-   "title": "Glitter-Brush Flick: spend up to $0.39 on 3 bridges?",
+   "title": "Glitter-Brush Flick: spend up to $0.39 on 3 bridges (or $0.61 with the idle video)?",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
-   "next": "HELD by Tom (23:14): do not run the gbf bridges against studio-grace-idle-grey.png; Craft Artist wears Grace's apron. Waiting for his attached studio-grace-artist-idle-grey.jpeg (it did not arrive in the chat), then Claude preps it as art/raw/keyframes/grace-craft-artist/gca-idle.png, re-locks bridges 1 and 3 to it and reposts this card with the exact quote. Claude's card c-gracekf4 waits on this card. Nothing is spent.",
+   "next": "Held and now re-planned on your Craft Artist picture (gca-idle.png, apron outfit): bridges 1 and 3 start and end on it, and it matches gbf-B's stance. Exact fal quote (minimax/h3-max/image-to-video, 768P, one pass each, seed 1): 3 bridges $0.0736 each = $0.2208 (worst case $0.3888 if billed on delivered length). Separate line item, optional: a 2.0 s Craft Artist idle video from gca-idle.png so her battle idle wears the apron, $0.16 (worst case $0.216); it uses one picture as first and last frame and may barely move, in which case Claude stops and says so. Both together $0.3808 (worst case $0.6048). Every cut-out stays at the full 720x1280 frame so the brush tip is never clipped. Nothing is spent until you tap Go. Claude's card c-gracekf4 waits on this card. Plan: claude/studio/gbf-bridges-plan.md.",
    "choices": [
-    "Go: spend up to $0.39 (Recommended)",
+    "Go: 3 bridges only, up to $0.39 (Recommended)",
+    "Go: 3 bridges and the idle video, up to $0.61",
     "Change it: my note says how"
    ],
    "leads": [
-    "Claude runs the three bridges once, books the real cost, and sends you the raw clips to look at before any Bria quote.",
+    "Claude runs the three bridges once, books the real cost and sends you the raw clips before any Bria quote.",
+    "Claude runs the three bridges and the idle video once each, books the real costs and sends you the raw clips.",
     "Nothing is spent. Claude reads your note and changes the plan first."
    ],
    "blocks": [
@@ -24791,6 +24797,10 @@
     {
      "d": "2026-12-10",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Reposted by gracekf4c with the Craft Artist anchor gca-idle.png and the exact quote: bridges $0.2208, optional idle video $0.16."
     }
    ]
   },

@@ -34,3 +34,18 @@ Pink glitter paint splash with a big central splat and drops and streaks flying 
 ## Seen by eye (`gbf-keyframes-sheet.jpg`: A, B, Bopen, anchor; feet line and anchor centre in red)
 
 A: weight on the back foot, far hand holds a wooden brush with pink glitter bristles up beside her far shoulder, bangle hand on her near hip, one brow raised, closed-lip grin, pupils to the viewer's left. B: far arm out at shoulder height, brush pointing left with the pink bristles at the tip, bangle hand on her hip, pupils to the viewer's left. Notes for Tom's eye, not fixed: in B the lean is slight (the body stays almost upright) and the face reads as a gentle smile with eyes only a little wider than in A, rather than clearly raised brows and a firm smile. The brush tip in B reaches x 29, 29 px from the left edge of the canvas, so a Bria matte or clip box must not crop it.
+
+## gca-idle: the Craft Artist standing anchor (gracekf4c, 2026-12-10 23:2x)
+
+Tom held the Go card because Craft Artist wears Grace's apron, and sent `studio-grace-artist-idle-grey.jpeg` (1530x2720 JPEG, raw background 125 to 127). Prepped the same way: 720x1280 box-filter PNG, border grey within 14 levels snapped to #808080 (corners exact), then shifted only, dx +6, dy -4 (raw top 343, feet row 1099, feet x-centre 363.5, height 757, shoes 251 to 476, head x 361.5). Saved as `art/raw/keyframes/grace-craft-artist/gca-idle.png`. **Not rescaled to 752**: Tom's brief said 752 px, but gbf-A and gbf-B are drawn at 758 and the anchor is the same artwork scale (757); shrinking it 0.7 percent would make the bridge endpoints disagree on size. Feet row 1095 and feet x-centre 369.5 are exact.
+
+| File | Top | Feet row | Height | Feet x-centre | Shoe span | Head x-centre |
+|---|---|---|---|---|---|---|
+| gca-idle | 339 | 1095 | 757 | 369.5 | 257 to 482 | 367.5 |
+| gbf-A | 338 | 1095 | 758 | 384.0 | 251 to 517 | 361.0 |
+| gbf-B | 338 | 1095 | 758 | 369.5 | 257 to 482 | 367.0 |
+| gbf-Bopen | 338 | 1095 | 758 | 369.5 | 257 to 482 | 367.0 |
+
+`piccheck` (`--feet 1095`): gca-idle PASS on ghost, bg and feet. Against gca-idle: gbf-B and gbf-Bopen have the identical shoe span and a head x within 0.5 px, so they sit on the same stance; gbf-A keeps its deliberate wide back-foot stance (feet row exact, head x 6.5 px left, inside the 6 px head rule plus the stance). Outfit: mean colours of the apron, leggings and slippers bands agree within 4 levels across gca-idle, gbf-A and gbf-B, so the clothes no longer change. gbf-A, gbf-B and gbf-Bopen are unchanged (B kept as approved, no redraw). Seen by eye on `gbf-keyframes-sheet.jpg` (now gca-idle, A, B; feet line and centre in red): same hair, apron with brushes and pencil in the pocket, grey t-shirt, dark leggings, white fluffy slippers; her gaze in gca-idle is to the viewer's left like the poses. The bangles show on the near wrist.
+
+Matting rule (Tom): every cut-out of these pictures and of the bridges is kept at the full 720x1280 frame, never cropped to the figure, so the brush tip in gbf-B (29 px from the left edge) is never clipped.

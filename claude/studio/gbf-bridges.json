@@ -7,10 +7,10 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "PLANNED, QUOTED, NOT RUN. Waits for Tom's GO (t-gbfbridge-go). Nothing spent.",
+ "status": "PLANNED, QUOTED, NOT RUN. Bridges 1 and 3 lock to the Craft Artist anchor gca-idle.png. Waits for Tom's GO on t-gbfbridge-go. Nothing spent.",
  "blockers": [],
  "warnings": [
-  "OUTFIT MISMATCH: studio-grace-idle-grey.png shows Grace in a pink floral t-shirt, brown floral leggings and tan sneakers. gbf-A and gbf-B show a dark grey t-shirt, a tan paint-splattered apron with brushes in the pocket, dark grey leggings and white fluffy slippers. Bridges 1 and 3 start and end on the anchor, so her clothes change on screen over 0.6 s and 0.9 s. The brief chose the base anchor on purpose (no Vibe outfits); the apron is not in it. Prompts therefore name only her hair, not her clothes. Tom decides on his Go card whether to accept that, or to supply an apron standing picture and idle video first.",
+  "Matte rule (Tom 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure, so the brush tip in gbf-B (29 px from the left edge) is never clipped.",
   "gbf-A starts with the brush appearing in her far hand: the standing anchor has empty hands at her sides, so the brush has to come into view as the hand lifts. Other moves (nsp, smb) made props fall in from above on bridge 1; if that happens, stop and report, no second seed."
  ],
  "settings": {
@@ -23,7 +23,7 @@
  },
  "price": {
   "per_bridge_usd": 0.0736,
-  "basis": "0.92 s x $0.08 per second at 768P (same endpoint, confidence exact in the earlier fal estimate_cost calls on 2026-12-10)",
+  "basis": "fal estimate_cost on 2026-12-10 23:2x, minimax/h3-max/image-to-video, 3 requests, confidence exact: 0.92 s x $0.08 = $0.0736 each, $0.2208 total, list price before account discounts",
   "total_usd": 0.2208,
   "worst_case_usd": 0.3888,
   "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.1296)",
@@ -95,7 +95,7 @@
     0.0,
     0.6
    ],
-   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "first": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
    "last": "art/raw/keyframes/grace-craft-artist/gbf-A.png",
    "out": "art/raw/clips/gbf-bridge1-stand-A-t1.mp4",
    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. She shifts her weight onto her back foot. Her far hand lifts holding a wooden paintbrush loaded with pink glitter paint and cocks back beside her far shoulder at shoulder height with the bristles pointing up. Her bangle hand goes to her near hip. Her eyes stay open looking forward to the left with a focused, determined grin. The motion ends in that wind-up pose.",
@@ -107,7 +107,7 @@
     "seed": 1,
     "enable_safety_checker": true,
     "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. She shifts her weight onto her back foot. Her far hand lifts holding a wooden paintbrush loaded with pink glitter paint and cocks back beside her far shoulder at shoulder height with the bristles pointing up. Her bangle hand goes to her near hip. Her eyes stay open looking forward to the left with a focused, determined grin. The motion ends in that wind-up pose.",
-    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gbf-A.png>"
    }
   },
@@ -140,7 +140,7 @@
     4.0
    ],
    "first": "art/raw/keyframes/grace-craft-artist/gbf-B.png",
-   "last": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
    "out": "art/raw/clips/gbf-bridge3-B-stand-t1.mp4",
    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning forward with her far arm held out at shoulder height holding a wooden paintbrush, and her bangle hand on her near hip. She straightens upright. Her far arm swings the paintbrush back behind her back, and both arms come down to hang at her sides. Her feet come together and her lips stay closed in a calm smile. The motion ends standing upright with both arms at her sides.",
    "plays": "played once at its window (0.9 s, about 1.0x)",
@@ -152,8 +152,34 @@
     "enable_safety_checker": true,
     "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning forward with her far arm held out at shoulder height holding a wooden paintbrush, and her bangle hand on her near hip. She straightens upright. Her far arm swings the paintbrush back behind her back, and both arms come down to hang at her sides. Her feet come together and her lips stay closed in a calm smile. The motion ends standing upright with both arms at her sides.",
     "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gbf-B.png>",
-    "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>"
    }
   }
- ]
+ ],
+ "anchor": {
+  "file": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+  "note": "Craft Artist standing anchor (apron outfit) from Tom's studio-grace-artist-idle-grey.jpeg: shifted dx +6, dy -4 only, feet row 1095, feet x-centre 369.5, height 757, shoes 257 to 482, same as gbf-B. Replaces studio-grace-idle-grey.png (a different outfit) for this move."
+ },
+ "idle_video_option": {
+  "name": "gca-idle video (separate line item, not part of the 3 bridges)",
+  "endpoint": "minimax/h3-max/image-to-video",
+  "first": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+  "last": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+  "out": "art/raw/clips/grace-craft-artist-idle-t1.mp4",
+  "input": {
+   "duration": 2,
+   "resolution": "768P",
+   "prompt_expansion_mode": "disabled",
+   "seed": 1,
+   "enable_safety_checker": true,
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair stands upright and breathes slowly: her shoulders and chest rise a little and settle once, her hair sways slightly and her eyes blink once. Her feet and hands do not move. The motion ends standing exactly as it began.",
+   "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>",
+   "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>"
+  },
+  "price_usd": 0.16,
+  "worst_case_usd": 0.216,
+  "basis": "fal estimate_cost, confidence exact: 2 s x $0.08 = $0.16; worst case if billed on a delivered length of 2.7 s",
+  "risk": "First and last frame are the same picture, so the model may barely move; a real breath loop usually needs a second picture (the Nara nid-B pattern). Run once; if it stays frozen, stop and say so, no second seed.",
+  "note": "Only so her battle idle wears the apron. Not run unless Tom picks the option with the idle video."
+ }
 }

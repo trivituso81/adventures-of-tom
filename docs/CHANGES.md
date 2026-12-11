@@ -1,3 +1,7 @@
+## gracekf4c (2026-12-10): Grace's Glitter-Brush Flick bridges re-locked to the Craft Artist apron anchor (gca-idle.png), quote reposted, nothing spent
+
+Card c-gracekf4. Tom (23:20) sent studio-grace-artist-idle-grey.jpeg. Prepped as `art/raw/keyframes/grace-craft-artist/gca-idle.png` (720x1280, #808080, shifted dx +6 dy -4 only: feet row 1095, feet x-centre 369.5, height 757 kept to match gbf-A and gbf-B at 758; piccheck PASS). gbf-A, gbf-B and gbf-Bopen unchanged; gbf-B's stance matches it exactly. Bridges 1 and 3 now start and end on it. fal estimate: three bridges $0.2208, optional 2.0 s idle video $0.16. No game file changed.
+
 ## rosekf3d (2026-12-10): phc fixes: steam on the mug, wave from Rose to the monster row, candy idle at half the memory
 
 Card c-rosekf3. Tom (23:17), t-phc-final: Something is wrong. $0 spent.
