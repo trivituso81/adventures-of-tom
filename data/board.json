@@ -22332,7 +22332,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "gbp (Giant Bubble-Gum POP!) is prepped (rosekf1a) and its 4 bridges are quoted at $0.2944 (claude/studio/gbp-bridges-plan.md). Waits for Tom's GO and the candy-outfit standing picture (t-gbp-go). Then: make the 4 raw bridges once each, log them in fal-spend.json, stop for Tom's visual QA, then quote Bria. The other five Rose moves wait for their zips (t-keyframes-rose). Rose's three Basics (lwh, lbp, snb) are briefed too (rosekf1c); each waits for its own zip from t-keyframes-rose.",
+   "next": "gbp: the 4 raw bridges were made once each (rosekf1d, $0.2944 at list price, ledger $0.2944 for the move) and are waiting for Tom's visual QA in chat. No Bria quote and no Bria run until he says so. The other five Rose moves and her three Basics wait for their zips (t-keyframes-rose).",
    "prompt": {
     "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22374,12 +22374,16 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 22:12): GO on gbp bridges, $0.55 stands. Anchor studio-rose-candy-idle-grey.png is already on main and re-prepped from his attached jpeg byte for byte (piccheck PASS), so nothing new to commit. Running the 4 raw bridges once each on fal, then stopping for his visual QA before any Bria quote."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "rosekf1d: the four gbp bridges were run once each on minimax/h3-max/image-to-video (768P, seed 1, expansion off, no retries): art/raw/clips/gbp-bridge1-stand-A-t1.mp4 to gbp-bridge4-C-stand-t1.mp4, 22 frames each at 24 fps. Logged $0.0736 each, $0.2944 total, inside Tom's $0.55 approval. Stopped for Tom's visual QA; no Bria quote or run."
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-gbp-go"
+   "after": "t-gbp-qa"
   },
   {
    "id": "c-tomanswers1",
@@ -23637,7 +23641,7 @@
   {
    "id": "t-gbp-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "anim-rose-1",
@@ -23656,8 +23660,13 @@
     {
      "d": "2026-12-10",
      "t": "rosekf2: studio-rose-candy-idle-grey.png is now on main, so the attachment this card asked for is no longer needed."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 22:12): GO on gbp bridges, $0.55 stands. Done by rosekf1d."
     }
-   ]
+   ],
+   "done": "2026-12-10"
   },
   {
    "id": "t-gssbridge-look",
@@ -24082,6 +24091,26 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gbp-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-rose-1",
+   "title": "Look at Rose's four gbp bridge videos",
+   "next": "In the chat that ran rosekf1d, look at the four videos (gbp1 standing to A, gbp2 A to B, gbp3 B to C, gbp4 C to standing). Tell Claude which pass and which miss, and whether to quote the Bria cut-out for the ones that pass. Nothing more is spent until you say so.",
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by rosekf1d (card c-rosekf1)."
+    }
+   ]
   }
  ],
  "sessions": [

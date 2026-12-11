@@ -10,6 +10,14 @@ Card c-oliviabrief1; new Tom card t-keyframes-olivia, new Claude card c-oliviakf
 - `art/raw/stage/studio-olivia-idle-grey.png`: frame 0 of her battle idle video (`art/raw/clips/own-olivia-idle-t1.mp4`) keyed from magenta onto flat #808080 by `tools/clip-bake/grace_anchor.py`, nothing moved or scaled (the video is 720 wide, so no crop). Feet row 1097, top 334, 764 px tall, feet x-centre 358.5, figure x-centre 358.5. `piccheck --feet 1097` PASS.
 - Decisions (mine): no Vibe outfits (her idle video is in the cardigan and leopard skirt at both ends of every move); her near hand is the earring-side hand (gold hoop in the near ear, nothing on her wrists); every held prop comes from behind her back; Lachlan, Michael and the kids are game-drawn cameo prop pictures only, she mimes holding a toddler; seven moves run in with her own run video; her own canon lines are used word for word where they fit and the rest are drafts; Working Mom holds the only food and drink; rcf reuses cdu's pictures and first two bridges.
 - Olivia's ledger rows in `claude/animation-studio.md` section 8 updated (all 18 moves and her victory row's anchor note).
+## rosekf1d (2026-12-10): Rose's four raw Giant Bubble-Gum POP! bridges made once on fal, spend logged
+
+Card c-rosekf1. Tom (12-10 22:12): GO on the gbp bridges, $0.55 approval stands; the candy standing picture is his attached studio-rose-candy-idle-grey.jpeg. It was already on main as art/raw/stage/studio-rose-candy-idle-grey.png; prepped again from his attachment (720x1280 box filter, border grey snapped, feet row 1097) it came out byte for byte the same and passes piccheck, so nothing new was committed for it.
+
+- Four raw bridges, one pass each, no retries: minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, 0.92 s requested (22 frames at 24 fps delivered). Bridges 1 and 4 use the candy standing picture, bridges 2 and 3 use gbp-A, gbp-B (the cleaned one of rosekf1b) and gbp-C. Files: art/raw/clips/gbp-bridge1-stand-A-t1.mp4, gbp-bridge2-A-B-t1.mp4, gbp-bridge3-B-C-t1.mp4, gbp-bridge4-C-stand-t1.mp4.
+- Spend: four rows in claude/studio/fal-spend.json, $0.0736 each (0.92 s x $0.08, the quote's basis), $0.2944 for the move.
+- Stopped for Tom's visual QA. No Bria quote and no Bria run.
+
 ## rosekf1c (2026-12-10): Rose's three Basic attacks moved into the keyframe brief, candy anchor made the base
 
 Card c-rosekf1. Tom (21:57): "Update claude/studio/rose-keyframe-brief.md ... move all three of Rose's Basic attacks out of the Kept table and into the Briefed keyframe-bridge queue (using the updated base anchor art/raw/stage/studio-rose-candy-idle-grey.png ...)". Brief only; no game file, no picture, nothing spent.
