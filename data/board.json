@@ -28785,13 +28785,13 @@
    "thread": "anim-grace-1",
    "next": "Claude prepped your Gemini middle picture (mpm-mid2, shift +6, -5 px, piccheck PASS) and made the two split clips once each ($0.1472, move total $0.53): mpm-bridge2a-A-mid2-t1.mp4 and mpm-bridge2b-mid2-B-t1.mp4 (in the chat, in art/raw/clips/ on main; frames claude/studio/mpm-bridge2a-t1-strip.jpg and mpm-bridge2b-t1-strip.jpg). Claude's reading of the frames: both still have the brush rising beside her cheek with her eyes shut in the middle (2a pictures 4 to 10, 2b pictures 4 to 9), then coming back out; both end on the right pictures. That is the same miss as the two earlier tries; the table of all four tries is in claude/studio/mpm-bridges-plan.md. Bridges 1, 3 and 4 passed. Bria matte is still $0.00 and not priced. Claude's card c-mpmkf3 waits on this card.",
    "choices": [
-    "Both OK: price the matte for all five bridges, then matte (Recommended if they look fine to you)",
-    "Use only the held part: skip the detour and play from the reach to the end, game draws the rest",
+    "Use only the held part: skip the detour, game draws the dabs (Recommended)",
+    "Both OK: price the matte for all five bridges, then matte",
     "Still wrong: my note says what to change (nothing is spent until you say Go)"
    ],
    "leads": [
-    "Claude prices the Bria matte exactly for all five bridges and the stills, tells you the number and waits for your Go.",
     "Claude plays 2b from its picture 10 on (brush out, eyes open) and wires the four strokes with game-drawn dabs; no new generation.",
+    "Claude prices the Bria matte exactly for all five bridges and the stills, tells you the number and waits for your Go.",
     "Nothing is spent. Claude reads your note and plans the smallest change; a fifth try needs your word."
    ],
    "blocks": [
