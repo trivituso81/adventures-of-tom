@@ -793,6 +793,38 @@
    "what": "Bria video matte tts2 (A-B, trimmed to 23 frames, 0.958 s at $0.14/s), Transparent webm_vp9, Tom approved 12-10 17:01 (kfttsx3)",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T01:44Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.07,
+   "what": "bridge bbp1 idle to bbp-A, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a90-7dd2-888e-9c64c59cf4e8",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T01:44Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.07,
+   "what": "bridge bbp2 bbp-A to bbp-B, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a84-7b10-a900-8deaf01bb6b9",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T01:44Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.07,
+   "what": "bridge bbp3 bbp-B to bbp-C, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a49-7823-8cd9-efb729ecc761",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T01:44Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.07,
+   "what": "bridge bbp4 bbp-C to idle, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a49-7032-8369-4eec97af2c3c",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

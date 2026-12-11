@@ -21676,7 +21676,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "bbp (Bao-Bun Squishy Pop) is prepped and priced (gracekf1a): four H3 Max bridges, $0.29 by fal's estimate (at most $0.52 if billed on delivered length), plan claude/studio/bbp-bridges.json. Waits for Tom's OK in the bbp chat; nothing is paid before it. Then: run the four bridges once each (log each with spend.py), check the frames, Tom's QA, price and run Bria, bake (erase the bun after the release by bbp-C's outline, not by colour), wire into Battle 3. Next moves come in as Tom sends their zips.",
+   "next": "bbp (Bao-Bun Squishy Pop): the four raw H3 Max bridges are made (gracekf1b, $0.29 spent, move total $0.29) and wait for Tom's QA in the bbp chat: art/raw/clips/bbp-bridge1..4-*-t1.mp4 and the sheet bbp-bridges-t1-sheet.jpg. After his OK: price and run Bria on the used frames, bake (erase the bun after the release, about frame 16 of bridge 3, by bbp-C's outline), wire into Battle 3 (4.0 s, Ivy \"So satisfying!\" 1.8 s for 1.0 s, prop flies from the far hand at 1.6 s). Next moves come in as Tom sends their zips.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -21706,6 +21706,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1a: Grace's Bao-Bun Squishy Pop keyframes prepped, bridges priced"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1b: Tom 17:43 \"Go. Run all 4 bbp bridges ... Stop after the raw bridges finish and send the 4 raw bridge videos for QA\". Ran once each, 0.917 s and 22 frames each, feet steady within 2 px; $0.2944 spent (ledger rows $0.07 x 4). No Bria, no wiring."
     }
    ],
    "chat": {

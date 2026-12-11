@@ -1,3 +1,7 @@
+## gracekf1b (2026-12-10): Grace's Bao-Bun Squishy Pop, four raw bridge videos made for Tom's check
+
+Card c-gracekf1. Tom (17:43): "Go. Run all 4 bbp bridges". Four H3 Max requests on fal (768P, seed 1, expansion off, first and last frame locked, 0.92 s each), one each, as planned in `claude/studio/bbp-bridges.json`. Each came back at 0.917 s, 22 frames, 768x1344; her feet stay within 2 px in every frame and the first and last frames match the keyframes. Spent $0.2944 (4 rows in `claude/studio/fal-spend.json`; move total $0.29). Raw clips and the frame sheet are in `art/raw/clips/` (`bbp-bridge1-idle-A-t1.mp4` to `bbp-bridge4-C-idle-t1.mp4`, `bbp-bridges-t1-sheet.jpg`). No Bria cutout, no bake, no wiring: they wait for Tom's check. Studio files only: the full game test was skipped (the 2026-11-28 rule).
+
 ## kfhdb4 (2026-12-10): Boule golden crust is a hollow translucent dome and the pot fades in place (free, no fal spend)
 
 Cards c-polishloop7 and t-hdbplay (answered Change it). Tom (12-10 17:27): free staging fixes only on Five-Hundred-Degree Boule, kfhdb3 clips, mattes and keyframes locked.
