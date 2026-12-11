@@ -29406,18 +29406,6 @@
    "cards": [
     "c-movebench-10"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGg8ziJ383NrBWAmSb",
-   "title": "NEW QUEST banner whenever a new quest is given",
-   "first": "2026-11-27T08:05:35-08:00",
-   "last": "2026-11-27T08:19:56-08:00",
-   "tags": [
-    "questbanner1"
-   ],
-   "cards": [
-    "c-questbanner"
-   ]
   }
  ],
  "seen": {
@@ -29577,8 +29565,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "221be0460af6cce9f0e9cc9cb66ef49655ae46a6",
- "synced_at": "2026-12-11T08:18:45+00:00",
+ "synced": "e0c0e7b141496e087a1e73cae8d1cec4ce7f5c90",
+ "synced_at": "2026-12-11T08:20:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
