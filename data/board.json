@@ -23109,6 +23109,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-bbaccept1",
+   "tag": "bbaccept1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Areas",
+   "title": "Tom accepted Baggage Blockade after round 5; three Frequent Flier and Million Miler pictures made on fal ($0.16)",
+   "next": "Done: Tom accepted Baggage Blockade after round 5; three Frequent Flier and Million Miler pictures made on fal ($0.16)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as bbaccept1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27145,8 +27168,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "4b9c4bfbd65c8c1e7dc6b3f5ea0a998d2890adab",
- "synced_at": "2026-12-11T04:55:45+00:00",
+ "synced": "a5d841fe9c16a8d162a118aa4acd23be58d4f071",
+ "synced_at": "2026-12-11T04:57:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
