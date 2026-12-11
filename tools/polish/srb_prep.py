@@ -14,7 +14,7 @@ Same method as fse_prep.py and jhc_prep.py. Per picture:
   4. Aopen: T, then registered on the aligned A over the upper face (eyes, brows, nose: no mouth rows), then ONLY the mouth and jaw (a convex hull of the
      changes inside a box, clipped --inset px inside A's silhouette so A's jaw and cheek outline never change) is pasted onto A: alpha exactly 0 outside the hull (hard outer edge), a 4 px ramp inside it. Asserts every pixel outside the hull
      is byte-identical to A;
-  5. prop: box resize and background snap only (no figure, no alignment).
+  5. prop: box resize, then a SOFT background fade into #808080 (no hard snap, no figure, no alignment).
 Prints a JSON report."""
 import sys, os, json, argparse
 import numpy as np, cv2
@@ -153,17 +153,26 @@ rep['srb-Aopen'] = dict(
     seam_ring_mean_abs_diff_open_vs_A=float(seam.mean()), seam_ring_p95=float(np.percentile(seam, 95)),
     residual_vs_open_inside_hull_over_25=int(((np.abs(O.astype(int) - out.astype(int)).max(2) > 25) & (hull > 0)).sum()))
 
-# 5. prop: resize and snap only
+# 5. prop: resize and background only. SOFT: the fade of the cone stays continuous into #808080 (Tom 12-11 11:26: keep the soft outer fade,
+#    the cone is reused in the Capstone tte). The hard snap of the first run made a 20-level step; here the border-connected grey is faded in
+#    instead: out = 128 + (raw - bg) * w, w = smoothstep((dev - 3) / 11) for border-connected pixels with dev = max |raw - bg| <= 14 (dev <= 3 is
+#    exactly #808080, dev >= 14 keeps the raw value less the bg offset), w = 1 elsewhere. No step at any boundary.
 px, psrc = load(a.prop); raw_prop = px.copy()
-px, p_snapped, p_bg, _ = snap(px, pockets=False)
+bgp = np.median(np.concatenate([px[0], px[-1], px[:, 0], px[:, -1]]), axis=0)
+dev = np.abs(px.astype(float) - bgp).max(axis=2)
+near = (dev <= 14).astype(np.uint8); nlab, lab_ = cv2.connectedComponents(near, connectivity=4)
+bset = set(np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1]]))) - {0}
+conn = np.isin(lab_, list(bset))
+tt = np.clip((dev - 3) / 11.0, 0, 1); w = np.where(conn, tt * tt * (3 - 2 * tt), 1.0)[..., None]
+px = np.clip(128 + (px.astype(float) - bgp) * w, 0, 255).round().astype(np.uint8)
+p_snapped = int(((px == 128).all(2) & conn).sum()); p_bg = [float(v) for v in bgp]
 fgm = fg(px); rr = np.where(fgm.any(1))[0]; cc = np.where(fgm.any(0))[0]
-# step across the snapped boundary: the largest neighbour difference between a snapped pixel and an untouched one
-snapm = (px == 128).all(2) & ~(raw_prop == 128).all(2)
-edge = cv2.dilate(snapm.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~snapm & ~((px == 128).all(2))
-rep['srb-prop-spotlight'] = dict(source_size=psrc, bg_median=p_bg, border_grey_snapped_px=p_snapped,
+d8 = np.abs(px.astype(int) - 128).max(2)
+gy, gx = np.gradient(d8.astype(float)); grad = np.hypot(gx, gy)
+rep['srb-prop-spotlight'] = dict(source_size=psrc, bg_median=p_bg, mode='soft fade (smoothstep over 3 to 14 levels), no hard snap', exact_808080_px=p_snapped,
     content_bbox=dict(x0=int(cc.min()), x1=int(cc.max()), y0=int(rr.min()), y1=int(rr.max())),
-    max_level_step_at_snap_boundary=int(np.abs(px.astype(int)[edge] - 128).max()) if edge.any() else 0,
-    border_all_exact_808080=bool(all((v == (128, 128, 128)) for v in [tuple(int(c) for c in px[yy, xx]) for yy, xx in ((0, 0), (0, 719), (1279, 0), (1279, 719))])))
+    max_neighbour_step_levels=int(max(np.abs(np.diff(d8, axis=0)).max(), np.abs(np.diff(d8, axis=1)).max())),
+    border_all_exact_808080=bool((np.abs(np.concatenate([px[0], px[-1], px[:, 0], px[:, -1]]).astype(int) - 128).max(1) == 0).all()))
 
 # stray specks away from the figure (report only, nothing is changed)
 def specks(x):

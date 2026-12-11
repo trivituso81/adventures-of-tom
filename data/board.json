@@ -31086,7 +31086,7 @@
    "id": "c-srbkf2",
    "tag": "srbkf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Showstopper Ringmaster Belt bridges",
@@ -31094,7 +31094,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Starts after Tom's Go on t-srbbridge-go. Runs the three priced bridges once each and sends Tom the raw clips.",
+   "next": "Shipped as srbkf2: three raw bridges made once each ($0.25 booked, $0.2592 list), sent in the chat and kept in art/raw/clips/. No stop condition hit. Soft-edge spotlight committed. Waits on t-srbbridge-qa (Tom's look); then c-srbkf3 mattes and wires.",
    "prompt": {
     "what": "Takes Grace's Showstopper Ringmaster Belt (srb, Skill 3) from the priced bridges to the made raw bridges, after Tom's Go.",
     "before": [
@@ -31112,8 +31112,14 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 11:26) said Go on t-srbbridge-go: B3 stays at 1.4 s (1.0x), re-prep the spotlight to keep its soft fade, keep srb-B as is, run the three bridges once each, commit the raw outputs, share the raw videos for QA, no Bria. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made by srbkf2: spotlight re-prepped with the soft fade; B1, B2, B3 once each, $0.25 booked ($0.2592 list), raw clips sent in the chat. Waits on t-srbbridge-qa."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "after": "t-srbbridge-qa"
   },
   {
    "id": "t-fil-bridges-qa",
@@ -32000,6 +32006,61 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-srbbridge-qa",
+   "title": "Showstopper Ringmaster Belt: look at 3 bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Claude made the three Showstopper Ringmaster Belt bridges once each ($0.25 booked, $0.2592 list) and sent them in the chat (srb-bridge1-stand-A-t1.mp4, srb-bridge2-A-B-t1.mp4, srb-bridge3-B-stand-t1.mp4, also in art/raw/clips/ on main; frame strips in claude/studio/srb-bridge<n>-t1-strip.jpg). All are 768x1344, 24 fps; B3 came back 1.625 s against its 1.4 s window. Claude saw feet planted, one brush, no hand at her mouth, the brush hidden behind her in B3. Flags: B1's far hand peaks near chin height for about 0.2 s; B2 adds an unasked raised-fist wind-up before the fling; B3 holds the pose for 0.54 s first and rests a hand on the hip for 0.1 s; eyes close mid-motion on all three. Bria v3 matte quote, not run: about $0.23 (three video mattes about $0.17, three stills about $0.05). A retry of one bridge is $0.0736 (B3 $0.112). Nothing more is spent until you say Go. Claude's card c-srbkf3 waits on this card.",
+   "choices": [
+    "Bridges OK: matte all three, up to $0.25 (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.12)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude mattes the three bridges and three stills at the full frame, bakes them and wires Showstopper Ringmaster Belt into Battle 3 for free, then plays it.",
+    "Claude retries that bridge only, once, with your change, and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-srbkf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by srbkf2."
+    }
+   ]
+  },
+  {
+   "id": "c-srbkf3",
+   "tag": "srbkf3",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Showstopper Ringmaster Belt matte, bake and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Starts after Tom's answer on t-srbbridge-qa. Mattes the bridges he passed, bakes and wires the 7.0 s move.",
+   "prompt": {
+    "what": "Takes Grace's Showstopper Ringmaster Belt (srb, Skill 3) from the QA-approved raw bridges to the matted, baked and wired 7.0 s move.",
+    "before": [
+     "Answer t-srbbridge-qa (look at the three raw bridges and give Go on the matte number)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow ovs_wire.py and the fse plan, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/srb-keyframes-prep.md (section Run 1 result: how a video maps back to 720x1280, scale to 720x1260 and pad 10 rows top and bottom, never a straight stretch) and claude/studio/srb-bridges.json, then claude/studio/fse-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-srbbridge-qa answer. Your first push is the commit board: start c-srbkf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed with bria/video/background-removal/v3 ($0.05 a second) at the full 720x1280 frame, matte the stills srb-A, srb-Aopen and srb-B, book each cost with python3 tools/polish/spend.py add showstopper_ringmaster_belt ..., retry one bridge once only if his note says so. Wire the move from the timeline in srb-bridges.json: bridge 1 at 0 to 0.6 s (motion is pictures 1 to 12, trim the hold), srb-A hold 0.6 to 2.8 s with the mouth swap srb-A / srb-Aopen on the syllables of Ladies and gentlemen... and MONSTERS! from 0.7 s for 2.0 s ending closed, bridge 2 at 2.8 to 3.3 s (motion pictures 1 to 10), srb-B hold 3.3 to 5.6 s with the belted Laaaa! from 3.3 s for 1.6 s and two srb-prop-spotlight cones swept by the game over the monster row 3.3 to 4.9 s (Dazzled) and Grace moved up the turn bar, bridge 3 at 5.6 to 7.0 s (drop its leading 14-picture hold so the motion plays at 1.0x). Add the two lines to data/lines.js with their say steps. Do not record the Ivy voice. Then run the move test and the recording at 951x648. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

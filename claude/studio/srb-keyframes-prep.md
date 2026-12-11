@@ -34,7 +34,7 @@ Call made: the first version took the chin too (hull to row 623) and left a 2 px
 
 ## srb-prop-spotlight
 
-Resize and snap only. Border grey 129 (median) within 14 levels snapped to #808080 (554,509 px); all four corners are exactly #808080. Cone content bbox x 86-639, y 108-1126. **Flag:** the soft outer fade of the cone was inside the 14-level band, so the snapped cone has a hard edge with a step of up to 20 levels at the boundary, and the lower left is ragged. If that reads as a halo on the battle, the free fix is to snap only the 1 to 3 level noise and keep the fringe; Tom's call. The same file is reused by the Capstone tte.
+Re-prepped 12-11 11:26 at Tom's call (srbkf2): the soft outer fade of the cone is kept. Resize, then a continuous fade into #808080 instead of the hard snap: for border-connected pixels within 14 levels of the border grey (129), out = 128 + (raw - bg) x smoothstep((dev - 3) / 11), so deviation up to 3 levels is exactly #808080 and the fade reaches full strength by 14 with no step. Result: 505,426 px exactly #808080, all four corners and the whole border exactly #808080, largest step between neighbouring pixels 13 levels (was 20 at a hard edge), content bbox x 86-639, y 108-1126, ragged lower-left edge gone. Looked at the picture: soft glowing cone, no halo ring. piccheck: ghost PASS, bg PASS, feet FAIL as before (not applicable, the cone has no feet). srb-A, srb-Aopen and srb-B were rerun in the same pass and are byte-identical to the committed files. The same file is reused by the Capstone tte.
 
 ## piccheck (`--anchor gpf-idle.png --feet 1095`)
 
@@ -66,4 +66,46 @@ Worst case if billed on delivered length (up to 0.7 s over): $0.4272. Alternativ
 
 Risks: B1 must invent the brush coming out from behind her back (the standing picture has empty hands); B2's lean must not lift the brush into her mouth; B3 must hide the brush behind her back and stand her back up to 752 px.
 
-Spent: $0.00. Waiting on Tom's GO.
+Run (srbkf2, 12-11): see the section below. Spent $0.2592 list ($0.25 in the ledger, which rounds to cents).
+
+## Run 1 result (srbkf2)
+
+Tom's Go (12-11 11:26): B3 stays at 1.4 s, srb-B kept as is, B1 run as planned, no Bria. Each bridge made once, seed 1, no retry.
+
+| Bridge | Requested | Delivered | Size | Booked | Raw clip |
+|---|---|---|---|---|---|
+| B1 stand to srb-A | 0.92 s | 0.917 s (22 pictures at 24 fps) | 768x1344 | $0.0736 | `art/raw/clips/srb-bridge1-stand-A-t1.mp4` |
+| B2 srb-A to srb-B | 0.92 s | 0.917 s (22) | 768x1344 | $0.0736 | `art/raw/clips/srb-bridge2-A-B-t1.mp4` |
+| B3 srb-B to stand | 1.4 s | 1.625 s (39) | 768x1344 | $0.112 | `art/raw/clips/srb-bridge3-B-stand-t1.mp4` |
+
+How a video maps back to the 720x1280 frame (a finding, for the matte step): the model scales the 720x1280 picture uniformly to 768 wide and centre-crops 10 rows off the top and bottom (1344 tall). To get back, scale each frame to 720x1260 and pad 10 rows top and bottom. Done that way the figure matches its keyframe within 1 px (feet row 1096 against 1095, x 252 to 569 against 251 to 568). A straight stretch to 720x1280 puts the feet 9 px low; do not do that. The video background is grey 123, not 128, which the matte removes; figure pixels differ from the keyframe by about 8 levels, a uniform darker tint.
+
+Feet: bottom row 1096 on every frame of all three clips and feet x-centre 369.5 to 370.0, so her feet stay planted.
+
+Frame sheets: `claude/studio/srb-bridge1-t1-strip.jpg`, `srb-bridge2-t1-strip.jpg`, `srb-bridge3-t1-strip.jpg`.
+
+What the frames show (Claude's look, Tom's eye decides):
+
+| Bridge | Frames | What happens |
+|---|---|---|
+| B1 | 1 to 4 (0 to 0.12 s) | she stands, a pink tip appears at the bangle hand beside the hip (the brush comes out from behind her back; it is not there in picture 1) |
+| B1 | 5 to 8 (0.17 to 0.29 s) | eyes close, the far arm sweeps out, the brush swings across the front of the hip |
+| B1 | 9 to 12 (0.33 to 0.46 s) | the brush reaches chest height, the far hand comes up to about chin height (a little above the shoulder), palm up |
+| B1 | 13 to 22 | the far arm settles to shoulder height, the pose of srb-A, held, eyes open, mouth closed |
+| B2 | 1 to 2 | holds srb-A |
+| B2 | 3 to 7 (0.08 to 0.25 s) | an unasked wind-up: the far arm bends to a raised fist beside her head, the brush comes in across her chest with its bristle end up beside her chin (not at her mouth), eyes shut in a grin |
+| B2 | 8 to 10 (0.29 to 0.38 s) | the far arm flings out wide, the head tips back, the mouth opens wide |
+| B2 | 11 to 22 | holds srb-B almost still (0.5 s of hold) |
+| B3 | 1 to 14 (0 to 0.54 s) | holds srb-B, slight settle only |
+| B3 | 15 to 18 (0.58 to 0.71 s) | the brush sinks from chest height to the hip, the far arm starts to lower |
+| B3 | 19 to 22 (0.75 to 0.88 s) | the brush goes behind the hip (a pink edge at the bangle hand at 19 and 20, gone at 21), eyes closed, mouth closed |
+| B3 | 23 to 24 | the bangle hand rests on the hip, an unasked pose for about 0.1 s |
+| B3 | 25 to 39 | arms down, eyes open, standing; no brush in either hand; same size and place as gpf-idle (top 345, feet 1096, height 751 against 752) |
+
+Stop conditions from srb-bridges.json: none hit. B1 shows one brush, no hand at the mouth, and the far hand reaches chin height for about 0.2 s at its peak before settling to shoulder height (flagged, not a stop). B2 never lifts the brush into her mouth. B3 hides the brush and stands her back up.
+
+Eyes close mid-motion on all three bridges (B1 pictures 5 to 8, B2 3 to 7, B3 19 to 24), as on the fse bridges. Not asked for; the keyframes have open eyes.
+
+Timing for the bake (free, the bake trims and speeds): B1 reaches the srb-A pose by about picture 12 (0.46 s) and holds, so it fits its 0.6 s window at about 1x with the hold trimmed. B2's motion is pictures 1 to 10 (0.38 s) then holds, so it fits 0.5 s at 1x with the hold trimmed. B3 holds srb-B for 14 pictures (0.54 s) before it moves and holds standing for the last 14, and it delivered 1.625 s against a 1.4 s window: drop the leading hold (srb-B is held 3.3 to 5.6 s anyway) so the motion plays at 1.0x. Nothing was matted. Bria matte quote, not run, below.
+
+Bria v3 quote, not run (same prices fse used): three video mattes, 0.917 + 0.917 + 1.625 = 3.459 s at $0.05 a second, about $0.173; three stills (srb-A, srb-Aopen, srb-B; gpf-idle is already matted for the other moves) at about $0.0175 each, about $0.05. Total about $0.23, so a cap of $0.25. Nothing more is spent until Tom says Go. A retry of one bridge is $0.0736 (B3 $0.112).
