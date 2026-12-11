@@ -25725,16 +25725,14 @@
   {
    "id": "t-stdanim-rose-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "std-shared",
    "title": "Rose standard clips: go for 15 clips and mattes, $5.68?",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [
-    "c-stdanim2"
-   ],
+   "blocks": [],
    "next": "Rose's 12 standard keyframes are prepped (claude/studio/std-rose-keyframes-prep.md, sheet claude/studio/std-rose-keyframes-sheet.jpg) and 15 clip inputs are written (claude/studio/std-rose-clips.json, including a 4 s candy-outfit idle). Cost on fal: H3 Max 768P $0.08 a second for 25.8 s = $2.06, plus Bria matting $0.14 a second = $3.61, total $5.68 (worst case about $7.15 if clips run 0.7 s long; Bria bills delivered length). Nothing is spent until you tap. Three keyframes are more than 6 px off Rose's anchor and were not moved: victory (7 px low), tired (14 px low), run B (12 px high); they hold up four clips (victory, tired, run A to B, run B to A). Also check by eye that the two run pictures are in the right order (they are nearly the same stride). Tap one answer. This unblocks c-stdanim2.",
    "choices": [
     "GO: shift the three keyframes (free) and spend up to $5.75 on all 15 clips and mattes (Recommended)",
@@ -25750,8 +25748,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim2a (card c-stdanim2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed: its go was given and shipped as stdanim2b and stdanim2c."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-gbfvoice",
