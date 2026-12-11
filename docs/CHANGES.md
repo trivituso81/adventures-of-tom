@@ -53,6 +53,14 @@ Cards c-polishloop7 and t-pdwbridge-look (held). Tom (12-10 16:23): bridge 1 pas
 - Cost $0.0733, booked $0.07; Proofing-Drawer Warmth total $0.22 (under the $0.26 cap and the $2 alert).
 - Looked at all 22 frames: feet row 1164 to 1165 and x-center 385 throughout. The pull-back stays at waist height, no apron pocket seen, torso rises into the clasp by about 0.5 s. Still present: the arm without the wristwatch swings out to the side around 0.25 to 0.35 s (upper body width 320 px at frame 1, 375 at frame 7, 242 at the end). Not matted.
 
+## kfhdb2 (2026-12-10): Five-Hundred-Degree Boule: two raw bridge videos made once each ($0.15), no matte
+
+Cards c-polishloop7, t-hdbbridge-go (resolved at Tom's request) and the new Tom card t-hdbbridge-look. Tom (12-10 16:49): "run the 2 one-pass H3 Max 768p bridges for hdb (up to $0.26 ceiling). Hold Bria matting and Battle 3 wiring, and return both raw bridge videos for visual QA." No game file changed; the full test was not needed.
+
+- Ran `minimax/h3-max/image-to-video` 768P, seed 1, prompt expansion off, first and last frame locked, one pass each from `claude/studio/hdb-bridges.json`: sb-idle to hdb-A and hdb-A to hdb-B. Each came back as 22 frames, 0.917 s, 768 x 1344, 24 fps. Booked $0.15 (2 x 0.917 s x $0.08); Five-Hundred-Degree Boule total $0.15.
+- Raw files: `art/raw/clips/hdb-bridge1-idle-A-t1.mp4`, `hdb-bridge2-A-B-t1.mp4`, and `hdb-bridges-t1-sheet.png` (every frame).
+- Checked on the real frames: each reaches its last frame (mean difference 4.2 to 4.3 against the keyframe fitted the same way); feet row steady; no duplicate lid, extra hand or detached part. Flags (in `claude/studio/hdb-bridges-plan.md`): eyes closed about 0.17 s in bridge 1 and 0.12 s in bridge 2 although the prompt said they stay open; in bridge 1 the lid comes from his side and is a motion smear in frames 8 to 9; in bridge 2 the lid is a thin smear edge-on in frames 4 to 5; the knob changes from silver to black between the two keyframes.
+- No Bria matte, no baking, nothing wired into Battle 3.
 ## kfttsx1 (2026-12-10): Three-Tier Showstopper Cake keyframes prepared, two bridges priced (nothing spent)
 
 Card c-polishloop7; new Tom card t-ttsbridge-go. Tom (12-10 16:44): approved repo access, asked for the four pictures in `art/raw/keyframes/star-baker/`, prepped against sb-idle, and the two bridges priced without spending. No game file changed; the full test was not needed.

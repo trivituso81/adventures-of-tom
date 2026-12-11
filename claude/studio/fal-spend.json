@@ -723,16 +723,19 @@
    "n": 3
   },
   {
-   "at": "2026-12-11T00:28Z",
-   "move": "proofing_drawer_warmth",
-   "usd": 0.26,
-   "what": "Bria video matte pdw1-pdw2 (bridges idle-A t1, A-B t2), 2 x 0.917 s at 0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (cap 0.60)",
-   "endpoint": "bria/video/background-removal",
    "at": "2026-12-11T00:27Z",
    "move": "pastry_torch_creme_brulee",
    "usd": 0.26,
    "what": "Bria video matte ptb1-ptb2 (bridges idle-A, A-B), 2 x 0.917 s at $0.14/s booked (0.257), Transparent webm_vp9, Tom approved 12-10 16:27 (kfptb3)",
    "endpoint": "bria/video/background-removal/v3",
+   "n": 2
+  },
+  {
+   "at": "2026-12-11T00:51Z",
+   "move": "five_hundred_degree_boule",
+   "usd": 0.15,
+   "what": "H3 Max 768P bridges hdb1 sb-idle to hdb-A and hdb2 hdb-A to hdb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:49 go (kfhdb2)",
+   "endpoint": "minimax/h3-max/image-to-video",
    "n": 2
   }
  ]
