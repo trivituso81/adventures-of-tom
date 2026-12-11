@@ -1089,6 +1089,22 @@
    "what": "bridge csp3 C to idle, 1.6 s, seed 1, one pass (req 01a26369-eccf-7fc2-a382-2b0b85d0477c), Tom's go 12-10 20:42",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T04:50Z",
+   "move": "pick_me_up",
+   "usd": 0.04,
+   "what": "stage-tom-sparkle picture (flux-pro v1.1, 1024x1024)",
+   "endpoint": "fal-ai/flux-pro/v1.1",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T04:51Z",
+   "move": "pick_me_up",
+   "usd": 0.04,
+   "what": "stage-tom-sparkle picture, second try (four points, darker grey)",
+   "endpoint": "fal-ai/flux-pro/v1.1",
+   "n": 1
   }
  ]
 }

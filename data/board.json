@@ -14108,6 +14108,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as pickmeup1d: Tom's Victory and Pick-Me-Up baked from his own keyframes and wired ($1.19 spent; Pick-Me-Up waits only for the approved sparkle picture to reach main)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Build pickmeup1e: the sparkle picture is made, baked and wired, so Tom's Pick-Me-Up plays live. Checked at 951 x 648 with the real sparkle; Grace keeps her give motion. Total spent on Pick-Me-Up $0.75."
     }
    ],
    "prompt": {
@@ -22602,7 +22606,7 @@
   {
    "id": "t-pmu-sparkle",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Generate the Pick-Me-Up sparkle picture (about $0.05)",
@@ -22638,9 +22642,15 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 20:18): the sparkle is generated and approved in the Art Library. On main (build pickmeup1d) the entry is still a draft, so Pick-Me-Up plays its old motion until the approval reaches main and art-bake bakes data/stage/tom-sparkle.js."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:50): \"Approved in chat to generate stage-tom-sparkle directly through your fal connector ... commit it as approved on main\". Done in build pickmeup1e ($0.08)."
     }
    ],
-   "thread": "rules-status"
+   "thread": "rules-status",
+   "done": "2026-12-10",
+   "answer": "Approved in chat; made and baked by Claude"
   },
   {
    "id": "t-tomshared-keyframes",
@@ -22951,15 +22961,19 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "title": "Watch Tom's Victory (and Pick-Me-Up once the sparkle is in)",
+   "title": "Watch Tom's Victory and Pick-Me-Up",
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
-   "next": "Open the game, tap RELOAD on the title, and check the build chip says pickmeup1d or later. Win a Battle Lab fight (ADMIN > BATTLE LAB > NEW BATTLE > NEW 1): Tom should fold his arms across his chest, lift his chin and hold the pose while Grace and Rose play theirs, then the victory card opens. Look at the arms and the watch, and whether he looks proud and not odd when his eyes shut for a moment. Pick-Me-Up is wired but plays its old motion until the sparkle picture you approved reaches the game; that needs nothing from you. Tap All good, or Something is wrong and say which moment looks off.",
+   "next": "Open the game, tap RELOAD on the title, and check the build chip says pickmeup1e or later. Start a Battle Lab fight (ADMIN > BATTLE LAB > NEW BATTLE > NEW 1) and win it: Tom should fold his arms and hold the pose while Grace and Rose play theirs, then the victory card opens. Then play a fight where Rose is knocked out and choose Pick-Me-Up for Tom: he looks down, holds his palm out and says the line (a voice-synth line until recorded), a gold sparkle lifts off his hand and flies to Rose, she stands up when it lands. Tap All good, or Something is wrong and say which moment looks off (his eyes shut for a moment in both; say if that bothers you).",
    "history": [
     {
      "d": "2026-12-10",
      "t": "Added by c-pickmeup1 (build pickmeup1d). Victory is judged by eye; Pick-Me-Up is added to this watch once the sparkle is baked."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Pick-Me-Up added: its sparkle is baked in build pickmeup1e."
     }
    ],
    "thread": "vic-tom"
