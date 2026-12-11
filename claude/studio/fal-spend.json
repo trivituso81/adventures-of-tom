@@ -3329,6 +3329,14 @@
    "what": "fil bridge 2 A-B, seed 1, 0.92 s, 768P, request 01a2668c-4520-7cd1-b6d8-7cf148d770d7",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T19:26Z",
+   "move": "hip_hop_isolation_pop",
+   "usd": 0.07,
+   "what": "hip bridge 2 retry, seed 1, 0.92 s, 768P, request 01a2668b-1183-7d00-a36e-6a951e55eff9",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
