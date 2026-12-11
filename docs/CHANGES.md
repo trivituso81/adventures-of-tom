@@ -1,3 +1,10 @@
+## kfspb4 (2026-12-10): Sheet-Pan Bribe fix batch: three new keyframes prepared, two split bridges made (raw only, $0.15)
+
+Card c-polishloop7; new Tom card t-spb2bridge-look. Tom (12-10 16:59 and 17:02): separate the bun from the pan; run Bridge 2a (spb-A to spb-A2) and 2b (spb-A2 to spb-B) once each, "hard stop before Bria matting".
+
+- Keyframes `spb-A2`, `spb-prop-bun`, `spb-prop-emptypan` resized to 720 x 1280 PNG in `art/raw/keyframes/star-baker/` (`tools/polish/spb2_prep.py`); spb-A2 was already on the sb-idle baseline (feet 1101, x 360.5), no shift.
+- H3 Max 768P, seed 1, one pass each, 22 frames, 0.917 s: `art/raw/clips/spb-bridge2a-A-A2-t1.mp4` and `spb-bridge2b-A2-B-t1.mp4` with contact sheets. Spend $0.15, Sheet-Pan Bribe fal total $0.76. No matte, nothing wired; the game still plays kfspb3. Bridges 1 and 3 untouched.
+
 ## kfptb4 (2026-12-10): Pastry-Torch Creme Brulee round 2 and 3 verification, two free fixes (no spend)
 
 Card c-polishloop7. Tom (12-10 16:52): hold sign-off, finish the free verification, taper the flame if it crowds the hit. Clean real-time recordings at 951x648 with sharp stills at 1.2, 1.6, 2.1, 2.55 and 4.5 s. Free fixes in `tools/polish/ptb_wire.py`: the flame tapers off between 2.4 and 2.7 s (Tom holds B to 3.1 s), the dome tint goes from #f2a33a to #b8651a (it showed as a white disc). Round 3 critic (separate agent, with stills): L1 8, L2 7, L3 7, L4 5, L5 6, L6 6, L7 6, L8 6, L9 6, L10 5, L11 5, L12 7, L13 6; under the bar of 7: mouth change between syllables not visible, camera punch pushes Deedee off the right edge, dome still a bright yellow ball. Not signed off.

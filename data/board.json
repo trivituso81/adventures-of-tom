@@ -20415,6 +20415,10 @@
         {
           "d": "2026-12-10",
           "t": "Build kfptb4 (Tom 12-10 16:52: hold sign-off, free verification). Clean captures and sharp stills made; flame now tapers off 2.4 to 2.7 s; dome tint darkened. Critic round 3 (separate agent): 13 lines, 5 of them under the bar of 7 (L4 5, L5 6, L6 6, L7 6, L8 6, L9 6, L10 5, L11 5, L13 6). Not signed off; no money spent."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Part shipped as kfspb4: Sheet-Pan Bribe fix batch keyframes prepared, bridges 2a and 2b made once each ($0.15, fal total $0.76), raw only. Not done: no matte, no wiring; the game still plays kfspb3. Waits on t-spb2bridge-look (this card keeps after t-pdwbridge-look)."
         }
       ],
       "prompt": {
@@ -27804,6 +27808,35 @@
         {
           "d": "2026-12-10",
           "t": "Answered in chat: Matte all three. Done by the kfspb3 session."
+        }
+      ]
+    },
+    {
+      "id": "t-spb2bridge-look",
+      "title": "Sheet-Pan Bribe fix: look at 2a and 2b, then matte?",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "decide",
+      "thread": "anim-tom-3",
+      "next": "Open art/raw/clips on github.com (or the files attached in the chat): spb-bridge2a-A-A2-t1.mp4 (pan thrust, the bun lifts off and leaves to the screen's left side, empty tilted pan stays in hand) and spb-bridge2b-A2-B-t1.mp4 (empty pan swung up over his head, thrown behind him and out, far hand to his mouth), with contact sheets beside them. Cost $0.15 (Sheet-Pan Bribe fal total $0.76). Claude found both reach their last frame; his eyes are shut for about 0.2 s in the middle of each, and the pan in 2b falls toward the floor on its way out. Nothing is spent on a matte until you choose. Claude's card c-polishloop7 waits on this tap.",
+      "choices": [
+        "Matte 2a and 2b (about $0.26) (Recommended)",
+        "Change it: my note says how"
+      ],
+      "leads": [
+        "Claude mattes the two with Bria, cuts the icing puddles off the bun prop, bakes, wires the bun as a thrown arc and the pan as a backward tumble, tests, and sends the Battle Lab recording.",
+        "Nothing is spent. Write what to change; Claude does only that."
+      ],
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Made by the kfspb4 session when the two split bridges finished."
         }
       ]
     }
