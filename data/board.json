@@ -32857,7 +32857,7 @@
    "col": "up",
    "ask": "animations",
    "thread": "anim-rose-1",
-   "next": "Open BATTLE LAB > SOLO > Rose and play The Floor Is Lava! (or watch the two 951x648 recordings sent in the chat). You should see Rose lean toward the monsters and shout the line (synth speech, no take recorded), the floor under every monster turn to lava at 1.0 s, a cushion land at her feet at 2.4 s, her hop up onto it at about 2.6 to 3.0 s, the lava splash the monsters at 3.4 s (they hop, glow orange, Toasty), a gold glow on her cushion, then her hop down and Lamby going behind her back by 7.0 s. Known: Bridge 2 never holds so the join to the held picture may snap; eyes are closed for about 0.14 s at the start. Claude's card c-rosekf17 waits on this card.",
+   "next": "Open BATTLE LAB > SOLO > Rose and play The Floor Is Lava! (or watch the two 951x648 recordings sent in the chat). You should see Rose lean toward the monsters and shout the line (synth speech, no take recorded), the floor under every monster turn to lava at 1.0 s, a cushion land at her feet at 2.4 s, her hop up onto it at about 2.6 to 3.0 s, the lava splash the monsters at 3.4 s (they hop, glow orange, Toasty), a gold glow on her cushion, then her hop down and Lamby going behind her back by 7.0 s. Known: Bridge 2 never holds so the join to the held picture may snap; eyes are closed for about 0.14 s at the start. Claude's card c-rosekf20 waits on this card.",
    "choices": [
     "All good: finish and lock it (Recommended)",
     "Something is wrong: my note says what"
@@ -32867,7 +32867,7 @@
     "Nothing more is spent; Claude reads your note and plans the smallest free fix."
    ],
    "blocks": [
-    "c-rosekf17"
+    "c-rosekf20"
    ],
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -32879,13 +32879,13 @@
    ]
   },
   {
-   "id": "c-rosekf17",
+   "id": "c-rosekf20",
    "title": "Rose The Floor Is Lava! (fil): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
    "col": "wait",
    "thread": "anim-rose-1",
-   "tag": "rosekf17",
+   "tag": "rosekf20",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "next": "Waits on t-filwatch. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/fil-bridges.json), or apply Tom's free fix note.",
@@ -32897,7 +32897,7 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps follow the jhc finish card)",
     "effort": "medium",
-    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/fil-matte-run1.md, tools/polish/fil_wire.py and the answer and note on t-filwatch in data/board.json, then the jhc finish (card c-jhckf4) for the pattern. Your first push is the commit board: start c-rosekf17. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/fil-bridges.json, run python3 -I tools/movebench/fil_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/fil_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py lamby_floor_is_lava --round 3 --sizes 951x648, send the film. Spend nothing. Never edit data/moves/move-the-floor-is-lava.json (that is Nerds Toss). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/fil-matte-run1.md, tools/polish/fil_wire.py and the answer and note on t-filwatch in data/board.json, then the jhc finish (card c-jhckf4) for the pattern. Your first push is the commit board: start c-rosekf20. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/fil-bridges.json, run python3 -I tools/movebench/fil_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/fil_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py lamby_floor_is_lava --round 3 --sizes 951x648, send the film. Spend nothing. Never edit data/moves/move-the-floor-is-lava.json (that is Nerds Toss). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "waiting_on": "tom"
   }
