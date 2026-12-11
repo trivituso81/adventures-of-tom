@@ -3341,3 +3341,6 @@ Card c-sblines1. Tom (00:21): Sheet-Pan Bribe "Perfectly pillowy!", Proofing-Dra
 
 ## rosekf4d (2026-12-11): Lollipop Whack has no run video and bigger sugar bursts
 Tom (12-11 00:35, answering t-lwh-watch): "FAIL". Code only, $0.00. timing.approach is slide, so Rose glides in her candy pose holding the lollipop in and home, never the pink hoodie run. A back2 part (bridge 3 backward) and the unpull part (bridge 1 backward) close the move at 4.0 s. Both sugar bursts are 2.3 times larger (pop scale 2.3). r2 recordings: art/raw/clips/lwh-solo-test-r2-big.mp4 and lwh-solo-test-r2-trio.mp4. record.py gained KC_ASSET to print an asset's load state.
+
+## rosekf4e (2026-12-11): Lollipop Whack signed off
+Tom (12-11 00:56): "PASS". t-lwh-watch and c-rosekf4 closed from his chat reply, ledger row updated. $0.00, no code or asset changes.
