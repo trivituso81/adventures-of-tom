@@ -2201,6 +2201,38 @@
    "what": "clip tired t1 (raw bridge, seed 1)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T16:22Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.07,
+   "what": "bridge ovs1 stand-A t1, request 01a265e9-6578-77f2-9931-909fa42092d0",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:22Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.07,
+   "what": "bridge ovs2 A-B t1, request 01a265e9-6570-7ad3-b774-b8050e789093",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:22Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.07,
+   "what": "bridge ovs3 B-C t1, request 01a265e9-6576-7ec2-8bfe-17ff435fbcb2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:22Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.07,
+   "what": "bridge ovs4 C-stand t1, request 01a265e9-653a-7fb0-92fe-94073475d091",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

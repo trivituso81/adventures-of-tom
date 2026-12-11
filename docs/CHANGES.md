@@ -1,3 +1,7 @@
+## ovskf2 (2026-12-11): Grace's Open-String Violin Screech: four raw bridges made once each, $0.2944
+
+Card c-ovskf2. Tom (12-11 08:20) said Go on the four bridges (up to $0.52), confirmed the five file mappings and the alignment, and asked for raw clips only (no matte) for his QA. Four H3 Max passes (minimax/h3-max/image-to-video, 768P, seed 1, 0.92 s, locked first and last frames, prompts from `claude/studio/ovs-bridges.json`), one pass each, no retry. List price $0.2944; ledger $0.28 (rows rounded to cents). Clips in `art/raw/clips/ovs-bridge1-stand-A-t1.mp4` to `ovs-bridge4-C-stand-t1.mp4`; sheets in `claude/studio/ovs-bridges-raw-sheet.jpg`. Claude's look: bridges 1, 2 and 4 clean (one violin, one bow, correct end picture); bridge 3 has the bow crossing her face at frame 12 and a stretched violin at frames 13 and 14. No matte, no bake, no wiring. Studio, tool and board files only, so the full game test was skipped under the Battle Guide rule.
+
 ## rosekf6 (2026-12-11): Rose's Sneaky Nose Boop keyframes prepped, two bridges quoted at $0.1472, nothing spent
 
 Card c-rosekf6. Tom sent a zip of four Gemini JPEGs for snb and then the Silly standing anchor as a raw image, confirmed the mapping, and said that from now on he attaches raw downloads and Claude names, preps and commits them. Free prep with `tools/polish/snb_prep.py`:

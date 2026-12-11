@@ -26517,9 +26517,11 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
-   "blocks": [],
-   "next": "Running the four ovs bridges once each (Tom's Go, up to $0.52), then sending him the raw clips. No matte yet.",
-   "after": "nothing for Tom: end",
+   "blocks": [
+    "c-ovskf3"
+   ],
+   "next": "Shipped as ovskf2: four raw ovs bridges made once each, $0.2944 list. Waits on t-ovsbridge-qa (Tom's look; bridge 3 may need a retry).",
+   "after": "t-ovsbridge-qa",
    "prompt": {
     "what": "Takes Grace's Open-String Violin Screech (ovs, Skill 2) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -26533,6 +26535,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's Go on t-ovsbridge-go. Chat link not in context, so no session link."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ovskf2: four H3 Max bridges run once each on Tom's Go ($0.2944 list, ledger $0.28, move total $0.28, no ALERT). Raw only: no matte, no bake, no wiring. My look at the frames: bridges 1, 2 and 4 clean; bridge 3 has the bow crossing her face at frame 12 and a stretched violin at frames 13 and 14, possible fail. No retry (no second seed on my own)."
     }
    ]
   },
@@ -26703,6 +26709,62 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-ovsbridge-qa",
+   "title": "Violin Screech: look at 4 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the four Violin Screech bridges once each ($0.2944 list, $0.28 booked) and sent them in the chat (ovs-bridge1-stand-A-t1.mp4 to ovs-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/ovs-bridges-raw-sheet.jpg). All are 768x1344, 22 pictures. Bridges 1, 2 and 4 look clean to Claude: one violin and one bow, ends on the right picture. Bridge 3 may fail: around picture 12 the bow swings up across her face and the violin looks stretched and bent in pictures 13 and 14 (zoom: claude/studio/ovs-bridge3-zoom-f9-14.jpg). Bridge 1 shows the violin appearing at her near side, not from behind her back, and her eyes shut for a few pictures. Bria matte quote, not run: four video mattes $0.1833 plus four stills (ovs-A, B, C, Copen) $0.072, total $0.2553, carried from the sst quote. A retry of bridge 3 is $0.0736. Nothing more is spent until you say Go. Claude's card c-ovskf3 waits on this card.",
+   "choices": [
+    "Bridges OK: matte all four, up to $0.26 (Recommended)",
+    "Retry bridge 3 once: my note says what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude mattes the four bridges and four stills at the full frame, bakes them and wires Violin Screech into Battle 3 for free, then plays it.",
+    "Claude retries bridge 3 only, once, with your change, and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-ovskf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by ovskf2."
+    }
+   ]
+  },
+  {
+   "id": "c-ovskf3",
+   "tag": "ovskf3",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Violin Screech (ovs) matte, bake and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on t-ovsbridge-qa. Then matte (after Go), bake and wire into Battle 3.",
+   "prompt": {
+    "what": "Takes Grace's Open-String Violin Screech (ovs) from QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
+    "before": [
+     "Answer t-ovsbridge-qa (and give Go on the matte number)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow gbf_wire.py and the gbf plan, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/ovs-bridges-plan.md and claude/studio/ovs-bridges.json, then claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for matting, baking and wiring), and read the card t-ovsbridge-qa answer. Your first push is the commit board: start c-ovskf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed, at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add open_string_violin_screech ..., retry bridge 3 once only if his note says so. Wire the move with the mouth swap ovs-C / ovs-Copen from 2.8 s, ending closed, handling the 4.2 s overlap with bridge 4 as the plan says, and the game-drawn ovs-prop-screech rolling 0.8 to 2.2 s. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
