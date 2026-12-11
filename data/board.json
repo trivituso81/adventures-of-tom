@@ -26178,7 +26178,7 @@
    "title": "Safety-Scissor Trim: look at new sst-C, Copen and the prop",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "pictures",
    "thread": "anim-grace-1",
    "next": "Look at the three pictures sent in chat (art/raw/keyframes/grace-craft-artist/sst-C.png, sst-Copen.png, sst-prop-snip.png). sst-C: closed scissors beside her cheek, one clean stud earring. sst-Copen: the same picture with her mouth open saying Just a little off the top. sst-prop-snip: a white zigzag with a pink edge on grey; its two ends are cut flat at the left and right. Claude's card c-sstbridge1 waits on this card.",
@@ -26199,14 +26199,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by sstkf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 07:54): \"approve sst-A.png, sst-B.png, sst-C.png, and sst-Copen.png as PASS, replace sst-prop-snip.png with the new image I attached (generated in Gemini), close t-sstlook2 for me, and start c-sstbridge1.\""
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: price and make the four bridges (quote in chat, about $0.29 to $0.52) (Recommended)",
+   "note": "A, B, C and Copen PASS; prop replaced by his Gemini image (chat 12-11 07:54)"
   },
   {
    "id": "c-sstbridge1",
    "tag": "sstbridge1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Safety-Scissor Trim: four bridges",
@@ -26229,6 +26236,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by sstkf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started in chat. Tom (12-11 07:54): \"approve sst-A.png, sst-B.png, sst-C.png, and sst-Copen.png as PASS, replace sst-prop-snip.png with the new image I attached (generated in Gemini), close t-sstlook2 for me, and start c-sstbridge1.\" Authorized up to $0.52 fal (four H3 Max bridges, expected $0.2944), no Bria yet."
     }
    ]
   },
