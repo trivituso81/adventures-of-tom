@@ -29659,7 +29659,7 @@
    "title": "Five-Six-Seven-Eight!: look at 4 raw bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the four Five-Six-Seven-Eight! bridges once each ($0.28 booked, $0.2944 list) and sent them in the chat (fse-bridge1-stand-A-t1.mp4, fse-bridge2-A-B-t1.mp4, fse-bridge3-B-C-t1.mp4, fse-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/fse-bridge-<n>-t1-sheet.jpg). All are 768x1344, 22 pictures. Claude saw no extra limbs and no face smear. Bridge 3 keeps the near leg planted and the far leg up, with an unasked knee dip before the kick. Bridge 2: the palms meet at 0.21 s and the clap does not fill the clip, so it is trimmed for free at the bake. Eyes close mid-motion on bridges 1, 3 and 4. Bria v3 matte quote, not run: about $0.25 (four video mattes about $0.18, four stills about $0.07). A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-fsekf3 waits on this card.",
@@ -29682,14 +29682,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by fsekf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 10:40): \"Bridges OK: matte all four, up to $0.25.\""
     }
-   ]
+   ],
+   "answer": "Bridges OK: matte all four, up to $0.25 (Recommended)",
+   "done": "2026-12-11",
+   "note": "Bake timing: bridge 1 frames 0 to 10 into 0.25 s; bridge 2 frames 0 to 5 at about 1x per 0.2 s pass with a reversed copy for back passes; bridge 3 frames 0 to 13 into 0.4 s (the knee dip reads as good kick anticipation, eyes pop open cleanly); bridge 4 play frames 0 to 14 at about 1x (about 0.62 s) then hold the settled gpf-idle frame for the remaining about 0.28 s of the 0.9 s window so the blink stays quick. Proceed with Bria (up to $0.25), bake, wire with the 0-prop game-drawn burst, turn-bar swap and count-word mouth swaps, record the Battle Lab test at 951x648. Quote Ivy first if it costs separately."
   },
   {
    "id": "c-fsekf3",
    "tag": "fsekf3",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Five-Six-Seven-Eight! (fse) matte, bake and wiring",
@@ -29697,7 +29704,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-fsebridge-qa (Tom's look at the four raw bridges).",
+   "next": "In progress: Tom said Go on t-fsebridge-qa (12-11 10:40); matting, baking and wiring Five-Six-Seven-Eight!.",
    "prompt": {
     "what": "Takes Grace's Five-Six-Seven-Eight! (fse, Skill 1) from the QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
     "before": [
@@ -29711,9 +29718,16 @@
     {
      "d": "2026-12-11",
      "t": "Made by fsekf2. Waits on t-fsebridge-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 10:40): \"Bridges OK: matte all four, up to $0.25. Clear t-fsebridge-qa and start c-fsekf3.\" Bridge 4 plays frames 0 to 14 at about 1x then holds the idle frame. Chat link not in context."
     }
    ],
-   "waiting_on": "tom"
+   "chat": {
+    "url": "(link not in context)",
+    "opening": "\"Bridges OK: matte all four, up to $0.25.\""
+   }
   },
   {
    "id": "b-board-bgtresend",
