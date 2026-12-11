@@ -49,3 +49,15 @@ Each paid bridge becomes a row in `claude/studio/fal-spend.json` right after it 
 | Bridge 2 must turn her from side-on and upside down to facing the camera, landing on both feet | same | Same rule. |
 | jhc-C has fairly straight legs where the brief asked for slightly bent knees | seen in the frame | Not redrawn; bridge 2's prompt asks for slightly bent knees in the landing, and the last frame is locked to jhc-C. |
 | The held pose lasts 2.0 s (0.9 to 2.9 s) with only the mouth moving | timeline | Free to adjust in wiring (a small sway is the engine's, not a video). |
+
+## Run 1 result (jhckf2, 12-11 10:08)
+
+Tom's Go on t-jhcbridge-go (10:06): zip mapping, scaling to 752 px, the gpf-idle name, no redraw of jhc-C and the line "Ta-Ta, are you WATCHING?" approved; one pass per bridge, no extra seeds, no Bria. Three H3 Max passes, seed 1, 0.92 s, 768x1344, 22 frames at 24 fps, no retry. List price $0.2208 (ledger rows $0.07 each, $0.21 for the move). Files: `art/raw/clips/jhc-bridge1-stand-B-t1.mp4`, `jhc-bridge2-B-C-t1.mp4`, `jhc-bridge3-C-stand-t1.mp4`. Request ids are in `jhc-bridges.json`. Strips: `jhc-bridge1-t1-strip.jpg`, `jhc-bridge2-t1-strip.jpg`, `jhc-bridge3-t1-strip.jpg`; zoom: `jhc-bridges-t1-zoom-mid.jpg`.
+
+| Bridge | What I saw in the frames (Tom's eye decides) |
+| --- | --- |
+| 1 gpf-idle to jhc-B | Ends on jhc-B and holds it from frame 16. The cartwheel goes the right way, both hands on the floor, legs up into the V. **Possible fail:** at frame 8 the head becomes a smeared egg shape with no clear face, and frames 9 to 11 show a loose swirl of hair. Eyes shut frames 6 to 9 (not asked). |
+| 2 jhc-B to jhc-C | Ends on jhc-C. **Possible fail:** at frames 9 to 12 a large mass of hair hangs over her body and hides her face and most of her torso, with smeared edges at frame 12. Upright by frame 13, arms out at 15 and 16, jazz hands from frame 17. Feet are not clearly apart in the landing. |
+| 3 jhc-C to gpf-idle | Clean. Hands lower smoothly, feet stay put, no warp, no extra limb. Eyes shut frames 6 to 13 (not asked). |
+
+No retry made (no second seed on my own). Bria matte, not run: three video mattes (about $0.1375) plus three stills B, C, Copen (about $0.054), about $0.19 in all, carried from ovs and sst, not re-priced.

@@ -7,7 +7,7 @@
   "slot": "basic",
   "length_s": 4.0,
   "endpoint": "minimax/h3-max/image-to-video",
-  "status": "Quoted, not run. Waits on Tom's Go. No fal spend yet.",
+  "status": "Bridges 1 to 3 made once each on Tom's Go (12-11 10:06), seed 1, $0.2208 list. Raw only: no matte, no bake, no wiring. Waits on Tom's QA (t-jhcbridge-qa).",
   "blockers": [],
   "warnings": [
     "Bridge 1 is a real cartwheel: the model must plant both hands and swing the legs up into the V while staying side-on. If it rotates the wrong way, turns her to face the camera, drops a hand off the floor or adds a limb, stop and report, no second seed on my own.",
@@ -124,8 +124,10 @@
         "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>",
         "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-B.png>"
       },
-      "request_id": null,
-      "tom_qa": "not run"
+      "request_id": "01a2664a-137c-7b71-a2b3-6ac06fe1a15a",
+      "tom_qa": "waiting",
+      "url": "https://v3b.fal.media/files/b/0ab605fe/KHLbJJ1HzCIN9S_cYe_bg_minimax-h3.mp4",
+      "claude_look": "22 frames, ends on jhc-B and holds it from frame 16. The cartwheel goes the right way: both hands plant on the floor and the legs swing up into the V by frame 16. POSSIBLE FAIL: at frame 8 the head turns into a smeared egg shape with no clear face, and frames 9 to 11 show a loose hair swirl; eyes are shut frames 6 to 9 (not asked). Zoom: jhc-bridges-t1-zoom-mid.jpg."
     },
     {
       "name": "jhc2-B-C",
@@ -148,8 +150,10 @@
         "image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-B.png>",
         "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-C.png>"
       },
-      "request_id": null,
-      "tom_qa": "not run"
+      "request_id": "01a2664a-137c-7a92-afaa-60ccc32f0cba",
+      "tom_qa": "waiting",
+      "url": "https://v3b.fal.media/files/b/0ab605fe/HwpBYkC90cLsk4jNxWG8A_minimax-h3.mp4",
+      "claude_look": "22 frames, ends on jhc-C. Starts on the V, her legs come down and she rises with both hands on the floor until frame 10. POSSIBLE FAIL: at frames 9 to 12 a large mass of hair hangs over her body and hides her face and most of her torso, with smeared edges (frame 12); she is upright by frame 13, arms out at 15 and 16, jazz hands by frame 17. Feet are together-ish when she lands, not clearly apart."
     },
     {
       "name": "jhc3-C-stand",
@@ -172,8 +176,10 @@
         "image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-C.png>",
         "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>"
       },
-      "request_id": null,
-      "tom_qa": "not run"
+      "request_id": "01a2664a-137d-7401-9de0-8fd5320c9921",
+      "tom_qa": "waiting",
+      "url": "https://v3b.fal.media/files/b/0ab605fe/IwWvvq-bU8CW15cxGG2Ue_minimax-h3.mp4",
+      "claude_look": "22 frames, ends on gpf-idle. Clean: hands lower smoothly (out and down) frames 5 to 12, feet stay put, no warp, no extra limb. Eyes are shut frames 6 to 13 (not asked); she looks a little to the side at the end, as gpf-idle does."
     }
   ]
 }

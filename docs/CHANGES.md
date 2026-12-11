@@ -1,3 +1,7 @@
+## jhckf2 (2026-12-11): Grace's Jazz-Hands Cartwheel three raw bridge clips made once, $0.2208, waiting on Tom's look
+
+Card c-jhckf2. One pass of minimax/h3-max, 768P, seed 1, 0.92 s each, 22 frames each, after Tom's Go on t-jhcbridge-go. Bridge 3 is clean; bridge 1 has a smeared head at frame 8 and bridge 2 has a hair mass hiding her at frames 9 to 12. No Bria, no retry. Docs, art and board only: full game test skipped under the 11-28 rule.
+
 ## rosekf6e (2026-12-11): Sneaky Nose Boop polish: see-through pink light behind Rose, Big One reach, tests fixed; no fal spend
 
 Card c-rosekf6, Tom's verdict on t-snb-watch (12-11 09:15): the pink light erased Rose's face, the fingertip stopped short on the Big One, the arrow was hard to read on its belly.

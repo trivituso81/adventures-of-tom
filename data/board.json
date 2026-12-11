@@ -28672,8 +28672,10 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
-   "blocks": [],
-   "next": "Tom said Go on t-jhcbridge-go. Running the three bridges once each.",
+   "blocks": [
+    "c-jhckf3"
+   ],
+   "next": "Shipped as jhckf2: three raw bridges made once each ($0.2208 list, ledger $0.21). Waits on t-jhcbridge-qa (Tom's look); then c-jhckf3 mattes and wires.",
    "prompt": {
     "what": "Takes Grace's Jazz-Hands Cartwheel (jhc, Basic) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -28691,8 +28693,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 10:06) said Go on t-jhcbridge-go: zip mapping, 0.986x scaling, gpf-idle naming and no redraw of jhc-C approved; line approved as written; one pass per bridge, no extra seeds, no Bria, share all 3 raw bridges first. Chat link not in context, so no session link."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "jhckf2: three H3 Max bridges run once each on Tom's Go ($0.2208 list, ledger rows $0.07 each, move total $0.21, no ALERT). Raw only: no matte, no bake, no wiring. My look at the frames: bridge 3 clean; bridge 1 goes the right way but the head smears at frame 8; bridge 2 has a big hair mass over her body at frames 9 to 12. No retry (no second seed on my own)."
     }
-   ]
+   ],
+   "after": "t-jhcbridge-qa"
   },
   {
    "id": "t-jhcbridge-go",
@@ -28824,6 +28831,67 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-jhcbridge-qa",
+   "title": "Jazz-Hands Cartwheel: look at 3 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the three Jazz-Hands Cartwheel bridges once each ($0.2208 list, $0.21 booked) and sent them in the chat (jhc-bridge1-stand-B-t1.mp4, jhc-bridge2-B-C-t1.mp4, jhc-bridge3-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/jhc-bridge1-t1-strip.jpg, jhc-bridge2-t1-strip.jpg, jhc-bridge3-t1-strip.jpg). All are 768x1344, 22 pictures. Bridge 3 looks clean to Claude. Bridge 1 does the cartwheel the right way but the head smears at picture 8 (zoom: claude/studio/jhc-bridges-t1-zoom-mid.jpg). Bridge 2 has a large mass of hair over her body and face in pictures 9 to 12. Bria matte quote, not run: three video mattes about $0.1375 plus three stills (jhc-B, C, Copen) about $0.054, about $0.19 in all, carried from the ovs quote. A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-jhckf3 waits on this card.",
+   "choices": [
+    "Bridges OK: matte all three, up to $0.20 (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude mattes the three bridges and three stills at the full frame, bakes them and wires Jazz-Hands Cartwheel into Battle 3 for free, then plays it.",
+    "Claude retries that bridge only, once, with your change, and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-jhckf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf2."
+    }
+   ]
+  },
+  {
+   "id": "c-jhckf3",
+   "tag": "jhckf3",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Jazz-Hands Cartwheel (jhc) matte, bake and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-jhcbridge-qa (Tom looks at the three raw bridges).",
+   "prompt": {
+    "what": "Takes Grace's Jazz-Hands Cartwheel (jhc) from QA-approved raw bridges to the matted, baked and wired 4.0 s move.",
+    "before": [
+     "Answer t-jhcbridge-qa (and give Go on the matte number)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow ovs_wire.py and the ovs plan, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/jhc-bridges-plan.md and claude/studio/jhc-bridges.json, then claude/studio/ovs-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-jhcbridge-qa answer. Your first push is the commit board: start c-jhckf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed, at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add jazz_hands_cartwheel ..., retry one bridge once only if his note says so. Wire the move from the timeline in jhc-bridges.json (cartwheel to the monster, hit at 0.5 s with the game-drawn burst and Airborne, hold jhc-C with the mouth swap jhc-C / jhc-Copen from 1.0 s for 1.6 s ending closed, hands down, run home 3.3 to 3.7 s) and add the line Ta-Ta, are you WATCHING? to data/lines.js with its say step. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf2. Waits on t-jhcbridge-qa."
+    }
+   ]
   }
  ],
  "sessions": [

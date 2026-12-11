@@ -2809,6 +2809,30 @@
    "what": "bridge 2b split t1 (mid2 to B), 0.92 s",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T18:08Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.07,
+   "what": "bridge_jhc1_stand_to_B seed 1 0.92 s, request 01a2664a-137c-7b71-a2b3-6ac06fe1a15a",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:08Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.07,
+   "what": "bridge_jhc2_B_to_C seed 1 0.92 s, request 01a2664a-137c-7a92-afaa-60ccc32f0cba",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:08Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.07,
+   "what": "bridge_jhc3_C_to_stand seed 1 0.92 s, request 01a2664a-137d-7401-9de0-8fd5320c9921",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
