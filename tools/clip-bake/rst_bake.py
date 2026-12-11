@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/clip-bake/rst_bake.py (rosekf9, card c-rosekf9, 2026-12-11): bake Rose's Rubber-Snake Toss (rst, live id rubber_snake_toss, Prankster Skill 3, 7.0 s) from Tom's keyframes.
+"""tools/clip-bake/rst_bake.py (rosekf10, card c-rosekf10, 2026-12-11): bake Rose's Rubber-Snake Toss (rst, live id rubber_snake_toss, Prankster Skill 3, 7.0 s) from Tom's keyframes.
 Source: art/raw/keyframes/rose-prankster/bridges/rst<n>-<from>-<to> (.mp4 and -matte.webm; Bria v3 cut-out, keyed by studio_matte.py) and the Bria cut-outs rst-B-cut.png, rst-Bopen-cut.png.
 Picks (frames count from 0 at 24 a second; the still tail of a bridge is cut where its outline overlaps the last picture by 0.99 or more):
   b1     rst1-stand-A 0 to 13   (standing to A)
@@ -17,7 +17,7 @@ from PIL import Image
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 BR = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'rose-prankster', 'bridges')
-TAG = 'rosekf9'; MAG = np.array([255, 0, 255])
+TAG = 'rosekf10'; MAG = np.array([255, 0, 255])
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 ismag = lambda f: (f[..., 0] == 255) & (f[..., 1] == 0) & (f[..., 2] == 255)
 

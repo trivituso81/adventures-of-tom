@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/polish/rst_wire.py (rosekf9, card c-rosekf9, 2026-12-11): wire Rose's Rubber-Snake Toss (rst, live id rubber_snake_toss, Prankster Skill 3, 7.0 s) onto Tom's keyframes
+"""tools/polish/rst_wire.py (rosekf10, card c-rosekf10, 2026-12-11): wire Rose's Rubber-Snake Toss (rst, live id rubber_snake_toss, Prankster Skill 3, 7.0 s) onto Tom's keyframes
 (baked by tools/clip-bake/rst_bake.py), free. Writes data/moves/move-rubber-snake-toss.json (rev + 1 if it exists), then run `python3 -I tools/movebench/bundle.py`.
 Tom's schedule (rose-keyframe-brief-silly.md, 12-11), move seconds, all at home (she stays where she stands, the snake flies to the monsters):
   0.00 to 0.60 b1     standing to A (the clip 0.583 s at speed 0.9717), A held to 0.70
@@ -59,6 +59,7 @@ A['stage'] = {'objects': {'rose/rst_snake': {'name': 'the rubber snake', 'kind':
   {'at': 4.4, 'do': 'say', 'kind': 'snake_fake'}]}
 L['body'] = {'clip': 'rose_rst_b3pre', 'motion': 'cast', 'hand': [75, 115]}
 d['rev'] += 1
-d['log'].append({'rev': d['rev'], 'at': '2026-12-11T18:30:00Z', 'by': 'claude', 'what': "rosekf9 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."})
+d['log'] = [x for x in d['log'] if not x['what'].startswith('rosekf')]
+d['log'].append({'rev': d['rev'], 'at': '2026-12-11T18:30:00Z', 'by': 'claude', 'what': "rosekf10 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
 print('wrote', p, 'rev', d['rev'])

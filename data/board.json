@@ -27761,7 +27761,7 @@
    "id": "c-rosekf8",
    "tag": "rosekf8",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -27769,7 +27769,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Bridges 1, 3, 4 kept by Tom. Bridge 2 retry (seed 2) made, $0.0736, waiting on t-rst-watch-bridges. Bria on hold.",
+   "next": "Closed by Tom 09:48 (bridges locked). Matting, baking and wiring continue on c-rosekf10. Nothing for Tom.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Extract rst-assets.zip and implement Rose Prankster Skill 3: Rubber-Snake Toss (rst, 7.0 s)\""
@@ -27802,6 +27802,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf8c: Rose's Rubber-Snake Toss bridge 2 retry made once (seed 2), $0.0736, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 09:48 locked all four bridges and asked for matting, baking, wiring and recording in one pass; that work is card c-rosekf10."
     }
    ],
    "prompt": {
@@ -27813,7 +27817,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf8 and t-rst-fal-credits in data/board.json, claude/studio/rst-bridges.json and claude/studio/rst-keyframes-prep.md. Your first push is the commit board: start c-rosekf8. Tom authorized this spend on 12-11 at 09:16 (his words are in the card's history): one pass of the 4 bridges of rst-bridges.json on minimax/h3-max/image-to-video, up to $0.30 total ($0.2944 quoted), seed 1, prompt expansion off, no retry and no second seed, and only because piccheck passed (it did). If the card shows the bridges already ran (spent above 0 in rst-bridges.json), do not run them again. 1. Call check_account_status; if the balance is still empty, stop and write ended without shipping. 2. Upload art/raw/stage/studio-rose-silly-idle-grey.png and the keyframes rst-A, rst-A2 and rst-B (upload_file with prepare_upload, PUT with curl, verify_upload), then submit the four requests once with the prompt and settings fields of rst-bridges.json. 3. Save the clips as the out paths of the file, log each with python3 tools/polish/spend.py add rubber_snake_toss 0.0736 \"bridge rstN\" --endpoint minimax/h3-max/image-to-video --n 1, extract every frame, check the first and last against the pictures, look at a contact sheet per bridge, and describe what the frames show before giving a verdict. 4. Do not run Bria and do not bake the lines. Write the result into rst-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA of the four raw clips, ship with python3 tools/ship.py rosekf8b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-rst-watch-bridges"
+   "after": "nothing for Tom: c-rosekf10",
+   "done": "2026-12-11"
   },
   {
    "id": "t-bgtbridge-go",
@@ -28107,17 +28112,15 @@
   {
    "id": "t-rst-watch-bridges",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "title": "Watch Rose's four Rubber-Snake Toss bridge clips",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf8"
-   ],
-   "next": "Keep 1, 3, 4 (your QA). Watch art/raw/clips/rst-bridge2-A-A2-t2.mp4, the one retry of bridge 2 (seed 2, new prompt, eyes open on every frame). Say keep or redo. Bria stays on hold. This card blocks c-rosekf8, which waits for your answer.",
+   "blocks": [],
+   "next": "Closed: Tom (12-11 09:48) approved the bridge 2 retry (rst-bridge2-A-A2-t2.mp4) and locked all four raw bridges.",
    "history": [
     {
      "d": "2026-12-11",
@@ -28126,8 +28129,15 @@
     {
      "d": "2026-12-11",
      "t": "Tom QA: keep bridges 1, 3, 4; bridge 2 failed (blink, small wiggle). Ran one retry of bridge 2, seed 2, $0.0736."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 09:48: \"Bridge 2 retry APPROVED (KEEP)... close t-rst-watch-bridges. All 4 raw bridges are LOCKED.\""
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good",
+   "fyi": true
   },
   {
    "lane": "claude",
@@ -28974,6 +28984,59 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf10",
+   "tag": "rosekf10",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: matte, bake, wire and record Rubber-Snake Toss",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Matted ($0.549), baked, wired (7.0 s), rst_test.py passes, recorded at 951 x 648; the independent critic scored rounds 1 and 2 under 7 on every line (snake leaves from the wrong spot, drawn over the family). Tom watches; his notes drive the next fix.",
+   "chat": {
+    "url": "this conversation",
+    "opening": "\"Proceed with matting, baking, wiring, and Battle Lab recording in one pass\""
+   },
+   "after": "t-rst-watch-move",
+   "prompt": {
+    "what": "After Tom watches Rubber-Snake Toss: applies his notes (smallest change, free) and signs the move off.",
+    "before": [
+     "Answer card t-rst-watch-move first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the pipeline and tests exist)",
+    "effort": "medium (fixes are small)",
+    "text": "Tom's notes on Rose's Rubber-Snake Toss are on card t-rst-watch-move (card c-rosekf10). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal, The polish loop), tools/clip-bake/rst_bake.py, tools/polish/rst_wire.py and tools/movebench/rst_test.py. Your first push is the commit board: start c-rosekf10. Known critic faults: the snake is drawn over the family and leaves from the wrong spot (body.hand and fly layer), Rose's face is small. Change only what his note names; free fixes only. Run python3 -I tools/movebench/rst_test.py and the full python3 tools/smoke.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom 09:48: bridges locked; Bria cap $0.60 (spent $0.549); proceed in one pass. Started by this session (tag renamed from rosekf9, taken by another session)."
+    }
+   ]
+  },
+  {
+   "id": "t-rst-watch-move",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Watch Rose's Rubber-Snake Toss in a real fight",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Open BATTLE LAB, SOLO, Rose, Rubber-Snake Toss (build rosekf10) and watch the whole 7 seconds, or open the two recordings sent in chat. Say All good or what to change.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf10."
+    }
+   ]
   }
  ],
  "sessions": [

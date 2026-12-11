@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""movebench/rst_test.py (rosekf9, card c-rosekf9): Rose's Rubber-Snake Toss (Prankster Skill 3, 7.0 s) as a studio assembly on Tom's keyframes (tools/clip-bake/rst_bake.py, tools/polish/rst_wire.py).
+"""movebench/rst_test.py (rosekf10, card c-rosekf10): Rose's Rubber-Snake Toss (Prankster Skill 3, 7.0 s) as a studio assembly on Tom's keyframes (tools/clip-bake/rst_bake.py, tools/polish/rst_wire.py).
   R1 the 13 parts in order; Bridge 2 plays forward and back three times from 0.7 to 2.5 s (0.3 s each, 3.06x) and ends on A; the parts add to 7.000 s; speeds within 0.25 to 4; the schema passes;
   R2 the engine's own play (B3BENCH.golden): one hit at 3.6 s with freeze, squash, thud and camera punch; the snake flies 2.9 to 3.6 s and lands at 3.6 s; the guard pills drop at 4.0 s; both lines are said at 3.0 s and 4.4 s; no fault;
   R3 the mouth: both talk parts swap the two pictures of rose_rst_held on their line and end closed; SNAAAKE! 3.0 to 4.4 s, It's FAKE! 4.4 to 5.4 s;
