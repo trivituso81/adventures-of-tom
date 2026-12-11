@@ -1256,17 +1256,25 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bgt-keyframes-prep.md | Bedazzle-Gun Glue Trap keyframes: prep record (bgtkf1, 2026-12-11) | 2026-12-11 |
 | studio/bgt-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/boppy-keyframe-brief.md | Boppy keyframe brief | 2026-12-11 |
+| studio/bst-b2-erase-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/bst-bake-b2-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/bst-bake-notes.md | Backup-Lamby Snuggle Tuck (bst): matte, bake and wire notes (rosekf13, 2026-12-11) | 2026-12-11 |
 | studio/bst-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-bridge2-t1-release-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-bridges-run1.md | bst bridges, run 1 (2026-12-11, card c-rosekf12) | 2026-12-11 |
 | studio/bst-bridges.json | { | 2026-12-11 |
+| studio/bst-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
+| studio/bst-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
 | studio/bst-keyframes-prep.md | bst keyframes prep (Rose, Lamby Lover Skill 2, Backup-Lamby Snuggle Tuck, 5.0 s) | 2026-12-11 |
 | studio/bst-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bst-lamb-compare-matted.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/bst-lamb-handoff-compare.jpg | ���� JFIF      �� C 		 | 2026-12-11 |
 | studio/bst-matte-quote.md | bst Bria matte quote (2026-12-11, card c-rosekf13). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
 | studio/bst-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bst-prop-blanket-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/bst-prop-lamb-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/chs-bridges-plan.md | Chocolate Sharesies: bridge plan and quote (rosekf1h, 2026-12-10) | 2026-12-10 |
 | studio/chs-bridges.json | { | 2026-12-11 |
 | studio/chs-keyframes-prep.md | Chocolate Sharesies keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1329,8 +1337,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/gbp-keyframes-prep.md | Giant Bubble-Gum POP! keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/gbp-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-11 |
-| studio/gsp-keyframes-prep.md | gsp keyframes prep: STOPPED at the alignment limit (Grace, Stage Performer Skill 4, Good-Scrunchie Pirouette,  | 2026-12-11 |
+| studio/gsp-bridges.json | { | 2026-12-11 |
+| studio/gsp-keyframes-prep.md | gsp keyframes prep (Grace, Stage Performer Skill 4, Good-Scrunchie Pirouette, 7.0 s) | 2026-12-11 |
 | studio/gsp-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gsp-mouth-zoom-A.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gsp-mouth-zoom-B.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/gss-bridges-plan.md | Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf2a, 2026-12-10) | 2026-12-10 |
 | studio/gss-bridges.json | { | 2026-12-11 |
 | studio/gss-critic/r2-card.json | { | 2026-12-11 |
@@ -1382,6 +1393,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/jhc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-mid-prep.json | { | 2026-12-11 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
+| studio/lbp-bridges.json | { | 2026-12-11 |
+| studio/lbp-keyframes-prep.md | lbp keyframes prep (Rose, Lamby Lover Basic, Lamby Bop, 4.0 s) | 2026-12-11 |
+| studio/lbp-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/lbp-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/lwh-bridges-plan.md | Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-bridges-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/lwh-bridges-t2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1471,6 +1486,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/five_hundred_degree_boule-r1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/five_hundred_degree_boule.json | { | 2026-12-11 |
 | studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-11 |
+| studio/polish/five_six_seven_eight.json | { | 2026-12-11 |
+| studio/polish/five_six_seven_eight.md | Polish log: five_six_seven_eight | 2026-12-11 |
 | studio/polish/four_player_couch_co_op-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/four_player_couch_co_op.json | { | 2026-12-11 |
 | studio/polish/four_player_couch_co_op.md | Polish log: four_player_couch_co_op | 2026-12-11 |
@@ -1558,6 +1575,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/spb-bridges-plan.md | Sheet-Pan Bribe bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfspb2); no matte yet. | 2026-12-10 |
 | studio/spb-bridges.json | { | 2026-12-11 |
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/srb-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/srb-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/srb-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/srb-bridges.json | { | 2026-12-11 |
 | studio/srb-keyframes-prep.md | srb keyframes prep (Grace, Stage Performer Skill 3, Showstopper Ringmaster Belt, 7.0 s) | 2026-12-11 |
 | studio/srb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
