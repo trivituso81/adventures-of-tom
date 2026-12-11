@@ -22275,7 +22275,7 @@
    "thread": "anim-rose-1",
    "title": "Make Rose's keyframes, one move at a time",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [
     "c-rosekf1"
    ],
@@ -22288,14 +22288,19 @@
     {
      "d": "2026-12-10",
      "t": "rosekf1c: the brief now has the three Basics and the candy anchor as base."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "c-rosekf1",
    "tag": "rosekf1i",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Rose: prep her keyframes, quote and make the bridges",
@@ -22393,12 +22398,17 @@
     {
      "d": "2026-12-11",
      "t": "Shipped rosekf1i: both bridges run once each and passed self-QA, Bria mattes done, chs baked and wired on the 7.0 s Skill 4 timeline, second bar flight dropped, old share clips purged, recorded at 951x648, critic round 1 FIX, one free polish pass. Spend $0.28."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1i: Rose's Chocolate Sharesies runs on Tom's keyframe bridges, $0.28 spent"
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-chs-watch"
+   "after": "t-chs-watch",
+   "done": "2026-12-11"
   },
   {
    "id": "c-tomanswers1",
@@ -25340,8 +25350,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf1i (card c-rosekf1)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "t-gbfsignoff",
@@ -25530,8 +25545,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf1i (card c-rosekf1)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   }
  ],
  "sessions": [
@@ -29590,8 +29610,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "e0c0e7b141496e087a1e73cae8d1cec4ce7f5c90",
- "synced_at": "2026-12-11T08:20:35+00:00",
+ "synced": "6253441f7711df8317f2bdc3666a080db00054f3",
+ "synced_at": "2026-12-11T08:22:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
