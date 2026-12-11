@@ -618,6 +618,12 @@
    "minutes": 2
   },
   {
+   "id": "movebench_starter_splash_test",
+   "cmd": "python3 -I tools/movebench/starter_splash_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
    "id": "movebench_suitedoor_pinhole_test",
    "cmd": "python3 -I tools/movebench/suitedoor_pinhole_test.py",
    "group": "g2",

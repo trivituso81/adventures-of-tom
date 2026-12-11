@@ -20355,6 +20355,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:09): approved repo access and asked for the Pastry-Torch Creme Brulee keyframes in, alignment checks against sb-idle, and the 7.0 s build with the flame wired from the nozzle tip. Build kfptb1: four PNGs in art/raw/keyframes/star-baker/ (feet row 1101 on all, ptb-Bopen mouth only), two bridges planned in claude/studio/ptb-bridges.json and priced $0.15, at most $0.26; the two returns are those bridges played backward. Nothing spent (the studio pays for nothing without Tom's go), nothing baked or wired. Waits on t-ptbbridge-go."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Starter Splash (Tom 12-10 16:04, go): baked and wired free, no new generation. Clips tom_ss_jarout (23 pictures), tom_ss_fling (16) and tom_ss_cringe (closed and ss-Bopen mouth) from the two bridges, prop tom/starter_glob, move file wired (jar out, fling, glob at 0.85 s, hit 1.30 s, the line from 1.35 s on the mouth swap, both clips backward 3.0 to 4.0 s, 4.000 s), line starter_splash added, test movebench/starter_splash_test.py passes. Recorded once in real fights at 951 x 648; not yet scored by a separate critic. Next: a separate agent scores it (loop.py packet, score); then the next Star Baker move waits on Tom's keyframes."
         }
       ],
       "prompt": {
