@@ -26112,6 +26112,27 @@
    ]
   },
   {
+   "id": "t-nts-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's two raw Nerds Toss bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf5"
+   ],
+   "next": "Costs nothing. Watch nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4 (chat attachments, or art/raw/clips/ on the repo) with claude/studio/nts-bridges-sheet.jpg (row 1 bridge 1, row 2 bridge 2). My read: bridge 1 brings the box from behind her back and dips the fingers, eyes closed for about 4 frames mid-clip (known risk); bridge 2 winds up with the far arm beside her head, lifts the back foot, throws the arm straight out and ends on nts-B, with a tiny candy speck at the top left in 2 frames. Reply in a new chat in this Project: for example, both pass, GO on Bria up to $0.30, or bridge 1 needs one retry. This unblocks c-rosekf5.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf5b (card c-rosekf5)."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -26133,27 +26154,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-nts-qa",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "title": "Watch Rose's two raw Nerds Toss bridges",
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf5"
-   ],
-   "next": "Costs nothing. Watch nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4 (chat attachments, or art/raw/clips/ on the repo) with claude/studio/nts-bridges-sheet.jpg (row 1 bridge 1, row 2 bridge 2). My read: bridge 1 brings the box from behind her back and dips the fingers, eyes closed for about 4 frames mid-clip (known risk); bridge 2 winds up with the far arm beside her head, lifts the back foot, throws the arm straight out and ends on nts-B, with a tiny candy speck at the top left in 2 frames. Reply in a new chat in this Project: for example, both pass, GO on Bria up to $0.30, or bridge 1 needs one retry. This unblocks c-rosekf5.",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Added by rosekf5b (card c-rosekf5)."
-    }
-   ]
   }
  ],
  "sessions": [
