@@ -24074,6 +24074,26 @@
    ]
   },
   {
+   "id": "t-gbp-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-rose-1",
+   "title": "Look at Rose's four gbp bridge videos",
+   "next": "In the chat that ran rosekf1d, look at the four videos (gbp1 standing to A, gbp2 A to B, gbp3 B to C, gbp4 C to standing). Tell Claude which pass and which miss, and whether to quote the Bria cut-out for the ones that pass. Nothing more is spent until you say so.",
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by rosekf1d (card c-rosekf1)."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -24095,26 +24115,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-gbp-qa",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "fyi": true,
-   "thread": "anim-rose-1",
-   "title": "Look at Rose's four gbp bridge videos",
-   "next": "In the chat that ran rosekf1d, look at the four videos (gbp1 standing to A, gbp2 A to B, gbp3 B to C, gbp4 C to standing). Tell Claude which pass and which miss, and whether to quote the Bria cut-out for the ones that pass. Nothing more is spent until you say so.",
-   "blocks": [],
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Added by rosekf1d (card c-rosekf1)."
-    }
-   ]
   }
  ],
  "sessions": [
