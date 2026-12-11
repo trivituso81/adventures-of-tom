@@ -32431,6 +32431,71 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-gracekftte1",
+   "tag": "gracekftte1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-grace-1",
+   "title": "Grace Triple-Threat Finale (tte): prep her keyframes",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access for: Keyframes and props for Grace Stage Performer Move 6\""
+   },
+   "next": "Paused at the 6 px rule. Measured against the Stage Performer anchor (feet row 1095, feet x 369.5): tte-A is 9 px high and 7 px left, tte-B is 11 px high, tte-C is 5 px high. Nothing redrawn, nothing spent. Waits on t-ttealign.",
+   "prompt": {
+    "what": "Finishes Grace's Triple-Threat Encore Finale (tte, Capstone) keyframe prep for free, then quotes the bridges. Spends nothing.",
+    "before": [
+     "Answer t-ttealign on the board (one tap)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the prep steps are written in tools/polish/tte_prep.py and the brief)",
+    "effort": "medium (the steps are known; the only judgment was the stop)",
+    "text": "Finish the tte keyframe prep for Grace's Stage Performer Move 6 (Triple-Threat Encore Finale). The six pictures are in art/raw/keyframes/grace-stage-performer/ and the script is tools/polish/tte_prep.py. Tom answered t-ttealign: apply the free shift. Use the measured shifts from claude/studio/tte-keyframes-prep.md (tte-A +7 px x and +9 px y, tte-B +11 px y, tte-C +5 px y, feet row only for tte-B and tte-C) with the anchor art/raw/keyframes/grace-stage-performer/gpf-idle.png. Redo the mouth-only composite of tte-Aopen onto tte-A and assert every pixel outside the mouth is identical. Run python3 -I tools/polish/piccheck.py --anchor art/raw/keyframes/grace-stage-performer/gpf-idle.png --feet 1095 on each figure, make the contact sheet claude/studio/tte-keyframes-sheet.jpg, write claude/studio/tte-keyframes-prep.md, then write claude/studio/tte-bridges.json and post the exact fal.ai quote for one pass per bridge (no spend). Stop there until Tom says Go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 11:47, in chat): approved repo access and the Triple-Threat keyframes and props; the zip held six Gemini files named by content (tte-A, tte-Aopen, tte-B, tte-C, tte-prop-curtain, tte-prop-rose), the standing anchor is gpf-idle.png. Session pushes board: start c-gracekftte1 with tools/polish/tte_prep.py. Prep stopped at the 6 px rule (measurements on t-ttealign); ended without shipping the prep: nothing redrawn, nothing spent, no files saved."
+    }
+   ],
+   "after": "t-ttealign"
+  },
+  {
+   "id": "t-ttealign",
+   "title": "Triple-Threat keyframes: allow the shifts?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Gemini's Triple-Threat pictures sit off Grace's standing anchor by more than the 6 px limit: tte-A is 9 px high and 7 px left, tte-B is 11 px high, tte-C is 5 px high (within). Shifting moves each whole picture as one piece, the figure keeps its size, nothing is redrawn and nothing is spent. Tap one answer below. Card c-gracekftte1 waits on your answer.",
+   "choices": [
+    "Shift them as measured (Recommended)",
+    "Ask Gemini to remake tte-A and tte-B",
+    "Hold the move"
+   ],
+   "leads": [
+    "Card c-gracekftte1 applies the shifts for free, makes the mouth-only tte-Aopen, runs the checks, and writes the contact sheet and the bridge quote for your Go.",
+    "Card c-gracekftte1 waits. You send new tte-A and tte-B pictures from Gemini (attach the zip in the chat with: Keyframes for tte attached), and the prep runs again on those.",
+    "Card c-gracekftte1 stops. The Triple-Threat move stays out of the queue until you ask for it again."
+   ],
+   "blocks": [
+    "c-gracekftte1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-gracekftte1 when the prep stopped at the 6 px rule."
+    }
+   ]
   }
  ],
  "sessions": [
