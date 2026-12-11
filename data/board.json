@@ -24658,10 +24658,10 @@
    "night": false,
    "title": "Grace: Glitter-Brush Flick (gbf) bridges and wiring",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf4e shipped: bridge 1 and 3 retried once each ($0.1472 booked, move total $0.37), bridge 2 kept. No Bria. Waits on t-gbfretry-look.",
+   "next": "gracekf4f shipped: Bria matte ($0.2095 exact) and Glitter-Brush Flick baked and wired in Battle 3 (4.0 s), recorded at 951x648. Waits on t-gbfsignoff; at sign-off the old grace_glitter_brush_flick body clip and its Wan job and prompts are purged.",
    "prompt": {
     "what": "Takes Grace's Glitter-Brush Flick (gbf, Basic) from priced bridges to the made, matted, baked and wired 4.0 s move after Tom's Go.",
     "before": [
@@ -24699,14 +24699,17 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf4e: prompt-only retries of bridges 1 and 3, raw only"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as gracekf4f: matte, bake, wiring, move test and recording"
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for Extract and process the attached gbf keyframe and prop archive for Craft Artist Move 1: Glitter-Brush Flick\""
    },
-   "after": "t-gbfretry-look",
-   "quiet": true
+   "after": "t-gbfsignoff"
   },
   {
    "id": "t-gbfbridge-go",
@@ -25087,7 +25090,7 @@
    "title": "Glitter-Brush Flick: look at retried bridges 1 and 3",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude retried bridges 1 and 3 once each with prompts that name only body geometry ($0.1472 booked, move total $0.37) and sent them in the chat (gbf-bridge1-stand-A-t2.mp4, gbf-bridge3-B-stand-t2.mp4; sheet claude/studio/gbf-bridges-retry-sheet.jpg). Bridge 2 is kept. Bridge 1: the brush still swings out wide and low toward the frame edge in the middle, not up from behind her waist, and she winks about a third of the way in. Bridge 3: the brush stays extended and low at the edge, eyes closed for the middle third, no forward bow now, ends standing on gca-idle with the brush gone. Eyes closing came back in both although the prompt said open. No Bria run; the quote stays about $0.21. Claude's card c-gracekf4 waits on this card.",
@@ -25103,13 +25106,20 @@
     "c-gracekf4"
    ],
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "history": [
     {
      "d": "2026-12-10",
      "t": "Made by gracekf4e after the bridge 1 and 3 retries."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (23:44): approved the matte of the current bridges, cap $0.30, and the wiring. Resolved by gracekf4f."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Matte bridges 1 and 3 as they are, about $0.21 (Recommended)",
+   "note": "Approve t-gbfretry-look: matte the current bridges as-is (t2, t1, t2), Bria up to $0.30, then wire Glitter-Brush Flick and share the 951x648 recording and the booked spend."
   },
   {
    "id": "t-chs-bridges-go",
@@ -25306,6 +25316,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-gbfsignoff",
+   "title": "Glitter-Brush Flick: sign off the wired move?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Open BATTLE LAB > SOLO > Grace and play Glitter-Brush Flick (or the recording in the chat, 951x648). You should see the apron Grace bring the brush up, flick, a pink glitter splat fly from the bristles and land on the monster at about 1.05 s with the DAZZLED tag, 'Do NOT smudge it!' from 1.1 s with the mouth opening, then she lowers the brush. The recording scored by the fight shows no errors, 4.02 s. Known: bridge 1 has one picture where the brush touches the left video edge; her battle idle video is still the pink floral outfit, so the apron pops in at the move's start and end; the line is not recorded yet, so the mouth follows estimated syllables. Claude's card c-gracekf4 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude purges the old body clip and its job and prompts, and marks the move finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [
+    "c-gracekf4"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gracekf4f."
+    }
+   ]
   }
  ],
  "sessions": [

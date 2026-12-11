@@ -99,6 +99,15 @@ MOVES = {
         'clips': [('grace_csp_lift', 14, 583), ('grace_csp_punch', 11, 458), ('grace_csp_hit', 9, 375), ('grace_csp_held', 2, 83), ('grace_csp_lower', 31, 1292)],
         'lip': ['grace_csp_held'], 'idle_loop': True,
     },
+    'glitter_brush_flick': {   # gracekf4f: Grace's Glitter-Brush Flick (Craft Artist Basic, 4.0 s), Tom's keyframe bridges gbf1 (t2), gbf2 (t1), gbf3 (t2), all 22 pictures each, and the stills gbf-B, gbf-Bopen; the splat is game-drawn from the bristles at 0.85 s
+        'file': 'move-glitter-brush-flick.json', 'sec': 4.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('glitter_brush_flick', 'Do NOT smudge it!', 1.1),
+        'order': [('reach', 'grace_gbf_reach'), ('flick', 'grace_gbf_flick'), ('talk', 'grace_gbf_held'), ('lower', 'grace_gbf_lower')],
+        'starts': [('gbf reach', 0.0), ('gbf flick', 0.6), ('gbf held', 0.9), ('gbf lower', 3.1)],
+        'hits': [1.05], 'flashes': [], 'stepouts': [], 'fly': [0.85],
+        'seams': [('reach end to the flick start', 'grace_gbf_reach', -1, 'grace_gbf_flick', 0), ('flick end to the held B', 'grace_gbf_flick', -1, 'grace_gbf_held', 0), ('held B to the lower start', 'grace_gbf_held', 0, 'grace_gbf_lower', 0)],
+        'clips': [('grace_gbf_reach', 22, 917), ('grace_gbf_flick', 22, 917), ('grace_gbf_held', 2, 83), ('grace_gbf_lower', 22, 917)],
+        'lip': ['grace_gbf_held'], 'idle_loop': True, 'idle_open': 'her battle idle video is still the pink floral outfit, the apron changes at the move start and end (Tom decides; the Craft Artist idle video was not made)',
+    },
     'giant_bubble_gum_pop': {   # rosekf1f: Rose's Giant Bubble-Gum POP! (Candy Crusher Skill 1, 5.0 s), Tom's keyframe bridges gbp1 to gbp4 (still tails cut) and the stills gbp-C, gbp-Copen; A and B are held as 4 and 14 copies of a bridge's last picture (a pad stops at 0.5 s)
         'file': 'move-giant-bubble-gum-pop.json', 'sec': 5.0, 'who': 'rose', 'idle': 'rose_idle', 'line': ('giant_bubble_gum_pop', 'It was just ONE piece!', 3.5),
         'order': [('b1', 'rose_gbp_b1'), ('holda', 'rose_gbp_holda'), ('b2', 'rose_gbp_b2'), ('holdb', 'rose_gbp_holdb'), ('b3', 'rose_gbp_b3'), ('talk', 'rose_gbp_held'), ('b4', 'rose_gbp_b4')],

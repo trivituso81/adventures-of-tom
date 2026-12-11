@@ -1,1614 +1,1630 @@
 {
- "about": "fal spend per battle move, one row per paid fal request (tools/polish/spend.py; Tom 2026-12-08 09:41: alert him when a move passes $2). Rows before 2026-12-08 17:41 UTC were backfilled from the fal request history at list price.",
- "limit": 2.0,
- "rows": [
-  {
-   "at": "2026-12-08T08:14Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Repaint only his raised arm, the one without the wristwatch, as one sm",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:14Z",
-   "move": "cartridge_blow",
-   "usd": 0.15,
-   "what": "picture try (backfill): Repaint only the outline of the grey cartridge and the edges of the fi",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:15Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:17Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Repaint only his wristwatch hand so it holds the flat magenta block at",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:17Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: open in a happy shout, as if cheering a word, upp",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:17Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his face. Eyes at their normal size and almond shape, irises",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:19Z",
-   "move": "cartridge_blow",
-   "usd": 0.15,
-   "what": "picture try (backfill): Recolour only the cartridge's plastic body to a warm tan grey, like ol",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:21Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his face: a small determined smile with lips closed, both mo",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:22Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: open in a small happy smile as if saying a word, ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:25Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Move only his raised hand down onto the front of the Game Boy: the ope",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:25Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: open in a small urgent oval as if saying a word, ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:25Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Lower only his raised arm: it hangs relaxed at his side, hand open bes",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:27Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his face: both eyes looking straight down at the controller ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:28Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): The wristwatch hand keeps holding the Game Boy upright and away from h",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:28Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: a small rounded open oval, taller than it is wide",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:29Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:29Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:29Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:31Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the magenta strip as his bare forearm, the same skin, arm hair a",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:33Z",
-   "move": "controller_toss",
-   "usd": 0.15,
-   "what": "picture try (backfill): In the first picture, edit only the wristwatch hand and the red contro",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:37Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only the thumb of the hand WITHOUT the wristwatch. Move that thum",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:38Z",
-   "move": "controller_toss",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth. Make it a small, soft, even closed-mouth smile wi",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:40Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the bright magenta shape as his bare hairy forearm, in the same ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:41Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "picture try (backfill): Change only the small area around the bright magenta shape and the fla",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:43Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "picture try (backfill): The same man, same size and same spot, feet planted exactly as now, no",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:44Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "picture try (backfill): Paint the bright magenta bar as his bare forearm in front of his body,",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:46Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): a man's bare hairy forearm, hand-painted caricature illustration, warm",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:47Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:47Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:48Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): hand-painted caricature illustration of a man's flat hand pressing on ",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:49Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the face in the first picture. Give him the face from the se",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:50Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his two pupils and irises: move them to the left side of eac",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:52Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:52Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:53Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "picture try (backfill): The same man, same size, same spot, same legs and feet. He holds an op",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:54Z",
-   "move": "controller_toss",
-   "usd": 0.15,
-   "what": "picture try (backfill): Show only the small red controller that hangs from his hand in this pi",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:55Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the face in the first picture, using the face of the second ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:56Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): The man of the first picture, same size, same spot, same standing pose",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:58Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only his eyes: he looks down at the open book, at the fingertip p",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:59Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only his head and face: he has just found the answer. His head tu",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:59Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: he is speaking, mouth open in a natural talking s",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T09:00Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:00Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only his eyes and mouth. Eyes fully open, upper lids raised so th",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:01Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:03Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: the same happy smile, now open as he speaks, uppe",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T09:04Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the face of the first picture. Give him exactly the eyes of ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:07Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the eyes and brows of the first picture. Upper eyelids at th",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:52Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B: repaint of the arm guide (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:52Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "sg-A: eyes-only edit of split7 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:54Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B: free hand flat on START, arm from below (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:54Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "sg-A: eyes straight down (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:12Z",
-   "move": "cartridge_blow",
-   "usd": 0.3,
-   "what": "cb-P remake from cb-R, Tom 10:11 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:12Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B subtle surprise face, Tom 10:11 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:13Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B eyes from ct-S, mild surprise (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:20Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B eyes slightly wider, Tom 10:20 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:23Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B irises normal size, slightly wider opening (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:07Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START (Tom's fix9 pick), edit of ho-A, try 1",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:07Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START, try 2 (hand at bottom corner, thumb across)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:10Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START, try 3 (fingers behind, thumb across)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:11Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START, try 4 (hand at bottom corner, fingers behind)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:13Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B try 5: clean repaint of a code thumb guide (hand bent 12 degrees at the wrist)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-09T16:39Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.13,
-   "what": "cc-pop clip rev 3, made in reverse (studio-gen run 48351076757, job 51)",
-   "endpoint": "minimax-h3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:39Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.13,
-   "what": "ho-up clip rev 3, made in reverse (studio-gen run 48351076757, job 53)",
-   "endpoint": "minimax-h3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "controller_toss",
-   "usd": 0.23,
-   "what": "Bria cut-out of ct-slip (job 72), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "cartridge_blow",
-   "usd": 0.23,
-   "what": "Bria cut-out of cb-blow (job 73), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.23,
-   "what": "Bria cut-out of sg-pivot (job 74), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.23,
-   "what": "Bria cut-out of sg-stow (job 75), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.23,
-   "what": "Bria cut-out of cc-mash (job 76), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.23,
-   "what": "Bria cut-out of cc-down (job 77), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:57Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.23,
-   "what": "Bria cut-out of cc-pop (job 78), studio-gen run 48353171355",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:57Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.23,
-   "what": "Bria cut-out of ho-up (job 79), studio-gen run 48353171355",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-10T19:47Z",
-   "move": "controller_toss",
-   "usd": 0.39,
-   "what": "H3 Max 768P bridge clips ct1-ct3, 1.625 s each, one pass",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T19:47Z",
-   "move": "cartridge_blow",
-   "usd": 0.52,
-   "what": "H3 Max 768P bridge clips cb1-cb4, 1.625 s each, one pass",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T19:54Z",
-   "move": "controller_toss",
-   "usd": 0.68,
-   "what": "Bria matte ct1-ct3, 3 x 1.625 s at $0.14/s",
-   "endpoint": "bria-matte",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T19:54Z",
-   "move": "cartridge_blow",
-   "usd": 0.91,
-   "what": "Bria matte cb1-cb4, 4 x 1.625 s at $0.14/s",
-   "endpoint": "bria-matte",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T22:15Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.39,
-   "what": "H3 Max bridges sg1-sg3, 3 x 1.625 s at $0.08/s (kfsgcc1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:15Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.65,
-   "what": "H3 Max bridges cc1-cc5, 5 x 1.625 s at $0.08/s (kfsgcc1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 5
-  },
-  {
-   "at": "2026-12-10T22:24Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.39,
-   "what": "H3 Max 768P bridge clips ho1-ho3, 1.625 s each, one pass, Tom's 12-10 keyframes",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:23Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.68,
-   "what": "Bria matte x3",
-   "endpoint": "bria/video/background-removal",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:23Z",
-   "move": "four_player_couch_co_op",
-   "usd": 1.14,
-   "what": "Bria matte x5",
-   "endpoint": "bria/video/background-removal",
-   "n": 5
-  },
-  {
-   "at": "2026-12-10T22:51Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.69,
-   "what": "Bria matte ho1-ho3, 1.625 s each, Transparent webm_vp9, Tom approved 12-10",
-   "endpoint": "bria/video/background-removal",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:54Z",
-   "move": "konami_code",
-   "usd": 0.52,
-   "what": "H3 Max bridges kc1-kc4, 4 x 1.625 s at $0.08/s (kfkc1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T22:54Z",
-   "move": "konami_code",
-   "usd": 0.91,
-   "what": "Bria video matte kc1-kc4, 4 x 1.625 s (kfkc1)",
-   "endpoint": "bria-matte",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T23:52Z",
-   "move": "starter_splash",
-   "usd": 0.26,
-   "what": "H3 Max 768P bridges ss1-ss2, 2 x 1.625 s at $0.08/s, one pass, Tom's 12-10 Starter Splash keyframes (ssbridge1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:01Z",
-   "move": "starter_splash",
-   "usd": 0.46,
-   "what": "Bria video matte ss1-ss2 (bridges idle-A, A-B), 2 x 1.625 s at $0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (ssbridge2)",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:07Z",
-   "move": "sheet_pan_bribe",
-   "usd": 0.22,
-   "what": "H3 Max 768P bridges spb1-spb3, 3 x 0.917 s (22 frames) at $0.08/s, one pass, Tom's 12-10 16:05 go (kfspb2)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-11T00:13Z",
-   "move": "proofing_drawer_warmth",
-   "usd": 0.15,
-   "what": "H3 Max bridges pdw1 sb-idle to pdw-A and pdw2 pdw-A to pdw-B, 0.917 s each at 768P, one pass each (0.0736 per fal estimate, 2 x 0.917 s x 0.08 = 0.147)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:23Z",
-   "move": "pastry_torch_creme_brulee",
-   "usd": 0.15,
-   "what": "H3 Max 768P bridges ptb1 sb-idle to ptb-A and ptb2 ptb-A to ptb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:21 go (kfptb2)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:23Z",
-   "move": "proofing_drawer_warmth",
-   "usd": 0.07,
-   "what": "H3 Max retry pdw2 pdw-A to pdw-B (t2, new prompt after QA fail), 0.917 s at 768P, one pass (0.0733)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T00:21Z",
-   "move": "sheet_pan_bribe",
-   "usd": 0.39,
-   "what": "Bria matte of three bridges, 3 x 0.917 s x 0.14",
-   "endpoint": "bria/video/background-removal",
-   "n": 3
-  },
-  {
-   "at": "2026-12-11T00:27Z",
-   "move": "pastry_torch_creme_brulee",
-   "usd": 0.26,
-   "what": "Bria video matte ptb1-ptb2 (bridges idle-A, A-B), 2 x 0.917 s at $0.14/s booked (0.257), Transparent webm_vp9, Tom approved 12-10 16:27 (kfptb3)",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:51Z",
-   "move": "five_hundred_degree_boule",
-   "usd": 0.15,
-   "what": "H3 Max 768P bridges hdb1 sb-idle to hdb-A and hdb2 hdb-A to hdb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:49 go (kfhdb2)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:52Z",
-   "move": "three_tier_showstopper",
-   "usd": 0.13,
-   "what": "bridge tts1 sb-idle to tts-A, 1.0 s asked, 1.625 s delivered (estimate, fal bills delivered seconds)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T00:52Z",
-   "move": "three_tier_showstopper",
-   "usd": 0.13,
-   "what": "bridge tts2 tts-A to tts-B, 1.4 s asked, 1.625 s delivered (estimate)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T01:02Z",
-   "move": "sheet_pan_bribe",
-   "usd": 0.15,
-   "what": "H3 Max 768P bridges spb2a spb-A to spb-A2 and spb2b spb-A2 to spb-B, 2 x 0.917 s at 0.08/s, one pass each, Tom's 12-10 17:02 go (kfspb4)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T01:15Z",
-   "move": "five_hundred_degree_boule",
-   "usd": 0.26,
-   "what": "Bria matte of the two bridges (kfhdb3)",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T01:18Z",
-   "move": "sheet_pan_bribe",
-   "usd": 0.26,
-   "what": "Bria matte of bridges 2a and 2b (Tom's 12-10 17:05 go, kfspb5)",
-   "endpoint": "bria/video/background-removal",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T01:19Z",
-   "move": "three_tier_showstopper",
-   "usd": 0.12,
-   "what": "Bria video matte tts1 (idle-A, trimmed to 20 frames, 0.833 s at $0.14/s), Transparent webm_vp9, Tom approved 12-10 17:01 (kfttsx3)",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T01:19Z",
-   "move": "three_tier_showstopper",
-   "usd": 0.13,
-   "what": "Bria video matte tts2 (A-B, trimmed to 23 frames, 0.958 s at $0.14/s), Transparent webm_vp9, Tom approved 12-10 17:01 (kfttsx3)",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T01:44Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.07,
-   "what": "bridge bbp1 idle to bbp-A, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a90-7dd2-888e-9c64c59cf4e8",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T01:44Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.07,
-   "what": "bridge bbp2 bbp-A to bbp-B, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a84-7b10-a900-8deaf01bb6b9",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T01:44Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.07,
-   "what": "bridge bbp3 bbp-B to bbp-C, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a49-7823-8cd9-efb729ecc761",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T01:44Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.07,
-   "what": "bridge bbp4 bbp-C to idle, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a49-7032-8369-4eec97af2c3c",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:03Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp1 idle to A (H3 Max 768P 0.92 s)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:03Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp2 A to B (H3 Max 768P 0.92 s)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:03Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp4 C to idle (H3 Max 768P 0.92 s)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:30Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp1 retry t2 idle to A (H3 Max 768P 0.92 s)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:30Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp3 retry t2 B to C (H3 Max 768P 0.92 s)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:06Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.13,
-   "what": "Bria video matte bbp1, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-739b-7a63-8194-f421b92c132e",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:06Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.13,
-   "what": "Bria video matte bbp2, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741c-74b1-9695-85e876ed988c",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:06Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.13,
-   "what": "Bria video matte bbp3, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741e-7e23-a149-394365718887",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:06Z",
-   "move": "soup_dumpling_squeeze",
-   "usd": 0.13,
-   "what": "Bria video matte bbp4, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741c-7230-a40f-7fd9996f7ad5",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:43Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp1a idle to A0 t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:43Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp1b A0 to A t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:43Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp3 B to C t3",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:56Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.07,
-   "what": "bridge smb1 idle to A, t1, seed 1, 0.92 s, request 01a26305-7dbb-76d0-92a5-ac81e467f0b4 (Tom Go 12-10 18:53, gracekf1k)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:56Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.07,
-   "what": "bridge smb2 A to B, t1, seed 1, 0.92 s, request 01a26305-7dbb-73c3-aa82-7aced02ca073 (Tom Go 12-10 18:53, gracekf1k)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T02:56Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.07,
-   "what": "bridge smb3 B to idle, t1, seed 1, 0.92 s, request 01a26305-7dba-7f70-8017-1b86249c9e2b (Tom Go 12-10 18:53, gracekf1k)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:20Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp3a B to B1 t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:20Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp3b B1 to C t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:21Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.05,
-   "what": "Bria matte of bridge smb2 (0.92 s, list rate $0.05 per second)",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:21Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.05,
-   "what": "Bria matte of bridge smb3 (0.92 s, list rate $0.05 per second)",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:27Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.07,
-   "what": "bridge nsp3b B1 to C t2",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:29Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.07,
-   "what": "bridge smb1a idle to A0, seed 1, one pass (req 01a26324-1942-7062-82e1-f5f627b121cd)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:29Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.07,
-   "what": "bridge smb1b A0 to A, seed 1, one pass (req 01a26324-1942-7df2-9782-972305e2afc9)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:34Z",
-   "move": "zone_one_blockade",
-   "usd": 0.23,
-   "what": "Bria cut-out of the shrug clip bb-shrugup (job 24, t-polish5-fix), fal connector, 1.625 s at $0.14 a second",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:00Z",
-   "move": "sparkle_gel_mochi_bounce",
-   "usd": 0.03,
-   "what": "Bria matte of the 0.5 s trim of bridge 1a (12 pictures, list 0.05 a second, rounded up), Tom's go 12-10 19:42",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T03:42Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.51,
-   "what": "Bria video matte of nsp bridges 1a, 2, 3a, 4 (4 x 0.917 s, booked at the earlier $0.14/s)",
-   "endpoint": "bria/video/background-removal",
-   "n": 4
-  },
-  {
-   "at": "2026-12-11T03:42Z",
-   "move": "needoh_stretch_pass",
-   "usd": 0.05,
-   "what": "Bria image cut-out of nsp-B2, nsp-C, nsp-Copen",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 3
-  },
-  {
-   "at": "2026-12-11T04:19Z",
-   "move": "pick_me_up",
-   "usd": 0.24,
-   "what": "H3 Max bridge anchor to pmu-A, 3.042 s delivered x $0.08 (try 1, seed 1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:19Z",
-   "move": "victory_arms_folded",
-   "usd": 0.19,
-   "what": "H3 Max bridge anchor to vic-A, 2.333 s delivered x $0.08 (try 1, seed 1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:20Z",
-   "move": "pick_me_up",
-   "usd": 0.43,
-   "what": "Bria video matte of pmu bridge, 3.042 s x $0.14",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:20Z",
-   "move": "victory_arms_folded",
-   "usd": 0.33,
-   "what": "Bria video matte of vic bridge, 2.333 s x $0.14",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:43Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.07,
-   "what": "bridge csp1 idle to A, 0.92 s, seed 1, one pass (req 01a26369-ec96-7f30-9490-17574d954c6a), Tom's go 12-10 20:42",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:43Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.07,
-   "what": "bridge csp2 A to B, 0.92 s, seed 1, one pass (req 01a26369-ecd0-74c1-8f14-ad7f7f117c48), Tom's go 12-10 20:42",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:43Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.13,
-   "what": "bridge csp3 C to idle, 1.6 s, seed 1, one pass (req 01a26369-eccf-7fc2-a382-2b0b85d0477c), Tom's go 12-10 20:42",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:50Z",
-   "move": "pick_me_up",
-   "usd": 0.04,
-   "what": "stage-tom-sparkle picture (flux-pro v1.1, 1024x1024)",
-   "endpoint": "fal-ai/flux-pro/v1.1",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:51Z",
-   "move": "pick_me_up",
-   "usd": 0.04,
-   "what": "stage-tom-sparkle picture, second try (four points, darker grey)",
-   "endpoint": "fal-ai/flux-pro/v1.1",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:52Z",
-   "move": "gate_podium_mic_change",
-   "usd": 0.05,
-   "what": "Nano Banana 2.1 edit, micdown picture (batch-02 job 21, t-polish5-fix), seed 1, one pass, fal connector, Tom's go 12-10 20:50; fal reported 0.0472",
-   "endpoint": "google/nano-banana-2.1/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:52Z",
-   "move": "tarmac_porsche_transfer",
-   "usd": 0.11,
-   "what": "Nano Banana 2.1 edit, car front2 and tomseated pictures (batch-02 jobs 22 and 23, t-polish5-fix), seed 1, one pass each, fal connector, Tom's go 12-10 20:50; fal reported 0.0459 and 0.0624",
-   "endpoint": "google/nano-banana-2.1/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T05:01Z",
-   "move": "mystery_blind_box_unbox",
-   "usd": 0.07,
-   "what": "bridge bbu1 idle to A, 0.917 s delivered, seed 1, one pass (req 01a2637a-22e9-7f13-b3e9-5f4551a636f8), Tom's go 12-10 21:00",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:01Z",
-   "move": "mystery_blind_box_unbox",
-   "usd": 0.07,
-   "what": "bridge bbu2 A to B, 0.917 s delivered, seed 1, one pass (req 01a2637a-22ae-7ec0-a119-d2f905512177), Tom's go 12-10 21:00",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:01Z",
-   "move": "mystery_blind_box_unbox",
-   "usd": 0.13,
-   "what": "bridge bbu3 B to idle, 1.625 s delivered, seed 1, one pass (req 01a2637a-22ed-7a50-932a-47f03ee5a9bd), Tom's go 12-10 21:00",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:00Z",
-   "move": "five_hundred_degree_boule",
-   "usd": 0.04,
-   "what": "caramelized sugar-glass shards picture (Caramelized Crust stage object)",
-   "endpoint": "fal-ai/nano-banana",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:00Z",
-   "move": "three_tier_showstopper",
-   "usd": 0.04,
-   "what": "golden sparkler starburst picture (Sparklers splash stage object)",
-   "endpoint": "fal-ai/nano-banana",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:20Z",
-   "move": "gate_podium_mic_change",
-   "usd": 0.13,
-   "what": "H3 Max clip 16 mic up rev 2 (micdown to mic at mouth), 1.625 s, 768P, seed 1, one pass (req 01a2638a-b375-7f83-ba94-14fc109baf63), Tom's go 12-10 21:17",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:20Z",
-   "move": "tarmac_porsche_transfer",
-   "usd": 0.45,
-   "what": "H3 Max clips 17, 18, 20 rev 2 (car arrives 2.33 s, door opens 1.625 s, Tom gets out 1.625 s), 768P, seed 1, one pass each (req 01a2638a-b3d7-7a22-bde3-2fc1067a6339, 01a2638a-b3d5-77c2-8c03-25a083c5d4e0, 01a2638a-b375-7eb1-a769-2e5ea182f810), Tom's go 12-10 21:17; estimated at 0.08 per second",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:56Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.05,
-   "what": "Bria matte of csp bridge 1 (0.917 s at list 0.05 a second, rounded up; req 01a26375-9294-7242-a9cb-ea44fcc275c1), Tom's go 12-10 20:55",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:56Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.03,
-   "what": "Bria matte of csp bridge 2 trimmed to 12 pictures (0.5 s at list 0.05 a second, rounded up; req 01a26375-9296-79a2-914c-82e82e5f0780), Tom's go 12-10 20:55",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:56Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.08,
-   "what": "Bria matte of csp bridge 3 (1.625 s at list 0.05 a second; req 01a26375-923f-7b42-bf9b-45e5279c4557), Tom's go 12-10 20:55",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T04:56Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.04,
-   "what": "Bria image cut-out of csp-C and csp-Copen (2 x 0.018; req 01a26375-9240-7e51-a6a9-1a1010992ddc, 01a26375-9298-77a0-b8f0-9162aa3ef0fd)",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T05:36Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.07,
-   "what": "gss bridge 1 idle to gss-A, seed 1, one pass (req 01a26398-f0da-7641-ac7c-b4eca3400ac4), estimate at list price",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:36Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.07,
-   "what": "gss bridge 2 gss-A to gss-B, seed 1, one pass (req 01a26398-f0b0-7b33-9012-dfbfd3baaa2c), estimate at list price",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:36Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.07,
-   "what": "gss bridge 3 gss-B to gss-C, seed 1, one pass (req 01a26398-f0dc-72a2-8de1-03291e825f45), estimate at list price",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:36Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.11,
-   "what": "gss bridge 4 gss-C to idle, seed 1, one pass (req 01a26398-f0db-71f2-8993-323b1e747cee), estimate at list price",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:36Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.02,
-   "what": "gss bridge 4 correction: fal delivered 1.625 s against 1.4 s asked, booked at delivered length (0.08 x 1.625 = 0.13)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:52Z",
-   "move": "gate_podium_mic_change",
-   "usd": 0.23,
-   "what": "Bria matte clip 16, Tom's go 12-10 21:30",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:52Z",
-   "move": "tarmac_porsche_transfer",
-   "usd": 0.13,
-   "what": "H3 Max clip 18 retry take B, Tom's go 12-10 21:30",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:31Z",
-   "move": "mystery_blind_box_unbox",
-   "usd": 0.13,
-   "what": "Bria matte bbu1 (0.917 s x $0.14), whole clip, req 01a26395-ed58-7030-b2ac-32433d831207, Tom's go 12-10 21:31",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:31Z",
-   "move": "mystery_blind_box_unbox",
-   "usd": 0.13,
-   "what": "Bria matte bbu2 (0.917 s x $0.14), whole clip, req 01a26395-ed58-7c73-bade-17b8b62c1f90, Tom's go 12-10 21:31",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:31Z",
-   "move": "mystery_blind_box_unbox",
-   "usd": 0.23,
-   "what": "Bria matte bbu3 (1.625 s x $0.14), whole clip, req 01a26395-ed58-7773-a046-eac61bf3d3e5, Tom's go 12-10 21:31",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:58Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.02,
-   "what": "Bria video matte bridge 1 first 0.417 s (req 01a263ad-bb19-7570-882b-689544c28611) at list price, one pass",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:58Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.05,
-   "what": "Bria video matte bridge 2 whole 0.917 s (req 01a263ad-bb16-7030-a333-1f3b3c2aca82) at list price, one pass",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:58Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.02,
-   "what": "Bria video matte bridge 3 first 0.375 s (req 01a263ad-bb14-70e3-aa46-e5c255d3b31a) at list price, one pass",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:58Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.07,
-   "what": "Bria video matte bridge 4 first 1.417 s (req 01a263ad-bb1e-70c0-acb0-147e74dd4e22) at list price, one pass",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:58Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.02,
-   "what": "Bria still cut-out gss-A (req 01a263ad-bb1a-7c22-87f3-2fcd4c34dcc8) at list price, one pass",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:58Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.02,
-   "what": "Bria still cut-out gss-Aopen (req 01a263ad-bb17-7f42-87e6-c08b59596c11) at list price, one pass",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T05:58Z",
-   "move": "colossal_diamond_gold_dumpling",
-   "usd": 0.02,
-   "what": "Bria still cut-out gss-prop-dumpling (req 01a263ad-bb1e-7493-be8f-868d7cf31856) at list price, one pass",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:17Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0736,
-   "what": "bridge gbp1 stand-A t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6dd0-7983-abd1-1f618e91054a, Tom's go 12-10 22:12)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:17Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0736,
-   "what": "bridge gbp2 A-B t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6e54-7130-9625-e3659b254c52, Tom's go 12-10 22:12)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:17Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0736,
-   "what": "bridge gbp3 B-C t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6dd1-7771-95c6-ea6656c5e5cc, Tom's go 12-10 22:12)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:17Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0736,
-   "what": "bridge gbp4 C-stand t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6e41-7c43-bd58-4a1ff9b4c0ae, Tom's go 12-10 22:12)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:29Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.07,
-   "what": "bridge phc1 stand-A t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:29Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.07,
-   "what": "bridge phc2 A-B t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:29Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.07,
-   "what": "bridge phc3 B-C t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:29Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.07,
-   "what": "bridge phc4 C-A t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:38Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.07,
-   "what": "bridge phc1 retry t2",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:38Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.07,
-   "what": "bridge phc4 retry t2",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:38Z",
-   "move": "rose_candy_idle",
-   "usd": 0.19,
-   "what": "candy idle loop t1, 2.33 s H3 Max 768P",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:38Z",
-   "move": "rose_candy_idle",
-   "usd": 0.33,
-   "what": "Bria matte of candy idle t1, 2.33 s at 0.14 per s",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:50Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0458,
-   "what": "Bria video matte gbp1 (bridge 1, whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a263d4-c927-7832-8278-5b09c9821a22), Tom's go 12-10 22:39",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:50Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0458,
-   "what": "Bria video matte gbp2 (bridge 2, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c928-7510-9403-f0b542a11130), Tom's go 12-10 22:39",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:50Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0458,
-   "what": "Bria video matte gbp3 (bridge 3, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c928-7980-92af-cc773df9fa7c), Tom's go 12-10 22:39",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:50Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.0458,
-   "what": "Bria video matte gbp4 (bridge 4, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c929-7992-afbb-dac04fec47f9), Tom's go 12-10 22:39",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:50Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.018,
-   "what": "Bria still cut-out gbp-C (req 01a263d4-c98a-77e2-8eac-c109d244ec02) at list $0.018, one pass",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:50Z",
-   "move": "giant_bubble_gum_pop",
-   "usd": 0.018,
-   "what": "Bria still cut-out gbp-Copen (req 01a263d4-c989-7c42-b7ad-d154a5835776) at list $0.018, one pass",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:26Z",
-   "move": "crunchy_sugar_cube_pop",
-   "usd": 0.02,
-   "what": "Bria image cut-out of csp-prop-crunch (0.018; req 01a263c8-1adb-7981-97be-a0c961ad0d48), Tom pre-approved within the $0.24 matte cap",
-   "endpoint": "fal-ai/bria/background/remove",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:44Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.13,
-   "what": "Bria matte phc1 (S-A), 0.917 s at 0.14/s",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:44Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.13,
-   "what": "Bria matte phc2 (A-B), 0.917 s at 0.14/s",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:44Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.13,
-   "what": "Bria matte phc3 (B-C), 0.917 s at 0.14/s",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T06:44Z",
-   "move": "piping_hot_cocoa_splash",
-   "usd": 0.13,
-   "what": "Bria matte phc4 (C-A), 0.917 s at 0.14/s",
-   "endpoint": "bria/video/background-removal",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:29Z",
-   "move": "glitter_brush_flick",
-   "usd": 0.07,
-   "what": "bridge gbf1 stand to gbf-A (gca-idle to gbf-A), seed 1, 0.92 s, one pass, 12-10 23:29",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:29Z",
-   "move": "glitter_brush_flick",
-   "usd": 0.07,
-   "what": "bridge gbf2 gbf-A to gbf-B, seed 1, 0.92 s, one pass, 12-10 23:29",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:29Z",
-   "move": "glitter_brush_flick",
-   "usd": 0.07,
-   "what": "bridge gbf3 gbf-B to gca-idle, seed 1, 0.92 s, one pass, 12-10 23:29",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:29Z",
-   "move": "lamb_tuck_ankle_tackle",
-   "usd": 0.07,
-   "what": "bridge lwh1 (rosekf4a)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:29Z",
-   "move": "lamb_tuck_ankle_tackle",
-   "usd": 0.07,
-   "what": "bridge lwh2 (rosekf4a)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:29Z",
-   "move": "lamb_tuck_ankle_tackle",
-   "usd": 0.07,
-   "what": "bridge lwh3 (rosekf4a)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:37Z",
-   "move": "glitter_brush_flick",
-   "usd": 0.07,
-   "what": "bridge gbf1 retry t2 prompt-only, seed 1, 0.92 s, 12-10 23:37",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:37Z",
-   "move": "glitter_brush_flick",
-   "usd": 0.07,
-   "what": "bridge gbf3 retry t2 prompt-only, seed 1, 0.92 s, 12-10 23:37",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:59Z",
-   "move": "lamb_tuck_ankle_tackle",
-   "usd": 0.07,
-   "what": "bridge lwh1 retry t2 (rosekf4b)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T07:59Z",
-   "move": "lamb_tuck_ankle_tackle",
-   "usd": 0.07,
-   "what": "bridge lwh3 retry t2 (rosekf4b)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  }
- ]
+  "about": "fal spend per battle move, one row per paid fal request (tools/polish/spend.py; Tom 2026-12-08 09:41: alert him when a move passes $2). Rows before 2026-12-08 17:41 UTC were backfilled from the fal request history at list price.",
+  "limit": 2.0,
+  "rows": [
+    {
+      "at": "2026-12-08T08:14Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Repaint only his raised arm, the one without the wristwatch, as one sm",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:14Z",
+      "move": "cartridge_blow",
+      "usd": 0.15,
+      "what": "picture try (backfill): Repaint only the outline of the grey cartridge and the edges of the fi",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:15Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:17Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Repaint only his wristwatch hand so it holds the flat magenta block at",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:17Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: open in a happy shout, as if cheering a word, upp",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:17Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his face. Eyes at their normal size and almond shape, irises",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:19Z",
+      "move": "cartridge_blow",
+      "usd": 0.15,
+      "what": "picture try (backfill): Recolour only the cartridge's plastic body to a warm tan grey, like ol",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:21Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his face: a small determined smile with lips closed, both mo",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:22Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: open in a small happy smile as if saying a word, ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:25Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Move only his raised hand down onto the front of the Game Boy: the ope",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:25Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: open in a small urgent oval as if saying a word, ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:25Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Lower only his raised arm: it hangs relaxed at his side, hand open bes",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:27Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his face: both eyes looking straight down at the controller ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:28Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): The wristwatch hand keeps holding the Game Boy upright and away from h",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:28Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: a small rounded open oval, taller than it is wide",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:29Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:29Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:29Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:31Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the magenta strip as his bare forearm, the same skin, arm hair a",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:33Z",
+      "move": "controller_toss",
+      "usd": 0.15,
+      "what": "picture try (backfill): In the first picture, edit only the wristwatch hand and the red contro",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:37Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only the thumb of the hand WITHOUT the wristwatch. Move that thum",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:38Z",
+      "move": "controller_toss",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth. Make it a small, soft, even closed-mouth smile wi",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:40Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the bright magenta shape as his bare hairy forearm, in the same ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:41Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "picture try (backfill): Change only the small area around the bright magenta shape and the fla",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:43Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "picture try (backfill): The same man, same size and same spot, feet planted exactly as now, no",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:44Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "picture try (backfill): Paint the bright magenta bar as his bare forearm in front of his body,",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:46Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): a man's bare hairy forearm, hand-painted caricature illustration, warm",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:47Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:47Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:48Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): hand-painted caricature illustration of a man's flat hand pressing on ",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:49Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the face in the first picture. Give him the face from the se",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:50Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his two pupils and irises: move them to the left side of eac",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:52Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:52Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:53Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "picture try (backfill): The same man, same size, same spot, same legs and feet. He holds an op",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:54Z",
+      "move": "controller_toss",
+      "usd": 0.15,
+      "what": "picture try (backfill): Show only the small red controller that hangs from his hand in this pi",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:55Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the face in the first picture, using the face of the second ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:56Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): The man of the first picture, same size, same spot, same standing pose",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:58Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only his eyes: he looks down at the open book, at the fingertip p",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:59Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only his head and face: he has just found the answer. His head tu",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:59Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: he is speaking, mouth open in a natural talking s",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T09:00Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:00Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only his eyes and mouth. Eyes fully open, upper lids raised so th",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:01Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:03Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: the same happy smile, now open as he speaks, uppe",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T09:04Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the face of the first picture. Give him exactly the eyes of ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:07Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the eyes and brows of the first picture. Upper eyelids at th",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:52Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B: repaint of the arm guide (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:52Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "sg-A: eyes-only edit of split7 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:54Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B: free hand flat on START, arm from below (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:54Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "sg-A: eyes straight down (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:12Z",
+      "move": "cartridge_blow",
+      "usd": 0.3,
+      "what": "cb-P remake from cb-R, Tom 10:11 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:12Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B subtle surprise face, Tom 10:11 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:13Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B eyes from ct-S, mild surprise (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:20Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B eyes slightly wider, Tom 10:20 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:23Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B irises normal size, slightly wider opening (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:07Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START (Tom's fix9 pick), edit of ho-A, try 1",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:07Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START, try 2 (hand at bottom corner, thumb across)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:10Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START, try 3 (fingers behind, thumb across)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:11Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START, try 4 (hand at bottom corner, fingers behind)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:13Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B try 5: clean repaint of a code thumb guide (hand bent 12 degrees at the wrist)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-09T16:39Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.13,
+      "what": "cc-pop clip rev 3, made in reverse (studio-gen run 48351076757, job 51)",
+      "endpoint": "minimax-h3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:39Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.13,
+      "what": "ho-up clip rev 3, made in reverse (studio-gen run 48351076757, job 53)",
+      "endpoint": "minimax-h3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "controller_toss",
+      "usd": 0.23,
+      "what": "Bria cut-out of ct-slip (job 72), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "cartridge_blow",
+      "usd": 0.23,
+      "what": "Bria cut-out of cb-blow (job 73), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.23,
+      "what": "Bria cut-out of sg-pivot (job 74), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.23,
+      "what": "Bria cut-out of sg-stow (job 75), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.23,
+      "what": "Bria cut-out of cc-mash (job 76), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.23,
+      "what": "Bria cut-out of cc-down (job 77), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:57Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.23,
+      "what": "Bria cut-out of cc-pop (job 78), studio-gen run 48353171355",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:57Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.23,
+      "what": "Bria cut-out of ho-up (job 79), studio-gen run 48353171355",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-10T19:47Z",
+      "move": "controller_toss",
+      "usd": 0.39,
+      "what": "H3 Max 768P bridge clips ct1-ct3, 1.625 s each, one pass",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T19:47Z",
+      "move": "cartridge_blow",
+      "usd": 0.52,
+      "what": "H3 Max 768P bridge clips cb1-cb4, 1.625 s each, one pass",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T19:54Z",
+      "move": "controller_toss",
+      "usd": 0.68,
+      "what": "Bria matte ct1-ct3, 3 x 1.625 s at $0.14/s",
+      "endpoint": "bria-matte",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T19:54Z",
+      "move": "cartridge_blow",
+      "usd": 0.91,
+      "what": "Bria matte cb1-cb4, 4 x 1.625 s at $0.14/s",
+      "endpoint": "bria-matte",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T22:15Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.39,
+      "what": "H3 Max bridges sg1-sg3, 3 x 1.625 s at $0.08/s (kfsgcc1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:15Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.65,
+      "what": "H3 Max bridges cc1-cc5, 5 x 1.625 s at $0.08/s (kfsgcc1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 5
+    },
+    {
+      "at": "2026-12-10T22:24Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.39,
+      "what": "H3 Max 768P bridge clips ho1-ho3, 1.625 s each, one pass, Tom's 12-10 keyframes",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:23Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.68,
+      "what": "Bria matte x3",
+      "endpoint": "bria/video/background-removal",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:23Z",
+      "move": "four_player_couch_co_op",
+      "usd": 1.14,
+      "what": "Bria matte x5",
+      "endpoint": "bria/video/background-removal",
+      "n": 5
+    },
+    {
+      "at": "2026-12-10T22:51Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.69,
+      "what": "Bria matte ho1-ho3, 1.625 s each, Transparent webm_vp9, Tom approved 12-10",
+      "endpoint": "bria/video/background-removal",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:54Z",
+      "move": "konami_code",
+      "usd": 0.52,
+      "what": "H3 Max bridges kc1-kc4, 4 x 1.625 s at $0.08/s (kfkc1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T22:54Z",
+      "move": "konami_code",
+      "usd": 0.91,
+      "what": "Bria video matte kc1-kc4, 4 x 1.625 s (kfkc1)",
+      "endpoint": "bria-matte",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T23:52Z",
+      "move": "starter_splash",
+      "usd": 0.26,
+      "what": "H3 Max 768P bridges ss1-ss2, 2 x 1.625 s at $0.08/s, one pass, Tom's 12-10 Starter Splash keyframes (ssbridge1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:01Z",
+      "move": "starter_splash",
+      "usd": 0.46,
+      "what": "Bria video matte ss1-ss2 (bridges idle-A, A-B), 2 x 1.625 s at $0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (ssbridge2)",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:07Z",
+      "move": "sheet_pan_bribe",
+      "usd": 0.22,
+      "what": "H3 Max 768P bridges spb1-spb3, 3 x 0.917 s (22 frames) at $0.08/s, one pass, Tom's 12-10 16:05 go (kfspb2)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-11T00:13Z",
+      "move": "proofing_drawer_warmth",
+      "usd": 0.15,
+      "what": "H3 Max bridges pdw1 sb-idle to pdw-A and pdw2 pdw-A to pdw-B, 0.917 s each at 768P, one pass each (0.0736 per fal estimate, 2 x 0.917 s x 0.08 = 0.147)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:23Z",
+      "move": "pastry_torch_creme_brulee",
+      "usd": 0.15,
+      "what": "H3 Max 768P bridges ptb1 sb-idle to ptb-A and ptb2 ptb-A to ptb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:21 go (kfptb2)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:23Z",
+      "move": "proofing_drawer_warmth",
+      "usd": 0.07,
+      "what": "H3 Max retry pdw2 pdw-A to pdw-B (t2, new prompt after QA fail), 0.917 s at 768P, one pass (0.0733)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T00:21Z",
+      "move": "sheet_pan_bribe",
+      "usd": 0.39,
+      "what": "Bria matte of three bridges, 3 x 0.917 s x 0.14",
+      "endpoint": "bria/video/background-removal",
+      "n": 3
+    },
+    {
+      "at": "2026-12-11T00:27Z",
+      "move": "pastry_torch_creme_brulee",
+      "usd": 0.26,
+      "what": "Bria video matte ptb1-ptb2 (bridges idle-A, A-B), 2 x 0.917 s at $0.14/s booked (0.257), Transparent webm_vp9, Tom approved 12-10 16:27 (kfptb3)",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:51Z",
+      "move": "five_hundred_degree_boule",
+      "usd": 0.15,
+      "what": "H3 Max 768P bridges hdb1 sb-idle to hdb-A and hdb2 hdb-A to hdb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:49 go (kfhdb2)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:52Z",
+      "move": "three_tier_showstopper",
+      "usd": 0.13,
+      "what": "bridge tts1 sb-idle to tts-A, 1.0 s asked, 1.625 s delivered (estimate, fal bills delivered seconds)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T00:52Z",
+      "move": "three_tier_showstopper",
+      "usd": 0.13,
+      "what": "bridge tts2 tts-A to tts-B, 1.4 s asked, 1.625 s delivered (estimate)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T01:02Z",
+      "move": "sheet_pan_bribe",
+      "usd": 0.15,
+      "what": "H3 Max 768P bridges spb2a spb-A to spb-A2 and spb2b spb-A2 to spb-B, 2 x 0.917 s at 0.08/s, one pass each, Tom's 12-10 17:02 go (kfspb4)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T01:15Z",
+      "move": "five_hundred_degree_boule",
+      "usd": 0.26,
+      "what": "Bria matte of the two bridges (kfhdb3)",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T01:18Z",
+      "move": "sheet_pan_bribe",
+      "usd": 0.26,
+      "what": "Bria matte of bridges 2a and 2b (Tom's 12-10 17:05 go, kfspb5)",
+      "endpoint": "bria/video/background-removal",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T01:19Z",
+      "move": "three_tier_showstopper",
+      "usd": 0.12,
+      "what": "Bria video matte tts1 (idle-A, trimmed to 20 frames, 0.833 s at $0.14/s), Transparent webm_vp9, Tom approved 12-10 17:01 (kfttsx3)",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T01:19Z",
+      "move": "three_tier_showstopper",
+      "usd": 0.13,
+      "what": "Bria video matte tts2 (A-B, trimmed to 23 frames, 0.958 s at $0.14/s), Transparent webm_vp9, Tom approved 12-10 17:01 (kfttsx3)",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T01:44Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.07,
+      "what": "bridge bbp1 idle to bbp-A, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a90-7dd2-888e-9c64c59cf4e8",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T01:44Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.07,
+      "what": "bridge bbp2 bbp-A to bbp-B, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a84-7b10-a900-8deaf01bb6b9",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T01:44Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.07,
+      "what": "bridge bbp3 bbp-B to bbp-C, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a49-7823-8cd9-efb729ecc761",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T01:44Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.07,
+      "what": "bridge bbp4 bbp-C to idle, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a49-7032-8369-4eec97af2c3c",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:03Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp1 idle to A (H3 Max 768P 0.92 s)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:03Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp2 A to B (H3 Max 768P 0.92 s)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:03Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp4 C to idle (H3 Max 768P 0.92 s)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:30Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp1 retry t2 idle to A (H3 Max 768P 0.92 s)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:30Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp3 retry t2 B to C (H3 Max 768P 0.92 s)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:06Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.13,
+      "what": "Bria video matte bbp1, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-739b-7a63-8194-f421b92c132e",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:06Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.13,
+      "what": "Bria video matte bbp2, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741c-74b1-9695-85e876ed988c",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:06Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.13,
+      "what": "Bria video matte bbp3, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741e-7e23-a149-394365718887",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:06Z",
+      "move": "soup_dumpling_squeeze",
+      "usd": 0.13,
+      "what": "Bria video matte bbp4, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741c-7230-a40f-7fd9996f7ad5",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:43Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp1a idle to A0 t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:43Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp1b A0 to A t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:43Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp3 B to C t3",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:56Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.07,
+      "what": "bridge smb1 idle to A, t1, seed 1, 0.92 s, request 01a26305-7dbb-76d0-92a5-ac81e467f0b4 (Tom Go 12-10 18:53, gracekf1k)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:56Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.07,
+      "what": "bridge smb2 A to B, t1, seed 1, 0.92 s, request 01a26305-7dbb-73c3-aa82-7aced02ca073 (Tom Go 12-10 18:53, gracekf1k)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T02:56Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.07,
+      "what": "bridge smb3 B to idle, t1, seed 1, 0.92 s, request 01a26305-7dba-7f70-8017-1b86249c9e2b (Tom Go 12-10 18:53, gracekf1k)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:20Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp3a B to B1 t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:20Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp3b B1 to C t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:21Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.05,
+      "what": "Bria matte of bridge smb2 (0.92 s, list rate $0.05 per second)",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:21Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.05,
+      "what": "Bria matte of bridge smb3 (0.92 s, list rate $0.05 per second)",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:27Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.07,
+      "what": "bridge nsp3b B1 to C t2",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:29Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.07,
+      "what": "bridge smb1a idle to A0, seed 1, one pass (req 01a26324-1942-7062-82e1-f5f627b121cd)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:29Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.07,
+      "what": "bridge smb1b A0 to A, seed 1, one pass (req 01a26324-1942-7df2-9782-972305e2afc9)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:34Z",
+      "move": "zone_one_blockade",
+      "usd": 0.23,
+      "what": "Bria cut-out of the shrug clip bb-shrugup (job 24, t-polish5-fix), fal connector, 1.625 s at $0.14 a second",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:00Z",
+      "move": "sparkle_gel_mochi_bounce",
+      "usd": 0.03,
+      "what": "Bria matte of the 0.5 s trim of bridge 1a (12 pictures, list 0.05 a second, rounded up), Tom's go 12-10 19:42",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T03:42Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.51,
+      "what": "Bria video matte of nsp bridges 1a, 2, 3a, 4 (4 x 0.917 s, booked at the earlier $0.14/s)",
+      "endpoint": "bria/video/background-removal",
+      "n": 4
+    },
+    {
+      "at": "2026-12-11T03:42Z",
+      "move": "needoh_stretch_pass",
+      "usd": 0.05,
+      "what": "Bria image cut-out of nsp-B2, nsp-C, nsp-Copen",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 3
+    },
+    {
+      "at": "2026-12-11T04:19Z",
+      "move": "pick_me_up",
+      "usd": 0.24,
+      "what": "H3 Max bridge anchor to pmu-A, 3.042 s delivered x $0.08 (try 1, seed 1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:19Z",
+      "move": "victory_arms_folded",
+      "usd": 0.19,
+      "what": "H3 Max bridge anchor to vic-A, 2.333 s delivered x $0.08 (try 1, seed 1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:20Z",
+      "move": "pick_me_up",
+      "usd": 0.43,
+      "what": "Bria video matte of pmu bridge, 3.042 s x $0.14",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:20Z",
+      "move": "victory_arms_folded",
+      "usd": 0.33,
+      "what": "Bria video matte of vic bridge, 2.333 s x $0.14",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:43Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.07,
+      "what": "bridge csp1 idle to A, 0.92 s, seed 1, one pass (req 01a26369-ec96-7f30-9490-17574d954c6a), Tom's go 12-10 20:42",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:43Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.07,
+      "what": "bridge csp2 A to B, 0.92 s, seed 1, one pass (req 01a26369-ecd0-74c1-8f14-ad7f7f117c48), Tom's go 12-10 20:42",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:43Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.13,
+      "what": "bridge csp3 C to idle, 1.6 s, seed 1, one pass (req 01a26369-eccf-7fc2-a382-2b0b85d0477c), Tom's go 12-10 20:42",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:50Z",
+      "move": "pick_me_up",
+      "usd": 0.04,
+      "what": "stage-tom-sparkle picture (flux-pro v1.1, 1024x1024)",
+      "endpoint": "fal-ai/flux-pro/v1.1",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:51Z",
+      "move": "pick_me_up",
+      "usd": 0.04,
+      "what": "stage-tom-sparkle picture, second try (four points, darker grey)",
+      "endpoint": "fal-ai/flux-pro/v1.1",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:52Z",
+      "move": "gate_podium_mic_change",
+      "usd": 0.05,
+      "what": "Nano Banana 2.1 edit, micdown picture (batch-02 job 21, t-polish5-fix), seed 1, one pass, fal connector, Tom's go 12-10 20:50; fal reported 0.0472",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:52Z",
+      "move": "tarmac_porsche_transfer",
+      "usd": 0.11,
+      "what": "Nano Banana 2.1 edit, car front2 and tomseated pictures (batch-02 jobs 22 and 23, t-polish5-fix), seed 1, one pass each, fal connector, Tom's go 12-10 20:50; fal reported 0.0459 and 0.0624",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T05:01Z",
+      "move": "mystery_blind_box_unbox",
+      "usd": 0.07,
+      "what": "bridge bbu1 idle to A, 0.917 s delivered, seed 1, one pass (req 01a2637a-22e9-7f13-b3e9-5f4551a636f8), Tom's go 12-10 21:00",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:01Z",
+      "move": "mystery_blind_box_unbox",
+      "usd": 0.07,
+      "what": "bridge bbu2 A to B, 0.917 s delivered, seed 1, one pass (req 01a2637a-22ae-7ec0-a119-d2f905512177), Tom's go 12-10 21:00",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:01Z",
+      "move": "mystery_blind_box_unbox",
+      "usd": 0.13,
+      "what": "bridge bbu3 B to idle, 1.625 s delivered, seed 1, one pass (req 01a2637a-22ed-7a50-932a-47f03ee5a9bd), Tom's go 12-10 21:00",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:00Z",
+      "move": "five_hundred_degree_boule",
+      "usd": 0.04,
+      "what": "caramelized sugar-glass shards picture (Caramelized Crust stage object)",
+      "endpoint": "fal-ai/nano-banana",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:00Z",
+      "move": "three_tier_showstopper",
+      "usd": 0.04,
+      "what": "golden sparkler starburst picture (Sparklers splash stage object)",
+      "endpoint": "fal-ai/nano-banana",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:20Z",
+      "move": "gate_podium_mic_change",
+      "usd": 0.13,
+      "what": "H3 Max clip 16 mic up rev 2 (micdown to mic at mouth), 1.625 s, 768P, seed 1, one pass (req 01a2638a-b375-7f83-ba94-14fc109baf63), Tom's go 12-10 21:17",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:20Z",
+      "move": "tarmac_porsche_transfer",
+      "usd": 0.45,
+      "what": "H3 Max clips 17, 18, 20 rev 2 (car arrives 2.33 s, door opens 1.625 s, Tom gets out 1.625 s), 768P, seed 1, one pass each (req 01a2638a-b3d7-7a22-bde3-2fc1067a6339, 01a2638a-b3d5-77c2-8c03-25a083c5d4e0, 01a2638a-b375-7eb1-a769-2e5ea182f810), Tom's go 12-10 21:17; estimated at 0.08 per second",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:56Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.05,
+      "what": "Bria matte of csp bridge 1 (0.917 s at list 0.05 a second, rounded up; req 01a26375-9294-7242-a9cb-ea44fcc275c1), Tom's go 12-10 20:55",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:56Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.03,
+      "what": "Bria matte of csp bridge 2 trimmed to 12 pictures (0.5 s at list 0.05 a second, rounded up; req 01a26375-9296-79a2-914c-82e82e5f0780), Tom's go 12-10 20:55",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:56Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.08,
+      "what": "Bria matte of csp bridge 3 (1.625 s at list 0.05 a second; req 01a26375-923f-7b42-bf9b-45e5279c4557), Tom's go 12-10 20:55",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T04:56Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.04,
+      "what": "Bria image cut-out of csp-C and csp-Copen (2 x 0.018; req 01a26375-9240-7e51-a6a9-1a1010992ddc, 01a26375-9298-77a0-b8f0-9162aa3ef0fd)",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T05:36Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.07,
+      "what": "gss bridge 1 idle to gss-A, seed 1, one pass (req 01a26398-f0da-7641-ac7c-b4eca3400ac4), estimate at list price",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:36Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.07,
+      "what": "gss bridge 2 gss-A to gss-B, seed 1, one pass (req 01a26398-f0b0-7b33-9012-dfbfd3baaa2c), estimate at list price",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:36Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.07,
+      "what": "gss bridge 3 gss-B to gss-C, seed 1, one pass (req 01a26398-f0dc-72a2-8de1-03291e825f45), estimate at list price",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:36Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.11,
+      "what": "gss bridge 4 gss-C to idle, seed 1, one pass (req 01a26398-f0db-71f2-8993-323b1e747cee), estimate at list price",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:36Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.02,
+      "what": "gss bridge 4 correction: fal delivered 1.625 s against 1.4 s asked, booked at delivered length (0.08 x 1.625 = 0.13)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:52Z",
+      "move": "gate_podium_mic_change",
+      "usd": 0.23,
+      "what": "Bria matte clip 16, Tom's go 12-10 21:30",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:52Z",
+      "move": "tarmac_porsche_transfer",
+      "usd": 0.13,
+      "what": "H3 Max clip 18 retry take B, Tom's go 12-10 21:30",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:31Z",
+      "move": "mystery_blind_box_unbox",
+      "usd": 0.13,
+      "what": "Bria matte bbu1 (0.917 s x $0.14), whole clip, req 01a26395-ed58-7030-b2ac-32433d831207, Tom's go 12-10 21:31",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:31Z",
+      "move": "mystery_blind_box_unbox",
+      "usd": 0.13,
+      "what": "Bria matte bbu2 (0.917 s x $0.14), whole clip, req 01a26395-ed58-7c73-bade-17b8b62c1f90, Tom's go 12-10 21:31",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:31Z",
+      "move": "mystery_blind_box_unbox",
+      "usd": 0.23,
+      "what": "Bria matte bbu3 (1.625 s x $0.14), whole clip, req 01a26395-ed58-7773-a046-eac61bf3d3e5, Tom's go 12-10 21:31",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:58Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.02,
+      "what": "Bria video matte bridge 1 first 0.417 s (req 01a263ad-bb19-7570-882b-689544c28611) at list price, one pass",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:58Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.05,
+      "what": "Bria video matte bridge 2 whole 0.917 s (req 01a263ad-bb16-7030-a333-1f3b3c2aca82) at list price, one pass",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:58Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.02,
+      "what": "Bria video matte bridge 3 first 0.375 s (req 01a263ad-bb14-70e3-aa46-e5c255d3b31a) at list price, one pass",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:58Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.07,
+      "what": "Bria video matte bridge 4 first 1.417 s (req 01a263ad-bb1e-70c0-acb0-147e74dd4e22) at list price, one pass",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:58Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.02,
+      "what": "Bria still cut-out gss-A (req 01a263ad-bb1a-7c22-87f3-2fcd4c34dcc8) at list price, one pass",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:58Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.02,
+      "what": "Bria still cut-out gss-Aopen (req 01a263ad-bb17-7f42-87e6-c08b59596c11) at list price, one pass",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T05:58Z",
+      "move": "colossal_diamond_gold_dumpling",
+      "usd": 0.02,
+      "what": "Bria still cut-out gss-prop-dumpling (req 01a263ad-bb1e-7493-be8f-868d7cf31856) at list price, one pass",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:17Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0736,
+      "what": "bridge gbp1 stand-A t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6dd0-7983-abd1-1f618e91054a, Tom's go 12-10 22:12)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:17Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0736,
+      "what": "bridge gbp2 A-B t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6e54-7130-9625-e3659b254c52, Tom's go 12-10 22:12)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:17Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0736,
+      "what": "bridge gbp3 B-C t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6dd1-7771-95c6-ea6656c5e5cc, Tom's go 12-10 22:12)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:17Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0736,
+      "what": "bridge gbp4 C-stand t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6e41-7c43-bd58-4a1ff9b4c0ae, Tom's go 12-10 22:12)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:29Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.07,
+      "what": "bridge phc1 stand-A t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:29Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.07,
+      "what": "bridge phc2 A-B t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:29Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.07,
+      "what": "bridge phc3 B-C t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:29Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.07,
+      "what": "bridge phc4 C-A t1",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:38Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.07,
+      "what": "bridge phc1 retry t2",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:38Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.07,
+      "what": "bridge phc4 retry t2",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:38Z",
+      "move": "rose_candy_idle",
+      "usd": 0.19,
+      "what": "candy idle loop t1, 2.33 s H3 Max 768P",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:38Z",
+      "move": "rose_candy_idle",
+      "usd": 0.33,
+      "what": "Bria matte of candy idle t1, 2.33 s at 0.14 per s",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:50Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0458,
+      "what": "Bria video matte gbp1 (bridge 1, whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a263d4-c927-7832-8278-5b09c9821a22), Tom's go 12-10 22:39",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:50Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0458,
+      "what": "Bria video matte gbp2 (bridge 2, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c928-7510-9403-f0b542a11130), Tom's go 12-10 22:39",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:50Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0458,
+      "what": "Bria video matte gbp3 (bridge 3, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c928-7980-92af-cc773df9fa7c), Tom's go 12-10 22:39",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:50Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.0458,
+      "what": "Bria video matte gbp4 (bridge 4, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c929-7992-afbb-dac04fec47f9), Tom's go 12-10 22:39",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:50Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.018,
+      "what": "Bria still cut-out gbp-C (req 01a263d4-c98a-77e2-8eac-c109d244ec02) at list $0.018, one pass",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:50Z",
+      "move": "giant_bubble_gum_pop",
+      "usd": 0.018,
+      "what": "Bria still cut-out gbp-Copen (req 01a263d4-c989-7c42-b7ad-d154a5835776) at list $0.018, one pass",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:26Z",
+      "move": "crunchy_sugar_cube_pop",
+      "usd": 0.02,
+      "what": "Bria image cut-out of csp-prop-crunch (0.018; req 01a263c8-1adb-7981-97be-a0c961ad0d48), Tom pre-approved within the $0.24 matte cap",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:44Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.13,
+      "what": "Bria matte phc1 (S-A), 0.917 s at 0.14/s",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:44Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.13,
+      "what": "Bria matte phc2 (A-B), 0.917 s at 0.14/s",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:44Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.13,
+      "what": "Bria matte phc3 (B-C), 0.917 s at 0.14/s",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T06:44Z",
+      "move": "piping_hot_cocoa_splash",
+      "usd": 0.13,
+      "what": "Bria matte phc4 (C-A), 0.917 s at 0.14/s",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:29Z",
+      "move": "glitter_brush_flick",
+      "usd": 0.07,
+      "what": "bridge gbf1 stand to gbf-A (gca-idle to gbf-A), seed 1, 0.92 s, one pass, 12-10 23:29",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:29Z",
+      "move": "glitter_brush_flick",
+      "usd": 0.07,
+      "what": "bridge gbf2 gbf-A to gbf-B, seed 1, 0.92 s, one pass, 12-10 23:29",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:29Z",
+      "move": "glitter_brush_flick",
+      "usd": 0.07,
+      "what": "bridge gbf3 gbf-B to gca-idle, seed 1, 0.92 s, one pass, 12-10 23:29",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:29Z",
+      "move": "lamb_tuck_ankle_tackle",
+      "usd": 0.07,
+      "what": "bridge lwh1 (rosekf4a)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:29Z",
+      "move": "lamb_tuck_ankle_tackle",
+      "usd": 0.07,
+      "what": "bridge lwh2 (rosekf4a)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:29Z",
+      "move": "lamb_tuck_ankle_tackle",
+      "usd": 0.07,
+      "what": "bridge lwh3 (rosekf4a)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:37Z",
+      "move": "glitter_brush_flick",
+      "usd": 0.07,
+      "what": "bridge gbf1 retry t2 prompt-only, seed 1, 0.92 s, 12-10 23:37",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:37Z",
+      "move": "glitter_brush_flick",
+      "usd": 0.07,
+      "what": "bridge gbf3 retry t2 prompt-only, seed 1, 0.92 s, 12-10 23:37",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:59Z",
+      "move": "lamb_tuck_ankle_tackle",
+      "usd": 0.07,
+      "what": "bridge lwh1 retry t2 (rosekf4b)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:59Z",
+      "move": "lamb_tuck_ankle_tackle",
+      "usd": 0.07,
+      "what": "bridge lwh3 retry t2 (rosekf4b)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:45Z",
+      "move": "glitter_brush_flick",
+      "usd": 0.14,
+      "what": "Bria video matte of bridges 1 (t2), 2 (t1), 3 (t2), 3 x 0.9167 s at 0.05/s",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T07:45Z",
+      "move": "glitter_brush_flick",
+      "usd": 0.07,
+      "what": "Bria stills cut: gca-idle, gbf-A, gbf-B, gbf-Bopen at 0.018",
+      "endpoint": "fal-ai/bria/background/remove",
+      "n": 4
+    }
+  ]
 }
