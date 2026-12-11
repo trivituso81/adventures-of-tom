@@ -1,10 +1,14 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 16,
+ "rev": 17,
  "live": {
   "body": {
-   "motion": "strike"
+   "motion": "strike",
+   "hand": [
+    28.2,
+    75.9
+   ]
   },
   "timing": {},
   "stage": {},
@@ -19,218 +23,227 @@
    "parts": [
     {
      "id": "present",
-     "clip": "rose_nerds_take",
+     "clip": "rose_nts_b1",
+     "budget": 0.38,
      "at": "home",
-     "budget": 0.95,
-     "cut": {
-      "n": 45,
-      "lo": 0,
-      "hi": 44,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 17,
-        "speed": 4,
-        "hold": 0
-       },
-       {
-        "from": 18,
-        "to": 32,
-        "speed": 2.2,
-        "hold": 0
-       },
-       {
-        "from": 33,
-        "to": 44,
-        "speed": 3,
-        "hold": 0
-       }
-      ]
-     },
+     "pad": 0,
+     "speed": 2.4132,
+     "first": "hero",
      "marks": {
       "start": {
        "f": 0
       },
       "box": {
-       "f": 0.375
-      },
-      "line": {
-       "f": 0.75
+       "f": 0.28
       }
      },
-     "action": "Rose takes the oversized Nerds box from her hoodie pocket and holds it out toward the monsters, mouth moving",
-     "first": "hero",
-     "speed": 1.2
+     "action": "Standing to A: from behind her back her far hand brings out the open box of Nerds and holds it at her waist, her near hand on its side (bridge nts1, pictures 0 to 21)."
+    },
+    {
+     "id": "holda",
+     "clip": "rose_nts_holda",
+     "budget": 0.82,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.661,
+     "action": "A held, the box at her waist, closed-smile face: Have some Nerds! is said over it (bridge nts1, picture 21 held)."
     },
     {
      "id": "toss1",
-     "clip": "rose_nerds_toss",
+     "clip": "rose_nts_b2",
+     "budget": 0.25,
      "at": "home",
-     "budget": 0.87,
-     "cut": {
-      "n": 25,
-      "lo": 0,
-      "hi": 24,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 8,
-        "speed": 4,
-        "hold": 0
-       },
-       {
-        "from": 9,
-        "to": 17,
-        "speed": 2,
-        "hold": 0
-       },
-       {
-        "from": 18,
-        "to": 24,
-        "speed": 1.2,
-        "hold": 0
-       }
-      ]
-     },
+     "pad": 0,
+     "speed": 2.5,
      "marks": {
+      "start": {
+       "f": 0
+      },
       "release": {
-       "f": 0.923
+       "pic": 7
       }
      },
-     "action": "Her far hand plucks one Nerd from the box and flicks it; the part ends as the Nerd leaves the hand",
-     "speed": 1.1
+     "action": "A to B: she leans onto her front knee and her far hand swings forward at shoulder height with the Nerd leaving her fingers at picture 7; the box stays at her waist (bridge nts2, pictures 0 to 14)."
+    },
+    {
+     "id": "holdb1a",
+     "clip": "rose_nts_held",
+     "budget": 0.62,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Have some Nerds!",
+      "sec": 2.64,
+      "hold": 0.62,
+      "toggle": 0.1,
+      "skip": 1.4,
+      "trim": true,
+      "windows": [
+       [
+        1.5,
+        1.55
+       ],
+       [
+        1.6,
+        2.05
+       ]
+      ]
+     },
+     "action": "B held, her far hand open and empty: the end of Have some Nerds! on the nts-B / nts-Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "holdb1b",
+     "clip": "rose_nts_held",
+     "budget": 0.35,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Grape!",
+      "sec": 1.12,
+      "hold": 0.35,
+      "toggle": 0.1,
+      "skip": 0.25,
+      "trim": true,
+      "windows": [
+       [
+        0.25,
+        0.5
+       ]
+      ]
+     },
+     "action": "B held: Grape! on the nts-B / nts-Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "back1",
+     "clip": "rose_nts_b2",
+     "reuse": "toss1",
+     "reverse": true,
+     "budget": 0.157,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.9809,
+     "action": "B to A: the toss played backward, she stands up with the box at her waist."
     },
     {
      "id": "toss2",
-     "clip": "rose_nerds_toss",
+     "clip": "rose_nts_b2",
+     "budget": 0.25,
      "at": "home",
-     "budget": 0.74,
-     "cut": {
-      "n": 25,
-      "lo": 9,
-      "hi": 24,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 8,
-        "speed": 4,
-        "hold": 0
-       },
-       {
-        "from": 9,
-        "to": 17,
-        "speed": 2,
-        "hold": 0
-       },
-       {
-        "from": 18,
-        "to": 24,
-        "speed": 1.2,
-        "hold": 0
-       }
-      ]
-     },
+     "pad": 0,
+     "speed": 2.5,
      "marks": {
       "start": {
        "f": 0
       },
       "release": {
-       "f": 0.909
+       "pic": 7
       }
      },
-     "action": "The same pluck and flick again for the second Nerd",
      "reuse": "toss1",
-     "speed": 1.1
+     "action": "A to B: she leans onto her front knee and her far hand swings forward at shoulder height with the Nerd leaving her fingers at picture 7; the box stays at her waist (bridge nts2, pictures 0 to 14)."
+    },
+    {
+     "id": "holdb2",
+     "clip": "rose_nts_held",
+     "budget": 0.694,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Strawberry!",
+      "sec": 1.52,
+      "hold": 0.694,
+      "toggle": 0.1,
+      "skip": 0.377,
+      "trim": true,
+      "windows": [
+       [
+        0.4,
+        1.0
+       ]
+      ]
+     },
+     "action": "B held: Strawberry! on the nts-B / nts-Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "back2",
+     "clip": "rose_nts_b2",
+     "reuse": "toss1",
+     "reverse": true,
+     "budget": 0.157,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.9809,
+     "action": "B to A: the toss played backward, she stands up with the box at her waist."
     },
     {
      "id": "toss3",
-     "clip": "rose_nerds_toss",
+     "clip": "rose_nts_b2",
+     "budget": 0.25,
      "at": "home",
-     "budget": 0.74,
-     "cut": {
-      "n": 25,
-      "lo": 9,
-      "hi": 24,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 8,
-        "speed": 4,
-        "hold": 0
-       },
-       {
-        "from": 9,
-        "to": 17,
-        "speed": 2,
-        "hold": 0
-       },
-       {
-        "from": 18,
-        "to": 24,
-        "speed": 1.2,
-        "hold": 0
-       }
-      ]
-     },
+     "pad": 0,
+     "speed": 2.5,
      "marks": {
       "start": {
        "f": 0
       },
       "release": {
-       "f": 0.909
+       "pic": 7
       }
      },
-     "action": "The same pluck and flick again for the third Nerd",
      "reuse": "toss1",
-     "speed": 1.1
+     "action": "A to B: she leans onto her front knee and her far hand swings forward at shoulder height with the Nerd leaving her fingers at picture 7; the box stays at her waist (bridge nts2, pictures 0 to 14)."
+    },
+    {
+     "id": "holdb3",
+     "clip": "rose_nts_held",
+     "budget": 0.524,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Lemon!",
+      "sec": 1.44,
+      "hold": 0.524,
+      "toggle": 0.1,
+      "skip": 0.378,
+      "trim": true,
+      "windows": [
+       [
+        0.45,
+        0.85
+       ]
+      ]
+     },
+     "action": "B held: Lemon! on the nts-B / nts-Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "back3",
+     "clip": "rose_nts_b2",
+     "reuse": "toss1",
+     "reverse": true,
+     "budget": 0.157,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.9809,
+     "action": "B to A: the toss played backward, she stands up with the box at her waist."
     },
     {
      "id": "putaway",
-     "clip": "rose_nerds_take",
-     "at": "home",
-     "budget": 0.67,
+     "clip": "rose_nts_b1",
+     "reuse": "present",
      "reverse": true,
-     "cut": {
-      "n": 45,
-      "lo": 0,
-      "hi": 31,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 17,
-        "speed": 4,
-        "hold": 0
-       },
-       {
-        "from": 18,
-        "to": 32,
-        "speed": 3,
-        "hold": 0
-       },
-       {
-        "from": 33,
-        "to": 44,
-        "speed": 1,
-        "hold": 0
-       }
-      ]
-     },
+     "budget": 0.306,
+     "at": "home",
+     "pad": 0.085,
+     "speed": 2.9967,
      "marks": {
       "start": {
        "f": 0
       },
       "gone": {
-       "f": 0.4
+       "f": 0.65
       }
      },
-     "action": "The take-out played backward: the box goes back into her pocket and she is standing again",
-     "reuse": "present",
-     "speed": 1.5
+     "action": "A to standing: the first clip backward, the box goes behind her back; she stands for the last moments."
     }
    ],
    "plan": {
@@ -266,7 +279,7 @@
    "stage": {
     "steps": [
      {
-      "at": "present.box",
+      "at": 0.1,
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "pocket",
@@ -275,12 +288,12 @@
       "hold": 0.3
      },
      {
-      "at": "present.box",
+      "at": 0.1,
       "do": "sfx",
       "sfx": "pickup"
      },
      {
-      "at": "present.start",
+      "at": 0.05,
       "do": "say",
       "kind": "nerds_have"
      },
@@ -377,10 +390,7 @@
       "for_hit": 1
      },
      {
-      "at": {
-       "step": "nerd1",
-       "plus": 0.42
-      },
+      "at": 1.82,
       "do": "say",
       "kind": "nerds_grape"
      },
@@ -486,7 +496,7 @@
       "for_hit": 2
      },
      {
-      "at": "toss2.release",
+      "at": 2.45,
       "do": "say",
       "kind": "nerds_strawberry"
      },
@@ -620,7 +630,7 @@
       ]
      },
      {
-      "at": "toss3.release",
+      "at": 3.55,
       "do": "say",
       "kind": "nerds_lemon"
      },
@@ -695,16 +705,16 @@
     },
     "anchors": {
      "pocket": [
-      10,
-      40
+      23.3,
+      32.9
      ],
      "box": [
-      22,
-      54
+      16.1,
+      34.0
      ],
      "refill": [
-      20,
-      57
+      16.1,
+      34.0
      ]
     }
    }
@@ -813,6 +823,12 @@
    "at": "2026-12-01T18:50:00-08:00",
    "by": "claude",
    "what": "nerdstoss5: Tom (18:41) strawberry and lemon voices lag behind the animation after grape: they are now said at their toss's release (was the landing, 0.42 s later)"
+  },
+  {
+   "rev": 17,
+   "at": "2026-12-11T09:30:00Z",
+   "by": "claude",
+   "what": "rosekf5e (Tom 12-11 01:49 and 07:59): Nerds Toss on Tom's keyframe bridges nts1 and nts2 (despeckled) and the stills nts-B and nts-Bopen: 13 parts over 5.0 s (present, holda, three tosses each followed by a B hold on the B / Bopen mouth swap and a backward toss, then the put-away). The old take and toss clips are gone. Every nerdstoss5 effect is as it was: the three Nerds, pops, sounds, freezes, knock-backs, the shake, the Toasty and Dazzled gold; the four lines are the same, 'Grape!' now said at 1.82 s (after 'Nerds!' ends) instead of at the landing, 'Strawberry!' and 'Lemon!' 0.22 s before their toss's release so their voiced part falls on the hold."
   }
  ]
 }

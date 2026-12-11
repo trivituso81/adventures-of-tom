@@ -25551,7 +25551,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Tom passed both bridges (bridge 2 t2 with the despeckle). Running Bria on both bridges and the two stills (cap $0.30), baking, wiring Nerds Toss on the 5.0 s slot over the live nerdstoss5 stage, testing, and recording at 951 x 648. Then Tom signs off the recording.",
+   "next": "Nerds Toss is baked and wired as 13 parts over 5.0 s (rosekf5e). Tom signs off the 951 x 648 recording on t-nts-signoff; if he says Something is wrong, the fix card takes it from there.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for nts attached (nts-A.png, nts-B.png, nts-Bopen.png).\""
@@ -25591,7 +25591,7 @@
     },
     {
      "d": "2026-12-11",
-     "t": "Part shipped as rosekf5d: Rose's Nerds Toss bridge 2 passes with a despeckle; the despeckled clip is committed as the Bria source"
+     "t": "Part shipped as rosekf5e: Bria mattes ($0.128), baked, wired, tests, recording. Nerds Toss plays on Tom's keyframes; the old nerds-take and nerds-toss clips are purged."
     }
    ],
    "after": "t-nts-signoff",
@@ -26415,7 +26415,7 @@
    "blocks": [
     "c-rosekf5"
    ],
-   "next": "Costs nothing. Claude is wiring Nerds Toss now and will post the 951 x 648 Battle Lab recording in chat for your sign-off. This unblocks c-rosekf5.",
+   "next": "Costs nothing. Open the Battle Lab, pick Rose, press her Nerds Toss (Skill 2) against the big monster, and watch the whole 5 seconds: she should bring the box out, toss three Nerds (grape, strawberry, lemon), say each flavor on her mouth, and put the box away, in her candy outfit all the time. Then tap All good or Something is wrong. This unblocks c-rosekf5.",
    "history": [
     {
      "d": "2026-12-11",

@@ -2233,6 +2233,38 @@
    "what": "bridge ovs4 C-stand t1, request 01a265e9-653a-7fb0-92fe-94073475d091",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T16:04Z",
+   "move": "the_floor_is_lava",
+   "usd": 0.05,
+   "what": "Bria video matte nts1 (bridge 1, 0.917 s at list $0.05/s, v3; req 01a265d9-0d45-7c63-94cb-d9c0d48fe375), Tom 12-11 07:59 GO up to $0.30",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:04Z",
+   "move": "the_floor_is_lava",
+   "usd": 0.05,
+   "what": "Bria video matte nts2 despeckled (bridge 2, 0.917 s at list $0.05/s, v3; req 01a265d9-0d77-7931-8cfe-60bb3b158388)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:04Z",
+   "move": "the_floor_is_lava",
+   "usd": 0.02,
+   "what": "Bria still cut-out nts-B (req 01a265d9-0d75-7c72-b4a0-9131df778a06) at list $0.018, one pass",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:04Z",
+   "move": "the_floor_is_lava",
+   "usd": 0.02,
+   "what": "Bria still cut-out nts-Bopen (req 01a265d9-0d3d-7f21-a5d3-f9f30b59b78a) at list $0.018, one pass",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }
