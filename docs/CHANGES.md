@@ -1,3 +1,7 @@
+## board-polish5close (2026-12-10): t-polish5-fix closed, c-polishloop5 to Up next
+
+Tom (21:57): both Flight Canceled and Million Miler Perk look good at full speed in Battle Lab. Board only, $0.00.
+
 ## rosekf1b (2026-12-10): Rose's gbp-B background speckle snapped to grey (free, nothing spent)
 
 Card c-rosekf1. Tom (21:44): "Run the free background cleanup on art/raw/keyframes/rose-candy-crusher/gbp-B.png to snap the faint dotted speckle beside her shoulder to exact #808080". 400 px outside the figure's silhouette snapped, piccheck PASS. The candy standing picture he attached did not reach the session, so its prep and the four paid bridges wait (card t-gbp-go). No game file changed.
