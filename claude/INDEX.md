@@ -1329,6 +1329,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/gbp-keyframes-prep.md | Giant Bubble-Gum POP! keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/gbp-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-11 |
+| studio/gsp-keyframes-prep.md | gsp keyframes prep: STOPPED at the alignment limit (Grace, Stage Performer Skill 4, Good-Scrunchie Pirouette,  | 2026-12-11 |
+| studio/gsp-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/gss-bridges-plan.md | Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf2a, 2026-12-10) | 2026-12-10 |
 | studio/gss-bridges.json | { | 2026-12-11 |
 | studio/gss-critic/r2-card.json | { | 2026-12-11 |
