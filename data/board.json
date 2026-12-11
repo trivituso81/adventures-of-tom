@@ -22411,6 +22411,10 @@
     {
      "d": "2026-12-10",
      "t": "rosekf1g: Tom's 4 free fixes applied, $0.00 spent; critic round 4 still under 7 on 10 of 13 lines. Needs Tom: t-gbp-qa2."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf1g: Giant Bubble-Gum POP! four free fixes from Tom's 23:02 note"
     }
    ],
    "chat": {
@@ -28872,8 +28876,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "7a2403d83d7aea698a7d0bf5432ee4774489c478",
- "synced_at": "2026-12-11T07:12:00+00:00",
+ "synced": "a8978ed49ecefdd28fefc9617e9572f538626da3",
+ "synced_at": "2026-12-11T07:14:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
