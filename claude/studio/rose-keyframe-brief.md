@@ -4,7 +4,7 @@ Dec 10, 2026 · for Tom Rivituso · repo copy: `claude/studio/rose-keyframe-brie
 
 ## What this brief is for
 
-This brief lists every keyframe and prop picture still needed for Rose's battle moves. Gemini paints them one move at a time; Claude turns them into the animation. It covers the moves being made from keyframes: three Candy Crusher moves, three Lamby Lover moves, three Prankster moves, and the first turn of Backup-Lamby Bait & Switch (its second turn is Tom's own leap-out video and stays). That includes Rose's three Basic attacks, which were built on 12-01 from Tom's own clips and are now being remade from keyframes (12-10). Rose's other 9 moves built on 12-01 and 12-02 from Tom's own clips stay in the game untouched; they are listed in one table below so the split is plain.
+This brief lists every keyframe and prop picture still needed for Rose's battle moves. Gemini paints them one move at a time; Claude turns them into the animation. It covers the moves being made from keyframes: five Candy Crusher moves (its Basic, three Skills and its Capstone, Ice Cream Fling), three Lamby Lover moves, three Prankster moves, and the first turn of Backup-Lamby Bait & Switch (its second turn is Tom's own leap-out video and stays). That includes Rose's three Basic attacks, which were built on 12-01 from Tom's own clips and are now being remade from keyframes (12-10). Rose's other 7 moves built on 12-01 and 12-02 from Tom's own clips stay in the game untouched; they are listed in one table below so the split is plain.
 
 **The game.** The Adventures of Tom is a phone RPG starring Tom's real family, painted in a realistic caricature style: an oversized head, a slim body, soft shading and warm light from the upper left. Rose is Tom's niece: 6 years old, 3 ft 4, silly and jumpy, she loves sneaking up to say "Boo!", and she has two lambs: Lamby (old, worn and much loved) and Backup Lamby (brand new). She calls Tom "Tata".
 
@@ -28,12 +28,11 @@ This brief lists every keyframe and prop picture still needed for Rose's battle 
 
 ## Kept and briefed: the split
 
-Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade). The three Basics that were in this table until 12-10, and Chocolate Sharesies from 12-10 (rosekf1h), moved to the briefed table below; their old builds stay in the game until the new ones are wired:
+Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade). The three Basics that were in this table until 12-10, Chocolate Sharesies from 12-10 (rosekf1h) and Ice Cream Fling from 12-10 (rosekf1i), moved to the briefed table below; their old builds stay in the game until the new ones are wired:
 
 | Vibe | Slot | Move (id) | Tom's clips it plays | Build |
 | --- | --- | --- | --- | --- |
 | Candy Crusher | Skill 2 | Nerds Toss (`the_floor_is_lava`) | nerds-take, nerds-toss | nerdstoss5 |
-| Candy Crusher | Capstone | Ice Cream Fling (`double_lamby_return_cart_blitz`) | ic-take, ic-fling | icfbanner1 |
 | Lamby Lover | Skill 1 | Lamby Launch (`tattered_lamby_boomerang`) | lamby-throw, lamby-tackle | cozyrosie2 |
 | Lamby Lover | Skill 4 | Fort Lamby (`sofa_cushion_citadel`) | lamby-fort | cozyrosie3 |
 | Lamby Lover | Capstone | Lamby Group Hug (`kingdom_of_ten_thousand_blankets`) | lamby-hug | lambyhug1 |
@@ -49,6 +48,7 @@ Briefed here (no clip of Tom's):
 | Candy Crusher | Skill 1 | Giant Bubble-Gum POP! (`giant_bubble_gum_pop`) | gbp | New in spec v12.1, never animated |
 | Candy Crusher | Skill 3 | Piping-Hot Cocoa Splash (`piping_hot_cocoa_splash`) | phc | New in spec v12.1, never animated |
 | Candy Crusher | Skill 4 | Chocolate Sharesies (`giddyup_tata_launch`) | chs | Remade from keyframes 12-10 (Tom's zip); old build sharesiesbake plays Tom's share-ask and share-smack clips until the new one is wired |
+| Candy Crusher | Capstone | Ice Cream Fling (`double_lamby_return_cart_blitz`) | icf | Remade from keyframes 12-10 (Tom's zip); old build icfbanner1 plays Tom's ic-take and ic-fling clips until the new one is wired |
 | Lamby Lover | Basic | Lamby Bop (`pocket_pretzel_and_pat`) | lbp | Remade from keyframes 12-10; old build is Tom's lamby-bop (cozyrosie2) |
 | Lamby Lover | Skill 2 | Backup-Lamby Snuggle Tuck (`backup_lamby_snuggle_tuck`) | bst | New in spec v12.1, never animated |
 | Lamby Lover | Skill 3 | The Floor Is Lava! (`lamby_floor_is_lava`) | fil | New in spec v12.1, never animated |
@@ -176,7 +176,7 @@ Then the paid steps, each quoted before any spend:
 5. **Wire and test:** the move file is written from the timings below with the props, line and game-drawn effects; a test is added; the move is recorded in real fights at the iPhone Duo size (951 x 648) and scored by a separate critic.
 6. **Reel:** BATTLE LAB, SOLO, Rose, then REEL plays every finished move of the Vibe in a row.
 
-Rough cost: 30 paid bridges at $0.0736 ($2.21), plus a Bria cut-out each at about $0.13 ($3.90), so about $0.20 a bridge and about $6.10 for all ten entries, plus any retries (the three Basics are 7 bridges, about $1.43 with cut-outs). Repeated actions (wiggles, the hop down, the way back) reuse one bridge played forward and back for free.
+Rough cost: 35 paid bridges at $0.0736 ($2.58), plus a Bria cut-out each at about $0.13 ($4.55), so about $0.20 a bridge and about $7.13 for all twelve entries, plus any retries (the three Basics are 7 bridges, about $1.43 with cut-outs). Repeated actions (wiggles, the hop down, the way back) reuse one bridge played forward and back for free.
 
 ## Master move table
 
@@ -186,6 +186,7 @@ Rough cost: 30 paid bridges at $0.0736 ($2.21), plus a Bria cut-out each at abou
 | Candy Crusher | Giant Bubble-Gum POP! | gbp | Skill 1 | 5.0 s |
 | Candy Crusher | Piping-Hot Cocoa Splash | phc | Skill 3 | 7.0 s |
 | Candy Crusher | Chocolate Sharesies | chs | Skill 4 | 7.0 s |
+| Candy Crusher | Ice Cream Fling | icf | Capstone | 10.0 s after the 1.5 s banner |
 | Lamby Lover | Lamby Bop | lbp | Basic | 4.0 s |
 | Lamby Lover | Backup-Lamby Snuggle Tuck | bst | Skill 2 | 5.0 s |
 | Lamby Lover | The Floor Is Lava! | fil | Skill 3 | 7.0 s |
@@ -194,13 +195,13 @@ Rough cost: 30 paid bridges at $0.0736 ($2.21), plus a Bria cut-out each at abou
 | Prankster | Rubber-Snake Toss | rst | Skill 3 | 7.0 s |
 | Prankster | Backup-Lamby Bait & Switch, turn 1 | bas | Skill 4 | 7.0 s (this turn; turn 2 is kept) |
 
-The slot lengths: Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner. A move that spans two turns gets the length per turn. Rose's three Basics are in this brief; her Capstones are not.
+The slot lengths: Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner. A move that spans two turns gets the length per turn. Rose's three Basics are in this brief; of her Capstones only Ice Cream Fling is.
 
-Totals: 38 keyframes and 15 prop pictures (Candy Crusher 15 and 6, Lamby Lover 9 and 6, Prankster 14 and 3), and 32 paid bridges (the three Basics add 10 keyframes, 2 prop pictures and 7 paid bridges: lwh 4, 0 and 3, lbp 3, 1 and 2, snb 3, 1 and 2; Chocolate Sharesies adds 3 keyframes, no prop pictures and 2 paid bridges).
+Totals: 41 keyframes and 15 prop pictures (Candy Crusher 18 and 6, Lamby Lover 9 and 6, Prankster 14 and 3), and 35 paid bridges (the three Basics add 10 keyframes, 2 prop pictures and 7 paid bridges: lwh 4, 0 and 3, lbp 3, 1 and 2, snb 3, 1 and 2; Chocolate Sharesies adds 3 keyframes, no prop pictures and 2 paid bridges; Ice Cream Fling adds 3 keyframes, no prop pictures and 3 paid bridges).
 
 ## Candy Crusher
 
-Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Four moves, 15 keyframes, 6 prop pictures (the Basic's sugar burst already exists).
+Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Five moves, 18 keyframes, 6 prop pictures (the Basic's sugar burst already exists; the Capstone needs no new prop picture).
 
 ### Lollipop Whack (lwh), Basic, 4.0 s
 
@@ -302,6 +303,40 @@ Props: none new. **Reused verbatim from the live build (sharesiesbake, spec `dat
 Replaced (Rose's own body clips): `rose_share_ask` and `rose_share_smack` (`data/clips/rose-share-ask.js`, `data/clips/rose-share-smack.js`, `art/clips/rose-share-ask.webp`, `art/clips/rose-share-smack.webp`, from `art/raw/clips/own-rose-share-ask-t1.mp4` and `own-rose-share-smack-t1.mp4`). They are purged only when the new move plays.
 
 Skip: everything in the table above. Keep verbatim: the timing (approach 0.3 s, return 0.3 s, hit `smack.hit` at 5.14 s), the glows, IN ON IT, POWER UP!, the sounds (whoosh, ding, pickup, stun), the shake and the knock-back. Staging: one decision at wiring, because Rose already holds a bar from chs-A, the second bar's flight into her hands and its catch pop would give her two (recommendation in `chs-bridges-plan.md`); the chocolate splat anchor is re-measured on chs-B.
+
+### Ice Cream Fling (icf), Capstone, 10.0 s after the 1.5 s banner
+
+Rose proudly brings out a giant ice cream cone from behind her back, shouts that it is for everybody, and flings it up and over the family at the monster: five scoops stack on its head, then the giant cone jams on top. Line (the game's own, kept): "Ice cream for EVERYBODY!" (`ice_cream_everybody`), starting where it does in the live build (the take.mouth mark). Keyframes made by Tom 12-10 and prepped (rosekf1i, `claude/studio/icf-keyframes-prep.md`); bridges quoted in `claude/studio/icf-bridges-plan.md`. The live build (icfbanner1) measures about 7.55 s, not 10.0; every effect, sound and line time stays as built.
+
+| File | Pose | Hands and prop | Face | Mouth |
+| --- | --- | --- | --- | --- |
+| icf-A | Standing, chin level | Nose-side (far) hand holds a cone of three scoops with sprinkles and a cherry upright at chest height (the one held prop, held by the nose-side hand in every keyframe); ear-side hand loose at her side | Bright, proud grin, eyes open | Open smile |
+| icf-B | The follow-through: standing tall, leaning a little forward | Nose-side arm out forward at shoulder height, palm open and up, empty (the cone has left); ear-side hand on her hip | Happy, proud grin, eyes open | Closed |
+| icf-Bopen | Same as icf-B | Same | Same | Open, shouting (a mouth-only edit; Claude composites it) |
+
+| Bridge | The one action | On screen |
+| --- | --- | --- |
+| standing to icf-A (paid) | The nose-side hand brings the cone out from behind her back up to chest height | The take-out, to the live take.cone mark |
+| icf-A to icf-B (paid) | She leans forward and swings the nose-side arm forward and upward in an underhand toss; the cone leaves her hand and the ear-side hand goes to her hip | Ends on the live release (fling.release) |
+| icf-B to standing (paid) | She straightens up empty-handed and brings both hands together at her waist | From c6 plus 0.58 s to the end |
+
+Three paid bridges. No repeated scoop or fling cycle exists in the live move (one take, one fling; the five scoops and the cone are drawn by the game), so no bridge is reused. No existing Rose video is reused: the old build used Tom's ic-take and ic-fling clips, which stay until this build replaces them.
+
+Props: none new. **Reused verbatim from the live build (icfbanner1, spec `data/moves/move-double-lamby-return-cart-blitz.json`, mirrored in `data/move-specs.js`), none of them Rose's body:**
+
+| Asset | Used for | Files |
+| --- | --- | --- |
+| Opening cut-in banner (1.5 s, bust and sound) | Every Capstone's banner, Rose's with her proud bust | `engine/b3-stage.js` (`b3gCapBanner`, `B3G_CAPBANNER`), `art/raw/stage/rose-proud.png`, `art/stage/rose-proud.webp`, `data/stage/rose-proud.js`, banner sound in `engine/audio.js` |
+| Sundae Stack and its counts | Five scoops that squash and stack on the monster, the count beside it, the giant cone jam | `engine/b3-sundae.js`; `rose-icfvanilla`, `rose-icfstrawberry`, `rose-icfchocolate`, `rose-icfmint`, `rose-icfbday` (`art/raw/stage/<name>.png`, `art/stage/<name>.webp`, `data/stage/<name>.js`) |
+| Cherry-topped cone cutouts | The flying cone and the giant cone | `rose-cone` and `rose-icfcone` (same three paths each) |
+| Impact bursts | Each landing | `rose-sugarburst` and `rose-icfsplat` (same three paths each) |
+| Spotlight, dim, wash, camera and exit | Dusk over the others, pink spotlight, step out, 1.35 caster zoom, the 40 px whip, the fade at c6 plus 0.58 | the stage steps of the spec file (`dim`, `spot`, `stepout`, `cam`, `wash`, `flash`, `shake`) |
+| Sounds and music | Truck jingle, pickup, thud, jump whistle, splat, banner | music track `icecream_truck`; sfx `pickup`, `thud`, `jumpWhistle`, `splat`, `banner` |
+| Lines | Rose's line and the game's words | `data/lines.js` `ice_cream_everybody`; the words "1 scoop!" to "5 scoops!" and "...and the cone!" are drawn by the game |
+
+Replaced (Rose's own body clips): `rose_ic_take` and `rose_ic_fling` (`data/clips/rose-ic-take.js`, `data/clips/rose-ic-fling.js`, `art/clips/rose-ic-take.webp`, `art/clips/rose-ic-fling.webp`, from `art/raw/clips/own-rose-ic-take-t1.mp4` and `own-rose-ic-fling-t1.mp4`), and the held-scoop tint table `data/clips/rose-ic-tint.js`, which is keyed to those clips' frames. They are purged only when the new move plays.
+
+Skip: everything in the table above. Keep verbatim: the timing (six hits, 0.38 s apart, the 130 ms freeze on the cone), the camera, the washes, the sounds, the shake and the numbers. Staging: icf-A's cone has three scoops and a cherry, the live held tower five scoops, so the tint table is re-derived at wiring; the line's live time falls on the A hold, so icf-Bopen shows on the B hold.
 
 ## Lamby Lover
 
@@ -458,6 +493,7 @@ Props: none new. The game flies Backup Lamby in a low arc from her hands and lan
 | Sneaky Nose Boop | "Boop!" | 1.8 s, 0.5 s | ★ Rose's own line (`boop` in data/lines.js) |
 | Giant Bubble-Gum POP! | "It was just ONE piece!" | 3.5 s, 1.0 s | Draft |
 | Piping-Hot Cocoa Splash | "HOT! Hot hot hot!" | 2.8 s, 1.2 s | Draft |
+| Ice Cream Fling | "Ice cream for EVERYBODY!" | Live time (take.mouth), kept | ★ Rose's own line (`ice_cream_everybody` in data/lines.js) |
 | Backup-Lamby Snuggle Tuck | "You can borrow Backup Lamby!" | 0.6 s, 1.4 s | Draft |
 | The Floor Is Lava! | "The floor is LAVA! Get on a cushion!" | 0.5 s, 2.0 s | ★ Rose's own line (`floor_is_lava` in data/lines.js) |
 | Nana's Joy-Buzzer High-Five | "Up top!" then "Gotcha!" | 1.0 s, 0.5 s; 2.5 s, 0.6 s | Drafts |

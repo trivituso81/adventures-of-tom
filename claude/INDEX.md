@@ -1292,6 +1292,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/icf-bridges-plan.md | Ice Cream Fling: bridge plan and quote (rosekf1i, 2026-12-10) | 2026-12-10 |
+| studio/icf-bridges.json | { |  |
+| studio/icf-keyframes-prep.md | Ice Cream Fling keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/icf-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
 | studio/lwh-bridges-plan.md | Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-bridges-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
