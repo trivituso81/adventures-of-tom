@@ -33827,6 +33827,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-stdanim4",
+   "tag": "stdanim4",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-grace-1",
+   "title": "Grace Squishy standard animations: prep, quote 15 clips",
+   "next": "Start: the 12 Gemini keyframes of Grace (Squishy Vibe) are unpacked, checked by eye, renamed to their codes, prepped on the idle anchor, and the 15 H3 Max inputs are drafted. Waits on Tom's GO on t-stdanim-grace-go ($2.06 for the 15 raw clips; Bria matting held until raw QA passes).",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "prompt": {
+    "what": "Grace Squishy's standard battle set: 12 keyframes checked and prepped free, 15 H3 Max clips quoted, one GO card; spends nothing until Tom taps GO.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, frame checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim4 in data/board.json. Hard guardrails: $0.00 spent until Tom taps GO on t-stdanim-grace-go; no fal.ai call (H3 Max) and no Bria call before that GO; Bria v3 only, held until raw H3 Max clip QA passes. Unpack the 12 zip images into art/raw/keyframes/standard/grace-squishy/, inspect each by eye, rename to codes (grd, hit, ddg, koa, kob, vic, lvl, runa, runb, giv, cst, trd), resize to 720x1280 on #808080 and align to studio-grace-squishy-idle-grey.png (feet row and centre), report every shift, commit raw and prepped frames. Draft the 15 H3 Max 768P inputs with physical motion words only, no left or right words, giv with the bare arm palm up. Then add the GO card and stop. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-stdanim-grace-go",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation from Tom's brief (12-11, Grace Squishy standard battle animations). c-stdanim2 left for Tom's own set."
+    }
+   ]
+  },
+  {
+   "id": "t-stdanim-grace-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "title": "Grace Squishy standard clips: go for 15 clips, $2.06?",
+   "next": "Grace's 12 standard keyframes are prepped and the 15 H3 Max clip inputs are written. Cost on fal: H3 Max 768P at $0.08 a second for 25.8 s = $2.06. Nothing is spent until you tap. Bria matting is quoted separately later (about $1.29 at $0.05 a second) and waits for the raw clip check. Tap one answer. This unblocks c-stdanim4.",
+   "choices": [
+    "GO: run the 15 raw clips once, up to $2.06 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs each clip once, logs every row, checks the real frames, and stops before Bria.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-stdanim4"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation with c-stdanim4."
+    }
+   ]
   }
  ],
  "sessions": [
