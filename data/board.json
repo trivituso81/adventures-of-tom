@@ -22386,6 +22386,10 @@
     {
      "d": "2026-12-10",
      "t": "rosekf1e: Tom passed the four gbp bridges; Bria matte quoted at $0.2193 (at most $0.25) and remaining steps written in claude/studio/gbp-bridges-plan.md. Nothing spent, nothing run."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf1e: Tom passed Rose's four gbp bridges; Bria matte quoted at $0.2193, nothing spent"
     }
    ],
    "chat": {
@@ -24113,10 +24117,15 @@
     {
      "d": "2026-12-10",
      "t": "Tom (22:27): \"All 4 raw gbp bridges ... PASS visual QA.\" Passed. rosekf1e quoted the Bria matte on t-gbp-matte-go."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "The note was handed to Claude on card c-note-gbp-qa."
     }
    ],
    "done": "2026-12-10",
-   "note": "All 4 raw gbp bridges PASS visual QA."
+   "note": "All 4 raw gbp bridges PASS visual QA.",
+   "note_seen": true
   },
   {
    "id": "b-gracekf1ab",
@@ -24192,6 +24201,37 @@
      "t": "Added by rosekf1e (card c-rosekf1)."
     }
    ]
+  },
+  {
+   "id": "c-note-gbp-qa",
+   "tag": "note-gbp-qa",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Your note on: Look at Rose's four gbp bridge videos",
+   "next": "You left a note when you finished \"Look at Rose's four gbp bridge videos\": All 4 raw gbp bridges PASS visual QA.",
+   "prompt": {
+    "what": "Reads the note you left on a finished card and acts on it or answers it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are in the note and the card history)",
+    "effort": "medium (one small piece of work)",
+    "text": "Read claude/handoff-rules.md. Tom left a note on board card t-gbp-qa (Look at Rose's four gbp bridge videos) when he finished it: All 4 raw gbp bridges PASS visual QA.. Read that card's history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by board-sync: Tom finished \"Look at Rose's four gbp bridge videos\" with a note and the card blocks nothing."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -28231,8 +28271,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "b3dfb0e0a8148af02f6a1e0054a33869dd12d05f",
- "synced_at": "2026-12-11T06:29:12+00:00",
+ "synced": "c3ec3e12527b4e9248d3f3a56295d2cd93330a8e",
+ "synced_at": "2026-12-11T06:30:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
