@@ -33881,7 +33881,7 @@
   {
    "id": "t-gspwatch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-grace-1",
@@ -33896,8 +33896,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by gspkf4 (card c-gspkf4)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 13:20): Something is wrong (12-11 13:20). Clean: pirouette, matting, mouth swaps, golden Poise shimmer (keep current brightness, do not raise it), 5.4 s turn-bar jump. Fix at $0.00: (1) the status pill reads DOUBLE TUR (final N cut off) between 3.5 and 4.5 s; (2) Grace ends with eyes closed at 7.0 s: end gsp3 on open eyes from the matted gsp1 frame 1 (crossfade or composite, no fal or Bria spend); (3) the recordings start and end in her pink-shirt idle: wire the Stage Performer idle if it exists, otherwise leave and note it. Re-run the gsp test and smoke, send new 951x648 recordings of both fights."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Something is wrong",
+   "note": "Something is wrong (12-11 13:20). Clean: pirouette, matting, mouth swaps, golden Poise shimmer (keep current brightness, do not raise it), 5.4 s turn-bar jump. Fix at $0.00: (1) the status pill reads DOUBLE TUR (final N cut off) between 3.5 and 4.5 s; (2) Grace ends with eyes closed at 7.0 s: end gsp3 on open eyes from the matted gsp1 frame 1 (crossfade or composite, no fal or Bria spend); (3) the recordings start and end in her pink-shirt idle: wire the Stage Performer idle if it exists, otherwise leave and note it. Re-run the gsp test and smoke, send new 951x648 recordings of both fights."
   },
   {
    "id": "t-gspvoice",
@@ -33945,7 +33952,7 @@
    "id": "c-gspkf5",
    "tag": "gspkf5",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace gsp: fix notes, lock Pirouette",
@@ -33953,8 +33960,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "waiting_on": "tom",
-   "next": "Starts after Tom answers t-gspwatch. All good: marks Good-Scrunchie Pirouette finished and locked. Something is wrong: makes the smallest free change for each note and hands it back.",
+   "next": "In progress (gspkf5): fixing the cut-off DOUBLE TURN pill, ending Good-Scrunchie Pirouette on open eyes from the matted standing frame (no fal or ElevenLabs spend), checking whether a Stage Performer idle exists, then re-recording both fights for Tom's final QA.",
    "prompt": {
     "what": "Closes Grace's Good-Scrunchie Pirouette (gsp) after Tom's look at it in Battle 3.",
     "before": [
@@ -33969,6 +33975,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by gspkf4 (card c-gspkf4)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom said Something is wrong on t-gspwatch (12-11 13:20): DOUBLE TUR pill clipped, closed eyes at 7.0 s, Stage Performer idle check. Chat link not in context."
     }
    ]
   },
