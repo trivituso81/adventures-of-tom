@@ -24693,7 +24693,7 @@
    "id": "c-gracekf4",
    "tag": "gracekf4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace: Glitter-Brush Flick (gbf) bridges and wiring",
@@ -24701,7 +24701,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf4f shipped: Bria matte ($0.2095 exact) and Glitter-Brush Flick baked and wired in Battle 3 (4.0 s), recorded at 951x648. Waits on t-gbfsignoff; at sign-off the old grace_glitter_brush_flick body clip and its Wan job and prompts are purged.",
+   "next": "Shipped and locked (gracekf4g). Open Vibe/audio items are on c-gbfopen.",
    "prompt": {
     "what": "Takes Grace's Glitter-Brush Flick (gbf, Basic) from priced bridges to the made, matted, baked and wired 4.0 s move after Tom's Go.",
     "before": [
@@ -24743,13 +24743,18 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as gracekf4f: matte, bake, wiring, move test and recording"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gracekf4g: Tom signed off Glitter-Brush Flick; old body clip, its Wan job and prompt purged; $0.00 added fal spend (exact $0.5775, ledger $0.56)."
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for Extract and process the attached gbf keyframe and prop archive for Craft Artist Move 1: Glitter-Brush Flick\""
    },
-   "after": "t-gbfsignoff"
+   "after": "nothing for Tom: open items on c-gbfopen (backlog)",
+   "done": "2026-12-11"
   },
   {
    "id": "t-gbfbridge-go",
@@ -25339,7 +25344,7 @@
    "title": "Glitter-Brush Flick: sign off the wired move?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Open BATTLE LAB > SOLO > Grace and play Glitter-Brush Flick (or the recording in the chat, 951x648). You should see the apron Grace bring the brush up, flick, a pink glitter splat fly from the bristles and land on the monster at about 1.05 s with the DAZZLED tag, 'Do NOT smudge it!' from 1.1 s with the mouth opening, then she lowers the brush. The recording scored by the fight shows no errors, 4.02 s. Known: bridge 1 has one picture where the brush touches the left video edge; her battle idle video is still the pink floral outfit, so the apron pops in at the move's start and end; the line is not recorded yet, so the mouth follows estimated syllables. Claude's card c-gracekf4 waits on this card.",
@@ -25360,8 +25365,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by gracekf4f."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (00:12): All good, finish and lock it. Resolved by gracekf4g."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: finish and lock it (Recommended)",
+   "note": "Mark t-gbfsignoff on card c-gracekf4 (build gracekf4f, commit 3e9ed58) as All good: finish and lock it and close the board action."
   },
   {
    "id": "t-svc-voice-gen",
@@ -25385,6 +25397,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-gbfopen",
+   "tag": "gbfopen",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Craft Artist: apron idle and Ivy line",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "thread": "anim-grace-1",
+   "backlog": {
+    "at": "2026-12-11",
+    "from": "up"
+   },
+   "next": "Two open items after Glitter-Brush Flick: (1) Grace's battle idle video is still the pink floral outfit, so the apron changes at a Craft Artist move's start and end (join overlap 0.876); needs a Craft Artist idle video, a paid run that waits for Tom's go. (2) 'Do NOT smudge it!' has no recorded Ivy voice take; the mouth follows estimated syllables until it is made.",
+   "prompt": {
+    "what": "Tracks the two open Craft Artist items: apron idle video and the Ivy take of Do NOT smudge it.",
+    "before": [
+     "Tom taps Go on a priced card for each; nothing is paid before that."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (Animation Studio, Pictures on fal) and claude/studio/gbf-bridges-plan.md. Your first push is the commit board: start c-gbfopen. Price a Craft Artist idle video for Grace from gca-idle.png and a voice take of the line grace|Do NOT smudge it!, and post each as a Tom card with the exact quote; run nothing paid. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gracekf4g from Tom's 00:12 sign-off: tracked as open Vibe/audio items, not blockers for gbf."
+    }
+   ]
   }
  ],
  "sessions": [

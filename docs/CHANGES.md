@@ -1,3 +1,7 @@
+## gracekf4g (2026-12-11): Glitter-Brush Flick signed off and locked; old body clip, Wan job and prompt purged
+
+Card c-gracekf4. Tom (00:12): All good on t-gbfsignoff. Removed data/clips/grace-glitter-brush-flick.js and its script tag, art/clips/grace-glitter-brush-flick.webp, art/raw/clips/own-grace-glitter-brush-flick-t2.mp4 and wan-...-v1.mp4, the wangen job grace-glitter-brush-flick and its prompt file; rebuilt data/guide-anims.json and data/move-specs.js. studiomove_test glitter_brush_flick passes. No fal spend added (exact $0.5775, ledger $0.56). Open and tracked on c-gbfopen: apron idle video (join 0.876), Ivy take of the line.
+
 ## ntfix-linegap-test (2026-12-11): the night test linegap_test now forces the no-clip case (test was out of date; game unchanged)
 
 Every line of ch1Amy now has a baked voice clip, so the test's "no clip" check read the with-clip hold (the gap) and failed. The test now sets `DV.page=-1` for that one reading. No game file changed.
