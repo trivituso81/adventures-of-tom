@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:giddyup_tata_launch",
- "rev": 14,
+ "rev": 15,
  "live": {
   "body": {
    "motion": "strike"
@@ -18,32 +18,27 @@
    "budget": 7.0,
    "parts": [
     {
-     "id": "ask",
-     "clip": "rose_chs_b1",
-     "budget": 0.55,
+     "id": "in",
+     "clip": "rose_gbp_b4",
+     "budget": 0.5,
      "at": "home",
      "pad": 0,
-     "speed": 1.1364,
-     "first": "hero",
-     "marks": {
-      "line": {
-       "f": 0.1
-      }
-     },
-     "action": "Standing to A: her far hand brings the half-unwrapped red-wrapped chocolate bar out to chest height, her near hand loose at her side (bridge chs1, pictures 0 to 14 of 22; the still tail is cut)."
+     "speed": 1.334,
+     "reverse": true,
+     "action": "Standing to C: her hands go behind her back, a closed-lip smile (gbp bridge 4 played backward). No bar yet."
     },
     {
      "id": "talk",
-     "clip": "rose_chs_held",
-     "budget": 3.0,
+     "clip": "rose_gbp_held",
+     "budget": 2.543,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "rose|Miss Cathy, can I have a snack?",
       "sec": 2.4,
-      "hold": 3.0,
+      "hold": 2.543,
       "toggle": 0.1,
-      "skip": 0.5,
+      "skip": 0.45,
       "trim": true,
       "windows": [
        [
@@ -76,7 +71,30 @@
        ]
       ]
      },
-     "action": "A held, the bar out at chest height, sweet asking face: Miss Cathy, can I have a snack? on the chs-A / chs-Aopen mouth swap (the line starts at 0.05 s, the mouth follows it from 0.5 s in), ending closed."
+     "action": "C held, hands behind her back, empty-handed: Miss Cathy, can I have a snack? on the gbp-C / gbp-Copen mouth swap (the line starts at 0.05 s), ending closed."
+    },
+    {
+     "id": "out",
+     "clip": "rose_gbp_b4",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.334,
+     "action": "C to standing: her hands come out from behind her back and clasp at her waist (gbp bridge 4) while Ms. Cathy throws her the bar."
+    },
+    {
+     "id": "catch",
+     "clip": "rose_chs_b1",
+     "budget": 0.55,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1364,
+     "marks": {
+      "catch": {
+       "pic": 4
+      }
+     },
+     "action": "The catch: Ms. Cathy's bar lands at her hip on picture 4, where the bar first shows in her far hand, and she brings it up to chest height (chs bridge 1, pictures 0 to 14)."
     },
     {
      "id": "smack",
@@ -151,8 +169,12 @@
    "stage": {
     "anchors": {
      "bar": [
-      44.0,
-      50.0
+      52.5,
+      59.6
+     ],
+     "catch": [
+      16.3,
+      34.8
      ]
     },
     "guests": {
@@ -380,7 +402,38 @@
       "face": "self"
      },
      {
-      "at": 4.06,
+      "id": "bar2",
+      "at": {
+       "step": "toss2",
+       "plus": 0.76
+      },
+      "do": "fly",
+      "asset": "cathy/bar",
+      "from": "guest_hand",
+      "to": "catch",
+      "dur": 0.38,
+      "arc": 30,
+      "spin": 1,
+      "grow": [
+       1.0,
+       0.45
+      ]
+     },
+     {
+      "at": {
+       "step": "toss2",
+       "plus": 0.76
+      },
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": "catch.catch",
+      "do": "sfx",
+      "sfx": "pickup"
+     },
+     {
+      "at": 4.603,
       "do": "say",
       "kind": "share_smack"
      },
@@ -596,6 +649,12 @@
    "at": "2026-12-11T08:50:00Z",
    "by": "claude",
    "what": "rosekf1k: splat anchor moved onto the monster (bar [44.0, 50.0], scale 1.0), POWER UP! lifted 46 px clear of the +20% ATK pill"
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-11T23:30:00Z",
+   "by": "claude",
+   "what": "candyfix1: Tom 12-11 14:08 \"she shouldnt be holding the chocolate until after ms cathy throws it to her and she catches it\": she asks empty-handed (gbp C pose and mouth swap), Ms. Cathy's second toss flies a bar to her hip, landing on picture 4 of chs bridge 1 (the catch); rebaked at her idle size (99 rows, anchors x99/83); 6.88 s"
   }
  ]
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """movebench/lwh_test.py (rosekf4c, card c-rosekf4): Rose's Lollipop Whack (Basic) as a studio assembly on the keyframe bridges lwh1 to lwh3 (tools/clip-bake/lwh_bake.py, tools/polish/lwh_wire.py; plan claude/studio/lwh-bridges-plan.md). 4.0 s.
   S1 the twelve parts in order with their clips, adding with the two runs to 4.000 s, speeds within 0.25 to 13 and 8 pictures a second or more;
-  S2 the engine's own play (B3BENCH.golden): two hits at 1.90 s and 2.70 s, the line said at 2.70 s, a burst on each hit, no fault;
+  S2 the engine's own play (B3BENCH.golden): two hits at 1.90 s and 2.70 s, the line said at 1.70 s (candyfix1: Tom 12-11, 1 s before the second hit), a burst on each hit, no fault;
   S3 the mouth: the hot part is the two pictures of rose_lwh_hot with the line;
   S4 seams with no pop (outline overlap at least 0.93 on the keyed frames at each join);
   S5 index.html loads the clips, the line is in data/lines.js, every stage object has its picture.
@@ -45,7 +45,7 @@ for p in parts:
 hits = sorted(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'); print('hits', hits)
 check('S2 two hits, at 1.90 s and 2.70 s, none before', len(hits) == 2 and abs(hits[0] - 1.9) <= .06 and abs(hits[1] - 2.7) <= .06, hits)
 SS = [(s['do'], round(s['t'] - TICK, 2)) for s in g['stage']]; print(SS)
-check('S2 the line is said at 2.70 s', any(d == 'say' and abs(b - 2.7) <= .06 for d, b in SS), SS)
+check('S2 the line is said at 1.70 s, 1.0 s before the second hit (candyfix1)', any(d == 'say' and abs(b - 1.7) <= .06 for d, b in SS), SS)
 check('S2 a burst on each hit', len([1 for d, b in SS if d == 'pop']) == 2, SS)
 check('S2 each burst is 2.3 times the picture', sum(1 for q in steps if q.get('do') == 'pop' and q.get('scale') == 2.3 and q.get('on') == 'target') == 2, steps)
 check('S2 no fault in the play', not g.get('faults'), g.get('faults'))

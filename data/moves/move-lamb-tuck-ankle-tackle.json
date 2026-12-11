@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamb_tuck_ankle_tackle",
- "rev": 13,
+ "rev": 14,
  "live": {
   "body": {
    "clip": "rose_tackle",
@@ -319,7 +319,10 @@
       "for_hit": 1
      },
      {
-      "at": "whack2.hit",
+      "at": {
+       "step": "whack2.hit",
+       "plus": -1.0
+      },
       "do": "say",
       "kind": "lamb_tuck_ankle_tackle"
      },
@@ -434,6 +437,12 @@
    "at": "2026-12-11T00:50:00Z",
    "by": "claude",
    "what": "rosekf4d: no run video (approach slide), candy pose all the way, bursts 2.3x; rosekf4c: assembly rebuilt from Tom's keyframe bridges lwh1 to lwh3 (4.0 s: pull, lick, run, whack at 1.9 s, back, whack at 2.7 s with Lollipop WHACK!, run home, put away); every part baked from Bria cut-outs"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-11T23:30:00Z",
+   "by": "claude",
+   "what": "candyfix1: Tom 12-11 14:08 \"start her voiceclip 1 second earlier\": the line starts 1.0 s before the second whack's hit"
   }
  ]
 }

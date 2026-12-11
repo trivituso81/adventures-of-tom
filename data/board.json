@@ -25705,7 +25705,7 @@
   {
    "id": "t-chs-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -25732,9 +25732,14 @@
     {
      "d": "2026-12-11",
      "t": "rosekf1k updated the move (splat nearer the monster, POWER UP clear of the pill); still open for your final watch."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Retired by candyfix1: Tom watched Chocolate Sharesies and sent his notes in chat (size, and no bar until she catches Ms. Cathy's); the new look is on t-candyfix-watch."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-11"
   },
   {
    "id": "t-lwh-watch",
@@ -34307,7 +34312,7 @@
    "tag": "candyfix1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Claude makes six free changes: Lollipop Whack line 1 s earlier; Bubble-Gum POP, Nerds Toss, Chocolate Sharesies and Ice Cream Fling rebaked at her idle size; bubble twice as big; cocoa wave 3x; chocolate not in her hand until she catches it; the pause before Ice Cream Fling removed.",
+   "next": "Shipped as candyfix1: all six notes done for $0 (sizes rebaked at 99 rows, bubble 2x, wave 3x, line 1 s earlier, chocolate caught, Ice Cream Fling pause cut). Tom watches them on t-candyfix-watch.",
    "chat": {
     "url": "",
     "opening": "\"i approve full repo access for you to fix the following of roses candy crusher animations\""
@@ -34316,6 +34321,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (14:08): i approve full repo access for you to fix the following of roses candy crusher animations: lollipop whack - start her voiceclip 1 second earlier; bubble gum pop - size her up, bubble twice as big; nerds toss - size her up; hot cocoa - wave 3 times as big; chocolate sharesies - size her up, not holding the chocolate until Ms Cathy throws it; ice cream - size her up, strange pause before it begins"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "candyfix1: four bake scripts rebaked at 99 rows (were 83), six move files changed by tools/polish/candyfix_wire.py, all six recorded at 951x648 and looked at. Ice Cream Fling is now 1.79 s shorter (8.2 s measured), under the 10 s Capstone target; not padded."
     }
    ],
    "prompt": {
@@ -34326,7 +34335,8 @@
     "model": "Claude Sonnet 5.5 (row C: free rebakes and wiring changes across six moves)",
     "effort": "high (six moves, cause of each worked out from the files)",
     "text": "Read CLAUDE.md and card c-candyfix1's history in data/board.json for Tom's six notes. Your first push is the commit board: start c-candyfix1. Make only free changes (rebakes with tools/clip-bake/*_bake.py, wiring with tools/polish/*_wire.py), test, record each move at 951x648, ship as candyfix1. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-candyfix-watch"
   },
   {
    "id": "c-ttepolish6",
@@ -34378,6 +34388,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-candyfix-watch",
+   "title": "Watch Rose's six Candy Crusher fixes",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "thread": "anim-rose-1",
+   "ask": "play",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "where": "phone",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose and play each: Lollipop Whack (line starts 1 s earlier, WHACK lands on the second hit), Giant Bubble-Gum POP! (Rose at idle size, bubble twice as big), Nerds Toss (idle size), Piping-Hot Cocoa Splash (wave 3x), Chocolate Sharesies (asks with empty hands, catches Ms. Cathy's second bar at her hip), Ice Cream Fling (idle size, no stand-still before the throw; now about 8 s). Tap All good or Something is wrong with notes.",
+   "blocks": [],
+   "fyi": true,
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by candyfix1 for Tom's watch."
+    }
+   ]
   }
  ],
  "sessions": [

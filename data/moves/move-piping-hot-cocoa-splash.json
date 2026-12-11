@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:piping_hot_cocoa_splash",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "motion": "cast"
@@ -177,6 +177,10 @@
      "rim": [
       12.3,
       39.6
+     ],
+     "wave_from": [
+      98.0,
+      52.8
      ]
     },
     "objects": {
@@ -196,7 +200,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.6,
+       "h": 1.8,
        "ar": 1.776
       },
       "words": "a low wave of hot chocolate with marshmallows",
@@ -286,9 +290,9 @@
       "at": 2.8,
       "do": "fly",
       "asset": "rose/phc_wave",
-      "from": "self_feet",
+      "from": "wave_from",
       "to": "foes_floor",
-      "dy": -6,
+      "dy": -45,
       "dur": 0.5,
       "grow": [
        0.7,
@@ -406,6 +410,12 @@
    "at": "2026-12-10T23:30:00Z",
    "by": "claude",
    "what": "rosekf3c: assembly built from the keyframe bridges phc1 to phc4 (bridge 1 reused backward for the return; the mug steam, the cocoa wave and the splash are three props; HOT! Hot hot hot! on the C / Copen mouth swap)"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T23:30:00Z",
+   "by": "claude",
+   "what": "candyfix1: Tom 12-11 14:08 \"make the wave 3 times as big\": rose/phc_wave h .6 -> 1.8, lifted so its bottom rides the ground (from wave_from, dy -45)"
   }
  ]
 }

@@ -1218,12 +1218,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bbu-bridges.json | { | 2026-12-11 |
 | studio/bbu-keyframes-prep.md | Mystery Blind-Box Unbox keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/bbu-keyframes-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/beats/bedazzle_gun_glue_trap.json | { | 2026-12-11 |
 | studio/beats/cartridge_blow.json | { | 2026-12-11 |
 | studio/beats/controller_toss.json | { | 2026-12-11 |
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-11 |
 | studio/beats/four_player_couch_co_op.json | { | 2026-12-11 |
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-11 |
 | studio/beats/giant_bubble_gum_pop.json | { | 2026-12-11 |
+| studio/beats/grand_jete_spotlight_finale.json | { | 2026-12-11 |
 | studio/beats/konami_code.json | { | 2026-12-11 |
 | studio/beats/lamby_floor_is_lava.json | { | 2026-12-11 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-11 |
@@ -1267,7 +1269,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bst-bridges-run1.md | bst bridges, run 1 (2026-12-11, card c-rosekf12) | 2026-12-11 |
 | studio/bst-bridges.json | { | 2026-12-11 |
 | studio/bst-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  �                                       | 2026-12-11 |
-| studio/bst-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
+| studio/bst-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  �                                       | 2026-12-11 |
 | studio/bst-keyframes-prep.md | bst keyframes prep (Rose, Lamby Lover Skill 2, Backup-Lamby Snuggle Tuck, 5.0 s) | 2026-12-11 |
 | studio/bst-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-lamb-compare-matted.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
@@ -1341,9 +1343,18 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/gbp-keyframes-prep.md | Giant Bubble-Gum POP! keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/gbp-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-11 |
+| studio/gsp-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gsp-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gsp-bridge-3-B-stand-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gsp-bridges-run1.md | gsp bridges, run 1 (Grace, Good-Scrunchie Pirouette, Skill 4, 7.0 s) | 2026-12-11 |
 | studio/gsp-bridges.json | { | 2026-12-11 |
+| studio/gsp-fight-beats-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gsp-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �                                         | 2026-12-11 |
+| studio/gsp-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41  Jmoov   lmvhd              �  @                                       | 2026-12-11 |
 | studio/gsp-keyframes-prep.md | gsp keyframes prep (Grace, Stage Performer Skill 4, Good-Scrunchie Pirouette, 7.0 s) | 2026-12-11 |
 | studio/gsp-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gsp-matte-quote.md | gsp Bria matte quote (Grace, Good-Scrunchie Pirouette, 2026-12-11, card c-gspkf3). NOTHING PAID. Waits on Tom' | 2026-12-11 |
+| studio/gsp-matte-run1.md | gsp matte, bake and wire (gspkf4) | 2026-12-11 |
 | studio/gsp-mouth-zoom-A.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/gsp-mouth-zoom-B.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/gss-bridges-plan.md | Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf2a, 2026-12-10) | 2026-12-10 |
@@ -1398,6 +1409,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/jhc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-mid-prep.json | { | 2026-12-11 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
+| studio/lbp-bake-notes.md | Lamby Bop (lbp): matte, bake, wire run (rosekf20, card c-rosekf20, 2026-12-11) | 2026-12-11 |
 | studio/lbp-bridge1-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/lbp-bridge2-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/lbp-bridges-run1.md | lbp bridges, run 1 (2026-12-11, card c-rosekf17) | 2026-12-11 |
@@ -1484,6 +1496,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/backup_lamby_snuggle_tuck-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/backup_lamby_snuggle_tuck.json | { | 2026-12-11 |
 | studio/polish/backup_lamby_snuggle_tuck.md | Polish log: backup_lamby_snuggle_tuck | 2026-12-11 |
+| studio/polish/bedazzle_gun_glue_trap-r5.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/polish/bedazzle_gun_glue_trap.json | { | 2026-12-11 |
+| studio/polish/bedazzle_gun_glue_trap.md | Polish log: bedazzle_gun_glue_trap | 2026-12-11 |
 | studio/polish/cartridge_blow-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/cartridge_blow.json | { | 2026-12-11 |
 | studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-11 |
@@ -1512,6 +1527,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/giddyup_tata_launch-r4.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/giddyup_tata_launch.json | { | 2026-12-11 |
 | studio/polish/giddyup_tata_launch.md | Polish log: giddyup_tata_launch | 2026-12-11 |
+| studio/polish/grand_jete_spotlight_finale-r5.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/polish/grand_jete_spotlight_finale.json | { | 2026-12-11 |
+| studio/polish/grand_jete_spotlight_finale.md | Polish log: grand_jete_spotlight_finale | 2026-12-11 |
 | studio/polish/konami_code-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/konami_code.json | { | 2026-12-11 |
 | studio/polish/konami_code.md | Polish log: konami_code | 2026-12-11 |
@@ -1562,6 +1580,24 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/ptb-bridges-plan.md | Pastry-Torch Creme Brulee bridges: plan and price (2026-12-10). RUN ONCE EACH (kfptb2); no matte yet. | 2026-12-10 |
 | studio/ptb-bridges.json | { | 2026-12-11 |
 | studio/ptb-keyframes-prep.md | Pastry-Torch Creme Brulee keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/recordings/tte/951x648-big-beats-sheet-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/tte/951x648-big-beats-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/tte/951x648-big-r3.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-big-r4.mp4 |     ftypisom   isomiso2avc1mp41  .moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-big-r5.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-trio-r3.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-trio-r4.mp4 |     ftypisom   isomiso2avc1mp41  Bmoov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-trio-r5.mp4 |     ftypisom   isomiso2avc1mp41  Fmoov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/critic-r2-card.json | { | 2026-12-11 |
+| studio/recordings/tte/critic-r3-card.json | { | 2026-12-11 |
+| studio/recordings/tte/critic-r4-card.json | { | 2026-12-11 |
+| studio/recordings/tte/critic-r5-card.json | { | 2026-12-11 |
+| studio/recordings/tte/facts-r2.md | Measured facts: grand_jete_spotlight_finale, round 2 | 2026-12-11 |
+| studio/recordings/tte/facts-r3.md | Measured facts: grand_jete_spotlight_finale, round 3 | 2026-12-11 |
+| studio/recordings/tte/facts-r4.md | Measured facts: grand_jete_spotlight_finale, round 4 | 2026-12-11 |
+| studio/recordings/tte/facts-r5.md | Measured facts: grand_jete_spotlight_finale, round 5 | 2026-12-11 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
 | studio/rose-keyframe-brief-silly.md | Rose, Silly outfit: anchor and notes for the Silly moves | 2026-12-11 |
@@ -1591,6 +1627,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/srb-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/srb-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/srb-bridges.json | { | 2026-12-11 |
+| studio/srb-fight-beats-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/srb-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  Fmoov   lmvhd              �  �                                       | 2026-12-11 |
+| studio/srb-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41  Rmoov   lmvhd              �  �                                       | 2026-12-11 |
 | studio/srb-keyframes-prep.md | srb keyframes prep (Grace, Stage Performer Skill 3, Showstopper Ringmaster Belt, 7.0 s) | 2026-12-11 |
 | studio/srb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/srb-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1615,6 +1654,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-ff-clips.json | { | 2026-12-11 |
 | studio/std-ff-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-ff-sb-alpha-guard-ko2-cast.jpg | ���� JFIF      �� C 		 | 2026-12-11 |
+| studio/std-gracesq-clips.json | { | 2026-12-11 |
 | studio/std-prompts/prompts.json | { | 2026-12-11 |
 | studio/std-rose-clips-review.md | Rose standard clips: first pass (stdanim2b, 2026-12-11) | 2026-12-11 |
 | studio/std-rose-clips.json | { | 2026-12-11 |
@@ -1640,6 +1680,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/tte-bridges.json | { | 2026-12-11 |
 | studio/tte-keyframes-prep.md | Grace Triple-Threat Encore Finale (tte) keyframes: prep record (2026-12-11, paused) | 2026-12-11 |
 | studio/tte-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-matte-strips/tte-bridge1-matte.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-matte-strips/tte-bridge2-matte.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-matte-strips/tte-bridge3-matte.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-matte-strips/tte-bridge4-matte.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/tts-bridges-contact.png | �PNG | 2026-12-11 |
 | studio/tts-bridges-plan.md | Three-Tier Showstopper Cake bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfttsx2); no matte ye | 2026-12-10 |
 | studio/tts-bridges.json | { | 2026-12-11 |

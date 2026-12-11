@@ -1,13 +1,13 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 17,
+ "rev": 18,
  "live": {
   "body": {
    "motion": "strike",
    "hand": [
-    28.2,
-    75.9
+    33.6,
+    90.5
    ]
   },
   "timing": {},
@@ -705,16 +705,16 @@
     },
     "anchors": {
      "pocket": [
-      23.3,
-      32.9
+      27.8,
+      39.2
      ],
      "box": [
-      16.1,
-      34.0
+      19.2,
+      40.6
      ],
      "refill": [
-      16.1,
-      34.0
+      19.2,
+      40.6
      ]
     }
    }
@@ -829,6 +829,12 @@
    "at": "2026-12-11T09:30:00Z",
    "by": "claude",
    "what": "rosekf5e (Tom 12-11 01:49 and 07:59): Nerds Toss on Tom's keyframe bridges nts1 and nts2 (despeckled) and the stills nts-B and nts-Bopen: 13 parts over 5.0 s (present, holda, three tosses each followed by a B hold on the B / Bopen mouth swap and a backward toss, then the put-away). The old take and toss clips are gone. Every nerdstoss5 effect is as it was: the three Nerds, pops, sounds, freezes, knock-backs, the shake, the Toasty and Dazzled gold; the four lines are the same, 'Grape!' now said at 1.82 s (after 'Nerds!' ends) instead of at the landing, 'Strawberry!' and 'Lemon!' 0.22 s before their toss's release so their voiced part falls on the hold."
+  },
+  {
+   "rev": 18,
+   "at": "2026-12-11T23:30:00Z",
+   "by": "claude",
+   "what": "candyfix1: Tom 12-11 14:08: rebaked at her idle size (99 rows, was 83); hand and anchors x99/83"
   }
  ]
 }

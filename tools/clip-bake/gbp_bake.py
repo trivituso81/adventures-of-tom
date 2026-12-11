@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'rose-candy-crusher'); BR = os.path.join(KF, 'bridges')
-TAG = 'rosekf1f'; MAG = np.array([255, 0, 255])
+TAG = 'candyfix1'; MAG = np.array([255, 0, 255])
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def decode(work, name):
@@ -41,7 +41,7 @@ def put(out, part, frames):
 def bake(out, part, cid, stand, what):
     n = len(glob.glob(f'{out}/{part}/k*.png'))
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_clip.py'), f'{out}/{part}/k%04d.png', cid, 'rose', '--first', '0', '--last', str(n - 1), '--step', '1', '--fps', '24',
-                    '--kind', 'state', '--fig-rows', '83', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/gbp_bake.py; Tom's keyframes, Bria cut-outs)"], check=True, cwd=ROOT)
+                    '--kind', 'state', '--fig-rows', '99', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/gbp_bake.py; Tom's keyframes, Bria cut-outs)"], check=True, cwd=ROOT)
 
 PROPS = (('gbp-prop-bubble.png', 'rose/gbp_bubble'), ('gbp-prop-pop.png', 'rose/gbp_pop'), ('gbp-prop-goo.png', 'rose/gbp_goo'))
 

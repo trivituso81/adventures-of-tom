@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:double_lamby_return_cart_blitz",
- "rev": 14,
+ "rev": 15,
  "live": {
   "body": {
    "clip": "rose_icf_b2b",
@@ -43,19 +43,19 @@
     {
      "id": "b1",
      "clip": "rose_icf_b1",
-     "budget": 1.0,
+     "budget": 0.542,
      "at": "home",
      "pad": 0,
-     "speed": 0.542,
+     "speed": 1.0,
      "action": "Standing to A: from behind her back her far hand brings out an ice cream cone with three scoops and a cherry and holds it up at her chest (bridge icf1, pictures 0 to 12 of 22; the still tail is cut)."
     },
     {
      "id": "holda",
      "clip": "rose_icf_holda",
-     "budget": 1.583,
+     "budget": 0.25,
      "at": "home",
      "pad": 0,
-     "speed": 0.3424,
+     "speed": 2.168,
      "action": "A held, the cone up at her chest (bridge icf1, picture 12 held)."
     },
     {
@@ -158,12 +158,12 @@
    "stage": {
     "anchors": {
      "tower": [
-      30.0,
-      94.8
+      35.8,
+      113.1
      ],
      "cone": [
-      31.8,
-      89.2
+      37.9,
+      106.4
      ]
     },
     "steps": [
@@ -205,7 +205,7 @@
       "sfx": "pickup"
      },
      {
-      "at": 3.874,
+      "at": 2.083,
       "do": "say",
       "kind": "ice_cream_everybody"
      },
@@ -679,7 +679,7 @@
      }
     ],
     "setpiece": {
-     "dur": 9.38,
+     "dur": 7.59,
      "dim": 0.65,
      "steps": []
     },
@@ -903,6 +903,12 @@
    "at": "2026-12-11T08:40:00Z",
    "by": "claude",
    "what": "rosekf1j (Tom 12-11 00:13): Ice Cream Fling on Tom's keyframe bridges icf1 to icf3 and the stills icf-B and icf-Bopen (six parts: b1, holda, b2a, b2b, talk, b3, linear, no reverse plays). The live timeline is kept: the fling release stays at 3.583 s, the scoops, cone, bursts, banner, 1.35 camera and exit are unchanged. The cone is erased from the toss picture on and the game draws it from tower and cone anchors; \"Ice cream for EVERYBODY!\" now starts on the B hold on the B / Bopen mouth swap."
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-11T23:30:00Z",
+   "by": "claude",
+   "what": "candyfix1: Tom 12-11 14:08 \"she has a strange pause before the animation begins\": the cone comes out at real speed (0.542 s) and is held 0.25 s (was 1.0 + 1.583 s); every later step -1.791 s earlier; rebaked at her idle size (99 rows, anchors x99/83); 5.42 s"
   }
  ]
 }
