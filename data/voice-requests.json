@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|grace|Do NOT smudge it!",
+   "voice_id": "JVVJ6VsnUPJAdfGmEBGP",
+   "fallback_ids": [],
+   "text": "[bossy, bright nine-year-old, warning] Do [emphasized] NOOOT smudge it!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[bossy, bright nine-year-old, warning] Do [emphasized] NOOOT smudge it!",
+   "at": 1796978388056,
+   "rid": "r1796978388056-c17"
+  }
+ ],
  "cancel": []
 }
