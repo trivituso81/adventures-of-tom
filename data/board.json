@@ -27833,7 +27833,7 @@
    "title": "Glue Trap: spend $0.30 on 3 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet sent in chat (claude/studio/bgt-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/bgt-A.png, bgt-B.png, bgt-Bopen.png, bgt-prop-glue.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show (A is the serious one, B the smiling one with the lower gun, Bopen the open mouth of B). Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridge 1 at 0.92 s $0.0736, bridges 2 and 3 at 1.4 s $0.112 each, total $0.2976 (worst case $0.4656 if billed on delivered length). Nothing is spent until you tap Go. Claude's card c-bgtkf2 waits on this card. Plan: claude/studio/bgt-bridges-plan.md.",
@@ -27858,8 +27858,15 @@
     {
      "d": "2026-12-11",
      "t": "Tom re-sent the bgt keyframes (zip fce44f27-bgt2). Prepped again: all four PNGs are byte-identical to the ones committed in bgtkf1, piccheck the same, fal estimate re-read at $0.2976 (exact). Nothing new to commit; still waiting on Tom's go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 10:40: Go, three bridges, stop after the raw clips, no Bria until he approves."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Go: 3 bridges, up to $0.47 (Recommended)",
+   "note": "Tom 10:40: Go on t-bgtbridge-go for the 3 H3 Max bridges ($0.2976 list / $0.4656 worst-case cap). Stop after the raw clips. No Bria until I approve."
   },
   {
    "id": "c-bgtkf2",
@@ -27874,7 +27881,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-bgtbridge-go (Tom's Go on the $0.2976 quote). Then runs the three bridges once each and sends the raw clips.",
+   "next": "Bridges ran once (build bgtkf2a). Waits on t-bgtbridge-look (Tom's look at the three raw clips). On All good: Bria matte of the three bridges (about $0.21 at the live list price), then bake and wire per the plan.",
    "prompt": {
     "what": "Takes Grace's Bedazzle-Gun Glue Trap (bgt, Skill 4) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -27888,6 +27895,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by bgtkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Ran the 3 H3 Max bridges once (seed 1, no retry): $0.2976 booked at list, bridges 2 and 3 came back 1.625 s for 1.4 asked. Ends match the keyframes, no second gun, no drift; raw clips in art/raw/clips/bgt-bridge*-t1.mp4. No Bria run. Waiting on t-bgtbridge-look."
     }
    ],
    "after": "nothing for Tom: end"
@@ -29797,6 +29808,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bgtbridge-look",
+   "title": "Glue Trap: watch the 3 raw bridges",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Watch the three clips sent in chat: bgt-bridge1-stand-A-t1.mp4, bgt-bridge2-A-B-t1.mp4 and bgt-bridge3-B-stand-t1.mp4 (art/raw/clips/, contact sheets claude/studio/bgt-bridge1-t1-strip.jpg to bgt-bridge3-t1-strip.jpg). Look at: the gun coming out and up to her chest (bridge 1), how big the slow sweep reads (bridge 2, the motion is small), the gun leaving behind her back (bridge 3). If they are good, Claude's card c-bgtkf2 mattes the three bridges with Bria (about $0.21 at the live list price).",
+   "choices": [
+    "All good: Bria matte the 3 bridges (about $0.21) (Recommended)",
+    "Redo bridge 2 once (about $0.11)",
+    "Something else is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude runs the Bria mattes, bakes and wires Glue Trap.",
+    "Claude changes only bridge 2's prompt and shows one more pass before any matte.",
+    "Nothing more is spent; Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-bgtkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-bgtkf2 after the three raw bridges ran."
+    }
+   ]
   }
  ],
  "sessions": [

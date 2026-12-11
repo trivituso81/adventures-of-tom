@@ -7,7 +7,7 @@
  "slot": "s4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED ONLY (bgtkf1, 12-11). Nothing run, nothing spent. Waits on Tom's Go (t-bgtbridge-go).",
+ "status": "RAN ONCE 12-11 (Tom's Go 10:40, card t-bgtbridge-go). Three raw bridges made, no retry, no second seed. No Bria yet; waits on Tom's look (t-bgtbridge-look).",
  "blockers": [],
  "warnings": [
   "Bridge 1: the standing anchor has empty hands, so the glue gun has to come out from behind her back. Earlier bridges (nsp 1, smb 1) had props fall in from above. If the gun falls in or pops in, or a second gun appears in any bridge, stop and report, no second seed on my own.",
@@ -24,15 +24,55 @@
   "duration_note": "Windows are 0.6, 1.4 and 1.4 s. fal says output can run up to about 0.7 s longer than asked."
  },
  "timeline": [
-  {"s": [0.0, 0.6], "part": "bridge bgt1 standing to bgt-A: gun comes out from behind her back up to chest height, nozzle down"},
-  {"s": [0.6, 2.0], "part": "bridge bgt2 bgt-A to bgt-B: gun sweeps slowly across the floor in front of her, she leans further forward"},
-  {"s": [0.7, 2.0], "part": "game draws bgt-prop-glue in floor perspective along the sweep path; it stays on screen and its rhinestones twinkle until 7.0 s"},
-  {"s": [2.0, 4.6], "part": "hold bgt-B; line 'Careful! It's still wet!' (ElevenLabs Ivy) from 2.1 s for 1.5 s (ends 3.6 s), bgt-B / bgt-Bopen swapped by the engine, glue glistens"},
-  {"s": [4.6, 6.0], "part": "bridge bgt3 bgt-B to standing: gun goes behind her back, she straightens up, arms at her sides"},
-  {"s": [6.0, 7.0], "part": "hold gca-idle; prop still twinkling"}
+  {
+   "s": [
+    0.0,
+    0.6
+   ],
+   "part": "bridge bgt1 standing to bgt-A: gun comes out from behind her back up to chest height, nozzle down"
+  },
+  {
+   "s": [
+    0.6,
+    2.0
+   ],
+   "part": "bridge bgt2 bgt-A to bgt-B: gun sweeps slowly across the floor in front of her, she leans further forward"
+  },
+  {
+   "s": [
+    0.7,
+    2.0
+   ],
+   "part": "game draws bgt-prop-glue in floor perspective along the sweep path; it stays on screen and its rhinestones twinkle until 7.0 s"
+  },
+  {
+   "s": [
+    2.0,
+    4.6
+   ],
+   "part": "hold bgt-B; line 'Careful! It's still wet!' (ElevenLabs Ivy) from 2.1 s for 1.5 s (ends 3.6 s), bgt-B / bgt-Bopen swapped by the engine, glue glistens"
+  },
+  {
+   "s": [
+    4.6,
+    6.0
+   ],
+   "part": "bridge bgt3 bgt-B to standing: gun goes behind her back, she straightens up, arms at her sides"
+  },
+  {
+   "s": [
+    6.0,
+    7.0
+   ],
+   "part": "hold gca-idle; prop still twinkling"
+  }
  ],
  "price": {
-  "per_bridge_usd": [0.0736, 0.112, 0.112],
+  "per_bridge_usd": [
+   0.0736,
+   0.112,
+   0.112
+  ],
   "total_usd": 0.2976,
   "basis": "fal estimate_cost 2026-12-11, minimax/h3-max/image-to-video, 3 requests (0.92 s, 1.4 s, 1.4 s), confidence exact, $0.08 per video second at 768P, list price before account discounts",
   "worst_case_usd": 0.4656,
@@ -47,7 +87,10 @@
   "voice": "ElevenLabs Ivy",
   "from_s": 2.1,
   "length_s": 1.5,
-  "frames": ["bgt-B", "bgt-Bopen"],
+  "frames": [
+   "bgt-B",
+   "bgt-Bopen"
+  ],
   "note": "2.1 to 3.6 s sits inside the hold on bgt-B (2.0 to 4.6 s), clear of bridge 2 (ends 2.0 s) and bridge 3 (starts 4.6 s); the engine alternates bgt-B / bgt-Bopen while it plays and ends closed"
  },
  "props": {
@@ -60,7 +103,10 @@
  "bridges": [
   {
    "name": "bgt1-stand-A",
-   "window_s": [0.0, 0.6],
+   "window_s": [
+    0.0,
+    0.6
+   ],
    "first": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
    "last": "art/raw/keyframes/grace-craft-artist/bgt-A.png",
    "out": "art/raw/clips/bgt-bridge1-stand-A-t1.mp4",
@@ -76,12 +122,17 @@
     "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-A.png>"
    },
-   "request_id": null,
-   "tom_qa": "not made yet"
+   "request_id": "01a26668-804c-7012-a02c-31be5818343e",
+   "tom_qa": "raw clip made 12-11, waiting on Tom (t-bgtbridge-look)",
+   "made": "0.92 s asked, 0.917 s delivered (22 frames at 24 fps)",
+   "booked_usd": 0.0736
   },
   {
    "name": "bgt2-A-B",
-   "window_s": [0.6, 2.0],
+   "window_s": [
+    0.6,
+    2.0
+   ],
    "first": "art/raw/keyframes/grace-craft-artist/bgt-A.png",
    "last": "art/raw/keyframes/grace-craft-artist/bgt-B.png",
    "out": "art/raw/clips/bgt-bridge2-A-B-t1.mp4",
@@ -97,12 +148,17 @@
     "image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-B.png>"
    },
-   "request_id": null,
-   "tom_qa": "not made yet"
+   "request_id": "01a26668-8011-7983-8084-6c63931585d0",
+   "tom_qa": "raw clip made 12-11, waiting on Tom (t-bgtbridge-look)",
+   "made": "1.4 s asked, 1.625 s delivered (39 frames)",
+   "booked_usd": 0.112
   },
   {
    "name": "bgt3-B-stand",
-   "window_s": [4.6, 6.0],
+   "window_s": [
+    4.6,
+    6.0
+   ],
    "first": "art/raw/keyframes/grace-craft-artist/bgt-B.png",
    "last": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
    "out": "art/raw/clips/bgt-bridge3-B-stand-t1.mp4",
@@ -118,8 +174,15 @@
     "image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-B.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>"
    },
-   "request_id": null,
-   "tom_qa": "not made yet"
+   "request_id": "01a26668-8050-74f3-b289-d46642edc529",
+   "tom_qa": "raw clip made 12-11, waiting on Tom (t-bgtbridge-look)",
+   "made": "1.4 s asked, 1.625 s delivered (39 frames)",
+   "booked_usd": 0.112
   }
- ]
+ ],
+ "spent": {
+  "booked_usd": 0.2976,
+  "basis": "booked at the asked length and list price ($0.08 a second); bridges 2 and 3 came back at 1.625 s, so fal may bill up to $0.13 each, at most $0.3426 in all (under the $0.4656 cap). fal's real billing was not read.",
+  "ledger_rows": 3
+ }
 }

@@ -1,3 +1,6 @@
+## bgtkf2a (2026-12-11): Grace's Glue Trap three raw bridge clips made once, $0.2976 booked, waiting on Tom's look
+
+Tom (10:40): "Go on t-bgtbridge-go for the 3 H3 Max bridges ... Stop after generating and returning the 3 raw bridge clips for visual QA. Do not run Bria matting until I approve." Ran once each (seed 1, prompt expansion off, no retry): bridge 1 0.917 s, bridges 2 and 3 1.625 s for 1.4 asked. Frames checked: each clip starts and ends on its two keyframes (outline drift 0 px start to end, feet steady), no second gun, no pop-in from above. Raw clips only; no Bria, no bake, no game file.
 ## board-fsekf3start (2026-12-11): board only, card c-fsekf3 started and t-fsebridge-qa answered (Bridges OK, matte all four up to $0.25); nothing else changed
 
 ## board-bgtresend (2026-12-11): Tom re-sent the bgt keyframes; prep reproduces the committed files byte for byte, quote unchanged at $0.2976, docs and board only
