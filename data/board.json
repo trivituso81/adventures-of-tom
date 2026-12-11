@@ -27395,7 +27395,7 @@
    "id": "c-rosekf7",
    "tag": "rosekf7",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -27405,7 +27405,7 @@
    "blocks": [],
    "next": "njb keyframes prepped and checked, bridges drafted, quote $0.1472. Waits on Tom's GO (t-njb-bridges-go). Lines Up top! and Gotcha! stay held. Bria on hold.",
    "chat": {
-    "url": "",
+    "url": "this conversation",
     "opening": "\"Keyframes for njb attached.\""
    },
    "history": [
@@ -27416,10 +27416,13 @@
     {
      "d": "2026-12-11",
      "t": "rosekf7: njb keyframes prepped (mapping by eye), piccheck PASS, claude/studio/njb-bridges.json written, 2 bridges quoted at $0.1472 (fal estimate, exact), nothing spent. Waits on t-njb-bridges-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf7: Rose's Nana's Joy-Buzzer High-Five keyframes prepped, two bridges quoted at $0.1472, nothing spent"
     }
    ],
    "after": "t-njb-bridges-go",
-   "waiting_on": "tom",
    "prompt": {
     "what": "Runs Rose's two paid Nana's Joy-Buzzer High-Five bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -27428,7 +27431,8 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/njb-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf7 and t-njb-bridges-go in data/board.json, claude/studio/njb-bridges.json, claude/studio/njb-keyframes-prep.md and claude/studio/workflow-notes.md. Your first push is the commit board: start c-rosekf7. Tom has said GO on the two Nana's Joy-Buzzer High-Five bridges (his note is on t-njb-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two paid bridges once each on minimax/h3-max/image-to-video with the settings and prompt fields of claude/studio/njb-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add nanas_joy_buzzer_high_five 0.0736 \"bridge njb1\" --endpoint minimax/h3-max/image-to-video --n 1 (njb2 for the second). Save the clips as art/raw/clips/njb-bridge1-stand-A-t1.mp4 and njb-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (which arm moves, the near hand, the feet, closed eyes, whether the buzzer appears or vanishes cleanly). Verdict only after looking. 3. Do not run Bria and do not bake the lines. Write the result into claude/studio/njb-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf7b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-njb-bridges-go",
@@ -27456,11 +27460,29 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf7 (card c-rosekf7)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   }
  ],
  "sessions": [
+  {
+   "url": "this conversation",
+   "title": "Rose: prep lwh keyframes, quote the bridges",
+   "first": "2026-12-10T23:15:09-08:00",
+   "last": "2026-12-11T09:11:28-08:00",
+   "tags": [
+    "rosekf7"
+   ],
+   "cards": [
+    "c-rosekf4",
+    "c-rosekf7"
+   ]
+  },
   {
    "url": "(link not in context)",
    "title": "Grace Open-String Violin Screech keyframes and bridge quote",
@@ -27503,16 +27525,6 @@
    "tags": [],
    "cards": [
     "c-rosekf3"
-   ]
-  },
-  {
-   "url": "this conversation",
-   "title": "Rose: prep lwh keyframes, quote the bridges",
-   "first": "2026-12-10T23:15:09-08:00",
-   "last": "2026-12-10T23:15:09-08:00",
-   "tags": [],
-   "cards": [
-    "c-rosekf4"
    ]
   },
   {
@@ -31409,8 +31421,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "861e74ea5e6bb04fbb807614f35b55b49b50021a",
- "synced_at": "2026-12-11T17:10:28+00:00",
+ "synced": "1e8ee6f20ce572c64bfcfd0f7373a83ff011c1f5",
+ "synced_at": "2026-12-11T17:11:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
