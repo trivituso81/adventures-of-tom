@@ -1,0 +1,110 @@
+{
+ "move": "sparkle_gel_mochi_bounce",
+ "move_code": "smb",
+ "name": "Sparkle-Gel Mochi Bounce",
+ "who": "grace",
+ "vibe": "grace_squishy",
+ "slot": "skill2",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOT RUN (gracekf1h, 2026-12-10). Waits for Tom's Go. Nothing paid.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum. Windows are 0.5, 0.4 and 0.9 s, so each clip is sped or slowed to its window in the game (parts[].speed, free; none above 2.3x). fal says output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost (count 3), confidence exact: 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.2208,
+  "worst_case_usd": 0.39,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.13); the bbp and nsp runs billed the asked 0.92 s each",
+  "move_to_date_usd": 0.0,
+  "alert_at_usd": 2.0,
+  "later_not_in_this_quote": "Bria matte on approved bridges only, booked about $0.13 per 0.92 s clip in the bbp run (listed rate $0.05 per second): about $0.39 for three, priced again before that run.",
+  "log_each_with": "python3 tools/polish/spend.py add sparkle_gel_mochi_bounce <usd> \"bridge smbN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "canon": "The squishy is a round vivid purple-violet glitter-gel mochi. It leaves her far hand at 0.85 s on screen; from there the game draws smb-prop-mochi (bounce off the ground 1.0 s, hit on the monster's forehead 1.45 s, then drop and fade).",
+ "bridges": [
+  {
+   "name": "smb1-idle-A",
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/smb-A.png",
+   "out": "art/raw/clips/smb-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. The far hand reaches behind her back, brings a round purple glitter toy ball forward and up, and raises it beside her shoulder with the elbow bent, the ball held in the open hand. The bangle hand stays down at her side. The space above her head stays empty and nothing falls into the picture. Her eyes stay open. The motion ends with the ball held still beside her shoulder.",
+   "plays": "played once at its window (0.92 s clip sped about 1.84x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. The far hand reaches behind her back, brings a round purple glitter toy ball forward and up, and raises it beside her shoulder with the elbow bent, the ball held in the open hand. The bangle hand stays down at her side. The space above her head stays empty and nothing falls into the picture. Her eyes stay open. The motion ends with the ball held still beside her shoulder.",
+    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-A.png>"
+   }
+  },
+  {
+   "name": "smb2-A-B",
+   "window_s": [
+    0.5,
+    0.9
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/smb-A.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/smb-B.png",
+   "out": "art/raw/clips/smb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a round purple glitter toy ball in the far hand beside her shoulder. The far arm swings down fast and straight in front of her, the hand opens and lets go of the ball toward the floor, and the arm ends stretched down with the open hand empty. Her upper body leans forward with the arm and the bangle arm is held out beside her. Her eyes stay open. The motion ends with both hands empty.",
+   "plays": "played once at its window (0.92 s clip sped about 2.3x); release 0.85 s on screen = 0.35 s into the window = 0.805 s into the source clip (frame 19 of 22 at 24 fps); the squishy is erased from the clip from the release frame on and the game draws smb-prop-mochi from there",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a round purple glitter toy ball in the far hand beside her shoulder. The far arm swings down fast and straight in front of her, the hand opens and lets go of the ball toward the floor, and the arm ends stretched down with the open hand empty. Her upper body leans forward with the arm and the bangle arm is held out beside her. Her eyes stay open. The motion ends with both hands empty.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-B.png>"
+   }
+  },
+  {
+   "name": "smb3-B-idle",
+   "window_s": [
+    4.1,
+    5.0
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/smb-B.png",
+   "last": "art/raw/stage/studio-grace-idle-grey.png",
+   "out": "art/raw/clips/smb-bridge3-B-idle-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands leaning forward with the far arm stretched down and the bangle arm held out beside her. Her upper body straightens up. Both arms come down to her sides and hang loose. Her eyes stay open. The motion ends with her standing still with both arms at her sides.",
+   "plays": "played once at its window (0.9 s, the 0.92 s clip as made, speed about 1.02); smb-B and smb-Bopen hold 0.9 to 4.1 s for the line at 1.6 s for 1.4 s",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands leaning forward with the far arm stretched down and the bangle arm held out beside her. Her upper body straightens up. Both arms come down to her sides and hang loose. Her eyes stay open. The motion ends with her standing still with both arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-B.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+   }
+  }
+ ],
+ "timeline": "0.0-0.5 bridge 1; 0.5-0.9 bridge 2 (release 0.85); 0.9-4.1 hold smb-B, mouth swap smb-B / smb-Bopen for the line 'Did you guys SEE that?' (Ivy) from 1.6 s for 1.4 s; 4.1-5.0 bridge 3.",
+ "release_rule": "Erase the squishy from the clip's ACTUAL release frame, found on the raw frames. If that frame lands more than 0.1 s from 0.85 s on screen, the clip is re-timed with a free speed or trim so it lands at 0.85 s; nothing is regenerated.",
+ "risks": [
+  "Bridge 1 repeats the nsp bridge 1 setup (first frame has no ball, last frame holds it; nsp missed twice because the ball fell in from above her head). The prompt says the space above her head stays empty and the far hand reaches behind her back. If it misses the same way once, stop (stop-loss) and ask for an extra keyframe (far hand behind her back, no ball visible) instead of rewording.",
+  "Bridge 2 describes a throw. nsp bridge 3 try 1 was declined by the content filter for words like pop, snap, shoot, flies out; this prompt uses plain words (swings down, lets go, falls to the floor). A decline is not paid and is not resubmitted without Tom."
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's approval of the three raw clips (frames checked by Claude first)",
+  "bria": "bria/video/background-removal/v3 on each passed clip only, priced before the run",
+  "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-0.9 (release 0.85), hold smb-B and smb-Bopen 0.9-4.1, 4.1-5.0; Ivy line 'Did you guys SEE that?' from 1.6 s for 1.4 s on the smb-B / smb-Bopen mouth swap; smb-prop-mochi drawn by the game from 0.85 s (bounce off the ground 1.0 s, arc to the monster's forehead 1.45 s for the hit, then drop and fade); tests; recording at 951x648; Battle Lab SOLO Grace REEL."
+ }
+}

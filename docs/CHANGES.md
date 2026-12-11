@@ -1,3 +1,6 @@
+## gracekf1h (2026-12-10): Grace's Sparkle-Gel Mochi Bounce keyframes prepped, bridges priced (nothing paid)
+
+Card c-gracekf1. Tom's zip `e4a4d2e5-amb.zip` (smb-A, the closed pose, smb-Bopen, smb-prop-mochi; JPEG, and the closed pose file is named amb-B.jpeg, treated as smb-B). Prepped free with `tools/polish/smb_prep.py` (a copy of the nsp script): resized to 720x1280 PNG, background snapped to #808080, smb-A shifted 1 px down and smb-B 1 px up to the anchor's feet row 1095 (smb-B is a lunge: its near foot is on the anchor, so no x shift), smb-Bopen pasted onto smb-B mouth and jaw only (913,073 outside pixels identical, asserted), prop resized. piccheck PASS on all three figures. Files `art/raw/keyframes/grace-squishy-collector/smb-*.png`, record `claude/studio/smb-keyframes-prep.md`. Bridges written and priced in `claude/studio/smb-bridges.json`: three at $0.0736 = $0.2208 (fal estimate_cost, exact; worst case $0.39). Not run: waits for Tom's Go. No fal spend, no matte, not wired.
 ## gracekf1i (2026-12-10): Bao-Bun Squishy Pop critic round 2 logged (FIX, nothing changed in the game)
 
 A separate agent scored round 2 from the packet: FIX. Log in claude/studio/polish/soup_dumpling_squeeze.md.
