@@ -218,6 +218,46 @@
       "video": "Tom's keyframe spb-prop-emptypan.png (art/raw/keyframes/star-baker/), cut by bake_stage.py --bg flat"
      }
     }
+   },
+   "later": {
+    "nobody": true,
+    "name": "Sugar Kick",
+    "budget": 1.5,
+    "timing": {
+     "approach": "stay",
+     "settle": 0,
+     "tailSec": 0,
+     "spark": false,
+     "hits": [
+      0.2
+     ]
+    },
+    "stage": {
+     "steps": [
+      {
+       "at": 0.0,
+       "do": "paint",
+       "fx": "heal-cleanse",
+       "on": "target",
+       "h": 0.9,
+       "dur": 0.8,
+       "tint": "#ffd24a"
+      },
+      {
+       "at": 0.0,
+       "do": "sfx",
+       "sfx": "ding"
+      },
+      {
+       "at": 0.05,
+       "do": "words",
+       "text": "SUGAR KICK",
+       "where": "over:target",
+       "style": "pill"
+      }
+     ],
+     "objects": {}
+    }
    }
   }
  },

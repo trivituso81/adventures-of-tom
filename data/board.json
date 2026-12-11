@@ -22314,7 +22314,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom's counters: replace the code-ball placeholders",
-   "next": "Staging six off-turn moments of Tom from their move files (Million-Miler answer, Unpaused, Sugar Kick, Caramelized Crust shards, Sparklers splash, Suite Door beat 4) so no code ball or tom_give video plays on a reaction. Folds in c-pausehold1 limit 5. Nothing waits on Tom yet.",
+   "next": "Staged the six off-turn moments of Tom from his move files (a new `assembly.on` section, docs/MOVE_FILES.md) and added the test tools/polish/tom_answers_test.py. Waiting only on Tom's two cards: watch the six moments, and approve the two new pictures (the shards and the starburst draw nothing until then).",
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10",
@@ -22322,6 +22322,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 19:25): audit found six off-turn moments of Tom still on the engine fallback (old tom_give video, code-drawn ball, ANSWER pill); stage every one from its move file. Folded in c-pausehold1 (limit 5). New card, started by this conversation."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped build tomanswers1: Unpaused, Million-Miler answer, Sugar Kick, Suite Door beat 4 staged and filmed at 951 x 648; Caramelized Crust shards and Sparklers starburst staged with two new Art Library entries (draw nothing until approved). Limits 4 and 5 of c-pausehold1 fixed. Nothing paid."
     }
    ],
    "prompt": {
@@ -22333,7 +22337,8 @@
     "effort": "high (six moments, one engine seam, frames looked at in a real fight)",
     "text": "Card c-tomanswers1. Read CLAUDE.md, claude/animation-studio.md, claude/studio/polish-loop.md, docs/MOVE_FILES.md. Your first push is the commit board: start c-tomanswers1. Tom's off-turn moments still play the engine fallback (old tom_give video, the code-drawn ball pushed as B3P.fx kind proj in engine/b3-play.js when b3gBeat(b) is not true, an ANSWER pill). Stage the six moments from their move files: (1) Million-Miler Status step-in answer, reuse Tom's Reserve Card Flex shoo, trimmed tight, existing gold or purple Frequent Flier burst, beat sheet marked reuse; (2) Unpaused, the counter of Hold On, It's Paused (winged_shell), limit 5 of c-pausehold1, through b3gAnswer, reuse tom_ho_in, tom_ho_slam, tom_ho_out, Frame B mouths, tom/pausedsign and the painted razzle-arc; (3) Sugar Kick, assembly.later of move-sheet-pan-bribe.json, painted heal-cleanse tinted gold; (4) Caramelized Crust shards, one Art Library entry, stage object on flat #808080, burst from the broken shield to a random target monster with motion, scale and rotation; (5) Sparklers splash, one Art Library entry, golden birthday sparkler starburst, no sizzle-wave; (6) Suite Door beat 4 and a smooth chain into item 1. Draw no code shapes and no painted poses; pay for nothing. Look at the frames of each moment in a Battle Lab fight at 951 x 648. Add a test that fails if any Tom react beat plays the code ball or tom_give. Write the result and the two Tom cards (watch the six moments; link the two new Art Library entries) in the same push. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "thread": "anim-tom-2"
+   "thread": "anim-tom-2",
+   "after": "t-tomanswers-watch"
   },
   {
    "id": "c-dmgnum1",
@@ -22726,6 +22731,51 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-tomanswers-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "title": "Watch Tom's six off-turn moments in a fight",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Tom on the Duo sideways. Pick the Frequent Flier Vibe with Million-Miler Status, fight, let a monster hit; Tom should step in with the quick card flick and a gold burst (no ball). Then pick Gamer Geek, use \"Hold On, It's Paused!\" and wait for the monster to attack: Tom answers with the slam and says \"Hey! I said it's paused!\". Then Star Baker: Sheet-Pan Bribe, and at his next turn a gold glow and SUGAR KICK on the fed one, Tom standing still. Suite Door Slide: the DO NOT DISTURB hanger swings on the doors. The shards (Caramelized Crust) and the sparkler starburst show nothing until you approve their pictures on the other card. Look for any ball or old give video, then press All good, or Something is wrong and type what you saw.",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "thread": "anim-tom-2",
+   "history": [],
+   "fyi": true
+  },
+  {
+   "id": "t-tomanswers-art",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "fyi": true,
+   "title": "Approve Tom's shards and sparkler starburst pictures",
+   "next": "Open ADMIN > ART LIBRARY, open the two entries with the buttons on this card (stage-tom-caramelshards: amber caramelized sugar-glass shards; stage-tom-sparklerburst: a golden birthday sparkler starburst), press Generate on each, then Approve or Reject. Until they are approved the shards and the starburst draw nothing in a fight.",
+   "done_when": {
+    "art_approved": [
+     "stage-tom-caramelshards",
+     "stage-tom-sparklerburst"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-tom-caramelshards",
+      "stage-tom-sparklerburst"
+     ],
+     "label": "Open the two pictures"
+    }
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "thread": "anim-tom-2",
+   "history": []
   }
  ],
  "sessions": [

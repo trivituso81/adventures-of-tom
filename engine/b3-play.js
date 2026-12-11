@@ -143,6 +143,10 @@ function b3Ouch(b) {
 // ---------- Showing one beat ----------
 function b3Show(b) {
   const V=B3.view,vu=b.tgt?V.u[b.tgt]:null,now=B3P.t;
+  if(b.t==='hit') {   // tomanswers1: a hit that waits for a staged moment's flying thing to land (b3OnPassive), and a splash a status or Quirk set off that has its own staged picture (assembly.on['via:<id>'])
+    if(b.stageDelay>0&&!b.staged) { b.staged=true; b3After(b.stageDelay,()=>{ if(B3.active&&B3.F) b3Show(b); }); return; }
+    if(b.via&&!b.viaDone&&typeof msOnRow==='function') { b.viaDone=true; const O=msOnRow(b3OnKey(b)); if(O) { b3gOverlay(O.R,{src:b.src&&B3.F&&b3Unit(B3.F,b.src)?b.src:b.tgt,tgts:[b.tgt]}); if(O.R.timing&&O.R.timing.spark===false) B3G.quietHit=B3P.t+.8; } }
+  }
   const staged=(b.t==='react'||b.t==='intercept')&&typeof b3gBeat==='function'&&b3gBeat(b)===true;   // movestage2: a lasting stage element answers (engine/b3-stage.js); polishloop4: true when it draws its own thump (spark false)
   if(b.t==='round') { b3Word('ROUND '+b.n,'#fff1cb'); }
   else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3FxClear(); b3RenderBar(); }
@@ -171,10 +175,10 @@ function b3Show(b) {
   else if(b.t==='statusEnd') { vu.st=vu.st.filter(id=>id!==b.id); if(b.why==='strip') b3Pop(b.tgt,'LOST '+B3_STATUS[b.id].short,'#e8ecf4',{sc:2}); else if(b.why==='cleanse') b3Pop(b.tgt,'CLEARED '+B3_STATUS[b.id].short,'#9be39a',{sc:2}); }
   else if(b.t==='heal') { vu.hp=b.hp; if(b.tgt[0]==='f'&&typeof b3HudHpNow==='function') b3HudHpNow(b.tgt); b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); }
   else if(b.t==='shield') { vu.sh=b.sh; if(b.n) b3Pop(b.tgt,'SHIELD +'+b.n,'#9fd0ff',{sc:2}); }
-  else if(b.t==='shieldBroken') { b3Pop(b.tgt,'SHIELD BROKE','#9fd0ff',{sc:2}); }
+  else if(b.t==='shieldBroken') { B3G.shieldAt=b.tgt; b3Pop(b.tgt,'SHIELD BROKE','#9fd0ff',{sc:2}); }
   else if(b.t==='survive') { b3Pop(b.tgt,'HELD ON!','#ffe08a',{sc:2}); }
   else if(b.t==='immune') { b3Pop(b.tgt,'NOT TODAY','#c8e6c9'); }
-  else if(b.t==='shieldEnd') { vu.sh=b.sh; }
+  else if(b.t==='shieldEnd') { vu.sh=b.sh; B3G.shieldAt=b.tgt; }
   else if(b.t==='soak') { b3Pop(b.tgt,'NO '+B3_STATUS[b.id].short,'#9fd0ff',{sc:2}); }
   else if(b.t==='revive') {
     vu.ko=false; vu.hp=b.hp; vu.st=[]; delete B3P.body[b.tgt]; V.bar=b.bar; b3RenderBar(b.tgt);
@@ -258,7 +262,7 @@ function b3Show(b) {
   else if(b.t==='crack') { b3Pop(b.tgt,'CRACKED','#e6b08a',{sc:2}); }
   // A Trait or Quirk went off (only the ones whose row asks to be named: engine/b3-hooks.js `show`).
   else if(b.t==='aura') { b3Pop(b.src,'AURA','#ffd27a',{sc:2}); b3Say(b.name+': the pair\u2019s aura is up for '+b.rounds+' rounds.'); }   // v12bonds: the Super Tag Team's aura (its statuses show on the cards)
-  else if(b.t==='passive') { b3Pop(b.src,b.name.toUpperCase(),'#c9e6a8',{sc:2}); b3Say(b3Name(b.src)+': '+b.name+'.'); }
+  else if(b.t==='passive') { b3Pop(b.src,b.name.toUpperCase(),'#c9e6a8',{sc:2}); b3Say(b3Name(b.src)+': '+b.name+'.'); b3OnPassive(b); }
   // A granted action: the family member who got it picks a free Skill as soon as this move has played (engine/b3-ui.js b3AfterAct).
   else if(b.t==='grant') { b3Pop(b.tgt,'FREE SKILL!','#ffe27a'); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' gets a free Skill from '+b3Name(b.src)+'. It does not use up '+b3Name(b.tgt)+'’s turn.'); }
   else if(b.t==='grantEnd') { V.bar=b.bar; b3RenderBar(); }
@@ -296,6 +300,26 @@ function b3Show(b) {
   b3RenderCards();
 }
 
+// ---------- tomanswers1: staged moments a move's effects set off (engine/b3-stage.js b3OnKey, engine/b3-spec.js msOnRow) ----------
+// A passive beat (a Quirk's pill) whose Quirk has a staged row plays that row's steps beside the fight and holds the Quirk's hit on a monster until the row's first `timing.hits` moment.
+function b3OnAnnotate(beats) {
+  if(typeof msOnRow!=='function') return;
+  beats.forEach((b,i)=>{ if(b.t==='passive'&&b.id&&msOnRow(b3OnKey(b))) b.onHits=beats.slice(i+1).filter(x=>x.t==='hit'&&x.g===b.g&&x.tgt&&x.tgt[0]==='f'); });
+}
+function b3OnPassive(b) {
+  const O=typeof msOnRow==='function'?msOnRow(b3OnKey(b)):null; if(!O) return;
+  const hs=b.onHits||[],d=b3gOverlay(O.R,{src:b.src,tgts:hs.length?[hs[0].tgt]:[]});
+  for(const h of hs) h.stageDelay=d;
+  if(O.R.timing&&O.R.timing.spark===false) B3G.quietHit=B3P.t+d+.8;
+}
+// A react beat whose status or Quirk has a staged row plays that row as a move of its own, inside the monster's turn: the row's body video (or none), its steps and its hits, and the monster's turn goes on when it has finished.
+// `group` is the beats of one reaction (the react beat first). Returns false when there is no row (the default answer plays).
+function b3AnswerPlay(group,next) {
+  const rb=group[0],O=rb&&rb.t==='react'&&typeof msOnRow==='function'?msOnRow(b3OnKey(rb)):null; if(!O) return false;
+  const out=[{t:'act',g:'pre',src:rb.src,id:'ans_'+String(b3OnKey(rb)).replace(/[^a-z0-9_]/g,'_'),name:O.name||String(rb.name).replace(/[!?.]+$/,''),flavor:['clobber'],shape:'strike',hits:[],tgts:[rb.tgt],row:O.R,answer:true}]; let n=0;
+  for(const b of group.slice(1)) { if(b.t==='hit') { const g='lh'+(n++); out.push({t:'swing',g,src:rb.src,tgts:[b.tgt]}); out.push(Object.assign({},b,{g})); } else out.push(Object.assign({},b,{g:'post'})); }
+  b3PlayMove(out,next,true); return true;
+}
 // ---------- Playing a list of beats ----------
 // Beats that come before a move (round dividers, the turn start, burns) are shown first. Then the move plays: its shape's
 // default animation calls reveal() once per hit. The beats after the last hit follow, and then done() runs.
@@ -315,6 +339,8 @@ function b3LaterHead(beats) {
 }
 function b3Play(beats,done) {
   beats=b3LaterHead(beats);
+  b3OnAnnotate(beats);   // tomanswers1
+  B3P.curBeats=beats;
   const i=beats.findIndex(b=>b.t==='act'||b.t==='telegraph'),lead=i<0?beats:beats.slice(0,i),rest=i<0?[]:beats.slice(i);
   let wait=0,link=null;
   for(const b of lead) { if(b.t==='over') continue; const w=wait; b3After(w,()=>b3Show(b)); if(b.t==='round') wait+=.55; else if(b.t==='stance'||b.t==='stamp'||b.t==='phase'||b.t==='frame') wait+=.7; else if(b.t==='repick') wait+=.6; else if(b.t==='hit'||b.t==='heal') wait+=.45; else if(b.t==='ko') wait+=.5; else if(b.t==='hazardTrip') wait+=.6; else if(b.t==='skip') wait+=.8; else if(b.t==='script') wait+=1.7; else if(b.t==='ruckusSpend') { wait+=.9; if(rest.length&&lead.filter(x=>x.t!=='over').pop()===b&&b3RuckusLinked(b)) link={b,w}; } }
@@ -362,7 +388,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   // runwait1 (Tom 2026-11-30: "any move where a character approaches the enemy is preceded and followed by a run and never glide"): every move a family member makes waits (2.5 s at most)
   // for their RUN video, the one they cross the field in, as it does for the move's own video. Without it the crossing drew their idle video sliding along (a glide).
   // Their run video is always loaded while they choose (b3cWanted), so this costs nothing once it is. tools/run_always_test.py fails if a crossing ever draws anything but the run video.
-  const RU=head.t==='act'?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
+  const RU=head.t==='act'&&!head.answer?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
   if(rid&&!b3cReady(rid)&&(waited||0)<B3C.waitMax) { b3cWant(rid,8000); b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
   if(head.t==='telegraph') { for(const b of beats) if(b.t!=='over') b3Show(b); B3P.fa[head.src].hold=B3P.t+.8; b3After(1.15,done); return; }
   // capbanner1: a family Capstone opens with its banner (engine/b3-stage.js b3gCapBanner); the move starts when the banner has gone. Its bust waits to load like a clip, 2.5 s at most, then the banner is skipped.
@@ -389,6 +415,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   const reveal=()=>{ const h=hits[shown++]; if(h) for(const b of h.beats) b3Show(b); };
   const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); const G=typeof B3G!=='undefined'?B3G.run:null; b3After(G&&G.id===head.id&&typeof G.wrap==='number'?G.wrap:.6,done); };   // lambyhug1: a staged move may name its own wait before the next turn (timing.wrap; Lamby Group Hug: 0)
   const react=i=>{ const R=reacts[i]; if(!R) { wrap(); return; }
+    if(b3AnswerPlay(R.beats,()=>b3After(.5*K,()=>react(i+1)))) return;   // tomanswers1: a staged answer plays as a move of its own, then the turn goes on
     b3Show(R.beats[0]); b3After(.34*K,()=>{ for(const b of R.beats.slice(1)) b3Show(b); b3After(.5*K,()=>react(i+1)); }); };
   const finishNow=()=>{ while(shown<hits.length) reveal(); for(const b of post) b3Show(b); if(reacts.length) b3After(.3*K,()=>react(0)); else wrap(); };
   const finish=s=>at(s,finishNow);

@@ -322,6 +322,92 @@
       "sfx": "bump"
      }
     ]
+   },
+   "on": {
+    "passive:caramelized_crust": {
+     "nobody": true,
+     "name": "Caramelized Crust",
+     "budget": 1.2,
+     "timing": {
+      "approach": "stay",
+      "settle": 0,
+      "tailSec": 0,
+      "spark": false,
+      "hits": [
+       0.8
+      ]
+     },
+     "stage": {
+      "steps": [
+       {
+        "at": 0.0,
+        "do": "pop",
+        "asset": "tom/caramelshards",
+        "on": "shield_unit",
+        "hold": 0.3,
+        "grow": [
+         0.5,
+         1.3
+        ]
+       },
+       {
+        "at": 0.05,
+        "do": "sfx",
+        "sfx": "ding"
+       },
+       {
+        "at": 0.25,
+        "do": "fly",
+        "asset": "tom/caramelshards",
+        "from": "shield_unit",
+        "to": "target",
+        "dur": 0.5,
+        "arc": 50,
+        "spin": 540,
+        "grow": [
+         1.0,
+         0.7
+        ]
+       },
+       {
+        "at": 0.8,
+        "do": "pop",
+        "asset": "tom/caramelshards",
+        "on": "target",
+        "hold": 0.35,
+        "grow": [
+         0.6,
+         1.2
+        ]
+       },
+       {
+        "at": 0.8,
+        "do": "sfx",
+        "sfx": "thud"
+       },
+       {
+        "at": 0.8,
+        "do": "shake",
+        "dur": 0.12,
+        "amp": 4,
+        "curve": "jolt"
+       }
+      ],
+      "objects": {
+       "tom/caramelshards": {
+        "name": "Caramel sugar-glass shards",
+        "kind": "prop",
+        "bg": "flatkey",
+        "size": {
+         "h": 0.45
+        },
+        "words": "a burst of amber caramelized sugar-glass shards",
+        "entry": "stage-tom-caramelshards",
+        "prompt": "tools/art-library/prompts/stage-tom-caramelshards-v1.txt"
+       }
+      }
+     }
+    }
    }
   },
   "stage": {

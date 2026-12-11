@@ -2161,6 +2161,12 @@
    "group": "g3",
    "minutes": 2
   },
+ {
+   "id": "polish_tom_answers_test",
+   "cmd": "python3 -I tools/polish/tom_answers_test.py",
+   "group": "g3",
+   "minutes": 2
+  },
   {
    "id": "polish_pause_test",
    "cmd": "python3 -I tools/polish/pause_test.py",

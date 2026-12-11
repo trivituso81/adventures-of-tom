@@ -572,6 +572,55 @@
       "in": 0.35
      }
     ]
+   },
+   "on": {
+    "via:sparklers": {
+     "nobody": true,
+     "name": "Sparklers",
+     "budget": 1.0,
+     "timing": {
+      "approach": "stay",
+      "settle": 0,
+      "tailSec": 0,
+      "spark": false,
+      "hits": [
+       0.1
+      ]
+     },
+     "stage": {
+      "steps": [
+       {
+        "at": 0.0,
+        "do": "pop",
+        "asset": "tom/sparklerburst",
+        "on": "target",
+        "hold": 1.0,
+        "grow": [
+         0.6,
+         1.15
+        ]
+       },
+       {
+        "at": 0.0,
+        "do": "sfx",
+        "sfx": "ding"
+       }
+      ],
+      "objects": {
+       "tom/sparklerburst": {
+        "name": "Sparkler starburst",
+        "kind": "prop",
+        "bg": "flatkey",
+        "size": {
+         "h": 0.6
+        },
+        "words": "a golden birthday sparkler starburst",
+        "entry": "stage-tom-sparklerburst",
+        "prompt": "tools/art-library/prompts/stage-tom-sparklerburst-v1.txt"
+       }
+      }
+     }
+    }
    }
   },
   "stage": {

@@ -50,6 +50,7 @@ START = """([move,foes,party,spec,later])=>{
   if(later) {   // polishloop2: after the move, one monster turn that sets off the move's later moment (b3AfterAct is looked up when the move commits, so this takes its place once)
     const oa=window.b3AfterAct,ob=window.b3gBeat;
     window.b3gBeat=function(b){ if(!P.trig&&b&&(b.t==='react'||b.t==='intercept')) P.trig={clock:B3P.t,real:Date.now()/1000,kind:b.t}; return ob.apply(this,arguments); };
+    const oans=window.b3AnswerPlay; if(oans) window.b3AnswerPlay=function(g){ const b=g&&g[0]; if(!P.trig&&b&&b.t==='react') P.trig={clock:B3P.t,real:Date.now()/1000,kind:'react'}; return oans.apply(this,arguments); };   // tomanswers1: a staged answer (assembly.on) plays through b3AnswerPlay, not b3gBeat
     window.b3AfterAct=function(){ window.b3AfterAct=oa;
       try { const F=B3.F,e=F.foes.find(f=>!f.ko),A=e&&e.D.acts.find(a=>a.hits==='one'&&(a.tags||[]).includes('melee')&&!a.then&&!(a.tags||[]).includes('charge_up'));
         const ids=(S.effects||[]).map(x=>x&&x.id).filter(Boolean),mv=F.party.find(u=>u.id===owner);
@@ -60,13 +61,13 @@ START = """([move,foes,party,spec,later])=>{
         b3After(.4,()=>b3Play(b3FoeTurn(F,e),()=>{ P.laterDone={clock:B3P.t,real:Date.now()/1000}; oa(); }));
       } catch(err) { P.err.push('later: '+err.message); oa(); } };
   }
-  const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
+  const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine) P.lastRun={id:r.id,t0:r.t0,end:r.end,len:r.len,hitAt:r.hitAt,hitReal:r.hitReal,extra:r.extra||0,ids:r.ids,marks:r.marks}; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
-  const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe||B3_CAST[owner].vibes[0]); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
+  const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe||B3_CAST[owner].vibes[0]); if(window.__QUIRKS) lo[owner].quirks=window.__QUIRKS.slice(); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
   b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null,loadouts:lo,keepLoadout:[owner]},b3LabFirstOpt({move})));
   return {owner};
 }"""
-FACTS = """()=>{ const P=window.__pol,r=B3G.run,cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
+FACTS = """()=>{ const P=window.__pol,r=(B3G.run&&B3G.run.id===window.__pol.move)?B3G.run:(window.__pol.lastRun||B3G.run),cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
   const u=B3.F.party.find(p=>p.id===P.owner),R=msStageRow('move:'+P.move),rect=id=>{ const e=document.getElementById(id); if(!e) return null; const b=e.getBoundingClientRect(),cs=getComputedStyle(e); return cs.display==='none'||b.width<2||b.height<2?null:[b.x,b.y,b.width,b.height]; };
   const panels={}; for(const id of %s) { const b=rect(id); if(b) panels[id]=b; }
   return {tr:P.tr,boxes:P.boxes,run:r?{id:r.id,t0:r.t0,end:r.end,len:r.len,hitAt:r.hitAt,hitReal:r.hitReal,extra:r.extra||0,ids:r.ids,marks:r.marks}:null,banner:B3G.banner||null,
@@ -91,6 +92,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
         frames.append((ev['metadata']['timestamp'], base64.b64decode(ev['data'])))
         asyncio.ensure_future(cdp.send('Page.screencastFrameAck', {'sessionId': ev['sessionId']}))
     cdp.on('Page.screencastFrame', on_frame)
+    if os.environ.get('KC_QUIRKS'): await pg.evaluate('(q)=>{window.__QUIRKS=q}', os.environ['KC_QUIRKS'].split(','))
     st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec, bool(later)])
     if st.get('error'): await ctx.close(); return {'error': st['error']}
     try:

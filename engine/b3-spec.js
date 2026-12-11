@@ -49,7 +49,12 @@ function msEffects(head) {
 // allowed) and otherwise the plain row above it, so a move whose clips are not made yet plays what it played before.
 const MS_ROWS=new WeakMap();
 function msAssemblyRow(s) {
-  const A=s.assembly; if(!A||!Array.isArray(A.parts)||!A.parts.length) return null;
+  const A=s.assembly; if(!A) return null;
+  if(A.nobody===true&&(!Array.isArray(A.parts)||!A.parts.length)) {   // tomanswers1: a staged moment with no body video of its own (Sugar Kick's glow, the Caramelized Crust shards, the Sparklers starburst): the stage steps play on the stand-in of the budget, the mover stays on his idle video
+    const st=A.stage||{},at=A.timing||{};
+    return {body:{clip:null,marks:{},hand:null,cut:null},nobody:true,hitsAt:Array.isArray(at.hits)&&at.hits.length?at.hits:null,assembling:false,timing:at,budget:typeof A.budget==='number'&&A.budget>0?A.budget:1,steps:st.steps||null,lasting:st.lasting||null,guests:null,setpiece:null,assets:st.objects||{},anchors:st.anchors||null};
+  }
+  if(!Array.isArray(A.parts)||!A.parts.length) return null;
   const st=A.stage||{},at=A.timing||{};
   const parts=A.parts.map(p=>({id:String(p.id),clip:msStr(p.clip)||null,marks:p.marks||{},budget:typeof p.budget==='number'&&p.budget>0?p.budget:1,at:p.at==='target'?'target':'home',plays:p.plays>1?Math.min(4,p.plays|0):1,start:typeof p.start==='number'?p.start:null,cut:p.cut||null,reverse:p.reverse===true,speed:typeof p.speed==='number'&&p.speed>=.25&&p.speed<=B3C_SPEEDMAX?p.speed:1,pad:typeof p.pad==='number'&&p.pad>=0&&p.pad<=.5?p.pad:null,lipsync:p.lipsync&&typeof p.lipsync==='object'?p.lipsync:null,talk:p.talk&&typeof p.talk==='object'&&msStr(p.talk.clip)?p.talk:null}));   // studiowire1: talk = the mouth-open copy of the part's pictures (clip, line, at, sec, toggle)   // reservecard1: speed up to 13 (the pocket draw at 5.8x, its reverse at 12.8x), pad (the hold on the last picture), lipsync (a part of two stills that follow a spoken line)
   return {body:{clip:parts[0].clip,marks:{},hand:(s.body&&s.body.hand)||null,cut:null},parts,hitsAt:Array.isArray(at.hits)&&at.hits.length?at.hits:null,assembling:A.assembling!==false,timing:at,budget:typeof A.budget==='number'?A.budget:3,steps:st.steps||null,lasting:st.lasting||null,guests:st.guests||null,setpiece:st.setpiece||null,assets:st.objects||{},anchors:st.anchors||null};   // candystagea: an assembly may carry the lasting things of its status (the glow on the one who got the buff) and a guest (Ms. Cathy)
@@ -61,6 +66,17 @@ function msLaterRow(sid) {
   const k=s.assembly.later; let R=MS_ROWS.get(k); if(!R) { R=msAssemblyRow({assembly:k,body:s.body}); if(!R) return null; MS_ROWS.set(k,R); }
   return typeof b3gDefined==='function'&&b3gDefined(R)?R:null;
 }
+// tomanswers1: the moments a move's effects set off on their own (a counter, a Quirk's answer, a splash, a shield's shards) are `assembly.on['<kind>:<id>']`, each the same shape as `assembly` (parts or `nobody`, timing, stage):
+// react:<status or Quirk id> (the answer plays as a move of its own inside the monster's turn), passive:<Quirk id> (the Quirk's pill, then its hit) and via:<status or Quirk id> (a splash the listener set off).
+// msOnRow answers {R, id (the move that holds it), name} or null when no spec has the key or it is not baked, so what is not made yet plays what it played before.
+function msOnRow(key) {
+  for(const id in MS.by) { const s=MS.by[id],k=s&&s.assembly&&s.assembly.on&&s.assembly.on[key]; if(!k||id.slice(0,5)!=='move:') continue;
+    let R=MS_ROWS.get(k); if(!R) { R=msAssemblyRow({assembly:k,body:s.body}); if(!R) continue; MS_ROWS.set(k,R); }
+    if(typeof b3gDefined==='function'&&b3gDefined(R)) return {R,id:id.slice(5),name:typeof k.name==='string'?k.name:null}; }
+  return null;
+}
+// every row of a move's `on` section (b3gWarmMove loads their clips and pictures while the move is read)
+function msOnRowsOf(mid) { const s=msLive('move:'+mid),O=s&&s.assembly&&s.assembly.on,out=[]; if(O) for(const key in O) { const r=msOnRow(key); if(r&&r.id===mid) out.push(r.R); } return out; }
 function msStageRow(id) {
   const base=msStageRow0(id); if(!base) return null;
   const alt=base.alt; return alt&&typeof b3gDefined==='function'&&b3gDefined(alt)?alt:base;

@@ -448,7 +448,7 @@ const B3_OPS={
       const own=e.of==='standard'?b3Stat(c.actor,'atk')*B3_RULES.power.standard*100/(100+b3Stat(t,'def')):base;
       const pv=b3Peeves(t).includes(e.flavor),rs=t.resists.includes(e.flavor);
       const dmg=Math.max(1,Math.round(own*e.share*b3Sc(c,F)*(pv?B3_RULES.peeve:1)*(rs?B3_RULES.resist:1)*b3TakenMult(t)));
-      b3Hurt(F,c,t,dmg,{src:c.actor.key,flavor:e.flavor,peeve:pv,resist:rs,splash:true});
+      b3Hurt(F,c,t,dmg,Object.assign({src:c.actor.key,flavor:e.flavor,peeve:pv,resist:rs,splash:true},c.via?{via:c.via}:null));   // tomanswers1: via names the status or Quirk whose listener set the splash off (a staged splash, engine/b3-spec.js msOnRow)
       if(pv&&c.actor.side==='party') b3Pips(c,t,0,true); }
   }
 };

@@ -36033,6 +36033,42 @@
     "bg": "flat",
     "px": 384
    }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-caramelshards",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Caramel sugar-glass shards (tom, five hundred degree boule)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA small burst of amber caramelized sugar-glass shards flying apart from one point: eight to ten jagged, translucent amber pieces of different sizes, glossy and glassy with bright highlights and a few tiny sugar crystals, spread out like a ring of broken candy glass. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight on. The whole burst is centered with a wide empty margin on every side. Flat, solid pure gray background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/caramelshards",
+    "kind": "prop",
+    "bg": "flatkey",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-sparklerburst",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Sparkler starburst (tom, three tier showstopper)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA golden birthday sparkler starburst: one bright white-gold center with a dozen thin, crisp, crackling gold sparks shooting out in every direction, each spark a short bright line with a tiny glowing tip, a few small round gold dots floating between them. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading, no thick outlines, not pixel art.\n\nSeen straight on. The whole starburst is centered with a wide empty margin on every side. Flat, solid pure gray background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no candles, no cake, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/sparklerburst",
+    "kind": "prop",
+    "bg": "flatkey",
+    "px": 384
+   }
   }
  ]
 }

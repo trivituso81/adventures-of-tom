@@ -646,6 +646,96 @@
         {
          "do": "sfx",
          "sfx": "thud"
+        },
+        {
+         "do": "roll",
+         "as": "carrier",
+         "asset": "tom/dndhanger",
+         "rest": [
+          0,
+          -9
+         ],
+         "front": "top",
+         "keys": [
+          {
+           "t": 0,
+           "x": 6,
+           "y": 58,
+           "rot": 0,
+           "a": 0
+          },
+          {
+           "t": 0.05,
+           "x": 6,
+           "y": 58,
+           "rot": 0,
+           "a": 1,
+           "ease": "lin"
+          },
+          {
+           "t": 0.2,
+           "x": 6,
+           "y": 15,
+           "rot": 0,
+           "a": 1,
+           "ease": "in"
+          },
+          {
+           "t": 0.32,
+           "x": 6,
+           "y": 15,
+           "rot": 14,
+           "a": 1,
+           "ease": "out"
+          },
+          {
+           "t": 0.46,
+           "x": 6,
+           "y": 15,
+           "rot": -9,
+           "a": 1,
+           "ease": "smooth"
+          },
+          {
+           "t": 0.6,
+           "x": 6,
+           "y": 15,
+           "rot": 5,
+           "a": 1,
+           "ease": "smooth"
+          },
+          {
+           "t": 0.75,
+           "x": 6,
+           "y": 15,
+           "rot": 0,
+           "a": 1,
+           "ease": "smooth"
+          },
+          {
+           "t": 1.55,
+           "x": 6,
+           "y": 15,
+           "rot": 0,
+           "a": 1,
+           "ease": "lin"
+          },
+          {
+           "t": 1.6,
+           "x": 6,
+           "y": 15,
+           "rot": 0,
+           "a": 0,
+           "ease": "lin"
+          }
+         ]
+        },
+        {
+         "do": "bodyclip",
+         "clip": "tom_sds_holdb",
+         "after": 0.55,
+         "hold": 1.0,
+         "unless_react": true
         }
        ]
       }
@@ -671,6 +761,103 @@
       },
       "entry": "stage-tom-suitedoor",
       "prompt": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt"
+     }
+    }
+   },
+   "on": {
+    "react:million_miler_status": {
+     "name": "Million-Miler",
+     "budget": 1.0,
+     "parts": [
+      {
+       "id": "shoo",
+       "clip": "tom_ffb_shoo",
+       "budget": 0.7,
+       "at": "home",
+       "cut": {
+        "n": 37,
+        "lo": 4,
+        "hi": 35,
+        "parts": [
+         {
+          "from": 0,
+          "to": 36,
+          "speed": 1,
+          "hold": 0,
+          "name": "",
+          "del": false
+         }
+        ]
+       },
+       "marks": {
+        "flap1": {
+         "f": 0.379309
+        },
+        "flap2": {
+         "f": 0.612069
+        }
+       },
+       "speed": 3.8,
+       "pad": 0,
+       "action": "The reserve-card shoo from Reserve Card Flex at his home spot: a quick white flash puts the card in his hand and he flicks it at the monster (reuse, trimmed to the flick)."
+      }
+     ],
+     "timing": {
+      "approach": "stay",
+      "settle": 0,
+      "tailSec": 0,
+      "spark": false,
+      "hits": [
+       "shoo.flap2"
+      ]
+     },
+     "stage": {
+      "steps": [
+       {
+        "at": 0.0,
+        "do": "flash",
+        "color": "#ffffff",
+        "dur": 0.08
+       },
+       {
+        "at": "shoo.flap1",
+        "do": "sfx",
+        "sfx": "whoosh"
+       },
+       {
+        "at": "shoo.flap2",
+        "do": "paint",
+        "fx": "clobber-impact",
+        "on": "target",
+        "h": 0.6,
+        "dur": 0.4,
+        "tint": "#e0b84a"
+       },
+       {
+        "at": "shoo.flap2",
+        "do": "foe",
+        "react": "knock",
+        "px": 14,
+        "for_hit": 1
+       },
+       {
+        "at": "shoo.flap2",
+        "do": "punch",
+        "zoom": 1.08,
+        "on": "target",
+        "in": 0.05,
+        "hold": 0.15,
+        "out": 0.25
+       },
+       {
+        "at": "shoo.flap2",
+        "do": "words",
+        "text": "MILLION-MILER",
+        "where": "over:target",
+        "style": "pill"
+       }
+      ],
+      "objects": {}
      }
     }
    }

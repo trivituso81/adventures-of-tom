@@ -39,7 +39,8 @@ function collect(root) {
   for (const f of files) {
     let d; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { continue; }
     for (const part of [d.live, d.draft]) {
-      for (const objs of [part && part.stage && part.stage.objects, part && part.assembly && part.assembly.stage && part.assembly.stage.objects]) {   // nerdstoss1: a move made of parts keeps its objects in its assembly
+      for (const objs of [part && part.stage && part.stage.objects, part && part.assembly && part.assembly.stage && part.assembly.stage.objects].concat(((a) => a ? [a.later].concat(Object.values(a.on || {})) : [])(part && part.assembly).map(x => x && x.stage && x.stage.objects))) {   // tomanswers1: the objects of a move's later part and of its staged moments (assembly.on) are Library entries too
+   // nerdstoss1: a move made of parts keeps its objects in its assembly
       if (!objs || typeof objs !== 'object') continue;
       for (const [key, o] of Object.entries(objs)) {
         if (!o || typeof o !== 'object' || !KEY.test(key) || !clean(o.words) || !ENTRY.test(String(o.entry || '')) || jobs[o.entry]) continue;

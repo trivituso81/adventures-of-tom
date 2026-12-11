@@ -107,6 +107,26 @@ Stills they need: `rose/sugarburst`, and for Ice Cream Fling `rose/cone` (cut fr
 
 A move with a `later` op (its second half plays at the start of the mover's next turn) can give that half its own timeline: `assembly.later` has the same shape as `assembly` (`parts`, `timing`, `stage`). The game plays it when every clip of it is baked (`msLaterRow`); the hits of that group are the `timing.hits`. One level only: no `later` inside a `later`. Steps may use the anchor `most_hurt` (the family member with the lowest HP share, the heal's pick) and the step `heart` (`from`, `to`, `dur`, `arc`, `h`: a heart the game draws, no picture). Examples: `data/moves/move-pocket-pretzel-and-pat.json`, `move-tattered-lamby-boomerang.json`.
 
+## `assembly.on`, `nobody`, `name`, `bodyclip`, `roll as carrier`, `roll front top`, `shield_unit` (tomanswers1)
+
+The moments a move's effects set off on their own (a counter, a Quirk's answer, a splash, a shield's shards) are staged from the move file that owns them, never from the engine's stand-ins (the old give video, a code ball, an ANSWER pill). `assembly.on` is an object whose keys name the moment and whose values have the same shape as `assembly` (parts, timing, stage; no `later` or `on` inside):
+
+| Key | When it plays | How |
+|---|---|---|
+| `react:<status or Quirk id>` | A react beat: a status's counter (`winged_shell`) or a Quirk's answer (`million_miler_status`) | The row plays as a move of its own inside the monster's turn (`b3AnswerPlay`, engine/b3-play.js); its first hit lands on the monster it answers; the turn goes on when it ends. |
+| `passive:<Quirk id>` | A Quirk's pill that shows (`caramelized_crust`) | The row's steps play beside the fight (`b3gOverlay`, engine/b3-stage.js); the hit the Quirk sets off waits for the row's first `timing.hits` moment, so a thing that flies lands before the number. |
+| `via:<status or Quirk id>` | A splash a status or Quirk set off (`sparklers`) | The row's steps play on the monster the splash hit; `timing.spark: false` keeps the engine's burst off. |
+
+The id is the base id: a Fork or an Overdrive rename (`winged_shell_fa`) uses the base row. A row plays only when every picture and clip of it is baked; until then nothing is drawn (no code shapes) and the old behaviour plays. Rows keep their own `stage.objects`. Other fields:
+
+- `nobody: true` (on a row with no `parts`): no body video, the mover stays on his idle (Sugar Kick, the shards, the sparklers). `name` is the words shown for the answer (1 to 40 letters).
+- Anchor `shield_unit`: the one whose shield just broke or ran out (`shieldBroken`, `shieldEnd`).
+- Step `bodyclip` `{clip, after, hold, unless_react}`, in a lasting thing's `then.also`: the owner of the move settles on one of the move's own videos `after` seconds from the beat (Suite Door: Tom settles on `tom_sds_holdb`); `unless_react: true` skips it when the same monster turn goes on to a staged answer of his, so he goes straight from the hit into the answer with no settle between.
+- Step `roll` with `as: carrier`: the thing stands by the one the lasting thing belongs to (the DO NOT DISTURB hanger swings on the doors of the one they guard); `front: top` draws it over the lasting things too.
+- The next-turn part of a move (`assembly.later`) may also be `nobody` (Sheet-Pan Bribe's Sugar Kick).
+
+Test: `python3 -I tools/polish/tom_answers_test.py` (no react beat of Tom's plays the code ball or the give video; every react of his Quirks and statuses has a row).
+
 ## `family`, `grow`, `all` (cozyrosie3)
 
 `family` is an anchor word like `each_ally`, but it includes the mover: `glow`, `heart` (`to: family`), `rain` (`on: allies`) and `words` (`over:family`) use it. A `fly` or `pop` step may carry `grow: [from, to]` (the share of the picture's size at the start and end of its stay) and `dx`, `dy` (pixels off its point). A `status` step with `all: true` also holds the move's shields, heals and cleanses until that step. Worked examples: Fort Lamby and Lamby Group Hug (`data/moves/`).

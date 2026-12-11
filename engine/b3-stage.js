@@ -56,7 +56,8 @@ function b3gWarm(R) {
 }
 // ownclips2: asked when a move is highlighted in the deck (b3Select), before it is used: an assembled move's clips are the parts', not the spec's one body clip, so they load while the player reads it
 // instead of after the press (a cold phone waited about a second for them). Returns the clip ids asked for.
-function b3gWarmMove(id) { try { const LR=typeof msLaterRow==='function'?msLaterRow(String(id).replace(/^move:/,'')):null; if(LR) b3gWarm(LR);   // cozyrosie2: the clips of the next-turn part load with the rest
+function b3gWarmMove(id) { try { for(const OR of (typeof msOnRowsOf==='function'?msOnRowsOf(String(id).replace(/^move:/,'')):[])) b3gWarm(OR);   // tomanswers1: and the clips and pictures of the moments the move leaves behind (assembly.on)
+    const LR=typeof msLaterRow==='function'?msLaterRow(String(id).replace(/^move:/,'')):null; if(LR) b3gWarm(LR);   // cozyrosie2: the clips of the next-turn part load with the rest
     const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R);
     for(const st of [].concat(R.steps||[],(R.setpiece&&R.setpiece.steps)||[])) if(st&&st.do==='cutin'&&st.story===true) { const V=b3gVictoryOf(st.asset); if(V) b3cWant(V.cid,B3G_KEEP); }   /* capvictory1: a story cut-in's victory video loads while the move is read */
     { const S=typeof B3_SKILLS!=='undefined'&&B3_SKILLS[String(id).replace(/^move:/,'')]; if(S&&S.slot==='cap'&&typeof B3_VIBES!=='undefined'&&B3_VIBES[S.vibe]) { const v=b3cOf(B3_VIBES[S.vibe].owner,'victory'); if(v) b3cWant(v,B3G_KEEP); } }   /* and a Capstone's banner video */ return (P?[].concat(...P.map(b3gPartClips)).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
@@ -67,6 +68,7 @@ const b3gReady0=R=>b3gDefined(R)&&(b3gNoVideo(R)||b3gPink()?b3gAssetsOf(R).every
 const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDefined(R)) return false; return P.every(p=>b3gPartClips(p).every(c=>!BCLIPS[c]||b3cReady(c)))&&b3gGuestClips(R).every(c=>!BCLIPS[c]||b3cReady(c))&&b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready); };
 // The row of the move or attack this `act` beat plays, or null (a move or attack with no stage in its spec, a row that is not baked yet). movebench14: a monster's attack has one too, from its spec 'act:<monster>:<attack>'.
 function b3gRowFor(head) {
+  if(head&&head.t==='act'&&head.row) return head.row;   // tomanswers1: a staged answer (assembly.on['react:...'], engine/b3-spec.js msOnRow) carries its own row
   if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Super Tag Team spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
   if(head.later&&typeof msLaterRow==='function') return msLaterRow(head.id);   // cozyrosie2: the next-turn part of a move (b3LaterHead in engine/b3-play.js)
   const id=msIdOf(head),R=id?msStageRow(id):null; return R&&b3gDefined(R)?R:null;
@@ -117,6 +119,7 @@ function b3gPts(name,ctx) {
     const ks=b3gLiveFoes(); let r=0,y=0; for(const k of ks) { const b=b3FoeBox(k); r=Math.max(r,b.x+b.w*.5); y+=b.y; } return {x:Math.min(420,r+70),y:ks.length?y/ks.length-30:230}; };
   switch(name) {
     case 'self': { const s=sp(src); return one(s.x,s.y); }
+    case 'shield_unit': { const k=B3G.shieldAt&&b3Spot(B3G.shieldAt)?B3G.shieldAt:src,s=sp(k); return one(s.x,s.y); }   // tomanswers1: the one whose shield just broke or ran out (set by b3Show on the shieldBroken and shieldEnd beats)
     case 'self_front': { const h=b3gHomeOf(src); return one(h.cx-38*h.dir,h.base-12); }
     case 'above_self': { const s=sp(src); return one(s.x,s.top-26); }
     case 'self_feet': { const s=sp(src); return one(s.x,s.base-3); }   // reservecard1: the feet of the one acting, where he or she stands (the home slot): a landing puff
@@ -224,6 +227,10 @@ function b3gDo(a,ctx0,t0) {
   const push=o=>{ B3G.ins.push(Object.assign({t0:t0==null?now:t0,key:null},o,a.under===true?{under:true}:null)); };   // polishloop7c: `under: true` draws the thing in the back layer, behind the people (a pan skidding on the grass behind the family standing in front of the mover)
   switch(a.do) {
     case 'sfx': b3Sfx(a.sfx); break;
+    // tomanswers1: `bodyclip` puts the move owner's body on one of the move's own videos `after` seconds from now (Suite Door: he settles on the held picture once the doors have taken the hit). `unless_react: true` keeps it off when the same monster turn goes on to a staged answer of his (Million-Miler Status), so he goes straight from the hit into the answer with no settle between.
+    case 'bodyclip': { const mid=ctx.el&&ctx.el.def&&ctx.el.def.id,ow=b3gOwnerKey(mid,ctx.src),C=BCLIPS[a.clip]; if(!ow||!C) break;
+      if(a.unless_react&&(B3P.curBeats||[]).some(x=>x&&x.t==='react'&&x.src===ow)) break;
+      b3After(a.after||0,()=>{ if(!B3.active||!B3.F||!B3.view.u[ow]||B3.view.u[ow].ko||!b3cReady(a.clip)) return; const h=b3gHome(ow); B3P.body[ow]={kind:'cmove',t0:B3P.t,T0:0,jx:h.cx,jy:h.base,C,back:0,dur:Math.min(a.hold||C.dur/1000,C.dur/1000)+.12}; }); break; }
     // sundaestack1: icfinisher1: the show of Ice Cream Fling (camera, step out, sky wash, launch, shadows, scoop pictures that stack, the cone hat, the burst) lives in engine/b3-sundae.js
     case 'hug': if(typeof b3hgDo==='function') b3hgDo(a,ctx,now); break;   // lambyhug1: Lamby Group Hug's three acts (engine/b3-hug.js)
     case 'whoopee': if(typeof b3wpDo==='function') b3wpDo(a,ctx,now); break;   // whoopee1: Mega Whoopee-Cushion Trap's three acts (engine/b3-whoopee.js)
@@ -303,16 +310,17 @@ function b3gDo(a,ctx0,t0) {
     // bag arrives at any monster; keys may carry `sy` and `sx` (a squash about the picture's foot, 1 is as drawn); `pivot: "front"` turns the picture about its bottom front corner instead of its foot (a bag
     // tipping forward). `rot` is degrees, negative toward the front for a family member, as it always was (a mover who faces the other way is mirrored).
     case 'roll': { const asset=a.asset; if(!asset||!R.assets[asset]||!Array.isArray(a.keys)||a.keys.length<2) break;
+      const rk=a.as==='carrier'&&ctx.carrier?ctx.carrier:ctx.src;   // tomanswers1: `as: carrier` stands the thing by the one the lasting element belongs to (the DO NOT DISTURB hanger swings on the doors of the one they guard)
       const sz=b3gSize(asset,R.assets[asset].size,ctx); let reach=0;
-      if(a.to) { const P=b3gPts(a.to,ctx)[0],h=b3gHomeOf(ctx.src),rs=a.rest||[0,0]; if(P) reach=Math.max(0,((h.cx-rs[0]*h.sc*h.dir-h.dir*sz.w*.5)-P.x)*h.dir); }
+      if(a.to) { const P=b3gPts(a.to,ctx)[0],h=b3gHomeOf(rk),rs=a.rest||[0,0]; if(P) reach=Math.max(0,((h.cx-rs[0]*h.sc*h.dir-h.dir*sz.w*.5)-P.x)*h.dir); }
       const keys=a.keys.map(k=>{ const m=typeof k.x==='string'?/^(-?[0-9.]+)%$/.exec(k.x):null; return m?Object.assign({},k,{x:reach*parseFloat(m[1])/100}):k; });
       let base=null;
       if(a.on==='target_feet') {   // onefly1 (Tom 12-10, Bao-Bun Squishy Pop: two buns at once): a roll that starts where a thrown thing lands on the monster. Keys may say `y: 'face'` (the height of the target's middle above its floor point, plus an optional `yo`) and `x: 'near'` (the distance from the target's middle to its edge on the family's side, plus an optional `xo`, toward the family), so one picture can go from the hit to the grass in front of any monster
         const P=b3gPts('target',ctx)[0],F=b3gPts('target_feet',ctx)[0],N=b3gPts('target_near',ctx)[0];
         if(P&&F&&N) for(let i=0;i<keys.length;i++) { const k=keys[i]; keys[i]=Object.assign({},k,k.y==='face'?{y:(F.y-P.y)+(k.yo||0)}:null,k.x==='near'?{x:-((N.x-P.x)+(k.xo||0))}:null); }
       }
- if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,ctx.src); if(u&&!b3gIsFoe(ctx.src)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
-      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front===true,pivot:a.pivot==='front'?'front':null,base,flip:a.flip===true}); break; }   // polishloop5: `flip` draws the picture mirrored (a staircase made facing the other way)
+ if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,rk); if(u&&!b3gIsFoe(rk)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
+      B3G.rolls.push({asset,name:R.assets[asset].name,key:rk,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front==='top'?'top':a.front===true,pivot:a.pivot==='front'?'front':null,base,flip:a.flip===true}); break; }   // polishloop5: `flip` draws the picture mirrored (a staircase made facing the other way)
     case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
     case 'rings': push({kind:'rings',at:b3gPt(a.on||a.from||'self_front',ctx),dur:a.dur||1,r:a.px||190,n:Math.max(1,Math.min(6,a.n||3)),color:a.color||'#ffb3d9'}); break;
     case 'poof': push({kind:'poof',at:b3gPt(a.on||'self',ctx),dur:a.dur||.7,r:a.px||46,color:a.color||'#eadfc7'}); break;
@@ -511,6 +519,7 @@ function b3gCarriers(def) {
 }
 function b3gReconcile(t) {
   if(!B3.active||!B3.F||!B3.view) { B3G.els.length=0; return; }
+  try { b3gWarmOns(); } catch(e) {}   // tomanswers1
   const defs=b3gLastingDefs(),want=[];
   for(const def of defs) for(const key of b3gCarriers(def)) want.push({def,key});
   for(const e of B3G.els) b3gWarmDef(e.def);
@@ -559,6 +568,40 @@ function b3gAnswer(mid,b,attacker) {
   if(aim&&A.effects.length&&typeof b3vArmAnswer==='function') b3vArmAnswer(mid,A.effects,owner,aim);
 }
 
+// ---------- tomanswers1: the moments a move's effects set off on their own ----------
+// A counter, a Quirk's answer, a splash and a shield's shards used to play the engine's stand-ins (the old give video, a code ball, an ANSWER pill). They are staged from the move's file now: `assembly.on['<kind>:<id>']`
+// (docs/MOVE_FILES.md "assembly.on"). b3OnKey names the key a beat looks up. A react beat plays as a move of its own inside the monster's turn (b3AnswerPlay, engine/b3-play.js); a passive or a via-splash beat plays only
+// the steps (b3gOverlay) beside what the fight is already showing, and holds the hit that follows until the row's first `timing.hits` moment, so a thing that flies lands before the number.
+const b3OnBase=id=>String(id).replace(/(_o)?(_f[a-z])?$/,'');   // a Fork or an Overdrive renames a status (winged_shell_fa): the staged row is the base one's
+function b3OnKey(b) {
+  if(!b) return null;
+  if(b.t==='react') { const k=b.id||b.pid; return k?'react:'+b3OnBase(k):null; }
+  if(b.t==='passive') return b.id?'passive:'+b3OnBase(b.id):null;
+  if(b.t==='hit'&&b.via) return 'via:'+b3OnBase(b.via);
+  return null;
+}
+// Seconds after now when the hit that goes with an overlay should show: 0 for a row with no timing.hits. The steps run on their own clock beside the fight (no B3G.run, no body).
+function b3gOverlay(R,info) {
+  const steps=[].concat(R.steps||[]),ids={},tg=info.tgts||[],head={t:'act',src:info.src,id:'on_overlay',name:'',flavor:['clobber'],shape:'strike',hits:[],tgts:tg};
+  const ctx={R,CL:null,src:info.src,head,tgts:tg,hitTgts:[tg],attacker:null,carrier:null,O:0,ids};
+  b3gWarm(R); try { b3xBegin(steps,{}); } catch(e) {}
+  for(const st of steps) { const T=b3gAt(R,null,st.at,ids,0); if(st.id) ids[st.id]=T; st._T=T; }
+  for(const st of steps) b3After(st._T,()=>{ if(B3.active&&B3.F) { ctx.stepT=st._T; b3gDo(st,ctx); } });
+  return R.hitsAt&&R.hitsAt.length?Math.max(0,b3gAt(R,null,R.hitsAt[0],ids,0)):0;
+}
+// Which `on` keys the fight can set off right now, so their clips and pictures are loaded before the moment comes (a phone holds about 16 clip pictures, so only the rows that can play are asked for).
+function b3gWarmOns() {
+  if(!B3.active||!B3.F||!B3.view||typeof MS==='undefined') return;
+  const nowMs=performance.now(); if(B3G.onWarmAt&&nowMs-B3G.onWarmAt<600) return; B3G.onWarmAt=nowMs;
+  const V=B3.view,units=B3.F.units; let shield=false;
+  for(const u of units) if(V.u[u.key]&&!V.u[u.key].ko&&(V.u[u.key].sh>0||(u.shields&&u.shields.length))) shield=true;
+  for(const id in MS.by) { const O=MS.by[id]&&MS.by[id].assembly&&MS.by[id].assembly.on; if(!O||id.slice(0,5)!=='move:') continue;
+    for(const key in O) { const kind=key.slice(0,key.indexOf(':')),name=key.slice(key.indexOf(':')+1); let want=false;
+      for(const u of units) { if(u.ko) continue; const vu=V.u[u.key];
+        if((kind==='react'||kind==='via')&&vu&&vu.st.some(x=>b3gIsStatus(x,name))) want=true;
+        if((u.passives||[]).some(P=>P.pid===name)&&(kind==='passive'?shield:kind==='react'||kind==='via')) want=true; }
+      if(want) { const r=msOnRow(key); if(r) b3gWarm(r.R); } } }
+}
 // ---------- drawing ----------
 // candystageb: the spotlight (step `spot`): a soft beam from the top and a pool on the floor under the mover, added to the dimmed backdrop (it is drawn before the people, so she stands in it).
 function b3gDrawSpot(t) {
@@ -821,6 +864,7 @@ function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) dra
   if(!B3G.rolls.length) return;
   if(!front) B3G.rolls=B3G.rolls.filter(r=>t-r.t0<=r.keys[r.keys.length-1].t+.05);   // studiowire1: the back layer clears the finished ones; the front layer (drawn after it in the same frame) draws what is left
   for(const r of B3G.rolls) {
+    if(front==='top'?r.front!=='top':r.front==='top') continue;   // tomanswers1: `front: top` is drawn after everything else of the front layer, over the lasting things (the hanger on the suite doors)
     if(only?(r.front!=='mover'||r.key!==only):(r.front==='mover'||!!r.front!==!!front)) continue;
     const e=t-r.t0; if(e<0) continue; const h0=b3gHomeOf(r.key),h=r.base?Object.assign({},h0,r.base):h0,v=b3gRollAt(r.keys,e),sz=r.size;
     const x=h.cx-r.rest[0]*h.sc*h.dir-(v.x||0)*h.dir,y=h.base-r.rest[1]*h.sc-(v.y||0),al=v.a!=null?v.a:1;
@@ -837,7 +881,7 @@ function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) dra
 // right after a unit it draws that unit's rolls with front 'mover' and its lasting things with layer 'mover', so whoever stands in front of the mover is drawn over them and whoever stands behind is not.
 function b3gDrawAfter(key,t) { try { b3gDrawRolls(t,true,key); b3gDrawEls(t,key); } catch(e) { gameFault('stage',e); } }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(B3G.ins.some(i=>i.under)) b3gDrawIns(t,true); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
-function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
+function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); b3gDrawRolls(t,'top'); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
 function b3gReset() { B3G.quietHit=0; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.tfs=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
 
 // ---------- polishloop1: the polish kit (claude/studio/polish-loop.md section 6; Tom 2026-12-05: "I want polish. I want the timing to be perfect ... the capstone needs to be epic") ----------

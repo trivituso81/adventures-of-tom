@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','pause','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof','roll','punch','impact','beat','slow','takeover','paint','sway']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['bodyclip','fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','pause','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof','roll','punch','impact','beat','slow','takeover','paint','sway']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt','family']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -148,6 +148,9 @@ def check_stage(st,path,C,E,W):
                 if s.get('do') in ('punch','takeover','paint') and k in ('hold','in','out','dur'): continue   # polishloop1: the polish kit's own ranges are checked below
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
             if s.get('do') in ('hug','whoopee') and 'ms' in s and not(isnum(s['ms']) and 200<=s['ms']<=2000): E.append(q+'.ms: how long the callout stays, 200 to 2000 ms')
+            if s.get('do')=='bodyclip' and not(isinstance(s.get('clip'),str) and s['clip']): E.append(q+'.clip: the id of a video of the move (tomanswers1: bodyclip puts the mover on it)')
+            if 'unless_react' in s and not(s.get('do')=='bodyclip' and s['unless_react'] is True): E.append(q+'.unless_react: true, on a bodyclip step')
+            if 'as' in s and not(s.get('do')=='roll' and s['as']=='carrier'): E.append(q+'.as: carrier, on a roll step (tomanswers1)')
             if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
             # nerdstoss1: a step may be drawn in a colour (tint), at a share of its object's size (scale), and run only on a monster that has, or has not, one of some statuses
             if 'tint' in s and not(isinstance(s['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',s['tint'])): E.append(q+'.tint: a colour like #9b5de5')
@@ -234,7 +237,7 @@ def check_stage(st,path,C,E,W):
                 if not(isinstance(kk,list) and 2<=len(kk)<=24 and all(isinstance(x,dict) and isnum(x.get('t')) and set(x)<={'t','x','y','rot','a','ease','sx','sy','cw','ms','xo','yo'} for x in kk) and all(kk[i]['t']<kk[i+1]['t'] for i in range(len(kk)-1))): E.append(q+'.keys: 2 to 24 moments {t, x, y, rot, a, ease} with t rising (seconds after this step)')
                 elif not all((x.get('ease') in (None,'out','in','smooth','lin')) and all(isnum(x[f]) for f in ('rot','a','sx','sy','xo','yo') if f in x) and ('y' not in x or isnum(x['y']) or (x['y']=='face' and s.get('on')=='target_feet')) and ('x' not in x or isnum(x['x']) or (isinstance(x['x'],str) and re.match(r'^-?[0-9.]+%$',x['x'])) or (x['x']=='near' and s.get('on')=='target_feet')) and (not('a' in x) or 0<=x['a']<=1) and all(0.2<=x[f]<=3 for f in ('sx','sy') if f in x) and (not('cw' in x) or (isnum(x['cw']) and 0<=x['cw']<=1)) and (not('ms' in x) or (isnum(x['ms']) and x['ms']>=0)) for x in kk): E.append(q+'.keys: ease is out, in, smooth or lin; a is 0 to 1; y and rot are numbers; x is a number or a share of the slide like "100%" (studiowire1); sx and sy (a squash about the foot) are 0.2 to 3')
                 if 'to' in s and not(isinstance(s['to'],str) and re.match(r'^[a-z][a-z_]*$',s['to'])): E.append(q+'.to: an anchor name (target_near: where the monster\'s body ends) that a key x in percent slides toward')
-                if 'front' in s and not (isinstance(s['front'],bool) or s['front']=='mover'): E.append(q+'.front: true draws the thing over the people (studiowire1); mover draws it right after the mover, so family standing in front of him cover it (polishloop3d)')
+                if 'front' in s and not (isinstance(s['front'],bool) or s['front'] in ('mover','top')): E.append(q+'.front: true draws the thing over the people (studiowire1); top draws it over the lasting things too (tomanswers1); mover draws it right after the mover, so family standing in front of him cover it (polishloop3d)')
                 if 'on' in s and not(isinstance(s['on'],str) and re.match(r'^[a-z][a-z_]*$',s['on'])): E.append(q+'.on: an anchor name the thing stands at (foes_back: the monsters\' back edge; milertransfer1)')
                 if 'home' in s and not isinstance(s['home'],bool): E.append(q+'.home: true stands the thing at the mover\'s home spot even while he has stepped out (milertransfer1)')
                 if 'pivot' in s and s['pivot']!='front': E.append(q+'.pivot: front turns the picture about its bottom front corner (studiowire1)')
@@ -404,10 +407,13 @@ def check_assembly(A,path,C,E,W):
     stage: steps, set piece and objects exactly as the move's own stage section. assembling: true plays stand-ins for the clips and pictures that are not made yet (Workbench and Battle Lab)."""
     if not isinstance(A,dict): E.append(path+': must be an object'); return
     for k in A:
-        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings','later'): E.append('%s: unknown field %s'%(path,k))
+        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings','later','on','nobody','name'): E.append('%s: unknown field %s'%(path,k))
     if 'assembling' in A and not isinstance(A['assembling'],bool): E.append(path+'.assembling: true or false')
     if 'budget' in A: _rng(A['budget'],1,12,path+'.budget',E)
-    if 'parts' not in A: E.append(path+'.parts: the clips of the move, in the order they play'); 
+    if 'nobody' in A and A['nobody'] is not True: E.append(path+'.nobody: true or absent (tomanswers1: a staged moment with no body video, only stage steps)')
+    if 'name' in A and not(isinstance(A['name'],str) and 1<=len(A['name'])<=40): E.append(path+'.name: the name shown for the moment, 1 to 40 characters')
+    if 'parts' not in A:
+        if A.get('nobody') is not True: E.append(path+'.parts: the clips of the move, in the order they play')
     else: check_parts(A['parts'],path+'.parts',C,E,W)
     t=A.get('timing')
     if t is not None:
@@ -435,6 +441,13 @@ def check_assembly(A,path,C,E,W):
     if A.get('later') is not None:   # cozyrosie2: the part of a move that waits for the next turn (the `later` op) is an assembly of its own, one level deep
         if isinstance(A['later'],dict) and 'later' in A['later']: E.append(path+'.later: no later inside a later')
         else: check_assembly(A['later'],path+'.later',C,E,W)
+    if A.get('on') is not None:   # tomanswers1: the moments a move's effects set off on their own, each an assembly of its own (docs/MOVE_FILES.md "assembly.on")
+        if not isinstance(A['on'],dict): E.append(path+'.on: an object of moments')
+        else:
+            for k,v in A['on'].items():
+                if not re.match(r'^(react|passive|via):[a-z0-9_]+$',k): E.append('%s.on.%s: the key is react:, passive: or via: and a status or Quirk id'%(path,k)); continue
+                if isinstance(v,dict) and ('later' in v or 'on' in v): E.append('%s.on.%s: no later or on inside a moment'%(path,k))
+                else: check_assembly(v,'%s.on.%s'%(path,k),C,E,W)
     if 'plan' in A: check_plan(A['plan'],path+'.plan',E)
     if 'pictures' in A: check_pictures(A['pictures'],path+'.pictures',E)
     if 'settings' in A: check_move_settings(A['settings'],path+'.settings',E)

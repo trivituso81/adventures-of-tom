@@ -1,3 +1,6 @@
+## tomanswers1 (2026-12-10): Tom's counters, answers, splash and shards are staged from the move files, no more code ball or give video
+
+Card c-tomanswers1 (folds c-pausehold1). Tom 12-10: stage every off-turn moment from its move file. New move-file section `assembly.on` (docs/MOVE_FILES.md): Unpaused (Hold On, reuses tom_ho_in, slam, guard, out and the PAUSED sign, new line unpaused), Million-Miler Status (Suite Door, the Reserve Card Flex shoo trimmed, gold burst), Caramelized Crust (Boule, amber shards fly from the shield to a random monster) and Sparklers (Showstopper, starburst on the hit monster); Sugar Kick is the nobody `assembly.later` of Sheet-Pan Bribe; Suite Door beat 4 (the hanger swings over the doors, Tom settles on tom_sds_holdb unless the answer follows). The shards and the starburst draw nothing until their two Art Library pictures are approved. Polish-loop limits 4 and 5 are fixed. Test: `python3 -I tools/polish/tom_answers_test.py`. Nothing paid.
 ## board-bbfix1 (2026-12-10): Baggage Blockade round 4 logged (STOP, lowest 5) and a free fix card opened
 
 Round 4 critic (separate agent): L3 6, L4 5, L5 6, L6 5, L11 6, L12 5, the rest 7 or 8. Card c-bbfix1 covers the free fixes; no fal spend.
