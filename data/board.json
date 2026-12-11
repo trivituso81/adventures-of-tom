@@ -25454,6 +25454,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as gbfopena: Grace Craft Artist idle breath: keyframe prepped, one raw bridge made ($0.16), nothing matted or wired"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (00:29) approved the Ivy take of grace|Do NOT smudge it! in chat (16 characters, about 8 credits): voice-gen job started with the commit board: vgen t-gbfvoice."
     }
    ],
    "after": "t-gbfidle-look"
@@ -25716,6 +25720,54 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim2a (card c-stdanim2)."
+    }
+   ]
+  },
+  {
+   "id": "t-gbfvoice",
+   "title": "Do NOT smudge it!: listen to Grace's new take",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "voice",
+   "thread": "anim-grace-1",
+   "voices": [
+    "grace|Do NOT smudge it!"
+   ],
+   "links": [
+    {
+     "to": "voice",
+     "ids": [
+      "b|grace|Do NOT smudge it!"
+     ],
+     "label": "Grace's line"
+    }
+   ],
+   "next": "When the voice-gen job has run (a few minutes), open ADMIN > VOICE LIBRARY, find grace, Do NOT smudge it! (Glitter-Brush Flick) and play the take. Claude's card c-gbfopen waits on this card.",
+   "choices": [
+    "All good: keep it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude syncs the mouth windows of the Glitter-Brush Flick move to the real audio.",
+    "Nothing more is spent; Claude reads your note and plans a rewrite of the direction."
+   ],
+   "blocks": [
+    "c-gbfopen"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "vgen": {
+    "want": true,
+    "at": "2026-12-11T08:35:36Z",
+    "n": 1,
+    "chars": 16,
+    "est": 8
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gbfopena. Tom approved generating 1 voice (about 8 credits) in chat at 00:29."
     }
    ]
   }
