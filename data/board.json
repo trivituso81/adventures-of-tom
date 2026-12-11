@@ -22298,7 +22298,7 @@
   },
   {
    "id": "c-rosekf1",
-   "tag": "rosekf1i",
+   "tag": "rosekf1j",
    "lane": "claude",
    "col": "done",
    "theme": "Battle Animations",
@@ -22308,7 +22308,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "chs (Chocolate Sharesies) is baked and wired (rosekf1i), $0.28 spent, critic round 1 not at the bar (no line 7 or more; free polish pass 1 applied). Waits for Tom's look on t-chs-watch. Next Rose move: the one after Chocolate Sharesies in the Candy Crusher order.",
+   "next": "chs polish pass 2 shipped (rosekf1j, $0.00): gap closed, storybook POWER UP, camera on Rose. Critic round 3 still under 7 on every line (worst: white monster flash looks code-drawn, splat half buries Rose, POWER UP overlaps the +20% ATK pill). Waits for Tom's look on t-chs-watch.",
    "prompt": {
     "what": "Runs Rose's two Chocolate Sharesies bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -22402,6 +22402,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf1i: Rose's Chocolate Sharesies runs on Tom's keyframe bridges, $0.28 spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped rosekf1j: free polish pass 2 per Tom (12-11 00:24), critic round 3 FIX, nothing spent."
     }
    ],
    "chat": {
@@ -25531,7 +25535,7 @@
    "blocks": [
     "c-rosekf1"
    ],
-   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose > Chocolate Sharesies (or Battle Guide > Rose > Chocolate Sharesies > See it in a fight). Watch the whole 7 s. A critic scored round 1 under 7 on every line; look at whether Rose reads as the actor, the bar and splat sizes, and the dead gap before the lunge (about 3.5 to 4.3 s). Then tell Claude what to fix, or accept it as a first pass; this unblocks c-rosekf1.",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose > Chocolate Sharesies (or Battle Guide > Rose > Chocolate Sharesies > See it in a fight). Watch the whole 7 s. The dead gap is closed (the hit now lands at 4.4 s). A critic scored round 3 under 7 on every line; look at whether Rose reads as the actor, the splat (it half buries Rose), the white flash on the monster and POWER UP overlapping the +20% ATK pill. Then tell Claude what to fix, or accept it as a first pass; this unblocks c-rosekf1.",
    "history": [
     {
      "d": "2026-12-11",
@@ -25540,6 +25544,10 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf1j updated the move; still open for your final watch."
     }
    ],
    "fyi": true

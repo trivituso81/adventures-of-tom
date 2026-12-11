@@ -6,7 +6,7 @@ to 1344 high). The still tail of each bridge is cut, picked from the outline ove
   b1    chs1-stand-A 0 to 14   (standing to A: the far hand brings the half-unwrapped red bar out to chest height; .983 against A at 14, the still tail 15 to 21 is cut; 15 pictures)
   held  chs-A cut-out and chs-Aopen cut-out (mouth closed, mouth open; two pictures for the lip sync; the open picture takes A's outline)
   b2    chs2-A-B 0 to 14       (A to B: the lean into the lunge, the far arm swings forward, the near hand to her hip; .996 against B at 14, the tail is cut; 15 pictures)
-  holdb chs2-A-B frame 14 repeated 4 times (B held 0.46 s while the game freezes, shakes and splats; 4 pictures at 0.362x so it shows 8.7 a second, over the 8 a second floor)
+  holdb chs2-A-B frame 14 repeated 10 times (B held 1.15 s while the game freezes, shakes and splats; 10 pictures at 0.363x so it shows 8.7 a second, over the 8 a second floor; rosekf1j: was 4 copies)
 The game plays b1 and b2 backwards for the free returns (parts[].reverse). Usage (repo root): python3 -I tools/clip-bake/chs_bake.py <work dir>"""
 import sys, os, subprocess, glob, shutil
 import numpy as np
@@ -44,10 +44,10 @@ if __name__ == '__main__':
     a, ma = cut_frame('A'); ao, mao = cut_frame('Aopen')
     print('held: A alpha %d px, Aopen alpha %d px, differ %d px (Aopen takes A\'s outline)' % (ma.sum(), mao.sum(), (ma ^ mao).sum()))
     put(out, 'b1', [fr(d1, i) for i in range(0, 15)]); put(out, 'held', [keyed(a, ma), keyed(ao, ma)])
-    put(out, 'b2', [fr(d2, i) for i in range(0, 15)]); put(out, 'holdb', [fr(d2, 14)] * 4)
+    put(out, 'b2', [fr(d2, i) for i in range(0, 15)]); put(out, 'holdb', [fr(d2, 14)] * 10)
     stand = f'{out}/b1/k%04d.png:0'
     for part, cid, what in (('b1', 'rose_chs_b1', 'chs1-stand-A video frames 0 to 14: standing to A, the far hand brings the half-unwrapped red chocolate bar out to chest height; the still tail is cut'),
                             ('held', 'rose_chs_held', 'chs-A cut-out and chs-Aopen cut-out (mouth closed, mouth open; two pictures for the lip sync)'),
                             ('b2', 'rose_chs_b2', 'chs2-A-B video frames 0 to 14: A to B, the lean into the lunge, the far arm swings forward with the bar, the near hand to her hip; the still tail is cut'),
-                            ('holdb', 'rose_chs_holdb', 'chs2-A-B video frame 14 held (4 copies): B, the lunge, while the game freezes, shakes and splats')):
+                            ('holdb', 'rose_chs_holdb', 'chs2-A-B video frame 14 held (10 copies): B, the lunge, while the game freezes, shakes and splats')):
         bake(out, part, cid, stand, what)

@@ -1,3 +1,6 @@
+## rosekf1j (2026-12-11): Chocolate Sharesies free polish pass 2, $0.00 spent, critic round 3 still under the bar
+
+Card c-rosekf1. Tom's four fixes, no new video or matte: (1) the dead gap is gone, Rose runs in at 3.55 s and the hit lands at 4.43 s instead of 5.13 s, the B hold grew to 1.15 s (10 copies of the last picture, `chs_bake.py`) so the freeze, splat and knock have room, total 6.98 s; (2) POWER UP! is storybook lettering (`style: story`), the pixel-words flag is gone; (3) the camera punches in on Rose while she asks (0.6 s) and on the monster at the hit; (4) the closed-eye frames of bridge 1 are a blink of about 5 pictures inside the 0.55 s part and the back-foot lift of bridge 2 is her step into the lunge, kept because trimming either jumps the arm. Round 3 captures at 951 x 648 both ok. Critic: L1 5, L2 4, L3 5, L4 not judgeable, L5 6, L6 5, L7 5, L8 4, L9 6, L10 5, L11 3, L12 5, L13 4: FIX. Tests: Chocolate Sharesies checks all ok, kit_test rose no fails, b3-sim 6333 checks no fails.
 ## rosekf4c (2026-12-11): Rose's Lollipop Whack matted, baked, wired (4.0 s) and recorded in real fights
 
 Card c-rosekf4. Tom (00:08): bridge 3 (t2) passes, bridge 1 (t2) accepted as is (his override), bridge 2 (t1) passes; GO on Bria up to $0.45, wire Lollipop Whack on the 4.0 s timeline, run the Battle Lab SOLO test.

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:giddyup_tata_launch",
- "rev": 12,
+ "rev": 13,
  "live": {
   "body": {
    "motion": "strike"
@@ -35,13 +35,13 @@
     {
      "id": "talk",
      "clip": "rose_chs_held",
-     "budget": 3.7,
+     "budget": 3.0,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "rose|Miss Cathy, can I have a snack?",
       "sec": 2.4,
-      "hold": 3.7,
+      "hold": 3.0,
       "toggle": 0.1,
       "skip": 0.5,
       "trim": true,
@@ -83,7 +83,7 @@
      "clip": "rose_chs_b2",
      "budget": 0.59,
      "at": "target",
-     "start": 4.25,
+     "start": 3.55,
      "pad": 0,
      "speed": 1.0593,
      "marks": {
@@ -96,10 +96,10 @@
     {
      "id": "holdb",
      "clip": "rose_chs_holdb",
-     "budget": 0.46,
+     "budget": 1.15,
      "at": "target",
      "pad": 0,
-     "speed": 0.363,
+     "speed": 0.3626,
      "action": "B held, the lunge, while the game freezes, shakes and splats the bar (bridge chs2, picture 14 held)."
     },
     {
@@ -174,6 +174,15 @@
      }
     },
     "steps": [
+     {
+      "at": 0.6,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "self",
+      "in": 0.3,
+      "hold": 1.6,
+      "out": 0.5
+     },
      {
       "at": 0.05,
       "do": "say",
@@ -309,7 +318,8 @@
       "size": 2,
       "color": "#ffd27a",
       "hold": 1.0,
-      "if_carrier": true
+      "if_carrier": true,
+      "style": "story"
      },
      {
       "at": {
@@ -429,6 +439,15 @@
       "guest": "cathy",
       "op": "leave",
       "id": "leave"
+     },
+     {
+      "at": "smack.hit",
+      "do": "punch",
+      "zoom": 1.08,
+      "on": "target",
+      "in": 0.05,
+      "hold": 0.15,
+      "out": 0.35
      }
     ],
     "lasting": [
@@ -561,6 +580,12 @@
   },
   {
    "rev": 12,
+   "at": "2026-12-11T08:10:00Z",
+   "by": "claude",
+   "what": "rosekf1i: Chocolate Sharesies on Tom's keyframe bridges chs1 and chs2 and the stills chs-A, chs-Aopen (six parts, 7.0 s: ask, talk, smack, holdb, pull, tuck); Ms. Cathy, the first bar, the glows, the sounds and the lines unchanged; the second bar's flight, whoosh, catch pop and pickup dropped because Rose already holds a bar; the splat anchor re-measured on chs-B"
+  },
+  {
+   "rev": 13,
    "at": "2026-12-11T08:10:00Z",
    "by": "claude",
    "what": "rosekf1i: Chocolate Sharesies on Tom's keyframe bridges chs1 and chs2 and the stills chs-A, chs-Aopen (six parts, 7.0 s: ask, talk, smack, holdb, pull, tuck); Ms. Cathy, the first bar, the glows, the sounds and the lines unchanged; the second bar's flight, whoosh, catch pop and pickup dropped because Rose already holds a bar; the splat anchor re-measured on chs-B"
