@@ -20767,6 +20767,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1x: Grace's three Mystery Blind-Box Unbox bridge videos made once each ($0.28), raw, not matted"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1y: fixed the spend ledger that gracekf1x shipped with merge markers in it"
     }
    ],
    "chat": {
@@ -23215,10 +23219,11 @@
    "url": "n/a",
    "title": "Grace: prep her keyframes, quote and make the bridges",
    "first": "2026-12-10T20:54:51-08:00",
-   "last": "2026-12-10T21:04:21-08:00",
+   "last": "2026-12-10T21:07:15-08:00",
    "tags": [
     "gracekf1w",
-    "gracekf1x"
+    "gracekf1x",
+    "gracekf1y"
    ],
    "cards": [
     "c-gracekf1"
@@ -27245,8 +27250,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "8e128db010d287372b9df13d75806dc8e7d94e0c",
- "synced_at": "2026-12-11T05:06:13+00:00",
+ "synced": "062e990f8161bec4ad09ad6b51c6330e9adf76cd",
+ "synced_at": "2026-12-11T05:07:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
