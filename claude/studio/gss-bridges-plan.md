@@ -54,3 +54,26 @@ The game plays an assembly only when every clip and still of it is baked (docs/M
 | 8.6 to 10.0 | bridge 4; `spot` and `dim` out at 9.6 to 10.0 | assembly part |
 
 Prop: `gss-prop-dumpling` baked as a stage object by `bake_stage.py --bg flatkey` (flat #808080 background). Scripts to write then: the Bria cut of bridges 1 to 4 and of the held stills gss-A, gss-Aopen, gss-B and gss-C (gss-C has no open picture and no spoken line, so no mouth swap there). Checks then: `python3 -I tools/movebench/bundle.py`, `studiomove_test.py colossal_diamond_gold_dumpling`, `spec_test.py`, `assembly_test.py`, `golden_test.py`, a recording at 951 x 648 in a real fight, the separate critic, the Battle Lab SOLO > Grace > REEL entry.
+
+
+## Run 12-10 21:40 (gracekf2b, Tom's Go on t-gssbridge-go)
+
+One pass per bridge, seed 1, no retries, no second seed. Raw files in art/raw/clips/ (gss-bridge{1-idle-A,2-A-B,3-B-C,4-C-idle}-t1.mp4, 768 x 1344, 24 fps).
+
+| Bridge | Request | Pictures | Length | Billed (booked) |
+|---|---|---|---|---|
+| 1 idle to gss-A | 01a26398-f0da-7641-ac7c-b4eca3400ac4 | 22 | 0.917 s | $0.0736 |
+| 2 gss-A to gss-B | 01a26398-f0b0-7b33-9012-dfbfd3baaa2c | 22 | 0.917 s | $0.0736 |
+| 3 gss-B to gss-C | 01a26398-f0dc-72a2-8de1-03291e825f45 | 22 | 0.917 s | $0.0736 |
+| 4 gss-C to idle | 01a26398-f0db-71f2-8993-323b1e747cee | 39 | 1.625 s (asked 1.4) | $0.13 (0.112 plus 0.018 correction) |
+
+Total booked $0.3508 of the $0.56 cap. The fal dashboard balance was not read; these are list-price figures at delivered length.
+
+What the real frames show (extracted with ffmpeg, contact sheets looked at):
+- Bridge 1: no drop from above. Pictures 0 to 1 she stands, arms down. From picture 2 the dumpling rises from hip height at the lower left in both hands to her chest by picture 8, then holds still to picture 21. Her eyes are closed in pictures 4 to 7. A faint gold smudge shows on her shirt in picture 1.
+- Bridge 2: both thumbs press and the dumpling squishes slightly; eyes close in pictures 7 to 10 and reopen; her gaze drifts to the side from picture 13 to the end.
+- Bridge 3: the dumpling goes up to her cheek and she tilts her head onto it, eyes closed; most of the motion is in pictures 0 to 6, then it holds nearly still.
+- Bridge 4: holds on the cheek to picture 8, the dumpling lowers at the lower left from picture 10, is out of sight by picture 30, arms at her sides by picture 30, and the last picture is close to the standing picture (her gaze turns slightly up and to the side).
+- Feet: row 1159 +/- 1 px and x between 392.5 and 394 in every picture of all four. The grey is 124 (the video codec), not 128; the mean difference to each locked first and last keyframe is 4.9 to 5.4 levels, the same size on all eight ends.
+
+Free changes still open (none done): bridge 4 plays 1.16x to fit its 1.4 s window or is trimmed; bridges 1 to 3 are sped to their windows as planned; the closed-eye pictures in bridge 1 may need a trim at the bake. Nothing matted, baked or wired.

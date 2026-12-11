@@ -23375,7 +23375,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf2a (12-10 21:35): gss (Ultra-Rare Golden Squishy Share, Capstone, 10.0 s after the 1.5 s banner) keyframes prepped free (A, Aopen, B, C, dumpling prop; piccheck PASS), four bridges quoted at $0.3328 (worst case $0.5568), nothing spent; waits for Tom's Go on t-gssbridge-go. Then: raw bridges to Tom, Bria quote, bake, wire (plan: claude/studio/gss-bridges-plan.md).",
+   "next": "gracekf2b (12-10 21:50): gss bridges made once each on Tom's Go (seed 1, no retries, $0.3508 booked at delivered length), raw clips sent to Tom; bridge 1 did not drop the dumpling in from above. Waits on t-gssbridge-look. Then: Bria matte quote, wait for his Go, bake, wire (plan: claude/studio/gss-bridges-plan.md).",
    "prompt": {
     "what": "Takes Grace's Ultra-Rare Golden Squishy Share (gss, Capstone) from priced bridges to the made, matted, baked and wired 10.0 s move after Tom's Go.",
     "before": [
@@ -23401,20 +23401,28 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf2a: Grace's Ultra-Rare Golden Squishy Share keyframes prepped and four bridges priced, nothing spent"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf2b: Tom (21:33) approved t-gssbridge-go; four bridges run once each, no retries, $0.3508 booked. No matte, no wiring."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf2b: Golden Squishy Share's four raw bridges made for Tom to look at"
     }
    ],
    "chat": {
     "url": "n/a",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
    },
-   "after": "t-gssbridge-go"
+   "after": "t-gssbridge-look"
   },
   {
    "id": "t-gssbridge-go",
    "title": "Golden Squishy Share: spend up to $0.56 on 4 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Your gss keyframes are prepped and pass the checks. Four H3 Max bridges (768P, one pass each, seed 1) cost $0.3328 exactly at list price: standing to gss-A, gss-A to gss-B, gss-B to gss-C at $0.0736 each and gss-C to standing at $0.112. The most they can bill if fal charges on the longer delivered clips is $0.5568. Nothing has been spent on this move. One known risk: bridge 1 has twice made the prop fall in from above on other moves (nsp, smb); if it does, Claude stops and tells you, with no second seed. Plan: claude/studio/gss-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-gracekf2 waits on this tap.",
@@ -23435,8 +23443,15 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracekf2a: Tom asked for the gss bridge quote before any spend."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:33, in chat): Go, up to $0.56. Resolved by gracekf2b: four bridges made once each, seed 1, no retries, $0.3508 booked at delivered length."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Go: spend up to $0.56 (Recommended)",
+   "note": "Go on t-gssbridge-go (card c-gracekf2, build gracekf2a, commit a4d75a7). Please mark t-gssbridge-go as approved on the board yourself and run the 4 gss bridges now: approved spend cap up to $0.56; hard stop rules: if Bridge 1 drops the dumpling in from above or any bridge fails, stop and report with zero retries and zero second seeds; send me the 4 raw bridge videos for visual QA before quoting or running Bria matting or wiring Battle 3."
   },
   {
    "id": "t-cspsignoff",
@@ -23572,6 +23587,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gssbridge-look",
+   "title": "Golden Squishy Share: look at 4 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the four Golden Squishy Share bridges once each ($0.3508 booked, move total $0.35) and sent them in the chat (gss-bridge1-idle-A-t1.mp4, gss-bridge2-A-B-t1.mp4, gss-bridge3-B-C-t1.mp4, gss-bridge4-C-idle-t1.mp4). Bridge 1: the dumpling does NOT drop in from above; it comes up from her hip height in both hands to her chest and is held, but her eyes close for about four pictures in the middle and a faint gold smudge shows on her shirt in picture 2. Bridge 2: thumbs press and the dumpling squishes only slightly, her eyes close and reopen, her gaze drifts to the side by the end. Bridge 3: the dumpling goes to her cheek and her eyes close; nearly all the motion is in the first quarter, then it holds still. Bridge 4: asked 1.4 s, fal delivered 1.625 s; the dumpling lowers past her hip at the lower left and is gone by picture 30, arms down, ends close to the standing picture. Feet steady within 1 px on all four. Notes: claude/studio/gss-bridges-plan.md. Approving starts the Bria matte quote (priced in the chat before anything is run). Claude's card c-gracekf2 waits on this tap.",
+   "choices": [
+    "Bridges OK: quote the Bria matte (Recommended)",
+    "Something is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude quotes the Bria matte for the four bridges, waits for your Go, then bakes and wires Golden Squishy Share into Battle 3 with the 10.0 s timeline.",
+    "Nothing more is spent. Claude reads your note and plans the smallest fix for the bridge you name."
+   ],
+   "blocks": [
+    "c-gracekf2"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf2b: Tom asked to see the four raw gss bridges before any matting or wiring."
+    }
+   ]
   }
  ],
  "sessions": [

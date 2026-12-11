@@ -1209,6 +1209,46 @@
    "what": "Bria image cut-out of csp-C and csp-Copen (2 x 0.018; req 01a26375-9240-7e51-a6a9-1a1010992ddc, 01a26375-9298-77a0-b8f0-9162aa3ef0fd)",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T05:36Z",
+   "move": "colossal_diamond_gold_dumpling",
+   "usd": 0.07,
+   "what": "gss bridge 1 idle to gss-A, seed 1, one pass (req 01a26398-f0da-7641-ac7c-b4eca3400ac4), estimate at list price",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T05:36Z",
+   "move": "colossal_diamond_gold_dumpling",
+   "usd": 0.07,
+   "what": "gss bridge 2 gss-A to gss-B, seed 1, one pass (req 01a26398-f0b0-7b33-9012-dfbfd3baaa2c), estimate at list price",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T05:36Z",
+   "move": "colossal_diamond_gold_dumpling",
+   "usd": 0.07,
+   "what": "gss bridge 3 gss-B to gss-C, seed 1, one pass (req 01a26398-f0dc-72a2-8de1-03291e825f45), estimate at list price",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T05:36Z",
+   "move": "colossal_diamond_gold_dumpling",
+   "usd": 0.11,
+   "what": "gss bridge 4 gss-C to idle, seed 1, one pass (req 01a26398-f0db-71f2-8993-323b1e747cee), estimate at list price",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T05:36Z",
+   "move": "colossal_diamond_gold_dumpling",
+   "usd": 0.02,
+   "what": "gss bridge 4 correction: fal delivered 1.625 s against 1.4 s asked, booked at delivered length (0.08 x 1.625 = 0.13)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
