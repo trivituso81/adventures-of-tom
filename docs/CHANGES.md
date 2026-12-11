@@ -1,3 +1,5 @@
+## board-fsekf3start (2026-12-11): board only, card c-fsekf3 started and t-fsebridge-qa answered (Bridges OK, matte all four up to $0.25); nothing else changed
+
 ## board-bgtresend (2026-12-11): Tom re-sent the bgt keyframes; prep reproduces the committed files byte for byte, quote unchanged at $0.2976, docs and board only
 ## fsekf2 (2026-12-11): Grace Five-Six-Seven-Eight! four raw bridges made once each, $0.28 booked ($0.2944 list), waiting on Tom's look
 
