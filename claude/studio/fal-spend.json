@@ -3497,6 +3497,38 @@
    "what": "bridge lbp2",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T19:56Z",
+   "move": "hip_hop_isolation_pop",
+   "usd": 0.02,
+   "what": "Bria v3 matte hip1 trim 11 f (0.46 s), request 01a26699-fdcf-7623-ba7e-ac4084b75089",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:56Z",
+   "move": "hip_hop_isolation_pop",
+   "usd": 0.04,
+   "what": "Bria v3 matte hip2 (t2) trim 19 f (0.79 s), request 01a26699-fdce-7f70-8318-0cdde1fac9a5",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:56Z",
+   "move": "hip_hop_isolation_pop",
+   "usd": 0.04,
+   "what": "Bria v3 matte hip3 trim 20 f (0.83 s), request 01a26699-fdcf-7561-ae06-580a231be185",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:56Z",
+   "move": "hip_hop_isolation_pop",
+   "usd": 0.03,
+   "what": "Bria v3 matte hip4 trim 15 f (0.63 s), request 01a26699-fe18-77b1-adf8-02f9e75559c1",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }
