@@ -7,7 +7,7 @@
  "slot": "s3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RAW BRIDGES APPROVED by Tom 12-10 20:49 (\"Bridges OK. All three raw csp bridges pass visual QA.\"). Bria matte QUOTED, not run (gracekf1v); waits for Tom's Go on t-cspmatte-go.",
+ "status": "MATTED, BAKED AND WIRED (gracekf1w, 2026-12-10 20:55 Go). Recorded at 951x648 round 1; crunch burst is a painted stand-in until csp-prop-crunch.png arrives.",
  "settings": {
   "resolution": "768P",
   "prompt_expansion_mode": "disabled",
@@ -202,5 +202,50 @@
   "worst_case_basis": "if video is billed per started second (1 + 1 + 2 s)",
   "move_total_after_usd": 0.46,
   "note": "csp-B needs no still: the hit hold is bridge 2's last picture."
+ },
+ "matte": {
+  "at": "2026-12-10 20:55",
+  "approved_by": "Tom 20:55: \"Go. Approved up to $0.24 total\"",
+  "results": {
+   "csp1": {
+    "request_id": "01a26375-9294-7242-a9cb-ea44fcc275c1",
+    "out": "art/raw/keyframes/grace-squishy-collector/bridges/csp1-idle-A-matte.webm"
+   },
+   "csp2": {
+    "request_id": "01a26375-9296-79a2-914c-82e82e5f0780",
+    "out": "art/raw/keyframes/grace-squishy-collector/bridges/csp2-A-B-matte.webm",
+    "note": "cut from the 12-picture trim"
+   },
+   "csp3": {
+    "request_id": "01a26375-923f-7b42-bf9b-45e5279c4557",
+    "out": "art/raw/keyframes/grace-squishy-collector/bridges/csp3-C-idle-matte.webm"
+   },
+   "csp-C": {
+    "request_id": "01a26375-9240-7e51-a6a9-1a1010992ddc",
+    "out": "art/raw/keyframes/grace-squishy-collector/bridges/csp-C-cut.png"
+   },
+   "csp-Copen": {
+    "request_id": "01a26375-9298-77a0-b8f0-9162aa3ef0fd",
+    "out": "art/raw/keyframes/grace-squishy-collector/bridges/csp-Copen-cut.png"
+   }
+  },
+  "check": "Keyed on magenta every picture: 22, 12 and 39 pictures, about 85 percent background, clean hair and fist edges, no halo, no grey patch; the crushed cube in the fist keeps its crystals. studio_matte.py filled 51, 284 and 780 enclosed hole pixels the raw clip shows as figure. The two stills differ in 9 outline pixels (Copen takes C's outline).",
+  "booked_usd": 0.2,
+  "booked_basis": "list rates rounded up per row: 0.05 + 0.03 + 0.08 + 0.04 (exact 0.188)",
+  "move_total_after_usd": 0.47
+ },
+ "bake": {
+  "tool": "tools/clip-bake/csp_bake.py",
+  "wire": "tools/polish/csp_wire.py",
+  "test": "python3 -I tools/movebench/studiomove_test.py crunchy_sugar_cube_pop (FAILS: [])",
+  "clips": {
+   "grace_csp_lift": "csp1 0 to 13, 14 pictures, 583 ms, 0.0 to 0.6 s",
+   "grace_csp_punch": "csp2 0 to 11, 12 pictures, 500 ms, 0.6 to 1.1 s forward and 2.2 to 2.8 s backward",
+   "grace_csp_hit": "csp2 frame 11 x 9 pictures at 0.34x, 1.1 to 2.2 s (a part's pad stops at 0.5 s, so the hold is its own clip)",
+   "grace_csp_held": "csp-C and csp-Copen cut-outs, 2.8 to 5.4 s, the line from 2.9 s",
+   "grace_csp_lower": "csp3 0 to 38, 39 pictures, 1625 ms, 5.4 to 7.0 s"
+  },
+  "anchor": "fist [31.1, 56.5] rows (cube centre on csp-B at x 109, y 622 of 720x1280)",
+  "standin": "Until csp-prop-crunch.png is in the repo, the bursts at the fist and on the monster at 1.1 s are the game's painted detonation-pops tinted tangerine; csp_wire.py switches to the prop (grace/csp_crunch, pop at fist and target) when its stage picture exists."
  }
 }
