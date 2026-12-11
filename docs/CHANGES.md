@@ -1,3 +1,7 @@
+## fsekf1 (2026-12-11): Grace's Five-Six-Seven-Eight! keyframes prepped and four bridges quoted, nothing spent
+
+Cards c-fsekf1, t-fsebridge-go, c-fsekf2. Tom's four Gemini keyframes and the performer idle prepped free into art/raw/keyframes/grace-stage-performer/ (fse-A, fse-B, fse-Bopen, fse-C; gpf-idle already there and reproduced pixel for pixel), tools/polish/fse_prep.py. The raw files match the raw anchor within 1 px, so each gets the anchor's own scale (0.987) and shift (+7, +9) with a residual of 0 px (C: 2 px, feet row only); piccheck PASS on all four. fse-Bopen is a mouth-only paste onto fse-B (1,601 px hull, 0 changed outside). Four bridges on minimax/h3-max quoted at $0.2944 exact (worst case $0.5184): claude/studio/fse-bridges.json, fse-bridges-plan.md, fse-keyframes-prep.md, fse-keyframes-sheet.jpg. No fal call, no Bria, no voice. Docs, art and board only: full game test skipped under the Battle Guide rule.
+
 ## rosekf9c (2026-12-11): Rose's Backup-Lamby Bait & Switch four raw bridge clips made once, $0.2944, waiting on Tom's look
 
 Card c-rosekf9. One pass of minimax/h3-max, 768P, seed 1, 0.92 s each, 22 frames each, after Tom's GO on t-bas-bridges-go. B2 (the lob), B3 and B4 look usable; B1 fails (a lamb falls from the top and a yellow starburst fires, against the prompt). No Bria, no retry, no second seed. Docs, art and board only: full game test skipped under the 11-28 rule.

@@ -29188,6 +29188,109 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-fsekf1",
+   "tag": "fsekf1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Five-Six-Seven-Eight! keyframes and bridge quote",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "fsekf1 shipped: fse-A, B, Bopen and C prepped free (piccheck PASS), mouth-only Bopen composite, four bridges quoted at $0.2944. Nothing spent. Waits on t-fsebridge-go.",
+   "prompt": {
+    "what": "Preps Grace's Five-Six-Seven-Eight! (fse, Stage Performer Skill 1, 5.0 s) keyframes and writes the bridge plan with a cost quote; no fal spend.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: scripted prep with checks)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/studio/fse-keyframes-prep.md and claude/studio/fse-bridges.json. Your first push is the commit board: start c-fsekf1. Continue from the committed prepped PNGs in art/raw/keyframes/grace-stage-performer/ and, after Tom's Go on the bridge quote, run the four bridges in fse-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add five_six_seven_eight, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-fsebridge-go",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by fsekf1: Tom sent fse.zip (four Gemini keyframes) and the performer idle, approved repo access, asked for free prep (resize, grey snap, alignment against the anchor, mouth-only Bopen composite, piccheck) and a bridge plan on fal H3 Max, no spend. Chat link not in context, so no session link on this card; the first push of the session is the shipping push."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "fsekf1: the four Gemini files were matched by what they show (A hands apart, B clapped closed, Bopen clapped open, C one-foot kick). The raw files match the raw anchor to within 1 px, so no frame needed more than the anchor's own scale 0.987 and shift +7, +9, residual 0 (C: 2 px, feet row only); no stop. Bopen pasted mouth only (1,601 px hull, 0 changed outside). piccheck PASS on all four. Quote $0.2944 exact (worst case $0.5184). $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as fsekf1: Grace's Five-Six-Seven-Eight! keyframes prepped and four bridges quoted, nothing spent"
+    }
+   ],
+   "chat": {
+    "url": "(link not in context)",
+    "opening": "\"i approve repo access for Keyframes for fse (Grace Stage Performer Move 2: Five-Six-Seven-Eight!, Skill 1, 5.0 s, 0 props)\""
+   },
+   "done": "2026-12-11"
+  },
+  {
+   "id": "t-fsebridge-go",
+   "title": "Five-Six-Seven-Eight!: spend $0.29 on 4 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet in chat (claude/studio/fse-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/fse-A.png, fse-B.png, fse-Bopen.png, fse-C.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): 4 bridges $0.0736 each = $0.2944 (worst case $0.5184 if billed on delivered length). Flags: fse-A shows teeth where the brief says closed (not redrawn); bridge 2's clap is played forward and back three times in 1.1 s, so the clip gets trimmed at the bake; bridge 3 is a one-leg kick, and if the model breaks it Claude stops with no second seed. The performer idle still (gpf-idle.png) is already in the folder and is the standing frame of bridges 1 and 4; no leotard idle video exists and none is needed. Nothing is spent until you tap Go. Claude's card c-fsekf2 waits on this card. Plan: claude/studio/fse-bridges-plan.md.",
+   "choices": [
+    "Go: 4 bridges, up to $0.52 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the four bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-fsekf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by fsekf1."
+    }
+   ]
+  },
+  {
+   "id": "c-fsekf2",
+   "tag": "fsekf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Five-Six-Seven-Eight! bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-fsebridge-go (Tom's Go on the four-bridge quote).",
+   "prompt": {
+    "what": "Takes Grace's Five-Six-Seven-Eight! (fse, Skill 1) from the priced bridges to the made raw bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-fsebridge-go (up to $0.52), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/fse-bridges-plan.md and the jhc scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Five-Six-Seven-Eight! (fse) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ (fse-A, fse-B, fse-Bopen, fse-C, gpf-idle) and its four bridges are quoted in claude/studio/fse-bridges-plan.md and claude/studio/fse-bridges.json; read both, then continue from Tom's Go on t-fsebridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/jhc-bridges-plan.md (the pattern for the run). Your first push is the commit board: start c-fsekf2. Run the four bridges once each on minimax/h3-max/image-to-video with the exact inputs in fse-bridges.json, book each cost with python3 tools/polish/spend.py add five_six_seven_eight ..., stop with no retry and no second seed if bridge 3 breaks the kick (turns her to face the camera, lifts the standing foot, kicks above chest height, an extra limb), and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-fsebridge-go",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by fsekf1. Waits on t-fsebridge-go."
+    }
+   ]
   }
  ],
  "sessions": [
