@@ -26297,7 +26297,7 @@
    "blocks": [
     "c-rosekf5"
    ],
-   "next": "Costs nothing. Watch nts-bridge2-A-B-t2.mp4 (chat attachment, or art/raw/clips/ on the repo) with claude/studio/nts-bridge2-t2-sheet.jpg. My read: the box now stays solid and visible at her waist in every frame (fixed), the hop is gone, the arm ends straight out and empty on nts-B; NOT fixed: her eyes close for about 4 frames (2 to 5), her hand comes up near her face in frame 6 and above shoulder height in frames 7 to 8, and the candy specks are worse (a cloud at the upper left in frames 8 to 15). A free cleanup that erases the detached specks works (clip nts-bridge2-A-B-t2-despeckled.mp4). Reply in a new chat in this Project: for example, t2 passes with the despeckle, GO on Bria up to $0.30, or it fails.",
+   "next": "Costs nothing. Watch nts-bridge2-A-B-t2.mp4 (chat attachment, or art/raw/clips/ on the repo) with claude/studio/nts-bridge2-t2-sheet.jpg. My read: the box now stays solid and visible at her waist in every frame (fixed), the hop is gone, the arm ends straight out and empty on nts-B; NOT fixed: her eyes close for about 4 frames (2 to 5), her hand comes up near her face in frame 6 and above shoulder height in frames 7 to 8, and the candy specks are worse (a cloud at the upper left in frames 8 to 15). A free cleanup that erases the detached specks works (clip nts-bridge2-A-B-t2-despeckled.mp4). Reply in a new chat in this Project: for example, t2 passes with the despeckle, GO on Bria up to $0.30, or it fails. This unblocks c-rosekf5.",
    "history": [
     {
      "d": "2026-12-11",
