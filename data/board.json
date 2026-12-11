@@ -24561,7 +24561,7 @@
    "id": "c-boppybrief1",
    "tag": "boppybrief1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Boppy keyframe brief and his grey anchor",
@@ -24587,6 +24587,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 22:52, in chat): asked for Boppy's keyframe brief made the same way as the Grace, Rose, Deedee, TNB, Olivia and Nara ones. Nothing paid. No session link in context, so chat.url is blank."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -28628,8 +28632,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "6078b0628cb375fb9ead373de02f062b371bc361",
- "synced_at": "2026-12-11T06:53:28+00:00",
+ "synced": "3787f5bdc5826ffa6c1abaada934f7231cf83eb8",
+ "synced_at": "2026-12-11T06:55:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
