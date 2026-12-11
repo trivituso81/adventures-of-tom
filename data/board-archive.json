@@ -18778,6 +18778,20 @@
    ]
   },
   {
+   "id": "t-victory-stances",
+   "title": "New victory stances: approve all nine in words",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go on all nine"
+    }
+   ]
+  },
+  {
    "id": "t-zoneonevoice",
    "title": "Make a take of Tom's new line Zone One on-ly.",
    "theme": "Voice Clips",
@@ -18831,6 +18845,21 @@
     {
      "d": "2026-12-06",
      "t": "Shipped as deliverylens1: Script Studio Stage 4 routes each line's delivery through the speaker's comps, with a per-line Delivery Lens"
+    }
+   ]
+  },
+  {
+   "id": "c-levelup-swap",
+   "title": "Move the nine victory videos to level-up",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "levelupswap1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as levelupswap1: the nine old victory videos are the level-up videos now, and victory falls back to them"
     }
    ]
   },
