@@ -23652,7 +23652,7 @@
    "col": "up",
    "ask": "setup",
    "thread": "anim-grace-1",
-   "next": "The fresh chat got csp.zip (the four old keyframes: Grace holding the cube, punching, two mouth pictures), not csp-prop-crunch.zip, so the prop is still missing after 5 tries. Do this: (1) on your Mac find the file csp-prop-crunch.png itself (the crunch burst picture you made, the one with sugar dust). (2) Zip only that one file and name the zip csp-prop-crunch.zip, so the old csp.zip is not picked again. (3) Open a NEW chat in this Project, attach that zip to the FIRST message and paste the prompt from Claude's card c-gracekf3 (Copy prompt); before sending, check that the attachment chip reads csp-prop-crunch.zip and not csp.zip. If it arrives as csp.zip again, tell that chat so and ask it to add an Art Library entry for csp-prop-crunch: you then use UPLOAD MY OWN and APPROVE on that entry (no chat attachment needed).",
+   "next": "The fresh chat got csp.zip (the four old keyframes: Grace holding the cube, punching, two mouth pictures), not csp-prop-crunch.zip, so the prop is still missing after 5 tries. Do this: (1) on your Mac find the file csp-prop-crunch.png itself (the crunch burst picture you made, the one with sugar dust). (2) Zip only that one file and name the zip csp-prop-crunch.zip, so the old csp.zip is not picked again. (3) Open a NEW chat in this Project, attach that zip to the FIRST message and paste the prompt from Claude's card c-gracekf3 (Copy prompt); before sending, check that the attachment chip reads csp-prop-crunch.zip and not csp.zip. If it arrives as csp.zip again, tell that chat so and ask it to build an upload entry for csp-prop-crunch that you fill from your phone (no chat attachment needed).",
    "blocks": [
     "c-gracekf3"
    ],
