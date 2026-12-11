@@ -28002,6 +28002,27 @@
    }
   },
   {
+   "id": "t-rst-watch-bridges",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's four Rubber-Snake Toss bridge clips",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf8"
+   ],
+   "next": "Open the four files in art/raw/clips/ (rst-bridge1-stand-A-t1, rst-bridge2-A-A2-t1, rst-bridge3-A-B-t1, rst-bridge4-B-stand-t1), also sent in chat. Say which to keep and which to redo. Things I saw: eyes close mid-clip in all four, bridge 2 wiggle is small, bridge 3 snake flies out of the hand. This card blocks c-rosekf8, which waits for your answer.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf8b."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -28023,27 +28044,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-rst-watch-bridges",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "title": "Watch Rose's four Rubber-Snake Toss bridge clips",
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf8"
-   ],
-   "next": "Open the four files in art/raw/clips/ (rst-bridge1-stand-A-t1, rst-bridge2-A-A2-t1, rst-bridge3-A-B-t1, rst-bridge4-B-stand-t1), also sent in chat. Say which to keep and which to redo. Things I saw: eyes close mid-clip in all four, bridge 2 wiggle is small, bridge 3 snake flies out of the hand. This card blocks c-rosekf8, which waits for your answer.",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Added by rosekf8b."
-    }
-   ]
   }
  ],
  "sessions": [
