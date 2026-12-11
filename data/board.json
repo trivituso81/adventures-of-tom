@@ -27530,7 +27530,7 @@
      "t": "Shipped as rosekf7g: Tom signed off njb (All good on rosekf7f). Open items by his decision: the lavender run and idle clips become the shared card c-rose-base-outfit; the small buzzer and 25 px face are accepted; lines and njb-Aopen stay held for a batch voice pass. No further spend."
     }
    ],
-   "after": "nothing for Tom: c-rose-base-outfit is parked in the backlog",
+   "after": "nothing for Tom: c-rose-base-outfit",
    "prompt": {
     "what": "Runs Rose's two paid Nana's Joy-Buzzer High-Five bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -30884,7 +30884,7 @@
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose: replace the lavender run and idle clips with her blue SILLY outfit (all 10 briefed moves)",
+   "title": "Rose: blue SILLY outfit for the run and idle clips",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -30898,7 +30898,17 @@
      "d": "2026-12-11",
      "t": "Added by rosekf7g from Tom's decision on njb L12. Parked in the backlog."
     }
-   ]
+   ],
+   "tag": "rosebase1",
+   "prompt": {
+    "what": "Plans the one shared swap of Rose's lavender run and idle clips for her blue SILLY outfit, covering all 10 briefed Rose moves, and prices it before anything is spent.",
+    "before": [
+     "Nothing: parked in the backlog until Tom adds it to Claude's to-do."
+    ],
+    "model": "Claude Sonnet 5.5 (planning and pricing only)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rose-base-outfit in data/board.json, claude/animation-studio.md (Rose rows) and claude/studio/polish/nanas_joy_buzzer_high_five.md (critic line L12). Your first push is the commit board: start c-rose-base-outfit. Rose's old run video and idle loop show a lavender outfit with a ponytail, while her keyframes show the blue SILLY shirt with hair down, so the outfit visibly swaps in every move. Tom (12-11 11:09) wants ONE shared base-asset task that replaces those clips for all 10 briefed Rose moves at once. Write the plan and the exact fal price for the new run and idle clips, using the Animation Studio method and the fal-spend ledger, then stop for Tom's GO. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
