@@ -21683,8 +21683,16 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracebrief1; waits on Tom's first zip (t-keyframes-grace)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started on bbp (Bao-Bun Squishy Pop): Tom sent the zip; sparkling pink bun is approved canon for bbp. No session link in context, so chat.url is blank."
     }
-   ]
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
+   }
   },
   {
    "id": "t-hdbplay",
