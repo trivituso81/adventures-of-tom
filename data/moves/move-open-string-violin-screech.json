@@ -257,7 +257,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 12,
+  "at": "2026-12-11T09:45:00-08:00",
+  "by": "tom",
+  "build": "ovskf5"
+ },
  "log": [
   {
    "rev": 1,
@@ -330,6 +335,12 @@
    "at": "2026-12-11T09:10:00Z",
    "by": "claude",
    "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-11T09:50:00-08:00",
+   "by": "claude",
+   "what": "ovs approved by Tom 12-11 09:45 at 5.0 s: no old body clip is played or kept; the assembly is the move"
   }
  ]
 }

@@ -1,3 +1,6 @@
+## ovskf5 (2026-12-11): Open-String Violin Screech finished and locked
+
+Card c-ovskf5. Tom (12-11 09:45) approved ovskf4 on t-ovssignoff2. The move file is marked finished (rev 12), the ledger row of claude/animation-studio.md is updated; no old body clip, job or prompt existed to purge. No spend.
 ## tnbgames1b (2026-12-11): Frisbee Golfer proposal: Skill 4 is now a cribbage move, Cribbage Deal; nothing built
 
 Docs and board only. Card c-tnbgames1. Tom (12-11 09:51): "needs one more cribbage move instead of a frisbee move. but keep frisbee as basic and capstone". In claude/tnb-skill-games-proposal.md Skill 4 changed from Frisbee Roller to Cribbage Deal (TNB deals six cards low across a row); its rule, cost, forks and Overpep are the same. Kept: every other move, the Trait, the Quirks, Lined Up. Frisbee golf is the Basic, Skill 1 and the Capstone; cribbage is Skills 2 and 4, the Trait and a Quirk; golf is Skill 3. Still waits for Tom's go on t-tnbgames-go. The full game test was not run (docs and board only).
