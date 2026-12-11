@@ -25430,6 +25430,30 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf5",
+   "tag": "rosekf5",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: prep nts keyframes (Nerds Toss), quote the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Started: Tom's nts zip arrived. Free prep, brief update, bridge quote, then stop for Tom's GO.",
+   "chat": {
+    "url": "this conversation",
+    "opening": "\"Keyframes for nts attached (nts-A.png, nts-B.png, nts-Bopen.png).\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's zip for Nerds Toss (nts, the_floor_is_lava, Candy Crusher Skill 2) arrived. Step 1 free prep, then bridges plan and quote, then stop for Tom's GO."
+    }
+   ]
   }
  ],
  "sessions": [
