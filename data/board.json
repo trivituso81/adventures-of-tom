@@ -26421,7 +26421,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Prepping the five ovs keyframes for free and quoting the four bridges. Nothing paid until Tom says Go.",
+   "next": "Part 1 shipped as ovskf1: five ovs keyframes prepped free (piccheck PASS), mouth-only Copen composite, bridge plan and quote written. Nothing spent. Waits on t-ovsbridge-go.",
    "prompt": {
     "what": "Preps Grace's Open-String Violin Screech (ovs, Craft Artist Skill 2, 5.0 s) keyframes and writes the bridge plan with a cost quote; no fal.",
     "before": [
@@ -26431,7 +26431,7 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/studio/ovs-keyframes-prep.md and claude/studio/ovs-bridges.json. Your first push is the commit board: start c-ovskf1. Continue from the committed prepped PNGs in art/raw/keyframes/grace-craft-artist/ and, after Tom's Go on the bridge quote, run the four bridges in ovs-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add open_string_violin_screech, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end",
+   "after": "t-ovsbridge-go",
    "history": [
     {
      "d": "2026-12-11",
@@ -26440,6 +26440,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ovskf1: ovs-A, B, C shifted +6, -5 px (all three the same, inside the 6 px limit), Copen pasted mouth and jaw only (1,893 px hull, 0 changed outside), prop resized and snapped. piccheck PASS on all four figures. The zip held five Gemini-named JPEGs, so they were matched to the ovs names by what they show. Bridge quote $0.2944 exact (worst case $0.5184). No fal call, $0.00 spent. Flagged: the voice line (2.8 to 4.4 s) overlaps bridge 4 (starts 4.2 s)."
     }
    ],
    "chat": {
@@ -26469,6 +26473,60 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-ovsbridge-go",
+   "title": "Violin Screech: spend $0.29 on 4 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet sent in chat (claude/studio/ovs-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/ovs-A.png, ovs-B.png, ovs-C.png, ovs-Copen.png, ovs-prop-screech.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): 4 bridges $0.0736 each = $0.2944 (worst case $0.5184 if billed on delivered length). Flag: the line 'I've only had six lessons, okay?' runs 2.8 to 4.4 s but bridge 4 starts at 4.2 s, so the mouth swap stops at 4.2 s and the last 0.2 s of audio plays over a closed mouth. Nothing is spent until you tap Go. Claude's card c-ovskf2 waits on this card. Plan: claude/studio/ovs-bridges-plan.md.",
+   "choices": [
+    "Go: 4 bridges, up to $0.52 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the four bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-ovskf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by ovskf1."
+    }
+   ]
+  },
+  {
+   "id": "c-ovskf2",
+   "tag": "ovskf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Violin Screech (ovs) bridges and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-ovsbridge-go. Then runs the four bridges once each and sends Tom the raw clips.",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Takes Grace's Open-String Violin Screech (ovs, Skill 2) from the priced bridges to the made bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-ovsbridge-go (up to $0.52), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/ovs-bridges-plan.md and the gbf scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Open-String Violin Screech (ovs) keyframes are prepped in art/raw/keyframes/grace-craft-artist/ and its four bridges are quoted in claude/studio/ovs-bridges-plan.md and claude/studio/ovs-bridges.json; read both, then continue from Tom's Go on t-ovsbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for the wiring). Your first push is the commit board: start c-ovskf2. Run the four bridges once each on minimax/h3-max/image-to-video with the exact inputs in ovs-bridges.json, book each cost with python3 tools/polish/spend.py add open_string_violin_screech ..., stop with no retry and no second seed if bridge 1 makes the violin or bow fall in from above or any bridge shows a second bow, and send Tom the raw clips before any Bria quote. Then follow the plan's wiring section. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
