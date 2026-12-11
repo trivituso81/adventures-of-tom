@@ -32822,7 +32822,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/bst-bake-notes.md and card c-rosekf18 in data/board.json, then do what its next says (blanket stage fix, the line wired, tests, a 951x648 recording, a critic score by a separate agent). Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "id": "c-rosekf21",
-   "col": "prog",
+   "col": "done",
    "tag": "rosekf21",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -32837,8 +32837,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12:00) asked for one code-only polish pass (blanket settle by 3.4 s, stronger glow, landing bounce), the voiced recording and critic round 2. The voice take was not on main."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf21: Rose's Snuggle Tuck polish: lamb lands by 3.3 s, blanket behind the ally 3.25 to 4.4 s, stronger glow, critic round 2 STOP"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   }
  ],
  "sessions": [
@@ -36777,8 +36782,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "109e15f31a62788691c95cc49efc2bf6d2fa3ab2",
- "synced_at": "2026-12-11T20:03:09+00:00",
+ "synced": "1b472353500a2c1a5dbced0264271c7c3b93a0d8",
+ "synced_at": "2026-12-11T20:05:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
