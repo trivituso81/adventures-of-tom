@@ -193,7 +193,7 @@
     "claude_frames": "Frames 0 to 3 the stretched toy is held; frames 4 to 10 she brings both hands together, the toy gathers into a small lump, head tilts down, eyes closed from about frame 8; frames 11 to 13 both hands lift the lump up in front of her face (hands cover the lower face, eyes closed); release about frame 13 to 14 (0.54 to 0.58 s of the clip, about 1.76 s on screen, the plan's 1.75 s); the teal ball is above her head frames 14 to 16 and leaves the top of the picture by frame 17 while both hands stay beside her head; hands open and empty from frame 17, palms out, eyes looking up; the last frame is the keyframe pose. Feet row moves 1157 to 1160 (3 px) in the lift."
    },
    "retry3": {
-    "status": "QUOTED, waiting for Tom's Go",
+    "status": "MADE: MISS, hands pass over her face again",
     "try": 3,
     "changes": "Prompt only. Tom's QA of try 2: hands pass in front of her face and the bangle hand covers her near eye at the release frame (0.50 s of the clip). Kept: pictures, settings, camera, ending. Added: both hands stay below her chin and in front of her torso through the gather and the toss, toss is a short wrist flick straight up, eyes open at the end.",
     "out": "art/raw/clips/nsp-bridge3-B-C-t3.mp4",
@@ -206,6 +206,17 @@
      "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with both hands held apart in front of her, holding a long stretched translucent teal toy between them. Both hands stay below her chin and in front of her torso. She brings both hands together so the toy gathers into a round teal toy ball, then tosses the ball straight upward with a short flick of both wrists, the hands staying below her chin. Both empty palms then open outward at shoulder height while she looks upward with her eyes open. The motion ends with both hands held open and empty.",
      "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B.png>",
      "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-C.png>"
+    },
+    "request_id": "01a262fb-94ce-73f3-8f13-a24e66f71864",
+    "fal_url": "https://v3b.fal.media/files/b/0ab5f052/IWWNsBrNTcbMieCq8JPfb_minimax-h3.mp4",
+    "delivered": {
+     "seconds": 0.917,
+     "frames": 22,
+     "fps": 24,
+     "size": [
+      768,
+      1344
+     ]
     }
    }
   },
@@ -253,9 +264,9 @@
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-1.5, 1.5-1.9 (release 1.75), hold nsp-C and nsp-Copen 1.9-3.6, 3.6-5.0; Ivy line 'Tag! You're it!' from 2.0 s for 1.1 s on the nsp-C / nsp-Copen mouth swap; nsp-prop-needoh drawn by the game from her open hands at 1.75 s, high arc over the family's heads to the chosen member (never cut at the video edge, she never reaches toward the family), soft squish and their glow on landing, and the member jumps up the turn bar"
  },
  "spent": {
-  "usd": 0.368,
-  "ledger": "5 rows of $0.07 in claude/studio/fal-spend.json (the ledger rounds each row to cents, so it shows $0.35)",
-  "billed_on": "0.92 s asked; fal delivered 0.917 s each. The declined bridge 3 try 1 produced no output and is not logged."
+  "usd": 0.5888,
+  "ledger": "8 rows of $0.07 (ledger shows $0.56)",
+  "tries": "claude/studio/nsp-tries.md"
  },
  "retry_price": {
   "per_retry_usd": 0.0736,
@@ -269,7 +280,7 @@
  },
  "stop_loss": "Bridge 1 missed the same way in try 1 and try 2 (ball enters from above her head, hands never go behind her back). Two different wordings, same picture pair: the words are not the lever. Cause (Claude's reading, not proven): the first frame shows no ball and the last frame shows it held, and the model fills the gap with an object entering from above. Next: Tom supplies one extra keyframe, nsp-A0 (arms bent with both hands behind her waist, elbows a little out, no ball visible); Claude splits bridge 1 into idle to A0 and A0 to A and quotes it.",
  "split_bridge1": {
-  "status": "QUOTED, waiting for Tom's Go (2026-12-10 18:37)",
+  "status": "RUN 2026-12-10 18:43. 1a passes, 1b missed. Stopped: see claude/studio/nsp-tries.md",
   "why": "Bridge 1 missed the same way twice (ball falls in from above). Tom supplied nsp-A0 (hands tucked behind her waist, no ball), prepped by tools/polish/nsp_prep_a0.py: head top 343, feet 1095, height 753, feet x-centre 369.5, shift 0/0, span x 199 to 515, corners 128, piccheck PASS.",
   "parts": [
    {
@@ -291,6 +302,18 @@
      "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. Both arms bend and both hands move behind her waist, out of sight. Her eyes stay open and she smiles, looking forward. The space around her stays empty. The motion ends with both hands tucked behind her waist.",
      "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
      "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-A0.png>"
+    },
+    "status": "MADE: passes (arms bend, both hands go behind her waist, ends on nsp-A0; a wink in frames 6 to 9)",
+    "request_id": "01a262fb-94ce-7d42-a73b-1d625fe4fd3b",
+    "fal_url": "https://v3b.fal.media/files/b/0ab5f052/XhjBa9iYrewH6N7thM7wZ_minimax-h3.mp4",
+    "delivered": {
+     "seconds": 0.917,
+     "frames": 22,
+     "fps": 24,
+     "size": [
+      768,
+      1344
+     ]
     }
    },
    {
@@ -312,6 +335,18 @@
      "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both hands tucked behind her waist. Both hands come out from behind her waist together holding a round translucent teal NeeDoh ball, and bring it forward to hold it in both hands in front of her torso, the bangle hand underneath it and the far hand on its side. The space above her head stays empty. Her eyes stay open and look at the ball. The motion ends with the ball held still in front of her torso.",
      "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-A0.png>",
      "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-A.png>"
+    },
+    "status": "MADE: MISS, ball falls in from above again (third time)",
+    "request_id": "01a262fb-94cd-70c0-9665-ac2fad89da38",
+    "fal_url": "https://v3b.fal.media/files/b/0ab5f052/_3DUF3lr7qOPXD-Xiqkno_minimax-h3.mp4",
+    "delivered": {
+     "seconds": 0.917,
+     "frames": 22,
+     "fps": 24,
+     "size": [
+      768,
+      1344
+     ]
     }
    }
   ]

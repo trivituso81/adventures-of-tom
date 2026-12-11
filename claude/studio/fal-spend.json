@@ -897,6 +897,30 @@
    "what": "Bria video matte bbp4, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741c-7230-a40f-7fd9996f7ad5",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T02:43Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp1a idle to A0 t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:43Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp1b A0 to A t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:43Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp3 B to C t3",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

@@ -20490,7 +20490,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): keyframes prepped and three bridges quoted at $0.2208 (gracekf1h, claude/studio/smb-bridges.json); nothing paid. Waits for Tom's Go in the chat, then run the three bridges once each and check the raw frames before any matte. Bridge 1 has the same setup as nsp bridge 1 (ball not in the first frame): one miss means stop and ask for an extra keyframe. bbp (Bao-Bun Squishy Pop) is matted, baked, wired and recorded (gracekf1g; fal total $0.81); recording r2 and the critic packet are in tools/shots/polish/soup_dumpling_squeeze/r2, not scored yet. nsp: nsp (NeeDoh Stretch Pass): four bridges are made for Tom's QA (gracekf1f, $0.3680 for the move): use bridge 2 try 1, bridge 3 try 2 (toss, release about 1.76 s), bridge 4 try 1. Bridge 1 missed the same way twice (the NeeDoh falls in from above her head), so it is stopped: Tom supplies one extra keyframe nsp-A0 (Grace standing with both arms bent and both hands behind her waist, no ball visible, same size and spot), then split bridge 1 into idle to A0 and A0 to A, quote it, wait for Go. Bria only after Tom's QA. Files art/raw/clips/nsp-bridge*-t1/t2.mp4, sheet nsp-bridges-final-sheet.jpg.",
+   "next": "nsp: bridges 2 and 4 approved, 1a passes (idle to nsp-A0). Bridge 1b missed a third time (ball falls in from above) and bridge 3 try 3 missed (hands over her face); all tries in claude/studio/nsp-tries.md. Waiting for Tom: pick the plan (game draws the ball appearing, and a nsp-B1 picture for the toss). Bria only after QA. Spent $0.5888 on nsp.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20600,6 +20600,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1h: Grace's Sparkle-Gel Mochi Bounce keyframes prepped, bridges priced (nothing paid)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 18:42 Go: three clips made ($0.2208, move $0.5888). 1a passes. 1b missed a third time and bridge 3 try 3 missed the same way as try 2. Every try shown in claude/studio/nsp-tries.md (three-fails rule). No Bria, nothing wired."
     }
    ],
    "chat": {
