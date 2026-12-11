@@ -12,12 +12,13 @@ import sys, os, json, argparse
 import numpy as np, cv2
 from PIL import Image
 ap=argparse.ArgumentParser(); ap.add_argument('zdir'); ap.add_argument('out'); ap.add_argument('--who',default='rose'); ap.add_argument('--measure',action='store_true')
-ap.add_argument('--report',default=None); ap.add_argument('--force-shift',default='',help='comma list of codes to shift even when over 6 px (Tom said go, 2026-12-11)'); a=ap.parse_args()
-ANCHOR=f'art/raw/stage/studio-{a.who}-candy-idle-grey.png' if a.who=='rose' else f'art/raw/stage/studio-{a.who}-idle-grey.png'
+ap.add_argument('--report',default=None); ap.add_argument('--force-shift',default='',help='comma list of codes to shift even when over 6 px (Tom said go, 2026-12-11)'); ap.add_argument('--anchor',default=None,help='the grey idle anchor to align to (default: by --who)'); ap.add_argument('--map',default=None,help='json file {code: zip file name} (default: the Rose candy zip)'); a=ap.parse_args()
+ANCHOR=a.anchor or (f'art/raw/stage/studio-{a.who}-candy-idle-grey.png' if a.who=='rose' else f'art/raw/stage/studio-{a.who}-idle-grey.png')
 MAP={'koa':'Gemini_Generated_Image_2rtrf32rtrf32rtr.jpeg','giv':'Gemini_Generated_Image_5zqwvd5zqwvd5zqw(1).jpeg','cst':'Gemini_Generated_Image_5zqwvd5zqwvd5zqw(2).jpeg',
  'lvl':'Gemini_Generated_Image_d4hu8od4hu8od4hu(1).jpeg','vic':'Gemini_Generated_Image_d4hu8od4hu8od4hu.jpeg','kob':'Gemini_Generated_Image_modmz3modmz3modm(1).jpeg',
  'trd':'Gemini_Generated_Image_modmz3modmz3modm.jpeg','grd':'Gemini_Generated_Image_q8wbv2q8wbv2q8wb(3).jpeg','hit':'Gemini_Generated_Image_q8wbv2q8wbv2q8wb(4).jpeg',
  'ddg':'Gemini_Generated_Image_q8wbv2q8wbv2q8wb(5).jpeg','runb':'Gemini_Generated_Image_qn354iqn354iqn35(1).jpeg','runa':'Gemini_Generated_Image_qn354iqn354iqn35.jpeg'}
+if a.map: MAP=json.load(open(a.map))
 LOWER={'kob'}            # sit: no shift (the lowest point is the seat and hands, 37 px above the ground line, by design)
 ROWONLY={'cst','ddg','hit','runa','runb','trd','grd','vic','koa'}   # wide stance, lean or one lifted foot: feet row only
 def load(p):

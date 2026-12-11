@@ -25319,7 +25319,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "stdanim2f: the 26 raw H3 Max bridges for Tom's Frequent Flier and Star Baker are made once each ($3.584 requested-length price, rows in claude/studio/fal-spend.json), stills in art/raw/keyframes/, clips in art/raw/clips/std-tom-ff-*-t1.mp4 and std-tom-baker-*-t1.mp4. No Bria, no image generation. Waits on Tom's review of the contact sheets and his Bria go (t-stdanim-ffsb-qa).",
+   "next": "Rose Cozy: 12 keyframes prepped (art/raw/keyframes/standard/rose-cozy/, sheet claude/studio/std-rose-cozy-keyframes-sheet.jpg) and 15 clip inputs written (claude/studio/std-rosecozy-clips.json); nothing paid. Waits on Tom's go on t-stdanim-rosecozy-go and on the Cozy idle anchor art/raw/stage/studio-rose-cozy-idle-grey.png, which was not in the zip. Then run each clip once, log under std_rose_cozy, inspect every frame, matte the passes, bake and wire like stdanim2c. Tom's own keyframes (t-stdanim-keys) are still not uploaded.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25380,9 +25380,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim2f: Tom's Frequent Flier and Star Baker 26 raw H3 Max bridges made once each, no Bria"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part stdanim3a: Rose Cozy keyframes and clip inputs prepared for $0.00, runb prompt fixed for future characters. Tom (08:59): 'Do this in one prep pass ($0.00 spent)... quote the exact fal.ai cost... spend $0.00 until I tap go.'"
     }
    ],
-   "after": "t-stdanim-ffsb-qa"
+   "after": "t-stdanim-rosecozy-go"
   },
   {
    "id": "t-lwh-qa2",
@@ -27299,6 +27303,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-rosecozy-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "std-shared",
+   "title": "Rose Cozy standard clips: go for 15 clips and mattes, $5.68?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-stdanim2"
+   ],
+   "next": "Rose Cozy's 12 standard keyframes are prepped (claude/studio/std-rose-cozy-keyframes-prep.md, sheet claude/studio/std-rose-cozy-keyframes-sheet.jpg) and 15 clip inputs are written (claude/studio/std-rosecozy-clips.json, Give uses the far arm palm up with the near arm hanging). Cost on fal: H3 Max 768P $0.08 a second for 25.8 s = $2.06, plus Bria matting $0.14 a second = $3.61, total $5.68 (worst case about $7.15 if clips run 0.7 s long). Nothing is spent until you tap. One thing is missing: the Cozy idle picture studio-rose-cozy-idle-grey.png was not in the zip. Attach it in the next conversation before or with your tap. Tap one answer. This unblocks c-stdanim2.",
+   "choices": [
+    "GO: run all 15 clips once and matte the passes, up to $5.75 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs each clip once, logs every row under std_rose_cozy, checks the real frames, mattes only the clips that pass, then bakes and wires them.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by stdanim3a (card c-stdanim2)."
+    }
+   ]
   }
  ],
  "sessions": [
