@@ -31388,6 +31388,29 @@
      "t": "Made by gspkf1."
     }
    ]
+  },
+  {
+   "id": "b-board-gspkf1",
+   "tag": "board-gspkf1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Grace's Good-Scrunchie Pirouette keyframes stopped at the 6 px alignment limit, nothing spent, waiting on Tom",
+   "next": "Done: Grace's Good-Scrunchie Pirouette keyframes stopped at the 6 px alignment limit, nothing spent, waiting on Tom",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-gspkf1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -35330,8 +35353,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "27361c03df588d54e05ed9328e4c580cec44bbad",
- "synced_at": "2026-12-11T19:32:05+00:00",
+ "synced": "ca6e6d55ab1d903d44d24868b38e9eff46d66b40",
+ "synced_at": "2026-12-11T19:33:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
