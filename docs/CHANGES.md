@@ -1,3 +1,7 @@
+## gracekf4b (2026-12-10): Grace's Glitter-Brush Flick bridges held at Tom's word, waiting for the Craft Artist standing picture, nothing spent
+
+Card c-gracekf4. Tom (23:14) held t-gbfbridge-go: the standing picture is the base outfit, Craft Artist wears the apron. His studio-grace-artist-idle-grey.jpeg did not arrive in the chat, so nothing was prepped. Board only; no game file changed.
+
 ## boppybrief1 (2026-12-10): Boppy's keyframe brief for all 18 battle moves, and his grey anchor picture
 
 Card c-boppybrief1; new Tom card t-keyframes-boppy, new Claude card c-boppykf1. Tom (12-10 22:52): Boppy's keyframe brief made the same way as Grace's, Rose's, Deedee's, TNB's, Olivia's and Nara's, only for the moves that still need making, plus his grey anchor from his idle video. No game file changed, so the full test was skipped under the Battle Guide rule. Nothing spent.
