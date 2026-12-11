@@ -32851,7 +32851,7 @@
    "id": "c-rosekf20",
    "tag": "rosekf20",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -32873,6 +32873,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf20: matte (6 requests, $0.1491 of the $0.18 cap), bake (rose_lbp_in, bop, helda, holda, heldb and the heart picture), wire (tools/polish/lbp_wire.py), old rose_lamby_bop build and rose-pretzel job purged, lbp_test.py passes, recorded at 951x648 (3 rounds of free position fixes). Spoken line unbaked. Notes claude/studio/lbp-bake-notes.md."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf20: Rose's Lamby Bop matted once each ($0.1491), baked, wired (4.0 s) on Tom's keyframes, old build purged, recorded, waiting on Tom's watch"
     }
    ],
    "prompt": {
@@ -32887,7 +32891,8 @@
    "chat": {
     "url": "none in context",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "lane": "claude",
@@ -37548,8 +37553,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "f6c712b0fb58f565255d9cb06a31b61b4f5de2af",
- "synced_at": "2026-12-11T20:44:31+00:00",
+ "synced": "150e5029aea2e21d2b82c12a75c11529d2ce91ee",
+ "synced_at": "2026-12-11T20:45:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
