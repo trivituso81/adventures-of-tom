@@ -25289,15 +25289,14 @@
    "id": "c-stdanim2",
    "tag": "stdanim2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
    "next": "Waits on Tom's 10 keyframes (t-stdanim-keys). Then: check them for free, quote the 13 clips and cut-outs (about $4.93) on a Tom go card, run them after his go, check every frame, bake, wire. Tom skips victory and level up (he has both).",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [],
    "prompt": {
     "what": "Check Tom's 12 standard keyframes, quote and (after his go) make the 15 standard clips and cut-outs, bake and wire them.",
@@ -25312,6 +25311,10 @@
     {
      "d": "2026-12-10",
      "t": "Made by stdanim1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -29680,8 +29683,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "d20380f4ad4d002015f47c892a533581335970da",
- "synced_at": "2026-12-11T08:25:17+00:00",
+ "synced": "e518f92a3b875337b04bf762f54bf49d056c085e",
+ "synced_at": "2026-12-11T08:33:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
