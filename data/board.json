@@ -26978,7 +26978,7 @@
    "title": "Sticker-Book Bomb: spend $0.32 on 4 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Do not tap Go until you have OKed the corrected sheet sent in chat (claude/studio/scb-keyframes-sheet.jpg, order gca-idle, scb-A, scb-B, scb-C, scb-Copen). The first filing swapped scb-A and scb-C; fixed in scbkf1b. Files: art/raw/keyframes/grace-craft-artist/scb-A.png (open book at chest), scb-B.png (open book thrust forward), scb-C.png (closed book, pink star), scb-Copen.png, scb-prop-googly.png, scb-prop-star.png. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at $0.0736 and bridge 4 at $0.096 = $0.3168 (worst case $0.5408). Nothing is spent until you tap Go. Claude's card c-scbkf2 (Grace Sticker-Book Bomb bridges and wiring) waits on this card. Plan: claude/studio/scb-bridges-plan.md.",
@@ -27011,15 +27011,21 @@
     {
      "d": "2026-12-11",
      "t": "Corrected by scbkf1b; still not run. Waiting for Tom's OK of the corrected sheet."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: Go. Four bridges run once each by c-scbkf2; $0.35 booked."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Go: 4 bridges, up to $0.55 (Recommended)",
+   "note": "Tom (12-11 08:50): OK, release the hold and run; stop on any book pop-in or drop with zero extra seeds and no Bria spend until he audits the four raw clips."
   },
   {
    "id": "c-scbkf2",
    "tag": "scbkf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Bomb (scb) bridges and wiring",
@@ -27027,8 +27033,8 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Starts when Tom taps Go on t-scbbridge-go (Sticker-Book Bomb: spend $0.32 on 4 bridges?). Runs the four scb bridges once each and sends the raw clips for his look; no matte yet.",
-   "after": "nothing for Tom: end",
+   "next": "Shipped as scbkf2: four bridges made once each ($0.35 booked), raw clips kept, no matte. Tom looks at them on t-scbbridge-look.",
+   "after": "t-scbbridge-look",
    "prompt": {
     "what": "Takes Grace's Sticker-Book Collage Bomb (scb, Skill 3) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -27041,7 +27047,18 @@
    "chat": {
     "url": "",
     "opening": "created by c-scbkf1"
-   }
+   },
+   "done": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started on Tom's Go (12-11 08:50). Ran scb1 to scb4 once each at seed 1; no book pop-in, drop or second book on the contact sheets; full-frame margins kept (scb-B book left edge x 43 of 768). Spend $0.35. No Bria."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as scbkf2: Sticker-Book Bomb raw bridge clips made, nothing matted"
+    }
+   ]
   },
   {
    "id": "t-ovsb3t3-look",
@@ -27161,6 +27178,52 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-scbbridge-look",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Look at the four Sticker-Book Bomb bridge clips (raw, not matted)",
+   "next": "Open the four clips in art/raw/clips on main: scb-bridge1-stand-A-t1.mp4 (standing to open book), scb-bridge2-A-B-t1.mp4 (book thrust out), scb-bridge3-B-C-t1.mp4 (book snaps shut to chest), scb-bridge4-C-stand-t1.mp4 (book behind her back to standing). Claude sent them in chat with a contact sheet each. Look at: does the book ever pop in, drop in or double, do her hands do what the name says, does she end on the right picture. Tap All good to have Claude quote the Bria matte for the four clips (nothing is spent before you OK the quote), or Something is wrong and say which bridge and what you saw.",
+   "blocks": [
+    "c-scbkf3"
+   ],
+   "thread": "anim-grace-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by scbkf2."
+    }
+   ]
+  },
+  {
+   "id": "c-scbkf3",
+   "tag": "scbkf3",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Sticker-Book Bomb (scb): quote the matte, then wire",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Starts after Tom's look at the four raw bridge clips (t-scbbridge-look). Quotes the Bria matte for the four clips, waits for his paste, then mattes and wires.",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Takes Grace's Sticker-Book Collage Bomb (scb) from the raw bridge clips to matted, wired parts after Tom's look.",
+    "before": [
+     "On t-scbbridge-look tap All good, or Something is wrong."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are known from the gbf and ovs moves)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Sticker-Book Collage Bomb (scb) has four raw bridge clips in art/raw/clips (scb-bridge1-stand-A-t1.mp4 to scb-bridge4-C-stand-t1.mp4), made once each in scbkf2; read claude/studio/scb-bridges-plan.md and scb-bridges.json, CLAUDE.md (The Animation Studio, Pictures on fal) and claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern). Your first push is the commit board: start c-scbkf3. Quote the Bria matte for the four clips at the full 720x1280 frame (scb-B's book reaches x 44, never crop), send Tom the price and wait for his paste before any matte spend; then matte, check, wire the move, and book each cost with python3 tools/polish/spend.py add sticker_book_collage_bomb. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
