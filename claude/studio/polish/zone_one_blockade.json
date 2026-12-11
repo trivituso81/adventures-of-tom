@@ -390,6 +390,136 @@
      "fix": "Pop the Clobber number on the contact frame (0.40 s) in the later moment, and add a painted dust burst under the tan bag at 2.35 s."
     }
    ]
+  },
+  {
+   "round": 4,
+   "when": "2026-12-10 20:16",
+   "changed": "bbshrug1: Tom's shrug video (cut out, baked) replaces the idle stand-in, with the mouth swap on the line",
+   "saw": "A man in a navy shirt standing with his family gives a sheepish palms-up shrug and, as he talks, a blue duffel, a red suitcase, a grey roller and a big tan duffel drop from the sky into a stacked wall of luggage between his family and a blue fish monster, with a camera push on the last bag, then he drops into a fists-up stance. Tom poses: standing sheepish smile; palms-up shrug; wincing grimace over wall; fists-up guard stance.",
+   "scores": {
+    "L1": 7,
+    "L2": 7,
+    "L3": 6,
+    "L4": 5,
+    "L5": 6,
+    "L6": 5,
+    "L7": 7,
+    "L8": 7,
+    "L9": 8,
+    "L10": 7,
+    "L11": 6,
+    "L12": 5,
+    "L13": 7
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "round 4 of 4 is used up and L3, L4, L5, L6, L11, L12 is still under the bar. Stop and say why.",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.51,
+     "why": "Bags fall in turn into a stacked wall between Tom and the fish monster while he shrugs palms up; a stranger would say a man shrugs and luggage piles up as a barrier. The tan weekender, red suitcase and roller read as real luggage.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Setup is the sheepish shrug and three bags; payoff is the tan weekender slamming on top with the camera pushed in and Tom wincing with teeth showing. About 2 s of hold follows with nothing competing.",
+     "fix": ""
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.74,
+     "why": "Duffel lands about 1.2 s and red suitcase about 1.5 s, but the grey roller is still hanging in the air at 1.74 s and lands near 2.0 s, later than the 1.8 s on the sheet. The move ends on a snap to a different pose at 4.5 s, so the last 0.5 s does not settle.",
+     "fix": "Land the roller on 1.8 s and make the closing pose arrive by 4.2 s."
+    },
+    {
+     "id": "L4",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Mouth is open with teeth at 2.35 s and closed by 3.27 s, which fits the line, but at 0.74 s and 1.01 s the mouth is barely different, so the first words are not clearly mouthed. In the later counter the mouth is shut in a fists-up guard stance at 1.8 s with no visible talking, so 'See? This is why I pack extra' is not shown.",
+     "fix": "Make the counter use the standing-pose face pair and swap the mouth across the whole line; open the mouth visibly on 'I may'."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Brows pinched up, a lopsided guilty smile and teeth at 2.35 s read warmly and are not cartoonish. In the counter at 1.8 s his eyes are shut or half-closed and the face is flat, which E55 forbids and does not read as the smirk the beat sheet wanted.",
+     "fix": "Use the open-eyed warm pair for the counter, with one brow up and a small closed smile at the end."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.74,
+     "why": "The shrug is weak: shoulders barely rise and only the palms turn out, so it reads as a relaxed stance rather than a sheepish shrug. The end pose at 4.51 s is a fists-up fighting stance, and the counter holds that stance, not the standing chin-up pose the sheet asks for.",
+     "fix": "Raise the shoulders clearly in the shrug and end on the standing idle, using the standing pose for the counter."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Bags are 117 to 175 px tall against a 233 px Tom and read easily; the wall reaches about his shoulder, a little under his eyes. They are big enough but not comically so.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Bags stand on the ground left of Grace, overlapping like a real pile with the tan one resting on the duffel and the roller tucked against the red case. There is a visible gap between the wall and the family, and the roller briefly tilts at 1.74 s. In the later moment the tan bag flies all the way to the monster, hits at 0.8 s, then returns to the top of the wall.",
+     "fix": ""
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "The wall stands left of Grace, covers no one and no hand, and is drawn clean in front of the grass.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.01,
+     "why": "Bags enter from above the screen and are cut by the top edge for about 0.1 s each, and the duffel passes behind the turn bar for 0.23 s. All four bags are whole and clear once landed, and they stay.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.35,
+     "why": "Bags are painted and share one look, but they sit on the grass with no contact shadow, so they look pasted on. The BLOCKADE tag is a small pill on the move but a yellow plate in the later moment, and the damage number is plain blue lettering.",
+     "fix": "Add a soft ground shadow under each bag and use the same pill style for BLOCKADE in both moments."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.26,
+     "why": "Tom is standing relaxed at 4.26 s and in a fists-up stance at 4.51 s, a visible pose snap, and he never turns or runs home, so the sheet's run-home beat is not shown. He starts the move in a different standing pose from the one he ends in.",
+     "fix": "Return to the same standing pose Tom starts in, with a smooth join, not the fists-up stance."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.51,
+     "why": "The camera pushes in on the finished wall at 2.35 s and the later thump has a bright glow, a 22 number and a knock-back on the monster. The three smaller bag landings have little weight and no painted burst of dust.",
+     "fix": ""
+    }
+   ]
   }
  ],
  "animatic": [

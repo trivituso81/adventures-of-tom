@@ -1,3 +1,7 @@
+## board-bbfix1 (2026-12-10): Baggage Blockade round 4 logged (STOP, lowest 5) and a free fix card opened
+
+Round 4 critic (separate agent): L3 6, L4 5, L5 6, L6 5, L11 6, L12 5, the rest 7 or 8. Card c-bbfix1 covers the free fixes; no fal spend.
+
 ## gracekf1r (2026-12-10): NeeDoh Stretch Pass staging polish: small sparkles instead of full-screen flashes, bigger higher ball, squish and rings at the landing, tighter tail
 
 Tom (12-10 20:08): hold approval, spend $0, fix four staging issues from the film. Free, game-drawn only. (1) The 0.44 s and 1.72 s full-screen flashes are painted `detonation-pops` sparkles at her hands (anchor `hands_a` new, `ballhand`). (2) The ball is 0.30 of Grace's height (was 0.22) and the arc is 150 (was 110; the schema's arc limit went from 120 to 200). (3) At 2.27 s a `pop` of the ball with the new `squish: true` (engine/b3-stage.js, schema, flattens on its foot, springs tall, settles), a teal and a gold `racket-rings` paint step round the ally, the glow is teal and 0.45 s. (4) Bridge 4 (lower) starts at 3.25 s, so the move runs 4.65 s (was 5.0). Recorded at 951 x 648, 4.67 s on screen, 51 frames a second. Tests: studiomove_test needoh_stretch_pass, kit_test, smoke. No fal or Bria spend; the line is still unbaked (speech synthesis).

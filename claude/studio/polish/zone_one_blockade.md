@@ -16,6 +16,7 @@ The critique loop (section 5): every line, on the move as it plays in the game.
 | 1 | 2026-12-05 15:47 | the first animatic's staging (the wall at its first place) made real in data/moves, rev 6 | 6 | 4 | 4 | 2 | 2 | 3 | 7 | 3 | 7 | 7 | 4 | 5 | 5 | 2 | STOP |
 | 2 | 2026-12-05 17:07 | Reel setup and two free fixes: the recorder plays Tom's reel loadout (his Ranks and Forks, so the status is zone_one_fa as in the reel), a lasting thing now matches its status's Fork ids so the bags draw, and the short step forward is a slide (approach slide) instead of the run (rules E37, E48) | 5 | 4 | 4 | 2 | 2 | 2 | 8 | 4 | 4 | 5 | 3 | 4 | 4 | 2 | STOP |
 | 3 | 2026-12-05 19:26 | the red suitcase made whole in place of the HEAVY roller; the counter draws its own painted thump when the bag lands (no code ball, no square burst) | 5 | 4 | 5 | 2 | 3 | 2 | 6 | 5 | 7 | 6 | 7 | 4 | 6 | 2 | STOP |
+| 4 | 2026-12-10 20:16 | bbshrug1: Tom's shrug video (cut out, baked) replaces the idle stand-in, with the mouth swap on the line | 7 | 7 | 6 | 5 | 6 | 5 | 7 | 7 | 8 | 7 | 6 | 5 | 7 | 5 | STOP |
 
 
 ## Animatic 1 (2026-12-05 15:34): FIX
@@ -107,3 +108,18 @@ The critic saw: Tom slides one short step left until he stands right in front of
 | L13 Impact and feel | 6 | 951x648-big-later-strip-2.jpg at 0.83 s | At the payoff (2.35 s) the camera pushes in and shakes, which gives the landing weight, but the bag shows no squash and nothing painted hits the grass. In the later moment a painted glow burst appears where the bag hits the fish at 0.40 s, but the 22 appears small at 0.83 s and large only at 1.00 s, after the bag has left, so the number lags the hit. | Pop the Clobber number on the contact frame (0.40 s) in the later moment, and add a painted dust burst under the tan bag at 2.35 s. |
 
 Stopped: stop-loss: L1, L2, L4, L6, L12 under the bar two rounds running with no gain (L1 5 then 5, L2 4 then 4, L4 2 then 2, L6 2 then 2, L12 4 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).
+
+## Round 4 (2026-12-10 20:16): STOP
+
+The critic saw: A man in a navy shirt standing with his family gives a sheepish palms-up shrug and, as he talks, a blue duffel, a red suitcase, a grey roller and a big tan duffel drop from the sky into a stacked wall of luggage between his family and a blue fish monster, with a camera push on the last bag, then he drops into a fists-up stance. Tom poses: standing sheepish smile; palms-up shrug; wincing grimace over wall; fists-up guard stance.
+
+| Line | Score | Frame | Why | Fix |
+|---|---|---|---|---|
+| L3 Timing | 6 | 951x648-big-strip-2.jpg at 1.74 s | Duffel lands about 1.2 s and red suitcase about 1.5 s, but the grey roller is still hanging in the air at 1.74 s and lands near 2.0 s, later than the 1.8 s on the sheet. The move ends on a snap to a different pose at 4.5 s, so the last 0.5 s does not settle. | Land the roller on 1.8 s and make the closing pose arrive by 4.2 s. |
+| L4 The line and the mouth | 5 | 951x648-big-sharp-4.jpg at 2.35 s | Mouth is open with teeth at 2.35 s and closed by 3.27 s, which fits the line, but at 0.74 s and 1.01 s the mouth is barely different, so the first words are not clearly mouthed. In the later counter the mouth is shut in a fists-up guard stance at 1.8 s with no visible talking, so 'See? This is why I pack extra' is not shown. | Make the counter use the standing-pose face pair and swap the mouth across the whole line; open the mouth visibly on 'I may'. |
+| L5 The face | 6 | 951x648-big-sharp-4.jpg at 2.35 s | Brows pinched up, a lopsided guilty smile and teeth at 2.35 s read warmly and are not cartoonish. In the counter at 1.8 s his eyes are shut or half-closed and the face is flat, which E55 forbids and does not read as the smirk the beat sheet wanted. | Use the open-eyed warm pair for the counter, with one brow up and a small closed smile at the end. |
+| L6 The body | 5 | 951x648-big-strip-1.jpg at 0.74 s | The shrug is weak: shoulders barely rise and only the palms turn out, so it reads as a relaxed stance rather than a sheepish shrug. The end pose at 4.51 s is a fists-up fighting stance, and the counter holds that stance, not the standing chin-up pose the sheet asks for. | Raise the shoulders clearly in the shrug and end on the standing idle, using the standing pose for the counter. |
+| L11 Painted, finished look | 6 | 951x648-big-sharp-4.jpg at 2.35 s | Bags are painted and share one look, but they sit on the grass with no contact shadow, so they look pasted on. The BLOCKADE tag is a small pill on the move but a yellow plate in the later moment, and the damage number is plain blue lettering. | Add a soft ground shadow under each bag and use the same pill style for BLOCKADE in both moments. |
+| L12 Motion and joins | 5 | 951x648-big-strip-5.jpg at 4.26 s | Tom is standing relaxed at 4.26 s and in a fists-up stance at 4.51 s, a visible pose snap, and he never turns or runs home, so the sheet's run-home beat is not shown. He starts the move in a different standing pose from the one he ends in. | Return to the same standing pose Tom starts in, with a smooth join, not the fists-up stance. |
+
+Stopped: round 4 of 4 is used up and L3, L4, L5, L6, L11, L12 is still under the bar. Stop and say why.
