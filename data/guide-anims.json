@@ -5277,6 +5277,85 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_ovs_reach",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "draw",
+     "clip": "grace_ovs_draw",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdb",
+     "clip": "grace_ovs_holdb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "close",
+     "clip": "grace_ovs_close",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "grace_ovs_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_ovs_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "grace/ovs_wave",
+     "name": "the screech sound wave",
+     "entry": "stage-grace-ovs_wave",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -5289,7 +5368,7 @@
     "flavor": [
      "racket"
     ],
-    "shape": "cast",
+    "shape": "",
     "target": "every monster",
     "does": "Racket hit on every monster. Each one it hits has 20% less Attack for 2 turns. It sets off Dazzled. (1 hit)",
     "listRow": {

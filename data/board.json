@@ -26813,8 +26813,8 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Tom approved t3 and the matte (up to $0.26). Matting, baking and wiring Violin Screech.",
+   "after": "t-ovssignoff",
+   "next": "Matted, baked and wired. Tom signs off the wired move on t-ovssignoff.",
    "prompt": {
     "what": "Takes Grace's Open-String Violin Screech (ovs) from QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
     "before": [
@@ -26828,6 +26828,10 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-ovskf3. Tom (08:56): t3 is OK: matte all four, up to $0.26. Use bridges 1, 2, 4 (t1) and 3 (t3). Hold the mouth swap through the end of the 4.4 s voice line and play bridge 4 from 4.4 to 5.0 s if needed."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ovskf3: Bria matte of the four bridges (t1, t1, t3, t1) and four stills ($0.2553 list), baked six clips and the sound wave prop, wired five seconds with the C/Copen mouth held to 4.4 s; move test, two real-fight recordings at 951x648 and smoke passed."
     }
    ]
   },
@@ -27347,6 +27351,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-ovssignoff",
+   "title": "Violin Screech: sign off the wired move?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "queued",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Open BATTLE LAB > SOLO > Grace and play Open-String Violin Screech (or the two 951x648 recordings in the chat). You should see Grace pull the bow across the violin, a pink sound wave roll out over the monsters from about 0.8 s, the hit at 1.5 s with rings and a gold burst, her mouth open on 'I've only had six lessons, okay?' from 2.8 s to 4.4 s, then she lowers the violin by 5.0 s. Known: the line has no recorded take, so the mouth follows hand-set windows (synth speech plays). Claude's card c-ovskf3 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude purges the old body clip, job and prompts, and marks the move finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [
+    "c-ovskf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by ovskf3."
+    }
+   ]
   }
  ],
  "sessions": [

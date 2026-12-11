@@ -117,6 +117,15 @@ MOVES = {
         'clips': [('grace_sst_reach', 22, 917), ('grace_sst_snip', 52, 2167), ('grace_sst_close', 22, 917), ('grace_sst_held', 2, 83), ('grace_sst_lower', 22, 917)],
         'lip': ['grace_sst_held'], 'idle_loop': True,
     },
+    'open_string_violin_screech': {   # ovskf3: Grace's Open-String Violin Screech (Craft Artist Skill 2, 5.0 s), Tom's keyframe bridges ovs1, ovs2, ovs4 (t1) and ovs3 (t3), the stills ovs-B, ovs-C, ovs-Copen; the sound wave is game-drawn (rolls 0.8 to 2.2 s), the line is said from 2.8 s and C is held through 4.4 s so she never speaks with a closed mouth
+        'file': 'move-open-string-violin-screech.json', 'sec': 5.0, 'who': 'grace', 'idle': 'grace_ca_idle', 'line': ('open_strings', "I've only had six lessons, okay?", 2.8),
+        'order': [('reach', 'grace_ovs_reach'), ('draw', 'grace_ovs_draw'), ('holdb', 'grace_ovs_holdb'), ('close', 'grace_ovs_close'), ('talk', 'grace_ovs_held'), ('lower', 'grace_ovs_lower')],
+        'starts': [('ovs reach', 0.0), ('ovs draw', 0.7), ('ovs holdb', 1.2), ('ovs close', 2.2), ('ovs held', 2.7), ('ovs lower', 4.4)],
+        'hits': [1.5], 'flashes': [], 'stepouts': [], 'fly': [],
+        'seams': [('reach end to the draw start', 'grace_ovs_reach', -1, 'grace_ovs_draw', 0), ('draw end to the B hold', 'grace_ovs_draw', -1, 'grace_ovs_holdb', 0), ('the B hold to the close start', 'grace_ovs_holdb', -1, 'grace_ovs_close', 0), ('close end to the held C', 'grace_ovs_close', -1, 'grace_ovs_held', 0), ('held C to the lower start', 'grace_ovs_held', 0, 'grace_ovs_lower', 0)],
+        'clips': [('grace_ovs_reach', 22, 917), ('grace_ovs_draw', 22, 917), ('grace_ovs_holdb', 12, 500), ('grace_ovs_close', 22, 917), ('grace_ovs_held', 2, 83), ('grace_ovs_lower', 22, 917)],
+        'lip': ['grace_ovs_held'], 'idle_loop': True,
+    },
     'giant_bubble_gum_pop': {   # rosekf1f: Rose's Giant Bubble-Gum POP! (Candy Crusher Skill 1, 5.0 s), Tom's keyframe bridges gbp1 to gbp4 (still tails cut) and the stills gbp-C, gbp-Copen; A and B are held as 4 and 14 copies of a bridge's last picture (a pad stops at 0.5 s)
         'file': 'move-giant-bubble-gum-pop.json', 'sec': 5.0, 'who': 'rose', 'idle': 'rose_idle', 'line': ('giant_bubble_gum_pop', 'It was just ONE piece!', 3.5),
         'order': [('b1', 'rose_gbp_b1'), ('holda', 'rose_gbp_holda'), ('b2', 'rose_gbp_b2'), ('holdb', 'rose_gbp_holdb'), ('b3', 'rose_gbp_b3'), ('talk', 'rose_gbp_held'), ('b4', 'rose_gbp_b4')],
@@ -227,7 +236,7 @@ for lab, a, ia, b, ib in M['seams'] + ([] if M.get('end_flash') or M.get('idle_l
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('S6 index.html loads the clips', all(('data/clips/%s.js' % c) in idx for c in CL))
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
-check("S6 the line is Tom's in data/lines.js (%s)" % kind, "%s:['%s']" % (kind, text) in lines)
+check("S6 the line is Tom's in data/lines.js (%s)" % kind, "%s:['%s']" % (kind, text) in lines or '%s:["%s"]' % (kind, text) in lines)   # ovskf3: a line with an apostrophe is double quoted
 check('S6 no animatic stand-in is left (no pose/ object or step)', not any(k.startswith('pose/') for k in objs) and not any(str(s.get('asset', '')).startswith('pose/') for s in steps))
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js')

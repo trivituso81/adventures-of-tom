@@ -2329,6 +2329,46 @@
    "what": "bridges scb1 to scb4, one pass each, delivered 0.92+0.92+0.92+1.62 s at 0.08/s (list; bridge 4 came back 0.4 s over)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 4
+  },
+  {
+   "at": "2026-12-11T16:57Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.05,
+   "what": "Bria video matte ovs bridge 1 (0.917 s at list 0.05/s, v3; req 01a26609-9774-7810-a607-fe6028eb734f), Tom 12-11 08:56 GO up to 0.26",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:57Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.05,
+   "what": "Bria video matte ovs bridge 2 (req 01a26609-9774-7003-9d60-e1175d4de51f)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:57Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.05,
+   "what": "Bria video matte ovs bridge 3 t3 (req 01a26609-9772-76a1-9073-03290a4a4567)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:57Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.05,
+   "what": "Bria video matte ovs bridge 4 (req 01a26609-9772-76a1-9073-031f8be3d1cd)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:57Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.07,
+   "what": "Bria still cut-outs ovs-A, B, C, Copen (4 x 0.018, one pass each)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 4
   }
  ]
 }
