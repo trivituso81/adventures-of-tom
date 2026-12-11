@@ -33130,7 +33130,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress (gspkf3): quoting the Bria matte for gsp1, gsp2 and gsp3 (trims decided from the frames), then stopping for Tom's GO. Nothing paid.",
+   "next": "Matte quoted, nothing paid (gspkf3): clips only $0.1708 (gsp1 14 frames $0.0292, gsp2 33 frames $0.0688, gsp3 35 frames $0.0729), plus 4 stills $0.072 = $0.2428, cap $0.33; claude/studio/gsp-matte-quote.md. gsp3 keeps its blink (ending at frame 22 or 23 would end on a tilted-up head or closed eyes); the gsp2 wind-up has no dead frames, so only tails are cut. Waits on Tom's GO (t-gspmatte-go). Then: c-gspkf4 mattes once each, bakes, wires Grace's fourth Stage Performer skill, records, and stops for his watch.",
    "prompt": {
     "what": "Quotes the Bria matte for Grace's Good-Scrunchie Pirouette bridges and stills after Tom's QA, and stops for his GO.",
     "before": [
@@ -33148,8 +33148,17 @@
     {
      "d": "2026-12-11",
      "t": "Started by gspkf3: Tom (12:24) passed all three bridges (t-gspbridge-qa All good, no retries) and asked for the Bria matte quote with exact per-clip and total cost, stopping for GO before any spend. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gspkf3: Bria matte quoted, nothing paid. Rates from fal get_pricing ($0.05 a second video, $0.018 a picture; fal estimate_cost does not cover the video endpoint). Trims from measured motion: gsp1 frames 1 to 14 of 22 (0.583 s, $0.0292), gsp2 frames 1 to 33 of 39 (1.375 s, $0.0688), gsp3 frames 1 to 35 of 39 (1.458 s, $0.0729); clips $0.1708, stills gsp-A, gsp-Aopen, gsp-B, gsp-Bopen $0.072, total $0.2428, cap $0.33. Tom's gsp3 question answered by measurement: a cut at frame 22 ends with the head still tilted up and smiling, frame 23 has closed eyes, and the head and face return to the standing pose during the blink, so the full blink is kept and only the dead tail is cut. gsp2 has no dead wind-up (real motion from frame 1); 1.2x would need about 4 wind-up pictures out, left to the free bake step. $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gspkf3: Grace's Good-Scrunchie Pirouette Bria matte quoted at $0.2428, nothing paid, waiting on Tom's GO"
     }
-   ]
+   ],
+   "after": "t-gspmatte-go"
   },
   {
    "id": "b-board-gspspend",
@@ -33426,6 +33435,67 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-gspmatte-go",
+   "title": "Good-Scrunchie Pirouette: spend $0.24 on the matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Exact list-rate quote (Bria v3 video matte $0.05 a second, Bria still cutout $0.018 a picture; fal gives no estimate for the video endpoint, so the video lines are rate times frame count at 24 fps). gsp1 14 frames (0.583 s) $0.0292; gsp2 33 frames (1.375 s) $0.0688; gsp3 35 frames (1.458 s) $0.0729; clips $0.1708. Four stills (gsp-A, gsp-Aopen, gsp-B, gsp-Bopen) $0.072. Total $0.2428, one pass each, cap $0.33 (covers the endpoint rounding each clip up to whole seconds). Clips only, no stills: $0.1708, cap $0.25. Whole clips untrimmed would be $0.2083. Trims are tails only: gsp2's wind-up has no dead frames, and gsp3 keeps its blink because ending at frame 22 leaves her head tilted up and frame 23 has closed eyes (details and measurements in claude/studio/gsp-matte-quote.md). Nothing is spent until you tap Go. Claude's card c-gspkf4 waits on this card.",
+   "choices": [
+    "Go: matte 3 clips and 4 stills, up to $0.33 (Recommended)",
+    "Go: matte the 3 clips only, up to $0.25",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude cuts the trims, mattes once each, bakes, wires Grace's fourth Stage Performer skill and sends you the move to watch.",
+    "Claude mattes only the clips; the stills for the mouth swaps wait for another quote.",
+    "Nothing is spent. Claude reads your note and changes the quote first."
+   ],
+   "blocks": [
+    "c-gspkf4"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gspkf3."
+    }
+   ]
+  },
+  {
+   "id": "c-gspkf4",
+   "tag": "gspkf4",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace gsp: matte once, bake and wire Pirouette",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Starts after Tom's GO on t-gspmatte-go. Mattes the trimmed clips and stills once each, bakes, wires Grace's Good-Scrunchie Pirouette, records, and stops for his watch.",
+   "prompt": {
+    "what": "Takes Grace's Good-Scrunchie Pirouette (gsp, Stage Performer Skill 4) from the matte quote to a wired move Tom can watch, after his GO.",
+    "before": [
+     "Tap Go on t-gspmatte-go (up to $0.33 with the stills, $0.25 clips only), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/gsp-matte-quote.md and the fil, tts and scb runs, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, A move is a timeline of parts, The parts flow, Pictures on fal), claude/animation-studio.md, claude/studio/polish-loop.md, card t-gspmatte-go (Tom's answer and note) and card c-gspkf4 in data/board.json, then claude/studio/gsp-matte-quote.md, gsp-bridges-run1.md, gsp-bridges.json and gsp-keyframes-prep.md, and claude/studio/fil-matte-run1.md as the precedent for the run. Your first push is the commit board: start c-gspkf4. Only if Tom's answer is a Go: cut the three raw bridges to the frames in the quote (gsp1 frames 1 to 14, gsp2 1 to 33, gsp3 1 to 35, frame-accurate, files art/raw/clips/gsp-bridge1-stand-A-t1-trim.mp4, gsp-bridge2-A-B-t1-trim.mp4, gsp-bridge3-B-stand-t1-trim.mp4), upload them to fal, run bria/video/background-removal/v3 once each (Transparent, webm_vp9, no audio, no crop) and, if Tom chose the stills, fal-ai/bria/background/remove once each on gsp-A, gsp-Aopen, gsp-B and gsp-Bopen in art/raw/keyframes/grace-stage-performer/; book every cost with python3 tools/polish/spend.py add good_scrunchie_pirouette ...; stay under Tom's cap; no retry and no second seed (a failed matte is reported, not re-run, unless it is a definite rejection with no charge). Check the mattes on magenta (no halo, scrunchie, shoes, ponytail and hands intact). Tom's bake notes (card t-gspbridge-qa): in gsp2 keep the spin as is and play it near 1.0x to 1.2x in its 1.0 s window by trimming wind-up only if the matted frames show dead pictures (the quote found none, so a speed of about 1.375x is the fallback; parts[].speed is free); gsp3 keeps its blink unless you can hide it with a free hold, and say what you chose. Then bake with tools/clip-bake and wire Grace's Good-Scrunchie Pirouette as an assembly in its own move file (never edit another move's file; the engine draws the golden Poise shimmer 2.9 to 5.4 s and her turn icon jumping forward at 5.4 to 5.6 s; the lines My good scrunchie. at 0.7 s for 1.1 s and Never fails. at 3.4 s for 0.9 s are already in data/lines.js or are added there with their say steps, and no voice is generated or baked), run python3 -I tools/movebench/assembly_test.py and the move's own checks, record the move in the ledger of claude/animation-studio.md, and stop for Tom's watch: add one Tom play card for it and the next Claude card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gspkf3. Waits on t-gspmatte-go."
+    }
+   ]
   }
  ],
  "sessions": [
