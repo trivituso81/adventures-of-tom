@@ -36,10 +36,11 @@ LIPS = [12.8, 56.6]; RADIUS = 19.0
 steps = [
  {'at': 0.35, 'do': 'sfx', 'sfx': 'pickup'},
  {'at': 1.3, 'do': 'sfx', 'sfx': 'charge'},
- {'id': 'blow', 'at': 1.3, 'do': 'fly', 'asset': BUB, 'from': 'lips', 'to': 'bubble_big', 'dur': 1.2, 'arc': 0, 'grow': [0.06, 1.0]},
- {'id': 'float', 'at': 2.5, 'do': 'fly', 'asset': BUB, 'from': 'bubble_big', 'to': 'target', 'dur': POPAT - 2.5, 'arc': 8},
+ {'at': 1.3, 'do': 'sway', 'kind': 'bob', 'amp': 2.5, 'hz': 1.2, 'dur': 1.2, 'in': 0.2, 'out': 0.2},
+ {'id': 'blow', 'at': 1.3, 'do': 'fly', 'asset': BUB, 'from': 'lips', 'to': 'bubble_big', 'dur': 1.2, 'arc': 0, 'grow': [0.3, 1.0], 'flip': True},
+ {'id': 'float', 'at': 2.5, 'do': 'fly', 'asset': BUB, 'from': 'bubble_big', 'to': 'target', 'dur': POPAT - 2.5, 'arc': 8, 'flip': True},
  {'at': 2.5, 'do': 'sfx', 'sfx': 'whoosh'},
- {'id': 'hit', 'at': POPAT, 'do': 'pop', 'asset': POP, 'on': 'target', 'hold': 1.0, 'scale': 1.0},
+ {'id': 'hit', 'at': POPAT, 'do': 'pop', 'asset': POP, 'on': 'target', 'hold': 0.55, 'fade': 0.2, 'scale': 'target', 'grow': [0.55, 1.1]},
  {'at': POPAT, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'target', 'h': 0.9, 'dur': 0.4, 'dy': 10, 'tint': '#ff9fcb'},
  {'at': POPAT, 'do': 'sfx', 'sfx': 'splat'},
  {'at': POPAT, 'do': 'words', 'text': 'POP!', 'style': 'story', 'where': 'over:target', 'size': 2, 'color': '#ffc2dd', 'hold': 0.7},
@@ -48,6 +49,8 @@ steps = [
  {'at': POPAT, 'do': 'punch', 'zoom': 1.06, 'on': 'target', 'in': 0.05, 'hold': 0.12, 'out': 0.3},
  {'at': POPAT + 0.05, 'do': 'pop', 'asset': GOO, 'on': 'target_feet', 'under': True, 'hold': 1.75, 'fade': 0.4},
  {'at': 3.5, 'do': 'say', 'kind': 'giant_bubble_gum_pop'},
+ {'at': 3.5, 'do': 'words', 'text': 'It was just ONE piece!', 'style': 'story', 'where': 'over:self', 'dx': -95, 'dy': 30, 'size': 1, 'color': '#fff1cb', 'hold': 1.0},
+ {'at': 3.95, 'do': 'sway', 'kind': 'bob', 'amp': 1.5, 'hz': 3, 'dur': 0.3, 'in': 0.08, 'out': 0.12},
 ]
 objects = {
  BUB: {'name': 'the big pink bubble-gum bubble', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.456}, 'entry': 'stage-rose-gbp_bubble', 'words': "Tom's gbp-prop-bubble.png: one glossy pink bubble-gum bubble with a small knot"},

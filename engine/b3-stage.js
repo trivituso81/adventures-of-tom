@@ -174,6 +174,8 @@ function b3gKeysOf(name,ctx) {
   }
 }
 // Where a `words` sits: 'over:<anchor>' is above it, anything else is the anchor itself.
+// rosekf1g (Tom 12-10 23:02): `scale: 'target'` on a pop draws the picture larger on a bigger monster: the share of the first target's height to the mover's, halved, never under 1 or over 2.2.
+function b3gTargetScale(ctx) { const k=(b3gKeysOf('target',ctx)||[]).find(x=>b3gIsFoe(x)); return k?Math.max(1,Math.min(2.2,b3gH(k)/b3gH(ctx.src)*.5)):1; }
 function b3gWordsAt(where,ctx) {
   const m=/^over:(.+)$/.exec(where||'screen_center'),out=[];
   for(const p of b3gPts(m?m[1]:where,ctx)) out.push({x:p.x,y:m?(m[1]==='target'||m[1]==='attacker'||m[1]==='carrier'||m[1]==='each_ally'||m[1]==='family'||m[1]==='self'?p.y-b3gH(ctx.src)*(m[1]==='self'||m[1]==='each_ally'||m[1]==='family'?.6:.9):p.y-26):p.y});
@@ -299,7 +301,7 @@ function b3gDo(a,ctx0,t0) {
       for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage=a.react==='squash'&&a.sy?{t0:now,dur:a.dur||.14,kind:'squash',sy:a.sy,sx:a.sx||1,dy:a.dy||0}:{t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }   // icfinisher1: a squash may name its own shape (sy, sx: how flat and how wide at the hit; dy: pixels down) and springs back over dur
     case 'pop': {
       const pts=a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on,ctx),sz=k=>b3gSize(a.asset,R.assets[a.asset].size,ctx);
-      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0),dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale),grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,squish:a.squish===true,fadeOut:a.fade>0?a.fade:null}); break; }   // gracekf2e: `fade` (seconds, 0.05 to 1) is how long the picture fades out at the end of its stay (default 0.12)   // nspfix1: `squish: true` squashes the picture flat on its foot, springs it tall, then settles (a ball landing); cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
+      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0),dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale==='target'?b3gTargetScale(ctx):a.scale),grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,squish:a.squish===true,fadeOut:a.fade>0?a.fade:null}); break; }   // gracekf2e: `fade` (seconds, 0.05 to 1) is how long the picture fades out at the end of its stay (default 0.12)   // nspfix1: `squish: true` squashes the picture flat on its foot, springs it tall, then settles (a ball landing); cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
     case 'place': case 'hover': case 'surround': {   // movebench10: the three lasting actions as timed steps: the object stands in front of, floats over or closes around each one for `hold` seconds
       const asset=a.asset; if(!asset||!R.assets[asset]) break;
       const sz=b3gSize(asset,R.assets[asset].size,ctx);

@@ -3190,3 +3190,8 @@ Card c-battlefix1. Tom (12-05 22:07, landscape only): "if an enemy does not have
 - Baked seven parts from the mattes (`tools/clip-bake/gbp_bake.py`), three props, wired `giant_bubble_gum_pop` (`tools/polish/gbp_wire.py`, 5.0 s, bubble at her lips, pop held 1.0 s, goo, line from 3.5 s); added the line to `data/lines.js`; beat sheet is a draft in `claude/studio/beats/`.
 - Tests: studiomove_test and smoke pass (idle join is a NOTE: Rose's battle idle video is still the pink hoodie). unused_voice.py shows two items that are identical on clean main.
 - Polish loop stopped after round 2 (no gain): most lines 3 to 6 of 10 because Rose holds one pose after 0.7 s. Next step is Tom's decision on t-gbp-qa1.
+
+## rosekf1g (2026-12-10): Giant Bubble-Gum POP! four free fixes from Tom's 23:02 note
+
+- Tom (23:02): no remake, four zero-spend fixes. Bubble flipped so its stem meets her lips and grown from 30% at her lips, a 2.5% breath on Rose while she blows; the line "It was just ONE piece!" shown as storybook text beside Rose from 3.5 s with a small nod on ONE; the pop a 0.55 s burst that grows and scales to the monster's size (new `scale: 'target'` on a pop, `b3gTargetScale` in `engine/b3-stage.js`, allowed by `tools/movebench/schema.py`); the goo stays to the end of the move.
+- Critic round 4 (separate agent): 3 lines at 7, 10 lines at 5 to 6; stop-loss on two lines. Spent $0.00.

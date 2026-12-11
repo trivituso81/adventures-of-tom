@@ -22341,7 +22341,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "gbp: baked and wired as giant_bubble_gum_pop (rosekf1f). Polish loop STOPPED after round 2 (two rounds, no gain): scores r1 L1 6 L2 6 L3 5 L4 0 L5 4 L6 3 L7 4 L8 4 L9 5 L10 6 L11 6 L12 4 L13 7; r2 L1 6 L2 5 L3 5 L4 2 L5 3 L6 4 L7 4 L8 5 L9 6 L10 7 L11 6 L12 4 L13 6. Cause: the bridges move Rose only in the first ~0.7 s; after that she holds one pose, so body, face and line cannot score. Needs Tom's decision on t-gbp-qa1. Other Rose moves wait for their zips (t-keyframes-rose).",
+   "next": "gbp: four free fixes shipped (rosekf1g). Critic round 4: L1 7 L2 7 L3 6 L4 4 L5 5 L6 5 L7 5 L8 6 L9 7 L10 5 L11 5 L12 6 L13 6 (stop-loss on L11, L13). Remaining low lines need new body keyframes or a re-cut monster frame, not free wiring. Waits on Tom's t-gbp-qa2. Other Rose moves wait for their zips (t-keyframes-rose).",
    "prompt": {
     "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22407,12 +22407,16 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf1f: Rose's Giant Bubble-Gum POP! baked and wired; critic scores low, Tom decides next"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "rosekf1g: Tom's 4 free fixes applied, $0.00 spent; critic round 4 still under 7 on 10 of 13 lines. Needs Tom: t-gbp-qa2."
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-gbp-qa1"
+   "after": "t-gbp-qa2"
   },
   {
    "id": "c-tomanswers1",
@@ -24640,7 +24644,7 @@
   {
    "id": "t-gbp-qa1",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -24665,8 +24669,15 @@
     {
      "d": "2026-12-10",
      "t": "Added by rosekf1f (card c-rosekf1)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:02): \"Do NOT remake any gbp keyframes or bridges ($0.00 spend)... apply these 4 zero-spend fixes\". Done by rosekf1g; new card t-gbp-qa2."
     }
-   ]
+   ],
+   "note": "Tom (23:02): do NOT remake keyframes or bridges; apply four free fixes (bubble at the lips, speech text, 0.5 s pop, goo kept), re-record, critic, attach.",
+   "answer": "Change it: my note says how",
+   "done": "2026-12-10"
   },
   {
    "id": "c-gracekf4",
@@ -24781,6 +24792,37 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gbp-qa2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Giant Bubble-Gum POP!: fixes done, critic still low",
+   "next": "Watch the two recordings Claude sent in chat (951x648, big monster and three small). Your four free fixes are in: the bubble grows at her lips, the line shows as text on screen from 3.5 s, the pop is a 0.55 s burst scaled to the monster, the goo lasts to the end. Critic round 4: 3 lines at 7 (reads at a glance, joke lands, in front and behind), 10 lines at 5 to 6. What still scores low: Rose holds one pose while blowing, her face is tiny, the mouth swap is hard to see at this size, the bubble is about head size, and the monster's hit frame has rough edges. None of that is free wiring. Nothing is spent. Claude's card c-rosekf1 waits on this answer.",
+   "choices": [
+    "Accept as Move 1 first pass and go on to Rose's next move (Recommended)",
+    "Remake the body with a leaning blow keyframe (about $0.25, you approve first)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude marks gbp first pass and starts the next Rose move when its zip arrives.",
+    "Claude writes the keyframe brief and prices the bridge; nothing is spent until you say Go.",
+    "Claude reads your note and changes the plan."
+   ],
+   "blocks": [
+    "c-rosekf1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by rosekf1g (card c-rosekf1)."
+    }
+   ]
   }
  ],
  "sessions": [
