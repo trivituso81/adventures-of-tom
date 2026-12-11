@@ -2265,6 +2265,22 @@
    "what": "Bria still cut-out nts-Bopen (req 01a265d9-0d3d-7f21-a5d3-f9f30b59b78a) at list $0.018, one pass",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T16:28Z",
+   "move": "sneaky_nose_boop",
+   "usd": 0.07,
+   "what": "bridge snb1 stand to A, 0.92 s, seed 1, req 01a265ed-0199-7661-85de-b1476ede66b2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:28Z",
+   "move": "sneaky_nose_boop",
+   "usd": 0.07,
+   "what": "bridge snb2 A to B, 0.92 s, seed 1, req 01a265ed-019a-77a3-92eb-4e12a8252bc4",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

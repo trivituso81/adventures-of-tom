@@ -7,7 +7,7 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOT RUN (rosekf6, 2026-12-11). Waits for Tom's GO on t-snb-bridges-go. Bria matting is on hold until Tom has done raw bridge QA.",
+ "status": "RUN ONCE EACH (rosekf6b, 2026-12-11), raw clips wait for Tom's QA. Tom 08:25: GO up to $0.15 on the two bridges; Bria held at $0.00 until he approves both raw clips.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -48,7 +48,25 @@
     "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far arm lifts and bends at the elbow until the hand is in front of her at shoulder height, with one index finger pointing forward and the other fingers curled. The near arm lowers and hangs loose at her side. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her mouth stays closed and her eyes stay open. The motion ends with her held still in that pose.",
     "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/snb-A.png>"
-   }
+   },
+   "request_id": "01a265ed-0199-7661-85de-b1476ede66b2",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6039d/ywh7_1bpt6LpaKj44aXWb_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_row_all_frames": 1161,
+    "feet_x_range": [
+     376,
+     382
+    ],
+    "first_last_outline_overlap_vs_pictures": 0.95
+   },
+   "frames_seen": "Frames 0 to 1: hands together at her waist. Frames 2 to 5: eyes closed (4 frames) while the far arm swings forward low, hand at hip height. Frames 6 to 9: the hand rises to chest height and the index finger points UP (frames 7 to 9) before turning to point forward. Frames 10 to 21: held, finger forward at shoulder height, knees bent, mouth closed. The near arm hangs loose throughout."
   },
   {
    "name": "snb2-A-B",
@@ -71,7 +89,25 @@
     "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, the far arm raised in front of her at shoulder height with the elbow bent and one index finger pointing forward, and the near arm hanging loose at her side. The far arm extends straight forward at shoulder height until the elbow is straight, with the index finger pointing straight ahead. Her knees straighten a little and her upper body leans a little further forward. The near arm stays hanging loose at her side. Her feet stay flat on the ground. Her mouth stays closed and her eyes stay open. The motion ends with the arm held straight out.",
     "image_url": "<upload of art/raw/keyframes/rose-prankster/snb-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/snb-B.png>"
-   }
+   },
+   "request_id": "01a265ed-019a-77a3-92eb-4e12a8252bc4",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6039d/1g2M7RuHEWIMkYtRgUbEt_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_row_all_frames": 1161,
+    "feet_x_range": [
+     376,
+     382
+    ],
+    "first_last_outline_overlap_vs_pictures": 0.95
+   },
+   "frames_seen": "Frames 0 to 1: the A pose. Frames 2 to 7: the far arm lifts with the finger pointing UP beside her head (frames 3 to 5, hand at head height or above) and her eyes closed on frames 3 to 6. Frames 8 to 21: the arm is straight out forward at shoulder height with the finger pointing, held for 14 frames. The near arm hangs loose throughout."
   }
  ],
  "after_bridges": {
@@ -80,6 +116,15 @@
   "wiring": "Battle 3, 4.0 s: line 'Boop!' (key boop) from 1.8 s for 0.5 s with snb-B swapped to snb-Bopen; snb-prop-speedarrow.png drawn by the game, slid from the monster to Rose 2.0 to 2.4 s with a soft pink glow on her; the game slides Rose, still in snb-A, to the monster 0.6 to 1.5 s and home 2.9 to 3.4 s"
  },
  "spent": {
-  "usd": 0.0
+  "usd": 0.1472,
+  "ledger": "2 rows of $0.07 in claude/studio/fal-spend.json (the ledger rounds each row to cents, so it shows $0.14)",
+  "billed_on": "0.92 s asked; fal delivered 0.917 s, so no extra"
+ },
+ "sheets": [
+  "claude/studio/snb-bridge1-sheet.jpg",
+  "claude/studio/snb-bridge2-sheet.jpg"
+ ],
+ "bria": {
+  "status": "ON HOLD, $0.00. Not priced or run until Tom approves both raw clips."
  }
 }

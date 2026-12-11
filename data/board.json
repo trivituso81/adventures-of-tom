@@ -26623,7 +26623,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "snb keyframes prepped (A, B, Bopen, prop) on the new Silly anchor, brief and ledger updated, 2 bridges quoted at $0.1472, nothing spent. Waits on t-snb-bridges-go.",
+   "next": "Tom said GO (12-11 08:25). rosekf6b ran both bridges once each ($0.1472, 22 frames each), logged in fal-spend.json, sent the raw videos for QA. Bria on hold. Waits on t-snb-qa.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for snb attached.\""
@@ -26644,9 +26644,17 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf6: Rose's Sneaky Nose Boop keyframes prepped, two bridges quoted at $0.1472, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 08:25): GO up to $0.15. rosekf6b ran both bridges once each ($0.1472), logged in fal-spend.json, sent the raw videos for QA. Bria on hold at $0.00. Waits on t-snb-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf6b: Rose's Sneaky Nose Boop bridges made once each, $0.1472 spent, waits for Tom's QA"
     }
    ],
-   "after": "t-snb-bridges-go",
+   "after": "t-snb-qa",
    "prompt": {
     "what": "Runs Rose's two Sneaky Nose Boop bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -26661,7 +26669,7 @@
   {
    "id": "t-snb-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -26688,9 +26696,17 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 08:25): GO. Made by rosekf6b: both bridges run once each, $0.1472 spent."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-11",
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom (12-11 08:25): GO up to $0.15 on the two snb bridges, one pass each. Log the spend, provide both raw MP4s, stop. Bria on hold at $0.00 until he approves both raw clips.",
+   "note_seen": true
   },
   {
    "id": "t-ovsbridge-qa",
@@ -26770,6 +26786,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-snb-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's two raw Sneaky Nose Boop bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf6"
+   ],
+   "next": "Costs nothing. Watch snb-bridge1-stand-A-t1.mp4 and snb-bridge2-A-B-t1.mp4 (chat attachments, or art/raw/clips/ on the repo) with claude/studio/snb-bridge1-sheet.jpg and snb-bridge2-sheet.jpg (every frame). My read: feet stay flat and planted in all frames and the near arm hangs loose; both clips have the eyes closed for about 4 frames mid-clip; bridge 1 has the finger pointing up for frames 7 to 9 before it turns forward; bridge 2 lifts the arm with the finger beside her head (frames 3 to 5) before it sweeps straight out, then holds it for 14 frames. Reply in a new chat in this Project: for example, both pass, GO on Bria up to $0.30, or bridge 1 needs one retry. This unblocks c-rosekf6.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf6b (card c-rosekf6)."
+    }
+   ]
   }
  ],
  "sessions": [
