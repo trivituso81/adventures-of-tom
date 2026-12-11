@@ -697,6 +697,14 @@
    "what": "H3 Max bridges pdw1 sb-idle to pdw-A and pdw2 pdw-A to pdw-B, 0.917 s each at 768P, one pass each (0.0736 per fal estimate, 2 x 0.917 s x 0.08 = 0.147)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T00:23Z",
+   "move": "pastry_torch_creme_brulee",
+   "usd": 0.15,
+   "what": "H3 Max 768P bridges ptb1 sb-idle to ptb-A and ptb2 ptb-A to ptb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:21 go (kfptb2)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 2
   }
  ]
 }

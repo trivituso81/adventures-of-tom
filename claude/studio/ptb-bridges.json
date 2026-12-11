@@ -1,7 +1,7 @@
 {
  "move": "pastry_torch_creme_brulee",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOT RUN. Waits on Tom's explicit go (card t-ptbbridge-go).",
+ "status": "RUN ONCE EACH 2026-12-10 (kfptb2). Raw videos in art/raw/clips/ptb-bridge*-t1.mp4; $0.15 booked.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -29,6 +29,11 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. In one quick motion he swings a big orange kitchen blowtorch out from behind his back with both hands and brings it up in front of his chest, held upright with the canister down and the silver nozzle pointing up and forward. His head turns slightly toward the nozzle. The motion ends with the torch held still.",
     "image_url": "<upload of art/raw/keyframes/star-baker/sb-idle.png>",
     "end_image_url": "<upload of art/raw/keyframes/star-baker/ptb-A.png>"
+   },
+   "result": {
+    "fal_file": "https://v3b.fal.media/files/b/0ab5ed06/kKIZczr3gocESgSUp2rTi_minimax-h3.mp4",
+    "frames": 22,
+    "seconds": 0.917
    }
   },
   {
@@ -50,6 +55,11 @@
     "prompt": "Locked camera, flat grey background. A man in a white apron holds a big orange kitchen blowtorch upright at his chest with both hands. He turns the torch so the silver nozzle points straight forward at chest height, squeezes the trigger with the hand wearing the wristwatch, slides his feet apart into a wide stance and leans his upper body back. The motion ends braced in the wide stance, with the torch held still.",
     "image_url": "<upload of art/raw/keyframes/star-baker/ptb-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/star-baker/ptb-B.png>"
+   },
+   "result": {
+    "fal_file": "https://v3b.fal.media/files/b/0ab5ed06/jjBZS1KicWf4unxpw5O8V_minimax-h3.mp4",
+    "frames": 22,
+    "seconds": 0.917
    }
   }
  ],

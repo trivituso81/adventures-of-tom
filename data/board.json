@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s.",
+      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26).",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20359,6 +20359,10 @@
         {
           "d": "2026-12-10",
           "t": "Starter Splash (Tom 12-10 16:04, go): baked and wired free, no new generation. Clips tom_ss_jarout (23 pictures), tom_ss_fling (16) and tom_ss_cringe (closed and ss-Bopen mouth) from the two bridges, prop tom/starter_glob, move file wired (jar out, fling, glob at 0.85 s, hit 1.30 s, the line from 1.35 s on the mouth swap, both clips backward 3.0 to 4.0 s, 4.000 s), line starter_splash added, test movebench/starter_splash_test.py passes. Recorded once in real fights at 951 x 648; not yet scored by a separate critic. Next: a separate agent scores it (loop.py packet, score); then the next Star Baker move waits on Tom's keyframes."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:21): \"Go: spend up to $0.26 to run the two MiniMax H3 Max 768p bridges once each ... then stop before any Bria matte.\" Build kfptb2: ptb1 and ptb2 made once each from claude/studio/ptb-bridges.json, 22 frames and 0.917 s each, $0.15 booked (Pastry-Torch Creme Brulee total $0.15). Real frames checked: both reach their last frame; in bridge 2 the canister, handle, nozzle and hands never warp or detach. Flags: eyes closed about 0.25 s and 0.12 s, the torch comes from his side in bridge 1, the nozzle dips 2 frames in bridge 2. No matte, nothing wired. Waits on t-ptbbridge-look."
         }
       ],
       "prompt": {
@@ -20370,7 +20374,7 @@
         "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
         "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
-      "after": "t-ptbbridge-go",
+      "after": "t-ptbbridge-look",
       "rescue": {
         "at": "2026-12-06T18:00:58+00:00",
         "n": 1,
@@ -27501,7 +27505,7 @@
       "title": "Pastry-Torch Brulee: spend up to $0.26 on two bridges?",
       "theme": "Battle Animations",
       "lane": "tom",
-      "col": "up",
+      "col": "done",
       "ask": "decide",
       "thread": "anim-tom-3",
       "next": "Pastry-Torch Creme Brulee keyframes are in. Claude prepared two H3 Max bridge videos (768P, first and last frame locked, one try each): sb-idle to ptb-A (on screen 0.0 to 0.6 s, the torch swings out from behind his back to his chest) and ptb-A to ptb-B (0.6 to 1.0 s, squeezes the trigger, braces in a wide stance, leans back). The returns (ptb-B to ptb-A at 3.1 to 3.6 s, ptb-A to standing at 6.3 to 7.0 s) are the same two files played backward, so they cost nothing; the flame goes on the nozzle tip from 1.0 to 3.1 s. Price: $0.15 at the length asked, at most $0.26. Pastry-Torch Creme Brulee has cost $0.00 so far. Plan and exact inputs: claude/studio/ptb-bridges-plan.md. Nothing is spent until you tap Go. No Bria matte is run until you have looked at the two raw videos. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
@@ -27522,6 +27526,42 @@
         {
           "d": "2026-12-10",
           "t": "Made by the kfptb1 session: Tom asked to execute the build, and the Animation Studio pays for nothing without his go, so the two bridges are quoted here first."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (16:21, in chat): approved the spend and asked Claude to resolve this card for him. Resolved by build kfptb2: two bridges run once each, $0.15 booked."
+        }
+      ],
+      "answer": "Go: spend up to $0.26 (Recommended)",
+      "done": "2026-12-10",
+      "note": "Approved directly in this thread: go ahead and spend up to $0.26 to run both Pastry-Torch Creme Brulee bridges once each (sb-idle to ptb-A, ptb-A to ptb-B). Check the real frames, especially bridge 2 for warping or detachment of the torch canister and hands, report the real cost, share the unmatted videos, and stop before Bria or wiring Battle 3."
+    },
+    {
+      "id": "t-ptbbridge-look",
+      "title": "Pastry-Torch Brulee: look at the 2 raw bridges, then matte?",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "decide",
+      "thread": "anim-tom-3",
+      "next": "Open the two raw videos in the repo folder art/raw/clips on github.com: ptb-bridge1-idle-A-t1.mp4 (idle to the torch held at his chest) and ptb-bridge2-A-B-t1.mp4 (the torch swings level, he squeezes the trigger, widens his stance and leans back). A contact sheet of every frame is beside them (ptb-bridges-t1-sheet.png). They cost $0.15 (Pastry-Torch Creme Brulee total $0.15). Claude found no warping or detachment in bridge 2: the canister, handle, nozzle and both hands stay joined in every frame, and each clip reaches its last frame. Three things to judge by eye: his eyes close for about 0.25 s in bridge 1 and 0.12 s in bridge 2; in bridge 1 the torch comes up from his side rather than from behind his back; in bridge 2 the nozzle dips to hip height for two frames on its way level and the torch grows from the small one in the first picture to the oversized one in the last. The returns (3.1 to 3.6 s and 6.3 to 7.0 s) will be these two videos played backward. Nothing is spent on a matte until you choose. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
+      "choices": [
+        "Matte both (about $0.26) (Recommended)",
+        "Change it: my note says how"
+      ],
+      "leads": [
+        "Claude cuts the two videos out with Bria, books the cost, checks the cut-outs and shows you a contact sheet; it stops before baking or wiring.",
+        "Nothing is spent. Write what to change (remake one bridge with a changed prompt, trim, or something else); Claude does only that."
+      ],
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Made by the kfptb2 session when the two raw bridges finished (Tom: \"share the two unmatted bridge videos (or frame strips) here for visual approval before running Bria or wiring Battle 3\")."
         }
       ]
     }
