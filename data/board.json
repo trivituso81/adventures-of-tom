@@ -25848,7 +25848,7 @@
    "id": "c-icfwire1",
    "tag": "icfwire1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Rose: Ice Cream Fling from Tom's keyframes",
@@ -25864,6 +25864,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as icfwire1: Ice Cream Fling bridges run ($0.40), matted, baked, wired over the live icfbanner1 stage; critic round 1 FIX (claude/studio/polish/double_lamby_return_cart_blitz.md)"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as icfwire1: Rose's Ice Cream Fling made from Tom's three keyframes: three bridges ($0.40 fal), matted, baked and wired as six parts over the live stage"
     }
    ],
    "after": "nothing for Tom: end",
@@ -25876,7 +25880,8 @@
     "model": "Claude Sonnet 5.5 (free fixes of a wired move)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/studio/icf-bridges-plan.md and claude/studio/polish/double_lamby_return_cart_blitz.md, then make the smallest free fix for the lowest critic line. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   }
  ],
  "sessions": [
@@ -29915,8 +29920,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "a73a540f2580b85692fc1216c9f5e92d0d7d4dcd",
- "synced_at": "2026-12-11T08:51:19+00:00",
+ "synced": "9f4a26ceb27c0a3e557e902d0085c892dd32e469",
+ "synced_at": "2026-12-11T08:52:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
