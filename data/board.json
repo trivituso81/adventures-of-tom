@@ -24384,6 +24384,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf3a: Rose's four phc bridges made once each ($0.2944), wave picture still clipped"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf3b: two phc bridge retries, Rose's candy idle loop and matte, new wave committed"
     }
    ],
    "after": "t-phc-qa2"
@@ -28499,8 +28503,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "8d639b8265f6dbd4597ab26adac1b1aa12a1fc2c",
- "synced_at": "2026-12-11T06:39:20+00:00",
+ "synced": "d99f90fcea3883f8511e6ab4c04b4a8686ae0880",
+ "synced_at": "2026-12-11T06:40:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
