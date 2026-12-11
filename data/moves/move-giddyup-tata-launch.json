@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:giddyup_tata_launch",
- "rev": 13,
+ "rev": 14,
  "live": {
   "body": {
    "motion": "strike"
@@ -151,7 +151,7 @@
    "stage": {
     "anchors": {
      "bar": [
-      24.0,
+      44.0,
       50.0
      ]
     },
@@ -319,7 +319,8 @@
       "color": "#ffd27a",
       "hold": 1.0,
       "if_carrier": true,
-      "style": "story"
+      "style": "story",
+      "dy": -46
      },
      {
       "at": {
@@ -401,7 +402,7 @@
       "do": "pop",
       "asset": "rose/chocosplat",
       "on": "bar",
-      "scale": 1.3,
+      "scale": 1.0,
       "hold": 1.2,
       "for_hit": 1
      },
@@ -589,6 +590,12 @@
    "at": "2026-12-11T08:10:00Z",
    "by": "claude",
    "what": "rosekf1i: Chocolate Sharesies on Tom's keyframe bridges chs1 and chs2 and the stills chs-A, chs-Aopen (six parts, 7.0 s: ask, talk, smack, holdb, pull, tuck); Ms. Cathy, the first bar, the glows, the sounds and the lines unchanged; the second bar's flight, whoosh, catch pop and pickup dropped because Rose already holds a bar; the splat anchor re-measured on chs-B"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-11T08:50:00Z",
+   "by": "claude",
+   "what": "rosekf1k: splat anchor moved onto the monster (bar [44.0, 50.0], scale 1.0), POWER UP! lifted 46 px clear of the +20% ATK pill"
   }
  ]
 }

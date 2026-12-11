@@ -22301,7 +22301,7 @@
   },
   {
    "id": "c-rosekf1",
-   "tag": "rosekf1j",
+   "tag": "rosekf1k",
    "lane": "claude",
    "col": "done",
    "theme": "Battle Animations",
@@ -22311,7 +22311,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "chs polish pass 2 shipped (rosekf1j, $0.00): gap closed, storybook POWER UP, camera on Rose. Critic round 3 still under 7 on every line (worst: white monster flash looks code-drawn, splat half buries Rose, POWER UP overlaps the +20% ATK pill). Waits for Tom's look on t-chs-watch.",
+   "next": "chs polish pass 3 shipped (rosekf1k, $0.00): POWER UP clear of the pill; splat still touches Rose's hip (next free fix: anchor a few rows further left); critic stop-loss reached. Waits for Tom's look on t-chs-watch.",
    "prompt": {
     "what": "Runs Rose's two Chocolate Sharesies bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -22409,6 +22409,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped rosekf1j: free polish pass 2 per Tom (12-11 00:24), critic round 3 FIX, nothing spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped rosekf1k: free pass 3 per Tom (12-11 00:36), critic round 4 FIX, stop-loss on 6 lines, nothing spent."
     }
    ],
    "chat": {
@@ -25568,6 +25572,10 @@
     {
      "d": "2026-12-11",
      "t": "rosekf1j updated the move; still open for your final watch."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf1k updated the move (splat nearer the monster, POWER UP clear of the pill); still open for your final watch."
     }
    ],
    "fyi": true
