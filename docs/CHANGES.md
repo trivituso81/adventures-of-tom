@@ -1,3 +1,7 @@
+## board-tnbbrief (2026-12-10): a ready prompt for TNB's keyframe brief
+
+New Claude card c-tnbbrief1 (Opus 5.5, high) with the full prompt to make TNB's keyframe brief and grey anchor the same way as Deedee's (deedeebrief1), Rose's and Grace's. Tom (12-10 20:32): "now write the same initial prompt (below) for TNB". Folders art/raw/keyframes/tnb-ceramicist/, tnb-longboarder/ and tnb-pizza-king/ (his Vibes in data/b3-kit-tnb.js); food only in Pizza King. Board and docs only; nothing spent.
+
 ## gracekf1s (2026-12-10): NeeDoh Stretch Pass is approved and locked at 4.65 s; the old NeeDoh clip and toy picture are purged
 
 Tom (12-10 20:21): "nsp approved. Purge the old NeeDoh clip and toy picture, lock NeeDoh Stretch Pass (nsp) as complete at the 4.65 s runtime, and hold the ElevenLabs Ivy voice recording ... until I ask to batch-record Grace's lines." Purged: `data/clips/grace-needoh-stretch-pass.js`, `art/clips/grace-needoh-stretch-pass.webp`, `data/stage/grace-needoh.js`, `art/stage/grace-needoh.webp`, `art/raw/stage/grace-needoh.png`, the two old raw videos in `art/raw/clips/`, the Wan job `grace-needoh-stretch-pass` and its prompt file, both script tags in `index.html`, and the move's old `body` section (the assembly is the move). The move file is `finished` (rev, build gracekf1s). The line "Tag! You're it!" stays on speech synthesis; no voice run was made. No spend.
