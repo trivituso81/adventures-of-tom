@@ -28963,7 +28963,7 @@
    "id": "c-jhckf3",
    "tag": "jhckf3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel (jhc) matte, bake and wiring",
@@ -28971,7 +28971,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-jhcb2-go (Go on the re-run of bridges 2a and 2b with Tom's revised jhc-B2, $0.1472 exact), then c-jhcb2run, then Tom's look. Bridges 1a, 1b, 3 are passed. Do not start.",
+   "next": "Running: matting five bridges plus stills (up to $0.35), baking, wiring, testing, recording at 951x648.",
    "prompt": {
     "what": "Takes Grace's Jazz-Hands Cartwheel (jhc) from QA-approved raw bridges to the matted, baked and wired 4.0 s move.",
     "before": [
@@ -29013,6 +29013,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom's revised jhc-B2 prepared; 2a and 2b re-quoted. Waits on t-jhcb2-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started on Tom Go (t-jhcb2-qa)."
     }
    ]
   },
@@ -30262,7 +30266,7 @@
    "title": "Jazz-Hands Cartwheel: look at 2 new bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made bridges 2a and 2b once each with your revised jhc-B2 ($0.1472 list, move total $0.63) and sent them in the chat (jhc-bridge2a-B-B2-t2.mp4, jhc-bridge2b-B2-C-t2.mp4, also in art/raw/clips/ on main; strips in claude/studio/). 1a, 1b and 3 are unchanged. The split, the arm swap and the fused leg are gone. Claude's look: 2a holds the V for the first 13 pictures, and its far foot touches the left frame edge in pictures 16 to 20 (zoom: claude/studio/jhc-bridges-t2-zoom.jpg). 2b looks clean; her eyes are shut in pictures 5 to 16. Bria matte quote, not run: five bridges (1a, 1b, 2a, 2b, 3) about $0.2292 plus five stills (A, B, B2, C, Copen) about $0.09, about $0.32 in all, carried from the ovs quote, not re-priced. A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-jhckf3 waits on this card.",
@@ -30293,8 +30297,15 @@
     {
      "d": "2026-12-11",
      "t": "c-jhcb2run made 2a and 2b; Tom looks."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answer: matte all five up to $0.35, then bake, wire, test, record."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Bridges OK: matte all five, up to $0.35 (Recommended)",
+   "note": "2a PASS (trim the 13 frame hold, slipper graze accepted). 2b PASS. Wire the line from 1.0 s for 1.6 s with the C/Copen mouth swap, burst and Airborne at the 0.5 s apex. Record at 951x648 for final QA."
   },
   {
    "id": "b-jhcb2fix",
