@@ -7,13 +7,13 @@ Timeline (10.0 s, from claude/studio/grace-keyframe-brief.md, Grace is lifted fo
   0.6 to 1.2   b1       bridge 1, standing to A (the spotlight is on her from 0.6 s)
   1.2 to 3.4   holda    A on two stills (mouth closed, open): "And now... my FINALE!" from 1.3 s for 1.8 s
   3.4 to 4.2   b2       bridge 2, A to B: the leap, the hit lands on the last picture at 4.2 s
-  4.2 to 5.6   holdb    B held (split-leap in the air)
+  4.2 to 5.6   holdb    B held (split-leap in the air); the step back to open floor starts at 5.1 s
   5.6 to 6.4   b3       bridge 3, B to C: the curtsy (the retry clip)
-  6.4 to 8.2   holdc    C held while the roses rain down on her feet and the applause plays
-  8.2 to 9.0   b4       bridge 4, C to standing (on the monster's side)
-  9.0 to 9.6   run      Grace's own run clip (grace_run), walking back to her spot while the stepout returns her 30 px
-  9.6 to 9.8   stand    standing on her spot while the curtains close and the light comes back up
-The parts add to 9.8 s; the short slow at the hit (0.4 s at half speed) adds 0.2 s on screen, so the move runs 10.0 s on screen (measured 10.02 s by the clock in tools/polish/record.py).
+  6.4 to 8.4   holdc    C held (round 6: 2.0 s) while the roses rain down to the ground at her feet and the applause plays
+  8.4 to 9.2   b4       bridge 4, C to standing
+  9.2 to 9.6   glide    her Stage Performer standing picture, carried back to her spot by the stepout (no run clip: grace_run is her default outfit)
+  9.6 to 9.8   stand3   standing on her spot while the curtains close and the light comes back up
+The parts add to 9.8 s (round 6); the short slow at the hit (0.4 s at half speed) adds 0.2 s on screen, so the move runs 10.0 s on screen (measured 10.02 s by the clock in tools/polish/record.py).
 Game-drawn: the curtain panels (tte_curtain, mirrored) swing in from 0.0 s and close from 9.2 s; the reused srb spotlight (grace/srb_spot) lights her from 0.6 s; the rose rain (grace/tte_rose) falls around her feet 6.4 to 8.4 s with a fanfare for the applause;
 the hit at 4.2 s lands on every monster (the rules give the damage). The frame pictures are the keyframes; the clip speeds fit each picture run to its budget (speed = clip ms / budget ms)."""
 import json, os, re
@@ -37,10 +37,10 @@ parts = [
  {'id': 'b2', 'clip': 'grace_tte2', 'budget': 0.8, 'at': 'home', 'pad': 0, 'speed': W(917, 800), 'action': 'A to B: bridge 2, the leap onto the monster; the hit lands on its last picture.'},
  {'id': 'holdb', 'clip': 'grace_tte_holdb', 'budget': 1.4, 'at': 'home', 'pad': 0, 'speed': W(1417, 1400), 'action': 'B held: the split-leap in the air (the last picture of bridge 2 held).'},
  {'id': 'b3', 'clip': 'grace_tte3', 'budget': 0.8, 'at': 'home', 'pad': 0, 'speed': W(917, 800), 'action': 'B to C: bridge 3, the curtsy (the retry clip; its arms lower steadily).'},
- {'id': 'holdc', 'clip': 'grace_tte_holdc', 'budget': 1.8, 'at': 'home', 'pad': 0, 'speed': W(2000, 1800), 'action': 'C held: the curtsy held while the roses rain down and the applause plays (the last picture of bridge 3 held).'},
+ {'id': 'holdc', 'clip': 'grace_tte_holdc', 'budget': 2.0, 'at': 'home', 'pad': 0, 'speed': W(2000, 2000), 'action': 'C held (round 6): the tte-C curtsy (the last picture of bridge 3, grace_tte_holdc, 48 pictures over 2.0 s) held from 6.4 to 8.4 s while the roses rain down and the applause plays.'},
  {'id': 'b4', 'clip': 'grace_tte4', 'budget': 0.8, 'at': 'home', 'pad': 0, 'speed': W(917, 800), 'action': 'C to standing: bridge 4, she straightens and her arms come down.'},
  {'id': 'glide', 'clip': 'grace_tte_stand', 'budget': 0.4, 'at': 'home', 'pad': 0, 'speed': W(792, 400), 'action': 'Glide home: her Stage Performer standing picture, carried back to her spot by the stepout in 0.4 s (no run clip: grace_run is her default outfit).'},
- {'id': 'stand3', 'clip': 'grace_tte_stand', 'budget': 0.4, 'at': 'home', 'pad': 0, 'speed': W(792, 400), 'action': 'Standing on her spot, solid, while the curtains close.'},
+ {'id': 'stand3', 'clip': 'grace_tte_stand', 'budget': 0.2, 'at': 'home', 'pad': 0, 'speed': W(792, 200), 'action': 'Standing on her spot, solid, while the curtains close (round 6: 0.2 s, 9.6 to 9.8).'},
 ]
 steps = [
  {'at': 0.0, 'do': 'takeover', 'bars': 0.12, 'in': 0.05},   # round4: the panels go at frame 0 (no 1.5 s flash of the HUD)   # ttepolish3: the party cards, the Double Team bar and the top HUD fade out for the whole Capstone
@@ -53,7 +53,7 @@ steps = [
  {'at': 0.6, 'do': 'sfx', 'sfx': 'whoosh'},
  {'at': 1.3, 'do': 'say', 'kind': LINE_KEY},
  {'at': 3.4, 'do': 'sfx', 'sfx': 'whoosh'},
- {'id': 'rain', 'at': 6.4, 'do': 'rain', 'on': 'self', 'assets': [ROSE], 'n': 18, 'dur': 2.0, 'blend': 'normal', 'nodust': True, 'flank': 70, 'rise': -120},   # round4: past her sides onto her feet, never over her head
+ {'id': 'rain', 'at': 6.4, 'do': 'rain', 'on': 'self', 'assets': [ROSE], 'n': 18, 'dur': 1.4, 'blend': 'normal', 'nodust': True, 'flank': 70, 'rise': -150, 'feet': True, 'until': 2.2},   # round6: each rose falls to the ground line at her feet (feet), starts 150 px above them past her sides (flank 70), lies there and fades 8.4 to 8.6 s (until 2.2)   # round4: past her sides onto her feet, never over her head
  {'at': 6.4, 'do': 'sfx', 'sfx': 'fanfare'},   # no applause sound exists yet: the fanfare stands in until one is made
  {'id': 'hit', 'at': HIT, 'do': 'freeze', 'ms': 125},   # round4: a 3-frame hit-stop at 24 a second
  {'at': HIT, 'do': 'foe', 'react': 'squash', 'sy': 0.72, 'sx': 1.14, 'dy': 14, 'dur': 0.5},   # round4: the monster recoils back from the blow
@@ -63,11 +63,11 @@ steps = [
  {'at': HIT, 'do': 'slow', 'rate': 0.5, 'sec': 0.4},
  {'at': HIT, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'each_target', 'h': 1.0, 'dur': 0.6},   # round5: the painted impact burst other moves use (art/vfx/clobber-impact.webp), at about the monster's head size; no ring, no tint
  {'at': 3.4, 'do': 'stepout', 'px': 60, 'py': -40, 'in': 0.2},    # round4: the leap carries her across the field in a parabola to the monster (contact range, px 200, the schema cap)
- {'at': 3.7, 'do': 'stepout', 'px': 140, 'py': -60, 'in': 0.2},
- {'at': 4.0, 'do': 'stepout', 'px': 185, 'py': -30, 'in': 0.15},
- {'at': 4.2, 'do': 'stepout', 'px': 200, 'py': 0, 'in': 0.1},   # 200 px is the schema's cap for a step forward
- {'at': 5.2, 'do': 'stepout', 'px': 40, 'py': 0, 'in': 0.4},   # round5: after the hit settles she steps 160 px back from the monster onto open floor for the curtsy stance (clock 5.2 to 5.6)
- {'at': 9.0, 'do': 'stepout', 'px': 0, 'py': 0, 'in': 0.4},   # round4: the glide home from the monster (she stays there from 4.2 s through the curtsy)
+ {'at': 3.7, 'do': 'stepout', 'px': 130, 'py': -60, 'in': 0.2},   # round6: landing offset pulled back 30 px so the feet plant clear of monster 2
+ {'at': 4.0, 'do': 'stepout', 'px': 160, 'py': -30, 'in': 0.15},
+ {'at': 4.2, 'do': 'stepout', 'px': 170, 'py': 0, 'in': 0.1},   # round6: 170 px (was 200, the schema cap): the feet land on open grass in front of the target
+ {'at': 5.1, 'do': 'stepout', 'px': 40, 'py': 0, 'in': 0.5},   # round6: the step back starts at 5.1 s and is clear of the monsters before bridge 3 (5.6 s)   # round5: after the hit settles she steps 160 px back from the monster onto open floor for the curtsy stance (clock 5.2 to 5.6)
+ {'at': 9.2, 'do': 'stepout', 'px': 0, 'py': 0, 'in': 0.4},   # round6: the glide home runs 9.2 to 9.6 s   # round4: the glide home from the monster (she stays there from 4.2 s through the curtsy)
  {'at': 9.8, 'do': 'dim', 'amount': 0, 'out': 0.2},
  {'at': 9.8, 'do': 'takeover', 'end': True, 'out': 0.2},
 ]

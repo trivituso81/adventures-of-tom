@@ -33319,7 +33319,7 @@
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "Round 5 is shipped: recordings claude/studio/recordings/tte/951x648-big-r5.mp4 and 951x648-trio-r5.mp4, critic card critic-r5-card.json. Line approved as final. The critic is still under the bar: her foot stays on a monster until 5.46 s and the roses do not reach the floor. Booked spend $0.552.",
+   "next": "Round 6 is shipped (ttepolish6): holds the curtsy 6.4 to 8.4 s, lands the feet clear of monster 2, roses land at her feet. Ready for Tom's live Battle Lab check on the phone. Booked spend $0.552 (no new fal.ai spend in round 6).",
    "choices": [
     "Hold the move as it is (Recommended)",
     "Stop the move",
@@ -33337,6 +33337,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-ttewire1 before the wiring started."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Round 6 shipped (ttepolish6). Ready for the live Battle Lab check: open the move in Battle Lab, play Triple-Threat Encore Finale on the phone and say hold, stop, or one more round."
     }
    ],
    "fyi": true
@@ -34337,6 +34341,34 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-ttepolish6",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ttepolish6",
+   "title": "Triple-Threat Encore Finale round 6: curtsy hold 6.4 to 8.4 s, feet clear of monster 2, roses land at her feet",
+   "next": "Round 6 shipped. Recordings claude/studio/recordings/tte/951x648-big-r6.mp4 and 951x648-trio-r6.mp4. Tom's live check is on t-ttesignoff.",
+   "done": "2026-12-11",
+   "after": "t-ttesignoff",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ttepolish6 with $0.00 fal.ai spend and no critic loop. Fixes: holdc 2.0 s; landing offset 170 px; step back from 5.1 s; rain lands at the feet (feet) and fades by 8.6 s (until 2.2). Frame checks at move time: 4.35 s PASS, 6.80 s PASS, 8.00 s PASS (roses on the grass at her feet)."
+    }
+   ],
+   "prompt": {
+    "what": "Round 6 of the polish loop on Grace Triple-Threat Encore Finale (tte): three in-game fixes. No fal.ai spend.",
+    "before": [
+     "Tom answers t-ttesignoff first."
+    ],
+    "model": "Claude Haiku 5.5",
+    "effort": "medium",
+    "text": "Shipped. No further work."
+   },
+   "changed": "2026-12-11",
+   "created": "2026-12-11"
   }
  ],
  "sessions": [

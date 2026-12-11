@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:grand_jete_spotlight_finale",
- "rev": 9,
+ "rev": 11,
  "live": {
   "timing": {
    "lift": true,
@@ -119,11 +119,11 @@
     {
      "id": "holdc",
      "clip": "grace_tte_holdc",
-     "budget": 1.8,
+     "budget": 2.0,
      "at": "home",
      "pad": 0,
-     "speed": 1.1111,
-     "action": "C held: the curtsy held while the roses rain down and the applause plays (the last picture of bridge 3 held)."
+     "speed": 1.0,
+     "action": "C held (round 6): the tte-C curtsy (the last picture of bridge 3, grace_tte_holdc, 48 pictures over 2.0 s) held from 6.4 to 8.4 s while the roses rain down and the applause plays."
     },
     {
      "id": "b4",
@@ -146,11 +146,11 @@
     {
      "id": "stand3",
      "clip": "grace_tte_stand",
-     "budget": 0.4,
+     "budget": 0.2,
      "at": "home",
      "pad": 0,
-     "speed": 1.98,
-     "action": "Standing on her spot, solid, while the curtains close."
+     "speed": 3.96,
+     "action": "Standing on her spot, solid, while the curtains close (round 6: 0.2 s, 9.6 to 9.8)."
     }
    ],
    "timing": {
@@ -285,11 +285,13 @@
        "grace/tte_rose"
       ],
       "n": 18,
-      "dur": 2.0,
+      "dur": 1.4,
       "blend": "normal",
       "nodust": true,
       "flank": 70,
-      "rise": -120
+      "rise": -150,
+      "feet": true,
+      "until": 2.2
      },
      {
       "at": 6.4,
@@ -357,33 +359,33 @@
      {
       "at": 3.7,
       "do": "stepout",
-      "px": 140,
+      "px": 130,
       "py": -60,
       "in": 0.2
      },
      {
       "at": 4.0,
       "do": "stepout",
-      "px": 185,
+      "px": 160,
       "py": -30,
       "in": 0.15
      },
      {
       "at": 4.2,
       "do": "stepout",
-      "px": 200,
+      "px": 170,
       "py": 0,
       "in": 0.1
      },
      {
-      "at": 5.2,
+      "at": 5.1,
       "do": "stepout",
       "px": 40,
       "py": 0,
-      "in": 0.4
+      "in": 0.5
      },
      {
-      "at": 9.0,
+      "at": 9.2,
       "do": "stepout",
       "px": 0,
       "py": 0,
@@ -461,6 +463,18 @@
   },
   {
    "rev": 9,
+   "at": "2026-12-11T13:00:00Z",
+   "by": "claude",
+   "what": "ttewire1: Triple-Threat Encore Finale on Tom's keyframe bridges tte1 to tte4 (stills tte-A / tte-Aopen, tte-B and tte-C held), the srb spotlight and the curtain and rose props (ten parts, 10.0 s: stand, bridge 1, A held with the line from 1.3 s, bridge 2 leap with the hit at 4.2 s, B held, bridge 3 curtsy, C held with the rose rain, bridge 4, stand). The old generic body clip is removed; the line is read by the computer voice, no recording."
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-11T13:00:00Z",
+   "by": "claude",
+   "what": "ttewire1: Triple-Threat Encore Finale on Tom's keyframe bridges tte1 to tte4 (stills tte-A / tte-Aopen, tte-B and tte-C held), the srb spotlight and the curtain and rose props (ten parts, 10.0 s: stand, bridge 1, A held with the line from 1.3 s, bridge 2 leap with the hit at 4.2 s, B held, bridge 3 curtsy, C held with the rose rain, bridge 4, stand). The old generic body clip is removed; the line is read by the computer voice, no recording."
+  },
+  {
+   "rev": 11,
    "at": "2026-12-11T13:00:00Z",
    "by": "claude",
    "what": "ttewire1: Triple-Threat Encore Finale on Tom's keyframe bridges tte1 to tte4 (stills tte-A / tte-Aopen, tte-B and tte-C held), the srb spotlight and the curtain and rose props (ten parts, 10.0 s: stand, bridge 1, A held with the line from 1.3 s, bridge 2 leap with the hit at 4.2 s, B held, bridge 3 curtsy, C held with the rose rain, bridge 4, stand). The old generic body clip is removed; the line is read by the computer voice, no recording."

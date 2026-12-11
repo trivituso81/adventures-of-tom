@@ -1,3 +1,9 @@
+## ttepolish6 (2026-12-11): Triple-Threat Encore Finale round 6: curtsy held 6.4 to 8.4 s, feet clear of the second monster, roses land at her feet
+
+- tte_wire.py: holdc 2.0 s (tte-C, the last picture of bridge 3); stand3 0.2 s; landing offset 170 px (was 200); step back from 5.1 s; glide home at 9.2 s; rain dur 1.4, rise -150, feet landing, until 2.2 (fade by 8.6 s).
+- engine/b3-stage.js: rain `feet: true` lands each rose on the ground line at her feet; `until: S` keeps it there and fades it over 0.2 s before S. Default falls unchanged for other moves.
+- Frames at move time (video +1.6 s): 4.35 s feet clear of monster 2 PASS; 6.80 s tte-C stance PASS; 8.00 s roses on grass at her feet PASS.
+- Recordings: claude/studio/recordings/tte/951x648-big-r6.mp4, 951x648-trio-r6.mp4, report-r6.json, r6-checks.jpg. Tests: tte_test.py passes; smoke passes except tags (ship bumps them). Spend $0.00 fal.ai.
 ## gspkf6 (2026-12-11): Grace's Good-Scrunchie Pirouette (gsp) is locked as finished
 
 Card c-gspkf6. Tom (12-11 14:01, t-gspwatch2): "All good". He verified both gspkf5 fixes on the two 951 x 648 recordings and the eyes picture: DOUBLE TURN and POISE in full between 3.5 and 4.5 s, the 5.4 s turn-bar jump intact, Grace's eyes wide open before the idle returns. `data/moves/move-good-scrunchie-pirouette.json` now has `finished` (rev 3, by tom, build gspkf6), the Grace ledger row says so, and gsp_test checks the marker (F7). No picture, clip, line or rule changed and nothing was spent (move total $0.50). The pink-shirt idle at the start and end stays until the Stage Performer idle is built (c-gstopen); the two lines still have no recording (t-gspvoice is Tom's tap).

@@ -369,9 +369,10 @@ function b3gDo(a,ctx0,t0) {
     case 'rain': {
       const ks=a.on==='allies'?b3gKeysOf('family',ctx):a.on==='self'?[ctx.src]:b3gOpponents(ctx.src),n=a.n||12,dur=a.dur||2,list=a.assets||[a.asset];   // ttepolish3: `on: self` rains on the mover's own feet (Triple-Threat)   // cozyrosie3: `on: allies` rains on the family (Fort Lamby's pillows)
       const xs=ks.map(k=>b3Spot(k).x),x0=Math.min.apply(null,xs.concat([300]))-60,x1=Math.max.apply(null,xs.concat([200]))+60;
-      for(let i=0;i<n;i++) { const k=ks.length?ks[i%ks.length]:null,tx=k?b3Spot(k).x+(Math.random()-.5)*40:x0+(x1-x0)*Math.random(),ty=k?b3Spot(k).y+(Math.random()-.5)*30:230,asset=list[i%list.length];
+      for(let i=0;i<n;i++) { const k=ks.length?ks[i%ks.length]:null,tx=k?b3Spot(k).x+(Math.random()-.5)*40:x0+(x1-x0)*Math.random(),ty=k?(a.feet?b3Spot(k).base+(Math.random()-.5)*16:b3Spot(k).y+(Math.random()-.5)*30):230,asset=list[i%list.length];   // tte-fall (round 6): `feet: true` lands each rose on the ground line at her feet (b3Spot base), not at body height
+        const settle=a.until!=null?now+a.until:null;   // tte-fall (round 6): `until: S` keeps each rose on the floor until S seconds after the step, fading over the last 0.2 s
         if(!R.assets[asset]) continue;
-        push({kind:'fall',asset,name:(R.assets[asset]||{}).name,from:a.flank!=null?{x:tx+(i%2?1:-1)*a.flank,y:ty+(a.rise==null?-120:a.rise)}:{x:tx+60,y:-70},to:{x:tx,y:ty},t0:now+(dur*.7)*i/n,dur:dur*.3+.15,blend:a.blend,size:b3gSize(asset,R.assets[asset].size,ctx),burst:!a.nodust}); }   // round4: `flank: N` starts each rose N px to the left or right of its landing spot at `rise` px above the feet (default 120), so it falls past her sides, never over her head   // ttepolish3: `nodust` leaves out the gold burst on each landing
+        push({kind:'fall',asset,name:(R.assets[asset]||{}).name,from:a.flank!=null?{x:tx+(i%2?1:-1)*a.flank,y:ty+(a.rise==null?-120:a.rise)}:{x:tx+60,y:-70},to:{x:tx,y:ty},t0:now+(dur*.7)*i/n,dur:dur*.3+.15,blend:a.blend,size:b3gSize(asset,R.assets[asset].size,ctx),burst:!a.nodust,settle}); }   // round4: `flank: N` starts each rose N px to the left or right of its landing spot at `rise` px above the feet (default 120), so it falls past her sides, never over her head   // ttepolish3: `nodust` leaves out the gold burst on each landing
       break; }
     default: break;
   }
@@ -680,7 +681,7 @@ function b3gDrawIns(t,under) {   // polishloop7c: the back pass (under true) dra
     const e=t-i.t0; if(e<0) { keep.push(i); continue; }
     let x,y,alpha=1,rot=0,sq=1,flip=false,drawSz=null;
     if(i.ghost) { if(B3G.ghosts[i.ghost]) i.seen=true; else if(i.seen) i.dur=Math.min(i.dur,e+(i.fadeOut||.12)); }   // bait2: `while_ghost` keeps a pop on screen until the mover's see-through ends (Backup Lamby sits where she landed while Rose hides)
-    const total=i.back?i.dur*2+(i.hold||0):i.dur;
+    const total=i.settle!=null?Math.max(i.dur,i.settle-i.t0):i.back?i.dur*2+(i.hold||0):i.dur;   // tte-fall (round 6): a settled rose stays until its settle time
     if(e>total+(i.kind==='pop'?0:.05)) { if(i.kind==='fall'&&i.burst&&!i.burstDone) { i.burstDone=true; B3P.fx.push({kind:'burst',x:i.to.x,y:i.to.y,color:'#ffd27a',t0:t,dur:.35}); } continue; }
     if(i.kind==='ribbon') { const q=Math.min(1,e/i.dur),pt=u=>{ const z=b3gEase(Math.max(0,Math.min(1,u))); return {x:i.from.x+(i.to.x-i.from.x)*z,y:i.from.y+(i.to.y-i.from.y)*z-Math.sin(Math.PI*z)*i.arc}; },al=e>i.dur-.15?Math.max(0,(i.dur-e)/.15):1;
       gfx.save(); gfx.globalAlpha=al; gfx.lineCap='round'; for(let k=0;k<14;k++) { const a0=pt(q-k*.03),a1=pt(q-(k+1)*.03),w=Math.max(1,6-k*.4); gfx.strokeStyle='rgba(60,34,15,'+(.9-k*.05)+')'; gfx.lineWidth=w+2.4; gfx.beginPath(); gfx.moveTo(a0.x,a0.y); gfx.lineTo(a1.x,a1.y); gfx.stroke(); gfx.strokeStyle=i.color; gfx.globalAlpha=al*(1-k/15); gfx.lineWidth=w; gfx.beginPath(); gfx.moveTo(a0.x,a0.y); gfx.lineTo(a1.x,a1.y); gfx.stroke(); }
@@ -691,7 +692,7 @@ function b3gDrawIns(t,under) {   // polishloop7c: the back pass (under true) dra
       gfx.save(); gfx.globalAlpha=al; gfx.translate(hx,hy); gfx.scale(hs/14,hs/14); gfx.fillStyle=i.color; gfx.strokeStyle='#fff'; gfx.lineWidth=1.5; gfx.beginPath(); gfx.moveTo(0,5); gfx.bezierCurveTo(-12,-3,-6,-12,0,-5); gfx.bezierCurveTo(6,-12,12,-3,0,5); gfx.closePath(); gfx.fill(); gfx.stroke(); gfx.restore(); keep.push(i); continue; }
     if(i.kind==='place'||i.kind==='hover'||i.kind==='surround') { b3gDrawHeld(i,t,e); keep.push(i); continue; }
     if(i.kind==='pop') { x=i.x; y=i.y; flip=!!i.flip; alpha=e<.08?e/.08:1; const fo=i.fadeOut||.12; if(i.dur>0&&e>i.dur-fo) alpha=Math.max(0,(i.dur-e)/fo); if(i.grow) { const gk=.4+.6*b3gEase(Math.min(1,e/(i.dur*.4))); drawSz={w:i.size.w*gk,h:i.size.h*gk}; } }
-    else if(i.kind==='fall') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); rot=q*2; }
+    else if(i.kind==='fall') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); rot=i.settle!=null?q*.4:q*2; if(i.settle!=null&&t>i.settle-.2) alpha=Math.max(0,(i.settle-t)/.2); }   // tte-fall (round 6): a settled rose tilts 0.4 rad as it lands and fades out over its last 0.2 s
     else if(i.kind==='drop') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); if(q>.9) sq=1-(q-.9)*1.2; }
     else if(i.kind==='cross') { const q=b3gEase(Math.min(1,e/i.dur)); x=i.from.x+(i.to.x-i.from.x)*(i.skid?1-Math.pow(1-Math.min(1,e/i.dur),2):q); y=i.from.y; flip=i.to.x>i.from.x; }
     else { // fly (and back)

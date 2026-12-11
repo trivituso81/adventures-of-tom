@@ -1,0 +1,278 @@
+{
+ "move": "grand_jete_spotlight_finale",
+ "round": 6,
+ "animatic": false,
+ "spec": null,
+ "beats": null,
+ "captures": [
+  {
+   "tag": "951x648-big",
+   "errors": [],
+   "perr": [],
+   "st": {
+    "p0": [],
+    "p1": [
+     "guard_stance"
+    ],
+    "p2": [],
+    "p3": [],
+    "f0": [
+     "muffin_crown"
+    ]
+   },
+   "played": true,
+   "clock_seconds": 9.816,
+   "extra_seconds": 0.2,
+   "on_screen_seconds": 10.016,
+   "filmed_seconds": 10.09,
+   "frames_a_second": 55.3,
+   "banner": true,
+   "hit_at": 4.363,
+   "animatic": false,
+   "pink": false,
+   "kit": [
+    {
+     "do": "takeover",
+     "t": 11.099500000000004,
+     "bars": 0.12
+    },
+    {
+     "do": "punch",
+     "t": 15.316099999999938,
+     "zoom": 1.3,
+     "x": 144.25,
+     "y": 150.10119047619048
+    },
+    {
+     "do": "slow",
+     "t": 15.316099999999938,
+     "rate": 0.5,
+     "sec": 0.4
+    },
+    {
+     "do": "paint",
+     "t": 15.316099999999938,
+     "fx": "clobber-impact",
+     "share": 1
+    }
+   ],
+   "filmed_frames": 636,
+   "filmed_frames_a_second": 52.9,
+   "film": "../../../tmp/r6/rec/951x648-big.mp4",
+   "filmed_scale": 1.0,
+   "strips": [
+    "../../../tmp/r6/rec/951x648-big-strip-1.jpg",
+    "../../../tmp/r6/rec/951x648-big-strip-2.jpg",
+    "../../../tmp/r6/rec/951x648-big-strip-3.jpg",
+    "../../../tmp/r6/rec/951x648-big-strip-4.jpg",
+    "../../../tmp/r6/rec/951x648-big-strip-5.jpg",
+    "../../../tmp/r6/rec/951x648-big-strip-6.jpg"
+   ],
+   "strip_step": 0.5,
+   "beats": [
+    {
+     "n": 1,
+     "at": 0.0,
+     "name": "step",
+     "shown_at": 0.061,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-1.jpg"
+    },
+    {
+     "n": 2,
+     "at": 3.39,
+     "name": "step",
+     "shown_at": 3.444,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-2.jpg"
+    },
+    {
+     "n": 3,
+     "at": 3.63,
+     "name": "step",
+     "shown_at": 3.694,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-3.jpg"
+    },
+    {
+     "n": 4,
+     "at": 3.93,
+     "name": "step",
+     "shown_at": 3.994,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-4.jpg"
+    },
+    {
+     "n": 5,
+     "at": 4.36,
+     "name": "step",
+     "shown_at": 4.427,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-5.jpg"
+    },
+    {
+     "n": 6,
+     "at": 4.4,
+     "name": "step",
+     "shown_at": 4.46,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-6.jpg"
+    },
+    {
+     "n": 7,
+     "at": 5.38,
+     "name": "step",
+     "shown_at": 5.444,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-7.jpg"
+    },
+    {
+     "n": 8,
+     "at": 6.78,
+     "name": "step",
+     "shown_at": 6.844,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-8.jpg"
+    },
+    {
+     "n": 9,
+     "at": 8.18,
+     "name": "step",
+     "shown_at": 8.244,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-9.jpg"
+    },
+    {
+     "n": 10,
+     "at": 9.48,
+     "name": "step",
+     "shown_at": 9.544,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-10.jpg"
+    },
+    {
+     "n": 11,
+     "at": 10.09,
+     "name": "step",
+     "shown_at": 10.144,
+     "file": "../../../tmp/r6/rec/951x648-big-beat-11.jpg"
+    }
+   ],
+   "beat_clock": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     3.39,
+     3.416
+    ],
+    [
+     3,
+     3.63,
+     3.718
+    ],
+    [
+     4,
+     3.93,
+     4.018
+    ],
+    [
+     5,
+     4.36,
+     4.216
+    ],
+    [
+     6,
+     4.4,
+     4.265
+    ],
+    [
+     7,
+     5.38,
+     5.116
+    ],
+    [
+     8,
+     6.78,
+     6.456
+    ],
+    [
+     9,
+     8.18,
+     7.918
+    ],
+    [
+     10,
+     9.48,
+     9.218
+    ],
+    [
+     11,
+     10.09,
+     9.816
+    ]
+   ],
+   "clock_note": "seconds are screen seconds (real time from the move's first frame); the fight clock ran 9.82 s and the move's holds and slow motion added 0.20 s",
+   "mover": "grace",
+   "mover_height_on_screen_px": 167.9,
+   "things": [
+    {
+     "thing": "grace/tte_curtain",
+     "placeholder": false,
+     "from": 0.0,
+     "to": 9.46,
+     "height_share_of_mover": 2.2,
+     "width_share_of_mover": 0.83,
+     "biggest_height_share": 2.88,
+     "height_on_screen_px": 369.4,
+     "seconds_cut_by_screen_edge": 0.92,
+     "worst_cut": 1.0,
+     "seconds_behind_a_panel": 0.0,
+     "worst_cover": 0.0,
+     "panel": null
+    },
+    {
+     "thing": "grace/srb_spot",
+     "placeholder": false,
+     "from": 0.0,
+     "to": 8.26,
+     "height_share_of_mover": 2.0,
+     "width_share_of_mover": 0.98,
+     "biggest_height_share": 2.62,
+     "height_on_screen_px": 335.8,
+     "seconds_cut_by_screen_edge": 0.58,
+     "worst_cut": 0.26,
+     "seconds_behind_a_panel": 0.1,
+     "worst_cover": 0.16,
+     "panel": "b3-cards"
+    },
+    {
+     "thing": "paint:clobber-impact",
+     "placeholder": false,
+     "from": 4.36,
+     "to": 5.08,
+     "height_share_of_mover": 1.3,
+     "width_share_of_mover": 1.3,
+     "biggest_height_share": 1.31,
+     "height_on_screen_px": 218.3,
+     "seconds_cut_by_screen_edge": 0.0,
+     "worst_cut": 0.0,
+     "seconds_behind_a_panel": 0.0,
+     "worst_cover": 0.0,
+     "panel": null
+    },
+    {
+     "thing": "grace/tte_rose",
+     "placeholder": false,
+     "from": 6.78,
+     "to": 8.23,
+     "height_share_of_mover": 0.8,
+     "width_share_of_mover": 0.43,
+     "biggest_height_share": 0.8,
+     "height_on_screen_px": 134.3,
+     "seconds_cut_by_screen_edge": 0.0,
+     "worst_cut": 0.0,
+     "seconds_behind_a_panel": 0.0,
+     "worst_cover": 0.06,
+     "panel": null
+    }
+   ],
+   "stall_seconds": 0.074,
+   "real_time": true,
+   "filmed_again": 2
+  }
+ ]
+}
