@@ -33122,7 +33122,7 @@
    "id": "c-gspkf3",
    "tag": "gspkf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace gsp: quote the Bria matte for the bridges",
@@ -33156,9 +33156,14 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as gspkf3: Grace's Good-Scrunchie Pirouette Bria matte quoted at $0.2428, nothing paid, waiting on Tom's GO"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gspkf3: Grace's Good-Scrunchie Pirouette Bria matte quoted at $0.2428, nothing paid, waiting on Tom's GO"
     }
    ],
-   "after": "t-gspmatte-go"
+   "after": "t-gspmatte-go",
+   "done": "2026-12-11"
   },
   {
    "id": "b-board-gspspend",
@@ -37434,8 +37439,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "0d01474227a2c80ec2a8f1c6b97ad13c1bcd15f8",
- "synced_at": "2026-12-11T20:29:20+00:00",
+ "synced": "74f1bd578eec53f3729f615226ab68ff254c3f51",
+ "synced_at": "2026-12-11T20:32:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
