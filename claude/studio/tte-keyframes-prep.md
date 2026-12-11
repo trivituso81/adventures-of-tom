@@ -38,3 +38,21 @@ t-ttealign asks Tom: apply the free shift as measured (recommended; pixel-exact,
 2. Mouth-only composite of tte-Aopen onto tte-A; assert every pixel outside the mouth is identical.
 3. `python3 -I tools/polish/piccheck.py --anchor art/raw/keyframes/grace-stage-performer/gpf-idle.png --feet 1095` on each figure.
 4. Contact sheet `claude/studio/tte-keyframes-sheet.jpg`; write `claude/studio/tte-bridges.json`; post the exact fal.ai quote for one pass per bridge (minimax/h3-max/image-to-video, 768P, seed 1). No spend until Tom says Go.
+
+
+## Post-shift result (12-11, after t-ttealign: Shift them as measured, approved)
+
+| File | Shift | Top | Feet row | Height (px) | Feet x | piccheck |
+|---|---|---|---|---|---|---|
+| tte-A | +7 x, +9 y | 334 | 1095 | 762 | 369.5 | PASS |
+| tte-Aopen | as tte-A, mouth only | 334 | 1095 | 762 | 369.5 | PASS |
+| tte-B | +11 y | 334 | 1096 | 762 | 390.5 | PASS |
+| tte-C | +5 y | 323 | 1095 | 773 | 324.5 | PASS |
+| tte-prop-curtain | snapped only | 185 | n/a | n/a | n/a | ghost and bg PASS; feet check n/a for a prop |
+| tte-prop-rose | snapped only | 180 | n/a | n/a | n/a | ghost and bg PASS; feet check n/a for a prop |
+
+- Background: the grey outside each figure (plus a 4 px margin) is set to exact #808080, which cleared the speckle that failed the first piccheck run. Figure pixels are unchanged.
+- Mouth composite: tte-Aopen's mouth is pasted onto tte-A; 2,524 mouth pixels changed; every pixel outside the mouth mask is identical to tte-A (asserted).
+- Registration of tte-Aopen to tte-A: offset 0, 0.
+- Open issue for Tom: tte-A and tte-C are 762 and 773 px tall against the 752 px anchor; not corrected (shifts only were approved).
+- Contact sheet: claude/studio/tte-keyframes-sheet.jpg. Bridge specs and the fal quote: claude/studio/tte-bridges.json ($0.0736 x 4 = $0.2944, $0.00 spent).

@@ -32427,7 +32427,7 @@
    "id": "c-gracekftte1",
    "tag": "gracekftte1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -32439,15 +32439,15 @@
     "url": "https://claude.ai (Little Elsewhere project, 2026-12-11)",
     "opening": "\"i approve repo access for: Keyframes and props for Grace Stage Performer Move 6\""
    },
-   "next": "Paused at the 6 px rule. Measured against the Stage Performer anchor (feet row 1095, feet x 369.5): tte-A is 9 px high and 7 px left, tte-B is 11 px high, tte-C is 5 px high. Nothing redrawn, nothing spent. Waits on t-ttealign.",
+   "next": "Prep done and checked: six pictures saved to art/raw/keyframes/grace-stage-performer/, contact sheet claude/studio/tte-keyframes-sheet.jpg, bridges quoted at $0.2944 (claude/studio/tte-bridges.json), $0.00 spent. Waits on t-ttebridge-go (Tom GO before any fal spend).",
    "prompt": {
-    "what": "Finishes Grace's Triple-Threat Encore Finale (tte, Capstone) keyframe prep for free, then quotes the bridges. Spends nothing.",
+    "what": "Runs Grace's Triple-Threat Encore Finale (tte, Capstone) four bridge clips on fal.ai after Tom's GO, one pass each, then checks the frames.",
     "before": [
-     "Answer t-ttealign on the board (one tap)."
+     "Answer t-ttebridge-go on the board (one tap, GO)."
     ],
-    "model": "Claude Sonnet 5.5 (row B: the prep steps are written in tools/polish/tte_prep.py and the brief)",
-    "effort": "medium (the steps are known; the only judgment was the stop)",
-    "text": "Finish the tte keyframe prep for Grace's Stage Performer Move 6 (Triple-Threat Encore Finale). The six pictures are in art/raw/keyframes/grace-stage-performer/ and the script is tools/polish/tte_prep.py. Tom answered t-ttealign: apply the free shift. Use the measured shifts from claude/studio/tte-keyframes-prep.md (tte-A +7 px x and +9 px y, tte-B +11 px y, tte-C +5 px y, feet row only for tte-B and tte-C) with the anchor art/raw/keyframes/grace-stage-performer/gpf-idle.png. Redo the mouth-only composite of tte-Aopen onto tte-A and assert every pixel outside the mouth is identical. Run python3 -I tools/polish/piccheck.py --anchor art/raw/keyframes/grace-stage-performer/gpf-idle.png --feet 1095 on each figure, make the contact sheet claude/studio/tte-keyframes-sheet.jpg, write claude/studio/tte-keyframes-prep.md, then write claude/studio/tte-bridges.json and post the exact fal.ai quote for one pass per bridge (no spend). Stop there until Tom says Go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row B: the specs are in claude/studio/tte-bridges.json)",
+    "effort": "medium (the specs are written; the only judgment is the frame check)",
+    "text": "Run the four bridge clips for Grace's Triple-Threat Encore Finale (tte, Capstone) after Tom said GO. The specs are in claude/studio/tte-bridges.json: endpoint minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, one pass per bridge at 0.92 s. Spend at most $0.2944 in total and record each row in claude/studio/fal-spend.json. Check each clip frame by frame against its last picture before it is kept. Stop after two misses the same way. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -32457,16 +32457,21 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Prep finished 12-11: t-ttealign answered as measured; shifts applied, background cleaned to #808080, mouth composite checked, piccheck PASS on the four figures. Props pass ghost and background. Bridges quoted at $0.2944; $0.00 spent. Waits on t-ttebridge-go."
     }
    ],
-   "after": "t-ttealign"
+   "after": "t-ttebridge-go",
+   "waiting_on": "tom"
   },
   {
    "id": "t-ttealign",
    "title": "Triple-Threat keyframes: allow the shifts?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Gemini's Triple-Threat pictures sit off Grace's standing anchor by more than the 6 px limit: tte-A is 9 px high and 7 px left, tte-B is 11 px high, tte-C is 5 px high (within). Shifting moves each whole picture as one piece, the figure keeps its size, nothing is redrawn and nothing is spent. Tap one answer below. Card c-gracekftte1 waits on your answer.",
    "choices": [
@@ -32488,8 +32493,13 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-gracekftte1 when the prep stopped at the 6 px rule."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 11:55, in chat): \"Shift them as measured (approved). Do not regenerate tte-A or tte-B.\" Applied as measured; see claude/studio/tte-keyframes-prep.md."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-lbp-bridges-qa",
@@ -32643,6 +32653,34 @@
     {
      "d": "2026-12-11",
      "t": "Made by hipkf3."
+    }
+   ]
+  },
+  {
+   "id": "t-ttebridge-go",
+   "title": "Triple-Threat bridges: spend $0.29 on fal?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "The Triple-Threat keyframes are prepped and pass the checks (tte-A, tte-Aopen, tte-B, tte-C, both props). Four bridge clips would cost $0.2944 in total on fal (four passes at 0.92 s, $0.0736 each, 768P). Tap one answer below. Card c-gracekftte1 waits on your answer.",
+   "choices": [
+    "GO: spend $0.29 on the four bridges (Recommended)",
+    "Hold the bridges"
+   ],
+   "leads": [
+    "Card c-gracekftte1 runs the four bridge clips once each, checks the frames, and reports them for your review. Nothing else is spent.",
+    "Card c-gracekftte1 waits. The keyframes stay in the repo and nothing is sent to fal."
+   ],
+   "blocks": [
+    "c-gracekftte1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-gracekftte1 after the prep passed; the bridge quote is in claude/studio/tte-bridges.json."
     }
    ]
   }
