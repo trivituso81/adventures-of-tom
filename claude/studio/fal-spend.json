@@ -2465,6 +2465,22 @@
    "what": "bridge rst2 retry seed 2",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T17:43Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.07,
+   "what": "bridge njb1 retry t2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:43Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.07,
+   "what": "bridge njb2 retry t2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

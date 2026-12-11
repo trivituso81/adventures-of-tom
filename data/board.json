@@ -27448,7 +27448,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Both bridges made once each ($0.1472), raw clips and every-frame sheets committed. Waits on Tom's visual QA (t-njb-qa). No retries, Bria and the lines on hold.",
+   "next": "t2 retries of both bridges ran ($0.1472, move total $0.2944) and repeat the faults: stop-loss. Waits on Tom's decision t-njb-decide (mid keyframes from Gemini). Bria and the lines on hold.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for njb attached.\""
@@ -27473,9 +27473,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom refilled fal. Part shipped as rosekf7b: both njb bridges run once each, $0.1472 spent, waits for Tom's QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf7c: t2 retries of both njb bridges, same faults, stopped. $0.2944 spent in total."
     }
    ],
-   "after": "t-njb-qa",
+   "after": "t-njb-decide",
    "prompt": {
     "what": "Runs Rose's two paid Nana's Joy-Buzzer High-Five bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -27943,7 +27947,7 @@
   {
    "id": "t-njb-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -27958,8 +27962,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf7b (card c-rosekf7)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: both fail, one prompt-only retry each. Done by rosekf7c: t2 ran, same faults."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Both fail, one prompt-only retry each",
+   "note": "Tom (12-11 09:41): FAIL on both bridges. Do not run Bria. GO for one prompt-only retry (t2) each, up to $0.26, with eyes open throughout, no falling buzzer or glow in bridge 1, and the hand kept at chest-to-shoulder height in bridge 2."
   },
   {
    "id": "t-tnbgames-go",
@@ -28163,6 +28174,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-njb-decide",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Joy-Buzzer bridges missed twice: pick the next step",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf7"
+   ],
+   "next": "Both njb bridges missed twice the same way (eyes closed, buzzer dropping in with a glow, hand lifting to her cheek and ear). My read: the two pictures are too far apart for the video model to cross in 0.92 s, so wording cannot fix it, and naming glow or cheek in the prompt seems to make them show up. Recommendation: you make two middle keyframes in Gemini, then each bridge is split in two short steps. njb-S: standing, hands unclasped, the buzzer already in her upturned palm at waist height, other hand beside it. njb-M: the arm half way forward at chest height, palm turning open, other hand dropping to the hip, front foot stepping forward. That is 4 bridges, about $0.29. Send the two pictures in a new chat; nothing is spent until you say GO. Tap one answer. This unblocks c-rosekf7.",
+   "choices": [
+    "Make njb-S and njb-M in Gemini (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "A session preps both pictures free and quotes the four bridges, then stops for your GO.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf7c (card c-rosekf7)."
+    }
+   ]
   }
  ],
  "sessions": [
