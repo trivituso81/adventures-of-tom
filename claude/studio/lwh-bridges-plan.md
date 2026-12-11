@@ -44,6 +44,10 @@ Tom (12-10 23:28) remade lwh-A and lwh-B so the far hand holds the lollipop in A
 
 Not retried: the cap leaves $0.078 (one more bridge) but a second seed needs Tom's word.
 
+## Retry (rosekf4b, 2026-12-10)
+
+Tom: bridge 2 passes; bridges 1 and 3 fail. One prompt-only retry each (same keyframes, seed 1), $0.1472, clips `lwh-bridge1-stand-A-t2.mp4`, `lwh-bridge3-A-C-t2.mp4`, sheet `lwh-bridges-t2-sheet.jpg`. Bridge 1: eyes still close and head dips for about 3 frames, swirl still shows at the hip, then rises (not fixed). Bridge 3: lollipop stays in front, direct thrust into the lunge, one small knee lift (improved). Not retried again: a third bridge 1 try is Tom's call.
+
 ## Risks
 
 - lwh-A's lollipop is paler and a little smaller than the vivid one in B and C, so bridges 2 and 3 start pastel and end vivid.
