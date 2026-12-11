@@ -25219,7 +25219,7 @@
    "id": "c-stdanim1",
    "tag": "stdanim1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
@@ -25249,9 +25249,14 @@
     {
      "d": "2026-12-10",
      "t": "Shipped stdanim1: prompts for guard, guard idle, hit, dodge, knocked out (two parts), victory, level up, run (start and two strides), give, cast, plus idle and a new tired (low health) loop. Free from these: lower guard, get up, stop running, escape. Nothing paid, no game file changed."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as stdanim1: prompts for every standard battle animation, nothing paid"
     }
    ],
-   "after": "t-stdanim-keys"
+   "after": "t-stdanim-keys",
+   "done": "2026-12-10"
   },
   {
    "id": "t-svc-voice-gen",
@@ -29372,8 +29377,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "9dab68e57b1f7c8d512f38f9c62116716e9b5b3d",
- "synced_at": "2026-12-11T07:51:06+00:00",
+ "synced": "b9e7df5a2e593d36022c5076b1c8de3cbc523cf6",
+ "synced_at": "2026-12-11T07:58:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
