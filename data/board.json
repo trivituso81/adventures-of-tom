@@ -24883,7 +24883,7 @@
    "blocks": [
     "c-rosekf4"
    ],
-   "next": "Quote is $0.2208 for 3 bridges (claude/studio/lwh-bridges-plan.md). Problem: in lwh-C the lollipop is in the far arm, but in lwh-A and lwh-B it is in the near hand, so bridge 3 would swap hands. Recommended: in Gemini remake lwh-C and lwh-Copen with the lollipop in the near-hand arm swung forward and the far hand on the hip (picture: claude/studio/lwh-keyframes-sheet.jpg), zip them and attach them in a new chat in this Project with: Remade lwh-C and lwh-Copen attached, GO on lwh bridges, up to $0.30. Or, to accept C as is, write: GO on lwh bridges with C as is, up to $0.30.",
+   "next": "Quote is $0.2208 for 3 bridges (claude/studio/lwh-bridges-plan.md). Problem: in lwh-C the lollipop is in the far arm, but in lwh-A and lwh-B it is in the near hand, so bridge 3 would swap hands. Recommended: in Gemini remake lwh-C and lwh-Copen with the lollipop in the near-hand arm swung forward and the far hand on the hip (picture: claude/studio/lwh-keyframes-sheet.jpg), zip them and attach them in a new chat in this Project with: Remade lwh-C and lwh-Copen attached, GO on lwh bridges, up to $0.30. Or, to accept C as is, write: GO on lwh bridges with C as is, up to $0.30. This unblocks c-rosekf4.",
    "history": [
     {
      "d": "2026-12-10",
