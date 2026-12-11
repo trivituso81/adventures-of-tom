@@ -7,8 +7,8 @@ Source: the 12 Gemini pictures in Tom's zip rose_cozy_poses.zip, matched to code
 | grd | arms crossed up, chin down | 3 px up | 331, 767 |
 | hit | wince, hands up, stepping back | 2 px up | 359, 739 |
 | ddg | leaning back, arms out, surprised | 1 px up | 332, 766 |
-| koa | sitting back, legs out, eyes shut | 65 px down (the picture floated; shoes and hands now rest on the floor row) | 432, 666 |
-| kob | kneeling, head down | none (sits at its own row, 1098) | 413, 686 |
+| koa | kneeling, head down (matched wrongly as kob at first, swapped before any spend) | none (sits at its own row, 1098) | 413, 686 |
+| kob | sitting back, legs out, eyes shut | 65 px down (the picture floated; shoes and hands now rest on the floor row) | 432, 666 |
 | vic | hand on hip, smiling | 9 px up | 324, 774 |
 | lvl | cheer, fists up | 2 px up, 4 px across | 331, 767 |
 | runa | near arm back, far fist forward | 11 px down | 344, 754 |

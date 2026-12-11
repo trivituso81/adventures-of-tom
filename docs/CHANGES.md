@@ -1,6 +1,11 @@
 ## ovskf3 (2026-12-11): Grace's Open-String Violin Screech: bridges matted, baked and wired; the move now plays from the new clips, $0.26
 
 Cards c-ovskf3 and t-ovssignoff. Tom (12-11 08:56): t3 is OK, matte all four up to $0.26, keep the 4.2 s vs 4.4 s mouth swap in the free wiring. Ran Bria video matting on bridges 1, 2, 4 (try 1) and 3 (try 3) and the still cut on A, B, C and Copen ($0.2553 at list, $0.25 booked; move total $0.6969 at list). No fal image generation and no voice run. Baked six clips (`grace_ovs_*`, a 12 picture hold of B played at 0.5x so it lasts 1.0 s) and the game drawn sound wave (`grace/ovs_wave`). The move is five parts, 5.0 s: reach, draw, B held, close, then 1.7 s of C and C-open with the line from 2.8 s, the mouth held open to the end of the 4.4 s line, then 0.6 s lowering. The hit lands at 1.5 s with rings, a gold burst and a small shake. The old Open Strings body clip is no longer played. Tests: `studiomove_test.py open_string_violin_screech` passes S1 to S7; recorded in real fights at 951x648 (big and trio, 5.02 s each, 44 frames a second); full smoke run. A line with an apostrophe is double quoted in lines.js, so S6 accepts that form (the text is unchanged).
+
+## stdanim3c (2026-12-11): Rose Cozy anchor checked, 15 raw H3 Max clips made for $2.064, matting held
+
+Card c-stdanim2. studio-rose-cozy-idle-grey.png saved to art/raw/stage/ (feet row 1097, centre 356.5, matches the keyframes, no shift). The koa and kob keyframes had been swapped against Candy's order and were swapped back before any spend. The 15 clips of claude/studio/std-rosecozy-clips.json ran once each (seed 1, locked first and last frames) into art/raw/clips/std-rosecozy-<code>-t1.mp4, raw on #808080; no Bria. Review sheets and notes: claude/studio/std-rosecozy-clips-review.md. Next: Tom's call on t-stdanim-rosecozy-matte.
+
 ## stdanim3b (2026-12-11): Rose Cozy clips not run, the idle anchor did not arrive, $0.00 spent
 
 Card c-stdanim2. Tom approved the 15 H3 Max clips (no Bria yet), but the attached studio-rose-cozy-idle-grey.png was not in the chat uploads. Nothing sent to fal. The card's next step says what happens when it arrives.

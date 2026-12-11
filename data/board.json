@@ -25319,7 +25319,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose Cozy: waits only on the idle anchor studio-rose-cozy-idle-grey.png (not received in the 09:07 chat). Once it arrives: standardize it to art/raw/stage/, check feet row 1097 and x 357 against the 12 keyframes, run the 15 H3 Max clips once (about $2.06, std_rose_cozy), NO Bria until Tom has looked at the raw clips.",
+   "next": "Rose Cozy: 15 raw H3 Max clips made and checked (art/raw/clips/std-rosecozy-*-t1.mp4, review in claude/studio/std-rosecozy-clips-review.md), $2.064 spent, no Bria. Waits on Tom's call on t-stdanim-rosecozy-matte: matte the 15 ($3.61), or name the clips to remake. Then matte, bake into rose_cozy_std_* clips like stdanim2c, wire, test.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25388,9 +25388,13 @@
     {
      "d": "2026-12-11",
      "t": "ended without shipping: Tom (09:07) approved H3 Max only for Rose Cozy, but studio-rose-cozy-idle-grey.png did not arrive (the chat holds only the Candy poses zip and the Cozy poses zip; nothing else uploaded). No fal call made, $0.00 spent. Waits on the anchor upload."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part stdanim3c: Cozy idle anchor checked (feet 1097, centre 356.5, no shift), koa and kob swapped back before spend, 15 H3 Max clips run once for $2.064 (Rose Cozy total on std_rose_cozy $2.06, over the $2 alert). Tom (09:07): 'HOLD MATTING ($0.00 on Bria)... Wait for visual QA approval before running Bria or wiring Battle 3.'"
     }
    ],
-   "after": "t-stdanim-rosecozy-go"
+   "after": "t-stdanim-rosecozy-matte"
   },
   {
    "id": "t-lwh-qa2",
@@ -27319,7 +27323,7 @@
   {
    "id": "t-stdanim-rosecozy-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "std-shared",
@@ -27342,8 +27346,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim3a (card c-stdanim2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:07): 't-stdanim-rosecozy-go is approved for H3 Max clips ONLY... HOLD MATTING.' 15 clips run once, $2.064."
     }
-   ]
+   ],
+   "answer": "GO for H3 Max clips only, Bria held (Tom 09:07)",
+   "done": "2026-12-11"
   },
   {
    "id": "t-ovssignoff",
@@ -27539,6 +27549,35 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T17:13:30+00:00"
+  },
+  {
+   "id": "t-stdanim-rosecozy-matte",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "std-shared",
+   "title": "Rose Cozy raw clips: matte all 15 for $3.61?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-stdanim2"
+   ],
+   "next": "15 raw Rose Cozy clips are made and checked: every one starts and ends on its keyframe and none shows a limb swap. Look at claude/studio/std-rosecozy-raw-sheet.jpg and the detail sheets for levelup (fists reach about head-top height), runab, runba and give. Matting all 15 costs about $3.61 on Bria (worst case $4.5); nothing is spent until you choose. Pick one answer. This unblocks c-stdanim2.",
+   "choices": [
+    "GO: matte all 15 clips, up to $4.50 (Recommended)",
+    "Remake some clips first: my note names which"
+   ],
+   "leads": [
+    "Claude mattes the 15, bakes and wires them like Rose Candy and tests Battle 3.",
+    "Nothing is spent. Claude changes one thing in the named clips and runs each once."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by stdanim3c (card c-stdanim2)."
+    }
+   ]
   }
  ],
  "sessions": [
