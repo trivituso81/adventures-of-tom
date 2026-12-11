@@ -34119,7 +34119,7 @@
     ],
     "model": "Claude Sonnet 5.5",
     "effort": "medium",
-    "text": "Read CLAUDE.md, claude/studio/lbp-bake-notes.md (section The return glide snapped back to B), engine/b3-clips.js b3cRev, b3cCut and b3cSpeed, and the answer on t-revbug in data/board.json. Your first push is the commit board: start c-revbug1. If Tom said fix it: add `_sp:null,_rev:null` to the views b3cRev and b3cCut build, list every move file in data/moves with a reverse part at its forward part's speed, record each with python3 -I tools/polish/record.py MOVE_ID --round n> --sizes 951x648 before and after, send the changed ones to Tom as one list with one line each, run the move tests and the full smoke. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/studio/lbp-bake-notes.md (section The return glide snapped back to B), engine/b3-clips.js b3cRev, b3cCut and b3cSpeed, and the answer on t-revbug in data/board.json. Your first push is the commit board: start c-revbug1. If Tom said fix it: add `_sp:null,_rev:null` to the views b3cRev and b3cCut build, list every move file in data/moves with a reverse part at its forward part's speed, record each with python3 -I tools/polish/record.py MOVE_ID --round N --sizes 951x648 before and after, send the changed ones to Tom as one list with one line each, run the move tests and the full smoke. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {
