@@ -24648,6 +24648,73 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-gracekf4",
+   "tag": "gracekf4",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace: Glitter-Brush Flick (gbf) bridges and wiring",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-grace-1",
+   "next": "gracekf4a shipped: gbf keyframes prepped and three bridges priced at $0.2208, nothing spent. Waits on Tom's Go on t-gbfbridge-go; his answer on the outfit mismatch (anchor floral shirt vs apron) comes with it.",
+   "prompt": {
+    "what": "Takes Grace's Glitter-Brush Flick (gbf, Basic) from priced bridges to the made, matted, baked and wired 4.0 s move after Tom's Go.",
+    "before": [
+     "Tap Go on t-gbfbridge-go (up to $0.39), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/gbf-bridges-plan.md and the gss scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Glitter-Brush Flick (gbf) keyframes are already prepped in art/raw/keyframes/grace-craft-artist/ and its three bridges are quoted in claude/studio/gbf-bridges-plan.md and claude/studio/gbf-bridges.json; read both, then continue from Tom's Go on t-gbfbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/gss-bridges-plan.md with tools/polish/gss_wire.py (the pattern for the wiring). Your first push is the commit board: start c-gracekf4. Run the three bridges once each on minimax/h3-max/image-to-video with the exact inputs in gbf-bridges.json, book each cost with python3 tools/polish/spend.py add glitter_brush_flick ..., stop with no retry and no second seed if bridge 1 makes the brush fall in from above or any bridge fails, and send Tom the raw clips before any Bria quote. Then follow the plan's wiring section. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf4a: Tom sent the zip a671d325-gbf.zip, approved repo access and asked for prep, alignment to the standing anchor, a mouth-only check and a bridge plan with prompts and prop timing. (gracekf3 was already taken by the csp card.)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf4a: gbf prepped free (A moved down 4 px, B down 5 and right 6; mouth-and-jaw composite 5,235 px, rest byte-identical; piccheck PASS). The zip held JPEGs not PNGs. Three bridges planned at $0.0736 each = $0.2208 (worst case $0.3888). Nothing spent. Flagged: the standing anchor is a different outfit from gbf-A and gbf-B. No separate board: start commit; the card was added in the work push."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access for Extract and process the attached gbf keyframe and prop archive for Craft Artist Move 1: Glitter-Brush Flick\""
+   },
+   "after": "t-gbfbridge-go"
+  },
+  {
+   "id": "t-gbfbridge-go",
+   "title": "Glitter-Brush Flick: spend up to $0.39 on 3 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Your gbf keyframes are prepped and pass the checks. Three H3 Max bridges (768P, one pass each, seed 1) cost $0.2208 at list price: standing to gbf-A, gbf-A to gbf-B and gbf-B back to standing, $0.0736 each. The most they can bill if fal charges on the longer delivered clips is $0.3888. Nothing has been spent on this move. Two things to know: the standing picture shows Grace in a pink floral t-shirt and sneakers while gbf-A and gbf-B show her in a grey t-shirt, apron and fluffy slippers, so her clothes change on screen in bridges 1 and 3 (the brief chose no Vibe outfit); and bridge 1 has to bring the brush into her empty hand. If either looks bad, Claude stops and tells you, with no second seed. Plan: claude/studio/gbf-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-gracekf4 waits on this tap.",
+   "choices": [
+    "Go: spend up to $0.39 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the three bridges once, books the real cost, and sends you the raw clips to look at before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-gracekf4"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf4a: Tom asked for the gbf bridge quote before any spend."
+    }
+   ]
   }
  ],
  "sessions": [

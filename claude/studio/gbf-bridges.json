@@ -1,0 +1,159 @@
+{
+ "move": "glitter_brush_flick",
+ "move_code": "gbf",
+ "name": "Glitter-Brush Flick",
+ "who": "grace",
+ "vibe": "craft_artist",
+ "slot": "basic",
+ "length_s": 4.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "PLANNED, QUOTED, NOT RUN. Waits for Tom's GO (t-gbfbridge-go). Nothing spent.",
+ "blockers": [],
+ "warnings": [
+  "OUTFIT MISMATCH: studio-grace-idle-grey.png shows Grace in a pink floral t-shirt, brown floral leggings and tan sneakers. gbf-A and gbf-B show a dark grey t-shirt, a tan paint-splattered apron with brushes in the pocket, dark grey leggings and white fluffy slippers. Bridges 1 and 3 start and end on the anchor, so her clothes change on screen over 0.6 s and 0.9 s. The brief chose the base anchor on purpose (no Vibe outfits); the apron is not in it. Prompts therefore name only her hair, not her clothes. Tom decides on his Go card whether to accept that, or to supply an apron standing picture and idle video first.",
+  "gbf-A starts with the brush appearing in her far hand: the standing anchor has empty hands at her sides, so the brush has to come into view as the hand lifts. Other moves (nsp, smb) made props fall in from above on bridge 1; if that happens, stop and report, no second seed."
+ ],
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; windows are 0.3, 0.6 and 0.9 s, so each clip is sped to its window in the game (parts[].speed, free). Bridge 2 at about 3.1x stays under 4x."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "0.92 s x $0.08 per second at 768P (same endpoint, confidence exact in the earlier fal estimate_cost calls on 2026-12-10)",
+  "total_usd": 0.2208,
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.1296)",
+  "log_each_with": "python3 tools/polish/spend.py add glitter_brush_flick <usd> \"bridge gbfN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Hands are named as in the brief: the far hand holds the paintbrush; the bangle hand (near hand, wears three thin gold bangles) rests on her near hip in gbf-A and gbf-B. No left or right word in any prompt.",
+ "line": {
+  "text": "Do NOT smudge it!",
+  "from_s": 1.1,
+  "length_s": 1.3,
+  "frames": [
+   "gbf-B",
+   "gbf-Bopen"
+  ],
+  "note": "mouth swap on gbf-B held 0.9 to 3.1 s; line is a new entry in data/lines.js with its say step when wired; pending Tom's approval of the wording"
+ },
+ "prop": {
+  "file": "art/raw/keyframes/grace-craft-artist/gbf-prop-splat.png",
+  "release_s": 0.85,
+  "release_point_px": {
+   "x": 39,
+   "y": 565,
+   "basis": "pink bristle centroid in aligned gbf-B (bbox x 29 to 58, y 532 to 585), canvas 720x1280"
+  },
+  "fly_s": [
+   0.85,
+   1.05
+  ],
+  "note": "game-drawn: pop at the bristles at 0.85 s, fly to the target by 1.05 s, Dazzled lands then; content is 580 x 537 px (0.77 x 0.71 of Grace's 752 px height), so grow it from about 0.2 to 0.6 of her height; never inside a video"
+ },
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.6
+   ],
+   "part": "bridge gbf1 standing to gbf-A"
+  },
+  {
+   "s": [
+    0.6,
+    0.9
+   ],
+   "part": "bridge gbf2 gbf-A to gbf-B"
+  },
+  {
+   "s": 0.85,
+   "part": "game pops gbf-prop-splat at the bristles and flies it to the target (lands 1.05 s)"
+  },
+  {
+   "s": [
+    0.9,
+    3.1
+   ],
+   "part": "hold gbf-B; line 'Do NOT smudge it!' 1.1 to 2.4 s with gbf-B / gbf-Bopen swapped by the engine, ending closed"
+  },
+  {
+   "s": [
+    3.1,
+    4.0
+   ],
+   "part": "bridge gbf3 gbf-B to standing"
+  }
+ ],
+ "bridges": [
+  {
+   "name": "gbf1-stand-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-craft-artist/gbf-A.png",
+   "out": "art/raw/clips/gbf-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. She shifts her weight onto her back foot. Her far hand lifts holding a wooden paintbrush loaded with pink glitter paint and cocks back beside her far shoulder at shoulder height with the bristles pointing up. Her bangle hand goes to her near hip. Her eyes stay open looking forward to the left with a focused, determined grin. The motion ends in that wind-up pose.",
+   "plays": "played once at its window (0.6 s, sped about 1.5x); gbf-A is the instant the next bridge starts",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. She shifts her weight onto her back foot. Her far hand lifts holding a wooden paintbrush loaded with pink glitter paint and cocks back beside her far shoulder at shoulder height with the bristles pointing up. Her bangle hand goes to her near hip. Her eyes stay open looking forward to the left with a focused, determined grin. The motion ends in that wind-up pose.",
+    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gbf-A.png>"
+   }
+  },
+  {
+   "name": "gbf2-A-B",
+   "window_s": [
+    0.6,
+    0.9
+   ],
+   "first": "art/raw/keyframes/grace-craft-artist/gbf-A.png",
+   "last": "art/raw/keyframes/grace-craft-artist/gbf-B.png",
+   "out": "art/raw/clips/gbf-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with her weight on her back foot, her far hand holding a wooden paintbrush with pink glitter paint cocked back beside her far shoulder, bristles up, and her bangle hand on her near hip. Her far arm whips forward in one flick to shoulder height, the paintbrush pointing forward toward the left with the bristles facing forward, and her body leans forward. Her bangle hand stays on her hip. Her brows rise, her eyes open wide and her lips close in a firm, pleased smile. The motion ends with the flick complete and held.",
+   "plays": "played once at its window (0.3 s, sped about 3.1x, under the 4x limit); the splat leaves the bristles at 0.85 s, when the arm is nearly at gbf-B",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with her weight on her back foot, her far hand holding a wooden paintbrush with pink glitter paint cocked back beside her far shoulder, bristles up, and her bangle hand on her near hip. Her far arm whips forward in one flick to shoulder height, the paintbrush pointing forward toward the left with the bristles facing forward, and her body leans forward. Her bangle hand stays on her hip. Her brows rise, her eyes open wide and her lips close in a firm, pleased smile. The motion ends with the flick complete and held.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gbf-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gbf-B.png>"
+   }
+  },
+  {
+   "name": "gbf3-B-stand",
+   "window_s": [
+    3.1,
+    4.0
+   ],
+   "first": "art/raw/keyframes/grace-craft-artist/gbf-B.png",
+   "last": "art/raw/stage/studio-grace-idle-grey.png",
+   "out": "art/raw/clips/gbf-bridge3-B-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning forward with her far arm held out at shoulder height holding a wooden paintbrush, and her bangle hand on her near hip. She straightens upright. Her far arm swings the paintbrush back behind her back, and both arms come down to hang at her sides. Her feet come together and her lips stay closed in a calm smile. The motion ends standing upright with both arms at her sides.",
+   "plays": "played once at its window (0.9 s, about 1.0x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning forward with her far arm held out at shoulder height holding a wooden paintbrush, and her bangle hand on her near hip. She straightens upright. Her far arm swings the paintbrush back behind her back, and both arms come down to hang at her sides. Her feet come together and her lips stay closed in a calm smile. The motion ends standing upright with both arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gbf-B.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+   }
+  }
+ ]
+}
