@@ -28937,7 +28937,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-jhcmid-qa (Tom looks at the four raw midpoint bridges; bridge 3 is already passed).",
+   "next": "On hold. Tom (12-11 10:41): bridges 1a, 1b, 3 passed and kept; 2a and 2b failed. He is supplying a revised jhc-B2.png; then Claude re-runs only 2a and 2b (about $0.1472 for two, quote then). No matte, no retry until then. Do not start.",
    "prompt": {
     "what": "Takes Grace's Jazz-Hands Cartwheel (jhc) from QA-approved raw bridges to the matted, baked and wired 4.0 s move.",
     "before": [
@@ -28971,6 +28971,10 @@
     {
      "d": "2026-12-11",
      "t": "Plan changed by Tom 10:24: midpoint keyframes. Replaces bridges 1 and 2 with 1a, 1b, 2a, 2b."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Held by Tom at 10:41: no matte, no retries. 1a, 1b, 3 kept; 2a and 2b wait on a revised jhc-B2.png."
     }
    ]
   },
@@ -29478,6 +29482,10 @@
     {
      "d": "2026-12-11",
      "t": "jhcmid2: ran 1a, 1b, 2a, 2b once each on Tom's Go (seed 1, $0.0736 each). Head check: face area 0.88 and 0.97 of the idle's, no rescale. My look: 1b and 2b clean; 1a small hair smear; 2a legs run off both frame edges at frames 11 to 13 and the hand touches the ankle at frame 17. No retry, no Bria."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom QA (10:41): 1a PASS, 1b PASS, 2a FAIL, 2b FAIL. jhc spend held at $0.49."
     }
    ],
    "done": "2026-12-11"
@@ -29525,7 +29533,7 @@
    "title": "Jazz-Hands Cartwheel: look at 4 new bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the four midpoint bridges once each ($0.2944 list, move total $0.49) and sent them in the chat (jhc-bridge1a-stand-A-t1.mp4, jhc-bridge1b-A-B-t1.mp4, jhc-bridge2a-B-B2-t1.mp4, jhc-bridge2b-B2-C-t1.mp4, also in art/raw/clips/ on main; strips in claude/studio/). Bridge 3 is unchanged. 1b and 2b look clean to Claude. 1a has a small hair smear at frames 12 to 14. 2a may fail: the legs run past both frame edges at frames 11 to 13 and the near hand touches the ankle at frame 17 (zoom: claude/studio/jhc-bridges-t1b-zoom.jpg). Bria matte quote, not run: bridges 1a, 1b, 2a, 2b, 3 about $0.2292 plus stills about $0.054 (A, B, B2, C, Copen would be about $0.09), carried from the ovs quote, not re-priced. A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-jhckf3 waits on this card.",
@@ -29556,8 +29564,15 @@
     {
      "d": "2026-12-11",
      "t": "c-jhcmid2 made the four bridges; Tom looks."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (10:41): hold Bria and retries. 1a, 1b, 3 PASS. 2a FAIL (split clips feet off both edges 0.3 to 0.6 s, wrong arm lifts, hand crosses ankle 0.7 s, arms swap 0.8 s). 2b FAIL (trailing leg fuses onto raised arm at 0.1 s, squat with eyes shut to 0.6 s). He is making a revised jhc-B2.png; only 2a and 2b re-run."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Hold all Bria matting ($0.00) and no retries yet. 1a, 1b and 3 PASS (keep). 2a FAIL, 2b FAIL. Tom is making a revised jhc-B2.png (tighter leg angle, no arm-leg overlap); then only 2a and 2b are re-run.",
+   "note": "2a: flat 180-degree split clips both feet off both frame edges 0.3 to 0.6 s; the wrong arm lifts off the floor (bangles vanish 0.5 to 0.7 s); hand crosses the ankle at 0.7 s; arms swap instantly at 0.8 s. 2b: at 0.1 s the raised trailing leg vanishes on the right and fuses onto the raised bare arm on the left (slipper out of the forearm), then drops into a squat with eyes closed through 0.6 s. Head scale of jhc-A approved unchanged. Ignore 8aa9c41d-bgt2.zip (it belongs to Bedazzle-Gun Glue Trap, bgt)."
   },
   {
    "id": "b-jhckf3prep",
