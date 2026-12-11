@@ -33722,6 +33722,36 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-ddlines2",
+   "tag": "ddlines2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Deedee's new move lines in the Voice Library",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "thread": "anim-deedee-1",
+   "next": "Add the five new Deedee lines to data/lines.js, speak them from their skills' line field in battle, rebuild the Voice Library list, ship.",
+   "prompt": {
+    "what": "Puts Tom's new Deedee lines into the game and the Voice Library.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row C: an engine change with tests)",
+    "effort": "medium (small and known)",
+    "text": "Card c-ddlines2. Your first push is the commit board: start c-ddlines2. Add Deedee's kinds little_pinch, bundle_up, moon_and_back, stand_back, all_clean to data/lines.js, set them on the skills' line field in data/b3-kit-deedee.js, speak a skill's line when its move starts in engine/b3-play.js (the second kind when it ends; skipped when the move's stage has a say step), add directions in tools/voice-library/battle-overrides.json, rebuild the Voice Library list, run smoke and unused_voice.py, write docs/CHANGES.md heading ddlines2 and run python3 tools/ship.py ddlines2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: c-deedeekf1",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12:45): \"make sure the voice library is updated accordingly\""
+    }
+   ]
   }
  ],
  "sessions": [
