@@ -30610,7 +30610,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Started (rosekf14): Tom's fil zip (six raw Gemini files for The Floor Is Lava!) is being identified, prepped free on the cozy anchor, logged, and two bridges quoted. Then stop for his GO on the paid bridges.",
+   "next": "Prep done (rosekf14a): six pictures on main (fil-A, fil-Aopen, fil-B, cushion, lava, lava splash), piccheck PASS on the three Rose frames, two bridges quoted at $0.1472 (fal estimate, exact, before Bria), nothing spent. Waits on t-fil-bridges-go (Tom's GO). Then: run the two bridges once each, show the raw frames, stop for his look; no Bria until he passes them. Log: claude/studio/fil-keyframes-prep.md, plan: claude/studio/fil-bridges.json.",
    "chat": {
     "url": "",
     "opening": "\"Keyframes and props for Rose Lamby Lover Skill 3: The Floor Is Lava! (fil, move id lamby_floor_is_lava, 7.0 s) are attached as raw Gemini exports.\""
@@ -30628,8 +30628,17 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's fil zip (six raw Gemini files, pink bunny hoodie) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf14a: six Gemini files identified by eye (A, A open, B, cushion, lava, lava splash), prepped on the cozy anchor (feet row only, dy -1 each), piccheck PASS on the three Rose frames. fil-Aopen is mouth and jaw only; the beauty mark rides down with the jaw and the composite holds one mark. claude/studio/fil-bridges.json written, 2 bridges quoted $0.1472, nothing spent. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf14a: Rose's The Floor Is Lava! keyframes and props prepped, two bridges quoted at $0.1472, nothing spent"
     }
-   ]
+   ],
+   "after": "t-fil-bridges-go"
   },
   {
    "id": "t-fsewatch",
@@ -30803,6 +30812,35 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T19:03:11+00:00"
+  },
+  {
+   "id": "t-fil-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "The Floor Is Lava!: spend $0.1472 on two bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf14"
+   ],
+   "next": "Your six fil pictures are prepped and pass the checks: Rose pointing at the floor with Lamby (closed and shouting mouth), Rose in the hop pose, the blue cushion, the lava puddle and the lava splash. Two paid bridges (standing to A, A to B) on fal H3 Max 768P cost $0.1472 before the Bria matte (worst case about $0.26); nothing is spent until you answer. The other two bridges are the same clips played backward, free. Check one thing first: I matched the six zip files to names by eye; say so in a note if one is wrong. Two things in fil-B for your eye (nothing redrawn): the open hand is about chest height, not shoulder height, and the grin shows a little teeth. Tap one answer. This unblocks c-rosekf14.",
+   "choices": [
+    "GO: spend up to $0.15 on the two bridges (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf14a (card c-rosekf14)."
+    }
+   ]
   }
  ],
  "sessions": [

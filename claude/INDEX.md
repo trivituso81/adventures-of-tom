@@ -1249,12 +1249,24 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bgt-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bgt-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bgt-bridge2-t2-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bgt-bridge2-t3-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bgt-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bgt-bridges-plan.md | Bedazzle-Gun Glue Trap: bridge plan and quote (bgtkf1, 2026-12-11) | 2026-12-11 |
 | studio/bgt-bridges.json | { | 2026-12-11 |
 | studio/bgt-keyframes-prep.md | Bedazzle-Gun Glue Trap keyframes: prep record (bgtkf1, 2026-12-11) | 2026-12-11 |
 | studio/bgt-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/boppy-keyframe-brief.md | Boppy keyframe brief | 2026-12-11 |
+| studio/bst-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bst-bridge2-t1-release-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bst-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bst-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bst-bridges-run1.md | bst bridges, run 1 (2026-12-11, card c-rosekf12) | 2026-12-11 |
+| studio/bst-bridges.json | { | 2026-12-11 |
+| studio/bst-keyframes-prep.md | bst keyframes prep (Rose, Lamby Lover Skill 2, Backup-Lamby Snuggle Tuck, 5.0 s) | 2026-12-11 |
+| studio/bst-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bst-lamb-handoff-compare.jpg | ���� JFIF      �� C 		 | 2026-12-11 |
+| studio/bst-matte-quote.md | bst Bria matte quote (2026-12-11, card c-rosekf13). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
+| studio/bst-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/chs-bridges-plan.md | Chocolate Sharesies: bridge plan and quote (rosekf1h, 2026-12-10) | 2026-12-10 |
 | studio/chs-bridges.json | { | 2026-12-11 |
 | studio/chs-keyframes-prep.md | Chocolate Sharesies keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1285,6 +1297,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-11 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-11 |
 | studio/fal-spend.json | { | 2026-12-11 |
+| studio/fil-bridges.json | { |  |
+| studio/fil-keyframes-prep.md | fil keyframes prep (Rose, Lamby Lover Skill 3, The Floor Is Lava!, 7.0 s) |  |
+| studio/fil-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
+| studio/fil-mouth-zoom.jpg | ���� JFIF      �� C  |  |
 | studio/fse-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-3-B-C-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1292,6 +1308,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/fse-bridge2-clap-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridges-plan.md | Five-Six-Seven-Eight!: bridge plan and quote (fsekf1, 2026-12-11) | 2026-12-11 |
 | studio/fse-bridges.json | { | 2026-12-11 |
+| studio/fse-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
 | studio/fse-keyframes-prep.md | Five-Six-Seven-Eight! keyframes: prep record (fsekf1, 2026-12-11) | 2026-12-11 |
 | studio/fse-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/gbf-bridges-plan.md | Glitter-Brush Flick: bridge plan, quote and wiring plan (gracekf4a, 2026-12-10) | 2026-12-10 |
@@ -1322,6 +1339,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/hip-bridges.json | { | 2026-12-11 |
+| studio/hip-keyframes-prep.json | { | 2026-12-11 |
+| studio/hip-keyframes-prep.md | Hip-Hop Isolation Pop keyframes: prep record (hipkf1, 2026-12-11) | 2026-12-11 |
+| studio/hip-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/hip-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/icf-bridges-plan.md | Ice Cream Fling: bridge plan and quote (rosekf1i, 2026-12-10) | 2026-12-10 |
 | studio/icf-bridges.json | { | 2026-12-11 |
 | studio/icf-keyframes-prep.md | Ice Cream Fling keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1329,16 +1351,20 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/idle-breath/frames-1-8-16-24.png | �PNG | 2026-12-11 |
 | studio/idle-breath/frames-32-40-48-56.png | �PNG | 2026-12-11 |
 | studio/idle-breath/keyframes-idle-breath-diff.png | �PNG | 2026-12-11 |
+| studio/jhc-B2-old-vs-new.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/jhc-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-bridge1a-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/jhc-bridge1b-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/jhc-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-bridge2a-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/jhc-bridge2a-t2-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/jhc-bridge2b-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/jhc-bridge2b-t2-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/jhc-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-bridges-plan.md | Jazz-Hands Cartwheel: bridge plan and quote (jhckf1, 2026-12-11) | 2026-12-11 |
 | studio/jhc-bridges-t1-zoom-mid.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-bridges-t1b-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/jhc-bridges-t2-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-bridges.json | { | 2026-12-11 |
 | studio/jhc-keyframes-prep.md | Jazz-Hands Cartwheel keyframes: prep record (jhckf1, 2026-12-11) | 2026-12-11 |
 | studio/jhc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1374,8 +1400,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/njb-bridge2a-A-mid2-sheet-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridge2b-mid2-B-sheet-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridges.json | { | 2026-12-11 |
-| studio/njb-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  p                                       | 2026-12-11 |
-| studio/njb-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
+| studio/njb-fight-big-buff-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
+| studio/njb-fight-trio-buff-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  �                                       | 2026-12-11 |
 | studio/njb-keyframes-prep.md | Nana's Joy-Buzzer High-Five keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/njb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/nsp-bridges.json | { | 2026-12-11 |
@@ -1454,6 +1480,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/mystery_blind_box_unbox-r6.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/mystery_blind_box_unbox.json | { | 2026-12-11 |
 | studio/polish/mystery_blind_box_unbox.md | Polish log: mystery_blind_box_unbox | 2026-12-11 |
+| studio/polish/nanas_joy_buzzer_high_five-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/nanas_joy_buzzer_high_five.json | { | 2026-12-11 |
 | studio/polish/nanas_joy_buzzer_high_five.md | Polish log: nanas_joy_buzzer_high_five | 2026-12-11 |
 | studio/polish/needoh_stretch_pass-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |

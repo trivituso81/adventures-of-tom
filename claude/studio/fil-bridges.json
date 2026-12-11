@@ -1,0 +1,128 @@
+{
+ "move": "lamby_floor_is_lava",
+ "move_code": "fil",
+ "name": "The Floor Is Lava!",
+ "who": "rose",
+ "vibe": "lamby_lover",
+ "slot": "skill-3",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT 12-11 (rosekf14). Keyframes and props prepped on the cozy anchor, piccheck PASS. Two bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words (hands named by distance from the camera); zero emotion words; positive wording only, no negations; script-checked (prompt_check on each bridge)",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 2,
+  "total_usd": 0.1472,
+  "basis": "fal estimate_cost, 2 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts). get_pricing still lists $0.05 per second for this endpoint, which would be $0.046 per bridge and $0.092 in all; the spend ledger has used the $0.08 list figure for every earlier bridge, so this file does too.",
+  "bria_matte_not_included": "~$0.13 per passed bridge later, quoted separately after Tom's QA (the ~$0.1472 is before Bria matting)",
+  "suggested_cap_usd": 0.15,
+  "worst_case_usd": 0.2592,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 2); earlier bridges delivered 0.917 s with no overrun",
+  "log_each_with": "python3 tools/polish/spend.py add lamby_floor_is_lava 0.0736 \"bridge filN\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "ledger_trap": "claude/studio/fal-spend.json id the_floor_is_lava is NERDS TOSS (nts, $0.35). This move is lamby_floor_is_lava, $0.00 so far."
+ },
+ "spent_usd": 0.0,
+ "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+ "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, the same anchor as the Cozy standard states and bst.",
+ "keyframes": {
+  "fil-A": "standing, knees a little bent, leaning forward; Lamby (faded grey-beige plush) held against her chest by the near hand (ear side); far arm (nose side) points straight out and down at the floor ahead at hip height; mouth closed",
+  "fil-Aopen": "fil-A with the mouth wide open, shouting (mouth-and-jaw-only composite; every other pixel identical to fil-A; her beauty mark rides down 3.7 x 5.2 px with the jaw and is taken from the open picture, one mark in the composite)",
+  "fil-B": "hop pose: up on her toes, knees bent, feet together (feet row only aligned to 1097); Lamby held against her chest; far arm out to the side for balance; closed-lip grin"
+ },
+ "held_states_and_dialog": {
+  "lines": [
+   {
+    "line": "The floor is LAVA! Get on a cushion!",
+    "key": "floor_is_lava",
+    "start_s": 0.5,
+    "len_s": 2.0,
+    "status": "Rose's own line, already in data/lines.js. No voice generated or baked by this card."
+   }
+  ],
+  "mouth": "alternate fil-A and fil-Aopen while the line plays (0.5 s for 2.0 s), ending closed"
+ },
+ "props": {
+  "cushion": "art/raw/keyframes/rose-lamby-lover/fil-prop-cushion.png (new, soft pastel blue couch cushion, piped edges, tufted centre button, low three-quarter, lying flat)",
+  "lava": "art/raw/keyframes/rose-lamby-lover/fil-prop-lava.png (new, wide puddle of orange-red lava with bubbles and a darker crust edge, flat in floor perspective)",
+  "lavasplash": "art/raw/keyframes/rose-lamby-lover/fil-prop-lavasplash.png (new, painted upward burst of orange-red lava blobs and droplets)",
+  "lamby": "none: Lamby is never separate from her hand"
+ },
+ "bridges": [
+  {
+   "name": "fil1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/fil-A.png",
+   "out": "art/raw/clips/fil-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back. Then the hand nearer the camera brings a small faded grey-beige plush toy lamb with floppy ears out to her chest and holds it against her jacket, while the arm farther from the camera swings straight out in front of her and points down at the ground ahead with one finger at hip height. Her knees bend a little and her torso leans forward toward the ground she points at. Her lips stay closed. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back. Then the hand nearer the camera brings a small faded grey-beige plush toy lamb with floppy ears out to her chest and holds it against her jacket, while the arm farther from the camera swings straight out in front of her and points down at the ground ahead with one finger at hip height. Her knees bend a little and her torso leans forward toward the ground she points at. Her lips stay closed. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/fil-A.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 165
+   },
+   "plays": "Lamby comes out from behind her back to her chest as the pointing arm swings out and down at the floor (0.0 to 0.5 s). Held fil-A, with fil-Aopen swapped in for the line (0.5 s for 2.0 s), 0.5 to 2.6 s. FREE: the same clip played backward is 6.4 to 7.0 s (Lamby goes behind her back, the arm comes down).",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  },
+  {
+   "name": "fil2-A-B",
+   "paid": true,
+   "window_s": [
+    2.6,
+    3.0
+   ],
+   "first": "art/raw/keyframes/rose-lamby-lover/fil-A.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/fil-B.png",
+   "out": "art/raw/clips/fil-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She stands with her knees a little bent and her torso leaning forward, holding a small faded grey-beige plush toy lamb against her chest with the hand nearer the camera, while the arm farther from the camera points down at the ground ahead. The pointing arm lifts out to the side at shoulder height with the palm open. Her knees bend deeper into a crouch, then she hops straight up and lands on her toes with both feet together and both knees bent. The lamb stays held against her chest. Her lips close and curve upward at the ends. Her landing is on the same spot. Her eyes stay wide open. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She stands with her knees a little bent and her torso leaning forward, holding a small faded grey-beige plush toy lamb against her chest with the hand nearer the camera, while the arm farther from the camera points down at the ground ahead. The pointing arm lifts out to the side at shoulder height with the palm open. Her knees bend deeper into a crouch, then she hops straight up and lands on her toes with both feet together and both knees bent. The lamb stays held against her chest. Her lips close and curve upward at the ends. Her landing is on the same spot. Her eyes stay wide open. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/fil-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/fil-B.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 167
+   },
+   "plays": "She crouches and hops straight up, landing on her toes with both feet together (2.6 to 3.0 s; the game sets her onto the cushion at the landing, 3.0 s). Held fil-B 3.0 to 5.2 s. FREE: the same clip played backward is 5.2 to 5.6 s (she hops back down into the pointing pose; the game sets her back on the grass); then bridge 1 backward 6.4 to 7.0 s.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  }
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's go; then Tom's visual QA of the 2 raw clips",
+  "not_done": "no Bria, no line baked or generated, no retry, no second seed without Tom"
+ }
+}
