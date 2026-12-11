@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|tom|A perfectly crispy coating!",
-   "voice_id": "cjVigY5qzO86Huf0OWal",
-   "fallback_ids": [],
-   "text": "[dry, calm, excited, fast] A perfectly crispy coating!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[dry, calm, excited, fast] A perfectly crispy coating!",
-   "at": 1796978500599,
-   "rid": "r1796978500599-c0a"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
