@@ -66,14 +66,14 @@
      "at": "home",
      "pad": 0,
      "lipsync": {
-      "line": "tom|Oh... that's a good loaf.",
+      "line": "tom|500 degrees!",
       "sec": 1.4,
       "hold": 1.55,
       "toggle": 0.1,
       "skip": 0,
       "trim": true
      },
-     "action": "B held: Oh... that's a good loaf. on the mouth swap from 2.45 s, ending closed."
+     "action": "B held: 500 degrees! on the mouth swap from 2.45 s, ending closed."
     },
     {
      "id": "crust",

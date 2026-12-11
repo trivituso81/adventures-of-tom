@@ -1,6 +1,6 @@
 # Sheet-Pan Bribe bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfspb2); no matte yet.
 
-Card c-polishloop7; Tom's approval card t-spbbridge-go. Exact inputs: `claude/studio/spb-bridges.json`. Move spec for later wiring: 5.0 s total; the line "Don't tell the others." from 1.5 s for 1.3 s on spb-B / spb-Bopen mouth swaps; spb-prop-pan.png skids across the floor to the chosen family member.
+Card c-polishloop7; Tom's approval card t-spbbridge-go. Exact inputs: `claude/studio/spb-bridges.json`. Move spec for later wiring: 5.0 s total; the line "Perfectly pillowy!" from 1.5 s for 1.3 s on spb-B / spb-Bopen mouth swaps; spb-prop-pan.png skids across the floor to the chosen family member.
 
 Method (Animation Studio): `minimax/h3-max/image-to-video`, 768P, first and last frame locked, prompt expansion disabled, seed 1, one pass per bridge, physical motion words only, no left or right words, no emotion words (checked by script).
 

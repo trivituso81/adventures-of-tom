@@ -76,14 +76,14 @@
      "at": "home",
      "pad": 0,
      "lipsync": {
-      "line": "tom|Cake for everyone!",
+      "line": "tom|Three tiers of your favorite flavor!",
       "sec": 1.3,
       "hold": 1.3,
       "toggle": 0.1,
       "skip": 0,
       "trim": true
      },
-     "action": "A held; Cake for everyone! on the mouth swap from 5.05 s, ending closed, while the slices fly."
+     "action": "A held; Three tiers of your favorite flavor! on the mouth swap from 5.05 s, ending closed, while the slices fly."
     },
     {
      "id": "show2",

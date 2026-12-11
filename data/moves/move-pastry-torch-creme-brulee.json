@@ -41,7 +41,7 @@
      "at": "home",
      "pad": 0,
      "lipsync": {
-      "line": "tom|Just a little toasty.",
+      "line": "tom|A perfectly crispy coating!",
       "sec": 1.2,
       "hold": 2.1,
       "toggle": 0.1,
@@ -62,7 +62,7 @@
       "skip": 0,
       "trim": true
      },
-     "action": "B held, braced, the flame roaring (the game draws it); Just a little toasty. on the mouth swap from 1.0 s, ending closed."
+     "action": "B held, braced, the flame roaring (the game draws it); A perfectly crispy coating! on the mouth swap from 1.0 s, ending closed."
     },
     {
      "id": "down",

@@ -55,7 +55,7 @@ check('S2 the line is said at 5.05 s', any(d == 'say' and abs(b - BAN - 5.05) <=
 check('S2 four slices fly from 5.05 s', len([1 for d, b in SS if d == 'fly' and BAN + 5.0 <= b <= BAN + 6.3]) == 4, SS)
 check('S2 no fault in the play', not g.get('faults'), g.get('faults'))
 tk = [p for p in parts if p['id'] == 'talk'][0]['lipsync']
-check('S3 the talk part swaps the two mouth pictures of tom_tts_present on the line for 1.3 s', tk['line'] == 'tom|Cake for everyone!' and tk.get('trim') is True and tk['hold'] == 1.3)
+check('S3 the talk part swaps the two mouth pictures of tom_tts_present on the line for 1.3 s', tk['line'] == 'tom|Three tiers of your favorite flavor!' and tk.get('trim') is True and tk['hold'] == 1.3)
 pp = [q for q in P['parts'] if q['id'] == 'talk'][0]; check('S3 the talk part shows more than one picture (%s)' % pp['n'], pp['n'] >= 2, pp)
 def load(name, path):
     sp = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
@@ -72,7 +72,7 @@ for lab, a, b in [('bridge 1 end (frame 19) to the A hold (frame 19)', fm('tts1-
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('S5 index.html loads the three clips and the slice', all(('data/clips/%s.js' % c) in idx for c in ('tom_tts_reveal', 'tom_tts_bow', 'tom_tts_present')) and 'data/stage/tom-cake_slice.js' in idx)
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
-check('S5 the line is in data/lines.js', "three_tier_showstopper:['Cake for everyone!']" in lines)
+check('S5 the line is in data/lines.js', "three_tier_showstopper:['Three tiers of your favorite flavor!']" in lines)
 check('S5 no animatic stand-in is left (no pose/ object or step)', not any(k.startswith('pose/') for k in objs) and not any(str(s.get('asset', '')).startswith('pose/') for s in steps))
 for k in objs:
     pass

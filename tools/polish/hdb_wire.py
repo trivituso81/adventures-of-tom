@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 p = os.path.join(ROOT, 'data', 'moves', 'move-five-hundred-degree-boule.json')
 d = json.load(open(p, encoding='utf-8')); L = d['live']
 dr = json.load(open(os.path.join(ROOT, 'claude', 'studio', 'drafts', 'five_hundred_degree_boule.draft.json'), encoding='utf-8'))['live']['assembly']
-LINE = 'tom|Oh... that\'s a good loaf.'
+LINE = 'tom|500 degrees!'
 LO, LF = 625, 458          # clip lengths in ms (tom_hdb_lidout 15 pictures, tom_hdb_lidlift 11 pictures)
 TICK = 42                  # one picture of tom_hdb_lidlift when a cut holds it
 def hold(h): return 'cut', {'n': 11, 'lo': 10, 'hi': 10, 'parts': [{'from': 10, 'to': 10, 'speed': 1, 'hold': h}]}
@@ -22,7 +22,7 @@ parts = [
  {'id': 'lidout', 'clip': 'tom_hdb_lidout', 'budget': 0.7, 'at': 'home', 'pad': 0, 'speed': round(LO / 700, 4), 'action': 'Standing pose to A: the heavy red lid comes out from behind his back into a level two-handed hold at his waist (clip 1); the pot slides in under it at 0.6 s.'},
  {'id': 'lidoff', 'clip': 'tom_hdb_lidlift', 'budget': 0.5, 'at': 'home', 'pad': 0, 'speed': round(LF / 500, 4), 'action': 'A to B: he leans back and heaves the lid up beside his shoulder (clip 2).'},
  heldB('heat', 1.25, 'B held, the lid up, misty-eyed at the loaf while the heat wave rolls out and hits every monster at 1.4 s.'),
- {'id': 'talk', 'clip': 'tom_hdb_lifted', 'budget': 1.55, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 1.4, 'hold': 1.55, 'toggle': 0.1, 'skip': 0, 'trim': True}, 'action': 'B held: Oh... that\'s a good loaf. on the mouth swap from 2.45 s, ending closed.'},
+ {'id': 'talk', 'clip': 'tom_hdb_lifted', 'budget': 1.55, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 1.4, 'hold': 1.55, 'toggle': 0.1, 'skip': 0, 'trim': True}, 'action': 'B held: 500 degrees! on the mouth swap from 2.45 s, ending closed.'},
  heldB('crust', 1.4, 'B held while the golden crust shields form on the family at 4.0 s.'),
  {'id': 'liddown', 'clip': 'tom_hdb_lidlift', 'budget': 0.6, 'at': 'home', 'pad': 0, 'speed': round(LF / 600, 4), 'reverse': True, 'action': 'B to A: clip 2 played backward, the lid back over the pot.'},
  {'id': 'potout', 'clip': 'tom_hdb_lidlift', 'budget': 0.4, 'at': 'home', 'pad': 0, 'speed': round((TICK * 9 + (LF - 417)) / 1000 / 0.4, 4), 'cut': {'n': 11, 'lo': 0, 'hi': 0, 'parts': [{'from': 0, 'to': 0, 'speed': 1, 'hold': 9}]}, 'action': 'A held, the lid level, while the covered pot slides out from under it.'},

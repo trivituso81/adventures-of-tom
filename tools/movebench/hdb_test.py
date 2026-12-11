@@ -55,7 +55,7 @@ check('S2 the pot roll starts at 0.20 s', any(d == 'roll' and abs(b - 0.2) <= .0
 check('S2 the line is said at 2.45 s', any(d == 'say' and abs(b - 2.45) <= .05 for d, b in SS), SS)
 check('S2 no fault in the play', not g.get('faults'), g.get('faults'))
 tk = [p for p in parts if p['id'] == 'talk'][0]['lipsync']
-check('S3 the talk part swaps the two mouth pictures of tom_hdb_lifted on the line', tk['line'] == 'tom|Oh... that\'s a good loaf.' and tk.get('trim') is True)
+check('S3 the talk part swaps the two mouth pictures of tom_hdb_lifted on the line', tk['line'] == 'tom|500 degrees!' and tk.get('trim') is True)
 pp = [q for q in P['parts'] if q['id'] == 'talk'][0]; check('S3 the talk part shows more than one picture (%s)' % pp['n'], pp['n'] >= 2, pp)
 def load(name, path):
     sp = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
@@ -72,7 +72,7 @@ for lab, a, b in [('clip 1 end (frame 14) to clip 2 start (frame 0)', fm('hdb1-S
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('S5 index.html loads the three clips and the pot', all(('data/clips/%s.js' % c) in idx for c in ('tom_hdb_lidout', 'tom_hdb_lidlift', 'tom_hdb_lifted')) and 'data/stage/tom-hdb_pot.js' in idx)
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
-check('S5 the line is in data/lines.js', "five_hundred_degree_boule:['Oh... that\\'s a good loaf.']" in lines)
+check('S5 the line is in data/lines.js', "five_hundred_degree_boule:['500 degrees!']" in lines)
 check('S5 no animatic stand-in is left (no pose/ object or step)', not any(k.startswith('pose/') for k in objs) and not any(str(s.get('asset', '')).startswith('pose/') for s in steps))
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js'); check('S5 the stage object %s has its picture' % k, os.path.exists(f))

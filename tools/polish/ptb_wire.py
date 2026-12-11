@@ -16,12 +16,12 @@ p = os.path.join(ROOT, 'data', 'moves', 'move-pastry-torch-creme-brulee.json')
 NEW = not os.path.exists(p)
 d = {'v': 1, 'id': 'move:pastry_torch_creme_brulee', 'rev': 1, 'live': {'body': {'motion': 'cast'}, 'timing': {}, 'effects': [], 'assembly': {}, 'stage': {}}, 'draft': None, 'finished': None, 'log': []} if NEW else json.load(open(p, encoding='utf-8'))
 L = d['live']
-LINE = 'tom|Just a little toasty.'
+LINE = 'tom|A perfectly crispy coating!'
 TO, SQ = 667, 417   # clip lengths in ms
 parts = [
  {'id': 'torchout', 'clip': 'tom_ptb_torchout', 'budget': 0.6, 'at': 'home', 'pad': 0, 'speed': round(TO / 1000 / 0.6, 4), 'action': 'Standing pose to A: the giant torch swings out from his side into both hands at his chest (clip 1).'},
  {'id': 'squeeze', 'clip': 'tom_ptb_squeeze', 'budget': 0.4, 'at': 'home', 'pad': 0, 'speed': round(SQ / 1000 / 0.4, 4), 'action': 'A to B: he squeezes the trigger, widens his stance and leans back (clip 2).'},
- {'id': 'talk', 'clip': 'tom_ptb_braced', 'budget': 2.1, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 1.2, 'hold': 2.1, 'toggle': 0.1, 'windows': [[0.0, 0.1], [0.45, 0.7], [0.75, 0.9]], 'skip': 0, 'trim': True}, 'action': 'B held, braced, the flame roaring (the game draws it); Just a little toasty. on the mouth swap from 1.0 s, ending closed.'},
+ {'id': 'talk', 'clip': 'tom_ptb_braced', 'budget': 2.1, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 1.2, 'hold': 2.1, 'toggle': 0.1, 'windows': [[0.0, 0.1], [0.45, 0.7], [0.75, 0.9]], 'skip': 0, 'trim': True}, 'action': 'B held, braced, the flame roaring (the game draws it); A perfectly crispy coating! on the mouth swap from 1.0 s, ending closed.'},
  {'id': 'down', 'clip': 'tom_ptb_squeeze', 'budget': 0.5, 'at': 'home', 'pad': 0, 'speed': round(SQ / 1000 / 0.5, 4), 'reverse': True, 'action': 'B to A: clip 2 played backward, the torch back upright.'},
  {'id': 'proud', 'clip': 'tom_ptb_squeeze', 'budget': 2.7, 'at': 'home', 'pad': 0, 'speed': 0.9956, 'cut': {'n': 10, 'lo': 0, 'hi': 0, 'parts': [{'from': 0, 'to': 0, 'speed': 1, 'hold': 63}]}, 'action': 'A held while the spark flies, the sugar-glass dome forms and the shine sweeps it.'},
  {'id': 'away', 'clip': 'tom_ptb_torchout', 'budget': 0.7, 'at': 'home', 'pad': 0, 'speed': round(TO / 1000 / 0.7, 4), 'reverse': True, 'action': 'A to standing: clip 1 played backward.'},

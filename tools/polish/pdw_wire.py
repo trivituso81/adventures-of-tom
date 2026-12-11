@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/polish/pdw_wire.py (pdwbake1, card c-polishloop7): wire Proofing-Drawer Warmth (Star Baker Skill 2, 5.0 s) onto Tom's own keyframe bridges pdw1 and pdw2, free.
 Writes data/moves/move-proofing-drawer-warmth.json (assembly and stage from the beat sheet claude/studio/beats/proofing_drawer_warmth.json), then run `python3 -I tools/movebench/bundle.py`.
-Timeline (5.0 s): hook 0 to 0.5 (clip 1, A reached), tug 0.5 to 1.0 (clip 2, the drawer springs open at 0.7), a closed beat 1.0 to 1.15, the line "Don't rush the rise." 1.15 to 1.95 on the
+Timeline (5.0 s): hook 0 to 0.5 (clip 1, A reached), tug 0.5 to 1.0 (clip 2, the drawer springs open at 0.7), a closed beat 1.0 to 1.15, the line "Prepare to be stretch and folded!" 1.15 to 1.95 on the
 pdw-B / pdw-Bopen mouth swap (the last word lands on the steam at 1.9), the cosy hold to 3.6 while the steam wraps the monster, then clip 2 and clip 1 played backward 3.6 to 5.0 (0.8 s, 0.6 s).
 Clips (tools/clip-bake/pdw_bake.py): hook 12 pictures = 500 ms, tug 13 = 542 ms, sigh 2 (mouth closed, open). The drawer is drawn behind Tom so his hooked hand and arm are over its handle.
 Anchors are [rows left of the middle, rows above the feet] on the 99 row figure: latch = the hooked hand in picture A (measured on the keyed frame: 24.9 left, 49.6 up)."""
@@ -9,13 +9,13 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CAL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pdw_cal.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pdw_cal.json')) else {}
 sp = lambda k, d: CAL.get(k, d)
-LINE = "tom|Don't rush the rise."
+LINE = "tom|Prepare to be stretch and folded!"
 HOLD = {'n': 2, 'lo': 0, 'hi': 0, 'parts': [{'from': 0, 'to': 0, 'speed': 1, 'hold': 20}]}   # one closed picture held (the engine needs 2 or more entries in a cut)
 parts = [
  {'id': 'hook', 'clip': 'tom_pdw_hook', 'budget': 0.5, 'at': 'home', 'pad': 0, 'speed': sp('hook', 1.0), 'action': 'Standing pose to A: he bends and hooks the drawer latch with the hand that wears the wristwatch while the drawer slides in (clip 1).'},
  {'id': 'tug', 'clip': 'tom_pdw_tug', 'budget': 0.5, 'at': 'home', 'pad': 0, 'speed': sp('tug', 1.084), 'action': 'A to B: one short tug straight back, he rocks back and clasps both hands at his chest (clip 2); the drawer springs open by itself at 0.7 s.'},
  {'id': 'beat', 'clip': 'tom_pdw_sigh', 'budget': 0.15, 'at': 'home', 'pad': 0, 'cut': HOLD, 'speed': sp('beat', 1.0), 'action': 'B held, mouth closed, for the beat before the line.'},
- {'id': 'talk', 'clip': 'tom_pdw_sigh', 'budget': 0.8, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 0.8, 'hold': 0.8, 'toggle': 0.1, 'skip': 0, 'trim': True}, 'action': "B held: the cosy sigh; Don't rush the rise. on the mouth swap, ending closed; the last word lands on the steam at 1.9 s."},
+ {'id': 'talk', 'clip': 'tom_pdw_sigh', 'budget': 0.8, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 0.8, 'hold': 0.8, 'toggle': 0.1, 'skip': 0, 'trim': True}, 'action': "B held: the cosy sigh; Prepare to be stretch and folded! on the mouth swap, ending closed; the last word lands on the steam at 1.9 s."},
  {'id': 'cosy', 'clip': 'tom_pdw_sigh', 'budget': 1.65, 'at': 'home', 'pad': 0, 'cut': HOLD, 'speed': sp('cosy', 1.0), 'action': 'B held, mouth closed, while the steam wraps the monster.'},
  {'id': 'close', 'clip': 'tom_pdw_tug', 'budget': 0.8, 'at': 'home', 'pad': 0, 'speed': sp('close', 0.678), 'reverse': True, 'action': 'B to A: clip 2 played backward; the drawer rolls shut at his touch.'},
  {'id': 'stand', 'clip': 'tom_pdw_hook', 'budget': 0.6, 'at': 'home', 'pad': 0, 'speed': sp('stand', 0.833), 'reverse': True, 'action': 'A to standing: clip 1 played backward as the drawer slides out.'},

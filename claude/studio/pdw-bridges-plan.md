@@ -1,6 +1,6 @@
 # Proofing-Drawer Warmth bridges: plan and price (2026-12-10). QUOTED, NOT RUN.
 
-Card c-polishloop7; Tom's approval card t-pdwbridge-go. Exact inputs: `claude/studio/pdw-bridges.json`. Move beats: `claude/studio/beats/proofing_drawer_warmth.json` (5.0 s; the line "Don't rush the rise." from 1.15 s on pdw-B / pdw-Bopen mouth swaps; the drawer, dough and steam are the four pdw-prop pictures drawn by the game).
+Card c-polishloop7; Tom's approval card t-pdwbridge-go. Exact inputs: `claude/studio/pdw-bridges.json`. Move beats: `claude/studio/beats/proofing_drawer_warmth.json` (5.0 s; the line "Prepare to be stretch and folded!" from 1.15 s on pdw-B / pdw-Bopen mouth swaps; the drawer, dough and steam are the four pdw-prop pictures drawn by the game).
 
 Method (Animation Studio): `minimax/h3-max/image-to-video`, 768P, first and last frame locked, prompt expansion disabled, seed 1, one pass per bridge, physical motion words only (no left or right, no emotion words).
 

@@ -97,14 +97,14 @@
      "at": "home",
      "pad": 0,
      "lipsync": {
-      "line": "tom|Don't rush the rise.",
+      "line": "tom|Prepare to be stretch and folded!",
       "sec": 0.8,
       "hold": 0.8,
       "toggle": 0.1,
       "skip": 0,
       "trim": true
      },
-     "action": "B held: the cosy sigh; Don't rush the rise. on the mouth swap, ending closed; the last word lands on the steam at 1.9 s."
+     "action": "B held: the cosy sigh; Prepare to be stretch and folded! on the mouth swap, ending closed; the last word lands on the steam at 1.9 s."
     },
     {
      "id": "cosy",

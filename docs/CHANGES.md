@@ -3301,3 +3301,7 @@ Card c-battlefix1. Tom (12-05 22:07, landscape only): "if an enemy does not have
 
 - Tom (23:02): no remake, four zero-spend fixes. Bubble flipped so its stem meets her lips and grown from 30% at her lips, a 2.5% breath on Rose while she blows; the line "It was just ONE piece!" shown as storybook text beside Rose from 3.5 s with a small nod on ONE; the pop a 0.55 s burst that grows and scales to the monster's size (new `scale: 'target'` on a pop, `b3gTargetScale` in `engine/b3-stage.js`, allowed by `tools/movebench/schema.py`); the goo stays to the end of the move.
 - Critic round 4 (separate agent): 3 lines at 7, 10 lines at 5 to 6; stop-loss on two lines. Spent $0.00.
+
+## sblines1 (2026-12-11): five new Star Baker spoken lines
+
+Card c-sblines1. Tom (00:21): Sheet-Pan Bribe "Perfectly pillowy!", Proofing-Drawer Warmth "Prepare to be stretch and folded!", Pastry-Torch Creme Brulee "A perfectly crispy coating!", Five-Hundred-Degree Boule "500 degrees!", Three-Tier Showstopper Cake "Three tiers of your favorite flavor!". Changed in data/lines.js, data/move-specs.js, the five move files, beat sheets, drafts, wiring scripts, move tests and the Voice Library index. None had a recorded clip, so nothing was silenced. The lipsync windows (sec) are unchanged: the proofing, torch and cake lines are about 0.4 to 0.9 s longer than their windows and need a re-time.

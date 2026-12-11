@@ -60,7 +60,7 @@ check('P2 the steam leaves the drawer at 0.70 s', any(d == 'fly' and abs(b - .7)
 check('P2 the line is said at 1.15 s', any(d == 'say' and abs(b - 1.15) <= .05 for d, b in SS), SS)
 check('P2 no fault in the play', not g.get('faults'), g.get('faults'))
 tk = [p for p in parts if p['id'] == 'talk'][0]['lipsync']
-check("P3 the talk part swaps the two mouth pictures of tom_pdw_sigh on the line", tk['line'] == "tom|Don't rush the rise." and tk.get('trim') is True and abs(tk['sec'] - 0.8) < 1e-6)
+check("P3 the talk part swaps the two mouth pictures of tom_pdw_sigh on the line", tk['line'] == "tom|Prepare to be stretch and folded!" and tk.get('trim') is True and abs(tk['sec'] - 0.8) < 1e-6)
 check('P3 the talk part starts at 1.15 s (is %.3f)' % plan['talk'][0], abs(plan['talk'][0] - 1.15) <= .02, plan)
 pp = [q for q in P['parts'] if q['id'] == 'talk'][0]; check('P3 the talk part shows more than one picture (%s)' % pp['n'], pp['n'] >= 2, pp)
 def load(name, path):
@@ -81,7 +81,7 @@ check('P5 the drawer handle (%.1f rows up) meets the hooked hand (%.1f rows up)'
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('P6 index.html loads the three clips and the four props', all(('data/clips/%s.js' % c) in idx for c in ('tom_pdw_hook', 'tom_pdw_tug', 'tom_pdw_sigh')) and all(('data/stage/tom-%s.js' % c) in idx for c in ('proof_drawer', 'proof_drawer_open', 'dough_balls', 'proof_steam')))
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
-check('P6 the line is in data/lines.js (proofing_drawer_warmth)', "proofing_drawer_warmth:['Don\\'t rush the rise.']" in lines)
+check('P6 the line is in data/lines.js (proofing_drawer_warmth)', "proofing_drawer_warmth:['Prepare to be stretch and folded!']" in lines)
 check('P6 no animatic stand-in is left (no pose/ object or step)', not any(k.startswith('pose/') for k in objs) and not any(str(s.get('asset', '')).startswith('pose/') for s in steps))
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js'); check('P6 the stage object %s has its picture' % k, os.path.exists(f))

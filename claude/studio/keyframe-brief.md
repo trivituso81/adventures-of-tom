@@ -231,7 +231,7 @@ Prop: **ss-prop-glob**, one big wobbly glob of bubbly cream-coloured starter.
 
 ### Sheet-Pan Bribe (spb), Skill 1, 5.0 s
 
-Tom slides a giant cinnamon roll on a sheet pan to one family member, heals them, and stage-whispers to keep it from the others. Line: "Don't tell the others." from 1.5 s for 1.3 s.
+Tom slides a giant cinnamon roll on a sheet pan to one family member, heals them, and stage-whispers to keep it from the others. Line: "Perfectly pillowy!" from 1.5 s for 1.3 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
@@ -249,7 +249,7 @@ Prop: **spb-prop-pan**, the shiny silver sheet pan with the enormous glazed cinn
 
 ### Proofing-Drawer Warmth (pdw), Skill 2, 5.0 s
 
-Tom tugs open a warm proofing drawer full of rising dough, and a cozy cloud of steam rolls over the monster and slows it down. Line: "Don't rush the rise." from 1.15 s for 0.8 s.
+Tom tugs open a warm proofing drawer full of rising dough, and a cozy cloud of steam rolls over the monster and slows it down. Line: "Prepare to be stretch and folded!" from 1.15 s for 0.8 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
@@ -267,7 +267,7 @@ Props: **pdw-prop-drawer-shut** and **pdw-prop-drawer-open** (a waist-high stain
 
 ### Pastry-Torch Creme Brulee (ptb), Skill 3, 7.0 s
 
-Tom blasts the monster with a giant kitchen blowtorch, calls it just a little toasty, and caramelizes a sugar-glass shield around a hurt family member. Line: "Just a little toasty." from 1.0 s for 1.2 s.
+Tom blasts the monster with a giant kitchen blowtorch, calls it just a little toasty, and caramelizes a sugar-glass shield around a hurt family member. Line: "A perfectly crispy coating!" from 1.0 s for 1.2 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
@@ -286,7 +286,7 @@ Prop: **ptb-prop-flame**, a long roaring kitchen-torch flame, blue at the nozzle
 
 ### Five-Hundred-Degree Boule (hdb), Skill 4, 7.0 s
 
-Tom lifts the lid off a roaring Dutch oven, the heat blasts every monster, and he gets misty-eyed over his perfect loaf. Line: "Oh... that's a good loaf." from 2.45 s for 1.4 s.
+Tom lifts the lid off a roaring Dutch oven, the heat blasts every monster, and he gets misty-eyed over his perfect loaf. Line: "500 degrees!" from 2.45 s for 1.4 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
@@ -305,7 +305,7 @@ Prop: **hdb-prop-pot**, a big bright red cast-iron Dutch oven, open, a perfect g
 
 ### Three-Tier Showstopper Cake (tts), Capstone, 10.0 s
 
-A towering sparkler cake rolls onto the dark stage, erupts in golden fireworks, and Tom sends a slice flying to every family member. Line: "Cake for everyone!" from 5.05 s for 1.3 s.
+A towering sparkler cake rolls onto the dark stage, erupts in golden fireworks, and Tom sends a slice flying to every family member. Line: "Three tiers of your favorite flavor!" from 5.05 s for 1.3 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |

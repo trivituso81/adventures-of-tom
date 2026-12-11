@@ -14,7 +14,7 @@
     "room": 0.6
   },
   "line": {
-    "text": "Oh... that's a good loaf.",
+    "text": "500 degrees!",
     "whose": "draft",
     "at": 2.45,
     "seconds": 1.4,
@@ -59,7 +59,7 @@
       "to": 4.0,
       "name": "Good loaf",
       "body": "hold",
-      "sees": "The boule glows and steam curls up from it while Tom, still holding the lid up, gazes down and says Oh... that's a good loaf.",
+      "sees": "The boule glows and steam curls up from it while Tom, still holding the lid up, gazes down and says 500 degrees!",
       "face": "full cartoon misty-eyed pride: huge sparkling eyes with a cartoon sheen of tears, brows tilted high in the middle, a big emotional grin, mouth moving on the words, then closed"
     },
     {

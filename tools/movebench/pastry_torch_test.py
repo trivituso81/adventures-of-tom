@@ -55,7 +55,7 @@ check('S2 the flame roll starts at 1.00 s', any(d == 'roll' and abs(b - 1.0) <= 
 check('S2 the line is said at 1.00 s', any(d == 'say' and abs(b - 1.0) <= .05 for d, b in SS), SS)
 check('S2 no fault in the play', not g.get('faults'), g.get('faults'))
 tk = [p for p in parts if p['id'] == 'talk'][0]['lipsync']
-check('S3 the talk part swaps the two mouth pictures of tom_ptb_braced on the line', tk['line'] == 'tom|Just a little toasty.' and tk.get('trim') is True)
+check('S3 the talk part swaps the two mouth pictures of tom_ptb_braced on the line', tk['line'] == 'tom|A perfectly crispy coating!' and tk.get('trim') is True)
 pp = [q for q in P['parts'] if q['id'] == 'talk'][0]; check('S3 the talk part shows more than one picture (%s)' % pp['n'], pp['n'] >= 2, pp)
 def load(name, path):
     sp = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
@@ -72,7 +72,7 @@ for lab, a, b in [('clip 1 end (frame 15) to clip 2 start (frame 0)', fm('ptb1-S
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('S5 index.html loads the three clips and the flame', all(('data/clips/%s.js' % c) in idx for c in ('tom_ss_jarout', 'tom_ss_fling', 'tom_ptb_braced')) and 'data/stage/tom-ptb_flame.js' in idx)
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
-check('S5 the line is in data/lines.js', "pastry_torch_creme_brulee:['Just a little toasty.']" in lines)
+check('S5 the line is in data/lines.js', "pastry_torch_creme_brulee:['A perfectly crispy coating!']" in lines)
 check('S5 no animatic stand-in is left (no pose/ object or step)', not any(k.startswith('pose/') for k in objs) and not any(str(s.get('asset', '')).startswith('pose/') for s in steps))
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js'); check('S5 the stage object %s has its picture' % k, os.path.exists(f))

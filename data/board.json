@@ -25585,6 +25585,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-sblines1",
+   "tag": "sblines1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Star Baker: five new spoken lines for Tom",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Five Star Baker lines changed (sheet-pan bribe, proofing drawer, pastry torch, boule, three-tier cake). None had a recorded clip. Lipsync windows (sec) are unchanged and too short for three of them; a polish loop re-time is a separate step.",
+   "chat": {
+    "url": "this conversation",
+    "opening": "\"change lines as follows: sheet pan bribe: Perfectly pillowy! ...\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (00:21): five new Star Baker lines. Changed in lines.js, move-specs.js, the move files, beat sheets, drafts, wiring scripts, tests and the Voice Library index."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as sblines1: five new Star Baker lines"
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "done": "2026-12-11"
   }
  ],
  "sessions": [
