@@ -1,3 +1,13 @@
+## rosekf1a (2026-12-10): Rose's Giant Bubble-Gum POP! keyframes prepped and four bridges priced, nothing spent
+
+Card c-rosekf1. Tom (21:29): "Run Move 1 of Rose's Candy Crusher kit: Giant Bubble-Gum POP! (gbp) ... Step 1: Free Prep and Alignment Check ... Step 2: Bridge Plan and fal.ai Quote (STOP AND WAIT FOR APPROVAL BEFORE ANY SPEND)". Prepped free with `tools/polish/gbp_prep.py` (a copy of the bbp one): seven JPEGs to 720 x 1280 PNG on #808080, gbp-A, B, C aligned on the feet row 1097, gbp-Copen pasted onto gbp-C as mouth and jaw only (every other pixel byte-identical), piccheck PASS on the four figures.
+
+- `art/raw/keyframes/rose-candy-crusher/`: gbp-A, gbp-B, gbp-C, gbp-Copen, gbp-prop-bubble, gbp-prop-pop, gbp-prop-goo (PNG).
+- `claude/studio/gbp-keyframes-prep.md`, `gbp-bridges.json`, `gbp-bridges-plan.md`, `gbp-keyframes-sheet.jpg`.
+- Quote: 4 bridges at 0.92 s on `minimax/h3-max/image-to-video`, $0.0736 each, **$0.2944** total (worst case $0.52). Nothing run, nothing logged in `fal-spend.json`.
+- Found: the standing picture `art/raw/stage/studio-rose-candy-idle-grey.png` does not exist on main and was not in the zip, and Rose's base standing picture is another outfit; bridges 1 and 4 wait on it (card t-gbp-go). gbp-B has a wider stance (feet row only aligned). gbp-B's enclosed gap between the legs was snapped to grey so piccheck passes.
+- Decisions (mine): used `studio-rose-idle-grey.png`'s numbers for alignment (they match the ones in the work order exactly); hands named nose-side and ear-side as the work order says; bridges 2 and 3 say her feet shift apart and slide together because gbp-B's stance is wider.
+- No game file changed.
 ## board-oliviabrief (2026-12-10): a ready prompt for Olivia's keyframe brief
 
 New Claude card c-oliviabrief1 (Opus 5.5, high) with the full prompt to make Olivia's keyframe brief and grey anchor the same way as TNB's (tnbbrief1). Tom (21:34): "now write the same initial prompt (below) for Olivia". Her Vibes are News Anchor, Working Mom (the only one with food) and Rope Champ; her idle video is 720 wide. Board only; no game file changed, nothing spent.
