@@ -25572,6 +25572,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 07:50): bridge 1 PASS, bridge 2 FAIL, one prompt-only retry authorized. rosekf5c ran it once with his geometry prompt (t2), logged $0.0736, sent for QA. Waits on t-nts-qa2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf5c: Rose's Nerds Toss bridge 2 retried once, $0.0736 more, waits for Tom's QA"
     }
    ],
    "after": "t-nts-qa2",
@@ -30270,8 +30274,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "9b23d3a51f128816d52a18f8785c65b97acff80a",
- "synced_at": "2026-12-11T15:43:50+00:00",
+ "synced": "19ade740d187c89fbe4b210b5f047ba78a76a59b",
+ "synced_at": "2026-12-11T15:53:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
