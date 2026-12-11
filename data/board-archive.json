@@ -17926,6 +17926,1446 @@
      "t": "Retired, so its $0.75 Make another is no longer asked for: the wide frame was a fix for the single Lounge Pass Flex video, which Reserve Card Flex replaced on 12-04 (reservecard1). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ]
+  },
+  {
+   "id": "b-board-flightcancelq",
+   "title": "Flight Canceled waits for Tom to approve the podium and the CANCELED board, and its last-part prompt is rewritten",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-flightcancelq",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-flightcancelq. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-levelup",
+   "title": "two new cards and a plan for level-up animations on the victory card; nothing in the game changed",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-levelup",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-levelup. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-milerpics1",
+   "title": "the four stage pictures of Million-Miler Transfer wait for Tom in the Art Library",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-milerpics1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-milerpics1. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-polishduo",
+   "title": "the polish loop works at the Duo unfolded sideways size only, for now",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-polishduo",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-polishduo. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-polishloop",
+   "title": "new cards for a polish loop, so family moves arrive finished without Tom curating them",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-polishloop",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-polishloop. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-polishreel",
+   "title": "your Frequent Flier reel notes are on the checklist and on the next card; three of your questions answered from the game",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-polishreel",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-polishreel. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-capvictory1",
+   "title": "Capstone banner: the victory video in place of the bust",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "capvictory1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as capvictory1: every Capstone banner plays its character's victory video, close up like the old still, and holds the last picture"
+    }
+   ]
+  },
+  {
+   "id": "c-ffretro1",
+   "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ffretro1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as ffretro1: a postmortem of Tom's whole Frequent Flier Vibe, with what to change; nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-ffretro2",
+   "title": "Studio process: apply the postmortem changes",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ffretro2",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: its nine changes are folded into c-polishloop1, which Tom's 09:49 message widened."
+    }
+   ]
+  },
+  {
+   "id": "c-flightcancel1",
+   "title": "Wire Tom's Flight Canceled (7 s)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "flightcancel1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as flightcancel1: Tom's Flight Canceled plays with its real podium and CANCELED board, seven seconds, ready for his phone"
+    }
+   ]
+  },
+  {
+   "id": "c-flightcancel2",
+   "title": "Fix: Flight Canceled looks bad and is not funny",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "flightcancel2",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as flightcancel2: Flight Canceled's no-flying stamp is baked and checked in a real fight; Tom plays it again"
+    }
+   ]
+  },
+  {
+   "id": "c-graceidle1",
+   "title": "Fix Grace's jerky battle idle loop",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "graceidle1b",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped graceidle1b: blink 0.5 s instead of 1.5 s."
+    }
+   ]
+  },
+  {
+   "id": "c-levelup-beats",
+   "title": "Level-up beats for nine people and a plan page",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "levelupbeats1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as levelupbeats1: nine level-up beats in words and a priced pilot plan; nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-levelup-pilot",
+   "title": "Level-up pilot: Tom, Brush It Off",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "leveluppilot1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Not needed: Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". The old victory videos become the level-up videos (c-levelup-swap); the invented level-up beats are purged; replaced by t-victory-stances and c-victory-pilot (victoryswap1)."
+    }
+   ]
+  },
+  {
+   "id": "c-milerstage1",
+   "title": "Million-Miler Transfer: four staging fixes",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "milerstage1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: its four staging fixes are folded into c-polishloop2, which remakes Million-Miler Transfer through the new polish loop."
+    }
+   ]
+  },
+  {
+   "id": "c-milertransfer1",
+   "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "milertransfer1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as milertransfer1: Tom's Million-Miler Transfer plays as he designed it: the Porsche, the private stairs, the red carpet and his line, 1 s banner then 10 seconds"
+    }
+   ]
+  },
+  {
+   "id": "c-musicmerge4",
+   "title": "Merge Tom's refreshed music takes",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "musicmerge4",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as musicmerge4: Tom's new takes of The Square, Level Up, Victory and the Nine Scoops win are in the game"
+    }
+   ]
+  },
+  {
+   "id": "c-musicmerge5",
+   "title": "Merge Tom's second music export (Dec 5)",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "musicmerge5",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as musicmerge5: Tom's new Battle and Boss music are in the game"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-music-library-test",
+   "title": "Fix the night test music-library/test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-music-library-test",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Fixed in musicmerge4 (card c-musicmerge4): counts fixed at 39 broke when icecream_truck made 40, and fixed ports plus no cleanup on a crash gave Address already in use. 48 of 48 pass."
+    }
+   ]
+  },
+  {
+   "id": "c-nt-script-studio-audit-test",
+   "title": "Fix the night test script_studio_audit_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-script-studio-audit-test",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Fixed by studioloop1: the test was rewritten for the 3-step loop and passes locally. Retired by the session."
+    }
+   ]
+  },
+  {
+   "id": "c-nt-script-studio-epnote-test",
+   "title": "Fix the night test script_studio_epnote_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-script-studio-epnote-test",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Fixed by studioloop1: the test was rewritten for the 3-step loop and passes locally. Retired by the session."
+    }
+   ]
+  },
+  {
+   "id": "c-nt-script-studio-qa-test",
+   "title": "Fix the night test script_studio_qa_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-script-studio-qa-test",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Fixed by studioloop1: the test was rewritten for the 3-step loop and passes locally. Retired by the session."
+    }
+   ]
+  },
+  {
+   "id": "c-polishfix1",
+   "title": "Frequent Flier: bag pile, doors back, arms down sooner",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "polishfix1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishfix1: the bags pile up naturally, Suite Door's doors go away after the move again, and Overweight Bag Bash's arms come down a second after the push"
+    }
+   ]
+  },
+  {
+   "id": "c-polishloop1",
+   "title": "Studio: a polish loop, so moves arrive finished",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "polishloop1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishloop1: a polish loop so family moves arrive finished: your notes as a checklist, a beat sheet you approve in words, a second Claude that scores a real recording, new polish tools in battle, and a reel that plays a whole Vibe"
+    }
+   ]
+  },
+  {
+   "id": "c-polishloop2",
+   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "polishloop2",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (16:37) played the reel: notes on all six moves, written into Tom's eye as E35 to E48 and onto c-polishloop3."
+    }
+   ]
+  },
+  {
+   "id": "c-polishloop3",
+   "title": "Frequent Flier: Tom's reel notes, then second rounds",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "polishloop3",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishloop3: the first paid step of your Go: 14 pictures for the Frequent Flier moves, one priced card (about $0.56)"
+    }
+   ]
+  },
+  {
+   "id": "c-polishloop4",
+   "title": "Frequent Flier batch 2: clips, matte, wire, loop",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "polishloop4",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishloop4: hotel doors with a DO NOT DISTURB hanger, the gate agent desk, the rubber stamp and the red suitcase are in the game; Bag Bash and Blockade's counter have painted hits"
+    }
+   ]
+  },
+  {
+   "id": "c-scriptcaps1",
+   "title": "Script Studio: micro-scene caps, dialogue only, no transit",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "scriptcaps1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as scriptcaps1: Script Studio writes short video-game micro-scenes: line caps, dialogue only, no transit scenes, and a stricter Checker"
+    }
+   ]
+  },
+  {
+   "id": "c-studioapi1",
+   "title": "Studio by the API: one tap per step, no copy and paste",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studioapi1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Parity judged by frames: API clip and the chat's clip have the same size, fps, 56 frames, feet planted, first frame A2, last frame B, mouth closed, hands empty; the API shove starts about a quarter second earlier. Matches, so section 7 was rewritten (API is the route), a dated line is in section 11, and batch 1 is card c-studiobatch1. Rescue outcome: finished."
+    }
+   ]
+  },
+  {
+   "id": "c-studioloop1",
+   "title": "Script Studio: the 3-step loop and three night tests",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studioloop1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as studioloop1: Script Studio now writes a scene in three steps (World-State Check, Writer in chunks of 3 or 4 conversations, fresh-context Checker), and its three failing night tests are fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-suitedoor1",
+   "title": "Wire Tom's Suite Door Slide (7 s)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "suitedoor1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Part suitedoor1a: the Battle Guide test no longer uses Suite Door Slide as its example of a move with a video (it is made of parts now); Grace's Soup-Dumpling Squeeze takes that role. A second session that wired the same move in parallel was dropped: main already had suitedoor1."
+    }
+   ]
+  },
+  {
+   "id": "c-victoryswap",
+   "title": "Victory videos become level-ups; new proud victories",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "victoryswap1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as victoryswap1: the old victory videos become the level-up videos; nine new proud-stance victories planned; nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-voicemerge-1205",
+   "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "done",
+   "tag": "voicemerge1205",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as voicemerge1205: Tom's three kept takes play in the game: Go away, Million Miler, Flight canceled"
+    }
+   ]
+  },
+  {
+   "id": "c-voicemerge-miler1",
+   "title": "Merge Tom's take of Million Miler Perks!",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "done",
+   "tag": "voicemerge-miler1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as voicemerge-miler1: Tom's take of Million Miler Perks! is in the game"
+    }
+   ]
+  },
+  {
+   "id": "c-voiceouch-1205",
+   "title": "Merge Tom's 25 kept takes: ouch lines and two Tom lines",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "done",
+   "tag": "voiceouch1205",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as voiceouch1205: Tom's 25 kept takes play in battle: ouch lines for nine voices, plus I may have overpacked and See? This is why I pack extra"
+    }
+   ]
+  },
+  {
+   "id": "c-zoneonefix1",
+   "title": "Fix Zone One Blockade: the suitcase in front, bigger, and staying",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "zoneonefix1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as zoneonefix1: Zone One Blockade carry-on in front of Tom, bigger, and it stays"
+    }
+   ]
+  },
+  {
+   "id": "c-zonewall1",
+   "title": "Baggage Blockade: a wall of falling bags, and a bag thrown back",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "zonewall1",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as zonewall1: Baggage Blockade bag wall and thrown-bag counter (draft; pictures needed)"
+    }
+   ]
+  },
+  {
+   "id": "c-zonewall2",
+   "title": "Baggage Blockade: put the bag wall in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "zonewall2",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as zonewall2: Baggage Blockade's wall of bags is live in the game"
+    }
+   ]
+  },
+  {
+   "id": "t-ffretro1",
+   "title": "Frequent Flier postmortem: adopt the changes?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: Tom answered in chat instead (09:49): the process itself must change so Claude polishes moves without his curation. Card c-polishloop1 takes this."
+    }
+   ]
+  },
+  {
+   "id": "t-flightcancelart",
+   "title": "Generate the podium and the CANCELED board",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom: all good."
+    }
+   ]
+  },
+  {
+   "id": "t-flightcancelplay",
+   "title": "Play Flight Canceled in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
+    }
+   ]
+  },
+  {
+   "id": "t-flightcancelstamp",
+   "title": "Generate the no-flying stamp for Flight Canceled",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Done by the board: you approved stage-tom-noflying in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-guardfresh-paste",
+   "title": "Paste the fresh Tom guard message into the fal animator chat",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Done: Tom pasted the message and sent the reply (3 jobs ran once, about $0.36). Baked in guardfresh2."
+    }
+   ]
+  },
+  {
+   "id": "t-levelup-beats",
+   "title": "Level-up beats: approve all nine in words",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Not needed: Tom (23:05) \"i think we should move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". The old victory videos become the level-up videos (c-levelup-swap); the invented level-up beats are purged; replaced by t-victory-stances and c-victory-pilot (victoryswap1)."
+    }
+   ]
+  },
+  {
+   "id": "t-milertransferpics",
+   "title": "Generate the four stage pictures for Million-Miler Transfer",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Done by the board: you approved stage-tom-porschefront, stage-tom-porscheopen, stage-tom-airstairs, stage-tom-redcarpet in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-milertransferplay",
+   "title": "Play Million-Miler Transfer on your phone",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-blockade",
+   "title": "Baggage Blockade: approve the beat sheet (1 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (14:36, in chat, because the board closed this card before he could type his note): \"i dont understand what happened to polish2-blockage i didnt get a chance toi p-ut my feedback in it\". His note, written here: Replace the gate-agent premise with an overpacking joke. Main animation: \"I may have overpacked.\" One bag drops on each word, with the biggest bag slamming down on \"overpacked.\" Counterattack: \"See? This is why I pack extra.\" Delivered with smug satisfaction, as though Tom has just justified his excessive holiday packing to the family. Remove the gate-agent palm gesture and replace it with a sheepish shrug or similarly understated gesture. Retiming the animation and mouth movements to the new dialogue is required. Keep the luggage wall, counterattack mechanic and impact effects unchanged. The sheet is rewritten to it; the new sheet is on t-polish2-blockade2."
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-blockade2",
+   "title": "Baggage Blockade: approve the new sheet (1 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go"
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-flightcancel",
+   "title": "Flight Canceled: approve the beat sheet (3 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go"
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-miler",
+   "title": "Million-Miler Transfer: approve the beat sheet (4 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go"
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-suitedoor",
+   "title": "Suite Door Slide: approve the beat sheet (2 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go"
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-vibe",
+   "title": "Frequent Flier: pictures and clips still needed ($3.70)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom chose: Go"
+    }
+   ]
+  },
+  {
+   "id": "t-polish4-make",
+   "title": "Frequent Flier: 5 clips and 1 picture (about $0.64)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "polishloop4: the picture step ran (job 14 made again, $0.04: the button showed 14 pictures, about $0.56, because it did not count the 13 made on t-polish3-pics; fixed in board.html). I did this was pressed before Make the clips, so the card closed with the clips not made; they moved to t-polish4-clips with the getting-out clip added."
+    }
+   ]
+  },
+  {
+   "id": "t-studiobatch1clips",
+   "title": "Batch 1 clips: make Tom's 7 Frequent Flier clips",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
+    }
+   ]
+  },
+  {
+   "id": "t-studiobatch1matte",
+   "title": "Batch 1 matte: cut Tom out of the 7 clips",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
+    }
+   ]
+  },
+  {
+   "id": "t-studiobatch1pics",
+   "title": "Batch 1 pictures: make Tom's 9 Frequent Flier pictures",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
+    }
+   ]
+  },
+  {
+   "id": "t-studioparity1",
+   "title": "Parity test: replay one pilot clip through the API",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
+    }
+   ]
+  },
+  {
+   "id": "t-suitedoorplay",
+   "title": "Play Suite Door Slide in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
+    }
+   ]
+  },
+  {
+   "id": "t-zoneonevoice",
+   "title": "Make a take of Tom's new line Zone One on-ly.",
+   "theme": "Voice Clips",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Retired as stale by ffretro1: the take was in Tom's export of 12-04 22:22 and merged in studiopilot1t (data/voice/tom.js has it)."
+    }
+   ]
+  },
+  {
+   "id": "t-zonewallpics",
+   "title": "Generate the three bags for Baggage Blockade",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Retired by zonewall2. Tom: \"you can make and approve the needed images yourself\". The three pictures are approved and baked."
+    }
+   ]
+  },
+  {
+   "id": "t-zonewallplay",
+   "title": "Play Baggage Blockade in a fight",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
+    }
+   ]
+  },
+  {
+   "id": "c-deliverylens1",
+   "title": "Script Studio Stage 4: comp routing and Delivery Lens",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "deliverylens1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as deliverylens1: Script Studio Stage 4 routes each line's delivery through the speaker's comps, with a per-line Delivery Lens"
+    }
+   ]
+  },
+  {
+   "id": "c-linebudget12",
+   "title": "Script Studio: add a 1 to 2 line budget to the Step Outline",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "linebudget12",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as linebudget12: Script Studio's Step Outline has a 1 to 2 line budget"
+    }
+   ]
+  },
+  {
+   "id": "c-loungepass-purge",
+   "title": "Remove the old Lounge Pass Flex video records",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "loungepass-purge",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as loungepass-purge: the records of the old single Lounge Pass Flex video are gone"
+    }
+   ]
+  },
+  {
+   "id": "c-midjourney1",
+   "title": "Midjourney allowed for complicated images",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "midjourney1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as midjourney1: Midjourney allowed for complicated images."
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch11-b3-test",
+   "title": "Fix the night test ch11_b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch11-b3-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Retired by the fix session: ran python3 -I tools/ch11_b3_test.py on main, every check passed (FAILS []), 6m40s. The night failure ended in TIMEOUT after 990 s with fails that cascade from a slow fight, so it was a slow night runner, not a regression. No game change, no build."
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch13-b3-test",
+   "title": "Fix the night test ch13_b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch13-b3-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch13-b3-test: Enter and the gamepad A button close a victory card that holds for an item or a new move"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch14-b3-test",
+   "title": "Fix the night test ch14_b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch14-b3-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Retired: the night failure was the victory card ignoring Enter; ntfix-ch13-b3-test fixed it. ch14_b3_test run on main passes (fight warden, ch14-done)."
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch17-b3-test",
+   "title": "Fix the night test ch17_b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch17-b3-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch17-b3-test: the Battle 3 chapter tests tap the victory card instead of pressing Enter (test fix, no game change)"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch18-b3-test",
+   "title": "Fix the night test ch18_b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch18-b3-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch18-b3-test: the chapter 18 test knows chapter 19 is on Battle 3 and that Tom's Vibes are mastered at chapter 18"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch19-b3-test",
+   "title": "Fix the night test ch19_b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch19-b3-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch19-b3-test: the chapter 19 test knows chapter 20 is on Battle 3 (test-only)"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch20-b3-test",
+   "title": "Fix the night test ch20_b3_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch20-b3-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch20-b3-test: the chapter 20 test dismisses the quest banners before it picks door answers (test-only)"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-ch5-school-test",
+   "title": "Fix the night test ch5_school_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-ch5-school-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-ch5-school-test: the chapter 5 school test dismisses the quest banner before it walks into the Cafetorium doors (test-only)"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-clip-gate-vision-test",
+   "title": "Fix the night test clip-gate/vision_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-clip-gate-vision-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-clip-gate-vision-test: the night test clip-gate/vision_test passes (it needs opencv, which the night run lacked); the test now says so instead of a bare FileNotFoundError (test-only)"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-closeup-ch2-test",
+   "title": "Fix the night test closeup_ch2_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-closeup-ch2-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-closeup-ch2-test: the chapter 2 close-up test dismisses the party join banner before it plays its scene (test only, no game change)"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-dashboard-test",
+   "title": "Fix the night test dashboard_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-dashboard-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-dashboard-test: the dashboard's Change page lists Board, Battle Guide and Battle Lab again"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-sfx-test",
+   "title": "Fix the night test sfx_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-sfx-test",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ntfix-sfx-test: the night test run installs the Python package `requests`, which the sound maker (sfxgen) imports (workflow only, no game change)"
+    }
+   ]
+  },
+  {
+   "id": "c-readcopy1",
+   "title": "Script Studio: Edit or Read toggle and Copy buttons",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "readcopy1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as readcopy1: Edit | Read toggle and Copy buttons."
+    }
+   ]
+  },
+  {
+   "id": "c-rewritedir1",
+   "title": "Script Studio Stage 4: Rewrite Direction chips and note",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "rewritedir1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as rewritedir1: Script Studio Stage 4 has a Rewrite Direction bar"
+    }
+   ]
+  },
+  {
+   "id": "c-ssicon1",
+   "title": "Script Studio favicon and home screen icon",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ssicon1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as ssicon1: Script Studio has its own favicon and iPhone home screen icon"
+    }
+   ]
+  },
+  {
+   "id": "c-studioclaude55fix1",
+   "title": "Script Studio: Claude adapter fixes for 5.5 and Fable",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studioclaude55fix1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as studioclaude55fix1: Script Studio's Claude calls work on Claude 5.5 and Fable"
+    }
+   ]
+  },
+  {
+   "id": "c-studiocloud1",
+   "title": "Script Studio: cloud copy that syncs by itself",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studiocloud1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as studiocloud1."
+    }
+   ]
+  },
+  {
+   "id": "c-studiolen1",
+   "title": "Battle Guide planner: the locked move length table",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studiolen1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as studiolen1: the Battle Guide planner holds the locked move length table"
+    }
+   ]
+  },
+  {
+   "id": "c-studioproviders1",
+   "title": "Script Studio: Claude and ChatGPT models alongside Gemini",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "studioproviders1",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Shipped as studioproviders1: Script Studio can write with Claude and ChatGPT as well as Gemini"
+    }
+   ]
+  },
+  {
+   "id": "t-guardfps1-upload",
+   "title": "Upload your two guard videos again",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good."
+    }
+   ]
+  },
+  {
+   "id": "t-icf-play",
+   "title": "Play the new Ice Cream Fling and judge it",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good."
+    }
+   ]
+  },
+  {
+   "id": "t-polish3-pics",
+   "title": "Frequent Flier batch 2: make 14 pictures (about $0.56)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-redo",
+   "title": "Gamer Geek: make 24 pictures again (about $0.96)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Studio run, make the pictures: made 24 jobs (1, 2, 3, 5, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 32, 33, 35, 36, 37); 13 already made. Booked about $0.96 (an estimate: fal reports no charge)."
+    }
+   ]
+  },
+  {
+   "id": "t-prank-watch",
+   "title": "Watch Rose's four Prankster moves in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good."
+    }
+   ]
+  },
+  {
+   "id": "t-sharesies-play2",
+   "title": "Play Chocolate Sharesies again: smoke, distance, POWER UP!",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-06",
+   "history": [
+    {
+     "d": "2026-12-06",
+     "t": "Tom: all good."
+    }
+   ]
+  },
+  {
+   "id": "b-board-gamemap",
+   "title": "plan for the Game Map, a big-picture view above the board",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-gamemap",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as board-gamemap. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-nt-closeup-ch4-story-test",
+   "title": "Fix the night test closeup_ch4_story_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-closeup-ch4-story-test",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as ntfix-closeup-ch4-story-test: the chapter 4 close-up test waits for the party join banner"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-foes-test",
+   "title": "Fix the night test foes_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-foes-test",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as ntfix-foes-test: foes_test passes again on main, no code change"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-gate00-test",
+   "title": "Fix the night test gate00_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-gate00-test",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as ntfix-gate00-test: the Gate 00 test dismisses the NEW QUEST banner and uses the Concourse's real west door; the top-right seats can be touched"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-guide-manifest-test",
+   "title": "Fix the night test guide_manifest_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-guide-manifest-test",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as ntfix-guide-manifest-test: guide_manifest_test passes again: the manifest file is regenerated and the test knows the game has moves added after Stage 2A"
+    }
+   ]
+  },
+  {
+   "id": "c-nt-script-studio-read-test",
+   "title": "Fix the night test script_studio_read_test",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ntfix-script-studio-read-test",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Fixed by c-stage4pipe1 (ship stage4pipe1): read_test.py now uses exact=True for the Full Chapter button. No game or Script Studio code changed for this."
+    }
+   ]
+  },
+  {
+   "id": "c-stage4pipe1",
+   "title": "Script Studio Stage 4: structured 4-step pipeline",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "stage4pipe1",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Shipped as stage4pipe1: Script Studio Stage 4 is a four step pipeline: a structured Writer pass, a stricter linter, and a clean-room Showrunner Critic that polishes by default"
+    }
+   ]
+  },
+  {
+   "id": "t-stage4pipe-ch2",
+   "title": "Run Chapter 2 through the new Stage 4",
+   "theme": "Tools",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Tom answered with a written spec of what he saw in ch2_s3, ch2_s4 and ch2_s7 (moved to c-stage4pipe2). Done."
+    }
+   ]
   }
  ]
 }
