@@ -1,10 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:idle",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
-   "clip": "rose_idle"
+   "clip": "rose_candy_idle"
   }
  },
  "draft": null,
@@ -33,6 +33,12 @@
    "at": "2026-12-05T05:17:41Z",
    "by": "claude",
    "what": "body:rose:idle: video rose_idle from the Battle Guide"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-10T23:45:00Z",
+   "by": "claude",
+   "what": "rosekf3c: body:rose:idle plays rose_candy_idle, the candy-outfit idle loop Tom approved (t-phc-qa2), so Piping-Hot Cocoa Splash starts and ends in the candy outfit"
   }
  ]
 }

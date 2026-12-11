@@ -642,6 +642,12 @@
    "minutes": 1
   },
   {
+   "id": "movebench_phc_test",
+   "cmd": "python3 -I tools/movebench/phc_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
    "id": "movebench_three_tier_test",
    "cmd": "python3 -I tools/movebench/three_tier_test.py",
    "group": "g2",

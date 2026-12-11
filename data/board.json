@@ -24410,7 +24410,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "Waits on t-phc-qa2 (your look at the two retries and the idle). Then: if bridges 1 and 4 pass or you accept them, Bria on the four phc clips (about $0.52, quoted again first), bake and wire the 7.0 s timeline in data/moves/ with the new wave, and bake and wire the matted candy idle (art/raw/clips/rose-candy-idle-t1-matte.webm) as Rose's battle idle.",
+   "next": "Shipped as rosekf3c: Bria matte on the four phc bridges ($0.512), baked, the 7.0 s Piping-Hot Cocoa Splash wired in data/moves/move-piping-hot-cocoa-splash.json, the candy idle set as Rose's battle idle. Waits on t-phc-final (your look at the recording). A fix, if you say Something is wrong, changes ONE thing in tools/polish/phc_wire.py and re-records.",
    "prompt": {
     "what": "Takes Rose's phc bridges through Bria matting, baking and wiring, and makes the candy idle video if Tom said GO.",
     "before": [
@@ -24434,9 +24434,13 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf3b: two phc bridge retries, Rose's candy idle loop and matte, new wave committed"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf3c: Bria matte on the four approved phc bridges ($0.512, phc total $0.94), baked as rose_phc_*, 7.0 s phc timeline wired with the three props and the HOT! Hot hot hot! mouth swap, candy idle baked as rose_candy_idle and set as body:rose:idle. Recorded at 951 x 648 (tools/shots/polish/piping_hot_cocoa_splash/r2/)."
     }
    ],
-   "after": "t-phc-qa2"
+   "after": "t-phc-final"
   },
   {
    "id": "t-gsssignoff2",
@@ -24470,7 +24474,7 @@
   {
    "id": "t-phc-qa2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -24485,8 +24489,13 @@
     {
      "d": "2026-12-10",
      "t": "Retries and idle made by rosekf3b, $0.147 for the two retries and $0.52 for the idle with matte."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:42): \"t-phc-qa2: All good on Bridge 1 retry, Bridge 4 retry, the candy idle loop (and matte), and the committed phc-prop-wave.png. Proceed on c-rosekf3.\" GO on Bria up to $0.60."
     }
-   ]
+   ],
+   "done": "2026-12-10"
   },
   {
    "id": "b-gracekf1ac",
@@ -24731,6 +24740,26 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-phc-final",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Watch Rose's Piping-Hot Cocoa Splash in a fight",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "next": "Open the two recordings sent in the chat (or tools/shots/polish/piping_hot_cocoa_splash/r2/951x648-big.mp4 and 951x648-trio.mp4 on the repo). Look for: the steam over the mug (0.6 to 2.3 s), the slurp, HOT! Hot hot hot! from 2.8 s on the mouth swap, the cocoa wave along the ground at 2.8 s, the splash bursting on each monster at 3.3 s, the glow on Rose at 5.0 s, and Rose back in the candy outfit at the end. Then tap All good or Something is wrong and say what you saw. Her other poses (hit, run, dodge, knock-out) are still the pink hoodie.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Created by rosekf3c."
+    }
+   ]
   }
  ],
  "sessions": [
