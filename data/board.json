@@ -31384,7 +31384,7 @@
    "id": "c-gspkf1",
    "tag": "gspkf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Good-Scrunchie Pirouette keyframes and bridge quote",
@@ -31413,6 +31413,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as gspkf1: Grace's Good-Scrunchie Pirouette keyframes prepped and three bridges quoted, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gspkf1: Grace's Good-Scrunchie Pirouette keyframes prepped and three bridges quoted at $0.2656, nothing spent"
     }
    ],
    "chat": {
@@ -31428,7 +31432,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/studio/gsp-keyframes-prep.md and claude/studio/gsp-bridges.json. Your first push is the commit board: start c-gspkf1. The four prepped PNGs are committed in art/raw/keyframes/grace-stage-performer/; after Tom's Go on the bridge quote (t-gspbridge-go), run the three bridges in gsp-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add good_scrunchie_pirouette, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-gspbridge-go"
+   "after": "t-gspbridge-go",
+   "done": "2026-12-11"
   },
   {
    "id": "t-gspb-x",
@@ -31957,6 +31962,46 @@
      "t": "Made by gspkf1. Waits on t-gspbridge-go."
     }
    ]
+  },
+  {
+   "id": "svc-art-bake",
+   "tag": "svc-art-bake-fix",
+   "service": "art-bake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Tools",
+   "title": "art-bake failed",
+   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48860213887",
+   "prompt": {
+    "what": "Finds why the art-bake run failed and fixes it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/48860213887, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "art-bake failed: finished as cancelled"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Re-run failed to start: GitHub answered 403"
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "reruns": 1,
+   "rerun_at": "2026-12-11T19:43:40+00:00"
   }
  ],
  "sessions": [
@@ -35904,8 +35949,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "04a57e3caf665fbceedd552604687b63b030a7c6",
- "synced_at": "2026-12-11T19:42:15+00:00",
+ "synced": "f37866728112212372ec3c143327375ba3996a2b",
+ "synced_at": "2026-12-11T19:43:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
