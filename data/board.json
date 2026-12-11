@@ -24020,6 +24020,39 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-narabrief1",
+   "tag": "narabrief1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Nara keyframe brief and her grey anchor",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-nara-1",
+   "chat": {
+    "url": "",
+    "opening": "\"Make Nara's keyframe brief, the same way the Grace, Rose, Deedee, TNB and Olivia ones were made\""
+   },
+   "next": "Writing claude/studio/nara-keyframe-brief.md and her grey anchor. Nothing paid.",
+   "prompt": {
+    "what": "Writes Nara's keyframe brief for her moves that still need making and makes her grey anchor picture from her Hero picture. Spends nothing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: move design and generator wording that Tom judges by taste)",
+    "effort": "high (up to 18 moves designed from the kit with nothing written to follow)",
+    "text": "Make Nara's keyframe brief, the same way the Grace, Rose, Deedee, TNB and Olivia ones were made. Model it on claude/studio/olivia-keyframe-brief.md, claude/studio/tnb-keyframe-brief.md, claude/studio/deedee-keyframe-brief.md, claude/studio/rose-keyframe-brief.md and claude/studio/grace-keyframe-brief.md and build oliviabrief1, tnbbrief1, deedeebrief1, rosebrief1 and gracebrief1 in docs/CHANGES.md: a complete Markdown file named \"Nara keyframe brief.md\" (repo copy claude/studio/nara-keyframe-brief.md) so Gemini can make every keyframe and prop one move at a time. First read CLAUDE.md, the board (data/board.json) and claude/handoff-rules.md. Your first push is the commit \"board: start c-narabrief1\" (add that card first if it is not on the board: lane claude, theme Battle Animations, tag narabrief1, thread anim-nara-1 if that thread exists in data/gamemap.json, with this prompt). Then read claude/studio/polish-loop.md, claude/studio/sheet-lessons.md, claude/studio/nsp-tries.md, tools/polish/toms-eye.json, claude/animation-studio.md section 8 (Nara's ledger rows) and the Anchors and hand names table near line 160 (Nara is a dog: paws, not hands, no spoken line, no mouth picture, her run is a trot or bound and never upright), data/b3-kit-nara.js, Nara's lines in data/lines.js, Nara in docs/CANON.md and claude/canon-addendum.md, engine/nara.js, and data/moves/ for any Nara move file. Check which of Nara's 18 moves already play a clip Tom made himself (art/raw/clips/own-nara-*.mp4 wired in a move's assembly); keep those, brief only the moves that still need making, and list the kept ones in one table so I can see the split (if none are kept, say so). Include: 1. A character lock: proportions, face, coat, collar, default look, a near-side marker she already wears (a collar tag, a bandana or a mark on her coat; if she has none, say so and pick the clearest near-side mark, and never name a side as left or right), and the anchor. She has no battle idle video of Tom's today, so the anchor cannot come from tools/clip-bake/grace_anchor.py. Make it free from her approved Hero picture art-factory/refs/nara.png instead: cut her out and set her on flat #808080 with nothing redrawn (the Direct-Hero rule in CLAUDE.md, tools/movebench/herolock.py), standing in her relaxed battle-idle stance facing the viewer's left, scaled so her figure matches her real size against the others (data/heights.json says nara 42 and the standing figure of the family is drawn at 42 x inches / 71; use the same ratio as the Grace, Olivia and TNB anchors so her pictures sit at the right scale in the fight), saved as art/raw/stage/studio-nara-idle-grey.png. Check it with piccheck (--feet set to her own feet row) and give its feet row, top, height and feet and figure x-centres. Say plainly in the brief and in your reply that she has no idle video, so every Nara move needs her idle and run made as videos (one bridge each) before any move can play, and put that as the first thing Tom must decide or do. 2. Outfit locks for each Vibe (Pup, Guard, Princess): base anchor or a new empty-handed Vibe anchor, and why (a Vibe costume pops against her idle at both ends of every move). 3. A master move table: Vibe, move, short code (no clash with Grace's, Rose's, Deedee's, TNB's, Olivia's or Tom's codes, which are in the Olivia brief and the earlier ones), slot, length (Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner). 4. Each move entry as in Olivia's, TNB's and Deedee's briefs: the story in one line; her sound cue with start time and length (a bark, a whine, a sniff, a growl or a shake, as a game sound, never a spoken word; if data/lines.js has a Nara line, use it word for word and mark it with a star, otherwise mark the cue as a draft); the keyframe table (eyes open unless shut; no mouth-open pictures except where a bark needs the mouth open, and then the open picture is a mouth-only edit; at most one carried prop, held in her mouth or set beside her, big enough that its entrance is believable and never a thing that appears from nothing, see nsp-tries.md); the bridge table (one physical action each, no left or right, no feelings; say which ones play backward, and reuse a bridge backward wherever it saves a paid one); the prop pictures to paint; what already exists to skip; and staging constraints (her real place in the fight formation from node tools/b3_lineup_test.js --table, including the parties she is in, things sent to the family arc above everyone's heads, nothing stuck on a monster's body, no overlap with Tom's, Grace's, Rose's, Deedee's, TNB's or Olivia's moves; food belongs only in her Princess Vibe, and a water bowl is a drink, not food). 5. The Delivery section from TNB's and Olivia's briefs, with folders art/raw/keyframes/nara-pup/, nara-guard/ and nara-princess/. I attach a zip in the chat; you resize to 720x1280 PNG, auto-shift by up to plus or minus 6 px on #808080, then one pass per bridge on fal minimax/h3-max/image-to-video at 768P, with a price quoted before any spend. Nothing is paid in this session. Add my Tom card for making Nara's keyframes (a decide or setup card that first asks me to make her idle and run, then the first move) and a Claude card that preps and prices each move (copy t-keyframes-olivia and c-oliviakf1 and change the numbers). Write a docs/CHANGES.md heading (narabrief1), update Nara's ledger rows (and her victory row's anchor note), rebuild the index with python3 tools/claude_index.py, run python3 tools/board_check.py, then ship with python3 tools/ship.py narabrief1. Send me the brief and the anchor PNG as files so I can attach both to Gemini, then show me all of Nara's new sound cues and lines in one table. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 22:08, in chat): asked for Nara's keyframe brief made the same way as the Grace, Rose, Deedee, TNB and Olivia ones. Nara is a dog with no battle idle video, so her anchor is cut from her Hero picture. Nothing paid. No session link in context, so chat.url is blank."
+    }
+   ]
   }
  ],
  "sessions": [
