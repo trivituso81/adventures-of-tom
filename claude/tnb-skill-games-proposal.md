@@ -1,5 +1,7 @@
 # TNB's third Vibe: Frisbee Golfer in place of Pizza King (proposal, 2026-12-11)
 
+Revision b (12-11 09:51): Skill 4 is Cribbage Deal, not Frisbee Roller, on Tom's note. Nothing else changed.
+
 Status: PROPOSAL. Nothing here is in the game or in the locked spec (claude/battle-spec-v12.1.md section 4.5) until Tom says go. Card c-tnbgames1; Tom's answer on t-tnbgames-go; the build is c-tnbgames2.
 
 Tom (12-11 09:21): "pottery and long board should remain but the third vibe pizza should be replaced with something skill games related - mainly frisbee golf, but also regular gold, and also highlight cribbage. the archetype can shift from one move set to another if you feel that his skill games vibe doesnt transpose cleanly from the pizza vibe"
@@ -11,7 +13,7 @@ Tom (12-11 09:21): "pottery and long board should remain but the third vibe pizz
 | 1 | Ceramicist and Longboarder keep every rule and number. | Fact: nothing in either reads Greased or any Pizza King move. The three roles do not overlap: Ceramicist shields and heals (Support), Longboarder moves the turn bar and rescues (Tempo), the new Vibe aims and finishes (Striker). Tom's 12-03 override defers all balance numbers until after the script rewrite. |
 | 2 | The third Vibe stays the Striker. | Aiming games are damage. No Lean moves between sets. |
 | 3 | Pizza King's job (weaken the monster with debuffs, then punish it) does NOT carry over. | Greasing a monster and stretching its debuffs has nothing to do with frisbee golf, golf or cribbage. The new job is: line a monster up, keep score, finish it. The debuff job leaves TNB; his other Vibes already slow, blind and lower Defense. |
-| 4 | Frisbee golf is 4 of the 6 moves (Basic, Skill 1, Skill 4, Capstone). Golf is 1 move. Cribbage is 1 move, the Trait (the counter on his portrait all fight) and a Quirk. | "mainly frisbee golf, but also regular golf, and also highlight cribbage". Golf is kept to one move with a club because Bobby's planned second Vibe is Weekend Golfer (card c-bobby-kit). |
+| 4 | Frisbee golf is 3 of the 6 moves (Basic, Skill 1, Capstone). Cribbage is 2 moves (Skill 2, Skill 4), the Trait (the counter on his portrait all fight) and a Quirk. Golf is 1 move. | Tom (12-11 09:51): "needs one more cribbage move instead of a frisbee move. but keep frisbee as basic and capstone". Skill 4 changed from Frisbee Roller to Cribbage Deal, with the same rule, so the games alternate down the list and Frisbee Tee-Off still sets up Round with Jojo. Golf is kept to one move with a club because Bobby's planned second Vibe is Weekend Golfer (card c-bobby-kit). |
 | 5 | The Capstone is Round with Jojo. | Tom asked (11-06) for a TNB move dedicated to Jojo, a frisbee golf move. The old battle has one (`round_with_jojo`); the v12.1 kit lost it. |
 | 6 | Flavors are Clobber (the disc, the ball) and Racket (the chains, the count, "Fore"). No Prime of its own. | These two flavors set off all three Primes his other Vibes leave: Toasty (Bisque-Shard Sling, Kiln Firing), Drenched (Slip Splash), Dazzled (Kickturn Spray, Baxter Hill). The new Vibe is the one that sets off what the other two set up. |
 | 7 | Every number is at or below Pizza King's. | Fact (data/b3-foes-ch12.js to ch20.js, 28 monster entries): Racket is a Pet Peeve on 17 and Clobber on 16, the two most common; they are Resisted on 2 and 5. A Clobber and Racket Striker hits weak spots more often than Pizza King did, so nothing is raised. |
@@ -34,7 +36,7 @@ Tom (12-11 09:21): "pottery and long board should remain but the third vibe pizz
 | Skill 1 (R1) | `Frisbee Tee-Off` | Frisbee golf | 2 Pep, Clobber | 1 monster | 5 s | A long, flat drive: standard Clobber hit, and the monster is Lined Up. | 4 Pep: the mark is good for the next 2 hits. | "You might want to move." |
 | Skill 2 (R1) | `Fifteen-Two` | Cribbage | 3 Pep, Racket | 1 monster | 5 s | Lays a cribbage hand on the board and counts it out loud. Three counts, three hits, standard power in total. Each count that lands pegs 1. | 5 Pep: counts the crib too. The three counts land on a whole row. | "Fifteen two, fifteen four, and a pair is six." |
 | Skill 3 (R2) | `Fore!` | Golf | 4 Pep, Clobber and Racket | All monsters | 7 s | Drives a golf ball that bounces off every monster, and says the warning late: standard hit on all. The family ducks: +15% Evasion for 2 turns (`Heads Up`). | 6 Pep: heavy hit in place of standard. | "...Fore." |
-| Skill 4 (R3) | `Frisbee Roller` | Frisbee golf | 4 Pep, Clobber | 1 row | 7 s | Throws the disc on its edge so it rolls along the ground through a row: heavy Clobber hit, and every monster it hits is Lined Up. | 6 Pep: rolls through both rows. | "Meant to do that." |
+| Skill 4 (R3) | `Cribbage Deal` | Cribbage | 4 Pep, Clobber | 1 row | 7 s | Deals six cards fast and low across a row; they land face up at the monsters' feet: heavy Clobber hit, and every monster it hits is Lined Up. | 6 Pep: deals to both rows. | "Six each. No peeking." |
 | Capstone (R4) | `Round with Jojo` | Frisbee golf | 6 Pep, Clobber and Racket | 1 monster | 1.5 s banner, 10 s | The screen becomes the Sunday course. Jojo holds the scorecard. One throw, the whole fairway, into the chains: heavy hit (tier heavy, 1.6, as Compliments of the Chef) that ignores shields and Guard Stance. On a Lined Up monster it also takes 2 Composure pips (the mark makes it a critical hit). | none (a Capstone) | "Write that one down, Jojo." |
 
 **Rank 5 forks**
@@ -44,7 +46,7 @@ Tom (12-11 09:21): "pottery and long board should remain but the third vibe pizz
 | Frisbee Tee-Off | Tailwind: Quick Tempo (Base Recovery 15 lower) | Breaker Edge |
 | Fifteen-Two | One for His Nobs: a fourth count (one more hit of the same size, one more Peg) | Pep Spark |
 | Fore! | Wide Reach | Lingering Effect (Heads Up lasts 1 more turn) |
-| Frisbee Roller | Tempo Shove | Heavy Impact |
+| Cribbage Deal | Tempo Shove | Heavy Impact |
 
 ## 3. How it plays
 
@@ -52,7 +54,7 @@ Tom (12-11 09:21): "pottery and long board should remain but the third vibe pizz
 2. Every landed move pegs. Fifteen-Two fills half the board at once. Detonations and monster misses (Muggins) fill it faster.
 3. A full board is +30% and a pip per hit, the same size as Pizza King's Trait, but earned by playing and kept, not put on one monster.
 4. Round with Jojo on a Lined Up monster is the finisher: the same 1.5 times and 2 pips Compliments of the Chef gave on a monster with 2 debuffs.
-5. With Longboarder skills in the Pocket: Kickturn Spray leaves a row Dazzled and Frisbee Roller sets all of it off; Waymo Tailgate Rescue blinds every monster and each miss is a Muggins.
+5. With Longboarder skills in the Pocket: Kickturn Spray leaves a row Dazzled and Cribbage Deal sets all of it off; Waymo Tailgate Rescue blinds every monster and each miss is a Muggins.
 
 ## 4. Pizza King against Frisbee Golfer, slot by slot
 

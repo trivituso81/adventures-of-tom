@@ -27936,7 +27936,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Proposal written, nothing built: claude/tnb-skill-games-proposal.md. The third Vibe becomes Frisbee Golfer (Striker): frisbee golf in 4 of 6 moves, one golf move (Fore!), one cribbage move (Fifteen-Two), a cribbage board counter (Pegs) as the Trait, and the Capstone Round with Jojo. Ceramicist and Longboarder keep every rule and number. Waits for Tom's go or notes on t-tnbgames-go; the build is c-tnbgames2.",
+   "next": "Proposal written, nothing built: claude/tnb-skill-games-proposal.md. The third Vibe becomes Frisbee Golfer (Striker): frisbee golf in 3 of 6 moves, two cribbage moves (Fifteen-Two, Cribbage Deal), one golf move (Fore!), a cribbage board counter (Pegs) as the Trait, and the Capstone Round with Jojo. Ceramicist and Longboarder keep every rule and number. Waits for Tom's go or notes on t-tnbgames-go; the build is c-tnbgames2.",
    "chat": {
     "url": "",
     "opening": "\"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets. pottery and long board should remain but the third vibe pizza should be replaced with something skill games related\""
@@ -27953,6 +27953,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as tnbgames1: TNB's third Vibe: a Frisbee Golfer proposal to replace Pizza King, nothing built"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "tnbgames1b: Tom (12-11 09:51, in chat): \"needs one more cribbage move instead of a frisbee move. but keep frisbee as basic and capstone\". Skill 4 changed from Frisbee Roller to Cribbage Deal with the same rule (heavy Clobber row hit, Lined Up); frisbee golf is now Basic, Skill 1 and Capstone. Not a go yet."
     }
    ],
    "after": "t-tnbgames-go",
@@ -28003,7 +28007,7 @@
    "col": "up",
    "ask": "decide",
    "thread": "rules-vibes",
-   "next": "Read the Frisbee Golfer proposal in the chat that starts \"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets\" (the same text is the repo file claude/tnb-skill-games-proposal.md). It replaces Pizza King with six moves: Chain-Rattle Putt, Frisbee Tee-Off, Fifteen-Two, Fore!, Frisbee Roller and Round with Jojo. Pottery and longboard do not change. Tap Go to have it built as written, or Change it and write your notes move by move. Your answer starts card c-tnbgames2 (the build).",
+   "next": "Read the Frisbee Golfer proposal in the chat that starts \"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets\" (the same text is the repo file claude/tnb-skill-games-proposal.md). It replaces Pizza King with six moves: Chain-Rattle Putt, Frisbee Tee-Off, Fifteen-Two, Fore!, Cribbage Deal and Round with Jojo. Pottery and longboard do not change. Tap Go to have it built as written, or Change it and write your notes move by move. Your answer starts card c-tnbgames2 (the build).",
    "choices": [
     "Go: build Frisbee Golfer as written (Recommended)",
     "Change it: my note says how"
@@ -28021,6 +28025,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by tnbgames1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "tnbgames1b: Tom (12-11 09:51, in chat): \"needs one more cribbage move instead of a frisbee move. but keep frisbee as basic and capstone\". Skill 4 changed from Frisbee Roller to Cribbage Deal with the same rule (heavy Clobber row hit, Lined Up); frisbee golf is now Basic, Skill 1 and Capstone. Not a go yet."
     }
    ]
   },
