@@ -29265,7 +29265,7 @@
    "title": "Five-Six-Seven-Eight!: spend $0.29 on 4 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet in chat (claude/studio/fse-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/fse-A.png, fse-B.png, fse-Bopen.png, fse-C.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): 4 bridges $0.0736 each = $0.2944 (worst case $0.5184 if billed on delivered length). Flags: fse-A shows teeth where the brief says closed (not redrawn); bridge 2's clap is played forward and back three times in 1.1 s, so the clip gets trimmed at the bake; bridge 3 is a one-leg kick, and if the model breaks it Claude stops with no second seed. The performer idle still (gpf-idle.png) is already in the folder and is the standing frame of bridges 1 and 4; no leotard idle video exists and none is needed. Nothing is spent until you tap Go. Claude's card c-fsekf2 waits on this card. Plan: claude/studio/fse-bridges-plan.md.",
@@ -29286,15 +29286,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by fsekf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 10:27): \"Go on t-fsebridge-go.\""
     }
-   ]
+   ],
+   "note": "File mapping confirmed. Keep fse-A as is, accept +8 px on fse-C, trim bridge 2 at the bake if needed (stop only if the clap fills the full 0.92 s clip). Run the four bridges with gpf-idle.png as standing endpoint; no Bria or other spend; return all 4 raw videos with the logged spend.",
+   "answer": "Go: 4 bridges, up to $0.52 (Recommended)",
+   "done": "2026-12-11"
   },
   {
    "id": "c-fsekf2",
    "tag": "fsekf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Five-Six-Seven-Eight! bridges",
@@ -29302,7 +29308,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-fsebridge-go (Tom's Go on the four-bridge quote).",
+   "next": "Shipped as fsekf2: four raw bridges made once each ($0.28 booked, $0.2944 list). Waits on t-fsebridge-qa (Tom's look); then c-fsekf3 mattes and wires.",
    "prompt": {
     "what": "Takes Grace's Five-Six-Seven-Eight! (fse, Skill 1) from the priced bridges to the made raw bridges, after Tom's Go.",
     "before": [
@@ -29312,13 +29318,22 @@
     "effort": "medium (the steps are known)",
     "text": "Grace's Five-Six-Seven-Eight! (fse) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ (fse-A, fse-B, fse-Bopen, fse-C, gpf-idle) and its four bridges are quoted in claude/studio/fse-bridges-plan.md and claude/studio/fse-bridges.json; read both, then continue from Tom's Go on t-fsebridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/jhc-bridges-plan.md (the pattern for the run). Your first push is the commit board: start c-fsekf2. Run the four bridges once each on minimax/h3-max/image-to-video with the exact inputs in fse-bridges.json, book each cost with python3 tools/polish/spend.py add five_six_seven_eight ..., stop with no retry and no second seed if bridge 3 breaks the kick (turns her to face the camera, lifts the standing foot, kicks above chest height, an extra limb), and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-fsebridge-go",
+   "after": "t-fsebridge-qa",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Made by fsekf1. Waits on t-fsebridge-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 10:27) said Go on t-fsebridge-go: file mapping confirmed, fse-A kept as is, +8 px on fse-C accepted, trim bridge 2 at the bake if needed (stop only if the clap fills the full 0.92 s clip); run the four bridges with gpf-idle.png as standing endpoint, no Bria, no other spend, return the raw videos with logged spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made by fsekf2: four bridges once each, $0.28 booked, raw clips sent in the chat. Clap does not fill the clip. Waits on t-fsebridge-qa."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-smokered1",
@@ -29633,6 +29648,67 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-fsebridge-qa",
+   "title": "Five-Six-Seven-Eight!: look at 4 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the four Five-Six-Seven-Eight! bridges once each ($0.28 booked, $0.2944 list) and sent them in the chat (fse-bridge1-stand-A-t1.mp4, fse-bridge2-A-B-t1.mp4, fse-bridge3-B-C-t1.mp4, fse-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/fse-bridge-<n>-t1-sheet.jpg). All are 768x1344, 22 pictures. Claude saw no extra limbs and no face smear. Bridge 3 keeps the near leg planted and the far leg up, with an unasked knee dip before the kick. Bridge 2: the palms meet at 0.21 s and the clap does not fill the clip, so it is trimmed for free at the bake. Eyes close mid-motion on bridges 1, 3 and 4. Bria v3 matte quote, not run: about $0.25 (four video mattes about $0.18, four stills about $0.07). A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-fsekf3 waits on this card.",
+   "choices": [
+    "Bridges OK: matte all four, up to $0.25 (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude mattes the four bridges and four stills at the full frame, bakes them and wires Five-Six-Seven-Eight! into Battle 3 for free, then plays it.",
+    "Claude retries that bridge only, once, with your change, and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-fsekf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by fsekf2."
+    }
+   ]
+  },
+  {
+   "id": "c-fsekf3",
+   "tag": "fsekf3",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Five-Six-Seven-Eight! (fse) matte, bake and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-fsebridge-qa (Tom's look at the four raw bridges).",
+   "prompt": {
+    "what": "Takes Grace's Five-Six-Seven-Eight! (fse, Skill 1) from the QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
+    "before": [
+     "Answer t-fsebridge-qa (look at the four raw bridges and give Go on the matte number)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow ovs_wire.py and the jhc plan, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/fse-bridges-plan.md (section Run 1 result) and claude/studio/fse-bridges.json, then claude/studio/jhc-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-fsebridge-qa answer. Your first push is the commit board: start c-fsekf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed with bria/video/background-removal/v3 ($0.05 a second) at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add five_six_seven_eight ..., retry one bridge once only if his note says so. Wire the move from the timeline in fse-bridges.json: run in 0 to 0.45 s, bridge 1 at 0.45 to 0.7 s, bridge 2 trimmed to frames 0 to 5 (a reversed copy for the back pass) for forward, back, forward, back, forward from 0.7 to 1.8 s with claps at 0.9, 1.3 and 1.7 s, bridge 3 at 1.8 to 2.2 s with the hit at 2.2 s and the game-drawn burst, hold fse-C to 3.0 s, bridge 4 at 3.0 to 3.9 s, run home 4.0 to 4.4 s, standing to 5.0 s. Add the line Five, six, seven, EIGHT! to data/lines.js with its say step from 0.7 s for 1.5 s and the mouth swap fse-B / fse-Bopen on each count word (EIGHT on fse-C, already open). Do not record the Ivy voice. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by fsekf2. Waits on t-fsebridge-qa."
+    }
+   ],
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

@@ -3057,6 +3057,38 @@
    "what": "bas bridge 1 retry t2, Tom's positive-wording prompt",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T18:32Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.07,
+   "what": "bridge fse1 stand to A, seed 1, 0.92 s (22 frames), request 01a2665e-7e2e-7f23-b5a3-aa54a60b731c",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:32Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.07,
+   "what": "bridge fse2 A to B, seed 1, 0.92 s (22 frames), request 01a2665e-7e2f-7252-851f-7eb0cd0fe527",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:32Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.07,
+   "what": "bridge fse3 B to C, seed 1, 0.92 s (22 frames), request 01a2665e-7e2d-7b81-9e7c-8989c3524a2a",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:32Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.07,
+   "what": "bridge fse4 C to stand, seed 1, 0.92 s (22 frames), request 01a2665e-7e2e-7673-b1ce-3997529e8342",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

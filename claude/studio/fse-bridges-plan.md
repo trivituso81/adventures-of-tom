@@ -52,3 +52,18 @@ Each paid bridge becomes a row in `claude/studio/fal-spend.json` right after it 
 * All four bridges ask the 0.92 s minimum and are sped or trimmed to their windows; the fastest is bridge 1 at about 3.7x.
 * The prompts name her leotard, shorts and ponytail once and nothing else about her. Both hands act together, so no prompt names one hand; the kick names legs by near and far (the brief's words), and says "forward" for the way she faces.
 * One pass per bridge, no extra seeds, no Bria until you have looked at the raw clips.
+
+## Run 1 result (2026-12-11, Tom's Go on t-fsebridge-go)
+
+Four requests, one each, seed 1, 0.92 s asked, delivered 768x1344, 22 frames, 24 fps (0.917 s). No retry, no second seed, no Bria. Booked: 4 rows in `claude/studio/fal-spend.json` (the tool rounds a row to the cent: $0.28 logged; list price 4 x $0.0736 = $0.2944). Files: `art/raw/clips/fse-bridge{1-stand-A,2-A-B,3-B-C,4-C-stand}-t1.mp4`; contact sheets `claude/studio/fse-bridge-<n>-t1-sheet.jpg` (all 22 frames, the locked first and last picture beneath); hands zoom of bridge 2 `claude/studio/fse-bridge2-clap-zoom.jpg`.
+
+| Bridge | What the frames show (Claude's look; Tom's eye decides) | Bake plan (free) |
+| --- | --- | --- |
+| 1 stand to A | Arms swing out and up in a wide arc, eyes shut frames 4 to 8, hands meet at the chest by frame 10, hold to 21. Ends on fse-A's pose, palms touching. | Use frames 0 to 10 into the 0.25 s window, about 1.7x. |
+| 2 A to B | Palms meet at frame 5 (0.21 s), open at 8, meet at 11, hold. The clap does not fill the clip, so the stop condition did not trigger. Small motion. | Frames 0 to 5 at about 1x per 0.2 s pass; reversed copy for the back pass. |
+| 3 B to C | Kick holds: near leg planted, far leg up and forward, arms out, no extra limb, faces the viewer's left. Not asked for: a knee dip with eyes shut before the kick. | Frames 0 to 13 into the 0.4 s window, about 1.45x. |
+| 4 C to stand | Leg lowers, knee dip (eyes shut frames 7 to 12), arms lower, standing from frame 13, ends on the idle pose. | Frames 0 to 14 into the 0.9 s window, about 0.65x, then hold the last frame. |
+
+First and last frame closeness to the locked pictures is the same on all four (mean difference about 14 grey levels, about 5,500 to 6,000 differing figure pixels, the size of the 768x1344 re-encode against the 720x1280 pictures), so no clip is an outlier. Eyes shut mid-motion on 1, 3 and 4 (as on jhc), not prompted around.
+
+Bria v3 quote for later, not run: four video mattes 4 x 0.917 s x $0.05 = about $0.18, plus four stills (A, B, Bopen, C) about $0.07 at the earlier still rate; about $0.25 in all.
