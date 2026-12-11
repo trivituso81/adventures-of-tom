@@ -2305,6 +2305,14 @@
    "what": "bridge 3 retry t2 (new prompt, seed 1)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T16:35Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.07,
+   "what": "bridge 3 retry t3 (new prompt, seed 2)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

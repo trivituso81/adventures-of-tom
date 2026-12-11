@@ -58,3 +58,9 @@ Bria matte, not run: four video mattes $0.1833, four stills (A, B, C, Copen) $0.
 Tom (08:28): bridges 1, 2 and 4 PASS; retry bridge 3 once, up to $0.10, with a rewritten motion prompt. One pass, seed 1, same pictures and settings, $0.0736 (move total $0.368 list, ledger $0.35). File `art/raw/clips/ovs-bridge3-B-C-t2.mp4`; sheets `ovs-bridge3-t2-strip.jpg`, `ovs-bridge3-t2-zoom-f8-13.jpg`. Changed: only the motion sentences (bow lifted off the strings, tip dropped below chin and chest, far arm straight down to hip, violin lowered straight down by the neck clear of the apron, mouth closes in a tight line).
 
 What I saw: better, not clean. The bow no longer swings diagonally across her face, but it stands vertical in front of her face and cheek at frames 8 and 9, then drops clear by frame 10. The violin swings out horizontally at frame 10, its body hangs in front of her apron at frame 11, and it is small and garbled at the hand in frame 13. Ends on ovs-C. No matte spent, no second seed.
+
+## Bridge 3 retry 2 (t3, 12-11 08:45)
+
+Tom (08:35): t2 FAILS (bow across her eye and nose at f8-f9, upright beside her hair at f11-f12, a speck at f13). Retry once more up to $0.10 with seed 2 (his change) and a new slow, low-arc prompt. One pass, $0.0736 (move total $0.4416 list, ledger $0.42, still under the $2 alert). File `art/raw/clips/ovs-bridge3-B-C-t3.mp4`; sheets `ovs-bridge3-t3-strip.jpg`, `ovs-bridge3-t3-zoom-f7-17.jpg`.
+
+What I saw: the best of the three. The bow never crosses her face; it swings outward and down at frames 8 and 9, lies roughly horizontal at hip height at frame 10 and hangs at her far side from frame 12. Eyes open from frame 11. Remaining flaw: at frame 10 the violin lies horizontal across her apron with its neck pointing out, and at frame 11 its body hangs low in front of her thigh before it settles at frame 13. No vanishing prop, no warp. Clean from frame 13 on. No matte spent.

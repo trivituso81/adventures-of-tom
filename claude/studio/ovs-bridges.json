@@ -7,7 +7,7 @@
   "slot": "skill2",
   "length_s": 5.0,
   "endpoint": "minimax/h3-max/image-to-video",
-  "status": "Bridges 1, 2, 4 PASS (Tom 12-11 08:28). Bridge 3 retried once (t2, $0.0736, new prompt). Raw only, no matte. Waits on Tom's look at t2.",
+  "status": "Bridges 1, 2, 4 PASS. Bridge 3: t1 and t2 failed Tom's QA; t3 (seed 2) made, waits on Tom's look. No matte spent.",
   "blockers": [],
   "warnings": [
     "Voice line overlap: the line starts at 2.8 s and runs 1.6 s to 4.4 s, but bridge 4 starts at 4.2 s on ovs-C (mouth closed). The engine swaps ovs-C / ovs-Copen from 2.8 to 4.2 s only; the last 0.2 s of audio plays over bridge 4's first frames with the mouth closed. If that reads wrong, the fix is free (end the swaps closed, trim the clip) and does not change any bridge.",
@@ -185,6 +185,16 @@
         "cost_usd": 0.0736,
         "changed": "only the motion sentences: bow lifted off the strings and tip dropped well below chin and chest clear of face, far arm straight down to hip, violin lowered straight down by the neck clear of the apron, mouth closes into a tight line",
         "claude_look": "22 frames, ends on ovs-C. Better, not clean. The bow no longer swings diagonally across her face, but it stands vertical in front of her face and cheek at frames 8 and 9, then drops clear by frame 10 and stays at her far side. The violin swings out horizontally at frame 10, its body hangs in front of her apron at frame 11, and it is small and garbled at the hand in frame 13 before ending right on ovs-C. Eyes open at frame 13."
+      },
+      "retry_t3": {
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder and her far arm extended at full reach across the strings, holding a single wooden bow, both shoulders scrunched upward, her teeth clenched. In one slow, steady motion across the entire clip, her shoulders drop, her eyelids open looking forward, and her mouth closes into a tight frown. Without pulling inward first, the extended far arm drops straight downward from its outstretched reach to her far hip, as her wrist tilts the tip downward in a low arc below shoulder height toward the floor. At the same time, the bangle hand lowers the violin straight off her shoulder down along her near side by its neck, so the violin body hangs cleanly beside her hip. The motion ends standing with both hands hanging down at her sides.",
+        "seed": 2,
+        "request_id": "01a265f5-c9ce-7ad2-9392-49a0ae5d5743",
+        "out": "art/raw/clips/ovs-bridge3-B-C-t3.mp4",
+        "url": "https://v3b.fal.media/files/b/0ab603d6/yrzjmHF3i9FVjau06IPO6_minimax-h3.mp4",
+        "cost_usd": 0.0736,
+        "changed": "Tom 12-11 08:35: seed 2 (his call) and a new slow, low-arc motion prompt: far arm drops straight down to the hip with the bow tip tilted down below shoulder height, violin lowered straight down by the neck, no mention of face, eyes (except eyelids open) or chin",
+        "claude_look": "22 frames, ends on ovs-C. Best of three. The bow never crosses her face: it swings outward and down at frames 8 and 9, lies roughly horizontal at hip height at frame 10, and hangs at her far side from frame 12. Eyes open from frame 11. Remaining flaw: at frame 10 the violin lies horizontal across her apron with its neck pointing out, and at frame 11 its body hangs low in front of her thigh, before it settles by her hip at frame 13. No vanishing prop and no warp seen. Clean from frame 13 to the end."
       }
     },
     {
@@ -220,7 +230,7 @@
   "keyframes_prep": "claude/studio/ovs-keyframes-prep.md",
   "result": {
     "t1": "four bridges made 12-11 08:22, seed 1, 0.92 s, 768x1344, 22 frames at 24 fps, one pass each, no retry",
-    "spent_list_usd": 0.368,
+    "spent_list_usd": 0.4416,
     "ledger_usd": 0.28,
     "ledger_note": "ledger rows are rounded to cents; exact list sum $0.368 (four first bridges $0.2944 plus retry $0.0736)",
     "files": [

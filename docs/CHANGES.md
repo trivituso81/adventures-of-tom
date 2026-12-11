@@ -1,3 +1,7 @@
+## ovskf2c (2026-12-11): Violin Screech bridge 3 third try (seed 2), $0.0736
+
+Card c-ovskf2. Tom (12-11 08:35): t2 failed QA; retry once more with seed 2 and a slow, low-arc motion prompt. One pass, $0.0736 (move total $0.4416 list, ledger $0.42). `art/raw/clips/ovs-bridge3-B-C-t3.mp4`. Claude's look: best of three, the bow never crosses her face; the violin lies across her apron at frame 10. No matte. Studio, tool and board files only, so the full game test was skipped under the Battle Guide rule.
+
 ## ovskf2b (2026-12-11): Violin Screech bridge 3 retried once, $0.0736
 
 Card c-ovskf2. Tom (12-11 08:28): bridges 1, 2 and 4 PASS; bridge 3 retried once with a rewritten motion prompt (bow clear of her face, violin lowered by the neck clear of the apron). One pass, seed 1, $0.0736 (move total $0.368 list, ledger $0.35). `art/raw/clips/ovs-bridge3-B-C-t2.mp4`. Claude's look: better, not clean (bow vertical in front of her face at frames 8 and 9, violin crosses the apron at frame 11). No matte. Studio, tool and board files only, so the full game test was skipped under the Battle Guide rule.
