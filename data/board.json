@@ -30458,7 +30458,7 @@
    "title": "Backup-Lamby Snuggle Tuck: look at 3 raw bridges",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-rose-1",
    "created": "2026-12-11",
@@ -30476,14 +30476,16 @@
     "Claude quotes the Bria v3 matte first, then mattes, bakes and wires bst, and stops for your watch.",
     "Claude changes only what your note names and retries that bridge once, then shows you the frames.",
     "Claude reads your note and changes that bridge only."
-   ]
+   ],
+   "answer": "Bridges OK as they are: matte all three (Recommended)",
+   "note": "Tom 11:08: all three raw bst bridges (B1, B2, B3) passed frame-by-frame QA, zero retries. Quote the Bria matte for all three and pause for his GO. At bake: erase Backup Lamby cleanly at the B2 release handoff frame so the game-drawn rose-backuplamby.png takes over seamlessly, and trim the trailing static hold frames on B3 so the 0.5 s return stays crisp.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf13",
    "tag": "rosekf13",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -30510,6 +30512,10 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-rosekf12 as the follow-on to Tom's bridge QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (11:08) passed all three bst bridges, no retries: quote the Bria matte and pause for GO; at bake erase Backup Lamby cleanly at the B2 release so rose-backuplamby.png takes over, and trim B3's trailing static frames. Started: this conversation claimed the card. Chat link not in context, url left blank."
     }
    ]
   },
