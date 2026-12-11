@@ -16,6 +16,23 @@
    "script": "[six-year-old, excusing] It was just [emphasized] OOONE piece!",
    "at": 1796978400119,
    "rid": "r1796978400119-yx0"
+  },
+  {
+   "kind": "tts",
+   "line": "b|rose|HOT! Hot hot hot!",
+   "voice_id": "ocZQ262SsZb9RIxcQBOj",
+   "fallback_ids": [],
+   "text": "[six-year-old, bubbly, animated] [very fast, emphasized] HOT! Hot hot hot!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[six-year-old, bubbly, animated] [very fast, emphasized] HOT! Hot hot hot!",
+   "at": 1796978410200,
+   "rid": "r1796978410200-tgk"
   }
  ],
  "cancel": []
