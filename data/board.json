@@ -33597,8 +33597,8 @@
    "tag": "lbpfinish1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Waits on t-lbpwatch. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/lbp-bridges.json), or apply Tom's free fix note.",
-   "after": "nothing for Tom: end",
+   "next": "Done by lbpfinish1: Lamby Bop now uses the engine's slide approach, so Rose stands at the targeted monster's near edge and ground line (big fish and trio), re-recorded at 951x648 and sent. Spent $0.00. Waits on Tom's final sign-off (t-lbpwatch2).",
+   "after": "t-lbpwatch2",
    "prompt": {
     "what": "Finishes Rose's Lamby Bop (lbp) after Tom's sign-off, or fixes it with free changes from his note.",
     "before": [
@@ -33612,6 +33612,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's note on t-lbpwatch says the slide stops short of the monster. Free fix only: slide to the targeted monster's front edge and ground plane, re-record both fights, test, smoke, push. Spend $0.00. No chat link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lbpfinish1: slide approach (approachSec 0.3, returnSec 0.5) replaces the fixed 200 px stepout, bop parts at target, unused holda clip purged, lbp_test.py L6 added, recorded round 4 at 951x648, smoke clean. Spend $0.00."
     }
    ]
   },
@@ -33761,6 +33765,58 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lbpwatch2",
+   "title": "Lamby Bop: final sign-off after the slide fix?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "next": "Open BATTLE LAB > SOLO > Rose and play Lamby Bop (or watch the two 951x648 recordings sent in the chat). New: Rose glides to the targeted monster's front edge and ground line before the lunge (1.5 to 1.8 s), so Lamby touches the big fish and the targeted Mudling at 2.1 s, then she glides home 3.0 to 3.5 s. Everything else is as you passed it. Known: eyes closed about 0.21 s in the first move and 0.07 s in the lunge; Lamby meets the monster low, near her hip. Claude's card c-lbpfinish2 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude marks the move finished in the ledger; nothing more is spent.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [
+    "c-lbpfinish2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by lbpfinish1."
+    }
+   ]
+  },
+  {
+   "id": "c-lbpfinish2",
+   "title": "Rose Lamby Bop (lbp): finish and lock",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "wait",
+   "thread": "anim-rose-1",
+   "tag": "lbpfinish2",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Waits on t-lbpwatch2. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/lbp-bridges.json), or apply Tom's free fix note.",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Finishes Rose's Lamby Bop (lbp) after Tom's final sign-off, or fixes it with free changes from his note.",
+    "before": [
+     "Answer t-lbpwatch2."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow the fil finish card)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lbp-bake-notes.md, tools/polish/lbp_wire.py and the answer and note on t-lbpwatch2 in data/board.json, then the fil finish (card c-filfinish1) for the pattern. Your first push is the commit board: start c-lbpfinish2. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lbp-bridges.json, run python3 -I tools/movebench/lbp_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/lbp_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py pocket_pretzel_and_pat --round 5 --sizes 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

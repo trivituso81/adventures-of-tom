@@ -6,7 +6,6 @@ stills (art/raw/keyframes/rose-lamby-lover/lbp-A-cut.png, lbp-Aopen-cut.png, lbp
   in     rose_lbp_in     Bridge 1, 19 pictures: standing, hands behind her back, Lamby comes round to her belly, ending on A (the outline of lbp-A)
   bop    rose_lbp_bop    Bridge 2, 18 pictures: A to B, the lean, the step into the lunge and the swing of Lamby, ending on B
   helda  rose_lbp_helda  lbp-A and lbp-Aopen cut-outs (mouth closed, mouth open; Aopen takes A's outline): two pictures for the lip sync of the line
-  holda  rose_lbp_holda  lbp-A cut-out, two copies at 1 picture a second (A held with no line: the game plays the part at 0.25x or more to fill its time, a held picture needs no more)
   heldb  rose_lbp_heldb  lbp-B cut-out, two copies at 1 picture a second (B held while the game bops the monster)
 The stage object (the heart the game flies) is baked from lbp-prop-heart-cut.png with bake_stage.py (--bg alpha).
 Usage (repo root): python3 -I tools/clip-bake/lbp_bake.py <work dir>"""
@@ -50,12 +49,11 @@ if __name__ == '__main__':
     a, ma = cut_frame('lbp-A'); ao, mao = cut_frame('lbp-Aopen'); b, mb = cut_frame('lbp-B')
     print('held: A alpha %d px, Aopen alpha %d px, differ %d px (Aopen takes A\'s outline)' % (ma.sum(), mao.sum(), (ma ^ mao).sum()))
     put(out, 'in', [fr(d1, i) for i in range(n1)]); put(out, 'bop', [fr(d2, i) for i in range(n2)])
-    put(out, 'helda', [keyed(a, ma), keyed(ao, ma)]); put(out, 'holda', [keyed(a, ma)] * 2); put(out, 'heldb', [keyed(b, mb)] * 2)
+    put(out, 'helda', [keyed(a, ma), keyed(ao, ma)]); put(out, 'heldb', [keyed(b, mb)] * 2)
     stand = f'{d1}/k0001.png:0'
     for part, cid, what in (('in', 'rose_lbp_in', 'lbp-bridge1-stand-A video pictures 1 to 19 (the t1 pass, still tail trimmed): standing, Lamby comes round to her belly'),
                             ('bop', 'rose_lbp_bop', 'lbp-bridge2-A-B video pictures 1 to 18 (the t1 pass, still tail trimmed): A to B, the lunge and the swing of Lamby'),
                             ('helda', 'rose_lbp_helda', 'lbp-A and lbp-Aopen cut-outs (mouth closed, mouth open; two pictures for the lip sync of the line)'),
-                            ('holda', 'rose_lbp_holda', 'lbp-A cut-out (two copies, 1 picture a second): A held, Lamby at her belly, no line'),
                             ('heldb', 'rose_lbp_heldb', 'lbp-B cut-out (two copies, 1 picture a second): B held, Lamby swung out')):
-        bake(out, part, cid, stand, what, 1 if part in ('holda', 'heldb') else 24)
+        bake(out, part, cid, stand, what, 1 if part == 'heldb' else 24)
     stage_prop(f'{KF}/lbp-prop-heart-cut.png', 'rose/lambybop-heart')

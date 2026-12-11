@@ -24,39 +24,38 @@ Both raw clips end with a long still tail, so each was cut to the pictures it ne
 
 Both mattes are 768x1344, 24 fps, 19 and 18 pictures. Holes inside the figure were filled by studio_matte (B1 0 pixels, B2 222). One connected piece per picture except Bridge 2 pictures 8 and 16, which keep a stray piece of 2 and 8 pixels (not visible). The four stills are 720x1280 cut-outs; lbp-Aopen takes lbp-A's outline (they differ by 23 pixels), so the mouth swap cannot shift her. Joins by outline overlap: Bridge 1 end to held A 0.990, held A to Bridge 2 start 0.990, Bridge 2 end to held B 0.987.
 
-## Wired move
+## Wired move (rev 8, lbpfinish1; rev 7 of rosekf20 used a fixed 200 px slide)
 
-data/moves/move-pocket-pretzel-and-pat.json (id move:pocket_pretzel_and_pat, rev 7), written by tools/polish/lbp_wire.py. The whole old build is replaced (the one-part clip rose_lamby_bop, the body clip rose_pretzel, the code-drawn heart and the run in). Rose stays home; the game slides her. Seven parts, 4.0 s, every bridge within 0.25 to 4x:
+data/moves/move-pocket-pretzel-and-pat.json (id move:pocket_pretzel_and_pat), written by tools/polish/lbp_wire.py. The whole old build is replaced (the one-part clip rose_lamby_bop, the body clip rose_pretzel, the code-drawn heart and the run in). Six parts and two glides, 4.0 s, every bridge within 0.25 to 4x. Rose glides with the engine's own `timing.approach: "slide"` (approachSec 0.3, returnSec 0.5, as Sneaky Nose Boop does), so b3cStand stands her at the targeted monster's near edge and ground line in every formation:
 
 | At | What |
 |---|---|
 | 0.0 to 0.5 | Bridge 1 forward at 1.58x: Lamby comes round to her belly (A) |
-| 0.5 to 1.8 | A held, A and A open swapped for the line from 0.6 s for 0.8 s, ending closed (synth speech; no voice baked) |
-| 1.5 to 1.8 | the game slides Rose out toward the monsters (stepout 200 px) |
-| 1.8 to 2.1 | Bridge 2 forward at 2.5x: the lean, the lunge, Lamby swung out (B) |
+| 0.5 to 1.5 | A held, A and A open swapped for the line from 0.6 s for 0.8 s, ending closed (synth speech; no voice baked) |
+| 1.5 to 1.8 | the game glides Rose to the targeted monster on A |
+| 1.8 to 2.1 | Bridge 2 forward at 2.5x, at the monster: the lean, the lunge, Lamby swung out (B) |
 | 2.1 | the bop: bonk sound, 70 ms freeze, small shake, the monster squashes; the damage (Clobber, light) |
-| 2.1 to 2.7 | B held |
+| 2.1 to 2.7 | B held, at the monster |
 | 2.25 to 2.95 | the heart (Tom's picture, drawn by the game) flies from the monster in a high arc over everyone to the most hurt family member |
 | 2.4 | PAT PAT in storybook lettering, 30 px above the usual spot |
-| 2.7 to 3.0 | Bridge 2 backward at 2.5x |
+| 2.7 to 3.0 | Bridge 2 backward at 2.5x, at the monster |
 | 2.95 and 3.0 | heal sound; pink glow on the member 3.0 to 4.0 (the 5 percent heal) |
-| 3.0 to 3.5 | A held; Rose slides home 3.1 to 3.5 |
-| 3.5 to 4.0 | Bridge 1 backward at 1.58x |
+| 3.0 to 3.5 | the game glides Rose home on A |
+| 3.5 to 4.0 | Bridge 1 backward at 1.58x, at home |
 
-## Purged in the same push
+## Purged
 
-Old clip data data/clips/rose_lamby_bop.js and its picture art/clips/rose_lamby_bop.webp, the raw video art/raw/clips/own-rose-lamby-bop-t1.mp4, its script tag in index.html, the Wan job rose-pretzel in tools/art-library/wangen-jobs.json, its prompt tools/art-library/prompts/wan-rose-pretzel-v2.txt, and the Battle Guide's entry (rebuilt with node tools/guidegen/build_map.js). Kept on purpose: data/video-history.json and art/video-history/rose-pretzel-*.webp are the record of the paid tries made on that old job.
+lbpfinish1 also removed the baked clip rose_lbp_holda (A held at home) and its script tag, which the slide approach no longer uses. Old clip data data/clips/rose_lamby_bop.js and its picture art/clips/rose_lamby_bop.webp, the raw video art/raw/clips/own-rose-lamby-bop-t1.mp4, its script tag in index.html, the Wan job rose-pretzel in tools/art-library/wangen-jobs.json, its prompt tools/art-library/prompts/wan-rose-pretzel-v2.txt, and the Battle Guide's entry (rebuilt with node tools/guidegen/build_map.js). Kept on purpose: data/video-history.json and art/video-history/rose-pretzel-*.webp are the record of the paid tries made on that old job.
 
-## Frames looked at (3 rounds; 951x648, the big fish alone and the trio)
+## Frames looked at (rounds 1 to 3 of rosekf20, round 4 of lbpfinish1; 951x648, the big fish alone and the trio)
 
-Round 1: Rose slid 110 px, stopped well short of the monster, and PAT PAT covered Grace's and Tom's faces. Round 2: slide 225 px and PAT PAT 30 px higher; the schema allows at most 200 px out of the line, so round 3 (the one sent) is the slide at 200 and PAT PAT higher. Rose now reaches the front of the big fish; in the trio she stops about 80 px short of the front Mudling (the slide is one fixed distance for every monster). The damage shows 11 on the fish and 12 on a Mudling; the heart lands on Grace in both. Two recording attempts failed the real time check from machine load (frames lost), not from the move; the sent films passed.
+Round 1: Rose slid 110 px, stopped well short of the monster, and PAT PAT covered Grace's and Tom's faces. Rounds 2 and 3: a fixed slide (the file schema allows 200 px at most) and PAT PAT higher; Tom's note on t-lbpwatch (12-11 12:49) said the fixed slide left Rose swinging Lamby at empty grass, 70 to 90 px short of the Big Fish and 100 to 140 px short of and below the targeted Mudling. Round 4 (lbpfinish1, the one sent): the fixed slide is replaced by the engine's slide approach, free. Big fish: Rose stands at its front edge on its ground line and Lamby touches its belly at the bop (2.1 s). Trio: Rose stands beside the targeted front Mudling on its ground line and Lamby touches it at the bop. The glide out (1.5 to 1.8 s) and the glide home (3.0 to 3.5 s) are clean on A; the heart lands on Grace in both fights, with the pink glow from 3.0 s. Several recording attempts failed the real time check from machine load (lost frames), not from the move; the sent films passed.
 
 ## For Tom's eye (measurements flag, his eye decides)
 
 - Eyes closed on 8 pictures of Bridge 1 (about 0.21 s on screen) and 3 or 4 of Bridge 2 (about 0.07 s).
-- In B the lamb swings low, near her hip. It lands at the monster's front edge on the big fish, but not on a monster whose body is further away.
+- At the bop Lamby is against the monster's front but low, near her hip, so on the tall big fish it meets the belly, not the face.
 - The monster squashes and flashes at 2.1 s; the first picture of the fish's reaction is the white flash.
 - PAT PAT sits in the sky above the lake, clear of the faces; the heart arrives on the most hurt member (Grace in the recordings).
-- The slide out is a fixed 200 px; it does not aim at the monster.
 
-Tests: python3 -I tools/movebench/lbp_test.py passes (L1 to L5); fil_test.py, purge_test.py and build_map.js --check still pass.
+Tests: python3 -I tools/movebench/lbp_test.py passes (L1 to L6); fil_test.py, purge_test.py and build_map.js --check still pass; full smoke (below).

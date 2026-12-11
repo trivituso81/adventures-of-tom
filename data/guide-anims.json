@@ -5457,6 +5457,15 @@
      "promptFile": null,
      "prompt": "",
      "job": null
+    },
+    {
+     "key": "grace/bgt_shadow",
+     "name": "the glue line shadow",
+     "entry": "stage-grace-bgt_shadow",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
     }
    ],
    "price": 0.5,
@@ -7974,17 +7983,6 @@
      "id": "back",
      "clip": "rose_lbp_bop",
      "reverse": true,
-     "job": null,
-     "made": true,
-     "promptFile": null,
-     "prompt": "",
-     "seconds": null,
-     "speed": null,
-     "price": null
-    },
-    {
-     "id": "holda",
-     "clip": "rose_lbp_holda",
      "job": null,
      "made": true,
      "promptFile": null,

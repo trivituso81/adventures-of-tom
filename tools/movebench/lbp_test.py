@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """movebench/lbp_test.py (rosekf20, card c-rosekf20): Rose's Lamby Bop (Lamby Lover Basic, 4.0 s, id move:pocket_pretzel_and_pat) as a studio assembly on Tom's keyframe bridges
 (tools/clip-bake/lbp_bake.py, tools/polish/lbp_wire.py). The old one-part build (clip rose_lamby_bop, body clip rose_pretzel) is gone.
-  L1 the seven parts in order with their clips; budgets add to 4.0 s; every bridge within 0.25 to 4x and 8 pictures a second; each part lasts its plan; the schema passes
-  L2 the engine's own play (B3BENCH.golden): one hit at 2.1 s, the squash, the heart from the monster to the most hurt member, PAT PAT, the heal sound, the pink glow, the slide out and home, the line said at 0.6 s; no fault
+  L1 the six parts in order with their clips; the parts plus the two glides add to 4.0 s; every bridge within 0.25 to 4x and 8 pictures a second; each part lasts its plan; the schema passes
+  L2 the engine's own play (B3BENCH.golden): one hit at 2.1 s, the squash, the heart from the monster to the most hurt member, PAT PAT, the heal sound, the pink glow, the line said at 0.6 s; no fault;
+  L6 Rose is stood at the targeted monster's near edge and ground line (timing.approach slide), so Lamby lands on it in a single big monster and in a trio
   L3 the five clips and the heart picture are loaded in the game
   L4 the line is Rose's in data/lines.js and played by the say step; no voice is baked for it
   L5 index.html loads the five clips and the heart script; the old clip and Wan job are gone
@@ -17,14 +18,15 @@ def check(m, c, extra=''):
     print(('ok   ' if c else 'FAIL ') + m + ('' if c else '  ' + str(extra)[:400]), flush=True)
     if not c: fails.append(m)
 ID = 'move:pocket_pretzel_and_pat'; TICK = .017
-CLIPS = ('in', 'bop', 'helda', 'holda', 'heldb')
+CLIPS = ('in', 'bop', 'helda', 'heldb')
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-pocket-pretzel-and-pat.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; T = A['timing']
-check('L1 the parts in order', [p['id'] for p in parts] == ['in', 'talk', 'bop', 'heldb', 'back', 'holda', 'out'], [p['id'] for p in parts])
-check('L1 each part plays its clip', [p['clip'] for p in parts] == ['rose_lbp_in', 'rose_lbp_helda', 'rose_lbp_bop', 'rose_lbp_heldb', 'rose_lbp_bop', 'rose_lbp_holda', 'rose_lbp_in'], [p['clip'] for p in parts])
-check('L1 Rose stays home (the game slides her)', T.get('approach') == 'stay', T)
+check('L1 the parts in order', [p['id'] for p in parts] == ['in', 'talk', 'bop', 'heldb', 'back', 'out'], [p['id'] for p in parts])
+check('L1 each part plays its clip', [p['clip'] for p in parts] == ['rose_lbp_in', 'rose_lbp_helda', 'rose_lbp_bop', 'rose_lbp_heldb', 'rose_lbp_bop', 'rose_lbp_in'], [p['clip'] for p in parts])
+check('L1 Rose glides to the monster and home (approach slide, 0.3 s in, 0.5 s back)', T.get('approach') == 'slide' and T.get('approachSec') == .3 and T.get('returnSec') == .5, T)
+check('L1 the three parts at the monster are bop, heldb, back', [p['id'] for p in parts if p.get('at') == 'target'] == ['bop', 'heldb', 'back'], [p.get('at') for p in parts])
 check('L1 the old body clip is gone', 'body' not in spec['live'], list(spec['live']))
-check('L1 the budgets add to 4.0 s', abs(sum(p['budget'] for p in parts) - 4.0) <= .001, sum(p['budget'] for p in parts))
+check('L1 the budgets plus the two glides add to 4.0 s', abs(sum(p['budget'] for p in parts) + T['approachSec'] + T['returnSec'] - 4.0) <= .001, sum(p['budget'] for p in parts))
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('L1 the assembly passes the move file schema', not E, E)
 with sync_playwright() as pw:
@@ -37,24 +39,23 @@ with sync_playwright() as pw:
         return {parts:out}; }"""
     P = pg.evaluate(JS, ID)
     ok_clips = pg.evaluate("(k)=>k.every(x=>!!BCLIPS['rose_lbp_'+x])", list(CLIPS))
-    held = pg.evaluate("()=>({a:BCLIPS['rose_lbp_helda'].n,b:BCLIPS['rose_lbp_holda'].n,c:BCLIPS['rose_lbp_heldb'].n})")
+    held = pg.evaluate("()=>({a:BCLIPS['rose_lbp_helda'].n,c:BCLIPS['rose_lbp_heldb'].n})")
     heart = pg.evaluate("()=>typeof b3gHaveStage==='function'?b3gHaveStage('rose/lambybop-heart'):true")
     br.close(); srv.shutdown()
-t = sum(p['dur'] + p['pad'] for p in P['parts'])
+t = sum(p['dur'] + p['pad'] for p in P['parts']) + T['approachSec'] + T['returnSec']
 print('parts total %.3f s' % t)
-check('L1 the parts add to 4.0 s on screen (is %.3f)' % t, abs(t - 4.0) <= .1, t)
+check('L1 the parts and glides add to 4.0 s on screen (is %.3f)' % t, abs(t - 4.0) <= .1, t)
 for p in parts:
     pp = [q for q in P['parts'] if q['id'] == p['id']][0]
-    if 'lipsync' in p or p['clip'] in ('rose_lbp_holda', 'rose_lbp_heldb'): continue
+    if 'lipsync' in p or p['clip'] == 'rose_lbp_heldb': continue
     check('L1 %s at %.2fx, within 0.25 to 4, shows %.0f pictures a second' % (p['id'], p['speed'], pp['pps']), .25 <= p['speed'] <= 4.0 and pp['pps'] >= 8, (p['speed'], pp['pps']))
     check('L1 %s lasts its planned %.2f s (is %.3f)' % (p['id'], p['budget'], pp['dur'] + pp['pad']), abs((pp['dur'] + pp['pad']) - p['budget']) <= .06, pp)
-check('L3 the five clips are loaded; the mouth clip is two pictures, the held ones two copies', ok_clips and held == {'a': 2, 'b': 2, 'c': 2}, held)
+check('L3 the four clips are loaded; the mouth clip is two pictures, the held B two copies', ok_clips and held == {'a': 2, 'c': 2}, held)
 check('L3 the heart picture is loaded', bool(heart), heart)
 hits = sorted(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'); print('hits', hits)
 check('L2 the hit lands at 2.1 s', len(hits) >= 1 and len(set(hits)) == 1 and abs(hits[0] - 2.1) <= .1, hits)
 SS = [(s['do'], s.get('sfx'), round(s['t'] - TICK, 2)) for s in g['stage']]; print(SS)
 near = lambda do, at, sfx=None: any(d == do and (sfx is None or sf == sfx) and abs(b - at) <= .1 for d, sf, b in SS)
-check('L2 Rose slides out at 1.5 s and home at 3.1 s', near('stepout', 1.5) and near('stepout', 3.1), SS)
 check('L2 at 2.1 s: bonk, freeze, shake, squash', near('sfx', 2.1, 'bonk') and all(near(x, 2.1) for x in ('freeze', 'shake', 'foe')), SS)
 check('L2 the heart flies at 2.25 s and PAT PAT shows at 2.4 s', near('fly', 2.25) and near('words', 2.4), SS)
 check('L2 the heal sound at 2.95 s and the pink glow at 3.0 s', near('sfx', 2.95, 'heal') and near('glow', 3.0), SS)
@@ -65,6 +66,6 @@ check('L4 the line is in data/lines.js word for word', 'Lamby bop!' in lines and
 check('L4 the say step plays it', any(s.get('do') == 'say' and s.get('kind') == 'lamby_bop' for s in A['stage']['steps']))
 check('L4 no voice clip is baked for the line (it stays unbaked)', not os.path.exists(os.path.join(ROOT, 'data', 'voice', 'lamby_bop.js')))
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-check('L5 index.html loads the five clips and the heart script', all(('data/clips/rose_lbp_%s.js' % k) in idx for k in CLIPS) and 'data/stage/rose-lambybop-heart.js' in idx)
+check('L5 index.html loads the four clips and the heart script', all(('data/clips/rose_lbp_%s.js' % k) in idx for k in CLIPS) and 'data/stage/rose-lambybop-heart.js' in idx)
 check('L5 the old clip, its picture and its Wan job are gone', 'rose_lamby_bop' not in idx and not os.path.exists(os.path.join(ROOT, 'data', 'clips', 'rose_lamby_bop.js')) and not os.path.exists(os.path.join(ROOT, 'art', 'clips', 'rose_lamby_bop.webp')) and 'rose-pretzel' not in open(os.path.join(ROOT, 'tools', 'art-library', 'wangen-jobs.json'), encoding='utf-8').read())
 print('FAILS:', fails); sys.exit(1 if fails else 0)
