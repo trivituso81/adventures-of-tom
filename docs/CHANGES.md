@@ -26,11 +26,13 @@ Board only. Card c-stdanim2. Tom's GO (09:23) for the Bria matte of the 15 raw C
 
 Card c-scbkf4. Tom (12-11 09:22, t-scbwatch): All good on scbkf3. Marked the move finished (`finished.build` scbkf3), ledger row locked. It is already on Grace's Craft Artist REEL (the reel lists the Vibe's moves from the kit). No critic was run: the session that built a move never scores it. The Ivy voice take of the line waits for the next voice batch; nothing is spent. Full game test skipped (studio-only rule).
 
+## mpmkf2b (2026-12-11): Portrait Makeover bridge 2 retried once, missed the same way, stopped
+
+Card c-mpmkf2. Tom passed bridges 1, 3 and 4 and failed bridge 2 (eyes shut, brush beside her cheek, freeze). One retry with his rewritten prompt, seed 1, $0.0736 booked (move total $0.39): `art/raw/clips/mpm-bridge2-A-B-t2.mp4` missed the same way. Stopped after two misses; Tom's decision card is t-mpmb2-look. No matte, no third pass.
+
 ## mpmkf2 (2026-12-11): Grace's Portrait Makeover: four raw bridge clips made once, $0.3328, waiting on Tom's look
 
 Card c-mpmkf2. Tom (12-11 09:47, t-mpmbridge-go): Go, one pass each, up to the $0.5568 worst case; the keyframes are confirmed; mpm-C stays open-mouthed for now; Bria stays $0.00 until the raw bridges pass his QA. Ran minimax/h3-max/image-to-video once on each of the four bridges (768P, seed 1, prompt expansion off, locked first and last pictures), no retry: 22, 22, 22 and 39 pictures at 768x1344, booked $0.3328 (list price; move total $0.33). Files `art/raw/clips/mpm-bridge1-stand-A-t1.mp4` to `mpm-bridge4-C-stand-t1.mp4`, strips and zooms in `claude/studio/`. Seen in the frames: bridges 3 and 4 clean (one brush, end on the right picture); bridge 2 may miss (the brush swings up beside her face with the eyes shut, no forward dab); bridge 1 brings the brush from the apron pocket and shuts her eyes for a few pictures. Not done: no matte, no bake, nothing wired into Battle 3. Full game test skipped (no file the game loads changed). Tom's next step is the decide card t-mpmbridge-qa.
-
-Retry (12-11 09:5x): Tom passed bridges 1, 3 and 4 and failed bridge 2 (eyes shut, brush beside her cheek, freeze). One retry with his rewritten prompt, seed 1, $0.0736 booked (move total $0.39): `art/raw/clips/mpm-bridge2-A-B-t2.mp4` missed the same way. Stopped after two misses; Tom's decision card is t-mpmb2-look. No matte, no third pass.
 
 ## mpmkf1 (2026-12-11): Grace's Masterpiece Portrait Makeover keyframes prepped and four bridges quoted, nothing spent
 
