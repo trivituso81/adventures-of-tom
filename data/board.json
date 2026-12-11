@@ -26969,7 +26969,7 @@
    "title": "Sticker-Book Bomb: spend $0.32 on 4 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "ON HOLD (Tom 12-11 08:42): do not tap Go. Claude swapped scb-A and scb-C by mistake in build scbkf1 and is fixing the files; no fal bridge runs and nothing is spent until Tom says OK. Corrected sheet will be sent in chat. Original text: Look at the sheet sent in chat (claude/studio/scb-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/scb-A.png, scb-B.png, scb-C.png, scb-Copen.png, scb-prop-googly.png, scb-prop-star.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at $0.0736 and bridge 4 at $0.096 = $0.3168 (worst case $0.5408 if billed on delivered length). Nothing is spent until you tap Go. Claude's card c-scbkf2 (Grace Sticker-Book Bomb bridges and wiring) waits on this card. Plan: claude/studio/scb-bridges-plan.md.",
@@ -26994,9 +26994,12 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 08:42): \"Hold t-scbbridge-go and do not run any fal.ai bridges yet. The mapping in build scbkf1 swapped scb-A.png and scb-C.png.\" Put on hold; scbkf1b fixes the files."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: nothing was left for it to wait on."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "c-scbkf2",
@@ -31096,8 +31099,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "5f8e78c9f7f5eefa0ffa97dbcb0308ea5a4a6794",
- "synced_at": "2026-12-11T16:38:48+00:00",
+ "synced": "123ed2935fe40d5f49aada99b70dc0fdd38b3948",
+ "synced_at": "2026-12-11T16:43:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
