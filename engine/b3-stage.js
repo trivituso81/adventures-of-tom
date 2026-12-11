@@ -371,7 +371,7 @@ function b3gDo(a,ctx0,t0) {
       const xs=ks.map(k=>b3Spot(k).x),x0=Math.min.apply(null,xs.concat([300]))-60,x1=Math.max.apply(null,xs.concat([200]))+60;
       for(let i=0;i<n;i++) { const k=ks.length?ks[i%ks.length]:null,tx=k?b3Spot(k).x+(Math.random()-.5)*40:x0+(x1-x0)*Math.random(),ty=k?b3Spot(k).y+(Math.random()-.5)*30:230,asset=list[i%list.length];
         if(!R.assets[asset]) continue;
-        push({kind:'fall',asset,name:(R.assets[asset]||{}).name,from:{x:tx+60,y:-70},to:{x:tx,y:ty},t0:now+(dur*.7)*i/n,dur:dur*.3+.15,blend:a.blend,size:b3gSize(asset,R.assets[asset].size,ctx),burst:!a.nodust}); }   // ttepolish3: `nodust` leaves out the gold burst on each landing
+        push({kind:'fall',asset,name:(R.assets[asset]||{}).name,from:a.flank!=null?{x:tx+(i%2?1:-1)*a.flank,y:ty+(a.rise==null?-120:a.rise)}:{x:tx+60,y:-70},to:{x:tx,y:ty},t0:now+(dur*.7)*i/n,dur:dur*.3+.15,blend:a.blend,size:b3gSize(asset,R.assets[asset].size,ctx),burst:!a.nodust}); }   // round4: `flank: N` starts each rose N px to the left or right of its landing spot at `rise` px above the feet (default 120), so it falls past her sides, never over her head   // ttepolish3: `nodust` leaves out the gold burst on each landing
       break; }
     default: break;
   }
