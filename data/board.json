@@ -25114,6 +25114,27 @@
    ]
   },
   {
+   "id": "t-lwh-qa1",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's three Lollipop Whack bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf4"
+   ],
+   "next": "Costs nothing. Open claude/studio/lwh-bridges-t1-sheet.jpg (row 1 bridge 1, row 2 bridge 2, row 3 bridge 3) and the videos art/raw/clips/lwh-bridge1-stand-A-t1.mp4, lwh-bridge2-A-B-t1.mp4 and lwh-bridge3-A-C-t1.mp4 on the repo. My flags: bridge 1 closes her eyes for about 5 frames; bridge 3 hides the lollipop behind her head mid swing and lifts her back foot; lwh-A's lollipop is paler than in B and C. Reply in a new chat in this Project with which bridges pass, for example: Bridges 2 and 3 pass, remake 1, or: all pass, GO on Bria up to $0.45. A remake costs $0.0736 a bridge and I will quote it first. This unblocks c-rosekf4.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosekf4a: the three bridges are run, $0.2208 spent."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -25135,27 +25156,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-lwh-qa1",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "title": "Watch Rose's three Lollipop Whack bridges",
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "blocks": [
-    "c-rosekf4"
-   ],
-   "next": "Costs nothing. Open claude/studio/lwh-bridges-t1-sheet.jpg (row 1 bridge 1, row 2 bridge 2, row 3 bridge 3) and the videos art/raw/clips/lwh-bridge1-stand-A-t1.mp4, lwh-bridge2-A-B-t1.mp4 and lwh-bridge3-A-C-t1.mp4 on the repo. My flags: bridge 1 closes her eyes for about 5 frames; bridge 3 hides the lollipop behind her head mid swing and lifts her back foot; lwh-A's lollipop is paler than in B and C. Reply in a new chat in this Project with which bridges pass, for example: Bridges 2 and 3 pass, remake 1, or: all pass, GO on Bria up to $0.45. A remake costs $0.0736 a bridge and I will quote it first. This unblocks c-rosekf4.",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Made by rosekf4a: the three bridges are run, $0.2208 spent."
-    }
-   ]
   }
  ],
  "sessions": [
