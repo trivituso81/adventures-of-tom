@@ -15,6 +15,7 @@ The critique loop (section 5): every line, on the move as it plays in the game.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-10 17:19 | first recording | 7 | 5 | 5 | 5 | 7 | 5 | 8 | 5 | 7 | 6 | 5 | 4 | 7 | 6 | 4 | STOP |
 | 6 | 2026-12-10 17:53 | anchors follow the stepped position and embers are centred on the cake (vs round 3) | 6 | 4 | 5 | 5 | 6 | 4 | 5 | 3 | 6 | 4 | 3 | 3 | 5 | 5 | 3 | STOP |
+| 9 | 2026-12-10 18:34 | cake anchors for slice launch and fireworks moved 40 px right onto the cake | 8 | 7 | 6 | 6 | 8 | 5 | 8 | 6 | 8 | 6 | 7 | 6 | 7 | 7 | 5 | STOP |
 
 
 ## Animatic 1 (2026-12-06 11:29): FIX
@@ -82,3 +83,18 @@ The critic saw: With the sound off: a banner slides in, the fight dims to black 
 | L14 Capstone: epic and full screen | 5 | 951x648-big-strip-2.jpg at 0.51 s | The fight's panels fade, black bars close, the cake enters and everything returns; but the spotlight is just a general dim, not a visible beam, the climax is a blob, and the closing frame has Tom crowded against Grace. | Add a soft round warm spotlight on Tom and cake, and finish with Tom at his original spot. |
 
 Stopped: stop-loss: L2, L3, L4, L6, L8, L10, L11, L12, L14 under the bar two rounds running with no gain (L2 5 then 4, L3 5 then 5, L4 5 then 5, L6 5 then 4, L8 5 then 3, L10 6 then 4, L11 5 then 3, L12 4 then 3, L14 6 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).
+
+## Round 9 (2026-12-10 18:34): STOP
+
+The critic saw: A man in an apron presents a rolling three-tier cake whose sparklers burst into golden fireworks, then cake slices float to the girls, the woman and himself with gold glows before he bows under STAR BAKER! and walks back to his family. Tom poses: standing apron idle; arms open presenting; head-tilt hand-on-chest bow.
+
+| Line | Score | Frame | Why | Fix |
+|---|---|---|---|---|
+| L3 Timing | 6 | 951x648-big-strip-5.jpg at 7.51 s | Cake rolls in and stops about 3.0 s, eruption at 3.2 s, slices from about 5.5 s. But Tom holds the same arms-open pose from 3.0 s to about 7.4 s (over 4 s, past the 3.8 s limit), and the bow at 8.0 s is just a head tilt. The cake is already see-through at 9.0 s and the return to idle is squeezed into about 0.5 s. Measured length is 10.32 s against 10.0 s (E24 flag). | Break the long hold with the Star Baker bow starting at 7.0 s, and shave the 0.32 s overrun. |
+| L4 The line and the mouth | 6 | 951x648-big-strip-4.jpg at 5.51 s | The mouth is open on a grin at 5.0 and 5.5 s and looks closed by 6.0 s, which fits the line, but I cannot confirm syllable swapping from still frames and there is no audio, so I cannot confirm it moves to the last word. | None needed beyond confirming the mouth swaps on each syllable. |
+| L6 The body | 5 | 951x648-big-sharp-5.jpg at 7.4 s | The presenting pose reads at a glance with natural arms. But he is frozen in it for over 4 s with only a head bob, and the 'deep bow' at 8.0 s is a slight lean with one hand on his chest, not a bow. It is the same Tom throughout. | Make the bow a real deep lean (the bow clip) at 7.4 s so he is not static from 3 to 7.4 s. |
+| L8 Placement and contact | 6 | 951x648-big-strip-4.jpg at 6.01 s | The cart stands on the grass with clear ground, about 45 px at 1560 wide, between its right wheel and Tom's front shoe. Slices fly rightward over Tom's head toward the girls and one comes in toward Tom, none heads to the monster. I could not see a slice lift off the cake top, since at 5.5 s one is already beside Tom's head. Glows for Grace and Rose show at 6.0 s but Deedee's comes at 6.5 s, after Tom's slice, so the order is unclear. | Start each slice at the cake top with a visible lift and keep the order Grace, Rose, Deedee, Tom. |
+| L10 Stays in view | 6 | 951x648-big-sharp-4.jpg at 5.0 s | The fireworks top is cut by the top black bar at 4.0 to 4.5 s (measured edge cut 0.52 s) and the burst is flattened against the picture top. Cake, cart and slices stay whole and clear of the family and the panels. | Lower the burst anchor so its top stays below the black bar. |
+| L12 Motion and joins | 6 | 951x648-big-strip-6.jpg at 9.51 s | Tom goes from arms open at 9.0 s to standing at his party slot at 9.5 s, in about 0.5 s, then settles about 30 px to match the start at 10.0 s. It is a smooth glide but a fast one, with arms lowered in a hurry, no snap at the end. The cake is a see-through ghost at 9.0 s rather than rolling off. | Start the walk back at 8.8 s and roll the cake out as the sheet says, not fade. |
+
+Stopped: round 9 of 4 is used up and L3, L4, L6, L8, L10, L12 is still under the bar. Stop and say why.

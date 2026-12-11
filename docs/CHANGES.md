@@ -1,3 +1,6 @@
+## kfttsx5 (2026-12-10): Three-Tier Showstopper Cake, painted gold fireworks, cart and return fixed (spend $0.00)
+
+Card c-polishloop7; Tom card t-ttswatch (Something is wrong, 12-10 18:24). Matted clips, bow and mouth swap untouched. (1) The `detonation-pops` fireball and every `sprinkles` bar are gone; the eruption, the family glows and the cart dissolve are the painted gold `gym-pyro` firework sheet already in `art/vfx/` (tint #ffd34a), so no new picture and E12 passes. (2) The cake anchors follow the move's own place (stepped Tom, cart moved), so each slice leaves the cake top and flies to Grace, Rose, Deedee and Tom; the family glows are gold, not the green `heal-cleanse`. (3) The cart is 40 px further left (rest x +24; positive is left) and drawn at .89 (the cake about 1.25 of the mover). (4) Tom slides home from 8.8 s over 0.6 s, so he is in his slot by 9.4 s, before the lights at 9.65 s. `three_tier_test.py` S6 updated.
 ## gracekf1g (2026-12-10): Grace's Bao-Bun Squishy Pop matted, baked and wired into Battle 3, recorded in the Battle Lab
 
 Card c-gracekf1. Tom (18:05): "bbp bridges OK ... price and run Bria matting on all 4 bridges (stop and ask only if total Bria spend exceeds $0.65), then bake ... wire Bao-Bun Squishy Pop ... run tests, and record Battle Lab footage for critique."

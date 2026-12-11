@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:three_tier_showstopper",
- "rev": 13,
+ "rev": 16,
  "live": {
   "body": {
    "motion": "cast"
@@ -169,11 +169,11 @@
     "anchors": {
      "cake_top": [
       69,
-      108
+      118
      ],
      "cake_mid": [
       69,
-      68
+      76
      ],
      "grace_mid": [
       -61,
@@ -188,16 +188,16 @@
       8
      ],
      "fw_l": [
-      88,
-      118
+      90,
+      122
      ],
      "fw_r": [
-      80,
-      98
+      48,
+      108
      ],
      "fw_hi": [
       69,
-      140
+      145
      ]
     },
     "objects": {
@@ -285,7 +285,7 @@
       "asset": "tom/cake_cart",
       "on": "floor",
       "rest": [
-       -16,
+       24,
        30
       ],
       "keys": [
@@ -294,24 +294,24 @@
         "x": 0,
         "y": -55,
         "a": 0,
-        "sx": 0.75,
-        "sy": 0.75
+        "sx": 0.89,
+        "sy": 0.89
        },
        {
         "t": 0.6,
         "x": 0,
         "y": -45,
         "a": 1,
-        "sx": 0.75,
-        "sy": 0.75
+        "sx": 0.89,
+        "sy": 0.89
        },
        {
         "t": 2.4,
         "x": 0,
         "y": 0,
         "a": 1,
-        "sx": 0.75,
-        "sy": 0.75,
+        "sx": 0.89,
+        "sy": 0.89,
         "ease": "out"
        },
        {
@@ -319,16 +319,16 @@
         "x": 0,
         "y": 0,
         "a": 1,
-        "sx": 0.75,
-        "sy": 0.75
+        "sx": 0.89,
+        "sy": 0.89
        },
        {
         "t": 8.3,
         "x": 0,
         "y": 0,
         "a": 0,
-        "sx": 0.75,
-        "sy": 0.75
+        "sx": 0.89,
+        "sy": 0.89
        }
       ]
      },
@@ -361,60 +361,47 @@
      {
       "at": 3.2,
       "do": "paint",
-      "fx": "detonation-pops",
+      "fx": "gym-pyro",
       "on": "cake_top",
-      "h": 1.1,
+      "h": 1.4,
       "dur": 1.1,
-      "tint": "#ffc93c"
+      "tint": "#ffd34a"
      },
      {
-      "at": 3.35,
+      "at": 3.4,
       "do": "paint",
-      "fx": "detonation-pops",
+      "fx": "gym-pyro",
       "on": "fw_l",
-      "h": 0.9,
-      "dur": 0.9,
-      "tint": "#ffdf7a"
-     },
-     {
-      "at": 3.5,
-      "do": "paint",
-      "fx": "detonation-pops",
-      "on": "fw_r",
-      "h": 0.9,
-      "dur": 0.9,
-      "tint": "#ffb347"
-     },
-     {
-      "at": 3.65,
-      "do": "paint",
-      "fx": "detonation-pops",
-      "on": "fw_hi",
-      "h": 0.8,
-      "dur": 0.9,
-      "tint": "#fff0b0"
-     },
-     {
-      "at": 3.3,
-      "do": "sprinkles",
-      "embers": true,
-      "n": 70,
-      "dur": 1.2,
-      "cx": 322,
-      "spread": 80,
-      "y0": 190,
-      "rise": 150
-     },
-     {
-      "at": 4.0,
-      "do": "sprinkles",
-      "embers": true,
-      "n": 50,
+      "h": 1.2,
       "dur": 1.0,
-      "cx": 322,
-      "spread": 100,
-      "y0": 190,
-      "rise": 140
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 3.6,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "fw_r",
+      "h": 1.2,
+      "dur": 1.0,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 3.8,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "fw_hi",
+      "h": 1.3,
+      "dur": 1.0,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 4.3,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "cake_top",
+      "h": 1.6,
+      "dur": 1.2,
+      "tint": "#ffd34a"
      },
      {
       "at": 3.3,
@@ -447,10 +434,11 @@
      {
       "at": 5.35,
       "do": "paint",
-      "fx": "heal-cleanse",
+      "fx": "gym-pyro",
       "on": "grace_mid",
       "h": 0.9,
-      "dur": 0.8
+      "dur": 0.9,
+      "tint": "#ffd34a"
      },
      {
       "at": 5.35,
@@ -472,10 +460,11 @@
      {
       "at": 5.65,
       "do": "paint",
-      "fx": "heal-cleanse",
+      "fx": "gym-pyro",
       "on": "rose_mid",
       "h": 0.9,
-      "dur": 0.8
+      "dur": 0.9,
+      "tint": "#ffd34a"
      },
      {
       "at": 5.65,
@@ -497,10 +486,11 @@
      {
       "at": 5.95,
       "do": "paint",
-      "fx": "heal-cleanse",
+      "fx": "gym-pyro",
       "on": "deedee_mid",
       "h": 0.9,
-      "dur": 0.8
+      "dur": 0.9,
+      "tint": "#ffd34a"
      },
      {
       "at": 5.95,
@@ -522,11 +512,11 @@
      {
       "at": 6.4,
       "do": "paint",
-      "fx": "heal-cleanse",
+      "fx": "gym-pyro",
       "on": "self",
       "h": 0.6,
-      "dur": 0.8,
-      "tint": "#ffe9a8"
+      "dur": 0.9,
+      "tint": "#ffd34a"
      },
      {
       "at": 5.35,
@@ -549,21 +539,19 @@
       "color": "#ffd84a"
      },
      {
-      "at": 7.9,
-      "do": "sprinkles",
-      "embers": true,
-      "n": 40,
-      "dur": 0.9,
-      "cx": 322,
-      "spread": 50,
-      "y0": 215,
-      "rise": 90
+      "at": 8.0,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "cake_mid",
+      "h": 1.3,
+      "dur": 1.0,
+      "tint": "#ffd34a"
      },
      {
-      "at": 9.4,
+      "at": 8.8,
       "do": "stepout",
       "px": 0,
-      "in": 0.5
+      "in": 0.6
      },
      {
       "at": 9.65,
@@ -673,6 +661,24 @@
   },
   {
    "rev": 13,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 16,
    "at": "2026-12-10T18:00:00Z",
    "by": "claude",
    "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"

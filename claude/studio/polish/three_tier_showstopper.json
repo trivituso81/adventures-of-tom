@@ -278,6 +278,145 @@
      "fix": "Add a soft round warm spotlight on Tom and cake, and finish with Tom at his original spot."
     }
    ]
+  },
+  {
+   "round": 9,
+   "when": "2026-12-10 18:34",
+   "changed": "cake anchors for slice launch and fireworks moved 40 px right onto the cake",
+   "saw": "A man in an apron presents a rolling three-tier cake whose sparklers burst into golden fireworks, then cake slices float to the girls, the woman and himself with gold glows before he bows under STAR BAKER! and walks back to his family. Tom poses: standing apron idle; arms open presenting; head-tilt hand-on-chest bow.",
+   "scores": {
+    "L1": 8,
+    "L2": 7,
+    "L3": 6,
+    "L4": 6,
+    "L5": 8,
+    "L6": 5,
+    "L7": 8,
+    "L8": 6,
+    "L9": 8,
+    "L10": 6,
+    "L11": 7,
+    "L12": 6,
+    "L13": 7,
+    "L14": 7
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "round 9 of 4 is used up and L3, L4, L6, L8, L10, L12 is still under the bar. Stop and say why.",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 8,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.01,
+     "why": "Apron Tom with arms thrown open beside a huge cake with fireworks over it reads clearly as a showman presenting a cake; the sparkler-on-the-cake joke is plain with sound off.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "Setup (cart rolls in, arms open at 3.0 s) and payoff (gold fireworks at 3.2 to 4.5 s) are clear and the fireworks sit over the cake. The burst is only a small cluster above the cake, not across the whole dark field, so the big beat is smaller than sold.",
+     "fix": ""
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 7.51,
+     "why": "Cake rolls in and stops about 3.0 s, eruption at 3.2 s, slices from about 5.5 s. But Tom holds the same arms-open pose from 3.0 s to about 7.4 s (over 4 s, past the 3.8 s limit), and the bow at 8.0 s is just a head tilt. The cake is already see-through at 9.0 s and the return to idle is squeezed into about 0.5 s. Measured length is 10.32 s against 10.0 s (E24 flag).",
+     "fix": "Break the long hold with the Star Baker bow starting at 7.0 s, and shave the 0.32 s overrun."
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.51,
+     "why": "The mouth is open on a grin at 5.0 and 5.5 s and looks closed by 6.0 s, which fits the line, but I cannot confirm syllable swapping from still frames and there is no audio, so I cannot confirm it moves to the last word.",
+     "fix": "None needed beyond confirming the mouth swaps on each syllable."
+    },
+    {
+     "id": "L5",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "A warm open-mouth showman grin with raised brows at the presenting pose, a laughing squint grin at 7.5 s, and a smile on the return. Readable and in the painted look, not cartoonish. At 3.2 s the mouth is open though the sheet says closed.",
+     "fix": ""
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 7.4,
+     "why": "The presenting pose reads at a glance with natural arms. But he is frozen in it for over 4 s with only a head bob, and the 'deep bow' at 8.0 s is a slight lean with one hand on his chest, not a bow. It is the same Tom throughout.",
+     "fix": "Make the bow a real deep lean (the bow clip) at 7.4 s so he is not static from 3 to 7.4 s."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.2,
+     "why": "Cake and cart are taller than Tom (about 1.25 of him, 291 px) and read instantly; slices are about 70 px and readable; STAR BAKER! is large and legible.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.01,
+     "why": "The cart stands on the grass with clear ground, about 45 px at 1560 wide, between its right wheel and Tom's front shoe. Slices fly rightward over Tom's head toward the girls and one comes in toward Tom, none heads to the monster. I could not see a slice lift off the cake top, since at 5.5 s one is already beside Tom's head. Glows for Grace and Rose show at 6.0 s but Deedee's comes at 6.5 s, after Tom's slice, so the order is unclear.",
+     "fix": "Start each slice at the cake top with a visible lift and keep the order Grace, Rose, Deedee, Tom."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "The cake and cart are drawn behind Tom and the family and cover no one; fireworks are in front of the scenery, not over any person.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "The fireworks top is cut by the top black bar at 4.0 to 4.5 s (measured edge cut 0.52 s) and the burst is flattened against the picture top. Cake, cart and slices stay whole and clear of the family and the panels.",
+     "fix": "Lower the burst anchor so its top stays below the black bar."
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "Fireworks read as painted gold starbursts with a bright core, though the streaks have slightly dashed, pixelated edges at 1:1 and the first burst at 3.5 s has two white-yellow blobs that are close to a fireball. The gold glows and lettering are clean, and no halo or box is visible.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 9.51,
+     "why": "Tom goes from arms open at 9.0 s to standing at his party slot at 9.5 s, in about 0.5 s, then settles about 30 px to match the start at 10.0 s. It is a smooth glide but a fast one, with arms lowered in a hurry, no snap at the end. The cake is a see-through ghost at 9.0 s rather than rolling off.",
+     "fix": "Start the walk back at 8.8 s and roll the cake out as the sheet says, not fade."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.51,
+     "why": "The camera pushes in on the cake at the eruption (the whole scene is larger from 3.5 s) and the burst grows to a big flash, so the beat has weight. I see no clear white impact frame in the samples.",
+     "fix": ""
+    },
+    {
+     "id": "L14",
+     "score": 7,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": -0.49,
+     "why": "The banner shows about 1.5 s with title and Tom's portrait, then the panels fade and black bars close in under a dim spotlight, a big firework beat occurs and the panels and bars return cleanly at 10.0 s. It is full-screen but the dim is slight and the field is not black enough for fireworks to dominate.",
+     "fix": ""
+    }
+   ]
   }
  ],
  "animatic": [

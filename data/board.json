@@ -15115,6 +15115,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 18:00) signed off Five-Hundred-Degree Boule on t-hdbplay2; locked complete. Build hdbsign1."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Build kfttsx5 (Tom 18:24, $0.00). Painted gold gym-pyro fireworks replace the fireball and bars, slices launch from the cake, gold family glows, cart 40 px left and cake about 1.25, Tom slides home 8.8 to 9.4 s. Critic round 9: 9 of 14 lines at 7 or more; under: L3 6, L4 6, L6 5, L8 6, L10 6, L12 6 (4 s arms-open hold, bow is a lean). Waits on Tom."
     }
    ],
    "prompt": {
@@ -21814,7 +21818,7 @@
    "col": "up",
    "ask": "animations",
    "thread": "anim-tom-3",
-   "next": "Claude card c-polishloop7 (Star Baker) waits on this. Open BATTLE LAB > SOLO > Tom > REEL (or BATTLE GUIDE > Animations > Three-Tier Showstopper Cake) and watch the 10 s Capstone on the big monster and the three small ones (kfttsx4). Check: Tom steps clear, cart stays off the family, no white blob, slices fly to each person, the bow, and the return to standing before the lights. Then All good or Something is wrong.",
+   "next": "Claude card c-polishloop7 (Star Baker) waits on this. Open BATTLE LAB > SOLO > Tom > REEL (or BATTLE GUIDE > Animations > Three-Tier Showstopper Cake) and watch kfttsx5 on the big monster and the three small ones: gold fireworks over the cake, slices flying to each person, gold glows, clear ground by the cart, Tom sliding home before the lights. Then All good or Something is wrong.",
    "blocks": [
     "c-polishloop7"
    ],
@@ -21824,6 +21828,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 17:26: FAIL on kfttsx3. Fixed in kfttsx4 at $0.00; critic still under the bar. Watch again."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 18:24: FAIL on kfttsx4. Fixed in kfttsx5 at $0.00."
     }
    ]
   },
