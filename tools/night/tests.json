@@ -662,7 +662,7 @@
   {
    "id": "movebench_rst_test",
    "cmd": "python3 -I tools/movebench/rst_test.py",
-   "group": "g2",
+   "group": "g7",
    "minutes": 2
   },
   {
@@ -674,7 +674,7 @@
   {
    "id": "movebench_nts_test",
    "cmd": "python3 -I tools/movebench/nts_test.py",
-   "group": "g2",
+   "group": "g7",
    "minutes": 1
   },
   {

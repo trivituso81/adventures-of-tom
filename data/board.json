@@ -29055,6 +29055,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf10: Rose's Rubber-Snake Toss matted, baked, wired and recorded (7.0 s)"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 10:19 QA: FAIL on staging and wiring only. Fixed in rosekf10b: snake leaves Rose's low hand (body.hand [38,41]), flies low (arc 18), lands flat on the grass in front of the monsters (foes_floor, rot 90, flat 0.6); engine bug found: a stay-in-place move drew its mover nowhere (swallowed else branch in b3-stage.js), fixed. No fal or Bria spend."
     }
    ],
    "done": "2026-12-11"
@@ -29070,11 +29074,15 @@
    "title": "Watch Rose's Rubber-Snake Toss in a real fight",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Open BATTLE LAB, SOLO, Rose, Rubber-Snake Toss (build rosekf10) and watch the whole 7 seconds, or open the two recordings sent in chat. Say All good or what to change.",
+   "next": "Watch the new 951x648 boss and trio recordings of Rubber-Snake Toss (BATTLE LAB > SOLO > Rose > REEL): snake leaves Rose's low hand, flies low, lies flat on the grass in front of the monsters; Rose visible throughout.",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Added by rosekf10."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 10:19: FAIL on staging and wiring only. Four code fixes shipped in rosekf10b; new 951x648 boss and trio recordings made."
     }
    ]
   },
