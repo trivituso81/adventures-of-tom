@@ -25772,7 +25772,7 @@
    "id": "c-voicemerge-1211",
    "tag": "voicemerge1211",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Voice Clips",
    "night": false,
    "title": "Merge Tom's 19 kept takes: Grace, Rose and Star Baker lines",
@@ -25797,6 +25797,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as voicemerge1211: 19 kept takes merged, scripts recorded as sent. One Grace line replaced an older clip (Tom's newer kept take). Two Tom takes differ from the game line, so the clip plays under the old subtitle: Starter Splash (line 'Sorry. He's very active today.', recorded 'Oops. He's very active today.') and Hold On, It's Paused! (line 'Hold on! It's paused! Nobody touch anything!', recorded 'Hold on! I'm pressing pause!'). Not reworded inside a voice merge; card c-voicewords-1211 does it."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as voicemerge1211: Tom's 19 kept takes play in battle: Grace, Rose and the Star Baker lines"
     }
    ],
    "prompt": {
@@ -25808,7 +25812,8 @@
     "effort": "medium (steps are known)",
     "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "thread": "voice-battle"
+   "thread": "voice-battle",
+   "done": "2026-12-11"
   },
   {
    "id": "b-board-vm1211",
@@ -30033,8 +30038,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "e41dd7be351c68b6957c0229ca7b94f88d67ac38",
- "synced_at": "2026-12-11T08:53:57+00:00",
+ "synced": "593c2196f9469a5c327f95bff97a86fa75cb04aa",
+ "synced_at": "2026-12-11T08:55:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
