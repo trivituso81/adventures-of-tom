@@ -29836,29 +29836,6 @@
    "note": "Tom 10:46: Bridge 1 and Bridge 3 PASS, keep both as-is. Bridge 2 FAILS: the gun only drops slightly in the first 0.75 s, she blinks mid-clip, the second half freezes on bgt-B without reading as a floor sweep. Approve one prompt-only retry of Bridge 2 (about $0.11). Hold Bria until he reviews it."
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-bgtbridge2look",
    "title": "Glue Trap: watch the bridge 2 retry",
    "theme": "Battle Animations",
@@ -29888,6 +29865,29 @@
      "t": "Made by c-bgtkf2 after the bridge 2 retry ran."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
