@@ -1,3 +1,7 @@
+## jhckf1 (2026-12-11): Grace's Jazz-Hands Cartwheel keyframes prepped and three bridges quoted, nothing spent
+
+Cards c-jhckf1, t-jhcbridge-go, c-jhckf2. Tom's three Gemini keyframes and the performer idle prepped free into art/raw/keyframes/grace-stage-performer/ (jhc-B, jhc-C, jhc-Copen, gpf-idle), tools/polish/jhc_prep.py. The Gemini grey is 117 to 121, so the snap measures the border grey and also snaps flat enclosed pockets; C, Copen and the idle are scaled to 752 px and fitted to feet row 1095, x 369.5; B has its hands on row 1095. Copen is a mouth-only paste (0 changed pixels outside the hull). piccheck PASS on all four. Quote $0.2208 for three bridges (claude/studio/jhc-bridges-plan.md). Battle Guide, tools and docs only: full game test skipped under the 11-28 rule.
+
 ## rosekf9 (2026-12-11): Rose's Backup-Lamby Bait & Switch turn 1 keyframes prepped and checked, four bridges quoted $0.2944, nothing spent
 
 Card c-rosekf9. Tom's zip held six Gemini files; four used (A, A open, B, C), a duplicate open mouth and a second closed mouth left out. piccheck PASS on all four; bas-Aopen is a mouth-only paste with 917,663 pixels outside the mask identical to bas-A. Flags: the frames are the pink hoodie while snb, njb and rst use the blue tee anchor, and bst-prop-backuplambysit.png is not in the repo. No fal, no Bria, no voice. Script tools/polish/bas_prep.py, record claude/studio/bas-keyframes-prep.md, bridges claude/studio/bas-bridges.json.

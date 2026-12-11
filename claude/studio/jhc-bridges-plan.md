@@ -1,0 +1,51 @@
+# Jazz-Hands Cartwheel: bridge plan and quote (jhckf1, 2026-12-11)
+
+Card c-jhckf1. Grace, Stage Performer, Basic (`jazz_hands_cartwheel`, code jhc), 4.0 s. Data: `claude/studio/jhc-bridges.json` (also `art/raw/keyframes/grace-stage-performer/jhc-bridges.json`; prompts and exact inputs). Keyframes: `claude/studio/jhc-keyframes-prep.md`. **Quote only. Nothing is spent until Tom taps Go on t-jhcbridge-go.**
+
+Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked, one pass per bridge, physical motion words only, no left or right word, no feelings.
+
+## Timeline (4.0 s)
+
+| Seconds | Part | Source | Cost |
+| --- | --- | --- | --- |
+| 0.0 to 0.5 | Bridge 1: gpf-idle to jhc-B, she kicks into a cartwheel, hands to the floor, legs up into a V (the game carries her to the monster) | jhc1, 0.92 s clip at about 1.8x | $0.0736 |
+| 0.5 | Hit: her feet pass over the monster's head; game draws the hit burst and the Airborne status | engine, free | free |
+| 0.5 to 0.9 | Bridge 2: jhc-B to jhc-C, legs come over, she lands, jazz hands | jhc2, 0.92 s clip at about 2.3x | $0.0736 |
+| 0.9 to 2.9 | Hold jhc-C; line "Ta-Ta, are you WATCHING?" (ElevenLabs Ivy) from 1.0 s for 1.6 s, jhc-C / jhc-Copen swapped by the engine, ending closed | stills, free (the line is a voice take, priced separately) | free |
+| 2.9 to 3.3 | Bridge 3: jhc-C to gpf-idle, hands come down to her sides | jhc3, 0.92 s clip at about 2.3x | $0.0736 |
+| 3.3 to 3.7 | Her existing run video takes her home | existing, free | free |
+| 3.7 to 4.0 | Standing at home | gpf-idle, free | free |
+
+## Quote
+
+| Item | Price |
+| --- | --- |
+| 3 bridges at the model's 0.92 s minimum, $0.08 a video second (fal estimate_cost on 12-11, 3 requests, confidence exact, list price before discounts) | **$0.2208** ($0.0736 each) |
+| Worst case if billed on delivered length (up to 1.62 s each) | $0.3888 |
+| Spent on this move so far (ledger) | $0.00 |
+| Bria matting (3 video mattes and 3 stills B, C, Copen), only after Tom has looked at the raw bridges | about $0.19 (carried from ovs, not re-priced) |
+
+Each paid bridge becomes a row in `claude/studio/fal-spend.json` right after it is sent (`python3 tools/polish/spend.py add jazz_hands_cartwheel ...`); an ALERT prints above $2.
+
+## Prompts (one per bridge, full text in the json)
+
+| Bridge | Motion |
+| --- | --- |
+| 1 | Standing, arms relaxed. One smooth motion: both hands plant flat on the floor with straight arms while her legs swing up and apart into a wide V, upside down and side-on, ponytail hanging. Ends in that pose. |
+| 2 | Upside down on both hands, legs in a V. Her legs swing over and down, she lands on both feet apart with knees slightly bent, rises upright, both hands spring up beside her face with fingers spread and palms to the camera, big smile. Ends in the landing. |
+| 3 | Landing pose with jazz hands. Her hands lower smoothly to her sides, feet come together, knees straighten, mouth closes into a small closed smile. Ends standing. |
+
+## Decisions (mine)
+
+* All three bridges ask the 0.92 s minimum and are sped to the window; the fastest is about 2.3x, under the 4x limit and far over 8 pictures a second.
+* The prompts name her leotard, shorts and ponytail once and nothing else about her; the pictures hold the look. Both hands move together, so no prompt names one hand.
+* The first frame of bridge 1 and the last frame of bridge 3 is `gpf-idle.png` (the performer idle you attached), not the everyday-clothes anchor, so the leotard matches in every frame.
+
+## Risks to know before Go
+
+| Risk | Evidence | What I would do |
+| --- | --- | --- |
+| Bridge 1 is a real cartwheel; the model may rotate the wrong way, turn her to face the camera, lift a hand off the floor or add a limb | the sst and ovs bridges had limbs and props misbehave mid-motion | Run once. If it breaks, stop and report, no second seed on my own. |
+| Bridge 2 must turn her from side-on and upside down to facing the camera, landing on both feet | same | Same rule. |
+| jhc-C has fairly straight legs where the brief asked for slightly bent knees | seen in the frame | Not redrawn; bridge 2's prompt asks for slightly bent knees in the landing, and the last frame is locked to jhc-C. |
+| The held pose lasts 2.0 s (0.9 to 2.9 s) with only the mouth moving | timeline | Free to adjust in wiring (a small sway is the engine's, not a video). |

@@ -28601,6 +28601,103 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-jhckf1",
+   "tag": "jhckf1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Jazz-Hands Cartwheel keyframes and bridge quote",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "jhckf1 shipped: jhc-B, C, Copen and the performer idle prepped free (piccheck PASS), mouth-only Copen composite, three bridges quoted at $0.2208. Nothing spent. Waits on t-jhcbridge-go.",
+   "prompt": {
+    "what": "Preps Grace's Jazz-Hands Cartwheel (jhc, Stage Performer Basic, 4.0 s) keyframes and writes the bridge plan with a cost quote; no fal.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: scripted prep with checks)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/studio/jhc-keyframes-prep.md and claude/studio/jhc-bridges.json. Your first push is the commit board: start c-jhckf1. Continue from the committed prepped PNGs in art/raw/keyframes/grace-stage-performer/ and, after Tom's Go on the bridge quote, run the three bridges in jhc-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add jazz_hands_cartwheel, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-jhcbridge-go",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf1: Tom sent jhc.zip (three Gemini keyframes) and the performer idle, approved repo access, asked for free prep, a mouth-only Copen composite, piccheck, and a bridge plan, no fal call. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "jhckf1: Gemini grey is 117 to 121 so the snap measures the border grey; an enclosed grey pocket was a ghost on C and Copen and is now snapped too. C, Copen and the idle scaled 0.983 to 0.987 and shifted to top 344, feet row 1095, height 752, x 369.5; B shifted 0, -1 so its hands are on row 1095. Copen pasted mouth and jaw only (3,207 px hull, 0 changed outside). piccheck PASS on all four. Zip names were Gemini names, matched by what they show. Quote $0.2208 exact (worst case $0.3888). $0.00 spent."
+    }
+   ],
+   "chat": {
+    "url": "(link not in context)",
+    "opening": "i approve repo access for Keyframes for Move 1 of Stage Performer"
+   }
+  },
+  {
+   "id": "c-jhckf2",
+   "tag": "jhckf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Jazz-Hands Cartwheel bridges and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-jhcbridge-go (Tom taps Go on the $0.2208 quote). Then runs the three bridges once each.",
+   "prompt": {
+    "what": "Takes Grace's Jazz-Hands Cartwheel (jhc, Basic) from the priced bridges to the made bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-jhcbridge-go (up to $0.39), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/jhc-bridges-plan.md and the ovs scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Jazz-Hands Cartwheel (jhc) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ (jhc-B, jhc-C, jhc-Copen, gpf-idle) and its three bridges are quoted in claude/studio/jhc-bridges-plan.md and claude/studio/jhc-bridges.json; read both, then continue from Tom's Go on t-jhcbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/ovs-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for the wiring). Your first push is the commit board: start c-jhckf2. Run the three bridges once each on minimax/h3-max/image-to-video with the exact inputs in jhc-bridges.json, book each cost with python3 tools/polish/spend.py add jazz_hands_cartwheel ..., stop with no retry and no second seed if bridge 1 or 2 breaks the cartwheel (wrong way round, a hand off the floor, an extra limb), and send Tom the raw clips before any Bria quote. Then follow the plan's wiring section. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf1. Waits on t-jhcbridge-go."
+    }
+   ]
+  },
+  {
+   "id": "t-jhcbridge-go",
+   "title": "Jazz-Hands Cartwheel: spend $0.22 on 3 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet in chat (claude/studio/jhc-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/jhc-B.png, jhc-C.png, jhc-Copen.png and gpf-idle.png, the performer idle you attached) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): 3 bridges $0.0736 each = $0.2208 (worst case $0.3888 if billed on delivered length). Flag: bridges 1 and 2 are a real cartwheel; if the model breaks it Claude stops with no second seed. Nothing is spent until you tap Go. Claude's card c-jhckf2 waits on this card. Plan: claude/studio/jhc-bridges-plan.md.",
+   "choices": [
+    "Go: 3 bridges, up to $0.39 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the three bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-jhckf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf1."
+    }
+   ]
   }
  ],
  "sessions": [
