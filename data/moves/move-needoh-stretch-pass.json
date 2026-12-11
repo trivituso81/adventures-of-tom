@@ -1,22 +1,8 @@
 {
  "v": 1,
  "id": "move:needoh_stretch_pass",
- "rev": 13,
+ "rev": 14,
  "live": {
-  "body": {
-   "motion": "give",
-   "clip": "grace_needoh_stretch_pass",
-   "until": "grace_needoh_stretch_pass",
-   "marks": {
-    "release": {
-     "pic": 45
-    }
-   },
-   "hand": [
-    22,
-    43
-   ]
-  },
   "timing": {
    "noHit": true,
    "contact": {
@@ -235,10 +221,10 @@
  },
  "draft": null,
  "finished": {
-  "rev": 4,
-  "at": "2026-11-30T17:33:27-08:00",
+  "rev": 14,
+  "at": "2026-12-10T20:21:00-08:00",
   "by": "tom",
-  "build": "movespec-46551729507"
+  "build": "gracekf1s"
  },
  "log": [
   {
@@ -318,6 +304,12 @@
    "at": "2026-12-11T04:30:00Z",
    "by": "claude",
    "what": "nspfix1: staging polish (localized sparkles, ball 0.3 and a higher arc, squish and two rings at the landing, Bridge 4 from 3.25 s, so the move runs 4.65 s). gracekf1o: assembly built from Tom's keyframe bridges nsp1a, nsp2, nsp3a, nsp4 and the stills nsp-B2, nsp-C, nsp-Copen (reach, flash, stretch, gather, game ball released at 1.72 s with nsp-B2 held 0.09 s, C held with Tag! You're it! from 2.0 s, lower); the ball flies high over the family to the member, lands at 2.27 s with a glow and a hop. Bridge 3b video dropped (Tom 12-10 19:33)"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-11T04:40:00Z",
+   "by": "claude",
+   "what": "nsp approved by Tom 12-10 20:21 at 4.65 s: the old NeeDoh body clip and toy are purged; the assembly is the move"
   }
  ]
 }
