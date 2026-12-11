@@ -32683,6 +32683,29 @@
      "t": "Made by c-gracekftte1 after the prep passed; the bridge quote is in claude/studio/tte-bridges.json."
     }
    ]
+  },
+  {
+   "id": "svc-art-bake",
+   "service": "art-bake",
+   "lane": "github",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "art-bake is running",
+   "next": "art-bake is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48863880542",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "art-bake started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
