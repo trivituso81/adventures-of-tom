@@ -28318,6 +28318,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf9",
+   "tag": "rosekf9",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: prep bas keyframes, quote the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Prepping Backup-Lamby Bait & Switch (bas, turn 1) keyframes from Tom's zip; free steps only, then a quote for four bridges and a stop for his GO.",
+   "chat": {
+    "url": "",
+    "opening": "\"Keyframes for bas (Rose Prankster Skill 4: Backup-Lamby Bait & Switch, Turn 1, 7.0 s) are attached as raw unrenamed Gemini images.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's zip for Backup-Lamby Bait & Switch (bas, Prankster Skill 4, turn 1) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    }
+   ],
+   "prompt": {
+    "what": "Runs Rose's four paid Backup-Lamby Bait & Switch bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
+    "before": [
+     "Say GO in the chat (or tap GO on the card t-bas-bridges-go once it exists) with the spend cap you accept."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bas-bridges.json, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf9 in data/board.json, claude/studio/bas-bridges.json and claude/studio/bas-keyframes-prep.md. Your first push is the commit board: start c-rosekf9. Run the four paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
