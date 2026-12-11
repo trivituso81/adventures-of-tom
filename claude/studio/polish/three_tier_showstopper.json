@@ -139,6 +139,145 @@
      "fix": "Fix the return to idle and spread the fireworks across the dark field (see L2, L12)."
     }
    ]
+  },
+  {
+   "round": 6,
+   "when": "2026-12-10 17:53",
+   "changed": "anchors follow the stepped position and embers are centred on the cake (vs round 3)",
+   "saw": "With the sound off: a banner slides in, the fight dims to black bars, a pink-cream-blue cake on a gold cart fades in and rolls up beside Tom, Tom opens his arms, a white-yellow blob explodes above the cake and rains yellow rectangles, one cake slice tumbles off to the left while green glows flash on Grace, Rose and Deedee, a STAR BAKER! sign appears while Tom leans over with a hand on his chest, then everything fades and Tom ends standing among the girls. Tom poses: standing idle with apron; both arms open; laughing arms open; leaning chest-hand bow.",
+   "scores": {
+    "L1": 6,
+    "L2": 4,
+    "L3": 5,
+    "L4": 5,
+    "L5": 6,
+    "L6": 4,
+    "L7": 5,
+    "L8": 3,
+    "L9": 6,
+    "L10": 4,
+    "L11": 3,
+    "L12": 3,
+    "L13": 5,
+    "L14": 5
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L3, L4, L6, L8, L10, L11, L12, L14 under the bar two rounds running with no gain (L2 5 then 4, L3 5 then 5, L4 5 then 5, L6 5 then 4, L8 5 then 3, L10 6 then 4, L11 5 then 3, L12 4 then 3, L14 6 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.2,
+     "why": "Cake plus open-armed Tom reads as a presentation, but the payoff is a blob and yellow rectangles, and no slice visibly reaches anyone, so 'cake for everyone' is not clear.",
+     "fix": "Make the slices clearly fly to each person."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.01,
+     "why": "The eruption at 3.5 to 4.0 s is a large white-yellow blob over the pier, then a yellow column; it is not readable as sparklers bursting from the cake, and the later slice beat is small and unreadable.",
+     "fix": "Paint gold sparkler bursts rising from the three sparklers on the cake instead of a white ball."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 7.01,
+     "why": "Eruption and glows start roughly on time, but Tom holds the same open-arm pose from 3.0 to 7.5 s (about 4.5 s) with only glows changing, and the slice flights are scattered rather than on the line's words.",
+     "fix": "Break the long arm-open hold with a clip change at about 5.5 s and time each slice to a word."
+    },
+    {
+     "id": "L4",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.51,
+     "why": "At 5.0 to 6.0 s Tom's mouth is open wide and he leans, but only one arm presents (the other is bent near the cake), not both arms palms up at waist height; the mouth ending closed cannot be confirmed (it is a grin by 7.0 s). Sound cannot be judged.",
+     "fix": "Use the two-arm presenting picture for the whole line and end on a closed mouth at 6.35 s."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 7.4,
+     "why": "Faces act: showman grin at 3.2 s, laughing open mouth at 5.5 s, eyes-shut beaming grin at 7.4 s. Confetti rectangles lie across his face at 5.0 s and 8.5 to 9.5 s, hiding it.",
+     "fix": "Keep the bursts off his head."
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 8.51,
+     "why": "The 'bow' is a lean with the head tilted down and one hand on his chest, the other arm out toward Grace, not a showman's bow. Arms are asymmetric during the line. Tom is clearly the same person.",
+     "fix": "Use a real two-arm sweeping bow picture, torso folded, arm across the front."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.2,
+     "why": "The cake with sparklers is about as tall as Tom (1.05, not 1.40), so it does not tower. The slice is small (about 70 px) and hard to follow.",
+     "fix": "Scale the cake to 1.4 of Tom and the slice to about 0.45."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.51,
+     "why": "One slice appears at 5.5 s left of Tom pointing away from the family, and another near his head at 6.5 s; no slice visibly arcs to and lands on Grace, Rose or Deedee. The glows just appear on them. Tom's feet and the cart tray are very close at 2.2 s.",
+     "fix": "Draw three slices flying one at a time from the cake to each person's chest, landing on contact."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.2,
+     "why": "The cart is drawn behind Tom's legs and in front of nobody; the cake does not cover anyone. The glows sit over the girls, acceptable. Tom's shoes overlap the cart tray edge slightly.",
+     "fix": "Shift the stop point 30 px left so the tray does not touch Tom's shoes."
+    },
+    {
+     "id": "L10",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.49,
+     "why": "The cart's wheels are cut off by the bottom black bar at 1.0 and 1.5 s (it enters from below, not along the ground); the cake sits partly behind the family card panel in the first frame (0.5 s); Deedee is cut by the right frame edge at 3.5 to 4.0 s.",
+     "fix": "Roll the cart in along the open ground at floor level and stop the camera push from cropping Deedee."
+    },
+    {
+     "id": "L11",
+     "score": 3,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "The shower is flat yellow rectangles, which look like code-drawn squares or confetti, not painted fireworks; the 3.5 s eruption is a white blob; there is a faint dark cast under Tom's feet at 7.4 s. The cake, slice and lettering are painted and good.",
+     "fix": "Replace the rectangles with painted gold spark streaks and remove the white ball."
+    },
+    {
+     "id": "L12",
+     "score": 3,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 10.01,
+     "why": "At 9.5 s Tom stands mid-field by the cake and half a second later (10.0 s) he stands on the right in front of Grace and Rose; that is a jump, not a rise. The cart fades out in place at 9.0 s rather than rolling away. He never passes through a clean arms-open pose on the way.",
+     "fix": "Play the bow clip backward to the open arms, then the reveal backward, with Tom staying at his spot."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.51,
+     "why": "The eruption has size and a camera push, but it is one white-out blob without a readable burst; the green glows are bright but are green, not gold as the sheet says.",
+     "fix": "Make the impact a gold burst with the cake in view."
+    },
+    {
+     "id": "L14",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 0.51,
+     "why": "The fight's panels fade, black bars close, the cake enters and everything returns; but the spotlight is just a general dim, not a visible beam, the climax is a blob, and the closing frame has Tom crowded against Grace.",
+     "fix": "Add a soft round warm spotlight on Tom and cake, and finish with Tom at his original spot."
+    }
+   ]
   }
  ],
  "animatic": [

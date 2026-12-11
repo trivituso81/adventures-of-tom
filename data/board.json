@@ -14875,7 +14875,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
-   "next": "Five-Hundred-Degree Boule is wired (kfhdb3) and waits on t-hdbplay2 (Tom watches the recording and signs off or notes a change; a change is free). Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked. Update (kfttsx2): the two Three-Tier Showstopper bridges were run once each ($0.26 booked); the next step is Tom's decision on t-ttsbridge-look, then a Bria matte of both (about $0.26). Update (pdwfix2): Proofing-Drawer Warmth is complete and signed off by Tom (12-10 17:08), spend $0.48, no further work. Ledger row: signed off. Update (kfspb5): Sheet-Pan Bribe was rebuilt from the split bridges 2a and 2b (mattened, wired, tested, recorded) and waits on Tom's sign-off t-spbbridge-play. Update (kfttsx3): Three-Tier Showstopper Cake is matted ($0.25, total $0.51), baked, wired (10.0 s) and tested; recording r1 done; critic round 1 is STOP (lowest 4 on L12 motion and joins; 5 of 14 lines at 7). Tom watches it on t-ttswatch. L3 and L8 sit under the bar two rounds running (stop-loss); the fixes the critic named (bring the bow forward so the 4.4 s hold shortens, cart parked clear of Tom's feet and the monster, feather the spotlight edge, land Tom's heal glow after the line) wait on Tom's word.",
+   "next": "Star Baker Move 6 (Three-Tier Showstopper) is staged in code (kfttsx4) and waits on t-ttswatch (Tom watches the recording and signs off or notes a change). Critic still under the bar on the eruption (flat gold bars, no painted fireworks), slices and the cart size; fixes need a painted fx or a new picture, so ask Tom before spending.",
    "created": "2026-12-06",
    "changed": "2026-12-10",
    "blocks": [],
@@ -15107,6 +15107,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 17:27): free fixes on Boule (crust dome, pot fade), no spend; kfhdb4."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Build kfttsx4 (Tom 17:26 FAIL on kfttsx3, $0.00 spend). Tom steps out 110 px and home at 9.4 s, cart rises and dissolves in place, radial spotlight, gold bursts and rising embers, soft late heal glow on Tom, sway step (breath, bow lean), return done 0.25 s before the lights. Critic rounds 3 and 6 (separate agents) scored most lines under 7, ended without clearing the bar: stop-loss on 9 lines. Waits on Tom."
     }
    ],
    "prompt": {
@@ -21774,13 +21778,18 @@
    "col": "up",
    "ask": "animations",
    "thread": "anim-tom-3",
-   "next": "Claude card c-polishloop7 (Star Baker) waits on this. Open BATTLE LAB > SOLO > Tom > REEL (or ADMIN > BATTLE GUIDE > Animations > Three-Tier Showstopper Cake) and watch the 10 second Capstone against the big monster and against three small ones: the cake rolls in, Tom throws his arms open, golden fireworks, \"Cake for everyone!\" as slices fly to the family, the STAR BAKER! bow, then he comes back to standing. Tap All good, or Something is wrong and say what you saw. The critic already scored it below the bar (lowest 4): one-arm presenting pose frozen about 4 s, cart rolling through the family, eruption a white blob, spotlight edge hard, return not ending on idle. Say which of these you want fixed.",
+   "next": "Open BATTLE LAB > SOLO > Tom > REEL (or BATTLE GUIDE > Animations > Three-Tier Showstopper Cake) and watch the 10 s Capstone on the big monster and the three small ones (kfttsx4). Check: Tom steps clear, cart stays off the family, no white blob, slices fly to each person, the bow, and the return to standing before the lights. Then All good or Something is wrong.",
    "blocks": [
     "c-polishloop7"
    ],
    "created": "2026-12-10",
    "changed": "2026-12-10",
-   "history": []
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom 17:26: FAIL on kfttsx3. Fixed in kfttsx4 at $0.00; critic still under the bar. Watch again."
+    }
+   ]
   },
   {
    "id": "b-kfwire1",
