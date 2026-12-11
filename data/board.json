@@ -29428,8 +29428,7 @@
    "id": "c-jhcmid2",
    "tag": "jhcmid2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel: make the 4 midpoint bridges",
@@ -29438,7 +29437,7 @@
    "thread": "anim-grace-1",
    "blocks": [],
    "after": "t-jhcmid-qa",
-   "next": "Waits on t-jhcmid-go.",
+   "next": "In progress: head-size check on jhc-A and jhc-B2, then the four bridges once each.",
    "prompt": {
     "what": "Runs the four replacement Jazz-Hands Cartwheel bridges (1a, 1b, 2a, 2b) once each and sends them to Tom raw.",
     "before": [
@@ -29452,6 +29451,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhckf3prep."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "board: start c-jhcmid2. Tom's Go received."
     }
    ]
   },
@@ -29460,7 +29463,7 @@
    "title": "Jazz-Hands Cartwheel: Go on 4 midpoint bridges, $0.2944?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude prepared your two sideways frames (jhc-A.png, jhc-B2.png; both pass piccheck, sheet claude/studio/jhc-keyframes-sheet.jpg) and quoted four replacement bridges: 1a idle to A, 1b A to B, 2a B to B2, 2b B2 to C. Exact quote $0.2944 ($0.0736 each, list); worst case $0.5184 if billed at 1.62 s each. One pass each, seed 1, no Bria. Bridge 3 stays. Spent so far on this move: $0.21. Nothing is spent until you answer. Claude's card c-jhcmid2 runs the bridges after your Go.",
@@ -29483,8 +29486,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhckf3prep."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (10:32): Go on 4 bridges ($0.2944 exact, $0.5184 max). Rescale A and B2 to the idle head size first, then run once each, no Bria, share all four raw."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Go: 4 bridges, up to $0.30 (Recommended)",
+   "note": "Rescale jhc-A and jhc-B2 to match the idle head before calling fal, then run 1a, 1b, 2a, 2b once each; keep bridge 3; no second seeds, no Bria; share all 4 raw clips."
   },
   {
    "id": "t-jhcmid-qa",
