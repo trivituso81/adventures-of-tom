@@ -20821,6 +20821,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 20:49: \"Bridges OK\"; quote Bria first; trim bridge 2's tail hold. gracekf1v: bridge 2 trimmed to frames 0 to 11 (free), Bria matte quoted $0.188 (max $0.24), waits for Go on t-cspmatte-go. csp-prop-crunch.png missed twice as a chat attachment; upload panel opened instead."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1v: Crunchy Sugar-Cube Pop bridges approved, bridge 2 trimmed for free, Bria matte quoted at $0.19 (not run)"
     }
    ],
    "chat": {
@@ -27071,8 +27075,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "46ba48854f4caa4e2e20d30887c68c0256d9c897",
- "synced_at": "2026-12-11T04:46:44+00:00",
+ "synced": "eca4ba206c078543cc3262076c4a3b36277b07c2",
+ "synced_at": "2026-12-11T04:52:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
