@@ -4,6 +4,9 @@ Card c-rosekf5. Tom (12-11 01:49) said GO. Ran the two H3 Max 768P bridges once 
 - Bridge 1: last frame is nts-A. The box comes out from behind her back into the ear-side hand at her lower chest and the nose-side fingers dip into it. Eyes closed for about 4 frames (frames 5 to 9), the risk seen on earlier bridges.
 - Bridge 2: the nose-side arm winds up beside her head, the back foot lifts, then the arm throws straight out and ends on nts-B; the box stays tucked at her waist. A tiny candy speck shows at the top left in frames 12 and 13 only.
 - Not done: Bria matting, baking, wiring (all wait on Tom's QA, t-nts-qa). No game file changed, so the full game test was not run.
+## sstkf2 (2026-12-11): Safety-Scissor Trim Part 2: sst-C redone, sst-Copen and sst-prop-snip ($0.45 fal)
+
+Card c-sstkf2. Tom (01:49) failed sst-C (blades open in a V, an extra dot under the earring) and authorized $0.45. sst-C redone in one generation (blades pressed shut, clean earlobe); sst-Copen is a mouth and jaw paste onto it; sst-prop-snip is a white zigzag with a pink edge on #808080. `tools/polish/sst_part2.py`; record in `claude/studio/sst-keyframes-prep.md`. Move total $0.90 on the ledger.
 
 ## stdanim2d (2026-12-11): Rose's standard states verified at 951 x 648, the old standard clips purged, $0.00 spent
 

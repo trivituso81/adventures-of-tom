@@ -26057,7 +26057,7 @@
    "title": "Safety-Scissor Trim keyframes: look at sst-A, sst-B, sst-C",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "pictures",
    "thread": "anim-grace-1",
    "next": "Look at the three pictures sent in chat (art/raw/keyframes/grace-craft-artist/sst-A.png, sst-B.png, sst-C.png). You should see Grace in the apron with kids' safety scissors: A reaching with the blades open and a concentrating face, B the same picture with the blades closed, C relaxed with the closed scissors beside her cheek and a proud smile. Claude's card c-sstkf2 waits on this card.",
@@ -26078,14 +26078,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by sstkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 01:49): \"keep sst-A.png and sst-B.png as PASS (no redo on either), and mark sst-C.png as FAIL because the scissor blades in sst-C.png are visibly wide open in a V instead of closed (plus a small extra dark dot under her stud earring).\" He authorized up to $0.45 to fix sst-C and make Part 2."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Something is wrong: my note says what",
+   "note": "sst-A and sst-B PASS, sst-C FAIL: blades wide open in a V, extra dark dot under the stud earring (chat 12-11 01:49)"
   },
   {
    "id": "c-sstkf2",
    "tag": "sstkf2",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Safety-Scissor Trim keyframes, Part 2",
@@ -26093,7 +26100,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-sstlook. Then: sst-Copen (mouth-only edit of sst-C, 'Just a little off the top!') and sst-prop-snip (white zigzag cut line with a pink edge on #808080), one generation each.",
+   "next": "Shipped as sstkf2: sst-C redone (blades pressed shut, clean earlobe), sst-Copen and sst-prop-snip made. Waits on t-sstlook2.",
    "prompt": {
     "what": "Part 2 of the Safety-Scissor Trim keyframes.",
     "before": [
@@ -26103,13 +26110,18 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/studio/sst-keyframes-prep.md and claude/studio/grace-keyframe-brief.md (Safety-Scissor Trim). Your first push is the commit board: start c-sstkf2. Make sst-Copen.png: a strict mouth-only edit of art/raw/keyframes/grace-craft-artist/sst-C.png with gca-idle.png as the texture reference, mouth open mid-sentence saying Just a little off the top!, every pixel outside the mouth and jaw identical to sst-C (paste only the mouth box). Make sst-prop-snip.png: one painted zigzag cut line, white with a vivid pink edge, centered on flat #808080 with clear grey margins, same soft painterly texture. One fal generation each (fal-ai/nano-banana-pro/edit, 1K, 9:16), log both with tools/polish/spend.py under safety_scissor_trim, prep with tools/polish/sst_prep.py as the pattern, piccheck, and show both with their file names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end",
+   "after": "t-sstlook2",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Made by sstkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "sstkf2: Tom (12-11 01:49): \"keep sst-A.png and sst-B.png as PASS (no redo on either), and mark sst-C.png as FAIL because the scissor blades in sst-C.png are visibly wide open in a V instead of closed (plus a small extra dark dot under her stud earring).\" He authorized up to $0.45 to fix sst-C and make Part 2. sst-C redone (1 generation, blades closed, single clean stud), sst-Copen is a mouth and jaw paste onto the new sst-C, sst-prop-snip made. $0.45 on safety_scissor_trim for this card ($0.90 for the move). Note: the prop is drawn as a zigzag strip whose two ends are cut flat at the left and right."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-nts-qa",
@@ -26154,6 +26166,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-sstlook2",
+   "title": "Safety-Scissor Trim: look at new sst-C, Copen and the prop",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "pictures",
+   "thread": "anim-grace-1",
+   "next": "Look at the three pictures sent in chat (art/raw/keyframes/grace-craft-artist/sst-C.png, sst-Copen.png, sst-prop-snip.png). sst-C: closed scissors beside her cheek, one clean stud earring. sst-Copen: the same picture with her mouth open saying Just a little off the top. sst-prop-snip: a white zigzag with a pink edge on grey; its two ends are cut flat at the left and right. Claude's card c-sstbridge1 waits on this card.",
+   "choices": [
+    "All good: price and make the four bridges (quote in chat, about $0.29 to $0.52) (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude makes the four bridge videos once you say Go on the quote.",
+    "Nothing more is spent; Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-sstbridge1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by sstkf2."
+    }
+   ]
+  },
+  {
+   "id": "c-sstbridge1",
+   "tag": "sstbridge1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Safety-Scissor Trim: four bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-sstlook2 and Tom's Go on the priced quote. Then the four bridges (standing to sst-A, sst-A to sst-B, sst-B to sst-C, sst-C to standing), Bria matte, bake, wire.",
+   "prompt": {
+    "what": "Make the four Safety-Scissor Trim bridge videos from the approved keyframes.",
+    "before": [
+     "Tom approves t-sstlook2 and says Go on the priced quote; nothing is paid before that."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/studio/sst-keyframes-prep.md, claude/studio/gbf-bridges-plan.md (the pattern) and the Safety-Scissor Trim section of claude/studio/grace-keyframe-brief.md. Your first push is the commit board: start c-sstbridge1. Write claude/studio/sst-bridges-plan.md with the four bridges and a priced quote from fal estimate_cost, post it, and run nothing paid until Tom says Go in chat. Then follow the gbf pattern: one H3 Max pass per bridge (768P, seed 1, expansion off, first and last frame locked), Bria matte at the full 720x1280 frame, bake, wire, test. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by sstkf2."
+    }
+   ]
   }
  ],
  "sessions": [
