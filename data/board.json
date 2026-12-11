@@ -28951,29 +28951,6 @@
    "created": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-rosekf10",
    "tag": "rosekf10",
    "lane": "claude",
@@ -29084,6 +29061,29 @@
     "effort": "medium",
     "text": "Read the card t-bas-bridges-qa and its answer. Do exactly what Tom chose: a B1 retry is one request with the smallest prompt change (the first try fired a falling lamb and a yellow starburst; say nothing falls and no glow in fewer words, keep everything else), at most $0.10, logged with python3 tools/polish/spend.py add backup_lamby_bait_and_switch. Show him the frames before any Bria quote. Never a second seed without his word. Swap bst-prop-backuplambysit.png in during wiring when it is on main. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
