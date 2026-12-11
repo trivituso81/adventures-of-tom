@@ -1,4 +1,4 @@
-# Three-Tier Showstopper Cake bridges: plan and price (2026-12-10). QUOTED, NOT RUN.
+# Three-Tier Showstopper Cake bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfttsx2); no matte yet.
 
 Card c-polishloop7; Tom's approval card t-ttsbridge-go. Exact inputs: `claude/studio/tts-bridges.json`. Move beats: `claude/studio/beats/three_tier_showstopper.json` (Capstone, 10.0 s after the 1.5 s banner; the line "Cake for everyone!" from 5.05 s for 1.3 s on tts-A / tts-Aopen mouth swaps, ending closed at 6.35 s; `tts-prop-slice.png` flies to each family member, drawn by the game; the three-tier cake on its brass cart already exists).
 
@@ -18,3 +18,14 @@ Prompts (exactly as in the JSON):
 Choices made (mine): (1) Each bridge asks exactly its window (1.0 s and 1.4 s), no speed change needed on the forward pass; the returns run at 2x because 1.2 s is all the time left for 2.4 s of footage. (2) The request put the wristwatch on the near arm; in tts-A and tts-B the watch is on the arm that ends out to the side (the far arm) and the near arm ends flat on the chest, so the last frame wins and the prompt names the watch on the far arm. (3) Dropped "as the cake cart stops" and "peaking" from bridge 1: the cart is drawn by the game and the phrase is not a body movement. (4) Added "His eyes stay open" to bridge 1 only (the A pose has open eyes); bridge 2 closes them by design.
 
 Price (fal estimate_cost, exact for the inputs): tts1 1.0 s = $0.08, tts2 1.4 s = $0.112, total $0.192. fal bills delivered seconds and has run over before (the clips billed 1.625 s each), so the most the two can cost is 2 x 1.625 s x $0.08 = $0.26. Expect $0.19 to $0.26. Three-Tier Showstopper Cake spend so far in the ledger: $0.00. No Bria matte is run: it is held until both raw bridges pass visual QA. Nothing is baked or wired into Battle 3.
+
+## Result (kfttsx2, 2026-12-10 16:5x)
+
+Tom (12-10 16:51) approved the quote in chat and changed bridge 2's wording: no near or far, the arms named by the wristwatch ("the arm wearing the black wristwatch sweeps outward and holds open to the side", "the bare arm without a wristwatch sweeps inward and folds flat across the white apron over the chest"). JSON updated to that wording (script-checked: no left, right, near, far). Both bridges run once, seed 1, 768P, prompt expansion off. Raw files: `art/raw/clips/tts-bridge1-idle-A-t1.mp4` and `tts-bridge2-A-B-t1.mp4` (768 x 1344, 24 fps, 39 frames, 1.625 s each: the model delivers 1.625 s whatever is asked, so the windows 1.0 s and 1.4 s are met by the game's per-part speed, about 1.6x and 1.16x, or by trimming the hold). Contact sheet: `claude/studio/tts-bridges-contact.png`.
+
+Cost: both billed at the 1.625 s the model delivered, $0.13 each (estimate at $0.08 per second; fal reports no charge), booked $0.26, the ceiling quoted. Three-Tier Showstopper Cake total $0.26 (under the $2 alert). No Bria matte run.
+
+Looked at all 78 frames (every 3rd on the sheet, endpoints and the middle numerically): feet row 1164 to 1165 and x-center 385 to 385.5 throughout, the same as the keyframes scaled to 768 x 1344.
+- Bridge 1: arms swing out and the palms turn up by about 0.6 s, then the pose is held to the end and matches tts-A. His eyes close for about 0.15 s around 0.25 to 0.4 s although the prompt said they stay open (a blink); the head stays turned.
+- Bridge 2: bow and arm moves finish by about 0.9 s: the arm wearing the watch ends out to the side with the palm up, the bare arm folds across the apron to the chest, eyes shut with a wide open-mouth laugh mid-clip that settles to the closed grin of tts-B at the end. The open mouth mid-clip is not in either keyframe; hidden by the speed-up and the mouth swap is not used at this point (the line is spoken from 5.05 s, before this bridge).
+- No broken pose, no extra limb, no prop. The two last frames match tts-A and tts-B by eye.

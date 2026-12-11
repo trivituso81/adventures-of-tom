@@ -1280,8 +1280,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-10 |
-| studio/tts-bridges-plan.md | Three-Tier Showstopper Cake bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
-| studio/tts-bridges.json | { |  |
+| studio/tts-bridges-contact.png | �PNG |  |
+| studio/tts-bridges-plan.md | Three-Tier Showstopper Cake bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfttsx2); no matte ye | 2026-12-10 |
+| studio/tts-bridges.json | { | 2026-12-10 |
 | studio/tts-keyframes-prep.md | Three-Tier Showstopper Cake keyframes: prep record (2026-12-10) | 2026-12-10 |
 
 ## tom

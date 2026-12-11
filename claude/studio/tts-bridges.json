@@ -1,7 +1,7 @@
 {
  "move": "three_tier_showstopper",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOT RUN (kfttsx1). Waits on Tom's tap on t-ttsbridge-go.",
+ "status": "RUN ONCE EACH (kfttsx2, 2026-12-10). Raw MP4s saved; no matte.",
  "settings": {
   "duration_note": "each bridge asks exactly its on-screen window",
   "resolution": "768P",
@@ -30,7 +30,8 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron and a black t-shirt starts standing with both arms down. Both arms swing outward and wide open to waist height with the palms turning upward while his torso stays upright. His eyes stay open. The motion ends with both arms held still.",
     "image_url": "<upload of art/raw/keyframes/star-baker/sb-idle.png>",
     "end_image_url": "<upload of art/raw/keyframes/star-baker/tts-A.png>"
-   }
+   },
+   "request_id": "01a26295-cda5-7962-beba-f6fc92dbb2ba"
   },
   {
    "name": "tts2-A-B",
@@ -41,7 +42,7 @@
    "first": "art/raw/keyframes/star-baker/tts-A.png",
    "last": "art/raw/keyframes/star-baker/tts-B.png",
    "out": "art/raw/clips/tts-bridge2-A-B-t1.mp4",
-   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron and a black t-shirt stands with both arms held wide open at waist height, palms up. His upper body hinges forward into a deep bow. His near arm sweeps in across his waist over the apron until the hand rests flat against his chest. His far arm, the one wearing the wristwatch, sweeps out to the side with the palm up. His eyelids close and his mouth spreads into a full grin. The motion ends with the pose held still.",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron and a black t-shirt stands with both arms held wide open at waist height, palms up. His upper body hinges forward into a deep bow. The arm wearing the black wristwatch sweeps outward and holds open to the side with the palm up. The bare arm without a wristwatch sweeps inward and folds flat across the white apron over the chest. His eyelids close and his mouth spreads into a full grin. The motion ends with the pose held still.",
    "returns": "played reversed at 2x speed at 8.8 to 9.5 s (free)",
    "input": {
     "duration": 1.4,
@@ -49,10 +50,11 @@
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron and a black t-shirt stands with both arms held wide open at waist height, palms up. His upper body hinges forward into a deep bow. His near arm sweeps in across his waist over the apron until the hand rests flat against his chest. His far arm, the one wearing the wristwatch, sweeps out to the side with the palm up. His eyelids close and his mouth spreads into a full grin. The motion ends with the pose held still.",
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron and a black t-shirt stands with both arms held wide open at waist height, palms up. His upper body hinges forward into a deep bow. The arm wearing the black wristwatch sweeps outward and holds open to the side with the palm up. The bare arm without a wristwatch sweeps inward and folds flat across the white apron over the chest. His eyelids close and his mouth spreads into a full grin. The motion ends with the pose held still.",
     "image_url": "<upload of art/raw/keyframes/star-baker/tts-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/star-baker/tts-B.png>"
-   }
+   },
+   "request_id": "01a26295-cda5-7882-af9c-2818649ca264"
   }
  ]
 }

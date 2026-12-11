@@ -61,6 +61,14 @@ Cards c-polishloop7, t-hdbbridge-go (resolved at Tom's request) and the new Tom 
 - Raw files: `art/raw/clips/hdb-bridge1-idle-A-t1.mp4`, `hdb-bridge2-A-B-t1.mp4`, and `hdb-bridges-t1-sheet.png` (every frame).
 - Checked on the real frames: each reaches its last frame (mean difference 4.2 to 4.3 against the keyframe fitted the same way); feet row steady; no duplicate lid, extra hand or detached part. Flags (in `claude/studio/hdb-bridges-plan.md`): eyes closed about 0.17 s in bridge 1 and 0.12 s in bridge 2 although the prompt said they stay open; in bridge 1 the lid comes from his side and is a motion smear in frames 8 to 9; in bridge 2 the lid is a thin smear edge-on in frames 4 to 5; the knob changes from silver to black between the two keyframes.
 - No Bria matte, no baking, nothing wired into Battle 3.
+## kfttsx2 (2026-12-10): Three-Tier Showstopper Cake bridges run once each (raw, no matte)
+
+Card c-polishloop7; new Tom card t-ttsbridge-look. Tom (12-10 16:51, in chat): approved the $0.192 quote (ceiling $0.26) and changed bridge 2's wording (arms named by the wristwatch, no near or far). No game file changed; the full test was not needed.
+
+- Two H3 Max bridges, seed 1, 768P, one pass each: `art/raw/clips/tts-bridge1-idle-A-t1.mp4` and `tts-bridge2-A-B-t1.mp4` (39 frames, 1.625 s each). Inputs and request ids in `claude/studio/tts-bridges.json`; result notes in `claude/studio/tts-bridges-plan.md`; sheet `claude/studio/tts-bridges-contact.png`.
+- Cost $0.26 booked ($0.13 each at the delivered 1.625 s; fal reports no charge), Three-Tier Showstopper Cake total $0.26. No Bria matte.
+- Looked at the frames: feet row 1164 to 1165 and x-center 385 throughout; both reach their last keyframe. Bridge 1 blinks briefly mid-clip; bridge 2's mouth is open in the middle and closes to the grin at the end. No broken pose.
+
 ## kfttsx1 (2026-12-10): Three-Tier Showstopper Cake keyframes prepared, two bridges priced (nothing spent)
 
 Card c-polishloop7; new Tom card t-ttsbridge-go. Tom (12-10 16:44): approved repo access, asked for the four pictures in `art/raw/keyframes/star-baker/`, prepped against sb-idle, and the two bridges priced without spending. No game file changed; the full test was not needed.

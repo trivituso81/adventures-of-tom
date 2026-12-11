@@ -1,742 +1,758 @@
 {
- "about": "fal spend per battle move, one row per paid fal request (tools/polish/spend.py; Tom 2026-12-08 09:41: alert him when a move passes $2). Rows before 2026-12-08 17:41 UTC were backfilled from the fal request history at list price.",
- "limit": 2.0,
- "rows": [
-  {
-   "at": "2026-12-08T08:14Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Repaint only his raised arm, the one without the wristwatch, as one sm",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:14Z",
-   "move": "cartridge_blow",
-   "usd": 0.15,
-   "what": "picture try (backfill): Repaint only the outline of the grey cartridge and the edges of the fi",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:15Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:17Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Repaint only his wristwatch hand so it holds the flat magenta block at",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:17Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: open in a happy shout, as if cheering a word, upp",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:17Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his face. Eyes at their normal size and almond shape, irises",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:19Z",
-   "move": "cartridge_blow",
-   "usd": 0.15,
-   "what": "picture try (backfill): Recolour only the cartridge's plastic body to a warm tan grey, like ol",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:21Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his face: a small determined smile with lips closed, both mo",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:22Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: open in a small happy smile as if saying a word, ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:25Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Move only his raised hand down onto the front of the Game Boy: the ope",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:25Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: open in a small urgent oval as if saying a word, ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:25Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Lower only his raised arm: it hangs relaxed at his side, hand open bes",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:27Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his face: both eyes looking straight down at the controller ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:28Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): The wristwatch hand keeps holding the Game Boy upright and away from h",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:28Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: a small rounded open oval, taller than it is wide",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:29Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:29Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:29Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:31Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the magenta strip as his bare forearm, the same skin, arm hair a",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:33Z",
-   "move": "controller_toss",
-   "usd": 0.15,
-   "what": "picture try (backfill): In the first picture, edit only the wristwatch hand and the red contro",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:37Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only the thumb of the hand WITHOUT the wristwatch. Move that thum",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:38Z",
-   "move": "controller_toss",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth. Make it a small, soft, even closed-mouth smile wi",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:40Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.15,
-   "what": "picture try (backfill): Paint the bright magenta shape as his bare hairy forearm, in the same ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:41Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "picture try (backfill): Change only the small area around the bright magenta shape and the fla",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:43Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "picture try (backfill): The same man, same size and same spot, feet planted exactly as now, no",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:44Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "picture try (backfill): Paint the bright magenta bar as his bare forearm in front of his body,",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:46Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): a man's bare hairy forearm, hand-painted caricature illustration, warm",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:47Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:47Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:48Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): hand-painted caricature illustration of a man's flat hand pressing on ",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:49Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the face in the first picture. Give him the face from the se",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:50Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his two pupils and irises: move them to the left side of eac",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:52Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:52Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.05,
-   "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
-   "endpoint": "fal-ai/flux-pro/v1/fill",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:53Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "picture try (backfill): The same man, same size, same spot, same legs and feet. He holds an op",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:54Z",
-   "move": "controller_toss",
-   "usd": 0.15,
-   "what": "picture try (backfill): Show only the small red controller that hangs from his hand in this pi",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T08:55Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the face in the first picture, using the face of the second ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:56Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): The man of the first picture, same size, same spot, same standing pose",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:58Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only his eyes: he looks down at the open book, at the fingertip p",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:59Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only his head and face: he has just found the answer. His head tu",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T08:59Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: he is speaking, mouth open in a natural talking s",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T09:00Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:00Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only his eyes and mouth. Eyes fully open, upper lids raised so th",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:01Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:03Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.15,
-   "what": "picture try (backfill): Edit only his mouth: the same happy smile, now open as he speaks, uppe",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 1
-  },
-  {
-   "at": "2026-12-08T09:04Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the face of the first picture. Give him exactly the eyes of ",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T09:07Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "picture try (backfill): Edit only the eyes and brows of the first picture. Upper eyelids at th",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:52Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B: repaint of the arm guide (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:52Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "sg-A: eyes-only edit of split7 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:54Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B: free hand flat on START, arm from below (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T17:54Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.3,
-   "what": "sg-A: eyes straight down (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:12Z",
-   "move": "cartridge_blow",
-   "usd": 0.3,
-   "what": "cb-P remake from cb-R, Tom 10:11 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:12Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B subtle surprise face, Tom 10:11 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:13Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B eyes from ct-S, mild surprise (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:20Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B eyes slightly wider, Tom 10:20 (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T18:23Z",
-   "move": "controller_toss",
-   "usd": 0.3,
-   "what": "ct-B irises normal size, slightly wider opening (2 pictures)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:07Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START (Tom's fix9 pick), edit of ho-A, try 1",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:07Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START, try 2 (hand at bottom corner, thumb across)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:10Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START, try 3 (fingers behind, thumb across)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:11Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B thumb on START, try 4 (hand at bottom corner, fingers behind)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-08T19:13Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.3,
-   "what": "ho-B try 5: clean repaint of a code thumb guide (hand bent 12 degrees at the wrist)",
-   "endpoint": "fal-ai/nano-banana-pro/edit",
-   "n": 2
-  },
-  {
-   "at": "2026-12-09T16:39Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.13,
-   "what": "cc-pop clip rev 3, made in reverse (studio-gen run 48351076757, job 51)",
-   "endpoint": "minimax-h3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:39Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.13,
-   "what": "ho-up clip rev 3, made in reverse (studio-gen run 48351076757, job 53)",
-   "endpoint": "minimax-h3",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "controller_toss",
-   "usd": 0.23,
-   "what": "Bria cut-out of ct-slip (job 72), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "cartridge_blow",
-   "usd": 0.23,
-   "what": "Bria cut-out of cb-blow (job 73), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.23,
-   "what": "Bria cut-out of sg-pivot (job 74), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.23,
-   "what": "Bria cut-out of sg-stow (job 75), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.23,
-   "what": "Bria cut-out of cc-mash (job 76), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:44Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.23,
-   "what": "Bria cut-out of cc-down (job 77), studio-gen run 48351147125",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:57Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.23,
-   "what": "Bria cut-out of cc-pop (job 78), studio-gen run 48353171355",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-09T16:57Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.23,
-   "what": "Bria cut-out of ho-up (job 79), studio-gen run 48353171355",
-   "endpoint": "bria-matte",
-   "n": 1
-  },
-  {
-   "at": "2026-12-10T19:47Z",
-   "move": "controller_toss",
-   "usd": 0.39,
-   "what": "H3 Max 768P bridge clips ct1-ct3, 1.625 s each, one pass",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T19:47Z",
-   "move": "cartridge_blow",
-   "usd": 0.52,
-   "what": "H3 Max 768P bridge clips cb1-cb4, 1.625 s each, one pass",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T19:54Z",
-   "move": "controller_toss",
-   "usd": 0.68,
-   "what": "Bria matte ct1-ct3, 3 x 1.625 s at $0.14/s",
-   "endpoint": "bria-matte",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T19:54Z",
-   "move": "cartridge_blow",
-   "usd": 0.91,
-   "what": "Bria matte cb1-cb4, 4 x 1.625 s at $0.14/s",
-   "endpoint": "bria-matte",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T22:15Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.39,
-   "what": "H3 Max bridges sg1-sg3, 3 x 1.625 s at $0.08/s (kfsgcc1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:15Z",
-   "move": "four_player_couch_co_op",
-   "usd": 0.65,
-   "what": "H3 Max bridges cc1-cc5, 5 x 1.625 s at $0.08/s (kfsgcc1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 5
-  },
-  {
-   "at": "2026-12-10T22:24Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.39,
-   "what": "H3 Max 768P bridge clips ho1-ho3, 1.625 s each, one pass, Tom's 12-10 keyframes",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:23Z",
-   "move": "strategy_guide_bookmark",
-   "usd": 0.68,
-   "what": "Bria matte x3",
-   "endpoint": "bria/video/background-removal",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:23Z",
-   "move": "four_player_couch_co_op",
-   "usd": 1.14,
-   "what": "Bria matte x5",
-   "endpoint": "bria/video/background-removal",
-   "n": 5
-  },
-  {
-   "at": "2026-12-10T22:51Z",
-   "move": "winged_shell_lock_on",
-   "usd": 0.69,
-   "what": "Bria matte ho1-ho3, 1.625 s each, Transparent webm_vp9, Tom approved 12-10",
-   "endpoint": "bria/video/background-removal",
-   "n": 3
-  },
-  {
-   "at": "2026-12-10T22:54Z",
-   "move": "konami_code",
-   "usd": 0.52,
-   "what": "H3 Max bridges kc1-kc4, 4 x 1.625 s at $0.08/s (kfkc1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T22:54Z",
-   "move": "konami_code",
-   "usd": 0.91,
-   "what": "Bria video matte kc1-kc4, 4 x 1.625 s (kfkc1)",
-   "endpoint": "bria-matte",
-   "n": 4
-  },
-  {
-   "at": "2026-12-10T23:52Z",
-   "move": "starter_splash",
-   "usd": 0.26,
-   "what": "H3 Max 768P bridges ss1-ss2, 2 x 1.625 s at $0.08/s, one pass, Tom's 12-10 Starter Splash keyframes (ssbridge1)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:01Z",
-   "move": "starter_splash",
-   "usd": 0.46,
-   "what": "Bria video matte ss1-ss2 (bridges idle-A, A-B), 2 x 1.625 s at $0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (ssbridge2)",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:07Z",
-   "move": "sheet_pan_bribe",
-   "usd": 0.22,
-   "what": "H3 Max 768P bridges spb1-spb3, 3 x 0.917 s (22 frames) at $0.08/s, one pass, Tom's 12-10 16:05 go (kfspb2)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 3
-  },
-  {
-   "at": "2026-12-11T00:13Z",
-   "move": "proofing_drawer_warmth",
-   "usd": 0.15,
-   "what": "H3 Max bridges pdw1 sb-idle to pdw-A and pdw2 pdw-A to pdw-B, 0.917 s each at 768P, one pass each (0.0736 per fal estimate, 2 x 0.917 s x 0.08 = 0.147)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:23Z",
-   "move": "pastry_torch_creme_brulee",
-   "usd": 0.15,
-   "what": "H3 Max 768P bridges ptb1 sb-idle to ptb-A and ptb2 ptb-A to ptb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:21 go (kfptb2)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:23Z",
-   "move": "proofing_drawer_warmth",
-   "usd": 0.07,
-   "what": "H3 Max retry pdw2 pdw-A to pdw-B (t2, new prompt after QA fail), 0.917 s at 768P, one pass (0.0733)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-11T00:21Z",
-   "move": "sheet_pan_bribe",
-   "usd": 0.39,
-   "what": "Bria matte of three bridges, 3 x 0.917 s x 0.14",
-   "endpoint": "bria/video/background-removal",
-   "n": 3
-  },
-  {
-   "at": "2026-12-11T00:27Z",
-   "move": "pastry_torch_creme_brulee",
-   "usd": 0.26,
-   "what": "Bria video matte ptb1-ptb2 (bridges idle-A, A-B), 2 x 0.917 s at $0.14/s booked (0.257), Transparent webm_vp9, Tom approved 12-10 16:27 (kfptb3)",
-   "endpoint": "bria/video/background-removal/v3",
-   "n": 2
-  },
-  {
-   "at": "2026-12-11T00:51Z",
-   "move": "five_hundred_degree_boule",
-   "usd": 0.15,
-   "what": "H3 Max 768P bridges hdb1 sb-idle to hdb-A and hdb2 hdb-A to hdb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:49 go (kfhdb2)",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 2
-  }
- ]
+  "about": "fal spend per battle move, one row per paid fal request (tools/polish/spend.py; Tom 2026-12-08 09:41: alert him when a move passes $2). Rows before 2026-12-08 17:41 UTC were backfilled from the fal request history at list price.",
+  "limit": 2.0,
+  "rows": [
+    {
+      "at": "2026-12-08T08:14Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Repaint only his raised arm, the one without the wristwatch, as one sm",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:14Z",
+      "move": "cartridge_blow",
+      "usd": 0.15,
+      "what": "picture try (backfill): Repaint only the outline of the grey cartridge and the edges of the fi",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:15Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:17Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Repaint only his wristwatch hand so it holds the flat magenta block at",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:17Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: open in a happy shout, as if cheering a word, upp",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:17Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his face. Eyes at their normal size and almond shape, irises",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:19Z",
+      "move": "cartridge_blow",
+      "usd": 0.15,
+      "what": "picture try (backfill): Recolour only the cartridge's plastic body to a warm tan grey, like ol",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:21Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his face: a small determined smile with lips closed, both mo",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:22Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: open in a small happy smile as if saying a word, ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:25Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Move only his raised hand down onto the front of the Game Boy: the ope",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:25Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: open in a small urgent oval as if saying a word, ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:25Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Lower only his raised arm: it hangs relaxed at his side, hand open bes",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:27Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his face: both eyes looking straight down at the controller ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:28Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): The wristwatch hand keeps holding the Game Boy upright and away from h",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:28Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: a small rounded open oval, taller than it is wide",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:29Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the magenta shape as his bare arm, the one without the wristwatc",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:29Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:29Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Keep the picture exactly the same and change only his two thumbs: they",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:31Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the magenta strip as his bare forearm, the same skin, arm hair a",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:33Z",
+      "move": "controller_toss",
+      "usd": 0.15,
+      "what": "picture try (backfill): In the first picture, edit only the wristwatch hand and the red contro",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:37Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only the thumb of the hand WITHOUT the wristwatch. Move that thum",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:38Z",
+      "move": "controller_toss",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth. Make it a small, soft, even closed-mouth smile wi",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:40Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.15,
+      "what": "picture try (backfill): Paint the bright magenta shape as his bare hairy forearm, in the same ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:41Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "picture try (backfill): Change only the small area around the bright magenta shape and the fla",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:43Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "picture try (backfill): The same man, same size and same spot, feet planted exactly as now, no",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:44Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "picture try (backfill): Paint the bright magenta bar as his bare forearm in front of his body,",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:46Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): a man's bare hairy forearm, hand-painted caricature illustration, warm",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:47Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:47Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): a man's bare hairy arm bent at the elbow, hand-painted caricature illu",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:48Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): hand-painted caricature illustration of a man's flat hand pressing on ",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:49Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the face in the first picture. Give him the face from the se",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:50Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his two pupils and irises: move them to the left side of eac",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:52Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:52Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.05,
+      "what": "picture try (backfill): hand-painted caricature illustration: a man's bare hairy arm, upper ar",
+      "endpoint": "fal-ai/flux-pro/v1/fill",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:53Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "picture try (backfill): The same man, same size, same spot, same legs and feet. He holds an op",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:54Z",
+      "move": "controller_toss",
+      "usd": 0.15,
+      "what": "picture try (backfill): Show only the small red controller that hangs from his hand in this pi",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T08:55Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the face in the first picture, using the face of the second ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:56Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): The man of the first picture, same size, same spot, same standing pose",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:58Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only his eyes: he looks down at the open book, at the fingertip p",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:59Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only his head and face: he has just found the answer. His head tu",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T08:59Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: he is speaking, mouth open in a natural talking s",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T09:00Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:00Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only his eyes and mouth. Eyes fully open, upper lids raised so th",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:01Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the front cover of the closed book he holds at his side. Rep",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:03Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.15,
+      "what": "picture try (backfill): Edit only his mouth: the same happy smile, now open as he speaks, uppe",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 1
+    },
+    {
+      "at": "2026-12-08T09:04Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the face of the first picture. Give him exactly the eyes of ",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T09:07Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "picture try (backfill): Edit only the eyes and brows of the first picture. Upper eyelids at th",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:52Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B: repaint of the arm guide (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:52Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "sg-A: eyes-only edit of split7 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:54Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B: free hand flat on START, arm from below (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T17:54Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.3,
+      "what": "sg-A: eyes straight down (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:12Z",
+      "move": "cartridge_blow",
+      "usd": 0.3,
+      "what": "cb-P remake from cb-R, Tom 10:11 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:12Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B subtle surprise face, Tom 10:11 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:13Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B eyes from ct-S, mild surprise (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:20Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B eyes slightly wider, Tom 10:20 (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T18:23Z",
+      "move": "controller_toss",
+      "usd": 0.3,
+      "what": "ct-B irises normal size, slightly wider opening (2 pictures)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:07Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START (Tom's fix9 pick), edit of ho-A, try 1",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:07Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START, try 2 (hand at bottom corner, thumb across)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:10Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START, try 3 (fingers behind, thumb across)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:11Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B thumb on START, try 4 (hand at bottom corner, fingers behind)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-08T19:13Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.3,
+      "what": "ho-B try 5: clean repaint of a code thumb guide (hand bent 12 degrees at the wrist)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "n": 2
+    },
+    {
+      "at": "2026-12-09T16:39Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.13,
+      "what": "cc-pop clip rev 3, made in reverse (studio-gen run 48351076757, job 51)",
+      "endpoint": "minimax-h3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:39Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.13,
+      "what": "ho-up clip rev 3, made in reverse (studio-gen run 48351076757, job 53)",
+      "endpoint": "minimax-h3",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "controller_toss",
+      "usd": 0.23,
+      "what": "Bria cut-out of ct-slip (job 72), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "cartridge_blow",
+      "usd": 0.23,
+      "what": "Bria cut-out of cb-blow (job 73), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.23,
+      "what": "Bria cut-out of sg-pivot (job 74), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.23,
+      "what": "Bria cut-out of sg-stow (job 75), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.23,
+      "what": "Bria cut-out of cc-mash (job 76), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:44Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.23,
+      "what": "Bria cut-out of cc-down (job 77), studio-gen run 48351147125",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:57Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.23,
+      "what": "Bria cut-out of cc-pop (job 78), studio-gen run 48353171355",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-09T16:57Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.23,
+      "what": "Bria cut-out of ho-up (job 79), studio-gen run 48353171355",
+      "endpoint": "bria-matte",
+      "n": 1
+    },
+    {
+      "at": "2026-12-10T19:47Z",
+      "move": "controller_toss",
+      "usd": 0.39,
+      "what": "H3 Max 768P bridge clips ct1-ct3, 1.625 s each, one pass",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T19:47Z",
+      "move": "cartridge_blow",
+      "usd": 0.52,
+      "what": "H3 Max 768P bridge clips cb1-cb4, 1.625 s each, one pass",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T19:54Z",
+      "move": "controller_toss",
+      "usd": 0.68,
+      "what": "Bria matte ct1-ct3, 3 x 1.625 s at $0.14/s",
+      "endpoint": "bria-matte",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T19:54Z",
+      "move": "cartridge_blow",
+      "usd": 0.91,
+      "what": "Bria matte cb1-cb4, 4 x 1.625 s at $0.14/s",
+      "endpoint": "bria-matte",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T22:15Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.39,
+      "what": "H3 Max bridges sg1-sg3, 3 x 1.625 s at $0.08/s (kfsgcc1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:15Z",
+      "move": "four_player_couch_co_op",
+      "usd": 0.65,
+      "what": "H3 Max bridges cc1-cc5, 5 x 1.625 s at $0.08/s (kfsgcc1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 5
+    },
+    {
+      "at": "2026-12-10T22:24Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.39,
+      "what": "H3 Max 768P bridge clips ho1-ho3, 1.625 s each, one pass, Tom's 12-10 keyframes",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:23Z",
+      "move": "strategy_guide_bookmark",
+      "usd": 0.68,
+      "what": "Bria matte x3",
+      "endpoint": "bria/video/background-removal",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:23Z",
+      "move": "four_player_couch_co_op",
+      "usd": 1.14,
+      "what": "Bria matte x5",
+      "endpoint": "bria/video/background-removal",
+      "n": 5
+    },
+    {
+      "at": "2026-12-10T22:51Z",
+      "move": "winged_shell_lock_on",
+      "usd": 0.69,
+      "what": "Bria matte ho1-ho3, 1.625 s each, Transparent webm_vp9, Tom approved 12-10",
+      "endpoint": "bria/video/background-removal",
+      "n": 3
+    },
+    {
+      "at": "2026-12-10T22:54Z",
+      "move": "konami_code",
+      "usd": 0.52,
+      "what": "H3 Max bridges kc1-kc4, 4 x 1.625 s at $0.08/s (kfkc1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T22:54Z",
+      "move": "konami_code",
+      "usd": 0.91,
+      "what": "Bria video matte kc1-kc4, 4 x 1.625 s (kfkc1)",
+      "endpoint": "bria-matte",
+      "n": 4
+    },
+    {
+      "at": "2026-12-10T23:52Z",
+      "move": "starter_splash",
+      "usd": 0.26,
+      "what": "H3 Max 768P bridges ss1-ss2, 2 x 1.625 s at $0.08/s, one pass, Tom's 12-10 Starter Splash keyframes (ssbridge1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:01Z",
+      "move": "starter_splash",
+      "usd": 0.46,
+      "what": "Bria video matte ss1-ss2 (bridges idle-A, A-B), 2 x 1.625 s at $0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (ssbridge2)",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:07Z",
+      "move": "sheet_pan_bribe",
+      "usd": 0.22,
+      "what": "H3 Max 768P bridges spb1-spb3, 3 x 0.917 s (22 frames) at $0.08/s, one pass, Tom's 12-10 16:05 go (kfspb2)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 3
+    },
+    {
+      "at": "2026-12-11T00:13Z",
+      "move": "proofing_drawer_warmth",
+      "usd": 0.15,
+      "what": "H3 Max bridges pdw1 sb-idle to pdw-A and pdw2 pdw-A to pdw-B, 0.917 s each at 768P, one pass each (0.0736 per fal estimate, 2 x 0.917 s x 0.08 = 0.147)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:23Z",
+      "move": "pastry_torch_creme_brulee",
+      "usd": 0.15,
+      "what": "H3 Max 768P bridges ptb1 sb-idle to ptb-A and ptb2 ptb-A to ptb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:21 go (kfptb2)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:23Z",
+      "move": "proofing_drawer_warmth",
+      "usd": 0.07,
+      "what": "H3 Max retry pdw2 pdw-A to pdw-B (t2, new prompt after QA fail), 0.917 s at 768P, one pass (0.0733)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T00:21Z",
+      "move": "sheet_pan_bribe",
+      "usd": 0.39,
+      "what": "Bria matte of three bridges, 3 x 0.917 s x 0.14",
+      "endpoint": "bria/video/background-removal",
+      "n": 3
+    },
+    {
+      "at": "2026-12-11T00:27Z",
+      "move": "pastry_torch_creme_brulee",
+      "usd": 0.26,
+      "what": "Bria video matte ptb1-ptb2 (bridges idle-A, A-B), 2 x 0.917 s at $0.14/s booked (0.257), Transparent webm_vp9, Tom approved 12-10 16:27 (kfptb3)",
+      "endpoint": "bria/video/background-removal/v3",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:51Z",
+      "move": "five_hundred_degree_boule",
+      "usd": 0.15,
+      "what": "H3 Max 768P bridges hdb1 sb-idle to hdb-A and hdb2 hdb-A to hdb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:49 go (kfhdb2)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 2
+    },
+    {
+      "at": "2026-12-11T00:52Z",
+      "move": "three_tier_showstopper",
+      "usd": 0.13,
+      "what": "bridge tts1 sb-idle to tts-A, 1.0 s asked, 1.625 s delivered (estimate, fal bills delivered seconds)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T00:52Z",
+      "move": "three_tier_showstopper",
+      "usd": 0.13,
+      "what": "bridge tts2 tts-A to tts-B, 1.4 s asked, 1.625 s delivered (estimate)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    }
+  ]
 }
