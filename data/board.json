@@ -31945,16 +31945,24 @@
   {
    "id": "t-bst-final",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Final look at Rose's Snuggle Tuck",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Snuggle Tuck and play it, or watch the 951 x 648 recording Claude sent. Look at: the blanket unfolding beside the lamb from 2.8 s, settling behind the ally's shoulders from 3.4 to 4.4 s with the heal glow, then fading, and her mouth moving on the line from 0.6 s. Tap All good for final sign-off, or Something is wrong and say what you saw. Claude's critic round 2 STOPPED at the stop-loss (the lines about Rose's body and face stay under the bar with free changes only); your sign-off, or a priced card for a new toss clip, decides what happens next. 12:17 update: lamb arc fixed (rosekf22); the voiced recordings wait on the voice take.",
+   "next": "Closed by Tom.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "thread": "anim-rose-1"
+   "thread": "anim-rose-1",
+   "done": "2026-12-11",
+   "answer": "Tom (12-11 12:27): visuals and arc fix in rosekf22 (418b514) approved and closed.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12:27): \"Visuals and arc fix in rosekf22 (418b514) are approved and closed. Leave t-bst-voice parked for a later voice batch; do not run another pass on bst.\""
+    }
+   ]
   },
   {
    "id": "t-gspbridge-go",
@@ -32481,7 +32489,7 @@
      "label": "Rose's line"
     }
    ],
-   "next": "12:17: still no take on main for rose.lamby_borrow (this card shows no generation recorded and the voice-gen runs for it were skipped). Open this card on the board, tap Generate all 1 voice, then tap again to confirm. When it finishes, tell me and I mux it into the recordings and check the mouth.",
+   "next": "Parked by Tom (12-11 12:27) for a later voice batch. Rose's Backup-Lamby line is not generated yet. No further passes on bst.",
    "choices": [
     "All good: keep it (Recommended)",
     "Something is wrong: my note says what"
@@ -32493,7 +32501,11 @@
    "blocks": [],
    "fyi": true,
    "created": "2026-12-11",
-   "changed": "2026-12-11"
+   "changed": "2026-12-11",
+   "backlog": {
+    "at": 1797020857072,
+    "from": "up"
+   }
   },
   {
    "id": "c-gracekftte1",
