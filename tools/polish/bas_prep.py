@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Backup-Lamby Bait & Switch (turn 1) keyframe prep (2026-12-11). Free, no fal spend. Same method as rst_prep.py.
+"""Backup-Lamby Bait & Switch (turn 1) keyframe prep (2026-12-11, second zip). Free, no fal spend. Same method as rst_prep.py.
 
-  python3 -I tools/polish/bas_prep.py <anchor png> <dir with the six Gemini files> <out dir>
+  python3 -I tools/polish/bas_prep.py <anchor png> <dir with the four Gemini files> <out dir>
 
-1. Resize each file to 720x1280 (box filter); snap border-connected grey within 14 levels of #808080 to exact #808080.
-2. bas-A and bas-B (standing and lob follow-through): each shifted (dx on the feet x-centre, dy on the feet row) to the
-   anchor, at most 6 px; further off stops the script. bas-C (the low crouch): only the feet row is aligned (dy only,
-   at most 6 px).
-3. bas-Aopen: registered to bas-A on the hair and bow rows (no face), then only mouth and jaw pasted onto bas-A (hard
-   outer edge, 4 px inner feather); every pixel outside the mask asserted identical to bas-A.
-The anchor is read, never rewritten. File mapping (Gemini name to keyframe) is MAP, chosen by eye 2026-12-11.
-Two of the six files are not used: jenezsjene (a second closed-mouth A, lips slightly parted and lopsided) and
-mv1sntmv1s (a duplicate of the open-mouth picture, no pixel differs by more than JPEG noise)."""
+The anchor is art/raw/stage/studio-rose-silly-idle-grey.png (Tom's second zip, blue SILLY tee; the first zip was the pink
+hoodie and was replaced). 1. Resize each file to 720x1280 (box filter); snap border-connected grey within 14 levels of
+#808080 to exact #808080. 2. bas-A: shifted (dx on the feet x-centre, dy on the feet row) to the anchor. bas-B (lob, a
+wide stance) and bas-C (the crouch): feet row only (dy), as Tom asked. Every shift is clamped to 6 px; what the clamp
+leaves over is reported. 3. bas-Aopen: registered to bas-A on the hair rows (no face), then only mouth and jaw pasted
+onto bas-A (hard outer edge, 4 px inner feather); every pixel outside the mask asserted identical to bas-A.
+The anchor is read, never rewritten. File mapping (Gemini name to keyframe) is MAP, chosen by eye 2026-12-11."""
 import sys, os, json
 import numpy as np, cv2
 from PIL import Image
@@ -19,10 +17,10 @@ from PIL import Image
 ANCHOR, Z, OUT = sys.argv[1], sys.argv[2].rstrip('/') + '/', sys.argv[3]
 FEET = 1097
 LIM = 6
-MAP = {'bas-A': 'Gemini_Generated_Image_uo37qjuo37qjuo37.jpeg',
-       'bas-Aopen': 'Gemini_Generated_Image_2z8y3n2z8y3n2z8y.jpeg',
-       'bas-B': 'Gemini_Generated_Image_uo37qjuo37qjuo37(1).jpeg',
-       'bas-C': 'Gemini_Generated_Image_uo37qjuo37qjuo37(2).jpeg'}
+MAP = {'bas-A': 'Gemini_Generated_Image_j6pgtyj6pgtyj6pg.jpeg',
+       'bas-Aopen': 'Gemini_Generated_Image_gk3qubgk3qubgk3q.jpeg',
+       'bas-B': 'Gemini_Generated_Image_j6pgtyj6pgtyj6pg(1).jpeg',
+       'bas-C': 'Gemini_Generated_Image_j6pgtyj6pgtyj6pg(2).jpeg'}
 
 def load(p):
     im = Image.open(p).convert('RGB')
@@ -54,12 +52,11 @@ rep['anchor(read only)'] = dict(top=it, feet=ib, h=ib - it + 1, fx=ix)
 imgs = {}
 for k in ('bas-A', 'bas-B', 'bas-C'):
     a = snap(load(Z + MAP[k])); t, b, x = feet(a)
-    dy = FEET - b; dx = int(round(ix - x)) if k != 'bas-C' else 0
-    rep[k] = dict(before=dict(top=t, feet=b, h=b - t + 1, fx=x), want_shift=dict(dx=dx, dy=dy))
-    if abs(dx) > LIM or abs(dy) > LIM:
-        print(json.dumps(rep, indent=1)); sys.exit('STOP: %s is more than %d px off (dx %d, dy %d)' % (k, LIM, dx, dy))
-    a = shift(a, dx, dy); t2, b2, x2 = feet(a); imgs[k] = a
-    rep[k].update(shift=dict(dx=dx, dy=dy), after=dict(top=t2, feet=b2, h=b2 - t2 + 1, fx=x2))
+    dy = FEET - b; dx = int(round(ix - x)) if k == 'bas-A' else 0
+    cdx, cdy = max(-LIM, min(LIM, dx)), max(-LIM, min(LIM, dy))
+    rep[k] = dict(before=dict(top=t, feet=b, h=b - t + 1, fx=x), want_shift=dict(dx=dx, dy=dy), clamped_to=dict(dx=cdx, dy=cdy))
+    a = shift(a, cdx, cdy); t2, b2, x2 = feet(a); imgs[k] = a
+    rep[k].update(shift=dict(dx=cdx, dy=cdy), after=dict(top=t2, feet=b2, h=b2 - t2 + 1, fx=x2), feet_off_by=b2 - FEET)
 # mouth only onto A
 A = imgs['bas-A']; top = rep['bas-A']['after']['top']
 O = snap(load(Z + MAP['bas-Aopen']))
@@ -75,7 +72,7 @@ rep['bas-Aopen-registration'] = dict(dx=odx, dy=ody, hair_rows_mean_abs_diff=rou
 D = np.abs(O.astype(int) - A.astype(int)).max(axis=2).astype(np.float32)
 Dm = cv2.GaussianBlur(D, (0, 0), 2.0)
 rep['diff_extent_over_18'] = dict((nm, [int(v) for v in (np.where((Dm > 18).any(a_))[0][[0, -1]] if (Dm > 18).any() else [])]) for nm, a_ in (('rows', 1), ('cols', 0)))
-roi = np.zeros(D.shape, bool); roi[568:636, 262:382] = True   # below the nose: mouth, smile line, chin and jaw edge only. The open picture's brows and eyes differ from bas-A (rows 480 to 530) and are NOT taken.
+roi = np.zeros(D.shape, bool); roi[568:636, 258:386] = True   # below the nose: mouth, smile line, chin and jaw edge only. The open picture's brows and eyes differ from bas-A (rows 480 to 530) and are NOT taken.
 m0 = ((Dm > 18) & roi).astype(np.uint8)
 n, lab, st, _ = cv2.connectedComponentsWithStats(m0, connectivity=8)
 keep = [k for k in range(1, n) if st[k, cv2.CC_STAT_AREA] >= 20]

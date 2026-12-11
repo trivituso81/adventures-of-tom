@@ -28381,9 +28381,9 @@
   },
   {
    "id": "c-rosekf9",
-   "tag": "rosekf9",
+   "tag": "rosekf9b",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -28391,7 +28391,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Keyframes prepped (piccheck PASS), four bridges quoted $0.2944, nothing spent. Waits on Tom's GO on t-bas-bridges-go, plus two decisions named there (pink hoodie against the Prankster blue-tee anchor; bst-prop-backuplambysit missing).",
+   "next": "Keyframes re-prepped from the correct Silly-tee zip (piccheck PASS), four bridges quoted $0.2944, nothing spent. Waits on Tom's GO on t-bas-bridges-go.",
    "chat": {
     "url": "",
     "opening": "\"Keyframes for bas (Rose Prankster Skill 4: Backup-Lamby Bait & Switch, Turn 1, 7.0 s) are attached as raw unrenamed Gemini images.\""
@@ -28412,6 +28412,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 10:02): \"i gave you the wrong images. please hold\". Tom (10:08) sent the right zip (blue SILLY tee, Silly idle anchor) and re-ran the order: prep, commit, bridges file, quote, stop. The earlier pink-hoodie frames are replaced. No chat link in context, url left blank."
+    },
+    {
+     "at": "2026-12-11",
+     "text": "Redone from 6983ceb4-bas.zip (blue SILLY tee). Prep, piccheck PASS, bridges rewritten, $0.2944 quote, nothing spent; build rosekf9b."
     }
    ],
    "prompt": {
@@ -28424,7 +28428,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf9 in data/board.json, claude/studio/bas-bridges.json and claude/studio/bas-keyframes-prep.md. Your first push is the commit board: start c-rosekf9. Run the four paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "t-bas-bridges-go",
-   "done": "2026-12-11"
+   "waiting_on": "tom"
   },
   {
    "id": "t-mpmbridge-qa",
@@ -28615,9 +28619,9 @@
    "blocks": [
     "c-rosekf9"
    ],
-   "next": "Your bas keyframes are prepped and pass the checks. Four paid bridges (standing to A, A to B, B to C, C to standing) on fal H3 Max 768P cost $0.2944 (worst case about $0.52); nothing is spent until you answer. Decide two things first: (1) bas is the pink bunny hoodie, which matches turn 2's leap-out clip, but Rose's other Prankster moves (snb, njb, rst) use the blue SILLY tee anchor; GO keeps the hoodie. (2) bst-prop-backuplambysit.png is not in the repo (Snuggle Tuck was only briefed), so Backup Lamby sitting is not ready; the game can land the flight picture, or you make one more picture. Tap one answer. This unblocks c-rosekf9.",
+   "next": "Your corrected bas keyframes (blue SILLY tee, same as snb, njb, rst) are prepped and pass the checks. Four paid bridges (standing to A, A to B, B to C, C to standing) on fal H3 Max 768P cost $0.2944 (worst case about $0.52); nothing is spent until you answer. One thing to know: bst-prop-backuplambysit.png is not in the repo (Snuggle Tuck was only briefed), so Backup Lamby sitting is not ready; the game lands the flight picture until you make one more picture. Tap one answer. This unblocks c-rosekf9.",
    "choices": [
-    "GO: spend up to $0.30 on the four bridges, keep the pink hoodie (Recommended)",
+    "GO: spend up to $0.30 on the four bridges (Recommended)",
     "Change it: my note says what to change first"
    ],
    "leads": [
