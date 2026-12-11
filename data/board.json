@@ -24624,7 +24624,7 @@
     "url": "",
     "opening": "\"Make Boppy's keyframe brief, the same way the Grace, Rose, Deedee, TNB, Olivia and Nara ones were made\""
    },
-   "next": "Writing Boppy's keyframe brief and his grey anchor from his idle video. Nothing paid. Then Tom makes his first Vibe's Basic on t-keyframes-boppy.",
+   "next": "Made. The brief and his grey anchor are on main; Tom makes the first move's keyframes on t-keyframes-boppy. Nothing paid.",
    "prompt": {
     "what": "Writes Boppy's keyframe brief for his moves that still need making and makes his grey anchor picture from his battle idle video. Spends nothing.",
     "before": [
@@ -24642,8 +24642,13 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Done by boppybrief1: claude/studio/boppy-keyframe-brief.md and art/raw/stage/studio-boppy-idle-grey.png (made from frame 0 of his 720 px wide idle video, nothing moved or scaled; feet row 1097, top 332, 766 px tall, feet x-centre 346.5) are on main. None of his 18 moves is kept (no Boppy clip of Tom's is wired in a move), so all 18 are briefed: 84 keyframes, 21 prop pictures, 73 paid bridges, about $14.60. His standard videos (idle, run, hit, dodge, knocked out, victory) all exist, so nothing has to be made before a move. Nothing paid."
     }
-   ]
+   ],
+   "after": "t-keyframes-boppy"
   },
   {
    "id": "t-gbp-qa1",
@@ -24886,6 +24891,57 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-keyframes-boppy",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-boppy-1",
+   "title": "Make Boppy's keyframes, one move at a time",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-boppykf1"
+   ],
+   "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/boppy-keyframe-brief.md (the file Boppy keyframe brief.md), attaching Boppy's anchor art/raw/stage/studio-boppy-idle-grey.png. Zip that move's approved pictures and attach the zip in a Claude chat with the words Keyframes for wnr attached (use that move's code). Start with Warden's Nightstick Rap (wnr), the Basic of The Dep, the Vibe he starts with: 4 pictures and 1 prop picture. That starts c-boppykf1.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by boppybrief1: the brief and the anchor are on main. All 18 moves are briefed (none kept): The Dep wnr, bkj, ngp, rcw, xcs, wig; Pepper Boss sot, nif, cff, pjb, bsd, gpl; Boat Angler cwc, lsb, cbw, tsh, tsw, lsl."
+    }
+   ]
+  },
+  {
+   "id": "c-boppykf1",
+   "tag": "boppykf1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Boppy: prep his keyframes, quote and make the bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-boppy-1",
+   "next": "Waits for Tom's first zip (t-keyframes-boppy). Then prep that move free, write its bridges JSON and a priced plan, and stop for his Go.",
+   "prompt": {
+    "what": "Takes one Boppy move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
+    "before": [
+     "Attach the zip of that move's keyframes and props (named as in the brief) to the chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in Grace's prep scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Keyframes for one of Boppy's moves are attached as a zip (card c-boppykf1, brief claude/studio/boppy-keyframe-brief.md, anchor art/raw/stage/studio-boppy-idle-grey.png: feet row 1097, feet x-centre 346.5, 766 px tall, top row 332; his own videos are 720 px wide like the anchor, so a bridge joins his idle or run video at the same x). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/nsp-keyframes-prep.md with tools/polish/nsp_prep.py (the pattern to copy for a boppy prep script). Your first push is the commit board: start c-boppykf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for wide stances, wind-ups and leans such as ngp, pjb, cwc, tsh; more than 6 px goes back to Tom), paste only the mouth, jaw and moustache of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-boppy-idle-grey.png --feet 1097 on each figure, look at the set, commit to the Vibe's folder in the brief (art/raw/keyframes/boppy-the-dep, boppy-pepper-boss or boppy-boat-angler), and write a keyframes-prep record in claude/studio/ named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right; bridges the brief plays backward or reuses from another move are not paid for) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update Boppy's ledger rows in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (boppykf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo). Notes: lsl reuses tsh-A, tsh-Aopen, tsh-B, tsh-C, tsh-D, tsh-Dopen and tsh's four bridges after its first, so make and prep tsh before lsl; pjb's jar must be erased from the clip from the release frame, so add that erase rule to tools/clip-bake/bake_clip.py and look at the sheet before any paid step of pjb; wnr, bkj and lsb run in with his own run video (0.45 s in, 0.38 s home); sot's seeds come out of his near vest pocket; the rod of cwc and tsh is the longest prop, check its tip stays inside the canvas; the Dep, Pepper Boss and Boat Angler gear never mix (rods and boat gear only in Boat Angler, food only in Pepper Boss)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by boppybrief1; waits on Tom's first zip (t-keyframes-boppy)."
+    }
+   ]
   }
  ],
  "sessions": [
