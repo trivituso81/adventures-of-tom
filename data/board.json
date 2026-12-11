@@ -28866,8 +28866,7 @@
    "id": "c-jhckf3",
    "tag": "jhckf3",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel (jhc) matte, bake and wiring",
@@ -28893,6 +28892,18 @@
     {
      "d": "2026-12-11",
      "t": "Held by Tom at 10:14: no matte, no retries. Bridge 3 t1 is kept; bridges 1 and 2 failed QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: Grace Jazz-Hands Cartwheel bridges and wiring, Jazz-Hands Cartwheel: look at 3 raw bridges, then matte? is done."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answer from \"Jazz-Hands Cartwheel: look at 3 raw bridges, then matte?\": Hold all Bria matting ($0.00) and no retries yet. Bridge 3 PASS (keep). Bridge 1 FAIL, Bridge 2 FAIL. Deciding between two sideways 90-degree midpoint keyframes (jhc-A, jhc-B2) and targeted sideways-wheel prompt retries."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Note from \"Jazz-Hands Cartwheel: look at 3 raw bridges, then matte?\": Bridge 1: smeared blank egg face around 0.29 s; far arm fuses with far leg/slipper 0.38 to 0.46 s. Bridge 2: collapses into a somersault hair curtain at 0.30 to 0.40 s and rises with a melted featureless face at 0.50 s."
     }
    ]
   },
@@ -32907,8 +32918,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "51266a98d859bf1b7f66a394baa3b135903fe256",
- "synced_at": "2026-12-11T18:12:32+00:00",
+ "synced": "e3d97a1abc399f36fcdfe25cb60ced7bb7f051b8",
+ "synced_at": "2026-12-11T18:15:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
