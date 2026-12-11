@@ -1,3 +1,8 @@
+## hipkf4 (2026-12-11): Grace Hip-Hop Isolation Pop locked (Finished at rev 2)
+
+Cards c-hipkf4, t-hipwatch. Tom (12-11 11:59): "All good" after the recording `claude/studio/hip-fight-big-951x648.mp4` of build hipkf3. `data/moves/move-hip-hop-isolation-pop.json` has `finished` (rev 2, build hipkf3) and the move index says `finished`. No fal spend (cap $0.00; move total stays $0.48), no critic round run. Pop!, Wave! and STOMP! stay in `data/lines.js` with their say steps for the Ivy recording batch (no ElevenLabs spend). Not changed, by Tom's note: the swap to Grace's default pink-top idle clip before the move and after it (0.000 s and 5.750 s of the film) is the Stage Performer Vibe idle clip task (the same one fse's lock noted), not hip.
+
+
 ## rosekf19 (2026-12-11): Rose's Lamby Bop Bria matte quoted at $0.1491 for the two bridges and four stills, nothing spent, waiting on Tom's GO
 
 Cards c-rosekf19, t-lbp-bridges-qa, t-lbp-matte-go, c-rosekf20. After Tom passed both raw bridges (bridge 2 handoff at f3 accepted as it is), the Bria v3 video matte ($0.05 a second) and still cut-out ($0.018 a picture) were quoted from fal's list rates (fal has no estimate for either endpoint): bridge 1 cut to frames 0 to 18 (0.792 s, still from frame 18), bridge 2 to frames 0 to 17 (0.75 s, still from frame 16), stills lbp-A, lbp-Aopen, lbp-B and the heart. Total $0.1491, cap $0.18. Written in claude/studio/lbp-matte-quote.md. No matte, bake, wiring, voice or spend; the ledger is unchanged ($0.14 on pocket_pretzel_and_pat). The Battle Guide, board and docs rule applies, so the full game test was skipped.

@@ -56,7 +56,7 @@
  "move:mystery_blind_box_unbox":{"status":"novideo","slug":"move-mystery-blind-box-unbox","owner":"grace","rev":8},
  "move:safety_scissor_trim":{"status":"changed","slug":"move-safety-scissor-trim","owner":"grace","rev":3},
  "move:sticker_book_collage_bomb":{"status":"novideo","slug":"move-sticker-book-collage-bomb","owner":"grace","rev":0},
- "move:hip_hop_isolation_pop":{"status":"todo","slug":"move-hip-hop-isolation-pop","owner":"grace","rev":1},
+ "move:hip_hop_isolation_pop":{"status":"finished","slug":"move-hip-hop-isolation-pop","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-12-11T11:59:00-08:00","build":"hipkf3"}},
  "move:showstopper_ringmaster_belt":{"status":"novideo","slug":"move-showstopper-ringmaster-belt","owner":"grace","rev":0},
  "body:rose:idle":{"status":"novideo","slug":"body-rose-idle","owner":"rose","rev":5},
  "body:rose:guard":{"status":"todo","slug":"body-rose-guard","owner":"rose","rev":6},

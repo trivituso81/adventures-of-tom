@@ -32642,7 +32642,7 @@
    "id": "c-hipkf4",
    "tag": "hipkf4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Hip-Hop Isolation Pop (hip): fix notes, lock",
@@ -32650,7 +32650,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: Tom said All good on t-hipwatch (12-11 11:59). Marking Hip-Hop Isolation Pop finished (rev 2, build hipkf3), no fal spend, the three lines stay in data/lines.js for the Ivy batch.",
+   "next": "Shipped as hipkf4: Hip-Hop Isolation Pop is Finished at rev 2 (Tom 12-11 11:59, All good). $0.00 spent (move total $0.48). No critic round. The three words stay in data/lines.js for the Ivy batch. The pink-top idle swap before and after the move is the Stage Performer Vibe idle clip task, not hip.",
    "prompt": {
     "what": "Closes Grace's Hip-Hop Isolation Pop (hip) after Tom's look at it in Battle 3.",
     "before": [
@@ -32669,8 +32669,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 11:59) signed off All good on t-hipwatch. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf4: marked finished in the move file and index (rev 2, build hipkf3), ledger sentence and CHANGES entry written. No fal spend, no critic round."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-ttebridge-go",
