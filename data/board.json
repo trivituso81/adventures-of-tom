@@ -33749,29 +33749,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-lbpwatch2",
    "title": "Lamby Bop: final sign-off after the slide fix?",
    "theme": "Battle Animations",
@@ -33822,6 +33799,29 @@
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lbp-bake-notes.md, tools/polish/lbp_wire.py and the answer and note on t-lbpwatch2 in data/board.json, then the fil finish (card c-filfinish1) for the pattern. Your first push is the commit board: start c-lbpfinish2. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lbp-bridges.json, run python3 -I tools/movebench/lbp_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/lbp_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py pocket_pretzel_and_pat --round 5 --sizes 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "waiting_on": "tom"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
