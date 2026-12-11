@@ -23197,6 +23197,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-board-bbhold1",
+   "tag": "board-bbhold1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "job 22 and job 21 pass, job 23 fails and goes to Gemini (lifted for it only); fal spend on hold",
+   "next": "Done: job 22 and job 21 pass, job 23 fails and goes to Gemini (lifted for it only); fal spend on hold",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-bbhold1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27233,8 +27256,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "3188758a904c0a08051c1ea21697e251521daa86",
- "synced_at": "2026-12-11T04:58:17+00:00",
+ "synced": "a3a169e90a251d40cbb08ac93650049aedc33f1d",
+ "synced_at": "2026-12-11T05:01:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
