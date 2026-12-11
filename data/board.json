@@ -34307,7 +34307,7 @@
    "title": "Rose Candy Crusher: six fixes from Tom's watch",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-rose-1",
    "tag": "candyfix1",
    "created": "2026-12-11",
@@ -34325,6 +34325,10 @@
     {
      "d": "2026-12-11",
      "t": "candyfix1: four bake scripts rebaked at 99 rows (were 83), six move files changed by tools/polish/candyfix_wire.py, all six recorded at 951x648 and looked at. Ice Cream Fling is now 1.79 s shorter (8.2 s measured), under the 10 s Capstone target; not padded."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as candyfix1: Rose's Candy Crusher moves: her full size, a bigger bubble and wave, the chocolate caught, no pause in Ice Cream Fling"
     }
    ],
    "prompt": {
@@ -34336,7 +34340,8 @@
     "effort": "high (six moves, cause of each worked out from the files)",
     "text": "Read CLAUDE.md and card c-candyfix1's history in data/board.json for Tom's six notes. Your first push is the commit board: start c-candyfix1. Make only free changes (rebakes with tools/clip-bake/*_bake.py, wiring with tools/polish/*_wire.py), test, record each move at 951x648, ship as candyfix1. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-candyfix-watch"
+   "after": "t-candyfix-watch",
+   "done": "2026-12-11"
   },
   {
    "id": "c-ttepolish6",
@@ -38349,8 +38354,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "c2421ed4d5360984273158d9949eda430c0aea81",
- "synced_at": "2026-12-11T22:42:30+00:00",
+ "synced": "47770285b50695c64163e59b53b72c5bbbfc19fb",
+ "synced_at": "2026-12-11T22:46:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
