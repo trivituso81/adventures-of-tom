@@ -26457,29 +26457,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-ovsbridge-go",
    "title": "Violin Screech: spend $0.29 on 4 bridges?",
    "theme": "Battle Animations",
@@ -26532,6 +26509,29 @@
     "effort": "medium (the steps are known)",
     "text": "Grace's Open-String Violin Screech (ovs) keyframes are prepped in art/raw/keyframes/grace-craft-artist/ and its four bridges are quoted in claude/studio/ovs-bridges-plan.md and claude/studio/ovs-bridges.json; read both, then continue from Tom's Go on t-ovsbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for the wiring). Your first push is the commit board: start c-ovskf2. Run the four bridges once each on minimax/h3-max/image-to-video with the exact inputs in ovs-bridges.json, book each cost with python3 tools/polish/spend.py add open_string_violin_screech ..., stop with no retry and no second seed if bridge 1 makes the violin or bow fall in from above or any bridge shows a second bow, and send Tom the raw clips before any Bria quote. Then follow the plan's wiring section. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
