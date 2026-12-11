@@ -20552,7 +20552,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then).",
+   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then). gracekf1t (12-10 20:31): csp keyframes prepped; three bridges quoted at $0.2752, waiting for Tom's Go on t-cspbridge-go; csp-prop-crunch.png missing from the zip (needed at wiring).",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20770,6 +20770,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1s: NeeDoh Stretch Pass is approved and locked at 4.65 s; the old NeeDoh clip and toy picture are purged"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 20:31: \"Keyframes for csp attached\" (Crunchy Sugar-Cube Pop, Skill 3, 7.0 s, colour lock tangerine-orange). gracekf1t: csp-A, B, C, Copen prepped and committed; csp-prop-crunch.png was not in the zip. Three bridges quoted at $0.2752 (worst case $0.44); waits for his Go on t-cspbridge-go. Nothing spent."
     }
    ],
    "chat": {
@@ -22850,6 +22854,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-cspbridge-go",
+   "title": "Crunchy Sugar-Cube Pop: spend up to $0.44 on three bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Crunchy Sugar-Cube Pop keyframes are in (csp-A, csp-B, csp-C, csp-Copen, all pass). Claude prepared three H3 Max bridge videos (768P, seed 1, first and last frame locked, one try each): standing to csp-A (0.0 to 0.6 s, the cube comes out from behind her back to her chest), csp-A to csp-B (0.6 to 1.1 s, the lunge and punch, crunch at 1.1 s) and csp-C to standing (5.4 to 7.0 s, asked at 1.6 s so it plays at real speed). The return at 2.2 to 2.8 s is bridge 2 played backward, free. Price: $0.2752 at the length asked, at most $0.44. Crunchy Sugar-Cube Pop has cost $0.00 so far. Plan: claude/studio/csp-bridges-plan.md. Nothing is spent until you tap Go; no Bria matte until you have looked at the three raw videos. Also needed before wiring: csp-prop-crunch.png, which was not in the zip. Claude's card c-gracekf1 waits on this tap.",
+   "choices": [
+    "Go: spend up to $0.44 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude makes the three bridges once each, books the real cost, saves the raw videos and sends them to you for a look. It stops there; you approve before any matte.",
+    "Nothing is spent. Write what to change in the note; Claude rewrites the plan before anything is paid."
+   ],
+   "blocks": [
+    "c-gracekf1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf1t: Tom asked for a quote before any spend on the csp bridges."
+    }
+   ]
   }
  ],
  "sessions": [
