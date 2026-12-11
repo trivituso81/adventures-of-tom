@@ -28403,7 +28403,7 @@
   },
   {
    "id": "c-rosekf9",
-   "tag": "rosekf9b",
+   "tag": "rosekf9c",
    "lane": "claude",
    "col": "done",
    "theme": "Battle Animations",
@@ -28412,8 +28412,10 @@
    "title": "Rose: prep bas keyframes, quote the bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [],
-   "next": "Keyframes re-prepped from the correct Silly-tee zip (piccheck PASS), four bridges quoted $0.2944, nothing spent. Waits on Tom's GO on t-bas-bridges-go.",
+   "blocks": [
+    "c-rosekf11"
+   ],
+   "next": "Shipped as rosekf9c: four raw bridges made once ($0.2944 list), waits on t-bas-bridges-qa (Tom's look); then c-rosekf10 mattes and wires.",
    "chat": {
     "url": "",
     "opening": "\"Keyframes for bas (Rose Prankster Skill 4: Backup-Lamby Bait & Switch, Turn 1, 7.0 s) are attached as raw unrenamed Gemini images.\""
@@ -28442,6 +28444,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf9b: Rose Backup-Lamby Bait & Switch turn 1: keyframes re-prepped from Tom's correct (blue SILLY tee) zip, four bridges quoted $0.2944, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom GO 10:14 on t-bas-bridges-go. rosekf9c: four H3 Max bridges, one pass, $0.2944 booked in fal-spend.json (move total $0.29, no ALERT). Raw only, no Bria, no retry. My look: B2 lamb leaves her hands and exits the frame (good); B3 and B4 clean; B1 FAILS the no-falling/no-glow rule: a lamb falls from above and a yellow starburst fires."
     }
    ],
    "prompt": {
@@ -28453,7 +28459,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf9 in data/board.json, claude/studio/bas-bridges.json and claude/studio/bas-keyframes-prep.md. Your first push is the commit board: start c-rosekf9. Run the four paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-bas-bridges-go",
+   "after": "t-bas-bridges-qa",
    "done": "2026-12-11"
   },
   {
@@ -28635,7 +28641,7 @@
   {
    "id": "t-bas-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -28666,9 +28672,16 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 10:02): wrong images, hold. Do not answer this card until rosekf9 posts the new quote."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat: GO (Tom 12-11 10:14)."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "answer": "GO: spend up to $0.30 on the four bridges (Recommended)",
+   "note": "Tom 10:14: accept bas-C clamped at feet row 1098; bst-prop-backuplambysit.png is being made in parallel under bst, swap it in during wiring; one pass of all four bridges, post raw videos (especially B2) before any retry or Bria quote.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-jhckf1",
@@ -29017,6 +29030,60 @@
      "t": "Added by rosekf10."
     }
    ]
+  },
+  {
+   "id": "t-bas-bridges-qa",
+   "title": "Backup-Lamby Bait & Switch: look at 4 raw bridges",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf11"
+   ],
+   "next": "Claude made the four bas bridges once each ($0.2944 list) and sent them in chat (art/raw/clips/bas-bridge1-stand-A-t1.mp4 to bas-bridge4-C-stand-t1.mp4; frames in claude/studio/bas-bridge1-t1-strip.jpg to bas-bridge4-t1-strip.jpg). All 768x1344, 22 pictures. B2 (the lob) works: the lamb leaves both hands and flies out of the picture, arms end open and empty. B3 and B4 look clean (eyes close briefly mid-move). B1 FAILS: a lamb falls in from the top and a yellow starburst fires around her, which the prompt forbade; the end frame is right. Nothing more is spent. A retry of one bridge is $0.0736; Bria matte for three good videos and the stills is about $0.19 (not re-priced, carried from ovs). Also: bst-prop-backuplambysit.png comes from your bst work and is swapped in during wiring. Claude's card c-rosekf11 waits on this card.",
+   "choices": [
+    "Retry B1 once, then matte B1 to B4 (Recommended)",
+    "Bridges OK as they are: matte all four",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude retries B1 only (up to $0.10) with the smallest prompt change, shows you the frames, then quotes the matte.",
+    "Claude mattes and wires bas with B1 as is (the falling lamb and starburst will show).",
+    "Claude reads your note and changes that bridge only."
+   ]
+  },
+  {
+   "id": "c-rosekf11",
+   "tag": "rosekf11",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose bas: B1 retry if chosen, matte, bake, wire",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on t-bas-bridges-qa. Then: B1 retry only if Tom chose it, Bria matte, bake the four bridges and stills, wire bas (swap in bst-prop-backuplambysit if it is on main).",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by rosekf9c."
+    }
+   ],
+   "prompt": {
+    "what": "Finish Rose's Backup-Lamby Bait & Switch turn 1 after Tom's QA",
+    "before": "Read t-bas-bridges-qa (Tom's answer), claude/studio/bas-keyframes-prep.md, bas-bridges.json, data/moves/move-backup-lamby-bait-and-switch.json.",
+    "model": "Opus 5.5",
+    "effort": "medium",
+    "text": "Read the card t-bas-bridges-qa and its answer. Do exactly what Tom chose: a B1 retry is one request with the smallest prompt change (the first try fired a falling lamb and a yellow starburst; say nothing falls and no glow in fewer words, keep everything else), at most $0.10, logged with python3 tools/polish/spend.py add backup_lamby_bait_and_switch. Show him the frames before any Bria quote. Never a second seed without his word. Swap bst-prop-backuplambysit.png in during wiring when it is on main. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
