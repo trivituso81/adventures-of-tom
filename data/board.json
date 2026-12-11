@@ -20766,6 +20766,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 12-10 20:21: \"nsp approved\". Purged the old NeeDoh clip and toy, locked nsp as finished at 4.65 s (gracekf1s). The Ivy recording of Tag! You're it! is held until Tom asks to batch-record Grace's lines."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1s: NeeDoh Stretch Pass is approved and locked at 4.65 s; the old NeeDoh clip and toy picture are purged"
     }
    ],
    "chat": {
@@ -26809,8 +26813,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "3e231970bfbea0f8ef548ae48642b9b7d918d4d0",
- "synced_at": "2026-12-11T04:26:20+00:00",
+ "synced": "61737ea54df02f106025be90bd8e5c9929120c02",
+ "synced_at": "2026-12-11T04:27:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
