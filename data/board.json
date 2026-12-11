@@ -30077,8 +30077,7 @@
    "id": "c-jhcb2run",
    "tag": "jhcb2run",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel: re-run bridges 2a and 2b",
@@ -30087,7 +30086,7 @@
    "thread": "anim-grace-1",
    "blocks": [],
    "after": "t-jhcb2-qa",
-   "next": "Waits on t-jhcb2-go.",
+   "next": "In progress: running bridges 2a and 2b once each.",
    "prompt": {
     "what": "Re-runs Jazz-Hands Cartwheel bridges 2a and 2b once each with Tom's revised jhc-B2 and sends them raw.",
     "before": [
@@ -30101,6 +30100,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhcb2fix."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "board: start c-jhcb2run. Tom's Go received."
     }
    ]
   },
@@ -30109,7 +30112,7 @@
    "title": "Jazz-Hands Cartwheel: Go on 2 bridges, $0.1472?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude prepared your revised jhc-B2.png (piccheck PASS, sheet claude/studio/jhc-keyframes-sheet.jpg, old against new claude/studio/jhc-B2-old-vs-new.jpg) and re-quoted only bridges 2a (jhc-B to jhc-B2) and 2b (jhc-B2 to jhc-C). Exact quote $0.1472 ($0.0736 each, list); worst case $0.2592 if billed at 1.62 s each. One pass each, seed 1, no Bria. Bridges 1a, 1b and 3 stay. Spent so far on this move: $0.49 ($0.64 if both run). Nothing is spent until you answer. Claude's card c-jhcb2run runs them after your Go.",
@@ -30132,8 +30135,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhcb2fix."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (10:59): Go on 2a and 2b ($0.1472 exact, $0.2592 max)."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Go: 2a and 2b once each, up to $0.15 (Recommended)",
+   "note": "Prepped jhc-B2 and the updated 2a and 2b prompts approved as written. Keep 1a, 1b, 3 untouched. One pass each, seed 1, no Bria. Share both raw clips before any matte or wiring."
   },
   {
    "id": "t-jhcb2-qa",
