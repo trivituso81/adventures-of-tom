@@ -31584,8 +31584,13 @@
     {
      "d": "2026-12-11",
      "t": "All good (Tom 11:41)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "The note was handed to Claude on card c-note-bas-play2."
     }
-   ]
+   ],
+   "note_seen": true
   },
   {
    "id": "c-note-bas-play",
@@ -31759,6 +31764,37 @@
     "effort": "medium",
     "text": "Run a Battle Lab fight where Rose plays turn 1 of backup_lamby_bait_and_switch and then her turn 2 (leap-out, rose_prank_leapout). With a script like tools/polish/record.py, read B3G.ghosts, the pop count and Rose's alpha every 0.25 s across both turns, and film it at 951x648. Pass means: when Hiding leaves the screen, the ghost is gone, Rose is fully opaque and the decoy lamb fades out within 0.4 s, in the one big monster and the trio fights. If it fails, make the smallest change in engine/b3-stage.js, add a check to tools/movebench/bas_test.py, and report the frames. Spend nothing on fal. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-note-bas-play2",
+   "tag": "note-bas-play2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Your note on: Look again at Backup-Lamby Bait & Switch",
+   "next": "You left a note when you finished \"Look again at Backup-Lamby Bait & Switch\": Tom 11:41: All good. Single launch from hands, full-width arc, clean grass landing in big and trio, compact SHHHH, stealth and decoy persist past 7.0 s.",
+   "prompt": {
+    "what": "Reads the note you left on a finished card and acts on it or answers it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are in the note and the card history)",
+    "effort": "medium (one small piece of work)",
+    "text": "Read claude/handoff-rules.md. Tom left a note on board card t-bas-play2 (Look again at Backup-Lamby Bait & Switch) when he finished it: Tom 11:41: All good. Single launch from hands, full-width arc, clean grass landing in big and trio, compact SHHHH, stealth and decoy persist past 7.0 s.. Read that card's history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by board-sync: Tom finished \"Look again at Backup-Lamby Bait & Switch\" with a note and the card blocks nothing."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -35705,8 +35741,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "9725fc52c9f6457a34693c528093e341425bb0ee",
- "synced_at": "2026-12-11T19:40:33+00:00",
+ "synced": "c177ef7359d065e868521fb86fdccd0fdb8ecf12",
+ "synced_at": "2026-12-11T19:41:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
