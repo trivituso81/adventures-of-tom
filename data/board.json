@@ -24827,6 +24827,61 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-rosekf4",
+   "tag": "rosekf4",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: prep lwh keyframes, quote the bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "next": "Prepping Lollipop Whack (lwh) keyframes free, then quoting its 3 paid bridges before any spend.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Started: Tom's work order for lwh (Lollipop Whack, Basic, 4.0 s): prep keyframes, bridges, Battle 3 wiring. Keyframes arrived as 1440x2560 JPEGs on #787878."
+    }
+   ],
+   "chat": {
+    "opening": "\"WORK ORDER: Rose Keyframe & Bridge Production for Lollipop Whack (lwh)\"",
+    "url": ""
+   },
+   "after": "t-lwh-go",
+   "prompt": {
+    "what": "Runs the three paid lwh bridges once each after Tom's GO and checks them by frame.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: steps are written, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "GO on lwh bridges (card c-rosekf4). Read CLAUDE.md and claude/studio/lwh-bridges-plan.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-lwh-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-rose-1",
+   "title": "Rose's lwh bridges: GO",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf4"
+   ],
+   "next": "Waiting for the quote from rosekf4 (about $0.22 for 3 bridges). When it is on this card, write in a new chat in this Project: GO on lwh bridges, up to $0.30.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosekf4 (placeholder until the quote is written)."
+    }
+   ]
   }
  ],
  "sessions": [
