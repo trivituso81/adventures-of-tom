@@ -9,7 +9,7 @@ then run `python3 -I tools/movebench/bundle.py`. Plan: Tom's brief entry in clau
   2.6 to 3.0   hop    Bridge 2 (all 22 pictures, played 2.29x): the crouch and the hop; in the air the game slides her onto the cushion (stepout, 9 px up); she lands on B on the cushion at 3.0 s
   3.0 to 5.2   heldb  fil-B held
   3.4          the lava splashes up under every monster: the hit (Sizzle, Toasty), the monsters hop and buzz
-  3.6 to 4.4   her cushion glows soft gold (the pillow shield)
+  3.6 to 4.4   a soft gold pool of light on the ground under her cushion, behind her (filfix1: under, alpha 0.45; the pillow shield)
   5.2 to 5.6   back   Bridge 2 played backward (2.29x): the hop down; in the air the game slides her back off the cushion (stepout 0)
   5.6 to 6.4   holda  fil-A held
   6.4 to 7.0   out    Bridge 1 played backward (1.32x): Lamby goes behind her back, the arm comes down; the cushion is gone by 6.4
@@ -49,7 +49,7 @@ steps = [
  {'at': 2.4, 'do': 'sfx', 'sfx': 'pickup'},
  {'at': 2.4, 'do': 'pop', 'asset': 'rose/floorlava-cushion', 'on': 'self_feet', 'dx': 0, 'dy': 3, 'under': True, 'squish': True, 'hold': 4.0, 'fade': 0.5},
  {'at': 2.86, 'do': 'stepout', 'px': 0, 'py': -9, 'in': 0.1},
- {'id': 'splash', 'at': 3.4, 'do': 'pop', 'asset': 'rose/floorlava-splash', 'on': 'each_target_feet', 'scale': 'target', 'dy': -22, 'hold': 1.0, 'fade': 0.3},
+ {'id': 'splash', 'at': 3.4, 'do': 'pop', 'asset': 'rose/floorlava-splash', 'on': 'each_target_feet', 'scale': 'target', 'tboost': 1.7, 'dy': -22, 'hold': 1.0, 'fade': 0.3},
  {'at': 3.4, 'do': 'sfx', 'sfx': 'stun'},
  {'at': 3.4, 'do': 'freeze', 'ms': 70},
  {'at': 3.4, 'do': 'shake', 'amp': 3, 'dur': 0.3},
@@ -57,7 +57,7 @@ steps = [
  {'at': 3.4, 'do': 'hop', 'on': 'target', 'px': 12, 'dur': 0.35},
  {'at': 3.4, 'do': 'foe', 'react': 'buzz', 'px': 3, 'hz': 26, 'dur': 0.5},
  {'at': 3.45, 'do': 'status'},
- {'at': 3.6, 'do': 'glow', 'on': 'self', 'color': GOLD, 'dur': 0.8},
+ {'at': 3.6, 'do': 'glow', 'on': 'self', 'color': GOLD, 'dur': 0.8, 'under': True, 'alpha': 0.45},
  {'at': 5.3, 'do': 'stepout', 'px': 0, 'py': 0, 'in': 0.1},
 ]
 objects = {

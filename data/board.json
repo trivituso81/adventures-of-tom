@@ -32916,7 +32916,7 @@
    "col": "up",
    "ask": "animations",
    "thread": "anim-rose-1",
-   "next": "Open BATTLE LAB > SOLO > Rose and play The Floor Is Lava! (or watch the two 951x648 recordings sent in the chat). You should see Rose lean toward the monsters and shout the line (synth speech, no take recorded), the floor under every monster turn to lava at 1.0 s, a cushion land at her feet at 2.4 s, her hop up onto it at about 2.6 to 3.0 s, the lava splash the monsters at 3.4 s (they hop, glow orange, Toasty), a gold glow on her cushion, then her hop down and Lamby going behind her back by 7.0 s. Known: Bridge 2 never holds so the join to the held picture may snap; eyes are closed for about 0.14 s at the start. Claude's card c-filfinish1 waits on this card.",
+   "next": "Fixed (free, filfix1): (1) the third trio monster was in the back row; the move is a one-row hit, so the row picked decides who is hit, and Overpep widens it to all monsters; both are filmed. (2) The gold shield glow is now a soft pool behind Rose and Lamby (they stay crisp). (3) The splash is bigger on the big fish. Watch the four 951x648 recordings sent in the chat (big fish, trio front row, trio Overpepped all monsters) or BATTLE LAB > SOLO > Rose, The Floor Is Lava!, and tap one answer. Claude's card c-filfinish1 waits on this card.",
    "choices": [
     "All good: finish and lock it (Recommended)",
     "Something is wrong: my note says what"
@@ -32934,6 +32934,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by rosekf16."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12:11): \"art, bridges, cushion landing, blink, and Bridge 2 join all PASS ... Fix two free wiring defects before locking lamby_floor_is_lava: trio 3rd enemy got no lava ... cushion shield glow washes her out ... Optional: scale up the lava splash on large boss targets ... STOP for my final watch check before running c-filfinish1.\" Fixed by filfix1 (card c-filfix1)."
     }
    ]
   },
@@ -33309,6 +33313,31 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-filfix1",
+   "tag": "filfix1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose fil: three free fixes after Tom's watch",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "t-filwatch",
+   "next": "Done by filfix1: the one-row hit explained and the Overpepped play filmed, the shield glow moved behind Rose, the splash boosted on big targets; re-recorded at 951x648; no spend. Waits on Tom's final watch (t-filwatch).",
+   "chat": {
+    "url": "",
+    "opening": "from Tom's watch note on t-filwatch"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made from Tom's note on t-filwatch; shipped by filfix1."
+    }
+   ]
   }
  ],
  "sessions": [

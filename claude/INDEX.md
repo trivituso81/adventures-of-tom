@@ -1225,7 +1225,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-11 |
 | studio/beats/giant_bubble_gum_pop.json | { | 2026-12-11 |
 | studio/beats/konami_code.json | { | 2026-12-11 |
-| studio/beats/lamby_floor_is_lava.json | { |  |
+| studio/beats/lamby_floor_is_lava.json | { | 2026-12-11 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-11 |
 | studio/beats/pastry_torch_creme_brulee.json | { | 2026-12-11 |
 | studio/beats/pick_me_up.json | { | 2026-12-11 |
@@ -1266,13 +1266,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bst-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-bridges-run1.md | bst bridges, run 1 (2026-12-11, card c-rosekf12) | 2026-12-11 |
 | studio/bst-bridges.json | { | 2026-12-11 |
-| studio/bst-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
+| studio/bst-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  �                                       | 2026-12-11 |
 | studio/bst-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
 | studio/bst-keyframes-prep.md | bst keyframes prep (Rose, Lamby Lover Skill 2, Backup-Lamby Snuggle Tuck, 5.0 s) | 2026-12-11 |
 | studio/bst-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-lamb-compare-matted.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/bst-lamb-handoff-compare.jpg | ���� JFIF      �� C 		 | 2026-12-11 |
 | studio/bst-matte-quote.md | bst Bria matte quote (2026-12-11, card c-rosekf13). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
+| studio/bst-mouth-sync-frames.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/bst-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bst-prop-blanket-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/bst-prop-lamb-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
@@ -1310,6 +1311,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/fil-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fil-bridges-run1.md | fil bridges, run 1 (2026-12-11, card c-rosekf14) | 2026-12-11 |
 | studio/fil-bridges.json | { | 2026-12-11 |
+| studio/fil-fix1.md | The Floor Is Lava! (fil): free fixes after Tom's first watch (filfix1, card c-filfix1, 2026-12-11) | 2026-12-11 |
 | studio/fil-keyframes-prep.md | fil keyframes prep (Rose, Lamby Lover Skill 3, The Floor Is Lava!, 7.0 s) | 2026-12-11 |
 | studio/fil-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fil-matte-quote.md | fil Bria matte quote (2026-12-11, card c-rosekf15). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
@@ -1365,6 +1367,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hip-bridge-4-C-stand-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/hip-bridges-plan.md | Hip-Hop Isolation Pop: bridges, quote and run 1 (hipkf1, hipkf2, 2026-12-11) | 2026-12-11 |
 | studio/hip-bridges.json | { | 2026-12-11 |
+| studio/hip-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41   | 2026-12-11 |
 | studio/hip-keyframes-prep.json | { | 2026-12-11 |
 | studio/hip-keyframes-prep.md | Hip-Hop Isolation Pop keyframes: prep record (hipkf1, 2026-12-11) | 2026-12-11 |
 | studio/hip-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1395,9 +1398,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/jhc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-mid-prep.json | { | 2026-12-11 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
+| studio/lbp-bridge1-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/lbp-bridge2-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/lbp-bridges-run1.md | lbp bridges, run 1 (2026-12-11, card c-rosekf17) | 2026-12-11 |
 | studio/lbp-bridges.json | { | 2026-12-11 |
 | studio/lbp-keyframes-prep.md | lbp keyframes prep (Rose, Lamby Lover Basic, Lamby Bop, 4.0 s) | 2026-12-11 |
 | studio/lbp-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/lbp-matte-quote.md | lbp Bria matte quote (2026-12-11, card c-rosekf19). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
 | studio/lbp-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/lwh-bridges-plan.md | Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-bridges-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
@@ -1474,6 +1481,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/pmu-victory-bridges.json | { | 2026-12-11 |
 | studio/pmu-victory-prep.md | Tom's two shared animations: prep record (2026-12-10, builds pickmeup1b) | 2026-12-10 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
+| studio/polish/backup_lamby_snuggle_tuck-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/polish/backup_lamby_snuggle_tuck.json | { | 2026-12-11 |
+| studio/polish/backup_lamby_snuggle_tuck.md | Polish log: backup_lamby_snuggle_tuck | 2026-12-11 |
 | studio/polish/cartridge_blow-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/cartridge_blow.json | { | 2026-12-11 |
 | studio/polish/cartridge_blow.md | Polish log: cartridge_blow | 2026-12-11 |
@@ -1623,6 +1633,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-11 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |
+| studio/tte-bridge-strips/tte-bridge1-stand-A-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-bridge-strips/tte-bridge2-leap-B-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-bridge-strips/tte-bridge3-curtsy-C-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-bridge-strips/tte-bridge4-standing-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/tte-bridges.json | { | 2026-12-11 |
+| studio/tte-keyframes-prep.md | Grace Triple-Threat Encore Finale (tte) keyframes: prep record (2026-12-11, paused) | 2026-12-11 |
+| studio/tte-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/tts-bridges-contact.png | �PNG | 2026-12-11 |
 | studio/tts-bridges-plan.md | Three-Tier Showstopper Cake bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfttsx2); no matte ye | 2026-12-10 |
 | studio/tts-bridges.json | { | 2026-12-11 |

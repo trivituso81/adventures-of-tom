@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamby_floor_is_lava",
- "rev": 4,
+ "rev": 6,
  "live": {
   "timing": {
    "budget": 7.0,
@@ -264,6 +264,7 @@
       "asset": "rose/floorlava-splash",
       "on": "each_target_feet",
       "scale": "target",
+      "tboost": 1.7,
       "dy": -22,
       "hold": 1.0,
       "fade": 0.3
@@ -315,7 +316,9 @@
       "do": "glow",
       "on": "self",
       "color": "#ffe08a",
-      "dur": 0.8
+      "dur": 0.8,
+      "under": true,
+      "alpha": 0.45
      },
      {
       "at": 5.3,
@@ -351,6 +354,18 @@
   },
   {
    "rev": 4,
+   "at": "2026-12-11T19:55:00Z",
+   "by": "claude",
+   "what": "rosekf16: The Floor Is Lava! (Skill 3, 7.0 s) on Tom's keyframe bridges fil1 (19 pictures) and fil2 (22) and the stills fil-A, fil-Aopen, fil-B, with the lava floor, cushion and splash drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.5 s, the floor turns to lava at 1.0 s, the cushion at 2.4 s, the hop 2.6 to 3.0 onto the cushion, the splash and the hit at 3.4 s, the cushion glows 3.6 to 4.4, the hop back 5.2 to 5.6, bridge 1 backward 6.4 to 7.0). The spoken line is not baked."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T19:55:00Z",
+   "by": "claude",
+   "what": "rosekf16: The Floor Is Lava! (Skill 3, 7.0 s) on Tom's keyframe bridges fil1 (19 pictures) and fil2 (22) and the stills fil-A, fil-Aopen, fil-B, with the lava floor, cushion and splash drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.5 s, the floor turns to lava at 1.0 s, the cushion at 2.4 s, the hop 2.6 to 3.0 onto the cushion, the splash and the hit at 3.4 s, the cushion glows 3.6 to 4.4, the hop back 5.2 to 5.6, bridge 1 backward 6.4 to 7.0). The spoken line is not baked."
+  },
+  {
+   "rev": 6,
    "at": "2026-12-11T19:55:00Z",
    "by": "claude",
    "what": "rosekf16: The Floor Is Lava! (Skill 3, 7.0 s) on Tom's keyframe bridges fil1 (19 pictures) and fil2 (22) and the stills fil-A, fil-Aopen, fil-B, with the lava floor, cushion and splash drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.5 s, the floor turns to lava at 1.0 s, the cushion at 2.4 s, the hop 2.6 to 3.0 onto the cushion, the splash and the hit at 3.4 s, the cushion glows 3.6 to 4.4, the hop back 5.2 to 5.6, bridge 1 backward 6.4 to 7.0). The spoken line is not baked."

@@ -101,6 +101,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
     if os.environ.get('KC_GUARD'): await pg.evaluate('()=>{window.__GUARD=true}')
     if os.environ.get('KC_PEP'): await pg.evaluate('(q)=>{window.__PEP=Object.fromEntries(q.split(",").map(x=>{const [a,b]=x.split(":");return [a,+b];}))}', os.environ['KC_PEP'])
     if os.environ.get('KC_FOEBUFF'): await pg.evaluate('(q)=>{window.__FOEBUFF=q}', os.environ['KC_FOEBUFF'])
+    if os.environ.get('KC_OVERPEP'): await pg.evaluate("() => { window.b3FirstTurn = function(u) { const f = B3.cfg.first; if (!f || f.kind !== 'move' || u.id !== f.owner) return false; B3.cfg.first = null; const F = B3.F, S = B3_SKILLS[f.move]; if (!S || !S.overpep) return false; if (!(u.overpep || []).includes(S.id)) u.overpep = (u.overpep || []).concat([S.id]); const D = b3OverDerive(S), O = b3Options(F, u, D).find(o => !o.no); if (!O) return false; const c = b3Cost(F, u, D, O); if (u.pep < c) u.pep = Math.min(B3_RULES.pep.max, c); b3Say(u.name + ' opens with ' + S.name + ' (Overpep).'); return b3Commit(S.id + '~op', O.key); }; }")   # filfix1: KC_OVERPEP=1 plays the Skill Overpepped (a row move widens to every monster), as the game's Overpep button does
     if os.environ.get('KC_QUIRKS'): await pg.evaluate('(q)=>{window.__QUIRKS=q}', os.environ['KC_QUIRKS'].split(','))
     st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec, bool(later)])
     if st.get('error'): await ctx.close(); return {'error': st['error']}

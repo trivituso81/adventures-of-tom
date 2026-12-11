@@ -5,6 +5,7 @@
   F2 the engine's own play (B3BENCH.golden): one hit at 3.4 s, the lava, cushion and splash pops, the foe hop and buzz, glow, status, the line said at 0.5 s; no fault
   F3 the five clips and three stage pictures are loaded in the game
   F4 the line is Rose's in data/lines.js and played by the say step; no voice is baked for it
+  F2b (filfix1) the gold glow is under and soft, the splash has a tboost, lava follows the targets; the move is a one-row hit (target foe_row) and Overpep widens it to all monsters
   F5 index.html loads the five clips and the three stage scripts; the Nerds Toss file is not this move
 Usage (repo root): python3 -I tools/movebench/fil_test.py. Prints FAILS: [] when all pass."""
 import os, sys, json
@@ -55,6 +56,13 @@ check('F2 the lava floor pops at 1.0 s with a whoosh', near('pop', 1.0) and near
 check('F2 the cushion pops at 2.4 s with a pickup', near('pop', 2.4) and near('sfx', 2.4, 'pickup'), SS)
 check('F2 Rose is lifted at 2.86 s and set down at 5.3 s', near('stepout', 2.86) and near('stepout', 5.3), SS)
 check('F2 at 3.4 s: splash pop, stun, shake, glow, foe hop and buzz', all(near(x, 3.4) for x in ('pop', 'shake', 'glow', 'foe', 'hop')) and near('sfx', 3.4, 'stun'), SS)
+G = [x for x in A['stage']['steps'] if x.get('do') == 'glow' and x.get('on') == 'self']
+check('F2 filfix1: the gold shield glow is in the back layer (under) and soft (alpha at most 0.5)', len(G) == 1 and G[0].get('under') is True and .05 <= G[0].get('alpha', 1) <= .5, G)
+SP = [x for x in A['stage']['steps'] if x.get('id') == 'splash']
+check('F2 filfix1: the splash grows more on a big target (tboost)', len(SP) == 1 and SP[0].get('tboost', 1) > 1, SP)
+check('F2 filfix1: the lava is drawn under every target the move hits (each_target_feet), so a one-row hit shows lava only on that row', all(x.get('on') == 'each_target_feet' for x in A['stage']['steps'] if x.get('do') == 'pop' and x.get('asset') in ('rose/floorlava-lava', 'rose/floorlava-splash')))
+kit = open(os.path.join(ROOT, 'data', 'b3-kit-rose.js'), encoding='utf-8').read(); ovr = open(os.path.join(ROOT, 'data', 'b3-overpep.js'), encoding='utf-8').read()
+check('F2 filfix1: the move is a one-row hit (target foe_row) and its Overpep row widens it to all monsters', "B3_SKILLS.lamby_floor_is_lava={" in kit and "target:'foe_row'" in kit.split("B3_SKILLS.lamby_floor_is_lava={")[1].split('\n')[1] and "ov('lamby_floor_is_lava'" in ovr and 'ALL' in [l for l in ovr.split('\n') if "ov('lamby_floor_is_lava'" in l][0])
 check('F2 the status shows at the hit and the gold glow at 3.6 s', near('status', 3.45) and near('glow', 3.6), SS)
 check('F2 the line is said at 0.5 s', near('say', 0.5), SS)
 check('F2 no fault in the play', not g.get('faults'), g.get('faults'))

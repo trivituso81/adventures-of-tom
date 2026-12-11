@@ -142,7 +142,9 @@ def check_stage(st,path,C,E,W):
             if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the stage actions'%(q,s.get('do')))
             if 'sit' in s and not (s['sit'] is True and s.get('do') in ('fly','pop')): E.append(q+'.sit: true on a fly or pop step stands the picture on its end point by its foot (bait2)')
             if 'while_ghost' in s and not (s['while_ghost'] is True and s.get('do')=='pop'): E.append(q+'.while_ghost: true on a pop step keeps it up while the mover is see-through (bait2)')
-            if 'under' in s and not (s['under'] is True and s.get('do') in ('fly','drop','cross','pop')): E.append(q+'.under: true on a fly, drop, cross or pop step draws the thing behind the people (polishloop7c)')
+            if 'under' in s and not (s['under'] is True and s.get('do') in ('fly','drop','cross','pop','glow')): E.append(q+'.under: true on a fly, drop, cross, pop or glow step draws the thing behind the people (polishloop7c, filfix1)')
+            if s.get('do')=='glow' and 'alpha' in s and not (s.get('under') is True and isnum(s['alpha']) and .05<=s['alpha']<=.55): E.append(q+'.alpha: 0.05 to 0.55, on a glow step with under: true (filfix1)')
+            if s.get('do')=='pop' and 'tboost' in s and not (s.get('scale')=='target' and isnum(s['tboost']) and 1<=s['tboost']<=3): E.append(q+'.tboost: 1 to 3, on a pop step with scale target (filfix1)')
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k=='ms' and s.get('do') in ('hug','whoopee'): continue   # whoopee1: the ms of a hug or whoopee callout is how long the pill stays (checked below)
