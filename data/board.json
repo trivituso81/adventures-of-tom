@@ -22661,7 +22661,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-olivia-1",
-   "next": "Paste the prompt into a new chat in the Project (Opus 5.5, high). It writes claude/studio/olivia-keyframe-brief.md and art/raw/stage/studio-olivia-idle-grey.png, the same way as TNB's (tnbbrief1). Nothing paid.",
+   "next": "Made. The brief and her grey anchor are on main; Tom makes keyframes on t-keyframes-olivia. Nothing paid.",
    "prompt": {
     "what": "Writes Olivia's keyframe brief for her moves that still need making and makes her grey anchor picture. Spends nothing.",
     "before": [
@@ -22679,8 +22679,13 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Done by oliviabrief1: claude/studio/olivia-keyframe-brief.md and art/raw/stage/studio-olivia-idle-grey.png (feet row 1097, 764 px tall) are on main. None of her 18 moves is kept (her own videos are standard poses only), so all 18 are briefed: 66 keyframes, 39 prop pictures, 62 paid bridges, about $12.40. Nothing paid."
     }
-   ]
+   ],
+   "after": "t-keyframes-olivia"
   },
   {
    "id": "b-board-deedeebrief",
@@ -23880,6 +23885,57 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-keyframes-olivia",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-olivia-1",
+   "title": "Make Olivia's keyframes, one move at a time",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-oliviakf1"
+   ],
+   "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/olivia-keyframe-brief.md (the file Olivia keyframe brief.md), attaching Olivia's anchor art/raw/stage/studio-olivia-idle-grey.png. Zip that move's approved pictures and attach the zip in a Claude chat with the words Keyframes for hmq attached (use that move's code). Start with Hot-Mic Question (hmq), the Basic of News Anchor, the Vibe she starts with. That starts c-oliviakf1.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by oliviabrief1: the brief and the anchor are on main. All 18 moves are briefed (none kept): News Anchor hmq, otq, csl, ifc, tsr, lbx; Working Mom bws, cbl, dbd, lnt, jbb, mgk; Rope Champ rsr, btb, cdu, jts, drp, rcf."
+    }
+   ]
+  },
+  {
+   "id": "c-oliviakf1",
+   "tag": "oliviakf1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Olivia: prep her keyframes, quote and make the bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-olivia-1",
+   "next": "Waits for Tom's first zip (t-keyframes-olivia). Then prep that move free, write its bridges JSON and a priced plan, and stop for his Go.",
+   "prompt": {
+    "what": "Takes one Olivia move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
+    "before": [
+     "Attach the zip of that move's keyframes and props (named as in the brief) to the chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in Grace's prep scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Keyframes for one of Olivia's moves are attached as a zip (card c-oliviakf1, brief claude/studio/olivia-keyframe-brief.md, anchor art/raw/stage/studio-olivia-idle-grey.png: feet row 1097, feet x-centre 358.5, 764 px tall; her own videos are 720 px wide like the anchor, so a bridge joins her idle or run video at the same x). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/nsp-keyframes-prep.md with tools/polish/nsp_prep.py (the pattern to copy for an olivia prep script). Your first push is the commit board: start c-oliviakf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for crouches, lunges and wide stances; a pose on the longboard aligns by the wheels' lowest row; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-olivia-idle-grey.png --feet 1097 on each figure, look at the set, commit to the Vibe's folder in the brief (art/raw/keyframes/olivia-news-anchor, olivia-working-mom or olivia-rope-champ), and write a keyframes-prep record in claude/studio/ named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right; bridges the brief plays backward or reuses from another move are not paid for) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update Olivia's ledger rows in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (oliviakf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo). Note: rcf reuses cdu-A, cdu-Aopen, cdu-B and cdu's first two bridges, so make and prep cdu before rcf; lnt and mgk use game-drawn cameos of Lachlan and Michael (prop pictures), never a person in a keyframe."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by oliviabrief1; waits on Tom's first zip (t-keyframes-olivia)."
+    }
+   ]
   }
  ],
  "sessions": [
