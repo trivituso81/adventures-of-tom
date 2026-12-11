@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:zone_one_blockade",
- "rev": 8,
+ "rev": 9,
  "live": {
   "body": {
    "clip": "tom_idle",
@@ -192,35 +192,87 @@
    }
   },
   "assembly": {
-   "assembling": true,
+   "assembling": false,
    "budget": 4.75,
    "parts": [
     {
-     "id": "stand",
-     "clip": "tom_idle",
-     "budget": 4.0,
+     "id": "up",
+     "clip": "tom_bb_shrugup",
+     "budget": 0.625,
      "at": "home",
-     "pad": 0.25,
-     "marks": {
-      "go": {
-       "f": 0
-      }
-     },
+     "pad": 0,
+     "speed": 1.0,
+     "action": "Idle to the sheepish shrug: shoulders up, palms turned up at his hips, brows pinched, a guilty lopsided smile (the passed shrug clip, frames 0 to 14)."
+    },
+    {
+     "id": "beat",
+     "clip": "tom_bb_shrug",
+     "budget": 0.425,
+     "at": "home",
+     "pad": 0,
      "cut": {
-      "n": 301,
+      "n": 2,
       "lo": 0,
-      "hi": 51,
+      "hi": 0,
       "parts": [
        {
         "from": 0,
-        "to": 300,
+        "to": 0,
         "speed": 1,
-        "hold": 0
+        "hold": 20
        }
       ]
      },
-     "action": "Stand-in until the shrug is made: he stands at his spot in his idle while the bags fall on his words.",
-     "speed": 0.875
+     "speed": 2.075,
+     "action": "The shrug held, mouth closed, for the beat before the line."
+    },
+    {
+     "id": "talk",
+     "clip": "tom_bb_shrug",
+     "budget": 1.6,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|I may have overpacked.",
+      "sec": 1.6,
+      "hold": 1.6,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true
+     },
+     "action": "The shrug held: I may have overpacked. on the mouth swap, a bag drops on each word, ending closed at 2.65 s."
+    },
+    {
+     "id": "hold",
+     "clip": "tom_bb_shrug",
+     "budget": 0.75,
+     "at": "home",
+     "pad": 0,
+     "cut": {
+      "n": 2,
+      "lo": 0,
+      "hi": 0,
+      "parts": [
+       {
+        "from": 0,
+        "to": 0,
+        "speed": 1,
+        "hold": 20
+       }
+      ]
+     },
+     "speed": 1.176,
+     "action": "The shrug held, mouth closed, while the wall stands and he winces at it."
+    },
+    {
+     "id": "down",
+     "clip": "tom_bb_shrugup",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0.05,
+     "speed": 0.78125,
+     "reverse": true,
+     "action": "Shrug down: the up clip played backward to his standing pose, a guilty little look at the wall."
     }
    ],
    "timing": {
@@ -543,6 +595,12 @@
    "at": "2026-12-05T19:45:00-08:00",
    "by": "claude",
    "what": "polishloop4 (round 2 L11, L13 of the counter, rule E36): the counter draws its own thump: spark false on its then (no code ball, no square burst, no white flash), and the knock, shake, thud and a painted burst wait 0.3 s for the thrown bag to land (an also step may now wait `after` seconds)."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-10T19:50:00-08:00",
+   "by": "claude",
+   "what": "bbshrug1 (card t-polish5-fix): the idle stand-in is replaced by the shrug: up (tom_bb_shrugup, 0.625 s), a closed beat, the line on the two-picture mouth swap (tom_bb_shrug, 1.6 s from 1.05 s), the shrug held to 3.4 s, then the up clip played backward (0.8 s). Bria cut-out $0.23."
   }
  ]
 }

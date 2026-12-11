@@ -624,6 +624,12 @@
    "minutes": 1
   },
   {
+   "id": "movebench_baggage_blockade_test",
+   "cmd": "python3 -I tools/movebench/baggage_blockade_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
    "id": "movebench_proofing_drawer_warmth_test",
    "cmd": "python3 -I tools/movebench/proofing_drawer_warmth_test.py",
    "group": "g2",

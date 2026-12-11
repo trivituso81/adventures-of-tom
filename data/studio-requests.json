@@ -885,18 +885,6 @@
      "est": 0.04,
      "max": 0.04,
      "aspect": "3:2"
-    },
-    {
-     "n": 24,
-     "step": "matte",
-     "name": "studio-tom-bb-shrugup-matte",
-     "rev": 1,
-     "source": {
-      "job": 15
-     },
-     "secs": 1.625,
-     "est": 0.23,
-     "max": 0.33
     }
    ]
   },

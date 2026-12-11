@@ -12884,12 +12884,11 @@
    "col": "prog",
    "theme": "Battle Animations",
    "ask": "setup",
-   "title": "Frequent Flier: 3 pictures and 1 cut-out (about $0.35)",
-   "next": "Tap 'Make the pictures (3 pictures)' and confirm, then tap 'Cut out the clips (1 clip)' and confirm (about $0.35 together, at most $0.45). Do not press I did this: the card closes by itself when everything is made. Then c-polishloop5 checks the pictures and writes the four clips again on one more card.\n\nA fresh critic scored the six clips: the shrug (7) and the staircase (7) pass. Four missed on one thing each, all caused by a picture, not the motion:\n\n| Clip | Score | What went wrong | The one change |\n|---|---|---|---|\n| You lifting the microphone | 4 | the microphone appears out of nothing at your hip and bends while it rises | a picture with the microphone already in your hand at your side |\n| The car arriving | 4 | its paint turns from smooth to sketchy and the TOM card pops in, because the far and side pictures are in two styles | a far picture made from the side picture, same style and card |\n| The rear door opening | 5 | the door turns bronze before it swings | the open door repainted black (done free) |\n| You getting out of the car | 6 | you fade in out of the empty seat | a picture of you sitting inside, behind the open door |\n\nThe cut-out is the shrug clip (Baggage Blockade), which passed.",
+   "title": "Frequent Flier: 3 pictures (about $0.12)",
+   "next": "Tap 'Make the pictures (3 pictures)' and confirm (about $0.12). Do not press I did this: the card closes by itself when the pictures are made. Then c-polishloop5 checks the pictures and writes the four clips again on one more card.\n\nDone already (12-10, session of this card): the shrug clip was cut out (one Bria run, $0.23, booked to Baggage Blockade), baked and wired. Baggage Blockade no longer plays an idle stand-in: Tom shrugs up, says I may have overpacked. on the mouth swap, holds, and shrugs down. Nothing left for you on that move.\n\nA fresh critic scored the six clips: the shrug (7) and the staircase (7) pass. Four missed on one thing each, all caused by a picture, not the motion:\n\n| Clip | Score | What went wrong | The one change |\n|---|---|---|---|\n| You lifting the microphone | 4 | the microphone appears out of nothing at your hip and bends while it rises | a picture with the microphone already in your hand at your side |\n| The car arriving | 4 | its paint turns from smooth to sketchy and the TOM card pops in, because the far and side pictures are in two styles | a far picture made from the side picture, same style and card |\n| The rear door opening | 5 | the door turns bronze before it swings | the open door repainted black (done free) |\n| You getting out of the car | 6 | you fade in out of the empty seat | a picture of you sitting inside, behind the open door |",
    "steps": [
     "Open this card and tap 'Make the pictures (3 pictures)', then again within 4 seconds to confirm.",
-    "Tap 'Cut out the clips (1 clip)', then again within 4 seconds to confirm.",
-    "Nothing more (no I did this). The card closes by itself when both are made."
+    "Nothing more (no I did this). The card closes by itself when the pictures are made."
    ],
    "blocks": [
     "c-polishloop5"
@@ -12899,10 +12898,9 @@
    "studio": {
     "batch": "batch-02",
     "steps": [
-     "pictures",
-     "matte"
+     "pictures"
     ],
-    "cap": 0.5,
+    "cap": 0.2,
     "done_when_made": true,
     "want": false
    },
@@ -12914,6 +12912,10 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "bbshrug1: the shrug cut-out (job 24) was run once through the fal connector (Bria, 1.625 s at $0.14 a second, $0.23 booked to zone_one_blockade, total for the move $0.23), clean alpha on six sampled frames, baked (tom_bb_shrugup 15 pictures, tom_bb_shrug 2 pictures with the mouth swap) and wired into Baggage Blockade in place of the idle stand-in; job 24 is removed from batch 2 so the card's button cannot pay for it again. Recorded at 951 x 648 in the big and trio fights. The card now holds only the 3 pictures (jobs 21 to 23, about $0.12)."
     }
    ],
    "chat": {

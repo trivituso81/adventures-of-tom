@@ -1001,6 +1001,14 @@
    "what": "bridge smb1b A0 to A, seed 1, one pass (req 01a26324-1942-7df2-9782-972305e2afc9)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T03:34Z",
+   "move": "zone_one_blockade",
+   "usd": 0.23,
+   "what": "Bria cut-out of the shrug clip bb-shrugup (job 24, t-polish5-fix), fal connector, 1.625 s at $0.14 a second",
+   "endpoint": "bria-matte",
+   "n": 1
   }
  ]
 }
