@@ -25317,7 +25317,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose's first pass is made (stdanim2b): 13 of 14 clips pass and are matted, levelup is held (both fists go above her head). Spend $5.07, idle reused. Waits on Tom's pick on t-stdanim-rose-review: bake and wire the 13, and whether to retry levelup once. Tom's own 10 keyframes (t-stdanim-keys) are still not uploaded.",
+   "next": "Rose's standard states are baked and wired (stdanim2c): hit, dodge, ko, guard, guardidle, run, give, cast, levelup, victory; tired and runstart are baked but not wired (no low-health or run-start state yet). Rose total $5.41. Left: Tom's own 10 keyframes (t-stdanim-keys) are still not uploaded, then the same 13 clips for each of them; the old rose-hit, dodge, ko, guard, guardidle, run, give, cast and levelup clip files can be purged once wangen-jobs.json and guide-anims.json stop naming them.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25350,9 +25350,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim2b: Rose's standard clips made once: 13 of 14 pass and are matted, levelup held, idle reused, $5.07 spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim2c: Rose's 13 standard clips and a passing levelup retry baked and wired into Battle 3, ko seat lowered onto the floor, Rose off the victory waiting list, $5.41 spent in all. Tom (00:55): 'Run ONE retry of Rose's levelup clip ... Bake and wire all 13 passing matted clips'."
     }
    ],
-   "after": "t-stdanim-rose-review"
+   "after": "t-stdanim-rose-watch"
   },
   {
    "id": "t-lwh-qa2",
@@ -25989,6 +25993,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-rose-watch",
+   "title": "Look at Rose's new battle states on your phone",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "thread": "std-shared",
+   "next": "Reload the game on your phone. Open Admin > Battle Lab > Solo > Rose and fight the Big One. Watch her: get hit, dodge, guard (hold it up, then drop it), get knocked out (she should sit on her shadow, not float), win (victory), level up, and run. Judge by eye that they look like Rose and flow from her idle. Report anything off with the REPORT tab.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by stdanim2c (card c-stdanim2): the look-and-feel check for Rose's new standard states; every yes or no fact was tested by the session."
+    }
+   ]
   }
  ],
  "sessions": [

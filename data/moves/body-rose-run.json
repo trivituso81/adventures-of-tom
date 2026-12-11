@@ -1,10 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:run",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
-   "clip": "rose_run"
+   "clip": "rose_std_run"
   }
  },
  "draft": null,
@@ -39,6 +39,12 @@
    "at": "2026-12-05T05:18:54Z",
    "by": "claude",
    "what": "body:rose:run: video rose_run from the Battle Guide"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T09:30:00Z",
+   "by": "claude",
+   "what": "stdanim2c (card c-stdanim2): Rose's new standard clip rose_std_run (run loop (runab, runba)), H3 Max from her keyframes, Bria cut-out"
   }
  ]
 }

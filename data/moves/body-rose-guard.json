@@ -1,10 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:guard",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
-   "clip": "rose_guard"
+   "clip": "rose_std_guard"
   }
  },
  "draft": null,
@@ -39,6 +39,12 @@
    "at": "2026-12-05T02:45:53Z",
    "by": "claude",
    "what": "body:rose:guard: video rose_guard from the Battle Guide"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T09:30:00Z",
+   "by": "claude",
+   "what": "stdanim2c (card c-stdanim2): Rose's new standard clip rose_std_guard (guard rise, held, lowering), H3 Max from her keyframes, Bria cut-out"
   }
  ]
 }

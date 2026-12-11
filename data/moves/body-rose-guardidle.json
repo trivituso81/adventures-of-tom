@@ -1,10 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:guardidle",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
-   "clip": "rose_guardidle"
+   "clip": "rose_std_guardidle"
   }
  },
  "draft": null,
@@ -15,6 +15,12 @@
    "at": "2026-12-05T10:00:00Z",
    "by": "claude",
    "what": "body:rose:guardidle: the animator's guard idle loop, played after the guard rise while the guard stays up"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-11T09:30:00Z",
+   "by": "claude",
+   "what": "stdanim2c (card c-stdanim2): Rose's new standard clip rose_std_guardidle (guard idle loop), H3 Max from her keyframes, Bria cut-out"
   }
  ]
 }
