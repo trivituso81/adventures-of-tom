@@ -24886,7 +24886,7 @@
    "id": "c-rosekf4",
    "tag": "rosekf4",
    "lane": "claude",
-   "col": "done",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -24894,7 +24894,7 @@
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
-   "next": "lwh keyframes are prepped and checked (rosekf4) and the 3 bridges are quoted at $0.2208. Nothing is run: lwh-C holds the lollipop in the other hand than A and B. After Tom's answer on t-lwh-go: run the 3 bridges once each (or after a remade lwh-C), then stop for his QA.",
+   "next": "Three lwh bridges run once each (rosekf4a, $0.2208). Waits on Tom's QA (t-lwh-qa1). Then: Bria matte on the passed bridges (quote first), bake and wire Battle 3 (timeline in claude/studio/lwh-bridges-plan.md), Battle Lab SOLO test.",
    "history": [
     {
      "d": "2026-12-10",
@@ -24911,28 +24911,33 @@
     {
      "d": "2026-12-10",
      "t": "Shipped as rosekf4: Rose's Lollipop Whack keyframes prepped and three bridges priced, nothing spent"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as rosekf4a: Tom remade A and B (far hand), 3 bridges run once each, $0.2208, flags on bridges 1 and 3, waits for his QA."
     }
    ],
    "chat": {
     "url": "this conversation",
     "opening": "\"WORK ORDER: Rose Keyframe & Bridge Production for Lollipop Whack (lwh)\""
    },
-   "after": "t-lwh-go",
+   "after": "t-lwh-qa1",
    "prompt": {
-    "what": "Runs the three paid lwh bridges once each after Tom's answer, checks them by frame and stops for his QA.",
+    "what": "After Tom's QA: remakes any failed bridge, mattes the passed ones with Bria, bakes and wires Lollipop Whack in Battle 3 and runs the Battle Lab SOLO test.",
     "before": [
-     "Answer card t-lwh-go first (remake lwh-C and lwh-Copen, or accept C as is)."
+     "Answer card t-lwh-qa1 first (which bridges pass)."
     ],
-    "model": "Claude Sonnet 5.5 (row B: prompts are written, checks catch mistakes)",
+    "model": "Claude Sonnet 5.5 (row B: steps are written, tests catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "GO on lwh bridges, up to $0.30 (card c-rosekf4). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal), claude/studio/lwh-bridges-plan.md and claude/studio/lwh-bridges.json, and the card t-lwh-go for Tom's answer on lwh-C. Your first push is the commit board: start c-rosekf4. If Tom remade lwh-C, prep it with tools/polish/lwh_prep.py and use the near-arm wording in the json risk note for bridge 3. Run the three paid bridges once each on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off, first and last frame locked, the exact inputs in the json, no retry and no second seed), log each with python3 tools/polish/spend.py add lamb_tuck_ankle_tackle 0.0736 \"bridge lwh1\" (lwh2, lwh3) --endpoint minimax/h3-max/image-to-video --n 1, extract frames and look at them yourself (first and last frames match the pictures, one lollipop, feet planted), then stop for Tom's QA with a contact sheet. Quote Bria and wait for his OK. Update the ledger and CHANGES (rosekf4a), then python3 tools/ship.py rosekf4a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Bridges pass or remake as Tom says on card t-lwh-qa1 (card c-rosekf4). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal, The polish loop), claude/studio/lwh-bridges-plan.md, claude/studio/lwh-bridges.json and claude/studio/phc-bridges-plan.md and tools/polish/phc_bake.py and phc_wire.py as the worked example. Your first push is the commit board: start c-rosekf4. Remake only the bridges Tom failed, once each, with the smallest change, log each with python3 tools/polish/spend.py add lamb_tuck_ankle_tackle 0.0736 \"bridge lwh<n> t2\" --endpoint minimax/h3-max/image-to-video --n 1. Quote Bria and run it on the passed clips only within Tom's cap, log it, bake and wire Lollipop Whack from the timeline in the plan (data/moves, the rose-sugarburst.png impacts at 1.9 s and 2.7 s, the Rose slide 1.3 to 1.6 s and 3.4 to 3.9 s, the words LOLLIPOP WHACK! from 2.7 s, the held poses and the C and Copen mouth swap 2.7 to 3.4 s; the spoken line stays a draft until Tom approves it), run the tests the phc session ran and record at 951 x 648, then write CHANGES (rosekf4b) and python3 tools/ship.py rosekf4b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "done": "2026-12-10"
+   "done": "2026-12-10",
+   "waiting_on": "tom"
   },
   {
    "id": "t-lwh-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "anim-rose-1",
@@ -24955,9 +24960,15 @@
     {
      "d": "2026-12-10",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 23:28): Remade lwh-A and lwh-B attached, GO on lwh bridges, up to $0.30. Done by rosekf4a."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "answer": "Tom (12-10 23:28): remade lwh-A and lwh-B so the far hand holds the lollipop; keep lwh-C and lwh-Copen; GO on lwh bridges, up to $0.30.",
+   "done": "2026-12-10"
   },
   {
    "id": "t-keyframes-boppy",
@@ -25109,6 +25120,27 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-lwh-qa1",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's three Lollipop Whack bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf4"
+   ],
+   "next": "Costs nothing. Open claude/studio/lwh-bridges-t1-sheet.jpg (row 1 bridge 1, row 2 bridge 2, row 3 bridge 3) and the videos art/raw/clips/lwh-bridge1-stand-A-t1.mp4, lwh-bridge2-A-B-t1.mp4 and lwh-bridge3-A-C-t1.mp4 on the repo. My flags: bridge 1 closes her eyes for about 5 frames; bridge 3 hides the lollipop behind her head mid swing and lifts her back foot; lwh-A's lollipop is paler than in B and C. Reply in a new chat in this Project with which bridges pass, for example: Bridges 2 and 3 pass, remake 1, or: all pass, GO on Bria up to $0.45. A remake costs $0.0736 a bridge and I will quote it first. This unblocks c-rosekf4.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosekf4a: the three bridges are run, $0.2208 spent."
+    }
+   ]
   }
  ],
  "sessions": [

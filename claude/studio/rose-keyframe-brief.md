@@ -207,15 +207,15 @@ Rose pulls a giant swirl lollipop out from behind her back, gives it one big lic
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
-| lwh-A | Standing | Ear-side hand holds a giant swirl lollipop by the bottom of its stick at chest height, the round rainbow swirl candy a little bigger than her face, turned toward the viewer (the one held prop, held the same way in every keyframe); nose-side hand loose at her side | Sly grin with closed lips, brows up a little, eyes open on the monster | Closed |
-| lwh-B | The lick: standing, chin up | Ear-side hand raises the lollipop to her mouth with the swirl against her lips; nose-side hand loose at her side | Eyes open on the monster, her tongue touching the lollipop's candy, a sly look | Closed, tongue on the candy |
-| lwh-C | The whack: leaning toward the monster, front knee bent | Ear-side arm swung forward at shoulder height, the lollipop held out at the end of it by the stick with the swirl toward the monster; nose-side hand on her hip | Fierce and determined: brows down, eyes fixed on the monster | Closed, lips pressed |
+| lwh-A | Standing | Nose-side (far) hand holds a giant swirl lollipop by the bottom of its stick at chest height, the round rainbow swirl candy a little bigger than her face, turned toward the viewer (the one held prop, held the same way in every keyframe); ear-side hand loose at her side | Sly grin with closed lips, brows up a little, eyes open on the monster | Closed |
+| lwh-B | The lick: standing, chin up | Nose-side hand raises the lollipop to her mouth with the swirl against her lips; ear-side hand loose at her side | Eyes open on the monster, her tongue touching the lollipop's candy, a sly look | Closed, tongue on the candy |
+| lwh-C | The whack: leaning toward the monster, front knee bent | Nose-side arm swung forward at shoulder height, the lollipop held out at the end of it by the stick with the swirl toward the monster; ear-side hand on her hip | Fierce and determined: brows down, eyes fixed on the monster | Closed, lips pressed |
 | lwh-Copen | Same as lwh-C | Same | Same | Open, shouting |
 
 | Bridge | The one action | On screen |
 | --- | --- | --- |
-| standing to lwh-A (paid) | The ear-side hand brings the lollipop out from behind her back up to her chest | 0.0 to 0.5 s |
-| lwh-A to lwh-B (paid) | The ear-side hand lifts the lollipop to her mouth and she licks it once | 0.7 to 1.1 s |
+| standing to lwh-A (paid) | The nose-side hand brings the lollipop out from behind her back up to her chest | 0.0 to 0.5 s |
+| lwh-A to lwh-B (paid) | The nose-side hand lifts the lollipop to her mouth and she licks it once | 0.7 to 1.1 s |
 | lwh-A to lwh-B, played backward (free) | The lollipop comes down from her mouth to her chest | 1.3 to 1.6 s |
 | lwh-A to lwh-C (paid) | She leans in and swings the lollipop forward in one whack (first whack lands at 1.9 s) | 1.6 to 1.9 s |
 | lwh-A to lwh-C, played backward (free) | The lollipop swings back to her chest | 2.1 to 2.4 s |
@@ -224,6 +224,8 @@ Rose pulls a giant swirl lollipop out from behind her back, gives it one big lic
 | lwh-A to standing (bridge 1 played backward, free) | The lollipop goes behind her back and her hands come together at her waist | 3.65 to 4.0 s |
 
 The rest of the 4.0 s is held pictures: lwh-A 0.5 to 0.7 s, lwh-B 1.1 to 1.3 s, lwh-C 1.9 to 2.1 s, then lwh-C and lwh-Copen 2.7 to 3.4 s for the line. Three paid bridges; every other bridge is one of those played backward or again. No existing video is reused: the old build used Tom's jol-pull, jol-lick and jol-whack clips, which stay until this build replaces them. No run video is used either, because her hands are not free to run.
+
+Hands (rosekf4a, Tom 12-10 23:28): in every lwh frame the nose-side (far) hand holds the lollipop and the ear-side (near) hand is loose or on her hip; lwh-A and lwh-B were remade to match lwh-C.
 
 Props: none new. **Skip:** the sugar burst already exists (`art/raw/stage/rose-sugarburst.png`); the game pops it on the monster at each whack (1.9 s and 2.7 s, each a short stop, a small shake and a knock-back), with the words LOLLIPOP WHACK! over the monster from 2.7 s. The game slides Rose, still in her pose, from her spot to the monster during the backward bridge at 1.3 to 1.6 s (0.3 s) and slides her home 3.4 to 3.9 s. Staging: the lollipop is the one held prop and is the real object, a little oversized, with strong colours so it reads at her small size; nothing is in front of her mouth while she speaks (the line is on lwh-C, lollipop at arm's length); she whacks the monster's front, so it does not repeat Nerds Toss (a toss) or Chocolate Sharesies (a smack).
 

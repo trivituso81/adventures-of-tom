@@ -7,23 +7,62 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Keyframes prepped and piccheck PASS (rosekf4). Nothing run, nothing spent. Blocked on Tom: lwh-C holds the lollipop in the far hand, A and B in the near hand (see plan).",
- "settings": {"duration": 0.92, "resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 1, "enable_safety_checker": true,
-  "duration_note": "0.92 s is the model's minimum; every window is 0.3 to 0.5 s, so each clip is sped to its window in the game (parts[].speed, free)."},
- "price": {"per_bridge_usd": 0.0736, "basis": "fal estimate_cost, confidence exact (2026-12-10, count 3): 0.92 s x $0.08 per second at 768P", "total_usd": 0.2208, "worst_case_usd": 0.39, "worst_case_basis": "if billed on delivered length (up to 1.62 s each, about $0.13)",
-  "log_each_with": "python3 tools/polish/spend.py add lamb_tuck_ankle_tackle <usd> \"bridge lwh1 ...\" --endpoint minimax/h3-max/image-to-video --n 1"},
- "hands": "Near hand is the one closest to the viewer (Rose faces the viewer's left; her visible ear is on her near side). Far hand is the other. No left or right word is used.",
+ "status": "Keyframes prepped (rosekf4, A and B remade by Tom 12-10 23:28, rosekf4a). All four frames hold the lollipop in the far hand. Bridges 1 to 3 run once each (rosekf4a); waits for Tom's visual QA. Bria not run.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; every window is 0.3 to 0.5 s, so each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, confidence exact (2026-12-10, count 3): 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.2208,
+  "worst_case_usd": 0.39,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, about $0.13)",
+  "log_each_with": "python3 tools/polish/spend.py add lamb_tuck_ankle_tackle <usd> \"bridge lwh1 ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Near hand is the one closest to the viewer, far hand the other (Rose faces the viewer's left). In every lwh frame the far hand holds the lollipop and the near hand is loose or on her hip. No left or right word is used.",
  "bridges": [
-  {"name": "lwh1-stand-A", "window_s": [0.0, 0.5], "first": "art/raw/stage/studio-rose-candy-idle-grey.png", "last": "art/raw/keyframes/rose-candy-crusher/lwh-A.png", "out": "art/raw/clips/lwh-bridge1-stand-A-t1.mp4",
+  {
+   "name": "lwh1-stand-A",
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/lwh-A.png",
+   "out": "art/raw/clips/lwh-bridge1-stand-A-t1.mp4",
    "plays": "once at its window (0.5 s, sped about 1.84x); reversed at 3.65 to 4.0 s (free)",
-   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing upright with both hands clasped in front of her waist. Her hands unclasp and the near arm swings back behind her back, then comes forward again holding a giant rainbow swirl lollipop by its stick and lifts it to chest height, the swirl turned toward the camera. The far hand drops loose to her side. Her head stays level and her lips are closed in a small smile. The motion ends with the near hand holding the lollipop at chest height."},
-  {"name": "lwh2-A-B", "window_s": [0.7, 1.1], "first": "art/raw/keyframes/rose-candy-crusher/lwh-A.png", "last": "art/raw/keyframes/rose-candy-crusher/lwh-B.png", "out": "art/raw/clips/lwh-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing upright with both hands clasped in front of her waist. Her hands unclasp and the far arm swings back behind her back, then comes forward again holding a giant swirl lollipop by its stick and lifts it to chest height, the swirl turned toward the camera. The near hand drops loose to her side. Her head stays level and her lips are closed in a small smile. The motion ends with the far hand holding the lollipop at chest height."
+  },
+  {
+   "name": "lwh2-A-B",
+   "window_s": [
+    0.7,
+    1.1
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/lwh-A.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/lwh-B.png",
+   "out": "art/raw/clips/lwh-bridge2-A-B-t1.mp4",
    "plays": "forward once at 0.7 to 1.1 s (sped about 2.3x); reversed at 1.3 to 1.6 s (free)",
-   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with the near hand holding a giant rainbow swirl lollipop at chest height, the far hand loose at her side. The near hand lifts the lollipop up to her mouth. Her chin tilts up and her tongue touches the candy once. The far hand stays loose at her side. The motion ends with the swirl against her lips, her chin up and her tongue on the candy."},
-  {"name": "lwh3-A-C", "window_s": [1.6, 1.9], "first": "art/raw/keyframes/rose-candy-crusher/lwh-A.png", "last": "art/raw/keyframes/rose-candy-crusher/lwh-C.png", "out": "art/raw/clips/lwh-bridge3-A-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with the far hand holding a giant swirl lollipop at chest height, the near hand loose at her side. The far hand lifts the lollipop up to her mouth. Her chin tilts up and her tongue touches the candy once. The near hand stays loose at her side. The motion ends with the swirl against her lips, her chin up and her tongue on the candy."
+  },
+  {
+   "name": "lwh3-A-C",
+   "window_s": [
+    1.6,
+    1.9
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/lwh-A.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/lwh-C.png",
+   "out": "art/raw/clips/lwh-bridge3-A-C-t1.mp4",
    "plays": "forward at 1.6 to 1.9 s (sped about 3.1x) and again at 2.4 to 2.7 s; reversed at 2.1 to 2.4 s and 3.4 to 3.65 s (free)",
-   "prompt": "Locked camera, flat grey background. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with the near hand holding a giant rainbow swirl lollipop at chest height. She leans forward into a lunge, the front knee bending and the back foot planted. The lollipop swings forward in one arc to the far arm, which ends fully extended forward at shoulder height holding the lollipop by its stick. The near hand lands on her hip. Her brows lower and her lips press closed. The motion ends in the lunge with the far arm extended and the near hand on her hip.",
-   "risk": "The lollipop changes hands inside 0.92 s because lwh-C holds it in the far hand. If lwh-C is redrawn with the near arm extended, replace 'to the far arm, which ends' with 'to the end of the near arm, which ends', 'The near hand lands on her hip' with 'The far hand lands on her hip', and re-quote nothing (price is the same)."}
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with the far hand holding a giant swirl lollipop at chest height, the near hand loose at her side. She leans forward into a lunge, the front knee bending and the back foot planted. The far arm swings the lollipop forward in one arc and ends fully extended at shoulder height, holding the lollipop by its stick. The near hand lands on her hip. Her brows lower and her lips press closed. The motion ends in the lunge with the far arm extended and the near hand on her hip.",
+   "note": "lwh-C and lwh-Copen are the rosekf4 pictures, untouched. lwh-A has a paler pastel lollipop than lwh-B and lwh-C (vivid rainbow): watch for a colour shift in bridges 2 and 3."
+  }
  ],
  "inputs_note": "Each input is the settings above plus prompt, image_url (the first picture uploaded) and end_image_url (the last picture uploaded)."
 }

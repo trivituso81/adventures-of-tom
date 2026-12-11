@@ -1,6 +1,6 @@
 # Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10)
 
-Card c-rosekf4. Rose, Candy Crusher, Basic, 4.0 s. Data and prompts: `claude/studio/lwh-bridges.json`. Keyframes: `claude/studio/lwh-keyframes-prep.md`. Nothing run, nothing spent.
+Card c-rosekf4. Rose, Candy Crusher, Basic, 4.0 s. Data and prompts: `claude/studio/lwh-bridges.json`. Keyframes: `claude/studio/lwh-keyframes-prep.md`. Run once each on 12-10 23:3x (rosekf4a, after Tom's GO), $0.2208 spent, waits for Tom's QA.
 
 Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked, one pass per bridge, 0.92 s each. Every window is shorter, so each clip is sped to its window in the game (free).
 
@@ -32,8 +32,20 @@ Game draws: rose-sugarburst.png on the monster at 1.9 s and 2.7 s (brief stop, s
 | Bria matting of the 3 clips after QA (about $0.13 each, quoted again before it runs) | about $0.39 |
 | Spent on lwh so far | $0.00 |
 
+## Result (rosekf4a, 2026-12-10)
+
+Tom (12-10 23:28) remade lwh-A and lwh-B so the far hand holds the lollipop in A, B and C (lwh-C and lwh-Copen unchanged from rosekf4). piccheck PASS on the new A and B (feet row 1097, x-centre 357.0, shift dy -1). The three bridges ran once each, seed 1, prompt expansion off, 0.92 s, 22 frames, 768 x 1344, $0.2208 logged (lamb_tuck_ankle_tackle total $0.22). Clips: `art/raw/clips/lwh-bridge1-stand-A-t1.mp4`, `lwh-bridge2-A-B-t1.mp4`, `lwh-bridge3-A-C-t1.mp4`. Sheet: `claude/studio/lwh-bridges-t1-sheet.jpg` (8 frames per clip).
+
+| Bridge | First and last frame | What the frames show | My flag |
+| --- | --- | --- | --- |
+| 1 stand to A | Both match the pictures | Hands unclasp, far arm goes behind her, a swirl shows at her back, it comes out and lifts to chest height | Eyes closed and head dipped for about 5 frames (frames 5 to 9, about 0.2 s), the same closed-eyes miss as phc bridges 1 and 4 |
+| 2 A to B | Both match | Lollipop rises to her mouth, one lick, ends with tongue on the candy; one laughing closed-eyes frame at frame 3 | The candy goes from pastel (A) to vivid (B) during the clip; looks smooth |
+| 3 A to C | Both match | Knee lifts, lollipop goes up beside and behind her head, then the arm snaps out to full extension, near hand on hip, ends in the lunge | No hand swap. The lollipop is partly hidden behind her head in frames 6 to 9 and the arm jumps to full extension between frames 9 and 10; her back foot lifts before the lunge (not planted) |
+
+Not retried: the cap leaves $0.078 (one more bridge) but a second seed needs Tom's word.
+
 ## Risks
 
-- **lwh-C holds the lollipop in the other hand.** A and B: near hand. C: far arm extended, near hand on hip. Bridge 3 (and its four free replays, the whole whack) would have to pass the lollipop between hands in 0.92 s. I expect that to miss or show a duplicate lollipop, so I did not spend. Two ways out, my recommendation first: (1) Tom remakes lwh-C and lwh-Copen with the lollipop in the near-hand arm swung forward and the far hand on the hip (the brief already says this), then it goes ahead at the same price; (2) Tom accepts C as is and I run bridge 3 once as written, knowing it is the likely miss.
-- Bridge 1 starts from the clasped-hands anchor, so the lollipop has to appear from behind her back; same risk as phc bridge 1.
-- Everything else is the free staging in the timeline above; Bria and wiring wait for the bridges passing Tom's QA.
+- lwh-A's lollipop is paler and a little smaller than the vivid one in B and C, so bridges 2 and 3 start pastel and end vivid.
+- Bridge 1 starts from the clasped-hands anchor, so the lollipop appears from behind her back inside 0.92 s; it did, but her eyes close while it does.
+- Everything else is the free staging in the timeline above; Bria matting and wiring wait for Tom's QA.

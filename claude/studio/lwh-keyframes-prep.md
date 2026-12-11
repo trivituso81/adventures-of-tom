@@ -14,6 +14,6 @@ Shifts are within the 6 px tolerance. C moves only its feet row, because a lunge
 
 Mouth composite: lwh-Copen was registered to lwh-C on the upper face (dx 0, dy +1, mean difference 3.0) and only the mouth and jaw were pasted onto lwh-C (mask x 262 to 362, y 579 to 638, hard outer edge, 4 px feather inside). Every pixel outside the mask is byte-identical to lwh-C. The raw Copen also differs from C in the eyes and hair (a separate generation); none of that is pasted.
 
-## Problem for Tom
+## Remade A and B (rosekf4a, 2026-12-10 23:28)
 
-The lollipop changes hands. In A and B it is in the near hand (the one nearest the viewer, on the same side as her visible ear). In C it is in the far arm, extended forward, and the near hand is on her hip. The brief says the ear-side arm swings forward in C, so C does not match. Sheet: claude/studio/lwh-keyframes-sheet.jpg.
+Tom remade lwh-A and lwh-B (four attached 1530 x 2720 JPEGs; A and B used, his C and Copen attachments ignored, the rosekf4 C and Copen stay) so the far hand holds the lollipop in all four frames. Prepped with the same script: grey snapped, specks cleared, shift dy -1 each, feet row 1097, x-centre 357.0, shoe span 265 to 449, height 759, piccheck PASS. The first A and B (near-hand lollipop) are replaced. lwh-A's lollipop is paler and smaller than in B and C. Sheet: claude/studio/lwh-keyframes-sheet.jpg.
