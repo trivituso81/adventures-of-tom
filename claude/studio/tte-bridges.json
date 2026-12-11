@@ -7,7 +7,7 @@
  "slot": "capstone",
  "length_s": 10.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "keyframes prepped free 2026-12-11 (piccheck PASS on tte-A, tte-Aopen, tte-B, tte-C, both props). Four bridges quoted at $0.2944 total, $0.00 spent. Waits on t-ttebridge-go (Tom GO before any fal spend). Nothing uploaded or run on fal.",
+ "status": "raw bridges run 2026-12-11: bridges 1, 2 and 4 pass; bridge 3 retried once (prompt-only). Matting not started; waits on the matting GO.",
  "blockers": [],
  "warnings": [
   "tte-A is 762 px tall against the anchor 752 px (10 px taller, from the Gemini picture). Shifts were approved as measured, so the height was not corrected. Bridge 1 ends on tte-A, so it grows the figure by 10 px; say if you want tte-A rescaled.",
@@ -15,7 +15,8 @@
   "The brief names the hem of a t-shirt for tte-C, but the outfit in the pictures is a purple leotard and black shorts with no t-shirt. The prompt puts both hands at the hips, as the picture shows.",
   "The two props are not expected to stand on the feet row, so piccheck reports their feet check as FAIL; their ghost and background checks PASS.",
   "Bridge 4 ends on gpf-idle, the standing anchor itself, so the move returns to its idle picture exactly.",
-  "Price: fal estimate_cost gives $0.0736 per bridge (0.92 s x $0.08 at 768P). get_pricing lists $0.05 per second for the same endpoint; the estimate is the billing formula, so the quote uses $0.08."
+  "Price: fal estimate_cost gives $0.0736 per bridge (0.92 s x $0.08 at 768P). get_pricing lists $0.05 per second for the same endpoint; the estimate is the billing formula, so the quote uses $0.08.",
+  "Bridge 3 was retried once (prompt-only, 2026-12-11) after the first run drifted; the retry is the kept clip. The retry rises out of the lunge around frames 5 to 10 and its knee dip is shallower than tte-C."
  ],
  "settings": {
   "resolution": "768P",
@@ -40,7 +41,7 @@
   "total_usd": 0.2944,
   "source": "fal estimate_cost, exact, 2026-12-11"
  },
- "spent_usd": 0.0,
+ "spent_usd": 0.368,
  "keyframes": {
   "tte-A": "art/raw/keyframes/grace-stage-performer/tte-A.png",
   "tte-Aopen": "art/raw/keyframes/grace-stage-performer/tte-Aopen.png",
@@ -108,8 +109,8 @@
    "first": "art/raw/keyframes/grace-stage-performer/tte-B.png",
    "last": "art/raw/keyframes/grace-stage-performer/tte-C.png",
    "out": "art/raw/clips/tte-bridge3-curtsy-C-t1.mp4",
-   "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts in a deep lunge with both arms flung wide. She draws her back foot in behind her front foot. Both knees dip into a curtsy and her head dips a little. Both hands come down to her hips. Her mouth stays closed. The motion ends held still in that pose.",
-   "plays": "played once at its window; the game speeds it to fit.",
+   "prompt": "Locked static camera on a flat mid-grey background. From a deep lunge with both arms outstretched at shoulder height, the girl smoothly draws her extended back foot in and crosses it neatly behind her front foot while keeping both knees softly bent in a curtsy. Simultaneously, both outstretched arms lower in one direct, steady downward arc from shoulder height to hip height with palms facing down, and her head dips gently forward as she settles completely still into the final curtsy pose. No extra arm waving, no camera motion, no background change.",
+   "plays": "retry 2026-12-11 (prompt-only): request 01a266bb-a7cd-79d2-8f99-0f7485fb77c0; first try (request 01a266b9-6f9b-7a02-9a41-d0f69c962068) replaced, arms wandered.",
    "speed_note": "0.92 s clip into 0.8 s = 1.15x, under 4x",
    "input": {
     "duration": 0.92,
@@ -117,7 +118,7 @@
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts in a deep lunge with both arms flung wide. She draws her back foot in behind her front foot. Both knees dip into a curtsy and her head dips a little. Both hands come down to her hips. Her mouth stays closed. The motion ends held still in that pose."
+    "prompt": "Locked static camera on a flat mid-grey background. From a deep lunge with both arms outstretched at shoulder height, the girl smoothly draws her extended back foot in and crosses it neatly behind her front foot while keeping both knees softly bent in a curtsy. Simultaneously, both outstretched arms lower in one direct, steady downward arc from shoulder height to hip height with palms facing down, and her head dips gently forward as she settles completely still into the final curtsy pose. No extra arm waving, no camera motion, no background change."
    },
    "estimate_usd": 0.0736
   },

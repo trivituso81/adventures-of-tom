@@ -3641,6 +3641,14 @@
    "what": "Triple-Threat bridge 4 (tte-C to gpf-idle), 0.92 s at 768P, one pass",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T20:12Z",
+   "move": "tte",
+   "usd": 0.07,
+   "what": "Triple-Threat bridge 3 retry (prompt-only), 0.92 s at 768P, one pass",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
