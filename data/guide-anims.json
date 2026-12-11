@@ -6191,6 +6191,18 @@
      "price": null
     },
     {
+     "id": "run",
+     "clip": "grace_run",
+     "own": true,
+     "job": "grace-run",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-grace-run-v2.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: RUNNING IN PLACE\nShe runs in place facing left, arms pumping and knees lifting in a steady jogging rhythm, without moving forward or backward from her spot. She keeps the same steady pace for the whole clip, then slows and stops in her starting stance at the very end.",
+     "seconds": 5,
+     "speed": null,
+     "price": 0.5
+    },
+    {
      "id": "stand2",
      "clip": "grace_tte_stand",
      "job": null,

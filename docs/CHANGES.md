@@ -1,3 +1,7 @@
+## lbpfinish3 (2026-12-11): Lamby Bop (Rose, Lamby Lover Basic) finished and locked
+
+Card c-lbpfinish3. Tom (12-11 13:39) passed both lbpfinish2 recordings on t-lbpwatch3: clean approach, contact on the Big Fish and the Mudling, upright lbp-A return glide, clean backward stow. data/moves/move-pocket-pretzel-and-pat.json is marked finished by Tom at rev 9, the ledger row of claude/animation-studio.md, claude/studio/lbp-bridges.json (both copies) and claude/studio/lbp-bake-notes.md are updated, and tools/movebench/lbp_test.py checks the marker (L8). No old clip, job or prompt remained to purge; the spoken line stays unbaked. Move total $0.2963; no spend in this build.
+
 ## lbpfinish2 (2026-12-11): Lamby Bop's glide home stays upright on lbp-A (the backward parts were played forward by the speed cache), waiting on Tom's final sign-off
 
 Card c-lbpfinish2. Tom's note on t-lbpwatch2 (13:23): at 3.4 to 3.8 s Rose snapped back into the lbp-B lunge during the glide home and snapped upright at home. Cause: the engine's `b3cRev` shares the clip's speed cache, so a backward part at exactly its forward part's speed plays forward (bop and back both 2.5x, in and out both 1.584x). Fix, free: tools/polish/lbp_wire.py gives the backward parts a window 0.2 ms shorter (rev 9), and tools/movebench/lbp_test.py L7 checks that back starts on B and ends on A, the glide picture is A, and out plays backward. The engine is not changed (about fifteen other moves have the same pattern; card t-revbug). Re-recorded at 951x648. Notes claude/studio/lbp-bake-notes.md. Spend $0.00.

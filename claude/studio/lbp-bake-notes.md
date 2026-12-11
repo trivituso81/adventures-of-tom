@@ -64,3 +64,7 @@ Round 1: Rose slid 110 px, stopped well short of the monster, and PAT PAT covere
 - PAT PAT sits in the sky above the lake, clear of the faces; the heart arrives on the most hurt member (Grace in the recordings).
 
 Tests: python3 -I tools/movebench/lbp_test.py passes (L1 to L6); fil_test.py, purge_test.py and build_map.js --check still pass; full smoke (below).
+
+## Finished and locked (lbpfinish3, 12-11 13:39)
+
+Tom passed both lbpfinish2 recordings (clean approach, contact on the Big Fish and the Mudling, upright lbp-A return glide, clean backward stow). data/moves/move-pocket-pretzel-and-pat.json is marked finished by tom at rev 9; lbp_test.py L8 checks the marker. Move spend total $0.2963 (the ledger shows $0.30), nothing spent in the finish. The spoken line lamby_bop stays unbaked. Re-running tools/polish/lbp_wire.py raises the rev and so un-finishes the move on purpose.

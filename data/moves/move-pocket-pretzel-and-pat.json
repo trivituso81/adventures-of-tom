@@ -199,7 +199,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 9,
+  "at": "2026-12-11T13:39:00-08:00",
+  "by": "tom",
+  "build": "lbpfinish3"
+ },
  "log": [
   {
    "rev": 1,
@@ -254,6 +259,12 @@
    "at": "2026-12-11T20:30:00Z",
    "by": "claude",
    "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (six parts and two glides, Rose glides to the targeted monster's edge and ground line (rosekf20b): in 0.0 to 0.5, the line from 0.6 s, the glide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the glide home 3.0 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T21:40:00Z",
+   "by": "claude",
+   "what": "lbp approved by Tom 12-11 13:39 (build lbpfinish2, commit 4515d83) at 4.0 s: approach glide, contact on the Big Fish and the Mudling, upright lbp-A return glide and the backward stow all pass; no old body clip, job or prompt is played or kept; the assembly is the move; the spoken line is not baked"
   }
  ]
 }

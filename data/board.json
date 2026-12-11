@@ -34058,12 +34058,12 @@
    "title": "Rose Lamby Bop (lbp): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-rose-1",
    "tag": "lbpfinish3",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Waits on t-lbpwatch3. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/lbp-bridges.json), or apply Tom's free fix note.",
+   "next": "Done by lbpfinish3: Lamby Bop is finished and locked at rev 9 (4.0 s, line unbaked). Spent $0.00. Nothing for Tom.",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Finishes Rose's Lamby Bop (lbp) after Tom's final sign-off, or fixes it with free changes from his note.",
@@ -34082,8 +34082,13 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-lbpfinish3. Tom (13:39): All good on t-lbpwatch3; mark Lamby Bop finished and locked. $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lbpfinish3: move marked finished by Tom at rev 9, ledger and bridges notes updated, lbp_test L8 added. Spend $0.00."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-revbug1",
