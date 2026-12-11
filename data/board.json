@@ -33212,7 +33212,7 @@
   {
    "id": "t-srbwatch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-grace-1",
@@ -33227,15 +33227,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by srbkf3 (card c-srbkf3)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 12:24): \"All good. Release c-srbkf4 to lock Move 4.\" Vibe note: the Stage Performer leotard idle is not wired, track it."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: lock it",
+   "note": "All good. Release c-srbkf4 to lock Move 4 (srb: Showstopper Ringmaster Belt). QA from srb-fight-big-951x648.mp4, srb-fight-trio-951x648.mp4 and srb-fight-beats-sheet.jpg: B1 to B3 mattes, foot alignment, mouth swaps, the 0.55 strength spotlight sweep, hit timing, Dazzled pills and the Pulled Up turn-bar jump all pass. Noted for Vibe-level tracking, does not block the lock: Grace snaps between her default pink-shirt idle and her purple Stage Performer leotard at 0.0 s and 7.5 s because the Stage Performer Vibe idle video is not wired into Battle Lab yet; keep that tracked so all Stage Performer moves start and end in her leotard before the full Vibe reel. Close out c-srbkf4 and confirm the final commit hash here. (chat 12-11 12:24)"
   },
   {
    "id": "c-srbkf4",
    "tag": "srbkf4",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Showstopper Ringmaster Belt (srb): fix notes, lock",
@@ -33257,6 +33263,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by srbkf3 (card c-srbkf3)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 12:24) said All good on t-srbwatch: lock srb, track the Stage Performer leotard idle, confirm the final commit hash in chat. Chat link not in context."
     }
    ]
   },
