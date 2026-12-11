@@ -30538,6 +30538,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf13a: Rose's Backup-Lamby Snuggle Tuck Bria matte quoted at $0.2129, nothing paid, waiting on Tom's GO"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (11:14) GO on t-bst-matte-go, up to $0.22: matte B1, B2, B3 (0-14) and 5 stills; bake with B3 trim and the B2 lamb erase from frame 11; use bst-prop-backuplambysit.png for the flight if rose-backuplamby.png pops; share results and a 951x648 Battle Lab clip before sign-off. Started: this conversation claimed the card. Chat link not in context, url left blank."
     }
    ]
   },
@@ -30596,7 +30600,7 @@
    "title": "Snuggle Tuck: GO on the Bria matte (up to $0.22)",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-rose-1",
    "created": "2026-12-11",
@@ -30614,7 +30618,10 @@
     "A session mattes once each, bakes, erases the lamb from the release frame, trims B3, wires bst, records it and stops for your watch.",
     "Same, but the blanket and sitting-lamb stage objects are left for later.",
     "Nothing is spent. Claude reads your note and changes the plan first."
-   ]
+   ],
+   "answer": "GO: matte all three bridges and the 5 stills, up to $0.22 (Recommended)",
+   "note": "Tom 11:14: GO up to $0.22 (all 3 bridges with B3 trimmed to frames 0-14, all 3 figure stills, both prop stills). Bake: B3 trim frames 0-14; B2 shaded-cream lamb erase from frame 11, checked on every frame 11-17. At the frame-11 handoff compare rose-backuplamby.png with the matted bst-prop-backuplambysit.png; if rose-backuplamby.png visibly pops, use bst-prop-backuplambysit.png for the flight arc (tilted and scaled to match the toss). Share matte and bake results and a Battle Lab QA clip (951x648) before sign-off.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf14",
