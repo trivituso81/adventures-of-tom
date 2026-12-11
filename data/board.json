@@ -22066,7 +22066,7 @@
    "id": "c-rosebrief1",
    "tag": "rosebrief1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Rose keyframe brief and her grey anchor",
@@ -22096,9 +22096,14 @@
     {
      "d": "2026-12-10",
      "t": "Shipped rosebrief1: brief and anchor on main; kept Rose's 12 moves from Tom's own clips; decided no Vibe outfits for Rose, her near hand is the ear-side hand (she wears no wrist mark), one lamb per new Lamby Lover move. New cards t-keyframes-rose and c-rosekf1."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as rosebrief1: Rose's keyframe brief for her moves still to make, and her grey anchor picture"
     }
    ],
-   "after": "t-keyframes-rose"
+   "after": "t-keyframes-rose",
+   "done": "2026-12-10"
   },
   {
    "id": "t-keyframes-rose",
@@ -26185,8 +26190,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "af9eeaeb15018abec8cc68d36e0bb41615d6f33a",
- "synced_at": "2026-12-11T02:51:39+00:00",
+ "synced": "0e99b6f314cc2fb479a36d4d9a0d80d2a1944e09",
+ "synced_at": "2026-12-11T02:55:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
