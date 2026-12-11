@@ -26918,7 +26918,7 @@
    "id": "c-scbkf1",
    "tag": "scbkf1",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Collage Bomb keyframes and bridge quote",
@@ -26926,7 +26926,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Part 1 shipped as scbkf1: six scb pictures prepped free (piccheck PASS on the four figures), mouth-only Copen composite (1,405 px, 0 changed outside), bridge plan and quote written. Nothing spent. Waits on t-scbbridge-go.",
+   "next": "Fixing the scb-A and scb-C swap found by Tom (12-11 08:42) as scbkf1b. Nothing spent. t-scbbridge-go is on hold.",
    "prompt": {
     "what": "Preps Grace's Sticker-Book Collage Bomb (scb, Craft Artist Skill 3, 7.0 s) keyframes and writes the bridge plan with a cost quote; no fal run.",
     "before": [
@@ -26952,13 +26952,16 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as scbkf1: Grace's Sticker-Book Collage Bomb keyframes prepped and four bridges quoted, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: reopened for scbkf1b. Tom (12-11 08:42) found that scb-A and scb-C were swapped in scbkf1."
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "\"i approve repo access for: Extract the attached scb assets to art/raw/keyframes/grace-craft-artist/\""
    },
-   "done": "2026-12-11",
    "after": "t-scbbridge-go"
   },
   {
@@ -26966,10 +26969,10 @@
    "title": "Sticker-Book Bomb: spend $0.32 on 4 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "ask": "decide",
    "thread": "anim-grace-1",
-   "next": "Look at the sheet sent in chat (claude/studio/scb-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/scb-A.png, scb-B.png, scb-C.png, scb-Copen.png, scb-prop-googly.png, scb-prop-star.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at $0.0736 and bridge 4 at $0.096 = $0.3168 (worst case $0.5408 if billed on delivered length). Nothing is spent until you tap Go. Claude's card c-scbkf2 (Grace Sticker-Book Bomb bridges and wiring) waits on this card. Plan: claude/studio/scb-bridges-plan.md.",
+   "next": "ON HOLD (Tom 12-11 08:42): do not tap Go. Claude swapped scb-A and scb-C by mistake in build scbkf1 and is fixing the files; no fal bridge runs and nothing is spent until Tom says OK. Corrected sheet will be sent in chat. Original text: Look at the sheet sent in chat (claude/studio/scb-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/scb-A.png, scb-B.png, scb-C.png, scb-Copen.png, scb-prop-googly.png, scb-prop-star.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at $0.0736 and bridge 4 at $0.096 = $0.3168 (worst case $0.5408 if billed on delivered length). Nothing is spent until you tap Go. Claude's card c-scbkf2 (Grace Sticker-Book Bomb bridges and wiring) waits on this card. Plan: claude/studio/scb-bridges-plan.md.",
    "choices": [
     "Go: 4 bridges, up to $0.55 (Recommended)",
     "Change it: my note says how"
@@ -26987,8 +26990,13 @@
     {
      "d": "2026-12-11",
      "t": "Made by scbkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 08:42): \"Hold t-scbbridge-go and do not run any fal.ai bridges yet. The mapping in build scbkf1 swapped scb-A.png and scb-C.png.\" Put on hold; scbkf1b fixes the files."
     }
-   ]
+   ],
+   "waiting_on": "claude"
   },
   {
    "id": "c-scbkf2",
