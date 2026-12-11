@@ -31326,7 +31326,7 @@
    "id": "c-rosekf17",
    "tag": "rosekf17",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -31364,6 +31364,10 @@
     {
      "d": "2026-12-11",
      "t": "ended without shipping: t-lbp-bridges-go has no answer and no note yet, so no GO and no cap. Nothing was sent to fal, nothing spent ($0.00). Back in Waiting on Tom; the same prompt runs the two bridges once he taps GO."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -31374,8 +31378,7 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lbp-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf17 and card t-lbp-bridges-go (Tom's answer and note) in data/board.json, claude/studio/lbp-bridges.json and claude/studio/lbp-keyframes-prep.md. Your first push is the commit board: start c-rosekf17. If Tom's answer is not GO, follow his note and stop; if it is GO, run the two bridges once each on minimax/h3-max/image-to-video with the settings and prompts of lbp-bridges.json (768P, seed 1, prompt expansion disabled, first and last frame locked, 0.92 s each, no retry and no second seed), with the cap on his card. Upload each first and last picture with the fal upload tool and verify it. Log each with python3 tools/polish/spend.py add pocket_pretzel_and_pat 0.0736 \"bridge lbpN\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/lbp-bridge1-stand-A-t1.mp4 and lbp-bridge2-A-B-t1.mp4. Extract every frame, check the first and last against the locked pictures, make a strip of each, and describe what the frames show (closed eyes, which hand holds the lamb in each frame of bridge 2 and whether it swaps, where the lamb comes from in bridge 1, the feet sliding). Verdict only after looking. Do not run Bria. Write claude/studio/lbp-bridges-run1.md, update lbp-bridges.json and the ledger row in claude/animation-studio.md, create the Tom card t-lbp-bridges-qa (ask animations, visual QA of the two raw clips) and set it as this card's after, then ship with python3 tools/ship.py rosekf17. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "c-gspkf1",
@@ -31674,7 +31677,11 @@
      "d": "2026-12-11",
      "t": "Added by rosekf17a (card c-rosekf17)."
     }
-   ]
+   ],
+   "chat": {
+    "url": "none in context",
+    "opening": "unknown"
+   }
   },
   {
    "id": "t-fselock",
@@ -31810,14 +31817,15 @@
    "url": "none in context",
    "title": "Rose lbp: run the two Bop bridges once, show the clips",
    "first": "2026-12-11T11:31:48-08:00",
-   "last": "2026-12-11T11:39:03-08:00",
+   "last": "2026-12-11T11:42:12-08:00",
    "tags": [
     "rosekf17a",
     "rosekf15"
    ],
    "cards": [
     "c-rosekf17",
-    "c-rosekf15"
+    "c-rosekf15",
+    "t-lbp-bridges-go"
    ]
   },
   {
@@ -35749,8 +35757,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "c177ef7359d065e868521fb86fdccd0fdb8ecf12",
- "synced_at": "2026-12-11T19:41:57+00:00",
+ "synced": "04a57e3caf665fbceedd552604687b63b030a7c6",
+ "synced_at": "2026-12-11T19:42:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
