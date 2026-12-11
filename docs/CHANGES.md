@@ -1,3 +1,6 @@
+## jhckf3prep (2026-12-11): Jazz-Hands Cartwheel midpoint keyframes jhc-A and jhc-B2 prepared, four replacement bridges quoted $0.2944, nothing spent
+
+Tom's two sideways 90-degree frames resized, background snapped, scaled and aligned (`tools/polish/jhc_mid_prep.py`), piccheck PASS, sheet updated, bridge plan and json carry bridges 1a, 1b, 2a, 2b. Docs, art and board only: full game test skipped under the 11-28 rule.
 ## board-smokered (2026-12-11): board only, card c-smokered1 for the red full smoke test on main (night budget g2 182 of 180, stale learnup_test); nothing else changed
 
 Full smoke on main 07bf321 failed on the night manifest (group g2 declares 182 minutes, budget 180) and learnup_test (it reads Grace's new Skill at skills[1], Rank 2 opens skills[2]). Neither comes from stdanim3e. No game file changed.

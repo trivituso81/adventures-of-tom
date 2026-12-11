@@ -28933,11 +28933,11 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "On hold. Tom (12-11 10:14) failed bridges 1 and 2 and kept bridge 3 (t1). No matte and no retry until he decides: midpoint keyframes jhc-A and jhc-B2, or sideways-wheel prompt retries. Do not start.",
+   "next": "Waits on t-jhcmid-go. Plan changed: bridge 3 t1 kept; bridges 1a, 1b, 2a, 2b replace the failed 1 and 2 (prompts in jhc-bridges.json, replacement_bridges).",
    "prompt": {
     "what": "Takes Grace's Jazz-Hands Cartwheel (jhc) from QA-approved raw bridges to the matted, baked and wired 4.0 s move.",
     "before": [
-     "Answer t-jhcbridge-qa (and give Go on the matte number)."
+     "Answer t-jhcmid-go (Go on the 4 new bridges, $0.2944), then t-jhcmid-qa (look at the 4 raw bridges and give Go on the matte number)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps follow ovs_wire.py and the ovs plan, checks catch mistakes)",
     "effort": "medium (the steps are known)",
@@ -28963,6 +28963,10 @@
     {
      "d": "2026-12-11",
      "t": "Note from \"Jazz-Hands Cartwheel: look at 3 raw bridges, then matte?\": Bridge 1: smeared blank egg face around 0.29 s; far arm fuses with far leg/slipper 0.38 to 0.46 s. Bridge 2: collapses into a somersault hair curtain at 0.30 to 0.40 s and rises with a melted featureless face at 0.50 s."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Plan changed by Tom 10:24: midpoint keyframes. Replaces bridges 1 and 2 with 1a, 1b, 2a, 2b."
     }
    ]
   },
@@ -29422,6 +29426,100 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-jhcmid2",
+   "tag": "jhcmid2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Jazz-Hands Cartwheel: make the 4 midpoint bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "after": "t-jhcmid-qa",
+   "next": "Waits on t-jhcmid-go.",
+   "prompt": {
+    "what": "Runs the four replacement Jazz-Hands Cartwheel bridges (1a, 1b, 2a, 2b) once each and sends them to Tom raw.",
+    "before": [
+     "Answer t-jhcmid-go with Go."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow the jhckf2 run)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, Pictures on fal, Three fails), claude/studio/jhc-bridges-plan.md section Route change and claude/studio/jhc-bridges.json replacement_bridges. Your first push is the commit board: start c-jhcmid2. Upload the keyframes in art/raw/keyframes/grace-stage-performer/ to fal and run the four bridges once each exactly as written there (minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, 0.92 s, prompts word for word), no second seed, no Bria. Book each with python3 tools/polish/spend.py add jazz_hands_cartwheel 0.0736 ... --endpoint minimax/h3-max/image-to-video --n 1. Keep bridge 3 as is. Download the clips to art/raw/clips/, make a strip and a zoom of each, write what the frames show, send the four clips to Tom, and create the Tom card t-jhcmid-qa (decide: matte all four plus 3 stills about $0.25 / retry one / something else) that blocks c-jhckf3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf3prep."
+    }
+   ]
+  },
+  {
+   "id": "t-jhcmid-go",
+   "title": "Jazz-Hands Cartwheel: Go on 4 midpoint bridges, $0.2944?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude prepared your two sideways frames (jhc-A.png, jhc-B2.png; both pass piccheck, sheet claude/studio/jhc-keyframes-sheet.jpg) and quoted four replacement bridges: 1a idle to A, 1b A to B, 2a B to B2, 2b B2 to C. Exact quote $0.2944 ($0.0736 each, list); worst case $0.5184 if billed at 1.62 s each. One pass each, seed 1, no Bria. Bridge 3 stays. Spent so far on this move: $0.21. Nothing is spent until you answer. Claude's card c-jhcmid2 runs the bridges after your Go.",
+   "choices": [
+    "Go: 4 bridges, up to $0.30 (Recommended)",
+    "Change the frames or prompts first: my note says what",
+    "Stop spending on this move"
+   ],
+   "leads": [
+    "Claude runs the four bridges once each and sends them raw, no matte.",
+    "Nothing is spent. Claude reads your note and changes only that.",
+    "Nothing is spent and the move waits."
+   ],
+   "blocks": [
+    "c-jhcmid2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf3prep."
+    }
+   ]
+  },
+  {
+   "id": "t-jhcmid-qa",
+   "title": "Jazz-Hands Cartwheel: look at 4 new bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "wait",
+   "waiting_on": "claude",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Waits for c-jhcmid2 to make and send the four bridges (1a, 1b, 2a, 2b). Then you play them and choose: matte all four plus bridge 3 and three stills (about $0.25), retry one, or something else. Claude's card c-jhckf3 waits on this card.",
+   "choices": [
+    "Bridges OK: matte all, up to $0.30 (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude mattes the bridges and stills at the full frame, bakes and wires the move for free, then plays it.",
+    "Claude retries that bridge only, once, and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-jhckf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf3prep; c-jhcmid2 fills in the clips."
+    }
+   ]
   }
  ],
  "sessions": [

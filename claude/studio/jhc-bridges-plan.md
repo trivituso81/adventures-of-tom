@@ -61,3 +61,23 @@ Tom's Go on t-jhcbridge-go (10:06): zip mapping, scaling to 752 px, the gpf-idle
 | 3 jhc-C to gpf-idle | Clean. Hands lower smoothly, feet stay put, no warp, no extra limb. Eyes shut frames 6 to 13 (not asked). |
 
 No retry made (no second seed on my own). Bria matte, not run: three video mattes (about $0.1375) plus three stills B, C, Copen (about $0.054), about $0.19 in all, carried from ovs and sst, not re-priced.
+
+## Route change: midpoint keyframes (jhckf3 prep, 12-11 10:24)
+
+Tom's QA (10:14): bridge 3 PASS and kept; bridge 1 FAIL (egg face 0.29 s, far arm fuses with far leg 0.38 to 0.46 s); bridge 2 FAIL (hair-curtain somersault 0.30 to 0.40 s, melted face 0.50 s). He chose two sideways 90-degree midpoint keyframes, made fresh by Gemini from gpf-idle (not from jhc-B). Files `jhc-A.png` (head and torso tilted sideways, a planted hand, the other hand reaching to the floor, both legs in a scissor) and `jhc-B2.png` (one slipper planted, a planted hand, the other arm up, trailing leg up, head open to the viewer). Tool: `tools/polish/jhc_mid_prep.py`; numbers: `claude/studio/jhc-mid-prep.json`.
+
+Prep: box resize to 720x1280, border grey snapped to #808080 (no enclosed pockets needed), scaled 0.9869 about the lowest contact row (the same factor the idle needed; a sideways figure has no standing height to measure), lowest floor contact on row 1095. piccheck: both PASS (A feet row 1094, B2 1095). Sheet: `jhc-keyframes-sheet.jpg` (idle, A, B, B2, C, Copen).
+
+| Bridge | From, to | Motion (physical words, no left or right, no feelings) |
+| --- | --- | --- |
+| 1a | gpf-idle to jhc-A | tilts sideways at the hips, one hand plants flat under the shoulder, both legs lift into a wide open scissor |
+| 1b | jhc-A to jhc-B | second hand plants beside the first, both legs swing up and together into an upside-down wide V, handstand |
+| 2a | jhc-B to jhc-B2 | legs rotate down sideways, one foot lands flat, one hand stays planted, the other arm lifts |
+| 2b | jhc-B2 to jhc-C | planted hand pushes off, trailing foot lands beside the leading foot, torso rises upright, both hands to shoulder height, fingers spread |
+| 3 | jhc-C to gpf-idle | unchanged, PASS (t1) |
+
+All four: minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, first and last frame locked, 0.92 s. Exact quote $0.2944 ($0.0736 each, list). Worst case if billed at 1.62 s each: $0.5184. Spent so far on this move: $0.21. Nothing is run until Tom's Go.
+
+Timing: 1a, 1b, 2a, 2b share the old 0.5 s and 0.9 to 2.9 s windows, so each clip plays at about 2x to 3.7x in the game (parts[].speed, under the 4x limit); the 0.5 s hit now falls at the end of 1b. Wiring is decided after QA.
+
+Risks: (1) head size: the new frames' heads look slightly larger than the idle's, since Gemini drew the head closer (scale was set by the idle factor, not measured on the head). (2) jhc-A has her head on the far side from jhc-B2's, so 1b and 2a must turn her over the top of the handstand; that is the thing to watch.
