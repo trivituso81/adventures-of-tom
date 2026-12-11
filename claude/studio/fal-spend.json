@@ -3153,6 +3153,14 @@
    "what": "bridge bgt2 retry t2, 1.4 s, prompt-only",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T18:51Z",
+   "move": "bedazzle_gun_glue_trap",
+   "usd": 0.11,
+   "what": "bridge bgt2 retry t3, 1.4 s, prompt-only",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

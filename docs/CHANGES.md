@@ -1,3 +1,7 @@
+## bgtkf2c (2026-12-11): Grace's Glue Trap bridge 2 retried a second time, prompt only, $0.112, waiting on Tom's look
+
+Tom (10:51): t2 fails (pink rope from the nozzle, eyes half-close); approved one final prompt-only retry. t3 prompt drops 'glue' and 'S-curve', says pink plastic craft tool, knees bend, wide arc, nozzle dry, grey space empty. Frames: no rope; a faint grey puff at the nozzle for about 0.5 s; small sideways arc; a wink at about 1.25 s; ends on bgt-B. Raw clip only; no Bria, no game file.
+
 ## bgtkf2b (2026-12-11): Grace's Glue Trap bridge 2 retried once, prompt only, $0.112, waiting on Tom's look
 
 Tom (10:46): bridges 1 and 3 PASS; bridge 2 failed (gun parked early, blink, froze on the end picture). One prompt-only retry with the rewritten motion prompt: the motion now runs to about frame 35 of 39 and ends on bgt-B with the smile. Faults seen in the frames: eyes closed in about 3 frames, and a pink glue rope drawn by the video fades in and out on the floor. Raw clip only; no Bria, no game file.

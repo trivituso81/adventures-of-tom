@@ -7,7 +7,7 @@
  "slot": "s4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Bridges 1 and 3 PASS (Tom 10:46, keep t1). Bridge 2 t1 failed; one prompt-only retry t2 made, waiting on Tom's look. No Bria yet.",
+ "status": "Bridges 1 and 3 PASS (Tom 10:46, keep t1). Bridge 2: t1 and t2 failed, t3 (Tom's final prompt-only retry) made, waiting on Tom's look. No Bria yet.",
  "blockers": [],
  "warnings": [
   "Bridge 1: the standing anchor has empty hands, so the glue gun has to come out from behind her back. Earlier bridges (nsp 1, smb 1) had props fall in from above. If the gun falls in or pops in, or a second gun appears in any bridge, stop and report, no second seed on my own.",
@@ -161,6 +161,16 @@
     "changed_from_t1": "prompt only (same pictures, seed, length, settings)",
     "seen": "Motion now runs to about frame 35 of 39 (t1 parked after about 0.75 s). Faults: her eyes are closed in about frames 2 and 3 and again near frame 28; a pink glue rope is drawn by the video from the nozzle onto the floor, grows, then fades out; it ends on bgt-B with the smile.",
     "tom_qa": "waiting on Tom (t-bgtbridge2look)"
+   },
+   "t3": {
+    "request_id": "01a26672-00a3-72a0-8925-2012490bea21",
+    "out": "art/raw/clips/bgt-bridge2-A-B-t3.mp4",
+    "made": "1.4 s asked, 1.625 s delivered (39 frames)",
+    "booked_usd": 0.112,
+    "changed_from_t2": "prompt only (same pictures, seed, length, settings). Words 'glue' and 'S-curve' dropped; 'pink plastic craft tool'; knees bend and torso lean; wide arc in front of her slippers; nozzle stays dry, grey space stays empty.",
+    "prompt": "Locked camera, flat solid grey background, feet planted in place. A girl with long wavy light-brown hair holds a pink plastic craft tool at chest height in both hands, its nozzle pointing down. Her eyes stay open the whole clip. Both hands push the tool downward toward knee height as her knees bend and her torso leans forward. With both hands still gripping the handle, she swings the lowered nozzle tip smoothly across the open space in front of her slippers in one continuous wide arc while her head tilts down to follow the tip. Near the end, her knees and torso straighten slightly as both hands draw the tool back up to waist height into the final pose, her chin lifts and her mouth curves into a closed smile. The nozzle tip stays dry and empty from start to finish, with nothing exiting it, and the flat grey space around her stays empty.",
+    "seen": "No pink rope. A faint pale grey puff drifts from the nozzle tip for about 0.5 s (frames 11 to 24). Knees bend, torso leans, head tilts down, she dips the tool to knee height and returns it to waist height, ends on bgt-B with a closed smile. The sideways arc is small (the tool mostly goes down and back up). One eye closes (a wink) at about frame 30 (1.25 s).",
+    "tom_qa": "waiting on Tom (t-bgtbridge3look)"
    }
   },
   {
@@ -191,8 +201,8 @@
   }
  ],
  "spent": {
-  "booked_usd": 0.4096,
-  "basis": "booked at the asked length and list price ($0.08 a second); bridges 2 and 3 came back at 1.625 s, so fal may bill up to $0.13 each, at most $0.3426 in all (under the $0.4656 cap). fal's real billing was not read. Retry t2 of bridge 2 booked at $0.112 (12-11, Tom's one prompt-only retry).",
-  "ledger_rows": 4
+  "booked_usd": 0.5216,
+  "basis": "booked at the asked length and list price ($0.08 a second); bridges 2 and 3 came back at 1.625 s, so fal may bill up to $0.13 each, at most $0.3426 in all (under the $0.4656 cap). fal's real billing was not read. Retry t2 of bridge 2 booked at $0.112 (12-11, Tom's one prompt-only retry). Retry t3 of bridge 2 booked at $0.112 (12-11, Tom's final prompt-only retry).",
+  "ledger_rows": 5
  }
 }

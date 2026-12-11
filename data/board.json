@@ -27880,7 +27880,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Bridge 2 retry t2 made (build bgtkf2b). Waits on t-bgtbridge2look. On All good: Bria matte of bridge 1 t1, bridge 2 t2 and bridge 3 t1 (about $0.21 at the live list price), then bake and wire per the plan.",
+   "next": "Bridge 2 retry t3 made (build bgtkf2c). Waits on t-bgtbridge3look. On All good: Bria matte of bridge 1 t1, bridge 2 t3 and bridge 3 t1 (about $0.21 at the live list price), then bake and wire per the plan.",
    "prompt": {
     "what": "Takes Grace's Bedazzle-Gun Glue Trap (bgt, Skill 4) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -27910,6 +27910,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as bgtkf2b: Grace's Glue Trap bridge 2 retried once, prompt only, $0.112, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Bridge 2 retry t3 made once, prompt only ($0.112 booked, move total $0.5216). No pink rope now; faint grey puff at the nozzle for about 0.5 s, small sideways arc, a wink at about 1.25 s. No Bria. Waiting on t-bgtbridge3look."
     }
    ],
    "after": "nothing for Tom: end"
@@ -29864,7 +29868,7 @@
    "title": "Glue Trap: watch the bridge 2 retry",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Watch art/raw/clips/bgt-bridge2-A-B-t2.mp4 (sent in chat; sheet claude/studio/bgt-bridge2-t2-strip.jpg). Bridges 1 and 3 are your PASS. Look at: does the sweep fill the whole clip, does her torso follow the nozzle, her eyes (closed in about 3 frames), and the pink glue rope the video draws on the floor (the game is meant to draw that, so it would double). If it is good, Claude's card c-bgtkf2 mattes the three bridges (about $0.21 at the live list price).",
@@ -29887,8 +29891,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-bgtkf2 after the bridge 2 retry ran."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 10:51: t2 fails (pink rope, eyes half-close); one final prompt-only retry t3; Bria held."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Redo bridge 2 once more (about $0.11)",
+   "note": "Tom 10:51: Bridge 2 t2 FAILS. Lean and sweep timing fixed, but the video extrudes a thick pink rope from the nozzle between 0.25 s and 1.25 s (it would collide with the game-drawn glue prop) and her eyes half-close at 0.00 s and 1.25 s. Approve one final prompt-only retry (t3), about $0.11. Bridges 1 and 3 untouched, Bria on hold."
   },
   {
    "id": "c-rosekf12",
@@ -30009,6 +30020,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bgtbridge3look",
+   "title": "Glue Trap: watch the bridge 2 retry t3",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Watch art/raw/clips/bgt-bridge2-A-B-t3.mp4 (sent in chat; sheet claude/studio/bgt-bridge2-t3-strip.jpg). Bridges 1 and 3 are your PASS. Look at: the pink rope is gone; is the faint grey puff at the nozzle (about 0.5 s) acceptable after matting; is the sideways arc wide enough; the wink near 1.25 s. If it is good, Claude's card c-bgtkf2 mattes the three bridges (about $0.21 at the live list price).",
+   "choices": [
+    "All good: Bria matte the 3 bridges (about $0.21) (Recommended)",
+    "Redo bridge 2 once more (about $0.11)",
+    "Something else is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude runs the Bria mattes, bakes and wires Glue Trap.",
+    "Claude changes only what you name in bridge 2's prompt and shows one more pass before any matte.",
+    "Nothing more is spent; Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-bgtkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-bgtkf2 after the bridge 2 retry t3 ran."
+    }
+   ]
   }
  ],
  "sessions": [
