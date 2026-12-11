@@ -1,3 +1,7 @@
+## rosekf9 (2026-12-11): Rose's Backup-Lamby Bait & Switch turn 1 keyframes prepped and checked, four bridges quoted $0.2944, nothing spent
+
+Card c-rosekf9. Tom's zip held six Gemini files; four used (A, A open, B, C), a duplicate open mouth and a second closed mouth left out. piccheck PASS on all four; bas-Aopen is a mouth-only paste with 917,663 pixels outside the mask identical to bas-A. Flags: the frames are the pink hoodie while snb, njb and rst use the blue tee anchor, and bst-prop-backuplambysit.png is not in the repo. No fal, no Bria, no voice. Script tools/polish/bas_prep.py, record claude/studio/bas-keyframes-prep.md, bridges claude/studio/bas-bridges.json.
+
 ## ovskf5 (2026-12-11): Open-String Violin Screech finished and locked
 
 Card c-ovskf5. Tom (12-11 09:45) approved ovskf4 on t-ovssignoff2. The move file is marked finished (rev 12), the ledger row of claude/animation-studio.md is updated; no old body clip, job or prompt existed to purge. No spend.

@@ -28348,7 +28348,7 @@
    "id": "c-rosekf9",
    "tag": "rosekf9",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -28356,7 +28356,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Prepping Backup-Lamby Bait & Switch (bas, turn 1) keyframes from Tom's zip; free steps only, then a quote for four bridges and a stop for his GO.",
+   "next": "Keyframes prepped (piccheck PASS), four bridges quoted $0.2944, nothing spent. Waits on Tom's GO on t-bas-bridges-go, plus two decisions named there (pink hoodie against the Prankster blue-tee anchor; bst-prop-backuplambysit missing).",
    "chat": {
     "url": "",
     "opening": "\"Keyframes for bas (Rose Prankster Skill 4: Backup-Lamby Bait & Switch, Turn 1, 7.0 s) are attached as raw unrenamed Gemini images.\""
@@ -28365,6 +28365,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's zip for Backup-Lamby Bait & Switch (bas, Prankster Skill 4, turn 1) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf9: six Gemini files identified by eye (A, A open, B, C used; a duplicate open mouth and a second closed mouth left out), prepped, piccheck PASS, claude/studio/bas-bridges.json written, 4 bridges quoted at $0.2944 (fal estimate, exact), nothing spent. Waits on t-bas-bridges-go."
     }
    ],
    "prompt": {
@@ -28375,7 +28379,9 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bas-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf9 in data/board.json, claude/studio/bas-bridges.json and claude/studio/bas-keyframes-prep.md. Your first push is the commit board: start c-rosekf9. Run the four paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "waiting_on": "tom",
+   "after": "t-bas-bridges-go"
   },
   {
    "id": "t-mpmbridge-qa",
@@ -28557,6 +28563,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bas-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Backup-Lamby Bait & Switch: spend $0.2944 on four bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf9"
+   ],
+   "next": "Your bas keyframes are prepped and pass the checks. Four paid bridges (standing to A, A to B, B to C, C to standing) on fal H3 Max 768P cost $0.2944 (worst case about $0.52); nothing is spent until you answer. Decide two things first: (1) bas is the pink bunny hoodie, which matches turn 2's leap-out clip, but Rose's other Prankster moves (snb, njb, rst) use the blue SILLY tee anchor; GO keeps the hoodie. (2) bst-prop-backuplambysit.png is not in the repo (Snuggle Tuck was only briefed), so Backup Lamby sitting is not ready; the game can land the flight picture, or you make one more picture. Tap one answer. This unblocks c-rosekf9.",
+   "choices": [
+    "GO: spend up to $0.30 on the four bridges, keep the pink hoodie (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf9 (card c-rosekf9)."
+    }
+   ]
   }
  ],
  "sessions": [
