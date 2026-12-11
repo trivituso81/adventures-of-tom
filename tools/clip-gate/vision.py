@@ -75,7 +75,6 @@ CARDS = {
     'give': 'Give: the character hands an item to a friend. The reaching hand holds something and offers it.',
     'blockade': 'Zone One Blockade: Tom throws his body into the way, a hip check that blocks the path.',
     'squeeze': 'Soup Dumpling Squeeze: Grace squeezes a squishy dumpling toy hard with a delighted grin.',
-    'cubepop': 'Crunchy Sugar Cube Pop: Grace crushes a small clear squishy cube in her fist.',
     'tackle': 'Lamb Tuck Ankle Tackle: Rose lunges low and forward to tackle at ankle height.',
     'lava': 'The Floor Is Lava: Rose hops to keep her feet off the floor, like the game, with a playful balancing move.',
     'giddyup': 'Giddyup Tata Launch: Rose launches herself high into the air like a cannonball.',

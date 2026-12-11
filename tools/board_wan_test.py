@@ -17,7 +17,7 @@ J = json.load(open(os.path.join(ROOT, 'tools', 'art-library', 'wangen-jobs.json'
 def est(names): return sum(J[n]['est_per_s'][J[n]['input']['resolution']] * float(J[n]['input']['duration']) for n in names)   # worked out here from the job file
 import math
 def money(x): return '$%.2f' % (math.floor(x * 100 + .5) / 100)   # rounds halves up like the page (JS Math.round)
-TWO = ['rose-cast', 'tom-cast']; FIX = ['grace-cubepop', 'deedee-wetfloor']; THREE = ['tom-cast', 'rose-cast', 'grace-cast']
+TWO = ['rose-cast', 'tom-cast']; FIX = ['grace-squeeze', 'deedee-wetfloor']; THREE = ['tom-cast', 'rose-cast', 'grace-cast']
 b = json.load(open(os.path.join(ROOT, 'data', 'board.json'), encoding='utf-8'))
 def tc(i, title, **kw):
     d = {'id': i, 'lane': 'tom', 'col': 'up', 'theme': 'Battle Animations', 'title': title, 'next': 'Make the videos.', 'blocks': [], 'fyi': True, 'changed': T, 'created': T, 'ask': 'animations', 'chat': {'url': '', 'opening': 'x'}, 'history': []}
@@ -84,12 +84,12 @@ try:
             pg.evaluate("openSheet('t-w-held')"); pg.wait_for_selector('#sheet .pics')
             d = pg.inner_text('#sheet .pics'); bt = pg.inner_text('#sheet button.gen')
             ok(pg.is_disabled('#sheet button.gen') and bt.startswith('A Claude session is fixing the stopped videos') and 'by itself' in bt, tag + ': stopped at the current rev waits on the fix: ' + bt)
-            ok('No video passed the checks yet' in d and 'c-wanstop-grace-cubepop-r%d' % J['grace-cubepop']['rev'] in d, tag + ': says why nothing was made: ' + d[:200])
+            ok('No video passed the checks yet' in d and 'c-wanstop-grace-squeeze-r%d' % J['grace-squeeze']['rev'] in d, tag + ': says why nothing was made: ' + d[:200])
             pg.screenshot(path=f'{out}/board-wan-held-{tag}.png'); pg.click('#bclose')
             pg.evaluate("openSheet('t-w-revup')"); pg.wait_for_selector('#sheet .pics')
             bt = pg.inner_text('#sheet button.gen')
             ok(not pg.is_disabled('#sheet button.gen') and bt == 'Generate all 2 videos (about %s)' % money(est(FIX)), tag + ': a raised rev lists the stopped jobs again: ' + bt)
-            ok('2 videos left to make: grace-cubepop, deedee-wetfloor' in pg.inner_text('#sheet .pics'), tag + ': lists both fixed jobs')
+            ok('2 videos left to make: grace-squeeze, deedee-wetfloor' in pg.inner_text('#sheet .pics'), tag + ': lists both fixed jobs')
             pg.screenshot(path=f'{out}/board-wan-revup-{tag}.png'); pg.click('#bclose')
             pg.evaluate("openSheet('t-w-revs')"); pg.wait_for_selector('#sheet .pics')
             ok(pg.inner_text('#sheet button.gen').startswith('Generate all 1 video'), tag + ': run.revs below the job rev lists the job again: ' + pg.inner_text('#sheet button.gen')); pg.click('#bclose')
@@ -98,7 +98,7 @@ try:
             sums = pg.evaluate("()=>({broke:wanSummary(B.cards.find(c=>c.id==='t-w-broke')),dropped:wanSummary(B.cards.find(c=>c.id==='t-w-dropped'))})")
             ok('out of money' in sums['broke'] and 'fal.ai/dashboard/billing' in sums['broke'], tag + ': wanfeedback1: an out-of-money run says so in plain words: ' + sums['broke'])
             ok('never started' in sums['dropped'] and 'Tap Generate again' in sums['dropped'], tag + ': wanfeedback1: a dropped tap says so: ' + sums['dropped'])
-            gv = pg.evaluate("""()=>{ const run={state:'done',at:'2026-11-22T06:20:20Z',stopped:[{what:'tom-blockade',why:'failed twice: edge, p1',card:'t-wangaveup-gvx-r4'}],gaveup:['tom-blockade'],already:['grace-cubepop'],revs:{'tom-blockade':4}};
+            gv = pg.evaluate("""()=>{ const run={state:'done',at:'2026-11-22T06:20:20Z',stopped:[{what:'tom-blockade',why:'failed twice: edge, p1',card:'t-wangaveup-gvx-r4'}],gaveup:['tom-blockade'],already:['grace-squeeze'],revs:{'tom-blockade':4}};
               const c={id:'t-gv-card',wgen:{want:false,run}}, g={id:'t-wangaveup-gvx-r4',title:'The video tom-blockade did not pass in 4 tries'}; B.cards.push(g);
               const a=wanSummary(c); g.answer='Give it 4 more tries'; const b=wanSummary(c); B.cards.pop(); return {a,b}; }""")
             ok(gv['a'].count('tom-blockade was') == 1 and 'used its 4 tries' not in gv['a'] and 'answer the card "The video tom-blockade did not pass in 4 tries"' in gv['a'] and 'see its card' not in gv['a'], tag + ': fix-pairmove1-gen-2: an out-of-tries video is named once, with the card to answer: ' + gv['a'])

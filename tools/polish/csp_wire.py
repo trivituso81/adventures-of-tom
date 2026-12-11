@@ -61,7 +61,7 @@ L['assembly'] = {'assembling': False, 'budget': 7.0, 'parts': parts, 'timing': {
   'stage': {'anchors': {'fist': [31.1, 56.5]}, 'objects': objects, 'steps': steps}}
 L['timing'] = {'budget': 7.0, 'contact': {'step': 'hit'}, 'impactMs': int(CONTACT * 1000), 'hitStop': 3}   # no beat or slow: none is needed before the line, and none may play during it (E15)
 L['stage'] = {'steps': []}   # the engine plays an assembly only for a move with a stage (msStageRow0)
-# the old grace_cubepop body stays until Tom's sign-off, then it is purged (as nsp's was); the engine plays the assembly once every clip of it is baked
+# the old grace_cubepop body was purged at Tom's sign-off (gracekf3d); the engine plays the assembly once every clip of it is baked
 d['rev'] = d.get('rev', 1) + 1
 d['log'].append({'rev': d['rev'], 'at': '2026-12-11T05:20:00Z', 'by': 'claude', 'what': "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s" + ('' if PROP else '; the crunch bursts are painted stand-ins until csp-prop-crunch.png arrives')})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')

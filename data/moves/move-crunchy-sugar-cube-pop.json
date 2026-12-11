@@ -1,12 +1,8 @@
 {
  "v": 1,
  "id": "move:crunchy_sugar_cube_pop",
- "rev": 8,
+ "rev": 9,
  "live": {
-  "body": {
-   "clip": "grace_cubepop",
-   "motion": "cast"
-  },
   "timing": {
    "budget": 7.0,
    "contact": {
@@ -257,10 +253,10 @@
  },
  "draft": null,
  "finished": {
-  "rev": 3,
-  "at": "2026-11-30T20:21:43-08:00",
+  "rev": 9,
+  "at": "2026-12-10T22:48:00-08:00",
   "by": "tom",
-  "build": "movespec-46551729507"
+  "build": "gracekf3"
  },
  "log": [
   {
@@ -310,6 +306,12 @@
    "at": "2026-12-11T05:20:00Z",
    "by": "claude",
    "what": "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T06:50:00Z",
+   "by": "claude",
+   "what": "gracekf3d (Tom 12-10 22:48 sign-off): the retired grace_cubepop body section removed; the assembly is the move"
   }
  ]
 }
