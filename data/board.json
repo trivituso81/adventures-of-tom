@@ -21688,7 +21688,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "bbp (Bao-Bun Squishy Pop) is matted, baked, wired and recorded (gracekf1g; fal total $0.81); recording r2 and the critic packet are in tools/shots/polish/soup_dumpling_squeeze/r2, not scored yet. nsp: nsp (NeeDoh Stretch Pass): four bridges are made for Tom's QA (gracekf1f, $0.3680 for the move): use bridge 2 try 1, bridge 3 try 2 (toss, release about 1.76 s), bridge 4 try 1. Bridge 1 missed the same way twice (the NeeDoh falls in from above her head), so it is stopped: Tom supplies one extra keyframe nsp-A0 (Grace standing with both arms bent and both hands behind her waist, no ball visible, same size and spot), then split bridge 1 into idle to A0 and A0 to A, quote it, wait for Go. Bria only after Tom's QA. Files art/raw/clips/nsp-bridge*-t1/t2.mp4, sheet nsp-bridges-final-sheet.jpg.",
+   "next": "nsp: bridges 2 and 4 approved. Waiting for Tom's Go on 3 clips ($0.2208): bridge 1a idle to nsp-A0, bridge 1b nsp-A0 to nsp-A, bridge 3 try 3 (hands below chin). Then 4-bridge QA again, then Bria quote. See claude/studio/nsp-bridges.json.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -21770,6 +21770,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1g: Grace's Bao-Bun Squishy Pop matted, baked and wired into Battle 3, recorded in the Battle Lab"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 18:37: bridges 2 and 4 approved; bridge 3 try 2 failed QA (hands in front of her face, bangle hand covers near eye). nsp-A0 prepped (piccheck PASS), bridge 1 split in two, bridge 3 try 3 prompt written; quote $0.2208 for 3 clips, waiting for Go. Nothing spent."
     }
    ],
    "chat": {
