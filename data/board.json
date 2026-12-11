@@ -26674,7 +26674,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Bridge 1 passed. Bridge 2 failed twice the same way (eyes closed, finger up, snap); stop-loss. Waits on Tom's decision t-snb-b2-decide. Bria on hold.",
+   "next": "Wired and recorded (rosekf6d, $0.30 of fal in all). Bridge 2 dropped for snap cuts. Waits on t-snb-watch (Tom's sign-off on the recording).",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for snb attached.\""
@@ -26707,9 +26707,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf6c: bridge 2 retried once with Tom's prompt, same faults, stopped. $0.2208 spent in total."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf6d: Rose's Sneaky Nose Boop baked and wired as 5 parts over 4.0 s, Bria on bridge 1 and the two stills ($0.0818), recorded at 951x648 in two real fights."
     }
    ],
-   "after": "t-snb-b2-decide",
+   "after": "t-snb-watch",
    "prompt": {
     "what": "Runs Rose's two Sneaky Nose Boop bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -27133,7 +27137,7 @@
   {
    "id": "t-snb-b2-decide",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -27158,8 +27162,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf6c (card c-rosekf6)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom's decision recorded; made by rosekf6d."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Take the $0 free cut (Recommended)",
+   "note": "Tom (12-11 08:51): take the $0 free cut, drop bridge 2 completely, crisp snap-poke (direct cut or at most 40 ms). Bria GO up to $0.15 for bridge 1 only, trim the tail. Wire the full 4.0 s move, run tests, record at 951x648, send the clip for sign-off."
   },
   {
    "id": "c-sstvoice",
@@ -27467,6 +27478,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-snb-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's Sneaky Nose Boop in a fight",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf6"
+   ],
+   "next": "Unblocks c-rosekf6. Costs nothing. Watch claude/studio/snb-fight-big-951x648.mp4 (the big monster) and snb-fight-trio-951x648.mp4 (three small ones), both sent in chat. In the game: Battle Guide > Rose > Sneaky Nose Boop > See it in a fight. Look at: the creep to the monster, the snap to the boop at 1.8 s, BOOP! and the squash, the speed arrow flying to her with the pink light, the snap back, the creep home, and her stand. Reply in a new chat in this Project: sign-off, or what to change.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf6d (card c-rosekf6)."
+    }
+   ]
   }
  ],
  "sessions": [

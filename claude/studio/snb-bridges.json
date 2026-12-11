@@ -7,7 +7,7 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Bridge 1 PASS (Tom 08:34). Bridge 2 try 1 FAIL and prompt-only retry (try 2) shows the same faults; stop-loss, no third try. Bria on hold, $0.00.",
+ "status": "WIRED (rosekf6d, 12-11): bridge 1 PASS (Tom 08:34) and matted; bridge 2 DROPPED (two misses), replaced by free snap cuts; Tom's QA of the recorded move waits (t-snb-watch).",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -120,15 +120,21 @@
   "wiring": "Battle 3, 4.0 s: line 'Boop!' (key boop) from 1.8 s for 0.5 s with snb-B swapped to snb-Bopen; snb-prop-speedarrow.png drawn by the game, slid from the monster to Rose 2.0 to 2.4 s with a soft pink glow on her; the game slides Rose, still in snb-A, to the monster 0.6 to 1.5 s and home 2.9 to 3.4 s"
  },
  "spent": {
-  "usd": 0.2208,
-  "ledger": "3 rows of $0.07 (rounds to $0.21)",
-  "note": "0.1472 first run plus 0.0736 retry"
+  "usd": 0.3,
+  "ledger": "5 rows in claude/studio/fal-spend.json (move total $0.30): bridges $0.2208, Bria $0.0818 list",
+  "note": "Under Tom's caps: $0.15 + $0.08 + $0.15"
  },
  "sheets": [
   "claude/studio/snb-bridge1-sheet.jpg",
   "claude/studio/snb-bridge2-sheet.jpg"
  ],
  "bria": {
-  "status": "ON HOLD, $0.00. Not priced or run until Tom approves both raw clips."
- }
+  "status": "RUN on bridge 1 and the two stills only (Tom 12-11 08:51, up to $0.15): video matte $0.0458 + two still cut-outs $0.036 = $0.0818 list. Bridge 2 never matted ($0.00).",
+  "req": {
+   "video": "01a26604-b009-7553-b4fa-bbd0f836db26",
+   "B": "01a26604-b008-77c2-885b-96cd592d4ff2",
+   "Bopen": "01a26604-b009-73f1-86db-171856c1db74"
+  }
+ },
+ "wiring": "tools/clip-bake/snb_bake.py, tools/polish/snb_wire.py, tools/movebench/snb_test.py; recordings claude/studio/snb-fight-big-951x648.mp4 and snb-fight-trio-951x648.mp4"
 }

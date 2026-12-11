@@ -1,16 +1,10 @@
 {
  "v": 1,
  "id": "move:sneaky_nose_boop",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
-   "clip": "rose_boop",
-   "motion": "strike",
-   "marks": {
-    "boop": {
-     "f": 0.4
-    }
-   }
+   "motion": "strike"
   },
   "timing": {
    "contact": {
@@ -46,57 +40,133 @@
   "effects": [],
   "assembly": {
    "assembling": false,
-   "budget": 2.6,
+   "budget": 4.0,
    "parts": [
     {
-     "id": "boop",
-     "clip": "rose_prank_boop",
-     "budget": 1.5,
-     "at": "target",
+     "id": "present",
+     "clip": "rose_snb_b1",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0.1,
+     "speed": 1.0,
+     "first": "hero",
      "marks": {
-      "say": {
-       "f": 0.2
-      },
-      "hit": {
-       "f": 0.375
+      "start": {
+       "f": 0
       }
-     }
+     },
+     "action": "Standing to A: her far hand comes up in front of her with one pointing index finger, knees bent a little, near arm loose (bridge snb1, pictures 0 to 11; the still tail 12 to 21 is cut)."
+    },
+    {
+     "id": "holda1",
+     "clip": "rose_snb_holda",
+     "budget": 0.3,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.8067,
+     "action": "A held at the monster: the far arm raised and pointing, sly closed grin (bridge snb1, picture 11 held)."
+    },
+    {
+     "id": "boopb",
+     "clip": "rose_snb_held",
+     "budget": 0.8,
+     "at": "target",
+     "pad": 0,
+     "marks": {
+      "hit": {
+       "f": 0
+      }
+     },
+     "lipsync": {
+      "line": "rose|Boop!",
+      "sec": 0.5,
+      "hold": 0.8,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.05,
+        0.35
+       ]
+      ]
+     },
+     "action": "Snap cut to B: the far arm straight out, the finger on the monster's nose, a big grin; Boop! on the snb-B / snb-Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "holda2",
+     "clip": "rose_snb_holda",
+     "reuse": "holda1",
+     "budget": 0.3,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.8067,
+     "action": "Snap cut back to A, the arm raised again."
+    },
+    {
+     "id": "putaway",
+     "clip": "rose_snb_b1",
+     "reuse": "present",
+     "reverse": true,
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.8333,
+     "marks": {
+      "start": {
+       "f": 0
+      }
+     },
+     "action": "A to standing: bridge 1 backward, the finger comes in and she settles to a stand."
     }
    ],
    "timing": {
-    "approach": "run",
-    "approachSec": 1.0,
-    "returnSec": 0.6,
+    "approach": "slide",
+    "approachSec": 0.9,
+    "returnSec": 0.5,
     "hits": [
-     "boop.hit"
+     "boopb.hit"
     ]
    },
    "stage": {
+    "objects": {
+     "rose/snb_arrow": {
+      "name": "the small pink speed arrow",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.3,
+       "ar": 1.283
+      },
+      "entry": "stage-rose-snb_arrow",
+      "words": "Tom's snb-prop-speedarrow.png: a glossy pink and white double chevron pointing right (the family faces left, the arrow flies to her)"
+     }
+    },
     "steps": [
      {
-      "at": "boop.say",
+      "at": "boopb.hit",
       "do": "say",
       "kind": "boop"
      },
      {
-      "at": "boop.hit",
+      "at": "boopb.hit",
       "do": "freeze",
-      "ms": 70,
+      "ms": 80,
       "for_hit": 1
      },
      {
-      "at": "boop.hit",
+      "at": "boopb.hit",
       "do": "sfx",
       "sfx": "ding"
      },
      {
-      "at": "boop.hit",
+      "at": "boopb.hit",
       "do": "foe",
       "react": "squash",
       "for_hit": 1
      },
      {
-      "at": "boop.hit",
+      "at": "boopb.hit",
       "do": "words",
       "text": "BOOP!",
       "where": "over:target",
@@ -105,23 +175,29 @@
       "hold": 0.8
      },
      {
-      "at": {
-       "mark": "boop.hit",
-       "plus": 0.25
-      },
-      "do": "glow",
-      "on": "self",
-      "color": "#ffb3d9",
-      "dur": 0.5
+      "at": 2.0,
+      "do": "fly",
+      "asset": "rose/snb_arrow",
+      "from": "target",
+      "to": "self_front",
+      "arc": 24,
+      "dur": 0.4,
+      "dy": -30
      },
      {
-      "at": "boop.hit",
-      "do": "ribbon",
-      "from": "target",
-      "to": "self",
-      "dur": 0.8,
-      "arc": 46,
-      "color": "#f9c6dc"
+      "at": 2.4,
+      "do": "sfx",
+      "sfx": "pickup"
+     },
+     {
+      "at": 2.4,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "stand_feet",
+      "h": 0.9,
+      "dur": 0.5,
+      "tint": "#ffb3d9",
+      "dy": -30
      }
     ]
    }
@@ -153,6 +229,12 @@
    "at": "2026-12-01T21:00:00Z",
    "by": "claude",
    "what": "prankster2a: the move as parts: the run (0.5 s), Tom's boop video, the run home (0.3 s); the game draws the freeze, BOOP! and the pink glow that stands for the stolen speed. The old video plays until baked (now baked)."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "rosekf6d (Tom 12-11 08:51): Sneaky Nose Boop on Tom's keyframes: bridge 1 (standing to A) forward and backward, A and B as snap cuts, she creeps to the monster in A, the boop at 1.8 s with a hit stop, squash, BOOP! and the Boop! line on the B / Bopen mouth swap, the speed arrow flies from the monster to her with a pink glow, 5 parts over 4.0 s. The old prank-boop clip is gone."
   }
  ]
 }

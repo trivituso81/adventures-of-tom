@@ -2369,6 +2369,22 @@
    "what": "Bria still cut-outs ovs-A, B, C, Copen (4 x 0.018, one pass each)",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 4
+  },
+  {
+   "at": "2026-12-11T16:52Z",
+   "move": "sneaky_nose_boop",
+   "usd": 0.05,
+   "what": "Bria video matte snb1 (0.917 s x 0.05 list), Transparent webm_vp9, Tom approved 12-11 08:51",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:52Z",
+   "move": "sneaky_nose_boop",
+   "usd": 0.04,
+   "what": "Bria still cut-outs snb-B and snb-Bopen, 2 x 0.018 list",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 2
   }
  ]
 }

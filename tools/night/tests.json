@@ -654,6 +654,12 @@
    "minutes": 1
   },
   {
+   "id": "movebench_snb_test",
+   "cmd": "python3 -I tools/movebench/snb_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
    "id": "movebench_nts_test",
    "cmd": "python3 -I tools/movebench/nts_test.py",
    "group": "g2",
