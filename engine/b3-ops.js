@@ -30,7 +30,7 @@ function b3Who(F,c,to) {
   if(to==='lowestAlly') return b3Live(F,c.actor.side).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot).slice(0,1);
   // The family member with the least Pep (the first in line on a tie): a Pep Bone from Sandbox Clue Digger.
   if(to==='lowestPepAlly') return b3Live(F,c.actor.side).filter(o=>o.pep!=null).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1);
-  if(to==='lowestPepOther') return b3Live(F,c.actor.side).filter(o=>o.pep!=null).sort((x,y)=>x.pep-y.pep||(x===c.actor)-(y===c.actor)||x.slot-y.slot).slice(0,1);   // bbu2 (Tom 12-10 22:12): the least Pep, and on a tie anyone but the mover; the mover only when she has strictly less than every other living member
+  if(to==='lowestPepOther') { const L=b3Live(F,c.actor.side).filter(o=>o.pep!=null),O=L.filter(o=>o!==c.actor); return (O.length?O:L).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1); }   // bbu3 (Tom 12-10 22:49): the living family member with the least Pep, never the mover unless she is the only one left
   // One monster picked by the fight's own dice (a Squeaky Toy).
   if(to==='randomFoe') { const L=b3Live(F,b3Other(c.actor.side)); return L.length?[L[Math.floor(b3Rand(F)*L.length)]]:[]; }
   // The next unit of the actor's own side due on the turn bar, not counting the actor.
@@ -49,7 +49,7 @@ function b3Who(F,c,to) {
   if(to==='linked') return b3Live(F,b3Other(c.actor.side)).filter(o=>o!==c.tgt&&o.st.copper_link);
   // Stage 19. lowestPepAlly: the family member (the actor included) with the least Pep, the first in line on a tie (Wine O'Clock).  lowestHpAlly: the lowest share of HP.
   if(to==='lowestPepAlly') return b3Live(F,c.actor.side).filter(o=>o.pep!=null).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1);
-  if(to==='lowestPepOther') return b3Live(F,c.actor.side).filter(o=>o.pep!=null).sort((x,y)=>x.pep-y.pep||(x===c.actor)-(y===c.actor)||x.slot-y.slot).slice(0,1);   // bbu2 (Tom 12-10 22:12): the least Pep, and on a tie anyone but the mover; the mover only when she has strictly less than every other living member
+  if(to==='lowestPepOther') { const L=b3Live(F,c.actor.side).filter(o=>o.pep!=null),O=L.filter(o=>o!==c.actor); return (O.length?O:L).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1); }   // bbu3 (Tom 12-10 22:49): the living family member with the least Pep, never the mover unless she is the only one left
   if(to==='lowestHpAlly') return b3Live(F,c.actor.side).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot).slice(0,1);
   // Stage 19. bossTargets: only the Bosses among the monsters this act reached (Mega Whoopee-Cushion Trap).
   if(to==='bossTargets') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&t.D&&t.D.role==='boss');

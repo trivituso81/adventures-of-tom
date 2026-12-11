@@ -130,11 +130,11 @@ B3_SKILLS.sparkle_gel_mochi_bounce={id:'sparkle_gel_mochi_bounce',vibe:'grace_sq
   short:'Hit. Dazzles, and it misses more for a turn.',
   desc:'A glitter squishy bounces off the monster\u2019s forehead: a standard Razzle hit that leaves it Dazzled, and its attacks miss 15% of the time for 1 turn.'};
 // Mystery Blind-Box Unbox: standard Racket and Razzle on a row (Racket first, so it leaves no Prime), Holo-Card Shower (15% slower, 2 turns), and 1 Pep
-// for the family member with the least (`lowestPepOther`: Grace only when she has strictly the least).
+// for the family member with the least (`lowestPepOther`: never Grace unless she is the only one left).
 B3_SKILLS.mystery_blind_box_unbox={id:'mystery_blind_box_unbox',vibe:'grace_squishy',slot:'s4',name:'Mystery Blind-Box Unbox',pep:3,flavor:['racket','razzle'],power:'standard',hits:1,
   target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'blind_box_daze',to:'target'},{op:'pep',n:1,to:'lowestPepOther'}],line:null,
   short:'Row hit. Slows the row, gives an ally Pep.',
-  desc:'Grace tears open a blind box: a Racket and Razzle hit on a row that cuts Speed by 15% for 2 turns and gives 1 Pep to the family member with the least.'};
+  desc:'Grace tears open a blind box: a Racket and Razzle hit on a row that cuts Speed by 15% for 2 turns and gives 1 Pep to the teammate with the least.'};
 // Safety-Scissor Trim: the snip comes first (the biggest shield, or 1 buff with no shield: strip kind shieldOrBuff), then a standard Clobber and Razzle hit
 // and Snipped (20% less Defense, 2 turns). My call: snipping before the hit, so the hit is not soaked by the shield it cuts away.
 B3_SKILLS.safety_scissor_trim={id:'safety_scissor_trim',vibe:'grace_craft',slot:'s1',name:'Safety-Scissor Trim',pep:2,flavor:['clobber','razzle'],power:'standard',hits:1,
