@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:soup_dumpling_squeeze",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "grace_squeeze",
@@ -128,7 +128,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.26,
+       "h": 0.4,
        "ar": 1.106
       },
       "entry": "stage-grace-bbp_bun",
@@ -172,8 +172,9 @@
       "do": "paint",
       "fx": "clobber-impact",
       "on": "target",
-      "h": 0.5,
-      "dur": 0.45
+      "h": 0.9,
+      "dur": 0.45,
+      "dy": 16
      },
      {
       "at": 1.9,
@@ -270,7 +271,7 @@
         "sy": 1
        },
        {
-        "t": 1.3,
+        "t": 1.0,
         "x": "80%",
         "y": 0,
         "rot": 0,
@@ -279,7 +280,7 @@
         "sy": 1
        },
        {
-        "t": 1.6,
+        "t": 1.3,
         "x": "80%",
         "y": 0,
         "rot": 0,
@@ -333,6 +334,12 @@
    "at": "2026-12-11T02:30:00Z",
    "by": "claude",
    "what": "gracekf1c: assembly built from Tom's keyframe bridges bbp1 to bbp4 (lift, two squeezes, fling with the bun released at 1.6 s, C held with So satisfying! from 1.8 s, lower); the bun flies from her hand, squashes on the monster at 1.9 s, bounces off and puffs back to full size"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T02:30:00Z",
+   "by": "claude",
+   "what": "gracekf1j: bun 0.4, burst 0.9 lower, ghost bun gone by 3.2 s; earlier gracekf1c: assembly built from Tom's keyframe bridges bbp1 to bbp4 (lift, two squeezes, fling with the bun released at 1.6 s, C held with So satisfying! from 1.8 s, lower); the bun flies from her hand, squashes on the monster at 1.9 s, bounces off and puffs back to full size"
   }
  ]
 }

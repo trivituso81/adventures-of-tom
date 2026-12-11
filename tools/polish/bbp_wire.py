@@ -36,7 +36,7 @@ steps = [
  {'at': 1.45, 'do': 'sfx', 'sfx': 'whoosh'},
  {'id': 'bun', 'at': 1.6, 'do': 'fly', 'asset': BUN, 'from': 'bunhand', 'to': 'target', 'arc': 28, 'dur': 0.3},
  {'at': 1.8, 'do': 'say', 'kind': 'soup_dumpling_squeeze'},
- {'id': 'hit', 'at': 1.9, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'target', 'h': 0.5, 'dur': 0.45},
+ {'id': 'hit', 'at': 1.9, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'target', 'h': 0.9, 'dur': 0.45, 'dy': 16},
  {'at': 1.9, 'do': 'sfx', 'sfx': 'splat'},
  {'at': 1.9, 'do': 'foe', 'react': 'squash', 'sy': 0.84, 'sx': 1.08, 'dy': 4, 'dur': 0.4},
  {'at': 1.9, 'do': 'punch', 'zoom': 1.05, 'on': 'target', 'in': 0.06, 'hold': 0.14, 'out': 0.3},
@@ -47,18 +47,18 @@ steps = [
    {'t': 0.42, 'x': '80%', 'y': 0, 'rot': 0, 'a': 1, 'ease': 'in', 'sx': 1.32, 'sy': 0.68},
    {'t': 0.56, 'x': '80%', 'y': 0, 'rot': 0, 'a': 1, 'ease': 'out', 'sx': 0.92, 'sy': 1.12},
    {'t': 0.7, 'x': '80%', 'y': 0, 'rot': 0, 'a': 1, 'ease': 'out', 'sx': 1, 'sy': 1},
-   {'t': 1.3, 'x': '80%', 'y': 0, 'rot': 0, 'a': 1, 'sx': 1, 'sy': 1},
-   {'t': 1.6, 'x': '80%', 'y': 0, 'rot': 0, 'a': 0, 'ease': 'in', 'sx': 1, 'sy': 1}]},
+   {'t': 1.0, 'x': '80%', 'y': 0, 'rot': 0, 'a': 1, 'sx': 1, 'sy': 1},
+   {'t': 1.3, 'x': '80%', 'y': 0, 'rot': 0, 'a': 0, 'ease': 'in', 'sx': 1, 'sy': 1}]},
  {'at': 2.12, 'do': 'sfx', 'sfx': 'boing'},
  {'at': 2.32, 'do': 'sfx', 'sfx': 'bump'},
 ]
-objects = {BUN: {'name': 'the sparkling pink bao-bun squishy', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.26, 'ar': 1.106}, 'entry': 'stage-grace-bbp_bun',
+objects = {BUN: {'name': 'the sparkling pink bao-bun squishy', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.4, 'ar': 1.106}, 'entry': 'stage-grace-bbp_bun',
                  'words': "Tom's bbp-prop-bun.png: a round, plump sparkling pink bao-bun squishy with a pinched top and a small smiley face"}}
 L['assembly'] = {'assembling': False, 'budget': 4.0, 'parts': parts, 'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [1.9]},
   'stage': {'anchors': {'bunhand': [32.1, 81.1]}, 'objects': objects, 'steps': steps}}
-L['timing'] = {'budget': 4.0, 'contact': {'step': 'hit'}, 'impactMs': 1900, 'hitStop': 3}
+L['timing'] = {'budget': 4.0, 'contact': {'step': 'hit'}, 'impactMs': 1900, 'hitStop': 3}   # 3/24 s = 0.125 s hold on the picture at contact; a beat step would slow the clock inside the spoken line (E15), so none
 L['stage'] = {'steps': []}   # the engine plays an assembly only for a move with a stage (msStageRow0)
 d['rev'] = d.get('rev', 1) + 1
-d['log'].append({'rev': d['rev'], 'at': '2026-12-11T02:30:00Z', 'by': 'claude', 'what': "gracekf1c: assembly built from Tom's keyframe bridges bbp1 to bbp4 (lift, two squeezes, fling with the bun released at 1.6 s, C held with So satisfying! from 1.8 s, lower); the bun flies from her hand, squashes on the monster at 1.9 s, bounces off and puffs back to full size"})
+d['log'].append({'rev': d['rev'], 'at': '2026-12-11T02:30:00Z', 'by': 'claude', 'what': "gracekf1j: bun 0.4, burst 0.9 lower, ghost bun gone by 3.2 s; earlier gracekf1c: assembly built from Tom's keyframe bridges bbp1 to bbp4 (lift, two squeezes, fling with the bun released at 1.6 s, C held with So satisfying! from 1.8 s, lower); the bun flies from her hand, squashes on the monster at 1.9 s, bounces off and puffs back to full size"})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
 print('wrote', p, 'rev', d['rev'], 'parts', round(sum(x['budget'] for x in parts), 3), 's')

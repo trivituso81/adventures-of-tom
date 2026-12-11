@@ -1,3 +1,7 @@
+## gracekf1j (2026-12-10): Bao-Bun Squishy Pop round 3, bun 0.4, bigger lower burst, bun gone by 3.2 s (free, no new video)
+
+Tom 12-10 18:44: 'fix bbp'. Changed in `tools/polish/bbp_wire.py` only; move file rev 5.
+
 ## gracekf1i (2026-12-10): Grace's NeeDoh Stretch Pass, three bridge clips made: 1a passes, 1b and bridge 3 try 3 missed
 
 Card c-gracekf1. Tom (18:42): "Go." Three H3 Max requests ($0.2208; $0.5888 for the move). Bridge 1a (idle to nsp-A0) passes. Bridge 1b (A0 to A) drops the ball in from above her head for the third time; bridge 3 try 3 again lifts the ball past her face with both hands. All tries with the reason and the plan after each: `claude/studio/nsp-tries.md`. Files `art/raw/clips/nsp-bridge1a-idle-A0-t1.mp4`, `nsp-bridge1b-A0-A-t1.mp4`, `nsp-bridge3-B-C-t3.mp4`, `nsp-bridges-r3-sheet.jpg`. No Bria, nothing wired.
