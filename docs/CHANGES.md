@@ -1,3 +1,11 @@
+## kfpdw3 (2026-12-10): Proofing-Drawer Warmth bridge 2 retry made (one H3 Max pass, $0.07), raw only
+
+Cards c-polishloop7 and t-pdwbridge-look (held). Tom (12-10 16:23): bridge 1 passed QA; bridge 2 failed (dip toward the floor, wristwatch hand dropped behind the hip, arms splayed, hallucinated apron pocket); approved ONE retry of bridge 2, cap $0.13, no Bria matte until he approves. No game file changed; the full test was not needed.
+
+- Retry: `minimax/h3-max/image-to-video`, 768P, seed 1, expansion off, first pdw-A and last pdw-B (unchanged), only the prompt changed: wristwatch hand pulls straight back at waist height toward the ribcage in one crisp tug, torso rises from the bend, both elbows tucked as the hands go inward to clasp, apron bib stays plain. No left or right words. `art/raw/clips/pdw-bridge2-A-B-t2.mp4` (0.917 s, 22 frames, 768 x 1344). The first try `...-t1.mp4` stays for the record. `claude/studio/pdw-bridges.json` is unchanged (it holds the first prompt).
+- Cost $0.0733, booked $0.07; Proofing-Drawer Warmth total $0.22 (under the $0.26 cap and the $2 alert).
+- Looked at all 22 frames: feet row 1164 to 1165 and x-center 385 throughout. The pull-back stays at waist height, no apron pocket seen, torso rises into the clasp by about 0.5 s. Still present: the arm without the wristwatch swings out to the side around 0.25 to 0.35 s (upper body width 320 px at frame 1, 375 at frame 7, 242 at the end). Not matted.
+
 ## kfptb2 (2026-12-10): Pastry-Torch Creme Brulee: two raw bridge videos made once each ($0.15), no matte
 
 Cards c-polishloop7, t-ptbbridge-go (resolved at Tom's request) and the new Tom card t-ptbbridge-look. Tom (12-10 16:21): "Go: spend up to $0.26 to run the two MiniMax H3 Max 768p bridges once each ... then stop before any Bria matte." No game file changed; the full test was not needed.

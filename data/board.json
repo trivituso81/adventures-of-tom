@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26).",
+      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves.",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20363,6 +20363,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:21): \"Go: spend up to $0.26 to run the two MiniMax H3 Max 768p bridges once each ... then stop before any Bria matte.\" Build kfptb2: ptb1 and ptb2 made once each from claude/studio/ptb-bridges.json, 22 frames and 0.917 s each, $0.15 booked (Pastry-Torch Creme Brulee total $0.15). Real frames checked: both reach their last frame; in bridge 2 the canister, handle, nozzle and hands never warp or detach. Flags: eyes closed about 0.25 s and 0.12 s, the torch comes from his side in bridge 1, the nozzle dips 2 frames in bridge 2. No matte, nothing wired. Waits on t-ptbbridge-look."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:23): bridge 1 passed QA, bridge 2 failed, retry approved (cap $0.13). Build kfpdw3: bridge 2 retry made once on H3 Max 768P (seed 1, same first and last frames), new prompt (wristwatch hand pulls straight back at waist height, torso rises from the bend, elbows tucked, plain apron bib), 0.917 s, $0.07 booked (move total $0.22, under the original $0.26 cap). art/raw/clips/pdw-bridge2-A-B-t2.mp4. First try t1 kept for the record. Measured: feet row 1164 to 1165 and x-center 385 in all 22 frames. By eye: the pull-back stays at waist height, no pocket seen, torso rises; the arm without the wristwatch still swings out to the side around 0.25 to 0.35 s (upper body width up 17 percent over frame 1). No matte run."
         }
       ],
       "prompt": {
@@ -20374,7 +20378,7 @@
         "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
         "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
-      "after": "t-ptbbridge-look",
+      "after": "t-pdwbridge-look",
       "rescue": {
         "at": "2026-12-06T18:00:58+00:00",
         "n": 1,
@@ -27470,13 +27474,13 @@
     },
     {
       "id": "t-pdwbridge-look",
-      "title": "Proofing-Drawer Warmth: approve raw bridges for matting?",
+      "title": "Proofing-Drawer Warmth: approve bridge 2 retry for matting?",
       "theme": "Battle Animations",
       "lane": "tom",
       "col": "up",
       "ask": "decide",
       "thread": "anim-tom-3",
-      "next": "Both Proofing-Drawer Warmth bridges are made and saved raw (art/raw/clips/pdw-bridge1-idle-A-t1.mp4 and pdw-bridge2-A-B-t1.mp4, 0.917 s each, 768 x 1344, 22 frames, $0.15 booked, move total $0.15). Claude showed you the frames in the chat. Nothing is matted yet. If the motion is right, tap Go: Claude mattes both with Bria (about $0.46 for the two, the price of the Starter Splash pair) and bakes them. If not, say what to change in the note and Claude plans one change before anything is paid. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
+      "next": "HELD by Tom (12-10 16:23): no Bria matte yet. Bridge 1 (sb-idle to pdw-A) passed his QA and is kept as is (art/raw/clips/pdw-bridge1-idle-A-t1.mp4; trim the still tail after about 0.45 s when it is baked). Bridge 2 (pdw-A to pdw-B) failed on its first try (it dipped toward the floor, dropped the wristwatch hand behind the hip, splayed both arms, and grew a chest pocket on the apron). One retry was made with a rewritten prompt: art/raw/clips/pdw-bridge2-A-B-t2.mp4, $0.07. Claude showed you its frames in the chat. Look at it, then tap Go to matte bridge 1 and the retry (about $0.46 for the two), or Change it and say what is still wrong.",
       "choices": [
         "Go: matte both bridges, about $0.46 (Recommended)",
         "Change it: my note says what is wrong"
@@ -27494,6 +27498,10 @@
         {
           "d": "2026-12-10",
           "t": "Made by the kfpdw2 session after Tom asked to approve the raw bridges before any matte."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:23): \"Hold t-pdwbridge-look and do NOT run Bria matting yet.\" Bridge 1 PASS (keep, trim the hold tail after about 0.45 s at bake). Bridge 2 FAIL (dips toward the floor, wristwatch hand dropped behind the hip, both arms splay, hallucinated apron pocket 0.25 to 0.50 s). Approved one retry on bridge 2 only, cap $0.13."
         }
       ],
       "note": "Approved directly in this thread: go ahead and spend up to $0.39 to run all three Sheet-Pan Bribe bridges once each ... Mark board card t-spbbridge-go as approved/resolved on your end so I don't need to tap the card. Stop immediately after the three raw bridge videos finish and share them for visual QA before running any Bria matting.",

@@ -705,6 +705,14 @@
    "what": "H3 Max 768P bridges ptb1 sb-idle to ptb-A and ptb2 ptb-A to ptb-B, 2 x 0.917 s (22 frames) at $0.08/s, one pass each, Tom's 12-10 16:21 go (kfptb2)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T00:23Z",
+   "move": "proofing_drawer_warmth",
+   "usd": 0.07,
+   "what": "H3 Max retry pdw2 pdw-A to pdw-B (t2, new prompt after QA fail), 0.917 s at 768P, one pass (0.0733)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
