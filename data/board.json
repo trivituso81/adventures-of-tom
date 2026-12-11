@@ -23493,7 +23493,7 @@
    "id": "c-gracekf3",
    "tag": "gracekf3",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -23519,6 +23519,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 21:32: \"Hold sign-off for one $0.00 wiring pass\". gracekf3b: ring and fist burst at full reach 1.05 s, contact 1.2 s with a bigger burst and CRUNCH!, line 3.1 to 4.7 s, put-away 5.1 to 7.0 s; tests pass. csp-prop-crunch.png did not reach the session on the fourth try (the zip): stop-loss, the next session starts fresh with the zip on its first message."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf3b: Crunchy Sugar-Cube Pop's free wiring pass: shockwave ring at full reach, CRUNCH! on contact, tighter line and put-away"
     }
    ],
    "prompt": {
@@ -23530,8 +23534,7 @@
     "model": "Claude Sonnet 5.5 (row B: the bake and wire scripts are written; checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "csp-prop-crunch.zip is attached (Grace, Crunchy Sugar-Cube Pop, card c-gracekf3). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/csp-bridges-plan.md (last two sections). Your first push is the commit board: start c-gracekf3. Unzip into a new empty folder, resize csp-prop-crunch to 720 x 1280 PNG (box filter), snap border-connected grey within 14 levels of #808080 to exactly #808080, run python3 tools/polish/piccheck.py on it, look at it on magenta: if the grey key leaves grey fringe on the soft sugar dust, run one Bria still cut-out (fal-ai/bria/background/remove, about $0.02; Tom pre-approved it within the move's $0.24 matte cap, $0.04 is left) and log it with python3 tools/polish/spend.py add crunchy_sugar_cube_pop. Save it as art/raw/keyframes/grace-squishy-collector/csp-prop-crunch.png (if Bria was used, bake from the cut-out with --bg alpha instead of flatkey in tools/clip-bake/csp_bake.py). Then python3 -I tools/clip-bake/csp_bake.py /tmp/w, python3 -I tools/polish/csp_wire.py (it switches the bursts to the prop and flies the chunks), python3 -I tools/movebench/bundle.py, add the prop's stage script tag to index.html the way grace/nsp_ball is loaded, python3 -I tools/movebench/studiomove_test.py crunchy_sugar_cube_pop, python3 tools/smoke.py, then python3 -I tools/polish/record.py crunchy_sugar_cube_pop --round 3 --fights big,trio and look at the frames (chunks travel fist to monster over 0.15 s, bigger burst on contact, nothing cut by the edge). Run the separate critic (python3 tools/polish/loop.py packet crunchy_sugar_cube_pop --round 3, a fresh general-purpose agent fills card-filled.json, then loop.py score with --changed). Copy r3-big.mp4 and r3-trio.mp4 and the card into claude/studio/csp-critic/ and send both clips to Tom in the chat for final sign-off. Do not purge grace_cubepop until he signs off. Update the ledger row in claude/animation-studio.md, write a docs/CHANGES.md heading (gracekf3c), then python3 tools/ship.py gracekf3c. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "b-board-oliviabrief",
@@ -27688,8 +27691,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "e78d3b47bea4cf0391ecd2d969f5095fe3fa5f17",
- "synced_at": "2026-12-11T05:38:35+00:00",
+ "synced": "66f507269235643e18436511ca47c9a0017aebf1",
+ "synced_at": "2026-12-11T05:41:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
