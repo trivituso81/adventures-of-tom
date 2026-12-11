@@ -30385,11 +30385,16 @@
     {
      "d": "2026-12-11",
      "t": "Answered in chat by Tom: All good. Closed by rosekf7g."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "The note was handed to Claude on card c-note-njb-watch2."
     }
    ],
    "done": "2026-12-11",
    "note": "Tom 12-11 11:09: All good on rosekf7f. Sign off njb as complete.",
-   "answer": "All good; njb signed off"
+   "answer": "All good; njb signed off",
+   "note_seen": true
   },
   {
    "id": "c-note-njb-watch",
@@ -30909,6 +30914,37 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rose-base-outfit in data/board.json, claude/animation-studio.md (Rose rows) and claude/studio/polish/nanas_joy_buzzer_high_five.md (critic line L12). Your first push is the commit board: start c-rose-base-outfit. Rose's old run video and idle loop show a lavender outfit with a ponytail, while her keyframes show the blue SILLY shirt with hair down, so the outfit visibly swaps in every move. Tom (12-11 11:09) wants ONE shared base-asset task that replaces those clips for all 10 briefed Rose moves at once. Write the plan and the exact fal price for the new run and idle clips, using the Animation Studio method and the fal-spend ledger, then stop for Tom's GO. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-note-njb-watch2",
+   "tag": "note-njb-watch2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Your note on: Joy-Buzzer: watch the Stage FX pass",
+   "next": "You left a note when you finished \"Joy-Buzzer: watch the Stage FX pass\": Tom 12-11 11:09: All good on rosekf7f. Sign off njb as complete.",
+   "prompt": {
+    "what": "Reads the note you left on a finished card and acts on it or answers it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are in the note and the card history)",
+    "effort": "medium (one small piece of work)",
+    "text": "Read claude/handoff-rules.md. Tom left a note on board card t-njb-watch2 (Joy-Buzzer: watch the Stage FX pass) when he finished it: Tom 12-11 11:09: All good on rosekf7f. Sign off njb as complete.. Read that card's history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by board-sync: Tom finished \"Joy-Buzzer: watch the Stage FX pass\" with a note and the card blocks nothing."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -34841,8 +34877,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "82f8a88c4d20f789841206dc579d696b4f94ba53",
- "synced_at": "2026-12-11T19:14:34+00:00",
+ "synced": "ae401f99cc7a046c43821051ec3a190343ad3733",
+ "synced_at": "2026-12-11T19:20:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
