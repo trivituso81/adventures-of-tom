@@ -30178,18 +30178,6 @@
     "c-movebench-design",
     "c-movebench-14"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEMoNYqpzg4HGAzdZf",
-   "title": "Move Workbench 13: start picture, held and worn",
-   "first": "2026-11-27T15:08:19-08:00",
-   "last": "2026-11-27T16:02:09-08:00",
-   "tags": [
-    "movebench13"
-   ],
-   "cards": [
-    "c-movebench-13"
-   ]
   }
  ],
  "seen": {
@@ -30351,8 +30339,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "19ade740d187c89fbe4b210b5f047ba78a76a59b",
- "synced_at": "2026-12-11T15:53:33+00:00",
+ "synced": "ee561986c96a94697454a594570e537af6406ca0",
+ "synced_at": "2026-12-11T16:02:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
