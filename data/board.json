@@ -22305,8 +22305,7 @@
    "id": "c-rosekf1",
    "tag": "rosekf1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Rose: prep her keyframes, quote and make the bridges",
@@ -22332,6 +22331,10 @@
     {
      "d": "2026-12-10",
      "t": "Started: Tom's zip for Giant Bubble-Gum POP! (gbp) arrived. Step 1 free prep, then bridges plan and quote, then stop for Tom's GO. No session link in context."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
@@ -27526,8 +27529,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "9281d3c33f174308efdfe046da949ea996267015",
- "synced_at": "2026-12-11T05:29:50+00:00",
+ "synced": "b293f1d593b9840cb7b7eb6312a427625ae7fba9",
+ "synced_at": "2026-12-11T05:33:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
