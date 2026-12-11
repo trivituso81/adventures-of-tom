@@ -29774,6 +29774,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "b-board-fsekf3start",
+   "tag": "board-fsekf3start",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Tools",
+   "title": "board only, card c-fsekf3 started and t-fsebridge-qa answered (Bridges OK, matte all four up to $0.25); nothing else changed",
+   "next": "Done: board only, card c-fsekf3 started and t-fsebridge-qa answered (Bridges OK, matte all four up to $0.25); nothing else changed",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-fsekf3start. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -33718,8 +33741,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "d53ee4280d9b97715c40bcc8543c98bec8726fd9",
- "synced_at": "2026-12-11T18:36:57+00:00",
+ "synced": "355eff44f582df32a92b62e94e3fafc38be1b466",
+ "synced_at": "2026-12-11T18:43:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
