@@ -31460,11 +31460,10 @@
    "thread": "anim-grace-1",
    "id": "c-mpmkf6",
    "title": "Grace Portrait Makeover (mpm) finish and lock",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "tag": "mpmkf6",
    "night": false,
-   "next": "Waits on t-mpmsignoff2: finish and lock the move, or fix what Tom flags (free changes only).",
+   "next": "In progress: remove the old Portrait Mode placeholder, mark the move finished, run checks.",
    "after": "nothing for Tom: end",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -31472,6 +31471,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf5."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "board: start c-mpmkf6. Tom (11:36): All good on t-mpmsignoff2; finish and lock. $0.00."
     }
    ],
    "prompt": {
