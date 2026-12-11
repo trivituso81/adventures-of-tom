@@ -27199,7 +27199,7 @@
    "id": "c-scbkf3",
    "tag": "scbkf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Bomb (scb): quote the matte, then wire",
@@ -27207,8 +27207,8 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Starts after Tom's look at the four raw bridge clips (t-scbbridge-look). Quotes the Bria matte for the four clips, waits for his paste, then mattes and wires.",
-   "after": "nothing for Tom: end",
+   "next": "Matte quoted (scbkf3a): $0.23 recommended, cap $0.30, nothing run. Starts the matte, bake and wiring when Tom taps Go on t-scbmatte-go.",
+   "after": "t-scbmatte-go",
    "prompt": {
     "what": "Takes Grace's Sticker-Book Collage Bomb (scb) from the raw bridge clips to matted, wired parts after Tom's look.",
     "before": [
@@ -27222,8 +27222,13 @@
     {
      "d": "2026-12-11",
      "t": "Started on Tom's All good (12-11 08:56): quote the Bria matte for the four bridges, no spend until his OK."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "scbkf3a: quoted the Bria matte ($0.23, cap $0.30), cut the four trims for free, nothing spent. Waits on Tom's Go."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "t-svc-voice-gen",
@@ -27247,6 +27252,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-scbmatte-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "title": "Sticker-Book Bomb: spend $0.23 on the Bria matte?",
+   "next": "Claude's card c-scbkf3 waits on your answer. Plan and tables: claude/studio/scb-bridges-plan.md, section Bria matte quote. Recommended: matte the four clips cut to their moving frames (17, 14, 17 and 28 frames, 3.17 s at $0.05 a second) plus four still cut-outs (scb-C, scb-Copen, the googly and star props) = $0.23, cap $0.30. Trimming before the matte is what lowers the price (Bria bills by seconds); whole clips would cost $0.29. Full 768x1344 frame kept, so scb-B's book margin is never cropped. Tap Go to run it.",
+   "choices": [
+    "Go: trimmed clips and 4 stills, up to $0.30 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude mattes, bakes, wires the move in Battle 3, records it at 951 x 648 and books the real cost.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-scbkf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by scbkf3a."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -43,3 +43,29 @@ Each paid bridge becomes a row in `claude/studio/fal-spend.json` right after it 
 | Bridge 4 has to make the book leave: scb-C holds it and gca-idle does not | measured | Run once. If the book stays at her side or becomes a second prop, stop and report. |
 | scb-B's book is 44 px from the left edge of the canvas | measured | Matte and keep every bridge and still at the full 720x1280 frame, never cropped to the figure. |
 | The line fits: 3.2 to 4.8 s is inside the hold on scb-C (3.1 to 5.8 s) | windows in your message | None needed. |
+
+## Bria matte quote (scbkf3a, 2026-12-11 09:05)
+
+Tom (08:56) passed all four raw bridges (t-scbbridge-look: All good). Endpoint `bria/video/background-removal/v3`, $0.05 a second (fal get_pricing, read live 12-11), Transparent webm_vp9, no crop, no audio. Bria stills `fal-ai/bria/background/remove`, $0.018 each. Nothing run.
+
+Bria bills by video seconds, so a trim made BEFORE the matte lowers the price; the trim is free (cut by ffmpeg from the raw clip at 24 fps, same 768x1344 frame, nothing re-generated). Trims below were picked by measuring the change between frames and the distance to each end keyframe (settled means a change under about 0.6 and the distance at its floor of about 5).
+
+| Bridge | Whole clip | Trimmed (recommended) | What is cut | Window |
+|---|---|---|---|---|
+| 1 standing to scb-A | 22 f, 0.917 s, $0.0458 | frames 1 to 17, 0.708 s, $0.0354 | settled hold 18 to 22 | 0.6 s, sped 1.18x |
+| 2 scb-A to scb-B | 22 f, 0.917 s, $0.0458 | frames 1 to 14, 0.583 s, $0.0292 | settle and hold 15 to 22 (full reach at 10, still drifting to 14) | 0.4 s, sped 1.46x |
+| 3 scb-B to scb-C | 22 f, 0.917 s, $0.0458 | frames 1 to 17, 0.708 s, $0.0354 | settled hold 18 to 22 | 0.5 s, sped 1.42x |
+| 4 scb-C to standing | 39 f, 1.625 s, $0.0813 | frames 5 to 32, 1.167 s, $0.0583 | lead 1 to 4 (the closed-book still, near zero change; the motion starts at 6 and 7) and tail 33 to 39 (static) | 1.2 s, about 0.97x |
+
+| Item | Count | Price |
+|---|---|---|
+| Video matte, four trimmed clips | 3.167 s | $0.1583 |
+| Still cut-outs: scb-C, scb-Copen (the line's mouth swap), scb-prop-googly, scb-prop-star | 4 x $0.018 | $0.0720 |
+| **Recommended total** | | **$0.2303** (matte list $0.1583, booked rounded up per clip $0.16) |
+| Whole clips instead of trims | 4.375 s | $0.2188 + $0.072 = $0.2908 |
+
+Cap to approve: $0.30 (covers the whole-clip worst case). scb-gca-idle already has a cut-out (`bridges/gca-idle-cut.png`), and the scb-B hold is the last matted picture of bridge 2, so no scb-A or scb-B still is bought. Move total after: $0.35 + $0.23 = about $0.58 (at most $0.65). Earlier ledger rows booked Bria at $0.14 a second; that was the old estimate, the live price is $0.05.
+
+Where the trim happens: before the matte (it is what lowers the price). The bake then only re-times: bridge 2 and 3 end on their last matted picture and hold it, bridge 4 starts on the first picture of its trim, which is 0.0 to 0.2 change from the scb-C hold. Frames stay at the full 768x1344 and are scaled and registered back to 720x1280 in the bake (scb-B's book margin x 43 of 768 is never cropped).
+
+Trimmed files (free, in `art/raw/clips/`): `scb-bridge1-stand-A-t1-trim17.mp4`, `scb-bridge2-A-B-t1-trim14.mp4`, `scb-bridge3-B-C-t1-trim17.mp4`, `scb-bridge4-C-stand-t1-trim28.mp4`.
