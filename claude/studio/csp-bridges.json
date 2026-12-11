@@ -1,0 +1,118 @@
+{
+ "move": "crunchy_sugar_cube_pop",
+ "move_code": "csp",
+ "name": "Crunchy Sugar-Cube Pop",
+ "who": "grace",
+ "vibe": "grace_squishy",
+ "slot": "s3",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOTHING SPENT (gracekf1t, 2026-12-10). Waiting for Tom's OK on the quote.",
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "Bridges 1 and 2 ask the model's minimum 0.92 s and are sped to their windows; Bridge 3 asks 1.6 s to match its window. One pass per bridge, seed 1. fal says output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": [
+   0.0736,
+   0.0736,
+   0.128
+  ],
+  "total_usd": 0.2752,
+  "basis": "fal estimate_cost 2026-12-10, confidence exact, $0.08 per video second at 768P, list price",
+  "worst_case_usd": 0.44,
+  "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62, 1.62, 2.3 s)",
+  "reverse_reuse_usd": 0.0,
+  "log_each_with": "python3 tools/polish/spend.py add crunchy_sugar_cube_pop <usd> \"bridge cspN ..., seed 1, one pass (req <id>)\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "move_spend_so_far_usd": 0.0,
+  "move_spend_note": "Ledger claude/studio/fal-spend.json has no row for this move; the retired 11-30 Sugar-Cube Pop video ($0.50) predates the ledger and is not counted. spend.py add prints ALERT past $2."
+ },
+ "colour_lock": "Tom 2026-12-10: the squishy and the crunch burst are bright vivid tangerine-orange with sparkly crunchy white and tangerine sugar crystals (replaces the brief's pastel pink).",
+ "prompt_rules": "Physical motion words only; no left or right words; no emotion metaphors. Hands named as far hand and bangle hand.",
+ "missing": "csp-prop-crunch.png was not in the zip; needed only at the wiring step.",
+ "bridges": [
+  {
+   "name": "csp1-idle-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/csp-A.png",
+   "out": "art/raw/clips/csp-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts standing with both arms down. Both hands come out from behind her back together holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals, and rise to hold it at chest height. Her eyes stay open. The motion ends with the squishy held still at her chest.",
+   "plays": "played once in its 0.6 s window (0.92 s clip sped about 1.53x)",
+   "usd": 0.0736,
+   "input": {
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "duration": 0.92,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts standing with both arms down. Both hands come out from behind her back together holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals, and rise to hold it at chest height. Her eyes stay open. The motion ends with the squishy held still at her chest.",
+    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-A.png>"
+   }
+  },
+  {
+   "name": "csp2-A-B",
+   "window_s": [
+    0.6,
+    1.1
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/csp-A.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/csp-B.png",
+   "out": "art/raw/clips/csp-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals in both hands at chest height. She lunges forward toward the side she is facing: the front knee bends and the back leg stretches out. The far arm punches straight out at shoulder height, the far fist squeezing the squishy hard so it squashes and bulges between the fingers. The bangle hand pulls back into a fist at her ribs. Her brows go down and her eyes stay open, looking along the punching arm. The motion ends with the punch held still.",
+   "plays": "played once in its 0.5 s window (0.92 s clip sped about 1.84x); the crunch lands on its last picture at 1.1 s; csp-B holds 1.1 to 2.2 s. The same clip is played backward 2.2 to 2.8 s (reuse plus reverse, about 1.53x, free): ends on csp-A, then the face swaps to csp-C (csp-A and csp-C differ only in the face).",
+   "usd": 0.0736,
+   "input": {
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "duration": 0.92,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals in both hands at chest height. She lunges forward toward the side she is facing: the front knee bends and the back leg stretches out. The far arm punches straight out at shoulder height, the far fist squeezing the squishy hard so it squashes and bulges between the fingers. The bangle hand pulls back into a fist at her ribs. Her brows go down and her eyes stay open, looking along the punching arm. The motion ends with the punch held still.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-B.png>"
+   }
+  },
+  {
+   "name": "csp3-C-idle",
+   "window_s": [
+    5.4,
+    7.0
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/csp-C.png",
+   "last": "art/raw/stage/studio-grace-idle-grey.png",
+   "out": "art/raw/clips/csp-bridge3-C-idle-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals in both hands at chest height. Both hands carry the squishy down and behind her back, then both arms come down and hang straight at her sides, hands empty. Her eyes stay open. The motion ends with her standing still, arms at her sides.",
+   "plays": "played once in its 1.6 s window at 1.0x (asked as a 1.6 s clip so the two-step motion is not slowed to 0.58x)",
+   "usd": 0.128,
+   "input": {
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "duration": 1.6,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals in both hands at chest height. Both hands carry the squishy down and behind her back, then both arms come down and hang straight at her sides, hands empty. Her eyes stay open. The motion ends with her standing still, arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-C.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+   }
+  }
+ ],
+ "reverse_reuse": {
+  "name": "csp2r-B-A",
+  "window_s": [
+   2.2,
+   2.8
+  ],
+  "reuse": "csp2-A-B",
+  "reverse": true,
+  "usd": 0.0,
+  "plays": "csp2-A-B backward, about 1.53x; then the face swaps to csp-C and csp-C holds 2.8 to 5.4 s with the csp-C / csp-Copen mouth swap for the line at 2.9 s"
+ }
+}

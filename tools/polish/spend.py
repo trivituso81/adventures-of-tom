@@ -26,6 +26,7 @@ LIMIT = 2.00
 PRICES = {
     'fal-ai/nano-banana-pro/edit': 0.15,   # per picture
     'fal-ai/flux-pro/v1/fill': 0.05,       # per megapixel, about one per 720x1280
+    'minimax/h3-max/image-to-video': 0.08, # per second of video at 768P (estimate_cost 2026-12-10): a 0.92 s clip is 0.0736, a 1.6 s clip 0.128
 }
 
 

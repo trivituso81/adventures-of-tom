@@ -1,3 +1,6 @@
+## gracekf1t (2026-12-10): Grace's Crunchy Sugar-Cube Pop keyframes prepped and three bridges priced, nothing spent
+
+Tom's zip for csp (Grace, Squishy Collector, Skill 3, 7.0 s): csp-A, csp-B, csp-C and csp-Copen resized to 720x1280, background snapped to #808080, aligned to the grey anchor (csp-B the wide lunge by its feet row only, shifted 2 px up; the others needed no shift), csp-Copen pasted onto csp-C mouth and jaw only (every other pixel byte-identical). All four pass piccheck. The crunch burst prop `csp-prop-crunch.png` was not in the zip. Bridge plan `claude/studio/csp-bridges.json` and `csp-bridges-plan.md`: three H3 Max bridges (768P, seed 1, one pass each, prompt expansion off) quoted by fal at $0.2752 (worst case $0.44), Bridge 2 reused backward for free. Colour lock: the cube and burst are tangerine-orange with white and tangerine sugar crystals. `tools/polish/spend.py` knows the H3 Max price. No game file changed, nothing paid.
 ## bbfix1 (2026-12-10): Baggage Blockade round 4 misses fixed for free (mouth, counter, end join, shadows, tag)
 
 Card c-bbfix1, Tom (12-10 20:19): free wiring only, the shrug clip is not touched, the move still ends in the battle guard stance. Spend $0.00.
