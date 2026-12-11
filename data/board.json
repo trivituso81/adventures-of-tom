@@ -20426,7 +20426,7 @@
         },
         {
           "d": "2026-12-10",
-          "t": "Tom (12-10 17:08): Proofing-Drawer Warmth signed off (pdwfix2 / a476d62), spend locked at $0.48, no further work or spend on it."
+          "t": "Tom (12-10 17:08): Proofing-Drawer Warmth signed off (pdwfix2 / a476d62), spend locked at $0.48, no further work or spend on it. Build pdwsign1 (board and ledger only)."
         }
       ],
       "prompt": {
@@ -27744,7 +27744,8 @@
           "t": "Tom (12-10 17:08): \"All good on Proofing-Drawer Warmth ... Mark t-pdwwatch approved/done ... total spend locked at $0.48.\" The brief empty-handed cross past Grace is accepted as is."
         }
       ],
-      "answer": "All good"
+      "answer": "All good",
+      "done": "2026-12-10"
     },
     {
       "id": "t-ttsbridge-go",
