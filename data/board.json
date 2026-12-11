@@ -12914,7 +12914,7 @@
     },
     {
      "d": "2026-12-10",
-     "t": "Tom (20:50): approved in chat; Claude ran jobs 21 to 23 directly on the fal connector (Nano Banana 2.1 edit, seed 1, one pass each, $0.156 reported by fal, booked $0.16: $0.05 to gate_podium_mic_change, $0.11 to tarmac_porsche_transfer). Outputs kept in studiogen-out/results/batch-02/. Jobs 21 to 23 removed from batch-02 so the card button cannot pay twice. No bridge or matting spend until Tom has seen the pictures."
+     "t": "Tom (20:50): approved in chat; Claude ran jobs 21 to 23 directly on the fal connector (Nano Banana 2.1 edit, seed 1, one pass each, $0.156 reported by fal, booked $0.16: $0.05 to gate_podium_mic_change, $0.11 to tarmac_porsche_transfer). Outputs kept in studiogen-out/results/batch-02/. Jobs 21 to 23 removed from batch-02 so the card button cannot pay twice. No bridge or matting spend until Tom has seen the pictures. Build bbaccept1."
     }
    ],
    "chat": {
