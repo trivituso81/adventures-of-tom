@@ -27906,6 +27906,10 @@
     {
      "d": "2026-12-11",
      "t": "Bridge 2 retry t2 made once, prompt only ($0.112 booked, ledger total $0.4096 for the move). Motion now fills the clip and ends on bgt-B; faults: eyes closed in about 3 frames, and the video draws a pink glue rope on the floor that fades. No Bria. Waiting on t-bgtbridge2look."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as bgtkf2b: Grace's Glue Trap bridge 2 retried once, prompt only, $0.112, waiting on Tom's look"
     }
    ],
    "after": "nothing for Tom: end"
@@ -33828,8 +33832,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "ca3a898acfaac4b45d5f7855ac898d6c0c48444a",
- "synced_at": "2026-12-11T18:44:47+00:00",
+ "synced": "88b27d9ff93e680a13f9528ba099fdd70aefe29d",
+ "synced_at": "2026-12-11T18:48:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
