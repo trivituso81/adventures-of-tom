@@ -32436,8 +32436,7 @@
    "id": "c-gracekftte1",
    "tag": "gracekftte1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -32446,7 +32445,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai (Little Elsewhere project, 2026-12-11)",
     "opening": "\"i approve repo access for: Keyframes and props for Grace Stage Performer Move 6\""
    },
    "next": "Paused at the 6 px rule. Measured against the Stage Performer anchor (feet row 1095, feet x 369.5): tte-A is 9 px high and 7 px left, tte-B is 11 px high, tte-C is 5 px high. Nothing redrawn, nothing spent. Waits on t-ttealign.",
@@ -32463,6 +32462,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 11:47, in chat): approved repo access and the Triple-Threat keyframes and props; the zip held six Gemini files named by content (tte-A, tte-Aopen, tte-B, tte-C, tte-prop-curtain, tte-prop-rose), the standing anchor is gpf-idle.png. Session pushes board: start c-gracekftte1 with tools/polish/tte_prep.py. Prep stopped at the 6 px rule (measurements on t-ttealign); ended without shipping the prep: nothing redrawn, nothing spent, no files saved."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "t-ttealign"
@@ -32499,6 +32502,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai (Little Elsewhere project, 2026-12-11)",
+   "title": "Grace Triple-Threat Finale (tte): prep her keyframes",
+   "first": "2026-12-11T11:51:44-08:00",
+   "last": "2026-12-11T11:51:44-08:00",
+   "tags": [],
+   "cards": [
+    "c-gracekftte1"
+   ]
+  },
   {
    "url": "none in context",
    "title": "Rose lbp: run the two Bop bridges once, show the clips",
@@ -36443,8 +36456,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "94ff60e4a2e291daf8e21af57c0df6d86cc0d161",
- "synced_at": "2026-12-11T19:50:13+00:00",
+ "synced": "c0cbede8c8019b42143faf4f1c33ff00d333dcbc",
+ "synced_at": "2026-12-11T19:51:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
