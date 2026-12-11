@@ -30101,8 +30101,7 @@
    "id": "c-hipkf2",
    "tag": "hipkf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Hip-Hop Isolation Pop bridges",
@@ -30110,7 +30109,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-hipbridge-go (Tom's Go on $0.29, up to $0.52). Then runs the four bridges once each and returns the raw clips.",
+   "next": "In progress: running the four bridges of Hip-Hop Isolation Pop once each (seed 1, no retry) after Tom's paste of the run prompt at 12-11 11:08; raw clips go to Tom before any Bria quote.",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Takes Grace's Hip-Hop Isolation Pop (hip, Skill 2) from the priced bridges to the made raw bridges, after Tom's Go.",
@@ -30120,7 +30119,17 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/hip-bridges.json and the fse and jhc runs, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Grace's Hip-Hop Isolation Pop (hip) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ (hip-A, hip-B, hip-C, hip-Copen, gpf-idle) and its four bridges are quoted in claude/studio/hip-bridges.json; read it and claude/studio/hip-keyframes-prep.md, then continue from Tom's Go on t-hipbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/fse-bridges-plan.md (the pattern for the run). Your first push is the commit board: start c-hipkf2. Run the four bridges once each on minimax/h3-max/image-to-video with the exact inputs in hip-bridges.json, book each cost with python3 tools/polish/spend.py add hip_hop_isolation_pop ..., stop with no retry and no second seed if bridge 3 breaks the stomp (steps forward off her spot, turns her to face the camera, lifts the near foot, an extra limb), and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"Grace's Hip-Hop Isolation Pop (hip) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ ...\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 11:08) pasted the run prompt for the four bridges (quote $0.2944, worst case $0.5184, up to $0.52). The Go tap on t-hipbridge-go was not recorded on the card yet, so his paste is taken as the Go. Chat link not in context."
+    }
+   ]
   },
   {
    "id": "c-note-rst-watch-move",
