@@ -27847,6 +27847,39 @@
           "t": "Made by the kfspb4 session when the two split bridges finished."
         }
       ]
+    },
+    {
+      "id": "c-gracebrief1",
+      "tag": "gracebrief1",
+      "lane": "claude",
+      "col": "prog",
+      "theme": "Battle Animations",
+      "night": false,
+      "title": "Grace keyframe brief and her grey anchor",
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "blocks": [],
+      "thread": "anim-grace-1",
+      "chat": {
+        "url": "",
+        "opening": "\"Create a complete Markdown file named `Grace keyframe brief.md` for Grace's remaining battle Vibe move sets\""
+      },
+      "next": "Write claude/studio/grace-keyframe-brief.md (all 18 of Grace's moves in Squishy Collector, Craft Artist and Stage Performer: keyframes, bridges, props, staging, delivery) and make her grey anchor art/raw/stage/studio-grace-idle-grey.png from frame 0 of her battle idle video. Free, nothing spent.",
+      "prompt": {
+        "what": "Writes Grace's keyframe brief and makes her grey anchor picture. Spends nothing.",
+        "before": [
+          "Nothing to do first."
+        ],
+        "model": "Claude Opus 5.5 (row D: move design and generator wording that Tom judges by taste)",
+        "effort": "high (18 moves designed from the kit with nothing written to follow)",
+        "text": "Write Grace's keyframe brief (claude/studio/grace-keyframe-brief.md), modeled on claude/studio/keyframe-brief.md, for all 18 moves of her three Vibes in data/b3-kit-grace.js, and make her grey anchor art/raw/stage/studio-grace-idle-grey.png from her battle idle video. Read CLAUDE.md, claude/studio/polish-loop.md, claude/studio/sheet-lessons.md and tools/polish/toms-eye.json first. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+      },
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:53, in chat): asked for a complete Markdown brief named Grace keyframe brief.md for Grace's remaining battle Vibe move sets, modeled on the Gamer Geek and Star Baker brief, so Gemini can make every keyframe and prop one move at a time, plus Grace's base standing anchor on #808080 to attach to Gemini. No session link in context."
+        }
+      ]
     }
   ],
   "sessions": [
