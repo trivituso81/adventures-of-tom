@@ -29943,11 +29943,11 @@
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose: prep bst keyframes, quote the bridges",
+   "title": "Rose bst: run the three bridges once, show the raw clips",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Prep done (rosekf12a): five pictures on main, piccheck PASS, three bridges quoted at $0.2208 (fal estimate, exact), nothing spent. Waits on t-bst-bridges-go (Tom's GO). Then: run the three bridges once each, show the raw frames, stop for his look; no Bria until he passes them.",
+   "next": "Three bridges made once each (rosekf12, $0.2208 list, ledger $0.21): raw clips art/raw/clips/bst-bridge1-stand-A-t1.mp4 to bst-bridge3-B-stand-t1.mp4, strips claude/studio/bst-bridge1-t1-strip.jpg to bst-bridge3-t1-strip.jpg, notes claude/studio/bst-bridges-run1.md. All three work: no falling lamb, no starburst, B2 lamb leaves both hands and exits the top, ends match. Flags: closed eyes about 8 frames in B1, lamb passes her cheek in B2, one blink frame in B3. No Bria, retry or voice. Waits on Tom's look (t-bst-bridges-qa).",
    "chat": {
     "url": "",
     "opening": "\"Keyframes and props for Rose Lamby Lover Skill 2: Backup-Lamby Snuggle Tuck (bst, 5.0 s) are attached as raw Gemini images (not renamed).\""
@@ -29977,9 +29977,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom (11:00) GO on t-bst-bridges-go: hard max $0.40, one pass per bridge for B1 to B3, zero retries, zero Bria, zero voice; share raw clips and the ledger, then stop for his QA. Started: this conversation claimed the card. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf12: ran bst bridges 1 to 3 once each (minimax/h3-max, 768P, seed 1, expansion off, locked first and last pictures), $0.2208 list, ledger $0.21 of the $0.40 cap. Raw clips and strips on main; B1, B2, B3 all work with the flags in next. No retry, no Bria, no voice. Chat link not in context, url left blank."
     }
    ],
-   "after": "t-bst-bridges-go"
+   "after": "t-bst-bridges-qa"
   },
   {
    "id": "t-bst-bridges-go",
@@ -30474,6 +30478,66 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T19:03:11+00:00"
+  },
+  {
+   "id": "t-bst-bridges-qa",
+   "title": "Backup-Lamby Snuggle Tuck: look at 3 raw bridges",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf13"
+   ],
+   "next": "Claude made the three bst bridges once each ($0.2208 list, $0.21 in the ledger) and sent them in chat (art/raw/clips/bst-bridge1-stand-A-t1.mp4 to bst-bridge3-B-stand-t1.mp4; frames in claude/studio/bst-bridge1-t1-strip.jpg to bst-bridge3-t1-strip.jpg, B2 release zoom in bst-bridge2-t1-release-zoom.jpg). All 768x1344, 22 pictures. B1: lamb comes from behind her back up to her chest, nothing falls, no glow; her eyes are closed for about 8 frames. B2: lamb lifts past her cheek, leaves both hands, rises out of the top of the picture, hands end open and empty. B3: hands come down and clasp at her waist, one blink frame, then a hold. Nothing more is spent. A retry of one bridge is $0.0736; Bria matte for the three clips is about $0.14 at the v3 rate (to be quoted again before it is paid). Claude's card c-rosekf13 waits on this card.",
+   "choices": [
+    "Bridges OK as they are: matte all three (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude quotes the Bria v3 matte first, then mattes, bakes and wires bst, and stops for your watch.",
+    "Claude changes only what your note names and retries that bridge once, then shows you the frames.",
+    "Claude reads your note and changes that bridge only."
+   ]
+  },
+  {
+   "id": "c-rosekf13",
+   "tag": "rosekf13",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose bst: matte, bake, wire (after Tom's QA)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Starts after Tom answers t-bst-bridges-qa. If he passes the bridges: quote and run the Bria v3 matte, bake, write and wire the bst move, record it, stop for his watch. If he asks for a retry: one request for the bridge he names, at most $0.10, show the frames, stop.",
+   "chat": {
+    "url": "",
+    "opening": "created by c-rosekf12"
+   },
+   "prompt": {
+    "what": "Mattes, bakes and wires Rose's Backup-Lamby Snuggle Tuck after Tom's QA of the raw bridges.",
+    "before": [
+     "Answer the card t-bst-bridges-qa on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bst-bridges.json and the rst and lwh precedents, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-bst-bridges-qa (Tom's answer and note) and card c-rosekf13 in data/board.json, then claude/studio/bst-bridges.json, bst-bridges-run1.md and bst-keyframes-prep.md. Your first push is the commit board: start c-rosekf13. Do exactly what Tom chose. If he chose a retry, it is one request for the bridge he named with the smallest prompt change, at most $0.10, logged with python3 tools/polish/spend.py add backup_lamby_snuggle_tuck, and you stop and show the frames before any Bria. If he passed the bridges: quote the Bria v3 matte first (bria/video/background-removal/v3, $0.05 per second of delivered video), run it once per clip, cut the clips and stills, bake, write data/moves/move-backup-lamby-snuggle-tuck.json from the bridge windows in bst-bridges.json (release at about 2.3 s, erase the lamb until it leaves the hand, the engine draws its flight out of the picture), wire it as the second skill of the Lamby Lover Vibe following the rst and lwh precedents (move-rubber-snake-toss.json, rosekf10, rosekf4c), record it and run the polish loop checks. The line You can borrow Backup Lamby! is a draft: do not generate a voice and do not add it to data/lines.js until Tom approves the wiring. No second seed, no retry beyond what Tom chose, and stop for his watch. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-rosekf12 as the follow-on to Tom's bridge QA."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -7,7 +7,7 @@
  "slot": "skill-2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "DRAFT 12-11 (rosekf12). Keyframes and props prepped on the cozy anchor, piccheck PASS. Three bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "status": "RUN 1 DONE 12-11 (rosekf12): three bridges made once each, raw clips on main, waiting on Tom's QA (t-bst-bridges-qa). No retry, no Bria, no voice.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -27,7 +27,7 @@
   "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 3); earlier bridges delivered 0.917 s with no overrun",
   "log_each_with": "python3 tools/polish/spend.py add backup_lamby_snuggle_tuck 0.0736 \"bridge bstN\" --endpoint minimax/h3-max/image-to-video --n 1"
  },
- "spent_usd": 0.0,
+ "spent_usd": 0.2208,
  "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
  "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, the same anchor as the Cozy standard states.",
  "keyframes": {
@@ -75,9 +75,10 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/bst-A.png>"
    },
    "plays": "Both hands bring Backup Lamby out from behind her back up to her chest (0.0 to 0.6 s). Held bst-A, with bst-Aopen swapped in for the line (0.6 s for 1.4 s), 0.6 to 2.1 s.",
-   "request_id": null,
-   "fal_url": null,
-   "frames_seen": null
+   "request_id": "01a2667b-e32f-71c0-b059-914b3555e64a",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60744/nz_QqmSBBHNIOyhON8bIp_minimax-h3.mp4",
+   "frames_seen": 22,
+   "run": "t1, 2026-12-11 11:02, one pass, seed 1"
   },
   {
    "name": "bst2-A-B",
@@ -101,9 +102,10 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/bst-B.png>"
    },
    "plays": "Both hands lift and pop Backup Lamby straight up out of her palms; he is erased from the clip at the release (2.4 s) and the game takes him on from there. Held bst-B 2.5 to 3.4 s.",
-   "request_id": null,
-   "fal_url": null,
-   "frames_seen": null
+   "request_id": "01a2667b-e330-7d93-a626-08d43c723384",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60744/khbUhAJHsz2kiXjH9zUrk_minimax-h3.mp4",
+   "frames_seen": 22,
+   "run": "t1, 2026-12-11 11:02, one pass, seed 1"
   },
   {
    "name": "bst3-B-stand",
@@ -127,13 +129,15 @@
     "end_image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>"
    },
    "plays": "Both hands come down and clasp in front of her waist (3.4 to 3.9 s). Standing held 3.9 to 5.0 s.",
-   "request_id": null,
-   "fal_url": null,
-   "frames_seen": null
+   "request_id": "01a2667b-e330-7d93-a626-08efd5ed82ba",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60744/JZxdcZV6IuQvHR98ltdPj_minimax-h3.mp4",
+   "frames_seen": 22,
+   "run": "t1, 2026-12-11 11:02, one pass, seed 1"
   }
  ],
  "after_bridges": {
-  "wait_for": "Tom's go; then Tom's visual QA of the 3 raw clips",
+  "wait_for": "Tom's visual QA of the 3 raw clips (t-bst-bridges-qa)",
   "not_done": "no Bria, no line baked or generated, no retry, no second seed without Tom"
- }
+ },
+ "spent_note": "List price 3 x $0.0736 (fal estimate_cost, exact). The ledger rows hold $0.07 each because spend.py rounds to two places (total shows $0.21). fal's own billing was not read back."
 }
