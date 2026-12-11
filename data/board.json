@@ -23185,6 +23185,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-board-bbcar1",
+   "tag": "board-bbcar1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Battle Animations",
+   "title": "Tom's Gemini picture installed as job 23 (Tom seated in the car), clips and cut-out quoted, nothing spent",
+   "next": "Done: Tom's Gemini picture installed as job 23 (Tom seated in the car), clips and cut-out quoted, nothing spent",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-bbcar1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27222,8 +27245,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "b6de95be424e4b28fef1a72e44ac5291108c9725",
- "synced_at": "2026-12-11T05:04:36+00:00",
+ "synced": "8e128db010d287372b9df13d75806dc8e7d94e0c",
+ "synced_at": "2026-12-11T05:06:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
