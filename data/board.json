@@ -27709,7 +27709,7 @@
    "id": "c-rosekf8",
    "tag": "rosekf8",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -27738,6 +27738,10 @@
     {
      "d": "2026-12-11",
      "t": "Ran the 4 bridges once, $0.2944, all delivered. Eyes close mid-clip in all four; bridge 2 moves little. Not retried, no Bria."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf8b: Rose's Rubber-Snake Toss four raw bridge clips made once, $0.2944, waiting on Tom's look"
     }
    ],
    "prompt": {
@@ -27749,8 +27753,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf8 and t-rst-fal-credits in data/board.json, claude/studio/rst-bridges.json and claude/studio/rst-keyframes-prep.md. Your first push is the commit board: start c-rosekf8. Tom authorized this spend on 12-11 at 09:16 (his words are in the card's history): one pass of the 4 bridges of rst-bridges.json on minimax/h3-max/image-to-video, up to $0.30 total ($0.2944 quoted), seed 1, prompt expansion off, no retry and no second seed, and only because piccheck passed (it did). If the card shows the bridges already ran (spent above 0 in rst-bridges.json), do not run them again. 1. Call check_account_status; if the balance is still empty, stop and write ended without shipping. 2. Upload art/raw/stage/studio-rose-silly-idle-grey.png and the keyframes rst-A, rst-A2 and rst-B (upload_file with prepare_upload, PUT with curl, verify_upload), then submit the four requests once with the prompt and settings fields of rst-bridges.json. 3. Save the clips as the out paths of the file, log each with python3 tools/polish/spend.py add rubber_snake_toss 0.0736 \"bridge rstN\" --endpoint minimax/h3-max/image-to-video --n 1, extract every frame, check the first and last against the pictures, look at a contact sheet per bridge, and describe what the frames show before giving a verdict. 4. Do not run Bria and do not bake the lines. Write the result into rst-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA of the four raw clips, ship with python3 tools/ship.py rosekf8b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-rst-watch-bridges",
-   "waiting_on": "tom"
+   "after": "t-rst-watch-bridges"
   },
   {
    "id": "t-bgtbridge-go",
@@ -31984,8 +31987,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "444cea7d5bf8e2e86ed49ce3dfb5c3f6225f81fb",
- "synced_at": "2026-12-11T17:36:16+00:00",
+ "synced": "37c1e297fa1f95cde37ae2e2ad0065b35e47ec39",
+ "synced_at": "2026-12-11T17:37:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
