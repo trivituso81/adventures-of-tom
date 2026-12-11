@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:mystery_blind_box_unbox",
- "rev": 4,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "grace_bbu_rip",
@@ -76,14 +76,14 @@
     {
      "id": "hold",
      "clip": "grace_bbu_hold",
-     "budget": 2.95,
+     "budget": 2.35,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "grace|Hi guys! Unboxing time!",
       "sec": 0.1,
-      "hold": 2.95,
-      "toggle": 0.5,
+      "hold": 2.35,
+      "toggle": 0.1,
       "skip": 0
      },
      "action": "B held, thrilled, box open, while the cards fly and land (bridge bbu2, picture 21 held, no video)."
@@ -96,6 +96,21 @@
      "pad": 0,
      "speed": 0.8629,
      "action": "B to standing: the box goes down behind her hip and the arms come down empty (bridge bbu3, pictures 0 to 28)."
+    },
+    {
+     "id": "settle",
+     "clip": "grace_bbu_settle",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Hi guys! Unboxing time!",
+      "sec": 0.1,
+      "hold": 0.6,
+      "toggle": 0.1,
+      "skip": 0
+     },
+     "action": "Standing, hands empty, on her idle pose until the move ends (bridge bbu3, picture 28 held, no video)."
     }
    ],
    "timing": {
@@ -104,7 +119,7 @@
     "tailSec": 0,
     "spark": false,
     "hits": [
-     2.9
+     3.0
     ]
    },
    "stage": {
@@ -120,7 +135,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.5,
+       "h": 0.22,
        "ar": 0.7
       },
       "entry": "stage-grace-bbu_holocard",
@@ -154,189 +169,314 @@
       "do": "fly",
       "asset": "grace/bbu_holocard",
       "from": "boxopen",
-      "to": "foes_body",
-      "dx": 0,
-      "dy": -70,
-      "arc": 70,
+      "to": "foe_0",
+      "dx": -6,
+      "dy": -16,
+      "arc": 60,
       "spin": 3,
       "dur": 0.52,
       "scale": 1.0
      },
      {
+      "at": 2.92,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_0",
+      "dx": -6,
+      "dy": -16,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#ff7ad9"
+     },
+     {
       "id": "card2",
-      "at": 2.44,
+      "at": 2.46,
       "do": "fly",
       "asset": "grace/bbu_holocard",
       "from": "boxopen",
-      "to": "foes_body",
-      "dx": 30,
-      "dy": -45,
-      "arc": 50,
-      "spin": 2,
-      "dur": 0.54,
+      "to": "foe_1",
+      "dx": 8,
+      "dy": 14,
+      "arc": 40,
+      "spin": -2,
+      "dur": 0.52,
       "scale": 1.0
+     },
+     {
+      "at": 2.98,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_1",
+      "dx": 8,
+      "dy": 14,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#6fe0ff"
      },
      {
       "id": "card3",
-      "at": 2.48,
-      "do": "fly",
-      "asset": "grace/bbu_holocard",
-      "from": "boxopen",
-      "to": "foes_body",
-      "dx": 60,
-      "dy": -20,
-      "arc": 30,
-      "spin": -2,
-      "dur": 0.56,
-      "scale": 1.0
-     },
-     {
-      "id": "card4",
       "at": 2.52,
       "do": "fly",
       "asset": "grace/bbu_holocard",
       "from": "boxopen",
-      "to": "foes_body",
-      "dx": 90,
-      "dy": 0,
-      "arc": 10,
-      "spin": 3,
-      "dur": 0.58,
-      "scale": 1.0
-     },
-     {
-      "id": "card5",
-      "at": 2.56,
-      "do": "fly",
-      "asset": "grace/bbu_holocard",
-      "from": "boxopen",
-      "to": "foes_body",
-      "dx": 40,
-      "dy": 15,
-      "arc": 0,
-      "spin": -3,
-      "dur": 0.5,
-      "scale": 1.0
-     },
-     {
-      "id": "card6",
-      "at": 2.6,
-      "do": "fly",
-      "asset": "grace/bbu_holocard",
-      "from": "boxopen",
-      "to": "foes_body",
-      "dx": 110,
-      "dy": 30,
-      "arc": 0,
+      "to": "foe_2",
+      "dx": -10,
+      "dy": 4,
+      "arc": 30,
       "spin": 2,
-      "dur": 0.6,
-      "scale": 1.0
-     },
-     {
-      "id": "card7",
-      "at": 2.64,
-      "do": "fly",
-      "asset": "grace/bbu_holocard",
-      "from": "boxopen",
-      "to": "foes_body",
-      "dx": 10,
-      "dy": -55,
-      "arc": 55,
-      "spin": -2,
       "dur": 0.52,
       "scale": 1.0
      },
      {
-      "id": "card8",
-      "at": 2.68,
+      "at": 3.04,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_2",
+      "dx": -10,
+      "dy": 4,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#ffe36b"
+     },
+     {
+      "id": "card4",
+      "at": 2.58,
       "do": "fly",
       "asset": "grace/bbu_holocard",
       "from": "boxopen",
-      "to": "foes_body",
-      "dx": 70,
-      "dy": 5,
+      "to": "foe_3",
+      "dx": 10,
+      "dy": -8,
+      "arc": 50,
+      "spin": -3,
+      "dur": 0.52,
+      "scale": 1.0
+     },
+     {
+      "at": 3.1,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_3",
+      "dx": 10,
+      "dy": -8,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#9d8bff"
+     },
+     {
+      "id": "card5",
+      "at": 2.64,
+      "do": "fly",
+      "asset": "grace/bbu_holocard",
+      "from": "boxopen",
+      "to": "foe_4",
+      "dx": 0,
+      "dy": 18,
       "arc": 20,
       "spin": 3,
-      "dur": 0.56,
+      "dur": 0.52,
       "scale": 1.0
+     },
+     {
+      "at": 3.16,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_4",
+      "dx": 0,
+      "dy": 18,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#7dffb0"
+     },
+     {
+      "id": "card6",
+      "at": 2.9,
+      "do": "fly",
+      "asset": "grace/bbu_holocard",
+      "from": "boxopen",
+      "to": "foe_5",
+      "dx": 6,
+      "dy": -14,
+      "arc": 45,
+      "spin": -2,
+      "dur": 0.55,
+      "scale": 1.0
+     },
+     {
+      "at": 3.45,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_5",
+      "dx": 6,
+      "dy": -14,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#ff7ad9"
+     },
+     {
+      "id": "card7",
+      "at": 2.95,
+      "do": "fly",
+      "asset": "grace/bbu_holocard",
+      "from": "boxopen",
+      "to": "foe_6",
+      "dx": -8,
+      "dy": 10,
+      "arc": 25,
+      "spin": 3,
+      "dur": 0.55,
+      "scale": 1.0
+     },
+     {
+      "at": 3.5,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_6",
+      "dx": -8,
+      "dy": 10,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#6fe0ff"
+     },
+     {
+      "id": "card8",
+      "at": 3.0,
+      "do": "fly",
+      "asset": "grace/bbu_holocard",
+      "from": "boxopen",
+      "to": "foe_7",
+      "dx": 10,
+      "dy": 2,
+      "arc": 35,
+      "spin": -3,
+      "dur": 0.55,
+      "scale": 1.0
+     },
+     {
+      "at": 3.55,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_7",
+      "dx": 10,
+      "dy": 2,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#ffe36b"
      },
      {
       "id": "card9",
-      "at": 2.72,
+      "at": 3.05,
       "do": "fly",
       "asset": "grace/bbu_holocard",
       "from": "boxopen",
-      "to": "foes_body",
-      "dx": 20,
-      "dy": -35,
-      "arc": 40,
-      "spin": -3,
-      "dur": 0.54,
+      "to": "foe_8",
+      "dx": -4,
+      "dy": -4,
+      "arc": 55,
+      "spin": 2,
+      "dur": 0.55,
       "scale": 1.0
      },
      {
+      "at": 3.6,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "foe_8",
+      "dx": -4,
+      "dy": -4,
+      "h": 0.4,
+      "dur": 0.3,
+      "tint": "#9d8bff"
+     },
+     {
       "id": "gold",
-      "at": 2.45,
+      "at": 2.7,
       "do": "fly",
       "asset": "grace/bbu_holocard",
       "from": "boxopen",
       "to": "lowest_pep",
-      "arc": 80,
-      "turns": 6,
-      "dur": 0.5,
+      "arc": 120,
+      "turns": 8,
+      "dur": 1.1,
       "tint": "#ffd23f",
-      "scale": 1.6
+      "scale": 1.8
      },
      {
-      "id": "hit",
-      "at": 2.9,
-      "do": "paint",
-      "fx": "clobber-impact",
-      "on": "target",
-      "h": 1.5,
-      "dur": 0.5,
-      "dy": 16
-     },
-     {
-      "at": 2.9,
+      "at": 2.92,
       "do": "sfx",
       "sfx": "bump"
      },
      {
-      "at": 2.9,
+      "id": "hit",
+      "at": 3.0,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 1.2,
+      "dur": 0.45,
+      "dy": 16
+     },
+     {
+      "at": 3.0,
       "do": "foe",
       "react": "squash",
-      "sy": 0.86,
-      "sx": 1.06,
+      "sy": 0.88,
+      "sx": 1.05,
       "dy": 4,
-      "dur": 0.35
+      "dur": 0.3
      },
      {
-      "at": 2.9,
+      "at": 3.0,
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.18
+     },
+     {
+      "at": 3.0,
       "do": "punch",
-      "zoom": 1.12,
+      "zoom": 1.06,
       "on": "target",
-      "in": 0.06,
-      "hold": 0.14,
-      "out": 0.3
+      "in": 0.05,
+      "hold": 0.08,
+      "out": 0.25
      },
      {
-      "at": 2.95,
-      "do": "glow",
-      "on": "lowest_pep"
+      "at": 3.5,
+      "do": "sfx",
+      "sfx": "bump"
      },
      {
-      "at": 2.95,
-      "do": "pop",
-      "asset": "grace/bbu_holocard",
+      "at": 3.5,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.9,
+      "sx": 1.04,
+      "dy": 3,
+      "dur": 0.3
+     },
+     {
+      "at": 3.5,
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.18
+     },
+     {
+      "at": 3.8,
+      "do": "paint",
+      "fx": "clobber-impact",
       "on": "lowest_pep",
-      "dy": 34,
-      "hold": 0.6,
-      "tint": "#ffd23f",
-      "scale": 1.6
+      "h": 0.7,
+      "dur": 0.4,
+      "tint": "#ffd23f"
      },
      {
-      "at": 2.95,
+      "at": 3.8,
+      "do": "glow",
+      "on": "lowest_pep",
+      "dur": 1.0
+     },
+     {
+      "at": 3.8,
       "do": "sfx",
       "sfx": "boing"
      }
@@ -348,7 +488,7 @@
    "contact": {
     "step": "hit"
    },
-   "impactMs": 2900,
+   "impactMs": 3000,
    "hitStop": 3
   },
   "stage": {
@@ -378,6 +518,24 @@
   },
   {
    "rev": 4,
+   "at": "2026-12-11T05:50:00Z",
+   "by": "claude",
+   "what": "gracekf1aa: Mystery Blind-Box Unbox on Tom's keyframe bridges bbu1 to bbu3 (five parts, 7.0 s: lift, talk, rip, open, lower), the fan of nine holo cards at 2.4 s, the golden card flipping to the member who gets the Pep"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T05:50:00Z",
+   "by": "claude",
+   "what": "gracekf1aa: Mystery Blind-Box Unbox on Tom's keyframe bridges bbu1 to bbu3 (five parts, 7.0 s: lift, talk, rip, open, lower), the fan of nine holo cards at 2.4 s, the golden card flipping to the member who gets the Pep"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T05:50:00Z",
+   "by": "claude",
+   "what": "gracekf1aa: Mystery Blind-Box Unbox on Tom's keyframe bridges bbu1 to bbu3 (five parts, 7.0 s: lift, talk, rip, open, lower), the fan of nine holo cards at 2.4 s, the golden card flipping to the member who gets the Pep"
+  },
+  {
+   "rev": 7,
    "at": "2026-12-11T05:50:00Z",
    "by": "claude",
    "what": "gracekf1aa: Mystery Blind-Box Unbox on Tom's keyframe bridges bbu1 to bbu3 (five parts, 7.0 s: lift, talk, rip, open, lower), the fan of nine holo cards at 2.4 s, the golden card flipping to the member who gets the Pep"

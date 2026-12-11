@@ -117,6 +117,7 @@ function b3gPts(name,ctx) {
   const src=ctx.src,out=[],one=(x,y)=>[{x,y}],fm=b3gIsFoe(src);
   if(fm) name={screen_left:'screen_right',screen_right:'screen_left'}[name]||name;   // movebench14: a monster crosses toward the family, the other way
   const sp=k=>b3Spot(k);
+  { const mf=/^foe_(\d)$/.exec(name||''); if(mf) { const ks=b3gLiveFoes(); if(!ks.length) return one(220,200); const z=b3Spot(ks[(+mf[1])%ks.length]); return one(z.x,z.y); } }   // bbu2: foe_0, foe_1 ... the middle of the n-th live monster (wrapping), so a fan spreads over the whole row
   const front=()=>{
     if(fm) { const ks=b3gOpponents(src); let l=1e9,y=0; for(const k of ks) { const z=b3Spot(k); l=Math.min(l,z.x); y+=z.base; } return {x:Math.max(156,(ks.length?l:360)-70),y:ks.length?y/ks.length-30:230}; }   // the family's front: its left edge, mirrored from the monsters' right edge
     const ks=b3gLiveFoes(); let r=0,y=0; for(const k of ks) { const b=b3FoeBox(k); r=Math.max(r,b.x+b.w*.5); y+=b.y; } return {x:Math.min(420,r+70),y:ks.length?y/ks.length-30:230}; };
@@ -165,7 +166,7 @@ function b3gKeysOf(name,ctx) {
     case 'attacker': return ctx.attacker?[ctx.attacker]:[];
     case 'carrier': return ctx.carrier?[ctx.carrier]:[];
     case 'most_hurt': { const l=B3.F.party.filter(u=>B3.view.u[u.key]&&!B3.view.u[u.key].ko).sort((x,y)=>B3.view.u[x.key].hp/B3.view.u[x.key].maxHp-B3.view.u[y.key].hp/B3.view.u[y.key].maxHp||x.slot-y.slot); return l.length?[l[0].key]:[ctx.src]; }   // cozyrosie2: the same pick as the heal's lowestAlly (engine/b3-ops.js)
-    case 'lowest_pep': { let k=ctx.pepTo; if(!k) { const l=B3.F.party.filter(u=>B3.view.u[u.key]&&!B3.view.u[u.key].ko&&B3.view.u[u.key].pep!=null).sort((x,y)=>B3.view.u[x.key].pep-B3.view.u[y.key].pep||x.slot-y.slot); k=l.length?l[0].key:ctx.src; } return [k]; }   // bbu1: the member the move's Pep beat names; with none, the one with the least Pep shown (the rule's own pick, engine/b3-ops.js lowestPepAlly)
+    case 'lowest_pep': { let k=ctx.pepTo; if(!k) { const l=B3.F.party.filter(u=>B3.view.u[u.key]&&!B3.view.u[u.key].ko&&B3.view.u[u.key].pep!=null).sort((x,y)=>B3.view.u[x.key].pep-B3.view.u[y.key].pep||(x.key===ctx.src)-(y.key===ctx.src)||x.slot-y.slot); k=l.length?l[0].key:ctx.src; } return [k]; }   // bbu1: the member the move's Pep beat names; with none, the one with the least Pep shown (the rule's own pick, engine/b3-ops.js lowestPepAlly)
     case 'ally': return others().slice(0,1);
     case 'each_ally': return others();
     case 'family': return b3gAllies(ctx.src).concat([ctx.src]).filter(k=>B3.view.u[k]&&!B3.view.u[k].ko);   // cozyrosie3: everyone on the mover's side, the mover too

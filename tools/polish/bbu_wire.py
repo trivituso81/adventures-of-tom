@@ -24,10 +24,13 @@ parts = [
   'action': 'A held, big smile, waving: Hi guys! Unboxing time! on the bbu-A / bbu-Aopen mouth swap from 0.7 s for 1.3 s, ending closed.'},
  {'id': 'rip', 'clip': 'grace_bbu_rip', 'budget': 0.4, 'at': 'home', 'pad': 0, 'speed': round(RIP / 400, 4), 'action': 'A to the open box: both hands bring the box to her chest and tear its top open toward the monsters (bridge bbu2, pictures 0 to 5 and 12 to 15).'},
  {'id': 'open', 'clip': 'grace_bbu_open', 'budget': 0.25, 'at': 'home', 'pad': 0, 'speed': 1, 'action': 'Flaps fully open at the burst (2.4 s) and she settles on B, thrilled (bridge bbu2, pictures 16 to 21).'},
- {'id': 'hold', 'clip': 'grace_bbu_hold', 'budget': 2.95, 'at': 'home', 'pad': 0,
-  'lipsync': {'line': LINE, 'sec': 0.1, 'hold': 2.95, 'toggle': 0.5, 'skip': 0},
+ {'id': 'hold', 'clip': 'grace_bbu_hold', 'budget': 2.35, 'at': 'home', 'pad': 0,
+  'lipsync': {'line': LINE, 'sec': 0.1, 'hold': 2.35, 'toggle': 0.1, 'skip': 0},
   'action': 'B held, thrilled, box open, while the cards fly and land (bridge bbu2, picture 21 held, no video).'},
  {'id': 'lower', 'clip': 'grace_bbu_lower', 'budget': 1.4, 'at': 'home', 'pad': 0, 'speed': round(LOW / 1400, 4), 'action': 'B to standing: the box goes down behind her hip and the arms come down empty (bridge bbu3, pictures 0 to 28).'},
+ {'id': 'settle', 'clip': 'grace_bbu_settle', 'budget': 0.6, 'at': 'home', 'pad': 0,
+  'lipsync': {'line': LINE, 'sec': 0.1, 'hold': 0.6, 'toggle': 0.1, 'skip': 0},
+  'action': 'Standing, hands empty, on her idle pose until the move ends (bridge bbu3, picture 28 held, no video).'},
 ]
 CARD = 'grace/bbu_holocard'
 steps = [
@@ -36,26 +39,38 @@ steps = [
  {'at': 2.2, 'do': 'sfx', 'sfx': 'bump'},
  {'at': 2.4, 'do': 'sfx', 'sfx': 'whoosh'},
 ]
-# the fan: nine cards leave the box opening at 2.4 s and spread over the monster row (dx and dy are pixels off the front of the row); each spins on its way
-FAN = [(0, -70, 70, 3, 0.52), (30, -45, 50, 2, 0.54), (60, -20, 30, -2, 0.56), (90, 0, 10, 3, 0.58), (40, 15, 0, -3, 0.5), (110, 30, 0, 2, 0.6), (10, -55, 55, -2, 0.52), (70, 5, 20, 3, 0.56), (20, -35, 40, -3, 0.54)]
-for i, (dx, dy, arc, spin, dur) in enumerate(FAN):
-    steps.append({'id': 'card%d' % (i + 1), 'at': round(2.4 + 0.04 * i, 2), 'do': 'fly', 'asset': CARD, 'from': 'boxopen', 'to': 'foes_body', 'dx': dx, 'dy': dy, 'arc': arc, 'spin': spin, 'dur': dur, 'scale': 1.0})
+# bbu2 (Tom 12-10 22:12): nine small cards in two volleys, card i aimed at live monster i (wrapping), each bursting into rainbow sparkles where it lands;
+# volley A (5 cards) leaves at 2.4 s and lands 2.92 to 3.16 s, volley B (4 cards) leaves at 2.9 s and lands 3.45 to 3.6 s; (dx, dy, arc, spin, dur) in pixels off the monster's middle
+VA = [(-6, -16, 60, 3, 0.52), (8, 14, 40, -2, 0.52), (-10, 4, 30, 2, 0.52), (10, -8, 50, -3, 0.52), (0, 18, 20, 3, 0.52)]
+VB = [(6, -14, 45, -2, 0.55), (-8, 10, 25, 3, 0.55), (10, 2, 35, -3, 0.55), (-4, -4, 55, 2, 0.55)]
+TINTS = ['#ff7ad9', '#6fe0ff', '#ffe36b', '#9d8bff', '#7dffb0']
+n = 0
+for vol, t0, gap in ((VA, 2.4, 0.06), (VB, 2.9, 0.05)):
+    for j, (dx, dy, arc, spin, dur) in enumerate(vol):
+        at = round(t0 + gap * j, 2); land = round(at + dur, 2)
+        steps.append({'id': 'card%d' % (n + 1), 'at': at, 'do': 'fly', 'asset': CARD, 'from': 'boxopen', 'to': 'foe_%d' % n, 'dx': dx, 'dy': dy, 'arc': arc, 'spin': spin, 'dur': dur, 'scale': 1.0})
+        steps.append({'at': land, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'foe_%d' % n, 'dx': dx, 'dy': dy, 'h': 0.4, 'dur': 0.3, 'tint': TINTS[n % 5]})
+        n += 1
 steps += [
- {'id': 'gold', 'at': 2.45, 'do': 'fly', 'asset': CARD, 'from': 'boxopen', 'to': 'lowest_pep', 'arc': 80, 'turns': 6, 'dur': 0.5, 'tint': '#ffd23f', 'scale': 1.6},
- {'id': 'hit', 'at': 2.9, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'target', 'h': 1.5, 'dur': 0.5, 'dy': 16},
- {'at': 2.9, 'do': 'sfx', 'sfx': 'bump'},
- {'at': 2.9, 'do': 'foe', 'react': 'squash', 'sy': 0.86, 'sx': 1.06, 'dy': 4, 'dur': 0.35},
- {'at': 2.9, 'do': 'punch', 'zoom': 1.12, 'on': 'target', 'in': 0.06, 'hold': 0.14, 'out': 0.3},
- {'at': 2.95, 'do': 'glow', 'on': 'lowest_pep'},
- {'at': 2.95, 'do': 'pop', 'asset': CARD, 'on': 'lowest_pep', 'dy': 34, 'hold': 0.6, 'tint': '#ffd23f', 'scale': 1.6},
- {'at': 2.95, 'do': 'sfx', 'sfx': 'boing'},
+ {'id': 'gold', 'at': 2.7, 'do': 'fly', 'asset': CARD, 'from': 'boxopen', 'to': 'lowest_pep', 'arc': 120, 'turns': 8, 'dur': 1.1, 'tint': '#ffd23f', 'scale': 1.8},
+ {'at': 2.92, 'do': 'sfx', 'sfx': 'bump'},
+ {'id': 'hit', 'at': 3.0, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'target', 'h': 1.2, 'dur': 0.45, 'dy': 16},
+ {'at': 3.0, 'do': 'foe', 'react': 'squash', 'sy': 0.88, 'sx': 1.05, 'dy': 4, 'dur': 0.3},
+ {'at': 3.0, 'do': 'shake', 'amp': 3, 'dur': 0.18},
+ {'at': 3.0, 'do': 'punch', 'zoom': 1.06, 'on': 'target', 'in': 0.05, 'hold': 0.08, 'out': 0.25},
+ {'at': 3.5, 'do': 'sfx', 'sfx': 'bump'},
+ {'at': 3.5, 'do': 'foe', 'react': 'squash', 'sy': 0.9, 'sx': 1.04, 'dy': 3, 'dur': 0.3},
+ {'at': 3.5, 'do': 'shake', 'amp': 3, 'dur': 0.18},
+ {'at': 3.8, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'lowest_pep', 'h': 0.7, 'dur': 0.4, 'tint': '#ffd23f'},
+ {'at': 3.8, 'do': 'glow', 'on': 'lowest_pep', 'dur': 1.0},
+ {'at': 3.8, 'do': 'sfx', 'sfx': 'boing'},
 ]
-objects = {CARD: {'name': "Grace's shiny holographic trading card", 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.5, 'ar': 0.7}, 'entry': 'stage-grace-bbu_holocard',
+objects = {CARD: {'name': "Grace's shiny holographic trading card", 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.22, 'ar': 0.7}, 'entry': 'stage-grace-bbu_holocard',
                   'words': "Tom's bbu-prop-holocard.png: one shiny holographic trading card with rainbow foil and an original sparkly star design"}}
 L = {'body': {'clip': 'grace_bbu_rip', 'motion': 'cast'}, 'effects': []}
-L['assembly'] = {'assembling': False, 'budget': 7.0, 'parts': parts, 'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [2.9]},
+L['assembly'] = {'assembling': False, 'budget': 7.0, 'parts': parts, 'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [3.0]},
   'stage': {'anchors': {'boxopen': [20.7, 53.6]}, 'objects': objects, 'steps': steps}}
-L['timing'] = {'budget': 7.0, 'contact': {'step': 'hit'}, 'impactMs': 2900, 'hitStop': 3}
+L['timing'] = {'budget': 7.0, 'contact': {'step': 'hit'}, 'impactMs': 3000, 'hitStop': 3}
 L['stage'] = {'steps': []}   # the engine plays an assembly only for a move with a stage (msStageRow0)
 if os.path.exists(p): d = json.load(open(p, encoding='utf-8')); d['live'] = L; d['rev'] = d.get('rev', 1) + 1
 else: d = {'v': 1, 'id': 'move:mystery_blind_box_unbox', 'rev': 1, 'live': L, 'draft': None, 'finished': None, 'log': []}

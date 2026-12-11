@@ -45,14 +45,15 @@ if __name__ == '__main__':
     rip = [fr(d2, i) for i in list(range(0, 6)) + list(range(12, 16))]
     opened = [fr(d2, i) for i in range(16, 22)]
     lower = [fr(d3, i) for i in range(0, 29)]
-    settled = fr(d2, 21)
-    put(out, 'lift', lift); put(out, 'held', [closed, op]); put(out, 'rip', rip); put(out, 'open', opened); put(out, 'hold', [settled, settled]); put(out, 'lower', lower)
+    settled = fr(d2, 21); standing = fr(d3, 28)
+    put(out, 'lift', lift); put(out, 'held', [closed, op]); put(out, 'rip', rip); put(out, 'open', opened); put(out, 'hold', [settled, settled]); put(out, 'settle', [standing, standing]); put(out, 'lower', lower)
     stand = f'{out}/lift/k%04d.png:0'
     for part, cid, what in (('lift', 'grace_bbu_lift', 'bbu1-idle-A video frames 0 to 12: the blind box comes up beside her cheek and the far hand waves (A); the still tail is cut'),
                             ('held', 'grace_bbu_held', "bbu1-idle-A frame 21 (A, mouth closed) and bbu-Aopen's mouth pasted (two pictures for the lip sync)"),
                             ('rip', 'grace_bbu_rip', 'bbu2-A-B video frames 0 to 5 and 12 to 15: the box comes to her chest and the top is torn open; the closed-box hold 6 to 11 is cut'),
                             ('open', 'grace_bbu_open', 'bbu2-A-B video frames 16 to 21: the flaps are fully open at 16 and she settles on B; the clip holds its last picture'),
                             ('hold', 'grace_bbu_hold', 'bbu2-A-B video frame 21 twice: she stands on B with the box open while the cards fly (a still the engine holds, no video)'),
+                            ('settle', 'grace_bbu_settle', 'bbu3-B-idle video frame 28 twice: she stands empty-handed on her idle pose (a still the engine holds, no video)'),
                             ('lower', 'grace_bbu_lower', 'bbu3-B-idle video frames 0 to 28: the box goes down behind her hip and the arms come down empty; the standing hold is cut')):
         bake(out, part, cid, stand, what)
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_stage.py'), f'{KF}/bbu-prop-holocard.png', 'grace/bbu_holocard', '--kind', 'prop', '--bg', 'flatkey', '--px', '512', '--tag', TAG], check=True, cwd=ROOT)
