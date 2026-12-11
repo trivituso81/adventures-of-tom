@@ -9,6 +9,8 @@ Tom 12-11 12:34: keep ALL 33 pictures of gsp2 (the plie prep stays) and ALL 35 o
   turn   gsp2-A-B      pictures 0 to 32 (33)   A to B, one full pirouette, the arms open (1.75 to 2.9 s, 1.1957x)
   holdb  B held: the last picture of bridge 2 (mouth closed) and an open-mouth copy from gsp-Bopen.png / gsp-B.png, two stills for the lip sync (2.9 to 5.6 s)
   lower  gsp3-B-stand  pictures 0 to 34 (35)   B to standing, the scrunchie goes behind her back (5.6 to 7.0 s, 1.0417x)
+gspkf5 (Tom 12-11 13:20, t-gspwatch): gsp3 ends with the slow blink still part shut, so Grace finished the move squinting. The last three pictures get the eyes and brows of gsp1 picture 1 (the same matte, the standing
+pose she starts in, wide open, head in the same place) laid over them with a feathered edge, fading in over the last three pictures (`open_eyes`); nothing else of any picture changes and nothing is generated or paid for.
 Tiny detached specks of the matte (under 80 pixels, not touching the figure) are cleared; the count is printed.
 Usage (repo root): python3 -I tools/clip-bake/gsp_bake.py <work dir>"""
 import sys, os, subprocess, glob, shutil
@@ -37,6 +39,18 @@ def clean(f):
         if s.sum() < 80: g[s] = MAG; n += 1
     return g, n
 
+EYE_BOX = (295, 470, 455, 580)   # x0, y0, x1, y1 of the eyes and brows in the 768 x 1344 frame (the head sits at the same place in gsp3's last pictures and gsp1 picture 1)
+EYE_FADE = {-3: .6, -2: 1.0, -1: 1.0}   # picture (from the end) -> share of gsp1 picture 1's eyes
+
+def open_eyes(frames, ref):
+    """gspkf5: lay the open eyes of `ref` (gsp1 picture 1) over the last pictures of the clip; a feathered box, so only the eyes and brows move."""
+    x0, y0, x1, y1 = EYE_BOX; H, W = ref.shape[:2]
+    m = np.zeros((H, W), float); m[y0:y1, x0:x1] = 1; m = nd.gaussian_filter(m, 5)[..., None]
+    out = list(frames)
+    for k, w in EYE_FADE.items():
+        f = out[k].astype(float); out[k] = np.clip(f * (1 - w * m) + ref.astype(float) * (w * m), 0, 255).astype(np.uint8)
+    return out
+
 def put(out, part, frames):
     d = os.path.join(out, part); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     for i, a in enumerate(frames): Image.fromarray(a).save(f'{d}/k{i + 1:04d}.png')
@@ -58,6 +72,7 @@ if __name__ == '__main__':
         return res
     intro, turn, lower = fr(d1, 14), fr(d2, 33), fr(d3, 35)
     print('specks cleared:', tot)
+    lower = open_eyes(lower, intro[0])
     A = intro[-1]; Aopen, s, mv = mouthpaste.paste_mouth(A, os.path.join(KF, 'gsp-Aopen.png'), os.path.join(KF, 'gsp-A.png'))
     print('A mouth paste: scale %.3f, match %.3f, differing px %d' % (s, mv, (np.abs(Aopen.astype(int) - A.astype(int)).sum(2) > 0).sum()))
     B = turn[-1]; Bopen, s, mv = mouthpaste.paste_mouth(B, os.path.join(KF, 'gsp-Bopen.png'), os.path.join(KF, 'gsp-B.png'))

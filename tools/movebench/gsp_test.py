@@ -4,6 +4,7 @@
   F2 the engine's own play (B3BENCH.golden): no hit beat (a self buff), the Poise glow and the painted sparkles at 2.9 s, the status step at 2.95 s, the turn icon contact at 5.4 s; no fault;
   F3 the five clips are loaded with the baked picture counts (14, 2, 33, 2, 35: every picture of the spin and of the return is kept);
   F4 both lines are in data/lines.js under grace, two say steps (0.7 s and 3.4 s), both held parts are lip syncs on two stills ending closed; no recording was added;
+  F6 (gspkf5) the return clip's last pictures carry open eyes; a fork status pill is not cut to ten letters;
   F5 index.html loads the five clips; the rules keep Poise and the turn-bar pull of 30 and the move holds no prop of its own (the scrunchie is in the video).
 Usage (repo root): python3 -I tools/movebench/gsp_test.py. Prints FAILS: [] when all pass."""
 import os, sys, json
@@ -61,4 +62,8 @@ idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('F5 index.html loads the five clips', all(('data/clips/grace_gsp_%s.js' % k) in idx for k in ('intro', 'holda', 'turn', 'holdb', 'lower')))
 kit = open(os.path.join(ROOT, 'data', 'b3-kit-grace.js'), encoding='utf-8').read().split('B3_SKILLS.good_scrunchie_pirouette=')[1][:600]
 check('F5 the rules keep Poise and the turn-bar pull of 30 and no prop of its own', "id:'poise'" in kit and "{op:'pull',n:30" in kit and 'prop' not in kit.split("short:")[0], kit[:400])
+bk = open(os.path.join(ROOT, 'tools', 'clip-bake', 'gsp_bake.py'), encoding='utf-8').read()
+check('F6 (gspkf5) the return clip ends on the open eyes of gsp1 picture 1 (the last two pictures at full share), nothing is generated', 'def open_eyes' in bk and 'EYE_FADE = {-3: .6, -2: 1.0, -1: 1.0}' in bk and 'open_eyes(lower, intro[0])' in bk)
+fk = open(os.path.join(ROOT, 'data', 'b3-forks.js'), encoding='utf-8').read()
+check('F6 (gspkf5) a fork status pill shows the whole name (Double Turn is not cut to DOUBLE TUR)', 'short:name.toUpperCase(),' in fk and 'slice(0,10)' not in fk)
 print('FAILS:', fails); sys.exit(1 if fails else 0)
