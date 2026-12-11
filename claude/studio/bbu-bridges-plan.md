@@ -50,3 +50,19 @@ Made once each on Tom's Go (approved up to $0.43), seed 1, 768P, prompt expansio
 Measured: each first and last picture matches its keyframe (outline overlap 0.958 to 0.965, the same as the keyframes' own resize baseline); feet drift 1 to 2 px.
 
 Next: Tom's look (t-bbubridge-look). The Bria matte is quoted only after he approves, and run only after his Go.
+
+## Tom's look and the Bria quote (gracekf1z, 2026-12-10 21:20)
+
+Tom (21:14): "All 3 bbu raw bridges pass visual QA. Keep Bridge 1 as-is (no retry needed for the brief 0.12 s box rotation). Please quote Bria matting for all 3 bridges and wait for my Go before spending."
+
+| Item | Quote |
+| --- | --- |
+| Endpoint | `bria/video/background-removal`, $0.14 per second (unit price; fal gives no total estimate), whole clip, transparent, WebM VP9, no audio |
+| Seconds | 0.917 + 0.917 + 1.625 = 3.459 s |
+| Cost | $0.13 + $0.13 + $0.23 = **$0.484** (ledger rows by cent). Move total after: $0.754, under the $2 alert |
+| Run | Nothing is run until Tom's Go |
+
+Free trims Tom asked for, applied at bake after matting (frame numbers from my read of the raw frames at 24 fps, to be confirmed on the matted frames):
+- Bridge 1: keep frames 0 to 11 (about 0.50 s), drop the static bbu-A hold; spread over 0.0 to 0.6 s.
+- Bridge 2: drop the closed-box hold (frames about 5 to 12) and the trailing hold; keep the chest drop and rip (about 0.54 to 0.67 s, frames 13 to 16 and the open settle) so it fills 2.0 to 2.4 s into the burst.
+- Bridge 3: keep frames 0 to 24 (about 1.05 s), drop the standing hold; spread over 5.6 to 7.0 s.

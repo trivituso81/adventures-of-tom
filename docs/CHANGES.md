@@ -1,3 +1,7 @@
+## gracekf1z (2026-12-10): Bria matte for Grace's three bbu bridges quoted at $0.484, not run
+
+Tom (21:14) approved the raw bridges and asked for a quote and a wait for his Go. Quote and the three bake trims are in `claude/studio/bbu-bridges-plan.md` and `bbu-bridges.json`. Card t-bbumatte-go waits. Nothing was spent.
+
 ## 2026-12-11 (8): Art Library bake, stage-tom-caramelshards, stage-tom-sparklerburst (`artbake1951`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

@@ -7,7 +7,7 @@
  "slot": "s4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RAW BRIDGES MADE, NOT MATTED (gracekf1x, 2026-12-10 21:05). Tom: \"Go. Approved up to $0.43 for the 3 raw bbu bridges ... Log exact spend ... return all 3 raw clips for visual QA before quoting or running any Bria matting.\" $0.2767 at delivered length booked (ledger rows $0.07, $0.07, $0.13). Waiting for Tom's look on t-bbubridge-look.",
+ "status": "RAW BRIDGES APPROVED BY TOM (12-10 21:14). BRIA MATTE QUOTED $0.484, WAITING FOR TOM'S GO. Nothing run.",
  "settings": {
   "resolution": "768P",
   "prompt_expansion_mode": "disabled",
@@ -172,5 +172,29 @@
   "Bridge 1: the pose is reached by frame 9, so the 0.6 s window shows the blob frames 5 to 7 for about 0.12 s at 1.53x.",
   "Bridge 2: the tear (frames 14 to 17) is the last third of the clip; the closed-box hold at the chest (frames 5 to 13) can be trimmed for free so the tear lands inside the 0.4 s window with less speed-up.",
   "Bridge 3: the standing hold (frames 26 to 38) can be trimmed so the clip fits the 1.4 s window at 1.0x."
- ]
+ ],
+ "matte_quote": {
+  "endpoint": "bria/video/background-removal",
+  "unit_price_usd_per_s": 0.14,
+  "settings": "whole clip, transparent, webm_vp9, no audio (same as bbp)",
+  "clips": {
+   "bbu-bridge1": 0.917,
+   "bbu-bridge2": 0.917,
+   "bbu-bridge3": 1.625
+  },
+  "seconds": 3.459,
+  "usd": 0.484,
+  "ledger_rows": [
+   0.13,
+   0.13,
+   0.23
+  ],
+  "move_total_after": 0.754,
+  "estimate_note": "fal gives a unit price only; billed per output second, as bbp ($0.14/s)."
+ },
+ "trims_after_matte": {
+  "bridge1": "frames 0 to 11 (to ~0.50 s); drop trailing static bbu-A hold; plays in 0.0 to 0.6 s",
+  "bridge2": "drop the closed-box hold (~0.20 to ~0.42 s) and the trailing hold; chest drop and rip (~0.54 to 0.67 s) fill 2.0 to 2.4 s into the 2.4 s burst",
+  "bridge3": "frames 0 to 24 (to ~1.05 s); drop trailing standing hold; plays in 5.6 to 7.0 s"
+ }
 }

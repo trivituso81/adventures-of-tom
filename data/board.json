@@ -20505,7 +20505,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then). gracekf1t (12-10 20:31): csp keyframes prepped; three bridges quoted at $0.2752, waiting for Tom's Go on t-cspbridge-go; csp-prop-crunch.png missing from the zip (needed at wiring). gracekf1u (12-10 20:42): three csp bridges made ($0.27), raw, waiting for Tom's look on t-cspbridge-look before Bria; csp-prop-crunch.png still not received. gracekf1v (12-10 20:49): bridges approved; bridge 2 trimmed; Bria quoted $0.188, waits for Tom's Go on t-cspmatte-go; prop asked for through the fal upload panel. gracekf1w (12-10 20:55): bbu (Mystery Blind-Box Unbox, Skill 4, 7.0 s) keyframes prepped free (bbu-A, bbu-Aopen, bbu-B, bbu-prop-holocard, piccheck PASS), three bridges quoted at $0.2592 (worst case $0.4272), nothing spent; waits for Tom's Go on t-bbubridge-go. gracekf1x (12-10 21:05): three bbu bridges made ($0.2767 booked, move total $0.27), raw, waiting for Tom's look on t-bbubridge-look before any Bria quote.",
+   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then). gracekf1t (12-10 20:31): csp keyframes prepped; three bridges quoted at $0.2752, waiting for Tom's Go on t-cspbridge-go; csp-prop-crunch.png missing from the zip (needed at wiring). gracekf1u (12-10 20:42): three csp bridges made ($0.27), raw, waiting for Tom's look on t-cspbridge-look before Bria; csp-prop-crunch.png still not received. gracekf1v (12-10 20:49): bridges approved; bridge 2 trimmed; Bria quoted $0.188, waits for Tom's Go on t-cspmatte-go; prop asked for through the fal upload panel. gracekf1w (12-10 20:55): bbu (Mystery Blind-Box Unbox, Skill 4, 7.0 s) keyframes prepped free (bbu-A, bbu-Aopen, bbu-B, bbu-prop-holocard, piccheck PASS), three bridges quoted at $0.2592 (worst case $0.4272), nothing spent; waits for Tom's Go on t-bbubridge-go. gracekf1x (12-10 21:05): three bbu bridges made ($0.2767 booked, move total $0.27), raw, waiting for Tom's look on t-bbubridge-look before any Bria quote. gracekf1z (12-10 21:20): Tom approved the raw bridges; Bria matte quoted $0.484, waits on t-bbumatte-go. Trims noted for the bake.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20771,6 +20771,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1y: fixed the spend ledger that gracekf1x shipped with merge markers in it"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1z: Tom 21:14 approved raw bridges, asked for Bria quote and a wait for Go, with free trims at bake. Quoted $0.484, nothing run."
     }
    ],
    "chat": {
@@ -23163,7 +23167,7 @@
    "title": "Mystery Blind-Box Unbox: look at 3 raw bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the three Mystery Blind-Box Unbox bridge videos once each ($0.2767 booked, move total $0.27) and sent them in the chat (bbu-bridge1-idle-A-t1.mp4, bbu-bridge2-A-B-t1.mp4, bbu-bridge3-B-idle-t1.mp4). Bridge 1: the box appears at her hip rather than from behind her back, is a shapeless lilac blob for about three pictures, then a proper cube by her cheek with the far hand waving. Bridge 2: box up past her face, held closed at her chest with a stutter, then torn open with flaps bent back on the last third. Bridge 3: box carried low along her leg and out of sight behind the hip, arms come down, empty hands, standing held. Feet steady within 2 px on all three. Notes: claude/studio/bbu-bridges-plan.md. Approving starts the Bria matte quote (priced in the chat before anything is run). Claude's card c-gracekf1 waits on this tap.",
@@ -23184,8 +23188,15 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracekf1x: Tom asked to see the raw bridges before any Bria matte quote."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:14): bridges pass QA; quote Bria and wait for Go."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Bridges OK: quote the Bria matte (Recommended)",
+   "note": "All 3 bbu raw bridges pass visual QA. Keep Bridge 1 as-is. Quote Bria matting for all 3 and wait for my Go. Trims at bake: B1 after ~0.50 s, B2 closed-box hold ~0.20 to ~0.42 s and trailing hold, B3 trailing hold from ~1.05 s."
   },
   {
    "id": "b-board-bbcar1",
@@ -23255,6 +23266,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-bbumatte-go",
+   "title": "Mystery Blind-Box Unbox: Go for the Bria matte, $0.484?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude quoted Bria background removal for the three bbu bridges: bria/video/background-removal at $0.14 a second on 0.917 + 0.917 + 1.625 s = 3.459 s, $0.484 (move total then $0.754). Whole clips, transparent WebM. Then Claude bakes with your three free trims and wires Mystery Blind-Box Unbox. Details: claude/studio/bbu-bridges-plan.md. Claude's card c-gracekf1 waits on this tap.",
+   "choices": [
+    "Go: spend up to $0.50 on the Bria matte (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs Bria once per bridge, logs the spend, bakes with the trims and wires the move.",
+    "Nothing is spent. Claude reads your note and re-quotes."
+   ],
+   "blocks": [
+    "c-gracekf1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf1z after Tom's bridge approval."
+    }
+   ]
   }
  ],
  "sessions": [
