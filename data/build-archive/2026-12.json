@@ -1,4 +1,5 @@
 [
+{"tag":"v12kitsa","at":"2026-12-03T19:38:59-08:00","what":"Battle spec v12.1 Stage A part a: five skill slots, new Ranks, Vibe unlock by chapter, save migration, renames and 60 SOON moves","card":"c-v12kits","theme":"Battle System"},
 {"tag":"ch1redraft","at":"2026-12-03T17:54:35-08:00","what":"A trial chapter 1 script written from the three new story documents, next to the locked chapter 1; nothing in the game changed","card":"c-ch1redraft","theme":"Story and Dialogue"},
 {"tag":"board-ch1redraft","at":"2026-12-03T17:10:50-08:00","what":"A card for a trial chapter 1 script, and the three new story documents saved in the repo","kind":"house","card":"b-board-ch1redraft","theme":"Story and Dialogue"},
 {"tag":"effortfit1","at":"2026-12-03T15:44:46-08:00","what":"Every effort level, xhigh and max included, is now chosen by what the task needs; the old ban is gone","card":"c-effortfit1","theme":"Project Ops"},
