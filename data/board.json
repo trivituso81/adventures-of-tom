@@ -26725,7 +26725,7 @@
    "id": "c-rosekf6",
    "tag": "rosekf6",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -26733,7 +26733,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Wired and recorded (rosekf6d, $0.30 of fal in all). Bridge 2 dropped for snap cuts. Waits on t-snb-watch (Tom's sign-off on the recording).",
+   "next": "Complete: Rose's Sneaky Nose Boop baked, wired and signed off (rosekf6d, rosekf6e).",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for snb attached.\""
@@ -26774,6 +26774,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf6e: Sneaky Nose Boop polish: see-through pink light behind Rose, Big One reach, tests fixed; no fal spend"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom signed off (t-snb-watch). Sneaky Nose Boop complete."
     }
    ],
    "after": "t-snb-watch",
@@ -26785,7 +26789,8 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/snb-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf6 and t-snb-bridges-go in data/board.json, claude/studio/snb-bridges.json, claude/studio/snb-keyframes-prep.md and claude/studio/workflow-notes.md. Your first push is the commit board: start c-rosekf6. Tom has said GO on the two Sneaky Nose Boop bridges (his note is on t-snb-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/snb-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add sneaky_nose_boop 0.0736 \"bridge snb1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/snb-bridge1-stand-A-t1.mp4 and snb-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (which arm moves, whether the near arm stays loose, whether the feet stay flat, closed eyes, a second finger). Verdict only after looking. 3. Do not run Bria. Write the result into claude/studio/snb-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf6b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-snb-bridges-go",
@@ -27565,7 +27570,7 @@
   {
    "id": "t-snb-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -27580,8 +27585,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf6d (card c-rosekf6)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom signed off on rosekf6e."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good",
+   "note": "Tom (12-11 10:14): sign-off approved on rosekf6e (0d4fa7e). Aura, reachTall and arrow pass in both recordings; smoke and snb_test green. Leave the two unrelated battle_guide_test failures for their own session."
   },
   {
    "id": "t-stdanim-rosecozy-matte",
