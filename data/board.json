@@ -33551,7 +33551,7 @@
    "title": "Lamby Bop: watch the wired move and sign off?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-rose-1",
    "next": "Open BATTLE LAB > SOLO > Rose and play Lamby Bop (or watch the two 951x648 recordings sent in the chat). You should see Rose bring Lamby to her belly, say Lamby bop! at about 0.6 s (synth speech, no take recorded), slide out toward the monster, lunge and swing Lamby at about 1.8 to 2.1 s, the monster squash and flash at 2.1 s, a heart fly from the monster in a high arc to the most hurt family member with PAT PAT above, a pink glow on that member from 3.0 s, Rose slide home and Lamby go behind her back by 4.0 s. Known: eyes are closed for about 0.21 s in the first move and 0.07 s in the lunge; the slide is a fixed distance so Rose stops short of a monster that stands far back. Claude's card c-lbpfinish1 waits on this card.",
@@ -33572,15 +33572,22 @@
     {
      "d": "2026-12-11",
      "t": "Made by rosekf20."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered: Something is wrong (slide does not reach the monster). Note on the card."
     }
-   ]
+   ],
+   "answer": "Something is wrong: my note says what",
+   "note": "Tom (12:49): all art, mattes, bridges, mouth swap, heart arc, PAT PAT placement and heal glow passed, but the fixed 200 px slide left Rose swinging Lamby at empty grass 70 to 90 px short of the Big Fish's front and 100 to 140 px short of and below the targeted Mudling in the trio. Fix: Rose slides directly to the targeted monster's front edge and ground y-plane before Bridge 2 so Lamby contacts the monster on impact in both formations, then slides cleanly home. Spend nothing.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-lbpfinish1",
    "title": "Rose Lamby Bop (lbp): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "thread": "anim-rose-1",
    "tag": "lbpfinish1",
    "created": "2026-12-11",
@@ -33596,7 +33603,12 @@
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lbp-bake-notes.md, tools/polish/lbp_wire.py and the answer and note on t-lbpwatch in data/board.json, then the fil finish (card c-filfinish1) for the pattern. Your first push is the commit board: start c-lbpfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lbp-bridges.json, run python3 -I tools/movebench/lbp_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/lbp_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py pocket_pretzel_and_pat --round 4 --sizes 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom"
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's note on t-lbpwatch says the slide stops short of the monster. Free fix only: slide to the targeted monster's front edge and ground plane, re-record both fights, test, smoke, push. Spend $0.00. No chat link in context."
+    }
+   ]
   },
   {
    "id": "c-assemblyfix1",
