@@ -32737,7 +32737,7 @@
   {
    "id": "t-lbp-matte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -32762,19 +32762,25 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf19 (card c-rosekf19)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO with a $0.18 cap: all 6 Bria requests once each, bake, wire, record at 951x648, stop for his watch. Run by rosekf20."
     }
    ],
    "chat": {
     "url": "none in context",
     "opening": "unknown"
-   }
+   },
+   "answer": "GO: matte once each, up to $0.18 (Recommended)",
+   "note": "Tom (12:08): \"GO is approved up to a $0.18 cap for all 6 Bria matte requests once each (trimmed bridges 1 and 2 plus lbp-A, lbp-Aopen, lbp-B, and lbp-prop-heart); if t-lbp-matte-go has not synced yet, record this GO on the card and proceed. Matte, bake, wire Lamby Bop (lbp) per the 4.0 s timing order (replacing and purging the old rose_pretzel clip build in the same push, keeping voice unbaked), run tests, record the real-fight Battle Lab clip at iPhone Duo size (951x648), and stop for Tom's visual review.\"",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf20",
    "tag": "rosekf20",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -32788,6 +32794,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf19 (card c-rosekf19)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom GO on t-lbp-matte-go, $0.18 cap, matte once each, bake, wire, record, stop for his watch. No chat link in context, url left blank."
     }
    ],
    "prompt": {
