@@ -24130,6 +24130,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-gracekf1ab",
+   "tag": "gracekf1ab",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Mystery Blind-Box Unbox free polish pass: small cards, a fan at every monster, Pep to a teammate first, no long hold",
+   "next": "Done: Mystery Blind-Box Unbox free polish pass: small cards, a fan at every monster, Pep to a teammate first, no long hold",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as gracekf1ab. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -28169,8 +28192,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "98b4359f20ca6d84b85f0cf5e42e07f561a4e085",
- "synced_at": "2026-12-11T06:18:38+00:00",
+ "synced": "b3dfb0e0a8148af02f6a1e0054a33869dd12d05f",
+ "synced_at": "2026-12-11T06:29:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
