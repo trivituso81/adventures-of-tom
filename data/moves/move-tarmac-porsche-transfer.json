@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tarmac_porsche_transfer",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "tom_mmt_out",
@@ -301,7 +301,7 @@
         "x": 0,
         "y": 0,
         "a": 1,
-        "ms": 1125,
+        "ms": 1750,
         "ease": "lin"
        },
        {
@@ -309,7 +309,7 @@
         "x": 0,
         "y": 0,
         "a": 1,
-        "ms": 1125,
+        "ms": 1750,
         "ease": "lin"
        },
        {
@@ -317,7 +317,7 @@
         "x": 0,
         "y": 0,
         "a": 0,
-        "ms": 1125,
+        "ms": 1750,
         "ease": "lin"
        }
       ]
@@ -526,12 +526,6 @@
       "sfx": "doorOut"
      },
      {
-      "at": 5.0,
-      "do": "flash",
-      "color": "#ffffff",
-      "dur": 0.12
-     },
-     {
       "at": 5.02,
       "do": "stepout",
       "px": 118.0,
@@ -629,10 +623,10 @@
       "kind": "obj",
       "bg": "magentafill",
       "size": {
-       "h": 0.88
+       "h": 1.0
       },
       "words": "the black car drives in and stops side-on, its rear door opens, Tom steps out in aviators",
-      "studio": "batch-02 jobs 17, 18 and 20 on one canvas (art/raw/stage/tom-carclip.mp4), cut by bake_stage.py --kind obj"
+      "studio": "batch-02 jobs 17, 18 (take B) and 20 on one canvas plus the empty open car (art/raw/stage/tom-carclip.mp4), cut by bake_stage.py --kind obj (tools/clip-bake/tp_bake.py)"
      },
      "tom/stairsclip": {
       "name": "Airplane staircase (swings down onto its wheels)",
@@ -727,6 +721,12 @@
    "at": "2026-12-05T15:42:12-08:00",
    "by": "claude",
    "what": "c-polishloop2 Part B (Tom's design, sheet approved 12-05 14:48): the postmortem's four staging changes and a takeover, from the animatic (claude/studio/polish/tarmac_porsche_transfer.md). The takeover (bars 0.12) from 0 to 8.95 s with a softer dim (0.3); the car comes from the far field bigger and faster (0.4 to 1.0 of its size) and stops side-on in the open ground between the family and the monsters (rest 123 rows, the three car pictures at sw 0.26); the stairs swing in from the top left lower on screen and slam onto the monsters at 3.6 s with an impact frame, a punch, a rumble and a half-second slow motion (0.5 rate); the carpet (sw 0.21) runs from the stairs' foot to the open rear door; Tom appears at the door on the carpet behind a 0.12 s white flash at 4.7 s (he cannot yet be seen getting out: that needs the door as its own picture, on the Vibe card), a punch on his face at 5.75 s before the line; the talk hold is 2.9 s (the line at 6.37 s clock, the monsters turn at 8.25 s); the takeover ends at 8.95 s; a white flash at 9.6 s takes him home. 10.0 s on screen after the banner. No picture, clip or line changed."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-10T23:00:00-08:00",
+   "by": "claude",
+   "what": "tpcar1 (card t-polish5-fix): tom/carclip rebaked from the three passed rev 2 clips (17 arrives, 18 take B opens the door, 20 Tom gets out) plus an empty open car picture (42 pictures then the empty car, 43), glow and edge fringe cleaned, drawn at h 1.0; the 5.00 s flash is dropped, the car cuts to the empty car (1750 ms) at 5.02 s under his own clip."
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:gate_podium_mic_change",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "tom_fcx_cross",
@@ -71,34 +71,52 @@
     {
      "id": "ahem",
      "clip": "tom_fcx_ahem",
-     "budget": 0.9,
+     "budget": 0.5,
      "at": "home",
      "marks": {
       "go": {
        "f": 0
       }
      },
-     "speed": 1.8056,
+     "speed": 3.25,
      "pad": 0,
-     "action": "His forward fist rises to his mouth in a throat clear, while the podium slides in."
+     "action": "His forward fist rises to his mouth in a throat clear, fast, while the podium slides in."
     },
     {
      "id": "cross",
      "clip": "tom_fcx_cross",
-     "budget": 1.1,
+     "budget": 0.75,
      "at": "home",
      "marks": {
       "go": {
        "f": 0
       }
      },
-     "speed": 1.4773,
+     "speed": 2.1667,
      "pad": 0,
      "action": "Both forearms cross in front of his chest in an X, the cancel sign, while the split-flap board flips to CANCELED."
     },
     {
+     "id": "uncross",
+     "clip": "tom_fcx_settle",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 5.4167,
+     "action": "The X comes apart: his arms come down to the standing pose (the settle clip, fast)."
+    },
+    {
+     "id": "micup",
+     "clip": "tom_fc_micup",
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.3889,
+     "action": "The microphone comes up to his mouth in the far hand (the passed mic clip, frames 0 to 14); the desk covers his hands below the belt."
+    },
+    {
      "id": "talk",
-     "clip": "tom_fcx_talk",
+     "clip": "tom_fc_mic",
      "budget": 3.5,
      "at": "home",
      "marks": {
@@ -165,21 +183,22 @@
        ]
       ]
      },
-     "action": "He holds the X and makes the announcement with a smug face: a 0.3 s beat, the line, mouth closed at the end. The announcement booms on 'terminal'."
+     "action": "He holds the microphone at his mouth and makes the announcement with a smug face: the line on the two microphone pictures, mouth closed at the end. The announcement booms on terminal."
     },
     {
      "id": "settle",
-     "clip": "tom_fcx_settle",
+     "clip": "tom_fc_micup",
      "budget": 0.6,
      "at": "home",
+     "pad": 0,
+     "speed": 1.0417,
+     "reverse": true,
      "marks": {
       "go": {
        "f": 0
       }
      },
-     "speed": 2.7083,
-     "pad": 0,
-     "action": "His arms come down and he straightens to his standing pose, while the podium slides out."
+     "action": "The microphone comes down: the mic clip played backward, while the podium slides out."
     }
    ],
    "timing": {
@@ -503,6 +522,12 @@
    "at": "2026-12-05T19:30:00-08:00",
    "by": "claude",
    "what": "polishloop4 (card c-polishloop4, batch 2 pictures): the podium is the gate agent desk (tom/gatedesk, rule E42), drawn in the mover layer so the family standing in front of Tom covers it (round 2 L9); the no-flying sign is the rubber stamp print (tom/stampprint, rule E45). Round 3's critic saw the desk float a fifth of his height above his shoes: the cut-out had an empty band under the desk, so the picture is cropped to the desk and drawn at 0.56 of Tom, its counter top at his waist."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-10T22:30:00-08:00",
+   "by": "claude",
+   "what": "fcmic1 (card t-polish5-fix): Flight Canceled gets the microphone: the X comes apart (settle clip fast), the mic comes up (tom_fc_micup, forward), the line is said on the two microphone pictures (tom_fc_mic, mouth swap), the mic clip plays backward at the end. Line at 2.0 s and boom at 5.3 s unchanged. Bria cut-out $0.23."
   }
  ]
 }

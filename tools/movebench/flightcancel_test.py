@@ -25,7 +25,7 @@ def check(m, c, extra=''):
 ID = 'move:gate_podium_mic_change'
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-gate-podium-mic-change.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; T = A['timing']
-check('four parts in order: ahem, cross, talk, settle', [p['id'] for p in parts] == ['ahem', 'cross', 'talk', 'settle'], [p['id'] for p in parts])
+check('six parts in order: ahem, cross, uncross, micup, talk, settle (fcmic1: the microphone)', [p['id'] for p in parts] == ['ahem', 'cross', 'uncross', 'micup', 'talk', 'settle'], [p['id'] for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
 with sync_playwright() as pw:
@@ -43,8 +43,8 @@ for p in P['parts']:
     pb = [q for q in parts if q['id'] == p['id']][0]
     dur = max(p['dur'], pb['budget'] if p['id'] == 'talk' else 0)   # the line hold lasts its own budget, 3.40 s (its two pictures are 83 ms)
     s = t; t += dur + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-want = [('ahem', 0, 0.90), ('cross', 0.90, 2.00), ('talk', 2.00, 5.50), ('settle', 5.50, 6.10)]   # polishloop3e (rule E44): the line starts with the hold, whose length is the take's (3.5 s: terminal ends at 5.40 s); the settle follows at once and the move ends at 6.1 s
-check('four states, no run in and no run home', len(plan) == 4 and T.get('approach') == 'stay' and not T.get('approachSec') and not T.get('returnSec') and not T.get('tailSec') and T.get('settle') == 0 and tm.get('approach') == 'stay', T)
+want = [('ahem', 0, 0.50), ('cross', 0.50, 1.25), ('uncross', 1.25, 1.55), ('micup', 1.55, 2.00), ('talk', 2.00, 5.50), ('settle', 5.50, 6.10)]   # polishloop3e (rule E44): the line starts with the hold, whose length is the take's (3.5 s: terminal ends at 5.40 s); the settle follows at once and the move ends at 6.1 s
+check('four states, no run in and no run home', len(plan) == 6 and T.get('approach') == 'stay' and not T.get('approachSec') and not T.get('returnSec') and not T.get('tailSec') and T.get('settle') == 0 and tm.get('approach') == 'stay', T)
 for (pid, s, e), (wid, ws, we) in zip(plan, want):
     check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (wid, ws, we, s, e), pid == wid and abs(s - ws) <= .005 and abs(e - we) <= .005, (pid, s, e))
 check('the clock total is 6.100 s (plus or minus 0.002): %.4f' % t, abs(t - 6.1) <= .002)
@@ -52,8 +52,8 @@ check('no hold (beat): the move ends right after terminal (rule E44)', not [x fo
 check('the move budget in the file is 6.1 s', spec['live']['timing']['budget'] == 6.1 and A['budget'] == 6.1)
 # F2 the engine's play
 segs = [(s['label'], s['a'] - .017, s['b'] - .017) for s in g['video']]   # the bench starts its clock 1/60 s in
-check('the real play has four video states: ahem, cross, talk, settle', [s[0] for s in segs] == ['tom fcx ahem', 'tom fcx cross', 'tom fcx talk', 'tom fcx settle'], [s[0] for s in segs])
-exp = [(0, 0.90), (0.90, 2.00), (2.00, 5.50), (5.50, 6.10)]
+check('the real play has six video states: ahem, cross, uncross (settle clip), micup, talk (mic pair), settle (micup backward)', [s[0] for s in segs] == ['tom fcx ahem', 'tom fcx cross', 'tom fcx settle', 'tom fc micup', 'tom fc mic', 'tom fc micup'], [s[0] for s in segs])
+exp = [(0, 0.50), (0.50, 1.25), (1.25, 1.55), (1.55, 2.00), (2.00, 5.50), (5.50, 6.10)]
 for (lab, a, b), (ea, eb) in zip(segs, exp): check('%s plays %.2f to %.2f (is %.3f to %.3f)' % (lab, ea, eb, a, b), abs(a - ea) <= .04 and abs(b - eb) <= .04, (a, b))
 check('the engine says the move runs about 6.2 s of clock: the parts end at 6.1 s and the last, biggest wave (5.30 s, 0.9 s) fades by 6.2 s, right after terminal (rule E44) (len %.3f, the bench adds one 1/60 s tick)' % g['len'], abs(g['len'] - 6.22) <= .08, g['len'])
 check('the boom (the mark talk.boom) is at 5.30 s, the end of terminal (polishloop5c)', abs(g['run']['marks']['talk.boom'] - 5.30) <= .01, g['run']['marks'])
@@ -74,7 +74,7 @@ check('nothing is thrown and nobody runs: no fly, drop, cross, run, hop or move 
 check('no fault in the play', not g.get('faults'), g.get('faults'))
 # F3 the shapes in the file
 un = {p['id']: p for p in parts}
-check('every part sits at home and pads 0 (states meet exactly), speeds 1.8056 / 1.4773 / none / 2.7083', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts) and un['ahem']['speed'] == 1.8056 and un['cross']['speed'] == 1.4773 and 'speed' not in un['talk'] and un['settle']['speed'] == 2.7083)
+check('every part sits at home and pads 0 (states meet exactly), speeds 3.25 / 2.1667 / 5.4167 / 1.3889 / none / 1.0417 (settle reversed)', all(p.get('at') == 'home' and p.get('pad') == 0 for p in parts) and un['ahem']['speed'] == 3.25 and un['cross']['speed'] == 2.1667 and un['uncross']['speed'] == 5.4167 and un['micup']['speed'] == 1.3889 and 'speed' not in un['talk'] and un['settle']['speed'] == 1.0417 and un['settle'].get('reverse'))
 check('the hit is the boom and nothing else draws it (assembly.timing.hits is talk.boom)', T.get('hits') == ['talk.boom'])
 # F4 the mouth
 L = un['talk']['lipsync']; win = L['windows']
@@ -92,11 +92,13 @@ mats, raws = {}, {}
 for k in ('ahem', 'cross', 'settle'): mats[k], raws[k] = sm.decode(os.path.join(RAW, 'studio-tom-fcx-%s-t1-matte.webm' % k), os.path.join(RAW, 'studio-tom-fcx-%s-t1.mp4' % k))
 def fr(k, i): a, h, gp = sm.repair(mats[k][i], raws[k][i]); return a[..., 3] > 127
 def still(n): return np.asarray(Image.open(os.path.join(RAW, 'studio-tom-fcx-%s-t1.png' % n)).convert('RGBA'))[..., 3] > 127
+mm, mr = sm.decode(os.path.join(RAW, 'tom-fc-micup-matte.webm'), os.path.join(RAW, 'tom-fc-micup.mp4'))
+def mic(i): a, h, gp = sm.repair(mm[i], mr[i]); return a[..., 3] > 127
 def iou(a, b): return float((a & b).sum()) / max(1, float((a | b).sum()))
 seams = [('ahem end (frame 38) to cross start (frame 0)', fr('ahem', 38), fr('cross', 0)),
-         ('cross end (frame 38) to the line hold (hold B)', fr('cross', 38), still('holdB')),
-         ('line hold (hold B, closed) to settle start (frame 0)', still('holdB'), fr('settle', 0)),
-         ('line hold, open mouth to the closed mouth (the lip swap)', still('holdBtalk'), still('holdB'))]
+         ('cross end (frame 38) to uncross start (settle clip frame 0)', fr('cross', 38), fr('settle', 0)),
+         ('uncross end (settle clip frame 38) to the mic clip start (frame 0)', fr('settle', 38), mic(0)),
+         ('mic clip frame 14 (end of micup) to the mic hold (last frame)', mic(14), mic(38))]
 for lab, a, b in seams:
     v = iou(a, b); check('seam no pop: %s  overlap %.3f' % (lab, v), v >= .95, v)
 # F6 the line, the clips in the page
@@ -108,7 +110,7 @@ for w in re.findall(r"[A-Za-z]+", 'Your flight is canceled Enjoy the terminal'):
 check('the line is 11 syllables', syl == 11, syl)
 check('the line is said by this move only', json.dumps(spec).count('"kind": "flight_canceled"') == 1 and sum(open(os.path.join(ROOT, 'data', 'moves', f), encoding='utf-8').read().count('flight_canceled') for f in os.listdir(os.path.join(ROOT, 'data', 'moves')) if f.endswith('.json')) == 1)
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-check('index.html loads the four new clips', all(('data/clips/tom_fcx_%s.js' % n) in idx for n in ('ahem', 'cross', 'talk', 'settle')))
+check('index.html loads the four new clips', all(('data/clips/tom_fcx_%s.js' % n) in idx for n in ('ahem', 'cross', 'talk', 'settle')) and 'data/clips/tom_fc_micup.js' in idx and 'data/clips/tom_fc_mic.js' in idx)
 # F7 nothing about the rules moved
 kit = open(os.path.join(ROOT, 'data', 'b3-kit-tom.js'), encoding='utf-8').read()
 row = re.search(r"B3_SKILLS\.gate_podium_mic_change=\{(.*?)\};\n", kit, re.S).group(1)
@@ -119,7 +121,7 @@ check('the move id and the file name are unchanged', spec['id'] == ID and os.pat
 def clip(cid):
     js = open(os.path.join(ROOT, 'data', 'clips', cid + '.js'), encoding='utf-8').read()
     return json.loads(re.search(r'bclipDefine\("%s",(\{.*\})\);' % cid, js).group(1))
-for cid, n, dur in (('tom_fcx_ahem', 29, 1625), ('tom_fcx_cross', 29, 1625), ('tom_fcx_settle', 29, 1625), ('tom_fcx_talk', 2, 83)):
+for cid, n, dur in (('tom_fcx_ahem', 29, 1625), ('tom_fcx_cross', 29, 1625), ('tom_fcx_settle', 29, 1625), ('tom_fcx_talk', 2, 83), ('tom_fc_micup', 15, 625), ('tom_fc_mic', 2, 83)):
     d = clip(cid); check('%s has %d pictures and runs %d ms' % (cid, n, dur), d['n'] == n and len(d['rects']) == n and d['dur'] == dur, (d['n'], d['dur']))
     kb = (os.path.getsize(os.path.join(ROOT, 'data', 'clips', cid + '.js')) + os.path.getsize(os.path.join(ROOT, 'art', 'clips', cid + '.webp'))) / 1024
     iw, ih = Image.open(os.path.join(ROOT, 'art', 'clips', cid + '.webp')).size; mb = iw * ih * 4 / 1048576.0

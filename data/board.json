@@ -12373,7 +12373,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Frequent Flier: check clips, cut-outs, wire, loop",
-   "next": "Waits for t-polish5-fix: its two buttons were not tapped (3 pictures and the shrug cut-out, about $0.35). Then: check the pictures, one card for the 4 clips again (rev 2) and the microphone cut-out, rebake the car, wire the shrug and the microphone, round 4 of Baggage Blockade and Flight Canceled, one round of Million Miler Perk, one reel card. Suite Door Slide and Overweight Bag Bash had their round after Tom's notes (polishloop5d, both STOP at 3): next time they go round, try the layer fixes the critic named (Suite Door's doors and Bag Bash's bag behind Grace; Bag Bash's slide aimed at the hit monster).",
+   "next": "Waits for t-polish5-fix: its two buttons were not tapped (3 pictures and the shrug cut-out, about $0.35). Then: check the pictures, one card for the 4 clips again (rev 2) and the microphone cut-out, rebake the car, wire the shrug and the microphone, round 4 of Baggage Blockade and Flight Canceled, one round of Million Miler Perk, one reel card. Suite Door Slide and Overweight Bag Bash had their round after Tom's notes (polishloop5d, both STOP at 3): next time they go round, try the layer fixes the critic named (Suite Door's doors and Bag Bash's bag behind Grace; Bag Bash's slide aimed at the hit monster). fcmic1tp (12-10 22:40): the microphone clip and the car clips are baked and wired, Bria cut-out and the clip 18 retry done; next is the critic round of Flight Canceled and Million Miler Perk, then the reel.",
    "created": "2026-12-05",
    "changed": "2026-12-06",
    "blocks": [],
@@ -12885,7 +12885,7 @@
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Frequent Flier: look at 3 new pictures",
-   "next": "Four rev 2 clips made once each (about $0.58) and kept in studiogen-out/results/batch-02/ (-r2.mp4 with rev2- sheets). Clip 16 mic up passes QA (mic stays in the far hand, feet locked, face and watch clean). Clip 17 car arrives passes. Clip 20 Tom gets out passes except the car tone drifts. Clip 18 door opens fails: Tom is see-through for about 4 frames while the door swings (the old fade-in). Stopped under your guard 4: no Bria, no baking, no wiring. Tell Claude in chat what to do about clip 18 (suggested: one more clip 18 with the car first picture changed, about $0.13) and whether to run the clip 16 matte (about $0.23) now. Then c-polishloop5.",
+   "next": "Watch both moves in a Battle Lab fight at the Duo size: Flight Canceled (Tom, Frequent Flier Skill 4) and Million Miler Perk (Tom, Frequent Flier Capstone). Look at: the microphone coming up after the X, the line, the mic going back down; and the car door opening, Tom stepping out, and the swap from the car's Tom to his own clip (the car's door shows a slightly different angle after the swap). Tell Claude in chat what looks wrong. This unblocks c-polishloop5 (the critic round and the reel).",
    "steps": [
     "Look at the three pictures (Claude shows them in the chat).",
     "Say in chat which pass and which miss."
@@ -12927,6 +12927,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (21:17): go on clips 16, 17, 18, 20 once each and the clip 16 Bria cut-out if QA passes. Claude ran the four clips on the fal connector (H3 Max 768P, seed 1, no retries, about $0.58: $0.13 to gate_podium_mic_change, $0.45 to tarmac_porsche_transfer) and looked at real frames: 16 PASS, 17 PASS, 20 PASS with a car tone drift, 18 FAIL (see-through Tom for about 4 frames). Stopped under guard 4 with $0.00 further spend: no Bria, no keying, no baking, no wiring. Build board-bbclips2."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:30): clip 16 PASS (Bria cut-out now), clips 17 and 20 PASS, clip 18 one retry with the first frame locked to clip 17's end, then key, bake and wire both moves. Claude ran the Bria matte on clip 16 ($0.23, alpha clean) and ONE clip 18 retry ($0.13, take B: the window stays solid and the door swings clean; Tom shows only as a dim silhouette for about 4 frames in the dark interior, solid by frame 20; cleaner than take A, no third take). Flight Canceled: the X comes apart, the mic comes up, the line is said on the two microphone pictures, the mic clip plays backward (line at 2.0 s and boom at 5.3 s unchanged). Tarmac Porsche Transfer: tom/carclip rebaked from clips 17, 18 take B and 20 plus an empty open car picture (the first bake's clean empty car laid on the new car by its body), glow and edge fringe cleaned, drawn at h 1.0, the 5.00 s flash dropped. Both recorded at 951 x 648. Spend: mic $0.41, tarmac $0.69. Build fcmic1tp."
     }
    ],
    "chat": {
