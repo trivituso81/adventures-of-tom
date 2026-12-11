@@ -10315,7 +10315,7 @@
    "id": "c-nt-justin-test",
    "tag": "ntfix-justin-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:justin_test",
    "theme": "Tools",
@@ -10324,7 +10324,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-11",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukFE1MBXUmFP5YQmn1Q",
+    "url": "https://claude.ai/code/session_01RXeukFE1MBXUmFP5YQmn1Q",
     "opening": "not started"
    },
    "history": [
@@ -10367,6 +10367,14 @@
     {
      "d": "2026-12-11",
      "t": "Fixed: justin_test expected Justin taller than Michael, but data/heights.json has both at 76 inches. Test now checks within 3 rows. Build ntfix-justin-test."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ntfix-justin-test: the night test justin_test now expects Justin and Michael at the same height (test was out of date; game unchanged)"
     }
    ],
    "prompt": {
@@ -10380,28 +10388,37 @@
    },
    "after": "nothing for Tom: end",
    "thread": "tool-night",
-   "started_at": "2026-12-11T08:03:16+00:00"
+   "started_at": "2026-12-11T08:03:16+00:00",
+   "done": "2026-12-11"
   },
   {
    "id": "c-nt-linegap-test",
    "tag": "ntfix-linegap-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:linegap_test",
    "theme": "Tools",
    "title": "Fix the night test linegap_test",
    "next": "The night test run found that linegap_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-11",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGDTdZbsrnrzsca7Sp",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: linegap_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -10414,7 +10431,8 @@
     "text": "Read CLAUDE.md and the card c-nt-linegap-test in data/board.json with its history. Your first push is the commit board: start c-nt-linegap-test.\n\nThe night test run (tools/night/tests.json) found that the test linegap_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/linegap_test.py\n\nLast lines of its output:\nok   ch1Amy played all 5 lines to the end with no button press (saw 5)\nok   AUTO was ON on every page of the scene\nok   every page has the gap of its tsv row: 0.65 0.65 0.65 0.15 0.65\nok   with a clip the hold is exactly the gap\nFAIL with no clip the read time is kept (a snap never shortens reading)\nok   turned off in a scene: the next line opens with AUTO OFF\nok   only the scene setting was saved: ['off', None]\nok   an ordinary conversation still opens with AUTO OFF\nok   no page errors []\nFAILS: ['with no clip the read time is kept (a snap never shortens reading)']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-linegap-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "thread": "tool-night"
+   "thread": "tool-night",
+   "started_at": "2026-12-11T08:06:29+00:00"
   },
   {
    "id": "c-nt-movebench-build-test",
@@ -25353,6 +25371,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukFE1MBXUmFP5YQmn1Q",
+   "title": "Fix the night test justin_test",
+   "first": "2026-12-11T08:05:47Z",
+   "last": "2026-12-11T08:06:14Z",
+   "tags": [
+    "ntfix-justin-test"
+   ],
+   "cards": [
+    "c-nt-justin-test"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukETfMWZ8s7aLNQgjQS",
    "title": "Rose: phc Bria matte, wiring, candy idle video",
    "first": "2026-12-11T07:11:46Z",
@@ -29395,8 +29425,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "ce775ec1c8ddac2baea9b65e07ce92c91bdb2880",
- "synced_at": "2026-12-11T08:03:18+00:00",
+ "synced": "7b0eb8c5fae7efeecaa038476382fa93d00b5f36",
+ "synced_at": "2026-12-11T08:06:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -29623,6 +29653,11 @@
     {
      "id": "c-nt-justin-test",
      "at": "2026-12-11T08:03:16+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-linegap-test",
+     "at": "2026-12-11T08:06:29+00:00",
      "kind": "fix"
     }
    ]
