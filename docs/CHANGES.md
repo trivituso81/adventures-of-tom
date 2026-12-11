@@ -1,3 +1,13 @@
+## rosekf3a (2026-12-10): Rose's four phc bridges made once each ($0.2944), wave picture still clipped
+
+Card c-rosekf2 follow-on, new card c-rosekf3. Tom (22:28): "GO on phc bridges, up to $0.30."
+
+- Four H3 Max bridges (768P, seed 1, expansion off, 0.92 s, first and last frame locked) run once each through the fal connector, one submission key each: art/raw/clips/phc-bridge1-stand-A-t1.mp4, phc-bridge2-A-B-t1.mp4, phc-bridge3-B-C-t1.mp4, phc-bridge4-C-A-t1.mp4 and the sheet phc-bridges-t1-sheet.jpg (6 frames per bridge). Spend $0.2944, four rows in claude/studio/fal-spend.json for piping_hot_cocoa_splash (move total $0.29, under $2).
+- Frames looked at: bridge 1 the hands unclasp, the arms swing behind her and the mug comes out (the risk I named); bridge 2 mug to lips with eyes closing; bridge 3 the push onto her toes with the mug tipped; bridge 4 settles and smiles. Each clip is 22 pictures; mean difference to its first and last keyframe is about 5 on every clip (the same on all four, so scale and compression, not a fault). A verdict is Tom's eye (t-phc-qa).
+- The replacement phc-prop-wave.png from Tom's zip is NOT committed: the liquid still runs from x 0 to x 719 with a flat bottom edge, no curved base and no side margin (same fault as the first). t-phc-wave has the fuller ask.
+- Candy idle quote: 2 s loop on H3 Max $0.16 (fal estimate, exact), Bria matte $0.14 a second ($0.28), $0.44, worst case $0.59 if the clip runs 0.7 s long. Decide card t-candyidle-go; nothing spent.
+- c-rosekf1's prompt now names the candy anchor and its measured numbers (758 px, x 357.0).
+- No game file changed; full test skipped under the Battle Guide and board rule.
 ## narabrief1 (2026-12-10): Nara's keyframe brief for all 18 battle moves, and her grey anchor picture
 
 Card c-narabrief1; new Tom card t-keyframes-nara, new Claude card c-narakf1. Tom (12-10): Nara's keyframe brief made the same way as Grace's, Rose's, Deedee's, TNB's and Olivia's, only for the moves that still need making, plus her grey anchor from her Hero picture. No game file changed, so the full test was skipped under the Battle Guide rule. Nothing spent.

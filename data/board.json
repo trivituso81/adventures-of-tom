@@ -22340,7 +22340,7 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in Grace's prep scripts, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Keyframes for one of Rose's moves are attached as a zip (card c-rosekf1, brief claude/studio/rose-keyframe-brief.md, anchor art/raw/stage/studio-rose-idle-grey.png: feet row 1097, feet x-centre 356.5, 764 px tall). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/nsp-keyframes-prep.md with tools/polish/nsp_prep.py (the pattern to copy for a rose prep script). Your first push is the commit board: start c-rosekf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for crouches, lunges, hops and one-foot poses; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-rose-idle-grey.png --feet 1097 on each figure, look at the set, commit to the Vibe's folder in the brief (art/raw/keyframes/rose-candy-crusher, rose-lamby-lover or rose-prankster), and write a keyframes-prep record in claude/studio/ named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right; bridges the brief plays backward are not paid for) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update Rose's ledger rows in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (rosekf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Keyframes for one of Rose's moves are attached as a zip (card c-rosekf1, brief claude/studio/rose-keyframe-brief.md, anchor art/raw/stage/studio-rose-candy-idle-grey.png: feet row 1097, feet x-centre 357.0, 758 px tall). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/nsp-keyframes-prep.md with tools/polish/nsp_prep.py (the pattern to copy for a rose prep script). Your first push is the commit board: start c-rosekf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for crouches, lunges, hops and one-foot poses; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-rose-candy-idle-grey.png --feet 1097 on each figure, look at the set, commit to the Vibe's folder in the brief (art/raw/keyframes/rose-candy-crusher, rose-lamby-lover or rose-prankster), and write a keyframes-prep record in claude/studio/ named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right; bridges the brief plays backward are not paid for) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update Rose's ledger rows in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (rosekf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -23798,7 +23798,7 @@
   {
    "id": "t-phc-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "anim-rose-1",
@@ -23817,9 +23817,14 @@
     {
      "d": "2026-12-10",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:28): \"GO on phc bridges, up to $0.30.\" Done as rosekf3a: 4 bridges made once each, $0.2944, logged."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-10"
   },
   {
    "id": "t-phc-wave",
@@ -23832,9 +23837,9 @@
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [
-    "c-rosekf2"
+    "c-rosekf3"
    ],
-   "next": "In Gemini, remake phc-prop-wave: a low, long wave of brown cocoa with small marshmallows, side view, on flat #808080, the whole wave inside the picture with at least 40 px of grey on all four sides (the first one is a slab cut off at the left, right and bottom edges). Zip it as phc-prop-wave.png and attach it in a Claude chat with the words Keyframes for phc wave attached. It unblocks the wiring in c-rosekf2; it is not needed for the bridges.",
+   "next": "The replacement wave you sent 12-10 22:28 is still cut off: the brown liquid runs from the left edge to the right edge of the picture (x 0 to 719) and ends in a flat straight bottom, with no curved base and no grey margin on the sides, so it was NOT committed. In Gemini, remake phc-prop-wave as ONE wave of cocoa that is narrower than the picture: a curved rounded bottom edge, a visible rounded left end and right end, about 100 px of grey margin on all four sides, marshmallows inside it, side view, flat #808080. Zip it as phc-prop-wave.png and attach it in a Claude chat with the words Keyframes for phc wave attached. It unblocks the wiring in c-rosekf3; the bridges did not need it.",
    "history": [
     {
      "d": "2026-12-10",
@@ -23843,6 +23848,10 @@
     {
      "d": "2026-12-10",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Second wave picture still runs edge to edge with a flat bottom (content on x 0 and x 719); not committed."
     }
    ],
    "fyi": true
@@ -24289,6 +24298,82 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-phc-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's four phc bridge clips",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf3"
+   ],
+   "next": "Open art/raw/clips/phc-bridges-t1-sheet.jpg (one row per bridge, six frames each) and the four videos art/raw/clips/phc-bridge1-stand-A-t1.mp4 to phc-bridge4-C-A-t1.mp4 on the repo. Look for: bridge 1 the mug coming out from behind her back, bridge 2 mug to her lips, bridge 3 the push out onto her toes, bridge 4 settling back. Then tap All good (a session then quotes Bria and wires phc) or Something is wrong and say which bridge. Nothing is spent until you say so. This unblocks c-rosekf3.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Bridges made by rosekf3a on fal H3 Max 768P, $0.2944 for the four, logged in claude/studio/fal-spend.json."
+    }
+   ]
+  },
+  {
+   "id": "t-candyidle-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Candy-outfit battle idle video for Rose: GO or not",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf3"
+   ],
+   "next": "Her battle idle video and her kept moves show the pink hoodie, so every candy-outfit move changes her clothes at its first and last frame. Quote: one 2 s idle loop on fal H3 Max 768P from studio-rose-candy-idle-grey.png (first and last frame the anchor) is $0.16, plus a Bria matte at $0.14 a second, $0.28, so $0.44; the model can run up to 0.7 s long, so the worst case is $0.59. Nothing is spent until you tap. Tap one answer. This unblocks c-rosekf3.",
+   "choices": [
+    "GO on the idle video, up to $0.60 (Recommended)",
+    "Not yet, keep the hoodie idle"
+   ],
+   "leads": [
+    "A session makes the loop once, shows you the frames, and mattes it only after your OK on the raw clip (the matte is a second tap).",
+    "Candy moves keep changing her clothes at the first and last frame until you decide."
+   ]
+  },
+  {
+   "id": "c-rosekf3",
+   "tag": "rosekf3",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Rose: phc Bria matte, wiring, candy idle video",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-rose-1",
+   "next": "Waits on t-phc-qa (your look at the four bridges), t-phc-wave (a corrected wave picture) and t-candyidle-go (the idle video). Then: Bria on the four phc clips (about $0.52, quoted again first), bake and wire the 7.0 s timeline in data/moves/, and the candy idle video if you said GO.",
+   "prompt": {
+    "what": "Takes Rose's phc bridges through Bria matting, baking and wiring, and makes the candy idle video if Tom said GO.",
+    "before": [
+     "Tom has tapped All good on t-phc-qa.",
+     "phc-prop-wave.png corrected on t-phc-wave (wiring only).",
+     "t-candyidle-go answered (idle video only)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/phc-bridges-plan.md and the polish scripts)",
+    "effort": "medium (the steps are known)",
+    "text": "Rose's phc bridges are in art/raw/clips/phc-bridge1-stand-A-t1.mp4 to phc-bridge4-C-A-t1.mp4 (made 12-10, $0.2944, logged for piping_hot_cocoa_splash). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/phc-bridges-plan.md and claude/studio/phc-bridges.json. First push: board: start c-rosekf3. Read t-phc-qa's answer first. Bria matting is on fal at $0.14 a second (about $0.52 for the four): quote it, then run it once through the fal connector only after Tom's go on this card or his All good; log each spend with python3 tools/polish/spend.py add piping_hot_cocoa_splash with the price from spend.py price and say the move total, with the ALERT line if over $2. Bake the clips with the bb_bake.py and ss_wire.py pattern, wire the 7.0 s timeline in data/moves/ (JSON, as the other Rose moves), use the corrected wave from art/raw/keyframes/rose-candy-crusher/phc-prop-wave.png only if t-phc-wave has been answered, run the move's test and record one real fight at 951 x 648. If t-candyidle-go says GO, make the 2 s idle loop once (first and last frame art/raw/stage/studio-rose-candy-idle-grey.png, 768P, seed 1, expansion off, up to $0.60 with the matte), show the frames and stop for Tom's OK before matting. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Created by rosekf3a."
+    }
+   ],
+   "after": "t-phc-qa"
   }
  ],
  "sessions": [

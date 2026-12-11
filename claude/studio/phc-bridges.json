@@ -7,7 +7,7 @@
  "slot": "skill3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "PLANNED, QUOTED, NOT RUN. Waits for Tom's GO (t-phc-go) and a corrected phc-prop-wave (t-phc-wave, needed for wiring, not for the bridges). Nothing spent.",
+ "status": "RUN once each 12-10 22:35 (rosekf3a), $0.2944 logged. Waits for Tom's look (t-phc-qa). Bria not run.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",

@@ -1377,6 +1377,38 @@
    "what": "bridge gbp4 C-stand t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6e41-7c43-bd58-4a1ff9b4c0ae, Tom's go 12-10 22:12)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T06:29Z",
+   "move": "piping_hot_cocoa_splash",
+   "usd": 0.07,
+   "what": "bridge phc1 stand-A t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:29Z",
+   "move": "piping_hot_cocoa_splash",
+   "usd": 0.07,
+   "what": "bridge phc2 A-B t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:29Z",
+   "move": "piping_hot_cocoa_splash",
+   "usd": 0.07,
+   "what": "bridge phc3 B-C t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:29Z",
+   "move": "piping_hot_cocoa_splash",
+   "usd": 0.07,
+   "what": "bridge phc4 C-A t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
