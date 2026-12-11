@@ -29108,6 +29108,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf11a: Rose's Backup-Lamby Bait & Switch bridge 1 retried once on Tom's positive-wording prompt, $0.0736, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom 10:32 passed the B1 retry and said matte B1 to B4 and wire bas; proceed if Bria is at or under $0.60. Chat link not in context."
     }
    ],
    "prompt": {
@@ -29545,7 +29549,7 @@
    "title": "Backup-Lamby Bait & Switch: look at the B1 retry",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-rose-1",
    "created": "2026-12-11",
@@ -29563,6 +29567,15 @@
     "Claude quotes then mattes and wires bas, swapping in bst-prop-backuplambysit if it is on main.",
     "Claude changes only what your note names and retries B1 once.",
     "Claude reads your note and changes that bridge only."
+   ],
+   "done": "2026-12-11",
+   "answer": "B1 retry OK: matte B1 to B4, up to $0.20 (Recommended)",
+   "note": "Tom 10:32: Matte B1 to B4, B1 retry passes QA. Proceed if Bria total is at or under $0.60 (else post the quote first). Use bst-prop-backuplambysit if landed, else rose-backuplamby.png as placeholder and flag it. Wire per brief, run tests, post 951x648 Battle Lab recording.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat (Tom 12-11 10:32)."
+    }
    ]
   },
   {
