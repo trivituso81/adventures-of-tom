@@ -33768,7 +33768,7 @@
    "title": "Lamby Bop: final sign-off after the slide fix?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-rose-1",
    "next": "Open BATTLE LAB > SOLO > Rose and play Lamby Bop (or watch the two 951x648 recordings sent in the chat). New: Rose glides to the targeted monster's front edge and ground line before the lunge (1.5 to 1.8 s), so Lamby touches the big fish and the targeted Mudling at 2.1 s, then she glides home 3.0 to 3.5 s. Everything else is as you passed it. Known: eyes closed about 0.21 s in the first move and 0.07 s in the lunge; Lamby meets the monster low, near her hip. Claude's card c-lbpfinish2 waits on this card.",
@@ -33789,15 +33789,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by lbpfinish1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (13:23): Something is wrong, return glide snaps to lbp-B. Fix card c-lbpfinish2."
     }
-   ]
+   ],
+   "answer": "Something is wrong: my note says what",
+   "note": "Approach glide, Lamby contact on both fights, faces, mattes, heart arc, PAT PAT and heal glow passed. One bug: on the return glide Rose stands upright in lbp-A beside the monster at 3.2s, then at 3.4 to 3.6s (3.8s in Big Fish) snaps back into the lbp-B lunge pose and slides backward across the grass before snapping upright at home. Fix so she holds upright lbp-A across the whole glide home."
   },
   {
    "id": "c-lbpfinish2",
    "title": "Rose Lamby Bop (lbp): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "thread": "anim-rose-1",
    "tag": "lbpfinish2",
    "created": "2026-12-11",
@@ -33813,7 +33819,12 @@
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lbp-bake-notes.md, tools/polish/lbp_wire.py and the answer and note on t-lbpwatch2 in data/board.json, then the fil finish (card c-filfinish1) for the pattern. Your first push is the commit board: start c-lbpfinish2. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lbp-bridges.json, run python3 -I tools/movebench/lbp_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/lbp_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py pocket_pretzel_and_pat --round 5 --sizes 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom"
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "board: start c-lbpfinish2. Tom (13:23): the return glide snaps back to the lbp-B lunge pose at 3.4 to 3.8 s; fix the return glide so Rose holds upright lbp-A across the glide home. $0.00."
+    }
+   ]
   },
   {
    "id": "c-stdanim4",
