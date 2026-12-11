@@ -31567,7 +31567,7 @@
   {
    "id": "t-bas-play2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Look again at Backup-Lamby Bait & Switch",
@@ -31576,7 +31576,16 @@
    "fyi": true,
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "thread": "anim-rose-1"
+   "thread": "anim-rose-1",
+   "done": "2026-12-11",
+   "answer": "All good",
+   "note": "Tom 11:41: All good. Single launch from hands, full-width arc, clean grass landing in big and trio, compact SHHHH, stealth and decoy persist past 7.0 s.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "All good (Tom 11:41)."
+    }
+   ]
   },
   {
    "id": "c-note-bas-play",
@@ -31708,44 +31717,48 @@
    "changed": "2026-12-11"
   },
   {
-   "id": "svc-art-bake",
-   "tag": "svc-art-bake-fix",
-   "service": "art-bake",
+   "id": "c-basswap1",
+   "tag": "basswap1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
-   "theme": "Tools",
-   "title": "art-bake failed",
-   "next": "The art-bake run failed: finished as failure. A session has to look at the run log and fix it.",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48860213887",
-   "prompt": {
-    "what": "Finds why the art-bake run failed and fixes it.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
-    "effort": "medium (steps are known)",
-    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as failure). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/48860213887, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "art-bake failed: finished as failure"
-    },
-    {
-     "d": "2026-12-11",
-     "t": "Board re-ran the failed job once."
-    }
-   ],
-   "blocks": [],
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose bas: swap in the sitting-lamb picture",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "reruns": 1,
-   "rerun_at": "2026-12-11T19:41:26+00:00"
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on bst-prop-backuplambysit.png landing on main (art/raw/stage/). Then replace the placeholder rose-backuplamby.png for object rose/backuplamby in tools/polish/bas_wire.py, rewire, bake the stage picture, run bas_test and record at 951x648. Not blocking bas.",
+   "prompt": {
+    "what": "Swap the placeholder decoy picture of Backup-Lamby Bait & Switch for the real sitting-lamb picture",
+    "before": "Check git ls-tree origin/main art/raw/stage/ for bst-prop-backuplambysit.png. If it is not there, write one history line and stop. Read tools/polish/bas_wire.py and docs/CHANGES.md basfix1.",
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "If art/raw/stage/bst-prop-backuplambysit.png is on main, make it the picture of object rose/backuplamby (entry, prompt and file) in tools/polish/bas_wire.py, rerun python3 tools/polish/bas_wire.py, python3 -I tools/movebench/bundle.py, the stage bake that the entry needs, python3 -I tools/movebench/bas_test.py, and record with tools/polish/record.py at 951x648; the fly and the sit must still meet on one floor point at the new picture's size. Spend nothing on fal. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-bas2turn",
+   "tag": "bas2turn",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose bas: two-turn test, leap-out clears stealth",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Play bas turn 1, then Rose's turn 2 (the leap-out) in a Battle Lab fight and check that when Hiding expires Rose is 100% opaque again and the grass decoy lamb is gone (fades). Fix only if it fails. Not blocking bas.",
+   "prompt": {
+    "what": "Verify turn 2 of Backup-Lamby Bait & Switch clears the see-through and the decoy",
+    "before": "Read docs/CHANGES.md basfix1 and engine/b3-stage.js b3gHidden, b3gGhostA and the while_ghost latch in b3gDrawIns.",
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "Run a Battle Lab fight where Rose plays turn 1 of backup_lamby_bait_and_switch and then her turn 2 (leap-out, rose_prank_leapout). With a script like tools/polish/record.py, read B3G.ghosts, the pop count and Rose's alpha every 0.25 s across both turns, and film it at 951x648. Pass means: when Hiding leaves the screen, the ghost is gone, Rose is fully opaque and the decoy lamb fades out within 0.4 s, in the one big monster and the trio fights. If it fails, make the smallest change in engine/b3-stage.js, add a check to tools/movebench/bas_test.py, and report the frames. Spend nothing on fal. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
@@ -35692,8 +35705,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "7cfe96cf8410fb609517c821b86003f702d6ab1a",
- "synced_at": "2026-12-11T19:41:26+00:00",
+ "synced": "9725fc52c9f6457a34693c528093e341425bb0ee",
+ "synced_at": "2026-12-11T19:40:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
