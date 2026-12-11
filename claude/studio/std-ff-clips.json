@@ -1,0 +1,275 @@
+{
+ "who": "tom-ff",
+ "label": "Tom, Frequent Flier",
+ "card": "c-stdanim2",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "matte": "bria/video/background-removal",
+ "status": "Prepared 2026-12-11 (stdanim2e). Nothing paid. Waits for Tom on t-stdanim-ffsb-go. image_url and end_image_url are repo paths; upload them to fal at go and swap in the URLs.",
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "duration is the seconds in the table; the model may run up to about 0.7 s longer (Bria bills delivered length)."
+ },
+ "price": {
+  "clips": 13,
+  "clip_seconds": 22.4,
+  "h3_rate_per_s": 0.08,
+  "h3_usd": 1.792,
+  "h3_basis": "estimate_cost, status estimated, confidence exact, list price: 4 s $0.32, 1.4 s $0.112, 1 s $0.08, 0.92 s $0.0736",
+  "bria_rate_per_s": 0.14,
+  "bria_usd": 3.136,
+  "bria_basis": "get_pricing 0.14 per second of delivered video; NOT part of this quote, not run",
+  "log_each_with": "python3 tools/polish/spend.py add std_tom_ff <usd> \"clip <code>\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "clips": [
+  {
+   "code": "idle",
+   "name": "Idle (loop)",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands relaxed in place, arms hanging loosely, and takes one slow, deep breath: the chest and shoulders rise gently, then fall. They blink once, halfway through. Nothing else moves. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-idle-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops."
+  },
+  {
+   "code": "guard",
+   "name": "Guard (raise)",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-grd.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-grd.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-guard-t1.mp4",
+   "price_usd": 0.08,
+   "game": "Lowering the guard is this clip played backward (free)."
+  },
+  {
+   "code": "guardidle",
+   "name": "Guard idle (loop)",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-grd.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-grd.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds the guard, forearms crossed in front of the chest, and takes one slow breath: the shoulders rise gently, then fall. They blink once, halfway through. The arms stay crossed. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-grd.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-grd.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-guardidle-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops while the guard is up."
+  },
+  {
+   "code": "hit",
+   "name": "Getting hit",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-hit.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body snaps back in one quick jolt: the shoulders hunch, the head ducks, the eyes squeeze shut and both hands come up in front of the chest. The motion ends on the last picture, held still.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-hit.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-hit-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Played forward, then backward to stand again (free)."
+  },
+  {
+   "code": "dodge",
+   "name": "Dodge",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-ddg.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick move the person leans far back away from the direction they face, swinging both arms back behind the hips, eyebrows going up. The motion ends on the last picture, held still.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-ddg.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-dodge-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "The game slides the body back and plays the clip backward (free)."
+  },
+  {
+   "code": "ko1",
+   "name": "Knocked out, part 1",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-koa.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down onto both knees, sitting back on the heels, the shoulders slumping and the head bowing as the eyes close. The motion ends on the last picture, held still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-koa.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-ko1-t1.mp4",
+   "price_usd": 0.112,
+   "game": "Then part 2."
+  },
+  {
+   "code": "ko2",
+   "name": "Knocked out, part 2",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-koa.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-kob.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling, the person sits down onto the ground, the legs sliding out in front, and leans back onto both hands, the head tipping to one side, eyes shut. The motion ends on the last picture, held still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-koa.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-kob.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-ko2-t1.mp4",
+   "price_usd": 0.112,
+   "game": "The game holds the last picture and draws the stars. Getting up (Pick-Me-Up) is part 2 then part 1 played backward (free)."
+  },
+  {
+   "code": "runstart",
+   "name": "Run, start",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runa.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the leg closer to the viewer steps forward and the arms swing into a running stride. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runa.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-runstart-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Stopping is this clip played backward (free)."
+  },
+  {
+   "code": "runab",
+   "name": "Run, stride A to B",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runa.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runb.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runa.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runb.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-runab-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "With the next clip, loops while the game moves the body in."
+  },
+  {
+   "code": "runba",
+   "name": "Run, stride B to A",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runb.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runa.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runb.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-runa.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-runba-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Escape is the same loop mirrored by the game (free)."
+  },
+  {
+   "code": "give",
+   "name": "Give",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-giv.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward a little and reaches the nose-side (far) arm forward at chest height, opening the hand palm up, while the mouth curves into a smile, while the ear-side (near) arm hangs relaxed at the side. The hand stays empty. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-giv.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-give-t1.mp4",
+   "price_usd": 0.08,
+   "game": "The game draws the item. Played backward to stand again (free)."
+  },
+  {
+   "code": "cast",
+   "name": "Cast",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-cst.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out and fingers spread, eyes fixed ahead. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/studio-tom-ff-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-cst.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-cast-t1.mp4",
+   "price_usd": 0.08,
+   "game": "The game draws the effect. Played backward to stand again (free)."
+  },
+  {
+   "code": "tired",
+   "name": "Tired (loop, low health)",
+   "first": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-trd.png",
+   "last": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-trd.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Bent forward with both hands on the knees, the person takes two deep breaths: the back and shoulders rise and fall. They blink once. The hands stay on the knees. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-trd.png",
+    "end_image_url": "art/raw/keyframes/frequent-flier/stdanim/tom-ff-trd.png"
+   },
+   "out": "art/raw/clips/std-tom-ff-tired-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops. New for the game: it needs a low-health state wired (next card)."
+  }
+ ]
+}

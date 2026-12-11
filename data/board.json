@@ -25319,7 +25319,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose's standard states are done and verified at 951 x 648 (stdanim2d): 11 states checked, the legacy rose-hit, dodge, ko, guard, guardidle, run, give, cast and levelup clips and their jobs deleted. Left: Tom's own 10 keyframes (t-stdanim-keys) are still not uploaded, then the same clips for each of the other family members; tired and runstart are baked for Rose but not wired (no state for them yet).",
+   "next": "stdanim2e: Tom's Frequent Flier and Star Baker standard keyframes are prepped (10 each, 720 x 1280 on #808080, ground shading and the Star Baker elbow sliver painted out) and 13 clip inputs each are written. Nothing paid. Waits on Tom's go (t-stdanim-ffsb-go): H3 Max quote $3.584 for 26 clips. Rose's states are done (stdanim2d); the other family members follow.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25364,9 +25364,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom (07:32 and 07:34): zips of Tom's Frequent Flier and Star Baker standard keyframes (10 each, victory and levelup skipped): \"Execute Prep + Quote Only (DO NOT spend fal.ai credits or run Bria matting yet)\". Started by this conversation. No session link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim2e: prepped Tom's Frequent Flier and Star Baker standard keyframes (nothing paid, no Bria) and wrote 13 clip inputs each. Record: claude/studio/std-ff-baker-keyframes-prep.md; inputs: claude/studio/std-ff-clips.json, std-baker-clips.json. Quote: H3 Max 768P $1.792 each, $3.584 for both (estimate_cost, exact)."
     }
    ],
-   "after": "t-stdanim-keys"
+   "after": "t-stdanim-ffsb-go"
   },
   {
    "id": "t-lwh-qa2",
@@ -26232,6 +26236,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-ffsb-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "std-shared",
+   "title": "Frequent Flier and Star Baker clips: go for 26 clips?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-stdanim2"
+   ],
+   "next": "Both keyframe sets are prepped (claude/studio/std-ff-baker-keyframes-prep.md, sheets std-ff-keyframes-sheet.jpg and std-baker-keyframes-sheet.jpg) and 13 clip inputs each are written (claude/studio/std-ff-clips.json, std-baker-clips.json; victory and level up skipped). Cost on fal: H3 Max 768P at $0.08 a second for 22.4 s each = $1.792 each, $3.584 for both (exact). Bria matting is not in that: $0.14 a second, about $3.136 each, only on clips that pass, so at most $6.272 more. Not moved because they are over 6 px off the idle: Frequent Flier run B (10 px high) and Star Baker run A (8 px high) and run B (17 px high). Tap one answer. Nothing is spent until you do. This unblocks c-stdanim2.",
+   "choices": [
+    "GO: shift those three run pictures (free), make all 26 clips, matte the ones that pass, up to $9.90 (Recommended)",
+    "GO on the 26 clips only, up to $3.60, no mattes yet",
+    "GO on Frequent Flier only, clips and mattes, up to $4.95",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude moves the three run pictures by the measured amount (no resize, no redraw), runs each clip once, logs every row, checks the frames, then mattes only the clips that pass.",
+    "Claude runs the 26 clips once each and checks the frames. It waits for your go before any matte.",
+    "Claude runs only the 13 Frequent Flier clips and mattes the ones that pass. Star Baker waits.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by stdanim2e (card c-stdanim2). Tom (07:32): \"Execute Prep + Quote Only (DO NOT spend fal.ai credits or run Bria matting yet)\"."
+    }
+   ]
   }
  ],
  "sessions": [
