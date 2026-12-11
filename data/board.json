@@ -31783,11 +31783,16 @@
     {
      "d": "2026-12-11",
      "t": "Answered in chat. Tom (12-11 11:43): Lock it. The fsekf4 951x648 recording passed all three fixes (burst on her kicked slipper, 20 px tall-monster stand-off, EIGHT opens on kick launch). Critic notes accepted as non-blocking: silent capture and the $0 ElevenLabs deferral, the brief-mandated clap count-in pace, and the Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is built. Total fse spend stays $0.40 ($0 in fsekf4)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "The note was handed to Claude on card c-note-fselock."
     }
    ],
    "done": "2026-12-11",
    "answer": "Lock it as it is (Recommended)",
-   "note": "Lock it. Critic notes non-blocking: silent capture / $0 ElevenLabs deferral, brief-mandated clap count-in pace, Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is built."
+   "note": "Lock it. Critic notes non-blocking: silent capture / $0 ElevenLabs deferral, brief-mandated clap count-in pace, Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is built.",
+   "note_seen": true
   },
   {
    "id": "c-basswap1",
@@ -32368,6 +32373,60 @@
     {
      "d": "2026-12-11",
      "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-board-fselock",
+   "tag": "board-fselock",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Grace's Five-Six-Seven-Eight! locked (Finished at rev 5)",
+   "next": "Done: Grace's Five-Six-Seven-Eight! locked (Finished at rev 5)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-fselock. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "c-note-fselock",
+   "tag": "note-fselock",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Your note on: Five-Six-Seven-Eight!: lock it, or what to fix",
+   "next": "You left a note when you finished \"Five-Six-Seven-Eight!: lock it, or what to fix next?\": Lock it. Critic notes non-blocking: silent capture / $0 ElevenLabs deferral, brief-mandated clap count-in pace, Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is b",
+   "prompt": {
+    "what": "Reads the note you left on a finished card and acts on it or answers it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are in the note and the card history)",
+    "effort": "medium (one small piece of work)",
+    "text": "Read claude/handoff-rules.md. Tom left a note on board card t-fselock (Five-Six-Seven-Eight!: lock it, or what to fix next?) when he finished it: Lock it. Critic notes non-blocking: silent capture / $0 ElevenLabs deferral, brief-mandated clap count-in pace, Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is built.. Read that card's history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by board-sync: Tom finished \"Five-Six-Seven-Eight!: lock it, or what to fix next?\" with a note and the card blocks nothing."
     }
    ],
    "blocks": [],
@@ -36320,8 +36379,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "7ef571a8af605982aac809ba5a1d967623117c90",
- "synced_at": "2026-12-11T19:47:42+00:00",
+ "synced": "555ed215211be2521fe7fa8a81e77c5f3375239b",
+ "synced_at": "2026-12-11T19:48:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
