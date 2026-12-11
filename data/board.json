@@ -31279,6 +31279,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf17",
+   "tag": "rosekf17",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose lbp: prep Lamby Bop keyframes, quote the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Started: Tom's lbp zip (four Gemini files) arrived with repo access approved. Free prep, bridges file, work order and quote, then stop for his GO. Nothing is spent by this card.",
+   "chat": {
+    "url": "",
+    "opening": "\"Please process and wire Rose Lamby Lover Basic: Lamby Bop (lbp, 4.0 s) using the attached images.\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's lbp zip (four Gemini files: A, B, A open, heart prop) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    }
+   ],
+   "prompt": {
+    "what": "Prepares Rose's Lamby Bop keyframes and quotes the two paid bridges, then stops for Tom's GO.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/rose-keyframe-brief.md and the fil prep is the precedent, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf17 in data/board.json and claude/studio/rose-keyframe-brief.md (Lamby Bop section), with claude/studio/fil-keyframes-prep.md as the precedent. Your first push is the commit board: start c-rosekf17. Prep the lbp keyframes free, write claude/studio/lbp-bridges.json, quote the two bridges and stop for Tom's GO; pay nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
