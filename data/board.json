@@ -21660,8 +21660,7 @@
    "id": "c-gracekf1",
    "tag": "gracekf1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace: prep her keyframes, quote and make the bridges",
@@ -21687,6 +21686,10 @@
     {
      "d": "2026-12-10",
      "t": "Started on bbp (Bao-Bun Squishy Pop): Tom sent the zip; sparkling pink bun is approved canon for bbp. No session link in context, so chat.url is blank."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
@@ -27021,8 +27024,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "901f77cd35a0b2fe33beb160eae4f3dc6361a802",
- "synced_at": "2026-12-11T01:28:52+00:00",
+ "synced": "dd66ebe8047790b3c82d1de030114dfd515925f0",
+ "synced_at": "2026-12-11T01:36:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
