@@ -24785,6 +24785,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukETfMWZ8s7aLNQgjQS",
+   "title": "Rose: phc Bria matte, wiring, candy idle video",
+   "first": "2026-12-11T07:11:46Z",
+   "last": "2026-12-11T07:11:46Z",
+   "tags": [],
+   "cards": [
+    "c-rosekf3"
+   ]
+  },
+  {
    "url": "n/a",
    "title": "Grace: prep her keyframes, quote and make the bridges",
    "first": "2026-12-10T20:54:51-08:00",
@@ -28820,8 +28830,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "61074068fd0c8575cee3c644de0fefc6b24a7d38",
- "synced_at": "2026-12-11T07:10:48+00:00",
+ "synced": "7a2403d83d7aea698a7d0bf5432ee4774489c478",
+ "synced_at": "2026-12-11T07:12:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
