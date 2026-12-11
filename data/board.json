@@ -20738,6 +20738,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 20:08: \"smb OK. Move 3 (Sparkle-Gel Mochi Bounce) is signed off and locked.\" No further work on smb."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1r: Sparkle-Gel Mochi Bounce signed off and locked"
     }
    ],
    "chat": {
@@ -26599,8 +26603,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "737f11739db1d437c8bf0b3b287df1e9683ab55b",
- "synced_at": "2026-12-11T03:53:55+00:00",
+ "synced": "f16ec76f6a1a83696ec965efd373e6d48e990e68",
+ "synced_at": "2026-12-11T04:10:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
