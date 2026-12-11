@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Waits on t-keyframes-tom (Tom makes the keyframes from claude/studio/keyframe-brief.md and uploads them to art/raw/keyframes/star-baker/). Per move: check the keyframes, give Tom the price of its bridges in the chat (Star Baker spending is not yet okayed), then bridges, cut-outs, bake, wire, test, critique loop, reel.",
+      "next": "Waits on t-spbbridge-go (Tom's go to spend up to $0.39 on three H3 Max bridges for Sheet-Pan Bribe). On his go: upload the four keyframes plus sb-idle to fal, run spb1 (sb-idle to spb-A), spb2 (spb-A to spb-B), spb3 (spb-B to sb-idle) once each from claude/studio/spb-bridges.json, book the real seconds in claude/studio/fal-spend.json, save the raw MP4s to art/raw/clips/spb-bridge<n>-*-t1.mp4, check the real frames, and stop. No Bria matte until Tom has looked at the three raw videos. The other four Star Baker moves still wait on keyframes (t-keyframes-tom).",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20335,6 +20335,10 @@
         {
           "d": "2026-12-10",
           "t": "Starter Splash (Tom 12-10 16:00, go): Bria mattes of both bridges made, one pass each, $0.46 booked (move total $0.72): art/raw/clips/ss-bridge1-idle-A-t1-matte.webm and ss-bridge2-A-B-t1-matte.webm (WebM VP9 alpha, 768x1344, 39 frames). Alpha decodes, background fully transparent, outline matches the raw clip (0.95 or better overlap on every frame), no stray holes (two small real gaps near the hips in bridge 1). Next: Tom looks at the matte sheet, then the clips are repaired, cut, baked and wired (free)."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 15:53): \"i approve repo access for ... Extract & Commit ... Prep & Guardrails ... Fal.ai Bridge Plan & Cost Quote (STOP BEFORE SPEND)\" for Sheet-Pan Bribe. Build kfspb1: spb-A, spb-B, spb-Bopen, spb-prop-pan in art/raw/keyframes/star-baker/ (720 x 1280 PNG from his 1530 x 2720 JPEGs; sb-idle already on main is the standing endpoint). No shift was needed (A and B already on the idle's feet row 1101 and x-center 361), spb-Bopen is spb-B with only the mouth and lower jaw replaced (every other pixel identical), piccheck PASS on all four. Three H3 Max bridges planned in claude/studio/spb-bridges.json and priced: $0.22 at the requested length, at most $0.39 (about $0.25 expected). Nothing spent (Sheet-Pan Bribe stays $0.00), no Bria matte; waits on Tom's go on t-spbbridge-go."
         }
       ],
       "prompt": {
@@ -20346,7 +20350,7 @@
         "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
         "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
-      "after": "t-polish7-clips",
+      "after": "t-spbbridge-go",
       "rescue": {
         "at": "2026-12-06T18:00:58+00:00",
         "n": 1,
@@ -27254,6 +27258,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 14:22): \"matte all 8 ... Proceed with Bria matting (~$1.82), baking, and wiring both sg and cc.\" Build kfsgcc2: matted all 8 (corners transparent), booked $0.68 (sg) and $1.14 (cc), baked and wired both moves from his keyframe videos; sg2 uses only its active first 19 frames so the turn lands on B at 2.6 s. Move tests pass. Totals now sg $5.13 and cc $4.41, both over the $2 alert. No recording in a real fight or critique round yet."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 15:53): approved Claude to extract and commit his four Sheet-Pan Bribe keyframes. Build kfspb1: spb-A, spb-B, spb-Bopen (mouth and lower jaw only on spb-B), spb-prop-pan in art/raw/keyframes/star-baker/ (720 x 1280 PNG, no shift needed). Star Baker so far: Starter Splash (4 of 4) and Sheet-Pan Bribe (4 of 4, with sb-idle); the other four Star Baker moves and the rest of Gamer Geek are still to come."
         }
       ]
     },
@@ -27327,6 +27335,35 @@
         "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
       "thread": "voice-battle"
+    },
+    {
+      "id": "t-spbbridge-go",
+      "title": "Sheet-Pan Bribe: spend up to $0.39 on three bridge videos?",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "decide",
+      "thread": "anim-tom-3",
+      "next": "Sheet-Pan Bribe keyframes are in. Claude prepared three H3 Max bridge videos (768P, first and last frame locked, one try each): sb-idle to spb-A (on screen 0.0 to 0.6 s), spb-A to spb-B (0.6 to 1.4 s, the pan is released at 0.9 s), spb-B to sb-idle (4.2 to 5.0 s). Price: $0.22 at the length asked, at most $0.39, about $0.25 expected. Sheet-Pan Bribe has cost $0.00 so far. Plan and exact inputs: claude/studio/spb-bridges-plan.md. Nothing is spent until you tap Go. No Bria matte is run until you have looked at the three raw videos. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
+      "choices": [
+        "Go: spend up to $0.39 (Recommended)",
+        "Change it: my note says how"
+      ],
+      "leads": [
+        "Claude makes the three bridges once each, books the real cost, saves the raw videos and shows you the frames. It stops there; you approve before any matte.",
+        "Nothing is spent. Write what to change (a different prompt, a different length) in the note; Claude rewrites the plan before anything is paid."
+      ],
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Made by the kfspb1 session after Tom asked for the price first (\"Quote the exact fal.ai bridge cost first and wait for my explicit approval before spending\")."
+        }
+      ]
     }
   ],
   "sessions": [
