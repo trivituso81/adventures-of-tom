@@ -26693,29 +26693,6 @@
    "fyi": true
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-ovsbridge-qa",
    "title": "Violin Screech: look at 4 raw bridges, then matte?",
    "theme": "Battle Animations",
@@ -26770,6 +26747,29 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/ovs-bridges-plan.md and claude/studio/ovs-bridges.json, then claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for matting, baking and wiring), and read the card t-ovsbridge-qa answer. Your first push is the commit board: start c-ovskf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed, at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add open_string_violin_screech ..., retry bridge 3 once only if his note says so. Wire the move with the mouth swap ovs-C / ovs-Copen from 2.8 s, ending closed, handling the 4.2 s overlap with bridge 4 as the plan says, and the game-drawn ovs-prop-screech rolling 0.8 to 2.2 s. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
