@@ -26631,11 +26631,11 @@
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose: prep snb keyframes (Sneaky Nose Boop), quote the bridges",
+   "title": "Rose: prep snb keyframes, quote the bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Prepping the snb keyframes and the Silly anchor, then quoting two bridges. Nothing is spent. Waits on Tom's GO (t-snb-bridges-go).",
+   "next": "snb keyframes prepped (A, B, Bopen, prop) on the new Silly anchor, brief and ledger updated, 2 bridges quoted at $0.1472, nothing spent. Waits on t-snb-bridges-go.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for snb attached.\""
@@ -26644,6 +26644,14 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's zip for Sneaky Nose Boop (snb, Prankster Basic) arrived, then the Silly standing anchor. Free prep, then bridges file and quote, then stop for Tom's GO."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf6: snb keyframes prepped, Silly anchor committed, claude/studio/snb-bridges.json written, 2 bridges quoted at $0.1472 (fal estimate, exact), nothing spent. Waits on t-snb-bridges-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf6: Rose's Sneaky Nose Boop keyframes prepped, two bridges quoted at $0.1472, nothing spent"
     }
    ],
    "after": "t-snb-bridges-go",
@@ -26656,6 +26664,35 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf6 and t-snb-bridges-go in data/board.json, claude/studio/snb-bridges.json, claude/studio/snb-keyframes-prep.md and claude/studio/workflow-notes.md. Your first push is the commit board: start c-rosekf6. Tom has said GO on the two Sneaky Nose Boop bridges (his note is on t-snb-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/snb-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add sneaky_nose_boop 0.0736 \"bridge snb1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/snb-bridge1-stand-A-t1.mp4 and snb-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (which arm moves, whether the near arm stays loose, whether the feet stay flat, closed eyes, a second finger). Verdict only after looking. 3. Do not run Bria. Write the result into claude/studio/snb-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf6b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-snb-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Sneaky Nose Boop: spend $0.1472 on two bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf6"
+   ],
+   "next": "Your snb keyframes are prepped and pass the checks (the Silly anchor is now a PNG in art/raw/stage). Two paid bridges (standing to A, A to B) on fal H3 Max 768P cost $0.1472 (worst case about $0.26); nothing is spent until you tap. The prompts name the far arm pointing, the near arm loose and flat feet. Bria stays on hold until you have watched the raw bridges. Tap one answer. This unblocks c-rosekf6.",
+   "choices": [
+    "GO: spend up to $0.15 on the two bridges (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf6 (card c-rosekf6)."
+    }
+   ]
   }
  ],
  "sessions": [

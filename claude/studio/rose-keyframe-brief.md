@@ -441,8 +441,8 @@ Rose tiptoes over to the monster, boops its nose with one finger and says "Boop!
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
-| snb-A | Sneaking: up on her toes, knees a little bent, leaning slightly toward the monster | Ear-side hand raised in front of her at shoulder height, elbow bent close to her body, one index finger pointing forward and the other fingers curled; nose-side hand loose at her side. No prop | Sly grin with closed lips, brows up, eyes open on the monster | Closed |
-| snb-B | The boop: still up on her toes, leaning forward | Ear-side arm straight out forward at shoulder height, index finger pointing forward, the other fingers curled; nose-side hand loose at her side | Delighted: brows up, eyes open on the monster, a big grin | Closed |
+| snb-A | Sneaking: knees a little bent, leaning slightly toward the monster (as approved 12-11 her feet stay flat on the ground, not on her toes) | Ear-side hand raised in front of her at shoulder height, elbow bent close to her body, one index finger pointing forward and the other fingers curled; nose-side hand loose at her side. No prop | Sly grin with closed lips, brows up, eyes open on the monster | Closed |
+| snb-B | The boop: leaning forward, feet flat on the ground as in snb-A (approved 12-11) | Ear-side arm straight out forward at shoulder height, index finger pointing forward, the other fingers curled; nose-side hand loose at her side | Delighted: brows up, eyes open on the monster, a big grin | Closed |
 | snb-Bopen | Same as snb-B | Same | Same | Open, a round "Boop!" |
 
 | Bridge | The one action | On screen |

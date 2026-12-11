@@ -1,0 +1,85 @@
+{
+ "move": "sneaky_nose_boop",
+ "move_code": "snb",
+ "name": "Sneaky Nose Boop",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "basic",
+ "length_s": 4.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOT RUN (rosekf6, 2026-12-11). Waits for Tom's GO on t-snb-bridges-go. Bria matting is on hold until Tom has done raw bridge QA.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; both windows are shorter (0.3 to 0.5 s), so each clip is sped to its window in the game (parts[].speed, free). fal says output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost on the real prompt, confidence exact: 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.1472,
+  "worst_case_usd": 0.26,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.13)",
+  "log_each_with": "python3 tools/polish/spend.py add sneaky_nose_boop 0.0736 \"bridge snb1\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "pose_as_approved": "Tom 2026-12-11: in snb-A and snb-B the far (nose-side) arm is raised and extended with one pointing index finger; the near (ear-side) arm hangs loose at her side; her feet stay planted flat (the brief's 'up on her toes' is NOT what the approved frames show). Prompts name the far arm, the near arm and flat feet only, with no left or right words and no feelings.",
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "bridges": [
+  {
+   "name": "snb1-stand-A",
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/snb-A.png",
+   "out": "art/raw/clips/snb-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far arm lifts and bends at the elbow until the hand is in front of her at shoulder height, with one index finger pointing forward and the other fingers curled. The near arm lowers and hangs loose at her side. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her mouth stays closed and her eyes stay open. The motion ends with her held still in that pose.",
+   "plays": "played once at its window; the game then holds snb-A 0.5 to 1.5 s",
+   "reversed_free": "reversed (free) at 3.4 to 4.0 s: she settles from snb-A to the standing pose",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far arm lifts and bends at the elbow until the hand is in front of her at shoulder height, with one index finger pointing forward and the other fingers curled. The near arm lowers and hangs loose at her side. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her mouth stays closed and her eyes stay open. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/snb-A.png>"
+   }
+  },
+  {
+   "name": "snb2-A-B",
+   "window_s": [
+    1.5,
+    1.8
+   ],
+   "first": "art/raw/keyframes/rose-prankster/snb-A.png",
+   "last": "art/raw/keyframes/rose-prankster/snb-B.png",
+   "out": "art/raw/clips/snb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, the far arm raised in front of her at shoulder height with the elbow bent and one index finger pointing forward, and the near arm hanging loose at her side. The far arm extends straight forward at shoulder height until the elbow is straight, with the index finger pointing straight ahead. Her knees straighten a little and her upper body leans a little further forward. The near arm stays hanging loose at her side. Her feet stay flat on the ground. Her mouth stays closed and her eyes stay open. The motion ends with the arm held straight out.",
+   "plays": "played once at its window; the finger lands at 1.8 s, then snb-B and snb-Bopen hold 1.8 to 2.6 s",
+   "reversed_free": "reversed (free) at 2.6 to 2.9 s: the arm comes back from snb-B to snb-A",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, the far arm raised in front of her at shoulder height with the elbow bent and one index finger pointing forward, and the near arm hanging loose at her side. The far arm extends straight forward at shoulder height until the elbow is straight, with the index finger pointing straight ahead. Her knees straighten a little and her upper body leans a little further forward. The near arm stays hanging loose at her side. Her feet stay flat on the ground. Her mouth stays closed and her eyes stay open. The motion ends with the arm held straight out.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/snb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/snb-B.png>"
+   }
+  }
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's QA of the two raw bridges (frames checked by Claude first)",
+  "bria": "bria/video/background-removal/v3 on each passed clip, priced before the run, held until Tom's QA",
+  "wiring": "Battle 3, 4.0 s: line 'Boop!' (key boop) from 1.8 s for 0.5 s with snb-B swapped to snb-Bopen; snb-prop-speedarrow.png drawn by the game, slid from the monster to Rose 2.0 to 2.4 s with a soft pink glow on her; the game slides Rose, still in snb-A, to the monster 0.6 to 1.5 s and home 2.9 to 3.4 s"
+ },
+ "spent": {
+  "usd": 0.0
+ }
+}
