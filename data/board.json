@@ -31294,7 +31294,7 @@
    "blocks": [],
    "next": "Started: Tom's lbp zip (four Gemini files) arrived with repo access approved. Free prep, bridges file, work order and quote, then stop for his GO. Nothing is spent by this card.",
    "chat": {
-    "url": "",
+    "url": "none in context",
     "opening": "\"Please process and wire Rose Lamby Lover Basic: Lamby Bop (lbp, 4.0 s) using the attached images.\""
    },
    "after": "nothing for Tom: end",
@@ -31302,6 +31302,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's lbp zip (four Gemini files: A, B, A open, heart prop) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -31316,6 +31320,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "none in context",
+   "title": "Rose lbp: prep Lamby Bop keyframes, quote the bridges",
+   "first": "2026-12-11T11:31:48-08:00",
+   "last": "2026-12-11T11:31:48-08:00",
+   "tags": [],
+   "cards": [
+    "c-rosekf17"
+   ]
+  },
   {
    "url": "this conversation",
    "title": "Rose: prep lwh keyframes, quote the bridges",
@@ -35245,8 +35259,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "56c3efc1ce886f966217c9b400e40cf2b8a31e74",
- "synced_at": "2026-12-11T19:25:08+00:00",
+ "synced": "27361c03df588d54e05ed9328e4c580cec44bbad",
+ "synced_at": "2026-12-11T19:32:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
