@@ -1345,6 +1345,38 @@
    "what": "Bria still cut-out gss-prop-dumpling (req 01a263ad-bb1e-7493-be8f-868d7cf31856) at list price, one pass",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T06:17Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0736,
+   "what": "bridge gbp1 stand-A t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6dd0-7983-abd1-1f618e91054a, Tom's go 12-10 22:12)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:17Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0736,
+   "what": "bridge gbp2 A-B t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6e54-7130-9625-e3659b254c52, Tom's go 12-10 22:12)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:17Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0736,
+   "what": "bridge gbp3 B-C t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6dd1-7771-95c6-ea6656c5e5cc, Tom's go 12-10 22:12)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:17Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0736,
+   "what": "bridge gbp4 C-stand t1 (0.92 s x $0.08, seed 1, 768P, req 01a263be-6e41-7c43-bd58-4a1ff9b4c0ae, Tom's go 12-10 22:12)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
