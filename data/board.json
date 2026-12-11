@@ -31051,7 +31051,7 @@
    "title": "Showstopper Ringmaster Belt: spend $0.26 on 3 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet (claude/studio/srb-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/srb-A.png, srb-Aopen.png, srb-B.png, srb-prop-spotlight.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): B1 $0.0736 + B2 $0.0736 + B3 $0.112 (1.4 s so it plays at normal speed) = $0.2592 (worst case $0.4272 if billed on delivered length; $0.2208 if B3 stays at the 0.92 s minimum and plays in slow motion). Flags: srb-Aopen changes only the mouth, the chin stays srb-A's; in srb-B the brush top sits about level with her chin, not clearly below it (not redrawn); the spotlight now has a hard edge with a step of up to 20 levels where your snap rule flattened its soft fade, and the same file is reused for the Capstone. Nothing is spent until you tap Go. Claude's card c-srbkf2 waits on this card. Plan: claude/studio/srb-bridges.json.",
@@ -31072,15 +31072,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by srbkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 11:26): \"GO on t-srbbridge-go (release c-srbkf2 for B1, B2, and B3 at the $0.2592 list quote, keeping B3 at 1.4 s for 1.0x playback).\""
     }
-   ]
+   ],
+   "note": "Spotlight: run the free re-prep on the raw source to keep its soft outer fade into #808080 instead of the hard 20-level step (it sweeps over the dimmed stage in srb and is reused in Capstone tte). srb-B brush height: keep as is, no redraw. B1 brush reveal: run as planned; audit the raw bridge clip before any Bria matting spend. Run B1, B2, B3 once each, commit the soft-edge spotlight and the raw outputs, share the raw videos for QA, nothing on Bria.",
+   "answer": "Go: 3 bridges, up to $0.43 (Recommended)",
+   "done": "2026-12-11"
   },
   {
    "id": "c-srbkf2",
    "tag": "srbkf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Showstopper Ringmaster Belt bridges",
@@ -31102,6 +31108,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by srbkf1. Waits on t-srbbridge-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 11:26) said Go on t-srbbridge-go: B3 stays at 1.4 s (1.0x), re-prep the spotlight to keep its soft fade, keep srb-B as is, run the three bridges once each, commit the raw outputs, share the raw videos for QA, no Bria. Chat link not in context."
     }
    ]
   },
