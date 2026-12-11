@@ -30485,7 +30485,7 @@
    "id": "c-rosekf13",
    "tag": "rosekf13",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -30520,9 +30520,16 @@
     {
      "d": "2026-12-11",
      "t": "rosekf13a: Bria matte quoted for Tom's GO, nothing paid. $0.2129 (B1, B2 whole, B3 trimmed to 15 frames, 5 stills), cap $0.22, claude/studio/bst-matte-quote.md. Measured: B3 settles at frame 14; B2 lamb is clear of her hands at frame 11; the white erase rule will not find this cream lamb. Waits on t-bst-matte-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf13a: Rose's Backup-Lamby Snuggle Tuck Bria matte quoted at $0.2129, nothing paid, waiting on Tom's GO"
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "svc-art-bake",
@@ -34553,8 +34560,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "5a98ba2ffb94f16761e7be2eabd6f17fd217ceab",
- "synced_at": "2026-12-11T19:07:09+00:00",
+ "synced": "e98d0e00ef4ad5472c1ca44883255e0682f39e1d",
+ "synced_at": "2026-12-11T19:12:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
