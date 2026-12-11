@@ -92,3 +92,22 @@ What the critic still names, and what it needs:
 - The open mouth reads small (L4): csp-Copen's open mouth is a small gap at 951 x 648.
 - The bursts read about 0.1 s after full reach on the fight clock (0.25 s in film seconds); Tom locked the crunch at 1.1 s.
 - About 0.9 s of still hold after the line (4.5 to 5.4 s), as in Tom's locked timeline.
+
+## Tom's wiring pass (gracekf3b, 2026-12-10 21:32, $0.00)
+
+Tom: hold sign-off for one free wiring pass. Done in `tools/polish/csp_wire.py`:
+- The punch's first full-extension picture (10) shows from 1.05 s (FULL). At FULL: the fist burst, a 0.15 s tangerine shockwave ring and a white one 0.05 s behind it (painted `racket-rings`), a bonk.
+- At 1.2 s (CONTACT, the ring's 0.15 s after FULL): the hit (damage, `clobber-impact`), a larger burst on the monster, CRUNCH! in storybook lettering over the monster (`words`, `style: story`, as Konami Code and the Capstone banners), the knock-back and the camera punch.
+- With the prop in the repo the script also flies two sugar-crystal chunks (the prop picture at 0.3 and 0.22, spinning) from her fist to the monster over those 0.15 s, and both bursts become the prop (0.55 at the fist, 1.25 on the monster). Without it, the bursts are painted stand-ins and no chunks fly.
+- The line from 3.1 s for 1.6 s (ends 4.7 s); the talk part 2.8 to 5.1 s; the put-away 5.1 to 7.0 s (bridge 3 pictures 8 to 38 at 0.68x). A 0.4 s beat after the line.
+- The turn-bar rule is unchanged (Tom: r2-trio shows the push).
+Checked: `studiomove_test.py crunchy_sugar_cube_pop` FAILS: [] (hits [1.2], line 3.1 s, lower 5.1 s); `smoke.py` passes but for the tag bump the push makes; a check recording of both fights shows the rings at her fist, the burst and CRUNCH! over the monster, nothing cut by the edge.
+
+### Stuck: csp-prop-crunch.png has not reached the session (every try)
+
+| Try | What was tried | Why it failed | Plan after it |
+|---|---|---|---|
+| 1 (20:42) | Tom attached csp-prop-crunch.png to his message | The uploads folder still held only the first message's zip and text file | Ask again, and say so |
+| 2 (20:49) | Tom attached the PNG again | Same: nothing new in the uploads folder | Open the fal upload panel instead (a different route) |
+| 3 (20:55) | fal upload panel | The panel never sent a file link back (the app did not answer) | Tom zipped it |
+| 4 (21:32) | csp-prop-crunch.zip attached | Same: nothing new in the uploads folder. Only the session's first message's attachments arrived | Next: a fresh conversation with the zip attached to its FIRST message (that is how csp.zip arrived) and the prompt on card c-gracekf3 |

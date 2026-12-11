@@ -80,10 +80,10 @@ MOVES = {
         'lip': ['grace_nsp_held'], 'idle_loop': True,
     },
     'crunchy_sugar_cube_pop': {   # gracekf3a: Grace's Crunchy Sugar-Cube Pop (Squishy Collector Skill 3, 7.0 s), Tom's keyframe bridges csp1, csp2 (the 12-picture trim, also played backward for the pullback), csp3 and the stills csp-C, csp-Copen; the punch's last picture is held 1.1 to 2.2 s as its own 9-picture clip (Tom 12-10 20:55; a pad stops at 0.5 s)
-        'file': 'move-crunchy-sugar-cube-pop.json', 'sec': 7.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('crunchy_sugar_cube_pop', 'Crunchy ones are the BEST.', 2.9),
+        'file': 'move-crunchy-sugar-cube-pop.json', 'sec': 7.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('crunchy_sugar_cube_pop', 'Crunchy ones are the BEST.', 3.1),
         'order': [('lift', 'grace_csp_lift'), ('punch', 'grace_csp_punch'), ('hit', 'grace_csp_hit'), ('pull', 'grace_csp_punch'), ('talk', 'grace_csp_held'), ('lower', 'grace_csp_lower')],
-        'starts': [('csp lift', 0.0), ('csp punch', 0.6), ('csp hit', 1.1), ('csp held', 2.8), ('csp lower', 5.4)],
-        'hits': [1.1], 'flashes': [], 'stepouts': [], 'fly': [],
+        'starts': [('csp lift', 0.0), ('csp punch', 0.6), ('csp hit', 1.1), ('csp held', 2.8), ('csp lower', 5.1)],
+        'hits': [1.2], 'flashes': [], 'stepouts': [], 'fly': [],
         'seams': [('lift end to the punch start', 'grace_csp_lift', -1, 'grace_csp_punch', 0), ('the punch end to the held hit', 'grace_csp_punch', -1, 'grace_csp_hit', 0), ('the held hit to the pullback start (punch end)', 'grace_csp_hit', -1, 'grace_csp_punch', -1), ('the pullback end (punch start) to the held C', 'grace_csp_punch', 0, 'grace_csp_held', 0),
                   ('held to the lower start', 'grace_csp_held', 0, 'grace_csp_lower', 0)],
         'clips': [('grace_csp_lift', 14, 583), ('grace_csp_punch', 11, 458), ('grace_csp_hit', 9, 375), ('grace_csp_held', 2, 83), ('grace_csp_lower', 31, 1292)],

@@ -23458,7 +23458,7 @@
    "title": "Crunchy Sugar-Cube Pop: sign off, or send notes",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Crunchy Sugar-Cube Pop is wired in Battle 3 (7.0 s, $0.47 spent). Watch it at BATTLE LAB > SOLO > Grace > Crunchy Sugar-Cube Pop, or the films claude/studio/csp-critic/r2-big.mp4 and r2-trio.mp4. The critic stopped after 2 rounds at lowest 4: the cube does not visibly crunch (it needs your csp-prop-crunch.png; the bursts are painted stand-ins until then), the turn-bar push does not show, the open mouth reads small. Details: claude/studio/csp-bridges-plan.md. Also attach csp-prop-crunch.png in the chat. Claude's card c-gracekf3 waits on this tap.",
@@ -23479,14 +23479,21 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracekf1w: Tom asked for the Battle Lab recording and critic review for sign-off."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:32, in chat): held sign-off for a free wiring pass. gracekf3b did everything but the prop picture and its chunks (the zip did not arrive)."
     }
-   ]
+   ],
+   "answer": "Notes first: my note says what to change",
+   "done": "2026-12-10",
+   "note": "Hold sign-off for one $0.00 wiring pass: install csp-prop-crunch.png (attached as a zip), fist burst on the first full-extension frame, 0.15 s tangerine and white shockwave ring plus sugar-crystal chunks from her fist into the monster, a larger burst on contact, optional CRUNCH!; line at 3.1 s for 1.6 s; Bridge 3 from 5.1 s; leave the turn-bar rule. Record r3-big and r3-trio, run the critic, send both clips."
   },
   {
    "id": "c-gracekf3",
    "tag": "gracekf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -23494,12 +23501,12 @@
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
-   "next": "gracekf3a (12-10 20:55): csp wired in Battle 3 (7.0 s), $0.47 spent, critic 2 rounds STOP lowest 4 (claude/studio/csp-critic/). Waits for Tom's sign-off or notes on t-cspsignoff and for csp-prop-crunch.png (then python3 -I tools/clip-bake/csp_bake.py /tmp/w and python3 -I tools/polish/csp_wire.py switch the bursts to the prop). Purge the old grace_cubepop clip only after sign-off.",
+   "next": "gracekf3b (12-10 21:32): Tom's free wiring pass is in, except the prop picture and the flying chunks, which switch on when csp-prop-crunch.png is in the repo. Next session (fresh chat, Tom's zip on its first message): install the prop, rerun csp_bake.py and csp_wire.py, record r3-big and r3-trio, run the separate critic, send both clips for sign-off.",
    "chat": {
     "url": "",
     "opening": "\"Keyframes for csp attached (Grace, Squishy Collector, Move 4: Crunchy Sugar-Cube Pop\""
    },
-   "after": "t-cspsignoff",
+   "after": "t-cspprop",
    "history": [
     {
      "d": "2026-12-10",
@@ -23508,18 +23515,23 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf3a: Grace's Crunchy Sugar-Cube Pop is wired in Battle 3 from Tom's keyframe bridges (7.0 s), matted for $0.20"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 21:32: \"Hold sign-off for one $0.00 wiring pass\". gracekf3b: ring and fist burst at full reach 1.05 s, contact 1.2 s with a bigger burst and CRUNCH!, line 3.1 to 4.7 s, put-away 5.1 to 7.0 s; tests pass. csp-prop-crunch.png did not reach the session on the fourth try (the zip): stop-loss, the next session starts fresh with the zip on its first message."
     }
    ],
    "prompt": {
-    "what": "Finishes Grace's Crunchy Sugar-Cube Pop (csp, Skill 3, 7.0 s): installs Tom's crunch burst picture, applies his sign-off notes, records again, locks the move and purges the old grace_cubepop clip.",
+    "what": "Installs Tom's crunch burst picture into Crunchy Sugar-Cube Pop (the bursts and the sugar-crystal chunks switch on), records r3 in both fights, runs the separate critic and sends both clips to Tom for sign-off.",
     "before": [
-     "Tap your answer on t-cspsignoff.",
-     "Have csp-prop-crunch.png ready to attach to the chat."
+     "Start a NEW chat in this Project (attachments after the first message did not reach the last session).",
+     "Attach csp-prop-crunch.zip to that first message, with the prompt below."
     ],
     "model": "Claude Sonnet 5.5 (row B: the bake and wire scripts are written; checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Continue Grace's Crunchy Sugar-Cube Pop (csp, live id crunchy_sugar_cube_pop) on card c-gracekf3. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/csp-bridges-plan.md and claude/studio/csp-bridges.json, then Tom's answer and note on t-cspsignoff. Your first push is the commit board: start c-gracekf3. If csp-prop-crunch.png is attached: resize it to 720 x 1280 PNG (box filter), snap border grey within 14 levels to #808080, run tools/polish/piccheck.py on it, and if a grey key leaves grey fringe on the sugar dust run one Bria still cut-out (fal-ai/bria/background/remove, about $0.02, pre-approved by Tom within the move's matte cap) and log it with python3 tools/polish/spend.py add crunchy_sugar_cube_pop. Save it as art/raw/keyframes/grace-squishy-collector/csp-prop-crunch.png, then run python3 -I tools/clip-bake/csp_bake.py /tmp/w and python3 -I tools/polish/csp_wire.py (it switches the two bursts at 1.1 s to the prop), python3 -I tools/movebench/bundle.py, python3 -I tools/movebench/studiomove_test.py crunchy_sugar_cube_pop, python3 tools/smoke.py, then record with python3 -I tools/polish/record.py crunchy_sugar_cube_pop --round 3 and look at the frames. Apply only the notes Tom gives, each by the smallest free change. After his sign-off, purge the old grace_cubepop clip (data/clips/grace-cubepop.js, its art, its index.html tag, the move file's body section, data/guide-anims.json entries) and mark the move file finished. Update the ledger row in claude/animation-studio.md, write a docs/CHANGES.md heading per build (gracekf3b and on; gracekf3 when the move is locked), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+    "text": "csp-prop-crunch.zip is attached (Grace, Crunchy Sugar-Cube Pop, card c-gracekf3). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/csp-bridges-plan.md (last two sections). Your first push is the commit board: start c-gracekf3. Unzip into a new empty folder, resize csp-prop-crunch to 720 x 1280 PNG (box filter), snap border-connected grey within 14 levels of #808080 to exactly #808080, run python3 tools/polish/piccheck.py on it, look at it on magenta: if the grey key leaves grey fringe on the soft sugar dust, run one Bria still cut-out (fal-ai/bria/background/remove, about $0.02; Tom pre-approved it within the move's $0.24 matte cap, $0.04 is left) and log it with python3 tools/polish/spend.py add crunchy_sugar_cube_pop. Save it as art/raw/keyframes/grace-squishy-collector/csp-prop-crunch.png (if Bria was used, bake from the cut-out with --bg alpha instead of flatkey in tools/clip-bake/csp_bake.py). Then python3 -I tools/clip-bake/csp_bake.py /tmp/w, python3 -I tools/polish/csp_wire.py (it switches the bursts to the prop and flies the chunks), python3 -I tools/movebench/bundle.py, add the prop's stage script tag to index.html the way grace/nsp_ball is loaded, python3 -I tools/movebench/studiomove_test.py crunchy_sugar_cube_pop, python3 tools/smoke.py, then python3 -I tools/polish/record.py crunchy_sugar_cube_pop --round 3 --fights big,trio and look at the frames (chunks travel fist to monster over 0.15 s, bigger burst on contact, nothing cut by the edge). Run the separate critic (python3 tools/polish/loop.py packet crunchy_sugar_cube_pop --round 3, a fresh general-purpose agent fills card-filled.json, then loop.py score with --changed). Copy r3-big.mp4 and r3-trio.mp4 and the card into claude/studio/csp-critic/ and send both clips to Tom in the chat for final sign-off. Do not purge grace_cubepop until he signs off. Update the ledger row in claude/animation-studio.md, write a docs/CHANGES.md heading (gracekf3c), then python3 tools/ship.py gracekf3c. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "b-board-oliviabrief",
@@ -23616,6 +23628,27 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-cspprop",
+   "title": "Crunchy Sugar-Cube Pop: start a fresh chat with the prop zip",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "setup",
+   "thread": "anim-grace-1",
+   "next": "Your csp-prop-crunch picture did not reach the last chat four times (two PNGs, the upload panel, the zip): only the first message's attachments arrived there. Open a NEW chat in this Project, attach csp-prop-crunch.zip to its first message and paste the prompt on Claude's card c-gracekf3 (Copy prompt). Everything else of your 21:32 wiring pass is already in the game. Claude's card c-gracekf3 waits on this.",
+   "blocks": [
+    "c-gracekf3"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf3b: four tries to attach the prop in one chat failed; a fresh chat with the zip on its first message is the fix."
+    }
+   ]
   }
  ],
  "sessions": [
