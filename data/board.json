@@ -31876,7 +31876,7 @@
    "thread": "anim-rose-1",
    "blocks": [],
    "id": "c-rosekf18",
-   "col": "prog",
+   "col": "done",
    "tag": "rosekf18",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -31900,8 +31900,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's audit of rosekf13 (11:40): approved the core wiring, the draft line for lines.js, voice and the mouth swap; blanket must unfold beside the lamb from 2.8 s and settle behind the ally's shoulders 3.4 to 4.4 s."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf18: Rose's Snuggle Tuck blanket drapes behind the ally, the line is wired (say step, lines.js), critic round 1 FIX"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-bst-final",
@@ -36413,8 +36418,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "555ed215211be2521fe7fa8a81e77c5f3375239b",
- "synced_at": "2026-12-11T19:48:53+00:00",
+ "synced": "94ff60e4a2e291daf8e21af57c0df6d86cc0d161",
+ "synced_at": "2026-12-11T19:50:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
