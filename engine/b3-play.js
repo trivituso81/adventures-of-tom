@@ -375,6 +375,12 @@ function b3RuckusLink(b,cont,waited) {
     cue(b3cLandAt({dur:bud*1000},msTiming(H))); end();   // no stage (or not baked): the effects, the freeze and the shake alone, the same moment the stage would have used
   } catch(err) { try { gameFault('ruckus link',err); } catch(e) {} end(); }
 }
+function b3SkillLines(head,SR) {   // ddlines2: the [speaker, kind] pairs of a family skill's `line` field
+  try { if(!head||head.t!=='act'||head.answer||typeof B3_SKILLS==='undefined') return []; const S=B3_SKILLS[head.id]; if(!S||!S.line) return [];
+    if(SR&&Array.isArray(SR.steps)&&SR.steps.some(x=>x&&x.do==='say')) return [];
+    const u=b3Unit(B3.F,head.src); if(!u||u.side!=='party') return [];
+    return (Array.isArray(S.line)?S.line:[S.line]).map(k=>[u.id,k]); } catch(e) { return []; }
+}
 function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super Tag Team pair (the screen is synced when the pair has finished)
   const head=beats[0];
   // Clips (engine/b3-clips.js): ask for what this move will show. A move whose clip is still loading waits for it (2.5 s at most), then plays its default animation.
@@ -396,6 +402,9 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
     if(CB) { if(!b3gCapBannerReady(CB)&&(waited||0)<(SR&&b3gPartsOf(SR)?B3C.waitAsm:B3C.waitMax)) {   // polishloop6e: the wait above counts toward this one, so a move made of parts gives its banner the same 8 s
       b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
       head.capb=true; if(b3gCapBannerReady(CB)) { b3gCapBannerShow(CB); b3After(CB.dur,()=>b3PlayMove(beats,done,mid,waited)); return; } } }
+  // ddlines2 (Tom 2026-12-11): a skill's `line` (data/b3-kit-<id>.js, a kind of data/lines.js, or [start kind, end kind]) is spoken when the move starts, and the second kind when it ends,
+  // unless the move's stage speaks for itself (a `say` step). Until the move is built its line plays this way over the default animation.
+  if(!head.lineSaid) { head.lineSaid=true; const SL=b3SkillLines(head,SR); if(SL[0]) say(SL[0][0],SL[0][1],.3); if(SL[1]) { const d0=done; done=(...x)=>{ say(SL[1][0],SL[1][1]); d0(...x); }; } }
   const pre=beats.filter(b=>b.g==='pre'),post=beats.filter(b=>b.g==='post'&&b.t!=='over'),swings=beats.filter(b=>b.t==='swing');
   // Reactions, each a group of beats that share a `g` ('r0', 'r1'...), and what the turn's end wrote ('end').
   const reacts=[],tail=beats.filter(b=>b.g==='end'&&b.t!=='over');

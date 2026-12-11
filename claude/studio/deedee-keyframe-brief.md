@@ -582,13 +582,13 @@ Props: **fsd-prop-table** (a long dinner table with a white tablecloth, seen fro
 | Wet-Floor Hazard | "I just mopped! Watch your step!" | 2.2 s, 1.6 s | ★ Deedee's own line (`mop` and `wet_floor` in data/lines.js) |
 | Toilet-Brush Bleach Blitz | "That's what bleach is for!" | 4.0 s, 1.2 s | Draft |
 | "Lift Your Feet!" Vacuum Ram | "Lift your feet!" | 1.0 s, 0.8 s | Draft (the move's own name) |
-| Power-Washer Suds Tsunami | "Stand back, everybody!" then "All clean!!" | 0.8 s, 1.1 s; 8.3 s, 0.8 s | Tom 2026-12-11 |
-| "Little Pinch!" Syringe Poke | "Just a little pinch!" | 0.95 s, 1.2 s | Tom 2026-12-11 (new line, needs a take) |
+| Power-Washer Suds Tsunami | "Stand back, everybody!" then "All clean!!" | 0.8 s, 1.1 s; 8.3 s, 0.8 s | Tom 2026-12-11 (`stand_back`, `all_clean` in data/lines.js since ddlines2, need takes) |
+| "Little Pinch!" Syringe Poke | "Just a little pinch!" | 0.95 s, 1.2 s | Tom 2026-12-11 (in data/lines.js since ddlines2, needs a take) |
 | Deedee Makes It Better | "Registered nut, reporting. Let me see that." | 0.5 s, 2.1 s | ★ Deedee's own line (`registered_nut` in data/lines.js) |
 | Alcohol-Swab Wipe | "Hold still. This'll be cold." | 1.0 s, 1.3 s | Draft |
 | Cherry-Cup Liquid Medicine | "Down the hatch, everybody! It's cherry!" | 0.7 s, 1.9 s | Draft |
-| Warm-Blanket Triage Ward | "Bundle up!" | 0.7 s, 0.8 s | Tom 2026-12-11 (new line, needs a take) |
-| To the Moon & Back | "I love you to the moon and back!" | 1.7 s, 2.0 s (one piece, in tmb-A) | Tom 2026-12-11 (new line, needs a take) |
+| Warm-Blanket Triage Ward | "Bundle up!" | 0.7 s, 0.8 s | Tom 2026-12-11 (in data/lines.js since ddlines2, needs a take) |
+| To the Moon & Back | "I love you to the moon and back!" | 1.7 s, 2.0 s (one piece, in tmb-A) | Tom 2026-12-11 (in data/lines.js since ddlines2, needs a take) |
 | Wooden-Spoon Taste Test | "Mmm. Needs salt!" | 1.55 s, 0.9 s | Draft |
 | Tupperware Leftover Pack | "Take it! I made too much." | 0.7 s, 1.3 s | Draft |
 | Warm Apple Muffins | "Fresh apple muffins! Careful, it's HOT!" | 0.6 s, 2.0 s | ★ Deedee's own line (`crisp` in data/lines.js) |
@@ -596,7 +596,7 @@ Props: **fsd-prop-table** (a long dinner table with a white tablecloth, seen fro
 | Broiled-Until-Certain Salmon | "It's not burnt. It's well done!" | 1.0 s, 1.8 s | Draft |
 | Full-House Sunday Dinner | "Dinner's ready! Nobody leaves this table hungry!" | 2.7 s, 0.8 s; 4.0 s, 1.6 s (the pause falls on a bridge) | ★ Deedee's own line (`dinner` in data/lines.js) |
 
-A draft line goes into the game only after Tom approves it, wired to its move in the same change (no unused voice). The ★ lines are already in the game word for word; their lengths above are estimates until the take is measured.
+Since ddlines2 a skill's `line` field (data/b3-kit-deedee.js) speaks its line when the move starts, until its stage has its own `say` step: when a move is built, put a `say` step at the line's time and the field stops speaking. A draft line goes into the game only after Tom approves it, wired to its move in the same change (no unused voice). The ★ lines are already in the game word for word; their lengths above are estimates until the take is measured.
 
 ## After delivery
 
