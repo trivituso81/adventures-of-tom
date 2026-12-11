@@ -30440,7 +30440,7 @@
    "title": "Portrait Makeover: sign off the finished move?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Watch the recording in the chat (or BATTLE LAB > SOLO > Grace > Masterpiece Portrait Makeover, Grace needs full Pep). You should see: the banner, a white easel on the grass between Grace and the monster from 0.3 s, Grace holding the brush and saying Hold that pose from 0.8 s, four paint dabs on the canvas from 3.2 s, her arms out and the easel swapping to a finished teal monster portrait at 5.4 s with Ta-da!, the glitter blast hitting the monster at 5.8 s, the easel fading by 9 s and Grace standing again at 10 s. Claude's card c-mpmkf5 waits on this card.",
@@ -30461,8 +30461,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf4."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 11:09: Something is wrong, three canvas fixes (see note)."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Something is wrong: my note says what",
+   "note": "Tom 11:09: mattes, lipsync, mpm-C hold and bridges 1, 3, 4 pass. Fix: easel too far from the brush; dabs faint and fading (want bold, staying, plus a 0.25 s canvas turn); a light rectangle around the monster at the hit and the glitter missing monsters in the trio fight."
   },
   {
    "lane": "claude",
@@ -30470,11 +30477,11 @@
    "thread": "anim-grace-1",
    "id": "c-mpmkf5",
    "title": "Grace Portrait Makeover (mpm) finish and lock",
-   "col": "prog",
+   "col": "done",
    "tag": "mpmkf5",
    "night": false,
-   "next": "In progress: three free Canvas fixes (easel closer, bold staying dabs plus turn, no glow box and glitter on every monster).",
-   "after": "nothing for Tom: end",
+   "next": "Three free Canvas fixes shipped; Tom signs off on t-mpmsignoff2.",
+   "after": "t-mpmsignoff2",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
@@ -30485,6 +30492,10 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-mpmkf5. Tom (11:09): matting, lipsync and bridges pass; fix easel placement, dabs and canvas turn, glow box and glitter coverage. $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "mpmkf5: easel closer, bold staying dabs plus a 0.25 s canvas turn, glow box fixed in the engine, glitter on every monster (each_foe). Re-recorded at 951x648. $0.00. Shipped as mpmkf5."
     }
    ],
    "prompt": {
@@ -30495,7 +30506,10 @@
     "model": "Claude Sonnet 5.5 (row B: the steps follow the ovs finish card)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/mpm-bridges-plan.md (Built) and the answer and note on t-mpmsignoff. Your first push is the commit board: start c-mpmkf5. If Tom said All good: remove the old Battle 2 Portrait Mode placeholder body and effect for this move if anything of it is left, mark masterpiece_portrait_makeover finished in the ledger of claude/animation-studio.md section 8, run python3 tools/clip-audit/unused_voice.py (must report 0) and python3 tools/smoke.py. If he said Something is wrong: change only what his note names, by free changes (the wiring file, the stage steps, game-drawn dabs and timing), re-record at 951x648 with KC_PEP='grace:5,tom:0,rose:0,deedee:0' python3 -I tools/polish/record.py masterpiece_portrait_makeover, and put a new sign-off card in the same push. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11",
+   "fix": true,
+   "blocks": []
   },
   {
    "id": "t-bst-bridges-qa",
@@ -31411,6 +31425,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-mpmsignoff2",
+   "title": "Portrait Makeover: sign off the fixed move?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Watch the two new 951x648 recordings in the chat (or BATTLE LAB > SOLO > Grace > Masterpiece Portrait Makeover, Grace at full Pep). You should see: the easel close enough that the brush touches the canvas edge from 3.2 s; four bold dabs (pink, teal, gold, lilac) that stay and pile up; her leaning into each stroke; at 5.4 s the canvas squeezes away and the portrait opens out in a quarter second; at 5.8 s a soft gold glow, no box, and the glitter swirl on every monster including the far-left flyer. Claude's card c-mpmkf6 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude purges the old placeholder animation and marks Portrait Makeover finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [
+    "c-mpmkf6"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf5."
+    }
+   ]
+  },
+  {
+   "lane": "claude",
+   "theme": "Battle Animations",
+   "thread": "anim-grace-1",
+   "id": "c-mpmkf6",
+   "title": "Grace Portrait Makeover (mpm) finish and lock",
+   "col": "wait",
+   "waiting_on": "tom",
+   "tag": "mpmkf6",
+   "night": false,
+   "next": "Waits on t-mpmsignoff2: finish and lock the move, or fix what Tom flags (free changes only).",
+   "after": "nothing for Tom: end",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf5."
+    }
+   ],
+   "prompt": {
+    "what": "Finish Grace's Masterpiece Portrait Makeover after Tom's answer on t-mpmsignoff (see the card). Free changes only; the wiring is tools/polish/mpm_wire.py and tools/clip-bake/mpm_bake.py.",
+    "before": [
+     "Answer t-mpmsignoff2."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow the ovs finish card)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/mpm-bridges-plan.md (Built) and the answer and note on t-mpmsignoff2. Your first push is the commit board: start c-mpmkf6. If Tom said All good: remove the old Battle 2 Portrait Mode placeholder body and effect for this move if anything of it is left, mark masterpiece_portrait_makeover finished in the ledger of claude/animation-studio.md section 8, run python3 tools/clip-audit/unused_voice.py (must report 0) and python3 tools/smoke.py. If he said Something is wrong: change only what his note names, by free changes (the wiring file, the stage steps, game-drawn dabs and timing), re-record at 951x648 with KC_PEP='grace:5,tom:0,rose:0,deedee:0' python3 -I tools/polish/record.py masterpiece_portrait_makeover, and put a new sign-off card in the same push. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

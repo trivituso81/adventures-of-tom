@@ -132,6 +132,7 @@ function b3gPts(name,ctx) {
     case 'hand': { const h=b3gHomeOf(src),sc=h.sc,hd=(ctx.R.body.hand)||[16,.5*b3gH(src)/sc]; return one(h.cx-hd[0]*sc*h.dir,h.base-hd[1]*sc); }
     case 'target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'each_target': return (ctx.tgts||[]).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
+    case 'each_foe': return b3gLiveFoes().map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });   // mpmkf5: every living monster, whoever the move's rules hit (a capstone's blast reads on the whole enemy row)
     case 'target_near': return (ctx.tgts||[]).slice(0,1).map(k=>{ if(b3gIsFoe(k)&&B3P.foe[k]) { const b=b3FoeBox(k); return {x:b.x+b.w*.5,y:b.y+b.h*.5}; } const s=sp(k); return {x:s.x,y:s.y}; });   // studiowire1: where a monster's body ends on the side the family stands (its box's right edge), for a thing that slides up to it
     case 'each_target_near': return (ctx.tgts||[]).map(k=>{ const s=sp(k); if(b3gIsFoe(k)&&B3P.foe[k]) { const b=b3FoeBox(k); return {x:b.x+b.w*.5,y:s.y}; } return {x:s.x,y:s.y}; });   // ovskf4: one point on every target at once, where each monster's body ends on the family's side (a roll that sweeps over the whole row)
     case 'target_feet': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.base-3}; });   // polishloop7c: where the one a move is aimed at stands (a family member's feet, a monster's floor point): Sheet-Pan Bribe's pan skids to a stop there
@@ -165,6 +166,7 @@ function b3gKeysOf(name,ctx) {
     case 'self': return [ctx.src];
     case 'target': return (ctx.tgts||[]).slice(0,1);
     case 'each_target': return (ctx.tgts||[]).slice();
+    case 'each_foe': return b3gLiveFoes().slice();
     case 'attacker': return ctx.attacker?[ctx.attacker]:[];
     case 'carrier': return ctx.carrier?[ctx.carrier]:[];
     case 'most_hurt': { const l=B3.F.party.filter(u=>B3.view.u[u.key]&&!B3.view.u[u.key].ko).sort((x,y)=>B3.view.u[x.key].hp/B3.view.u[x.key].maxHp-B3.view.u[y.key].hp/B3.view.u[y.key].maxHp||x.slot-y.slot); return l.length?[l[0].key]:[ctx.src]; }   // cozyrosie2: the same pick as the heal's lowestAlly (engine/b3-ops.js)
@@ -286,7 +288,7 @@ function b3gDo(a,ctx0,t0) {
       else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
       break;
     case 'dim': { const cur=b3gDimAt(now); B3G.dim={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.3),solo:a.solo?ctx.src:(B3G.dim.solo||null)}; break; }   // sundaestack1: `solo: true` puts the dim over the other family members too, so the mover stands alone in the light (b3gSoloKey)
-    case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='most_hurt'||a.on==='lowest_pep'||a.on==='family'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
+    case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='each_foe'||a.on==='most_hurt'||a.on==='lowest_pep'||a.on==='family'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
     // tts (kfttsx4, Tom 12-10 17:26): `sway` is a transform of the mover's own pictures about his feet, never a new picture: kind 'bob' (a gentle breath: `amp` percent of his height, `hz` times a second, for `dur`
     // seconds, eased in and out) or kind 'pitch' (a lean of `deg` degrees toward the monsters, in over `in`, held, out over `out`, ending at `dur`). b3gMemberTf answers b3DrawMember.
     case 'sway': B3G.tfs.push({key:ctx.src,t0:now,dur:a.dur||1,kind:a.kind==='pitch'?'pitch':'bob',amp:(a.amp==null?1.2:a.amp)/100,hz:a.hz||.8,deg:a.deg==null?4.5:a.deg,inn:a.in||.4,out:a.out||.5}); break;
@@ -858,8 +860,9 @@ function b3gGhostA(u,t) { const g=B3G.ghosts[u.key]; if(!g) return 1; if(t<g.t0)
 function b3gHopOf(key,t) { let h=0; for(const o of B3G.hops) if(o.key===key&&t>=o.t0&&t<o.t0+o.dur) h+=o.px*Math.sin(Math.PI*(t-o.t0)/o.dur); return h; }
 function b3gDrawGlows(t) {
   B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur); B3G.hops=B3G.hops.filter(o=>t-o.t0<o.dur);
+  // mpmkf5: the filled square covers the whole gradient (it was a fixed 160 px box that cut a big monster's glow into a light rectangle)
   for(const g of B3G.glows) { const s=b3Spot(g.key),q=(t-g.t0)/g.dur; gfx.save(); gfx.globalCompositeOperation='lighter'; gfx.globalAlpha=Math.min(.55,(1-q)*1.2);
-    const c=g.color==='rainbow'?'hsl('+Math.round(t*180%360)+',90%,60%)':g.color,r=gfx.createRadialGradient(s.x,s.y,4,s.x,s.y,b3gH(g.key)*.85); r.addColorStop(0,c); r.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=r; gfx.fillRect(s.x-80,s.y-80,160,160); gfx.restore(); }
+    const c=g.color==='rainbow'?'hsl('+Math.round(t*180%360)+',90%,60%)':g.color,R=Math.max(40,b3gH(g.key)*.85),r=gfx.createRadialGradient(s.x,s.y,4,s.x,s.y,R); r.addColorStop(0,c); r.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=r; gfx.fillRect(s.x-R,s.y-R,R*2,R*2); gfx.restore(); }
 }
 // Called by b3Draw: before the monsters (the backdrop's dim) and after the things in flight (props, glows, words).
 // candystagea: the guest, behind the party (she stands beside and behind the mover): her baked video at the mover's picture scale, mirrored when she faces the other way.
