@@ -27874,7 +27874,7 @@
    "id": "c-tnbgames1",
    "tag": "tnbgames1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "thread": "rules-vibes",
@@ -27895,6 +27895,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as tnbgames1 (docs and board only, no game file). Calls made: the Striker Lean stays on the third Vibe; Pizza King's debuff job does not carry over (the new job is line up, keep score, finish); flavors Clobber and Racket; numbers at or below Pizza King's because Racket and Clobber are the most common Pet Peeves in chapters 12 to 20 (17 and 16 of 28 entries); Vibe id tnb_scream kept. The six Pizza King moves in TNB's keyframe brief are marked do not paint."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as tnbgames1: TNB's third Vibe: a Frisbee Golfer proposal to replace Pizza King, nothing built"
     }
    ],
    "after": "t-tnbgames-go",
@@ -27906,7 +27910,8 @@
     "model": "Claude Opus 5.5 (row D: move design you judge by taste and the real-person test)",
     "effort": "high (one whole Vibe designed from scratch, one session holds it)",
     "text": "Read CLAUDE.md (Designing a move), claude/handoff-rules.md, card c-tnbgames1 in data/board.json, claude/battle-spec-v12.1.md section 4.5 and data/b3-kit-tnb.js. Design TNB's third Vibe as a skill games Vibe (mainly frisbee golf, also golf, highlight cribbage) in place of Pizza King; Ceramicist and Longboarder stay. Write the proposal to claude/tnb-skill-games-proposal.md and show it to Tom in chat as a table. Build nothing in game code until he says go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-njb-qa",
@@ -31948,8 +31953,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "c490a5abad9963d6fad2ed5fea5153bc4301a8ff",
- "synced_at": "2026-12-11T17:34:52+00:00",
+ "synced": "444cea7d5bf8e2e86ed49ce3dfb5c3f6225f81fb",
+ "synced_at": "2026-12-11T17:36:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
