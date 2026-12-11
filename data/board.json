@@ -32592,7 +32592,7 @@
   {
    "id": "t-hipwatch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-grace-1",
@@ -32607,15 +32607,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by hipkf3 (card c-hipkf3)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 11:59): \"All good\". Recorded by c-hipkf4 from his prompt. The pink-top idle swap before and after the move is the Vibe idle clip task, not hip."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good",
+   "note": "Tom (12-11 11:59): All good on Hip-Hop Isolation Pop after the recording hip-fight-big-951x648.mp4. The pre-move and post-move swap to Grace's default pink-top idle (0.000 s and 5.750 s of the film) is not hip: it belongs to the Stage Performer Vibe idle clip task. No more fal spend ($0.00 cap)."
   },
   {
    "id": "c-hipkf4",
    "tag": "hipkf4",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Hip-Hop Isolation Pop (hip): fix notes, lock",
@@ -32623,7 +32629,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on Tom's watch t-hipwatch (All good locks hip, Something is wrong gives the notes to fix).",
+   "next": "In progress: Tom said All good on t-hipwatch (12-11 11:59). Marking Hip-Hop Isolation Pop finished (rev 2, build hipkf3), no fal spend, the three lines stay in data/lines.js for the Ivy batch.",
    "prompt": {
     "what": "Closes Grace's Hip-Hop Isolation Pop (hip) after Tom's look at it in Battle 3.",
     "before": [
@@ -32638,6 +32644,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by hipkf3."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 11:59) signed off All good on t-hipwatch. Chat link not in context."
     }
    ]
   },
