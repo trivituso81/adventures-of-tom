@@ -24747,7 +24747,7 @@
    "col": "wait",
    "ask": "decide",
    "thread": "anim-grace-1",
-   "next": "HELD by Tom (23:14): do not run the gbf bridges against studio-grace-idle-grey.png; Craft Artist wears Grace's apron. Waiting for his attached studio-grace-artist-idle-grey.jpeg (it did not arrive in the chat), then Claude preps it as art/raw/keyframes/grace-craft-artist/gca-idle.png, re-locks bridges 1 and 3 to it and reposts this card with the exact quote. Nothing is spent.",
+   "next": "HELD by Tom (23:14): do not run the gbf bridges against studio-grace-idle-grey.png; Craft Artist wears Grace's apron. Waiting for his attached studio-grace-artist-idle-grey.jpeg (it did not arrive in the chat), then Claude preps it as art/raw/keyframes/grace-craft-artist/gca-idle.png, re-locks bridges 1 and 3 to it and reposts this card with the exact quote. Claude's card c-gracekf4 waits on this card. Nothing is spent.",
    "choices": [
     "Go: spend up to $0.39 (Recommended)",
     "Change it: my note says how"
@@ -24770,7 +24770,8 @@
      "d": "2026-12-10",
      "t": "Tom (23:14): \"Hold t-gbfbridge-go. Do not run fal.ai bridges against studio-grace-idle-grey.png because Craft Artist uses Grace's apron outfit.\" Held by gracekf4b; the attachment studio-grace-artist-idle-grey.jpeg was not in the chat."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "t-phc-final",
