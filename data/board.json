@@ -23610,6 +23610,27 @@
    ]
   },
   {
+   "id": "t-cspprop",
+   "title": "Crunchy Sugar-Cube Pop: start a fresh chat with the prop zip",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "setup",
+   "thread": "anim-grace-1",
+   "next": "Your csp-prop-crunch picture did not reach the last chat four times (two PNGs, the upload panel, the zip): only the first message's attachments arrived there. Open a NEW chat in this Project, attach csp-prop-crunch.zip to its first message and paste the prompt on Claude's card c-gracekf3 (Copy prompt). Everything else of your 21:32 wiring pass is already in the game. Claude's card c-gracekf3 waits on this.",
+   "blocks": [
+    "c-gracekf3"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf3b: four tries to attach the prop in one chat failed; a fresh chat with the zip on its first message is the fix."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -23631,27 +23652,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-cspprop",
-   "title": "Crunchy Sugar-Cube Pop: start a fresh chat with the prop zip",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "ask": "setup",
-   "thread": "anim-grace-1",
-   "next": "Your csp-prop-crunch picture did not reach the last chat four times (two PNGs, the upload panel, the zip): only the first message's attachments arrived there. Open a NEW chat in this Project, attach csp-prop-crunch.zip to its first message and paste the prompt on Claude's card c-gracekf3 (Copy prompt). Everything else of your 21:32 wiring pass is already in the game. Claude's card c-gracekf3 waits on this.",
-   "blocks": [
-    "c-gracekf3"
-   ],
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Made by gracekf3b: four tries to attach the prop in one chat failed; a fresh chat with the zip on its first message is the fix."
-    }
-   ]
   }
  ],
  "sessions": [
