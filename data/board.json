@@ -26647,6 +26647,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim3a: Rose Cozy standard keyframes and clip inputs prepared, runb prompt fixed, $0.00 spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:04): \"Do NOT wait for manual board taps. Update t-stdanim-ffsb-qa and c-stdanim3 yourself\": retake the 4 run-loop clips (seed 2), gate them, Bria on passing clips (cap about $7.60 all in), bake and wire. Started by this conversation. No session link in context."
     }
    ]
   },
