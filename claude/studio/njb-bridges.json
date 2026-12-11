@@ -7,7 +7,7 @@
  "slot": "skill-2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Both bridges run twice (try 1 and a prompt-only retry t2, Tom GO 12-11 09:41). Both t2 clips repeat the faults of try 1, so stop-loss: no third try, Bria on hold at $0.00, lines held. Waits on Tom's decision t-njb-decide.",
+ "status": "Split plan t1 ran (4 short bridges, $0.2944). Waits on Tom QA t-njb-qa2. Old whole bridges failed twice (try1, t2).",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -202,5 +202,48 @@
   "claude/studio/njb-bridge2-sheet.jpg",
   "claude/studio/njb-bridge1-sheet-t2.jpg",
   "claude/studio/njb-bridge2-sheet-t2.jpg"
- ]
+ ],
+ "split_plan": {
+  "status": "ran once each 2026-12-11 (Tom GO 09:50, cap $0.45), awaiting Tom QA; Bria on hold; lines held",
+  "midpoints": {
+   "njb-mid1": "art/raw/keyframes/rose-prankster/njb-mid1.png (trailing arm relaxed, leading hand behind back)",
+   "njb-mid2": "art/raw/keyframes/rose-prankster/njb-mid2.png (hand on hip, leading arm bent, upright open palm)"
+  },
+  "prep": "shifted 3 px up (dx 0), piccheck PASS both (feet rows 1097 and 1096), tools/polish/njb_mid_prep.py",
+  "spend_usd": 0.2944,
+  "bridges": {
+   "1a": {
+    "request_id": "01a2663b-3d25-7a10-9961-d9ceb3fc2a37",
+    "out": "art/raw/clips/njb-bridge1a-stand-mid1-t1.mp4",
+    "sheet": "claude/studio/njb-bridge1a-stand-mid1-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read (22 frames): arm tucks behind her back, trailing arm relaxed, feet flat, nothing appears. Eyes closed about frames 2 to 5, then open. Ends on mid1."
+   },
+   "1b": {
+    "request_id": "01a2663b-3d65-7c81-a4ac-b9dd97ce76fc",
+    "out": "art/raw/clips/njb-bridge1b-mid1-A-t1.mp4",
+    "sheet": "claude/studio/njb-bridge1b-mid1-A-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read: buzzer comes up in her hand from beside the hip (frames 3 to 6), no glow or sparks, held in both hands by frame 9. Eyes closed about frames 4 to 6. Ends on njb-A."
+   },
+   "2a": {
+    "request_id": "01a2663b-3d5f-7641-96ed-27e782bc8509",
+    "out": "art/raw/clips/njb-bridge2a-A-mid2-t1.mp4",
+    "sheet": "claude/studio/njb-bridge2a-A-mid2-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read: eyes closed about frames 4 to 7; from frame 9 the buzzer leaves her hand and floats above and beside her head until frame 20 (detached prop). Hand on hip and open palm reached. Ends on mid2."
+   },
+   "2b": {
+    "request_id": "01a2663b-3d25-7111-b8d1-b2a6775d81a3",
+    "out": "art/raw/clips/njb-bridge2b-mid2-B-t1.mp4",
+    "sheet": "claude/studio/njb-bridge2b-mid2-B-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read: eyes closed about frames 2 to 4; hand sweeps straight forward at shoulder height, no buzzer, lunge with both soles flat, held. Ends on njb-B."
+   }
+  }
+ }
 }

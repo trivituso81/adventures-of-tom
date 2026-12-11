@@ -2753,6 +2753,38 @@
    "what": "bridge mpm4 t1 (seed 1, one pass, list price)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T17:52Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.07,
+   "what": "bridge njb1a split t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:52Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.07,
+   "what": "bridge njb1b split t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:52Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.07,
+   "what": "bridge njb2a split t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:52Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.07,
+   "what": "bridge njb2b split t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
