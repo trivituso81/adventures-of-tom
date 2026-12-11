@@ -31038,7 +31038,7 @@
   {
    "id": "t-fil-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -31063,23 +31063,30 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf14 (card c-rosekf14)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered: bridges OK as they are, quote the Bria matte, no retries, stop for his GO before any paid Bria request. Run by rosekf15."
     }
-   ]
+   ],
+   "answer": "Bridges OK as they are: quote the matte (Recommended)",
+   "done": "2026-12-11",
+   "note": "Tom (11:26): \"Approved on t-fil-bridges-qa: Bridges OK as they are. Quote the Bria matte for both fil bridges (c-rosekf15) with no retries, and STOP for my GO before making any paid Bria request.\""
   },
   {
    "id": "c-rosekf15",
    "tag": "rosekf15",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose fil: quote the Bria matte (after Tom's QA)",
+   "title": "Rose fil: quote the Bria matte for the two bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Waits on Tom's look at the two raw bridges (t-fil-bridges-qa). Then: quote the Bria v3 matte for the two bridges, the three Rose stills and the three props, write claude/studio/fil-matte-quote.md, add Tom's GO card, and stop. Nothing is paid by this card.",
+   "after": "t-fil-matte-go",
+   "next": "Matte quoted, nothing paid (rosekf15): $0.1934 for B1 (trimmed to 19 frames) and B2 (whole), plus 6 stills, cap $0.21 (covers rounding each clip up to a second); claude/studio/fil-matte-quote.md. B1 is still from frame 18, B2 never holds. Waits on Tom's GO (t-fil-matte-go). Then: c-rosekf16 mattes once each, bakes, wires, records, and stops for his watch.",
    "chat": {
     "url": "",
     "opening": "created by c-rosekf14"
@@ -31101,8 +31108,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom (11:26) approved t-fil-bridges-qa: bridges OK as they are, quote the Bria matte for both fil bridges with no retries, and stop for his GO before any paid Bria request. Started: this conversation claimed the card. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf15: Bria matte quoted for Tom's GO, nothing paid. $0.1934 (B1 trimmed to 19 frames $0.0396, B2 whole $0.0458, 6 stills $0.108), cap $0.21, claude/studio/fil-matte-quote.md. Measured: B1 is still from frame 18; B2 is still moving on its last picture so it is matted whole. The existing data/moves/move-the-floor-is-lava.json is Nerds Toss's id, not this move's. Waits on t-fil-matte-go."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-jhcsignoff",
@@ -31178,6 +31190,71 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-fil-matte-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "The Floor Is Lava!: spend up to $0.21 on the Bria matte?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf16"
+   ],
+   "next": "Matte quoted, nothing paid: the two raw bridges and six stills (Rose's three held pictures and the cushion, lava puddle and lava splash) cost $0.1934 at fal's list rate; claude/studio/fil-matte-quote.md has the table. fal has no estimate for the video endpoint and I do not know if it rounds a clip up to a whole second, so the cap is $0.21 (that case is $0.2080). B1 is cut to its first 19 pictures (it is still after frame 18); B2 is matted whole because it is still moving on its last picture. The game-drawn things (cushion, lava, splash) are matted so the engine can draw them. Tap one answer. This unblocks c-rosekf16, which mattes once each, bakes, wires Rose's third Lamby Lover skill, records it and stops for your watch.",
+   "choices": [
+    "GO: matte once each, up to $0.21 (Recommended)",
+    "GO without the three prop stills: up to $0.16",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session mattes the two clips and six stills once each, bakes and wires the move, and stops for your watch.",
+    "Same, but the cushion, lava and splash are not matted now; the move is wired with stand-ins for them.",
+    "Nothing is spent. Claude reads your note and changes the quote first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf15 (card c-rosekf15)."
+    }
+   ]
+  },
+  {
+   "id": "c-rosekf16",
+   "tag": "rosekf16",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose fil: matte, bake, wire (after Tom's GO)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on Tom's GO (t-fil-matte-go). Then: matte the two bridges and the stills once each within his cap, bake, wire The Floor Is Lava! as Rose's third Lamby Lover skill (7.0 s), record it, and stop for his watch. No line voiced and no retry.",
+   "chat": {
+    "url": "",
+    "opening": "created by c-rosekf15"
+   },
+   "prompt": {
+    "what": "Mattes, bakes and wires Rose's The Floor Is Lava! after Tom's GO on the Bria quote.",
+    "before": [
+     "Answer the card t-fil-matte-go on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/fil-matte-quote.md and the jhc and bst precedents, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-fil-matte-go (Tom's answer and note) and card c-rosekf16 in data/board.json, then claude/studio/fil-matte-quote.md (the trim, the stills and the cap are decided there), fil-bridges.json, fil-bridges-run1.md, fil-keyframes-prep.md and the entry for The Floor Is Lava! (fil) in claude/studio/rose-keyframe-brief.md. Your first push is the commit board: start c-rosekf16. Spend only what Tom's answer allows, one pass each, with the Bria v3 video matte (bria/video/background-removal/v3, $0.05 a second) and fal-ai/bria/background/remove stills ($0.018 each), every request logged with python3 tools/polish/spend.py add lamby_floor_is_lava. B1 is cut to its first 19 frames (0 to 18) and the trimmed file goes on main before it is sent to fal by its public link; B2 is matted whole. Follow the pattern of the shipped jhckf3 (tools/clip-bake/jhc_bake.py, tools/polish/jhc_wire.py, tools/movebench/jhc_test.py) for the matte at the full 768x1344 frame, the key to #FF00FF, the bake and the wire, and the move file format in docs/MOVE_FILES.md. Wire the move as Rose's third Lamby Lover skill, 7.0 s: the standing pose to fil-A (B1, 0.0 to 0.5 s), fil-A and fil-Aopen alternated while the line plays (0.5 s for 2.0 s, ending closed), fil-A to fil-B (B2, 2.6 to 3.0 s), fil-B held to 5.2 s, B2 played backward 5.2 to 5.6 s and B1 backward 6.4 to 7.0 s, with the cushion, lava puddle and lava splash drawn by the engine from the move file. Make a new move file named for lamby_floor_is_lava and do NOT edit data/moves/move-the-floor-is-lava.json (its id the_floor_is_lava is Nerds Toss's). Write the beat sheet claude/studio/beats/lamby_floor_is_lava.json from the brief entry first, record the move in real fights at 951 x 648, run the polish loop checks, and add a test like jhc_test.py. B2 arrives on fil-B still moving: look at the join and say in a line what you did. The line The floor is LAVA! Get on a cushion! is already in data/lines.js as floor_is_lava: no voice is generated or baked until Tom approves the wiring. No retry, no second seed. Create Tom's watch card (ask animations, with the two choices All good and Something is wrong, fyi true unless it blocks a Claude card) and set this card's after to it, then stop for his watch. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-rosekf15 as the follow-on to Tom's matte GO."
+    }
+   ]
   }
  ],
  "sessions": [

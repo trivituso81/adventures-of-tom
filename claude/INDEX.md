@@ -1297,12 +1297,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-11 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-11 |
 | studio/fal-spend.json | { | 2026-12-11 |
-| studio/fil-bridge1-t1-strip.jpg | ���� JFIF      �� C  |  |
-| studio/fil-bridge2-t1-strip.jpg | ���� JFIF      �� C  |  |
+| studio/fil-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/fil-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fil-bridges-run1.md | fil bridges, run 1 (2026-12-11, card c-rosekf14) | 2026-12-11 |
 | studio/fil-bridges.json | { | 2026-12-11 |
 | studio/fil-keyframes-prep.md | fil keyframes prep (Rose, Lamby Lover Skill 3, The Floor Is Lava!, 7.0 s) | 2026-12-11 |
 | studio/fil-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/fil-matte-quote.md | fil Bria matte quote (2026-12-11, card c-rosekf15). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
 | studio/fil-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1344,6 +1345,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/hip-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/hip-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/hip-bridge-2-A-B-t2-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/hip-bridge-3-B-C-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/hip-bridge-4-C-stand-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/hip-bridges-plan.md | Hip-Hop Isolation Pop: bridges, quote and run 1 (hipkf1, hipkf2, 2026-12-11) | 2026-12-11 |
@@ -1554,6 +1556,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/spb-bridges-plan.md | Sheet-Pan Bribe bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfspb2); no matte yet. | 2026-12-10 |
 | studio/spb-bridges.json | { | 2026-12-11 |
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/srb-bridges.json | { | 2026-12-11 |
+| studio/srb-keyframes-prep.md | srb keyframes prep (Grace, Stage Performer Skill 3, Showstopper Ringmaster Belt, 7.0 s) | 2026-12-11 |
+| studio/srb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/srb-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/sst-bridge3-t2-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/sst-bridges-plan.md | Safety-Scissor Trim bridges (sst), 2026-12-11 | 2026-12-11 |
