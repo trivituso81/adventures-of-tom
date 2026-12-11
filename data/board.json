@@ -25376,6 +25376,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (08:13): swap Frequent Flier tired, shift three run frames and two koa frames, then run all 26 raw bridges and stop before Bria. stdanim2f: done, $3.584 at requested length; actual output lengths are longer for the 1 s and 1.4 s and 4 s clips (see claude/studio/std-ff-baker-bridges-notes.md)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim2f: Tom's Frequent Flier and Star Baker 26 raw H3 Max bridges made once each, no Bria"
     }
    ],
    "after": "t-stdanim-ffsb-qa"
@@ -30570,8 +30574,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "fc0df70a1d3ae91cba94e621dbe43535345e0f04",
- "synced_at": "2026-12-11T16:17:17+00:00",
+ "synced": "1152c4eda00939c39665da3186ef079a223baeb5",
+ "synced_at": "2026-12-11T16:20:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
