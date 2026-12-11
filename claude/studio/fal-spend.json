@@ -3593,6 +3593,22 @@
    "what": "fil cut lavasplash still (first try rejected on my URL typo before running, not billed; this is its one matte), request 01a26699-39f2-7bf0-bd6c-e6d35b7aebf2",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T18:59Z",
+   "move": "bedazzle_gun_glue_trap",
+   "usd": 0.21,
+   "what": "Bria video matte x3 bridges (bgt1 t1, bgt2 t3, bgt3 t1), bria/video/background-removal/v3, 0.917+1.625+1.625 s = 4.167 s x 0.05 = 0.2083 list",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 3
+  },
+  {
+   "at": "2026-12-11T18:59Z",
+   "move": "bedazzle_gun_glue_trap",
+   "usd": 0.04,
+   "what": "Bria still cut-outs x2 (bgt-B, bgt-Bopen), 2 x 0.018 = 0.036 list",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 2
   }
  ]
 }
