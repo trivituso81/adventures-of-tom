@@ -190,7 +190,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 3,
+  "at": "2026-12-11T14:01:00-08:00",
+  "by": "tom",
+  "build": "gspkf6"
+ },
  "log": [
   {
    "rev": 1,

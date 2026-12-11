@@ -5,6 +5,7 @@
   F3 the five clips are loaded with the baked picture counts (14, 2, 33, 2, 35: every picture of the spin and of the return is kept);
   F4 both lines are in data/lines.js under grace, two say steps (0.7 s and 3.4 s), both held parts are lip syncs on two stills ending closed; no recording was added;
   F6 (gspkf5) the return clip's last pictures carry open eyes; a fork status pill is not cut to ten letters;
+  F7 (gspkf6) the move is marked finished by Tom (12-11 14:01) at the file's own revision;
   F5 index.html loads the five clips; the rules keep Poise and the turn-bar pull of 30 and the move holds no prop of its own (the scrunchie is in the video).
 Usage (repo root): python3 -I tools/movebench/gsp_test.py. Prints FAILS: [] when all pass."""
 import os, sys, json
@@ -66,4 +67,5 @@ bk = open(os.path.join(ROOT, 'tools', 'clip-bake', 'gsp_bake.py'), encoding='utf
 check('F6 (gspkf5) the return clip ends on the open eyes of gsp1 picture 1 (the last two pictures at full share), nothing is generated', 'def open_eyes' in bk and 'EYE_FADE = {-3: .6, -2: 1.0, -1: 1.0}' in bk and 'open_eyes(lower, intro[0])' in bk)
 fk = open(os.path.join(ROOT, 'data', 'b3-forks.js'), encoding='utf-8').read()
 check('F6 (gspkf5) a fork status pill shows the whole name (Double Turn is not cut to DOUBLE TUR)', 'short:name.toUpperCase(),' in fk and 'slice(0,10)' not in fk)
+check('F7 (gspkf6) the move is marked finished by Tom at the file\'s own revision', (spec.get('finished') or {}).get('by') == 'tom' and spec['finished'].get('rev') == spec['rev'], spec.get('finished'))
 print('FAILS:', fails); sys.exit(1 if fails else 0)
