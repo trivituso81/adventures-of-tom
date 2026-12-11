@@ -29494,8 +29494,7 @@
    "title": "Jazz-Hands Cartwheel: look at 4 new bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Waits for c-jhcmid2 to make and send the four bridges (1a, 1b, 2a, 2b). Then you play them and choose: matte all four plus bridge 3 and three stills (about $0.25), retry one, or something else. Claude's card c-jhckf3 waits on this card.",
@@ -29518,8 +29517,35 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhckf3prep; c-jhcmid2 fills in the clips."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: nothing was left for it to wait on."
     }
    ]
+  },
+  {
+   "id": "b-jhckf3prep",
+   "tag": "jhckf3prep",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Jazz-Hands Cartwheel midpoint keyframes jhc-A and jhc-B2 prepared, four replacement bridges quoted $0.2944, nothing spent",
+   "next": "Done: Jazz-Hands Cartwheel midpoint keyframes jhc-A and jhc-B2 prepared, four replacement bridges quoted $0.2944, nothing spent",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as jhckf3prep. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -33464,8 +33490,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "0862011ad5b2ea7416e9e718f88b5a81108e4bf4",
- "synced_at": "2026-12-11T18:27:45+00:00",
+ "synced": "f08fdd4756cf656170a053276415968ea8060531",
+ "synced_at": "2026-12-11T18:28:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
