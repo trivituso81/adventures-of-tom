@@ -25392,6 +25392,10 @@
     {
      "d": "2026-12-11",
      "t": "Part stdanim3c: Cozy idle anchor checked (feet 1097, centre 356.5, no shift), koa and kob swapped back before spend, 15 H3 Max clips run once for $2.064 (Rose Cozy total on std_rose_cozy $2.06, over the $2 alert). Tom (09:07): 'HOLD MATTING ($0.00 on Bria)... Wait for visual QA approval before running Bria or wiring Battle 3.'"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:23): t-stdanim-rosecozy-matte is GO for all 15 Rose Cozy standard clips (cap $4.50, logged under std_rose_cozy): Bria on the 15 raw clips from stdanim3c (ab1d280), confirm clean edges and the darker grey frames in ko1 and levelup gone, report exact spend; bake and trim H3 overruns to the standard timing table like Rose Candy; wire into Battle 3 without touching Rose Candy's assets, verify, update the board, push. Started by this conversation. No session link in context."
     }
    ],
    "after": "t-stdanim-rosecozy-matte"
@@ -27503,7 +27507,7 @@
   {
    "id": "t-stdanim-rosecozy-matte",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "std-shared",
@@ -27526,8 +27530,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim3c (card c-stdanim2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (09:23): \"t-stdanim-rosecozy-matte is GO for all 15 Rose Cozy standard clips (cap $4.50, logged under std_rose_cozy)\"."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "GO: matte all 15 clips, up to $4.50 (Recommended)",
+   "note": "GO for all 15 Rose Cozy standard clips, cap $4.50, logged under std_rose_cozy. Confirm clean edges and removal of the darker grey frames in ko1 and levelup, report exact spend, bake and trim overruns to the standard timing table, wire without touching Rose Candy's assets."
   },
   {
    "id": "t-scbwatch",
