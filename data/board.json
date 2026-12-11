@@ -21710,6 +21710,10 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1b: Tom 17:43 \"Go. Run all 4 bbp bridges ... Stop after the raw bridges finish and send the 4 raw bridge videos for QA\". Ran once each, 0.917 s and 22 frames each, feet steady within 2 px; $0.2944 spent (ledger rows $0.07 x 4). No Bria, no wiring."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1b: Grace's Bao-Bun Squishy Pop, four raw bridge videos made for Tom's check"
     }
    ],
    "chat": {
@@ -27100,8 +27104,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "b323019c4f55f2a1db0373153e1f7102c944b7e5",
- "synced_at": "2026-12-11T01:43:18+00:00",
+ "synced": "919aab4d4b42bb16eb00ec5de8229d3186b3c06d",
+ "synced_at": "2026-12-11T01:47:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
