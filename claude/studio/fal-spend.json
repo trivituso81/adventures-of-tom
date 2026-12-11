@@ -825,6 +825,30 @@
    "what": "bridge bbp4 bbp-C to idle, 0.92 s asked at $0.08/s 768P (fal estimate 0.0736, exact; gracekf1b, Tom approved 12-10 17:43), request 01a262c5-8a49-7032-8369-4eec97af2c3c",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T02:03Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp1 idle to A (H3 Max 768P 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:03Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp2 A to B (H3 Max 768P 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:03Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp4 C to idle (H3 Max 768P 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

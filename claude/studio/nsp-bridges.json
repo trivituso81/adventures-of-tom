@@ -7,7 +7,7 @@
  "slot": "skill1",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "PLANNED (gracekf1c, 2026-12-10). Nothing sent. Waits for Tom's Go before any paid run.",
+ "status": "RUN ONCE EACH (gracekf1d, 2026-12-10 18:03, Tom: \"Go. Run the four nsp bridges\"). Bridges 1, 2 and 4 made; bridge 3 was declined by the model's content filter (no output). Raw MP4s in art/raw/clips/; no matte, not wired. Waits for Tom's QA and his answer on bridge 3.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -46,6 +46,21 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down and both hands behind her back. Both hands come out from behind her back together holding a round translucent teal NeeDoh squishy ball and rise to hold it at chest height, the bangle hand underneath it and the far hand on its side. Her eyes stay open and look at the ball. The motion ends with the ball held still.",
     "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-A.png>"
+   },
+   "request_id": "01a262d6-d07e-7590-a07a-42f681695394",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5ef61/Dl1G7Wur2h1BA6hRtRHIf_minimax-h3.mp4",
+   "claude_frames": "MISS on the action: the NeeDoh does not come out from behind her back. Both arms stay down at frames 1 to 3 while a teal ball falls into the picture from above her head (frames 2 to 5), passes in front of her face (frame 6) and she takes it in both hands at chest height by frame 9; held still frames 12 to 21. Eyes close frames 6 to 8. The last frame is the keyframe pose.",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_bottom_row": 1157,
+    "feet_drift_px": 0,
+    "scale_vs_keyframe": "768/720, trimmed top and bottom, same in all"
    }
   },
   {
@@ -68,6 +83,21 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a round translucent teal NeeDoh squishy ball in both hands at chest height. Both hands pull slowly apart at chest height, stretching the teal NeeDoh long like taffy between them, thinning in the middle. Her elbows move out a little. Her mouth widens into a grin showing her teeth. Her eyes stay open on the stretch. The motion ends with the hands held apart and the stretched NeeDoh held still.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B.png>"
+   },
+   "request_id": "01a262d6-d07e-7590-a07a-430387143419",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5ef61/umTU5mFh9JM9pzC8N8ZWX_minimax-h3.mp4",
+   "claude_frames": "Matches the plan: the NeeDoh flattens in her hands (frames 6 to 9), then both hands pull apart and it stretches long and thin in the middle (frames 10 to 15), toothy grin, held frames 15 to 21. Eyes close frames 6 to 9.",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_bottom_row": 1157,
+    "feet_drift_px": 0,
+    "scale_vs_keyframe": "768/720, trimmed top and bottom, same in all"
    }
   },
   {
@@ -90,7 +120,9 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with both hands held apart at chest height with a long stretched translucent teal NeeDoh between them. Both hands snap together and push upward, and the teal NeeDoh pops straight up out of her open palms and flies up out of the picture. Both hands open empty with the palms facing up and the fingers spread, held apart at shoulder height. Her eyebrows lift and her eyes look up. The motion ends with both hands held open and empty.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-C.png>"
-   }
+   },
+   "request_id": "01a262d6-d092-7602-a189-15f1a3cbb283",
+   "status": "DECLINED by the model's safety system (content_policy_violation on prompt, image_url and end_image_url together); no output; not resubmitted. fal does not say which input; the same keyframe nsp-B and nsp-C are used by the accepted bridges 2 and 4, so the prompt text is the likelier part, but that is a guess. Waits for Tom."
   },
   {
    "name": "nsp4-C-idle",
@@ -112,6 +144,21 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with both hands held open apart at shoulder height, palms up. Both arms lower down to her sides and hang loose. Her upper body straightens. Her eyes stay open. The motion ends with her standing still with both arms at her sides.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-C.png>",
     "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+   },
+   "request_id": "01a262d6-d061-7573-9b8c-bafb65dfc0fb",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5ef61/9TmQN-el5qnEcn9LspIWv_minimax-h3.mp4",
+   "claude_frames": "Matches the plan: open hands drop, arms swing wide (frame 9, eyes closed 6 to 11), then hang at her sides from frame 12; standing still frames 15 to 21, eyes open.",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_bottom_row": 1157,
+    "feet_drift_px": 0,
+    "scale_vs_keyframe": "768/720, trimmed top and bottom, same in all"
    }
   }
  ],
@@ -119,5 +166,10 @@
   "wait_for": "Tom's approval of the four raw clips (frames checked by Claude first)",
   "bria": "bria/video/background-removal/v3 on each passed clip, priced before the run",
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-1.5, 1.5-1.9 (release 1.75), hold nsp-C and nsp-Copen 1.9-3.6, 3.6-5.0; Ivy line 'Tag! You're it!' from 2.0 s for 1.1 s on the nsp-C / nsp-Copen mouth swap; nsp-prop-needoh drawn by the game from her open hands at 1.75 s, high arc over the family's heads to the chosen member (never cut at the video edge, she never reaches toward the family), soft squish and their glow on landing, and the member jumps up the turn bar"
+ },
+ "spent": {
+  "usd": 0.2208,
+  "ledger": "3 rows of $0.07 in claude/studio/fal-spend.json (the ledger rounds each row to cents, so it shows $0.21)",
+  "billed_on": "0.92 s asked; fal delivered 0.917 s each. The declined bridge 3 produced no output and is not logged; fal showed no charge for it in the reply."
  }
 }

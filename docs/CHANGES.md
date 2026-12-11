@@ -1,3 +1,7 @@
+## gracekf1d (2026-12-10): Grace's NeeDoh Stretch Pass, three raw bridge videos made, one declined by the model (no matte, no wiring)
+
+Card c-gracekf1. Tom (18:02): "Go. Run the four nsp bridges". Four H3 Max requests (768P, seed 1, expansion off, 0.92 s, first and last frame locked), one each, as in `claude/studio/nsp-bridges.json`. Bridges 1, 2 and 4 came back at 0.917 s, 22 frames, 768x1344, her feet on the same row in every frame. Bridge 3 (nsp-B to nsp-C, the pop) was declined by the model's safety system (content_policy_violation, no output); nothing was resubmitted. What the frames show: bridge 1 misses the planned action (the NeeDoh falls in from above her head and she catches it, it does not come out from behind her back); bridge 2 and bridge 4 match the plan. Spent $0.2208 (3 ledger rows). Files: `art/raw/clips/nsp-bridge1-idle-A-t1.mp4`, `nsp-bridge2-A-B-t1.mp4`, `nsp-bridge4-C-idle-t1.mp4`, sheet `nsp-bridges-t1-sheet.jpg`. No Bria, no wiring.
+
 ## hdbsign1 (2026-12-10): Five-Hundred-Degree Boule signed off
 
 Cards t-hdbplay2 (resolved) and c-polishloop7. Tom (12-10 18:00): signed off on t-hdbplay2 (build kfhdb4, $0.41 total fal). Move 5 is locked complete; ledger row, card and history updated. No game file changed.

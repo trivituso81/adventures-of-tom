@@ -21684,7 +21684,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "nsp (NeeDoh Stretch Pass) is prepped and priced (gracekf1c): four H3 Max bridges, $0.2944 by fal's estimate (at most $0.52 if billed on delivered length), plan claude/studio/nsp-bridges.json. Waits for Tom's Go in the nsp chat; nothing is paid before it. Then: run the four bridges once each (log each with spend.py), check the frames, Tom's QA, price and run Bria, bake (erase the NeeDoh from the release frame at 1.75 s), wire into Battle 3. bbp is separately waiting for Tom's QA of its raw bridges (see its history). Next moves come in as Tom sends their zips.",
+   "next": "nsp (NeeDoh Stretch Pass): bridges 1, 2 and 4 are made (gracekf1d, $0.21, files art/raw/clips/nsp-bridge*-t1.mp4 and nsp-bridges-t1-sheet.jpg). Bridge 3 (the pop) was declined by the model's content filter, no output. Bridge 1 shows the NeeDoh falling in from above, not out from behind her back. Waits for Tom's QA in the nsp chat and his word on what to change for bridges 3 and 1 (one prompt-only retry each, quoted first). Then Bria, bake (erase the NeeDoh from 1.75 s), wire into Battle 3. bbp is separately waiting for Tom's QA.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -21734,6 +21734,14 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1c: Grace's NeeDoh Stretch Pass keyframes prepped, bridges priced"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1d: Tom 18:02 \"Go. Run the four nsp bridges\". Ran once each: 1, 2 and 4 made ($0.2208), 3 declined by the model's content filter (content_policy_violation, no output, nothing resubmitted). Bridge 1 shows the NeeDoh falling in from above instead of coming from behind her back. No Bria, no wiring."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1d: Grace's NeeDoh Stretch Pass, three raw bridges made for Tom's check"
     }
    ],
    "chat": {
