@@ -26,6 +26,14 @@ Cards c-polishloop7 and t-pdwbridge-look (held). Tom (12-10 16:23): bridge 1 pas
 - Cost $0.0733, booked $0.07; Proofing-Drawer Warmth total $0.22 (under the $0.26 cap and the $2 alert).
 - Looked at all 22 frames: feet row 1164 to 1165 and x-center 385 throughout. The pull-back stays at waist height, no apron pocket seen, torso rises into the clasp by about 0.5 s. Still present: the arm without the wristwatch swings out to the side around 0.25 to 0.35 s (upper body width 320 px at frame 1, 375 at frame 7, 242 at the end). Not matted.
 
+## kfhdb1 (2026-12-10): Five-Hundred-Degree Boule keyframes prepared, two bridges priced (nothing spent)
+
+Card c-polishloop7; new Tom card t-hdbbridge-go. Tom (12-10 16:35): approved repo access, asked for the four pictures in `art/raw/keyframes/star-baker/`, prepped against sb-idle, and the two bridges priced without spending. No game file changed; the full test was not needed.
+
+- Keyframes: `hdb-A`, `hdb-B`, `hdb-Bopen`, `hdb-prop-pot`. The zip held JPEGs (not PNGs) and no sb-idle; only the prepped PNGs are kept. Resized to 720 x 1280 and the border grey snapped to exactly #808080 by `tools/polish/hdb_prep.py` (reproduces the four files byte for byte).
+- Alignment to sb-idle: hdb-A and hdb-B were each 1 px low (feet row 1102) and were moved 1 px up to 1101; feet x-center 361.0 matches sb-idle exactly (limit was 6 px). `hdb-Bopen` is hdb-B with only the mouth (x 275 to 422, y 492 to 590, 8,437 px) pasted on; the other 913,163 pixels are identical. `piccheck` PASS on all three figures. No broken pose. Record: `claude/studio/hdb-keyframes-prep.md`.
+- Planned, not run: `claude/studio/hdb-bridges.json` and `hdb-bridges-plan.md`: two H3 Max 768P bridges (sb-idle to hdb-A for 0.0 to 0.7 s, hdb-A to hdb-B for 0.7 to 1.2 s); the returns at 5.4 to 6.0 s and 6.4 to 7.0 s are the same two files played backward (free). Price $0.15 at the length asked, at most $0.26. Spend so far $0.00. Tom decides on t-hdbbridge-go. Bria matting is held until both raw bridges pass visual QA.
+
 ## kfptb2 (2026-12-10): Pastry-Torch Creme Brulee: two raw bridge videos made once each ($0.15), no matte
 
 Cards c-polishloop7, t-ptbbridge-go (resolved at Tom's request) and the new Tom card t-ptbbridge-look. Tom (12-10 16:21): "Go: spend up to $0.26 to run the two MiniMax H3 Max 768p bridges once each ... then stop before any Bria matte." No game file changed; the full test was not needed.

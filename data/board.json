@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves.",
+      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (kfhdb1): Five-Hundred-Degree Boule keyframes are in (hdb-A, hdb-B, hdb-Bopen, hdb-prop-pot) and two bridges (sb-idle to hdb-A, hdb-A to hdb-B) are quoted at $0.15, at most $0.26, waiting on t-hdbbridge-go; same steps from claude/studio/hdb-bridges.json, raw MP4s to art/raw/clips/hdb-bridge<n>-*-t1.mp4, no matte until both pass visual QA; the returns are those files played backward.",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20383,6 +20383,10 @@
         {
           "d": "2026-12-10",
           "t": "Part shipped as kfspb3: Sheet-Pan Bribe matted (Bria $0.39, Sheet-Pan Bribe fal total $0.61), baked (tom_spb_panout, slide, hold, stand and the stage pan tom/sheetpan), wired in data/moves/move-sheet-pan-bribe.json (rev 3, 5.0 s) and tested (studiomove_test FAILS: [], recorded at 951x648 in a big and a trio fight, FAILS: []). Not done: no scored critique round (needs a separate agent), the line is not baked (speech synthesis plays), the pan goes to one ally."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (16:35, in chat): approved repo access for the Five-Hundred-Degree Boule keyframes and bridges; asked for prep against sb-idle, then a price for two one-pass H3 Max bridges with no spend. Build kfhdb1: four pictures prepped and pushed, bridges quoted ($0.15, at most $0.26), new Tom card t-hdbbridge-go. Nothing spent; Bria held until both bridges pass visual QA."
         }
       ],
       "prompt": {
@@ -20394,7 +20398,7 @@
         "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
         "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
-      "after": "t-pdwbridge-look",
+      "after": "t-hdbbridge-go",
       "rescue": {
         "at": "2026-12-06T18:00:58+00:00",
         "n": 1,
@@ -27624,6 +27628,29 @@
           "t": "Made by the kfspb3 session when Sheet-Pan Bribe was wired and recorded."
         }
       ]
+    },
+    {
+      "id": "t-hdbbridge-go",
+      "title": "Five-Hundred-Degree Boule: spend up to $0.26 on two bridges?",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "decide",
+      "thread": "anim-tom-3",
+      "next": "Five-Hundred-Degree Boule keyframes are in and checked (feet row 1101 like sb-idle, mouth-only composite). Claude prepared two H3 Max bridge videos (768P, first and last frame locked, one try each): sb-idle to hdb-A (on screen 0.0 to 0.7 s, both arms bring the red pot lid from behind his back into a level two-handed hold in front of his waist) and hdb-A to hdb-B (0.7 to 1.2 s, torso leans back as both hands lift the lid upward and to the far side while his head tilts down). The returns (5.4 to 6.0 s and 6.4 to 7.0 s) are the same two files played backward, so they cost nothing; the pot picture slides under the lid. Price: $0.15 at the length asked, at most $0.26. This move has cost $0.00 so far. Plan, prompts and exact inputs: claude/studio/hdb-bridges-plan.md. Nothing is spent until you tap Go. No Bria matte is run until both raw videos pass visual QA. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
+      "choices": [
+        "Go: spend up to $0.26 (Recommended)",
+        "Change it: my note says how"
+      ],
+      "leads": [
+        "Claude makes the two bridges once each, books the real cost, saves the raw videos and checks the frames. It stops there; no matte until both pass QA.",
+        "Nothing is spent. Write what to change (a different prompt, a different length) in the note; Claude rewrites the plan before anything is paid."
+      ],
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10"
     }
   ],
   "sessions": [

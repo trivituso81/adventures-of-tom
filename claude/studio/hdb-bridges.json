@@ -1,0 +1,58 @@
+{
+ "move": "five_hundred_degree_boule",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOT RUN (kfhdb1). Waits on Tom's tap on t-hdbbridge-go.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true
+ },
+ "bridges": [
+  {
+   "name": "hdb1-idle-A",
+   "window_s": [
+    0.0,
+    0.7
+   ],
+   "first": "art/raw/keyframes/star-baker/sb-idle.png",
+   "last": "art/raw/keyframes/star-baker/hdb-A.png",
+   "out": "art/raw/clips/hdb-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. In one quick motion both arms bring a round red cast-iron pot lid out from behind his back into a level two-handed hold in front of his waist, knob facing up. His head tilts down slightly toward the lid. His eyes stay open. The motion ends with the lid held still.",
+   "returns": "played reversed at 6.4 to 7.0 s",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. In one quick motion both arms bring a round red cast-iron pot lid out from behind his back into a level two-handed hold in front of his waist, knob facing up. His head tilts down slightly toward the lid. His eyes stay open. The motion ends with the lid held still.",
+    "image_url": "<upload of art/raw/keyframes/star-baker/sb-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/star-baker/hdb-A.png>"
+   }
+  },
+  {
+   "name": "hdb2-A-B",
+   "window_s": [
+    0.7,
+    1.2
+   ],
+   "first": "art/raw/keyframes/star-baker/hdb-A.png",
+   "last": "art/raw/keyframes/star-baker/hdb-B.png",
+   "out": "art/raw/clips/hdb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron holds a round red cast-iron pot lid level in both hands in front of his waist, knob facing up. His upper body leans back as both hands lift the lid upward and out to the far side of his body until it is upright beside his shoulder. His head tilts down toward the space in front of his waist. His eyes stay open. The motion ends with the lid held still.",
+   "returns": "played reversed at 5.4 to 6.0 s",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron holds a round red cast-iron pot lid level in both hands in front of his waist, knob facing up. His upper body leans back as both hands lift the lid upward and out to the far side of his body until it is upright beside his shoulder. His head tilts down toward the space in front of his waist. His eyes stay open. The motion ends with the lid held still.",
+    "image_url": "<upload of art/raw/keyframes/star-baker/hdb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/star-baker/hdb-B.png>"
+   }
+  }
+ ]
+}
