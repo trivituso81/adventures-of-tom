@@ -3327,3 +3327,6 @@ Card c-battlefix1. Tom (12-05 22:07, landscape only): "if an enemy does not have
 ## sblines1 (2026-12-11): five new Star Baker spoken lines
 
 Card c-sblines1. Tom (00:21): Sheet-Pan Bribe "Perfectly pillowy!", Proofing-Drawer Warmth "Prepare to be stretch and folded!", Pastry-Torch Creme Brulee "A perfectly crispy coating!", Five-Hundred-Degree Boule "500 degrees!", Three-Tier Showstopper Cake "Three tiers of your favorite flavor!". Changed in data/lines.js, data/move-specs.js, the five move files, beat sheets, drafts, wiring scripts, move tests and the Voice Library index. None had a recorded clip, so nothing was silenced. The lipsync windows (sec) are unchanged: the proofing, torch and cake lines are about 0.4 to 0.9 s longer than their windows and need a re-time.
+
+## rosekf4d (2026-12-11): Lollipop Whack has no run video and bigger sugar bursts
+Tom (12-11 00:35, answering t-lwh-watch): "FAIL". Code only, $0.00. timing.approach is slide, so Rose glides in her candy pose holding the lollipop in and home, never the pink hoodie run. A back2 part (bridge 3 backward) and the unpull part (bridge 1 backward) close the move at 4.0 s. Both sugar bursts are 2.3 times larger (pop scale 2.3). r2 recordings: art/raw/clips/lwh-solo-test-r2-big.mp4 and lwh-solo-test-r2-trio.mp4. record.py gained KC_ASSET to print an asset's load state.

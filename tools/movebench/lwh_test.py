@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """movebench/lwh_test.py (rosekf4c, card c-rosekf4): Rose's Lollipop Whack (Basic) as a studio assembly on the keyframe bridges lwh1 to lwh3 (tools/clip-bake/lwh_bake.py, tools/polish/lwh_wire.py; plan claude/studio/lwh-bridges-plan.md). 4.0 s.
-  S1 the eleven parts in order with their clips, adding with the two runs to 4.000 s, speeds within 0.25 to 13 and 8 pictures a second or more;
+  S1 the twelve parts in order with their clips, adding with the two runs to 4.000 s, speeds within 0.25 to 13 and 8 pictures a second or more;
   S2 the engine's own play (B3BENCH.golden): two hits at 1.90 s and 2.70 s, the line said at 2.70 s, a burst on each hit, no fault;
   S3 the mouth: the hot part is the two pictures of rose_lwh_hot with the line;
   S4 seams with no pop (outline overlap at least 0.93 on the keyed frames at each join);
@@ -18,13 +18,14 @@ def check(m, c, extra=''):
 ID = 'move:lamb_tuck_ankle_tackle'; TICK = .017
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-lamb-tuck-ankle-tackle.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; steps = A['stage']['steps']; objs = A['stage']['objects']
-ORDER = ['pull', 'holda', 'lick', 'holdb', 'unlick', 'whack1', 'holdc', 'back', 'whack2', 'hot', 'unpull']
-CLIPS = ['rose_lwh_pull', 'rose_lwh_pull', 'rose_lwh_lick', 'rose_lwh_lick', 'rose_lwh_lick', 'rose_lwh_whack', 'rose_lwh_whack', 'rose_lwh_whack', 'rose_lwh_whack', 'rose_lwh_hot', 'rose_lwh_pull']
+ORDER = ['pull', 'holda', 'lick', 'holdb', 'unlick', 'whack1', 'holdc', 'back', 'whack2', 'hot', 'back2', 'unpull']
+CLIPS = ['rose_lwh_pull', 'rose_lwh_pull', 'rose_lwh_lick', 'rose_lwh_lick', 'rose_lwh_lick', 'rose_lwh_whack', 'rose_lwh_whack', 'rose_lwh_whack', 'rose_lwh_whack', 'rose_lwh_hot', 'rose_lwh_whack', 'rose_lwh_pull']
 check('S1 the parts in order', [p['id'] for p in parts] == ORDER, [p['id'] for p in parts])
 check('S1 each part plays its clip', [p['clip'] for p in parts] == CLIPS)
-check('S1 home, then the run, then the monster, then home', [p['at'] for p in parts] == ['home'] * 5 + ['target'] * 5 + ['home'] and all(p.get('pad') == 0 for p in parts))
-check('S1 the reversed parts are unlick, back and unpull', [p['id'] for p in parts if p.get('reverse')] == ['unlick', 'back', 'unpull'])
+check('S1 home, then the run, then the monster, then home', [p['at'] for p in parts] == ['home'] * 5 + ['target'] * 6 + ['home'] and all(p.get('pad') == 0 for p in parts))
+check('S1 the reversed parts are unlick, back, back2 and unpull', [p['id'] for p in parts if p.get('reverse')] == ['unlick', 'back', 'back2', 'unpull'])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
+check('S1 no run video: the move glides (approach slide, rosekf4d)', A['timing']['approach'] == 'slide')
 check('S1 the assembly passes the move file schema', not E, E)
 with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
@@ -46,6 +47,7 @@ check('S2 two hits, at 1.90 s and 2.70 s, none before', len(hits) == 2 and abs(h
 SS = [(s['do'], round(s['t'] - TICK, 2)) for s in g['stage']]; print(SS)
 check('S2 the line is said at 2.70 s', any(d == 'say' and abs(b - 2.7) <= .06 for d, b in SS), SS)
 check('S2 a burst on each hit', len([1 for d, b in SS if d == 'pop']) == 2, SS)
+check('S2 each burst is 2.3 times the picture', sum(1 for q in steps if q.get('do') == 'pop' and q.get('scale') == 2.3 and q.get('on') == 'target') == 2, steps)
 check('S2 no fault in the play', not g.get('faults'), g.get('faults'))
 hp = [p for p in parts if p['id'] == 'hot'][0]['lipsync']
 check('S3 the hot part swaps the two mouth pictures of rose_lwh_hot on the line', hp['line'] == 'rose|Lollipop WHACK!' and hp.get('trim') is True)

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamb_tuck_ankle_tackle",
- "rev": 9,
+ "rev": 13,
  "live": {
   "body": {
    "clip": "rose_tackle",
@@ -214,20 +214,30 @@
      }
     },
     {
+     "id": "back2",
+     "clip": "rose_lwh_whack",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 2.9167,
+     "action": "C to A: the lollipop swings back before she glides home (bridge 3 backward).",
+     "reverse": true
+    },
+    {
      "id": "unpull",
      "clip": "rose_lwh_pull",
-     "budget": 0.3,
+     "budget": 0.2,
      "at": "home",
      "pad": 0,
-     "speed": 2.2222,
+     "speed": 3.3333,
      "action": "A to standing: the lollipop goes behind her back (bridge 1 backward).",
      "reverse": true
     }
    ],
    "timing": {
-    "approach": "run",
+    "approach": "slide",
     "approachSec": 0.3,
-    "returnSec": 0.3,
+    "returnSec": 0.2,
     "hits": [
      "whack1.hit",
      "whack2.hit"
@@ -262,7 +272,9 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "hold": 0.45,
+      "scale": 2.3,
+      "hold": 0.5,
+      "fade": 0.2,
       "for_hit": 1
      },
      {
@@ -294,7 +306,9 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "hold": 0.45,
+      "scale": 2.3,
+      "hold": 0.5,
+      "fade": 0.2,
       "for_hit": 1
      },
      {
@@ -396,6 +410,30 @@
    "at": "2026-12-11T00:30:00Z",
    "by": "claude",
    "what": "rosekf4c: assembly rebuilt from Tom's keyframe bridges lwh1 to lwh3 (4.0 s: pull, lick, run, whack at 1.9 s, back, whack at 2.7 s with Lollipop WHACK!, run home, put away); every part baked from Bria cut-outs"
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-11T00:50:00Z",
+   "by": "claude",
+   "what": "rosekf4d: no run video (approach slide), candy pose all the way, bursts 2.3x; rosekf4c: assembly rebuilt from Tom's keyframe bridges lwh1 to lwh3 (4.0 s: pull, lick, run, whack at 1.9 s, back, whack at 2.7 s with Lollipop WHACK!, run home, put away); every part baked from Bria cut-outs"
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-11T00:50:00Z",
+   "by": "claude",
+   "what": "rosekf4d: no run video (approach slide), candy pose all the way, bursts 2.3x; rosekf4c: assembly rebuilt from Tom's keyframe bridges lwh1 to lwh3 (4.0 s: pull, lick, run, whack at 1.9 s, back, whack at 2.7 s with Lollipop WHACK!, run home, put away); every part baked from Bria cut-outs"
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-11T00:50:00Z",
+   "by": "claude",
+   "what": "rosekf4d: no run video (approach slide), candy pose all the way, bursts 2.3x; rosekf4c: assembly rebuilt from Tom's keyframe bridges lwh1 to lwh3 (4.0 s: pull, lick, run, whack at 1.9 s, back, whack at 2.7 s with Lollipop WHACK!, run home, put away); every part baked from Bria cut-outs"
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-11T00:50:00Z",
+   "by": "claude",
+   "what": "rosekf4d: no run video (approach slide), candy pose all the way, bursts 2.3x; rosekf4c: assembly rebuilt from Tom's keyframe bridges lwh1 to lwh3 (4.0 s: pull, lick, run, whack at 1.9 s, back, whack at 2.7 s with Lollipop WHACK!, run home, put away); every part baked from Bria cut-outs"
   }
  ]
 }

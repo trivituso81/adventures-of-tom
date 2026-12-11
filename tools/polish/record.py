@@ -116,6 +116,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
             await pg.wait_for_timeout(500)
         except Exception as e:
             errs.append('the later moment did not play: ' + str(e)[:120])
+    if os.environ.get('KC_ASSET'): print('ASSET', await pg.evaluate("(k)=>{const A=B3G.A[k];return JSON.stringify({have:!!A,ready:A&&A.atlas.ready,img:A&&!!A.atlas.img,pink:b3gPink(),run:B3G.run&&Object.keys(B3G.run.R&&B3G.run.R.assets||{})})}", os.environ['KC_ASSET']))
     await cdp.send('Page.stopScreencast')
     facts = await pg.evaluate(FACTS)
     if later and not facts.get('trig'): errs.append('the later moment was never set off (no react or intercept beat after the monster\'s hit)%s' % ((': ' + '; '.join(facts.get('perr') or [])) if facts.get('perr') else ''))
