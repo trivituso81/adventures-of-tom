@@ -20608,6 +20608,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 18:44: 'fix bbp' ($0 polish). Round 3: bun 0.4 of her height (67 px), burst 0.94 (158 px) and lowered, landed bun faded out by 3.2 s, hit hold kept at 3 frames (a beat step would slow the clock inside her spoken line). Not done: the damage number cannot be moved without an engine change. Clips sent; critic not run, waiting for Tom."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1j: Bao-Bun Squishy Pop round 3, bun 0.4, bigger lower burst, bun gone by 3.2 s (free, no new video)"
     }
    ],
    "chat": {
@@ -26125,8 +26129,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "c45e1a80ea817cd1b980aa8b9f70963f94167258",
- "synced_at": "2026-12-11T02:42:29+00:00",
+ "synced": "af9eeaeb15018abec8cc68d36e0bb41615d6f33a",
+ "synced_at": "2026-12-11T02:51:39+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
