@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     skip_intro(pg)
     m=pg.evaluate(MEAS); print(m)
     check('OW.justin exists',bool(m.get('justin')))
-    if m.get('justin') and m.get('michael'): check('Justin taller than Michael',m['justin']['h']>m['michael']['h'],f"{m['justin']['h']} vs {m['michael']['h']}")
+    if m.get('justin') and m.get('michael'): check('Justin about as tall as Michael (both 76 in, data/heights.json)',abs(m['justin']['h']-m['michael']['h'])<=3,f"{m['justin']['h']} vs {m['michael']['h']}")
     if m.get('justin') and m.get('tom'): check('Justin taller than Tom',m['justin']['h']>m['tom']['h'],f"{m['justin']['h']} vs {m['tom']['h']}")
     pg.evaluate("()=>window.__LE.go('amyhouse')"); pg.wait_for_timeout(1800); skip_intro(pg)
     pg.evaluate("()=>{ player.x=6; player.y=6; player.facing='up'; player.move=null; placeFollowers(); camera.snap=true; }"); pg.wait_for_timeout(700)

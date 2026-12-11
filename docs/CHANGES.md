@@ -1,3 +1,7 @@
+## ntfix-justin-test (2026-12-11): justin_test now expects Justin and Michael to be the same height (both 76 in), the game was changed on purpose
+
+The test asked for Justin taller than Michael (51 vs 53 rows); data/heights.json sets both at 76 in, so it now allows 3 rows of difference. Test only, no game file changed. Full smoke test not run in this session (test-only change).
+
 ## gracekf4a (2026-12-10): Grace's Glitter-Brush Flick keyframes prepped and three bridges priced, nothing spent
 
 Card c-gracekf4. Tom sent `a671d325-gbf.zip` (four JPEGs at 1530x2720, not PNGs) and approved repo access. Prepped free with `tools/polish/gbf_prep.py` (copy of gss_prep.py): 720x1280 PNG, grey snapped to #808080 in all four, gbf-A down 4 px and gbf-B down 5 and right 6 onto the anchor feet row 1095 (gbf-A keeps its wide back-foot stance, head x within 0.5 px of the anchor), gbf-Bopen is an exact twin of gbf-B with only a 5,235 px mouth and jaw pasted (rest byte-identical), piccheck PASS. Files in `art/raw/keyframes/grace-craft-artist/`. Three H3 Max bridges planned at $0.0736 each ($0.2208, worst case $0.3888); the splat leaves the bristles at 0.85 s at the measured point (39, 565). Flagged: the standing anchor is a pink floral outfit while gbf-A and gbf-B wear a grey t-shirt, apron and slippers, so bridges 1 and 3 change her clothes on screen. Nothing spent, nothing wired, no game file changed. Records: `claude/studio/gbf-keyframes-prep.md`, `gbf-bridges-plan.md`, `gbf-bridges.json`. Tom's Go: t-gbfbridge-go.
