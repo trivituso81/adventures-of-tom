@@ -25368,6 +25368,10 @@
     {
      "d": "2026-12-11",
      "t": "stdanim2e: prepped Tom's Frequent Flier and Star Baker standard keyframes (nothing paid, no Bria) and wrote 13 clip inputs each. Record: claude/studio/std-ff-baker-keyframes-prep.md; inputs: claude/studio/std-ff-clips.json, std-baker-clips.json. Quote: H3 Max 768P $1.792 each, $3.584 for both (estimate_cost, exact)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim2e: Tom's Frequent Flier and Star Baker standard keyframes prepped, 26 clip inputs written, nothing paid"
     }
    ],
    "after": "t-stdanim-ffsb-go"
@@ -30235,8 +30239,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "0939b7eb867ebdcdd9d5cfd4363241b949d0320a",
- "synced_at": "2026-12-11T15:16:07+00:00",
+ "synced": "9b23d3a51f128816d52a18f8785c65b97acff80a",
+ "synced_at": "2026-12-11T15:43:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
