@@ -32965,7 +32965,7 @@
    "title": "Rose The Floor Is Lava! (fil): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-rose-1",
    "tag": "filfinish1",
    "created": "2026-12-11",
@@ -32981,13 +32981,17 @@
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/fil-matte-run1.md, tools/polish/fil_wire.py and the answer and note on t-filwatch in data/board.json, then the jhc finish (card c-jhckf4) for the pattern. Your first push is the commit board: start c-filfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/fil-bridges.json, run python3 -I tools/movebench/fil_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/fil_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py lamby_floor_is_lava --round 3 --sizes 951x648, send the film. Spend nothing. Never edit data/moves/move-the-floor-is-lava.json (that is Nerds Toss). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom",
    "history": [
     {
      "d": "2026-12-11",
      "t": "filfinish1: Tom (12:27) All good, finish and lock it. Move file marked finished at rev 6, ledger row updated, no old body clip to purge, spoken line stays unbaked."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as filfinish1: The Floor Is Lava! finished and locked"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-bgtsignoff",
@@ -37315,8 +37319,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "017c501f2139d20e421fbc680bde1d2ecf21d5ea",
- "synced_at": "2026-12-11T20:26:19+00:00",
+ "synced": "0d01474227a2c80ec2a8f1c6b97ad13c1bcd15f8",
+ "synced_at": "2026-12-11T20:29:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
