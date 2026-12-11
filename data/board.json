@@ -25543,7 +25543,7 @@
    "id": "c-rosekf5",
    "tag": "rosekf5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -25551,7 +25551,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Nerds Toss is baked and wired as 13 parts over 5.0 s (rosekf5e). Tom signs off the 951 x 648 recording on t-nts-signoff; if he says Something is wrong, the fix card takes it from there.",
+   "next": "Done: Nerds Toss shipped as rosekf5e (12f355e) and signed off by Tom.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for nts attached (nts-A.png, nts-B.png, nts-Bopen.png).\""
@@ -25592,6 +25592,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf5e: Bria mattes ($0.128), baked, wired, tests, recording. Nerds Toss plays on Tom's keyframes; the old nerds-take and nerds-toss clips are purged."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 08:34) signed off Nerds Toss on rosekf5e. Card closed; nothing further on nts."
     }
    ],
    "after": "t-nts-signoff",
@@ -26414,7 +26418,7 @@
   {
    "id": "t-nts-signoff",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -26429,8 +26433,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf5d (card c-rosekf5)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 12-11 08:34: ALL GOOD / SIGNED OFF (clean alpha, clean mouth swap, 5.0 s pacing, nerdstoss5 effects intact, no pink-hoodie frames)."
     }
-   ]
+   ],
+   "answer": "All good",
+   "note": "Tom 12-11 08:34: ALL GOOD / SIGNED OFF (clean alpha, clean mouth swap, 5.0 s pacing, nerdstoss5 effects intact, no pink-hoodie frames)."
   },
   {
    "id": "c-ovskf1",
