@@ -7,7 +7,7 @@
   "slot": "skill2",
   "length_s": 5.0,
   "endpoint": "minimax/h3-max/image-to-video",
-  "status": "RAN once each (ovskf2, 12-11 08:22): all four made, raw only; no Bria matte, not baked, not wired. Waits on Tom's QA (t-ovsbridge-qa).",
+  "status": "Bridges 1, 2, 4 PASS (Tom 12-11 08:28). Bridge 3 retried once (t2, $0.0736, new prompt). Raw only, no matte. Waits on Tom's look at t2.",
   "blockers": [],
   "warnings": [
     "Voice line overlap: the line starts at 2.8 s and runs 1.6 s to 4.4 s, but bridge 4 starts at 4.2 s on ovs-C (mouth closed). The engine swaps ovs-C / ovs-Copen from 2.8 to 4.2 s only; the last 0.2 s of audio plays over bridge 4's first frames with the mouth closed. If that reads wrong, the fix is free (end the swaps closed, trim the clip) and does not change any bridge.",
@@ -175,7 +175,17 @@
       },
       "request_id": "01a265e9-6576-7ec2-8bfe-17ff435fbcb2",
       "tom_qa": "waiting",
-      "claude_look": "22 frames, ends on ovs-C. POSSIBLE FAIL: the bow swings up and crosses her face (closed eye and cheek) at frame 12, partly at 11 and 13; the violin looks stretched at frame 13 and bent at frame 14; her eyes stay shut until frame 13. Ends clean on ovs-C with the bow at her far side and the violin at her near side."
+      "claude_look": "22 frames, ends on ovs-C. POSSIBLE FAIL: the bow swings up and crosses her face (closed eye and cheek) at frame 12, partly at 11 and 13; the violin looks stretched at frame 13 and bent at frame 14; her eyes stay shut until frame 13. Ends clean on ovs-C with the bow at her far side and the violin at her near side.",
+      "retry_t2": {
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder, the far arm drawn out to full reach across the strings holding a single wooden bow, both shoulders scrunched upward, her eyes shut and her teeth clenched. The far hand lifts it straight off the strings and drops its tip downward well below her chin and chest, clear of her face and eyes, as the far arm straightens down to her hip. At the same time her shoulders drop, her eyelids open looking forward, and her mouth closes into a tight line. The bangle hand lowers the violin straight down off her shoulder along her near side by the neck, the violin body staying clear of her apron. The motion ends standing with both hands hanging down at her sides.",
+        "seed": 1,
+        "request_id": "01a265ef-d47e-7e41-a4f2-c79dff006a69",
+        "out": "art/raw/clips/ovs-bridge3-B-C-t2.mp4",
+        "url": "https://v3b.fal.media/files/b/0ab603af/Gzg2UGCAVv7lqsuWCSPCs_minimax-h3.mp4",
+        "cost_usd": 0.0736,
+        "changed": "only the motion sentences: bow lifted off the strings and tip dropped well below chin and chest clear of face, far arm straight down to hip, violin lowered straight down by the neck clear of the apron, mouth closes into a tight line",
+        "claude_look": "22 frames, ends on ovs-C. Better, not clean. The bow no longer swings diagonally across her face, but it stands vertical in front of her face and cheek at frames 8 and 9, then drops clear by frame 10 and stays at her far side. The violin swings out horizontally at frame 10, its body hangs in front of her apron at frame 11, and it is small and garbled at the hand in frame 13 before ending right on ovs-C. Eyes open at frame 13."
+      }
     },
     {
       "name": "ovs4-C-stand",
@@ -210,9 +220,9 @@
   "keyframes_prep": "claude/studio/ovs-keyframes-prep.md",
   "result": {
     "t1": "four bridges made 12-11 08:22, seed 1, 0.92 s, 768x1344, 22 frames at 24 fps, one pass each, no retry",
-    "spent_list_usd": 0.2944,
+    "spent_list_usd": 0.368,
     "ledger_usd": 0.28,
-    "ledger_note": "fal-spend.json rounds each row to cents ($0.07 x 4); the exact sum of list prices is $0.2944",
+    "ledger_note": "ledger rows are rounded to cents; exact list sum $0.368 (four first bridges $0.2944 plus retry $0.0736)",
     "files": [
       "art/raw/clips/ovs-bridge1-stand-A-t1.mp4",
       "art/raw/clips/ovs-bridge2-A-B-t1.mp4",

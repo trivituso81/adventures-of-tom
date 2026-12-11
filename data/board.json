@@ -26529,8 +26529,8 @@
    "blocks": [
     "c-ovskf3"
    ],
-   "next": "Shipped as ovskf2: four raw ovs bridges made once each, $0.2944 list. Waits on t-ovsbridge-qa (Tom's look; bridge 3 may need a retry).",
-   "after": "t-ovsbridge-qa",
+   "next": "Bridge 3 retry made (t2). Waits on t-ovsb3-look (Tom's look).",
+   "after": "t-ovsb3-look",
    "prompt": {
     "what": "Takes Grace's Open-String Violin Screech (ovs, Skill 2) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -26552,6 +26552,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as ovskf2: Grace's Open-String Violin Screech: four raw bridges made once each, $0.2944"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: Retry bridge 3 once, up to $0.10; bridges 1, 2, 4 PASS. Retry run once, $0.0736 (move total $0.368 list). Better but not clean: bow vertical in front of face at frames 8 and 9, violin crosses the apron at frame 11."
     }
    ],
    "done": "2026-12-11"
@@ -26722,7 +26726,7 @@
    "title": "Violin Screech: look at 4 raw bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the four Violin Screech bridges once each ($0.2944 list, $0.28 booked) and sent them in the chat (ovs-bridge1-stand-A-t1.mp4 to ovs-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/ovs-bridges-raw-sheet.jpg). All are 768x1344, 22 pictures. Bridges 1, 2 and 4 look clean to Claude: one violin and one bow, ends on the right picture. Bridge 3 may fail: around picture 12 the bow swings up across her face and the violin looks stretched and bent in pictures 13 and 14 (zoom: claude/studio/ovs-bridge3-zoom-f9-14.jpg). Bridge 1 shows the violin appearing at her near side, not from behind her back, and her eyes shut for a few pictures. Bria matte quote, not run: four video mattes $0.1833 plus four stills (ovs-A, B, C, Copen) $0.072, total $0.2553, carried from the sst quote. A retry of bridge 3 is $0.0736. Nothing more is spent until you say Go. Claude's card c-ovskf3 waits on this card.",
@@ -26745,8 +26749,14 @@
     {
      "d": "2026-12-11",
      "t": "Made by ovskf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: Retry bridge 3 once, up to $0.10. Bridges 1, 2, and 4 PASS as-is."
     }
-   ]
+   ],
+   "note": "Bridge 3 FAILS because the bow swings diagonally across her face (f12) and the violin body stretches horizontally across her apron (f13-f14). Rewrite only the bridge 3 motion prompt.",
+   "answer": "Retry bridge 3 once, up to $0.10. Bridges 1, 2 and 4 PASS as-is."
   },
   {
    "id": "c-ovskf3",
@@ -26762,15 +26772,15 @@
    "thread": "anim-grace-1",
    "blocks": [],
    "after": "nothing for Tom: end",
-   "next": "Waits on t-ovsbridge-qa. Then matte (after Go), bake and wire into Battle 3.",
+   "next": "Waits on t-ovsb3-look. Then matte (after Go), bake and wire into Battle 3.",
    "prompt": {
     "what": "Takes Grace's Open-String Violin Screech (ovs) from QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
     "before": [
-     "Answer t-ovsbridge-qa (and give Go on the matte number)."
+     "Answer t-ovsb3-look (and give Go on the matte number)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps follow gbf_wire.py and the gbf plan, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/ovs-bridges-plan.md and claude/studio/ovs-bridges.json, then claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for matting, baking and wiring), and read the card t-ovsbridge-qa answer. Your first push is the commit board: start c-ovskf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed, at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add open_string_violin_screech ..., retry bridge 3 once only if his note says so. Wire the move with the mouth swap ovs-C / ovs-Copen from 2.8 s, ending closed, handling the 4.2 s overlap with bridge 4 as the plan says, and the game-drawn ovs-prop-screech rolling 0.8 to 2.2 s. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/ovs-bridges-plan.md and claude/studio/ovs-bridges.json, then claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for matting, baking and wiring), and read the card t-ovsb3-look answer. Your first push is the commit board: start c-ovskf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed, at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add open_string_violin_screech ..., retry bridge 3 once only if his note says so. Wire the move with the mouth swap ovs-C / ovs-Copen from 2.8 s, ending closed, handling the 4.2 s overlap with bridge 4 as the plan says, and the game-drawn ovs-prop-screech rolling 0.8 to 2.2 s. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {
@@ -26850,6 +26860,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-ovsb3-look",
+   "title": "Violin Screech: look at the bridge 3 retry, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude retried bridge 3 once ($0.0736, move total $0.37) and sent it in the chat (ovs-bridge3-B-C-t2.mp4, also in art/raw/clips/ on main; frames claude/studio/ovs-bridge3-t2-strip.jpg, zoom ovs-bridge3-t2-zoom-f8-13.jpg). Better but not clean to Claude: the bow no longer swings diagonally across her face, but at pictures 8 and 9 it stands vertical in front of her face and cheek, then drops clear by picture 10. The violin swings out horizontally at picture 10, hangs in front of her apron at picture 11 and looks garbled at her hand in picture 13. Bridges 1, 2 and 4 stay as passed. Bria matte quote, not run: about $0.26 for four video mattes and four stills. A second retry of bridge 3 is $0.0736 more (a second try the same way). Claude's card c-ovskf3 waits on this card.",
+   "choices": [
+    "Retry 3 is OK: matte all four, up to $0.26 (Recommended)",
+    "Retry bridge 3 once more: my note says what to change (up to $0.10)",
+    "Something else is off: my note says what"
+   ],
+   "leads": [
+    "Claude mattes the four bridges and four stills at the full frame, bakes them and wires Violin Screech into Battle 3 for free.",
+    "Claude makes one more bridge 3 with your change and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-ovskf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by ovskf3 prep (bridge 3 retry)."
+    }
+   ]
   }
  ],
  "sessions": [

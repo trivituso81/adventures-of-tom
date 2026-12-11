@@ -2297,6 +2297,14 @@
    "what": "Bria still cut-outs x4 (sst-A, sst-B, sst-C, sst-Copen), 4 x 0.018 = 0.072 list",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 4
+  },
+  {
+   "at": "2026-12-11T16:30Z",
+   "move": "open_string_violin_screech",
+   "usd": 0.07,
+   "what": "bridge 3 retry t2 (new prompt, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

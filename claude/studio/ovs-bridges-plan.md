@@ -52,3 +52,9 @@ Four H3 Max passes, seed 1, 0.92 s, 768x1344, 22 frames at 24 fps, no retry. Lis
 | 4 ovs-C to gca-idle | Clean: violin swings out, bow gone by frame 8, both tucked behind her back by frame 10, hands return empty, calm smile. No second bow. |
 
 Bria matte, not run: four video mattes $0.1833, four stills (A, B, C, Copen) $0.072, total $0.2553 (carried from sst, same endpoints and clip length, not re-priced).
+
+## Bridge 3 retry (ovskf2, 12-11 08:35)
+
+Tom (08:28): bridges 1, 2 and 4 PASS; retry bridge 3 once, up to $0.10, with a rewritten motion prompt. One pass, seed 1, same pictures and settings, $0.0736 (move total $0.368 list, ledger $0.35). File `art/raw/clips/ovs-bridge3-B-C-t2.mp4`; sheets `ovs-bridge3-t2-strip.jpg`, `ovs-bridge3-t2-zoom-f8-13.jpg`. Changed: only the motion sentences (bow lifted off the strings, tip dropped below chin and chest, far arm straight down to hip, violin lowered straight down by the neck clear of the apron, mouth closes in a tight line).
+
+What I saw: better, not clean. The bow no longer swings diagonally across her face, but it stands vertical in front of her face and cheek at frames 8 and 9, then drops clear by frame 10. The violin swings out horizontally at frame 10, its body hangs in front of her apron at frame 11, and it is small and garbled at the hand in frame 13. Ends on ovs-C. No matte spent, no second seed.
