@@ -33315,20 +33315,18 @@
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "Card c-ttepolish3 holds the three critic fixes. Watch the recordings first: claude/studio/recordings/tte/951x648-big.mp4 and 951x648-trio.mp4 (card c-ttewire1). The critic round 2 scored every line 3 to 6 (claude/studio/recordings/tte/critic-r2-card.json), so the move is not ready. Booked spend $0.552 (fal $0.368, Bria $0.184).",
+   "next": "Round 3 is shipped (no Claude card waits on this): recordings claude/studio/recordings/tte/951x648-big-r3.mp4 and 951x648-trio-r3.mp4, critic card critic-r3-card.json. Every line is under 7 and the polish loop stopped on its stop-loss, so the move is not ready. Booked spend $0.552 (fal $0.368, Bria $0.184).",
    "choices": [
-    "Send the three critic fixes (Recommended)",
-    "Hold the move as it is",
+    "Hold the move as it is (Recommended)",
+    "Try one more round with a different plan",
     "Stop the move"
    ],
    "leads": [
-    "c-ttepolish3 hides the party cards and HUD during the Capstone, removes the grey box and pixel dust, and adds the rose travel and the airborne foot. No new fal.ai spend.",
-    "The move stays wired and out of the queue until you ask again.",
+    "The move stays wired and out of the queue. It does not pass the bar; sign-off waits for a new plan.",
+    "A new card with a new plan (not the thrown-rose fix, which the brief rules out) before any more spend.",
     "The move is taken out of the game in a later card; no more spend."
    ],
-   "blocks": [
-    "c-ttepolish3"
-   ],
+   "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
@@ -33336,7 +33334,8 @@
      "d": "2026-12-11",
      "t": "Made by c-ttewire1 before the wiring started."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "c-ttewire1",
@@ -33689,16 +33688,15 @@
    "tag": "ttepolish3",
    "title": "Triple-Threat finale (tte): fix the three critic faults",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "waiting_on": "t-ttesignoff",
    "after": "t-ttesignoff",
-   "next": "Round 3 of the polish loop on tte: hide the party cards, Double Team bar and top HUD during the Capstone and dim the field (fixes L10, L14); remove the grey box behind Grace at 1.5 to 3.0 s and the square pixel dust at 7.5 s, use painted sparks (fixes L11); add a travelling rose from Grace to the monster and lift her back foot into the airborne split (fixes L8, L6). Then record at 951x648 and score with a separate critic. Critic card of round 2: claude/studio/recordings/tte/critic-r2-card.json.",
+   "next": "Round 3 shipped; the polish loop stopped (stop-loss). Every line under 7. The critic asked for roses thrown from the hand, which the brief rules out, so that was not made. Decision for Tom on t-ttesignoff.",
    "prompt": {
     "what": "Round 3 of the polish loop on Grace Triple-Threat Encore Finale (tte): the three faults the round 2 critic named. No fal.ai spend.",
     "before": [
@@ -33707,7 +33705,14 @@
     "model": "Claude Opus 5.5 (engine change in the Capstone screen)",
     "effort": "medium",
     "text": "Fix Grace Triple-Threat Encore Finale (tte, live id grand_jete_spotlight_finale) round 3 per claude/studio/polish/grand_jete_spotlight_finale.md and the critic card claude/studio/recordings/tte/critic-r2-card.json. Three faults: hide the party cards, Double Team bar and top HUD during this Capstone and dim the field; remove the flat grey box behind Grace at 1.5 to 3.0 s and replace the square pixel dust at 7.5 s with a painted spark; add a travelling rose from her hand to the monster and lift her back foot into the airborne split at the hit. Keep the move 10.0 s on screen. Run python3 -I tools/movebench/tte_test.py and python3 tools/smoke.py, record at 951x648 with tools/polish/record.py grand_jete_spotlight_finale --round 3, score with a separate critic, and attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ttepolish3: round 3 recordings and critic card in claude/studio/recordings/tte/. Critic: every line under 7; the loop stopped on its stop-loss."
+    }
+   ]
   },
   {
    "id": "c-ddlines2",

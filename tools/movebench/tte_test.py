@@ -19,9 +19,9 @@ def check(m, c, extra=''):
 ID = 'move:grand_jete_spotlight_finale'; HIT = 4.2
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-grand-jete-spotlight-finale.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; steps = A['stage']['steps']; T = A['timing']
-ORDER = ['stand', 'b1', 'holda', 'b2', 'holdb', 'b3', 'holdc', 'b4', 'stand2']
-CLIPS = ['grace_tte_stand', 'grace_tte1', 'grace_tte_holda', 'grace_tte2', 'grace_tte_holdb', 'grace_tte3', 'grace_tte_holdc', 'grace_tte4', 'grace_tte_stand']
-COUNTS = {'grace_tte_stand': 19, 'grace_tte1': 22, 'grace_tte_holda': 2, 'grace_tte2': 22, 'grace_tte_holdb': 34, 'grace_tte3': 22, 'grace_tte_holdc': 48, 'grace_tte4': 22}
+ORDER = ['stand', 'b1', 'holda', 'b2', 'holdb', 'b3', 'holdc', 'b4', 'run', 'stand2']
+CLIPS = ['grace_tte_stand', 'grace_tte1', 'grace_tte_holda', 'grace_tte2', 'grace_tte_holdb', 'grace_tte3', 'grace_tte_holdc', 'grace_tte4', 'grace_run', 'grace_tte_stand']
+COUNTS = {'grace_tte_stand': 19, 'grace_tte1': 22, 'grace_tte_holda': 2, 'grace_tte2': 22, 'grace_tte_holdb': 34, 'grace_tte3': 22, 'grace_tte_holdc': 48, 'grace_tte4': 22, 'grace_run': 20}
 
 check('F1 the parts in order with their clips', [p['id'] for p in parts] == ORDER and [p['clip'] for p in parts] == CLIPS, [p['id'] for p in parts])
 check('F1 every part at home, approach stay', T['approach'] == 'stay' and all(p['at'] == 'home' for p in parts))
@@ -46,9 +46,12 @@ hit = [s for s in steps if s.get('at') == HIT]
 check('F4 the hit lands at 4.2 s (punch, shake and the painted burst)', T.get('hits') == [HIT] and any(s.get('do') == 'punch' for s in hit) and any(s.get('do') == 'paint' for s in hit), T.get('hits'))
 check('F4 the applause fanfare is at 6.4 s (no applause sound exists)', [s['at'] for s in steps if s.get('sfx') == 'fanfare'] == [6.4])
 dims = [s for s in steps if s.get('do') == 'dim']
-check('F4 the dim is back to 0 by 9.2 s', any(s.get('amount') == 0 and s['at'] <= 9.2 for s in dims), dims)
+check('F4 the dim runs to 9.8 s and is back to 0 by 10.0 s', any(s.get('amount') == 0 and 9.8 <= s['at'] and s['at'] + s.get('out', 0) <= 10.0 for s in dims), dims)
+check('F4 the takeover hides the party cards and HUD from 0.0 s to 9.8 s', any(s.get('do') == 'takeover' and s['at'] == 0.0 for s in steps) and any(s.get('do') == 'takeover' and s.get('end') is True and s['at'] == 9.8 for s in steps))
+check('F4 the leap is a parabola: up at 3.8 s, back on the ground at 4.2 s', [s.get('py') for s in steps if s.get('do') == 'stepout' and 3.6 <= s['at'] <= 4.2] == [-34, -46, -30, 0])
+check('F4 the return run is the grace_run clip, the stepout comes back to 0 at 9.6 s', any(s.get('do') == 'stepout' and s['at'] == 9.0 and s['px'] == 0 for s in steps))
 rain = [s for s in steps if s.get('do') == 'rain']
-check('F4 the rose rain at 6.4 s, 18 roses over 2.0 s', len(rain) == 1 and rain[0]['at'] == 6.4 and rain[0]['n'] == 18 and rain[0]['dur'] == 2.0, rain)
+check('F4 the rose rain at 6.4 s on Grace, 18 roses over 2.0 s, no gold burst on landing', len(rain) == 1 and rain[0]['at'] == 6.4 and rain[0]['n'] == 18 and rain[0]['dur'] == 2.0 and rain[0].get('on') == 'self' and rain[0].get('nodust') is True, rain)
 spots = [s for s in steps if s.get('asset') == 'grace/srb_spot']
 check('F4 the reused spotlight is on Grace from 0.6 s', any(s['at'] == 0.6 for s in spots), spots)
 objs = A['stage']['objects']
@@ -71,7 +74,7 @@ for k, v in COUNTS.items():
 check('F2 the two props load in the game', all(ok for _, ok in P), P)
 
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-check('F5 index.html loads the eight clips and two props', all(('data/clips/%s.js' % c) in idx for c in COUNTS) and 'data/stage/grace-tte_curtain.js' in idx and 'data/stage/grace-tte_rose.js' in idx)
+check('F5 index.html loads the eight tte clips, the shared run clip and two props', all(('data/clips/%s.js' % c) in idx for c in COUNTS if 'tte' in c) and 'data/clips/grace-run.js' in idx and 'data/stage/grace-tte_curtain.js' in idx and 'data/stage/grace-tte_rose.js' in idx)
 specs = open(os.path.join(ROOT, 'data', 'move-specs.js'), encoding='utf-8').read()
 check('F5 the bundle carries the move', ('"%s"' % ID) in specs)
 print('FAILS: %s' % fails)

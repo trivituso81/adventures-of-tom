@@ -9,9 +9,10 @@ Timeline (10.0 s, from claude/studio/grace-keyframe-brief.md, Grace is lifted fo
   3.4 to 4.2   b2       bridge 2, A to B: the leap, the hit lands on the last picture at 4.2 s
   4.2 to 5.6   holdb    B held (split-leap in the air)
   5.6 to 6.4   b3       bridge 3, B to C: the curtsy (the retry clip)
-  6.4 to 8.2   holdc    C held while the roses rain down and the applause plays
-  8.2 to 9.0   b4       bridge 4, C to standing
-  9.0 to 9.8   stand    standing again while the curtains close and the light comes back up
+  6.4 to 8.2   holdc    C held while the roses rain down on her feet and the applause plays
+  8.2 to 9.0   b4       bridge 4, C to standing (on the monster's side)
+  9.0 to 9.6   run      Grace's own run clip (grace_run), walking back to her spot while the stepout returns her 30 px
+  9.6 to 9.8   stand    standing on her spot while the curtains close and the light comes back up
 The parts add to 9.8 s; the short slow at the hit (0.4 s at half speed) adds 0.2 s on screen, so the move runs 10.0 s on screen (measured 10.02 s by the clock in tools/polish/record.py).
 Game-drawn: the curtain panels (tte_curtain, mirrored) swing in from 0.0 s and close from 9.2 s; the reused srb spotlight (grace/srb_spot) lights her from 0.6 s; the rose rain (grace/tte_rose) falls around her feet 6.4 to 8.4 s with a fanfare for the applause;
 the hit at 4.2 s lands on every monster (the rules give the damage). The frame pictures are the keyframes; the clip speeds fit each picture run to its budget (speed = clip ms / budget ms)."""
@@ -38,9 +39,11 @@ parts = [
  {'id': 'b3', 'clip': 'grace_tte3', 'budget': 0.8, 'at': 'home', 'pad': 0, 'speed': W(917, 800), 'action': 'B to C: bridge 3, the curtsy (the retry clip; its arms lower steadily).'},
  {'id': 'holdc', 'clip': 'grace_tte_holdc', 'budget': 1.8, 'at': 'home', 'pad': 0, 'speed': W(2000, 1800), 'action': 'C held: the curtsy held while the roses rain down and the applause plays (the last picture of bridge 3 held).'},
  {'id': 'b4', 'clip': 'grace_tte4', 'budget': 0.8, 'at': 'home', 'pad': 0, 'speed': W(917, 800), 'action': 'C to standing: bridge 4, she straightens and her arms come down.'},
- {'id': 'stand2', 'clip': 'grace_tte_stand', 'budget': 0.8, 'at': 'home', 'pad': 0, 'speed': W(792, 800), 'action': 'Standing: the gpf-idle picture held while the curtains close.'},
+ {'id': 'run', 'clip': 'grace_run', 'budget': 0.6, 'at': 'home', 'pad': 0, 'speed': W(1667, 600), 'action': 'Her run cycle (the existing grace_run loop) while the stepout carries her back from the monster to her spot.'},
+ {'id': 'stand2', 'clip': 'grace_tte_stand', 'budget': 0.2, 'at': 'home', 'pad': 0, 'speed': W(792, 200), 'action': 'Standing on her spot while the curtains close.'},
 ]
 steps = [
+ {'at': 0.0, 'do': 'takeover', 'bars': 0.12, 'in': 0.5},   # ttepolish3: the party cards, the Double Team bar and the top HUD fade out for the whole Capstone
  {'at': 0.0, 'do': 'dim', 'amount': 0.6, 'in': 0.4},
  {'id': 'curtl', 'at': 0.0, 'do': 'pop', 'asset': CURT, 'on': 'screen_center', 'dx': -200, 'hold': 8.0},
  {'id': 'curtr', 'at': 0.0, 'do': 'pop', 'asset': CURT, 'on': 'screen_center', 'dx': 200, 'flip': True, 'hold': 8.0},
@@ -50,7 +53,7 @@ steps = [
  {'at': 0.6, 'do': 'sfx', 'sfx': 'whoosh'},
  {'at': 1.3, 'do': 'say', 'kind': LINE_KEY},
  {'at': 3.4, 'do': 'sfx', 'sfx': 'whoosh'},
- {'id': 'rain', 'at': 6.4, 'do': 'rain', 'assets': [ROSE], 'n': 18, 'dur': 2.0, 'blend': 'normal'},
+ {'id': 'rain', 'at': 6.4, 'do': 'rain', 'on': 'self', 'assets': [ROSE], 'n': 18, 'dur': 2.0, 'blend': 'normal', 'nodust': True},
  {'at': 6.4, 'do': 'sfx', 'sfx': 'fanfare'},   # no applause sound exists yet: the fanfare stands in until one is made
  {'id': 'hit', 'at': HIT, 'do': 'freeze', 'ms': 110},
  {'at': HIT, 'do': 'foe', 'react': 'squash', 'sy': 0.8, 'sx': 1.08, 'dy': 5, 'dur': 0.45},
@@ -59,7 +62,13 @@ steps = [
  {'at': HIT, 'do': 'shake', 'dur': 0.6, 'amp': 6, 'axis': 'y', 'curve': 'rumble'},
  {'at': HIT, 'do': 'slow', 'rate': 0.5, 'sec': 0.4},
  {'at': HIT, 'do': 'paint', 'fx': 'racket-rings', 'on': 'each_target', 'h': 0.6, 'dur': 0.5, 'tint': GOLD},
- {'at': 9.2, 'do': 'dim', 'amount': 0, 'out': 0.8},
+ {'at': 3.6, 'do': 'stepout', 'px': 12, 'py': -34, 'in': 0.2},   # ttepolish3: the leap is a parabola from the bridge 2 start to the lunge (up 46 px at its top)
+ {'at': 3.8, 'do': 'stepout', 'px': 22, 'py': -46, 'in': 0.2},
+ {'at': 4.0, 'do': 'stepout', 'px': 28, 'py': -30, 'in': 0.2},
+ {'at': 4.2, 'do': 'stepout', 'px': 30, 'py': 0, 'in': 0.15},
+ {'at': 9.0, 'do': 'stepout', 'px': 0, 'py': 0, 'in': 0.6},   # the return to her spot, with the run clip
+ {'at': 9.8, 'do': 'dim', 'amount': 0, 'out': 0.2},
+ {'at': 9.8, 'do': 'takeover', 'end': True, 'out': 0.2},
 ]
 objects = {
  SPOT: {'name': 'the spotlight cone', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 2.0, 'ar': 0.5}, 'entry': 'stage-grace-srb_spot',

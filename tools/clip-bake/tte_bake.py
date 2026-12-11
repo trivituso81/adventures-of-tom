@@ -16,6 +16,7 @@ The spotlight is reused, not baked again: grace/srb_spot (data/stage/grace-srb_s
 Usage (repo root): python3 -I tools/clip-bake/tte_bake.py <work dir>"""
 import sys, os, subprocess, glob, shutil
 import numpy as np
+import cv2
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -23,6 +24,22 @@ KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'grace-stage-performer')
 NORM = os.path.join(ROOT, 'art', 'raw', 'clips')
 TAG = 'ttewire1'
 load = lambda p: np.array(Image.open(p).convert('RGB'))
+
+
+def figure_mask(a):
+    """The figure is coloured (hair, skin, leotard, shoes); the snapped #808080 background is not (tools/polish/tte_prep.py, copied here so the bake does not import the prep)."""
+    ai = a.astype(int)
+    chroma = ai.max(axis=2) - ai.min(axis=2)
+    fg = ((chroma >= 22) | (np.abs(ai.mean(axis=2) - 120) > 45)).astype(np.uint8)
+    return cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
+
+
+def key_still(path):
+    """ttepolish3: a held keyframe on the flat #808080 is keyed to exact magenta outside the figure (with a 4 px margin), so no grey box is baked."""
+    a = load(path); fig = figure_mask(a); keep = cv2.dilate(fig.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    grey = np.abs(a.astype(int) - 128).max(2) <= 10
+    out = a.copy(); out[~keep] = [255, 0, 255]; out[keep & ~fig & grey] = [255, 0, 255]   # the margin keeps only the figure's own pixels
+    return out
 
 
 def decode_bridge(work, n):
@@ -65,7 +82,7 @@ if __name__ == '__main__':
     stand = fr(b[1], 0)
     put(out, 'stand', [stand] * 19)
     put(out, 'b1', [fr(b[1], i) for i in range(22)])
-    put(out, 'holda', [load(f'{KF}/tte-A.png'), load(f'{KF}/tte-Aopen.png')])
+    put(out, 'holda', [key_still(f'{KF}/tte-A.png'), key_still(f'{KF}/tte-Aopen.png')])
     put(out, 'b2', [fr(b[2], i) for i in range(22)])
     put(out, 'holdb', [last(b[2])] * 34)
     put(out, 'b3', [fr(b[3], i) for i in range(22)])

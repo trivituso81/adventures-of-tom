@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:grand_jete_spotlight_finale",
- "rev": 5,
+ "rev": 6,
  "live": {
   "timing": {
    "lift": true,
@@ -135,13 +135,22 @@
      "action": "C to standing: bridge 4, she straightens and her arms come down."
     },
     {
-     "id": "stand2",
-     "clip": "grace_tte_stand",
-     "budget": 0.8,
+     "id": "run",
+     "clip": "grace_run",
+     "budget": 0.6,
      "at": "home",
      "pad": 0,
-     "speed": 0.99,
-     "action": "Standing: the gpf-idle picture held while the curtains close."
+     "speed": 2.7783,
+     "action": "Her run cycle (the existing grace_run loop) while the stepout carries her back from the monster to her spot."
+    },
+    {
+     "id": "stand2",
+     "clip": "grace_tte_stand",
+     "budget": 0.2,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.96,
+     "action": "Standing on her spot while the curtains close."
     }
    ],
    "timing": {
@@ -191,6 +200,12 @@
      }
     },
     "steps": [
+     {
+      "at": 0.0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.5
+     },
      {
       "at": 0.0,
       "do": "dim",
@@ -265,12 +280,14 @@
       "id": "rain",
       "at": 6.4,
       "do": "rain",
+      "on": "self",
       "assets": [
        "grace/tte_rose"
       ],
       "n": 18,
       "dur": 2.0,
-      "blend": "normal"
+      "blend": "normal",
+      "nodust": true
      },
      {
       "at": 6.4,
@@ -330,10 +347,51 @@
       "tint": "#ffe9a8"
      },
      {
-      "at": 9.2,
+      "at": 3.6,
+      "do": "stepout",
+      "px": 12,
+      "py": -34,
+      "in": 0.2
+     },
+     {
+      "at": 3.8,
+      "do": "stepout",
+      "px": 22,
+      "py": -46,
+      "in": 0.2
+     },
+     {
+      "at": 4.0,
+      "do": "stepout",
+      "px": 28,
+      "py": -30,
+      "in": 0.2
+     },
+     {
+      "at": 4.2,
+      "do": "stepout",
+      "px": 30,
+      "py": 0,
+      "in": 0.15
+     },
+     {
+      "at": 9.0,
+      "do": "stepout",
+      "px": 0,
+      "py": 0,
+      "in": 0.6
+     },
+     {
+      "at": 9.8,
       "do": "dim",
       "amount": 0,
-      "out": 0.8
+      "out": 0.2
+     },
+     {
+      "at": 9.8,
+      "do": "takeover",
+      "end": true,
+      "out": 0.2
      }
     ]
    }
@@ -371,6 +429,12 @@
   },
   {
    "rev": 5,
+   "at": "2026-12-11T13:00:00Z",
+   "by": "claude",
+   "what": "ttewire1: Triple-Threat Encore Finale on Tom's keyframe bridges tte1 to tte4 (stills tte-A / tte-Aopen, tte-B and tte-C held), the srb spotlight and the curtain and rose props (ten parts, 10.0 s: stand, bridge 1, A held with the line from 1.3 s, bridge 2 leap with the hit at 4.2 s, B held, bridge 3 curtsy, C held with the rose rain, bridge 4, stand). The old generic body clip is removed; the line is read by the computer voice, no recording."
+  },
+  {
+   "rev": 6,
    "at": "2026-12-11T13:00:00Z",
    "by": "claude",
    "what": "ttewire1: Triple-Threat Encore Finale on Tom's keyframe bridges tte1 to tte4 (stills tte-A / tte-Aopen, tte-B and tte-C held), the srb spotlight and the curtain and rose props (ten parts, 10.0 s: stand, bridge 1, A held with the line from 1.3 s, bridge 2 leap with the hit at 4.2 s, B held, bridge 3 curtsy, C held with the rose rain, bridge 4, stand). The old generic body clip is removed; the line is read by the computer voice, no recording."
