@@ -20529,7 +20529,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then). gracekf1t (12-10 20:31): csp keyframes prepped; three bridges quoted at $0.2752, waiting for Tom's Go on t-cspbridge-go; csp-prop-crunch.png missing from the zip (needed at wiring). gracekf1u (12-10 20:42): three csp bridges made ($0.27), raw, waiting for Tom's look on t-cspbridge-look before Bria; csp-prop-crunch.png still not received. gracekf1v (12-10 20:49): bridges approved; bridge 2 trimmed; Bria quoted $0.188, waits for Tom's Go on t-cspmatte-go; prop asked for through the fal upload panel. gracekf1w (12-10 20:55): bbu (Mystery Blind-Box Unbox, Skill 4, 7.0 s) keyframes prepped free (bbu-A, bbu-Aopen, bbu-B, bbu-prop-holocard, piccheck PASS), three bridges quoted at $0.2592 (worst case $0.4272), nothing spent; waits for Tom's Go on t-bbubridge-go. gracekf1x (12-10 21:05): three bbu bridges made ($0.2767 booked, move total $0.27), raw, waiting for Tom's look on t-bbubridge-look before any Bria quote. gracekf1z (12-10 21:20): Tom approved the raw bridges; Bria matte quoted $0.484, waits on t-bbumatte-go. Trims noted for the bake. csp moved to card c-gracekf3 (build names ran out). gracekf1aa (12-10 22:20): bbu (Mystery Blind-Box Unbox, Skill 4, 7.0 s) matted ($0.49), baked, wired and recorded at 951x648; critic (fresh agent) rounds 2 and 3 scored 0 to 7 per line (only L10 at 7), so it is handed to Tom as is. Waits for Tom's look at BATTLE LAB > SOLO > Grace > Mystery Blind-Box Unbox (t-bbu-look). Ivy line 'Hi guys! Unboxing time!' not recorded (no paid voice run before Tom asks).",
+   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then). gracekf1t (12-10 20:31): csp keyframes prepped; three bridges quoted at $0.2752, waiting for Tom's Go on t-cspbridge-go; csp-prop-crunch.png missing from the zip (needed at wiring). gracekf1u (12-10 20:42): three csp bridges made ($0.27), raw, waiting for Tom's look on t-cspbridge-look before Bria; csp-prop-crunch.png still not received. gracekf1v (12-10 20:49): bridges approved; bridge 2 trimmed; Bria quoted $0.188, waits for Tom's Go on t-cspmatte-go; prop asked for through the fal upload panel. gracekf1w (12-10 20:55): bbu (Mystery Blind-Box Unbox, Skill 4, 7.0 s) keyframes prepped free (bbu-A, bbu-Aopen, bbu-B, bbu-prop-holocard, piccheck PASS), three bridges quoted at $0.2592 (worst case $0.4272), nothing spent; waits for Tom's Go on t-bbubridge-go. gracekf1x (12-10 21:05): three bbu bridges made ($0.2767 booked, move total $0.27), raw, waiting for Tom's look on t-bbubridge-look before any Bria quote. gracekf1z (12-10 21:20): Tom approved the raw bridges; Bria matte quoted $0.484, waits on t-bbumatte-go. Trims noted for the bake. csp moved to card c-gracekf3 (build names ran out). gracekf1aa (12-10 22:20): bbu (Mystery Blind-Box Unbox, Skill 4, 7.0 s) matted ($0.49), baked, wired and recorded at 951x648; critic (fresh agent) rounds 2 and 3 scored 0 to 7 per line (only L10 at 7), so it is handed to Tom as is. Waits for Tom's look at BATTLE LAB > SOLO > Grace > Mystery Blind-Box Unbox (t-bbu-look). Ivy line 'Hi guys! Unboxing time!' not recorded (no paid voice run before Tom asks). bbu FINISHED and locked at gracekf1ad (Tom 12-10 23:16, $0.76); Ivy line waits for the batch.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20811,6 +20811,10 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1aa: bbu matted, baked, wired and recorded; critic rounds 2 and 3 under the bar on 12 of 13 lines; handed to Tom (t-bbu-look)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "bbu signed off by Tom 23:16 (gracekf1ad)."
     }
    ],
    "chat": {
@@ -24073,8 +24077,14 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1ad: Pep and golden card never go to Grace (Tom 22:49)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 23:16: signed off on gracekf1ad (All good). Ivy recording stays queued for the batch."
     }
-   ]
+   ],
+   "answer": "All good",
+   "note": "Move 5 (bbu) is signed off on build gracekf1ad. Keep ElevenLabs Ivy voice recording queued for the full Squishy Collector batch."
   },
   {
    "id": "b-gracekf1aa",
