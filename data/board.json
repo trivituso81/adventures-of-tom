@@ -26658,7 +26658,7 @@
    "id": "c-stdanim3",
    "tag": "stdanim3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
@@ -26705,8 +26705,13 @@
     {
      "d": "2026-12-11",
      "t": "stdanim3 shipped: retakes $0.2944 (requested-length price), Bria $7.304 (26 clips, 52.17 s delivered at $0.14), total $7.598; each Tom Vibe is at $5.57 on the ledger, over the $2 alert."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as stdanim3: Tom's Frequent Flier and Star Baker standard battle clips are matted, baked and wired per Vibe, $7.60 spent"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf6",
@@ -32287,8 +32292,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "58c4c4cb1203743544022dd238d128a8d236136a",
- "synced_at": "2026-12-11T17:45:49+00:00",
+ "synced": "a878e5a8b0bdc9c32884991f2d41f5fab8bb6a5d",
+ "synced_at": "2026-12-11T17:47:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
