@@ -7,7 +7,7 @@
  "slot": "skill2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Bridges 2 and 3 approved by Tom and matted (gracekf1m). Bridge 1 split into 1a idle to A0 and 1b A0 to A, quoted, waiting for Tom's Go. smb-A0 prepped. Not wired.",
+ "status": "Bridges 2 and 3 matted. Bridge 1a made and passes; 1b missed (ball drops from above), stopped, game-drawn reveal fallback chosen by Tom. Nothing wired, no more paid steps needed before the build.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -170,8 +170,8 @@
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-0.9 (release 0.85), hold smb-B and smb-Bopen 0.9-4.1, 4.1-5.0; Ivy line 'Did you guys SEE that?' from 1.6 s for 1.4 s on the smb-B / smb-Bopen mouth swap; smb-prop-mochi drawn by the game from 0.85 s (bounce off the ground 1.0 s, arc to the monster's forehead 1.45 s for the hit, then drop and fade); tests; recording at 951x648; Battle Lab SOLO Grace REEL."
  },
  "spent": {
-  "usd": 0.31,
-  "basis": "3 bridges 0.21 plus 2 mattes 0.10 (ledger claude/studio/fal-spend.json)"
+  "usd": 0.4544,
+  "basis": "3 bridges 0.2208 plus 2 mattes 0.10 (list rate) plus 1a and 1b 0.1472; ledger shows 0.45"
  },
  "release_finding": "Bridge 2: the squishy leaves her hand at source frame 5 (0.21 s), about 0.59 s on screen at the planned 2.3x, not 0.85 s (frame 19). Free fix at the bake, nothing regenerated: cut the clip at the release frame into two parts, frames 0 to 5 played slowed (about 0.6x) over 0.5 to 0.85 s so the release lands at 0.85 s, and frames 5 to 21 as made (about 2.3x, 0.85 to 1.14 s) as the follow-through, the squishy erased from frame 5 on; the smb-B hold then starts at 1.14 s instead of 0.9 s (the line at 1.6 s is unchanged). Tom's QA of the raw clip comes first.",
  "stop_loss": "Bridge 1 missed once, the same way nsp bridge 1 missed twice (the ball enters from above her head and she catches it). The first frame shows no ball and the last frame shows it held, and the model fills the gap with an object entering. Not run a second time. Next: Tom supplies one extra keyframe smb-A0 (Grace standing with the far hand behind her back, the bangle arm down, no squishy visible, same size and spot as the anchor); Claude splits bridge 1 into idle to A0 and A0 to A, quotes it, and waits for Go.",
@@ -256,5 +256,27 @@
   "check": "22 frames each, 768x1344 24 fps, alpha present (about 85 percent of pixels transparent), viewed on magenta: clean edges on hair and hands, no halo, no ground patch; the squishy in bridge 2 is a see-through bubble in the matte and is erased at the bake from frame 5 on anyway",
   "spent_usd": 0.1,
   "spent_basis": "list rate 0.05 per second x 0.92 s, booked as 0.05 each; the run's real bill is on the fal balance and may differ (earlier Studio mattes booked 0.23 each for longer clips)"
- }
+ },
+ "run_split_1": {
+  "at": "2026-12-10 19:30",
+  "tom_go": "19:27 \"go. Run bridges 1a and 1b once each at the $0.1472 quote ... If 1b drops the ball from above again, stop immediately with no second seed and we will use the free game-drawn reveal fallback.\"",
+  "spent_usd": 0.1472,
+  "ledger_usd": 0.14,
+  "1a": {
+   "request_id": "01a26324-1942-7062-82e1-f5f627b121cd",
+   "out": "art/raw/clips/smb-bridge1a-idle-A0-t1.mp4",
+   "delivered": "22 frames, 0.917 s, 768x1344, 24 fps",
+   "verdict": "PASS, trim at bake",
+   "frames": "The far arm moves back and the hand is behind her back by about frame 10 (difference to smb-A0 falls from 0.75 to 0.43 by frame 10, 0.2 at frame 19); frames 11 to 21 hold with small head and hair settling. Eyes open, feet planted, no ball, nothing enters. Moving frames are 0 to about 10, so the bake trims to frames 0 to 11 (0.46 s) and plays them over the 0.0 to 0.2 s window (about 2.3x); the join to the next part is checked for the 0.95 outline overlap with smb-A0 before it is kept."
+  },
+  "1b": {
+   "request_id": "01a26324-1942-7df2-9782-972305e2afc9",
+   "out": "art/raw/clips/smb-bridge1b-A0-A-t1.mp4",
+   "delivered": "22 frames, 0.917 s, 768x1344, 24 fps",
+   "verdict": "MISS, stopped",
+   "frames": "Same miss as before: from frame 5 a purple ball falls into the picture from above her head (frames 5 to 10, drifting down on the left), her far arm swings out from behind her back empty (frames 6 to 8), she catches the ball at shoulder height by frame 10, eyes closed frames 10 to 12, then holds the smb-A pose to frame 21. The ball never comes out of her hand from behind her back. The arm moves out from behind her back, which A0 gave it a place to do, but the model still fills the gap with a ball entering from outside the picture.",
+   "stop_loss": "Stopped as Tom ordered: no second seed, no new prompt. Clip kept as evidence only."
+  }
+ },
+ "bridge1_decision": "Bridge 1 is 1a (video, passes) plus a free game-drawn reveal in place of 1b: the game draws smb-prop-mochi coming out from behind her, rising to the smb-A hold beside her shoulder over 0.2 to 0.5 s, while the body goes from smb-A0 to smb-A on a game-made cut-over (no new video). Exact way to join A0 to A (a dash or flash cover, or a hold on smb-A0 then a quick swap) is decided when the move file is written, checked against the 0.95 outline overlap rule, nothing paid."
 }

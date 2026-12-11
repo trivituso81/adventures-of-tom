@@ -985,6 +985,22 @@
    "what": "bridge nsp3b B1 to C t2",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T03:29Z",
+   "move": "sparkle_gel_mochi_bounce",
+   "usd": 0.07,
+   "what": "bridge smb1a idle to A0, seed 1, one pass (req 01a26324-1942-7062-82e1-f5f627b121cd)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T03:29Z",
+   "move": "sparkle_gel_mochi_bounce",
+   "usd": 0.07,
+   "what": "bridge smb1b A0 to A, seed 1, one pass (req 01a26324-1942-7df2-9782-972305e2afc9)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

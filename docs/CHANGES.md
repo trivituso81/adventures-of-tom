@@ -1,3 +1,7 @@
+## gracekf1n (2026-12-10): Grace's Sparkle-Gel Mochi Bounce, bridge 1a made and passes, 1b missed (ball drops from above), game-drawn reveal chosen (nothing wired)
+
+Card c-gracekf1. Tom (19:27): "go. Run bridges 1a and 1b once each at the $0.1472 quote ... If 1b drops the ball from above again, stop immediately with no second seed and we will use the free game-drawn reveal fallback." One request each (H3 Max, 768P, seed 1, expansion off, 0.92 s, first and last frame locked). 1a (idle to smb-A0): the far hand goes behind her back by about frame 10, eyes open, feet planted, nothing enters; passes, trimmed to frames 0 to 11 at the bake. 1b (smb-A0 to smb-A): a purple ball falls in from above her head at frames 5 to 10 and she catches it, the same miss as bridge 1 and NeeDoh bridge 1; stopped, no second seed. Bridge 1 is now 1a plus a game-drawn reveal of the squishy. Spend $0.1472 (move total about $0.45). Contact sheet `art/raw/clips/smb-bridges-1ab-t1-sheet.jpg`. No game file changed, so the full game test was skipped.
+
 ## gracekf1m (2026-12-10): Grace's NeeDoh Stretch Pass, bridge 3b try 2 made, missed the same way (stopped)
 
 Card c-gracekf1. Tom (19:27): "Go." One H3 Max request ($0.0736, $0.8096 for the move). Both hands go over her face and mouth in frames 4 to 9 (try 1: one hand). Stopped by the two-misses rule; plan is a middle keyframe nsp-B2. Files `art/raw/clips/nsp-bridge3b-B1-C-t2.mp4`, `nsp-bridge3b-t2-sheet.jpg`; tries in `claude/studio/nsp-tries.md`. No Bria, nothing wired.
