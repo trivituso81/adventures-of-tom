@@ -1,3 +1,7 @@
+## gracekf1p (2026-12-10): Grace's Sparkle-Gel Mochi Bounce, bridge 1a approved, trimmed, Bria matte quoted (nothing paid, nothing wired)
+
+Card c-gracekf1. Tom (19:34): "1a OK. Drop 1b with no retry and use the free game-drawn reveal fallback for 0.2 to 0.5 s (keeping the 0.95 outline-overlap rule) plus your 0 to 11 frame trim on 1a at bake. Quote the Bria matte for 1a and wait for my go." 1a cut to frames 0 to 11 (`art/raw/clips/smb-bridge1a-idle-A0-t1-trim12.mp4`, free). Outline overlap: 1a end vs smb-A0 0.96 (meets 0.95), smb-A0 vs smb-A 0.86 so that change is hidden behind a flash cover. Matte quote for 1a: about $0.025 at the listed $0.05 per second for 0.5 s, worst case $0.046; not run. No game file changed, so the full game test was skipped.
+
 ## board-deedeebrief (2026-12-10): a ready prompt for Deedee's keyframe brief
 
 New Claude card c-deedeebrief1 (Opus 5.5, high) with the full prompt to make Deedee's keyframe brief and grey anchor the same way as Rose's (rosebrief1). Tom (19:31): "now make a prompt so i can do this process for deedee". Board only; no game file changed, nothing spent.

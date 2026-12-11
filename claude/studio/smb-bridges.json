@@ -278,5 +278,18 @@
    "stop_loss": "Stopped as Tom ordered: no second seed, no new prompt. Clip kept as evidence only."
   }
  },
- "bridge1_decision": "Bridge 1 is 1a (video, passes) plus a free game-drawn reveal in place of 1b: the game draws smb-prop-mochi coming out from behind her, rising to the smb-A hold beside her shoulder over 0.2 to 0.5 s, while the body goes from smb-A0 to smb-A on a game-made cut-over (no new video). Exact way to join A0 to A (a dash or flash cover, or a hold on smb-A0 then a quick swap) is decided when the move file is written, checked against the 0.95 outline overlap rule, nothing paid."
+ "bridge1_decision": "Tom 19:34: 1b dropped, no retry. Bridge 1 = 1a trimmed to frames 0 to 11 (art/raw/clips/smb-bridge1a-idle-A0-t1-trim12.mp4, 12 frames, 0.5 s, cut free from the raw clip, near-lossless) played over 0.0 to 0.2 s, then the game-drawn reveal over 0.2 to 0.5 s. Outline overlap (silhouette IoU on 720x1280): 1a frames 10 to 21 vs smb-A0 0.96 (rule 0.95 met, so 1a joins A0 with no cover); idle vs A0 0.97; smb-A0 vs smb-A 0.86 (below 0.95), so the A0 to A body change is hidden behind a flash cover at about 0.35 s and is never shown as a jump cut. The squishy is drawn by the game (smb-prop-mochi) coming out from behind her and rising to beside her shoulder from 0.2 to 0.5 s.",
+ "tom_19_34": "1a OK. Drop 1b with no retry and use the free game-drawn reveal fallback for 0.2 to 0.5 s (keeping the 0.95 outline-overlap rule) plus your 0 to 11 frame trim on 1a at bake. Quote the Bria matte for 1a and wait for my go.",
+ "quote_matte_1a": {
+  "at": "2026-12-10 19:36",
+  "endpoint": "bria/video/background-removal/v3",
+  "settings": "Transparent, webm_vp9, whole input clip, auto_zoom off, no audio (as for bridges 2 and 3)",
+  "input": "art/raw/clips/smb-bridge1a-idle-A0-t1-trim12.mp4 (frames 0 to 11 of the raw 1a, 0.5 s)",
+  "list_rate_usd_per_s": 0.05,
+  "estimate_usd": 0.025,
+  "worst_case_usd": 0.046,
+  "worst_case_basis": "if billed on the whole 0.917 s raw clip instead of the 0.5 s trimmed one; the two matte runs of bridges 2 and 3 were booked at the list rate for 0.92 s each (0.05)",
+  "note": "fal's estimate tool does not cover this endpoint; the figure is the listed rate times the length. Not run, waits for Tom's Go.",
+  "move_total_after_usd": 0.475
+ }
 }

@@ -20512,7 +20512,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): all paid steps done ($0.45). Bridges 2 and 3 matted and approved; bridge 1a passes (trim to frames 0 to 11); 1b missed, so the squishy reveal is game-drawn. Next, free: matte 1a (Tom approves 1a first; priced then, about $0.05), bake bridges 1a, 2 (cut at release frame 5, wind-up slowed so the release lands at 0.85 s, squishy erased from frame 5 on) and 3; bake smb-prop-mochi; write the move file in data/moves/ with the A0 to A cover and the release, hand and fly steps; wire Battle 3 on the 5.0 s timeline; tests; record at 951x648; Battle Lab SOLO Grace REEL. Rest of this card: nsp: 3a approved. 3b try 2 missed the same way as try 1 (both hands over her face, frames 4 to 9), stopped. Waiting for Tom: nsp-B2.png (hands halfway out and open below her chin, no ball, eyes up) to split 3b into B1 to B2 and B2 to C ($0.1472 for 2 clips), or another plan. Bria only after 3b passes. Spent $0.8096 on nsp.",
+   "next": "smb (Sparkle-Gel Mochi Bounce): waits for Tom's Go on the 1a Bria matte (about $0.025, worst case $0.046; art/raw/clips/smb-bridge1a-idle-A0-t1-trim12.mp4). Then, free: bake 1a, 2 (cut at release frame 5, wind-up slowed so the release lands at 0.85 s, squishy erased from frame 5 on) and 3; bake smb-prop-mochi; write the move file in data/moves/ (game-drawn reveal 0.2 to 0.5 s, flash cover at about 0.35 s for the A0 to A change, release, hand and fly steps); wire Battle 3 on the 5.0 s timeline; tests; record at 951x648; Battle Lab SOLO Grace REEL. Rest of this card: nsp: 3a approved. 3b try 2 missed the same way as try 1 (both hands over her face, frames 4 to 9), stopped. Waiting for Tom: nsp-B2.png (hands halfway out and open below her chin, no ball, eyes up) to split 3b into B1 to B2 and B2 to C ($0.1472 for 2 clips), or another plan. Bria only after 3b passes. Spent $0.8096 on nsp.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20690,6 +20690,14 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1o: Bao-Bun Squishy Pop finished and locked at gracekf1k; card c-dmgnum1 added (docs only)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1p: Tom 19:34 \"1a OK. Drop 1b with no retry and use the free game-drawn reveal fallback ... Quote the Bria matte for 1a and wait for my go.\" 1a trimmed to frames 0 to 11 (free). Overlap 1a vs A0 0.96 (ok), A0 vs A 0.86 so a flash hides that change. Matte quote about $0.025 (worst case $0.046), not run, waits for Tom's Go."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1p: Grace's Sparkle-Gel Mochi Bounce, bridge 1a approved and trimmed, Bria matte quoted (nothing paid, nothing wired)"
     }
    ],
    "chat": {
