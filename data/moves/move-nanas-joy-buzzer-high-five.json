@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:nanas_joy_buzzer_high_five",
- "rev": 1,
+ "rev": 5,
  "live": {
   "body": {
    "motion": "strike"
@@ -22,10 +22,10 @@
     {
      "id": "b1a",
      "clip": "rose_njb_b1a",
-     "budget": 0.25,
+     "budget": 0.28,
      "at": "target",
      "pad": 0,
-     "speed": 2.0,
+     "speed": 1.7857,
      "first": "hero",
      "marks": {
       "start": {
@@ -37,19 +37,19 @@
     {
      "id": "b1b",
      "clip": "rose_njb_b1b",
-     "budget": 0.25,
+     "budget": 0.28,
      "at": "target",
      "pad": 0,
-     "speed": 3.168,
+     "speed": 2.8286,
      "action": "Mid1 to A: the arm comes round from behind her back and lifts the small silver buzzer to chest height in both hands, knees bent a little (bridge njb1b, pictures 0 to 18)."
     },
     {
      "id": "holda1",
      "clip": "rose_njb_holda",
-     "budget": 0.55,
+     "budget": 0.49,
      "at": "target",
      "pad": 0,
-     "speed": 0.9855,
+     "speed": 1.1061,
      "action": "A held: the buzzer in both hands (bridge njb1b, picture 18 held)."
     },
     {
@@ -64,10 +64,10 @@
     {
      "id": "holdb",
      "clip": "rose_njb_holdb",
-     "budget": 0.15,
+     "budget": 0.58,
      "at": "target",
      "pad": 0,
-     "speed": 1.1133,
+     "speed": 0.2879,
      "marks": {
       "hit": {
        "f": 0
@@ -89,20 +89,20 @@
     {
      "id": "holda2",
      "clip": "rose_njb_holda",
-     "budget": 1.2,
+     "budget": 0.71,
      "at": "target",
      "pad": 0,
-     "speed": 0.4517,
+     "speed": 0.7634,
      "reuse": "holda1",
      "action": "A held again."
     },
     {
      "id": "b1brev",
      "clip": "rose_njb_b1b",
-     "budget": 0.25,
+     "budget": 0.28,
      "at": "target",
      "pad": 0,
-     "speed": 3.168,
+     "speed": 2.8286,
      "reuse": "b1b",
      "reverse": true,
      "action": "A back to mid1: bridge 1b backward, the buzzer goes round behind her back."
@@ -110,10 +110,10 @@
     {
      "id": "b1arev",
      "clip": "rose_njb_b1a",
-     "budget": 0.25,
+     "budget": 0.28,
      "at": "target",
      "pad": 0,
-     "speed": 2.0,
+     "speed": 1.7857,
      "reuse": "b1a",
      "reverse": true,
      "action": "Mid1 to standing: bridge 1a backward."
@@ -131,13 +131,23 @@
     ]
    },
    "stage": {
+    "anchors": {
+     "palm": [
+      26,
+      55
+     ],
+     "buzzer": [
+      16,
+      45
+     ]
+    },
     "objects": {
      "rose/njb_zap": {
       "name": "the zap burst",
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.6,
+       "h": 1.0,
        "ar": 0.981
       },
       "entry": "stage-rose-njb_zap",
@@ -145,6 +155,69 @@
      }
     },
     "steps": [
+     {
+      "at": 0.73,
+      "do": "sway",
+      "kind": "bob",
+      "dur": 0.28,
+      "amp": 1.0,
+      "hz": 3,
+      "in": 0.05,
+      "out": 0.05
+     },
+     {
+      "at": 0.8,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "buzzer",
+      "hold": 0.14,
+      "fade": 0.05,
+      "scale": 0.2,
+      "grow": [
+       0.6,
+       1.0
+      ],
+      "blend": "add"
+     },
+     {
+      "at": 1.01,
+      "do": "sway",
+      "kind": "bob",
+      "dur": 0.49,
+      "amp": 1.3,
+      "hz": 2.4,
+      "in": 0.08,
+      "out": 0.08
+     },
+     {
+      "at": 1.12,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "buzzer",
+      "hold": 0.16,
+      "fade": 0.08,
+      "scale": 0.26,
+      "grow": [
+       0.5,
+       1.0
+      ],
+      "blend": "add",
+      "flip": true
+     },
+     {
+      "at": 1.38,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "buzzer",
+      "hold": 0.1,
+      "fade": 0.05,
+      "scale": 0.22,
+      "grow": [
+       0.6,
+       1.0
+      ],
+      "blend": "add"
+     },
      {
       "at": "holdb.hit",
       "do": "freeze",
@@ -160,7 +233,10 @@
       "at": "holdb.hit",
       "do": "foe",
       "react": "squash",
-      "for_hit": 1
+      "sy": 0.9,
+      "sx": 1.05,
+      "dy": 4,
+      "dur": 0.14
      },
      {
       "at": "holdb.hit",
@@ -170,16 +246,70 @@
      },
      {
       "at": "holdb.hit",
+      "do": "sway",
+      "kind": "bob",
+      "dur": 0.58,
+      "amp": 0.7,
+      "hz": 3,
+      "in": 0.05,
+      "out": 0.1
+     },
+     {
+      "at": "holdb.hit",
       "do": "pop",
       "asset": "rose/njb_zap",
-      "on": "target",
-      "hold": 0.35,
-      "fade": 0.15,
+      "on": "palm",
+      "dx": 0,
+      "dy": 0,
+      "hold": 0.5,
+      "fade": 0.05,
       "scale": "target",
       "grow": [
-       0.55,
+       0.45,
        1.0
-      ]
+      ],
+      "flip": false
+     },
+     {
+      "at": 1.86,
+      "do": "words",
+      "text": "BZZZT!",
+      "where": "palm",
+      "dx": -4,
+      "dy": -78,
+      "size": 2.4,
+      "style": "story",
+      "hold": 0.56,
+      "color": "#fff35a"
+     },
+     {
+      "at": 1.97,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "palm",
+      "dx": 4,
+      "dy": -4,
+      "hold": 0.12000000000000001,
+      "fade": 0.05,
+      "scale": "target",
+      "grow": [
+       0.75,
+       1.0
+      ],
+      "flip": true
+     },
+     {
+      "at": 1.99,
+      "do": "foe",
+      "react": "buzz",
+      "px": 5,
+      "hz": 28,
+      "dur": 0.44
+     },
+     {
+      "at": 1.99,
+      "do": "sfx",
+      "sfx": "charge"
      },
      {
       "at": 2.0,
@@ -188,12 +318,84 @@
       "from": "target",
       "to": "carrier",
       "dur": 0.9,
-      "arc": 120,
-      "grow": [
-       0.22,
-       0.22
-      ],
+      "arc": 150,
+      "scale": 0.6,
       "if_carrier": true
+     },
+     {
+      "at": 2.07,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "palm",
+      "dx": -4,
+      "dy": 3,
+      "hold": 0.12000000000000001,
+      "fade": 0.05,
+      "scale": "target",
+      "grow": [
+       0.75,
+       1.0
+      ],
+      "flip": false
+     },
+     {
+      "at": 2.17,
+      "do": "sfx",
+      "sfx": "charge"
+     },
+     {
+      "at": 2.17,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "palm",
+      "dx": 3,
+      "dy": 4,
+      "hold": 0.12000000000000001,
+      "fade": 0.05,
+      "scale": "target",
+      "grow": [
+       0.75,
+       1.0
+      ],
+      "flip": true
+     },
+     {
+      "at": 2.27,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "palm",
+      "dx": -3,
+      "dy": -3,
+      "hold": 0.12000000000000001,
+      "fade": 0.05,
+      "scale": "target",
+      "grow": [
+       0.75,
+       1.0
+      ],
+      "flip": false
+     },
+     {
+      "at": 2.37,
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "palm",
+      "dx": 2,
+      "dy": 2,
+      "hold": 0.12000000000000001,
+      "fade": 0.05,
+      "scale": "target",
+      "grow": [
+       0.75,
+       1.0
+      ],
+      "flip": true
+     },
+     {
+      "at": 2.43,
+      "do": "foe",
+      "react": "knock",
+      "px": 14
      },
      {
       "at": 2.9,
@@ -224,6 +426,30 @@
    "at": "2026-12-11T18:30:00Z",
    "by": "claude",
    "what": "rosekf7e (Tom 12-11 09:56): Nana's Joy-Buzzer High-Five on Tom's keyframes: run in 0.45 s, bridge 1a and 1b (the buzzer comes up from behind her back), A held, a clean cut into bridge 2b and the high five at 1.85 s with hit stop, shake, squash and the zap burst, 2b backward and a cut to A, the stolen buff arcs to the one who got it, A held, 1b and 1a backward, run home 0.4 s, standing hold to 5.0 s; 9 parts. Bridge 2a was dropped. The lines Up top! and Gotcha! are held."
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf7f (free Stage FX pass, Tom 10:31): the zap at her palm, 2.2x, a 0.58 s flicker with BZZZT!, a longer shock hold, a monster buzz then recoil, bob on the holds, a glint on the buzzer; the move stays 5.000 s. Before that rosekf7e (Tom 12-11 09:56): Nana's Joy-Buzzer High-Five on Tom's keyframes: run in 0.45 s, bridge 1a and 1b (the buzzer comes up from behind her back), A held, a clean cut into bridge 2b and the high five at 1.85 s with hit stop, shake, squash and the zap burst, 2b backward and a cut to A, the stolen buff arcs to the one who got it, A held, 1b and 1a backward, run home 0.4 s, standing hold to 5.0 s; 9 parts. Bridge 2a was dropped. The lines Up top! and Gotcha! are held."
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf7f (free Stage FX pass, Tom 10:31): the zap at her palm, 2.2x, a 0.58 s flicker with BZZZT!, a longer shock hold, a monster buzz then recoil, bob on the holds, a glint on the buzzer; the move stays 5.000 s. Before that rosekf7e (Tom 12-11 09:56): Nana's Joy-Buzzer High-Five on Tom's keyframes: run in 0.45 s, bridge 1a and 1b (the buzzer comes up from behind her back), A held, a clean cut into bridge 2b and the high five at 1.85 s with hit stop, shake, squash and the zap burst, 2b backward and a cut to A, the stolen buff arcs to the one who got it, A held, 1b and 1a backward, run home 0.4 s, standing hold to 5.0 s; 9 parts. Bridge 2a was dropped. The lines Up top! and Gotcha! are held."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf7f (free Stage FX pass, Tom 10:31): the zap at her palm, 2.2x, a 0.58 s flicker with BZZZT!, a longer shock hold, a monster buzz then recoil, bob on the holds, a glint on the buzzer; the move stays 5.000 s. Before that rosekf7e (Tom 12-11 09:56): Nana's Joy-Buzzer High-Five on Tom's keyframes: run in 0.45 s, bridge 1a and 1b (the buzzer comes up from behind her back), A held, a clean cut into bridge 2b and the high five at 1.85 s with hit stop, shake, squash and the zap burst, 2b backward and a cut to A, the stolen buff arcs to the one who got it, A held, 1b and 1a backward, run home 0.4 s, standing hold to 5.0 s; 9 parts. Bridge 2a was dropped. The lines Up top! and Gotcha! are held."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf7f (free Stage FX pass, Tom 10:31): the zap at her palm, 2.2x, a 0.58 s flicker with BZZZT!, a longer shock hold, a monster buzz then recoil, bob on the holds, a glint on the buzzer; the move stays 5.000 s. Before that rosekf7e (Tom 12-11 09:56): Nana's Joy-Buzzer High-Five on Tom's keyframes: run in 0.45 s, bridge 1a and 1b (the buzzer comes up from behind her back), A held, a clean cut into bridge 2b and the high five at 1.85 s with hit stop, shake, squash and the zap burst, 2b backward and a cut to A, the stolen buff arcs to the one who got it, A held, 1b and 1a backward, run home 0.4 s, standing hold to 5.0 s; 9 parts. Bridge 2a was dropped. The lines Up top! and Gotcha! are held."
   }
  ]
 }

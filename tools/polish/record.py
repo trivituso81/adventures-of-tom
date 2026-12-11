@@ -67,6 +67,9 @@ START = """([move,foes,party,spec,later])=>{
   b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null,loadouts:lo,keepLoadout:[owner]},b3LabFirstOpt({move})));
   if(window.__GUARD) { for(const f of B3.F.foes) if(!f.ko&&!f.st.guard_stance) b3AddStatus(B3.F,f,'guard_stance',{n:3}); window.__gb=[]; const ob=window.b3gBeat; window.b3gBeat=function(b){ if(b&&/status/.test(b.t)) window.__gb.push([b.t,b.tgt,b.id,+B3P.t.toFixed(2)]); return ob.apply(this,arguments); }; if(typeof b3ViewSync==='function') b3ViewSync(); }   // rosekf10: KC_GUARD=1 puts Guard Stance on every monster first (the strip beat of a move that drops it)
   if(window.__PEP) for(const [id,n] of Object.entries(window.__PEP)) { const u=B3.F.party.find(x=>x.id===id); if(u) { u.pep=n; if(B3.view.u[u.key]) B3.view.u[u.key].pep=n; } }   // bbu3: KC_PEP="grace:3,tom:0,rose:0,deedee:0" sets each one's Pep before the cast (a tie test)
+  if(window.__FOEBUFF&&typeof b3PlayMove==='function'&&!window.__pmw) { window.__pmw=1; const op=b3PlayMove; window.b3PlayMove=function(beats){ try { P.err.push('beats '+(beats||[]).filter(b=>b.t==='status'||b.t==='statusEnd').map(b=>b.t+':'+b.g+':'+b.tgt+':'+b.id).join(',')); } catch(e) {} return op.apply(this,arguments); }; }
+  if(window.__FOEBUFF&&typeof b3gPlay==='function'&&!window.__gpw) { window.__gpw=1; const og=b3gPlay; window.b3gPlay=function(SR,env){ try { P.err.push('held '+((env&&env.held)||[]).map(b=>b.t+':'+b.tgt+':'+b.id).join(',')); } catch(e) {} return og.apply(this,arguments); }; }
+  if(window.__FOEBUFF) { for(const f of B3.F.foes) { b3AddStatus(B3.F,f,window.__FOEBUFF,{src:f,n:2}); } P.err.push('foebuff '+B3.F.foes.map(f=>Object.keys(f.st).join('+')).join(',')); try { if(typeof b3Render==='function') b3Render(); } catch(e) {} }   // njbfx1: KC_FOEBUFF=bd_crit gives every monster that buff before the move (Nana's Joy-Buzzer steals one for a random family member)
   return {owner};
 }"""
 FACTS = """()=>{ const P=window.__pol,r=(B3G.run&&B3G.run.id===window.__pol.move)?B3G.run:(window.__pol.lastRun||B3G.run),cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
@@ -97,6 +100,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
     cdp.on('Page.screencastFrame', on_frame)
     if os.environ.get('KC_GUARD'): await pg.evaluate('()=>{window.__GUARD=true}')
     if os.environ.get('KC_PEP'): await pg.evaluate('(q)=>{window.__PEP=Object.fromEntries(q.split(",").map(x=>{const [a,b]=x.split(":");return [a,+b];}))}', os.environ['KC_PEP'])
+    if os.environ.get('KC_FOEBUFF'): await pg.evaluate('(q)=>{window.__FOEBUFF=q}', os.environ['KC_FOEBUFF'])
     if os.environ.get('KC_QUIRKS'): await pg.evaluate('(q)=>{window.__QUIRKS=q}', os.environ['KC_QUIRKS'].split(','))
     st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec, bool(later)])
     if st.get('error'): await ctx.close(); return {'error': st['error']}
@@ -167,7 +171,7 @@ def beat_marks(F, beats):
     return marks
 
 def build(cap, tag, out, beats, step, animatic, log):
-    F = cap['facts']; run = F['run']; tr = F['tr']; frames = cap['frames']; res = {'tag': tag, 'errors': cap['errs'][:6]}
+    F = cap['facts']; run = F['run']; tr = F['tr']; frames = cap['frames']; res = {'tag': tag, 'errors': cap['errs'][:6], 'perr': F.get('perr'), 'st': F.get('statuses')}
     if not run or run.get('end') is None or not frames:
         res['played'] = False; return res
     t0 = run['t0']; B_ = F.get('banner'); lead = (float(B_.get('dur', 1.5)) if isinstance(B_, dict) else 1.5) if B_ else 0.25; tail = .45   # fix-capbanner-look: lead is the Capstone banner's own length (1.5 s)

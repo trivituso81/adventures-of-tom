@@ -40,7 +40,7 @@ t = sum(p['dur'] + p['pad'] for p in P['parts']) + T['approachSec'] + T['returnS
 check('N1 the parts, the run in and home and the hold add to 5.000 s (is %.3f)' % t, abs(t - 5.0) <= .04, t)
 for p in parts:
     pp = [q for q in P['parts'] if q['id'] == p['id']][0]
-    check('N1 %s at %.2fx, within 0.25 to 4, shows %.0f pictures a second' % (p['id'], p['speed'], pp['pps']), .25 <= p['speed'] <= 4.01 and (pp['pps'] >= 8 or p['clip'] == 'rose_njb_holda'), (p['speed'], pp['pps']))
+    check('N1 %s at %.2fx, within 0.25 to 4, shows %.0f pictures a second' % (p['id'], p['speed'], pp['pps']), .25 <= p['speed'] <= 4.01 and (pp['pps'] >= 8 or p['clip'] in ('rose_njb_holda', 'rose_njb_holdb')), (p['speed'], pp['pps']))
     check('N1 %s lasts its planned %.2f s (is %.3f)' % (p['id'], p['budget'] + p.get('pad', 0), pp['dur'] + pp['pad']), abs((pp['dur'] + pp['pad']) - (p['budget'] + p.get('pad', 0))) <= .04, pp)
 check('N3 the five clips are loaded in the game and the zap prop has its picture and object', ok_clips and has_prop and 'rose/njb_zap' in objs and os.path.exists(os.path.join(ROOT, 'art', 'stage', 'rose-njb_zap.webp')))
 hits = sorted(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'); print('hits', hits)
@@ -50,6 +50,11 @@ near = lambda do, at, sfx=None: any(d == do and (sfx is None or sf == sfx) and a
 check('N2 at 1.85 s: freeze, ding, squash, shake and the zap burst', all(near(x, 1.85) for x in ('freeze', 'foe', 'shake', 'pop')) and near('sfx', 1.85, 'ding'), SS)
 check('N2 the stolen buff flies at 2.0 s and the status shows at 2.9 s (a carrier is needed: the monster in the golden fight may hold no buff)', near('status', 2.9) and (near('fly', 2.0) or not any(d == 'fly' for d, _, _ in SS)), SS)
 check('N2 no fault in the play', not g.get('faults'), g.get('faults'))
+pops = [x for x in steps if x.get('do') == 'pop' and x.get('on') == 'palm']
+check('N6 the zap burst: six flicker pops at the palm over 0.58 s from the hit, each pop flipped or nudged', len(pops) == 6 and abs(max(x['at'] if isinstance(x['at'], (int, float)) else 1.85 for x in pops) + .1 - 1.85 - .62) <= .1 and objs['rose/njb_zap']['size']['h'] >= 1.0 and spec['live']['assembly']['stage']['anchors']['palm'])
+check('N6 the shock hold is 0.55 to 0.60 s and the move is still 5.000 s', .55 <= [p for p in parts if p['id'] == 'holdb'][0]['budget'] <= .6)
+check('N6 BZZZT! callout, a buzz then a knock on the monster, bob on the holds, a glint on the buzzer', any(x.get('do') == 'words' and x.get('text') == 'BZZZT!' for x in steps) and any(x.get('react') == 'buzz' for x in steps) and any(x.get('react') == 'knock' for x in steps)
+      and sum(1 for x in steps if x.get('do') == 'sway') >= 3 and any(x.get('on') == 'buzzer' for x in steps))
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
 check('N4 the lines are held: no say step, no lipsync part, neither line in data/lines.js', not any(s['do'] == 'say' for s in steps) and not any('lipsync' in p for p in parts) and 'Up top!' not in lines and 'Gotcha!' not in lines)
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()

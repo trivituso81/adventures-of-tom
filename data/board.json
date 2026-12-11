@@ -27483,7 +27483,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "njb wired at 5.0 s from 3 passed bridges ($0.74 total). Waits on Tom's watch t-njb-watch: recordings in claude/studio/njb-fight-*.mp4. Critic round 1 scored it low (see claude/studio/polish/nanas_joy_buzzer_high_five.md). Lines held.",
+   "next": "Free Stage FX pass shipped (rosekf7f, $0 spent). Waits on Tom's watch t-njb-watch2: claude/studio/njb-fight-big-buff-951x648.mp4 and njb-fight-trio-buff-951x648.mp4. Critic round 2 still under the bar on most lines (polish log); stop-loss on L1, L3, L4, L5, L6, L8, L11, L12. Lines held.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for njb attached.\""
@@ -27520,9 +27520,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf7e: Bria on 1a, 1b, 2b and the zap prop ($0.1554 booked), baked, wired njb at 5.0 s per Tom's timeline, njb test and smoke pass, recorded at 951x648; critic round 1 low. Lines held."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf7f: free Stage FX pass per Tom 10:31 (zap at palm 2.2x with 0.58 s flicker, BZZZT!, monster buzz then recoil, shock hold 0.58 s funded from the post-hit A hold, bob on holds, glint on the buzzer, stolen buff arc now plays). Engine: foe react buzz, a hit's stolen buff held for the status step. njb test passes; critic round 2 low, stop-loss. $0.00 spent."
     }
    ],
-   "after": "t-njb-watch",
+   "after": "t-njb-watch2",
    "prompt": {
     "what": "Runs Rose's two paid Nana's Joy-Buzzer High-Five bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -29460,23 +29464,28 @@
   {
    "id": "t-njb-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "title": "Joy-Buzzer: watch the wired move",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf7"
-   ],
+   "blocks": [],
    "next": "Open claude/studio/njb-fight-big-951x648.mp4 and njb-fight-trio-951x648.mp4. Tap All good or Something is wrong and name what to change. This unblocks c-rosekf7. Nothing is spent without your GO.",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Added by rosekf7e (card c-rosekf7)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat by Tom (see note). Closed by rosekf7f."
     }
-   ]
+   ],
+   "note": "Tom 12-11 10:31: character cutouts and the Bridge 2b lunge snap are clean; Stage FX need a free polish pass (zap at palm and bigger, longer shock, BZZZT, fewer static holds, glint on buzzer, buff arc visible).",
+   "done": "2026-12-11",
+   "answer": "Cutouts and lunge clean; free Stage FX pass wanted"
   },
   {
    "id": "c-note-njb-qa2",
@@ -30225,6 +30234,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-njb-watch2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Joy-Buzzer: watch the Stage FX pass",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf7"
+   ],
+   "next": "Open claude/studio/njb-fight-big-buff-951x648.mp4 and njb-fight-trio-buff-951x648.mp4 (the monster holds a buff, so the stolen-buff arc shows). Tap All good or Something is wrong and name what to change. This unblocks c-rosekf7. Nothing is spent without your GO.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf7f (card c-rosekf7)."
+    }
+   ]
   }
  ],
  "sessions": [

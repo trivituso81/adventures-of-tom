@@ -130,6 +130,136 @@
      "fix": "Add a 2-3 frame freeze and a stronger camera shake at the zap and let the 37 pop in with a scale punch."
     }
    ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-11 10:57",
+   "changed": "free Stage FX pass (rosekf7f)",
+   "saw": "Rose runs across the field in a lavender outfit, changes to a blue SILLY shirt and holds her hand to a big gold coin the fish monster holds, the monster is zapped with a BZZZT burst and 37, flings its arms and lure up, then Rose in the lavender outfit runs back and stands by Tom. Poses: running lavender; standing blue-shirt; hand-on-coin reach; arm-out wave; running back.",
+   "scores": {
+    "L1": 5,
+    "L2": 5,
+    "L3": 4,
+    "L4": 0,
+    "L5": 3,
+    "L6": 5,
+    "L7": 4,
+    "L8": 6,
+    "L9": 5,
+    "L10": 7,
+    "L11": 6,
+    "L12": 4,
+    "L13": 5
+   },
+   "lowest": 0,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L3, L4, L5, L6, L8, L11, L12 under the bar two rounds running with no gain (L1 5 then 5, L3 4 then 4, L4 0 then 0, L5 4 then 3, L6 5 then 5, L8 6 then 6, L11 6 then 6, L12 6 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.29,
+     "why": "With sound off a stranger sees a girl run to a fish monster, touch its coin, and the monster gets zapped; BZZZT and 37 help, but the buzzer-high-five idea (a hidden buzzer in a handshake) is not shown: the coin is just touched and the zap comes 1 s later with no visible buzzer.",
+     "fix": "Show Rose holding a visible buzzer in her palm and slapping it onto the coin at the contact, so the zap reads as caused by the high five."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-sharp-8.jpg",
+     "second": 2.29,
+     "why": "Setup (reach to coin at 1.0 s) and payoff (burst and BZZZT at 2.07 to 2.29 s) exist, but the burst lands 1 s after contact with Rose standing still in between, and after the monster flings its arms it hangs frozen for about a second (2.5 to 3.5 s) and nothing else happens.",
+     "fix": "Fire the burst on the touch at about 1.1 s, and give the monster flung pose a reaction beat (shake, spin, or Rose's celebration) instead of a held freeze."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.47,
+     "why": "Rose stands with her hand on the coin from 1.0 to 2.0 s with only a tiny spark at 1.25 s: dead air in the middle of a 5 s move; the monster then reacts at 2.07 s with no body drive. Fills 5.02 s but unevenly: about 1.5 s of reach-and-wait, 1.5 s of monster freeze, and about 1 s of run back.",
+     "fix": "Cut the hold on the coin to a single touch, move the zap onto the touch, and use the freed time for a visible shake and a Rose reaction."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.0,
+     "why": "No spoken line or mouth movement can be seen: Rose's face is a few pixels and no frame shows her mouth open or a caption; cannot judge.",
+     "fix": "Add a spoken line during the reach with a visible mouth open-close and a closed mouth at the end."
+    },
+    {
+     "id": "L5",
+     "score": 3,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 0.99,
+     "why": "Rose's face at 0.99 s is about 25 px tall with a neutral small smile; at 2.29 s the burst hides it and at 3.0 s she is a flat half-turned face. The monster's face acts (big eyes, open mouth at 2.07 to 2.75 s) but Rose's reads no joke or glee.",
+     "fix": "Give Rose a big gleeful grin and wide eyes on the reach and a laugh face after the zap, and zoom the camera in slightly on her face at the touch."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 0.99,
+     "why": "Poses read: running, reach, arm out. Limbs look natural and the figure is the same Rose, but she wears a lavender outfit with ponytail when running and a blue SILLY shirt with long hair down when standing, so she changes outfit and hair between frames (0.22 s vs 0.5 s; 4.25 s vs 4.0 s).",
+     "fix": "Use the same Rose art in the run and the stand poses so outfit and hair do not change; give the reach a clearly bent arm and a lean toward the coin."
+    },
+    {
+     "id": "L7",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 0.99,
+     "why": "The coin is large (about 60 px) and the zap burst is about 100 px, readable, but the buzzer, the joke object, is not visible at all and the njb_zap thing is only 0.60 of Rose's height, a small spark at 1.25 s.",
+     "fix": "Draw the buzzer big (at least Rose's hand size or larger) and make the spark on contact bigger."
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 0.99,
+     "why": "Rose's hand touches the coin at 1.0 s and the burst sits on the coin and her hand at 2.29 s, so contact is placed right; but at 2.29 s the burst is centred on the coin and hides Rose's arm, and she stands about 20 px from the monster's foot rather than reaching high.",
+     "fix": "Keep the burst centred on the hand and coin, slightly smaller so Rose's arm stays visible."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-sharp-8.jpg",
+     "second": 2.29,
+     "why": "The burst is drawn in front of Rose's hand and the coin, which is right, but at 2.29 s it also covers half of Rose's face and shoulder, and the monster's lure hangs in front of the burst edge.",
+     "fix": "Draw the burst behind Rose's face and head, in front of only the hand and coin."
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.29,
+     "why": "BZZZT and 37 stay in view about 0.8 s and are whole, the burst is clear. The 37 sits over the monster's mouth and the BZZZT touches the hat. Rose's wave pose at 2.75 s is only about 1 s, and no panel covers anything (0.12 s).",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-sharp-8.jpg",
+     "second": 2.29,
+     "why": "The burst is a painted spark and the BZZZT and 37 are painted lettering, consistent in look; but the stray tiny spark floating over the lake at 2.75 s and a small sparkle on Grace at 3.0 s are unexplained; the SURE CRIT chip is UI.",
+     "fix": "Remove the stray sparks on the lake and on Grace or tie them to the zap."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.5,
+     "why": "Rose starts at Tom's side in lavender running, then at 0.5 s she is in a different outfit and size standing by the coin, and returns at 4.25 s in lavender again: a visible outfit swap, and at 4.75 s she stands by Tom in the lavender pose rather than the idle used at start; the monster resets to idle cleanly at 3.5 s.",
+     "fix": "Make the run and the stand share one set of art, and end on the same idle that the move began with."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-sharp-8.jpg",
+     "second": 2.29,
+     "why": "The monster's flung arms and open mouth read as a shock, and there is a painted burst and big BZZZT; but no camera push or freeze at the hit, the monster's rise and settle is slow and weightless, and the 37 sits on the face.",
+     "fix": "Add a 2 frame hit stop and a short camera push at the burst, with a shake on the monster."
+    }
+   ]
   }
  ]
 }
