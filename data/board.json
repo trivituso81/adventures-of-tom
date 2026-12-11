@@ -29957,29 +29957,6 @@
    }
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-note-rst-watch-move",
    "tag": "note-rst-watch-move",
    "lane": "claude",
@@ -30004,6 +29981,29 @@
     {
      "d": "2026-12-11",
      "t": "Added by board-sync: Tom finished \"Watch Rose's Rubber-Snake Toss in a real fight\" with a note and the card blocks nothing."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
     }
    ],
    "blocks": [],
