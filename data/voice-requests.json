@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|rose|It was just ONE piece!",
+   "voice_id": "ocZQ262SsZb9RIxcQBOj",
+   "fallback_ids": [],
+   "text": "[six-year-old, excusing] It was just [shameful] OOONE piece!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[six-year-old, excusing] It was just [shameful] OOONE piece!",
+   "at": 1796978573816,
+   "rid": "r1796978573816-ejy"
+  }
+ ],
  "cancel": []
 }
