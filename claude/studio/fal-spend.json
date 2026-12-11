@@ -1921,6 +1921,22 @@
    "what": "bria matte levelup t2 (1.625 s)",
    "endpoint": "bria/video/background-removal",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T09:40Z",
+   "move": "safety_scissor_trim",
+   "usd": 0.3,
+   "what": "sst-A and sst-C, nano-banana-pro/edit 1K 9:16, 1 image each",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 2
+  },
+  {
+   "at": "2026-12-11T09:41Z",
+   "move": "safety_scissor_trim",
+   "usd": 0.15,
+   "what": "sst-B, nano-banana-pro/edit 1K 9:16, 1 image",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "n": 1
   }
  ]
 }

@@ -26014,6 +26014,96 @@
      "t": "Added by stdanim2c (card c-stdanim2): the look-and-feel check for Rose's new standard states; every yes or no fact was tested by the session."
     }
    ]
+  },
+  {
+   "id": "c-sstkf1",
+   "tag": "sstkf1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Safety-Scissor Trim keyframes, Part 1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "done": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Shipped as sstkf1: sst-A, sst-B and sst-C are in art/raw/keyframes/grace-craft-artist/. Part 2 (sst-Copen, sst-prop-snip) waits on t-sstlook.",
+   "prompt": {
+    "what": "Part 1 of the Safety-Scissor Trim keyframes from Tom's chat brief (Tom 12-11 01:38).",
+    "before": [
+     "Tom approved Part 1 in chat at 01:38; nothing else is paid."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and claude/studio/sst-keyframes-prep.md. Your first push is the commit board: start c-sstkf1. Part 1 is done; do not regenerate it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-sstlook",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "sstkf1: Tom (12-11 01:38) briefed Part 1 in chat. Three nano-banana-pro/edit images at 1K 9:16 (A and C from the anchor gca-idle, B from A), one generation each, $0.45 total on safety_scissor_trim (ledger). Prepped to 720x1280 (feet row 1095, feet x-centre 369.5, height 758), piccheck PASS. sst-B: only the scissors and fingers are pasted from the generation; every other pixel is sst-A's."
+    }
+   ]
+  },
+  {
+   "id": "t-sstlook",
+   "title": "Safety-Scissor Trim keyframes: look at sst-A, sst-B, sst-C",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "pictures",
+   "thread": "anim-grace-1",
+   "next": "Look at the three pictures sent in chat (art/raw/keyframes/grace-craft-artist/sst-A.png, sst-B.png, sst-C.png). You should see Grace in the apron with kids' safety scissors: A reaching with the blades open and a concentrating face, B the same picture with the blades closed, C relaxed with the closed scissors beside her cheek and a proud smile. Claude's card c-sstkf2 waits on this card.",
+   "choices": [
+    "All good: make Part 2, sst-Copen and sst-prop-snip, about $0.30 (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude makes the mouth-open picture and the cut-line prop, one generation each.",
+    "Nothing more is spent; Claude reads your note and plans the smallest change to the pictures."
+   ],
+   "blocks": [
+    "c-sstkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by sstkf1."
+    }
+   ]
+  },
+  {
+   "id": "c-sstkf2",
+   "tag": "sstkf2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Safety-Scissor Trim keyframes, Part 2",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-sstlook. Then: sst-Copen (mouth-only edit of sst-C, 'Just a little off the top!') and sst-prop-snip (white zigzag cut line with a pink edge on #808080), one generation each.",
+   "prompt": {
+    "what": "Part 2 of the Safety-Scissor Trim keyframes.",
+    "before": [
+     "Tom answers t-sstlook with All good (his words in chat count)."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/studio/sst-keyframes-prep.md and claude/studio/grace-keyframe-brief.md (Safety-Scissor Trim). Your first push is the commit board: start c-sstkf2. Make sst-Copen.png: a strict mouth-only edit of art/raw/keyframes/grace-craft-artist/sst-C.png with gca-idle.png as the texture reference, mouth open mid-sentence saying Just a little off the top!, every pixel outside the mouth and jaw identical to sst-C (paste only the mouth box). Make sst-prop-snip.png: one painted zigzag cut line, white with a vivid pink edge, centered on flat #808080 with clear grey margins, same soft painterly texture. One fal generation each (fal-ai/nano-banana-pro/edit, 1K, 9:16), log both with tools/polish/spend.py under safety_scissor_trim, prep with tools/polish/sst_prep.py as the pattern, piccheck, and show both with their file names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by sstkf1."
+    }
+   ]
   }
  ],
  "sessions": [
