@@ -30543,7 +30543,7 @@
    "id": "c-rosekf13",
    "tag": "rosekf13",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -30594,8 +30594,13 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf13: Bria matte once each ($0.2129 list), B3 trimmed to pictures 0 to 14, video lamb erased from Bridge 2 pictures 11 to 18, matted sitting lamb drawn by the game (the old prop would pop), six clips baked, move wired, recorded at 951x648 (claude/studio/bst-fight-big-951x648.mp4). Voice held."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf13: Rose's Backup-Lamby Snuggle Tuck matted, baked and wired (5.0 s), waiting on Tom's audit, no voice"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-bas-play",
@@ -35553,8 +35558,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "5435268fc63374c7c0a8d0e9b7cf815c81f11292",
- "synced_at": "2026-12-11T19:36:41+00:00",
+ "synced": "a147cb42bf5763ed8c07c026a7386d8e5c4db794",
+ "synced_at": "2026-12-11T19:37:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
