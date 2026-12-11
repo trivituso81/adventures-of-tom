@@ -22079,29 +22079,6 @@
    "rerun_at": "2026-12-11T02:38:44+00:00"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-10",
-   "changed": "2026-12-10"
-  },
-  {
    "id": "c-rosebrief1",
    "tag": "rosebrief1",
    "lane": "claude",
@@ -22133,6 +22110,29 @@
      "t": "Tom (12-10 18:39, in chat): asked for Rose's keyframe brief made the same way as Grace's, only for the moves that still need making, plus her grey anchor from her idle video, a fix to one Grace line in mpm, and a Tom card and a Claude card copied from t-keyframes-grace and c-gracekf1. Nothing paid. No session link in context, so chat.url is blank."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
