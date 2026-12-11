@@ -1,3 +1,7 @@
+## board-vm1211 (2026-12-11): Card c-voicemerge-1211 started: merge Tom's 19 kept takes
+
+Board only. Nothing in the game changed.
+
 ## rosekf1k (2026-12-11): Chocolate Sharesies free polish pass 3, $0.00 spent, splat still touches Rose
 
 Card c-rosekf1. Moved the splat anchor toward the monster (`bar` [44.0, 50.0], scale 1.0 again) and lifted POWER UP! 46 px (`tools/polish/chs_wire2.py`); the move file draws no white overlay of its own (no impact, paint or flash step), so the white blob on the monster is the engine's own hit flash, left alone. Round 4 critic: L1 6, L2 6, L3 5, L4 not judgeable, L5 6, L6 6, L7 7, L8 5, L9 6, L10 5, L11 4, L12 5, L13 6. POWER UP! is completely clear of the +20% ATK pill in both captures; the splat is NOT completely off Rose (its right edge touches her left hip and arm at 4.78 to 5.16 s in the big fight, against her left side in the trio). Stop-loss reached on L3, L4, L5, L9, L10, L12. Tests: Chocolate Sharesies checks ok, kit_test rose and b3-sim (6333 checks) no fails.
