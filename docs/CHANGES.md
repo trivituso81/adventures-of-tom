@@ -1,3 +1,11 @@
+## rosekf6e (2026-12-11): Sneaky Nose Boop polish: see-through pink light behind Rose, Big One reach, tests fixed; no fal spend
+
+Card c-rosekf6, Tom's verdict on t-snb-watch (12-11 09:15): the pink light erased Rose's face, the fingertip stopped short on the Big One, the arrow was hard to read on its belly.
+- Paint steps take `alpha` (.05 to 1) and `back` (behind the people): the light is now `heal-cleanse` tinted pink, 1.3 times her height, alpha 0.35, drawn behind her, so her face, eyes, mouth and SILLY shirt stay clear (`engine/b3-stage.js`, docs on the step in the move file).
+- New assembly timing `reachTall {minH, px}`: a monster at least minH tall is stood up to px closer (here 100 and 28), so her fingertip lands on the Big One; small monsters are unchanged (`schema.py` allows the field).
+- The arrow is unchanged (same size, drawn in front of the monsters, full opacity); on the blue belly its pink and white read clearly in the new frames.
+- `snb_test.py` S6 checks both. `battle_guide_test.py`: C6 now expects 120 of 123 (the manifest changed under it), C11's manifest rewritten, M1 to M6 tell the page Justin and TNB have no videos (their poses now have). Two checks still fail for reasons outside this move (planned Vibes Sugar Rush, Cozy Rosie, Scream King; the Collector row), not touched.
+- Recorded at 951x648 (round 11, real time): claude/studio/snb-fight-big-951x648.mp4 and snb-fight-trio-951x648.mp4. fal spend: $0.00.
 ## jhckf1 (2026-12-11): Grace's Jazz-Hands Cartwheel keyframes prepped and three bridges quoted, nothing spent
 
 Cards c-jhckf1, t-jhcbridge-go, c-jhckf2. Tom's three Gemini keyframes and the performer idle prepped free into art/raw/keyframes/grace-stage-performer/ (jhc-B, jhc-C, jhc-Copen, gpf-idle), tools/polish/jhc_prep.py. The Gemini grey is 117 to 121, so the snap measures the border grey and also snaps flat enclosed pockets; C, Copen and the idle are scaled to 752 px and fitted to feet row 1095, x 369.5; B has its hands on row 1095. Copen is a mouth-only paste (0 changed pixels outside the hull). piccheck PASS on all four. Quote $0.2208 for three bridges (claude/studio/jhc-bridges-plan.md). Battle Guide, tools and docs only: full game test skipped under the 11-28 rule.

@@ -420,7 +420,7 @@ function b3gPlan(R,head,env) {
     const travel=!fm&&!stand&&p.at==='target'&&(onFoe&&TM.approach!=='stay'||fwd>0);   // zoneone1: a move with no monster to run to (a ward on himself) runs fwd px toward the monsters when its timing says `forward`
     for(let pl=1;pl<=p.plays;pl++) {
       const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:(typeof p.pad==='number'?p.pad:.12);   // reservecard1: p.pad is the hold on the part's last picture, .12 s unless the move file says less (Reserve Card Flex: 0, so its seven states meet exactly)
-      let jx,jy; if(travel&&fwd>0) { jx=home.cx-fwd; jy=home.base; } else if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; } else if(!fm) { jx=home.cx; jy=home.base; }
+      let jx,jy; if(travel&&fwd>0) { jx=home.cx-fwd; jy=home.base; } else if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; const rt=TM.reachTall,fb=B3P.foe[tgA]?b3FoeBox(tgA):null; if(rt&&fb&&fb.h>=rt.minH) jx=Math.max(0,jx-Math.min(60,rt.px||0)); }   // snbpolish1: timing.reachTall {minH, px}: a monster at least minH tall is stood up to px closer, so a fingertip lands on it else if(!fm) { jx=home.cx; jy=home.base; }
       plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel});
       for(const m in (p.marks||{})) { const ms=b3gMarkMs({body:{marks:p.marks}},CLp,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
       if(travel) there=true;
@@ -944,7 +944,7 @@ function b3xDo(a,ctx,now) {
     case 'paint': {
       if(a.fx!=='crust-dome'&&(typeof vpDraw!=='function'||typeof VFXPAINT_DATA==='undefined'||!VFXPAINT_DATA[a.fx])) break;   // kfhdb4: crust-dome is drawn by b3xCrust (a translucent hollow golden-brown dome, normal blend), not a painted picture
       const H=b3gIsFoe(ctx.src)?60:b3gH(ctx.src),side=H*b3xClamp(a.h||1,.2,6);
-      for(const p of (a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on||'target',ctx))) B3X.paints.push({fx:a.fx,x:p.x+(a.dx||0),y:p.y+(a.dy||0),side,t0:now,dur:b3xClamp(a.dur||.5,.1,4),tint:a.tint||null,rot:(a.rot||0)*Math.PI/180,back:a.back===true,flip:a.flip===true});
+      for(const p of (a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on||'target',ctx))) B3X.paints.push({fx:a.fx,x:p.x+(a.dx||0),y:p.y+(a.dy||0),side,t0:now,dur:b3xClamp(a.dur||.5,.1,4),tint:a.tint||null,alpha:typeof a.alpha==='number'?b3xClamp(a.alpha,.05,1):null,rot:(a.rot||0)*Math.PI/180,back:a.back===true,flip:a.flip===true});   // snbpolish1: `alpha` (.05 to 1) makes a painted light see-through
       B3X.log.push({do:'paint',t:now,fx:a.fx,share:side/H}); break; }
   }
 }
@@ -978,7 +978,7 @@ function b3xDrawPaints(t,back) {
   if(!B3X.paints.length) return;
   for(const p of B3X.paints) { if(!!p.back!==!!back) continue; const u=(t-p.t0)/p.dur; if(u<0||u>=1) continue;
     try { if(p.fx==='crust-dome') { b3xCrust(p,u); continue; }
-      if(vpDraw(gfx,p.fx,p.x,p.y,p.side,u,{tint:p.tint,rot:p.rot,flip:p.flip})&&B3X.tap) { gfx.save(); gfx.translate(p.x,p.y); b3xTap('paint:'+p.fx,{w:p.side,h:p.side},false); gfx.restore(); } } catch(e) {} }
+      if(vpDraw(gfx,p.fx,p.x,p.y,p.side,u,{tint:p.tint,rot:p.rot,flip:p.flip,alpha:p.alpha==null?undefined:p.alpha})&&B3X.tap) { gfx.save(); gfx.translate(p.x,p.y); b3xTap('paint:'+p.fx,{w:p.side,h:p.side},false); gfx.restore(); } } catch(e) {} }
 }
 // The part of the 576 x 324 field the screen really shows: where the field is wider or taller than its box the sides or the top are cut off (at 951 x 648 about 50 units each side), so
 // lettering is kept inside what is seen, not inside the whole field. A page with no battle screen (the Workbench preview) shows the whole field.

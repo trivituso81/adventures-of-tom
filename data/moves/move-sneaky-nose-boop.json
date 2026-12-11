@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sneaky_nose_boop",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "motion": "strike"
@@ -126,7 +126,11 @@
     "returnSec": 0.5,
     "hits": [
      "boopb.hit"
-    ]
+    ],
+    "reachTall": {
+     "minH": 100,
+     "px": 28
+    }
    },
    "stage": {
     "objects": {
@@ -194,10 +198,12 @@
       "do": "paint",
       "fx": "heal-cleanse",
       "on": "stand_feet",
-      "h": 0.9,
-      "dur": 0.5,
+      "h": 1.3,
+      "dur": 0.6,
       "tint": "#ffb3d9",
-      "dy": -30
+      "dy": -45,
+      "back": true,
+      "alpha": 0.35
      }
     ]
    }
@@ -232,6 +238,12 @@
   },
   {
    "rev": 5,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "rosekf6d (Tom 12-11 08:51): Sneaky Nose Boop on Tom's keyframes: bridge 1 (standing to A) forward and backward, A and B as snap cuts, she creeps to the monster in A, the boop at 1.8 s with a hit stop, squash, BOOP! and the Boop! line on the B / Bopen mouth swap, the speed arrow flies from the monster to her with a pink glow, 5 parts over 4.0 s. The old prank-boop clip is gone."
+  },
+  {
+   "rev": 6,
    "at": "2026-12-11T17:30:00Z",
    "by": "claude",
    "what": "rosekf6d (Tom 12-11 08:51): Sneaky Nose Boop on Tom's keyframes: bridge 1 (standing to A) forward and backward, A and B as snap cuts, she creeps to the monster in A, the boop at 1.8 s with a hit stop, squash, BOOP! and the Boop! line on the B / Bopen mouth swap, the speed arrow flies from the monster to her with a pink glow, 5 parts over 4.0 s. The old prank-boop clip is gone."

@@ -41,10 +41,10 @@ steps = [
  {'at': H, 'do': 'words', 'text': 'BOOP!', 'where': 'over:target', 'size': 2, 'color': '#ffb3d9', 'hold': 0.8},
  {'at': 2.0, 'do': 'fly', 'asset': 'rose/snb_arrow', 'from': 'target', 'to': 'self_front', 'arc': 24, 'dur': 0.4, 'dy': -30},
  {'at': 2.4, 'do': 'sfx', 'sfx': 'pickup'},
- {'at': 2.4, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'stand_feet', 'h': 0.9, 'dur': 0.5, 'tint': '#ffb3d9', 'dy': -30},
+ {'at': 2.4, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'stand_feet', 'h': 1.3, 'dur': 0.6, 'tint': '#ffb3d9', 'dy': -45, 'back': True, 'alpha': 0.35},
 ]
 A = L['assembly']; A['parts'] = parts; A['budget'] = 4.0
-A['timing'] = {'approach': 'slide', 'approachSec': 0.9, 'returnSec': 0.5, 'hits': [H]}
+A['timing'] = {'approach': 'slide', 'approachSec': 0.9, 'returnSec': 0.5, 'hits': [H], 'reachTall': {'minH': 100, 'px': 28}}
 A['stage'] = {'objects': {'rose/snb_arrow': {'name': 'the small pink speed arrow', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.3, 'ar': 1.283}, 'entry': 'stage-rose-snb_arrow',
                                               'words': "Tom's snb-prop-speedarrow.png: a glossy pink and white double chevron pointing right (the family faces left, the arrow flies to her)"}}, 'steps': steps}
 L['body'] = {'motion': 'strike'}

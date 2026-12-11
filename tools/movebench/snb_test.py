@@ -79,4 +79,7 @@ check('S5 index.html loads the three clips and the arrow', all(('data/clips/%s.j
 check('S5 the old prank-boop clip is gone', 'rose_prank_boop' not in idx and not os.path.exists(os.path.join(ROOT, 'data', 'clips', 'rose_prank_boop.js')) and not os.path.exists(os.path.join(ROOT, 'art', 'clips', 'rose_prank_boop.webp')))
 check('S5 the line Boop! is in data/lines.js', "boop:['Boop!']" in open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read())
 check('S5 the arrow has its picture and its object', os.path.exists(os.path.join(ROOT, 'art', 'stage', 'rose-snb_arrow.webp')) and 'rose/snb_arrow' in objs and has_arrow)
+pt = [x for x in steps if x['do'] == 'paint']
+check('S6 snbpolish1: the pink light is behind Rose and see-through (back, alpha 0.25 to 0.35), so her face and shirt stay clear', len(pt) == 1 and pt[0].get('back') is True and 0.25 <= pt[0].get('alpha', 1) <= 0.35, pt)
+check('S6 snbpolish1: a tall monster is stood up to 25 to 30 px closer (timing.reachTall)', T.get('reachTall', {}).get('px') in range(25, 31) and T['reachTall'].get('minH', 0) >= 60, T.get('reachTall'))
 print('FAILS:', fails); sys.exit(1 if fails else 0)
