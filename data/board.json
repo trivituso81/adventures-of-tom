@@ -30628,6 +30628,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf14",
+   "tag": "rosekf14",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: prep fil keyframes, quote the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Started (rosekf14): Tom's fil zip (six raw Gemini files for The Floor Is Lava!) is being identified, prepped free on the cozy anchor, logged, and two bridges quoted. Then stop for his GO on the paid bridges.",
+   "chat": {
+    "url": "",
+    "opening": "\"Keyframes and props for Rose Lamby Lover Skill 3: The Floor Is Lava! (fil, move id lamby_floor_is_lava, 7.0 s) are attached as raw Gemini exports.\""
+   },
+   "prompt": {
+    "what": "Runs Rose's two paid Floor Is Lava bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
+    "before": [
+     "Say GO in the chat (or tap GO on the card t-fil-bridges-go once it exists) with the spend cap you accept."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/fil-bridges.json, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf14 in data/board.json, claude/studio/fil-bridges.json and claude/studio/fil-keyframes-prep.md. Your first push is the commit board: start c-rosekf14. Run the two paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's fil zip (six raw Gemini files, pink bunny hoodie) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    }
+   ]
   }
  ],
  "sessions": [
