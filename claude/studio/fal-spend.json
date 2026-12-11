@@ -1529,6 +1529,30 @@
    "what": "Bria matte phc4 (C-A), 0.917 s at 0.14/s",
    "endpoint": "bria/video/background-removal",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T07:29Z",
+   "move": "glitter_brush_flick",
+   "usd": 0.07,
+   "what": "bridge gbf1 stand to gbf-A (gca-idle to gbf-A), seed 1, 0.92 s, one pass, 12-10 23:29",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T07:29Z",
+   "move": "glitter_brush_flick",
+   "usd": 0.07,
+   "what": "bridge gbf2 gbf-A to gbf-B, seed 1, 0.92 s, one pass, 12-10 23:29",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T07:29Z",
+   "move": "glitter_brush_flick",
+   "usd": 0.07,
+   "what": "bridge gbf3 gbf-B to gca-idle, seed 1, 0.92 s, one pass, 12-10 23:29",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

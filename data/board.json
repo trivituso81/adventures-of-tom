@@ -24727,7 +24727,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf4c: gca-idle.png prepped (piccheck PASS), gbf poses re-checked against it (B unchanged), bridges 1 and 3 locked to it, quote reposted on t-gbfbridge-go ($0.2208 bridges, optional idle video $0.16). Waits for Tom's Go; nothing spent.",
+   "next": "gracekf4d shipped: three raw gbf bridges made once each ($0.2208 booked, move total $0.22) and sent for Tom's visual QA. No Bria, no wiring. Waits on t-gbfbridge-look; approving starts the Bria matte (about $0.21, quoted on the card), then bake and wire.",
    "prompt": {
     "what": "Takes Grace's Glitter-Brush Flick (gbf, Basic) from priced bridges to the made, matted, baked and wired 4.0 s move after Tom's Go.",
     "before": [
@@ -24757,20 +24757,24 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf4c: Craft Artist anchor prepped and bridges re-locked, quote reposted, nothing spent"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf4d: three raw Glitter-Brush Flick bridges made for Tom to look at, $0.2208"
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for Extract and process the attached gbf keyframe and prop archive for Craft Artist Move 1: Glitter-Brush Flick\""
    },
-   "after": "t-gbfbridge-go"
+   "after": "t-gbfbridge-look"
   },
   {
    "id": "t-gbfbridge-go",
    "title": "Glitter-Brush Flick: spend $0.22 on 3 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Held and now re-planned on your Craft Artist picture (gca-idle.png, apron outfit): bridges 1 and 3 start and end on it, and it matches gbf-B's stance. Exact fal quote (minimax/h3-max/image-to-video, 768P, one pass each, seed 1): 3 bridges $0.0736 each = $0.2208 (worst case $0.3888 if billed on delivered length). Separate line item, optional: a 2.0 s Craft Artist idle video from gca-idle.png so her battle idle wears the apron, $0.16 (worst case $0.216); it uses one picture as first and last frame and may barely move, in which case Claude stops and says so. Both together $0.3808 (worst case $0.6048). Every cut-out stays at the full 720x1280 frame so the brush tip is never clipped. Nothing is spent until you tap Go. Claude's card c-gracekf4 waits on this card. Plan: claude/studio/gbf-bridges-plan.md.",
@@ -24805,8 +24809,15 @@
     {
      "d": "2026-12-10",
      "t": "Reposted by gracekf4c with the Craft Artist anchor gca-idle.png and the exact quote: bridges $0.2208, optional idle video $0.16."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:28): approved 3 bridges only, up to $0.39, no idle video. Resolved by gracekf4d: three bridges run once each, seed 1, $0.2208 booked."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Go: 3 bridges only, up to $0.39 (Recommended)",
+   "note": "Approve t-gbfbridge-go for 3 bridges only, up to $0.39. Do not run the single-frame Craft Artist idle video. Stop after raw generation (no Bria, no wiring) and share the three raw videos, the booked spend and the Bria quote."
   },
   {
    "id": "t-phc-final",
@@ -25069,6 +25080,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gbfbridge-look",
+   "title": "Glitter-Brush Flick: look at 3 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the three Glitter-Brush Flick bridges once each ($0.2208 booked, move total $0.22) and sent them in the chat (gbf-bridge1-stand-A-t1.mp4, gbf-bridge2-A-B-t1.mp4, gbf-bridge3-B-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/gbf-bridges-raw-sheet.jpg). All three are 768x1344, 22 pictures. Bridge 1: the brush appears in her far hand low at her side, swings up to the wind-up and holds; she winks in the second picture; in picture 8 the brush touches the left edge of the video, so one picture is cut at the frame (no matte can fix that). Bridge 2: the flick lands on gbf-B, but the brush is hidden for about two fifths of the clip while the arm is behind her head and hair, and she winks once. Bridge 3: the brush comes down and is gone by picture 14 without clearly going behind her back, she leans forward with her head dipped, then stands on the gca-idle picture. Feet row moves up to 8 px (bridge 1), 4 px (bridge 2) and 2 px (bridge 3) at the video's size. Bria matte quote, not run: bria/video/background-removal/v3 at $0.05 a second on three 0.92 s clips is $0.138 plus four stills (gca-idle, gbf-A, gbf-B, gbf-Bopen) at $0.018 is $0.072, about $0.21 total, kept at the full frame. Approving starts the matte only after your Go on that number. Claude's card c-gracekf4 waits on this card.",
+   "choices": [
+    "Bridges OK: quote the Bria matte (Recommended)",
+    "Something is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude waits for your Go on the Bria matte (about $0.21), then bakes and wires Glitter-Brush Flick into Battle 3 on the 4.0 s timeline.",
+    "Nothing more is spent. Claude reads your note and plans the smallest fix for the bridge you name."
+   ],
+   "blocks": [
+    "c-gracekf4"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf4d after the three raw bridges."
+    }
+   ]
   }
  ],
  "sessions": [

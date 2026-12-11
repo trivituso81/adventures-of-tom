@@ -1,3 +1,7 @@
+## gracekf4d (2026-12-10): Grace's Glitter-Brush Flick three raw bridges made once each for Tom's look, $0.2208, no matte, no wiring
+
+Card c-gracekf4. Tom (23:28) approved three bridges only (cap $0.39) and no idle video. minimax/h3-max/image-to-video, 768P, seed 1, expansion off, locked first and last frames (gca-idle, gbf-A, gbf-B), one pass each, 22 pictures at 768x1344 (the full 9:16 frame). Booked $0.0736 each in claude/studio/fal-spend.json (move total $0.22). Raw clips in art/raw/clips/gbf-bridge1-stand-A-t1.mp4, gbf-bridge2-A-B-t1.mp4, gbf-bridge3-B-stand-t1.mp4 and a frame sheet claude/studio/gbf-bridges-raw-sheet.jpg. Findings: bridge 1 brush leaves the left edge for one picture; the brush is hidden for part of bridge 2 and gone early in bridge 3; winks in bridges 1 and 2. Bria matte quoted about $0.21, not run. No game file changed.
+
 ## gracekf4c (2026-12-10): Grace's Glitter-Brush Flick bridges re-locked to the Craft Artist apron anchor (gca-idle.png), quote reposted, nothing spent
 
 Card c-gracekf4. Tom (23:20) sent studio-grace-artist-idle-grey.jpeg. Prepped as `art/raw/keyframes/grace-craft-artist/gca-idle.png` (720x1280, #808080, shifted dx +6 dy -4 only: feet row 1095, feet x-centre 369.5, height 757 kept to match gbf-A and gbf-B at 758; piccheck PASS). gbf-A, gbf-B and gbf-Bopen unchanged; gbf-B's stance matches it exactly. Bridges 1 and 3 now start and end on it. fal estimate: three bridges $0.2208, optional 2.0 s idle video $0.16. No game file changed.
