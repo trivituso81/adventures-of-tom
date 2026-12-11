@@ -28118,6 +28118,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-mpmkf1",
+   "tag": "mpmkf1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Portrait Makeover (mpm) keyframes and bridge quote",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "In progress: prep the 7 Gemini images (mpm-A, Aopen, B, C and three props) free, then write claude/studio/mpm-bridges.json and the exact fal H3 Max quote for 4 bridges. Nothing is spent.",
+   "prompt": {
+    "what": "Preps Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone, 10.0 s) keyframes and writes the bridge plan with a cost quote; no fal.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: scripted prep with checks)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/studio/mpm-keyframes-prep.md and claude/studio/mpm-bridges.json. Your first push is the commit board: start c-mpmkf1. Part 1 is done; do not regenerate it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf1: Tom (12-11 09:38) sent mpm.zip (seven Gemini images) and approved repo access, asked for free prep, a strict mouth-only Aopen composite, and a four-bridge plan with an exact fal H3 Max quote. Chat link not in context, so no session link on this card."
+    }
+   ],
+   "chat": {
+    "url": "(link not in context)",
+    "opening": "@\"/mnt/user-data/uploads/ee986688-attachment.txt\" @\"/mnt/user-data/uploads/af0c0095-mpm.zip\" i approve repo access for:"
+   }
   }
  ],
  "sessions": [
