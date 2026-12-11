@@ -7,7 +7,7 @@
  "slot": "s3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RAW BRIDGES MADE, NOT MATTED (gracekf1u, 2026-12-10 20:42). Tom: \"Go. Approved up to $0.44 for the 3 unique csp bridges ... Send the 3 raw bridge clips for visual QA before paying for Bria matting.\" $0.2752 booked. Waiting for Tom's look on t-cspbridge-look.",
+ "status": "RAW BRIDGES APPROVED by Tom 12-10 20:49 (\"Bridges OK. All three raw csp bridges pass visual QA.\"). Bria matte QUOTED, not run (gracekf1v); waits for Tom's Go on t-cspmatte-go.",
  "settings": {
   "resolution": "768P",
   "prompt_expansion_mode": "disabled",
@@ -157,5 +157,50 @@
   "reverse": true,
   "usd": 0.0,
   "plays": "csp2-A-B backward, about 1.53x; then the face swaps to csp-C and csp-C holds 2.8 to 5.4 s with the csp-C / csp-Copen mouth swap for the line at 2.9 s"
+ },
+ "bridge2_trim": {
+  "decided": "gracekf1v, Tom 20:49: trim the trailing static hold so the hit lands cleanly on 1.1 s and the reverse starts moving at 2.2 s",
+  "source": "art/raw/clips/csp-bridge2-A-B-t1.mp4",
+  "out": "art/raw/clips/csp-bridge2-A-B-t1-trim12.mp4",
+  "keep_frames": [
+   0,
+   11
+  ],
+  "seconds": 0.5,
+  "evidence": "Frame-to-frame change: large through frame 10 (the punch reaches full reach), 11 to 14 a small settle, 15 to 21 still. Frame 11 vs the settled frame 21 differs by 5.4 levels on average, so the hit hold uses frame 11 itself, not the csp-B still (no pop).",
+  "timing": "Forward 0.6 to 1.1 s at 1.0x: full reach on frames 10 and 11 (1.02 to 1.1 s), crunch at 1.1 s. Hit hold 1.1 to 2.2 s = frame 11 held (parts[].pad). Reverse 2.2 to 2.8 s = the 12 pictures backward at about 0.83x; 11 to 10 already moves, no dead hold. Ends on frame 0 (csp-A), then the face swap to csp-C."
+ },
+ "matte_quote": {
+  "at": "2026-12-10 20:49",
+  "endpoint": "bria/video/background-removal/v3",
+  "rate": "$0.05 per second of video (fal get_pricing; estimate_cost does not cover this endpoint)",
+  "settings": "Transparent, webm_vp9, whole clip, no audio (as smb)",
+  "items": [
+   {
+    "what": "bridge 1 standing to csp-A, whole",
+    "seconds": 0.917,
+    "usd": 0.0458
+   },
+   {
+    "what": "bridge 2 csp-A to csp-B, trimmed to frames 0 to 11",
+    "seconds": 0.5,
+    "usd": 0.025
+   },
+   {
+    "what": "bridge 3 csp-C to standing, whole",
+    "seconds": 1.625,
+    "usd": 0.0813
+   },
+   {
+    "what": "still cut-outs of csp-C and csp-Copen for the line hold (fal-ai/bria/background/remove, $0.018 each)",
+    "n": 2,
+    "usd": 0.036
+   }
+  ],
+  "total_usd": 0.188,
+  "worst_case_usd": 0.24,
+  "worst_case_basis": "if video is billed per started second (1 + 1 + 2 s)",
+  "move_total_after_usd": 0.46,
+  "note": "csp-B needs no still: the hit hold is bridge 2's last picture."
  }
 }

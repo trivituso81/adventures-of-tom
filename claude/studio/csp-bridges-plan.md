@@ -47,3 +47,17 @@ Made once each on Tom's Go, $0.2752 booked (move total $0.27). Files: `art/raw/c
 | 3 csp-C to standing | 1.625 s, 39 pictures | Bangle hand takes the cube to her hip 9 to 17, out of sight behind the hip at 18; hand on hip 18 to 22; arms at her sides from 24, idle held 24 to 38; eyes shut in a smile 13 to 23 | Passes. |
 
 Next: Bria matte only after Tom's look (t-cspbridge-look). Still missing: csp-prop-crunch.png.
+
+## Bria matte quote (gracekf1v, 2026-12-10 20:49)
+
+Tom approved all three raw bridges ("Bridges OK"). Bridge 2 is trimmed for free to frames 0 to 11 (0.5 s, `art/raw/clips/csp-bridge2-A-B-t1-trim12.mp4`): the punch reaches full reach at frame 10, frames 11 to 14 settle, 15 to 21 are still. Forward plays at 1.0x so full reach is on screen 1.02 to 1.1 s; the hit hold 1.1 to 2.2 s holds frame 11 (not the csp-B still, which differs by the settle); the reverse 2.2 to 2.8 s plays the 12 pictures backward at about 0.83x and moves from its first picture.
+
+| Item | Length or count | Price at list |
+|---|---|---|
+| Bria video matte, bridge 1 (whole) | 0.917 s | $0.0458 |
+| Bria video matte, bridge 2 (trimmed) | 0.5 s | $0.025 |
+| Bria video matte, bridge 3 (whole) | 1.625 s | $0.0813 |
+| Bria still cut-outs, csp-C and csp-Copen | 2 | $0.036 |
+| **Total** | | **$0.188** (at most $0.24 if billed per started second) |
+
+Endpoint `bria/video/background-removal/v3` at $0.05 a second (fal get_pricing; fal's estimator does not cover it). Move total after: about $0.46. Waits for Tom's Go on t-cspmatte-go.
