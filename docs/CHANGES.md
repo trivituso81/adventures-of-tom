@@ -1,3 +1,6 @@
+## stdanim3d (2026-12-11): Rose Cozy matte blocked, fal balance is out of credits, $0.00 spent
+
+Board only. Card c-stdanim2. Tom's GO (09:23) for the Bria matte of the 15 raw Cozy clips: fal refused all 15 submissions (balance_exhausted, 403), nothing was charged or logged. Nothing was baked or wired, the game is untouched, Rose Candy is untouched. Next: Tom adds fal credits (t-falcredits-cozy).
 ## scbkf4 (2026-12-11): Grace's Sticker-Book Collage Bomb: signed off and locked, $0.00
 
 Card c-scbkf4. Tom (12-11 09:22, t-scbwatch): All good on scbkf3. Marked the move finished (`finished.build` scbkf3), ledger row locked. It is already on Grace's Craft Artist REEL (the reel lists the Vibe's moves from the kit). No critic was run: the session that built a move never scores it. The Ivy voice take of the line waits for the next voice batch; nothing is spent. Full game test skipped (studio-only rule).

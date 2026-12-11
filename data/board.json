@@ -25319,7 +25319,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Waits on t-fal-topup-rosecozy (fal credits). Then: Bria on all 15 raw Rose Cozy clips (cap $4.50, std_rose_cozy), look at ko1 and levelup edges, bake and trim to the standard timing table, wire rose_cozy_std_* without touching Rose Candy, verify at 951 x 648, ship stdanim3d.",
+   "next": "Rose Cozy: the 15 raw clips are in art/raw/clips/std-rosecozy-*-t1.mp4. Bria matting (bria/video/background-removal, Transparent, webm_vp9, no audio, about $4.21 for 30.0 s delivered) was refused for all 15: fal balance exhausted. When Tom has added credits (t-falcredits-cozy): matte once (raw URLs in this card's history may have expired: re-upload the mp4s with upload_file prepare_upload and a PUT), key with studio_matte.py frames, bake with a Cozy copy of tools/clip-bake/std_rose_bake.py, wire per vibe (B3C_VIBE_STD, new, beside B3C_VIBE_IDLE) so Rose Candy's body:rose:* clips stay, run the standard checks, push.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25400,9 +25400,13 @@
     {
      "d": "2026-12-11",
      "t": "ended without shipping: the first Bria submission (ko1 and levelup test pair) was rejected with balance_exhausted, the fal account has no credits. Nothing was charged and nothing was submitted ($0.00 on std_rose_cozy). Waits on Tom's card t-fal-topup-rosecozy. Next: matte all 15 within the $4.50 cap, bake, wire, verify."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ended without shipping: Tom's GO (09:23) for the Bria matte of all 15 Rose Cozy clips was refused by fal on every item (balance_exhausted, 403); $0.00 charged by the refusal, no matte, bake or wiring done. Waits on Tom adding fal credits."
     }
    ],
-   "after": "t-stdanim-rosecozy-matte",
+   "after": "t-falcredits-cozy",
    "waiting_on": "tom"
   },
   {
@@ -27550,10 +27554,14 @@
     {
      "d": "2026-12-11",
      "t": "Answered in chat. Tom (09:23): \"t-stdanim-rosecozy-matte is GO for all 15 Rose Cozy standard clips (cap $4.50, logged under std_rose_cozy)\"."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:23): 'GO for all 15 Rose Cozy standard clips (cap $4.50, logged under std_rose_cozy).' Bria refused all 15 submissions: fal balance exhausted. Nothing was charged."
     }
    ],
    "done": "2026-12-11",
-   "answer": "GO: matte all 15 clips, up to $4.50 (Recommended)",
+   "answer": "GO: matte all 15, cap $4.50 (Tom 09:23)",
    "note": "GO for all 15 Rose Cozy standard clips, cap $4.50, logged under std_rose_cozy. Confirm clean edges and removal of the darker grey frames in ko1 and levelup, report exact spend, bake and trim overruns to the standard timing table, wire without touching Rose Candy's assets."
   },
   {
@@ -27814,6 +27822,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-falcredits-cozy",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "std-shared",
+   "title": "Add fal credits so Rose Cozy can be matted",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-stdanim2"
+   ],
+   "next": "fal refused the Bria matte because the account balance is out of credits. Open fal.ai, go to Billing, and add at least $5 (the 15 mattes cost about $4.21, your cap is $4.50). Then paste into a new conversation: \"Read CLAUDE.md, claude/animation-studio.md and card c-stdanim2. fal credits are added: matte the 15 Rose Cozy raw clips, bake, wire per vibe, test and push.\"",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by stdanim3d (card c-stdanim2)."
+    }
+   ]
   }
  ],
  "sessions": [
