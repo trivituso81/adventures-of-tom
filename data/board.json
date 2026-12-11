@@ -27534,7 +27534,7 @@
    "title": "Sticker-Book Collage Bomb: watch it, sign off or notes",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Sticker-Book Collage Bomb is wired in Battle 3 (7.0 s, $0.59 spent in all). Open BATTLE LAB > SOLO > Grace > Sticker-Book Collage Bomb and play it against a big monster and a row of three small ones. Look at: the book thrust at 0.6 s, googly eyes and stars flying from it from 0.9 s and landing on the ground in front of each monster, STICKERED!, the book snapping shut at 2.6 s, 'Everyone gets googly eyes!' from 3.2 s with the mouth opening and closing, the book going behind her back at 5.8 s. Known: the line has no recording yet (the computer voice reads it), one seam (the thrust held to the snap) is a hair under the usual bar, and no critic has scored it. Tap All good to have Claude's card c-scbkf4 lock it, or Something is wrong and say what you saw.",
@@ -27547,14 +27547,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by scbkf3."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: All good."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good",
+   "note": "Tom (12-11 09:22): All good on build scbkf3 (802184b). Both fights clean: book thrust, upsized sticker storm on the ground line, 2.6 s snap seam, 3.2 s mouth swap, grace_ca_idle transitions. Close out scb; the Ivy recording of the line goes with the next voice batch, not blocking sign-off."
   },
   {
    "id": "c-scbkf4",
    "tag": "scbkf4",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Bomb (scb): fix notes, lock, purge",
@@ -27576,9 +27583,12 @@
     {
      "d": "2026-12-11",
      "t": "Made by scbkf3."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started on Tom's All good (12-11 09:22): lock scb."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-bgtkf1",
