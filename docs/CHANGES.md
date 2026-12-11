@@ -1,3 +1,10 @@
+## kfptb1 (2026-12-10): Pastry-Torch Creme Brulee keyframes prepared, two bridges priced (nothing spent)
+
+Cards c-polishloop7 and t-keyframes-tom; new Tom card t-ptbbridge-go. Tom (12-10 16:09): approved repo access and asked for the four keyframes in, the alignment checks against sb-idle, and the move built on the timeline 0.0 to 7.0 s with the flame wired from the nozzle tip. Claude stopped before any spend because the Animation Studio pays for nothing without Tom's go. No game file changed; the full test was not needed.
+
+- Keyframes: `ptb-A`, `ptb-B`, `ptb-Bopen`, `ptb-prop-flame` in `art/raw/keyframes/star-baker/`. The zip held JPEGs (not PNGs) and no sb-idle. Resized to 720 x 1280 PNG and the border grey snapped to exactly #808080 by `tools/polish/ptb_prep.py`. All four are 720 x 1280.
+- Alignment to sb-idle: feet row 1101 on all four, the same as sb-idle (Tom's note said near 1090; 1101 is the standing anchor). ptb-A is 0 px off. ptb-B is a wide braced stance, so only its feet row was checked and no sideways shift was made. `ptb-Bopen` is ptb-B with only the mouth (x 368 to 433, y 484 to 603); the other 916,467 pixels are identical. `piccheck` PASS on all three figures. Record: `claude/studio/ptb-keyframes-prep.md`.
+- Planned, not run: `claude/studio/ptb-bridges.json` and `ptb-bridges-plan.md`: two H3 Max 768P bridges (sb-idle to ptb-A for 0.0 to 0.6 s, ptb-A to ptb-B for 0.6 to 1.0 s); the returns at 3.1 to 3.6 s and 6.3 to 7.0 s are the same two files played backward (free); the flame goes on the nozzle tip of ptb-B from 1.0 to 3.1 s. Price $0.15 at the length asked, at most $0.26. Spend so far $0.00. Tom decides on t-ptbbridge-go.
 ## kfpdw2 (2026-12-10): Proofing-Drawer Warmth bridges made (two H3 Max passes, $0.15), raw only
 
 Cards c-polishloop7, t-pdwbridge-go (answered from the chat) and new Tom card t-pdwbridge-look. Tom (12-10 16:11): approved up to $0.26 for one pass each of the two unique bridges, stop after the raw MP4s, no Bria matte until he approves. No game file changed; the full test was not needed.

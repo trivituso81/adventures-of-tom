@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Proofing-Drawer Warmth: both bridges are made (kfpdw2); next is t-pdwbridge-look, Tom's approval to matte them.",
+      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s.",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20351,6 +20351,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:11): approved up to $0.26 for the two Proofing-Drawer Warmth bridges, no matte until he approves. Build kfpdw2: sb-idle to pdw-A and pdw-A to pdw-B made once each on H3 Max 768P (seed 1, first and last frame locked), 0.917 s and 22 frames each, $0.15 booked (move total $0.15). Raw MP4s in art/raw/clips/pdw-bridge1-idle-A-t1.mp4 and pdw-bridge2-A-B-t1.mp4. Feet row and x-center steady in every frame; both end on their keyframe. No matte run."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:09): approved repo access and asked for the Pastry-Torch Creme Brulee keyframes in, alignment checks against sb-idle, and the 7.0 s build with the flame wired from the nozzle tip. Build kfptb1: four PNGs in art/raw/keyframes/star-baker/ (feet row 1101 on all, ptb-Bopen mouth only), two bridges planned in claude/studio/ptb-bridges.json and priced $0.15, at most $0.26; the two returns are those bridges played backward. Nothing spent (the studio pays for nothing without Tom's go), nothing baked or wired. Waits on t-ptbbridge-go."
         }
       ],
       "prompt": {
@@ -20362,7 +20366,7 @@
         "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
         "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
-      "after": "t-pdwbridge-look",
+      "after": "t-ptbbridge-go",
       "rescue": {
         "at": "2026-12-06T18:00:58+00:00",
         "n": 1,
@@ -27278,6 +27282,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:03): approved Claude to extract and commit his Proofing-Drawer Warmth keyframes. Build kfpdw1: pdw-A, pdw-B, pdw-Bopen (mouth only on pdw-B) and four prop pictures (drawer shut, drawer open, dough, steam) in art/raw/keyframes/star-baker/ (720 x 1280 PNG, no shift needed). Star Baker so far: Starter Splash, Sheet-Pan Bribe and Proofing-Drawer Warmth (with sb-idle); two moves and the rest of Gamer Geek still to come."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:09): approved Claude to extract and commit his Pastry-Torch Creme Brulee keyframes. Build kfptb1: ptb-A, ptb-B, ptb-Bopen (mouth only on ptb-B) and ptb-prop-flame in art/raw/keyframes/star-baker/ (720 x 1280 PNG, feet row 1101). Star Baker so far: Starter Splash, Sheet-Pan Bribe, Proofing-Drawer Warmth and Pastry-Torch Creme Brulee (with sb-idle); two moves and the rest of Gamer Geek still to come."
         }
       ]
     },
@@ -27483,6 +27491,35 @@
       "note": "Approved directly in this thread: go ahead and spend up to $0.39 to run all three Sheet-Pan Bribe bridges once each ... Mark board card t-spbbridge-go as approved/resolved on your end so I don't need to tap the card. Stop immediately after the three raw bridge videos finish and share them for visual QA before running any Bria matting.",
       "answer": "Go: spend up to $0.39 (Recommended)",
       "done": "2026-12-10"
+    },
+    {
+      "id": "t-ptbbridge-go",
+      "title": "Pastry-Torch Brulee: spend up to $0.26 on two bridges?",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "decide",
+      "thread": "anim-tom-3",
+      "next": "Pastry-Torch Creme Brulee keyframes are in. Claude prepared two H3 Max bridge videos (768P, first and last frame locked, one try each): sb-idle to ptb-A (on screen 0.0 to 0.6 s, the torch swings out from behind his back to his chest) and ptb-A to ptb-B (0.6 to 1.0 s, squeezes the trigger, braces in a wide stance, leans back). The returns (ptb-B to ptb-A at 3.1 to 3.6 s, ptb-A to standing at 6.3 to 7.0 s) are the same two files played backward, so they cost nothing; the flame goes on the nozzle tip from 1.0 to 3.1 s. Price: $0.15 at the length asked, at most $0.26. Pastry-Torch Creme Brulee has cost $0.00 so far. Plan and exact inputs: claude/studio/ptb-bridges-plan.md. Nothing is spent until you tap Go. No Bria matte is run until you have looked at the two raw videos. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
+      "choices": [
+        "Go: spend up to $0.26 (Recommended)",
+        "Change it: my note says how"
+      ],
+      "leads": [
+        "Claude makes the two bridges once each, books the real cost, saves the raw videos and shows you the frames. It stops there; you approve before any matte.",
+        "Nothing is spent. Write what to change (a different prompt, a different length) in the note; Claude rewrites the plan before anything is paid."
+      ],
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Made by the kfptb1 session: Tom asked to execute the build, and the Animation Studio pays for nothing without his go, so the two bridges are quoted here first."
+        }
+      ]
     }
   ],
   "sessions": [

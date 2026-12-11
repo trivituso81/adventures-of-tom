@@ -1,0 +1,90 @@
+{
+ "move": "pastry_torch_creme_brulee",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOT RUN. Waits on Tom's explicit go (card t-ptbbridge-go).",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true
+ },
+ "bridges": [
+  {
+   "name": "ptb1-idle-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/keyframes/star-baker/sb-idle.png",
+   "last": "art/raw/keyframes/star-baker/ptb-A.png",
+   "out": "art/raw/clips/ptb-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. In one quick motion he swings a big orange kitchen blowtorch out from behind his back with both hands and brings it up in front of his chest, held upright with the canister down and the silver nozzle pointing up and forward. His head turns slightly toward the nozzle. The motion ends with the torch held still.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. In one quick motion he swings a big orange kitchen blowtorch out from behind his back with both hands and brings it up in front of his chest, held upright with the canister down and the silver nozzle pointing up and forward. His head turns slightly toward the nozzle. The motion ends with the torch held still.",
+    "image_url": "<upload of art/raw/keyframes/star-baker/sb-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/star-baker/ptb-A.png>"
+   }
+  },
+  {
+   "name": "ptb2-A-B",
+   "window_s": [
+    0.6,
+    1.0
+   ],
+   "first": "art/raw/keyframes/star-baker/ptb-A.png",
+   "last": "art/raw/keyframes/star-baker/ptb-B.png",
+   "out": "art/raw/clips/ptb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A man in a white apron holds a big orange kitchen blowtorch upright at his chest with both hands. He turns the torch so the silver nozzle points straight forward at chest height, squeezes the trigger with the hand wearing the wristwatch, slides his feet apart into a wide stance and leans his upper body back. The motion ends braced in the wide stance, with the torch held still.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A man in a white apron holds a big orange kitchen blowtorch upright at his chest with both hands. He turns the torch so the silver nozzle points straight forward at chest height, squeezes the trigger with the hand wearing the wristwatch, slides his feet apart into a wide stance and leans his upper body back. The motion ends braced in the wide stance, with the torch held still.",
+    "image_url": "<upload of art/raw/keyframes/star-baker/ptb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/star-baker/ptb-B.png>"
+   }
+  }
+ ],
+ "returns_free": [
+  {
+   "window_s": [
+    3.1,
+    3.6
+   ],
+   "from": "ptb-B",
+   "to": "ptb-A",
+   "file": "ptb-bridge2-A-B-t1.mp4 played backward"
+  },
+  {
+   "window_s": [
+    6.3,
+    7.0
+   ],
+   "from": "ptb-A",
+   "to": "sb-idle",
+   "file": "ptb-bridge1-idle-A-t1.mp4 played backward"
+  }
+ ],
+ "flame": {
+  "picture": "art/raw/keyframes/star-baker/ptb-prop-flame.png",
+  "from_s": 1.0,
+  "to_s": 3.1,
+  "anchor_on_flame_picture_px": [
+   691,
+   641
+  ],
+  "anchor_on_ptb_B_picture_px": [
+   70,
+   601
+  ],
+  "note": "The flame's hot blue tip (right end of the picture, 720 x 1280 frame) sits on the nozzle tip of ptb-B (leftmost torch pixel); the flame runs away from the nozzle toward the monster. The game scales it to reach the target. It is a stage object drawn by the game, not part of any video."
+ }
+}
