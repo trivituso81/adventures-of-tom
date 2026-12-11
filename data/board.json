@@ -29913,7 +29913,7 @@
    "id": "c-rosekf12",
    "tag": "rosekf12",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -29943,9 +29943,12 @@
     {
      "d": "2026-12-11",
      "t": "rosekf12a: five Gemini files identified by eye (A, A open, B, blanket, sitting Backup Lamby), prepped on the cozy anchor, piccheck PASS on the three Rose frames. bst-Aopen is mouth and jaw only, with Rose's beauty mark kept from bst-A. claude/studio/bst-bridges.json written, 3 bridges quoted $0.2208, nothing spent. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf12a: Rose's Backup-Lamby Snuggle Tuck keyframes and props prepped, three bridges quoted at $0.2208, nothing spent"
     }
    ],
-   "waiting_on": "tom",
    "after": "t-bst-bridges-go"
   },
   {
@@ -34032,8 +34035,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "1d1874ccf4dd3907f72fd6397b6d8d54e719bd9d",
- "synced_at": "2026-12-11T18:55:33+00:00",
+ "synced": "fdc51d209d9e23a251bada869be996136cb60302",
+ "synced_at": "2026-12-11T18:57:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
