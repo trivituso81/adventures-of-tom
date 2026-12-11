@@ -32,6 +32,8 @@ Grey idle pictures exist for Tom, Grace, Rose, Deedee, Boppy, TNB and Olivia. Am
 | cst | Cast | `std-prompts/key-cst.txt` |
 | trd | Tired (low health) | `std-prompts/key-trd.txt` |
 
+**Run keyframes use foreground and background limbs (stdanim2, 2026-12-11).** Nano Banana Pro drew both run strides with the same arm and leg order, so the two frames read as one pose. Runa and runb now say which limb is in front by depth, never by left or right: runa has the foreground arm back behind the hip (shirt clear), the background arm forward at chest height and the foreground leg striding forward over the front of the background leg; runb has the foreground arm swung far forward across the chest covering part of the shirt graphic, the background arm tucked out of sight, the foreground leg kicked back and the background leg striding forward. The two strides therefore swap which arm and leg is in front.
+
 ## Videos (15 per person, 25.8 s)
 
 | Clip | Animation | First | Last | Seconds | Then the game | Prompt file |
@@ -122,13 +124,13 @@ Edit the attached picture of a person on a flat grey background. Keep the person
 ### Keyframe runa: Run, stride A
 
 ```
-Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: running in place, mid stride: the body leaning forward toward the direction the person faces, the leg closer to the viewer bent forward with its foot flat on the ground, the other leg stretched back with only its toes on the ground, the arm closer to the viewer swung back and the other arm swung forward, both elbows bent, eyes looking ahead, mouth closed.
+Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: running in place, mid stride, with the limbs layered by depth. The foreground arm (the arm closest to the viewer) is swung back behind the hip with the elbow bent, leaving the shirt and its graphic completely clear. The background arm (the arm farthest from the viewer) is swung forward with the elbow bent and the fist at chest height. The foreground leg strides forward with its foot flat on the ground, overlapping the front of the background leg, which is stretched back with only its toes on the ground. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed.
 ```
 
 ### Keyframe runb: Run, stride B
 
 ```
-Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: running in place, mid stride: the body leaning forward toward the direction the person faces, the leg farther from the viewer bent forward with its foot flat on the ground, the leg closer to the viewer stretched back with only its toes on the ground, the arm farther from the viewer swung back and the arm closer to the viewer swung forward, both elbows bent, eyes looking ahead, mouth closed.
+Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: running in place, mid stride, with the limbs layered by depth. The foreground arm (the arm closest to the viewer) is swung far forward with the elbow bent, crossing in front of the chest and partially covering the shirt graphic. The background arm (the arm farthest from the viewer) is tucked behind the torso, out of sight. The foreground leg is kicked back, with only its toes on the ground. The background leg strides forward with its foot flat on the ground. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed.
 ```
 
 ### Keyframe giv: Give
