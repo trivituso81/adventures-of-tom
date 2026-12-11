@@ -24025,7 +24025,7 @@
    "id": "c-narabrief1",
    "tag": "narabrief1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Nara keyframe brief and her grey anchor",
@@ -24051,6 +24051,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 22:08, in chat): asked for Nara's keyframe brief made the same way as the Grace, Rose, Deedee, TNB and Olivia ones. Nara is a dog with no battle idle video, so her anchor is cut from her Hero picture. Nothing paid. No session link in context, so chat.url is blank."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -28092,8 +28096,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "f43bbaa16b35b06ad11eb20ba2f389d1332065de",
- "synced_at": "2026-12-11T06:04:56+00:00",
+ "synced": "8243fde5deb4f5afbb2d16fe27f5e73d831c33fb",
+ "synced_at": "2026-12-11T06:11:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
