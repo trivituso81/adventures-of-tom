@@ -191,8 +191,8 @@ function b3Show(b) {
   else if(b.t==='react') {
     // A reaction begins: its owner strikes a pose and sends the answer across; the hit itself follows in the same group of beats.
     const S=B3_STATUS[b.id],a=b3Spot(b.src),z=b3Spot(b.tgt),K=B3_TEMPO;
-    b3Say(b3Name(b.src)+': '+b.name+'!'); b3Pop(b.src,S?S.short:'ANSWER',S?S.color:'#fff1cb',{sc:2});
-    if(b.src[0]==='f') B3P.fa[b.src].hold=now+.4*K; else B3P.body[b.src]={kind:'pose',f:B3_BODY.strike,t0:now,dur:.6*K};
+    b3Say(b3Name(b.src)+': '+b.name+'!'); if(staged&&typeof coPill==='function') coPill(b.src,S?S.short:'ANSWER','info',null); else b3Pop(b.src,S?S.short:'ANSWER',S?S.color:'#fff1cb',{sc:2});   // bbfix1: a staged answer names its status in the same pill the move showed (rule E35), not a yellow plate
+    if(b.src[0]==='f') B3P.fa[b.src].hold=now+.4*K; else if(!(B3P.body[b.src]&&B3P.body[b.src].kind==='cmove'&&B3P.body[b.src].t0>=now-.02)) B3P.body[b.src]={kind:'pose',f:B3_BODY.strike,t0:now,dur:.6*K};   // bbfix1: a counter clip the stage answer just started is not replaced by the strike pose
     if(!staged) { B3P.fx.push({kind:'proj',x0:a.x,y0:a.y,x1:z.x,y1:z.y,color:(S&&S.color)||'#fff1cb',t0:now+.05,dur:.28*K,arc:22}); b3Sfx('whoosh'); }   // polishloop4: a staged answer throws its own painted thing, not the code ball
   }
   else if(b.t==='unmark') { delete V.mark[b.foe]; b3Pop(b.tgt,'MARK CLEARED','#ffe27a',{sc:2}); b3Say(b3Name(b.foe)+' loses its Mark on '+b3Name(b.tgt)+'.'); }   // v12kits: Third-Row Carpool Swap
@@ -614,7 +614,7 @@ function b3DrawMember(u,t) {
   }
   const low=vu.hp/vu.maxHp<=B3_RULES.lowHp,cheer=B3P.cheer||B3P.cheerKey===u.key,lvOn=!!(B3P.lv&&B3P.lv.key===u.key&&!vu.ko);   // cheerKey: a test cheers one fighter; lvOn (levelup1): this person's turn in the victory card's level-up sequence
   if(A&&A.kind!=='ko'&&t-A.t0>=A.dur) delete B3P.body[u.key];
-  const B=B3P.body[u.key];
+  const B=B3P.body[u.key]; let bFade=0,bFrame=null;   // bbfix1: the dissolve of a move's last picture into the idle video
   if(B&&B.kind==='away') return;   // pairmove1: drawn inside the partner's two-person video for now
   if(B&&B.kind==='path') {
     const e=t-B.t0,K=B.keys; let i=0; while(i<K.length-2&&e>=K[i+1].t) i++;
@@ -625,7 +625,7 @@ function b3DrawMember(u,t) {
     // A move played by a clip: run over to the monster, play the clip where they stand, run home.
     const e=t-B.t0,cd=B.C.dur/1000,pd=B.pad!=null?B.pad:.12,ease=q=>{ q=Math.max(0,Math.min(1,q)); return q*q*(3-2*q); },R=b3cGet(u.id,'run');   // reservecard1: a part may hold its last picture for less than the usual .12 s (B.pad)
     if(e<B.T0) { const s=ease(e/B.T0); cx=home.cx+(B.jx-home.cx)*s; base=home.base+(B.jy-home.base)*s; if(B.slide) CF=b3cOnce(B.C,0); else if(R) CF=bclipLoopFrame(R,e*1000); else fk=B3_BODY.dash; }   // polishloop3b (rule E37): a slide glides on the part's first picture
-    else if(e<B.T0+cd+pd) { cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy+(typeof b3sdStepDy==='function'&&!B.T0&&!B.back?b3sdStepDy(u.key,t):0);   // icfinisher1: a mover who stepped out of the line plays her clip there
+    else if(e<B.T0+cd+pd) { if(B.blend>0&&e>=B.T0+cd+pd-B.blend) { bFade=1-(e-(B.T0+cd+pd-B.blend))/B.blend; bFrame=b3cMemberFrame(u,vu,t,null); } cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy+(typeof b3sdStepDy==='function'&&!B.T0&&!B.back?b3sdStepDy(u.key,t):0);   // icfinisher1: a mover who stepped out of the line plays her clip there
       CF=b3cOnce(B.C,(e-B.T0)*1000); }
     else { const s=ease((e-B.T0-cd-pd)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(B.slide) CF=b3cOnce(B.C,Math.max(0,cd*1000-1)); else if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
   } else if(B&&B.kind==='pose') fk=B.f;
@@ -654,10 +654,12 @@ function b3DrawMember(u,t) {
   B3P.at[u.key]={cx:Math.round(cx),base:Math.round(base),h:Math.round(h),top:Math.round(y)};   // vfxfight1: where a library effect lands on this member
   const idle=fk===B3_BODY.idle&&!CF&&!msStateClip(u.id,'idle'),breath=idle?(.5+.5*Math.sin(t*1.7+u.slot*1.3))*.008:0;
   activeKneelCut=frame===sp.kneel&&!sp.noShift?Math.round(sp.idle.length*.62):0;
+  if(bFade>0) { const UF=bFrame||(VO?b3cStandIn(u,vu,t,false,t):null); if(UF) { const uw=UF[0].length*sp.scale,uh=UF.length*sp.scale; drawSprite(UF,sp.pal,Math.round(cx-uw/2),Math.round(base-uh-hop),sp.scale,{flash}); gfx.globalAlpha=Math.max(0,Math.min(1,bFade)); } else bFade=0; }   // bbfix1: the idle under, the move's last picture fading out over it
   const MT=(typeof b3hgMemberTf==='function'?b3hgMemberTf(u.key,t):null)||(typeof b3wpMemberTf==='function'?b3wpMemberTf(u.key,t):null)||(typeof b3gMemberTf==='function'?b3gMemberTf(u.key,t):null);   // whoopee1 (the Whoopee blast's lean) and lambyhug1: the Group Hug's cozy squeeze and wind lean, about the feet
   if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else drawSprite(frame,sp.pal,x,y,sp.scale,{flash});
+  if(bFade>0) gfx.globalAlpha=1;
   if(lvOn) b3LvGlow(cx,base,h,t,true);
   activeKneelCut=0;
 }

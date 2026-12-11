@@ -68,4 +68,11 @@ idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('B5 index.html loads the two shrug clips', all(('data/clips/%s.js' % c) in idx for c in ('tom_bb_shrugup', 'tom_bb_shrug')))
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
 check('B5 the line is in data/lines.js (overpacked)', "overpacked:['I may have overpacked.']" in lines)
+# bbfix1 (card c-bbfix1): free fixes for the round 4 critique
+W = tk.get('windows') or []
+check('B6 the mouth opens on six syllables with a closed gap between each (windows %s, force %s)' % (len(W), tk.get('force')), len(W) == 6 and tk.get('force') is True and all(W[i + 1][0] - W[i][1] >= .04 for i in range(5)), W)
+check('B6 the move ends with a 0.2 s dissolve into the guard idle (timing.blendSec)', abs((A['timing'].get('blendSec') or 0) - .2) < 1e-6, A['timing'])
+check('B6 every bag of the wall has a ground shadow', all(e.get('shadow') is True for e in A['stage']['lasting']) and len(A['stage']['lasting']) == 4)
+eng = open(os.path.join(ROOT, 'engine', 'b3-play.js'), encoding='utf-8').read()
+check('B6 a staged answer is not overwritten by the strike pose, and names its status as a pill', "B3P.body[b.src].kind==='cmove'" in eng and "coPill(b.src,S?S.short" in eng)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

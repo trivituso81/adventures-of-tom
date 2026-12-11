@@ -1,3 +1,13 @@
+## bbfix1 (2026-12-10): Baggage Blockade round 4 misses fixed for free (mouth, counter, end join, shadows, tag)
+
+Card c-bbfix1, Tom (12-10 20:19): free wiring only, the shrug clip is not touched, the move still ends in the battle guard stance. Spend $0.00.
+
+- L4/L5: the line's mouth opens and shuts on six syllables (`lipsync.windows` with `force`, `engine/b3-clips.js` `b3cLipSeq`). The counter clip (the two stills with the mouth swap) never showed: the react beat set Tom's strike pose right after the answer started it, so he stayed in the guard. `engine/b3-play.js` no longer replaces a counter clip that just started.
+- L12/L6: `assembly.timing.blendSec` 0.2 dissolves the last picture into the guard idle (idle under, picture fading out, `b3DrawMember`); the counter dissolves back over 0.2 s too.
+- L11: `stage.lasting[].shadow` (soft ground shadow under each bag); the answer names its status in the same pill the move showed, not a yellow plate (rule E35).
+- L3: the roller's landing was measured at 1.78 s on the tool's own clock (appears 1.43 s, falls 0.35 s), so its drop is unchanged; the critic's caption seconds ran later.
+- Tests: `python3 -I tools/movebench/baggage_blockade_test.py` (B6 added), schema knows `blendSec`, `force`. `tools/polish/bb_fix.py` is the script that set the values. Round 5 logged in `claude/studio/polish/zone_one_blockade.*`.
+
 ## board-tnbbrief (2026-12-10): a ready prompt for TNB's keyframe brief
 
 New Claude card c-tnbbrief1 (Opus 5.5, high) with the full prompt to make TNB's keyframe brief and grey anchor the same way as Deedee's (deedeebrief1), Rose's and Grace's. Tom (12-10 20:32): "now write the same initial prompt (below) for TNB". Folders art/raw/keyframes/tnb-ceramicist/, tnb-longboarder/ and tnb-pizza-king/ (his Vibes in data/b3-kit-tnb.js); food only in Pizza King. Board and docs only; nothing spent.

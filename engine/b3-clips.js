@@ -92,7 +92,7 @@ function b3cLipWin(W) {
   return {seq,ms,sec:ms[ms.length-1]/1000};
 }
 function b3cLipSeq(spec,line) {
-  if(!(line&&Array.isArray(line.env))&&Array.isArray(spec.windows)&&spec.windows.length) return b3cLipWin(spec.windows);
+  if((spec.force===true||!(line&&Array.isArray(line.env)))&&Array.isArray(spec.windows)&&spec.windows.length) return b3cLipWin(spec.windows);   // bbfix1: `force` makes the windows win over a baked line's envelope (a long steady open mouth on a computer voice's envelope reads as one open mouth, not words)
   const T=Math.max(.04,spec.toggle||.1),sec=Math.max(T,line&&line.sec||spec.sec||.5),env=line&&Array.isArray(line.env)?line.env:null,step=line&&line.step||.05;
   const seq=[],ms=[]; let open=false,t=0;
   const n=Math.ceil(sec/T-1e-6);

@@ -341,7 +341,7 @@ def check_parts(parts,path,C,E,W):
         if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
         if 'lipsync' in p:
             lp=p['lipsync']
-            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip','trim'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
+            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip','trim','force'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
             else:
                 for k,lo,hi in (('sec',0.1,4),('hold',0.1,6),('toggle',0.04,0.5),('skip',0,4)):
                     if k in lp: _rng(lp[k],lo,hi,q+'.lipsync.'+k,E)
@@ -421,9 +421,10 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec'): E.append('%s: unknown field %s'%(p,k))
             if 'forward' in t and not(isnum(t['forward']) and 4<=t['forward']<=120 and t.get('approach') in ('run','slide')): E.append(p+'.forward: 4 to 120 pixels, only with approach run or slide (how far toward the monsters a move with no monster to run to goes)')   # zoneone1; polishloop3b slide
             if 'settle' in t and not(isnum(t['settle']) and 0<=t['settle']<=.15): E.append(p+'.settle: 0 to 0.15 seconds kept after the move before it hands over (zoneone1)')
+            if 'blendSec' in t and not(isnum(t['blendSec']) and 0<=t['blendSec']<=.5): E.append(p+'.blendSec: 0 to 0.5 seconds: the last picture dissolves into the idle video over that long (bbfix1)')
             if 'tailSec' in t and not(isnum(t['tailSec']) and 0<=t['tailSec']<=.5): E.append(p+'.tailSec: 0 to 0.5 seconds on the idle video after the run home')
             # lambyhug1 and whoopee1: stagger (seconds between monsters' shows of a hit), wrap (seconds held after the move before the next turn), pills ([after, each]: the status pills after the damage)
             if 'stagger' in t and not(isnum(t['stagger']) and 0<=t['stagger']<=.5): E.append(p+'.stagger: 0 to 0.5 seconds')

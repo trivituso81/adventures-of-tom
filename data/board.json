@@ -22697,7 +22697,7 @@
    "theme": "Battle Animations",
    "fix": true,
    "title": "Baggage Blockade: free fixes for the round 4 misses",
-   "next": "Fix L3, L4, L5, L6, L11, L12 of the round 4 critique at $0.00: mouth onset, counter line and open-eyed frames, smooth join into the guard stance, roller at 1.8 s, bag shadows, one BLOCKADE tag. Then a fresh critic scores round 5 from all sharp stills and the trio captures.",
+   "next": "Shipped bbfix1: free fixes made, round 5 scored by a separate critic (hard stop, Tom's one-time exception). Lowest lines L12 4, L4 5, L6 5; the critic wants the standing idle at the end, Tom's order is the guard stance.",
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
@@ -22724,6 +22724,10 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as bbfix1: round 5 scores L1 7, L2 7, L3 6, L4 5, L5 6, L6 5, L7 6, L8 7, L9 8, L10 7, L11 7, L12 4, L13 7. STOP (hard stop after round 5). $0.00 spent."
     }
    ],
    "after": "nothing for Tom: c-polishloop5"

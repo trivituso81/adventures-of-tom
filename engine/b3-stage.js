@@ -416,12 +416,13 @@ function b3gPlan(R,head,env) {
       t+=T0+dur+pad+back;
     }
   });
+  if(plays.length&&typeof TM.blendSec==='number'&&TM.blendSec>0) { const q=plays[plays.length-1]; q.blend=Math.min(.5,TM.blendSec,q.dur+q.pad); }   // bbfix1: timing.blendSec dissolves the last picture of the move into the idle video over its last seconds, so a move that ends in another pose does not snap
   return {marks,total:t+(typeof TM.tailSec==='number'&&TM.tailSec>0?Math.min(.5,TM.tailSec):0),CL:CL0,plays,begin() {   // zoneone1: timing.tailSec is the time on the idle video after the run home (the move's own end, so a move can be exactly its length)
     for(const q of plays) {
       const go=()=>{ if(q.stand) return;
         if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
         if(q.travel) B3G.at={key:src,cx:q.jx,base:q.jy};
-        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide'}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
+        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,blend:q.blend||0,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide'}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
       if(q.at<=.001) go(); else b3After(q.at,go);
     }
   }};
@@ -563,7 +564,7 @@ function b3gAnswer(mid,b,attacker) {
   const A=msAnswer('move:'+mid); if(!A||!B3.active||!B3.F) return;
   const owner=b3gOwnerKey(mid,b.src); if(!owner||!B3.view.u[owner]||B3.view.u[owner].ko) return;
   // polishloop5: an answer with `lipsync` shows its two stills (mouth closed and open) on the line, like a part with lipsync
-  if(A.clip) { const C0=BCLIPS[A.clip],CL=C0&&A.lipsync?b3cLip(C0,A.lipsync,b3gLipLine(A.lipsync)):C0; if(CL&&b3cReady(A.clip)) { const home=b3gHome(owner); B3P.body[owner]={kind:'cmove',t0:B3P.t,T0:0,jx:home.cx,jy:home.base,C:CL,back:0,dur:CL.dur/1000+.12}; } }   // a counter video that is not baked plays nothing
+  if(A.clip) { const C0=BCLIPS[A.clip],CL=C0&&A.lipsync?b3cLip(C0,A.lipsync,b3gLipLine(A.lipsync)):C0; if(CL&&b3cReady(A.clip)) { const home=b3gHome(owner); B3P.body[owner]={kind:'cmove',t0:B3P.t,T0:0,jx:home.cx,jy:home.base,C:CL,back:0,blend:.2,dur:CL.dur/1000+.12}; } }   // a counter video that is not baked plays nothing
   let aim=attacker; if(!aim||!b3Unit(B3.F,aim)||b3Unit(B3.F,aim).side!=='foe') { const f=B3.F.foes.find(q=>B3P.foe[q.key]&&!(B3.view.u[q.key]&&B3.view.u[q.key].ko)); aim=f?f.key:null; }
   if(aim&&A.effects.length&&typeof b3vArmAnswer==='function') b3vArmAnswer(mid,A.effects,owner,aim);
 }
@@ -698,6 +699,7 @@ function b3gDrawEls(t,only) {   // polishloop3d: a lasting thing with layer move
       let x=fx+(1-b3gEase(q))*(L.enter&&L.enter.from==='behind'?40:0),y=fy+drop+bob,a=al;   // cozyrosie3: on a monster it stands on the ground in front of it (Lamby waits where Rose tackles)
       if(e.leaving&&L.exit&&L.exit.do==='cross') { const lq=b3gEase((t-e.leaving.t0)/e.leaving.dur); x=fx+(650-fx)*lq; a=1; }
       if(e.leaving&&L.exit&&L.exit.do==='fly') y-=b3gEase((t-e.leaving.t0)/e.leaving.dur)*120;   // movebench11: Tom can choose that it flies up and out instead
+      if(L.shadow&&!b3gIsFoe(key)) { const ed=L.enter&&L.enter.from==='above'?(L.enter.dur||.4):.15,sq=Math.min(1,Math.max(0,age/ed)); ellipse(x,fy+sz.h*.5+1,Math.max(8,(sz.w||sz.h)*.42),4+sq*2,'rgba(30,45,28,'+(.34*sq*sq*(e.leaving?al:1)).toFixed(3)+')'); }   // bbfix1: `shadow: true` puts a soft ground shadow under a placed thing, growing as it comes down, so it does not look pasted on
       const aa=a*(L.enter&&L.enter.from==='above'?1:b3gEase(Math.min(1,age/.15))); if(!b3gDraw1(asset,x,y,sz,age*1000,{alpha:aa,flip:!!foeP})&&b3gPink()&&!B3G.A[asset]) b3gDrawPink({name:R.assets[asset].name,size:sz},x,y,0,1,aa); }   // on a monster it is turned the other way (Tom: it faced the wrong way)
     else if(L.do==='surround') {   // a pair of doors, one each side of the carrier
       const s=b3Spot(key),gap=26,k=L.pair?[-1,1]:[0]; const slide=e.leaving?(L.exit&&L.exit.do==='fade'?1:1-b3gEase((t-e.leaving.t0)/e.leaving.dur)):b3gEase(q);   // movebench11: exit fade only fades

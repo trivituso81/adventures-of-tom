@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:zone_one_blockade",
- "rev": 9,
+ "rev": 10,
  "live": {
   "body": {
    "clip": "tom_idle",
@@ -238,7 +238,34 @@
       "hold": 1.6,
       "toggle": 0.1,
       "skip": 0,
-      "trim": true
+      "trim": true,
+      "windows": [
+       [
+        0.25,
+        0.38
+       ],
+       [
+        0.43,
+        0.62
+       ],
+       [
+        0.68,
+        0.85
+       ],
+       [
+        0.91,
+        1.02
+       ],
+       [
+        1.06,
+        1.19
+       ],
+       [
+        1.27,
+        1.5
+       ]
+      ],
+      "force": true
      },
      "action": "The shrug held: I may have overpacked. on the mouth swap, a bag drops on each word, ending closed at 2.65 s."
     },
@@ -278,7 +305,8 @@
    "timing": {
     "approach": "stay",
     "settle": 0,
-    "tailSec": 0.5
+    "tailSec": 0.5,
+    "blendSec": 0.2
    },
    "stage": {
     "anchors": {
@@ -385,7 +413,8 @@
        "do": "fade",
        "dur": 0.35
       },
-      "layer": "mover"
+      "layer": "mover",
+      "shadow": true
      },
      {
       "while": "zone_one",
@@ -407,7 +436,8 @@
        "do": "fade",
        "dur": 0.35
       },
-      "layer": "mover"
+      "layer": "mover",
+      "shadow": true
      },
      {
       "while": "zone_one",
@@ -429,7 +459,8 @@
        "do": "fade",
        "dur": 0.35
       },
-      "layer": "mover"
+      "layer": "mover",
+      "shadow": true
      },
      {
       "while": "zone_one",
@@ -498,7 +529,8 @@
        ],
        "spark": false
       },
-      "layer": "mover"
+      "layer": "mover",
+      "shadow": true
      }
     ],
     "objects": {
@@ -601,6 +633,12 @@
    "at": "2026-12-10T19:50:00-08:00",
    "by": "claude",
    "what": "bbshrug1 (card t-polish5-fix): the idle stand-in is replaced by the shrug: up (tom_bb_shrugup, 0.625 s), a closed beat, the line on the two-picture mouth swap (tom_bb_shrug, 1.6 s from 1.05 s), the shrug held to 3.4 s, then the up clip played backward (0.8 s). Bria cut-out $0.23."
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-10T21:00:00-08:00",
+   "by": "claude",
+   "what": "bbfix1 (card c-bbfix1): free fixes for round 4: the mouth opens and shuts on each syllable of I may have overpacked. (lipsync windows with force), the last picture dissolves into the guard idle over 0.2 s (timing.blendSec), a ground shadow under each bag (shadow: true). No fal spend, the shrug clip is untouched."
   }
  ]
 }

@@ -87,6 +87,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
     await pg.wait_for_function("()=>typeof B3_LAB!=='undefined'&&typeof b3LabGo==='function'&&typeof msSet==='function'&&typeof B3X!=='undefined'", timeout=120000)
     await pg.wait_for_timeout(1200)
     if os.environ.get('KC_TALKLOG'): await pg.evaluate("()=>{window.__tl=[];const o=window.b3cTalk;window.b3cTalk=function(C,T,sp,line,off){const r=o(C,T,sp,line,off);window.__tl.push({off:off,talk:!!(r&&r.talk),line:!!line,n:C&&C.n,tn:T&&T.n,open:r&&r.frames?r.frames.filter((f,k)=>f!==C.frames[k]).length:-1,len:C&&C.frames&&C.frames.length});return r;}}")
+    if os.environ.get('KC_ANSLOG'): await pg.evaluate("()=>{window.__al=[];const o=window.b3gAnswer;window.b3gAnswer=function(m,b,a){const A=msAnswer('move:'+m);window.__al.push({m:m,t:B3P.t,clip:A&&A.clip,ready:A&&A.clip?b3cReady(A.clip):null,have:A&&A.clip?!!BCLIPS[A.clip]:null,owner:b3gOwnerKey(m,b.src)});const r=o(m,b,a);const t0=B3P.t;const iv=setInterval(()=>{const bd=B3P.body[window.__al[0].owner];window.__al.push({d:+(B3P.t-t0).toFixed(2),kind:bd&&bd.kind,cn:bd&&bd.C&&bd.C.n,lip:bd&&bd.C&&bd.C.lip});if(B3P.t-t0>3)clearInterval(iv)},150);return r;}}")
     cdp = await ctx.new_cdp_session(pg); frames = []
     def on_frame(ev):
         frames.append((ev['metadata']['timestamp'], base64.b64decode(ev['data'])))
@@ -116,6 +117,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
     await cdp.send('Page.stopScreencast')
     facts = await pg.evaluate(FACTS)
     if later and not facts.get('trig'): errs.append('the later moment was never set off (no react or intercept beat after the monster\'s hit)%s' % ((': ' + '; '.join(facts.get('perr') or [])) if facts.get('perr') else ''))
+    if os.environ.get("KC_ANSLOG"): print("ANSLOG", await pg.evaluate("()=>JSON.stringify(window.__al)"))
     if os.environ.get("KC_TALKLOG"): print("TALKLOG", await pg.evaluate("()=>JSON.stringify(window.__tl)"))
     await ctx.close()
     return {'frames': frames, 'facts': facts, 'errs': errs, 'dsf': dsf}
