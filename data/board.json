@@ -32494,7 +32494,7 @@
   {
    "id": "t-lbp-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -32519,19 +32519,25 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf17 (card c-rosekf17)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered: bridges OK as they are, bridge 2 handoff at f3 accepted, quote the Bria matte for both bridges plus required stills, stop for his GO before any Bria spend. Run by rosekf19."
     }
    ],
    "chat": {
     "url": "none in context",
     "opening": "unknown"
-   }
+   },
+   "answer": "Bridges OK as they are: quote the matte (Recommended)",
+   "note": "Tom (11:57): \"Both raw lbp bridges passed visual QA (bridge 1 clean; bridge 2 handoff at f3 accepted as-is). Prepare the exact Bria matte cost quote for both passed bridges plus required stills, post the quote and stop for Tom's GO before spending anything on Bria.\"",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf19",
    "tag": "rosekf19",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -32545,6 +32551,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf17 (card c-rosekf17)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom passed both bridges on t-lbp-bridges-qa. Quote only, nothing spent, stop for his GO. No chat link in context, url left blank."
     }
    ],
    "prompt": {
