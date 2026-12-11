@@ -26620,7 +26620,7 @@
    "id": "c-stdanim3",
    "tag": "stdanim3",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
@@ -26643,9 +26643,12 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim2f (card c-stdanim2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim3a: Rose Cozy standard keyframes and clip inputs prepared, runb prompt fixed, $0.00 spent"
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-rosekf6",
@@ -31283,8 +31286,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "016d2678644a9b054d1e58c8cfcccb024f72f6c1",
- "synced_at": "2026-12-11T16:58:24+00:00",
+ "synced": "bfc49641031df9c988733f946131b8f3dac48095",
+ "synced_at": "2026-12-11T17:03:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
