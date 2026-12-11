@@ -23665,7 +23665,7 @@
    "id": "c-rosekf2",
    "tag": "rosekf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Rose: prep phc keyframes, quote the bridges",
@@ -23682,6 +23682,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped rosekf2: phc keyframes prepped free, anchor studio-rose-candy-idle-grey.png added from Tom's attachment, 4 bridges quoted $0.2944, nothing spent. phc-prop-wave fails (clipped at left, right and bottom)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as rosekf2: Rose's Piping-Hot Cocoa Splash keyframes prepped and four bridges priced, nothing spent"
     }
    ],
    "chat": {
@@ -23697,7 +23701,8 @@
     "model": "Claude Sonnet 5.5 (row B: steps and prompts are written, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "GO on phc bridges, up to $0.30 (card c-rosekf2). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal), claude/studio/phc-bridges-plan.md and claude/studio/phc-bridges.json, and the board card t-phc-go for any change Tom asked for in bridge 1. Your first push is the commit board: start c-rosekf2. Upload the first and last pictures of each bridge named in the JSON and run the four paid bridges once each on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off, first and last frame locked, the exact inputs in the JSON, no retry and no second seed). Log each request with python3 tools/polish/spend.py add piping_hot_cocoa_splash 0.0736 \"bridge phc1\" (phc2 to phc4 for the others) --endpoint minimax/h3-max/image-to-video --n 1. Download the clips to the paths in the JSON, extract frames and look at them yourself (the first and last frames must match the pictures, the mug must not drift, feet planted), then stop for Tom's QA with a contact sheet; if bridge 1 drops the mug in from above or any bridge fails, stop and report. Quote Bria (about $0.13 a clip) and wait for his OK before matting. Update Rose's ledger row for phc in claude/animation-studio.md section 8 and write a docs/CHANGES.md heading (rosekf2a), then python3 tools/ship.py rosekf2a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-10"
   },
   {
    "id": "t-phc-go",
@@ -23717,8 +23722,13 @@
     {
      "d": "2026-12-10",
      "t": "Made by rosekf2: 4 paid bridges quoted $0.2944 (worst case $0.52), nothing spent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "t-phc-wave",
@@ -23738,8 +23748,13 @@
     {
      "d": "2026-12-10",
      "t": "Made by rosekf2: the wave was cut off at x 0, x 719 and y 830, so it was not committed."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   }
  ],
  "sessions": [
@@ -27779,8 +27794,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "fb45f093fbe2b98aae6b712b366f4e0d4dd4ad52",
- "synced_at": "2026-12-11T05:46:07+00:00",
+ "synced": "3fbbca30484a76d69936719d1d913af6ce31f0bc",
+ "synced_at": "2026-12-11T05:47:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
