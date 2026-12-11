@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|grace|STOMP!",
+   "voice_id": "JVVJ6VsnUPJAdfGmEBGP",
+   "fallback_ids": [],
+   "text": "[bossy, bright nine-year-old, animated] [emphasized] STOMP!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[bossy, bright nine-year-old, animated] [emphasized] STOMP!",
+   "at": 1797025831908,
+   "rid": "r1797025831908-9g6"
+  }
+ ],
  "cancel": []
 }
