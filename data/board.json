@@ -33423,7 +33423,7 @@
    "title": "Good-Scrunchie Pirouette: spend $0.24 on the matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Exact list-rate quote (Bria v3 video matte $0.05 a second, Bria still cutout $0.018 a picture; fal gives no estimate for the video endpoint, so the video lines are rate times frame count at 24 fps). gsp1 14 frames (0.583 s) $0.0292; gsp2 33 frames (1.375 s) $0.0688; gsp3 35 frames (1.458 s) $0.0729; clips $0.1708. Four stills (gsp-A, gsp-Aopen, gsp-B, gsp-Bopen) $0.072. Total $0.2428, one pass each, cap $0.33 (covers the endpoint rounding each clip up to whole seconds). Clips only, no stills: $0.1708, cap $0.25. Whole clips untrimmed would be $0.2083. Trims are tails only: gsp2's wind-up has no dead frames, and gsp3 keeps its blink because ending at frame 22 leaves her head tilted up and frame 23 has closed eyes (details and measurements in claude/studio/gsp-matte-quote.md). Nothing is spent until you tap Go. Claude's card c-gspkf4 waits on this card.",
@@ -33446,15 +33446,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by gspkf3."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered: Go, 3 clips and 4 stills, cap $0.33, plus bake and wire instructions. Used by gspkf4."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Go: matte 3 clips and 4 stills, up to $0.33 (Recommended)",
+   "note": "Tom (12:34): \"GO approved on t-gspmatte-go: matte the 3 trimmed clips (gsp1 f1-14, gsp2 f1-33, gsp3 f1-35) and 4 stills (gsp-A, gsp-Aopen, gsp-B, gsp-Bopen) once each, up to $0.33 cap ($0.2428 exact quote).\" After matting: bake keeping all 33 frames on gsp2 and all 35 on gsp3, wire the timeline per the Grace brief (gsp1 0.0 to 0.6 s; hold gsp-A with 'My good scrunchie.' 0.7 to 1.8 s and the A/Aopen mouth swap; gsp2 1.9 to 2.9 s; hold gsp-B with the golden Poise shimmer 2.9 to 5.4 s, her turn icon jumping forward and 'Never fails.' 3.4 to 4.3 s with the B/Bopen swap; gsp3 5.6 to 7.0 s), queue the voice board card without auto-spending ElevenLabs credits, add and run the move test plus full smoke test, record the real fight at 951x648, commit and push, and send the recordings for visual QA before sign-off."
   },
   {
    "id": "c-gspkf4",
    "tag": "gspkf4",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace gsp: matte once, bake and wire Pirouette",
@@ -33462,7 +33468,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Starts after Tom's GO on t-gspmatte-go. Mattes the trimmed clips and stills once each, bakes, wires Grace's Good-Scrunchie Pirouette, records, and stops for his watch.",
+   "next": "In progress (gspkf4): matting the 3 trimmed clips and 4 stills once each (cap $0.33), then baking, wiring Grace's Good-Scrunchie Pirouette, queuing the voice card without spending, testing and recording for Tom's watch.",
    "prompt": {
     "what": "Takes Grace's Good-Scrunchie Pirouette (gsp, Stage Performer Skill 4) from the matte quote to a wired move Tom can watch, after his GO.",
     "before": [
@@ -33476,6 +33482,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by gspkf3. Waits on t-gspmatte-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by gspkf4: Tom (12:34) said Go on t-gspmatte-go (3 trimmed clips and 4 stills, cap $0.33, exact quote $0.2428) and asked for bake, wiring of the timeline per the brief, a voice board card without auto-spend, move test plus full smoke, a 951x648 real-fight recording and a push, with the recordings sent for his QA. Chat link not in context, so no session link on this card."
     }
    ]
   },
