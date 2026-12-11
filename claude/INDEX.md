@@ -1236,6 +1236,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/victory-tom.json | { | 2026-12-11 |
 | studio/beats/winged_shell_lock_on.json | { | 2026-12-11 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-11 |
+| studio/bgt-bridges-plan.md | Bedazzle-Gun Glue Trap: bridge plan and quote (bgtkf1, 2026-12-11) | 2026-12-11 |
+| studio/bgt-bridges.json | { | 2026-12-11 |
+| studio/bgt-keyframes-prep.md | Bedazzle-Gun Glue Trap keyframes: prep record (bgtkf1, 2026-12-11) | 2026-12-11 |
+| studio/bgt-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/boppy-keyframe-brief.md | Boppy keyframe brief | 2026-12-11 |
 | studio/chs-bridges-plan.md | Chocolate Sharesies: bridge plan and quote (rosekf1h, 2026-12-10) | 2026-12-10 |
 | studio/chs-bridges.json | { | 2026-12-11 |
@@ -1311,9 +1315,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/lwh-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/lwh-solo-strip-r1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/nara-keyframe-brief.md | Nara keyframe brief | 2026-12-11 |
-| studio/njb-bridges.json | { |  |
+| studio/njb-bridges.json | { | 2026-12-11 |
 | studio/njb-keyframes-prep.md | Nana's Joy-Buzzer High-Five keyframes: prep record (2026-12-11) | 2026-12-11 |
-| studio/njb-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
+| studio/njb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/nsp-bridges.json | { | 2026-12-11 |
 | studio/nsp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  H                                       | 2026-12-11 |
 | studio/nsp-critic/r1-card.json | { | 2026-12-11 |
@@ -1443,6 +1447,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/snb-bridge2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/snb-bridge2-t2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/snb-bridges.json | { | 2026-12-11 |
+| studio/snb-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	moov   lmvhd              �                                          | 2026-12-11 |
+| studio/snb-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	moov   lmvhd              �                                          | 2026-12-11 |
 | studio/snb-keyframes-prep.md | Sneaky Nose Boop keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/snb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/spb-bridges-plan.md | Sheet-Pan Bribe bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfspb2); no matte yet. | 2026-12-10 |
@@ -1474,8 +1480,15 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-rose-cozy-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-rose-keyframes-prep.md | Rose standard keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/std-rose-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-rosecozy-clips-review.md | Rose Cozy standard clips: raw review (stdanim3c, 2026-12-11) | 2026-12-11 |
 | studio/std-rosecozy-clips.json | { | 2026-12-11 |
+| studio/std-rosecozy-give-detail.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-rosecozy-jobs.json | {"endpoint":"minimax/h3-max/image-to-video","submitted":"2026-12-11","note":"try 1 of 15, each once, no Bria", | 2026-12-11 |
 | studio/std-rosecozy-keyframes-prep.md | Rose Cozy standard keyframes: prep (stdanim3a, 2026-12-11) | 2026-12-11 |
+| studio/std-rosecozy-levelup-detail.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-rosecozy-raw-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/std-rosecozy-runab-detail.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-rosecozy-runba-detail.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-11 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |

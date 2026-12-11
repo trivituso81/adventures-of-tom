@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sticker_book_collage_bomb",
- "rev": 4,
+ "rev": 5,
  "live": {
   "timing": {
    "budget": 7.0,
@@ -333,7 +333,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 5,
+  "at": "2026-12-11T09:22:00-08:00",
+  "by": "tom",
+  "build": "scbkf3"
+ },
  "log": [
   {
    "rev": 1,
@@ -358,6 +363,12 @@
    "at": "2026-12-11T17:30:00Z",
    "by": "claude",
    "what": "scbkf3: assembly built from Tom's keyframe bridges scb1 to scb4 (Bria mattes, trims 17, 14, 17, 28 pictures) and the stills scb-C, scb-Copen: lift, shake, B held 1.0 to 2.6 s while the game throws googly-eye and star stickers from the book, snap shut, C held with Everyone gets googly eyes! from 3.2 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "scbkf4: Tom signed off (12-11 09:22, build scbkf3); locked. The Ivy recording of the line waits for the next voice batch."
   }
  ]
 }

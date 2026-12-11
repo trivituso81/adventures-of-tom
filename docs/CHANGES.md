@@ -1,3 +1,7 @@
+## scbkf4 (2026-12-11): Grace's Sticker-Book Collage Bomb: signed off and locked, $0.00
+
+Card c-scbkf4. Tom (12-11 09:22, t-scbwatch): All good on scbkf3. Marked the move finished (`finished.build` scbkf3), ledger row locked. It is already on Grace's Craft Artist REEL (the reel lists the Vibe's moves from the kit). No critic was run: the session that built a move never scores it. The Ivy voice take of the line waits for the next voice batch; nothing is spent. Full game test skipped (studio-only rule).
+
 ## bgtkf1 (2026-12-11): Grace's Bedazzle-Gun Glue Trap keyframes prepped and three bridges quoted, nothing spent
 
 Card c-bgtkf1. Tom (12-11 09:14) sent four Gemini keyframes and approved repo access. Free prep with `tools/polish/bgt_prep.py`: box resize to 720x1280, border grey snapped to #808080, bgt-A and bgt-B shifted +6, -5 px to the Craft Artist anchor (feet row 1095, x 369.5, height 756), bgt-Bopen pasted mouth only onto bgt-B (2,217 px hull, 0 changed outside, 2,159 changed inside), bgt-prop-glue resized and snapped. piccheck PASS on the three figures. Bridge plan `claude/studio/bgt-bridges.json` and `bgt-bridges-plan.md`: three H3 Max bridges (0.92 s, 1.4 s, 1.4 s), exact quote $0.2976 (worst case $0.4656). No fal call, $0.00 spent. Battle Guide and studio files only, so the full game test was skipped under the Battle Guide rule. Record: `claude/studio/bgt-keyframes-prep.md`.
