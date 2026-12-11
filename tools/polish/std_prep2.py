@@ -116,7 +116,7 @@ def plain_feet(x,band=40):
     t,b,fx,l,r=feet(x); return b,fx,l,r
 def torso_x(x,top,H,f0=0.30,f1=0.45):
     f=fg(x)[int(top+f0*H):int(top+f1*H)]; cols=np.where(f.sum(0)>0)[0]; return (cols.min()+cols.max())/2
-def run(zdir,files,anchor_path,outdir,prefix,ground=(),ground_mode={},extra=None,feetfn=None):
+def run(zdir,files,anchor_path,outdir,prefix,ground=(),ground_mode={},extra=None,feetfn=None,force=()):
     feetfn=feetfn or solid_feet
     os.makedirs(outdir,exist_ok=True)
     anc=snap(load(anchor_path)); ab,ax,al,ar=feetfn(anc); at=feet(anc)[0]; ahx=torso_x(anc,at,ab-at+1)
@@ -137,7 +137,7 @@ def run(zdir,files,anchor_path,outdir,prefix,ground=(),ground_mode={},extra=None
         if c in HORIZ: mode='x only'; dx=int(round(ahx-hx)); dy=0
         elif c in ROW1: mode='row+x'; dx=int(round(ax-fx)); dy=ab-b
         else: mode='row'; dx=0; dy=ab-b
-        over=abs(dx)>6 or abs(dy)>6
+        over=(abs(dx)>6 or abs(dy)>6) and c not in force   # force: Tom said go on a measured shift over 6 px (2026-12-11 08:13)
         rep[c]=dict(file=files[c],before=dict(top=t,feet_solid=b,feet_x=fx,head_x=hx,height=b-t+1),mode=mode,need=dict(dx=dx,dy=dy),applied=(not over) and bool(dx or dy),over_6px=over,notes=note)
         y=x
         if not over and (dx or dy): y=shift(x,dx,dy)
@@ -162,10 +162,10 @@ def elbow(x):
     s2=x[y0:y1,x0:x1]; s2[kill]=128; x[y0:y1,x0:x1]=s2
     return x,f'far-elbow sliver painted out ({int(kill.sum())} px)'
 SB={'grd':'bj6umzbj6umzbj6u.jpeg','hit':'bj6umzbj6umzbj6u(1).jpeg','ddg':'bj6umzbj6umzbj6u(2).jpeg','koa':'9302ep9302ep9302.jpeg','kob':'9302ep9302ep9302(1).jpeg','trd':'9302ep9302ep9302(2).jpeg','runa':'6qbbaw6qbbaw6qbb.jpeg','runb':'6qbbaw6qbbaw6qbb(1).jpeg','giv':'6qbbaw6qbbaw6qbb(2).jpeg','cst':'4irozt4irozt4iro.jpeg'}
-FF={'grd':'d0r7qwd0r7qwd0r7.jpeg','hit':'d0r7qwd0r7qwd0r7(1).jpeg','ddg':'d0r7qwd0r7qwd0r7(2).jpeg','runa':'hkemr7hkemr7hkem.jpeg','runb':'hkemr7hkemr7hkem(1).jpeg','giv':'hkemr7hkemr7hkem(2).jpeg','koa':'rmha2nrmha2nrmha.jpeg','kob':'rmha2nrmha2nrmha(1).jpeg','trd':'rmha2nrmha2nrmha(2).jpeg','cst':'swil4pswil4pswil.jpeg'}
-rs=run(A.sbzip,{k:P+v for k,v in SB.items()},A.sbanchor,A.out+'/sb','tom-baker',extra={'runb':elbow},feetfn=plain_feet)
+FF={'grd':'d0r7qwd0r7qwd0r7.jpeg','hit':'d0r7qwd0r7qwd0r7(1).jpeg','ddg':'d0r7qwd0r7qwd0r7(2).jpeg','runa':'hkemr7hkemr7hkem.jpeg','runb':'hkemr7hkemr7hkem(1).jpeg','giv':'hkemr7hkemr7hkem(2).jpeg','koa':'rmha2nrmha2nrmha.jpeg','kob':'rmha2nrmha2nrmha(1).jpeg','trd':'sfcv09sfcv09sfcv.jpeg','cst':'swil4pswil4pswil.jpeg'}   # trd: the softer, on-model tired picture (Tom 08:13), not the deeper bend
+rs=run(A.sbzip,{k:P+v for k,v in SB.items()},A.sbanchor,A.out+'/sb','tom-baker',extra={'runb':elbow},feetfn=plain_feet,force=('runa','runb','koa'))
 rf=run(A.ffzip,{k:P+v for k,v in FF.items()},A.ffanchor,A.out+'/ff','tom-ff',
-       ground=('hit','koa','kob','trd'),ground_mode={'koa':'flood','kob':'flood'})
+       ground=('hit','koa','kob','trd'),ground_mode={'koa':'flood','kob':'flood'},force=('runb','koa'))
 json.dump({'star_baker':rs,'frequent_flier':rf},open(A.out+'/report.json','w'),indent=1,default=float)
 for nm,r in (('SB',rs),('FF',rf)):
     a=r['anchor']; print(nm,'anchor',a)
