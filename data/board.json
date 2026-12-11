@@ -24735,6 +24735,26 @@
    ]
   },
   {
+   "id": "t-phc-final",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Watch Rose's Piping-Hot Cocoa Splash in a fight",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "next": "Open the two recordings sent in the chat (or tools/shots/polish/piping_hot_cocoa_splash/r2/951x648-big.mp4 and 951x648-trio.mp4 on the repo). Look for: the steam over the mug (0.6 to 2.3 s), the slurp, HOT! Hot hot hot! from 2.8 s on the mouth swap, the cocoa wave along the ground at 2.8 s, the splash bursting on each monster at 3.3 s, the glow on Rose at 5.0 s, and Rose back in the candy outfit at the end. Then tap All good or Something is wrong and say what you saw. Her other poses (hit, run, dodge, knock-out) are still the pink hoodie.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Created by rosekf3c."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -24756,26 +24776,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-phc-final",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "fyi": true,
-   "title": "Watch Rose's Piping-Hot Cocoa Splash in a fight",
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "blocks": [],
-   "next": "Open the two recordings sent in the chat (or tools/shots/polish/piping_hot_cocoa_splash/r2/951x648-big.mp4 and 951x648-trio.mp4 on the repo). Look for: the steam over the mug (0.6 to 2.3 s), the slurp, HOT! Hot hot hot! from 2.8 s on the mouth swap, the cocoa wave along the ground at 2.8 s, the splash bursting on each monster at 3.3 s, the glow on Rose at 5.0 s, and Rose back in the candy outfit at the end. Then tap All good or Something is wrong and say what you saw. Her other poses (hit, run, dodge, knock-out) are still the pink hoodie.",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Created by rosekf3c."
-    }
-   ]
   }
  ],
  "sessions": [
