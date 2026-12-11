@@ -27914,6 +27914,10 @@
     {
      "d": "2026-12-11",
      "t": "Bridge 2 retry t3 made once, prompt only ($0.112 booked, move total $0.5216). No pink rope now; faint grey puff at the nozzle for about 0.5 s, small sideways arc, a wink at about 1.25 s. No Bria. Waiting on t-bgtbridge3look."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as bgtkf2c: Grace's Glue Trap bridge 2 retried a second time, prompt only, $0.112, waiting on Tom's look"
     }
    ],
    "after": "nothing for Tom: end"
@@ -33995,8 +33999,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "c5e2da8b0ccc054430087ff3103aa4c83d123c22",
- "synced_at": "2026-12-11T18:53:48+00:00",
+ "synced": "2f8047e702a673adceb406f5724cf37677ecf6c4",
+ "synced_at": "2026-12-11T18:55:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
