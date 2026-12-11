@@ -1,4 +1,5 @@
 [
+{"tag":"v12kitsb","at":"2026-12-03T22:30:18-08:00","what":"Battle spec v12.1 Stage A part b: the 24 new moves of Tom, Grace, Rose and Deedee work in a fight, and their marked moves follow the spec","card":"c-v12kits","theme":"Battle System"},
 {"tag":"board-rename1","at":"2026-12-03T19:43:42-08:00","what":"Double Team is Tag Team, Family Ruckus is Super Tag Team (display names; ids kept)","kind":"house"},
 {"tag":"v12kitsa","at":"2026-12-03T19:38:59-08:00","what":"Battle spec v12.1 Stage A part a: five skill slots, new Ranks, Vibe unlock by chapter, save migration, renames and 60 SOON moves","card":"c-v12kits","theme":"Battle System"},
 {"tag":"ch1redraft","at":"2026-12-03T17:54:35-08:00","what":"A trial chapter 1 script written from the three new story documents, next to the locked chapter 1; nothing in the game changed","card":"c-ch1redraft","theme":"Story and Dialogue"},
