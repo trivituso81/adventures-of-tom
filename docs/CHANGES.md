@@ -1,3 +1,6 @@
+## rosekf5d (2026-12-11): Rose's Nerds Toss bridge 2 passes with a despeckle; the despeckled clip is committed as the Bria source
+
+Card c-rosekf5. Tom (12-11 07:59): bridge 2 retry t2 PASSES with the pre-Bria despeckle pass; GO on Bria up to $0.30, bake, wire, test, record. This push commits the source the matte reads: `art/raw/clips/nts-bridge2-A-B-t2-despeckled.mp4` (every piece of the raw t2 that is not joined to the figure painted back to the background, lossless frames re-encoded at crf 12, 22 frames) and the bridge pair in `art/raw/keyframes/rose-candy-crusher/bridges/` (`nts1-stand-A.mp4` is the passed t1 of bridge 1, `nts2-A-B.mp4` is the despeckled t2). Nothing is spent in this push; the mattes, bake and wiring follow in rosekf5e.
 ## sstbridge1b (2026-12-11): Gemini-only keyframe rule recorded in claude/studio/workflow-notes.md
 
 Tom (07:59) asked for the rule in CLAUDE.md; the session could not edit that file, so the rule is in `claude/studio/workflow-notes.md` as he allowed. Docs only.

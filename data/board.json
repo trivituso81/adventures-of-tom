@@ -25543,7 +25543,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Bridge 2 retry (t2) made by rosekf5c ($0.0736, total on the move $0.2208, nothing else spent). Bridge 1 passed. Waits for Tom's verdict on t-nts-qa2. If t2 passes (or passes with the free despeckle): quote and run Bria on both bridges, bake, wire Nerds Toss on the 5.0 s slot. No more bridge spend without his word.",
+   "next": "Tom passed both bridges (bridge 2 t2 with the despeckle). Running Bria on both bridges and the two stills (cap $0.30), baking, wiring Nerds Toss on the 5.0 s slot over the live nerdstoss5 stage, testing, and recording at 951 x 648. Then Tom signs off the recording.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for nts attached (nts-A.png, nts-B.png, nts-Bopen.png).\""
@@ -25576,9 +25576,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf5c: Rose's Nerds Toss bridge 2 retried once, $0.0736 more, waits for Tom's QA"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 07:59): bridge 2 t2 PASSES with the pre-Bria despeckle. GO on Bria up to $0.30, bake, wire, test, record. Started by rosekf5d."
     }
    ],
-   "after": "t-nts-qa2",
+   "after": "nothing for Tom: final sign-off on the recording is asked in chat (a watch card is added when it ships)",
    "prompt": {
     "what": "Runs Rose's two Nerds Toss bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -26284,7 +26288,7 @@
   {
    "id": "t-nts-qa2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -26299,8 +26303,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf5c (card c-rosekf5)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 07:59) verdict recorded. Done by rosekf5d."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Tom (12-11 07:59): Bridge 2 (nts-bridge2-A-B-t2.mp4) PASS with the pre-Bria despeckle pass. GO on Bria up to $0.30, then bake, wire Nerds Toss into Battle 3 on the 5.0 s timeline, test, and record at 951 x 648."
   },
   {
    "id": "t-sstbridge3look",
