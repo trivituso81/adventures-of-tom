@@ -17,16 +17,16 @@ J = json.load(open(os.path.join(ROOT, 'tools', 'art-library', 'wangen-jobs.json'
 def est(names): return sum(J[n]['est_per_s'][J[n]['input']['resolution']] * float(J[n]['input']['duration']) for n in names)   # worked out here from the job file
 import math
 def money(x): return '$%.2f' % (math.floor(x * 100 + .5) / 100)   # rounds halves up like the page (JS Math.round)
-TWO = ['rose-cast', 'tom-cast']; FIX = ['grace-squeeze', 'deedee-wetfloor']; THREE = ['tom-cast', 'rose-cast', 'grace-cast']
+TWO = ['deedee-cast', 'tom-cast']; FIX = ['grace-squeeze', 'deedee-wetfloor']; THREE = ['tom-cast', 'deedee-cast', 'grace-cast']
 b = json.load(open(os.path.join(ROOT, 'data', 'board.json'), encoding='utf-8'))
 def tc(i, title, **kw):
     d = {'id': i, 'lane': 'tom', 'col': 'up', 'theme': 'Battle Animations', 'title': title, 'next': 'Make the videos.', 'blocks': [], 'fyi': True, 'changed': T, 'created': T, 'ask': 'animations', 'chat': {'url': '', 'opening': 'x'}, 'history': []}
     d.update(kw); return d
 claude_open = next(c['id'] for c in b['cards'] if c['lane'] == 'claude' and c['col'] == 'up')
 b['cards'] += [tc('t-w-two', 'Two videos card', wan={'jobs': TWO}),
-               tc('t-w-done', 'Videos finished card', wan={'jobs': THREE}, wgen={'want': False, 'run': {'state': 'done', 'at': '2026-11-21T01:00:00Z', 'n': 3, 'merged': ['tom-cast'], 'retried': ['tom-cast'], 'passed_not_baked': [], 'stopped': [{'what': 'rose-cast', 'why': 'failed twice: edge', 'card': 'c-wanstop-rose-cast-r%d' % J['rose-cast']['rev']}], 'capped': [], 'unchecked': [], 'errors': [], 'already': [], 'bake_failed': {}, 'spent': 1.23, 'build': 'wanbulk-t-w-done-7'}}),
-               tc('t-w-broke', 'Broke card', wan={'jobs': ['rose-cast']}, wgen={'want': False, 'run': {'state': 'done', 'at': '2026-11-21T01:00:00Z', 'n': 1, 'merged': [], 'stopped': [], 'errors': [{'what': 'rose-cast', 'why': 'fal refused the key (403): {"detail":"User is locked. Reason: Exhausted balance."}'}], 'spent': 0}}),
-               tc('t-w-dropped', 'Dropped card', wan={'jobs': ['rose-cast']}, wgen={'want': True, 'at': '2026-11-21T01:00:00Z', 'n': 1, 'est': .5}),
+               tc('t-w-done', 'Videos finished card', wan={'jobs': THREE}, wgen={'want': False, 'run': {'state': 'done', 'at': '2026-11-21T01:00:00Z', 'n': 3, 'merged': ['tom-cast'], 'retried': ['tom-cast'], 'passed_not_baked': [], 'stopped': [{'what': 'deedee-cast', 'why': 'failed twice: edge', 'card': 'c-wanstop-deedee-cast-r%d' % J['deedee-cast']['rev']}], 'capped': [], 'unchecked': [], 'errors': [], 'already': [], 'bake_failed': {}, 'spent': 1.23, 'build': 'wanbulk-t-w-done-7'}}),
+               tc('t-w-broke', 'Broke card', wan={'jobs': ['deedee-cast']}, wgen={'want': False, 'run': {'state': 'done', 'at': '2026-11-21T01:00:00Z', 'n': 1, 'merged': [], 'stopped': [], 'errors': [{'what': 'deedee-cast', 'why': 'fal refused the key (403): {"detail":"User is locked. Reason: Exhausted balance."}'}], 'spent': 0}}),
+               tc('t-w-dropped', 'Dropped card', wan={'jobs': ['deedee-cast']}, wgen={'want': True, 'at': '2026-11-21T01:00:00Z', 'n': 1, 'est': .5}),
                tc('t-w-none', 'Nothing left card', wan={'jobs': ['tom-cast']}, wgen={'want': False, 'run': {'state': 'done', 'at': '2026-11-21T01:00:00Z', 'n': 1, 'merged': ['tom-cast'], 'stopped': [], 'spent': .5}}),
                # fix-wanstop-gen: Tom's t-wanstop-gen. Both jobs stopped at rev R; once a session raises R the page lists them again (from the stop card's id, or from run.revs)
                tc('t-w-held', 'Stopped videos card', wan={'jobs': FIX}, wgen={'want': False, 'run': {'state': 'done', 'at': '2026-11-21T01:00:00Z', 'n': 2, 'merged': [], 'stopped': [{'what': w, 'why': 'failed: p1', 'card': 'c-wanstop-%s-r%d' % (w, J[w]['rev'])} for w in FIX], 'spent': 1.58}}),
@@ -56,7 +56,7 @@ try:
             btn = pg.inner_text('#sheet button.gen')
             ok(btn == exp if tag == 'portrait' else 'Asked' in btn, tag + ': button %r wants %r' % (btn, exp if tag == 'portrait' else 'Asked'))
             d = pg.inner_text('#sheet .pics')
-            ok('2 videos left to make: rose-cast, tom-cast' in d, tag + ': sheet lists the jobs: ' + d[:160])
+            ok('2 videos left to make: deedee-cast, tom-cast' in d, tag + ': sheet lists the jobs: ' + d[:160])
             if tag == 'portrait':
                 puts = lambda: [l for l in json.load(urllib.request.urlopen('http://127.0.0.1:8098/log')) if l.get('github') == 'PUT']
                 n0 = len(puts())
@@ -75,7 +75,7 @@ try:
             pg.evaluate("openSheet('t-w-done')"); pg.wait_for_selector('#sheet .pics')
             d = pg.inner_text('#sheet .pics'); bt = pg.inner_text('#sheet button.gen')
             ok('1 video left to make: grace-cast' in d, tag + ': the merged and the stopped job are not listed again: ' + d[:200])
-            for w in ('Last run: finished', 'about $1.23', 'Passed and in the game: 1 (build wanbulk-t-w-done-7)', 'Made again with a smaller picture: tom-cast', 'Stopped rose-cast: failed twice: edge'):
+            for w in ('Last run: finished', 'about $1.23', 'Passed and in the game: 1 (build wanbulk-t-w-done-7)', 'Made again with a smaller picture: tom-cast', 'Stopped deedee-cast: failed twice: edge'):
                 ok(w in d, tag + ': finished run shows "%s"' % w)
             ok(bt == 'Generate all 1 video (about %s)' % money(est(['grace-cast'])), tag + ': button: ' + bt)
             pg.screenshot(path=f'{out}/board-wan-done-{tag}.png'); pg.click('#bclose')
@@ -93,8 +93,8 @@ try:
             pg.screenshot(path=f'{out}/board-wan-revup-{tag}.png'); pg.click('#bclose')
             pg.evaluate("openSheet('t-w-revs')"); pg.wait_for_selector('#sheet .pics')
             ok(pg.inner_text('#sheet button.gen').startswith('Generate all 1 video'), tag + ': run.revs below the job rev lists the job again: ' + pg.inner_text('#sheet button.gen')); pg.click('#bclose')
-            pg.evaluate("async()=>{ WJOBS=Object.assign({},WJOBS); delete WJOBS['rose-cast']; await loadWjobs(); }")
-            ok(pg.evaluate("()=>!!WJOBS['rose-cast']"), tag + ': wanstuck1: a job list loaded before a card\'s job was added is loaded again')
+            pg.evaluate("async()=>{ WJOBS=Object.assign({},WJOBS); delete WJOBS['deedee-cast']; await loadWjobs(); }")
+            ok(pg.evaluate("()=>!!WJOBS['deedee-cast']"), tag + ': wanstuck1: a job list loaded before a card\'s job was added is loaded again')
             sums = pg.evaluate("()=>({broke:wanSummary(B.cards.find(c=>c.id==='t-w-broke')),dropped:wanSummary(B.cards.find(c=>c.id==='t-w-dropped'))})")
             ok('out of money' in sums['broke'] and 'fal.ai/dashboard/billing' in sums['broke'], tag + ': wanfeedback1: an out-of-money run says so in plain words: ' + sums['broke'])
             ok('never started' in sums['dropped'] and 'Tap Generate again' in sums['dropped'], tag + ': wanfeedback1: a dropped tap says so: ' + sums['dropped'])

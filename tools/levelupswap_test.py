@@ -16,12 +16,12 @@ def check(n,ok,x=''):
     if not ok: fails.append(n)
 NINE=['tom','grace','rose','deedee','boppy','tnb','amy','justin','olivia']
 for w in NINE:
-    check('files: %s levelup clip and picture exist, the victory ones are gone'%w, all(os.path.exists(os.path.join(ROOT,p)) for p in (f'data/clips/{w}-levelup.js',f'art/clips/{w}-levelup.webp')) and (w in ('tom','rose') or not any(os.path.exists(os.path.join(ROOT,p)) for p in (f'data/clips/{w}-victory.js',f'art/clips/{w}-victory.webp',f'data/moves/body-{w}-victory.json'))))
+    check('files: %s levelup clip and picture exist, the victory ones are gone'%w, all(os.path.exists(os.path.join(ROOT,p)) for p in ((f'data/clips/{w}_std_levelup.js',f'art/clips/{w}_std_levelup.webp') if w=='rose' else (f'data/clips/{w}-levelup.js',f'art/clips/{w}-levelup.webp'))) and (w in ('tom','rose') or not any(os.path.exists(os.path.join(ROOT,p)) for p in (f'data/clips/{w}-victory.js',f'art/clips/{w}-victory.webp',f'data/moves/body-{w}-victory.json'))))
 with sync_playwright() as p:
     br=p.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome',args=['--headless=new','--no-proxy-server','--no-sandbox']); pg=br.new_page(viewport={'width':951,'height':648}); errs=[]
     pg.on('pageerror',lambda e: errs.append(str(e)))
     pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b3sMode',timeout=180000)
-    r=pg.evaluate("""(N)=>N.map(w=>({w,lv:msStateClip(w,'levelup'),vic:msStateClip(w,'victory'),of:b3cOf(w,'victory'),waiting:b3cVictoryWaiting(w),ok:!!BCLIPS[w+'_levelup']}))""",NINE)
+    r=pg.evaluate("""(N)=>N.map(w=>({w,lv:msStateClip(w,'levelup'),vic:msStateClip(w,'victory'),of:b3cOf(w,'victory'),waiting:b3cVictoryWaiting(w),ok:!!BCLIPS[(w==='rose'?'rose_std':w)+'_levelup']}))""",NINE)
     for x in r:
         w=x['w']
         check(f'{w}: levelup is {w}_levelup and loaded as a clip',x['lv']==(w+'_std_levelup' if w=='rose' else w+'_levelup') and x['ok'],x)   # rose: her second-try level up from the standard clips (stdanim2c)
