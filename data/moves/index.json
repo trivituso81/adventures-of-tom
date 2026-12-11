@@ -54,7 +54,7 @@
  "move:grand_jete_spotlight_finale":{"status":"novideo","slug":"move-grand-jete-spotlight-finale","owner":"grace","rev":2},
  "move:sparkle_gel_mochi_bounce":{"status":"novideo","slug":"move-sparkle-gel-mochi-bounce","owner":"grace","rev":3},
  "move:mystery_blind_box_unbox":{"status":"novideo","slug":"move-mystery-blind-box-unbox","owner":"grace","rev":8},
- "move:safety_scissor_trim":{"status":"novideo","slug":"move-safety-scissor-trim","owner":"grace","rev":0},
+ "move:safety_scissor_trim":{"status":"changed","slug":"move-safety-scissor-trim","owner":"grace","rev":3},
  "move:sticker_book_collage_bomb":{"status":"novideo","slug":"move-sticker-book-collage-bomb","owner":"grace","rev":0},
  "move:hip_hop_isolation_pop":{"status":"novideo","slug":"move-hip-hop-isolation-pop","owner":"grace","rev":0},
  "move:showstopper_ringmaster_belt":{"status":"novideo","slug":"move-showstopper-ringmaster-belt","owner":"grace","rev":0},

@@ -225,6 +225,7 @@ def check_stage(st,path,C,E,W):
             if s.get('do')=='music' and not(s.get('stop') is True or (isinstance(s.get('track'),str) and re.match(r'^[a-z0-9_]+$',s['track']))): E.append(q+'.track: a music step names a Music Library track id, or has stop: true')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
             if 'all' in s and not(s.get('do')=='status' and s['all'] is True): E.append(q+'.all: true, on a status step (it also shows the shields, heals and cleanses of the move)')
+            if 'strip' in s and not(s.get('do')=='status' and s['strip'] is True): E.append(q+'.strip: true, on a status step (it also holds back the strip beat, the monster losing a shield or buff, until this step)')
             if 'who' in s and not(s.get('do') in ('hug','whoopee') and s.get('beat')=='cutin' and isinstance(s['who'],str)) and not(s.get('do')=='say' and isinstance(s['who'],str) and re.match(r'^[a-z][a-z_]*$',s['who'])): E.append(q+'.who: only a say step has it, the id of another speaker of data/lines.js')
             if 'if_carrier' in s and s['if_carrier'] is not True: E.append(q+'.if_carrier: true (the step runs only when a family member got the buff)')
             if s.get('do')=='guest':   # candystagea

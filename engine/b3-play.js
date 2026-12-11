@@ -404,7 +404,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   // whoopee1: a staged move with timing.pills shows what its hit put on the monsters (statuses, a lost stance, cracked Composure) with the hit, as pills one after another (engine/b3-stage.js b3gPills), not after the move
   if(SR&&SR.timing&&Array.isArray(SR.timing.pills)&&hits.length) for(const b of post.filter(b=>b.tgt&&b.tgt[0]==='f'&&(b.t==='status'||b.t==='statusEnd'||b.t==='pips'))) { post.splice(post.indexOf(b),1); hits[hits.length-1].beats.push(b); }
   // A move with no hits (a pass, a ward, a revive) shows its effects when the pose lands, not before: only the cost shows at once.
-  const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'||(b3gHoldsAll(SR)&&(b.t==='shield'||b.t==='heal'||b.t==='cleanse'))):[];   // cozyrosie3: a `status` step with all:true holds the shields, heals and cleanses too   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
+  const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'||(b3gHoldsAll(SR)&&(b.t==='shield'||b.t==='heal'||b.t==='cleanse'))||(b3gHoldsStrip(SR)&&b.why==='strip'&&(b.t==='statusEnd'||b.t==='shieldEnd'))):[];   // cozyrosie3: a `status` step with all:true holds the shields, heals and cleanses too   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
   const late=swings.length?[]:pre.filter(b=>b.t!=='act'&&!(b.t==='pep'&&b.n<0)&&!held.includes(b));
   for(const b of pre) if(!late.includes(b)&&!held.includes(b)) b3Show(b);
   const src=head.src,who=b3Name(src);
