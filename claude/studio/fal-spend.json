@@ -3001,6 +3001,14 @@
    "what": "Bria still cut-out rst-Bopen",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T18:15Z",
+   "move": "backup_lamby_bait_and_switch",
+   "usd": 0.29,
+   "what": "bas four raw bridges, one pass, 0.92 s each",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 4
   }
  ]
 }

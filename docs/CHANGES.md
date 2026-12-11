@@ -1,3 +1,7 @@
+## rosekf9c (2026-12-11): Rose's Backup-Lamby Bait & Switch four raw bridge clips made once, $0.2944, waiting on Tom's look
+
+Card c-rosekf9. One pass of minimax/h3-max, 768P, seed 1, 0.92 s each, 22 frames each, after Tom's GO on t-bas-bridges-go. B2 (the lob), B3 and B4 look usable; B1 fails (a lamb falls from the top and a yellow starburst fires, against the prompt). No Bria, no retry, no second seed. Docs, art and board only: full game test skipped under the 11-28 rule.
+
 ## rosekf9b (2026-12-11): Rose Backup-Lamby Bait & Switch turn 1: keyframes re-prepped from Tom's correct (blue SILLY tee) zip, four bridges quoted $0.2944, nothing spent
 
 Card c-rosekf9. Tom's first zip was the pink-hoodie set ("i gave you the wrong images"); its four frames and notes are replaced. bas-A, bas-Aopen (mouth and jaw only, every other pixel identical), bas-B, bas-C aligned to studio-rose-silly-idle-grey (bas-C clamped at 6 px, feet 1 px low), piccheck PASS on all four. Bridges rewritten for the Silly outfit. No fal or Bria run, $0.00 spent. Files: tools/polish/bas_prep.py, art/raw/keyframes/rose-prankster/bas-*.png, claude/studio/bas-keyframes-prep.md, bas-bridges.json.
