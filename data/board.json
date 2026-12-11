@@ -31368,6 +31368,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom GO on t-lbp-bridges-go, $0.15 cap, run each bridge once, post the raw clips for visual QA, stop before any matting spend. Chat link not in context, url left blank."
     }
    ],
    "prompt": {
@@ -31673,7 +31677,7 @@
   {
    "id": "t-lbp-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -31698,12 +31702,19 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf17a (card c-rosekf17)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO with a $0.15 cap (said in the chat that made the keyframes). Run once each by rosekf17, raw clips for his visual QA, no Bria."
     }
    ],
    "chat": {
     "url": "none in context",
     "opening": "unknown"
-   }
+   },
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom (12-11 11:43): \"GO, up to $0.15 cap on the two lbp bridges. Record this GO on t-lbp-bridges-go, run both bridges once each as written in claude/studio/lbp-bridges.json, post the raw clips for my visual QA, and stop before any matting spend.\"",
+   "done": "2026-12-11"
   },
   {
    "id": "t-fselock",
