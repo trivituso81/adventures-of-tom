@@ -22978,6 +22978,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-board-spbdone",
+   "tag": "board-spbdone",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Sheet-Pan Bribe signed off and locked",
+   "next": "Done: Sheet-Pan Bribe signed off and locked",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-spbdone. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -26990,8 +27013,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "85f89094c6369912e19a952da794100167b8e3b9",
- "synced_at": "2026-12-11T01:27:30+00:00",
+ "synced": "901f77cd35a0b2fe33beb160eae4f3dc6361a802",
+ "synced_at": "2026-12-11T01:28:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
