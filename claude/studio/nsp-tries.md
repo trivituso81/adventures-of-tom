@@ -18,3 +18,10 @@ Records bridges 1 and 3 of `claude/studio/nsp-bridges.json`. Oldest first. All o
 | 1 (t1) | B to C, "snap together and push upward, pop the NeeDoh" | Declined by fal's content filter, no video, not billed. | Neutral wording, no snap, pop, chest, NeeDoh. |
 | 2 (t2) | neutral wording | Made. Hands lift the ball up in front of her face, hands cover the lower face, eyes closed at the release. Tom: bangle hand covers her near eye. | Prompt only: hands stay below her chin, toss is a short wrist flick. |
 | 3 (t3) | "both hands stay below her chin ... tosses straight upward with a flick of both wrists" | Same miss: frames 10 to 13 she lifts the ball to her mouth with both hands (hands over lower face, eyes closed), release is at face height, hands go beside her head (frame 14). Hands are above the chin. | Words did not move it. The path is set by the two end pictures (stretch pose to hands-out pose) and the model passes the hands through the face. Add a keyframe nsp-B1: the release moment, hands at belly height below her chin, round ball a hand's length above them, eyes up. Split into B to B1 and B1 to C. |
+
+## Bridge 3 split (nsp-B1 added, Tom 12-10 19:19)
+
+| Try | What was tried | Result | Plan after it |
+|---|---|---|---|
+| 4 (3a) | B to nsp-B1 | Passes by frames: hands stay below her chin, toy gathers into a ball at the belly, ball floats up, ends near B1. Eyes closed in frames 6 to 12. | Keep. |
+| 4 (3b) | nsp-B1 to C | Partial miss: the ball rises straight up and leaves the picture at about frame 12 and she ends on nsp-C. But in frames 5 to 9 her bangle hand goes to her near cheek and her eyes close. | Waits for Tom's QA. If the cheek hand is not acceptable: one prompt-only retry that names the hands staying open at belly height until they lift outward. |

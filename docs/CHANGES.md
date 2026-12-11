@@ -1,3 +1,7 @@
+## gracekf1k (2026-12-10): Grace's NeeDoh Stretch Pass, nsp-B1 added and bridge 3 split made (3a passes, 3b partial)
+
+Card c-gracekf1. Tom (19:19): "Go." nsp-B1 prepped (`tools/polish/nsp_prep_a0.py`, piccheck PASS). Two H3 Max requests ($0.1472, $0.736 for the move). 3a (B to B1) keeps her hands below her chin. 3b (B1 to C) sends the ball straight up out of the picture and ends on nsp-C, but her bangle hand goes to her near cheek in frames 5 to 9. Files `art/raw/clips/nsp-bridge3a-B-B1-t1.mp4`, `nsp-bridge3b-B1-C-t1.mp4`, `nsp-bridge3-split-sheet.jpg`; tries in `claude/studio/nsp-tries.md`. No Bria, nothing wired.
+
 ## gracekf1j (2026-12-10): Grace's NeeDoh Stretch Pass, bridge 1 decision recorded, bridge 3 split drafted (nsp-B1 picture missing, nothing spent)
 
 Card c-gracekf1. Tom (19:13) approved the plan: bridge 1 is clip 1a plus a game flash into nsp-A (1b dropped), bridge 3 splits at nsp-B1. The nsp-B1.png he named was not attached, so it is not prepped. `claude/studio/nsp-bridges.json` holds the decision and the two drafted split prompts, $0.1472 for two clips. No video, no Bria, nothing wired.
