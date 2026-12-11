@@ -20775,6 +20775,10 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1z: Tom 21:14 approved raw bridges, asked for Bria quote and a wait for Go, with free trims at bake. Quoted $0.484, nothing run."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1z: Bria matte for Grace's three bbu bridges quoted at $0.484, not run"
     }
    ],
    "chat": {
@@ -23302,11 +23306,12 @@
    "url": "n/a",
    "title": "Grace: prep her keyframes, quote and make the bridges",
    "first": "2026-12-10T20:54:51-08:00",
-   "last": "2026-12-10T21:07:15-08:00",
+   "last": "2026-12-10T21:15:38-08:00",
    "tags": [
     "gracekf1w",
     "gracekf1x",
-    "gracekf1y"
+    "gracekf1y",
+    "gracekf1z"
    ],
    "cards": [
     "c-gracekf1"
@@ -27333,8 +27338,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "b5d1bf1a8db2f369d311455392fa88e97307970c",
- "synced_at": "2026-12-11T05:09:53+00:00",
+ "synced": "3f548f4efce7291fba2737760e19f4e0a571f079",
+ "synced_at": "2026-12-11T05:15:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
