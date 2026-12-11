@@ -360,5 +360,64 @@
   "move_if_run_usd": 0.5888,
   "move_to_date_usd": 0.368,
   "alert_at": 2.0
+ },
+ "bridge1_decision": {
+  "decided": "Tom 2026-12-10 19:13: keep 1a (idle to nsp-A0), drop 1b, the game hides the NeeDoh appearing behind a flash of about 0.1 s into nsp-A before bridge 2 starts.",
+  "timeline_plan": "0.0 to 0.4 s bridge 1a (0.92 s clip played about 2.3x), nsp-A0 held to 0.4 s, game flash 0.4 to 0.5 s with the ball drawn in the hands, bridge 2 from nsp-A at 0.5 s. Built in the Battle 3 wiring step (Phase 3), not now.",
+  "1b_file_kept_as": "evidence only, art/raw/clips/nsp-bridge1b-A0-A-t1.mp4 (never wired)"
+ },
+ "split_bridge3": {
+  "status": "PROMPTS DRAFTED, NOT QUOTED AS FINAL: nsp-B1.png did not arrive with Tom's 19:13 message (only the earlier nsp-A0 image is in uploads). Needs the picture, then prep (piccheck) and Tom's Go.",
+  "price": {
+   "per_clip_usd": 0.0736,
+   "total_usd": 0.1472,
+   "confidence": "exact (same endpoint, 0.92 s, 768P, seed 1; fal estimate_cost earlier gave $0.0736 for one)",
+   "worst_case_usd": 0.26,
+   "move_if_run_usd": 0.736,
+   "move_to_date_usd": 0.5888
+  },
+  "parts": [
+   {
+    "name": "nsp3a-B-B1",
+    "window_s": [
+     1.5,
+     1.72
+    ],
+    "first": "art/raw/keyframes/grace-squishy-collector/nsp-B.png",
+    "last": "art/raw/keyframes/grace-squishy-collector/nsp-B1.png",
+    "out": "art/raw/clips/nsp-bridge3a-B-B1-t1.mp4",
+    "input": {
+     "duration": 0.92,
+     "resolution": "768P",
+     "prompt_expansion_mode": "disabled",
+     "seed": 1,
+     "enable_safety_checker": true,
+     "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with both hands held apart in front of her, holding a long stretched translucent teal toy between them. She brings both hands together at belly height so the toy gathers into a round teal ball, then both hands open with the palms up and the ball floats a hand's length above them. Both hands stay below her chin and in front of her torso. Her eyes open and look up at the ball. The motion ends with both open palms held at belly height and the round ball above them.",
+     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B.png>",
+     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B1.png>"
+    }
+   },
+   {
+    "name": "nsp3b-B1-C",
+    "window_s": [
+     1.72,
+     1.9
+    ],
+    "first": "art/raw/keyframes/grace-squishy-collector/nsp-B1.png",
+    "last": "art/raw/keyframes/grace-squishy-collector/nsp-C.png",
+    "out": "art/raw/clips/nsp-bridge3b-B1-C-t1.mp4",
+    "release_s": 1.75,
+    "input": {
+     "duration": 0.92,
+     "resolution": "768P",
+     "prompt_expansion_mode": "disabled",
+     "seed": 1,
+     "enable_safety_checker": true,
+     "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts with both open palms held at belly height and a round teal ball floating a hand's length above them. The ball rises straight up and out of the picture. Both open empty palms lift outward to shoulder height while she keeps looking upward with her eyes open. The motion ends with both hands held open and empty at shoulder height.",
+     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B1.png>",
+     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-C.png>"
+    }
+   }
+  ]
  }
 }
