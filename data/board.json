@@ -29053,7 +29053,7 @@
    "title": "Backup-Lamby Bait & Switch: look at 4 raw bridges",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-rose-1",
    "created": "2026-12-11",
@@ -29071,7 +29071,16 @@
     "Claude retries B1 only (up to $0.10) with the smallest prompt change, shows you the frames, then quotes the matte.",
     "Claude mattes and wires bas with B1 as is (the falling lamb and starburst will show).",
     "Claude reads your note and changes that bridge only."
-   ]
+   ],
+   "note": "Tom 10:24: B2, B3, B4 PASS; B1 FAILS (sky-drop lamb, yellow starburst). Retry B1 once ($0.0736, $0.10 cap) with his positive-only prompt; stop before Bria until the raw retry passes QA.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat (Tom 12-11 10:24)."
+    }
+   ],
+   "done": "2026-12-11",
+   "answer": "Retry B1 once, then matte B1 to B4 (Recommended)"
   },
   {
    "id": "c-rosekf11",
@@ -29087,11 +29096,15 @@
    "changed": "2026-12-11",
    "blocks": [],
    "after": "nothing for Tom: end",
-   "next": "Waits on t-bas-bridges-qa. Then: B1 retry only if Tom chose it, Bria matte, bake the four bridges and stills, wire bas (swap in bst-prop-backuplambysit if it is on main).",
+   "next": "B1 retry made once (rosekf11a, $0.0736, clean: lamb comes from behind her back, no falling lamb, no starburst). Waits on t-bas-b1-qa (Tom's look). Then: Bria matte of B1 (t2), B2, B3, B4 and stills, bake, wire bas, swap in bst-prop-backuplambysit when on main.",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Made by rosekf9c."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf11a: B1 retry t2 run once on Tom's prompt, $0.0736 booked (move total $0.36, no ALERT). My look: clean, ends on bas-A; eyes closed frames 6 to 12 (his 'eyes stay open' not met). No Bria, no second seed."
     }
    ],
    "prompt": {
@@ -29546,6 +29559,31 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bas-b1-qa",
+   "title": "Backup-Lamby Bait & Switch: look at the B1 retry",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf11"
+   ],
+   "next": "Claude ran the B1 retry once with your positive-only prompt ($0.0736, move total $0.36). Files: art/raw/clips/bas-bridge1-stand-A-t2.mp4 and claude/studio/bas-bridge1-t2-strip.jpg (768x1344, 22 pictures). Claude's look: she pulls the lamb from behind her back up to chest height, no falling lamb, no starburst, ends on bas-A. Her eyes are closed in pictures 6 to 12, which your 'eyes stay open' did not prevent (B2 to B4 blink too). Nothing more is spent; Bria is not run. Matte quote for B1 (t2), B2, B3, B4 and the stills: about $0.19 (carried from ovs, not re-priced). Claude's card c-rosekf11 waits on this card.",
+   "choices": [
+    "B1 retry OK: matte B1 to B4, up to $0.20 (Recommended)",
+    "Retry B1 once more: my note says what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude quotes then mattes and wires bas, swapping in bst-prop-backuplambysit if it is on main.",
+    "Claude changes only what your note names and retries B1 once.",
+    "Claude reads your note and changes that bridge only."
+   ]
   }
  ],
  "sessions": [

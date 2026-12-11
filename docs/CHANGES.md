@@ -1,3 +1,7 @@
+## rosekf11a (2026-12-11): Rose's Backup-Lamby Bait & Switch bridge 1 retried once on Tom's positive-wording prompt, $0.0736, waiting on Tom's look
+
+Card c-rosekf11. One request of minimax/h3-max, 768P, seed 1, 0.92 s, 22 frames, after Tom's QA (B2 to B4 PASS, B1 FAIL). The retry has no falling lamb and no starburst and ends on bas-A; eyes are closed mid-move. No Bria, no second seed. Docs, art and board only: full game test skipped under the 11-28 rule.
+
 ## jhckf3prep (2026-12-11): Jazz-Hands Cartwheel midpoint keyframes jhc-A and jhc-B2 prepared, four replacement bridges quoted $0.2944, nothing spent
 
 Tom's two sideways 90-degree frames resized, background snapped, scaled and aligned (`tools/polish/jhc_mid_prep.py`), piccheck PASS, sheet updated, bridge plan and json carry bridges 1a, 1b, 2a, 2b. Docs, art and board only: full game test skipped under the 11-28 rule.
