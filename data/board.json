@@ -31412,29 +31412,6 @@
    "changed": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-mpmsignoff2",
    "title": "Portrait Makeover: sign off the fixed move?",
    "theme": "Battle Animations",
@@ -31492,6 +31469,29 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/mpm-bridges-plan.md (Built) and the answer and note on t-mpmsignoff2. Your first push is the commit board: start c-mpmkf6. If Tom said All good: remove the old Battle 2 Portrait Mode placeholder body and effect for this move if anything of it is left, mark masterpiece_portrait_makeover finished in the ledger of claude/animation-studio.md section 8, run python3 tools/clip-audit/unused_voice.py (must report 0) and python3 tools/smoke.py. If he said Something is wrong: change only what his note names, by free changes (the wiring file, the stage steps, game-drawn dabs and timing), re-record at 951x648 with KC_PEP='grace:5,tom:0,rose:0,deedee:0' python3 -I tools/polish/record.py masterpiece_portrait_makeover, and put a new sign-off card in the same push. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
