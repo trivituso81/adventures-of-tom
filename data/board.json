@@ -20786,7 +20786,8 @@
     "url": "n/a",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
    },
-   "after": "nothing for Tom: c-gracekf3"
+   "after": "nothing for Tom: c-gracekf3",
+   "quiet": true
   },
   {
    "id": "t-hdbplay",
@@ -23534,7 +23535,8 @@
     "url": "n/a",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
    },
-   "after": "t-gsssignoff2"
+   "after": "t-gsssignoff2",
+   "quiet": true
   },
   {
    "id": "t-gssbridge-go",
@@ -25565,7 +25567,8 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/nts-bridges-plan.md, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf5 and t-nts-bridges-go in data/board.json, claude/studio/nts-bridges-plan.md, claude/studio/nts-bridges.json and claude/studio/nts-keyframes-prep.md. Your first push is the commit board: start c-rosekf5. Tom has said GO on the two Nerds Toss bridges (his note is on t-nts-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/nts-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add the_floor_is_lava 0.0736 \"bridge nts1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (closed eyes, a hand swap, the box changing colour or a second box, the back foot lifting). Verdict only after looking. 3. Do not run Bria. Write the result into the plan, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf5a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "quiet": true
   },
   {
    "id": "t-nts-bridges-go",
@@ -30030,66 +30033,6 @@
    "cards": [
     "c-movebench-13"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukETPEFvyNWmZVZeXym",
-   "title": "Move Workbench 12: the spec names the video",
-   "first": "2026-11-27T13:01:49-08:00",
-   "last": "2026-11-27T14:37:56-08:00",
-   "tags": [
-    "movebench12"
-   ],
-   "cards": [
-    "c-movebench-12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDDtc1BVG2EiEUQ55d",
-   "title": "Move Workbench 9: stage editor: words and accents",
-   "first": "2026-11-27T11:40:37Z",
-   "last": "2026-11-27T12:10:48Z",
-   "tags": [
-    "movebench9"
-   ],
-   "cards": [
-    "c-movebench-9"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFhETWt9hMPEKu2Xtr",
-   "title": "Move Workbench 11: lasting objects, answers, set pieces",
-   "first": "2026-11-27T10:15:23-08:00",
-   "last": "2026-11-27T11:44:52-08:00",
-   "tags": [
-    "movebench11"
-   ],
-   "cards": [
-    "c-movebench-11"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGMpRRocMwXoJ8sTFd",
-   "title": "Move Workbench 8: the engine reads the stage",
-   "first": "2026-11-27T10:37:41Z",
-   "last": "2026-11-27T11:36:15Z",
-   "tags": [
-    "movebench8"
-   ],
-   "cards": [
-    "c-movebench-8"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEqG7kgsoNKup5rty2",
-   "title": "Move Workbench 7: effects",
-   "first": "2026-11-27T09:59:34Z",
-   "last": "2026-11-27T10:29:40Z",
-   "tags": [
-    "movebench7"
-   ],
-   "cards": [
-    "c-movebench-7"
-   ]
   }
  ],
  "seen": {
@@ -30251,8 +30194,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "a24e3f1d28185e9c779712fa16fc403ba7db0841",
- "synced_at": "2026-12-11T10:02:02+00:00",
+ "synced": "0939b7eb867ebdcdd9d5cfd4363241b949d0320a",
+ "synced_at": "2026-12-11T15:16:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
