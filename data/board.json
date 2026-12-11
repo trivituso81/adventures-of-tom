@@ -25009,6 +25009,26 @@
    "changed": "2026-12-10"
   },
   {
+   "id": "t-phc-final2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Watch the fixed Piping-Hot Cocoa Splash",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "next": "Open the two recordings sent in the chat (951x648-big.mp4 and 951x648-trio.mp4, also tools/shots/polish/piping_hot_cocoa_splash/r4/). Look for: steam curling up from her mug (0.6 to 2.3 s), the wave leaving her feet at 2.8 s and landing on the monster row at 3.3 s, a splash on each monster in the row. Tap All good or Something is wrong and say what you saw.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Created by rosekf3d."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -25030,26 +25050,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-phc-final2",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "fyi": true,
-   "title": "Watch the fixed Piping-Hot Cocoa Splash",
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "blocks": [],
-   "next": "Open the two recordings sent in the chat (951x648-big.mp4 and 951x648-trio.mp4, also tools/shots/polish/piping_hot_cocoa_splash/r4/). Look for: steam curling up from her mug (0.6 to 2.3 s), the wave leaving her feet at 2.8 s and landing on the monster row at 3.3 s, a splash on each monster in the row. Tap All good or Something is wrong and say what you saw.",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Created by rosekf3d."
-    }
-   ]
   }
  ],
  "sessions": [
