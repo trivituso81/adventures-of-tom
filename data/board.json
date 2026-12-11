@@ -34022,7 +34022,7 @@
    "title": "Lamby Bop: final sign-off after the return glide fix?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-rose-1",
    "next": "Open BATTLE LAB > SOLO > Rose and play Lamby Bop (or watch the two 951x648 recordings sent in the chat). New: after the lunge and the swing back, Rose stands upright holding Lamby at her belly and glides home in that one pose, 3.0 to 3.5 s; no jump back into the lunge. Everything else is as you passed it. Known: eyes closed about 0.21 s in the first move and 0.07 s in the lunge; Lamby meets the monster low, near her hip. c-lbpfinish3 waits on this card.",
@@ -34043,15 +34043,22 @@
     {
      "d": "2026-12-11",
      "t": "Made by lbpfinish2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (13:39): All good. Finish card c-lbpfinish3."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: finish and lock it (Recommended)",
+   "note": "Visual QA passed on both lbpfinish2 recordings: clean approach, target contact, upright lbp-A return glide, clean reverse stow."
   },
   {
    "id": "c-lbpfinish3",
    "title": "Rose Lamby Bop (lbp): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "thread": "anim-rose-1",
    "tag": "lbpfinish3",
    "created": "2026-12-11",
@@ -34071,9 +34078,12 @@
     {
      "d": "2026-12-11",
      "t": "Made by lbpfinish2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "board: start c-lbpfinish3. Tom (13:39): All good on t-lbpwatch3; mark Lamby Bop finished and locked. $0.00."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-revbug1",
