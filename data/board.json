@@ -20475,6 +20475,10 @@
     {
      "d": "2026-12-10",
      "t": "smb keyframes received and prepped (gracekf1h). Next: the next move of the brief."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 19:17: smb-A0 attached and used, bridges 2 and 3 OK. Card stays open for the next move of the brief."
     }
    ]
   },
@@ -20490,7 +20494,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "nsp: bridges 2, 4 and 3a pass (by my frames), 1a passes (1b dropped, game flash). Bridge 3b ends right but her bangle hand goes to her near cheek in frames 5 to 9: Tom QA of 3a and 3b, then Bria quote. Spent $0.736 on nsp. See claude/studio/nsp-tries.md.",
+   "next": "smb (Sparkle-Gel Mochi Bounce): bridges 2 and 3 approved and matted (gracekf1m), smb-A0 prepped, bridge 1 split into 1a idle to A0 and 1b A0 to A and quoted ($0.1472, one pass each); waits for Tom's Go. Then run 1a and 1b and check the frames (if 1b brings a ball in from above again, stop: the game draws the ball instead); bake bridge 2 (cut at release frame 5, wind-up slowed so the release lands at 0.85 s, squishy erased from frame 5 on) and bridge 3; bake the prop; write the move file; wire Battle 3 on the 5.0 s timeline; tests; record at 951x648; Battle Lab SOLO Grace REEL. Rest of this card: nsp: bridges 2, 4 and 3a pass (by my frames), 1a passes (1b dropped, game flash). Bridge 3b ends right but her bangle hand goes to her near cheek in frames 5 to 9: Tom QA of 3a and 3b, then Bria quote. Spent $0.736 on nsp. See claude/studio/nsp-tries.md.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20628,6 +20632,14 @@
     {
      "d": "2026-12-10",
      "t": "Tom 19:19 Go: nsp-B1 prepped (piccheck PASS), bridges 3a and 3b made once each ($0.1472, move $0.736). 3a passes by my frames; 3b ball goes straight up and out but the bangle hand goes to her near cheek in frames 5 to 9. No Bria, nothing wired."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1m: Tom 19:17 \"bridge 2 OK ... bridge 3 OK. Go ahead and run Bria matting on bridge 2 and bridge 3.\" and smb-A0 attached. Bria ran once on each (clean, $0.10 booked, move total $0.31). smb-A0 prepped, passes. Bridge 1 split into 1a idle to A0 and 1b A0 to A, quoted $0.1472, waiting for Tom's Go. Not wired."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1m: Grace's Sparkle-Gel Mochi Bounce, bridges 2 and 3 matted, smb-A0 prepped, bridge 1 split and quoted (nothing wired)"
     }
    ],
    "chat": {

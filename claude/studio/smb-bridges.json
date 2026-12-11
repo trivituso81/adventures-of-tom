@@ -7,7 +7,7 @@
  "slot": "skill2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "THREE BRIDGES MADE, for Tom's QA (gracekf1k, 2026-12-10 18:55). Bridge 1 MISSED (same miss as nsp bridge 1, stopped, no second try). Bridge 2 and 3 match the action; bridge 2 releases early (see release_finding). No matte, not wired.",
+ "status": "Bridges 2 and 3 approved by Tom and matted (gracekf1m). Bridge 1 split into 1a idle to A0 and 1b A0 to A, quoted, waiting for Tom's Go. smb-A0 prepped. Not wired.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -68,7 +68,12 @@
    "fal_url": "https://v3b.fal.media/files/b/0ab5f093/F6aF_6DxGWM099BSge47X_minimax-h3.mp4",
    "verdict": "MISS",
    "claude_frames": "MISS on the action, the same as nsp bridge 1: the far hand never goes behind her back (frames 3 to 8 it sits on her hip), a purple ball falls into the picture from above her head (frames 7 to 10, 0.29 to 0.42 s of the clip), the far hand comes up and catches it at shoulder height by frame 11; eyes closed frames 10 and 11; held still frames 12 to 21 in the smb-A pose. Last frame is the keyframe.",
-   "run": "2026-12-10 18:55, Tom: \"go\""
+   "run": "2026-12-10 18:55, Tom: \"go\"",
+   "superseded_by": [
+    "smb1a-idle-A0",
+    "smb1b-A0-A"
+   ],
+   "verdict_note": "Missed (see delivered); replaced by the split below. The raw try stays on disk as evidence."
   },
   {
    "name": "smb2-A-B",
@@ -165,12 +170,91 @@
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-0.9 (release 0.85), hold smb-B and smb-Bopen 0.9-4.1, 4.1-5.0; Ivy line 'Did you guys SEE that?' from 1.6 s for 1.4 s on the smb-B / smb-Bopen mouth swap; smb-prop-mochi drawn by the game from 0.85 s (bounce off the ground 1.0 s, arc to the monster's forehead 1.45 s for the hit, then drop and fade); tests; recording at 951x648; Battle Lab SOLO Grace REEL."
  },
  "spent": {
-  "usd": 0.2208,
-  "ledger": "3 rows of $0.07 in claude/studio/fal-spend.json (rounded to cents, shows $0.21)",
-  "billed_on": "0.92 s asked; fal delivered 0.917 s each",
-  "move_total_usd": 0.2208,
-  "alert_at_usd": 2.0
+  "usd": 0.31,
+  "basis": "3 bridges 0.21 plus 2 mattes 0.10 (ledger claude/studio/fal-spend.json)"
  },
  "release_finding": "Bridge 2: the squishy leaves her hand at source frame 5 (0.21 s), about 0.59 s on screen at the planned 2.3x, not 0.85 s (frame 19). Free fix at the bake, nothing regenerated: cut the clip at the release frame into two parts, frames 0 to 5 played slowed (about 0.6x) over 0.5 to 0.85 s so the release lands at 0.85 s, and frames 5 to 21 as made (about 2.3x, 0.85 to 1.14 s) as the follow-through, the squishy erased from frame 5 on; the smb-B hold then starts at 1.14 s instead of 0.9 s (the line at 1.6 s is unchanged). Tom's QA of the raw clip comes first.",
- "stop_loss": "Bridge 1 missed once, the same way nsp bridge 1 missed twice (the ball enters from above her head and she catches it). The first frame shows no ball and the last frame shows it held, and the model fills the gap with an object entering. Not run a second time. Next: Tom supplies one extra keyframe smb-A0 (Grace standing with the far hand behind her back, the bangle arm down, no squishy visible, same size and spot as the anchor); Claude splits bridge 1 into idle to A0 and A0 to A, quotes it, and waits for Go."
+ "stop_loss": "Bridge 1 missed once, the same way nsp bridge 1 missed twice (the ball enters from above her head and she catches it). The first frame shows no ball and the last frame shows it held, and the model fills the gap with an object entering. Not run a second time. Next: Tom supplies one extra keyframe smb-A0 (Grace standing with the far hand behind her back, the bangle arm down, no squishy visible, same size and spot as the anchor); Claude splits bridge 1 into idle to A0 and A0 to A, quotes it, and waits for Go.",
+ "bridges_split": [
+  {
+   "name": "smb1a-idle-A0",
+   "window_s": [
+    0.0,
+    0.2
+   ],
+   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/smb-A0.png",
+   "out": "art/raw/clips/smb-bridge1a-idle-A0-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. The far arm moves back and the far hand goes behind her back. The bangle hand stays down at her side. Her eyes stay open. The motion ends with her standing still, the far hand behind her back and the bangle hand at her side.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. The far arm moves back and the far hand goes behind her back. The bangle hand stays down at her side. Her eyes stay open. The motion ends with her standing still, the far hand behind her back and the bangle hand at her side.",
+    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-A0.png>"
+   },
+   "plays": "0.2 s window: the 0.92 s clip would play 4.6x. The motion is small, so the free bake may instead cut the clip to its moving frames; decided from the frames, nothing regenerated.",
+   "status": "QUOTED, not run"
+  },
+  {
+   "name": "smb1b-A0-A",
+   "window_s": [
+    0.2,
+    0.5
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/smb-A0.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/smb-A.png",
+   "out": "art/raw/clips/smb-bridge1b-A0-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with the far hand behind her back. The far hand comes out from behind her back holding a round purple glitter toy ball, swings forward and up, and raises the ball beside her shoulder with the elbow bent, the ball held in the open hand. The bangle hand stays down at her side. The space above her head stays empty and nothing falls into the picture. Her eyes stay open. The motion ends with the ball held still beside her shoulder.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with the far hand behind her back. The far hand comes out from behind her back holding a round purple glitter toy ball, swings forward and up, and raises the ball beside her shoulder with the elbow bent, the ball held in the open hand. The bangle hand stays down at her side. The space above her head stays empty and nothing falls into the picture. Her eyes stay open. The motion ends with the ball held still beside her shoulder.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-A0.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-A.png>"
+   },
+   "plays": "0.3 s window, 0.92 s clip sped about 3.1x",
+   "status": "QUOTED, not run"
+  }
+ ],
+ "quote_split_1": {
+  "at": "2026-12-10",
+  "bridges": 2,
+  "per_bridge_usd": 0.0736,
+  "total_usd": 0.1472,
+  "basis": "same endpoint and settings as the three bridges run on 12-10 (fal estimate_cost, exact, 0.92 s x $0.08 per second); the estimate tool timed out for this call so the exact figure of the earlier identical requests is used",
+  "worst_case_usd": 0.26,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each); the runs so far billed the asked 0.92 s",
+  "move_total_after_usd": 0.4572,
+  "alert_at_usd": 2.0,
+  "passes": "one pass each, seed 1, no second try without Tom's Go",
+  "risk": "1b has the same two-picture gap as the miss: the first picture shows no ball, the last shows it held. What is different is that the first picture now has the far hand behind her back, so the ball has somewhere to come from. If a ball still falls in from above, it is the same miss and the stop-loss applies: bridge 1 then becomes a game-drawn ball (the game draws the squishy coming out from behind her at the end of 1a) with no video for the ball."
+ },
+ "matte": {
+  "at": "2026-12-10",
+  "endpoint": "bria/video/background-removal/v3",
+  "settings": "Transparent, webm_vp9, whole clip, auto_zoom off, no audio",
+  "approved_by": "Tom 12-10 19:17 (bridge 2 and bridge 3)",
+  "results": {
+   "smb2": {
+    "in": "art/raw/clips/smb-bridge2-A-B-t1.mp4",
+    "out": "art/raw/clips/smb-bridge2-A-B-t1-matte.webm",
+    "request_id": "01a2631c-cf2f-7473-93d0-1e8acfc9bd32"
+   },
+   "smb3": {
+    "in": "art/raw/clips/smb-bridge3-B-idle-t1.mp4",
+    "out": "art/raw/clips/smb-bridge3-B-idle-t1-matte.webm",
+    "request_id": "01a2631c-cefa-7283-9c01-57dbee465cbc"
+   }
+  },
+  "check": "22 frames each, 768x1344 24 fps, alpha present (about 85 percent of pixels transparent), viewed on magenta: clean edges on hair and hands, no halo, no ground patch; the squishy in bridge 2 is a see-through bubble in the matte and is erased at the bake from frame 5 on anyway",
+  "spent_usd": 0.1,
+  "spent_basis": "list rate 0.05 per second x 0.92 s, booked as 0.05 each; the run's real bill is on the fal balance and may differ (earlier Studio mattes booked 0.23 each for longer clips)"
+ }
 }
