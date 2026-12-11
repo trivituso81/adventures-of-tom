@@ -29713,6 +29713,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "b-board-bgtresend",
+   "tag": "board-bgtresend",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Tools",
+   "title": "Tom re-sent the bgt keyframes; prep reproduces the committed files byte for byte, quote unchanged at $0.2976, docs and board only",
+   "next": "Done: Tom re-sent the bgt keyframes; prep reproduces the committed files byte for byte, quote unchanged at $0.2976, docs and board only",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-bgtresend. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -33657,8 +33680,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "c4d096898130627cdd028a0e61698386e78608a4",
- "synced_at": "2026-12-11T18:31:17+00:00",
+ "synced": "d53ee4280d9b97715c40bcc8543c98bec8726fd9",
+ "synced_at": "2026-12-11T18:36:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
