@@ -26213,7 +26213,7 @@
    "id": "c-sstbridge1",
    "tag": "sstbridge1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Safety-Scissor Trim: four bridges",
@@ -26221,7 +26221,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-sstlook2 and Tom's Go on the priced quote. Then the four bridges (standing to sst-A, sst-A to sst-B, sst-B to sst-C, sst-C to standing), Bria matte, bake, wire.",
+   "next": "Shipped as sstbridge1. Waits on t-sstbridge3look (bridge 3 retry).",
    "prompt": {
     "what": "Make the four Safety-Scissor Trim bridge videos from the approved keyframes.",
     "before": [
@@ -26231,7 +26231,7 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/studio/sst-keyframes-prep.md, claude/studio/gbf-bridges-plan.md (the pattern) and the Safety-Scissor Trim section of claude/studio/grace-keyframe-brief.md. Your first push is the commit board: start c-sstbridge1. Write claude/studio/sst-bridges-plan.md with the four bridges and a priced quote from fal estimate_cost, post it, and run nothing paid until Tom says Go in chat. Then follow the gbf pattern: one H3 Max pass per bridge (768P, seed 1, expansion off, first and last frame locked), Bria matte at the full 720x1280 frame, bake, wire, test. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end",
+   "after": "t-sstbridge3look",
    "history": [
     {
      "d": "2026-12-11",
@@ -26240,8 +26240,13 @@
     {
      "d": "2026-12-11",
      "t": "Started in chat. Tom (12-11 07:54): \"approve sst-A.png, sst-B.png, sst-C.png, and sst-Copen.png as PASS, replace sst-prop-snip.png with the new image I attached (generated in Gemini), close t-sstlook2 for me, and start c-sstbridge1.\" Authorized up to $0.52 fal (four H3 Max bridges, expected $0.2944), no Bria yet."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "sstbridge1 shipped. Tom 07:54: \"replace sst-prop-snip.png with the new image I attached\"; prop replaced. Four bridges $0.2944; Tom's QA 07:59: 1, 2, 4 PASS, 3 FAIL. Bridge 3 retry t2 (seed 2, his prompt) $0.0736, move total $1.26. No Bria."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-ffsb-go",
@@ -26319,6 +26324,67 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-sstbridge3look",
+   "title": "Safety-Scissor Trim: watch the bridge 3 retry",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Watch art/raw/clips/sst-bridge3-B-C-t2.mp4 (sent in chat). Bridges 1, 2 and 4 are your PASS. If bridge 3 is good, Claude's card c-sstmatte1 mattes all four bridges and four stills ($0.2553 quoted), then bakes and wires.",
+   "choices": [
+    "All good: matte the four bridges and four stills (about $0.26) (Recommended)",
+    "Redo bridge 3 once more (about $0.07)",
+    "Something else is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude runs the Bria mattes, bakes and wires Safety-Scissor Trim.",
+    "Claude changes only what you name and shows one more pass before any matte.",
+    "Nothing more is spent; Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-sstmatte1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by sstbridge1."
+    }
+   ]
+  },
+  {
+   "id": "c-sstmatte1",
+   "tag": "sstmatte1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Safety-Scissor Trim: matte, bake, wire",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-sstbridge3look. Then the Bria mattes ($0.2553 quoted), the bake of the four bridges, the held stills and the cut-line prop, and the Battle 3 wiring.",
+   "prompt": {
+    "what": "Matte, bake and wire the Safety-Scissor Trim bridges.",
+    "before": [
+     "Tom answers t-sstbridge3look; if he asks for a redo, make it first (one pass) and show it."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/studio/sst-bridges-plan.md and claude/studio/gbf-bridges-plan.md (the pattern: gbf_bake.py, gbf_wire.py). Your first push is the commit board: start c-sstmatte1. Run the Bria video matte on bridges 1, 2, 3 (t2) and 4 and the Bria still matte on sst-A, sst-B, sst-C and sst-Copen at the full 720x1280 frame, book the spend, bake, wire the move with the cut-line prop, test and show a 951x648 recording. Never run fal image generation. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by sstbridge1."
+    }
+   ]
   }
  ],
  "sessions": [

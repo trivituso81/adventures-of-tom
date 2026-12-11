@@ -1,3 +1,7 @@
+## sstbridge1 (2026-12-11): Safety-Scissor Trim: Tom's Gemini prop and the raw bridges ($0.368 fal)
+
+Card c-sstbridge1. Tom (07:54, 07:59) passed sst-A, sst-B, sst-C and sst-Copen, replaced `sst-prop-snip.png` with his Gemini picture (720x1280 on #808080, centred) and said keyframes and props come from Gemini, never fal image generation. Four H3 Max bridges (seed 1, $0.2944); his QA: 1, 2 and 4 pass, 3 failed (scissors over her mouth). Bridge 3 remade once (seed 2, $0.0736): `art/raw/clips/sst-bridge3-B-C-t2.mp4`, strip `claude/studio/sst-bridge3-t2-strip.jpg`. Records: `claude/studio/sst-bridges-plan.md`, `sst-bridges.json`. No Bria matte, nothing baked or wired.
+
 ## rosekf5c (2026-12-11): Rose's Nerds Toss bridge 2 retried once, $0.0736 more, waits for Tom's QA
 
 Card c-rosekf5. Tom (12-11 07:50): bridge 1 passes; bridge 2 failed (box dissolving at frame 10, hand to the forehead, hopping knee lift with closed eyes, specks at frame 12). No Bria. He authorized one prompt-only retry (up to $0.10) with his geometry prompt, word for word. Ran it once (H3 Max 768P, seed 1, expansion off, same first and last pictures, key nts-bridge2-A-B-t2): 22 frames, $0.0736, logged in `claude/studio/fal-spend.json` (move total $0.2208). Kept as `art/raw/clips/nts-bridge2-A-B-t2.mp4` (t1 stays); sheet `claude/studio/nts-bridge2-t2-sheet.jpg`.
