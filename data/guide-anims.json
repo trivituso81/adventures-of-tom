@@ -5402,6 +5402,63 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_bgt_reach",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "sweep",
+     "clip": "grace_bgt_sweep",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "grace_bgt_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_bgt_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "grace/bgt_glue",
+     "name": "the glue line",
+     "entry": "stage-grace-bgt_glue",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -5414,7 +5471,7 @@
     "flavor": [
      "sizzle"
     ],
-    "shape": "cast",
+    "shape": "",
     "target": "the field",
     "does": "Covers the monsters’ floor in hot glue and rhinestones for 2 rounds. Every monster that acts takes a light Sizzle and Razzle hit and waits 20% longer after its move.",
     "listRow": {
@@ -9006,6 +9063,88 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "in",
+     "clip": "rose_fil_in",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "rose_fil_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "hop",
+     "clip": "rose_fil_hop",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldb",
+     "clip": "rose_fil_heldb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "back",
+     "clip": "rose_fil_hop",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holda",
+     "clip": "rose_fil_holda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "out",
+     "clip": "rose_fil_in",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",

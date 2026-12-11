@@ -31949,7 +31949,7 @@
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Final look at Rose's Snuggle Tuck",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Snuggle Tuck and play it, or watch the 951 x 648 recording Claude sent. Look at: the blanket unfolding beside the lamb from 2.8 s, settling behind the ally's shoulders from 3.4 to 4.4 s with the heal glow, then fading, and her mouth moving on the line from 0.6 s. Tap All good for final sign-off, or Something is wrong and say what you saw. Claude's critic round 2 STOPPED at the stop-loss (the lines about Rose's body and face stay under the bar with free changes only); your sign-off, or a priced card for a new toss clip, decides what happens next.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Snuggle Tuck and play it, or watch the 951 x 648 recording Claude sent. Look at: the blanket unfolding beside the lamb from 2.8 s, settling behind the ally's shoulders from 3.4 to 4.4 s with the heal glow, then fading, and her mouth moving on the line from 0.6 s. Tap All good for final sign-off, or Something is wrong and say what you saw. Claude's critic round 2 STOPPED at the stop-loss (the lines about Rose's body and face stay under the bar with free changes only); your sign-off, or a priced card for a new toss clip, decides what happens next. 12:17 update: lamb arc fixed (rosekf22); the voiced recordings wait on the voice take.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-11",
@@ -32463,7 +32463,7 @@
      "label": "Rose's line"
     }
    ],
-   "next": "The voice take is not on main yet: at 12:10 this card has no generation recorded and no voice-gen run for it. Open this card on the board and check it: if it shows Generate all 1 voice, tap it and tap again to confirm (28 characters, about 12 credits). Then play it in the Battle Guide (Rose > Backup-Lamby Snuggle Tuck): she says it from 0.6 s with her mouth moving. Tap All good, or Something is wrong and say what you heard.",
+   "next": "12:17: still no take on main for rose.lamby_borrow (this card shows no generation recorded and the voice-gen runs for it were skipped). Open this card on the board, tap Generate all 1 voice, then tap again to confirm. When it finishes, tell me and I mux it into the recordings and check the mouth.",
    "choices": [
     "All good: keep it (Recommended)",
     "Something is wrong: my note says what"
@@ -33123,6 +33123,41 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "lane": "claude",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "blocks": [],
+   "prompt": {
+    "what": "Fix the lamb's flight arc past Tom's face; voiced check and recordings once the take is on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bst-bridges.json and the rst and lwh precedents, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/bst-bake-notes.md and card c-rosekf18 in data/board.json, then do what its next says (blanket stage fix, the line wired, tests, a 951x648 recording, a critic score by a separate agent). Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "id": "c-rosekf22",
+   "col": "done",
+   "tag": "rosekf22",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "title": "Rose bst: lamb arc fix and voiced check",
+   "after": "t-bst-final",
+   "chat": {
+    "url": "",
+    "opening": "\"Please do one final code-only fix and voiced verification pass on Backup-Lamby Snuggle Tuck (bst)\""
+   },
+   "next": "Lamb arc fixed (rosekf22): rises clear of Tom's face. Voiced check not done: rose.lamby_borrow is not on main yet. Waits on Tom: t-bst-voice, then t-bst-final.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12:11) approved the polish and asked for the lamb arc fix, a voiced check and recordings. Arc fixed; the voice take was not on main at 12:17, so no voiced recording."
+    }
+   ],
+   "done": "2026-12-11"
   }
  ],
  "sessions": [

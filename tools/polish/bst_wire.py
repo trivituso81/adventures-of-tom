@@ -39,7 +39,7 @@ A['stage'] = {'anchors': {'release': [11.9, 82.9]},
  'steps': [
   {'at': 0.6, 'do': 'say', 'kind': 'lamby_borrow'},
   {'at': 2.33, 'do': 'sfx', 'sfx': 'whoosh'},
-  {'id': 'toss', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_lamb', 'from': 'release', 'to': 'target_feet', 'dx': -24, 'dy': -15, 'dur': 0.97, 'arc': 70},
+  {'id': 'toss', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_lamb', 'from': 'release', 'to': 'target_feet', 'dx': -24, 'dy': -15, 'dur': 0.8, 'arc': 200},
   {'id': 'wrap', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_blanket', 'from': 'release', 'to': 'target', 'dy': -8, 'dur': 0.9, 'arc': 70, 'scale': 2.3, 'grow': [0.05, 1.0], 'under': True},
   {'id': 'touch', 'at': 3.3, 'do': 'sfx', 'sfx': 'thud'},
   {'id': 'land', 'at': 3.4, 'do': 'sfx', 'sfx': 'heal'},

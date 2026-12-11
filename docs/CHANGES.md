@@ -1,3 +1,7 @@
+## rosekf22 (2026-12-11): Rose's Snuggle Tuck: the lamb's throw now clears Tom's face
+
+Card c-rosekf22. Tom (12:11): the lamb crossed in front of Tom's forehead right after leaving Rose's hands. The toss flight is now arc 200 (the schema maximum, was 70) and 0.8 s (was 0.97 s); the lamb passes beside Tom's ear at 2.7 s, is above his head at 2.8 s, over the water above Grace at 3.1 to 3.3 s and sits at her feet at about 3.4 to 3.5 s with the blanket behind her shoulders (frames in claude/studio/polish/backup_lamby_snuggle_tuck.md). The voice take rose.lamby_borrow was not on main at 12:17, so the two 951x648 recordings are still silent and the mouth sync was not checked. tools/polish/bst_wire.py (move file rev 9), data/move-specs.js and data/guide-anims.json regenerated.
+
 ## board-gspspend (2026-12-11): the three Good-Scrunchie Pirouette bridge costs ($0.2656) are booked in the fal spend ledger
 
 Card c-gspkf2. The three rows (gsp1 $0.0736, gsp2 $0.08, gsp3 $0.112, endpoint minimax/h3-max/image-to-video) were left out of build gspkf2 because another session changed `claude/studio/fal-spend.json` at the same time; they are added here with `tools/polish/spend.py add`. Ledger total for the move $0.27 at the exact quote, under the $2 alert. Full game test skipped (ledger and docs only).
