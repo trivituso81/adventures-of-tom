@@ -120,3 +120,6 @@ Claude's look at the keyed frames (Tom's eye decides): the ponytail, both hands,
 
 Recordings (real time, 951 x 648, no sound): claude/studio/srb-fight-big-951x648.mp4, srb-fight-trio-951x648.mp4 and srb-fight-beats-sheet.jpg. The trio's back-row Skeeter Swarm is not lit or hit because the rules target the front row (`foe_row`). Not done: no critic round, no Ivy recording (the two lines are read by the computer voice).
 
+## Locked (srbkf4, 12-11)
+
+Tom 12-11 12:24 on t-srbwatch: All good. The move file is marked finished (rev 1, build srbkf4). His Vibe note: Grace's idle is the pink-shirt clip at 0.0 s and 7.5 s, so she changes outfit at the start and end of every Stage Performer move until the Vibe has its own idle (card c-gstopen). No new spend; the move total is $0.36.

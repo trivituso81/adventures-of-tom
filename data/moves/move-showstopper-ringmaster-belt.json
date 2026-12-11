@@ -238,7 +238,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 1,
+  "at": "2026-12-11T12:24:00-08:00",
+  "by": "tom",
+  "build": "srbkf4"
+ },
  "log": [
   {
    "rev": 1,
