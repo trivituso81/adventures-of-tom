@@ -30426,10 +30426,10 @@
    "thread": "anim-grace-1",
    "id": "c-mpmkf5",
    "title": "Grace Portrait Makeover (mpm) finish and lock",
-   "col": "wait",
+   "col": "prog",
    "tag": "mpmkf5",
    "night": false,
-   "next": "Waits on t-mpmsignoff: finish and lock the move, or fix what Tom flags (free changes only).",
+   "next": "In progress: three free Canvas fixes (easel closer, bold staying dabs plus turn, no glow box and glitter on every monster).",
    "after": "nothing for Tom: end",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -30437,6 +30437,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf4."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "board: start c-mpmkf5. Tom (11:09): matting, lipsync and bridges pass; fix easel placement, dabs and canvas turn, glow box and glitter coverage. $0.00."
     }
    ],
    "prompt": {
@@ -30447,8 +30451,7 @@
     "model": "Claude Sonnet 5.5 (row B: the steps follow the ovs finish card)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/mpm-bridges-plan.md (Built) and the answer and note on t-mpmsignoff. Your first push is the commit board: start c-mpmkf5. If Tom said All good: remove the old Battle 2 Portrait Mode placeholder body and effect for this move if anything of it is left, mark masterpiece_portrait_makeover finished in the ledger of claude/animation-studio.md section 8, run python3 tools/clip-audit/unused_voice.py (must report 0) and python3 tools/smoke.py. If he said Something is wrong: change only what his note names, by free changes (the wiring file, the stage steps, game-drawn dabs and timing), re-record at 951x648 with KC_PEP='grace:5,tom:0,rose:0,deedee:0' python3 -I tools/polish/record.py masterpiece_portrait_makeover, and put a new sign-off card in the same push. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "t-bst-bridges-qa",
