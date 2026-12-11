@@ -29156,7 +29156,7 @@
    "id": "c-rosekf11",
    "tag": "rosekf11",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -29164,8 +29164,8 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "B1 retry made once (rosekf11a, $0.0736, clean: lamb comes from behind her back, no falling lamb, no starburst). Waits on t-bas-b1-qa (Tom's look). Then: Bria matte of B1 (t2), B2, B3, B4 and stills, bake, wire bas, swap in bst-prop-backuplambysit when on main.",
+   "after": "t-bas-play",
+   "next": "Shipped rosekf11: Bria matte $0.585, 8 clips baked, bas wired at 7.0 s, step ghost added. Waits on Tom's look (t-bas-play). Swap bst-prop-backuplambysit.png for the placeholder rose-backuplamby.png when bst lands on main.",
    "history": [
     {
      "d": "2026-12-11",
@@ -29186,6 +29186,10 @@
     {
      "d": "2026-12-11",
      "t": "bst-prop-backuplambysit.png is on main (art/raw/keyframes/rose-lamby-lover/, from rosekf12a): swap it in for rose-backuplamby.png where Backup Lamby sits."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped rosekf11: matted ($0.585), baked, wired bas (7.0 s), ghost step; Tom card t-bas-play added; prop is a placeholder until bst ships."
     }
    ],
    "prompt": {
@@ -29194,7 +29198,8 @@
     "model": "Opus 5.5",
     "effort": "medium",
     "text": "Read the card t-bas-bridges-qa and its answer. Do exactly what Tom chose: a B1 retry is one request with the smallest prompt change (the first try fired a falling lamb and a yellow starburst; say nothing falls and no glow in fewer words, keep everything else), at most $0.10, logged with python3 tools/polish/spend.py add backup_lamby_bait_and_switch. Show him the frames before any Bria quote. Never a second seed without his word. Swap bst-prop-backuplambysit.png in during wiring when it is on main. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-mpmbria-go",
@@ -30543,6 +30548,20 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T19:03:11+00:00"
+  },
+  {
+   "id": "t-bas-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Look at Rose's Backup-Lamby Bait & Switch",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Bait & Switch (turn 1, 7.0 s) and play the preview, or watch the recording Claude sent (951 x 648). Look at: her line 'Shh, stay put, Lamby!' from 0.5 s, the lamb thrown to the monster at 2.35 s, SHHHH... 3.6 to 4.8 s, the puff at 4.8 s, and Rose see-through from 5.0 s. The lamb picture is a placeholder until the new sitting-lamb picture lands. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-rose-1"
   }
  ],
  "sessions": [

@@ -262,6 +262,13 @@
    "outdir": true
   },
   {
+   "id": "movebench_bas_test",
+   "cmd": "python3 -I tools/movebench/bas_test.py",
+   "group": "g1",
+   "minutes": 4,
+   "outdir": true
+  },
+  {
    "id": "movebench_lasting_test",
    "cmd": "python3 -I tools/movebench/lasting_test.py",
    "group": "g1",

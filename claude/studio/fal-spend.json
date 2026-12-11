@@ -3233,6 +3233,22 @@
    "what": "bridge bst3",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T18:34Z",
+   "move": "backup_lamby_bait_and_switch",
+   "usd": 0.51,
+   "what": "bas Bria video mattes B1 t2, B2, B3, B4 (3.67 s at ledger rate 0.14/s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 4
+  },
+  {
+   "at": "2026-12-11T18:34Z",
+   "move": "backup_lamby_bait_and_switch",
+   "usd": 0.07,
+   "what": "bas Bria still cut-outs A, Aopen, B, C",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 4
   }
  ]
 }
