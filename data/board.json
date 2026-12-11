@@ -12945,7 +12945,6 @@
     "opening": "unknown"
    },
    "thread": "anim-tom-1",
-   "quiet": true,
    "done": "2026-12-10"
   },
   {
@@ -23850,6 +23849,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-board-polish5close",
+   "tag": "board-polish5close",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "t-polish5-fix closed, c-polishloop5 to Up next",
+   "next": "Done: t-polish5-fix closed, c-polishloop5 to Up next",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-polish5close. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27889,8 +27911,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "909c344b73ca9c72208cd5e1e31d1f69cc27e915",
- "synced_at": "2026-12-11T05:59:56+00:00",
+ "synced": "f538881155b63b47c015b49629de130f16e191b3",
+ "synced_at": "2026-12-11T06:00:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
