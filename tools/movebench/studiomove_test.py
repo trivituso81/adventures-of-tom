@@ -69,6 +69,16 @@ MOVES = {
         'clips': [('grace_smb_reach', 12, 500), ('grace_smb_a0', 2, 83), ('grace_smb_a', 2, 83), ('grace_smb_windup', 6, 250), ('grace_smb_follow', 17, 708), ('grace_smb_held', 2, 83), ('grace_smb_lower', 22, 917)],
         'lip': ['grace_smb_held'], 'idle_loop': True,
     },
+    'needoh_stretch_pass': {   # gracekf1o: Grace's NeeDoh Stretch Pass (Squishy Collector Skill 1, 5.0 s), Tom's keyframe bridges nsp1a, nsp2, nsp3a, nsp4 and the stills nsp-B2, nsp-C, nsp-Copen; the snap from nsp-B2 to nsp-C (overlap 0.93) is Tom's order of 12-10 19:33, so that seam is not asserted
+        'file': 'move-needoh-stretch-pass.json', 'sec': 5.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('needoh_stretch_pass', "Tag! You\\'re it!", 2.0),
+        'order': [('reach', 'grace_nsp_reach'), ('stretch', 'grace_nsp_stretch'), ('gather', 'grace_nsp_gather'), ('beat', 'grace_nsp_beat'), ('talk', 'grace_nsp_held'), ('lower', 'grace_nsp_lower')],
+        'starts': [('nsp reach', 0.0), ('nsp stretch', 0.5), ('nsp gather', 1.5), ('nsp beat', 1.72), ('nsp held', 1.82), ('nsp lower', 3.6)],
+        'hits': [], 'flashes': [0.44, 1.72], 'stepouts': [], 'fly': [1.72],   # the 0.44 s flash hides the cut from A0 (hands behind her) to A (the ball already in her hands): bridge 1b failed three times (claude/studio/nsp-tries.md)
+        'seams': [('stretch end to the gather start', 'grace_nsp_stretch', -1, 'grace_nsp_gather', 0), ('gather end to the beat (the release flash is there)', 'grace_nsp_gather', -1, 'grace_nsp_beat', 0),
+                  ('held to the lower start', 'grace_nsp_held', 0, 'grace_nsp_lower', 0)],
+        'clips': [('grace_nsp_reach', 11, 458), ('grace_nsp_stretch', 22, 917), ('grace_nsp_gather', 21, 875), ('grace_nsp_beat', 1, 42), ('grace_nsp_held', 2, 83), ('grace_nsp_lower', 22, 917)],
+        'lip': ['grace_nsp_held'], 'idle_loop': True,
+    },
     'sheet_pan_bribe': {
         'file': 'move-sheet-pan-bribe.json', 'sec': 5.0, 'line': ('sheet_pan_bribe', "Don\\'t tell the others.", 1.57),
         'order': [('panout', 'tom_spb_panout'), ('launch', 'tom_spb_launch'), ('toss', 'tom_spb_toss'), ('whisper', 'tom_spb_hold'), ('stand', 'tom_spb_stand')],

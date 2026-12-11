@@ -1017,6 +1017,22 @@
    "what": "Bria matte of the 0.5 s trim of bridge 1a (12 pictures, list 0.05 a second, rounded up), Tom's go 12-10 19:42",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T03:42Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.51,
+   "what": "Bria video matte of nsp bridges 1a, 2, 3a, 4 (4 x 0.917 s, booked at the earlier $0.14/s)",
+   "endpoint": "bria/video/background-removal",
+   "n": 4
+  },
+  {
+   "at": "2026-12-11T03:42Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.05,
+   "what": "Bria image cut-out of nsp-B2, nsp-C, nsp-Copen",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 3
   }
  ]
 }

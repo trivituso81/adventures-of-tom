@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:needoh_stretch_pass",
- "rev": 7,
+ "rev": 10,
  "live": {
   "body": {
    "motion": "give",
@@ -22,50 +22,178 @@
    "contact": {
     "step": "land"
    },
-   "budget": 3.8,
-   "impactMs": 1750
+   "budget": 5.0
   },
   "effects": [],
   "stage": {
-   "steps": [
+   "steps": []
+  },
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
     {
-     "id": "pass",
-     "at": "release",
-     "do": "fly",
-     "asset": "grace/needoh",
-     "from": "hand",
-     "to": "target",
-     "arc": 64,
-     "spin": 1,
-     "dur": 0.55
+     "id": "reach",
+     "clip": "grace_nsp_reach",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.916,
+     "action": "Standing pose to A0: the arms bend and both hands tuck behind her waist (bridge nsp1a, pictures 0 to 10 of 22; the still tail is cut). The game flash at 0.44 s covers the cut to the ball in her hands."
     },
     {
-     "id": "land",
-     "at": {
-      "step": "pass",
-      "plus": 0.55
+     "id": "stretch",
+     "clip": "grace_nsp_stretch",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.917,
+     "action": "A to B: the teal NeeDoh ball is held at her chest and both hands pull it wide (bridge nsp2, all 22 pictures)."
+    },
+    {
+     "id": "gather",
+     "clip": "grace_nsp_gather",
+     "budget": 0.22,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.9773,
+     "action": "B to B1: the stretch is gathered back into a ball that floats up, both hands below her chin (bridge nsp3a, pictures 0 to 20 of 22)."
+    },
+    {
+     "id": "beat",
+     "clip": "grace_nsp_beat",
+     "budget": 0.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.42,
+     "action": "nsp-B2 held 0.1 s: both hands halfway out, open and empty, eyes up. No video (Tom 12-10 19:33); the game launches the ball at the start of this part."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_nsp_held",
+     "budget": 1.78,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Tag! You're it!",
+      "sec": 1.1,
+      "hold": 1.78,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.19,
+        0.45
+       ],
+       [
+        0.59,
+        0.85
+       ],
+       [
+        0.96,
+        1.26
+       ]
+      ]
      },
-     "do": "glow",
-     "on": "target",
-     "color": "#9be39a",
-     "dur": 0.9
+     "action": "nsp-C held, open palms out to her sides, smiling: Tag! You're it! from 2.0 s for 1.1 s on the nsp-C / nsp-Copen mouth swap (the mouth opens from 0.19 s into this part), ending closed."
     },
     {
-     "at": "release",
-     "do": "sfx",
-     "sfx": "whoosh"
+     "id": "lower",
+     "clip": "grace_nsp_lower",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.655,
+     "action": "C to standing: the hands come down and she stands (bridge nsp4, all 22 pictures)."
     }
    ],
-   "objects": {
-    "grace/needoh": {
-     "name": "NeeDoh alien toy",
-     "kind": "prop",
-     "bg": "magenta",
-     "size": {
-      "h": 0.23
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false
+   },
+   "stage": {
+    "anchors": {
+     "ballhand": [
+      9.8,
+      53.8
+     ]
+    },
+    "objects": {
+     "grace/nsp_ball": {
+      "name": "the teal NeeDoh stress ball",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.22,
+       "ar": 1.017
+      },
+      "entry": "stage-grace-nsp_ball",
+      "words": "Tom's nsp-prop-needoh.png: a round, squishy teal NeeDoh stress ball"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.44,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.12
      },
-     "entry": "stage-grace-needoh"
-    }
+     {
+      "at": 0.95,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 1.65,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 1.72,
+      "do": "flash",
+      "color": "#dffcf6",
+      "dur": 0.1
+     },
+     {
+      "id": "pass",
+      "at": 1.72,
+      "do": "fly",
+      "asset": "grace/nsp_ball",
+      "from": "ballhand",
+      "to": "target",
+      "arc": 110,
+      "spin": 1,
+      "dur": 0.55
+     },
+     {
+      "at": 2.0,
+      "do": "say",
+      "kind": "needoh_stretch_pass"
+     },
+     {
+      "id": "land",
+      "at": 2.27,
+      "do": "glow",
+      "on": "target",
+      "color": "#9be39a",
+      "dur": 0.9
+     },
+     {
+      "at": 2.27,
+      "do": "hop",
+      "on": "target",
+      "px": 14,
+      "dur": 0.3
+     },
+     {
+      "at": 2.27,
+      "do": "sfx",
+      "sfx": "boing"
+     }
+    ]
    }
   }
  },
@@ -118,6 +246,24 @@
    "at": "2026-12-01T03:42:07Z",
    "by": "claude",
    "what": "Tom 11-30: the toy is a stage object that flies from her hand to the family member; the result shows when it lands"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T04:10:00Z",
+   "by": "claude",
+   "what": "gracekf1o: assembly built from Tom's keyframe bridges nsp1a, nsp2, nsp3a, nsp4 and the stills nsp-B2, nsp-C, nsp-Copen (reach, flash, stretch, gather, game ball released at 1.72 s with nsp-B2 held 0.09 s, C held with Tag! You're it! from 2.0 s, lower); the ball flies high over the family to the member, lands at 2.27 s with a glow and a hop. Bridge 3b video dropped (Tom 12-10 19:33)"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T04:10:00Z",
+   "by": "claude",
+   "what": "gracekf1o: assembly built from Tom's keyframe bridges nsp1a, nsp2, nsp3a, nsp4 and the stills nsp-B2, nsp-C, nsp-Copen (reach, flash, stretch, gather, game ball released at 1.72 s with nsp-B2 held 0.09 s, C held with Tag! You're it! from 2.0 s, lower); the ball flies high over the family to the member, lands at 2.27 s with a glow and a hop. Bridge 3b video dropped (Tom 12-10 19:33)"
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-11T04:10:00Z",
+   "by": "claude",
+   "what": "gracekf1o: assembly built from Tom's keyframe bridges nsp1a, nsp2, nsp3a, nsp4 and the stills nsp-B2, nsp-C, nsp-Copen (reach, flash, stretch, gather, game ball released at 1.72 s with nsp-B2 held 0.09 s, C held with Tag! You're it! from 2.0 s, lower); the ball flies high over the family to the member, lands at 2.27 s with a glow and a hop. Bridge 3b video dropped (Tom 12-10 19:33)"
   }
  ]
 }

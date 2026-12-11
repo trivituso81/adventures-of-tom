@@ -1,0 +1,238 @@
+{
+ "bar": 7,
+ "saw": "Grace stretches a blue putty between her hands, tosses a small teal ball in an arc over to Tom, who glows green, then everyone stands idle; Grace poses: standing idle, stretching putty, hands-out toss.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 1.32,
+   "why": "Putty stretch is readable, but the ball is tiny and brief and lands on Tom with only a green glow; no visible recipient reaction or text.",
+   "fix": "Enlarge the ball and give Tom a clear catch pose and reaction."
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.51,
+   "why": "Setup is the stretch, payoff is a small ball touching Tom's chest and a faint green glow; no hit, number or word, and nothing lands loudly.",
+   "fix": "Add a clear catch beat with a pop, burst and a number on a held moment."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 3.26,
+   "why": "Action is done by about 2.8 s; 3.0 to 5.0 s are static idle poses. Putty stretch is slow, with 1.0 to 1.8 s mostly one pose.",
+   "fix": "Spread beats across 5 s or add a payoff and aftermath that fill the empty tail."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 0,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 1.32,
+   "why": "No line text and no mouth movement can be judged from frames; Grace's mouth is closed or not readable in every frame.",
+   "fix": "Show a spoken line with mouth open at the stretch start."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 0.44,
+   "why": "Grace's face is a small neutral look at 0.44 s, eyes shut at 1.76 s; no clear expression change across the stretch or toss.",
+   "fix": "Give Grace a mischievous grin during the stretch and a proud smile on release."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.01,
+   "why": "Grace poses are stiff: standing, a small putty hold, then arms out with a shrug-like toss. The throw has no wind-up or follow-through; she looks the same person.",
+   "fix": "Add a wind-up and a full-arm throw pose."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 2,
+   "frame": "951x648-big-sharp-3.jpg",
+   "second": 1.83,
+   "why": "Ball is 37 px tall, 0.22 of Grace's height, about the size of her head; the putty is smaller still. Nothing comic about size.",
+   "fix": "Draw the ball about 0.6 of her height, or bigger."
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.26,
+   "why": "Ball leaves Grace's hand then drifts up beside Tom's head at 2.26 s and ends at his chest at 2.51 s; it never reaches the monster and her hand has let go before the arc.",
+   "fix": "Fly the ball from her hand to the monster, or hold the catch at Tom's hands."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 2.39,
+   "why": "The ball is drawn over Tom's chest in front of his body, which reads fine; the putty sits in front of Grace's hands. Ordering is acceptable.",
+   "fix": "None needed beyond checking layering at the catch."
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.01,
+   "why": "Ball on screen only about 0.59 s (flagged); never cut by the edge, but it is gone before it can be read as a thing thrown.",
+   "fix": "Keep the ball on screen at least 1 s, with a held landing."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 2.39,
+   "why": "The ball is a plain flat teal circle that looks code-drawn, unlike the painted characters; the green glow on Tom is a soft haze, acceptable. Putty looks painted.",
+   "fix": "Replace the ball with a painted gum-like toy with highlights and shading."
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-5.jpg",
+   "second": 4.26,
+   "why": "Ends on idle with Grace's arms still held out at 4.0 to 4.76 s, unlike the 0 s standing pose; her arms and face drift at the end rather than returning cleanly.",
+   "fix": "Return Grace to the exact starting stand pose at the end."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 2,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.76,
+   "why": "No camera push, no shake, no burst and no number appears at the catch; only a faint green glow on Tom that fades by 3.26 s.",
+   "fix": "Add a painted burst, a short freeze and a number at the catch."
+  }
+ ]
+}

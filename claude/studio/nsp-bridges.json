@@ -264,8 +264,8 @@
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-1.5, 1.5-1.9 (release 1.75), hold nsp-C and nsp-Copen 1.9-3.6, 3.6-5.0; Ivy line 'Tag! You're it!' from 2.0 s for 1.1 s on the nsp-C / nsp-Copen mouth swap; nsp-prop-needoh drawn by the game from her open hands at 1.75 s, high arc over the family's heads to the chosen member (never cut at the video edge, she never reaches toward the family), soft squish and their glow on landing, and the member jumps up the turn bar"
  },
  "spent": {
-  "usd": 0.8096,
-  "ledger": "11 rows of $0.07 (ledger shows $0.77)",
+  "usd": 1.3736,
+  "ledger": "ledger shows $1.33 (rows round to cents); Bria booked at the earlier $0.14/s, list price would be $0.2374",
   "tries": "claude/studio/nsp-tries.md"
  },
  "retry_price": {
@@ -488,5 +488,23 @@
   "list_usd": 0.2374,
   "ceiling_usd": 0.5674,
   "note": "claude/studio/nsp-wiring-plan.md; waiting for Tom's Go"
+ },
+ "bria_run_2026_12_10": {
+  "endpoint": "bria/video/background-removal/v3 (webm_vp9, Transparent, no audio) x4 and fal-ai/bria/background/remove x3",
+  "requests": [
+   "01a26331-a6a1-7811-8db1-9c0dcefaabb6",
+   "01a26331-a6e0-7700-90b8-b0341bb647e0",
+   "01a26331-a6a2-7413-8a58-ac0dc6233c8a",
+   "01a26331-a6a4-7ae1-a929-6a67bb586793",
+   "01a26331-a6dd-7200-adfb-5b302f6a7dc7",
+   "01a26331-a6e4-7a12-b101-5b3df534fcc3",
+   "01a26331-a6e1-7721-bbde-8ed00a8179fa"
+  ],
+  "booked_usd": 0.564,
+  "list_usd": 0.2374,
+  "files": "art/raw/keyframes/grace-squishy-collector/bridges/nsp<n>-<from>-<to>.mp4 and -matte.webm, nsp-<name>-cut.png",
+  "bake": "tools/clip-bake/nsp_bake.py",
+  "wire": "tools/polish/nsp_wire.py",
+  "critic": "claude/studio/nsp-critic/ (rounds 1 and 2, stop-loss reached)"
  }
 }

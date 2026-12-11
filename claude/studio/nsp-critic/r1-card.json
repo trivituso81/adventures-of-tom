@@ -1,0 +1,238 @@
+{
+ "bar": 7,
+ "saw": "Grace picks up a small teal stretchy toy, stretches it between her hands, then a small teal ball pops up above and lands on Tom's head, which glows green for a moment before everyone returns to standing; poses: holding small ball, stretching toy wide, arm-out release, standing idle.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.24,
+   "why": "A stranger sees Grace fiddle with a toy, then a tiny ball over Tom's head and a green glow on Tom. The pass-and-heal idea is barely readable.",
+   "fix": "Make the thrown thing large and visibly leave Grace's hand toward Tom, with the glow starting on arrival."
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.49,
+   "why": "Setup is the small stretch at 1.24 s; payoff is a faint green glow on Tom at 2.49 s with no hit, word or pause. Nothing clearly lands.",
+   "fix": "Give a clear landing beat on Tom (stop, burst, reaction) and hold the screen after it."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 1.99,
+   "why": "The ball is on screen at 1.99 s while Grace's arm is already down; it appears 0.6 s after the stretch. Frames from 3.5 to 5.0 s are an empty standing hold.",
+   "fix": "Start the ball at the release frame and spread beats across the 5 s instead of idling from 3.5 s."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 0,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 1.24,
+   "why": "No spoken line or mouth movement can be judged from the frames; Grace's mouth is closed or a small smile throughout.",
+   "fix": "Not judged; add a spoken line with a mouth shown moving, or confirm none is intended."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 4,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 0.63,
+   "why": "Grace smiles with eyes on the ball, but her face is about 20 px and is closed-eyed or neutral in most strip frames. Tom's face does not react.",
+   "fix": "Add a distinct expression at the stretch and release, and a visible reaction on the receiver."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 1.24,
+   "why": "Grace holds the band stretched at chest height, a readable pose. At 1.74 s she hugs the ball with eyes closed. Arms are thin and the release pose at 2.0 s is a vague half-wave.",
+   "fix": "Make the release a clear throwing or pushing arm pose with the body leaning toward Tom."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 2,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.24,
+   "why": "The thrown ball is 24 px tall, 0.14 of Grace's height, a small dot beside Tom's head. The toy is only slightly bigger.",
+   "fix": "Draw the ball and toy at least 2 to 3 times larger, roughly half of Grace's height."
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 1.99,
+   "why": "At 1.99 s the ball is above the lake, high over Tom's left shoulder, not at Grace's hand. It then drops onto Tom's head, not a hand or chest.",
+   "fix": "Spawn the ball at Grace's hand and fly it on a visible arc to Tom's catching hand."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.24,
+   "why": "The ball sits over Tom's forehead, drawn in front of him, which is plausible, but the stretching toy at 1.24 s is not clearly covering Grace's hands.",
+   "fix": "Check the toy is drawn over Grace's hands and the ball ends in front of Tom's hand."
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 2,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.24,
+   "why": "The ball is on screen only 0.6 s (1.80 to 2.40 s), the flight is about three frames and the glow is faint, so little is readable.",
+   "fix": "Keep the thrown thing visible for at least 1 s with a slower flight, and hold the landing."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 0.63,
+   "why": "The ball and toy are painted in matching teal, no code shapes, but they are small and flat; the green glow on Tom at 2.49 s is a soft blur patch with a visible edge.",
+   "fix": "Paint a richer prop with highlight and shadow, and make the glow a painted burst."
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 6,
+   "frame": "951x648-big-strip-6.jpg",
+   "second": 4.99,
+   "why": "The group ends on the idle stance with no jump and parts blend without cuts; a slight arm-out pose lingers on Grace until 4.7 s before she returns to idle.",
+   "fix": "Return Grace to the exact idle by about 3.5 s and use the remaining time for the payoff."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 2,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.49,
+   "why": "At landing there is no shake, push, stop, number or burst; only a pale green glow on Tom that fades by 3.2 s.",
+   "fix": "Add a landing stop, a painted burst on Tom, and a clean number or word."
+  }
+ ]
+}
