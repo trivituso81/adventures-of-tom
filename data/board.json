@@ -27791,7 +27791,7 @@
    "url": "this conversation",
    "title": "Rose: prep lwh keyframes, quote the bridges",
    "first": "2026-12-10T23:15:09-08:00",
-   "last": "2026-12-11T09:11:28-08:00",
+   "last": "2026-12-11T09:25:36-08:00",
    "tags": [
     "rosekf7"
    ],
@@ -31738,8 +31738,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "b8a1d55f88e41b9493914485476e0c00666a1516",
- "synced_at": "2026-12-11T17:24:43+00:00",
+ "synced": "6304fb1d277514a01195d8bdc7ece809f6371a47",
+ "synced_at": "2026-12-11T17:25:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
