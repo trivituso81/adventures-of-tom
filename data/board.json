@@ -28109,6 +28109,10 @@
     {
      "d": "2026-12-11",
      "t": "tnbgames2: ended without shipping. Read the card t-tnbgames-go again at the start and at the end: Tom has not tapped Go or Change it (no answer, no note), and his 09:51 chat note is already in the proposal (revision b) with 'Not a go yet'. Nothing was built, no game or spec file changed. Back to Waiting on Tom; the prompt on this card is unchanged."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 10:23): \"change lines to: basic - Par 2! skill 1: it's gonna be a hole in one. i need lines for each of his moves for the other 2 vibes as well - each one needs a line and will be part of the process of redrawing all of his animations\". Applied in claude/tnb-skill-games-proposal.md: Chain-Rattle Putt \"Par 2!\", Frisbee Tee-Off \"It's gonna be a hole in one.\". Lines for the other two Vibes (animation thread, kit rows keep line:null): Ceramicist Wheel-Thrown Lump \"Heads up! Handmade!\", Bisque-Shard Sling \"Catch! That one was a second anyway.\", Center the Bowl \"Stay centered, buddy.\", Stoneware Slip Splash \"Slip happens.\", Three-AM Kiln Firing \"Cone six! Hold still, you're getting fired!\", Colossal Speckled-Clay Planter \"Grow big or go home.\"; Longboarder Longboard Push & Carve \"Carve left! Carve right! Carve THROUGH!\", E-Bike Tag-Along \"Ride's on me.\", Metro TAP-Card Hop \"Next stop, you! Doors closing!\", Crosswalk Kickturn Spray \"Look both ways next time.\", Waymo Tailgate Rescue \"Nobody's driving it. Cool.\", Baxter Hill Longboard Express \"Bombing the hill! No brakes! Never brakes!\". Still waiting on Tom's Go on t-tnbgames-go."
     }
    ],
    "waiting_on": "tom"
