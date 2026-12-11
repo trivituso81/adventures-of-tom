@@ -26904,6 +26904,43 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-scbkf1",
+   "tag": "scbkf1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Sticker-Book Collage Bomb keyframes and bridge quote",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Prepping Grace's Sticker-Book Collage Bomb (scb, Craft Artist Skill 3, 7.0 s) keyframes free, then a bridge plan with a fal quote. Nothing is run or spent.",
+   "prompt": {
+    "what": "Preps Grace's Sticker-Book Collage Bomb (scb, Craft Artist Skill 3, 7.0 s) keyframes and writes the bridge plan with a cost quote; no fal run.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: scripted prep with checks)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/studio/scb-keyframes-prep.md and claude/studio/scb-bridges.json. Your first push is the commit board: start c-scbkf1. Continue from the committed prepped PNGs in art/raw/keyframes/grace-craft-artist/ and, after Tom's Go on the bridge quote, run the four bridges in scb-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add sticker_book_collage_bomb, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by scbkf1: Tom sent scb.zip (six Gemini images), approved repo access, asked for keyframe prep, alignment checks, a mouth-only lock check on scb-Copen and a four-bridge H3 Max quote, then to wait for approval. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
+    }
+   ],
+   "chat": {
+    "url": "(link not in context)",
+    "opening": "\"i approve repo access for: Extract the attached scb assets to art/raw/keyframes/grace-craft-artist/\""
+   }
   }
  ],
  "sessions": [
