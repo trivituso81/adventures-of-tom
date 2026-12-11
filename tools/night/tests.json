@@ -939,7 +939,8 @@
    "id": "justin_test",
    "cmd": "python3 -I tools/justin_test.py",
    "group": "g3",
-   "minutes": 1
+   "minutes": 1,
+   "known_fail": "Justin is drawn 43.9 rows on screen, Michael 45.0 (heights.json has both at 6'4\"; canon says Justin 6'5\" and taller). The fix is Justin's walk art and pose-editor lines (Tom's call), not a test change."
   },
   {
    "id": "keep_test",

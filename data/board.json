@@ -10315,12 +10315,12 @@
    "id": "c-nt-justin-test",
    "tag": "ntfix-justin-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "fix": true,
    "fix_of": "night:justin_test",
    "theme": "Tools",
    "title": "Fix the night test justin_test",
-   "next": "The night test run found that justin_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Ended without shipping: justin_test is a real art mismatch (Justin drawn shorter than Michael), marked known_fail. Needs Justin's walk art or Tom's pose lines; retire when a height card is made.",
    "created": "2026-12-05",
    "changed": "2026-12-10",
    "chat": {
@@ -10351,6 +10351,10 @@
     {
      "d": "2026-12-10",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ended without shipping: justin_test fails because Justin is drawn about 1 row shorter than Michael on screen (43.9 vs 45.0), both typed 6'4\" in data/heights.json while canon says Justin is 6'5\" and taller. Changing it needs Justin's walk art or Tom's pose-editor lines; set known_fail in tools/night/tests.json. Not a code regression."
     }
    ],
    "prompt": {
