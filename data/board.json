@@ -21684,7 +21684,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "nsp (NeeDoh Stretch Pass): bridges 1, 2 and 4 are made (gracekf1d, $0.21, files art/raw/clips/nsp-bridge*-t1.mp4 and nsp-bridges-t1-sheet.jpg). Bridge 3 (the pop) was declined by the model's content filter, no output. Bridge 1 shows the NeeDoh falling in from above, not out from behind her back. Waits for Tom's QA in the nsp chat and his word on what to change for bridges 3 and 1 (one prompt-only retry each, quoted first). Then Bria, bake (erase the NeeDoh from 1.75 s), wire into Battle 3. bbp is separately waiting for Tom's QA.",
+   "next": "nsp (NeeDoh Stretch Pass): bridges 1, 2 and 4 made (gracekf1d, $0.21); two prompt-only retries quoted (gracekf1e): bridge 1 (the ball comes from behind her back) and bridge 3 (neutral wording), $0.1472 by fal's estimate, plan claude/studio/nsp-bridges.json. Waits for Tom's Go in the nsp chat; nothing is paid before it. Then run both once, log each with spend.py, give Tom all four bridges for one QA; Bria only after he approves.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -21742,6 +21742,14 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1d: Grace's NeeDoh Stretch Pass, three raw bridges made for Tom's check"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1e: Tom 18:24 \"Hold Bria matting for now. Do not spend anything yet.\" Two prompt-only retries (bridge 1 and bridge 3) written into claude/studio/nsp-bridges.json and quoted at $0.1472; nothing sent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1e: Grace's NeeDoh Stretch Pass, two bridge retries quoted"
     }
    ],
    "chat": {
