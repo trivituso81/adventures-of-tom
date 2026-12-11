@@ -33991,7 +33991,7 @@
    "id": "c-gspkf5",
    "tag": "gspkf5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace gsp: fix notes, lock Pirouette",
@@ -34022,8 +34022,13 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as gspkf5: fork status pills are no longer cut to ten letters (19 of them), the last three return pictures carry open eyes from the matted standing frame (free), recorded again at 951 x 648. The Stage Performer idle is not made yet (c-gstopen), so the pink-shirt idle stays at the start and end. No fal or ElevenLabs spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gspkf5: Good-Scrunchie Pirouette ends on open eyes and the Double Turn pill shows its whole name"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-lbpwatch3",
@@ -38222,8 +38227,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "84894e066eb4701ee29cee8942da508830b64cd3",
- "synced_at": "2026-12-11T21:56:52+00:00",
+ "synced": "2cb92f49a8815a516d4abf5d54241e2b5a61b51b",
+ "synced_at": "2026-12-11T21:58:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
