@@ -32468,6 +32468,10 @@
     {
      "d": "2026-12-11",
      "t": "Prep finished 12-11: t-ttealign answered as measured; shifts applied, background cleaned to #808080, mouth composite checked, piccheck PASS on the four figures. Props pass ghost and background. Bridges quoted at $0.2944; $0.00 spent. Waits on t-ttebridge-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Ended without shipping (12-11 afternoon): Tom gave a conditional GO with the scale fix first. Step 1 could not be measured reliably: a pixel measurement of the chin and crown gave unusable readings (skin on the neck and arms sits in the chin columns), so no rescale was made and the keyframes are unchanged. Free step 2 (tte-A to 752 px, factor 0.9869) is known from the heights alone but was held with the rest. Spend $0.00. Waits on a decision from Tom on how to measure the heads."
     }
    ],
    "after": "t-ttebridge-go",
@@ -32675,6 +32679,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-gracekftte1 after the prep passed; the bridge quote is in claude/studio/tte-bridges.json."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 11:59, in chat): conditional GO at $0.2944 max, after the scale fix. The scale fix stopped at step 1 (no reliable head measurement); nothing sent to fal."
     }
    ]
   },
