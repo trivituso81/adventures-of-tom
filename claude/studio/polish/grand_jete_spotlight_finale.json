@@ -1,0 +1,144 @@
+{
+ "move": "grand_jete_spotlight_finale",
+ "rounds": [
+  {
+   "round": 2,
+   "when": "2026-12-11 12:48",
+   "changed": "ttewire1: timing fitted to 10.0 s on screen (parts 9.8 s plus the hit slow); the first round's fixes were not made yet",
+   "saw": "A TRIPLE-THREAT ENCORE FINALE banner slides in, Grace points, lunges at the blue monster, a 41 pops on it as it leans back, roses drop onto it while the curtains fade, and the scene returns to idle.",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 5,
+    "L4": 0,
+    "L5": 4,
+    "L6": 5,
+    "L7": 5,
+    "L8": 3,
+    "L9": 6,
+    "L10": 5,
+    "L11": 3,
+    "L12": 4,
+    "L13": 5,
+    "L14": 3
+   },
+   "lowest": 0,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.0,
+     "why": "At 5.00 the monster leans back with a 41 on its face and a coin arm raised, so the hit reads. From 0.50 to 3.00 Grace only stands and points, and the roses at 7.00 to 8.50 arrive with no clear cause, so the middle and end do not read at a glance.",
+     "fix": "Hold the lunge and hit longer (about 4.0 to 5.0 s) so the hit is the clear event, and give the roses a visible cause such as a thrown bouquet from Grace's hand."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.34,
+     "why": "At 4.34 the payoff is a small 41 on the monster's eye while the monster is still upright and Grace's lunge is only half extended, so the hit is a number rather than a big moment. The screen gives no room after it: the roses start at 6.50 s and cover the monster while the bottom cards stay.",
+     "fix": "Make the payoff a full beat: a freeze of about 0.2 s on Grace's landed lunge, the monster knocked back a full body width, and a large 41 held on screen for about a second before the roses."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.5,
+     "why": "The move runs 10.02 s, so the length is right, but Grace holds a pointing stance from about 0.50 to 3.00 s with almost no change. The rose petals at 6.50 to 8.50 drift on their own path, not driven by any body.",
+     "fix": "Cut the dead hold at 0.50 to 3.00 s into a short wind-up that starts the lunge on the second, and time the roses so each one leaves Grace's hand or the monster's hit."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": -1.0,
+     "why": "The frames carry no sound, and the only open mouth on Grace is the banner face at -1.00 s, so no spoken line or mouth movement tied to a line can be judged from these pictures.",
+     "fix": "Capture the move with its line played so the mouth movement can be seen against the speech, then judge the line on that recording."
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.34,
+     "why": "At 4.34 Grace's face is a fixed closed-mouth smile during the lunge, with the same look as at 0.59 s, so the face does not act through the strike. The monster's face does act, with a wide open mouth and a shocked eye.",
+     "fix": "Change Grace's face on the hit frames: eyes narrowed into a fierce grin for the lunge, then a wide proud grin after the 41 lands."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.34,
+     "why": "At 4.34 Grace has one arm straight out toward the monster, the other arm back, and her legs split low, which reads as a lunge. Her hips and feet stay on the ground, so it does not read as a leap, and she is the same Grace in every frame.",
+     "fix": "Lift Grace's back foot and hips off the ground for the 3.50 to 4.50 s frames so the lunge reads as an airborne jete."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 7.5,
+     "why": "The roses are 92 px tall at 0.55 of the mover and they sit small on the monster's head and body, while the curtains and the 41 number read clearly. The roses are also cut by the top edge at 7.50 to 8.00 s, so the thing that carries the finale is the smallest on screen.",
+     "fix": "Make the rose bundle about 1.0 of the mover's height and keep it inside the screen top edge so it reads as the finishing prop."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.34,
+     "why": "At 4.34 Grace's outstretched hand stops well short of the monster, a wide gap of empty grass, and the 41 is placed on the monster's eye with nothing travelling from Grace to it. At 7.50 the roses appear on the monster's head and eye with no path from where Grace stands.",
+     "fix": "Add a travelling rose from Grace's hand to the monster's body at about 4.2 s, and place the hit on the monster's near side so the hand and the target meet."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 9.0,
+     "why": "The roses sit in front of the monster's hat and eye as they should, and Deedee stays behind the right curtain until it fades. At 9.00 the fading right curtain is still see-through over Deedee and the family, so a body shows through a prop that should cover it.",
+     "fix": "Fade the curtain fully opaque to clear before any family member is drawn behind it, or keep the curtain fully covering Deedee until it is gone."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.5,
+     "why": "At 1.50 Grace's spotlight beam is cut by the bottom party cards, which the measure flags as covering it for 0.57 s at worst 17 percent, and the rose bundle is cut by the top edge for 0.52 s at 7.50 to 8.00.",
+     "fix": "Hide the bottom party cards and the Double Team bar during the Capstone so nothing covers the spotlight, and move the roses down so they stay below the top edge."
+    },
+    {
+     "id": "L11",
+     "score": 3,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.0,
+     "why": "A flat grey rectangle with hard square edges sits behind Grace from about 1.50 to 3.00 s, and at 7.50 small square white and gold pixel bits sit around the monster's body, so drawn boxes and pixel dust show on screen.",
+     "fix": "Delete the grey rectangle behind Grace and replace the square pixel bits around the monster with painted sparks, or remove them."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.5,
+     "why": "At 3.00 Grace stands with a point and at 3.50 she is in a low crouch with a glow under her, with no in-between frame and the grey box gone, so the wind-up pops. The start at 0.04 and the end at 10.00 both match the idle, so the ends join cleanly.",
+     "fix": "Add two or three in-between frames of the crouch rising from the point, so the wind-up joins the standing pose without a pop."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 4.36,
+     "why": "At 4.36 the 41 sits on the monster's eye inside a white glow ring and the monster's mouth is open, and at 5.00 the monster leans back, so there is a recoil and a clean number. No camera push, shake or stop frame is visible in the frames, so the hit has little weight.",
+     "fix": "Add a short camera push and a one-frame stop on the hit at 4.34 s, and make the 41 larger so it lands with the stop."
+    },
+    {
+     "id": "L14",
+     "score": 3,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 4.5,
+     "why": "The banner comes first, but the party cards, the Double Team bar, the top HUD and the 1x and Exit buttons stay on screen through the whole 10 s, and the field is not dimmed. The return at 9.00 to 10.00 is clean, back to the idle with the same panels.",
+     "fix": "Hide the party cards, the Double Team bar and the top HUD during the Capstone, dim the field, and make the hit at 4.34 s fill the screen with a freeze."
+    }
+   ]
+  }
+ ]
+}

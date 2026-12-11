@@ -33315,19 +33315,19 @@
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "Card c-ttewire1 wires Grace Stage Performer Move 6 (tte, Capstone, 10 s after the 1.5 s banner) in Battle 3 and records it at 951 x 648. Watch the recording (link on the card), read the critic report, and tap one answer. Booked spend for the move: $0.552 (fal bridges $0.368, Bria matting $0.184).",
+   "next": "Card c-ttepolish3 holds the three critic fixes. Watch the recordings first: claude/studio/recordings/tte/951x648-big.mp4 and 951x648-trio.mp4 (card c-ttewire1). The critic round 2 scored every line 3 to 6 (claude/studio/recordings/tte/critic-r2-card.json), so the move is not ready. Booked spend $0.552 (fal $0.368, Bria $0.184).",
    "choices": [
-    "Sign off the move (Recommended)",
-    "Redo the parts the critic flagged",
-    "Hold the move"
+    "Send the three critic fixes (Recommended)",
+    "Hold the move as it is",
+    "Stop the move"
    ],
    "leads": [
-    "The move is locked complete at $0.552 fal total; no further spend.",
-    "Card c-ttewire1 takes the flagged parts in one pass; any new paid run comes back to you first.",
-    "The move stays wired but out of the queue until you ask again."
+    "c-ttepolish3 hides the party cards and HUD during the Capstone, removes the grey box and pixel dust, and adds the rose travel and the airborne foot. No new fal.ai spend.",
+    "The move stays wired and out of the queue until you ask again.",
+    "The move is taken out of the game in a later card; no more spend."
    ],
    "blocks": [
-    "c-ttewire1"
+    "c-ttepolish3"
    ],
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -33343,14 +33343,14 @@
    "tag": "ttewire1",
    "title": "Grace Triple-Threat finale (tte): wire in Battle 3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Bake the tte assets (four bridges, four held pictures with the mouth swap, two props) and wire the 10 s move per claude/studio/grace-keyframe-brief.md, with tests, a Battle Lab check, a 951 x 648 recording and a critic review. Ships only when it plays cleanly.",
+   "next": "Wired and tested (tte_test passes, smoke passes). Critic round 2 scored every line 3 to 6; see the sign-off card t-ttesignoff and the fixes card c-ttepolish3.",
    "after": "t-ttesignoff",
    "prompt": {
     "what": "Wires Grace Stage Performer Move 6 (tte, Triple-Threat Encore Finale, Capstone, 10.0 s after the 1.5 s banner) into Battle 3 from the matted bridges and approved pictures. No fal spend.",
@@ -33365,8 +33365,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Built and shipped as ttewire1: 10.02 s on screen at 951x648, recordings and the round 2 critic card in claude/studio/recordings/tte/. Critic: every line under 7; fixes moved to c-ttepolish3."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-filfix1",
@@ -33692,6 +33697,31 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-ttepolish3",
+   "tag": "ttepolish3",
+   "title": "Triple-Threat finale (tte): fix the three critic faults",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-grace-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "waiting_on": "t-ttesignoff",
+   "after": "t-ttesignoff",
+   "next": "Round 3 of the polish loop on tte: hide the party cards, Double Team bar and top HUD during the Capstone and dim the field (fixes L10, L14); remove the grey box behind Grace at 1.5 to 3.0 s and the square pixel dust at 7.5 s, use painted sparks (fixes L11); add a travelling rose from Grace to the monster and lift her back foot into the airborne split (fixes L8, L6). Then record at 951x648 and score with a separate critic. Critic card of round 2: claude/studio/recordings/tte/critic-r2-card.json.",
+   "prompt": {
+    "what": "Round 3 of the polish loop on Grace Triple-Threat Encore Finale (tte): the three faults the round 2 critic named. No fal.ai spend.",
+    "before": [
+     "Tom signs off the sign-off card t-ttesignoff first (his choice: send the fixes)."
+    ],
+    "model": "Claude Opus 5.5 (engine change in the Capstone screen)",
+    "effort": "medium",
+    "text": "Fix Grace Triple-Threat Encore Finale (tte, live id grand_jete_spotlight_finale) round 3 per claude/studio/polish/grand_jete_spotlight_finale.md and the critic card claude/studio/recordings/tte/critic-r2-card.json. Three faults: hide the party cards, Double Team bar and top HUD during this Capstone and dim the field; remove the flat grey box behind Grace at 1.5 to 3.0 s and replace the square pixel dust at 7.5 s with a painted spark; add a travelling rose from her hand to the monster and lift her back foot into the airborne split at the hit. Keep the move 10.0 s on screen. Run python3 -I tools/movebench/tte_test.py and python3 tools/smoke.py, record at 951x648 with tools/polish/record.py grand_jete_spotlight_finale --round 3, score with a separate critic, and attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
