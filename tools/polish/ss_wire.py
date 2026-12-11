@@ -21,6 +21,8 @@ L['assembly'] = {'assembling': False, 'budget': 4.0, 'parts': parts,
   'stage': {'anchors': {'mouth': [27, 75]},
     'objects': {'tom/starter_glob': {'name': 'Starter glob', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.5, 'ar': 1.14}, 'words': 'one huge bubbly cream-coloured sourdough starter glob', 'entry': 'stage-tom-starter_glob'}},
     'steps': [
+      {'at': 0.0, 'do': 'stepout', 'px': 200, 'in': 0.5},   # Tom 12-10 16:29: he approaches the enemy and spills it on them (the member slides toward the monsters with the jar out clip playing)
+      {'at': 3.0, 'do': 'stepout', 'px': 0, 'in': 0.5},
       {'at': 0.5, 'do': 'sfx', 'sfx': 'whoosh'},
       {'id': 'glob', 'at': 0.85, 'do': 'fly', 'asset': 'tom/starter_glob', 'from': 'mouth', 'to': 'target', 'arc': 18, 'spin': 0.4, 'dur': 0.45, 'dy': 34},
       {'at': 1.26, 'do': 'paint', 'fx': 'drench-splash', 'on': 'target', 'h': 0.8, 'dur': 0.75, 'tint': '#f1dfb4'},

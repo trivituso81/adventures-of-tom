@@ -129,6 +129,18 @@
     },
     "steps": [
      {
+      "at": 0.0,
+      "do": "stepout",
+      "px": 200,
+      "in": 0.5
+     },
+     {
+      "at": 3.0,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.5
+     },
+     {
       "at": 0.5,
       "do": "sfx",
       "sfx": "whoosh"

@@ -20371,6 +20371,10 @@
         {
           "d": "2026-12-10",
           "t": "Starter Splash critique loop (Tom 12-10 16:18), two rounds by a separate critic, $0: round 1 STOP lowest 3 (mouth L4, glob time L10); one change (glob 0.50 of Tom, flight 0.45 s) then round 2 STOP lowest 3 (L4 mouth, L12 put-away). L9 (jar over Grace's head): scored 6 in round 1, not named as a fault in round 2; the jar does not cover Grace or Rose in the frames. Open: mouth oval and faces too small (need larger-face keyframes from Tom), the put-away starts late. Log claude/studio/polish/starter_splash.md. Build polishloop7f."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Starter Splash (Tom 12-10 16:29): \"i dont like it - he should approach the enemy and spill it on them\". Changed free: he slides 200 px toward the monsters during the jar-out clip and back during the two backward clips; the glob spills onto the monster at 0.85 to 1.30 s. Recorded round 3, not critic scored. Build polishloop7g. Next: a separate critic scores round 3, then Tom looks."
         }
       ],
       "prompt": {
