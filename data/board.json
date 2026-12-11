@@ -25314,7 +25314,7 @@
    "id": "c-stdanim2",
    "tag": "stdanim2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
@@ -25404,10 +25404,13 @@
     {
      "d": "2026-12-11",
      "t": "ended without shipping: Tom's GO (09:23) for the Bria matte of all 15 Rose Cozy clips was refused by fal on every item (balance_exhausted, 403); $0.00 charged by the refusal, no matte, bake or wiring done. Waits on Tom adding fal credits."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
-   "after": "t-falcredits-cozy",
-   "waiting_on": "tom"
+   "after": "t-falcredits-cozy"
   },
   {
    "id": "t-lwh-qa2",
@@ -26680,6 +26683,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim3c: Rose Cozy anchor checked, 15 raw H3 Max clips made for $2.064, matting held"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim3d: Rose Cozy matte blocked, fal balance is out of credits, $0.00 spent"
     }
    ]
   },
@@ -31624,18 +31631,6 @@
    "cards": [
     "c-movebench-15"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFhHBWjuLeCZDLcBjK",
-   "title": "Move Workbench 14: monster attacks get effects and stage",
-   "first": "2026-11-27T16:26:28-08:00",
-   "last": "2026-11-27T17:27:14-08:00",
-   "tags": [
-    "movebench14"
-   ],
-   "cards": [
-    "c-movebench-14"
-   ]
   }
  ],
  "seen": {
@@ -31797,8 +31792,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "76c415cdaf37e2742031d1ccf3085e5f025a83c0",
- "synced_at": "2026-12-11T17:26:09+00:00",
+ "synced": "6af6bf4dc075200a3e6454fb3097b33b8c46a378",
+ "synced_at": "2026-12-11T17:28:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
