@@ -26,3 +26,6 @@ Recording faults found and fixed in this session (three real-time recordings at 
 ## Known and not done
 - The blanket's `pop` at 3.4 s does not show at the ally (only the heal glow does); the blanket's flight lands on her at 3.2 to 3.4 s and the glow covers the rest. Left as is; a free change if Tom wants the blanket to stay on her for a beat.
 - No critic scoring round yet (polish-loop.md): Tom asked to audit first.
+
+## rosekf18 (12-11, after Tom's audit)
+Blanket: flies beside the lamb from 2.33 s in the back layer, then drapes behind the ally 3.32 to 4.4 s (2.1 times size, fades 0.4 s). The line is wired: data/lines.js rose.lamby_borrow and a say step at 0.6 s; the voice is made on card t-bst-voice (Tom's tap). Critic round 1: FIX, see claude/studio/polish/backup_lamby_snuggle_tuck.md.

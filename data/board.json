@@ -31882,7 +31882,7 @@
    "changed": "2026-12-11",
    "title": "Rose bst: blanket cape, line wired, critic",
    "after": "t-bst-final",
-   "next": "Tom's audit of rosekf13 (11:40): wiring approved, $0 more spend. Fix the blanket (unfold beside the lamb from 2.8 s, settle behind the ally's shoulders 3.4 to 4.4 s, fade), wire the line 'You can borrow Backup Lamby!' (0.6 s for 1.4 s, lines.js, say step), re-run bst_test and smoke, record 951x648, separate critic score; then Tom gives final sign-off on t-bst-final and taps the voice card t-bst-voice.",
+   "next": "Blanket fixed (unfolds beside the lamb from 2.33 s, behind the ally's shoulders 3.32 to 4.4 s), line wired (lines.js rose.lamby_borrow, say step 0.6 s), recorded 951x648, critic round 1 FIX (lowest L4 0, unjudgeable). Waits on Tom: t-bst-voice (make the voice) and t-bst-final (final sign-off).",
    "chat": {
     "url": "",
     "opening": "\"Audit of build rosekf13 (a147cb4) complete\""
@@ -32430,6 +32430,40 @@
     }
    ],
    "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bst-voice",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "voice",
+   "thread": "anim-rose-1",
+   "title": "Make Rose's voice for You can borrow Backup Lamby!",
+   "voices": [
+    "rose|You can borrow Backup Lamby!"
+   ],
+   "links": [
+    {
+     "to": "voice",
+     "ids": [
+      "b|rose|You can borrow Backup Lamby!"
+     ],
+     "label": "Rose's line"
+    }
+   ],
+   "next": "Open this card on the board and tap Generate all 1 voice, then tap again to confirm (28 characters, about 12 credits). The take is made by the voice-gen job, merged into the game and shown in ADMIN > VOICE LIBRARY under rose, You can borrow Backup Lamby! Then play it in the Battle Guide (Rose > Backup-Lamby Snuggle Tuck): she says it from 0.6 s with her mouth moving. Tap All good, or Something is wrong and say what you heard.",
+   "choices": [
+    "All good: keep it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Nothing more is made.",
+    "Your note says what to change; a new take in the Voice Library is free to pick, a new generation is your tap."
+   ],
+   "blocks": [],
+   "fyi": true,
    "created": "2026-12-11",
    "changed": "2026-12-11"
   }

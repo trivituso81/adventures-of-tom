@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:backup_lamby_snuggle_tuck",
- "rev": 1,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_bst_b2",
@@ -160,6 +160,11 @@
     },
     "steps": [
      {
+      "at": 0.6,
+      "do": "say",
+      "kind": "lamby_borrow"
+     },
+     {
       "at": 2.33,
       "do": "sfx",
       "sfx": "whoosh"
@@ -178,17 +183,20 @@
      },
      {
       "id": "wrap",
-      "at": 2.8,
+      "at": 2.33,
       "do": "fly",
       "asset": "rose/bst_blanket",
       "from": "release",
       "to": "target",
-      "dur": 0.6,
-      "arc": 80,
+      "dy": -8,
+      "dur": 1.07,
+      "arc": 95,
+      "scale": 2.1,
       "grow": [
-       0.25,
+       0.05,
        1.0
-      ]
+      ],
+      "under": true
      },
      {
       "id": "land",
@@ -197,12 +205,15 @@
       "sfx": "heal"
      },
      {
-      "at": 3.4,
+      "at": 3.32,
       "do": "pop",
       "asset": "rose/bst_blanket",
       "on": "target",
-      "hold": 0.9,
-      "fade": 0.4
+      "dy": -8,
+      "scale": 2.1,
+      "hold": 1.08,
+      "fade": 0.4,
+      "under": true
      },
      {
       "at": 3.4,
@@ -268,7 +279,13 @@
  "finished": null,
  "log": [
   {
-   "rev": 1,
+   "rev": 4,
+   "at": "2026-12-11T20:55:00Z",
+   "by": "claude",
+   "what": "rosekf18 (Tom 12-11 11:40): the blanket unfolds beside the lamb in the air from 2.33 s, drawn behind the people, and settles behind the ally's shoulders 3.4 to 4.4 s with the heal glow, then fades; the line is wired with a say step at 0.6 s."
+  },
+  {
+   "rev": 4,
    "at": "2026-12-11T20:30:00Z",
    "by": "claude",
    "what": "rosekf13 (Tom 12-11 11:14): Backup-Lamby Snuggle Tuck on Tom's keyframes: bridge 1 (the lamb from behind her back), A held with the mouth swap for the draft line (held, no voice, no say step) 0.6 to 2.1 s, bridge 2 (the lamb popped up, erased from picture 11, the game flies it from 2.33 s), B held, bridge 3 trimmed to 15 pictures back to standing; 5.0 s. Backup Lamby is the matted bst-prop-backuplambysit, the blanket the matted bst-prop-blanket; the lamb sits beside the ally's feet while Snuggle Tuck lasts."

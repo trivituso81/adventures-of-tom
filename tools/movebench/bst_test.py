@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """movebench/bst_test.py (rosekf13, card c-rosekf13): Rose's Backup-Lamby Snuggle Tuck (Lamby Lover Skill 2, 5.0 s) as a studio assembly on Tom's keyframes (tools/clip-bake/bst_bake.py, tools/polish/bst_wire.py).
   B1 the 6 parts in order, all at home, adding to 5.000 s with the planned starts (line 0.6, release picture 2.1, hold B 2.5, b3 3.4); speeds within 0.25 to 4; the schema passes;
-  B2 the engine's own play (B3BENCH.golden): the lamb flies from 2.33 s, the heal lands at 3.4 s, the blanket flies, SNUGGLE TUCK! shows, no hit, no fault, NO spoken line (no say step);
+  B2 the engine's own play (B3BENCH.golden): the line (say step) at 0.6 s, the lamb and the blanket fly from 2.33 s, the blanket settles behind the ally at 3.32 s (under the people), the heal lands at 3.4 s, SNUGGLE TUCK! shows, no hit, no fault;
   B3 the mouth: holda swaps the two pictures on the line and ends closed;
   B4 the pictures: the video lamb is erased from Bridge 2 pictures 11 to 18 (one piece left each, no second lamb with the game-drawn one);
-  B5 index.html loads the six clips and the two stage objects; the line is NOT in data/lines.js (voice is held until Tom approves the wiring).
+  B5 index.html loads the six clips and the two stage objects; the line IS in data/lines.js (rose.lamby_borrow; Tom approved it 12-11 11:40, the voice is made on card t-bst-voice).
 Usage (repo root): python3 -I tools/movebench/bst_test.py. Prints FAILS: [] when all pass."""
 import os, sys, json, importlib.util, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -48,8 +48,9 @@ SS = [(s['do'], s.get('sfx'), round(s['t'] - TICK, 2)) for s in g['stage']]; pri
 near = lambda do, at, sfx=None: any(d == do and (sfx is None or sf == sfx) and abs(b - at) <= .08 for d, sf, b in SS)
 check('B2 the lamb flies from 2.33 s', near('fly', 2.33), SS)
 check('B2 the heal lands at 3.4 s with the glow', near('sfx', 3.4, 'heal') and near('paint', 3.4), SS)
-check('B2 the blanket flies and SNUGGLE TUCK! shows', near('fly', 2.8) and near('words', 3.5), SS)
-check('B2 no spoken line yet (no say step)', not any(d == 'say' for d, _, _ in SS), SS)
+check('B2 the blanket flies beside the lamb from 2.33 s (two flights) and SNUGGLE TUCK! shows', sum(1 for d, _, b in SS if d == 'fly' and abs(b - 2.33) <= .08) == 2 and near('words', 3.5), SS)
+check('B2 the blanket settles behind the ally at 3.32 s, in the back layer, both stage steps', near('pop', 3.32) and all(s.get('under') is True for s in A['stage']['steps'] if s.get('asset') == 'rose/bst_blanket'), SS)
+check('B2 the line is said at 0.6 s', near('say', .6), SS)
 hits = [b for b in g['beats'] if b['b'] == 'hit']
 check('B2 no hit (an ally move)', not hits, hits)
 check('B2 no fault in the play', not g.get('faults'), g.get('faults'))
@@ -70,5 +71,5 @@ check('B5 index.html loads the six clips', all(('data/clips/rose_bst_%s.js' % c)
 check('B5 index.html loads the lamb and the blanket', all(('data/stage/rose-bst_%s.js' % c) in idx for c in ('lamb', 'blanket')))
 check('B5 the lamb and the blanket have their objects and pictures', 'rose/bst_lamb' in objs and 'rose/bst_blanket' in objs and all(os.path.exists(os.path.join(ROOT, 'art', 'stage', 'rose-bst_%s.webp' % c)) for c in ('lamb', 'blanket')))
 ln = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
-check('B5 the draft line is NOT in data/lines.js (voice held for Tom)', LINE not in ln)
+check('B5 the line is in data/lines.js (rose.lamby_borrow)', "lamby_borrow:['" + LINE + "']" in ln)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

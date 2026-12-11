@@ -4,7 +4,7 @@ a cleanse and Snuggle Tuck) onto Tom's keyframes (baked by tools/clip-bake/bst_b
 `python3 -I tools/movebench/bundle.py` and `node tools/guidegen/build_map.js`.
 Tom's schedule (rose-keyframe-brief.md, 12-11; the bridges were measured, claude/studio/bst-bridges-run1.md), move seconds, all at home (she stays where she stands):
   0.00 to 0.60 b1     standing to A (the clip 0.792 s at 1.32x), the lamb from behind her back into both arms
-  0.60 to 2.10 holda  A held, the A / Aopen mouth swap for the DRAFT line "You can borrow Backup Lamby!" (0.6 s for 1.4 s), ends closed. NO say step, NO line in data/lines.js, NO voice (Tom 12-11 10:45: held until he approves)
+  0.60 to 2.10 holda  A held, the A / Aopen mouth swap for the DRAFT line "You can borrow Backup Lamby!" (0.6 s for 1.4 s), ends closed. the line is in data/lines.js (rose.lamby_borrow) and a say step at 0.6 s (Tom 12-11 11:40 approved); the voice is made on card t-bst-voice
   2.10 to 2.50 b2     A to B (0.792 s at 1.98x): the lamb is in her hands to picture 10 (2.32 s), pops up, erased from picture 11 on; the game draws it from 2.33 s
   2.50 to 3.40 holdb  B held, both hands open and empty, looking up          3.40 to 3.90 b3  B to standing (15 pictures, 0.625 s at 1.25x)        3.90 to 5.00 stand held
 The game draws Backup Lamby (rose/bst_lamb, Tom's bst-prop-backuplambysit, matted) from her hands at 2.33 s up and in a high arc to the ally's feet by 3.4 s, and the fleece blanket (rose/bst_blanket) from 2.8 s,
@@ -37,11 +37,12 @@ A['stage'] = {'anchors': {'release': [11.9, 82.9]},
              'rose/bst_blanket': {'name': 'Fleece blanket', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.4, 'ar': 1.149}, 'entry': 'stage-rose-bst_blanket',
                                   'words': "Tom's bst-prop-blanket.png: a pastel lilac fleece blanket spread open, rumpled, a small white lamb print"}},
  'steps': [
+  {'at': 0.6, 'do': 'say', 'kind': 'lamby_borrow'},
   {'at': 2.33, 'do': 'sfx', 'sfx': 'whoosh'},
   {'id': 'toss', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_lamb', 'from': 'release', 'to': 'target_feet', 'dx': -24, 'dy': -15, 'dur': 1.07, 'arc': 95},
-  {'id': 'wrap', 'at': 2.8, 'do': 'fly', 'asset': 'rose/bst_blanket', 'from': 'release', 'to': 'target', 'dur': 0.6, 'arc': 80, 'grow': [0.25, 1.0]},
+  {'id': 'wrap', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_blanket', 'from': 'release', 'to': 'target', 'dy': -8, 'dur': 1.07, 'arc': 95, 'scale': 2.1, 'grow': [0.05, 1.0], 'under': True},
   {'id': 'land', 'at': 3.4, 'do': 'sfx', 'sfx': 'heal'},
-  {'at': 3.4, 'do': 'pop', 'asset': 'rose/bst_blanket', 'on': 'target', 'hold': 0.9, 'fade': 0.4},
+  {'at': 3.32, 'do': 'pop', 'asset': 'rose/bst_blanket', 'on': 'target', 'dy': -8, 'scale': 2.1, 'hold': 1.08, 'fade': 0.4, 'under': True},
   {'at': 3.4, 'do': 'hop', 'on': 'target', 'px': 10, 'dur': 0.35},
   {'at': 3.4, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'target', 'h': 0.7, 'dur': 1.0},
   {'at': {'step': 'land'}, 'do': 'status', 'all': True},
@@ -54,6 +55,7 @@ L['timing'] = {'budget': 5.0, 'noHit': True, 'contact': {'step': 'land'}, 'impac
 L['effects'] = []
 d['rev'] += 1
 d['log'] = [x for x in d['log'] if not x['what'].startswith('rosekf')]
+d['log'].append({'rev': d['rev'], 'at': '2026-12-11T20:55:00Z', 'by': 'claude', 'what': "rosekf18 (Tom 12-11 11:40): the blanket unfolds beside the lamb in the air from 2.33 s, drawn behind the people, and settles behind the ally's shoulders 3.4 to 4.4 s with the heal glow, then fades; the line is wired with a say step at 0.6 s."})
 d['log'].append({'rev': d['rev'], 'at': '2026-12-11T20:30:00Z', 'by': 'claude', 'what': "rosekf13 (Tom 12-11 11:14): Backup-Lamby Snuggle Tuck on Tom's keyframes: bridge 1 (the lamb from behind her back), A held with the mouth swap for the draft line (held, no voice, no say step) 0.6 to 2.1 s, bridge 2 (the lamb popped up, erased from picture 11, the game flies it from 2.33 s), B held, bridge 3 trimmed to 15 pictures back to standing; 5.0 s. Backup Lamby is the matted bst-prop-backuplambysit, the blanket the matted bst-prop-blanket; the lamb sits beside the ally's feet while Snuggle Tuck lasts."})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
 print('wrote', p, 'rev', d['rev'])
