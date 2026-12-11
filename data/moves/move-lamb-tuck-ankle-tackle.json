@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamb_tuck_ankle_tackle",
- "rev": 8,
+ "rev": 9,
  "live": {
   "body": {
    "clip": "rose_tackle",
@@ -20,39 +20,16 @@
    "until": "rose_tackle"
   },
   "timing": {
-   "contact": {
-    "mark": "hit1"
-   },
-   "budget": 2.7,
-   "impactMs": 1000,
+   "budget": 4.0,
+   "impactMs": 1900,
    "hitStop": 3
   },
   "stage": {
    "steps": [
     {
-     "at": "hit1",
+     "at": "whack1.hit",
      "do": "sfx",
-     "sfx": "thud"
-    },
-    {
-     "at": "hit1",
-     "do": "shake",
-     "amp": 2,
-     "dur": 0.15
-    },
-    {
-     "at": "hit2",
-     "do": "sfx",
-     "sfx": "thud"
-    },
-    {
-     "at": "hit2",
-     "do": "words",
-     "text": "LOLLIPOP WHACK!",
-     "where": "over:target",
-     "size": 2,
-     "color": "#ffe08a",
-     "hold": 0.9
+     "sfx": "bonk"
     }
    ]
   },
@@ -62,57 +39,198 @@
    "held": "a round swirl lollipop"
   },
   "assembly": {
-   "assembling": true,
-   "budget": 3.7,
+   "assembling": false,
+   "budget": 4.0,
    "parts": [
     {
      "id": "pull",
-     "clip": "rose_jol_pull",
-     "budget": 0.6,
+     "clip": "rose_lwh_pull",
+     "budget": 0.5,
      "at": "home",
-     "speed": 1.4
+     "pad": 0,
+     "speed": 1.3333,
+     "action": "Standing to A: the lollipop comes out from behind her back to her chest (bridge 1)."
+    },
+    {
+     "id": "holda",
+     "clip": "rose_lwh_pull",
+     "budget": 0.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.84,
+     "action": "A held, the lollipop at her chest.",
+     "cut": {
+      "n": 16,
+      "lo": 15,
+      "hi": 15,
+      "parts": [
+       {
+        "from": 15,
+        "to": 15,
+        "speed": 1,
+        "hold": 1
+       }
+      ]
+     }
     },
     {
      "id": "lick",
-     "clip": "rose_jol_lick",
-     "budget": 0.9,
+     "clip": "rose_lwh_lick",
+     "budget": 0.4,
      "at": "home",
+     "pad": 0,
+     "speed": 1.0417,
+     "action": "A to B: the lollipop goes to her mouth and she licks it once (bridge 2).",
      "marks": {
       "lick": {
-       "f": 0.45
+       "f": 0.9
       }
-     },
-     "speed": 1.2
+     }
     },
     {
-     "id": "whack",
-     "clip": "rose_jol_whack",
-     "budget": 0.42,
+     "id": "holdb",
+     "clip": "rose_lwh_lick",
+     "budget": 0.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.84,
+     "action": "B held, the swirl against her lips.",
+     "cut": {
+      "n": 10,
+      "lo": 9,
+      "hi": 9,
+      "parts": [
+       {
+        "from": 9,
+        "to": 9,
+        "speed": 1,
+        "hold": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "unlick",
+     "clip": "rose_lwh_lick",
+     "budget": 0.2,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.0833,
+     "action": "B to A: the lollipop comes down (bridge 2 backward).",
+     "reverse": true
+    },
+    {
+     "id": "whack1",
+     "clip": "rose_lwh_whack",
+     "budget": 0.3,
      "at": "target",
-     "plays": 2,
+     "pad": 0,
+     "speed": 1.9444,
+     "action": "A to C: she leans into the lunge and thrusts the lollipop out (bridge 3).",
      "marks": {
       "hit": {
        "f": 1.0
       }
-     },
-     "speed": 1.1
+     }
+    },
+    {
+     "id": "holdc",
+     "clip": "rose_lwh_whack",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.05,
+     "action": "C held, the arm out.",
+     "cut": {
+      "n": 14,
+      "lo": 13,
+      "hi": 13,
+      "parts": [
+       {
+        "from": 13,
+        "to": 13,
+        "speed": 1,
+        "hold": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "back",
+     "clip": "rose_lwh_whack",
+     "budget": 0.3,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.9444,
+     "action": "C to A: the lollipop swings back (bridge 3 backward).",
+     "reverse": true
+    },
+    {
+     "id": "whack2",
+     "clip": "rose_lwh_whack",
+     "budget": 0.3,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.9444,
+     "action": "A to C again: the second whack (bridge 3).",
+     "marks": {
+      "hit": {
+       "f": 1.0
+      }
+     }
+    },
+    {
+     "id": "hot",
+     "clip": "rose_lwh_hot",
+     "budget": 0.7,
+     "at": "target",
+     "pad": 0,
+     "action": "C held, mouth closed and open; Lollipop WHACK! on the mouth swap, ending closed.",
+     "lipsync": {
+      "line": "rose|Lollipop WHACK!",
+      "sec": 0.7,
+      "hold": 0.7,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.0,
+        0.12
+       ],
+       [
+        0.17,
+        0.29
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.5,
+        0.66
+       ]
+      ],
+      "skip": 0,
+      "trim": true
+     }
     },
     {
      "id": "unpull",
-     "clip": "rose_jol_pull",
-     "budget": 0.6,
+     "clip": "rose_lwh_pull",
+     "budget": 0.3,
      "at": "home",
-     "reverse": true,
-     "speed": 1.4
+     "pad": 0,
+     "speed": 2.2222,
+     "action": "A to standing: the lollipop goes behind her back (bridge 1 backward).",
+     "reverse": true
     }
    ],
    "timing": {
     "approach": "run",
-    "approachSec": 0.15,
-    "returnSec": 0.15,
+    "approachSec": 0.3,
+    "returnSec": 0.3,
     "hits": [
-     "whack.hit",
-     "whack.hit#2"
+     "whack1.hit",
+     "whack2.hit"
     ]
    },
    "stage": {
@@ -123,24 +241,24 @@
       "sfx": "pickup"
      },
      {
-      "at": "whack.hit",
+      "at": "whack1.hit",
       "do": "freeze",
       "ms": 70,
       "for_hit": 1
      },
      {
-      "at": "whack.hit",
+      "at": "whack1.hit",
       "do": "sfx",
       "sfx": "bonk"
      },
      {
-      "at": "whack.hit",
+      "at": "whack1.hit",
       "do": "shake",
       "amp": 2,
       "dur": 0.15
      },
      {
-      "at": "whack.hit",
+      "at": "whack1.hit",
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
@@ -148,31 +266,31 @@
       "for_hit": 1
      },
      {
-      "at": "whack.hit",
+      "at": "whack1.hit",
       "do": "foe",
       "react": "knock",
       "px": 8,
       "for_hit": 1
      },
      {
-      "at": "whack.hit#2",
+      "at": "whack2.hit",
       "do": "freeze",
       "ms": 90,
       "for_hit": 1
      },
      {
-      "at": "whack.hit#2",
+      "at": "whack2.hit",
       "do": "sfx",
       "sfx": "bonk"
      },
      {
-      "at": "whack.hit#2",
+      "at": "whack2.hit",
       "do": "shake",
       "amp": 3,
       "dur": 0.15
      },
      {
-      "at": "whack.hit#2",
+      "at": "whack2.hit",
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
@@ -180,20 +298,25 @@
       "for_hit": 1
      },
      {
-      "at": "whack.hit#2",
+      "at": "whack2.hit",
       "do": "foe",
       "react": "knock",
       "px": 16,
       "for_hit": 1
      },
      {
-      "at": "whack.hit#2",
+      "at": "whack2.hit",
+      "do": "say",
+      "kind": "lamb_tuck_ankle_tackle"
+     },
+     {
+      "at": "whack2.hit",
       "do": "words",
       "text": "LOLLIPOP WHACK!",
       "where": "over:target",
       "size": 2,
       "color": "#ffe08a",
-      "hold": 0.5
+      "hold": 0.7
      }
     ],
     "objects": {
@@ -267,6 +390,12 @@
    "at": "2026-12-01T05:58:04Z",
    "by": "claude",
    "what": "movefile1: the move as parts: one lick video, the run, one whack video played twice (a hit each); the game draws the burst, the freeze and the knock-back. The old video plays until the new ones are made."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T00:30:00Z",
+   "by": "claude",
+   "what": "rosekf4c: assembly rebuilt from Tom's keyframe bridges lwh1 to lwh3 (4.0 s: pull, lick, run, whack at 1.9 s, back, whack at 2.7 s with Lollipop WHACK!, run home, put away); every part baked from Bria cut-outs"
   }
  ]
 }

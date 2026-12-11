@@ -1673,6 +1673,30 @@
    "what": "Bria still cut-out chs-Aopen (req 01a2641b-1b7f-76e1-a457-5e1bec16fb28) at list $0.018, one pass",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T08:09Z",
+   "move": "lamb_tuck_ankle_tackle",
+   "usd": 0.05,
+   "what": "Bria matte lwh1 (t2), 0.917 s at 0.05/s (rosekf4c)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T08:09Z",
+   "move": "lamb_tuck_ankle_tackle",
+   "usd": 0.05,
+   "what": "Bria matte lwh2 (t1), 0.917 s at 0.05/s (rosekf4c)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T08:09Z",
+   "move": "lamb_tuck_ankle_tackle",
+   "usd": 0.05,
+   "what": "Bria matte lwh3 (t2), 0.917 s at 0.05/s (rosekf4c)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

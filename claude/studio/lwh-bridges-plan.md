@@ -48,6 +48,10 @@ Not retried: the cap leaves $0.078 (one more bridge) but a second seed needs Tom
 
 Tom: bridge 2 passes; bridges 1 and 3 fail. One prompt-only retry each (same keyframes, seed 1), $0.1472, clips `lwh-bridge1-stand-A-t2.mp4`, `lwh-bridge3-A-C-t2.mp4`, sheet `lwh-bridges-t2-sheet.jpg`. Bridge 1: eyes still close and head dips for about 3 frames, swirl still shows at the hip, then rises (not fixed). Bridge 3: lollipop stays in front, direct thrust into the lunge, one small knee lift (improved). Not retried again: a third bridge 1 try is Tom's call.
 
+## Matte, bake, wire (rosekf4c, 2026-12-11)
+
+Tom locked bridge 1 (t2, his override), bridge 2 (t1), bridge 3 (t2). Bria v3 $0.1375 (3 x $0.0458), clips baked by `tools/clip-bake/lwh_bake.py`, wired by `tools/polish/lwh_wire.py`, test `tools/movebench/lwh_test.py`. The timeline above holds except the run home is 0.3 s (put-away 3.7 to 4.0 s). Recording: art/raw/clips/lwh-solo-test-r1-big.mp4 and -trio.mp4. Open: the runs show the pink hoodie.
+
 ## Risks
 
 - lwh-A's lollipop is paler and a little smaller than the vivid one in B and C, so bridges 2 and 3 start pastel and end vivid.

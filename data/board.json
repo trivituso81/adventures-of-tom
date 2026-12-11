@@ -24885,9 +24885,9 @@
    "thread": "anim-rose-1",
    "title": "Rose: prep lwh keyframes, quote the bridges",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [],
-   "next": "Bridge 2 passed; bridges 1 and 3 retried once each (rosekf4b, $0.1472). Waits on Tom's QA (t-lwh-qa2). Then Bria on passed clips (quote first), bake and wire Battle 3, SOLO test.",
+   "next": "Lollipop Whack is matted, baked, wired (4.0 s) and recorded (rosekf4c, Bria $0.1375). Tom watches t-lwh-watch. If he marks Something is wrong, the fix card is written from his words.",
    "history": [
     {
      "d": "2026-12-10",
@@ -24920,13 +24920,17 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf4b: Rose's Lollipop Whack: bridges 1 and 3 retried once each, waits for Tom's QA"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped rosekf4c: Tom locked all 3 bridges (EP override on bridge 1), Bria matte $0.1375, baked rose_lwh_pull, lick, whack, hot; wired data/moves/move-lamb-tuck-ankle-tackle.json (4.0 s, hits 1.9 and 2.7); recorded at 951x648 in a big and a trio fight."
     }
    ],
    "chat": {
     "url": "this conversation",
     "opening": "\"WORK ORDER: Rose Keyframe & Bridge Production for Lollipop Whack (lwh)\""
    },
-   "after": "t-lwh-qa2",
+   "after": "t-lwh-watch",
    "prompt": {
     "what": "After Tom's QA: remakes any failed bridge, mattes the passed ones with Bria, bakes and wires Lollipop Whack in Battle 3 and runs the Battle Lab SOLO test.",
     "before": [
@@ -25306,13 +25310,13 @@
   {
    "id": "t-lwh-qa2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "title": "Watch Rose's two retried Lollipop Whack bridges",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [
     "c-rosekf4"
    ],
@@ -25321,8 +25325,14 @@
     {
      "d": "2026-12-10",
      "t": "Made by rosekf4b: two retries run, $0.1472 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 00:08): Bridge 3 (t2) PASSES. Accepting Bridge 1 (t2) as-is by EP override alongside passed Bridge 2 (t1). All 3 locked, GO on Bria up to $0.45, then wire Lollipop Whack into Battle 3 on the 4.0 s timeline and run the Battle Lab SOLO test. Done by rosekf4c."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Tom (12-11 00:08): Bridge 3 (t2) PASSES. Accepting Bridge 1 (t2) as-is by EP override alongside passed Bridge 2 (t1). All 3 locked, GO on Bria up to $0.45, then wire Lollipop Whack into Battle 3 on the 4.0 s timeline and run the Battle Lab SOLO test."
   },
   {
    "id": "t-icf-bridges-go",
@@ -25552,6 +25562,25 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lwh-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Watch Rose's Lollipop Whack in a real fight",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Costs nothing. Open lwh-solo-test-r1-big.mp4 (one big monster) and lwh-solo-test-r1-trio.mp4 (three small ones) from the chat attachments or art/raw/clips/ on the repo, 951 x 648 real time, 4.15 s. What to look for: she pulls the lollipop out, licks it, runs in, whacks twice (hits at 1.9 s and 2.7 s on the move clock), says Lollipop WHACK! on the second and runs home. My flags: during the two runs she shows in her pink hoodie (the game's run video has no candy outfit, the move's own clips are in the candy outfit); the bursts are small. Press All good, or Something is wrong with your words. Not a block: nothing waits on this.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by rosekf4c: Lollipop Whack matted, baked, wired and recorded."
+    }
+   ]
   }
  ],
  "sessions": [
