@@ -20536,7 +20536,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off).",
+   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; FINISHED and locked (Tom 12-10 20:08). nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off).",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20734,6 +20734,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1o: Tom 19:41 Go: Bria run (4 clips, 3 stills, booked $0.564, list $0.2374), baked grace_nsp_* clips and grace/nsp_ball, wired the 5.0 s assembly, studiomove_test needoh_stretch_pass passes, recorded at 951x648, separate critic 2 rounds (stop-loss). nsp total $1.37."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 20:08: \"smb OK. Move 3 (Sparkle-Gel Mochi Bounce) is signed off and locked.\" No further work on smb."
     }
    ],
    "chat": {

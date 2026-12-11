@@ -1,3 +1,7 @@
+## gracekf1r (2026-12-10): Sparkle-Gel Mochi Bounce signed off and locked
+
+Card c-gracekf1. Tom (12-10 20:08): "smb OK. Move 3 (Sparkle-Gel Mochi Bounce) is signed off and locked." Board and ledger only; no game file changed, nothing spent.
+
 ## gracekf1o (2026-12-10): Grace's NeeDoh Stretch Pass is wired in Battle 3 from Tom's keyframe bridges
 
 Card c-gracekf1. Tom (19:41): "Go". Bria matting of bridges 1a, 2, 3a, 4 and the stills nsp-B2, nsp-C, nsp-Copen, baked by `tools/clip-bake/nsp_bake.py` (clips `grace_nsp_reach`, `stretch`, `gather`, `beat`, `held`, `lower`; ball `grace/nsp_ball`), wired by `tools/polish/nsp_wire.py` (5.0 s: reach, game flash, stretch, gather, game ball launched at 1.72 s, nsp-B2 held 0.1 s, nsp-C with "Tag! You're it!" from 2.0 s, lower). New line `needoh_stretch_pass` in `data/lines.js` (plays by speech synthesis until baked). Test: `python3 -I tools/movebench/studiomove_test.py needoh_stretch_pass` passes. Critic rounds 1 and 2 (`claude/studio/nsp-critic/`) scored below the bar: stop-loss. The old NeeDoh body clip is not purged yet.
