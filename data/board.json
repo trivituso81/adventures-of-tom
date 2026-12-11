@@ -33867,7 +33867,7 @@
   {
    "id": "t-stdanim-grace-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-grace-1",
@@ -33890,8 +33890,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by this conversation with c-stdanim4."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (13:25, in chat): GO on Stage A (15 raw H3 Max clips, up to $2.06); Bria held. Approved by this conversation for Tom, no board tap."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-gspwatch",
