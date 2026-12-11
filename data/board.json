@@ -25313,7 +25313,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose's 12 keyframes are prepped and her 15 clip inputs are written (stdanim2a), nothing paid. Waits on Tom's go on t-stdanim-rose-go ($5.68: H3 Max $2.06 plus Bria $3.61). Tom's own 10 keyframes (t-stdanim-keys) are still not uploaded.",
+   "next": "Rose's first pass is made (stdanim2b): 13 of 14 clips pass and are matted, levelup is held (both fists go above her head). Spend $5.07, idle reused. Waits on Tom's pick on t-stdanim-rose-review: bake and wire the 13, and whether to retry levelup once. Tom's own 10 keyframes (t-stdanim-keys) are still not uploaded.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25338,9 +25338,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim2a: Rose's 12 standard keyframes prepped (3 over 6 px, flagged), runa and runb prompts rewritten with foreground and background limbs, 15 H3 Max clip inputs written, $5.68 quoted on t-stdanim-rose-go, nothing paid."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim2b: shifted vic, trd, runb (and koa) to the anchor, reused the candy idle, ran 14 H3 Max clips once each ($1.72) and matted the 13 that passed ($3.35). Levelup failed the no-arms-above-head rule, no matte. Record: claude/studio/std-rose-clips-review.md."
     }
    ],
-   "after": "t-stdanim-rose-go"
+   "after": "t-stdanim-rose-review"
   },
   {
    "id": "t-lwh-qa2",
@@ -25882,6 +25886,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-rose-review",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "std-shared",
+   "title": "Rose standard clips: bake 13, retry levelup once?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-stdanim2"
+   ],
+   "next": "13 of Rose's 14 new clips passed the frame checks and are matted; levelup was held because both fists go above her head (frames 11 to 16). Contact sheets and numbers: claude/studio/std-rose-clips-review.md; the clip files are in art/raw/clips/ as std-rose-<code>-t1.mp4 with a -matte.webm beside each. Spent so far on Rose: $5.07 (over the $2 line). Pick one answer. This unblocks c-stdanim2.",
+   "choices": [
+    "Bake and wire the 13 passing clips now; retry levelup once with the arms kept at shoulder height, about $0.11 plus $0.20 matte (Recommended)",
+    "Bake and wire the 13 only; leave levelup for later",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude bakes the 13 with the clip baker, wires them, and sends one levelup retry with a changed prompt only, then checks its frames.",
+    "Claude bakes and wires the 13, nothing more is paid.",
+    "Nothing is spent. Claude reads your note first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by stdanim2b (card c-stdanim2)."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1769,6 +1769,126 @@
       "what": "Bria still cut-out icf-Bopen (req 01a2642b-d4db-7d62-be88-0e4439517c4c)",
       "endpoint": "fal-ai/bria/background/remove",
       "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.08,
+      "what": "clip guard t1 (1.0 s, key stdrose-guard-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.32,
+      "what": "clip guardidle t1 (4.0 s, key stdrose-guardidle-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.07,
+      "what": "clip hit t1 (0.92 s, key stdrose-hit-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.07,
+      "what": "clip dodge t1 (0.92 s, key stdrose-dodge-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.11,
+      "what": "clip ko1 t1 (1.4 s, key stdrose-ko1-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.11,
+      "what": "clip ko2 t1 (1.4 s, key stdrose-ko2-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.16,
+      "what": "clip victory t1 (2.0 s, key stdrose-victory-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.11,
+      "what": "clip levelup t1 (1.4 s, key stdrose-levelup-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.07,
+      "what": "clip runstart t1 (0.92 s, key stdrose-runstart-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.07,
+      "what": "clip runab t1 (0.92 s, key stdrose-runab-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.07,
+      "what": "clip runba t1 (0.92 s, key stdrose-runba-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.08,
+      "what": "clip give t1 (1.0 s, key stdrose-give-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.08,
+      "what": "clip cast t1 (1.0 s, key stdrose-cast-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:46Z",
+      "move": "std_rose",
+      "usd": 0.32,
+      "what": "clip tired t1 (4.0 s, key stdrose-tired-t1)",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "n": 1
+    },
+    {
+      "at": "2026-12-11T08:50Z",
+      "move": "std_rose",
+      "usd": 3.35,
+      "what": "bria matte 13 clips, 23.96 s at 0.14/s",
+      "endpoint": "bria/video/background-removal",
+      "n": 1
     }
   ]
 }

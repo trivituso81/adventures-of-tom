@@ -12,14 +12,14 @@ import sys, os, json, argparse
 import numpy as np, cv2
 from PIL import Image
 ap=argparse.ArgumentParser(); ap.add_argument('zdir'); ap.add_argument('out'); ap.add_argument('--who',default='rose'); ap.add_argument('--measure',action='store_true')
-ap.add_argument('--report',default=None); a=ap.parse_args()
+ap.add_argument('--report',default=None); ap.add_argument('--force-shift',default='',help='comma list of codes to shift even when over 6 px (Tom said go, 2026-12-11)'); a=ap.parse_args()
 ANCHOR=f'art/raw/stage/studio-{a.who}-candy-idle-grey.png' if a.who=='rose' else f'art/raw/stage/studio-{a.who}-idle-grey.png'
 MAP={'koa':'Gemini_Generated_Image_2rtrf32rtrf32rtr.jpeg','giv':'Gemini_Generated_Image_5zqwvd5zqwvd5zqw(1).jpeg','cst':'Gemini_Generated_Image_5zqwvd5zqwvd5zqw(2).jpeg',
  'lvl':'Gemini_Generated_Image_d4hu8od4hu8od4hu(1).jpeg','vic':'Gemini_Generated_Image_d4hu8od4hu8od4hu.jpeg','kob':'Gemini_Generated_Image_modmz3modmz3modm(1).jpeg',
  'trd':'Gemini_Generated_Image_modmz3modmz3modm.jpeg','grd':'Gemini_Generated_Image_q8wbv2q8wbv2q8wb(3).jpeg','hit':'Gemini_Generated_Image_q8wbv2q8wbv2q8wb(4).jpeg',
  'ddg':'Gemini_Generated_Image_q8wbv2q8wbv2q8wb(5).jpeg','runb':'Gemini_Generated_Image_qn354iqn354iqn35(1).jpeg','runa':'Gemini_Generated_Image_qn354iqn354iqn35.jpeg'}
-LOWER={'koa','kob'}            # kneel and sit: no shift
-ROWONLY={'cst','ddg','hit','runa','runb','trd','grd','vic'}   # wide stance, lean or one lifted foot: feet row only
+LOWER={'kob'}            # sit: no shift (the lowest point is the seat and hands, 37 px above the ground line, by design)
+ROWONLY={'cst','ddg','hit','runa','runb','trd','grd','vic','koa'}   # wide stance, lean or one lifted foot: feet row only
 def load(p):
     im=Image.open(p).convert('RGB')
     if im.size!=(720,1280): im=im.resize((720,1280),Image.BOX)
@@ -55,8 +55,9 @@ for c,fn in MAP.items():
     if mode=='none': dx=dy=0
     rep[c]=dict(file=fn,before=dict(top=t,feet=b,h=b-t+1,fx=fx,shoe_span=[l,r]),mode=mode,need=dict(dx=dx,dy=dy),corners=corners,enclosed_snapped_px=ENC[0]); ENC[0]=0
     imgs[c]=x
-bad=[c for c in imgs if abs(rep[c]['need']['dx'])>6 or abs(rep[c]['need']['dy'])>6]
-rep['over_6px_not_shifted']=bad
+FORCE=set(x for x in a.force_shift.split(',') if x)
+bad=[c for c in imgs if (abs(rep[c]['need']['dx'])>6 or abs(rep[c]['need']['dy'])>6) and c not in FORCE]
+rep['over_6px_not_shifted']=bad; rep['forced']=sorted(FORCE)
 if not a.measure:
     os.makedirs(a.out,exist_ok=True)
     for c,x in imgs.items():
