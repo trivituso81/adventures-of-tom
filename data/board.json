@@ -28211,7 +28211,7 @@
    "title": "Portrait Makeover: spend $0.33 on 4 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet sent in chat (claude/studio/mpm-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/mpm-A.png, mpm-Aopen.png, mpm-B.png, mpm-C.png, mpm-prop-easel.png, mpm-prop-portrait.png, mpm-prop-glitterblast.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at 0.92 s $0.0736 each, bridge 4 at 1.4 s $0.112, total $0.3328 (worst case $0.5568 if billed on delivered length). Bria matting stays $0.00 until the raw bridges pass your look. Nothing is spent until you tap Go. Claude's card c-mpmkf2 waits on this card. Plan: claude/studio/mpm-bridges-plan.md.",
@@ -28232,15 +28232,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 09:47): GO, one pass each for the 4 bridges within the $0.5568 worst-case cap. Files confirmed. Keep mpm-C open-mouthed for now. Bria stays $0.00 until all 4 raw bridges pass visual QA, then attach the 4 raw bridges for inspection."
     }
-   ]
+   ],
+   "answer": "Go: 4 bridges, up to $0.56",
+   "note": "All 7 files on mpm-keyframes-sheet.jpg are confirmed and matched correctly. Keep mpm-C open-mouthed as-is for now; we will judge the hold during Battle Lab review. Keep Bria matting at $0.00 until all 4 raw bridge videos pass visual QA.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-mpmkf2",
    "tag": "mpmkf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Portrait Makeover (mpm) bridges and wiring",
@@ -28248,7 +28254,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-mpmbridge-go (Tom's Go on the $0.3328 quote). Then runs the four bridges once each and sends the raw clips.",
+   "next": "In progress: running the four mpm bridges once each (Tom's Go, 12-11 09:47), then sending the raw clips. No Bria until they pass his QA.",
    "prompt": {
     "what": "Takes Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -28262,6 +28268,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's Go on t-mpmbridge-go arrived 09:47. Chat link not in context."
     }
    ],
    "after": "nothing for Tom: end"
