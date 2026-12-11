@@ -10315,22 +10315,30 @@
    "id": "c-nt-justin-test",
    "tag": "ntfix-justin-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:justin_test",
    "theme": "Tools",
    "title": "Fix the night test justin_test",
    "next": "The night test run found that justin_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-10",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukFYEiNM94Wrm9jdRqZ",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: justin_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -10343,7 +10351,8 @@
     "text": "Read CLAUDE.md and the card c-nt-justin-test in data/board.json with its history. Your first push is the commit board: start c-nt-justin-test.\n\nThe night test run (tools/night/tests.json) found that the test justin_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/justin_test.py\n\nLast lines of its output:\n{'tom': {'h': 42, 'painted': False}, 'tnb': {'h': 45, 'painted': False}, 'boppy': {'h': 42, 'painted': False}, 'justin': {'h': 51, 'painted': False}, 'michael': {'h': 53, 'painted': False}, 'amy': {'h': 42, 'painted': False}, 'deedee': {'h': 42, 'painted': False}}\nok   OW.justin exists \nFAIL Justin taller than Michael 51 vs 53\nok   Justin taller than Tom 51 vs 42\njustin npc {'x': 7, 'y': 3, 'sheet': 'justin', 'away': True}\nok   no page errors []\nFAILS: ['Justin taller than Michael']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-justin-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "thread": "tool-night"
+   "thread": "tool-night",
+   "started_at": "2026-12-11T07:02:48+00:00"
   },
   {
    "id": "c-nt-linegap-test",
@@ -28678,8 +28687,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "0dc7e56cb64c33c7e420e8cce6586d47bad8a144",
- "synced_at": "2026-12-11T06:59:13+00:00",
+ "synced": "03d5f5f813fe1d75a99b3f162a9ab99a9b8c5e28",
+ "synced_at": "2026-12-11T07:02:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -28713,69 +28722,6 @@
   "fixes_until": 7,
   "tz": "America/Los_Angeles",
   "log": {
-   "2026-11-22": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-23T07:04:41+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-takes-38383a",
-     "at": "2026-11-23T07:42:47+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-guideflow-6",
-     "at": "2026-11-23T07:48:41+00:00",
-     "kind": "queued"
-    }
-   ],
-   "2026-11-23": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-24T07:05:36+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-night-qa",
-     "at": "2026-11-24T07:08:19+00:00",
-     "kind": "standing"
-    }
-   ],
-   "2026-11-24": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-25T07:28:27+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-night-qa",
-     "at": "2026-11-25T08:01:12+00:00",
-     "kind": "standing"
-    }
-   ],
-   "2026-11-25": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-26T07:39:23+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "t-lastnight",
-     "at": "2026-11-26T08:16:31+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "t-lastnight",
-     "at": "2026-11-26T08:48:13+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movelab-rose",
-     "at": "2026-11-26T09:55:26+00:00",
-     "kind": "queued"
-    }
-   ],
    "2026-11-26": [
     {
      "id": "c-night-clean",
@@ -28952,6 +28898,13 @@
     {
      "id": "c-nt-guide-manifest-test",
      "at": "2026-12-07T08:30:55+00:00",
+     "kind": "fix"
+    }
+   ],
+   "2026-12-10": [
+    {
+     "id": "c-nt-justin-test",
+     "at": "2026-12-11T07:02:48+00:00",
      "kind": "fix"
     }
    ]
