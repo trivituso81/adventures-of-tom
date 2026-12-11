@@ -21762,6 +21762,10 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1g: Tom 18:05 \"bbp bridges OK ... run Bria ... bake ... wire ... run tests, and record Battle Lab footage for critique\". Bria $0.51 (move $0.81, under $2). Baked 5 clips and the bun, wired 4.0 s (hit 1.9 s, line 1.8 s), studiomove_test FAILS: [], recorded r1 and r2 (bun 0.14 to 0.26 of her height)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1g: Grace's Bao-Bun Squishy Pop matted, baked and wired into Battle 3, recorded in the Battle Lab"
     }
    ],
    "chat": {
@@ -27212,8 +27216,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "a7bb8e472bbb8a444f42686d690317cf02dc66d9",
- "synced_at": "2026-12-11T02:02:52+00:00",
+ "synced": "5b8ec25350789845c0f6e435352b1cd00eab0321",
+ "synced_at": "2026-12-11T02:34:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
