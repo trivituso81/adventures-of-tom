@@ -24468,6 +24468,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-gracekf1ac",
+   "tag": "gracekf1ac",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Mystery Blind-Box Unbox golden card: smaller, shorter flight; Pep rule checked and a tie test added",
+   "next": "Done: Mystery Blind-Box Unbox golden card: smaller, shorter flight; Pep rule checked and a tie test added",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as gracekf1ac. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -28507,8 +28530,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "d99f90fcea3883f8511e6ab4c04b4a8686ae0880",
- "synced_at": "2026-12-11T06:40:33+00:00",
+ "synced": "aac5c3789fa7f9117fdeaaf997acd291a9e9c7fd",
+ "synced_at": "2026-12-11T06:43:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
