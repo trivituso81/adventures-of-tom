@@ -1,0 +1,128 @@
+{
+ "move": "piping_hot_cocoa_splash",
+ "move_code": "phc",
+ "name": "Piping-Hot Cocoa Splash",
+ "who": "rose",
+ "vibe": "candy_crusher",
+ "slot": "skill3",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "PLANNED, QUOTED, NOT RUN. Waits for Tom's GO (t-phc-go) and a corrected phc-prop-wave (t-phc-wave, needed for wiring, not for the bridges). Nothing spent.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; every window is 0.4 to 0.6 s, so each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, confidence exact (2026-12-10, count 4): 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.2944,
+  "worst_case_usd": 0.52,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each)",
+  "log_each_with": "python3 tools/polish/spend.py add piping_hot_cocoa_splash <usd> \"bridge phc1 ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Both hands do every action, so no hand name and no left or right word is used.",
+ "bridges": [
+  {
+   "name": "phc1-stand-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/phc-A.png",
+   "out": "art/raw/clips/phc-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing upright with both hands clasped together in front of her waist. Her hands unclasp and both arms swing back behind her back, then both hands come back out holding a chunky pastel pink mug of brown cocoa heaped with small white marshmallows. Both hands lift the mug up to chest height, the mug turned a little toward the camera. Her head stays level, her eyes open on the mug and her lips closed in a wide smile. The motion ends with both hands holding the mug at chest height.",
+   "plays": "played once at its window (0.6 s, sped about 1.53x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing upright with both hands clasped together in front of her waist. Her hands unclasp and both arms swing back behind her back, then both hands come back out holding a chunky pastel pink mug of brown cocoa heaped with small white marshmallows. Both hands lift the mug up to chest height, the mug turned a little toward the camera. Her head stays level, her eyes open on the mug and her lips closed in a wide smile. The motion ends with both hands holding the mug at chest height.",
+    "image_url": "<upload of art/raw/stage/studio-rose-candy-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-candy-crusher/phc-A.png>"
+   }
+  },
+  {
+   "name": "phc2-A-B",
+   "window_s": [
+    1.3,
+    1.7
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/phc-A.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/phc-B.png",
+   "out": "art/raw/clips/phc-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with both hands holding the mug at chest height, her eyes open on the mug. Both hands lift the mug up to her mouth and tip it a little toward her. Her chin tucks slightly, her eyes close gently and her lips rest on the rim of the mug. The motion ends with both hands holding the mug against her lips and her eyes closed.",
+   "plays": "played once at its window (0.4 s, sped about 2.3x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with both hands holding the mug at chest height, her eyes open on the mug. Both hands lift the mug up to her mouth and tip it a little toward her. Her chin tucks slightly, her eyes close gently and her lips rest on the rim of the mug. The motion ends with both hands holding the mug against her lips and her eyes closed.",
+    "image_url": "<upload of art/raw/keyframes/rose-candy-crusher/phc-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-candy-crusher/phc-B.png>"
+   }
+  },
+  {
+   "name": "phc3-B-C",
+   "window_s": [
+    2.3,
+    2.7
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/phc-B.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/phc-C.png",
+   "out": "art/raw/clips/phc-bridge3-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts with both hands holding the mug against her lips, her eyes closed and her chin tucked. Her head jerks back, her eyes open wide with her brows raised, and both arms push straight out at chest height carrying the mug away from her lips, tipped forward. Her shoulders rise, her heels lift off the ground and she rises up onto her toes, leaning slightly forward. Her lips press tightly together. The motion ends with both arms straight out holding the tipped mug, her heels raised.",
+   "plays": "played once at its window (0.4 s, sped about 2.3x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts with both hands holding the mug against her lips, her eyes closed and her chin tucked. Her head jerks back, her eyes open wide with her brows raised, and both arms push straight out at chest height carrying the mug away from her lips, tipped forward. Her shoulders rise, her heels lift off the ground and she rises up onto her toes, leaning slightly forward. Her lips press tightly together. The motion ends with both arms straight out holding the tipped mug, her heels raised.",
+    "image_url": "<upload of art/raw/keyframes/rose-candy-crusher/phc-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-candy-crusher/phc-C.png>"
+   }
+  },
+  {
+   "name": "phc4-C-A",
+   "window_s": [
+    4.4,
+    4.9
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/phc-C.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/phc-A.png",
+   "out": "art/raw/clips/phc-bridge4-C-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts up on her toes with both arms straight out at chest height holding the mug tipped forward, her shoulders raised and her lips pressed together. Both arms bend and draw the mug back in to chest height, level again. Her heels lower and she settles onto flat feet, her shoulders drop and her brows lower. Her lips close in a wide smile and her eyes open on the mug. The motion ends with both hands holding the mug at chest height and both feet flat.",
+   "plays": "played once at its window (0.5 s, sped about 1.84x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts up on her toes with both arms straight out at chest height holding the mug tipped forward, her shoulders raised and her lips pressed together. Both arms bend and draw the mug back in to chest height, level again. Her heels lower and she settles onto flat feet, her shoulders drop and her brows lower. Her lips close in a wide smile and her eyes open on the mug. The motion ends with both hands holding the mug at chest height and both feet flat.",
+    "image_url": "<upload of art/raw/keyframes/rose-candy-crusher/phc-C.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-candy-crusher/phc-A.png>"
+   }
+  },
+  {
+   "name": "phc5-A-stand",
+   "window_s": [
+    6.4,
+    7.0
+   ],
+   "reuse": "phc1-stand-A played backward",
+   "cost_usd": 0.0,
+   "plays": "bridge 1 reversed, 0.6 s, sped about 1.53x; ends on the standing picture (hands clasped at the waist)"
+  }
+ ]
+}

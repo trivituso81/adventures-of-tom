@@ -23576,11 +23576,15 @@
    "blocks": [
     "c-rosekf1"
    ],
-   "next": "In a new Claude chat in this Project (this unblocks c-rosekf1), attach the candy-outfit standing picture of Rose (the file named studio-rose-candy-idle-grey.png: lavender lollipop t-shirt, rainbow leggings, ponytail, on flat grey, same canvas as gbp-C) and write: GO on gbp bridges, up to $0.30. The plan and prompts are claude/studio/gbp-bridges-plan.md. Fact: the file is not on main and was not in your zip; Rose's other standing picture is a different outfit.",
+   "next": "In a new Claude chat in this Project (this unblocks c-rosekf1), write: GO on gbp bridges, up to $0.30. The candy standing picture is now on main (added by rosekf2 from your phc chat), so there is nothing to attach. The plan and prompts are claude/studio/gbp-bridges-plan.md.",
    "history": [
     {
      "d": "2026-12-10",
      "t": "Made by rosekf1a: gbp keyframes prepped, 4 bridges quoted $0.2944 (worst case $0.52), nothing spent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "rosekf2: studio-rose-candy-idle-grey.png is now on main, so the attachment this card asked for is no longer needed."
     }
    ]
   },
@@ -23656,6 +23660,86 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-rosekf2",
+   "tag": "rosekf2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Rose: prep phc keyframes, quote the bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-rose-1",
+   "next": "phc (Piping-Hot Cocoa Splash) is prepped (rosekf2) and its 4 paid bridges are quoted at $0.2944 (claude/studio/phc-bridges-plan.md). Waits for Tom's GO (t-phc-go). Then: make the 4 raw bridges once each, log them in fal-spend.json, stop for Tom's visual QA, then quote Bria. Wiring in data/moves waits for the bridges and a corrected wave picture (t-phc-wave).",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Started: this conversation claimed the card (no start commit was possible first; the repo was cloned in this session)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped rosekf2: phc keyframes prepped free, anchor studio-rose-candy-idle-grey.png added from Tom's attachment, 4 bridges quoted $0.2944, nothing spent. phc-prop-wave fails (clipped at left, right and bottom)."
+    }
+   ],
+   "chat": {
+    "opening": "\"Act as the Master Technical Orchestrator and Animator for The Adventures of Tom ... Rose Candy Crusher Skill 3: Piping-Hot Cocoa Splash (phc, 7.0 s)\""
+   },
+   "after": "t-phc-go",
+   "prompt": {
+    "what": "Runs the four paid phc bridges once each after Tom's GO, checks the raw clips by frame, stops for his QA, then quotes Bria; wiring waits for the wave picture.",
+    "before": [
+     "Open the Tom card t-phc-go and write the GO message it names in the new chat (up to $0.30).",
+     "Optional: remake the wave picture (card t-phc-wave) and attach it, so wiring can follow."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: steps and prompts are written, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "GO on phc bridges, up to $0.30 (card c-rosekf2). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal), claude/studio/phc-bridges-plan.md and claude/studio/phc-bridges.json, and the board card t-phc-go for any change Tom asked for in bridge 1. Your first push is the commit board: start c-rosekf2. Upload the first and last pictures of each bridge named in the JSON and run the four paid bridges once each on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off, first and last frame locked, the exact inputs in the JSON, no retry and no second seed). Log each request with python3 tools/polish/spend.py add piping_hot_cocoa_splash 0.0736 \"bridge phc1\" (phc2 to phc4 for the others) --endpoint minimax/h3-max/image-to-video --n 1. Download the clips to the paths in the JSON, extract frames and look at them yourself (the first and last frames must match the pictures, the mug must not drift, feet planted), then stop for Tom's QA with a contact sheet; if bridge 1 drops the mug in from above or any bridge fails, stop and report. Quote Bria (about $0.13 a clip) and wait for his OK before matting. Update Rose's ledger row for phc in claude/animation-studio.md section 8 and write a docs/CHANGES.md heading (rosekf2a), then python3 tools/ship.py rosekf2a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-phc-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-rose-1",
+   "title": "Rose's phc bridges: GO or change bridge 1",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf2"
+   ],
+   "next": "In a new Claude chat in this Project (this unblocks c-rosekf2), write: GO on phc bridges, up to $0.30. Read first the Risks in claude/studio/phc-bridges-plan.md: bridge 1 starts from hands clasped at her waist with no mug, so I wrote it as hands going behind her back and coming out with the mug, not 'out from behind her back'. If you want it different, say how in the same message.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosekf2: 4 paid bridges quoted $0.2944 (worst case $0.52), nothing spent."
+    }
+   ]
+  },
+  {
+   "id": "t-phc-wave",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-rose-1",
+   "title": "Remake the cocoa wave picture (phc-prop-wave)",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf2"
+   ],
+   "next": "In Gemini, remake phc-prop-wave: a low, long wave of brown cocoa with small marshmallows, side view, on flat #808080, the whole wave inside the picture with at least 40 px of grey on all four sides (the first one is a slab cut off at the left, right and bottom edges). Zip it as phc-prop-wave.png and attach it in a Claude chat with the words Keyframes for phc wave attached. It unblocks the wiring in c-rosekf2; it is not needed for the bridges.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosekf2: the wave was cut off at x 0, x 719 and y 830, so it was not committed."
+    }
+   ]
   }
  ],
  "sessions": [

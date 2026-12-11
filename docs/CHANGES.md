@@ -1,3 +1,15 @@
+## rosekf2 (2026-12-10): Rose's Piping-Hot Cocoa Splash keyframes prepped and four bridges priced, nothing spent
+
+Card c-rosekf2. Tom (21:41): "Process the attached zip file containing the newly generated keyframes and props for Rose Candy Crusher Skill 3: Piping-Hot Cocoa Splash (phc, 7.0 s) ... Provide the exact estimated cost for the 4 paid bridges ... and wait for Tom's sign-off before executing." Prepped free with `tools/polish/phc_prep.py` (a copy of gbp_prep.py): seven JPEGs to 720 x 1280 PNG on #808080, phc-A, B, C aligned on feet row 1097 (shifts of 1 to 3 px), phc-Copen pasted onto phc-C as mouth and jaw only (every other pixel byte-identical), piccheck PASS on the four figures.
+
+- `art/raw/stage/studio-rose-candy-idle-grey.png`: Tom's attached candy standing picture, normalised (feet 1097, 758 tall, x-centre 357.0). Clears the blocker of t-gbp-go.
+- `art/raw/keyframes/rose-candy-crusher/`: phc-A, phc-B, phc-C, phc-Copen, phc-prop-steam, phc-prop-splash.
+- **Not committed:** phc-prop-wave. It is a slab cut off at the left, right and bottom edges of the picture (card t-phc-wave asks for a remake).
+- `claude/studio/phc-keyframes-prep.md`, `phc-bridges.json`, `phc-bridges-plan.md`, `phc-keyframes-sheet.jpg`.
+- Quote: 4 bridges at 0.92 s, $0.0736 each, **$0.2944** (fal estimate_cost, exact); bridge 5 is bridge 1 reversed, $0. Nothing run, nothing logged in `fal-spend.json`.
+- Decisions (mine): bridge 1's prompt has her hands unclasp and swing behind her back and come out with the mug, because the standing picture has hands clasped in front and no mug; used the attached picture's own measurements (758 tall) rather than the 764 in the work order. Move wiring (`data/moves/`, steps 3 and 4) not started: it needs the baked bridges and the wave, and the repo's move files are JSON specs, not `rose-phc.js`.
+- No game file changed, so the full test was skipped under the Battle Guide rule.
+
 ## gracekf3b (2026-12-10): Crunchy Sugar-Cube Pop's free wiring pass: shockwave ring at full reach, CRUNCH! on contact, tighter line and put-away
 
 Tom (21:32): "Hold sign-off for one $0.00 wiring pass ... Fire the fist burst ... on the first full-extension frame ... a fast 0.15 s painted tangerine-orange and white crunch shockwave ring plus spraying sugar-crystal chunks traveling from Grace's clenched fist straight into the target monster ... start the spoken line ... at 3.1 s ... start Bridge 3 put-away at 5.1 s". At 1.05 s (the punch's first full-extension picture) the fist burst and two painted rings (tangerine, then white); at 1.2 s the hit, the monster burst, CRUNCH! in storybook lettering over the monster, the knock-back and camera punch; line from 3.1 s to 4.7 s; put-away 5.1 to 7.0 s. The prop picture and the flying chunks switch on by themselves when csp-prop-crunch.png is in the repo (it did not reach this session: four tries, listed in claude/studio/csp-bridges-plan.md). No spend.
