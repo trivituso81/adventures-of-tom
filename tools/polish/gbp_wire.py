@@ -39,7 +39,7 @@ steps = [
  {'id': 'blow', 'at': 1.3, 'do': 'fly', 'asset': BUB, 'from': 'lips', 'to': 'bubble_big', 'dur': 1.2, 'arc': 0, 'grow': [0.06, 1.0]},
  {'id': 'float', 'at': 2.5, 'do': 'fly', 'asset': BUB, 'from': 'bubble_big', 'to': 'target', 'dur': POPAT - 2.5, 'arc': 8},
  {'at': 2.5, 'do': 'sfx', 'sfx': 'whoosh'},
- {'id': 'hit', 'at': POPAT, 'do': 'pop', 'asset': POP, 'on': 'target', 'hold': 0.5, 'scale': 1.0},
+ {'id': 'hit', 'at': POPAT, 'do': 'pop', 'asset': POP, 'on': 'target', 'hold': 1.0, 'scale': 1.0},
  {'at': POPAT, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'target', 'h': 0.9, 'dur': 0.4, 'dy': 10, 'tint': '#ff9fcb'},
  {'at': POPAT, 'do': 'sfx', 'sfx': 'splat'},
  {'at': POPAT, 'do': 'words', 'text': 'POP!', 'style': 'story', 'where': 'over:target', 'size': 2, 'color': '#ffc2dd', 'hold': 0.7},

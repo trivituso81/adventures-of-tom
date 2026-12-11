@@ -3166,3 +3166,10 @@ Card c-battlefix1. Tom (12-05 22:07, landscape only): "if an enemy does not have
 - Tom (13:12) loses track of meta items (Gamer Geek and Star Baker in parallel) and wants pillars, progress against completion, and active or waiting threads, less granular than the board.
 - Structure decided in `claude/gamemap-plan.md`: Pillar > Part > Thread > board card; a five-step stage ladder per thread set by Tom; a thread kanban with a limit of 4 Active and a Quiet flag worked out from the linked board cards.
 - New card c-gamemap1 builds it. Board and docs only; smoke skipped (board and docs push).
+
+## rosekf1f (2026-12-10): Rose's Giant Bubble-Gum POP! baked and wired; critic scores low, Tom decides next
+
+- Tom (22:39) approved the Bria matte (up to $0.58) and the line "It was just ONE piece!". Six Bria passes, one each, no retries, booked $0.2193 at list price (not read back from fal); move total about $0.51.
+- Baked seven parts from the mattes (`tools/clip-bake/gbp_bake.py`), three props, wired `giant_bubble_gum_pop` (`tools/polish/gbp_wire.py`, 5.0 s, bubble at her lips, pop held 1.0 s, goo, line from 3.5 s); added the line to `data/lines.js`; beat sheet is a draft in `claude/studio/beats/`.
+- Tests: studiomove_test and smoke pass (idle join is a NOTE: Rose's battle idle video is still the pink hoodie). unused_voice.py shows two items that are identical on clean main.
+- Polish loop stopped after round 2 (no gain): most lines 3 to 6 of 10 because Rose holds one pose after 0.7 s. Next step is Tom's decision on t-gbp-qa1.

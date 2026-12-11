@@ -22332,7 +22332,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "gbp: Tom passed the four raw bridges (22:27). Bria quote written (claude/studio/gbp-bridges-plan.md): four video mattes $0.1833 plus two still cut-outs $0.036 = $0.2193, at most $0.25. Waits for Tom's Go on t-gbp-matte-go. Then: matte once each, check edges, bake (gbp_bake.py), wire (gbp_wire.py), tests, 951x648 recording, critic loop, ship. The line 'It was just ONE piece!' is a draft until Tom approves it. Other Rose moves wait for their zips (t-keyframes-rose).",
+   "next": "gbp: baked and wired as giant_bubble_gum_pop (rosekf1f). Polish loop STOPPED after round 2 (two rounds, no gain): scores r1 L1 6 L2 6 L3 5 L4 0 L5 4 L6 3 L7 4 L8 4 L9 5 L10 6 L11 6 L12 4 L13 7; r2 L1 6 L2 5 L3 5 L4 2 L5 3 L6 4 L7 4 L8 5 L9 6 L10 7 L11 6 L12 4 L13 6. Cause: the bridges move Rose only in the first ~0.7 s; after that she holds one pose, so body, face and line cannot score. Needs Tom's decision on t-gbp-qa1. Other Rose moves wait for their zips (t-keyframes-rose).",
    "prompt": {
     "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22390,12 +22390,16 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf1e: Tom passed Rose's four gbp bridges; Bria matte quoted at $0.2193, nothing spent"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "rosekf1f: gbp baked, wired, tests pass. Critic loop stopped after 2 rounds, no gain (13 lines, most under 7). Needs Tom: t-gbp-qa1."
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-gbp-matte-go"
+   "after": "t-gbp-qa1"
   },
   {
    "id": "c-tomanswers1",
@@ -24205,7 +24209,7 @@
   {
    "id": "t-gbp-matte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -24228,8 +24232,15 @@
     {
      "d": "2026-12-10",
      "t": "Added by rosekf1e (card c-rosekf1)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:39): \"GO on gbp Bria matte, up to $0.58 ... strictly 1 pass per bridge matte and per still cutout, no retries without approval.\" Done by rosekf1f: 6 Bria passes, booked $0.2193 at list price."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "note": "Tom (22:39): GO on gbp Bria matte, up to $0.58, strictly 1 pass per matte and cutout, no retries without approval. Line It was just ONE piece! approved.",
+   "answer": "Go: spend up to $0.25 (Recommended)"
   },
   {
    "id": "c-note-gbp-qa",
@@ -24593,6 +24604,37 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gbp-qa1",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Giant Bubble-Gum POP!: critic scored low, what next?",
+   "next": "Open the 951x648 recording Claude sent in chat. The move plays 5.0 s with the bubble, POP, goo and the line wired. Critic result: 2 rounds, no gain, most lines 3 to 6 of 10 (bar 7). Main cause: Rose moves only in the first 0.7 s, then holds one pose, so the blow, the face and the line read weakly. Free fixes are used up (pop now held 1.0 s). Two other open items: Rose's in-game idle video is still the pink hoodie, so her outfit changes at the start and end; and the line It was just ONE piece! needs your voice recording. Spent: Bria $0.2193 booked at list price (not read back from fal); move total about $0.51. Claude's card c-rosekf1 waits on this answer.",
+   "choices": [
+    "Remake the body: new keyframes for the blow and the line pose, then a new bridge (about $0.25 to $0.30, you approve first) (Recommended)",
+    "Keep it as is for now and move to Rose's next move",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude writes the new keyframe brief for gbp and prices the bridge; nothing is spent until you say Go.",
+    "Claude marks gbp as first pass and starts the next Rose move when its zip arrives.",
+    "Claude reads your note and changes the plan."
+   ],
+   "blocks": [
+    "c-rosekf1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by rosekf1f (card c-rosekf1)."
+    }
+   ]
   }
  ],
  "sessions": [
