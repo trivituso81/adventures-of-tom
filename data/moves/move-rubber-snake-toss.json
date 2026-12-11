@@ -1,0 +1,354 @@
+{
+ "v": 1,
+ "id": "move:rubber_snake_toss",
+ "rev": 5,
+ "live": {
+  "body": {
+   "clip": "rose_rst_b3pre",
+   "motion": "cast",
+   "hand": [
+    75,
+    115
+   ]
+  },
+  "effects": [],
+  "timing": {
+   "budget": 7.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 3600,
+   "hitStop": 3
+  },
+  "stage": {
+   "steps": []
+  },
+  "assembly": {
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "rose_rst_b1",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0.1,
+     "speed": 0.9717,
+     "first": "hero",
+     "marks": {
+      "start": {
+       "f": 0
+      }
+     },
+     "action": "Standing to A: the snake dangles from her near hand, she knees bent a little, eyes on it (bridge rst1, pictures 0 to 13; the still tail is cut)."
+    },
+    {
+     "id": "w1",
+     "clip": "rose_rst_b2",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
+     "action": "Bridge 2 (A to A2): the near hand drops and shakes briskly while the dangling snake whips side to side; forward, all 22 pictures."
+    },
+    {
+     "id": "w2",
+     "clip": "rose_rst_b2",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
+     "action": "Bridge 2 (A to A2): the near hand drops and shakes briskly while the dangling snake whips side to side; backward, all 22 pictures.",
+     "reuse": "w1",
+     "reverse": true
+    },
+    {
+     "id": "w3",
+     "clip": "rose_rst_b2",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
+     "action": "Bridge 2 (A to A2): the near hand drops and shakes briskly while the dangling snake whips side to side; forward, all 22 pictures.",
+     "reuse": "w1"
+    },
+    {
+     "id": "w4",
+     "clip": "rose_rst_b2",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
+     "action": "Bridge 2 (A to A2): the near hand drops and shakes briskly while the dangling snake whips side to side; backward, all 22 pictures.",
+     "reuse": "w1",
+     "reverse": true
+    },
+    {
+     "id": "w5",
+     "clip": "rose_rst_b2",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
+     "action": "Bridge 2 (A to A2): the near hand drops and shakes briskly while the dangling snake whips side to side; forward, all 22 pictures.",
+     "reuse": "w1"
+    },
+    {
+     "id": "w6",
+     "clip": "rose_rst_b2",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0.1,
+     "speed": 3.0567,
+     "action": "Bridge 2 (A to A2): the near hand drops and shakes briskly while the dangling snake whips side to side; backward, all 22 pictures.",
+     "reuse": "w1",
+     "reverse": true
+    },
+    {
+     "id": "b3pre",
+     "clip": "rose_rst_b3pre",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.6933,
+     "action": "A to B: the near hand swings the snake out; it is still in her hand (bridge rst3, pictures 0 to 4)."
+    },
+    {
+     "id": "b3post",
+     "clip": "rose_rst_b3post",
+     "budget": 0.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.75,
+     "marks": {
+      "release": {
+       "f": 0
+      }
+     },
+     "action": "The snake has left her hand (erased from the pictures, the game draws it), A settles into B (bridge rst3, pictures 5 to 13)."
+    },
+    {
+     "id": "talk1",
+     "clip": "rose_rst_held",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|SNAAAKE!",
+      "sec": 0.8,
+      "hold": 1.4,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.0,
+        0.35
+       ],
+       [
+        0.42,
+        0.75
+       ]
+      ]
+     },
+     "action": "Held on B: arm out, wide eyes, she shouts SNAAAKE! on the B / Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "talk2",
+     "clip": "rose_rst_held",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "reuse": "talk1",
+     "lipsync": {
+      "line": "rose|It's FAKE!",
+      "sec": 0.7,
+      "hold": 1.0,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.0,
+        0.25
+       ],
+       [
+        0.32,
+        0.62
+       ]
+      ]
+     },
+     "action": "Held on B: a big silly grin, It's FAKE! on the B / Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "b4",
+     "clip": "rose_rst_b4",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0.05,
+     "speed": 1.0,
+     "action": "B back to standing (bridge rst4, pictures 0 to 11)."
+    },
+    {
+     "id": "stand",
+     "clip": "rose_rst_stand",
+     "budget": 0.55,
+     "at": "home",
+     "pad": 0.5,
+     "speed": 0.9855,
+     "action": "Standing held (bridge rst4, picture 11 held, 13 copies) to the end of the move while the snake fades; the part holds its last picture 0.5 s more."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     3.6
+    ]
+   },
+   "stage": {
+    "objects": {
+     "rose/rst_snake": {
+      "name": "the rubber snake",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.95,
+       "ar": 0.717
+      },
+      "entry": "stage-rose-rst_snake",
+      "words": "Tom's rst-prop-snake.png: a green rubber snake with yellow bands in an S curve, a smiling face and a pink forked tongue"
+     }
+    },
+    "steps": [
+     {
+      "at": 2.9,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "toss",
+      "at": 2.9,
+      "do": "fly",
+      "asset": "rose/rst_snake",
+      "from": "hand",
+      "to": "target_feet",
+      "dur": 0.7,
+      "arc": 40,
+      "flip": true,
+      "turns": 4
+     },
+     {
+      "at": 3.0,
+      "do": "say",
+      "kind": "snake_shout"
+     },
+     {
+      "id": "hit",
+      "at": 3.6,
+      "do": "pop",
+      "asset": "rose/rst_snake",
+      "on": "target_feet",
+      "hold": 2.6,
+      "fade": 0.6,
+      "squish": true
+     },
+     {
+      "at": 3.6,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 3.6,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 3.6,
+      "do": "freeze",
+      "ms": 80,
+      "for_hit": 1
+     },
+     {
+      "at": 3.6,
+      "do": "foe",
+      "react": "knock",
+      "px": 18
+     },
+     {
+      "at": 3.6,
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.2
+     },
+     {
+      "at": 3.6,
+      "do": "punch",
+      "zoom": 1.06,
+      "on": "targets",
+      "in": 0.05,
+      "hold": 0.12,
+      "out": 0.3
+     },
+     {
+      "at": 3.6,
+      "do": "words",
+      "text": "EEEK!",
+      "style": "story",
+      "where": "over:target",
+      "dy": -28,
+      "size": 2,
+      "color": "#c9f06b",
+      "hold": 0.7
+     },
+     {
+      "at": 4.0,
+      "do": "status",
+      "strip": true
+     },
+     {
+      "at": 4.4,
+      "do": "say",
+      "kind": "snake_fake"
+     }
+    ]
+   }
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf9 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 15 parts over 7.0 s."
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf9 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf9 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf9 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf9 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."
+  }
+ ]
+}
