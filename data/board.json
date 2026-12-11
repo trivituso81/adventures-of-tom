@@ -33318,7 +33318,7 @@
    "id": "c-filfix1",
    "tag": "filfix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -33336,6 +33336,10 @@
     {
      "d": "2026-12-11",
      "t": "Made from Tom's note on t-filwatch; shipped by filfix1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as filfix1: The Floor Is Lava! three free fixes after Tom's watch, re-recorded, waiting on his final check"
     }
    ],
    "prompt": {
@@ -33346,7 +33350,8 @@
     "model": "Claude Sonnet 5.5 (row B)",
     "effort": "medium",
     "text": "Done: read claude/studio/fil-fix1.md for what changed and why. Nothing is left on this card; Tom's final watch is t-filwatch and the follow-up is c-filfinish1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   }
  ],
  "sessions": [
@@ -37285,8 +37290,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "e7b2768950501ce0b47968a16690badf36e8c9ed",
- "synced_at": "2026-12-11T20:23:03+00:00",
+ "synced": "017c501f2139d20e421fbc680bde1d2ecf21d5ea",
+ "synced_at": "2026-12-11T20:26:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
