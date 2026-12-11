@@ -3337,6 +3337,62 @@
    "what": "hip bridge 2 retry, seed 1, 0.92 s, 768P, request 01a2668b-1183-7d00-a36e-6a951e55eff9",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T19:12Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.05,
+   "what": "Bria video matte jhc1a (whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a26684-94cb-7940-bd95-6be8b0edfff9), Tom's go 12-11 11:08",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:12Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.05,
+   "what": "Bria video matte jhc1b (whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a26684-94d0-7fc1-aff1-afaba30a3c77), Tom's go 12-11 11:08",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:12Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.05,
+   "what": "Bria video matte jhc2a (whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a26684-9495-7170-ab54-e2b770b75eeb), Tom's go 12-11 11:08",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:12Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.05,
+   "what": "Bria video matte jhc2b (whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a26684-94ce-7681-8c0f-eabf493facf9), Tom's go 12-11 11:08",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:12Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.05,
+   "what": "Bria video matte jhc3 (whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a26684-94d3-7143-907f-462c8bf56b37), Tom's go 12-11 11:08",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:12Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.02,
+   "what": "Bria still cut-out jhc-C (req 01a26684-9494-7f82-9b47-c9ec192b3ca4), one pass",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:12Z",
+   "move": "jazz_hands_cartwheel",
+   "usd": 0.02,
+   "what": "Bria still cut-out jhc-Copen (req 01a26684-94cf-7832-800e-e6b854f21c5a), one pass",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }

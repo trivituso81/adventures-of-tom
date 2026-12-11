@@ -1,16 +1,215 @@
 {
  "v": 1,
  "id": "move:jazz_hands_cartwheel",
- "rev": 2,
+ "rev": 4,
  "live": {
-  "body": {
-   "motion": "strike"
-  },
   "timing": {
-   "impactMs": 1450,
-   "hitStop": 4
+   "budget": 4.0,
+   "impactMs": 500,
+   "hitStop": 3
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 4.0,
+   "parts": [
+    {
+     "id": "launch",
+     "clip": "grace_jhc_launch",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 3.5329,
+     "action": "Run-up done: she tilts sideways, one hand plants on the floor and the far leg rises (bridge jhc1a, pictures 6 to 22 of 22; the first five are the run-up)."
+    },
+    {
+     "id": "apex",
+     "clip": "grace_jhc_apex",
+     "budget": 0.13,
+     "at": "target",
+     "pad": 0,
+     "speed": 3.534,
+     "marks": {
+      "hit": {
+       "f": 0.97
+      }
+     },
+     "action": "A to the inverted V over the monster (bridge jhc1b, pictures 2 to 12; the still hold is cut). The last picture is the apex, the hit."
+    },
+    {
+     "id": "exit",
+     "clip": "grace_jhc_exit",
+     "budget": 0.171,
+     "at": "target",
+     "pad": 0,
+     "speed": 2.9172,
+     "action": "The V turns down sideways, both hands planted (bridge jhc2a, the t2 pass, pictures 11 to 22; the 10 still pictures at its start are cut)."
+    },
+    {
+     "id": "land",
+     "clip": "grace_jhc_land",
+     "budget": 0.229,
+     "at": "target",
+     "pad": 0,
+     "speed": 2.9178,
+     "action": "She springs upright, hands lift to shoulder height with fingers spread (bridge jhc2b, the t2 pass, pictures 2 to 17)."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_jhc_held",
+     "budget": 2.0,
+     "at": "target",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Ta-Ta, are you WATCHING?",
+      "sec": 1.6,
+      "hold": 2.0,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.1,
+        0.26
+       ],
+       [
+        0.3,
+        0.46
+       ],
+       [
+        0.58,
+        0.7
+       ],
+       [
+        0.74,
+        0.86
+       ],
+       [
+        0.98,
+        1.18
+       ],
+       [
+        1.22,
+        1.38
+       ],
+       [
+        1.44,
+        1.66
+       ]
+      ]
+     },
+     "action": "jhc-C held, jazz hands: Ta-Ta, are you WATCHING? from 1.0 s (0.1 s into this part) for 1.6 s on the jhc-C / jhc-Copen mouth swap, ending closed."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_jhc_lower",
+     "budget": 0.4,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.355,
+     "action": "C to standing: the hands come down (bridge jhc3, pictures 2 to 14; the still tail is cut). The run home follows."
+    }
+   ],
+   "timing": {
+    "approach": "run",
+    "approachSec": 0.17,
+    "returnSec": 0.4,
+    "settle": 0,
+    "tailSec": 0.3,
+    "spark": false,
+    "hits": [
+     "apex.hit"
+    ]
+   },
+   "stage": {
+    "anchors": {},
+    "objects": {},
+    "steps": [
+     {
+      "at": 0.02,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": "apex.hit",
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "id": "hit",
+      "at": "apex.hit",
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.5,
+      "dur": 0.45,
+      "tint": "#ff8fd0"
+     },
+     {
+      "at": {
+       "step": "hit",
+       "plus": 0.06
+      },
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.26,
+      "dur": 0.4,
+      "tint": "#ffe08a",
+      "dx": -26,
+      "dy": -24
+     },
+     {
+      "at": {
+       "step": "hit",
+       "plus": 0.1
+      },
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.26,
+      "dur": 0.4,
+      "tint": "#ffe08a",
+      "dx": 28,
+      "dy": -12
+     },
+     {
+      "at": "apex.hit",
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.3
+     },
+     {
+      "at": "apex.hit",
+      "do": "glow",
+      "on": "target",
+      "color": "#ff8fd0",
+      "dur": 0.7
+     },
+     {
+      "at": "apex.hit",
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.9,
+      "sx": 1.05,
+      "dy": 3,
+      "dur": 0.3
+     },
+     {
+      "at": "apex.hit",
+      "do": "status"
+     },
+     {
+      "at": 1.0,
+      "do": "say",
+      "kind": "jazz_hands_cartwheel"
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": null,
@@ -26,6 +225,18 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T19:40:00Z",
+   "by": "claude",
+   "what": "jhckf3: Jazz-Hands Cartwheel on Tom's keyframe bridges jhc1a, jhc1b, jhc2a, jhc2b (t2), jhc3 and the stills jhc-C, jhc-Copen (six parts, 4.0 s: run-up 0.0 to 0.17, launch, apex and hit at 0.5 s, exit, land, C held with the line from 1.0 s, lower to 3.3 s, run home to 3.7 s, idle to 4.0 s)."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T19:40:00Z",
+   "by": "claude",
+   "what": "jhckf3: Jazz-Hands Cartwheel on Tom's keyframe bridges jhc1a, jhc1b, jhc2a, jhc2b (t2), jhc3 and the stills jhc-C, jhc-Copen (six parts, 4.0 s: run-up 0.0 to 0.17, launch, apex and hit at 0.5 s, exit, land, C held with the line from 1.0 s, lower to 3.3 s, run home to 3.7 s, idle to 4.0 s)."
   }
  ]
 }

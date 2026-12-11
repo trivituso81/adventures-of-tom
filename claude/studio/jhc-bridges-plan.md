@@ -118,3 +118,7 @@ Tom's Go on t-jhcb2-go (10:59): prepped jhc-B2 and the new 2a and 2b prompts app
 | 2b new jhc-B2 to jhc-C | No leg fusing onto the arm and no vanishing limb. Trailing leg lowers beside the planted hands, crouch frames 7 to 12, hands to shoulder height from frame 15, ends on jhc-C. Nearest edge is frame 5 to 6 at x 21 of 768 (not clipped). Eyes shut frames 5 to 16 (not asked). |
 
 Wiring note: 2a holds the V for more than half its length; the game can start it at frame 13 (free, parts[].start or a trim) so the turn fills the window. Decided after QA.
+
+## Built (jhckf3, 2026-12-11)
+
+Tom passed all five bridges (1a, 1b, 2a t2, 2b t2, 3) and the stills on t-jhcb2-qa. Matte spend $0.2654 list (5 x $0.0458 video, 2 x $0.018 stills: jhc-C, jhc-Copen); move total $0.92. Trims (free, 1 based pictures): 1a 6 to 22, 1b 2 to 12, 2a 11 to 22 (picture 11 matches the apex at 0.99 outline overlap; 14 matched only 0.65), 2b 2 to 17, 3 2 to 14. Timeline (4.0 s): run-up 0 to 0.17 (engine run video), launch to 0.37, apex and hit at 0.50, exit to 0.67, land to 0.90, C held with the line from 1.0 s for 1.6 s to 2.9, lower to 3.3, run home to 3.7, idle to 4.0. Speeds 3.53, 3.53, 2.92, 2.92, 1.35 (all under 4x). Code: tools/clip-bake/jhc_bake.py, tools/polish/jhc_wire.py, test tools/movebench/jhc_test.py. Recording: tools/shots/polish/jazz_hands_cartwheel/r1.
