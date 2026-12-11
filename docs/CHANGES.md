@@ -1,3 +1,6 @@
+## board-bbhold1 (2026-12-10): job 22 and job 21 pass, job 23 fails and goes to Gemini (lifted for it only); fal spend on hold
+
+Tom (21:00): job 22 passes, the headlight glow is cleaned in the matte; job 21 passes (the paired studio-tom-fc-mic.png holds the mic in the same far hand); job 23 fails (head above the roofline, muddy shirt print) and Gemini is lifted for job 23 only. Board card t-polish5-fix updated. No picture, clip or game file changed.
 ## tnbbrief1 (2026-12-10): TNB's keyframe brief for all 18 battle moves, and his grey anchor picture
 
 Card c-tnbbrief1; new Tom card t-keyframes-tnb, new Claude card c-tnbkf1. Tom (12-10 20:35): TNB's keyframe brief made the same way as Grace's, Rose's and Deedee's, only for the moves that still need making, plus his grey anchor from his idle video. No game file changed, so the full test was not needed. Nothing spent.

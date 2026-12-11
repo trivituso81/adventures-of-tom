@@ -12885,7 +12885,7 @@
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Frequent Flier: look at 3 new pictures",
-   "next": "Look at the three pictures made 12-10 (fal connector, $0.156): the microphone down at your side (studio-tom-fc-micdown), the car from the three-quarter front (studio-prop-car-front2) and you in the car behind the open door (studio-prop-car-tomseated). They are in studiogen-out/results/batch-02/. Nothing more is paid until you say so: the next paid steps are the bridge clips and the cut-outs. Tell Claude in chat which pictures pass, which miss, and whether to lift Gemini for the misses. Then c-polishloop5 uses the passing pictures for the four clips.",
+   "next": "Waiting on Tom's zip with the replacement for job 23 (studio-prop-car-tomseated.png), made in Gemini (lifted for job 23 only). Job 21 passes as is (mic in the far hand, same as the paired studio-tom-fc-mic.png). Job 22 passes; the faint glow at the left headlight is cleaned during matting. No bridge, matting or other fal spend until the zip is in. Then c-polishloop5 uses the passing pictures for the four clips.",
    "steps": [
     "Look at the three pictures (Claude shows them in the chat).",
     "Say in chat which pass and which miss."
@@ -12915,6 +12915,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (20:50): approved in chat; Claude ran jobs 21 to 23 directly on the fal connector (Nano Banana 2.1 edit, seed 1, one pass each, $0.156 reported by fal, booked $0.16: $0.05 to gate_podium_mic_change, $0.11 to tarmac_porsche_transfer). Outputs kept in studiogen-out/results/batch-02/. Jobs 21 to 23 removed from batch-02 so the card button cannot pay twice. No bridge or matting spend until Tom has seen the pictures. Build bbaccept1."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:00): job 22 PASS (clean the faint headlight glow during matting). Job 21 HOLD pending a hand check: the paired keyframe studio-tom-fc-mic.png has the mic in the far hand (no watch), same as job 21, so job 21 PASSES as is. Job 23 FAIL (head above the roofline, muddy NES print); Gemini lifted for job 23 only. No further fal spend until Tom attaches the replacement PNG in a zip. Build board-bbhold1."
     }
    ],
    "chat": {
