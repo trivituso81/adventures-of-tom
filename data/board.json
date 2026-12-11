@@ -29120,19 +29120,6 @@
    "cards": [
     "c-questbanner"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDjjTT12gnCoXtVe6r",
-   "title": "Move Workbench 5: the workbench page and Timing",
-   "first": "2026-11-27T00:45:53-08:00",
-   "last": "2026-11-27T07:51:05-08:00",
-   "tags": [
-    "movebench5",
-    "board-nightwin"
-   ],
-   "cards": [
-    "c-movebench-5"
-   ]
   }
  ],
  "seen": {
@@ -29292,8 +29279,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "ae36a86c0e1b2c4b6c42788292537cb848f08f88",
- "synced_at": "2026-12-11T07:32:50+00:00",
+ "synced": "9dab68e57b1f7c8d512f38f9c62116716e9b5b3d",
+ "synced_at": "2026-12-11T07:51:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
