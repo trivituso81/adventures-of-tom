@@ -1,3 +1,7 @@
+## board-stdnext (2026-12-11): Bria v3 is the matting default for standard sets, $0.00 spent
+
+Card c-stdanim2. Tom (10:27). tools/polish/spend.py has the v3 price ($0.05 a second); the standard brief now quotes cut-outs at $1.29 a set (was $3.61 on v1). No session works on a next standard set; no stale Cozy card was open.
+
 ## rosekf11a (2026-12-11): Rose's Backup-Lamby Bait & Switch bridge 1 retried once on Tom's positive-wording prompt, $0.0736, waiting on Tom's look
 
 Card c-rosekf11. One request of minimax/h3-max, 768P, seed 1, 0.92 s, 22 frames, after Tom's QA (B2 to B4 PASS, B1 FAIL). The retry has no falling lamb and no starburst and ends on bas-A; eyes are closed mid-move. No Bria, no second seed. Docs, art and board only: full game test skipped under the 11-28 rule.
