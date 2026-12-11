@@ -30741,7 +30741,7 @@
    "id": "c-fsekf4",
    "tag": "fsekf4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Five-Six-Seven-Eight! (fse): fix notes, lock",
@@ -30776,8 +30776,13 @@
     {
      "d": "2026-12-11",
      "t": "fsekf4: burst moved to stand_feet with dx -38, dy -34, h .6; reachTall px -20 (Grace 20 px farther from a tall monster; the Big One has it); new clip grace_fse_kicko (kick with the open mouth pasted on pictures 0 to 9) wired as the kick's talk, so EIGHT opens at move 1.95 s; $0 spent; recorded big fight real time (41 fps, stall 0.07 s); critic round 1 by a separate agent: FIX, lowest 0 (line 4, no recording), L3 5, L6 5, L12 4, rest 6 to 8. Hands to Tom (t-fselock)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as fsekf4: Grace's Five-Six-Seven-Eight! burst moved to her slipper, EIGHT opens at 1.95 s, stand-off 20 px back, critic round 1"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-hipbridge-qa",
@@ -35647,8 +35652,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "c2424169a077170e36db45887dd68b2de9b79aa2",
- "synced_at": "2026-12-11T19:39:18+00:00",
+ "synced": "9725fc52c9f6457a34693c528093e341425bb0ee",
+ "synced_at": "2026-12-11T19:40:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
