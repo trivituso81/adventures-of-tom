@@ -27561,7 +27561,7 @@
    "id": "c-scbkf4",
    "tag": "scbkf4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Bomb (scb): fix notes, lock, purge",
@@ -27591,9 +27591,14 @@
     {
      "d": "2026-12-11",
      "t": "scbkf4: move finished and locked; voice take queued, no critic run."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as scbkf4: Grace's Sticker-Book Collage Bomb: signed off and locked, $0.00"
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-11"
   },
   {
    "id": "c-bgtkf1",
@@ -31715,8 +31720,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "153534c3c5027e392cdd8f4269e0edfa253b712d",
- "synced_at": "2026-12-11T17:21:11+00:00",
+ "synced": "b8a1d55f88e41b9493914485476e0c00666a1516",
+ "synced_at": "2026-12-11T17:24:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
