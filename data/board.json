@@ -15988,36 +15988,6 @@
    "done": "2026-12-10"
   },
   {
-   "id": "t-polish6-fix7",
-   "title": "Top up Buzzy credits for the Gamer Geek pictures",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "done",
-   "ask": "setup",
-   "next": "Buzzy refuses every picture with \"insufficient credit\" (checked again at 00:58). Add credits in your Buzzy account, then start c-polish6-check2 from its Copy prompt. I took the Hold On call myself (hand raised above the Game Boy), so this is the only thing it waits on.",
-   "blocks": [
-    "c-polish6-check2"
-   ],
-   "created": "2026-12-07",
-   "changed": "2026-12-08",
-   "thread": "anim-tom-2",
-   "history": [
-    {
-     "d": "2026-12-07",
-     "t": "Made by c-polish6-check2 (polish6check2w): Buzzy out of credit; ho-A stopped after 3 tries on the hand."
-    },
-    {
-     "d": "2026-12-08",
-     "t": "Tom 23:57: \"Just go until it's finished\". Claude took the Hold On staging as recommended; card now only asks for Buzzy credit."
-    },
-    {
-     "d": "2026-12-08",
-     "t": "Retired by c-polish6-check2: Tom said use fal (00:13), so Buzzy credit is no longer needed."
-    }
-   ],
-   "done": "2026-12-08"
-  },
-  {
    "id": "t-polish6-clips",
    "lane": "tom",
    "col": "done",
@@ -17853,41 +17823,6 @@
    "first": "Wait until card c-itemspanel1 has shipped (this card then moves to Up next by itself)."
   },
   {
-   "id": "t-polish6-fix8",
-   "title": "Gamer Geek: fal or Buzzy for the last four pictures?",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "done",
-   "ask": "decide",
-   "next": "Four Gamer Geek pictures are left (Hold On's slam and its talking face; the guide's reading face and its talking face). Buzzy says \"insufficient credit\" again (checked 08:31 today). Your pasted prompt said to pay for nothing outside Buzzy, so I did not use fal, and nothing was paid.\n\nBoth first steps are ready: the slam is one repaint of an arm I drew in the right place by code, and the reading face is one eye fix (one checker passed it, the other read the eyes as a side glance). About 4 to 10 pictures, each a few cents.\n\nI recommend fal now: it is set up on your account and made 12 passing pictures last night. Your pick goes to c-polish6-check2.",
-   "choices": [
-    "Use fal for these four pictures (Recommended)",
-    "I topped up Buzzy: use Buzzy only"
-   ],
-   "leads": [
-    "Claude makes the four pictures on fal (Nano Banana Pro), each checked by two fresh critics before your page; then the 22 clips card opens for your tap.",
-    "Claude makes the four pictures on Buzzy only, each checked by two fresh critics before your page; then the 22 clips card opens for your tap."
-   ],
-   "blocks": [
-    "c-polish6-check2"
-   ],
-   "created": "2026-12-08",
-   "changed": "2026-12-08",
-   "thread": "anim-tom-2",
-   "history": [
-    {
-     "d": "2026-12-08",
-     "t": "Made by c-polish6-check2 (polish6check2y): Buzzy out of credit, fal not allowed by the pasted prompt."
-    },
-    {
-     "d": "2026-12-08",
-     "t": "Tom (09:41): \"remove that Buzzy command - im permanently of out of credits for Buzzy. You may use fal.ai connector going forward, but you must keep track of how much you have spent for a given ability and alert me when it iexceeds $2\". Answered: fal. Rule in CLAUDE.md (falspend1)."
-    }
-   ],
-   "done": "2026-12-08",
-   "answer": "Use fal for these four pictures (Recommended)"
-  },
-  {
    "id": "c-sstextsel1",
    "tag": "sstextsel1",
    "lane": "claude",
@@ -18008,47 +17943,6 @@
    },
    "thread": "tool-script",
    "done": "2026-12-10"
-  },
-  {
-   "id": "t-polish6-fix9",
-   "title": "Gamer Geek: how to finish the Hold On slam?",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "done",
-   "ask": "decide",
-   "next": "One picture is left: Hold On's slam (you picked the reading face, 10:07, and it is filed with its talking picture). Every model wraps his free arm around the Game Boy or hides the hand; all 5 tries, with why each failed and what I planned next, are on your Gamer Geek Pictures page under Stuck pictures: every try. fal spent on Hold On: $3.30 (over your $2 line). I recommend a thumb press on START by the hand that holds the Game Boy, while his other hand stays raised flat (the 'hold on' gesture from the picture before). Your pick goes to c-polish6-check2.",
-   "choices": [
-    "Thumb press on START, other hand stays raised (Recommended)",
-    "Keep trying the flat-hand slam"
-   ],
-   "leads": [
-    "Claude makes the slam as one small edit of the passed raised-hand picture (only the thumb moves onto START), checks it with two critics, makes the talking picture, then the 22 clips card opens for your tap. About $0.30 to $0.90 more.",
-    "Claude keeps trying the flat-hand slam on fal until both critics pass. Five tries have not got there; cost not known in advance."
-   ],
-   "blocks": [
-    "c-polish6-check2"
-   ],
-   "created": "2026-12-08",
-   "changed": "2026-12-08",
-   "thread": "anim-tom-2",
-   "history": [
-    {
-     "d": "2026-12-08",
-     "t": "Made by c-polish6-check2 (polish6check2-r7): ho-B and sg-A failed again on fal after Tom's 09:41 go-ahead."
-    },
-    {
-     "d": "2026-12-08",
-     "t": "Tom (10:07): \"straetgy guide try 7 looks fine to me. dont over fixate on which direction a characters eyes look going forward\". Reading face filed (try 7), sg-Atalk passed two critics and filed; card now asks only about the slam."
-    },
-    {
-     "d": "2026-12-08",
-     "t": "Tom chose: Thumb press on START, other hand stays raised",
-     "at": "2026-12-08T18:58:57.784Z"
-    }
-   ],
-   "links": [],
-   "done": "2026-12-08",
-   "answer": "Thumb press on START, other hand stays raised"
   },
   {
    "id": "c-ssphys1",
@@ -22452,7 +22346,8 @@
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-chs-bridges-go"
+   "after": "t-chs-bridges-go",
+   "quiet": true
   },
   {
    "id": "c-tomanswers1",
@@ -24795,7 +24690,8 @@
     "url": "",
     "opening": "\"i approve repo access for Extract and process the attached gbf keyframe and prop archive for Craft Artist Move 1: Glitter-Brush Flick\""
    },
-   "after": "t-gbfretry-look"
+   "after": "t-gbfretry-look",
+   "quiet": true
   },
   {
    "id": "t-gbfbridge-go",
@@ -24914,7 +24810,7 @@
    "id": "c-rosekf4",
    "tag": "rosekf4",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -24951,6 +24847,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped rosekf4b: Tom failed bridges 1 and 3; one retry each, $0.1472; bridge 1 still shows closed eyes, bridge 3 improved. Waits for his QA."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf4b: Rose's Lollipop Whack: bridges 1 and 3 retried once each, waits for Tom's QA"
     }
    ],
    "chat": {
@@ -24967,8 +24867,7 @@
     "effort": "medium (the steps are known)",
     "text": "Bridges pass or remake as Tom says on card t-lwh-qa1 (card c-rosekf4). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal, The polish loop), claude/studio/lwh-bridges-plan.md, claude/studio/lwh-bridges.json and claude/studio/phc-bridges-plan.md and tools/polish/phc_bake.py and phc_wire.py as the worked example. Your first push is the commit board: start c-rosekf4. Remake only the bridges Tom failed, once each, with the smallest change, log each with python3 tools/polish/spend.py add lamb_tuck_ankle_tackle 0.0736 \"bridge lwh-N t2\" --endpoint minimax/h3-max/image-to-video --n 1. Quote Bria and run it on the passed clips only within Tom's cap, log it, bake and wire Lollipop Whack from the timeline in the plan (data/moves, the rose-sugarburst.png impacts at 1.9 s and 2.7 s, the Rose slide 1.3 to 1.6 s and 3.4 to 3.9 s, the words LOLLIPOP WHACK! from 2.7 s, the held poses and the C and Copen mouth swap 2.7 to 3.4 s; the spoken line stays a draft until Tom approves it), run the tests the phc session ran and record at 951 x 648, then write CHANGES (rosekf4b) and python3 tools/ship.py rosekf4b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "done": "2026-12-10",
-   "waiting_on": "tom"
+   "done": "2026-12-10"
   },
   {
    "id": "t-lwh-go",
@@ -29409,8 +29308,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "b9e7df5a2e593d36022c5076b1c8de3cbc523cf6",
- "synced_at": "2026-12-11T07:58:30+00:00",
+ "synced": "14ffa79351b234b55de20735cb234d74641b1629",
+ "synced_at": "2026-12-11T08:00:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",

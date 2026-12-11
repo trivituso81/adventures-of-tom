@@ -19423,6 +19423,48 @@
      "t": "Tom answered with a written spec of what he saw in ch2_s3, ch2_s4 and ch2_s7 (moved to c-stage4pipe2). Done."
     }
    ]
+  },
+  {
+   "id": "t-polish6-fix7",
+   "title": "Top up Buzzy credits for the Gamer Geek pictures",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-08",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Retired by c-polish6-check2: Tom said use fal (00:13), so Buzzy credit is no longer needed."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-fix8",
+   "title": "Gamer Geek: fal or Buzzy for the last four pictures?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-08",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom (09:41): \"remove that Buzzy command - im permanently of out of credits for Buzzy. You may use fal.ai connector going forward, but you must keep track of how much you have spent for a given ability and alert me when it iexceeds $2\". Answered: fal. Rule in CLAUDE.md (falspend1)."
+    }
+   ]
+  },
+  {
+   "id": "t-polish6-fix9",
+   "title": "Gamer Geek: how to finish the Hold On slam?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-08",
+   "history": [
+    {
+     "d": "2026-12-08",
+     "t": "Tom chose: Thumb press on START, other hand stays raised"
+    }
+   ]
   }
  ]
 }
