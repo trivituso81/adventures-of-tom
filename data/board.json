@@ -24432,7 +24432,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "Shipped as rosekf3d: steam and rim anchors fixed, wave flies from Rose to the monster row, candy idle halved to 7.6 MB. Waits on t-phc-final2.",
+   "next": "Done. Piping-Hot Cocoa Splash signed off by Tom (rosekf3d).",
    "prompt": {
     "what": "Takes Rose's phc bridges through Bria matting, baking and wiring, and makes the candy idle video if Tom said GO.",
     "before": [
@@ -24472,6 +24472,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf3d, fix for t-phc-final: steam anchored on the mug, wave flies from her feet to the monster row (bigger), candy idle at every second picture (15.2 to 7.6 MB), engine sync with rosekf1g checked. Bridges were already playing in the recording; third monster is outside the skill's foe_row target."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:28): \"t-phc-final2: All good on build rosekf3d (commit e8e1336)... Close t-phc-final2 and mark c-rosekf3 done. Move 2 (phc) is signed off.\""
     }
    ],
    "after": "t-phc-final2",
@@ -24487,7 +24491,7 @@
     "url": "https://claude.ai/code/cse_01RXeukETfMWZ8s7aLNQgjQS",
     "opening": "rescue"
    },
-   "done": "2026-12-11"
+   "done": "2026-12-10"
   },
   {
    "id": "t-gsssignoff2",
@@ -25021,7 +25025,7 @@
   {
    "id": "t-phc-final2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -25035,8 +25039,13 @@
     {
      "d": "2026-12-10",
      "t": "Created by rosekf3d."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:28): \"t-phc-final2: All good on build rosekf3d (commit e8e1336)... Close t-phc-final2 and mark c-rosekf3 done. Move 2 (phc) is signed off.\""
     }
-   ]
+   ],
+   "done": "2026-12-10"
   },
   {
    "id": "t-svc-voice-gen",
