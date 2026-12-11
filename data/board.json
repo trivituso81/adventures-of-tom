@@ -31138,7 +31138,7 @@
    "after": "t-fil-matte-go",
    "next": "Matte quoted, nothing paid (rosekf15): $0.1934 for B1 (trimmed to 19 frames) and B2 (whole), plus 6 stills, cap $0.21 (covers rounding each clip up to a second); claude/studio/fil-matte-quote.md. B1 is still from frame 18, B2 never holds. Waits on Tom's GO (t-fil-matte-go). Then: c-rosekf16 mattes once each, bakes, wires, records, and stops for his watch.",
    "chat": {
-    "url": "",
+    "url": "none in context",
     "opening": "created by c-rosekf14"
    },
    "prompt": {
@@ -31661,12 +31661,16 @@
  "sessions": [
   {
    "url": "none in context",
-   "title": "Rose lbp: prep Lamby Bop keyframes, quote the bridges",
+   "title": "Rose lbp: run the two Bop bridges once, show the clips",
    "first": "2026-12-11T11:31:48-08:00",
-   "last": "2026-12-11T11:31:48-08:00",
-   "tags": [],
+   "last": "2026-12-11T11:39:03-08:00",
+   "tags": [
+    "rosekf17a",
+    "rosekf15"
+   ],
    "cards": [
-    "c-rosekf17"
+    "c-rosekf17",
+    "c-rosekf15"
    ]
   },
   {
@@ -35598,8 +35602,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "a147cb42bf5763ed8c07c026a7386d8e5c4db794",
- "synced_at": "2026-12-11T19:37:57+00:00",
+ "synced": "c2424169a077170e36db45887dd68b2de9b79aa2",
+ "synced_at": "2026-12-11T19:39:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
