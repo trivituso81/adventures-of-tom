@@ -7,7 +7,7 @@
  "slot": "skill-3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "AUTHORIZED by Tom 12-11 09:16: one pass of all 4 bridges, up to $0.30, only if piccheck passes (it did). No Bria, no retries.",
+ "status": "NOT RUN. Authorized by Tom 12-11 09:16 (one pass, 4 bridges, up to $0.30, piccheck passed). The single submission of all four (12-11 09:4x) was rejected by fal with 403 balance_exhausted: the fal account is out of credits. Nothing was accepted, $0.00 spent, no retry made. Waits on t-rst-fal-credits.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -149,5 +149,13 @@
  },
  "spent": {
   "usd": 0.0
+ },
+ "attempt": {
+  "when": "2026-12-11",
+  "result": "4 of 4 rejected before start, http 403, upstream_reason balance_exhausted",
+  "accepted_jobs": 0,
+  "spent_usd": 0.0,
+  "inputs": "all four keyframes uploaded to fal storage and verified (sizes matched); those links are not kept, the next run uploads again",
+  "next": "after credits are added: check_account_status, upload the 4 inputs, submit the 4 requests of this file once (seed 1, no retry), save the clips as the 'out' paths, log each with spend.py"
  }
 }

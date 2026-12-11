@@ -27697,7 +27697,7 @@
    "id": "c-rosekf8",
    "tag": "rosekf8",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -27705,7 +27705,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Prep the rst keyframes, piccheck, then (only if all pass) run the 4 paid bridges once each, up to $0.30, and stop for Tom's visual QA. No Bria, no retries.",
+   "next": "rst keyframes prepped and piccheck PASS; 4 bridges quoted $0.2944 (rst-bridges.json). The one authorized pass was rejected by fal: account out of credits, $0.00 spent. Waits on t-rst-fal-credits. Then: run the 4 bridges once, log, stop for Tom's visual QA. No Bria, no retries.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Extract rst-assets.zip and implement Rose Prankster Skill 3: Rubber-Snake Toss (rst, 7.0 s)\""
@@ -27714,17 +27714,23 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 09:16) approved the repo attach, confirmed the file mapping, and approved one pass of 4 bridges up to $0.30 if piccheck passes (bridge 2 as one 0.92 s request). Started by this session."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Prepped the five pictures, piccheck PASS on A, A2, B, Bopen. My first-reply mapping had A and the prop swapped; fixed and recorded. rst-B shifted 14 px (rigid); rst-Bopen is a mouth-only paste. Submitted the 4 bridges once: fal returned 403 balance_exhausted for all four, nothing accepted, $0.00. Not retried and no free model substituted."
     }
    ],
    "prompt": {
-    "what": "Preps Rose's Rubber-Snake Toss (rst) keyframes, runs the four paid bridges once each after piccheck passes, and stops for Tom's visual QA.",
+    "what": "Runs Rose's four paid Rubber-Snake Toss bridges once each (already authorized by Tom) after fal has credits, shows the frames, and stops for his visual QA.",
     "before": [
-     "Nothing to do first."
+     "Add fal credits on the account named Tom Rivituso (card t-rst-fal-credits tells you where), then tap I did this on that card."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/rst-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf8 in data/board.json, claude/studio/rst-bridges.json and claude/studio/rst-keyframes-prep.md. Your first push is the commit board: start c-rosekf8. If the four bridges already ran (see spent in rst-bridges.json), do not run them again: help with Tom's QA notes only. Do not run Bria and do not retry a bridge. Ship with python3 tools/ship.py rosekf8x. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf8 and t-rst-fal-credits in data/board.json, claude/studio/rst-bridges.json and claude/studio/rst-keyframes-prep.md. Your first push is the commit board: start c-rosekf8. Tom authorized this spend on 12-11 at 09:16 (his words are in the card's history): one pass of the 4 bridges of rst-bridges.json on minimax/h3-max/image-to-video, up to $0.30 total ($0.2944 quoted), seed 1, prompt expansion off, no retry and no second seed, and only because piccheck passed (it did). If the card shows the bridges already ran (spent above 0 in rst-bridges.json), do not run them again. 1. Call check_account_status; if the balance is still empty, stop and write ended without shipping. 2. Upload art/raw/stage/studio-rose-silly-idle-grey.png and the keyframes rst-A, rst-A2 and rst-B (upload_file with prepare_upload, PUT with curl, verify_upload), then submit the four requests once with the prompt and settings fields of rst-bridges.json. 3. Save the clips as the out paths of the file, log each with python3 tools/polish/spend.py add rubber_snake_toss 0.0736 \"bridge rstN\" --endpoint minimax/h3-max/image-to-video --n 1, extract every frame, check the first and last against the pictures, look at a contact sheet per bridge, and describe what the frames show before giving a verdict. 4. Do not run Bria and do not bake the lines. Write the result into rst-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA of the four raw clips, ship with python3 tools/ship.py rosekf8b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom",
+   "after": "t-rst-fal-credits"
   },
   {
    "id": "t-bgtbridge-go",
@@ -27848,6 +27854,27 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim3d (card c-stdanim2)."
+    }
+   ]
+  },
+  {
+   "id": "t-rst-fal-credits",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-rose-1",
+   "title": "Add fal credits so Rose's Rubber-Snake Toss bridges can run",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf8"
+   ],
+   "next": "The four Rubber-Snake Toss bridges you approved ($0.2944, cap $0.30) were rejected by fal: the account named Tom Rivituso has no credits, so nothing was spent. 1. Open https://fal.ai/connect/credits and add credits (at least $1 covers this pass; more if you want room for retries). 2. Tap I did this on this card. That starts c-rosekf8, which runs the four bridges once and stops for your visual QA. Your earlier approval stands; no retries and no Bria without your say.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf8a (card c-rosekf8): fal returned balance_exhausted on the approved bridge pass."
     }
    ]
   }
