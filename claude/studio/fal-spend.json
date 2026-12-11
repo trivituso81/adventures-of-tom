@@ -3529,6 +3529,70 @@
    "what": "Bria v3 matte hip4 trim 15 f (0.63 s), request 01a26699-fe18-77b1-adf8-02f9e75559c1",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T19:33Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.04,
+   "what": "fil matte B1 trimmed 19 frames 0.792 s, request 01a26698-1315-7ca0-83e4-6d266fcbd18f",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:33Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.05,
+   "what": "fil matte B2 whole 0.917 s, request 01a26698-1314-7930-9108-5820fb8fb099",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:33Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.02,
+   "what": "fil cut fil-A still, request 01a26698-1353-7b42-9996-c2f5fa574e15",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:33Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.02,
+   "what": "fil cut fil-Aopen still, request 01a26698-1353-7a51-b7f8-5ddc0cfa814c",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:33Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.02,
+   "what": "fil cut fil-B still, request 01a26698-134e-73b0-b094-9c8021818553",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:33Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.02,
+   "what": "fil cut cushion prop still, request 01a26698-1355-7cc0-8255-1522768669cb",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:33Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.02,
+   "what": "fil cut lava prop still, request 01a26698-134b-7ac3-acf9-8b00029ee9ec",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:34Z",
+   "move": "lamby_floor_is_lava",
+   "usd": 0.02,
+   "what": "fil cut lavasplash still (first try rejected on my URL typo before running, not billed; this is its one matte), request 01a26699-39f2-7bf0-bd6c-e6d35b7aebf2",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }

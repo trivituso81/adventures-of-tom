@@ -1225,6 +1225,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-11 |
 | studio/beats/giant_bubble_gum_pop.json | { | 2026-12-11 |
 | studio/beats/konami_code.json | { | 2026-12-11 |
+| studio/beats/lamby_floor_is_lava.json | { |  |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-11 |
 | studio/beats/pastry_torch_creme_brulee.json | { | 2026-12-11 |
 | studio/beats/pick_me_up.json | { | 2026-12-11 |
@@ -1312,6 +1313,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/fil-keyframes-prep.md | fil keyframes prep (Rose, Lamby Lover Skill 3, The Floor Is Lava!, 7.0 s) | 2026-12-11 |
 | studio/fil-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fil-matte-quote.md | fil Bria matte quote (2026-12-11, card c-rosekf15). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
+| studio/fil-matte-run1.md | The Floor Is Lava! (fil): matte, bake, wire run (rosekf16, card c-rosekf16, 2026-12-11) | 2026-12-11 |
 | studio/fil-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |

@@ -31331,8 +31331,8 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Waits on Tom's GO (t-fil-matte-go). Then: matte the two bridges and the stills once each within his cap, bake, wire The Floor Is Lava! as Rose's third Lamby Lover skill (7.0 s), record it, and stop for his watch. No line voiced and no retry.",
+   "after": "t-filwatch",
+   "next": "Done by rosekf16: both bridge mattes and six stills matted once each ($0.1934), baked, wired as lamby_floor_is_lava (7.0 s) in its own file, recorded at 951x648 and sent. Waits on Tom's watch (t-filwatch).",
    "chat": {
     "url": "",
     "opening": "created by c-rosekf15"
@@ -31354,6 +31354,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (11:30) GO on t-fil-matte-go: matte B1 (19 frames), B2 whole and the six stills once each, hard cap $0.21 under lamby_floor_is_lava; leave move-the-floor-is-lava.json untouched and make a separate move file; spoken line stays unbaked; bake, wire, record at 951x648, log spend, stop for his watch. Started: this conversation claimed the card. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Mattes once each ($0.1934), baked and wired lamby_floor_is_lava, recorded at 951x648; no retry, line unbaked. Shipped by rosekf16; Tom's watch is t-filwatch."
     }
    ]
   },
@@ -32844,6 +32848,58 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-filwatch",
+   "title": "The Floor Is Lava!: watch the wired move and sign off?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "next": "Open BATTLE LAB > SOLO > Rose and play The Floor Is Lava! (or watch the two 951x648 recordings sent in the chat). You should see Rose lean toward the monsters and shout the line (synth speech, no take recorded), the floor under every monster turn to lava at 1.0 s, a cushion land at her feet at 2.4 s, her hop up onto it at about 2.6 to 3.0 s, the lava splash the monsters at 3.4 s (they hop, glow orange, Toasty), a gold glow on her cushion, then her hop down and Lamby going behind her back by 7.0 s. Known: Bridge 2 never holds so the join to the held picture may snap; eyes are closed for about 0.14 s at the start. Claude's card c-rosekf17 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude purges the old body clip, job and prompts if any and marks the move finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [
+    "c-rosekf17"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by rosekf16."
+    }
+   ]
+  },
+  {
+   "id": "c-rosekf17",
+   "title": "Rose The Floor Is Lava! (fil): finish and lock",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "wait",
+   "thread": "anim-rose-1",
+   "tag": "rosekf17",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Waits on t-filwatch. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/fil-bridges.json), or apply Tom's free fix note.",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Finishes Rose's The Floor Is Lava! (fil) after Tom's sign-off, or fixes it with free changes from his note.",
+    "before": [
+     "Answer t-filwatch."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow the jhc finish card)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/fil-matte-run1.md, tools/polish/fil_wire.py and the answer and note on t-filwatch in data/board.json, then the jhc finish (card c-jhckf4) for the pattern. Your first push is the commit board: start c-rosekf17. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/fil-bridges.json, run python3 -I tools/movebench/fil_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/fil_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py lamby_floor_is_lava --round 3 --sizes 951x648, send the film. Spend nothing. Never edit data/moves/move-the-floor-is-lava.json (that is Nerds Toss). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

@@ -7,7 +7,7 @@
  "slot": "skill-3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RUN 12-11 (rosekf14b). Both bridges made once each, seed 1, no retry. Raw clips on main for Tom's visual QA. No Bria, no voice, no wiring.",
+ "status": "MATTED, BAKED, WIRED 12-11 (rosekf16): both bridges and six stills matted once each ($0.1934), baked, wired as lamby_floor_is_lava (7.0 s), recorded at 951x648; waits on Tom's watch. No voice, no retry.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -29,7 +29,7 @@
   "log_each_with": "python3 tools/polish/spend.py add lamby_floor_is_lava 0.0736 \"bridge filN\" --endpoint minimax/h3-max/image-to-video --n 1",
   "ledger_trap": "claude/studio/fal-spend.json id the_floor_is_lava is NERDS TOSS (nts, $0.35). This move is lamby_floor_is_lava, $0.00 so far."
  },
- "spent_usd": 0.1472,
+ "spent_usd": 0.3406,
  "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
  "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, the same anchor as the Cozy standard states and bst.",
  "keyframes": {

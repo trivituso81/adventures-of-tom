@@ -142,3 +142,5 @@ Test: `python3 -I tools/polish/tom_answers_test.py` (no react beat of Tom's play
 ## `under`, `size.ar`, `target_feet` (polishloop7c)
 
 A `fly`, `drop`, `cross` or `pop` step may carry `under: true`: its thing is drawn in the back layer, behind every person (Sheet-Pan Bribe's pan skidding on the grass behind the girls standing in front of Tom). An object's `size` may carry `ar` (0.1 to 10, the planned picture's width over its height) beside `h` or `sw`: it shapes the pink NOT FINAL box of a picture not made yet (a wide drawer, a long flame jet, a tall cake), and a baked picture keeps its own shape. The anchor `target_feet` is where the one a move is aimed at stands (a family member's feet, a monster's floor point). While an assembly's clips are not baked (an animatic), the stand-in row keeps the assembly's `timing.spark: false`, so no square burst is drawn there either.
+
+`each_target_feet` (rosekf16, The Floor Is Lava!): the floor point under every target at once (`target_feet` is the first only), for a `pop` that lies on the floor under a whole row, such as a lava floor `under: true`.
