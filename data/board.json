@@ -15091,6 +15091,10 @@
     {
      "d": "2026-12-10",
      "t": "Build kfptb6 (Tom 12-10 17:14: fix the two small ones, $0.00). Mouth windows 0.2 s earlier (closed at 2.2 s), step back from 6.15 s (Tom in his spot at 6.97 s). Idle outfit: the game idle is tom-idle (navy shirt), sb-idle apron is only a clip start picture. No critic round (four used). Waits on Tom sign-off."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 17:25): \"sign off on Pastry-Torch Creme Brulee (kfptb6, commit a518cc0) and close the move at $0.41 total spend. No further changes to ptb.\" Signed off, no further work. Backlog cards added: c-sbidle1 (sb-idle as the Star Baker idle) and c-ptbdome1 (amber sugar-glass dome picture)."
     }
    ],
    "prompt": {
@@ -22860,6 +22864,82 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-sbidle1",
+   "tag": "sbidle1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Star Baker idle: Tom stands in his apron (sb-idle)",
+   "next": "Backlog. When the Star Baker Vibe is active, Tom's standing idle is the apron picture sb-idle.png, so no move ends with the apron to navy shirt swap.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "chat": {
+    "url": "",
+    "opening": "created by c-polishloop7"
+   },
+   "thread": "anim-tom-3",
+   "backlog": {
+    "at": "2026-12-10",
+    "from": "up"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 17:25), signing off Pastry-Torch Creme Brulee: \"Log two separate follow-up backlog cards if not already tracked.\" Parked in the backlog."
+    }
+   ],
+   "prompt": {
+    "what": "Wire sb-idle.png as Tom's standing idle whenever the Star Baker Vibe is active.",
+    "before": [
+     "Nothing else must ship first."
+    ],
+    "model": "Claude Opus 5.5 (it touches the engine idle selection and every Star Baker join)",
+    "effort": "medium (the joins are measured by tools)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md (section 8 ledger, \"joins with the idle video\") and card c-sbidle1 in data/board.json. Your first push is the commit board: start c-sbidle1. Build tag sbidle1. Today Tom's battle idle is data/clips/tom-idle.js (navy NES shirt, grey jeans) for every Vibe, while the six Star Baker moves start and end on the apron picture art/raw/keyframes/star-baker/sb-idle.png, so a finished move swaps apron to navy shirt. Make the idle of Tom with the Star Baker Vibe active a video loop that starts and ends on sb-idle (battle idle is a video loop with the breathing in it, never a painted still or a size pulse: CLAUDE.md No painted poses in battle). The route and any paid step (a video through fal) need Tom's tap: do not spend anything. If a free route exists (a recut of existing clips) use it; otherwise stop, write ended without shipping with the one thing needed, and create the Tom card that asks for the spend and its price first. Check the joins of every Star Baker move against the new idle (outline overlap at least .95), run python3 tools/smoke.py and the Star Baker move tests, then ship with python3 tools/ship.py sbidle1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-ptbdome1",
+   "tag": "ptbdome1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Amber sugar-glass dome picture for Pastry-Torch Creme Brulee",
+   "next": "Backlog. A new amber caramelized sugar-glass dome picture made in the Art Library, used only by Pastry-Torch Creme Brulee; art/vfx/shield-ward.webp stays as it is for the other moves.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "chat": {
+    "url": "",
+    "opening": "created by c-polishloop7"
+   },
+   "thread": "anim-tom-3",
+   "backlog": {
+    "at": "2026-12-10",
+    "from": "up"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 17:25), signing off Pastry-Torch Creme Brulee: \"Log two separate follow-up backlog cards if not already tracked.\" Parked in the backlog."
+    }
+   ],
+   "prompt": {
+    "what": "Art Library repaint: an amber caramelized sugar-glass shield dome variant for Pastry-Torch Creme Brulee, leaving the shared art/vfx/shield-ward.webp intact.",
+    "before": [
+     "Nothing else must ship first."
+    ],
+    "model": "Claude Sonnet 5.5 (steps are written; the picture is Tom's tap)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md and card c-ptbdome1 in data/board.json. Your first push is the commit board: start c-ptbdome1. Build tag ptbdome1. Pastry-Torch Creme Brulee (signed off by Tom 12-10 at $0.41, critic L11 flat pale-yellow disc) draws its dome with the shared painted sheet art/vfx/shield-ward.webp (paint step shield-ward, tint #c27a1e, back). Do not touch that file. Add a new Art Library entry for an amber caramelized sugar-glass dome (translucent amber glass, crisp glossy golden rim, low center fill so the person inside stays sharp, a few caramel cracks, additive-friendly on a transparent or black ground) using the Art Library prompt files and the pictures prompt rules in CLAUDE.md (each thing said once, revised once before sending). Pictures come from the Art Library only: the first generation is Tom's tap, so create the entry and the Tom pictures card (ask pictures, with done_when.art_approved and its Open in Art Library link) and stop; after he approves, register the effect as its own paint fx (a new name, not shield-ward), point only the shield-ward paint step of data/moves/move-pastry-torch-creme-brulee.json (tools/polish/ptb_wire.py) at it, run python3 -I tools/polish/ptb_wire.py, python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/pastry_torch_test.py, record 951x648 once, and ship with python3 tools/ship.py ptbdome1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
