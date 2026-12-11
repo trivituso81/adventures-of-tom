@@ -25580,6 +25580,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 07:59): bridge 2 t2 PASSES with the pre-Bria despeckle. GO on Bria up to $0.30, bake, wire, test, record. Started by rosekf5d."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf5d: Rose's Nerds Toss bridge 2 passes with a despeckle; the despeckled clip is committed as the Bria source"
     }
    ],
    "after": "t-nts-signoff",
@@ -30381,8 +30385,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "ee561986c96a94697454a594570e537af6406ca0",
- "synced_at": "2026-12-11T16:02:46+00:00",
+ "synced": "6c9610f8acd2451f24ad85f6e5deaadf4ab836e9",
+ "synced_at": "2026-12-11T16:04:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
