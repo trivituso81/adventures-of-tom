@@ -26756,7 +26756,8 @@
     }
    ],
    "note": "Bridge 3 FAILS because the bow swings diagonally across her face (f12) and the violin body stretches horizontally across her apron (f13-f14). Rewrite only the bridge 3 motion prompt.",
-   "answer": "Retry bridge 3 once, up to $0.10. Bridges 1, 2 and 4 PASS as-is."
+   "answer": "Retry bridge 3 once, up to $0.10. Bridges 1, 2 and 4 PASS as-is.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-ovskf3",
