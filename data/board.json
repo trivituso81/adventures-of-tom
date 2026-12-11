@@ -21698,6 +21698,10 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1a: bbp prepped free (A and B shifted 1 px down, C and Copen 0; mouth-and-jaw composite 6,515 px, rest byte-identical; piccheck PASS), bridges planned at $0.0736 each, $0.29 total. Tom: \"wait for my approval before running any paid bridge, Bria matting, or Battle 3 wiring\"."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1a: Grace's Bao-Bun Squishy Pop keyframes prepped, bridges priced"
     }
    ],
    "chat": {
@@ -27033,8 +27037,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "dd66ebe8047790b3c82d1de030114dfd515925f0",
- "synced_at": "2026-12-11T01:36:54+00:00",
+ "synced": "98ad78afba993ebb6500f633d2b86b39c33a0287",
+ "synced_at": "2026-12-11T01:38:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
