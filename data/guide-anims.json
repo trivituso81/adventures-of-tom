@@ -5482,6 +5482,103 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_mpm_reach",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holda",
+     "clip": "grace_mpm_holda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "paint",
+     "clip": "grace_mpm_paint",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "close",
+     "clip": "grace_mpm_close",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldc",
+     "clip": "grace_mpm_heldc",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_mpm_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "grace/mpm_easel",
+     "name": "the blank easel",
+     "entry": "stage-grace-mpm_easel",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "grace/mpm_easel_done",
+     "name": "the easel with the finished portrait",
+     "entry": "stage-grace-mpm_easel_done",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "grace/mpm_glitter",
+     "name": "the glitter blast",
+     "entry": "stage-grace-mpm_glitter",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -5494,7 +5591,7 @@
     "flavor": [
      "razzle"
     ],
-    "shape": "cast",
+    "shape": "",
     "target": "one monster",
     "does": "Heavy Razzle hit. For 2 of its turns Razzle is one of that monster’s Pet Peeves: Razzle hits do 50% more and knock a Composure pip off. (1 hit)"
    },
@@ -5520,6 +5617,132 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "stand",
+     "clip": "grace_fse_stand",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "clap1",
+     "clip": "grace_fse_clap",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "clap2",
+     "clip": "grace_fse_clap",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "clap3",
+     "clip": "grace_fse_clap",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "clap4",
+     "clip": "grace_fse_clap",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "clap5",
+     "clip": "grace_fse_clap",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdb",
+     "clip": "grace_fse_holdb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "kick",
+     "clip": "grace_fse_kick",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdc",
+     "clip": "grace_fse_holdc",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "land",
+     "clip": "grace_fse_land",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdi",
+     "clip": "grace_fse_holdi",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",

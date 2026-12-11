@@ -1,16 +1,378 @@
 {
  "v": 1,
  "id": "move:five_six_seven_eight",
- "rev": 2,
+ "rev": 4,
  "live": {
   "body": {
    "motion": "strike"
   },
   "timing": {
-   "impactMs": 1050,
+   "budget": 5.0,
+   "impactMs": 2200,
    "hitStop": 3
   },
-  "effects": []
+  "stage": {
+   "steps": []
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "stand",
+     "clip": "grace_fse_stand",
+     "budget": 0.25,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.832,
+     "first": "hero",
+     "marks": {
+      "start": {
+       "f": 0
+      }
+     },
+     "action": "Standing to A: both arms swing out and up and the hands meet in front of her chest (bridge 1, pictures 0 to 10)."
+    },
+    {
+     "id": "clap1",
+     "clip": "grace_fse_clap",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.25,
+     "talk": {
+      "clip": "grace_fse_clapo",
+      "line": "grace|Five, six, seven, EIGHT!",
+      "at": 0.7,
+      "sec": 1.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.1,
+        0.35
+       ],
+       [
+        0.5,
+        0.75
+       ],
+       [
+        0.9,
+        1.15
+       ],
+       [
+        1.25,
+        1.5
+       ]
+      ]
+     },
+     "action": "Clap 1, A to B: the palms meet (bridge 2, pictures 0 to 5)."
+    },
+    {
+     "id": "clap2",
+     "clip": "grace_fse_clap",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.25,
+     "reuse": "clap1",
+     "reverse": true,
+     "talk": {
+      "clip": "grace_fse_clapo",
+      "line": "grace|Five, six, seven, EIGHT!",
+      "at": 0.7,
+      "sec": 1.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.1,
+        0.35
+       ],
+       [
+        0.5,
+        0.75
+       ],
+       [
+        0.9,
+        1.15
+       ],
+       [
+        1.25,
+        1.5
+       ]
+      ]
+     },
+     "action": "Back pass: bridge 2 backward, the palms part."
+    },
+    {
+     "id": "clap3",
+     "clip": "grace_fse_clap",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.25,
+     "reuse": "clap1",
+     "talk": {
+      "clip": "grace_fse_clapo",
+      "line": "grace|Five, six, seven, EIGHT!",
+      "at": 0.7,
+      "sec": 1.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.1,
+        0.35
+       ],
+       [
+        0.5,
+        0.75
+       ],
+       [
+        0.9,
+        1.15
+       ],
+       [
+        1.25,
+        1.5
+       ]
+      ]
+     },
+     "action": "Clap 2: the palms meet."
+    },
+    {
+     "id": "clap4",
+     "clip": "grace_fse_clap",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.25,
+     "reuse": "clap1",
+     "reverse": true,
+     "talk": {
+      "clip": "grace_fse_clapo",
+      "line": "grace|Five, six, seven, EIGHT!",
+      "at": 0.7,
+      "sec": 1.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.1,
+        0.35
+       ],
+       [
+        0.5,
+        0.75
+       ],
+       [
+        0.9,
+        1.15
+       ],
+       [
+        1.25,
+        1.5
+       ]
+      ]
+     },
+     "action": "Back pass: the palms part."
+    },
+    {
+     "id": "clap5",
+     "clip": "grace_fse_clap",
+     "budget": 0.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.25,
+     "reuse": "clap1",
+     "talk": {
+      "clip": "grace_fse_clapo",
+      "line": "grace|Five, six, seven, EIGHT!",
+      "at": 0.7,
+      "sec": 1.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.1,
+        0.35
+       ],
+       [
+        0.5,
+        0.75
+       ],
+       [
+        0.9,
+        1.15
+       ],
+       [
+        1.25,
+        1.5
+       ]
+      ]
+     },
+     "action": "Clap 3: the palms meet."
+    },
+    {
+     "id": "holdb",
+     "clip": "grace_fse_holdb",
+     "budget": 0.1,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.25,
+     "talk": {
+      "clip": "grace_fse_holdbo",
+      "line": "grace|Five, six, seven, EIGHT!",
+      "at": 0.7,
+      "sec": 1.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.1,
+        0.35
+       ],
+       [
+        0.5,
+        0.75
+       ],
+       [
+        0.9,
+        1.15
+       ],
+       [
+        1.25,
+        1.5
+       ]
+      ]
+     },
+     "action": "B held: the hands together (bridge 2, picture 5 held)."
+    },
+    {
+     "id": "kick",
+     "clip": "grace_fse_kick",
+     "budget": 0.4,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.4575,
+     "action": "B to C: a knee dip with her eyes shut, then the kick and the arms wide, the eyes pop open (bridge 3, pictures 0 to 13)."
+    },
+    {
+     "id": "holdc",
+     "clip": "grace_fse_holdc",
+     "budget": 0.8,
+     "at": "target",
+     "pad": 0,
+     "speed": 0.4163,
+     "marks": {
+      "hit": {
+       "f": 0
+      }
+     },
+     "action": "C held: the leg out, the arms wide, the mouth open; the hit lands (bridge 3, picture 13 held)."
+    },
+    {
+     "id": "land",
+     "clip": "grace_fse_land",
+     "budget": 0.625,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.0,
+     "action": "C to standing: the leg comes down, a quick blink in the dip, the arms lower (bridge 4, pictures 0 to 14)."
+    },
+    {
+     "id": "holdi",
+     "clip": "grace_fse_holdi",
+     "budget": 0.475,
+     "at": "target",
+     "pad": 0,
+     "speed": 0.4379,
+     "action": "Standing, settled (bridge 4, picture 14 held)."
+    }
+   ],
+   "timing": {
+    "approach": "run",
+    "approachSec": 0.45,
+    "returnSec": 0.4,
+    "settle": 0,
+    "tailSec": 0.5,
+    "spark": false,
+    "hits": [
+     "holdc.hit"
+    ]
+   },
+   "stage": {
+    "objects": {},
+    "steps": [
+     {
+      "at": 0.7,
+      "do": "say",
+      "kind": "five_six_seven_eight"
+     },
+     {
+      "at": 0.9,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 1.3,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 1.7,
+      "do": "sfx",
+      "sfx": "select"
+     },
+     {
+      "at": 1.85,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": "holdc.hit",
+      "do": "freeze",
+      "ms": 80,
+      "for_hit": 1
+     },
+     {
+      "at": "holdc.hit",
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": "holdc.hit",
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 1
+     },
+     {
+      "at": "holdc.hit",
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.18
+     },
+     {
+      "at": "holdc.hit",
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.2,
+      "out": 0.3
+     },
+     {
+      "at": "holdc.hit",
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.7,
+      "dur": 0.35
+     },
+     {
+      "at": 3.45,
+      "do": "sfx",
+      "sfx": "step"
+     }
+    ]
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -26,6 +388,18 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T19:00:00Z",
+   "by": "claude",
+   "what": "fsekf3 (Tom 12-11 10:40): Five-Six-Seven-Eight! on Tom's four bridges: run in 0.45 s, stand to A, five 0.2 s clap passes (forward, back, forward, back, forward) with the count-word mouth swaps, B held, the kick, C held with the hit at 2.2 s (hit stop, shake, punch-in, painted burst, squash; no prop), landing to standing, settled hold, run home 0.4 s, standing hold to 5.0 s; 11 parts. The line is in data/lines.js and is not recorded."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T19:00:00Z",
+   "by": "claude",
+   "what": "fsekf3 (Tom 12-11 10:40): Five-Six-Seven-Eight! on Tom's four bridges: run in 0.45 s, stand to A, five 0.2 s clap passes (forward, back, forward, back, forward) with the count-word mouth swaps, B held, the kick, C held with the hit at 2.2 s (hit stop, shake, punch-in, painted burst, squash; no prop), landing to standing, settled hold, run home 0.4 s, standing hold to 5.0 s; 11 parts. The line is in data/lines.js and is not recorded."
   }
  ]
 }

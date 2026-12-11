@@ -29797,7 +29797,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: Tom said Go on t-fsebridge-qa (12-11 10:40); matting, baking and wiring Five-Six-Seven-Eight!.",
+   "next": "fse wired at 5.0 s from Tom's four passed bridges (move total $0.40). Waits on Tom's watch t-fsewatch: recording claude/studio/fse-fight-big-951x648.mp4. No critic round (the builder never scores it). The line has no Ivy recording.",
    "prompt": {
     "what": "Takes Grace's Five-Six-Seven-Eight! (fse, Skill 1) from the QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
     "before": [
@@ -29815,12 +29815,17 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 10:40): \"Bridges OK: matte all four, up to $0.25. Clear t-fsebridge-qa and start c-fsekf3.\" Bridge 4 plays frames 0 to 14 at about 1x then holds the idle frame. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "fsekf3: Bria mattes of the four trims run once each ($0.12 booked, $0.0958 list, no stills, move total $0.40), nine clips baked (clap and held B also with an open-mouth copy), wired per Tom's timeline with the count-word mouth swaps and a painted burst (no prop), line added to data/lines.js (not recorded), fse_test and rules sim pass, smoke run, recorded at 951x648 (big fight real time; trio failed the real-time check on this sandbox). Hands to Tom's look (t-fsewatch)."
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "\"Bridges OK: matte all four, up to $0.25.\""
-   }
+   },
+   "after": "t-fsewatch"
   },
   {
    "id": "b-board-bgtresend",
@@ -30661,6 +30666,58 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-fsewatch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "title": "Five-Six-Seven-Eight!: watch the wired move",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-fsekf4"
+   ],
+   "next": "Five-Six-Seven-Eight! is wired in Battle 3 (5.0 s, $0.40 spent in all). Open BATTLE LAB > SOLO > Grace > Five-Six-Seven-Eight! and play it against a big monster and a row of three small ones (or open claude/studio/fse-fight-big-951x648.mp4). Look at: the run in, the arms swinging up, the five claps landing at 0.9, 1.3 and 1.7 s with her mouth opening on Five, six and seven, the knee dip and kick, the hit at 2.2 s (hit stop, shake, punch-in, painted burst on the monster), the leg held out with the mouth open until 3.0 s, the landing and the quick blink, the run home. Known: the line has no recording yet (the computer voice reads it), EIGHT shows an open mouth only from about 2.1 s (the kick's own smile), the burst sits on the monster's upper body not at her foot, the run home starts at 4.1 s (not 4.0), the trio recording failed the real-time check on my sandbox, and no critic has scored it. Tap All good to have Claude's card c-fsekf4 lock it, or Something is wrong and say what you saw.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by fsekf3 (card c-fsekf3)."
+    }
+   ]
+  },
+  {
+   "id": "c-fsekf4",
+   "tag": "fsekf4",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Five-Six-Seven-Eight! (fse): fix notes, lock",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on Tom's watch t-fsewatch (All good locks fse, Something is wrong gives the notes to fix).",
+   "prompt": {
+    "what": "Closes Grace's Five-Six-Seven-Eight! (fse) after Tom's look at it in Battle 3.",
+    "before": [
+     "On t-fsewatch tap All good, or Something is wrong."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: free changes to a move file)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Five-Six-Seven-Eight! (fse) is wired in data/moves/move-five-six-seven-eight.json by tools/polish/fse_wire.py (clips baked by tools/clip-bake/fse_bake.py, test tools/movebench/fse_test.py). Read the answer and note on t-fsewatch in data/board.json, claude/studio/fse-bridges-plan.md (last section) and CLAUDE.md (The polish loop, Three fails, Pictures on fal). Your first push is the commit board: start c-fsekf4. If Tom said All good: mark the move finished in data/moves/move-five-six-seven-eight.json and the fse sentence in the Grace ledger row of claude/animation-studio.md, and push. If he said what is wrong: make the smallest free change for each note in fse_wire.py (no new fal request without his Go; a mouth, timing or burst note is free), run python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/fse_test.py, record again with python3 -I tools/polish/record.py five_six_seven_eight, and hand back to him. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "waiting_on": "tom",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by fsekf3."
+    }
+   ]
   }
  ],
  "sessions": [

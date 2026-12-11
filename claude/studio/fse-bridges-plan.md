@@ -67,3 +67,23 @@ Four requests, one each, seed 1, 0.92 s asked, delivered 768x1344, 22 frames, 24
 First and last frame closeness to the locked pictures is the same on all four (mean difference about 14 grey levels, about 5,500 to 6,000 differing figure pixels, the size of the 768x1344 re-encode against the 720x1280 pictures), so no clip is an outlier. Eyes shut mid-motion on 1, 3 and 4 (as on jhc), not prompted around.
 
 Bria v3 quote for later, not run: four video mattes 4 x 0.917 s x $0.05 = about $0.18, plus four stills (A, B, Bopen, C) about $0.07 at the earlier still rate; about $0.25 in all.
+
+
+## Matted, baked and wired (fsekf3, 12-11)
+
+Tom 10:40: bridges OK, matte all four up to $0.25; bake timing: bridge 1 frames 0 to 10 into 0.25 s, bridge 2 frames 0 to 5 at about 1x per 0.2 s pass with a reversed copy for the back passes, bridge 3 frames 0 to 13 into 0.4 s, bridge 4 frames 0 to 14 at about 1x then the settled picture held.
+
+| Step | What was done | Spend |
+| --- | --- | --- |
+| Trim | The four raw clips cut for free to Tom's ranges (11, 6, 14, 15 pictures = 1.917 s) so Bria bills only those seconds; kept as art/raw/keyframes/grace-stage-performer/bridges/fse<n>-<from>-<to>.mp4 | $0 |
+| Matte | bria/video/background-removal/v3, one request per trim, no warnings: 01a2666b-06f0 (bridge 1), 06f2 (2), 06b6 (3), 06ee (4); results kept as fse<n>-<from>-<to>-matte.webm | $0.0958 at list ($0.05 a second), $0.12 as booked (rounded to the cent per row) |
+| Stills | None cut out. Whole clips plus four stills would have been $0.2553, over the cap; every hold is a matted bridge picture | $0 |
+| Total for the move | Bridges $0.28 + mattes $0.12 | $0.40 booked (below the $2 alert) |
+
+Decode and check: tools/clip-bake/studio_matte.py repaired holes (219, 0, 22 and 0 pixels filled), the keyed frames were looked at on a contact sheet: no grey halo, ponytail, hands and both slippers whole, the kicked foot not cut at any frame. Baked by tools/clip-bake/fse_bake.py: grace_fse_stand (11 pictures), _clap (6), _clapo (the same six with fse-Bopen's mouth pasted on by mouthpaste.py, scores 0.95 to 0.97), _holdb (3) and _holdbo, _kick (14), _holdc (8 copies of picture 13), _land (15), _holdi (5 copies of picture 14).
+
+Timeline (tools/polish/fse_wire.py; the file's header has it by the second): run in 0 to 0.45, stand 0.45 to 0.70, five clap passes 0.70 to 1.70 (the palms meet at 0.9, 1.3, 1.7), B held to 1.80, kick to 2.20, C held 2.20 to 3.00 with the hit at 2.2, landing 3.00 to 3.625, settled picture held to 4.10, run home 4.10 to 4.50, standing hold to 5.00.
+
+Deviations from the bake notes, in order of size: (1) the run home starts at 4.1 s, not 4.0, because `tailSec` is capped at 0.5 s, so the settled picture is held 0.475 s instead of about 0.28 s (the blink stays quick: the landing clip itself plays at 1x); (2) the count-word mouth swap is on the clap passes and B held only: the kick is a closed-eye dip and the mouth opens by itself from its picture 9, so EIGHT (1.95 to 2.2 s) shows the open mouth only from about 2.1 s; (3) C is held 0.8 s with the mouth open (a look item).
+
+Tests: python3 -I tools/movebench/fse_test.py (hit at 2.2 s with freeze, ding, squash, shake, punch-in and the painted burst; claps tick at 0.9, 1.3, 1.7; parts add to 5.000 s; talk copies match their clips; line wired, no recording), node tools/b3-sim.js check (6,333 checks, the swap by up to 25 ticks is covered), python3 tools/smoke.py. Recorded at 951x648 once the move was final (tools/shots/polish/five_six_seven_eight/r2, big fight in real time at 49 frames a second; the trio fight played the move but failed the real-time check on this sandbox's two cores in three tries, stall 0.14 s and 0.22 s, so it is not kept as evidence). No critic round was run (the builder never scores it). No Ivy recording and no ElevenLabs spend: the line is in data/lines.js and the computer voice reads it until Tom's voice batch.

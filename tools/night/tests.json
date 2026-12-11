@@ -679,6 +679,12 @@
    "minutes": 1
   },
   {
+   "id": "movebench_fse_test",
+   "cmd": "python3 -I tools/movebench/fse_test.py",
+   "group": "g7",
+   "minutes": 1
+  },
+  {
    "id": "movebench_nts_test",
    "cmd": "python3 -I tools/movebench/nts_test.py",
    "group": "g7",

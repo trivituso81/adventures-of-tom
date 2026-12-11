@@ -3249,6 +3249,38 @@
    "what": "bas Bria still cut-outs A, Aopen, B, C",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 4
+  },
+  {
+   "at": "2026-12-11T18:44Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.03,
+   "what": "Bria v3 matte fse1 trim 11 f (0.458 s), request 01a2666b-06f0-7d13-b0b7-b799d82dc481",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:44Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.02,
+   "what": "Bria v3 matte fse2 trim 6 f (0.25 s), request 01a2666b-06f2-7340-971a-45c433995dbe",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:44Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.03,
+   "what": "Bria v3 matte fse3 trim 14 f (0.583 s), request 01a2666b-06b6-7401-8bba-de53b04dad3f",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:44Z",
+   "move": "five_six_seven_eight",
+   "usd": 0.04,
+   "what": "Bria v3 matte fse4 trim 15 f (0.625 s), request 01a2666b-06ee-74c3-b3cf-9f0a06d0de89",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }
