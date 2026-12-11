@@ -28383,7 +28383,7 @@
    "id": "c-rosekf9",
    "tag": "rosekf9b",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -28414,8 +28414,12 @@
      "t": "Tom (12-11 10:02): \"i gave you the wrong images. please hold\". Tom (10:08) sent the right zip (blue SILLY tee, Silly idle anchor) and re-ran the order: prep, commit, bridges file, quote, stop. The earlier pink-hoodie frames are replaced. No chat link in context, url left blank."
     },
     {
-     "at": "2026-12-11",
-     "text": "Redone from 6983ceb4-bas.zip (blue SILLY tee). Prep, piccheck PASS, bridges rewritten, $0.2944 quote, nothing spent; build rosekf9b."
+     "t": "Redone from 6983ceb4-bas.zip (blue SILLY tee). Prep, piccheck PASS, bridges rewritten, $0.2944 quote, nothing spent; build rosekf9b.",
+     "d": "2026-12-11"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf9b: Rose Backup-Lamby Bait & Switch turn 1: keyframes re-prepped from Tom's correct (blue SILLY tee) zip, four bridges quoted $0.2944, nothing spent"
     }
    ],
    "prompt": {
@@ -28428,7 +28432,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf9 in data/board.json, claude/studio/bas-bridges.json and claude/studio/bas-keyframes-prep.md. Your first push is the commit board: start c-rosekf9. Run the four paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "t-bas-bridges-go",
-   "waiting_on": "tom"
+   "done": "2026-12-11"
   },
   {
    "id": "t-mpmbridge-qa",
@@ -32887,8 +32891,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "0b0742003c1e09f8f14031cdef79c602470bb300",
- "synced_at": "2026-12-11T18:09:49+00:00",
+ "synced": "51266a98d859bf1b7f66a394baa3b135903fe256",
+ "synced_at": "2026-12-11T18:12:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
