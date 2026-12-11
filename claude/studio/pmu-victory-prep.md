@@ -36,3 +36,7 @@ Rates read from fal on 2026-12-10 with the connector's get_pricing: H3 Max (`min
 | Sparkle (Art Library, xAI, separate tap) | about $0.05 | none |
 
 The $0.62 in the request does not match the rates: it is the old beat sheet's 0.08 + 0.50 + 0.04, where the clip and its cut-out were guessed at $0.50 together; the cut-out alone is $0.42. Victory's $0.48 matches. Pick-Me-Up all in, with the sparkle, is $0.79 booked.
+
+## Update 12-10 (pickmeup1c): keyframes supplied
+
+Tom supplied pmu-A, pmu-Aopen and vic-A. With the three pictures his, the quotes drop the $0.12 for pictures: Pick-Me-Up $0.66 (clip $0.24 plus cut-out $0.42, most $0.81, cap $1.00), Victory $0.44 (clip $0.16 plus cut-out $0.28, most $0.59, cap $0.70). The clip prices are exact from fal's estimate at $0.08 a second (my earlier $0.05 a second list reading was wrong for this input). Plan and QA: `claude/studio/pmu-victory-bridges-plan.md`.

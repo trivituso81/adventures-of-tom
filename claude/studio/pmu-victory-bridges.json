@@ -1,0 +1,74 @@
+{
+ "move": "pick_me_up + victory-tom",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "matte_endpoint": "bria/video/background-removal",
+ "status": "QUOTED, NOT RUN (pickmeup1c, 2026-12-10). Waits on Tom's go (t-pmu-go, t-vic-go).",
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true
+ },
+ "bridges": [
+  {
+   "name": "pmu-bridge",
+   "card": "c-pickmeup1",
+   "window_s": [
+    0.0,
+    3.0
+   ],
+   "first": "art/raw/stage/studio-tom-idle-grey.png",
+   "last": "art/raw/keyframes/tom-shared/pmu-A.png",
+   "out": "art/raw/clips/pmu-bridge-t1.mp4",
+   "matte_out": "art/raw/clips/pmu-bridge-t1-matte.webm",
+   "duration": 3.0,
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a navy t-shirt and grey jeans starts standing with both arms down. He tilts his head down toward the ground in front of his feet with a gentle smile, and lifts the hand wearing the wristwatch out in front of his body until the forearm is level, palm facing up with the fingers open. The other arm stays hanging at his side. The motion ends with the hand held still.",
+   "input": {
+    "duration": 3.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a navy t-shirt and grey jeans starts standing with both arms down. He tilts his head down toward the ground in front of his feet with a gentle smile, and lifts the hand wearing the wristwatch out in front of his body until the forearm is level, palm facing up with the fingers open. The other arm stays hanging at his side. The motion ends with the hand held still.",
+    "image_url": "<upload of art/raw/stage/studio-tom-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/tom-shared/pmu-A.png>"
+   },
+   "price": {
+    "clip": 0.24,
+    "clip_max": 0.296,
+    "matte": 0.42,
+    "matte_max": 0.518
+   }
+  },
+  {
+   "name": "vic-bridge",
+   "card": "c-victory-pilot",
+   "window_s": [
+    0.0,
+    2.0
+   ],
+   "first": "art/raw/stage/studio-tom-idle-grey.png",
+   "last": "art/raw/keyframes/tom-shared/vic-A.png",
+   "out": "art/raw/clips/vic-bridge-t1.mp4",
+   "matte_out": "art/raw/clips/vic-bridge-t1-matte.webm",
+   "duration": 2.0,
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a navy t-shirt and grey jeans starts standing with both arms down. He folds his arms across his chest, tucking one hand under the opposite elbow and resting the wristwatch hand on the upper arm, lifts his chin slightly and straightens his shoulders. His eyes close halfway with a calm smile. The motion ends with his arms folded, held still.",
+   "input": {
+    "duration": 2.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a navy t-shirt and grey jeans starts standing with both arms down. He folds his arms across his chest, tucking one hand under the opposite elbow and resting the wristwatch hand on the upper arm, lifts his chin slightly and straightens his shoulders. His eyes close halfway with a calm smile. The motion ends with his arms folded, held still.",
+    "image_url": "<upload of art/raw/stage/studio-tom-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/tom-shared/vic-A.png>"
+   },
+   "price": {
+    "clip": 0.16,
+    "clip_max": 0.216,
+    "matte": 0.28,
+    "matte_max": 0.378
+   }
+  }
+ ]
+}

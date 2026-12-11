@@ -205,7 +205,7 @@ Victory videos (redone, Tom 12-05 23:05: the old victory videos become the level
 
 | Who | Stance | Length | State |
 |---|---|---|---|
-| Tom | Arms Folded | 2.0 | sheet written 12-05 (victoryswap1), approved 12-05 (Tom: "Go on all nine"); prep 12-10 (pickmeup1b, $0): one keyframe vic-A in claude/studio/tom-shared-keyframe-brief.md, anchored on studio-tom-idle-grey.png, no outfit variants; $0.48 booked; waits on Tom's vic-A (t-tomshared-keyframes); the pilot (c-victory-pilot) |
+| Tom | Arms Folded | 2.0 | sheet written 12-05 (victoryswap1), approved 12-05 (Tom: "Go on all nine"); prep 12-10 (pickmeup1b, $0): one keyframe vic-A in claude/studio/tom-shared-keyframe-brief.md, anchored on studio-tom-idle-grey.png, no outfit variants; vic-A supplied and checked 12-10 (pickmeup1c); clip and cut-out quoted $0.44 (cap $0.70, pictures out), waits on Tom's go (t-vic-go); the pilot (c-victory-pilot) |
 | Grace | Hands on Hips | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; grey anchor made 12-10 (gracebrief1): art/raw/stage/studio-grace-idle-grey.png |
 | Rose | Puffed Up | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; grey anchor made 12-10 (rosebrief1): art/raw/stage/studio-rose-idle-grey.png |
 | Deedee | Proud Mom | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; grey anchor made 12-10 (deedeebrief1): art/raw/stage/studio-deedee-idle-grey.png (feet row 1097, feet x-centre 359.5, 762 px tall) |

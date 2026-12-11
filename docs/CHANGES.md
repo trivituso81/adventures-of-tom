@@ -1,3 +1,6 @@
+## pickmeup1c (2026-12-10): Tom's three Pick-Me-Up and Victory keyframes checked and fixed, bridge jobs quoted, nothing paid, no game file changed
+
+Card c-pickmeup1 and card c-victory-pilot. Tom (12-10 20:06): "Keyframes are up for Pick-Me-Up and Victory"; run the free QA and wait for approval before any video or matte. The three pictures were not on main, so the attached copies were used: resized from 1530 x 2720 to 720 x 1280 PNG, background set to exact #808080, shifted up 1 px so the soles sit on the anchor's row (1101), and the open mouth of pmu-Aopen composited onto pmu-A (every pixel outside the mouth box identical). Saved to `art/raw/keyframes/tom-shared/`. `claude/studio/pmu-victory-bridges.json` and `pmu-victory-bridges-plan.md` hold the two bridge inputs and the QA. Quotes (clip plus cut-out, pictures out): Pick-Me-Up $0.66 (most $0.81), Victory $0.44 (most $0.59). Tom cards t-pmu-go and t-vic-go. Not run: any fal clip or matte, the full smoke test (no game file changed).
 ## gracekf1r (2026-12-10): Sparkle-Gel Mochi Bounce signed off and locked
 
 Card c-gracekf1. Tom (12-10 20:08): "smb OK. Move 3 (Sparkle-Gel Mochi Bounce) is signed off and locked." Board and ledger only; no game file changed, nothing spent.

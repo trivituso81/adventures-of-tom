@@ -13309,7 +13309,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Victory pilot: Tom, Arms Folded",
-   "next": "Prep done at $0 (pickmeup1b). Sheet final and approved (claude/studio/beats/victory-tom.json, Tom's 'Go on all nine'): arms folded, 2.0 s, silent, one clip from the grey anchor to vic-A, held, played backward for the level-up lead-in. Anchors on studio-tom-idle-grey.png only: one battle look for every Vibe, no outfit variants. Waits on Tom's keyframe vic-A (t-tomshared-keyframes). Price for the one studio card: $0.48 booked ($0.42 at fal's list rate), at most $0.63, cap $0.70.",
+   "next": "Keyframe vic-A supplied by Tom and checked free (pickmeup1c). One bridge quoted: grey anchor to vic-A, 2.0 s, then the Bria cut-out only if the clip passes. Quote $0.44 (clip $0.16, cut-out $0.28), at most $0.59, cap $0.70; the picture is out. Waits on Tom's Go (t-vic-go). Plan: claude/studio/pmu-victory-bridges-plan.md.",
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-10",
@@ -13333,20 +13333,24 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10) asked for a new Tom Victory card and a finalized sheet; this card already was that item, so it was updated, not duplicated. Sheet approved with his 'Go on all nine'. Nothing paid."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:06): vic-A supplied; QA free, wait for approval before any video or matting. Checked and fixed in build pickmeup1c, quote $0.44, nothing paid."
     }
    ],
    "prompt": {
     "what": "After Tom supplies vic-A: checks it free, writes the clip and matte studio jobs and one Tom studio card with the price, then bakes Tom's new victory and removes him from the victory fallback list.",
     "before": [
-     "Upload vic-A.png to art/raw/keyframes/tom-shared/ on github.com (card t-tomshared-keyframes)."
+     "Tap Go on card t-vic-go (spend up to $0.59)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/victory-pilot-tom.md and claude/levelup-plan.md)",
     "effort": "medium (the steps are known and it is one clip)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/victory-pilot-tom.md, claude/studio/pmu-victory-prep.md, claude/studio/beats/victory-tom.json and card c-victory-pilot in data/board.json. Your first push is the commit board: start c-victory-pilot. Check vic-A.png against the grey anchor (animation-studio.md section 6). Write the two studio jobs (clip anchor to vic-A at 2.0 s, Bria matte) with studiocheck.estimate and one Tom studio card, cap $0.70, price about $0.44 for the clip and matte. Pay nothing yourself. After Tom's taps check every frame, bake Tom's victory with tools/clip-bake/bake_clip.py --key exact, take his id off B3_VICTORY_WAITING, run tools/levelupswap_test.py, record a won fight at 951 x 648 and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/victory-pilot-tom.md, claude/studio/pmu-victory-bridges-plan.md, claude/studio/pmu-victory-bridges.json, claude/studio/beats/victory-tom.json and card c-victory-pilot in data/board.json. Your first push is the commit board: start c-victory-pilot. Continue only if Tom's answer on t-vic-go is Go. Run the vic-bridge clip once with the fal connector exactly as in the json, log it with python3 tools/polish/spend.py add, check every frame and make a contact sheet. Only if it passes, run the Bria cut-out and log it; if it fails, stop and show Tom the frames. Then bake Tom's victory with tools/clip-bake/bake_clip.py --key exact, take his id off B3_VICTORY_WAITING, run tools/levelupswap_test.py, record a won fight at 951 x 648 and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "vic-tom",
    "waiting_on": "tom",
-   "after": "t-tomshared-keyframes"
+   "after": "t-vic-go"
   },
   {
    "id": "c-polishloop6",
@@ -14013,11 +14017,11 @@
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
-   "next": "Prep done at $0 (pickmeup1b). Sheet final (claude/studio/beats/pick_me_up.json): no painted poses, no code-drawn shapes (the green glow step is gone), line at 0.6 s. One bridge: the grey anchor to pmu-A in 3.0 s, played backward by the game to lower the hand. New Art Library entry stage-tom-sparkle (Tom card t-pmu-sparkle). Waits on Tom's keyframes pmu-A and pmu-Aopen (t-tomshared-keyframes). Price for the one studio card: $0.74 booked ($0.65 at fal's list rate), at most $0.89, cap $1.00; sparkle about $0.05 separately. Prep page: claude/studio/pmu-victory-prep.md.",
+   "next": "Keyframes pmu-A and pmu-Aopen supplied by Tom and checked free (pickmeup1c). One bridge quoted: grey anchor to pmu-A, 3.0 s, then the Bria cut-out only if the clip passes. Quote $0.66 (clip $0.24, cut-out $0.42), at most $0.81, cap $1.00; the $0.12 pictures are out. Waits on Tom's Go (t-pmu-go) and, for the wiring, the sparkle (t-pmu-sparkle). Plan: claude/studio/pmu-victory-bridges-plan.md.",
    "created": "2026-12-06",
    "changed": "2026-12-10",
    "blocks": [],
@@ -14061,19 +14065,23 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as pickmeup1b: prep for Tom's Pick-Me-Up and Victory animations, nothing paid, no game file changed"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:06): \"Keyframes are up for Pick-Me-Up and Victory\"; QA free, wait for approval before any video or matting. Part shipped as pickmeup1c: keyframes fixed (720 x 1280, exact #808080, feet row 1101, mouth composite), bridge inputs and quote written, nothing paid."
     }
    ],
    "prompt": {
     "what": "After Tom supplies pmu-A and pmu-Aopen and approves the sparkle: checks the pictures free, writes the three studio jobs and one Tom studio card with the price, then checks the clip and cut-out frames after each of his taps, wires the Pick-Me-Up animation for Tom only and runs the free animatic and critique loop. The other eight members keep their give video.",
     "before": [
-     "Upload pmu-A.png, pmu-Aopen.png and vic-A.png to art/raw/keyframes/tom-shared/ on github.com (card t-tomshared-keyframes).",
+     "Tap Go on card t-pmu-go (spend up to $0.81).",
      "Open ADMIN > ART LIBRARY > Props > Battle stage > magic sparkle (tom, pick me up), press GENERATE, then APPROVE (card t-pmu-sparkle)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/animation-studio.md section 5 and 13, with tests)",
     "effort": "medium (the steps are known and it is one move)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, claude/studio/pmu-victory-prep.md, claude/studio/beats/pick_me_up.json, claude/studio/drafts/pick_me_up.draft.json and card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. Check pmu-A.png, pmu-Aopen.png and vic-A.png against the grey anchor by claude/animation-studio.md section 6 and polish-loop.md 5a (one literal line per picture, then match to the sheet). Write the three studio jobs (pictures are already supplied, so only the clip anchor to pmu-A at 3.0 s and its Bria matte for Pick-Me-Up) with studiocheck.estimate and one Tom studio card with the price (about $0.66 booked for the clip and matte alone, cap $1.00 for the move). Pay nothing yourself. After Tom's taps check every frame, bake Tom's pick-me-up with reverse and lipsync, run tools/polish/loop.py rounds on the Duo sideways at 951 x 648, and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, claude/studio/pmu-victory-bridges-plan.md, claude/studio/pmu-victory-bridges.json, claude/studio/beats/pick_me_up.json, claude/studio/drafts/pick_me_up.draft.json and card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. Tom has said Go on t-pmu-go only if that card's answer is Go: otherwise stop. Run the pmu-bridge clip once with the fal connector exactly as in the json, log it with python3 tools/polish/spend.py add, check every frame (first and last frames, feet, hands, face) and make a contact sheet. Only if it passes, run the Bria cut-out and log it; if it fails, stop and show Tom the frames. Then bake Tom's pick-me-up with reverse and lipsync, run tools/polish/loop.py rounds on the Duo sideways at 951 x 648, and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-tomshared-keyframes",
+   "after": "t-pmu-go",
    "rescue": {
     "at": "2026-12-06T18:00:58+00:00",
     "n": 1,
@@ -14082,7 +14090,8 @@
     "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
    },
    "started_at": "2026-12-06T18:00:58+00:00",
-   "thread": "rules-status"
+   "thread": "rules-status",
+   "waiting_on": "tom"
   },
   {
    "id": "c-levelup2",
@@ -22511,7 +22520,7 @@
   {
    "id": "t-tomshared-keyframes",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Supply Tom's 3 keyframes for Pick-Me-Up and Victory",
@@ -22530,9 +22539,16 @@
     {
      "d": "2026-12-10",
      "t": "Added by c-pickmeup1 (build pickmeup1b). Tom (12-10): the three keyframes are supplied by him; claude/studio/tom-shared-keyframe-brief.md is the brief."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:06): keyframes supplied in chat. Checked and fixed by build pickmeup1c; the quotes are on cards t-pmu-go and t-vic-go."
     }
    ],
-   "thread": "rules-status"
+   "thread": "rules-status",
+   "done": "2026-12-10",
+   "answer": "Keyframes are up",
+   "note": "Keyframes are up for Pick-Me-Up and Victory (pmu-A.png, pmu-Aopen.png, vic-A.png), attached in chat."
   },
   {
    "id": "b-bbshrug1",
@@ -22579,6 +22595,64 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-pmu-go",
+   "title": "Pick-Me-Up: spend up to $0.81 on one clip and its cut-out?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "rules-status",
+   "next": "Your keyframes pmu-A and pmu-Aopen are checked and fixed. Plan: one H3 Max bridge (768P, first frame the grey anchor, last frame pmu-A, locked, one try), 3.0 s on screen, then the game plays it backward for free to lower the hand. Then the Bria cut-out, run only if the clip's frames are clean. Price: $0.66 (clip $0.24, cut-out $0.42), at most $0.81, cap $1.00. The three pictures are not charged. Pick-Me-Up has cost $0.00 so far. Plan and exact inputs: claude/studio/pmu-victory-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-pickmeup1 waits on this tap.",
+   "choices": [
+    "Go: spend up to $0.81 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude makes the one clip, books the real cost, checks the frames and only then runs the cut-out if the clip is clean. It stops and shows you the frames if the clip misses.",
+    "Nothing is spent. Write what to change in the note; Claude rewrites the plan before anything is paid."
+   ],
+   "blocks": [
+    "c-pickmeup1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by build pickmeup1c: the Animation Studio pays for nothing without Tom's go."
+    }
+   ]
+  },
+  {
+   "id": "t-vic-go",
+   "title": "Victory: spend up to $0.59 on one clip and its cut-out?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "vic-tom",
+   "next": "Your keyframe vic-A is checked and fixed. Plan: one H3 Max bridge (768P, first frame the grey anchor, last frame vic-A, locked, one try), 2.0 s on screen, the last picture held, played backward for free as the level-up lead-in. Then the Bria cut-out, run only if the clip's frames are clean. Price: $0.44 (clip $0.16, cut-out $0.28), at most $0.59, cap $0.70. The picture is not charged. Victory has cost $0.00 so far. Plan and exact inputs: claude/studio/pmu-victory-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-victory-pilot waits on this tap.",
+   "choices": [
+    "Go: spend up to $0.59 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude makes the one clip, books the real cost, checks the frames and only then runs the cut-out if the clip is clean. It stops and shows you the frames if the clip misses.",
+    "Nothing is spent. Write what to change in the note; Claude rewrites the plan before anything is paid."
+   ],
+   "blocks": [
+    "c-victory-pilot"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by build pickmeup1c: the Animation Studio pays for nothing without Tom's go."
+    }
+   ]
   }
  ],
  "sessions": [
