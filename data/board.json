@@ -34306,6 +34306,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-candyfix1",
+   "title": "Rose Candy Crusher: six fixes from Tom's watch",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "thread": "anim-rose-1",
+   "tag": "candyfix1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Claude makes six free changes: Lollipop Whack line 1 s earlier; Bubble-Gum POP, Nerds Toss, Chocolate Sharesies and Ice Cream Fling rebaked at her idle size; bubble twice as big; cocoa wave 3x; chocolate not in her hand until she catches it; the pause before Ice Cream Fling removed.",
+   "chat": {
+    "url": "",
+    "opening": "\"i approve full repo access for you to fix the following of roses candy crusher animations\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (14:08): i approve full repo access for you to fix the following of roses candy crusher animations: lollipop whack - start her voiceclip 1 second earlier; bubble gum pop - size her up, bubble twice as big; nerds toss - size her up; hot cocoa - wave 3 times as big; chocolate sharesies - size her up, not holding the chocolate until Ms Cathy throws it; ice cream - size her up, strange pause before it begins"
+    }
+   ],
+   "prompt": {
+    "what": "Makes six free fixes to Rose's Candy Crusher moves from Tom's watch notes.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: free rebakes and wiring changes across six moves)",
+    "effort": "high (six moves, cause of each worked out from the files)",
+    "text": "Read CLAUDE.md and card c-candyfix1's history in data/board.json for Tom's six notes. Your first push is the commit board: start c-candyfix1. Make only free changes (rebakes with tools/clip-bake/*_bake.py, wiring with tools/polish/*_wire.py), test, record each move at 951x648, ship as candyfix1. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
