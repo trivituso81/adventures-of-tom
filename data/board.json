@@ -29165,6 +29165,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "b-board-cozydup",
+   "tag": "board-cozydup",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "a duplicate Rose Cozy matte is recorded, nothing else changed, $4.21 wasted",
+   "next": "Done: a duplicate Rose Cozy matte is recorded, nothing else changed, $4.21 wasted",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-cozydup. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -33109,8 +33132,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "1bc4c2d05d78fc7273e95f26bead8382e12c204f",
- "synced_at": "2026-12-11T18:16:23+00:00",
+ "synced": "2f0fb7bff0af5384a884bdbeb9e6b8d9952be82a",
+ "synced_at": "2026-12-11T18:23:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
