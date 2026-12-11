@@ -41,13 +41,13 @@ parts += [part('b3pre', 'rose_rst_b3pre', 0.3, B3P, action='A to B: the near han
           part('stand', 'rose_rst_stand', 0.55, 542, pad=0.5, action='Standing held (bridge rst4, picture 11 held, 13 copies) to the end of the move while the snake fades; the part holds its last picture 0.5 s more.')]
 A = L['assembly']; A['assembling'] = False; A['budget'] = 7.0; A['parts'] = parts
 A['timing'] = {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [3.6]}
-A['stage'] = {'objects': {'rose/rst_snake': {'name': 'the rubber snake', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.95, 'ar': 0.717}, 'entry': 'stage-rose-rst_snake',
+A['stage'] = {'objects': {'rose/rst_snake': {'name': 'the rubber snake', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.8, 'ar': 0.717}, 'entry': 'stage-rose-rst_snake',
                                              'words': "Tom's rst-prop-snake.png: a green rubber snake with yellow bands in an S curve, a smiling face and a pink forked tongue"}},
  'steps': [
   {'at': 2.9, 'do': 'sfx', 'sfx': 'whoosh'},
-  {'id': 'toss', 'at': 2.9, 'do': 'fly', 'asset': 'rose/rst_snake', 'from': 'hand', 'to': 'target_feet', 'dur': 0.7, 'arc': 40, 'flip': True, 'turns': 4},
+  {'id': 'toss', 'at': 2.9, 'do': 'fly', 'asset': 'rose/rst_snake', 'from': 'hand', 'to': 'foes_floor', 'dx': 35, 'dur': 0.7, 'arc': 18, 'flip': True, 'turns': 4},
   {'at': 3.0, 'do': 'say', 'kind': 'snake_shout'},
-  {'id': 'hit', 'at': 3.6, 'do': 'pop', 'asset': 'rose/rst_snake', 'on': 'target_feet', 'hold': 2.6, 'fade': 0.6, 'squish': True},
+  {'id': 'hit', 'at': 3.6, 'do': 'pop', 'asset': 'rose/rst_snake', 'on': 'foes_floor', 'dx': 35, 'dy': -9, 'hold': 2.6, 'fade': 0.6, 'rot': 90, 'flat': 0.6},
   {'at': 3.6, 'do': 'sfx', 'sfx': 'thud'},
   {'at': 3.6, 'do': 'sfx', 'sfx': 'boing'},
   {'at': 3.6, 'do': 'freeze', 'ms': 80, 'for_hit': 1},
@@ -57,7 +57,7 @@ A['stage'] = {'objects': {'rose/rst_snake': {'name': 'the rubber snake', 'kind':
   {'at': 3.6, 'do': 'words', 'text': 'EEEK!', 'style': 'story', 'where': 'over:target', 'dy': -28, 'size': 2, 'color': '#c9f06b', 'hold': 0.7},
   {'at': 4.0, 'do': 'status', 'strip': True},
   {'at': 4.4, 'do': 'say', 'kind': 'snake_fake'}]}
-L['body'] = {'clip': 'rose_rst_b3pre', 'motion': 'cast', 'hand': [75, 115]}
+L['body'] = {'clip': 'rose_rst_b3pre', 'motion': 'cast', 'hand': [38, 41]}
 d['rev'] += 1
 d['log'] = [x for x in d['log'] if not x['what'].startswith('rosekf')]
 d['log'].append({'rev': d['rev'], 'at': '2026-12-11T18:30:00Z', 'by': 'claude', 'what': "rosekf10 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."})

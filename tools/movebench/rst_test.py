@@ -24,6 +24,13 @@ check('R1 Bridge 2 is six 0.3 s halves, backward on the even ones, so it ends on
 check('R1 all parts at home, she stays put', all(p['at'] == 'home' for p in parts) and T['approach'] == 'stay')
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('R1 the assembly passes the move file schema', not E, E)
+St = {x.get('id') or x['do']: x for x in A['stage']['steps']}
+fl = [x for x in A['stage']['steps'] if x['do'] == 'fly'][0]; pp_ = [x for x in A['stage']['steps'] if x['do'] == 'pop' and x['asset'] == 'rose/rst_snake'][0]
+check('R6 the snake leaves the near hand tip at knee height (body.hand = %s) and flies low (arc %s px, at most 25)' % (spec['live']['body'].get('hand'), fl.get('arc')), fl['from'] == 'hand' and spec['live']['body']['hand'] == [38, 41] and 0 < fl['arc'] <= 25, fl)
+check('R6 it lands on the grass in front of the monsters (foes_floor), never on a monster body (target or target_feet)', fl['to'] == 'foes_floor' and pp_['on'] == 'foes_floor', (fl['to'], pp_['on']))
+check('R6 it lies flat: turned 90 degrees, width squashed 0.55 to 0.65, held to the fade at 6.2 to 6.8 s', pp_.get('rot') == 90 and .55 <= pp_.get('flat', 0) <= .65 and abs(pp_['at'] + pp_['hold'] + pp_['fade'] - 6.8) <= .05 or abs(pp_['at'] + pp_['hold'] - 6.2) <= .05, pp_)
+sx = [x for x in A['stage']['steps'] if x['do'] == 'status']
+check('R6 the Guard Stance strip beat is held to 4.0 s (status step with strip)', len(sx) == 1 and sx[0].get('strip') is True and abs(sx[0]['at'] - 4.0) < .01, sx)
 with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
     g = pg.evaluate('(id)=>B3BENCH.golden(id)', ID)

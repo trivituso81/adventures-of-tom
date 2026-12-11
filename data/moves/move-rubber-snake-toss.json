@@ -1,14 +1,14 @@
 {
  "v": 1,
  "id": "move:rubber_snake_toss",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "rose_rst_b3pre",
    "motion": "cast",
    "hand": [
-    75,
-    115
+    38,
+    41
    ]
   },
   "effects": [],
@@ -215,7 +215,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.95,
+       "h": 0.8,
        "ar": 0.717
       },
       "entry": "stage-rose-rst_snake",
@@ -234,9 +234,10 @@
       "do": "fly",
       "asset": "rose/rst_snake",
       "from": "hand",
-      "to": "target_feet",
+      "to": "foes_floor",
+      "dx": 35,
       "dur": 0.7,
-      "arc": 40,
+      "arc": 18,
       "flip": true,
       "turns": 4
      },
@@ -250,10 +251,13 @@
       "at": 3.6,
       "do": "pop",
       "asset": "rose/rst_snake",
-      "on": "target_feet",
+      "on": "foes_floor",
+      "dx": 35,
+      "dy": -9,
       "hold": 2.6,
       "fade": 0.6,
-      "squish": true
+      "rot": 90,
+      "flat": 0.6
      },
      {
       "at": 3.6,
@@ -321,7 +325,7 @@
  "finished": null,
  "log": [
   {
-   "rev": 1,
+   "rev": 2,
    "at": "2026-12-11T18:30:00Z",
    "by": "claude",
    "what": "rosekf10 (Tom 12-11 09:48): Rubber-Snake Toss on Tom's keyframes: bridge 1, bridge 2 played forward and back 3 times (0.7 to 2.5 s), bridge 3 split at the release (the snake erased after it), B / Bopen held for SNAAAKE! (3.0 s) and It's FAKE! (4.4 s), bridge 4 back to standing; the game draws the snake flying low 2.9 to 3.6 s, the Racket hit at 3.6 s, the guard pills at 4.0 s and the fade 6.2 to 6.8 s. 13 parts over 7.0 s."

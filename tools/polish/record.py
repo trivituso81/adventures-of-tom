@@ -65,6 +65,7 @@ START = """([move,foes,party,spec,later])=>{
   requestAnimationFrame(tick);
   const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe||B3_CAST[owner].vibes[0]); if(window.__QUIRKS) lo[owner].quirks=window.__QUIRKS.slice(); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
   b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null,loadouts:lo,keepLoadout:[owner]},b3LabFirstOpt({move})));
+  if(window.__GUARD) { for(const f of B3.F.foes) if(!f.ko&&!f.st.guard_stance) b3AddStatus(B3.F,f,'guard_stance',{n:3}); window.__gb=[]; const ob=window.b3gBeat; window.b3gBeat=function(b){ if(b&&/status/.test(b.t)) window.__gb.push([b.t,b.tgt,b.id,+B3P.t.toFixed(2)]); return ob.apply(this,arguments); }; if(typeof b3ViewSync==='function') b3ViewSync(); }   // rosekf10: KC_GUARD=1 puts Guard Stance on every monster first (the strip beat of a move that drops it)
   if(window.__PEP) for(const [id,n] of Object.entries(window.__PEP)) { const u=B3.F.party.find(x=>x.id===id); if(u) { u.pep=n; if(B3.view.u[u.key]) B3.view.u[u.key].pep=n; } }   // bbu3: KC_PEP="grace:3,tom:0,rose:0,deedee:0" sets each one's Pep before the cast (a tie test)
   return {owner};
 }"""
@@ -94,6 +95,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
         frames.append((ev['metadata']['timestamp'], base64.b64decode(ev['data'])))
         asyncio.ensure_future(cdp.send('Page.screencastFrameAck', {'sessionId': ev['sessionId']}))
     cdp.on('Page.screencastFrame', on_frame)
+    if os.environ.get('KC_GUARD'): await pg.evaluate('()=>{window.__GUARD=true}')
     if os.environ.get('KC_PEP'): await pg.evaluate('(q)=>{window.__PEP=Object.fromEntries(q.split(",").map(x=>{const [a,b]=x.split(":");return [a,+b];}))}', os.environ['KC_PEP'])
     if os.environ.get('KC_QUIRKS'): await pg.evaluate('(q)=>{window.__QUIRKS=q}', os.environ['KC_QUIRKS'].split(','))
     st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec, bool(later)])
@@ -119,6 +121,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
     if os.environ.get('KC_ASSET'): print('ASSET', await pg.evaluate("(k)=>{const A=B3G.A[k];return JSON.stringify({have:!!A,ready:A&&A.atlas.ready,img:A&&!!A.atlas.img,pink:b3gPink(),run:B3G.run&&Object.keys(B3G.run.R&&B3G.run.R.assets||{})})}", os.environ['KC_ASSET']))
     await cdp.send('Page.stopScreencast')
     facts = await pg.evaluate(FACTS)
+    if os.environ.get('KC_GUARD'): print('status beats (t, target, id, clock):', await pg.evaluate('()=>window.__gb'), await pg.evaluate('()=>B3.F.foes.map(f=>[f.key,Object.keys(f.st),Object.keys(f.stripped)])'))
     if later and not facts.get('trig'): errs.append('the later moment was never set off (no react or intercept beat after the monster\'s hit)%s' % ((': ' + '; '.join(facts.get('perr') or [])) if facts.get('perr') else ''))
     if os.environ.get("KC_ANSLOG"): print("ANSLOG", await pg.evaluate("()=>JSON.stringify(window.__al)"))
     if os.environ.get("KC_TALKLOG"): print("TALKLOG", await pg.evaluate("()=>JSON.stringify(window.__tl)"))
