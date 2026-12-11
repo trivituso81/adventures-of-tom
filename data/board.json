@@ -27872,8 +27872,7 @@
    "id": "c-bgtkf2",
    "tag": "bgtkf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Glue Trap (bgt) bridges and wiring",
@@ -27899,6 +27898,10 @@
     {
      "d": "2026-12-11",
      "t": "Ran the 3 H3 Max bridges once (seed 1, no retry): $0.2976 booked at list, bridges 2 and 3 came back 1.625 s for 1.4 asked. Ends match the keyframes, no second gun, no drift; raw clips in art/raw/clips/bgt-bridge*-t1.mp4. No Bria run. Waiting on t-bgtbridge-look."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as bgtkf2a: Grace's Glue Trap three raw bridge clips made once, $0.2976 booked, waiting on Tom's look"
     }
    ],
    "after": "nothing for Tom: end"
@@ -33783,8 +33786,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "355eff44f582df32a92b62e94e3fafc38be1b466",
- "synced_at": "2026-12-11T18:43:15+00:00",
+ "synced": "ca3a898acfaac4b45d5f7855ac898d6c0c48444a",
+ "synced_at": "2026-12-11T18:44:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
