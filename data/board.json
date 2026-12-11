@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Waits on t-spbbridge-look (Tom looks at the three raw Sheet-Pan Bribe bridges, then chooses whether Claude mattes them with Bria, about $0.39). On Matte: run bria/video/background-removal (Transparent, webm_vp9) once on each of the three, book it in claude/studio/fal-spend.json, check the cut-outs, stop before bake and wire. The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves.",
+      "next": "Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves.",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20379,6 +20379,10 @@
         {
           "d": "2026-12-10",
           "t": "Starter Splash (Tom 12-10 16:36): \"looks good\" on the round 3 recording (he approaches and spills it on the monster, build polishloop7g). Open and not blocking: mouth oval and faces too small to read (bigger-face keyframes from Tom), no critic score on round 3. The other five Star Baker moves wait on Tom's keyframes."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Part shipped as kfspb3: Sheet-Pan Bribe matted (Bria $0.39, Sheet-Pan Bribe fal total $0.61), baked (tom_spb_panout, slide, hold, stand and the stage pan tom/sheetpan), wired in data/moves/move-sheet-pan-bribe.json (rev 3, 5.0 s) and tested (studiomove_test FAILS: [], recorded at 951x648 in a big and a trio fight, FAILS: []). Not done: no scored critique round (needs a separate agent), the line is not baked (speech synthesis plays), the pan goes to one ally."
         }
       ],
       "prompt": {
@@ -27460,7 +27464,7 @@
       "title": "Sheet-Pan Bribe: look at the 3 raw bridges, then matte?",
       "theme": "Battle Animations",
       "lane": "tom",
-      "col": "up",
+      "col": "done",
       "ask": "decide",
       "thread": "anim-tom-3",
       "next": "Open the three raw videos in the repo folder art/raw/clips on github.com: spb-bridge1-idle-A-t1.mp4 (idle to the pan at chest height), spb-bridge2-A-B-t1.mp4 (the pan is pushed away and slides out, then his hand goes to his mouth), spb-bridge3-B-idle-t1.mp4 (back to standing). A contact sheet is beside them (spb-bridges-t1-sheet.png). They cost $0.22 (Sheet-Pan Bribe total $0.22). Claude found no broken pose and each one reaches its last frame. Three things to judge by eye: his eyes close for 0.2 to 0.3 s in the middle of each clip; in bridge 2 the pan is released a little late (0.54 s into the clip) and drops to knee height as it leaves; the pan in bridge 1 comes up from his side rather than from behind his back. Nothing is spent on a matte until you choose. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
@@ -27481,8 +27485,15 @@
         {
           "d": "2026-12-10",
           "t": "Made by the kfspb2 session when the three raw bridges finished (Tom: \"share them for visual QA before running any Bria matting\")."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Answered in chat: Matte all three. Done by the kfspb3 session."
         }
-      ]
+      ],
+      "done": "2026-12-10",
+      "answer": "Matte all three (about $0.39) (Recommended)",
+      "note": "Tom (12-10 16:21): \"Approved directly in this thread after frame-by-frame QA ... run Bria matting on all three Sheet-Pan Bribe bridges (about $0.39). Proceed through matte check, baking, Battle 3 wiring, tests, and Battle Lab critique with these wiring notes ...\""
     },
     {
       "id": "t-pdwbridge-look",
@@ -27582,6 +27593,35 @@
         {
           "d": "2026-12-10",
           "t": "Made by the kfptb2 session when the two raw bridges finished (Tom: \"share the two unmatted bridge videos (or frame strips) here for visual approval before running Bria or wiring Battle 3\")."
+        }
+      ]
+    },
+    {
+      "id": "t-spbbridge-play",
+      "title": "Sheet-Pan Bribe: watch the recording, sign off?",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "decide",
+      "thread": "anim-tom-3",
+      "next": "Open the Battle Lab recording attached in the chat (951x648-big.mp4, and 951x648-trio.mp4 with three small monsters). Watch Sheet-Pan Bribe, 5.0 s: he pulls the pan out, pushes it so it leaves his hands at 0.9 s and slides to Grace, the heal glow lands, he whispers Don't tell the others. (mouth swaps, voice is speech synthesis until recorded), then returns to standing. Judge by eye: does the pan hand-off from his hands to the game's pan look continuous, and does the whisper read. Claude's card c-polishloop7 (Star Baker) waits on this answer.",
+      "choices": [
+        "Sign off Sheet-Pan Bribe (Recommended)",
+        "Change it: my note says what"
+      ],
+      "leads": [
+        "Claude marks the move finished in the ledger and goes on to the next Star Baker move that has keyframes.",
+        "Nothing is paid. Claude changes only what the note names (trim, anchor, speed, a pad) for free."
+      ],
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Made by the kfspb3 session when Sheet-Pan Bribe was wired and recorded."
         }
       ]
     }

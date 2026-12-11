@@ -1,3 +1,12 @@
+## kfspb3 (2026-12-10): Sheet-Pan Bribe matted, baked and wired from Tom's keyframe bridges, recorded in the Battle Lab
+
+Card c-polishloop7; Tom cards t-spbbridge-look (answered) and t-spbbridge-play (new). Tom (12-10 16:21): "run Bria matting on all three Sheet-Pan Bribe bridges (about $0.39). Proceed through matte check, baking, Battle 3 wiring, tests, and Battle Lab critique".
+
+- Matte: Bria on the three bridges, $0.39 (Sheet-Pan Bribe fal total $0.61, booked in `claude/studio/fal-spend.json`). Files in `art/raw/keyframes/star-baker/bridges/`.
+- Baked with `tools/clip-bake/spb_bake.py`: `tom_spb_panout` (15 pictures), `tom_spb_slide` (22, the pan erased from video frame 12 on, it is the game's picture after release), `tom_spb_hold` (2, mouth oval pasted), `tom_spb_stand` (15). Shut eyes found by the detector were repaired with the move's own open eyes. The stage pan is `tom/sheetpan` (`art/stage/tom-sheetpan.webp`).
+- Wired: `data/moves/move-sheet-pan-bribe.json` rev 3, 5.0 s: pull-out 0 to 0.6, slide 0.6 to 1.5 (played 1.67x so the release lands at 0.9 s; starting later failed the outline seam, 0.64), whisper 1.5 to 4.2 (line "Don't tell the others." 1.3 s, mouth swaps), return 4.2 to 5.0 (played 0.78x). The pan flies from the clip's release point to Grace's feet. Line `sheet_pan_bribe` in `data/lines.js`.
+- Tests: `studiomove_test.py sheet_pan_bribe` FAILS: [] (seams 0.990, 1.000, 0.995, end 0.911 against the standing idle). Recorded real time at 951x648, big and trio fight, 5.02 s, FAILS: [].
+- Limits: no scored critique round (needs a separate agent); the line is speech synthesis until baked; the pan goes to one ally; Star Baker has no apron idle video so the last seam is checked against `tom_idle`.
 ## board-ssok1210 (2026-12-10): Starter Splash: Tom's okay on the approach version recorded on c-polishloop7
 
 Tom (12-10 16:36): "looks good" on the round 3 recording of Starter Splash (build polishloop7g). Ledger row and card history only.

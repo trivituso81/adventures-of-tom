@@ -713,6 +713,14 @@
    "what": "H3 Max retry pdw2 pdw-A to pdw-B (t2, new prompt after QA fail), 0.917 s at 768P, one pass (0.0733)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T00:21Z",
+   "move": "sheet_pan_bribe",
+   "usd": 0.39,
+   "what": "Bria matte of three bridges, 3 x 0.917 s x 0.14",
+   "endpoint": "bria/video/background-removal",
+   "n": 3
   }
  ]
 }
