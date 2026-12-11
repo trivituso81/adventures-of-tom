@@ -28369,7 +28369,7 @@
    "id": "c-rosekf9",
    "tag": "rosekf9",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -28394,6 +28394,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf9: Rose's Backup-Lamby Bait & Switch turn 1 keyframes prepped and checked, four bridges quoted $0.2944, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 10:02): \"i gave you the wrong images. please hold\". Tom (10:08) sent the right zip (blue SILLY tee, Silly idle anchor) and re-ran the order: prep, commit, bridges file, quote, stop. The earlier pink-hoodie frames are replaced. No chat link in context, url left blank."
     }
    ],
    "prompt": {
@@ -28614,6 +28618,10 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 10:02): wrong images, hold. Do not answer this card until rosekf9 posts the new quote."
     }
    ],
    "fyi": true
