@@ -9,6 +9,13 @@ The animatic (section 4): the staging lines only, before the staging was made re
 | 1 | 2026-12-06 10:50 | first animatic of the approved sheet: stand-in boxes for his jar drawn in the layer his clip will be (behind his back, then in front of him), the pink boxes shaped like the planned pictures | 6 | 6 | 6 | 7 | 4 | 6 | 8 | 4 | FIX |
 | 2 | 2026-12-06 10:58 | where the jar is held at full reach (lowered to shoulder height) and where the glob flies (lower arc, landing on the splash, gone on the splash frame) | 6 | 5 | 7 | 7 | 5 | 4 | 5 | 4 | STOP |
 
+The critique loop (section 5): every line, on the move as it plays in the game.
+
+| Round | When | Changed before it | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 | L9 | L10 | L11 | L12 | L13 | Lowest | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-10 16:20 | first round: the baked clips on Tom's keyframe bridges | 6 | 5 | 5 | 3 | 5 | 6 | 4 | 6 | 6 | 3 | 6 | 4 | 6 | 3 | STOP |
+| 2 | 2026-12-10 16:23 | glob drawn at 0.5 of Tom (was 0.22), flight 0.45 s (was 0.38) | 7 | 6 | 5 | 3 | 6 | 6 | 7 | 6 | 7 | 5 | 7 | 3 | 7 | 3 | STOP |
+
 
 ## Animatic 1 (2026-12-06 10:50): FIX
 
@@ -35,3 +42,42 @@ The critic saw: Tom stands still while a pink placeholder box sits on his chest 
 | L10 Stays in view | 5 | 951x648-trio-strip-3.jpg at 2.0 s | Nothing is cut by an edge or behind a panel, the glob (0.38 s) is a thing in flight, the splash stays 0.83 s, and the jar boxes follow each other with no gap. But the held jar overlaps Grace's head in both captures: drawn in the right layer, her head would hide the lower third of the jar, where its BREADY MERCURY label would be, for the whole 2.26 s hold; drawn as now, it hides her face. | Lower the held-jar box to Tom's chest so its whole face, label included, sits clear of Grace's head. |
 
 Stopped: stop-loss: L1, L2, L9 under the bar two rounds running with no gain (L1 6 then 6, L2 6 then 5, L9 6 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).
+
+## Round 1 (2026-12-10 16:20): STOP
+
+The critic saw: Tom pulls out a jar of white goo, flings it, a small white glob flies and splats on the big blue monster, which reels back with its mouth open while Tom keeps holding the jar out and then ends with the jar at his chest. Poses: standing apron idle; jar at chest; arms out holding jar; jar lowered in front.
+
+| Line | Score | Frame | Why | Fix |
+|---|---|---|---|---|
+| L1 Reads at a glance | 6 | 951x648-big-strip-2.jpg at 1.24 s | A jar, a small glob flying and a splash on the monster read as a thrown food splat. The jar label cannot be read and the glob is a small white puff, so it does not clearly read as bubbly sourdough starter. | Make the glob larger and bubblier and the label legible. |
+| L2 The joke or the epic beat lands | 5 | 951x648-big-strip-2.jpg at 1.49 s | The splat lands with an 11 and the monster reels, but Tom's apology cringe is only mildly different from his earlier face, so the setup-to-payoff joke of an apologizing owner is weak. | Make the cringe more distinct and time it right after the splat. |
+| L3 Timing | 5 | 951x648-big-strip-4.jpg at 3.24 s | The glob leaves at 0.78 s but the monster reaction runs to 3 s while Tom holds the jar out; the return to standing is slow and the final frame still has the jar up, so the move does not clean up on time. | Finish the return by 3.8 s with the jar tucked behind his back. |
+| L4 The line and the mouth | 3 | 951x648-big-strip-3.jpg at 2.24 s | No visible mouth oval or clear speaking mouth on Tom in these frames; his mouth is a small shape and the line cannot be seen being said, and it does not visibly end closed. | Paste the open-mouth oval swapped across the line and end closed at 2.95 s. |
+| L5 The face | 5 | 951x648-big-strip-3.jpg at 2.49 s | Tom's face has raised brows and a grimace in the cringe frames, but it is small at this size and the proud ta-da grin at 0.24 s is hard to read. | Make the expressions larger and clearer in the pictures. |
+| L6 The body | 6 | 951x648-big-strip-1.jpg at 0.49 s | Poses read as holding a jar and then arms out, and the limbs look natural, but the jar appears between 0.03 and 0.24 s with no visible swing from behind his back, and the figure is small. | Show the jar coming out from behind his back in the clip. |
+| L7 Size of what the game draws | 4 | 951x648-big-strip-2.jpg at 0.96 s | The glob is 51 px tall (0.22 of Tom) against a sheet of 0.50, so it is a small puff the eye barely catches in flight; the splash at 209 px reads fine. | Draw the glob at about half of Tom's height. |
+| L8 Placement and contact | 6 | 951x648-big-strip-2.jpg at 1.24 s | The glob travels from the jar to the monster's belly and the splash lands on it at contact, but at 0.96 s it is at the dock height and not clearly leaving the jar mouth; Tom's hands are on the jar. | Start the glob at the jar's mouth at the release frame. |
+| L9 In front and behind | 6 | 951x648-big-strip-2.jpg at 1.49 s | The jar is in front of Tom and the near hand, and the glob and splash are in front of the monster; Rose and Grace are not covered. | None needed beyond checking the glob start. |
+| L10 Stays in view | 3 | 951x648-big-strip-2.jpg at 0.96 s | The glob is visible only about 0.5 s (0.78 to 1.30 s) and is small, so it is barely seen before the splash. | Slow the flight or enlarge it so it reads for about 0.7 s. |
+| L11 Painted, finished look | 6 | 951x648-big-strip-2.jpg at 1.49 s | The splash is a painted creamy burst and the Drenched pill is a small tag above the monster, but the glob is a flat white puff and the 11 sits over the monster's mouth. | Repaint the glob with bubbles and keep the number clear of the splash. |
+| L12 Motion and joins | 4 | 951x648-big-strip-5.jpg at 3.99 s | The clip ends with Tom still holding the jar at his chest, not on the standing idle, and at 3.74 s the jar drops to his waist, a pose jump; the monster also snaps back from arms-out. | Play the entry backward through the standing pose by 4.0 s. |
+| L13 Impact and feel | 6 | 951x648-big-strip-2.jpg at 1.49 s | There is a painted splash, a camera nudge and the monster jolts back, so the hit has weight, though the damage number overlaps the monster's open mouth. | Move the number off the mouth. |
+
+Stopped: stop-loss: L1, L2, L10 under the bar two rounds running with no gain (L1 6 then 6, L2 5 then 5, L10 5 then 3). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).
+
+## Round 2 (2026-12-10 16:23): STOP
+
+The critic saw: Tom, standing in front of his family, holds up a jar, a big white glob flies out and splats a blue fish monster that reels back with a damage number, while Tom winces, then the jar vanishes and reappears in his hands by the end. Poses of Tom: standing hands-free; jar at chest; arms-out cringe holding jar.
+
+| Line | Score | Frame | Why | Fix |
+|---|---|---|---|---|
+| L2 The joke or the epic beat lands | 6 | 951x648-big-sharp-3.jpg at 1.3 s | Splat lands on the monster's belly at 1.26 s with a big painted burst and a reeling monster, but Tom's cringe is small and the glob is only on screen 0.7 s, so setup is thin and the payoff has little room. | Hold the glob in the air a few frames longer and make Tom's cringe pose larger. |
+| L3 Timing | 5 | 951x648-big-strip-2.jpg at 1.01 s | Glob appears 0.76 s and splats by 1.26 s as planned, but the monster's reel runs to 2.5 s and the jar is not tucked away as planned: at 3.76 s Tom has no jar and at 4.01 s it is back at his chest. | Play the put-away parts so the jar goes behind his back by 3.5 s and stays gone at 4.0 s. |
+| L4 The line and the mouth | 3 | 951x648-big-sharp-3.jpg at 1.3 s | At 1.3 s Tom's mouth is closed with a worried look and no oval or speech shown; the strips show no clear mouth movement across 1.35 to 2.95 s, so the line is not visibly said. | Show the open-mouth oval swapping on the syllables from 1.35 s, ending closed at 2.95 s. |
+| L5 The face | 6 | 951x648-big-sharp-3.jpg at 1.3 s | Brows raised and eyes wide on the monster, a worried cringe that reads; the ta-da grin at 0.5 s is only a small closed smile, and faces are small at this size. | Make the opening grin bigger and wider. |
+| L6 The body | 6 | 951x648-big-strip-3.jpg at 2.01 s | Tom holds the jar out in both arms and leans in, readable and same man throughout; the outstretched pose is stiff and the fling itself is not seen as a swing. | Add a visible forward swing frame before the release. |
+| L8 Placement and contact | 6 | 951x648-big-strip-2.jpg at 1.01 s | Glob appears mid-air near Tom's jar rather than leaving the mouth, travels across to the monster's belly and splats there; it is high above the heads at the left of the family, fine, but it pops in already clear of the jar. | Start the glob at the jar's mouth at the release frame. |
+| L10 Stays in view | 5 | 951x648-big-strip-2.jpg at 1.01 s | Glob is whole and uncut but visible only about 0.7 s, shorter than a reader needs; splash lasts 0.9 s and the Drenched tag stays. | Lengthen the flight by about 0.2 s. |
+| L12 Motion and joins | 3 | 951x648-big-strip-4.jpg at 3.76 s | At 3.51 s Tom holds the jar at chest, at 3.76 s the jar is gone and he stands bent, at 4.01 s the jar is back at his chest: a visible jump and the move ends holding the jar, not standing idle. | Fix the put-away join so the jar is behind his back at 3.76 and 4.01 s. |
+
+Stopped: stop-loss: L3, L4, L6, L8, L12 under the bar two rounds running with no gain (L3 5 then 5, L4 3 then 3, L6 6 then 6, L8 6 then 6, L12 4 then 3). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).

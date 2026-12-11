@@ -20367,6 +20367,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:23): bridge 1 passed QA, bridge 2 failed, retry approved (cap $0.13). Build kfpdw3: bridge 2 retry made once on H3 Max 768P (seed 1, same first and last frames), new prompt (wristwatch hand pulls straight back at waist height, torso rises from the bend, elbows tucked, plain apron bib), 0.917 s, $0.07 booked (move total $0.22, under the original $0.26 cap). art/raw/clips/pdw-bridge2-A-B-t2.mp4. First try t1 kept for the record. Measured: feet row 1164 to 1165 and x-center 385 in all 22 frames. By eye: the pull-back stays at waist height, no pocket seen, torso rises; the arm without the wristwatch still swings out to the side around 0.25 to 0.35 s (upper body width up 17 percent over frame 1). No matte run."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Starter Splash critique loop (Tom 12-10 16:18), two rounds by a separate critic, $0: round 1 STOP lowest 3 (mouth L4, glob time L10); one change (glob 0.50 of Tom, flight 0.45 s) then round 2 STOP lowest 3 (L4 mouth, L12 put-away). L9 (jar over Grace's head): scored 6 in round 1, not named as a fault in round 2; the jar does not cover Grace or Rose in the frames. Open: mouth oval and faces too small (need larger-face keyframes from Tom), the put-away starts late. Log claude/studio/polish/starter_splash.md. Build polishloop7f."
         }
       ],
       "prompt": {

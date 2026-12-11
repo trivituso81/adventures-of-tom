@@ -120,7 +120,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.22,
+       "h": 0.5,
        "ar": 1.14
       },
       "words": "one huge bubbly cream-coloured sourdough starter glob",
@@ -142,11 +142,11 @@
       "to": "target",
       "arc": 18,
       "spin": 0.4,
-      "dur": 0.38,
+      "dur": 0.45,
       "dy": 34
      },
      {
-      "at": 1.23,
+      "at": 1.26,
       "do": "paint",
       "fx": "drench-splash",
       "on": "target",
