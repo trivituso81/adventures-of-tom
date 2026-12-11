@@ -29929,6 +29929,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-hipkf1",
+   "tag": "hipkf1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Hip-Hop Isolation Pop (hip) keyframes and bridge quote",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "In progress: Tom sent hip.zip (four Gemini keyframes) at 12-11 10:49 and approved repo access; prepping hip-A, hip-B, hip-C and hip-Copen free, then writing the four bridges and their fal quote. Nothing is spent.",
+   "prompt": {
+    "what": "Preps Grace's Hip-Hop Isolation Pop (hip, Stage Performer Skill 2, 5.0 s) keyframes and writes the bridge plan with a cost quote; no fal spend.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: scripted prep with checks, steps copied from fse)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/studio/hip-keyframes-prep.md and claude/studio/hip-bridges.json. Your first push is the commit board: start c-hipkf1. Continue from the committed prepped PNGs in art/raw/keyframes/grace-stage-performer/ and, after Tom's Go on the bridge quote, run the four bridges in hip-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add hip_hop_isolation_pop, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 10:49) sent hip.zip (four raw Gemini keyframes) and approved repo access, asking for free prep (resize, grey snap, alignment, mouth-only Copen composite, piccheck) and a bridge plan on fal H3 Max with a quote, no spend. New card (no earlier card covers hip). Chat link not in context."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access for: Keyframes for Grace Stage Performer Move 3: Hip-Hop Isolation Pop (hip, Skill 2, 5.0 s, 0 props)\""
+   }
   }
  ],
  "sessions": [
