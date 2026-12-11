@@ -28269,7 +28269,7 @@
    "id": "c-mpmkf2",
    "tag": "mpmkf2",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Portrait Makeover (mpm) bridges and wiring",
@@ -28302,11 +28302,10 @@
     },
     {
      "d": "2026-12-11",
-     "t": "Shipped as mpmkf2: Grace's Portrait Makeover: four raw bridge clips made once, $0.3328, waiting on Tom's look"
+     "t": "Tom: bridges 1, 3, 4 pass; retry bridge 2 once. Retry t2 ($0.0736) missed the same way; stopped, no third pass. Card t-mpmb2-look."
     }
    ],
-   "after": "t-mpmbridge-qa",
-   "done": "2026-12-11"
+   "after": "t-mpmb2-look"
   },
   {
    "id": "t-stdanim-ffsb-look",
@@ -28372,7 +28371,7 @@
    "title": "Portrait Makeover: look at 4 raw bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the four Portrait Makeover bridges once each ($0.3328 booked) and sent them in the chat (mpm-bridge1-stand-A-t1.mp4 to mpm-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/mpm-bridge1-t1-strip.jpg to mpm-bridge4-t1-strip.jpg). All are 768x1344. Bridges 3 and 4 look clean to Claude: one brush, ends on the right picture. Bridge 2 may fail: the brush swings up beside her face with her eyes shut (pictures 3 to 9) before the arm reaches forward, then holds still, so there is no forward dab and the four strokes would each repeat the swing. Bridge 1 brings the brush from the apron pocket, not from behind her back, and her eyes are shut for a few pictures. Bridge 4 came out 1.625 s long against the 1.4 s window. Bria matte is not run (rough estimate $0.35, priced exactly before any run). A retry of bridge 2 is $0.0736 (0.92 s). Nothing more is spent until you say Go. Claude's card c-mpmkf3 waits on this card.",
@@ -28395,8 +28394,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: Bridges 1, 3, 4 PASS. Bridge 2 FAILS (eyes shut at 0.167 s, brush beside her cheek, freezes from 0.333 s). Retry once, up to $0.10, with his rewritten prompt."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Bridges 1, 3 and 4 PASS as-is. Retry bridge 2 once, up to $0.10; keep Bria at $0.00 until it passes.",
+   "note": "Bridge 2 FAILS because at 0.167 s her eyes shut and she pulls the paintbrush up beside her cheek/temple, then freezes from 0.333 s to the end."
   },
   {
    "id": "c-mpmkf3",
@@ -28411,11 +28417,11 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-mpmbridge-qa (Tom's look at the four raw bridges). Then prices the Bria matte exactly, asks for Go, mattes, bakes and wires the move.",
+   "next": "Waits on t-mpmb2-look (bridge 2 missed twice). Bridges 1, 3 and 4 passed Tom's QA. Then prices the Bria matte exactly, asks for Go, mattes, bakes and wires.",
    "prompt": {
     "what": "Takes Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone) from the QA-approved raw bridges to the matted, baked and wired 10.0 s move.",
     "before": [
-     "Answer t-mpmbridge-qa (and give Go on the matte number)."
+     "Answer t-mpmb2-look (and give Go on the matte number)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps follow gbf_wire.py and the gbf plan, checks catch mistakes)",
     "effort": "medium (the steps are known)",
@@ -28425,6 +28431,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "mpmkf2 retry of bridge 2 missed the same way as t1. Waits on t-mpmb2-look; nothing matted."
     }
    ],
    "after": "nothing for Tom: end"
@@ -28472,6 +28482,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-mpmb2-look",
+   "title": "Portrait Makeover bridge 2 missed twice: what next?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude ran your bridge 2 retry once with your prompt word for word ($0.0736, move total $0.39) and it missed the same way: pictures 3 to 7 the brush lifts beside her cheek with her eyes shut, 8 and 9 it reaches forward, 10 to 22 it holds still. The retried clip is in the chat (mpm-bridge2-A-B-t2.mp4, also art/raw/clips/ on main; frames claude/studio/mpm-bridge2-t2-strip.jpg). Two misses the same way, so Claude stopped and did not run a third pass. Claude thinks the cause is the two pictures: in mpm-A the brush is already up near her face and in mpm-B it is straight out, so the model swings it up and round between them. Bridges 1, 3 and 4 passed. Bria matte is still $0.00. Claude's card c-mpmkf3 waits on this card.",
+   "choices": [
+    "Send me a middle picture: brush half way out at chest height, eyes open (Recommended)",
+    "Skip bridge 2: the game draws the reach from A to B with a quick cut",
+    "Try one more pass on A to B with a changed prompt (up to $0.10)"
+   ],
+   "leads": [
+    "You get a new Gemini picture (A to middle to B). Claude then makes two 0.92 s bridges at about $0.074 each (about $0.15) and sends them before any matte.",
+    "Nothing more is spent on bridge 2. Claude wires the four strokes as a held reach and prices the matte for the other three bridges.",
+    "Claude changes one thing in the prompt and sends one more pass; a third miss goes to you with every try shown."
+   ],
+   "blocks": [
+    "c-mpmkf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf2 (bridge 2 retry)."
+    }
+   ]
   }
  ],
  "sessions": [

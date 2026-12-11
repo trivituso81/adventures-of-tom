@@ -61,3 +61,11 @@ Four H3 Max passes, seed 1, no retry. Files: `art/raw/clips/mpm-bridge1-stand-A-
 | 4 mpm-C to gca-idle | Ends on gca-idle. Arms lower, the brush goes down by her far leg (15 to 17) and behind her far hip (bristle tip visible at 23 to 26), gone from picture 27. One brush. Eyes shut 16 to 22. Pictures 27 to 39 are a held settle. Delivered 1.625 s against the 1.4 s window (about 1.16x in the game). |
 
 Bria matte, not run (Tom: $0.00 until all four pass his QA): rough estimate only, about $0.22 for four video mattes (105 pictures, carried from the sst and scb rates) plus $0.126 for seven stills (mpm-A, Aopen, B, C and the three props at $0.018), about $0.35 in all; priced exactly before any run.
+
+## Bridge 2 retry t2 (mpmkf2, 12-11)
+
+Tom's QA of run 1 (t-mpmbridge-qa): bridges 1, 3, 4 PASS; bridge 2 FAILS (at 0.167 s her eyes shut and the brush comes up beside her cheek, then she freezes from 0.333 s). Retry: his rewritten prompt word for word (eyes open, brush stays at chest height, never toward the face), same two pictures, seed 1, 0.92 s, one pass, $0.0736 booked (move total $0.39, no alert). File `art/raw/clips/mpm-bridge2-A-B-t2.mp4` (22 pictures, 768x1344), strip `mpm-bridge2-t2-strip.jpg`, request `01a2663d-7c8e-76f3-8668-4319ca8b4d19`. First and last pictures match their keyframes as before.
+
+What the frames show: **the same miss.** Pictures 1 and 2 hold the start pose; 3 to 7 the brush lifts up beside her cheek and temple and her eyes shut (4 to 6); 8 and 9 the arm reaches forward; 10 to 22 hold still with the brush straight out. The prompt's "never lifts toward her face" did not change the route. Cause I think: the start picture A has the brush up near her face and the end picture B has it straight out; the model rotates the brush up and round between them, and the last 13 pictures are a hold because the move finishes early.
+
+Second miss the same way, so: stop-loss. No third pass. Options are on t-mpmb2-look.
