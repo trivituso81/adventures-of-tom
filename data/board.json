@@ -13341,6 +13341,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 20:06): vic-A supplied; QA free, wait for approval before any video or matting. Checked and fixed in build pickmeup1c, quote $0.44, nothing paid."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Built in pickmeup1d: tom_victory baked ($0.52) and wired, Tom is off B3_VICTORY_WAITING; looked at in a won fight at 951 x 648. Waits for Tom's look on t-tomshared-watch."
     }
    ],
    "prompt": {
@@ -13354,7 +13358,7 @@
    },
    "thread": "vic-tom",
    "waiting_on": "tom",
-   "after": "t-vic-go"
+   "after": "t-tomshared-watch"
   },
   {
    "id": "c-polishloop6",
@@ -14021,7 +14025,7 @@
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
@@ -14077,6 +14081,10 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:18) approved the two bridges. Build pickmeup1d: both baked and wired, $0.67 spent on Pick-Me-Up; Pick-Me-Up plays Tom's clip as soon as the approved sparkle picture is baked (the art-bake Action does it when the approval reaches main)."
     }
    ],
    "prompt": {
@@ -14089,7 +14097,7 @@
     "effort": "medium (the steps are known and it is one move)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, claude/studio/pmu-victory-bridges-plan.md, claude/studio/pmu-victory-bridges.json, claude/studio/beats/pick_me_up.json, claude/studio/drafts/pick_me_up.draft.json and card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. Tom has said Go on t-pmu-go only if that card's answer is Go: otherwise stop. Run the pmu-bridge clip once with the fal connector exactly as in the json, log it with python3 tools/polish/spend.py add, check every frame (first and last frames, feet, hands, face) and make a contact sheet. Only if it passes, run the Bria cut-out and log it; if it fails, stop and show Tom the frames. Then bake Tom's pick-me-up with reverse and lipsync, run tools/polish/loop.py rounds on the Duo sideways at 951 x 648, and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-pmu-go",
+   "after": "t-tomshared-watch",
    "rescue": {
     "at": "2026-12-06T18:00:58+00:00",
     "n": 1,
@@ -14098,7 +14106,8 @@
     "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
    },
    "started_at": "2026-12-06T18:00:58+00:00",
-   "thread": "rules-status"
+   "thread": "rules-status",
+   "waiting_on": "tom"
   },
   {
    "id": "c-levelup2",
@@ -22587,6 +22596,10 @@
     {
      "d": "2026-12-10",
      "t": "Added by c-pickmeup1 (build pickmeup1b). No existing painted sparkle fits the move, so one new entry was made."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:18): the sparkle is generated and approved in the Art Library. On main (build pickmeup1d) the entry is still a draft, so Pick-Me-Up plays its old motion until the approval reaches main and art-bake bakes data/stage/tom-sparkle.js."
     }
    ],
    "thread": "rules-status"
@@ -22652,7 +22665,7 @@
    "title": "Pick-Me-Up: spend up to $0.81 on one clip and its cut-out?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "rules-status",
    "next": "Your keyframes pmu-A and pmu-Aopen are checked and fixed. Plan: one H3 Max bridge (768P, first frame the grey anchor, last frame pmu-A, locked, one try), 3.0 s on screen, then the game plays it backward for free to lower the hand. Then the Bria cut-out, run only if the clip's frames are clean. Price: $0.66 (clip $0.24, cut-out $0.42), at most $0.81, cap $1.00. The three pictures are not charged. Pick-Me-Up has cost $0.00 so far. Plan and exact inputs: claude/studio/pmu-victory-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-pickmeup1 waits on this tap.",
@@ -22673,15 +22686,21 @@
     {
      "d": "2026-12-10",
      "t": "Made by build pickmeup1c: the Animation Studio pays for nothing without Tom's go."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:18): \"Approved on both t-pmu-go (up to $0.81)\". Run in build pickmeup1d: spent $0.67 (clip $0.24, cut-out $0.43)."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Go"
   },
   {
    "id": "t-vic-go",
    "title": "Victory: spend up to $0.59 on one clip and its cut-out?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "vic-tom",
    "next": "Your keyframe vic-A is checked and fixed. Plan: one H3 Max bridge (768P, first frame the grey anchor, last frame vic-A, locked, one try), 2.0 s on screen, the last picture held, played backward for free as the level-up lead-in. Then the Bria cut-out, run only if the clip's frames are clean. Price: $0.44 (clip $0.16, cut-out $0.28), at most $0.59, cap $0.70. The picture is not charged. Victory has cost $0.00 so far. Plan and exact inputs: claude/studio/pmu-victory-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-victory-pilot waits on this tap.",
@@ -22702,8 +22721,14 @@
     {
      "d": "2026-12-10",
      "t": "Made by build pickmeup1c: the Animation Studio pays for nothing without Tom's go."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 20:18): \"Approved on both ... t-vic-go (up to $0.59)\". Run in build pickmeup1d: spent $0.52 (clip $0.19, cut-out $0.33)."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Go"
   },
   {
    "id": "c-bbfix1",
@@ -22895,6 +22920,27 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-tomshared-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Watch Tom's Victory (and Pick-Me-Up once the sparkle is in)",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "next": "Open the game, tap RELOAD on the title, and check the build chip says pickmeup1d or later. Win a Battle Lab fight (ADMIN > BATTLE LAB > NEW BATTLE > NEW 1): Tom should fold his arms across his chest, lift his chin and hold the pose while Grace and Rose play theirs, then the victory card opens. Look at the arms and the watch, and whether he looks proud and not odd when his eyes shut for a moment. Pick-Me-Up is wired but plays its old motion until the sparkle picture you approved reaches the game; that needs nothing from you. Tap All good, or Something is wrong and say which moment looks off.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by c-pickmeup1 (build pickmeup1d). Victory is judged by eye; Pick-Me-Up is added to this watch once the sparkle is baked."
+    }
+   ],
+   "thread": "vic-tom"
   }
  ],
  "sessions": [

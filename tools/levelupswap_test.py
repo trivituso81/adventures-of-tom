@@ -16,7 +16,7 @@ def check(n,ok,x=''):
     if not ok: fails.append(n)
 NINE=['tom','grace','rose','deedee','boppy','tnb','amy','justin','olivia']
 for w in NINE:
-    check('files: %s levelup clip and picture exist, the victory ones are gone'%w, all(os.path.exists(os.path.join(ROOT,p)) for p in (f'data/clips/{w}-levelup.js',f'art/clips/{w}-levelup.webp')) and not any(os.path.exists(os.path.join(ROOT,p)) for p in (f'data/clips/{w}-victory.js',f'art/clips/{w}-victory.webp',f'data/moves/body-{w}-victory.json')))
+    check('files: %s levelup clip and picture exist, the victory ones are gone'%w, all(os.path.exists(os.path.join(ROOT,p)) for p in (f'data/clips/{w}-levelup.js',f'art/clips/{w}-levelup.webp')) and (w=='tom' or not any(os.path.exists(os.path.join(ROOT,p)) for p in (f'data/clips/{w}-victory.js',f'art/clips/{w}-victory.webp',f'data/moves/body-{w}-victory.json'))))
 with sync_playwright() as p:
     br=p.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome',args=['--headless=new','--no-proxy-server','--no-sandbox']); pg=br.new_page(viewport={'width':951,'height':648}); errs=[]
     pg.on('pageerror',lambda e: errs.append(str(e)))
@@ -25,10 +25,11 @@ with sync_playwright() as p:
     for x in r:
         w=x['w']
         check(f'{w}: levelup is {w}_levelup and loaded as a clip',x['lv']==w+'_levelup' and x['ok'],x)
-        check(f'{w}: victory falls back to the levelup clip until a new one is baked',x['vic'] is None and x['of']==w+'_levelup' and x['waiting'],x)
+        if w=='tom': check('tom: his own Arms Folded victory (vicbake1) is baked, so victory is tom_victory and he is off the waiting list',x['vic']=='tom_victory' and x['of']=='tom_victory' and not x['waiting'] and os.path.exists(os.path.join(ROOT,'data/clips/tom_victory.js')),x)
+        else: check(f'{w}: victory falls back to the levelup clip until a new one is baked',x['vic'] is None and x['of']==w+'_levelup' and x['waiting'],x)
     # the lead-in: give Tom his own victory stance (Grace's levelup clip stands in), take him off the waiting list, and start his turn
     out=pg.evaluate("""async()=>{
-      msSet('body:tom:victory',{body:{clip:'grace_levelup'}}); B3_VICTORY_WAITING.splice(B3_VICTORY_WAITING.indexOf('tom'),1);
+      msSet('body:tom:victory',{body:{clip:'grace_levelup'}}); {const k=B3_VICTORY_WAITING.indexOf('tom'); if(k>=0) B3_VICTORY_WAITING.splice(k,1);}
       const V=b3cRev(BCLIPS.grace_levelup),Lv=BCLIPS.tom_levelup; b3cWant('grace_levelup',9000); b3cWant('tom_levelup',9000);
       for(let i=0;i<200&&!(bclipReady('grace_levelup')&&bclipReady('tom_levelup'));i++) await new Promise(r=>setTimeout(r,100));
       b3cGuarding=()=>false; bclipReady=()=>true;   /* the pictures are defined with the clip; loading the sheet needs a fight, which this test does not play */  const u={id:'tom',key:'tom',slot:0},vu={ko:false}; B3P.t=10; B3P.cheer=false; B3P.cheerKey=null; B3P.lv={key:'tom',id:'tom',t0:10,at:null,dur:5};

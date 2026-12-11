@@ -71,7 +71,10 @@ function b3gRowFor(head) {
   if(head&&head.t==='act'&&head.row) return head.row;   // tomanswers1: a staged answer (assembly.on['react:...'], engine/b3-spec.js msOnRow) carries its own row
   if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Super Tag Team spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
   if(head.later&&typeof msLaterRow==='function') return msLaterRow(head.id);   // cozyrosie2: the next-turn part of a move (b3LaterHead in engine/b3-play.js)
-  const id=msIdOf(head),R=id?msStageRow(id):null; return R&&b3gDefined(R)?R:null;
+  const id=msIdOf(head),R=id?msStageRow(id):null;
+  { const S0=id&&typeof msLive==='function'?msLive(id):null,only=S0&&S0.stage&&S0.stage.only;   // pmu1d: `stage.only` limits a shared move's staging to the people it names (Pick-Me-Up is Tom's own video; everyone else keeps their own give motion)
+    if(Array.isArray(only)&&head.src) { const u=typeof b3Unit==='function'&&typeof B3!=='undefined'&&B3.F?b3Unit(B3.F,head.src):null; if(!u||only.indexOf(u.id)<0) return null; } }
+  return R&&b3gDefined(R)?R:null;
 }
 
 // ---------- time and place ----------

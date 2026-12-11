@@ -1033,6 +1033,38 @@
    "what": "Bria image cut-out of nsp-B2, nsp-C, nsp-Copen",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 3
+  },
+  {
+   "at": "2026-12-11T04:19Z",
+   "move": "pick_me_up",
+   "usd": 0.24,
+   "what": "H3 Max bridge anchor to pmu-A, 3.042 s delivered x $0.08 (try 1, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T04:19Z",
+   "move": "victory_arms_folded",
+   "usd": 0.19,
+   "what": "H3 Max bridge anchor to vic-A, 2.333 s delivered x $0.08 (try 1, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T04:20Z",
+   "move": "pick_me_up",
+   "usd": 0.43,
+   "what": "Bria video matte of pmu bridge, 3.042 s x $0.14",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T04:20Z",
+   "move": "victory_arms_folded",
+   "usd": 0.33,
+   "what": "Bria video matte of vic bridge, 2.333 s x $0.14",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
   }
  ]
 }

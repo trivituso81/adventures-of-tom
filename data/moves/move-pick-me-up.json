@@ -1,18 +1,195 @@
 {
  "v": 1,
  "id": "move:pick_me_up",
- "rev": 4,
+ "rev": 9,
  "live": {
   "timing": {
-   "impactMs": 1750
+   "budget": 5.0,
+   "impactMs": 3000,
+   "contact": {
+    "step": "land"
+   }
   },
   "effects": [],
   "body": {
    "motion": "give"
-  }
- },
- "draft": {
+  },
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "tom_pmu_reach",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.9787,
+     "action": "Standing pose to A: he looks down with a gentle smile and his near hand rises palm up (far hand at his side)."
+    },
+    {
+     "id": "talk",
+     "clip": "tom_pmu_held",
+     "budget": 1.2,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|You've got this!",
+      "sec": 1.0,
+      "hold": 1.2,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.05,
+        0.22
+       ],
+       [
+        0.3,
+        0.48
+       ],
+       [
+        0.56,
+        0.86
+       ]
+      ],
+      "skip": 0,
+      "trim": true
+     },
+     "action": "A held, hand out, mouth moving on the line then closed."
+    },
+    {
+     "id": "hold",
+     "clip": "tom_pmu_reach",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "speed": 1,
+     "cut": {
+      "n": 38,
+      "lo": 0,
+      "hi": 0,
+      "parts": [
+       {
+        "from": 37,
+        "to": 37,
+        "speed": 1,
+        "hold": 24
+       }
+      ]
+     },
+     "action": "A held, hand out, mouth closed, while the sparkle flies."
+    },
+    {
+     "id": "lower",
+     "clip": "tom_pmu_reach",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.7589,
+     "reverse": true,
+     "action": "A to standing: the reach clip played backward, the hand comes down."
+    },
+    {
+     "id": "rest",
+     "clip": "tom_pmu_reach",
+     "budget": 1.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 1,
+     "cut": {
+      "n": 38,
+      "lo": 0,
+      "hi": 0,
+      "parts": [
+       {
+        "from": 0,
+        "to": 0,
+        "speed": 1,
+        "hold": 26
+       }
+      ]
+     },
+     "action": "Standing, until the idle video takes over; the heal number and BACK UP! show."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "late": "land"
+   },
+   "stage": {
+    "anchors": {
+     "palm": [
+      13.8,
+      51
+     ]
+    },
+    "objects": {
+     "tom/sparkle": {
+      "name": "magic sparkle",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.2
+      },
+      "entry": "stage-tom-sparkle",
+      "prompt": "tools/art-library/prompts/stage-tom-sparkle-v1.txt",
+      "words": "One small magic sparkle, a four-pointed twinkling star of soft gold and warm white with three tiny gold dots beside it.",
+      "px": 384
+     }
+    },
+    "steps": [
+     {
+      "at": 0.8,
+      "do": "say",
+      "kind": "pick_me_up"
+     },
+     {
+      "at": 2.0,
+      "id": "fly",
+      "do": "fly",
+      "asset": "tom/sparkle",
+      "from": "palm",
+      "to": "target",
+      "arc": 22,
+      "dur": 1.0
+     },
+     {
+      "at": 3.0,
+      "id": "land",
+      "do": "flash",
+      "dur": 0.15
+     },
+     {
+      "at": 3.0,
+      "do": "hop",
+      "on": "target",
+      "px": 14,
+      "dur": 0.35
+     },
+     {
+      "at": 3.0,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "target",
+      "h": 0.7,
+      "dur": 0.9
+     }
+    ]
+   }
+  },
   "stage": {
+   "only": [
+    "tom"
+   ],
+   "anchors": {
+    "palm": [
+     13.8,
+     51
+    ]
+   },
    "objects": {
     "tom/sparkle": {
      "name": "magic sparkle",
@@ -26,9 +203,17 @@
      "words": "One small magic sparkle, a four-pointed twinkling star of soft gold and warm white with three tiny gold dots beside it.",
      "px": 384
     }
-   }
+   },
+   "steps": [
+    {
+     "at": 2.0,
+     "do": "sfx",
+     "sfx": "charge"
+    }
+   ]
   }
  },
+ "draft": null,
  "finished": null,
  "log": [
   {
@@ -54,6 +239,36 @@
    "at": "2026-12-10T19:50:00-08:00",
    "by": "claude",
    "what": "c-pickmeup1 prep: the painted sparkle's Art Library entry stage-tom-sparkle (draft only; the live move is unchanged)"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T05:00:00Z",
+   "by": "claude",
+   "what": "pmu1d (free): Tom's Pick-Me-Up wired on his keyframe bridge (reach, talk, hold, lower, rest = 5.0 s), plays only for Tom; the sparkle is the approved Art Library picture stage-tom-sparkle."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T05:00:00Z",
+   "by": "claude",
+   "what": "pmu1d (free): Tom's Pick-Me-Up wired on his keyframe bridge (reach, talk, hold, lower, rest = 5.0 s), plays only for Tom; the sparkle is the approved Art Library picture stage-tom-sparkle."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T05:00:00Z",
+   "by": "claude",
+   "what": "pmu1d (free): Tom's Pick-Me-Up wired on his keyframe bridge (reach, talk, hold, lower, rest = 5.0 s), plays only for Tom; the sparkle is the approved Art Library picture stage-tom-sparkle."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T05:00:00Z",
+   "by": "claude",
+   "what": "pmu1d (free): Tom's Pick-Me-Up wired on his keyframe bridge (reach, talk, hold, lower, rest = 5.0 s), plays only for Tom; the sparkle is the approved Art Library picture stage-tom-sparkle."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T05:00:00Z",
+   "by": "claude",
+   "what": "pmu1d (free): Tom's Pick-Me-Up wired on his keyframe bridge (reach, talk, hold, lower, rest = 5.0 s), plays only for Tom; the sparkle is the approved Art Library picture stage-tom-sparkle."
   }
  ]
 }

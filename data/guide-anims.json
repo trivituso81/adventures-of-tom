@@ -1709,7 +1709,7 @@
    "kind": "state",
    "name": "Victory",
    "state": "victory",
-   "clip": null,
+   "clip": "tom_victory",
    "video": false,
    "newClip": "tom_victory",
    "route": "wan",
