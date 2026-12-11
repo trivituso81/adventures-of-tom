@@ -30083,7 +30083,7 @@
    "title": "Hip-Hop Isolation Pop: spend $0.29 on 4 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet in chat (claude/studio/hip-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/hip-A.png, hip-B.png, hip-C.png, hip-Copen.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each, 0.92 s): 4 bridges $0.0736 each = $0.2944 (worst case $0.5184 if billed on delivered length). Flags: hip-A is a mild pop (slight knee bend, fists out at hip height); bridge 3 is the stomp and must stay on her spot, and if the model steps forward or breaks it Claude stops with no second seed; bridge 4 plays slower than its clip (0.77x). The performer idle still (gpf-idle.png) is the standing frame of bridges 1 and 4. Nothing is spent until you tap Go. Claude's card c-hipkf2 waits on this card. Plan: claude/studio/hip-bridges.json.",
@@ -30104,14 +30104,20 @@
     {
      "d": "2026-12-11",
      "t": "Made by hipkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat: Tom (12-11 11:08) pasted the run prompt \"continue from Tom's Go on t-hipbridge-go ... Run the four bridges once each\"."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Go (via the pasted c-hipkf2 run prompt, 12-11 11:08): run the four bridges once each, up to $0.52"
   },
   {
    "id": "c-hipkf2",
    "tag": "hipkf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Hip-Hop Isolation Pop bridges",
@@ -30119,8 +30125,8 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: running the four bridges of Hip-Hop Isolation Pop once each (seed 1, no retry) after Tom's paste of the run prompt at 12-11 11:08; raw clips go to Tom before any Bria quote.",
-   "after": "nothing for Tom: end",
+   "next": "Shipped as hipkf2: four raw bridges made once each ($0.28 booked, $0.2944 list). Waits on t-hipbridge-qa (Tom's look); then c-hipkf3 mattes and wires.",
+   "after": "t-hipbridge-qa",
    "prompt": {
     "what": "Takes Grace's Hip-Hop Isolation Pop (hip, Skill 2) from the priced bridges to the made raw bridges, after Tom's Go.",
     "before": [
@@ -30138,8 +30144,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 11:08) pasted the run prompt for the four bridges (quote $0.2944, worst case $0.5184, up to $0.52). The Go tap on t-hipbridge-go was not recorded on the card yet, so his paste is taken as the Go. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf2: four bridges once each, $0.28 booked, raw clips sent in the chat. Bridge 3 kept the stomp on her spot (no step, no turn to the camera, far foot lifted, no extra limb). Waits on t-hipbridge-qa."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-note-rst-watch-move",
@@ -30730,6 +30741,68 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-hipbridge-qa",
+   "title": "Hip-Hop Isolation Pop: look at 4 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the four Hip-Hop Isolation Pop bridges once each ($0.28 booked, $0.2944 list) and sent them in the chat (hip-bridge1-stand-A-t1.mp4, hip-bridge2-A-B-t1.mp4, hip-bridge3-B-C-t1.mp4, hip-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/hip-bridge-<n>-t1-sheet.jpg). All are 768x1344, 22 pictures. Bridge 3 (the stomp) passed the stop checks: she stays on her spot, faces the same way, the far foot is the one lifted, no extra limb. Not asked for: she hops (both feet up to 31 px of 1344 for about 0.15 s) before the stomp lands at 0.42 s of the 0.92 s clip; bridge 4 adds an arm flourish; eyes close mid-motion on all four. Bria v3 matte quote, not run: about $0.25 (four video mattes about $0.18, four stills about $0.07). A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-hipkf3 waits on this card.",
+   "choices": [
+    "Bridges OK: matte all four, up to $0.25 (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude mattes the four bridges and four stills at the full frame, bakes them and wires Hip-Hop Isolation Pop into Battle 3 for free, then plays it.",
+    "Claude retries that bridge only, once, with your change, and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-hipkf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf2."
+    }
+   ]
+  },
+  {
+   "id": "c-hipkf3",
+   "tag": "hipkf3",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Hip-Hop Isolation Pop (hip) matte, bake and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "waiting_on": "tom",
+   "next": "Waits on t-hipbridge-qa (Tom's look at the four raw bridges and Go on the matte number).",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Takes Grace's Hip-Hop Isolation Pop (hip, Skill 2) from the QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
+    "before": [
+     "Answer t-hipbridge-qa (look at the four raw bridges and give Go on the matte number)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow the fse and jhc plans, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/hip-bridges-plan.md (section Run 1 result) and claude/studio/hip-bridges.json, then claude/studio/fse-bridges-plan.md and claude/studio/jhc-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-hipbridge-qa answer. Your first push is the commit board: start c-hipkf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed with bria/video/background-removal/v3 ($0.05 a second) at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add hip_hop_isolation_pop ..., retry one bridge once only if his note says so. Wire the move from the timeline in hip-bridges.json and the bake plan table of hip-bridges-plan.md: Pop at 0.6 s, Wave at 1.3 s, STOMP landing at the frame where the far foot lands (bridge 3 frame 10, about 1.9 s at 1.07x) with the ground shake and the Ruckus and Defense pills drawn by the game, hold hip-C to 3.8 s, bridge 4 to 5.0 s, mouth swap hip-C / hip-Copen on the word STOMP, line Pop! Wave! STOMP! in data/lines.js with its say step. Do not record the Ivy voice. Then run the move test and the recording at 951x648. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf2. Waits on t-hipbridge-qa."
+    }
+   ]
   }
  ],
  "sessions": [
