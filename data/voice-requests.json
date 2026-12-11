@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|grace|Five, six, seven, EIGHT!",
-   "voice_id": "JVVJ6VsnUPJAdfGmEBGP",
-   "fallback_ids": [],
-   "text": "[very very fast] Five, six, seven, [emphasized] EEEIGHT!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[very very fast] Five, six, seven, [emphasized] EEEIGHT!",
-   "at": 1797025893394,
-   "rid": "r1797025893394-4pc"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
