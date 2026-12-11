@@ -22343,6 +22343,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf1a: Rose's Giant Bubble-Gum POP! keyframes prepped and four bridges priced, nothing spent"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf1b: Rose's gbp-B background speckle snapped to grey (free, nothing spent)"
     }
    ],
    "chat": {
@@ -27838,8 +27842,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "e77796efdddcbed12f48489a3c50f186a3ea1312",
- "synced_at": "2026-12-11T05:47:20+00:00",
+ "synced": "f0a38dfde3ec5a1599e39bc69608406fba00b950",
+ "synced_at": "2026-12-11T05:50:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
