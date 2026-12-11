@@ -1,3 +1,6 @@
+## pdwsign1 (2026-12-10): Proofing-Drawer Warmth signed off
+
+Cards t-pdwwatch (done) and c-polishloop7. Tom (12-10 17:08): "All good on Proofing-Drawer Warmth ... total spend locked at $0.48." Board and ledger only; no game file changed.
 ## gracebrief1 (2026-12-10): Grace's keyframe brief for all 18 battle moves, and her grey anchor picture
 
 Card c-gracebrief1; new Tom card t-keyframes-grace, new Claude card c-gracekf1. Tom (12-10 16:53): a complete brief, modeled on the Gamer Geek and Star Baker brief, so Gemini can make every Grace keyframe and prop one move at a time, plus her base standing anchor on #808080. No game file changed, so the full test was not needed. Nothing spent.

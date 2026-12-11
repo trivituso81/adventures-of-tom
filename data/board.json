@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked. Update (kfttsx2): the two Three-Tier Showstopper bridges were run once each ($0.26 booked); the next step is Tom's decision on t-ttsbridge-look, then a Bria matte of both (about $0.26).",
+      "next": "Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked. Update (kfttsx2): the two Three-Tier Showstopper bridges were run once each ($0.26 booked); the next step is Tom's decision on t-ttsbridge-look, then a Bria matte of both (about $0.26). Update (pdwfix2): Proofing-Drawer Warmth is complete and signed off by Tom (12-10 17:08), spend $0.48, no further work. Ledger row: signed off.",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20423,6 +20423,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 17:03): pdwfix1 accepted (step-out, dough, steam). Build pdwfix2: solid drawer cut-outs (exterior flood fill) and the cabinet fades in place so it never drags over Grace. Test passes, r3 recorded, $0.00."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 17:08): Proofing-Drawer Warmth signed off (pdwfix2 / a476d62), spend locked at $0.48, no further work or spend on it."
         }
       ],
       "prompt": {
@@ -27711,11 +27715,11 @@
     {
       "id": "t-pdwwatch",
       "lane": "tom",
-      "col": "up",
+      "col": "done",
       "theme": "Battle Animations",
       "ask": "animations",
       "title": "Proofing-Drawer Warmth: watch the combat clip",
-      "next": "Claude card c-polishloop7 (Star Baker) waits on this. Open BATTLE LAB > SOLO > Tom > REEL (or ADMIN > BATTLE GUIDE > Animations > Proofing-Drawer Warmth) and watch the 5 second move against the big monster and against three small ones: the drawer slides in and his hooked hand meets its handle, one tug springs it open, dough rises and the warm steam rolls over the monster, \"Don't rush the rise.\" lands on the steam at 1.9 s, then he settles back to standing. Tap All good, or Something is wrong and say what you saw. The separate critique round and any fix are Claude work on c-polishloop7.",
+      "next": "Done: Tom signed off Proofing-Drawer Warmth on 12-10 17:08 (build pdwfix2, spend locked at $0.48).",
       "blocks": [
         "c-polishloop7"
       ],
@@ -27734,8 +27738,13 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 17:03): still held. Build pdwfix2: drawer props re-cut solid, cabinet fades in place at 4.0 to 4.3 s, Tom walks back from 4.3 s. Recording r3 attached in the chat."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 17:08): \"All good on Proofing-Drawer Warmth ... Mark t-pdwwatch approved/done ... total spend locked at $0.48.\" The brief empty-handed cross past Grace is accepted as is."
         }
-      ]
+      ],
+      "answer": "All good"
     },
     {
       "id": "t-ttsbridge-go",
