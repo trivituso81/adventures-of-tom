@@ -29939,7 +29939,7 @@
    "id": "c-rosekf12",
    "tag": "rosekf12",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -29981,9 +29981,14 @@
     {
      "d": "2026-12-11",
      "t": "rosekf12: ran bst bridges 1 to 3 once each (minimax/h3-max, 768P, seed 1, expansion off, locked first and last pictures), $0.2208 list, ledger $0.21 of the $0.40 cap. Raw clips and strips on main; B1, B2, B3 all work with the flags in next. No retry, no Bria, no voice. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf12: Rose's Backup-Lamby Snuggle Tuck three bridges made once each, $0.2208, waiting on Tom's look"
     }
    ],
-   "after": "t-bst-bridges-qa"
+   "after": "t-bst-bridges-qa",
+   "done": "2026-12-11"
   },
   {
    "id": "t-bst-bridges-go",
@@ -34470,8 +34475,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "d8430501ce176be57d97166b38103d8df314c6ab",
- "synced_at": "2026-12-11T19:05:52+00:00",
+ "synced": "5a98ba2ffb94f16761e7be2eabd6f17fd217ceab",
+ "synced_at": "2026-12-11T19:07:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
