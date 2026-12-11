@@ -22558,7 +22558,7 @@
    "id": "c-tnbbrief1",
    "tag": "tnbbrief1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "TNB keyframe brief and his grey anchor",
@@ -22588,13 +22588,18 @@
     {
      "d": "2026-12-10",
      "t": "Shipped tnbbrief1: brief and anchor on main; none of his 18 moves is kept (his own videos are standard poses only); the old art-factory drafts for Center the Bowl and the Planter and the code-drawn amphora, SUV and train are retired by the set. Decided: no Vibe outfits, his near hand is the ear-side hand (his near ear shows, nothing on his wrists), the test tile, phone and TAP card come from pockets, the Longboarder rides in by a slide of his riding keyframe. grace_anchor.py now trims a 730-wide video to its middle 720 (his videos only; Grace's and Deedee's anchors reproduce byte for byte). New cards t-keyframes-tnb and c-tnbkf1."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as tnbbrief1: TNB's keyframe brief for all 18 battle moves, and his grey anchor picture"
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"Make TNB's keyframe brief, the same way the Grace, Rose and Deedee ones were made\""
    },
-   "after": "t-keyframes-tnb"
+   "after": "t-keyframes-tnb",
+   "done": "2026-12-10"
   },
   {
    "id": "t-keyframes-tnb",
@@ -27224,8 +27229,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "a5d841fe9c16a8d162a118aa4acd23be58d4f071",
- "synced_at": "2026-12-11T04:57:02+00:00",
+ "synced": "3188758a904c0a08051c1ea21697e251521daa86",
+ "synced_at": "2026-12-11T04:58:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
