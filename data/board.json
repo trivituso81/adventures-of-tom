@@ -30090,18 +30090,6 @@
    "cards": [
     "c-movebench-7"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDBRG7sKzYyzp5eNpp",
-   "title": "Move Workbench 6: save, finished and progress",
-   "first": "2026-11-27T09:23:58Z",
-   "last": "2026-11-27T09:57:31Z",
-   "tags": [
-    "movebench6"
-   ],
-   "cards": [
-    "c-movebench-6"
-   ]
   }
  ],
  "seen": {
@@ -30263,8 +30251,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "16b9a6c94e6ee1ec31e56f6c4da9a9da6e981328",
- "synced_at": "2026-12-11T09:52:46+00:00",
+ "synced": "a24e3f1d28185e9c779712fa16fc403ba7db0841",
+ "synced_at": "2026-12-11T10:02:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
