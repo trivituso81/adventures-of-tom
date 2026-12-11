@@ -25314,12 +25314,12 @@
    "id": "c-stdanim2",
    "tag": "stdanim2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose Cozy: 15 raw H3 Max clips made and checked (art/raw/clips/std-rosecozy-*-t1.mp4, review in claude/studio/std-rosecozy-clips-review.md), $2.064 spent, no Bria. Waits on Tom's call on t-stdanim-rosecozy-matte: matte the 15 ($3.61), or name the clips to remake. Then matte, bake into rose_cozy_std_* clips like stdanim2c, wire, test.",
+   "next": "Waits on t-fal-topup-rosecozy (fal credits). Then: Bria on all 15 raw Rose Cozy clips (cap $4.50, std_rose_cozy), look at ko1 and levelup edges, bake and trim to the standard timing table, wire rose_cozy_std_* without touching Rose Candy, verify at 951 x 648, ship stdanim3d.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25396,9 +25396,14 @@
     {
      "d": "2026-12-11",
      "t": "Tom (09:23): t-stdanim-rosecozy-matte is GO for all 15 Rose Cozy standard clips (cap $4.50, logged under std_rose_cozy): Bria on the 15 raw clips from stdanim3c (ab1d280), confirm clean edges and the darker grey frames in ko1 and levelup gone, report exact spend; bake and trim H3 overruns to the standard timing table like Rose Candy; wire into Battle 3 without touching Rose Candy's assets, verify, update the board, push. Started by this conversation. No session link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ended without shipping: the first Bria submission (ko1 and levelup test pair) was rejected with balance_exhausted, the fal account has no credits. Nothing was charged and nothing was submitted ($0.00 on std_rose_cozy). Waits on Tom's card t-fal-topup-rosecozy. Next: matte all 15 within the $4.50 cap, bake, wire, verify."
     }
    ],
-   "after": "t-stdanim-rosecozy-matte"
+   "after": "t-stdanim-rosecozy-matte",
+   "waiting_on": "tom"
   },
   {
    "id": "t-lwh-qa2",
@@ -27811,6 +27816,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-fal-topup-rosecozy",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "thread": "std-shared",
+   "ask": "setup",
+   "title": "Add fal credits so Rose Cozy's 15 clips can be matted",
+   "next": "Open https://fal.ai/connect/credits, add at least $5 to the account named Tom Rivituso, then tap Done on this card. That lets c-stdanim2 matte all 15 Rose Cozy clips (capped at $4.50).",
+   "blocks": [
+    "c-stdanim2"
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-stdanim2: fal returned balance_exhausted on the first Bria submission; nothing was charged."
+    }
+   ],
+   "changed": "2026-12-11",
+   "created": "2026-12-11"
   }
  ],
  "sessions": [
