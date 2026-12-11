@@ -7,7 +7,7 @@
  "slot": "skill-3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "DRAFT 12-11 (rosekf14). Keyframes and props prepped on the cozy anchor, piccheck PASS. Two bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "status": "RUN 12-11 (rosekf14b). Both bridges made once each, seed 1, no retry. Raw clips on main for Tom's visual QA. No Bria, no voice, no wiring.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -29,7 +29,7 @@
   "log_each_with": "python3 tools/polish/spend.py add lamby_floor_is_lava 0.0736 \"bridge filN\" --endpoint minimax/h3-max/image-to-video --n 1",
   "ledger_trap": "claude/studio/fal-spend.json id the_floor_is_lava is NERDS TOSS (nts, $0.35). This move is lamby_floor_is_lava, $0.00 so far."
  },
- "spent_usd": 0.0,
+ "spent_usd": 0.1472,
  "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
  "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, the same anchor as the Cozy standard states and bst.",
  "keyframes": {
@@ -84,9 +84,9 @@
     "words": 165
    },
    "plays": "Lamby comes out from behind her back to her chest as the pointing arm swings out and down at the floor (0.0 to 0.5 s). Held fil-A, with fil-Aopen swapped in for the line (0.5 s for 2.0 s), 0.5 to 2.6 s. FREE: the same clip played backward is 6.4 to 7.0 s (Lamby goes behind her back, the arm comes down).",
-   "request_id": null,
-   "fal_url": null,
-   "frames_seen": null
+   "request_id": "01a2668c-4521-7ad3-96a2-7857d5101f8a",
+   "fal_url": "https://v3b.fal.media/files/b/0ab607b0/07NGBtPc1vzQHgq_OKkgG_minimax-h3.mp4",
+   "frames_seen": "22 frames, 768x1344, 24 fps (0.917 s); see claude/studio/fil-bridges-run1.md"
   },
   {
    "name": "fil2-A-B",
@@ -116,9 +116,9 @@
     "words": 167
    },
    "plays": "She crouches and hops straight up, landing on her toes with both feet together (2.6 to 3.0 s; the game sets her onto the cushion at the landing, 3.0 s). Held fil-B 3.0 to 5.2 s. FREE: the same clip played backward is 5.2 to 5.6 s (she hops back down into the pointing pose; the game sets her back on the grass); then bridge 1 backward 6.4 to 7.0 s.",
-   "request_id": null,
-   "fal_url": null,
-   "frames_seen": null
+   "request_id": "01a2668c-4520-7cd1-b6d8-7cf148d770d7",
+   "fal_url": "https://v3b.fal.media/files/b/0ab607b0/QX75Psz_h61Q8ak6KSYbg_minimax-h3.mp4",
+   "frames_seen": "22 frames, 768x1344, 24 fps (0.917 s); see claude/studio/fil-bridges-run1.md"
   }
  ],
  "after_bridges": {

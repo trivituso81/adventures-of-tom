@@ -30617,15 +30617,15 @@
    "id": "c-rosekf14",
    "tag": "rosekf14",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose: prep fil keyframes, quote the bridges",
+   "title": "Rose fil: run the two bridges once, show the raw clips",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Prep done (rosekf14a): six pictures on main (fil-A, fil-Aopen, fil-B, cushion, lava, lava splash), piccheck PASS on the three Rose frames, two bridges quoted at $0.1472 (fal estimate, exact, before Bria), nothing spent. Waits on t-fil-bridges-go (Tom's GO). Then: run the two bridges once each, show the raw frames, stop for his look; no Bria until he passes them. Log: claude/studio/fil-keyframes-prep.md, plan: claude/studio/fil-bridges.json.",
+   "next": "Two bridges made once each (rosekf14, $0.1472 list, ledger $0.14 of the $0.15 cap): raw clips art/raw/clips/fil-bridge1-stand-A-t1.mp4 and fil-bridge2-A-B-t1.mp4, strips claude/studio/fil-bridge1-t1-strip.jpg and fil-bridge2-t1-strip.jpg, notes claude/studio/fil-bridges-run1.md. Both work and end on the locked pictures (outline overlap 0.96). Flags: closed eyes 6 frames in B1 and 5 in B2; B1 feet centre slides about 12 px mid-clip; B2 is still moving on its last picture and is in the air about 10 frames. No Bria, retry or voice. Waits on Tom's look (t-fil-bridges-qa).",
    "chat": {
     "url": "",
     "opening": "\"Keyframes and props for Rose Lamby Lover Skill 3: The Floor Is Lava! (fil, move id lamby_floor_is_lava, 7.0 s) are attached as raw Gemini exports.\""
@@ -30651,9 +30651,18 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf14a: Rose's The Floor Is Lava! keyframes and props prepped, two bridges quoted at $0.1472, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom GO on t-fil-bridges-go: $0.15 cap, six file mappings confirmed, keep fil-B and the fil-Aopen mouth composite as they are, run each bridge once, deliver the raw clips for visual QA, stop before Bria or any retry. Started: this conversation claimed the card. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf14: ran fil bridges 1 and 2 once each (minimax/h3-max, 768P, seed 1, expansion off, locked first and last pictures), $0.1472 list, ledger $0.14 of the $0.15 cap. Raw clips and strips on main; both work with the flags in next. No retry, no Bria, no voice. Chat link not in context, url left blank."
     }
    ],
-   "after": "t-fil-bridges-go"
+   "after": "t-fil-bridges-qa",
+   "done": "2026-12-11"
   },
   {
    "id": "t-fsewatch",
@@ -30781,7 +30790,7 @@
   {
    "id": "t-fil-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -30804,8 +30813,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf14a (card c-rosekf14)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO with a $0.15 cap; all six file mappings confirmed, fil-B and the fil-Aopen mouth composite kept as they are. Run by rosekf14."
     }
-   ]
+   ],
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom: \"GO on t-fil-bridges-go with a $0.15 cap. Confirmations: All 6 file mappings (fil-A, fil-Aopen, fil-B, fil-prop-cushion, fil-prop-lava, fil-prop-lavasplash) are correct. Keep fil-B.png and the fil-Aopen.png mouth composite as-is with no redraws. Run Bridge 1 (standing -> fil-A) and Bridge 2 (fil-A -> fil-B) once each ... Log exact spend, deliver both raw bridge videos for visual QA, and STOP before running Bria matting or any retries.\"",
+   "done": "2026-12-11"
   },
   {
    "id": "c-hipkf2b",
@@ -31025,6 +31041,71 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-fil-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "The Floor Is Lava!: look at 2 raw bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf15"
+   ],
+   "next": "Claude made the two Floor Is Lava bridges once each ($0.1472 list, $0.14 in the ledger, under your $0.15 cap) and sent both clips in chat (art/raw/clips/fil-bridge1-stand-A-t1.mp4 and fil-bridge2-A-B-t1.mp4; frames in claude/studio/fil-bridge1-t1-strip.jpg and fil-bridge2-t1-strip.jpg). Both 768x1344, 22 pictures. B1: her hands go behind her back, Lamby comes out to her chest, she points at the floor; eyes closed for 6 frames, her feet slide about 12 px sideways mid-clip and come back. B2: crouch, then a hop with both feet off the floor for about 10 frames, lands with Lamby at her chest; eyes closed for 5 frames, and it is still moving on its last picture. Nothing more is spent. A retry of one bridge is $0.0736; the Bria matte for the two clips is about $0.09 plus the stills, quoted again before anything is paid. Claude's card c-rosekf15 waits on this card.",
+   "choices": [
+    "Bridges OK as they are: quote the matte (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude quotes the Bria v3 matte first, then stops for your GO before matting, baking or wiring.",
+    "Claude changes only what your note names and retries that bridge once, then shows you the frames.",
+    "Claude reads your note and changes that bridge only."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf14 (card c-rosekf14)."
+    }
+   ]
+  },
+  {
+   "id": "c-rosekf15",
+   "tag": "rosekf15",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose fil: quote the Bria matte (after Tom's QA)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on Tom's look at the two raw bridges (t-fil-bridges-qa). Then: quote the Bria v3 matte for the two bridges, the three Rose stills and the three props, write claude/studio/fil-matte-quote.md, add Tom's GO card, and stop. Nothing is paid by this card.",
+   "chat": {
+    "url": "",
+    "opening": "created by c-rosekf14"
+   },
+   "prompt": {
+    "what": "Quotes the Bria matte for Rose's Floor Is Lava bridges, stills and props after Tom's QA, and stops for his GO.",
+    "before": [
+     "Answer the card t-fil-bridges-qa on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/fil-bridges-run1.md and the bst matte quote is the precedent, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-fil-bridges-qa (Tom's answer and note) and card c-rosekf15 in data/board.json, then claude/studio/fil-bridges-run1.md, fil-bridges.json and fil-keyframes-prep.md, and claude/studio/bst-matte-quote.md as the precedent for the layout of a quote. Your first push is the commit board: start c-rosekf15. If Tom's answer is a retry or something else is off, follow his note and stop; otherwise quote only, spending nothing: the Bria v3 video matte (bria/video/background-removal/v3, $0.05 a second) for the two clips art/raw/clips/fil-bridge1-stand-A-t1.mp4 and fil-bridge2-A-B-t1.mp4, and fal-ai/bria/background/remove for the stills fil-A, fil-Aopen, fil-B and the props fil-prop-cushion, fil-prop-lava, fil-prop-lavasplash in art/raw/keyframes/rose-lamby-lover/. Use mcp Fal_ai estimate_cost for each price, say which stills the move really needs matted, measure where each clip stops moving (B1 is still from about frame 18, B2 never holds) and decide any trim from the frames, and put a cap on the quote. Write claude/studio/fil-matte-quote.md, add Tom's GO card (t-fil-matte-go, ask decide, the first choice is the GO and ends (Recommended)) and the next Claude card c-rosekf16 (matte once each, bake, wire Rose's third Lamby Lover skill, record) with its full prompt, then ship. Pay nothing, run no matte, no retry, no second seed, no voice: the line The floor is LAVA! Get on a cushion! is already in data/lines.js and is not baked or generated. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-rosekf14 as the follow-on to Tom's bridge QA."
+    }
+   ]
   }
  ],
  "sessions": [

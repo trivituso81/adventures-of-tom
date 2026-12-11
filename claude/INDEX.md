@@ -1297,10 +1297,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-11 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-11 |
 | studio/fal-spend.json | { | 2026-12-11 |
-| studio/fil-bridges.json | { |  |
-| studio/fil-keyframes-prep.md | fil keyframes prep (Rose, Lamby Lover Skill 3, The Floor Is Lava!, 7.0 s) |  |
-| studio/fil-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
-| studio/fil-mouth-zoom.jpg | ���� JFIF      �� C  |  |
+| studio/fil-bridge1-t1-strip.jpg | ���� JFIF      �� C  |  |
+| studio/fil-bridge2-t1-strip.jpg | ���� JFIF      �� C  |  |
+| studio/fil-bridges-run1.md | fil bridges, run 1 (2026-12-11, card c-rosekf14) | 2026-12-11 |
+| studio/fil-bridges.json | { | 2026-12-11 |
+| studio/fil-keyframes-prep.md | fil keyframes prep (Rose, Lamby Lover Skill 3, The Floor Is Lava!, 7.0 s) | 2026-12-11 |
+| studio/fil-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/fil-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-3-B-C-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1339,6 +1342,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/hip-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/hip-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/hip-bridge-3-B-C-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/hip-bridge-4-C-stand-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/hip-bridges-plan.md | Hip-Hop Isolation Pop: bridges, quote and run 1 (hipkf1, hipkf2, 2026-12-11) | 2026-12-11 |
 | studio/hip-bridges.json | { | 2026-12-11 |
 | studio/hip-keyframes-prep.json | { | 2026-12-11 |
 | studio/hip-keyframes-prep.md | Hip-Hop Isolation Pop keyframes: prep record (hipkf1, 2026-12-11) | 2026-12-11 |
