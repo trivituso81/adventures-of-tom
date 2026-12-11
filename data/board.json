@@ -29295,6 +29295,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-smokered1",
+   "tag": "smokered1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "thread": "std-shared",
+   "title": "Fix: smoke red on main (night budget, learnup_test)",
+   "next": "Move one test row out of night group g2 (182 of 180 minutes), and point learnup_test at the Skill that opens at Rank 2 (skills[2], not skills[1]). Tools only, no game change.",
+   "after": "nothing for Tom: end",
+   "auto": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made after Tom asked for a full smoke run on main (07bf321): smoke fails on night manifest g2 at 182 of 180 minutes (rows added by other sessions; not Rose Cozy), and learnup_test fails because it reads Grace's Skill at skills[1] while Rank 2 opens skills[2] (the game is right, the test is stale)."
+    }
+   ],
+   "prompt": {
+    "what": "Makes the full smoke test green again on main: one night-test row moved, one stale test corrected.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium (two small test-file edits)",
+    "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder. Read card c-smokered1 in data/board.json. Your first push is the commit board: start c-smokered1.\n\nFull smoke (python3 tools/smoke.py) is red on main for two reasons unrelated to any one build. Fix both with the smallest change, and touch no Rose Cozy clip and spend no fal credit.\n1. tools/night/tests.json: group g2 declares 182 minutes, over the 180 budget. Move ONE row of 1 to 2 minutes (a movebench_*_test row) from g2 to g7 (120 minutes declared, room left), or the group that has the most room. Keep the id and cmd unchanged. Run python3 tools/night/manifest_check.py if it exists (smoke prints 'night manifest FAIL').\n2. tools/learnup_test.py line 35: the test names Grace's new Rank 2 Skill as B3_SKILLS[V.skills[1]], but data/b3-rules.js rankUnlock is {s1:1,s2:1,s3:2,...}, so Rank 2 opens skills[2] (Crunchy Sugar-Cube Pop), which is what the game announces. The game is right and the test is stale. Change the index to the skill whose slot opens at rankVp[1]'s Rank (rankUnlock s3, skills[2]); better, derive it from B3_RULES.rankUnlock so it cannot go stale again. Run python3 tools/learnup_test.py until it prints no FAIL.\n\nThis push touches only tools/, so the full smoke test is the check: run python3 tools/smoke.py and push only on green. Write the build heading in docs/CHANGES.md first, then python3 tools/ship.py smokered1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
