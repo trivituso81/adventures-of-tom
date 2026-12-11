@@ -34,7 +34,7 @@ TAN, WHITE = '#ffa53a', '#fff3e0'
 if PROP:
     burst = [{'at': FULL, 'do': 'pop', 'asset': CRUNCH, 'on': 'fist', 'hold': 0.35, 'scale': 0.55},
              {'id': 'chunks', 'at': FULL, 'do': 'fly', 'asset': CRUNCH, 'from': 'fist', 'to': 'target', 'arc': 10, 'spin': 1, 'dur': CONTACT - FULL, 'scale': 0.3},
-             {'at': FULL + 0.02, 'do': 'fly', 'asset': CRUNCH, 'from': 'fist', 'to': 'target', 'arc': -14, 'spin': -1, 'dur': CONTACT - FULL - 0.02, 'scale': 0.22, 'dy': -18},
+             {'at': FULL + 0.02, 'do': 'fly', 'asset': CRUNCH, 'from': 'fist', 'to': 'target', 'arc': 14, 'spin': -1, 'dur': CONTACT - FULL - 0.02, 'scale': 0.22, 'dy': -18},
              {'at': CONTACT, 'do': 'pop', 'asset': CRUNCH, 'on': 'target', 'hold': 0.5, 'scale': 1.25}]
 else:   # STANDIN until Tom's csp-prop-crunch.png is baked: painted bursts, no chunks
     burst = [{'at': FULL, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'fist', 'h': 0.3, 'dur': 0.35, 'tint': '#ffb04a'},

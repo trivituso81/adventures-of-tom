@@ -23592,12 +23592,12 @@
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
-   "next": "gracekf3c in progress (12-10 22:2x): csp-prop-crunch arrived as the first message attachment. Prepping it (720x1280, grey snap, piccheck, Bria only if the dust fringes), baking, wiring, recording r3, critic. Do not purge grace_cubepop until Tom signs off.",
+   "next": "gracekf3c shipped (12-10 22:4x): Tom's csp-prop-crunch is installed (Bria still cut-out $0.02, move total $0.49); both bursts are his picture and two sugar chunks fly fist to monster over 0.15 s; r3 recorded in both fights and scored by a fresh critic (L1 to L13: 6 5 4 0 5 6 3 3 7 5 7 6 7, STOP by the stop-loss). Waits for Tom's sign-off or notes on t-cspsignoff-r3 (films in claude/studio/csp-critic/). grace_cubepop is NOT purged until he signs off. Details: claude/studio/csp-bridges-plan.md 'Prop installed, round 3 and critic'.",
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for: Clearing up the earlier attachment mix-up: the previous session accidentally received the old csp.zip"
    },
-   "after": "t-cspprop",
+   "after": "t-cspsignoff-r3",
    "history": [
     {
      "d": "2026-12-10",
@@ -23626,17 +23626,26 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card (board: start c-gracekf3). Tom 22:23: csp-prop-crunch is attached to the first message and approved repo access. No session link in context, so chat.url stays blank."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf3c: Tom's csp-prop-crunch (arrived as an image on the first message) prepped free; one Bria still cut-out for the dust fringe ($0.02, move total $0.49); baked with --bg alpha, wired (bursts are the prop, two chunks fly fist to monster over 0.15 s; one schema fix, arc 14), studiomove_test passes; r3 recorded at 951x648 in both fights; fresh critic scored lowest 0 (L4 not judged), next lowest 3 (L7, L8), STOP by the stop-loss. Not purged: grace_cubepop waits for Tom's sign-off."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf3c: Crunchy Sugar-Cube Pop's crunch burst picture installed, sugar chunks fly, round 3 scored"
     }
    ],
    "prompt": {
-    "what": "Installs Tom's crunch burst picture into Crunchy Sugar-Cube Pop (the bursts and the sugar-crystal chunks switch on), records r3 in both fights, runs the separate critic and sends both clips to Tom for sign-off.",
+    "what": "Applies Tom's answer on t-cspsignoff-r3 to Crunchy Sugar-Cube Pop: on sign-off it locks the move and purges the old grace_cubepop clip; on notes it makes the smallest free change for each note and records again.",
     "before": [
-     "Start a NEW chat in this Project (attachments after the first message did not reach the last session).",
-     "Attach csp-prop-crunch.zip to that first message, with the prompt below."
+     "Watch claude/studio/csp-critic/r3-big.mp4 and r3-trio.mp4 (they were sent in the chat), or BATTLE LAB > SOLO > Grace > Crunchy Sugar-Cube Pop.",
+     "Open the card t-cspsignoff-r3 on the board and tap one answer (sign off, or notes with what to change).",
+     "Start a new chat in this Project and paste the prompt below."
     ],
-    "model": "Claude Sonnet 5.5 (row B: the bake and wire scripts are written; checks catch mistakes)",
-    "effort": "medium (the steps are known)",
-    "text": "csp-prop-crunch.zip is attached (Grace, Crunchy Sugar-Cube Pop, card c-gracekf3). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/csp-bridges-plan.md (last two sections). Your first push is the commit board: start c-gracekf3. Unzip into a new empty folder, resize csp-prop-crunch to 720 x 1280 PNG (box filter), snap border-connected grey within 14 levels of #808080 to exactly #808080, run python3 tools/polish/piccheck.py on it, look at it on magenta: if the grey key leaves grey fringe on the soft sugar dust, run one Bria still cut-out (fal-ai/bria/background/remove, about $0.02; Tom pre-approved it within the move's $0.24 matte cap, $0.04 is left) and log it with python3 tools/polish/spend.py add crunchy_sugar_cube_pop. Save it as art/raw/keyframes/grace-squishy-collector/csp-prop-crunch.png (if Bria was used, bake from the cut-out with --bg alpha instead of flatkey in tools/clip-bake/csp_bake.py). Then python3 -I tools/clip-bake/csp_bake.py /tmp/w, python3 -I tools/polish/csp_wire.py (it switches the bursts to the prop and flies the chunks), python3 -I tools/movebench/bundle.py, add the prop's stage script tag to index.html the way grace/nsp_ball is loaded, python3 -I tools/movebench/studiomove_test.py crunchy_sugar_cube_pop, python3 tools/smoke.py, then python3 -I tools/polish/record.py crunchy_sugar_cube_pop --round 3 --fights big,trio and look at the frames (chunks travel fist to monster over 0.15 s, bigger burst on contact, nothing cut by the edge). Run the separate critic (python3 tools/polish/loop.py packet crunchy_sugar_cube_pop --round 3, a fresh general-purpose agent fills card-filled.json, then loop.py score with --changed). Copy r3-big.mp4 and r3-trio.mp4 and the card into claude/studio/csp-critic/ and send both clips to Tom in the chat for final sign-off. Do not purge grace_cubepop until he signs off. Update the ledger row in claude/animation-studio.md, write a docs/CHANGES.md heading (gracekf3c), then python3 tools/ship.py gracekf3c. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row B: the wiring scripts are written, the purge steps are in CLAUDE.md, tests catch mistakes)",
+    "effort": "medium (the steps are known; each note is a small free change)",
+    "text": "Card c-gracekf3 (Grace, Crunchy Sugar-Cube Pop). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/csp-bridges-plan.md (last two sections) and Tom's answer and note on the Tom card t-cspsignoff-r3 in data/board.json. Your first push is the commit board: start c-gracekf3. If Tom signed off: purge the old grace_cubepop clip completely (the clip file, its script tag in index.html, the code and notes that name it, then grep for the old id and confirm zero references), lock the move in the ledger row of claude/animation-studio.md section 8, and run python3 tools/smoke.py. If Tom sent notes: make the smallest free change for each note in tools/polish/csp_wire.py or tools/clip-bake/csp_bake.py (no new paid picture or clip unless his note asks for one and a priced Tom card says Go), run python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/studiomove_test.py crunchy_sugar_cube_pop, record python3 -I tools/polish/record.py crunchy_sugar_cube_pop --round 4 --fights big,trio, look at the frames, and send both clips to Tom in the chat; do not run the critic again unless he asks. Update the ledger row, write a docs/CHANGES.md heading (gracekf3d), then python3 tools/ship.py gracekf3d. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {
@@ -24491,6 +24500,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-cspsignoff-r3",
+   "title": "Crunchy Sugar-Cube Pop: watch both films, sign off or notes",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Crunchy Sugar-Cube Pop now has your crunch burst picture: both bursts are it, and two small sugar chunks fly from Grace's fist into the monster in about 0.15 s, with a bigger burst and CRUNCH! on contact. Claude sent the two films in the chat (r3-big.mp4, r3-trio.mp4; also claude/studio/csp-critic/ and BATTLE LAB > SOLO > Grace > Crunchy Sugar-Cube Pop). The separate critic scored it low (lowest 0 because it could not judge the line, next lowest 3 for the size of the cube and chunks and for the cube not visibly travelling) and the stop-loss stopped further rounds; some of its timing complaints rest on mislabelled stills (details in claude/studio/csp-bridges-plan.md). Total spent on the move: $0.49. grace_cubepop is not purged until you sign off. Claude's card c-gracekf3 waits on this tap.",
+   "choices": [
+    "Sign off: lock it and purge the old clip (Recommended)",
+    "Notes first: my note says what to change"
+   ],
+   "leads": [
+    "Claude purges grace_cubepop, locks Crunchy Sugar-Cube Pop in the ledger and pushes.",
+    "Nothing is spent. Claude makes the smallest free change for each note, records again and sends you both clips."
+   ],
+   "blocks": [
+    "c-gracekf3"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf3c: Tom asked for both r3 clips to sign off."
+    }
+   ]
   }
  ],
  "sessions": [

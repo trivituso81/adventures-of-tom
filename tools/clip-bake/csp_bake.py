@@ -9,14 +9,14 @@ studio_matte.py maps a talk picture: scaled to 768 wide, centre-cropped to 1344 
   hit      csp2-A-B frame 10 repeated 9 times (375 ms, played at 0.34x so it shows 8 pictures a second): the punch's last picture held 1.1 to 2.2 s (a part's pad stops at 0.5 s)
   held     csp-C cut-out and csp-Copen cut-out (mouth closed, mouth open; two pictures for the lip sync; the open picture takes C's outline). .991 against csp2 frame 0 and csp3 frame 0
   lower    csp3-C-idle 8 to 38   (the cube goes behind her hip, the arms come down, she stands; pictures 0 to 7 are a still C, cut so the put-away moves from 5.4 s (round 1 critic))
-Eyes: the video's own blinks are kept. The crunch burst (grace/csp_crunch) is Tom's csp-prop-crunch.png, baked when it arrives (see PROP).
+Eyes: the video's own blinks are kept. The crunch burst (grace/csp_crunch) is Tom's csp-prop-crunch.png, baked from its Bria cut-out with --bg alpha (see PROP_CUT).
 Usage (repo root): python3 -I tools/clip-bake/csp_bake.py <work dir>"""
 import sys, os, subprocess, glob, shutil
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'grace-squishy-collector'); BR = os.path.join(KF, 'bridges')
-TAG = 'gracekf3a'; MAG = np.array([255, 0, 255])
+TAG = 'gracekf3c'; MAG = np.array([255, 0, 255])
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def decode(work, name):
@@ -42,7 +42,8 @@ def bake(out, part, cid, stand, what):
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_clip.py'), f'{out}/{part}/k%04d.png', cid, 'grace', '--first', '0', '--last', str(n - 1), '--step', '1', '--fps', '24',
                     '--kind', 'state', '--fig-rows', '90', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/csp_bake.py; Tom's keyframes, Bria cut-outs)"], check=True, cwd=ROOT)
 
-PROP = os.path.join(KF, 'csp-prop-crunch.png')
+PROP = os.path.join(KF, 'csp-prop-crunch.png')   # gracekf3c: Tom's picture, 720 x 1280 on #808080 (kept as the source)
+PROP_CUT = os.path.join(BR, 'csp-prop-crunch-cut.png')   # its Bria cut-out ($0.018): the soft sugar dust left grey rays on a flat key, the cut-out keeps them as partial alpha
 
 if __name__ == '__main__':
     work = os.path.abspath(sys.argv[1]); os.makedirs(work, exist_ok=True); out = os.path.join(work, 'csp')
@@ -58,6 +59,6 @@ if __name__ == '__main__':
                             ('held', 'grace_csp_held', "csp-C cut-out and csp-Copen cut-out (mouth closed, mouth open; two pictures for the lip sync)"),
                             ('lower', 'grace_csp_lower', 'csp3-C-idle video frames 8 to 38: the cube goes behind her hip, the arms come down and she stands')):
         bake(out, part, cid, stand, what)
-    if os.path.exists(PROP):
-        subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_stage.py'), PROP, 'grace/csp_crunch', '--kind', 'prop', '--bg', 'flatkey', '--px', '512', '--tag', TAG], check=True, cwd=ROOT)
+    if os.path.exists(PROP_CUT):
+        subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_stage.py'), PROP_CUT, 'grace/csp_crunch', '--kind', 'prop', '--bg', 'alpha', '--px', '512', '--tag', TAG], check=True, cwd=ROOT)
     else: print('csp-prop-crunch.png not in the repo yet: the crunch burst is not baked')

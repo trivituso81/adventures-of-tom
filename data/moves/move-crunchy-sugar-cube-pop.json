@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:crunchy_sugar_cube_pop",
- "rev": 6,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "grace_cubepop",
@@ -117,7 +117,18 @@
       56.5
      ]
     },
-    "objects": {},
+    "objects": {
+     "grace/csp_crunch": {
+      "name": "the crunch burst of tangerine and white sugar crystals",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5
+      },
+      "entry": "stage-grace-csp_crunch",
+      "words": "Tom's csp-prop-crunch.png: a burst of bright tangerine-orange and white sugar crystals and crumbs flying outward"
+     }
+    },
     "steps": [
      {
       "at": 0.75,
@@ -159,21 +170,43 @@
      },
      {
       "at": 1.05,
-      "do": "paint",
-      "fx": "detonation-pops",
+      "do": "pop",
+      "asset": "grace/csp_crunch",
       "on": "fist",
-      "h": 0.3,
-      "dur": 0.35,
-      "tint": "#ffb04a"
+      "hold": 0.35,
+      "scale": 0.55
+     },
+     {
+      "id": "chunks",
+      "at": 1.05,
+      "do": "fly",
+      "asset": "grace/csp_crunch",
+      "from": "fist",
+      "to": "target",
+      "arc": 10,
+      "spin": 1,
+      "dur": 0.1499999999999999,
+      "scale": 0.3
+     },
+     {
+      "at": 1.07,
+      "do": "fly",
+      "asset": "grace/csp_crunch",
+      "from": "fist",
+      "to": "target",
+      "arc": 14,
+      "spin": -1,
+      "dur": 0.12999999999999992,
+      "scale": 0.22,
+      "dy": -18
      },
      {
       "at": 1.2,
-      "do": "paint",
-      "fx": "detonation-pops",
+      "do": "pop",
+      "asset": "grace/csp_crunch",
       "on": "target",
-      "h": 0.7,
-      "dur": 0.45,
-      "tint": "#ffa53a"
+      "hold": 0.5,
+      "scale": 1.25
      },
      {
       "at": 1.2,
@@ -265,6 +298,18 @@
    "at": "2026-12-11T05:20:00Z",
    "by": "claude",
    "what": "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s; the crunch bursts are painted stand-ins until csp-prop-crunch.png arrives"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T05:20:00Z",
+   "by": "claude",
+   "what": "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T05:20:00Z",
+   "by": "claude",
+   "what": "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s"
   }
  ]
 }

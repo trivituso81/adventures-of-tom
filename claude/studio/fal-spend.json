@@ -1489,6 +1489,14 @@
    "what": "Bria still cut-out gbp-Copen (req 01a263d4-c989-7c42-b7ad-d154a5835776) at list $0.018, one pass",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T06:26Z",
+   "move": "crunchy_sugar_cube_pop",
+   "usd": 0.02,
+   "what": "Bria image cut-out of csp-prop-crunch (0.018; req 01a263c8-1adb-7981-97be-a0c961ad0d48), Tom pre-approved within the $0.24 matte cap",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }
