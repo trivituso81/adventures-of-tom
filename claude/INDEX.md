@@ -1311,6 +1311,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/lwh-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/lwh-solo-strip-r1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/nara-keyframe-brief.md | Nara keyframe brief | 2026-12-11 |
+| studio/njb-bridges.json | { |  |
+| studio/njb-keyframes-prep.md | Nana's Joy-Buzzer High-Five keyframes: prep record (2026-12-11) | 2026-12-11 |
+| studio/njb-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
 | studio/nsp-bridges.json | { | 2026-12-11 |
 | studio/nsp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  H                                       | 2026-12-11 |
 | studio/nsp-critic/r1-card.json | { | 2026-12-11 |
@@ -1468,8 +1471,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-prompts/prompts.json | { | 2026-12-11 |
 | studio/std-rose-clips-review.md | Rose standard clips: first pass (stdanim2b, 2026-12-11) | 2026-12-11 |
 | studio/std-rose-clips.json | { | 2026-12-11 |
+| studio/std-rose-cozy-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-rose-keyframes-prep.md | Rose standard keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/std-rose-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-rosecozy-clips.json | { | 2026-12-11 |
+| studio/std-rosecozy-keyframes-prep.md | Rose Cozy standard keyframes: prep (stdanim3a, 2026-12-11) | 2026-12-11 |
 | studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-11 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |

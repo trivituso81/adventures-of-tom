@@ -1,0 +1,123 @@
+{
+ "move": "nanas_joy_buzzer_high_five",
+ "move_code": "njb",
+ "name": "Nana's Joy-Buzzer High-Five",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "skill-2",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT. Nothing submitted, nothing spent. Waiting for Tom's go on the quote and on the two draft lines.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; both windows (0.5 s and 0.35 s) are shorter, so each clip is sped to its window in the game (parts[].speed, free). Output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, 2 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts)",
+  "total_usd": 0.1472,
+  "worst_case_usd": 0.26,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.13)",
+  "log_each_with": "python3 tools/polish/spend.py add nanas_joy_buzzer_high_five 0.0736 \"bridge njb1\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "bridges": [
+  {
+   "name": "njb1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.45,
+    0.95
+   ],
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/njb-A.png",
+   "out": "art/raw/clips/njb-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far arm lifts and bends at the elbow until the hand is in front of her chest, palm up, holding a small round silver buzzer with a red button on top. The near hand rises and cups beside it. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her eyes stay open with no blinking and her mouth stays closed in a smile. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far arm lifts and bends at the elbow until the hand is in front of her chest, palm up, holding a small round silver buzzer with a red button on top. The near hand rises and cups beside it. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her eyes stay open with no blinking and her mouth stays closed in a smile. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/njb-A.png>"
+   },
+   "plays": "played once at 0.45 to 0.95 s, after Rose's existing run video brings her to the monster 0.0 to 0.45 s; the game then holds njb-A (and njb-Aopen while she says Up top!) 0.95 to 1.5 s",
+   "reversed_free": "bridge 4: this clip played backward at 3.6 to 4.1 s, then her run video takes her home 4.1 to 4.5 s"
+  },
+  {
+   "name": "njb2-A-B",
+   "paid": true,
+   "window_s": [
+    1.5,
+    1.85
+   ],
+   "first": "art/raw/keyframes/rose-prankster/njb-A.png",
+   "last": "art/raw/keyframes/rose-prankster/njb-B.png",
+   "out": "art/raw/clips/njb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, holding a small round silver buzzer palm up in front of her chest with the far hand, the near hand cupped beside it. The far arm swings forward along a level line at shoulder height until the elbow is straight, the palm open, flat and facing forward with the fingers together, the buzzer pressed into the palm and hidden. The near hand moves down to rest on her hip. The front foot steps forward and the back leg stretches behind her, both feet flat on the ground. Her upper body leans forward. Her eyes remain wide open throughout with no blinking and her mouth stays closed in a smile. The motion ends with the arm held straight out.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, holding a small round silver buzzer palm up in front of her chest with the far hand, the near hand cupped beside it. The far arm swings forward along a level line at shoulder height until the elbow is straight, the palm open, flat and facing forward with the fingers together, the buzzer pressed into the palm and hidden. The near hand moves down to rest on her hip. The front foot steps forward and the back leg stretches behind her, both feet flat on the ground. Her upper body leans forward. Her eyes remain wide open throughout with no blinking and her mouth stays closed in a smile. The motion ends with the arm held straight out.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/njb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/njb-B.png>"
+   },
+   "plays": "played once at 1.5 to 1.85 s; palm contact at 1.85 s (zap prop, short stop, shake)",
+   "reversed_free": "bridge 3: this clip played backward at 2.0 to 2.4 s, the arm comes back from njb-B to njb-A"
+  }
+ ],
+ "free_bridges": [
+  {
+   "name": "njb3-B-A-reversed",
+   "paid": false,
+   "source": "njb2-A-B played backward",
+   "window_s": [
+    2.0,
+    2.4
+   ]
+  },
+  {
+   "name": "njb4-A-stand-reversed",
+   "paid": false,
+   "source": "njb1-stand-A played backward",
+   "window_s": [
+    3.6,
+    4.1
+   ],
+   "then": "run home 4.1 to 4.5 s"
+  }
+ ],
+ "draft_lines_held": [
+  {
+   "line": "Up top!",
+   "start_s": 1.0,
+   "len_s": 0.5,
+   "pose": "njb-A to njb-Aopen mouth swap",
+   "status": "HELD, not approved, not baked"
+  },
+  {
+   "line": "Gotcha!",
+   "start_s": 2.5,
+   "len_s": 0.6,
+   "status": "HELD, not approved, not baked"
+  }
+ ],
+ "prompt_rules_checked": "physical motion words only; zero left/right words; zero emotion words or metaphors (script-checked); seed 1; prompt expansion off",
+ "after_bridges": {
+  "wait_for": "Tom's go on the spend, then Claude checks frames, then Tom's QA of the raw clips",
+  "bria": "on hold, $0.00, not priced until Tom approves both raw clips",
+  "wiring": "Battle 3, 5.0 s: game-drawn njb-prop-zap at her palm at 1.85 s with a short stop and a shake; the stolen buff pops off the monster and arcs high over the family 2.0 to 2.9 s"
+ },
+ "spent": {
+  "usd": 0.0
+ }
+}
