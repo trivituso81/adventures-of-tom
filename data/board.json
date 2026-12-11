@@ -31093,7 +31093,7 @@
    "id": "c-rosekf15",
    "tag": "rosekf15",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -31120,6 +31120,10 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-rosekf14 as the follow-on to Tom's bridge QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (11:26) approved t-fil-bridges-qa: bridges OK as they are, quote the Bria matte for both fil bridges with no retries, and stop for his GO before any paid Bria request. Started: this conversation claimed the card. Chat link not in context, url left blank."
     }
    ]
   },
