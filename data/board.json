@@ -29086,8 +29086,7 @@
    "id": "c-rosekf11",
    "tag": "rosekf11",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -29105,6 +29104,10 @@
     {
      "d": "2026-12-11",
      "t": "rosekf11a: B1 retry t2 run once on Tom's prompt, $0.0736 booked (move total $0.36, no ALERT). My look: clean, ends on bas-A; eyes closed frames 6 to 12 (his 'eyes stay open' not met). No Bria, no second seed."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf11a: Rose's Backup-Lamby Bait & Switch bridge 1 retried once on Tom's positive-wording prompt, $0.0736, waiting on Tom's look"
     }
    ],
    "prompt": {
@@ -33528,8 +33531,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "f08fdd4756cf656170a053276415968ea8060531",
- "synced_at": "2026-12-11T18:28:58+00:00",
+ "synced": "8955e07a0cf78f330461f04b059f6171aaf1d444",
+ "synced_at": "2026-12-11T18:29:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
