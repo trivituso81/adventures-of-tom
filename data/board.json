@@ -34112,7 +34112,7 @@
    "title": "Engine: backward parts at the forward speed play forward",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "tag": "revbug1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -34135,6 +34135,10 @@
     {
      "d": "2026-12-11",
      "t": "revbug1: engine fixed (b3cRev and b3cCut views get their own caches), new test revcache_test.py, all 59 move tests run (18 fail the same way on the old engine, none new), smoke run, the nine changed moves recorded before and after at 951x648. Lamby Bop workaround kept (locked by lbpfinish3 at rev 9; removing it would change a finished file for nothing visible). $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as revbug1: backward move parts now always play backward (engine fix), nine moves lose a jump cut"
     }
    ],
    "prompt": {
@@ -34149,7 +34153,8 @@
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for: Read CLAUDE.md, claude/handoff-rules.md, card c-revbug1\""
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-revbug",
@@ -38313,8 +38318,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "e2632e264ee415a189825dc8666af55e04d023ae",
- "synced_at": "2026-12-11T22:03:00+00:00",
+ "synced": "c2421ed4d5360984273158d9949eda430c0aea81",
+ "synced_at": "2026-12-11T22:42:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
