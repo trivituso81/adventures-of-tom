@@ -28673,7 +28673,7 @@
    "id": "c-jhckf2",
    "tag": "jhckf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel bridges and wiring",
@@ -28705,9 +28705,14 @@
     {
      "d": "2026-12-11",
      "t": "jhckf2: three H3 Max bridges run once each on Tom's Go ($0.2208 list, ledger rows $0.07 each, move total $0.21, no ALERT). Raw only: no matte, no bake, no wiring. My look at the frames: bridge 3 clean; bridge 1 goes the right way but the head smears at frame 8; bridge 2 has a big hair mass over her body at frames 9 to 12. No retry (no second seed on my own)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as jhckf2: Grace's Jazz-Hands Cartwheel three raw bridge clips made once, $0.2208, waiting on Tom's look"
     }
    ],
-   "after": "t-jhcbridge-qa"
+   "after": "t-jhcbridge-qa",
+   "done": "2026-12-11"
   },
   {
    "id": "t-jhcbridge-go",
@@ -32844,8 +32849,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "22f07fb034f15d19fc0fc970d4309ec66cd57bab",
- "synced_at": "2026-12-11T18:07:00+00:00",
+ "synced": "0b0742003c1e09f8f14031cdef79c602470bb300",
+ "synced_at": "2026-12-11T18:09:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
