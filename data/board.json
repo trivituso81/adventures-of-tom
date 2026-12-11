@@ -15111,6 +15111,10 @@
     {
      "d": "2026-12-10",
      "t": "Build kfttsx4 (Tom 17:26 FAIL on kfttsx3, $0.00 spend). Tom steps out 110 px and home at 9.4 s, cart rises and dissolves in place, radial spotlight, gold bursts and rising embers, soft late heal glow on Tom, sway step (breath, bow lean), return done 0.25 s before the lights. Critic rounds 3 and 6 (separate agents) scored most lines under 7, ended without clearing the bar: stop-loss on 9 lines. Waits on Tom."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 18:00) signed off Five-Hundred-Degree Boule on t-hdbplay2; locked complete."
     }
    ],
    "prompt": {
@@ -23050,7 +23054,7 @@
    "title": "Boule: watch the fixed recording, sign off?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-tom-3",
    "next": "Open the two Battle Lab recordings attached in the chat (951x648-big.mp4 and 951x648-trio.mp4). Watch Five-Hundred-Degree Boule, 7.0 s. Changed since the last one: the golden crust is now a hollow golden-brown dome round each of the four family members at 4.3 to 5.5 s with no white glow, and the pot fades in and out in place instead of sliding. Judge by eye: are all four people readable inside the domes, does the pot stay clear of Deedee, does the mouth still move on the line. Claude's card c-polishloop7 (Star Baker) waits on this answer.",
@@ -23066,7 +23070,16 @@
     "c-polishloop7"
    ],
    "created": "2026-12-10",
-   "changed": "2026-12-10"
+   "changed": "2026-12-10",
+   "done": "2026-12-10",
+   "answer": "Sign off Five-Hundred-Degree Boule (Recommended)",
+   "note": "Signed off, Move 5 locked complete (build kfhdb4, $0.41 fal).",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 18:00) signed off Five-Hundred-Degree Boule. Locked complete."
+    }
+   ]
   },
   {
    "id": "b-kfhdb4",
