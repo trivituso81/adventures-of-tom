@@ -20682,6 +20682,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1n: Grace's Sparkle-Gel Mochi Bounce, bridge 1a made and passes, 1b missed (ball drops from above), game-drawn reveal chosen (nothing wired)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 19:27: 'bbp is finished.' Bao-Bun Squishy Pop is locked at build gracekf1k, no further spend on it. Damage-number offset is c-dmgnum1 (does not block this card)."
     }
    ],
    "chat": {
@@ -22317,6 +22321,39 @@
    "changed": "2026-12-10",
    "reruns": 1,
    "rerun_at": "2026-12-11T03:31:08+00:00"
+  },
+  {
+   "id": "c-dmgnum1",
+   "tag": "dmgnum1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Damage numbers clear of monster faces, for every move",
+   "next": "Low priority, blocks nothing. The damage number is drawn over the monster's face. Move it clear (above the head or beside the body) for all moves, with an optional per-move offset.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "chat": {
+    "url": "",
+    "opening": "Tom 12-10 19:27: log a separate low-priority engine card to offset damage numbers clear of monster faces across all moves"
+   },
+   "prompt": {
+    "what": "Places the damage number clear of a monster's face in every fight, with an optional per-move offset.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (a small engine change with tests)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-dmgnum1 in data/board.json. Your first push is the commit board: start c-dmgnum1. Build tag dmgnum1, and nothing else. Problem (Tom, 12-10, Bao-Bun Squishy Pop round 4 critic): the damage number is drawn over the monster's face (the 11 sits on the bun and the eyes) and no move can offset it. Find where Battle 3 places the damage number (b3Show / the hit beat, engine/b3-play.js and engine/b3-ui.js), and place it clear of a monster's face by default for every move: above the head or beside the body, never over the eyes and mouth, on the big monster and on the small ones, at 951 x 648. Keep a move's own popScale. Optionally let a move file give a dx and dy for the number. Tests: python3 tools/b3_test.py, python3 tools/b3_layout_test.py 951x648, the full python3 tools/smoke.py, and look at a hit on a big monster and on the three small ones. Do not change any family move's video, picture or timing. Ship with python3 tools/ship.py dmgnum1. If a test fails twice the same way, stop and write ended without shipping on the card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom 19:27: 'Log a separate low-priority engine card to offset damage numbers clear of monster faces across all moves, do not block c-gracekf1 on it.' Made from the bbp round 4 critic note."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1215,7 +1215,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-11 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-11 |
 | studio/fal-spend.json | { | 2026-12-10 |
-| studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-11 |
+| studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-10 |
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1257,6 +1257,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/proofing_drawer_warmth.md | Polish log: proofing_drawer_warmth | 2026-12-11 |
 | studio/polish/sheet_pan_bribe.json | { | 2026-12-11 |
 | studio/polish/sheet_pan_bribe.md | Polish log: sheet_pan_bribe | 2026-12-11 |
+| studio/polish/soup_dumpling_squeeze-r4.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/soup_dumpling_squeeze.json | { | 2026-12-10 |
 | studio/polish/soup_dumpling_squeeze.md | Polish log: soup_dumpling_squeeze | 2026-12-10 |
 | studio/polish/starter_splash-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1284,7 +1285,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/ptb-keyframes-prep.md | Pastry-Torch Creme Brulee keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
-| studio/rose-keyframe-brief.md | Rose keyframe brief |  |
+| studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-10 |
 | studio/sheet-lessons.md | What Tom changes in a first-draft beat sheet (polishloop7a, 2026-12-06) | 2026-12-06 |
 | studio/smb-bridges.json | { | 2026-12-10 |
 | studio/smb-keyframes-prep.md | Sparkle-Gel Mochi Bounce keyframes: prep record (2026-12-10) | 2026-12-10 |
