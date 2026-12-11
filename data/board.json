@@ -33100,6 +33100,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "b-board-gspspend",
+   "tag": "board-gspspend",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "the three Good-Scrunchie Pirouette bridge costs ($0.2656) are booked in the fal spend ledger",
+   "next": "Done: the three Good-Scrunchie Pirouette bridge costs ($0.2656) are booked in the fal spend ledger",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-gspspend. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -37038,8 +37061,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "42c33d6fb75dc23a713ed4ee5905685b355783db",
- "synced_at": "2026-12-11T20:14:43+00:00",
+ "synced": "a5433bea4cebbf685a591aaf87ed6fd3ed04d8ec",
+ "synced_at": "2026-12-11T20:17:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
