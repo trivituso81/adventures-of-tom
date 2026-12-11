@@ -19354,6 +19354,34 @@
    ]
   },
   {
+   "id": "t-polish7-clips",
+   "title": "Star Baker: make 13 clips (about $1.56)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
+    }
+   ]
+  },
+  {
+   "id": "t-polish7-pics",
+   "title": "Star Baker: make 27 pictures (about $1.08)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-07",
+   "history": [
+    {
+     "d": "2026-12-07",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
+    }
+   ]
+  },
+  {
    "id": "t-stage4pipe-ch2",
    "title": "Run Chapter 2 through the new Stage 4",
    "theme": "Tools",
