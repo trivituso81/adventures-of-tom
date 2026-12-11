@@ -33846,6 +33846,10 @@
     {
      "d": "2026-12-11",
      "t": "stdanim4a: 12 keyframes unpacked, matched by eye, resized to 720x1280, aligned to the anchor (standing feet within 2 px; koa 6 px and kob 8 px low, run frames airborne as drawn); 15 clip inputs drafted; $0.00 spent. Open: runa/runb near-far order not certain at this size."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim4b: runa and runb checked at full 720x1280 on the hip and leg. Both frames have the viewer-left leg forward. runa has the tighter front knee bend and runb the straighter front leg, as the brief describes, so no swap. Bria matting stays on bria/video/background-removal/v3 at $0.05 a second, held until raw clip QA."
     }
    ]
   },
