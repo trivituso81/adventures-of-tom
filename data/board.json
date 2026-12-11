@@ -30485,7 +30485,7 @@
    "id": "c-rosekf13",
    "tag": "rosekf13",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -30493,8 +30493,8 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Starts after Tom answers t-bst-bridges-qa. If he passes the bridges: quote and run the Bria v3 matte, bake, write and wire the bst move, record it, stop for his watch. If he asks for a retry: one request for the bridge he names, at most $0.10, show the frames, stop.",
+   "after": "t-bst-matte-go",
+   "next": "Matte quoted, nothing paid (rosekf13a): $0.2129 for B1, B2, B3 (trimmed to 15 frames) plus 5 stills, cap $0.22; claude/studio/bst-matte-quote.md. Waits on Tom's GO (t-bst-matte-go). Then: matte once each, bake, erase the lamb from the B2 release frame (frame 11) with a new cream-lamb rule, trim B3, wire bst, record, stop for his watch. No line voiced until he approves the wiring.",
    "chat": {
     "url": "",
     "opening": "created by c-rosekf12"
@@ -30502,11 +30502,11 @@
    "prompt": {
     "what": "Mattes, bakes and wires Rose's Backup-Lamby Snuggle Tuck after Tom's QA of the raw bridges.",
     "before": [
-     "Answer the card t-bst-bridges-qa on the board (open it from the link in the reply). Nothing else."
+     "Answer the card t-bst-matte-go on the board (open it from the link in the reply). Nothing else."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bst-bridges.json and the rst and lwh precedents, tests catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-bst-bridges-qa (Tom's answer and note) and card c-rosekf13 in data/board.json, then claude/studio/bst-bridges.json, bst-bridges-run1.md and bst-keyframes-prep.md. Your first push is the commit board: start c-rosekf13. Do exactly what Tom chose. If he chose a retry, it is one request for the bridge he named with the smallest prompt change, at most $0.10, logged with python3 tools/polish/spend.py add backup_lamby_snuggle_tuck, and you stop and show the frames before any Bria. If he passed the bridges: quote the Bria v3 matte first (bria/video/background-removal/v3, $0.05 per second of delivered video), run it once per clip, cut the clips and stills, bake, write data/moves/move-backup-lamby-snuggle-tuck.json from the bridge windows in bst-bridges.json (release at about 2.3 s, erase the lamb until it leaves the hand, the engine draws its flight out of the picture), wire it as the second skill of the Lamby Lover Vibe following the rst and lwh precedents (move-rubber-snake-toss.json, rosekf10, rosekf4c), record it and run the polish loop checks. The line You can borrow Backup Lamby! is a draft: do not generate a voice and do not add it to data/lines.js until Tom approves the wiring. No second seed, no retry beyond what Tom chose, and stop for his watch. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-bst-matte-go (Tom's answer and note) and card c-rosekf13 in data/board.json, then claude/studio/bst-matte-quote.md (the lengths, the B3 trim and the erase frame are decided there), bst-bridges.json, bst-bridges-run1.md and bst-keyframes-prep.md. Your first push is the commit board: start c-rosekf13 (it is already In progress after the GO, keep that). Spend only what Tom's answer allows, one pass each, with the Bria v3 mattes (bria/video/background-removal/v3 at $0.05 a second) and fal-ai/bria/background/remove stills, each logged with python3 tools/polish/spend.py add backup_lamby_snuggle_tuck. B3 is matted trimmed to its first 15 frames. At bake, B2's lamb plays until frame 10 and is erased from frame 11 on (it covers her cheek before that), the game-drawn lamb takes over there at the same position and size, and the erase needs a new colour rule for this cream lamb in tools/clip-bake/bake_clip.py erase_thing (the white rule will not find it): look at every erased frame 11 to 17 and at the join. Then write data/moves/move-backup-lamby-snuggle-tuck.json, wire it as Rose's second Lamby Lover skill following move-rubber-snake-toss.json and move-lamb-tuck-ankle-tackle.json, record it and run the polish loop checks. If the lamb swap pops in pose, start the game lamb small and tilted, and if it still pops, stop and tell Tom. The line You can borrow Backup Lamby! stays a draft: no voice and no data/lines.js entry until Tom approves the wiring. No retry, no second seed. Stop for his watch. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -30516,8 +30516,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom (11:08) passed all three bst bridges, no retries: quote the Bria matte and pause for GO; at bake erase Backup Lamby cleanly at the B2 release so rose-backuplamby.png takes over, and trim B3's trailing static frames. Started: this conversation claimed the card. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf13a: Bria matte quoted for Tom's GO, nothing paid. $0.2129 (B1, B2 whole, B3 trimmed to 15 frames, 5 stills), cap $0.22, claude/studio/bst-matte-quote.md. Measured: B3 settles at frame 14; B2 lamb is clear of her hands at frame 11; the white erase rule will not find this cream lamb. Waits on t-bst-matte-go."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "svc-art-bake",
@@ -30591,6 +30596,31 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bst-matte-go",
+   "title": "Snuggle Tuck: GO on the Bria matte (up to $0.22)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf13"
+   ],
+   "next": "Claude quoted the matte in claude/studio/bst-matte-quote.md; nothing is paid. One pass each at the Bria v3 rate of $0.05 a second: B1 whole 0.917 s $0.0458, B2 whole 0.917 s $0.0458, B3 trimmed to its first 15 frames 0.625 s $0.0313 (the move settles at frame 14; frames 15 to 21 are a hold), three stills bst-A, bst-Aopen, bst-B $0.054, two prop stills (blanket, sitting Backup Lamby) $0.036. Total $0.2129, cap $0.22. fal's estimate tool does not cover these endpoints, so these are list rates times my lengths. Two things you should see first (claude/studio/bst-lamb-handoff-compare.jpg): the lamb in the video is a standing three-quarter lamb, the game's rose-backuplamby.png is a front-facing sitting lamb, so the swap at frame 11 may pop in pose; and the old white erase rule will not find this cream lamb, so the bake needs a new one. Claude's card c-rosekf13 waits on this card.",
+   "choices": [
+    "GO: matte all three bridges and the 5 stills, up to $0.22 (Recommended)",
+    "GO without the two prop stills (blanket, sitting Backup Lamby), up to $0.18",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session mattes once each, bakes, erases the lamb from the release frame, trims B3, wires bst, records it and stops for your watch.",
+    "Same, but the blanket and sitting-lamb stage objects are left for later.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ]
   }
  ],
  "sessions": [
