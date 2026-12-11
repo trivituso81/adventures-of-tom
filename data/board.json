@@ -14875,7 +14875,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Star Baker: beat sheets, then the polish loop",
-   "next": "Five-Hundred-Degree Boule is wired (kfhdb3) and waits on t-hdbplay (Tom watches the recording and signs off or notes a change; a change is free). Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked. Update (kfttsx2): the two Three-Tier Showstopper bridges were run once each ($0.26 booked); the next step is Tom's decision on t-ttsbridge-look, then a Bria matte of both (about $0.26). Update (pdwfix2): Proofing-Drawer Warmth is complete and signed off by Tom (12-10 17:08), spend $0.48, no further work. Ledger row: signed off. Update (kfspb5): Sheet-Pan Bribe was rebuilt from the split bridges 2a and 2b (mattened, wired, tested, recorded) and waits on Tom's sign-off t-spbbridge-play. Update (kfttsx3): Three-Tier Showstopper Cake is matted ($0.25, total $0.51), baked, wired (10.0 s) and tested; recording r1 done; critic round 1 is STOP (lowest 4 on L12 motion and joins; 5 of 14 lines at 7). Tom watches it on t-ttswatch. L3 and L8 sit under the bar two rounds running (stop-loss); the fixes the critic named (bring the bow forward so the 4.4 s hold shortens, cart parked clear of Tom's feet and the monster, feather the spotlight edge, land Tom's heal glow after the line) wait on Tom's word.",
+   "next": "Five-Hundred-Degree Boule is wired (kfhdb3) and waits on t-hdbplay2 (Tom watches the recording and signs off or notes a change; a change is free). Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked. Update (kfttsx2): the two Three-Tier Showstopper bridges were run once each ($0.26 booked); the next step is Tom's decision on t-ttsbridge-look, then a Bria matte of both (about $0.26). Update (pdwfix2): Proofing-Drawer Warmth is complete and signed off by Tom (12-10 17:08), spend $0.48, no further work. Ledger row: signed off. Update (kfspb5): Sheet-Pan Bribe was rebuilt from the split bridges 2a and 2b (mattened, wired, tested, recorded) and waits on Tom's sign-off t-spbbridge-play. Update (kfttsx3): Three-Tier Showstopper Cake is matted ($0.25, total $0.51), baked, wired (10.0 s) and tested; recording r1 done; critic round 1 is STOP (lowest 4 on L12 motion and joins; 5 of 14 lines at 7). Tom watches it on t-ttswatch. L3 and L8 sit under the bar two rounds running (stop-loss); the fixes the critic named (bring the bow forward so the 4.4 s hold shortens, cart parked clear of Tom's feet and the monster, feather the spotlight edge, land Tom's heal glow after the line) wait on Tom's word.",
    "created": "2026-12-06",
    "changed": "2026-12-10",
    "blocks": [],
@@ -15103,6 +15103,10 @@
     {
      "d": "2026-12-10",
      "t": "Sheet-Pan Bribe signed off by Tom (12-10 17:27) and locked complete at $1.02 fal total; no further trims or spend. Ledger row updated. Tag board-spbdone."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 17:27): free fixes on Boule (crust dome, pot fade), no spend; kfhdb4."
     }
    ],
    "prompt": {
@@ -21715,7 +21719,7 @@
    "title": "Boule: watch the recording, sign off?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-tom-3",
    "next": "Open the Battle Lab recording attached in the chat (951x648-big.mp4, and 951x648-trio.mp4 with three small monsters). Watch Five-Hundred-Degree Boule, 7.0 s: the pot slides in under the lid, he lifts it, a heat wave hits every monster at 1.4 s (Toasty), he says Oh... that's a good loaf. on the mouth swap from 2.45 s (voice is speech synthesis until recorded), golden shields form on the family at 4.0 s, then lid down, pot out, back to standing. Judge by eye: does the open mouth show on the line, is the pot big enough and clear of his legs, do the shields look like golden crusts. A separate critic scored round 1 lowest on the mouth (2), the shields (4) and the face (4); the pot and shields were then resized for free. Claude's card c-polishloop7 (Star Baker) waits on this answer.",
@@ -21731,7 +21735,16 @@
     "c-polishloop7"
    ],
    "created": "2026-12-10",
-   "changed": "2026-12-10"
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 17:27) chose Change it. Done in build kfhdb4."
+    }
+   ],
+   "note": "Fix the golden crust shields (hollow translucent crust domes, no white blowout), keep the pot in place (fade, never slide past Deedee), keep the mouth swap, re-record real time, build kfhdb4.",
+   "answer": "Change it: my note says what",
+   "done": "2026-12-10"
   },
   {
    "id": "t-ttswatch",
@@ -23023,6 +23036,29 @@
     }
    ],
    "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
+  },
+  {
+   "id": "t-hdbplay2",
+   "title": "Boule: watch the fixed recording, sign off?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-tom-3",
+   "next": "Open the two Battle Lab recordings attached in the chat (951x648-big.mp4 and 951x648-trio.mp4). Watch Five-Hundred-Degree Boule, 7.0 s. Changed since the last one: the golden crust is now a hollow golden-brown dome round each of the four family members at 4.3 to 5.5 s with no white glow, and the pot fades in and out in place instead of sliding. Judge by eye: are all four people readable inside the domes, does the pot stay clear of Deedee, does the mouth still move on the line. Claude's card c-polishloop7 (Star Baker) waits on this answer.",
+   "choices": [
+    "Sign off Five-Hundred-Degree Boule (Recommended)",
+    "Change it: my note says what"
+   ],
+   "leads": [
+    "Claude marks the move finished in the ledger and goes on to the next Star Baker move that has keyframes.",
+    "Nothing is paid. Claude changes only what the note names, for free."
+   ],
+   "blocks": [
+    "c-polishloop7"
+   ],
    "created": "2026-12-10",
    "changed": "2026-12-10"
   }

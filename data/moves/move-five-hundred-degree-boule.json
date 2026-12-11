@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:five_hundred_degree_boule",
- "rev": 4,
+ "rev": 6,
  "live": {
   "body": {
    "motion": "cast"
@@ -185,9 +185,9 @@
       "keys": [
        {
         "t": 0,
-        "x": -150,
+        "x": 0,
         "y": 0,
-        "a": 1
+        "a": 0
        },
        {
         "t": 0.4,
@@ -204,16 +204,10 @@
        },
        {
         "t": 6.2,
-        "x": -150,
+        "x": 0,
         "y": 0,
-        "a": 1,
+        "a": 0,
         "ease": "in"
-       },
-       {
-        "t": 6.22,
-        "x": -150,
-        "y": 0,
-        "a": 0
        }
       ]
      },
@@ -311,17 +305,16 @@
      },
      {
       "at": 4.0,
-      "do": "paint",
-      "fx": "shield-ward",
-      "on": "family",
-      "h": 0.7,
-      "dur": 1.4,
-      "tint": "#f5c04a"
-     },
-     {
-      "at": 4.0,
       "do": "sfx",
       "sfx": "guard"
+     },
+     {
+      "at": 4.3,
+      "do": "paint",
+      "fx": "crust-dome",
+      "on": "family",
+      "h": 0.78,
+      "dur": 1.2
      },
      {
       "at": 5.95,
@@ -367,6 +360,18 @@
    "at": "2026-12-11T00:50:00Z",
    "by": "claude",
    "what": "kfhdb3: assembly built from Tom's keyframe bridges hdb1 and hdb2 (lid out 15 pictures, lid off 11, B held with the mouth swap; the returns play them backward), the animatic staging kept, the pot is Tom's own picture"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T01:40:00Z",
+   "by": "claude",
+   "what": "kfhdb4: golden crust is a hollow translucent crust-dome (b3xCrust), the pot fades in and out in place; kfhdb3: assembly built from Tom's keyframe bridges hdb1 and hdb2 (lid out 15 pictures, lid off 11, B held with the mouth swap; the returns play them backward), the animatic staging kept, the pot is Tom's own picture"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T01:40:00Z",
+   "by": "claude",
+   "what": "kfhdb4: golden crust is a hollow translucent crust-dome (b3xCrust), the pot fades in and out in place; kfhdb3: assembly built from Tom's keyframe bridges hdb1 and hdb2 (lid out 15 pictures, lid off 11, B held with the mouth swap; the returns play them backward), the animatic staging kept, the pot is Tom's own picture"
   }
  ]
 }

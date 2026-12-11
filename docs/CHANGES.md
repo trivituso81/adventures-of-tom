@@ -1,3 +1,11 @@
+## kfhdb4 (2026-12-10): Boule golden crust is a hollow translucent dome and the pot fades in place (free, no fal spend)
+
+Cards c-polishloop7 and t-hdbplay (answered Change it). Tom (12-10 17:27): free staging fixes only on Five-Hundred-Degree Boule, kfhdb3 clips, mattes and keyframes locked.
+
+- Golden crust (4.3 to 5.5 s, peak 5.0): the painted shield-ward bubble (a glassy additive yellow) is replaced by a new paint effect `crust-dome` drawn by `b3xCrust` in `engine/b3-stage.js`: a hollow ellipse round each family member, amber-gold to crust-brown rim, six scored-crust marks, inside alpha 0.10 to 0.18, normal blend (source-over), no white. Size 0.78 of Tom's height so Grace, Rose, Tom and Deedee all stay readable and Deedee's dome stays on screen.
+- Dutch oven: it no longer slides to the right edge; it fades in under the lid (0.2 to 0.6 s) and fades out in place (6.0 to 6.4 s) at the same spot, so it never crosses Deedee. Tom was not moved.
+- The hdb-B/hdb-Bopen mouth swap, all clips and timings are unchanged. `hdb_test.py` has three new checks (S6: pot in place, crust-dome on the family with no shield-ward, b3xCrust in normal blend).
+- Recorded again at 951x648 in real time (big stall 0.097 s, trio 0.08 s). golden_test fails on about 50 other moves with a global timing offset on this machine; it did the same before this change.
 ## gracekf1a (2026-12-10): Grace's Bao-Bun Squishy Pop keyframes prepped, bridges priced
 
 Card c-gracekf1. Tom's bbp zip (5 JPEGs) prepped free into `art/raw/keyframes/grace-squishy-collector/` by `tools/polish/bbp_prep.py`: 720x1280 PNG, grey snapped to #808080, bbp-A and bbp-B moved 1 px down onto feet row 1095, bbp-C needed no shift, bbp-Copen is a mouth-and-jaw-only paste onto bbp-C (6,515 px; every other pixel identical). piccheck PASS on all four figures. The sparkling pink bun is canon for bbp (Tom). Bridge plan `claude/studio/bbp-bridges.json`: four H3 Max bridges, 768P, seed 1, 0.92 s each (the minimum), $0.0736 each by fal's estimate, $0.29 total. Nothing paid; waits for Tom's OK. Record: `claude/studio/bbp-keyframes-prep.md`. Battle Guide and studio files only: the full game test was skipped (the 2026-11-28 rule).

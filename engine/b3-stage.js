@@ -865,7 +865,7 @@ function b3xDo(a,ctx,now) {
     case 'slow': B3X.rate={k:b3xClamp(a.rate||.3,.1,.9),left:b3xClamp(a.sec||.5,.1,1.5)}; B3X.log.push({do:'slow',t:now,rate:B3X.rate.k,sec:B3X.rate.left}); break;
     case 'takeover': if(a.end===true) b3xTakeEnd(a.out); else b3xTake(a,now); break;
     case 'paint': {
-      if(typeof vpDraw!=='function'||typeof VFXPAINT_DATA==='undefined'||!VFXPAINT_DATA[a.fx]) break;
+      if(a.fx!=='crust-dome'&&(typeof vpDraw!=='function'||typeof VFXPAINT_DATA==='undefined'||!VFXPAINT_DATA[a.fx])) break;   // kfhdb4: crust-dome is drawn by b3xCrust (a translucent hollow golden-brown dome, normal blend), not a painted picture
       const H=b3gIsFoe(ctx.src)?60:b3gH(ctx.src),side=H*b3xClamp(a.h||1,.2,6);
       for(const p of (a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on||'target',ctx))) B3X.paints.push({fx:a.fx,x:p.x+(a.dx||0),y:p.y+(a.dy||0),side,t0:now,dur:b3xClamp(a.dur||.5,.1,4),tint:a.tint||null,rot:(a.rot||0)*Math.PI/180,back:a.back===true,flip:a.flip===true});
       B3X.log.push({do:'paint',t:now,fx:a.fx,share:side/H}); break; }
@@ -884,10 +884,24 @@ function b3xDrawOver(t) {
     if(m.style==='invert') { gfx.globalCompositeOperation='difference'; gfx.fillStyle='#ffffff'; } else gfx.fillStyle=m.color||(m.style==='white'?'#ffffff':'#0b0d12');
     gfx.fillRect(0,0,576,324); gfx.restore(); }
 }
+// kfhdb4 (Tom 12-10 17:27, Five-Hundred-Degree Boule's golden crust): a hollow dome round one family member, toasted amber-gold and crust-brown at the rim with a few scored-crust marks, a see-through inside
+// (alpha .15), normal blend and no white, so the person stays fully readable. It grows in over the first quarter, holds, and thins away over the last third.
+function b3xCrust(p,u) {
+  const k=u<.22?b3xBack(u/.22):1,al=u>.68?Math.max(0,(1-u)/.32):1,rx=p.side*.36*k,ry=p.side*.6*k; if(rx<1) return;
+  gfx.save(); gfx.translate(p.x,p.y); gfx.globalAlpha=al; gfx.globalCompositeOperation='source-over';
+  const g=gfx.createRadialGradient(0,0,ry*.2,0,0,ry); g.addColorStop(0,'rgba(242,184,75,0)'); g.addColorStop(.8,'rgba(222,150,52,.10)'); g.addColorStop(1,'rgba(176,104,38,.18)');
+  gfx.beginPath(); gfx.ellipse(0,0,rx,ry,0,0,Math.PI*2); gfx.fillStyle=g; gfx.fill();
+  const r=gfx.createLinearGradient(-rx,-ry,rx,ry); r.addColorStop(0,'#f0b648'); r.addColorStop(.5,'#c9822f'); r.addColorStop(1,'#8a5222');
+  gfx.lineWidth=Math.max(2,p.side*.034); gfx.strokeStyle=r; gfx.stroke();
+  gfx.lineWidth=Math.max(1.2,p.side*.02); gfx.strokeStyle='rgba(120,72,28,.8)'; gfx.lineCap='round';
+  for(const m of [[-.62,-.55],[.1,-.97],[.7,-.45],[-.85,.2],[.8,.35],[-.3,.95]]) { const a0=Math.atan2(m[1]*ry,m[0]*rx),x0=Math.cos(a0)*rx,y0=Math.sin(a0)*ry,x1=x0*.86,y1=y0*.86+ry*.07; gfx.beginPath(); gfx.moveTo(x0*1.02,y0*1.02); gfx.lineTo(x1,y1); gfx.stroke(); }
+  gfx.restore();
+}
 function b3xDrawPaints(t,back) {
   if(!B3X.paints.length) return;
   for(const p of B3X.paints) { if(!!p.back!==!!back) continue; const u=(t-p.t0)/p.dur; if(u<0||u>=1) continue;
-    try { if(vpDraw(gfx,p.fx,p.x,p.y,p.side,u,{tint:p.tint,rot:p.rot,flip:p.flip})&&B3X.tap) { gfx.save(); gfx.translate(p.x,p.y); b3xTap('paint:'+p.fx,{w:p.side,h:p.side},false); gfx.restore(); } } catch(e) {} }
+    try { if(p.fx==='crust-dome') { b3xCrust(p,u); continue; }
+      if(vpDraw(gfx,p.fx,p.x,p.y,p.side,u,{tint:p.tint,rot:p.rot,flip:p.flip})&&B3X.tap) { gfx.save(); gfx.translate(p.x,p.y); b3xTap('paint:'+p.fx,{w:p.side,h:p.side},false); gfx.restore(); } } catch(e) {} }
 }
 // The part of the 576 x 324 field the screen really shows: where the field is wider or taller than its box the sides or the top are cut off (at 951 x 648 about 50 units each side), so
 // lettering is kept inside what is seen, not inside the whole field. A page with no battle screen (the Workbench preview) shows the whole field.

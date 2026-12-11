@@ -76,4 +76,9 @@ check('S5 the line is in data/lines.js', "five_hundred_degree_boule:['Oh... that
 check('S5 no animatic stand-in is left (no pose/ object or step)', not any(k.startswith('pose/') for k in objs) and not any(str(s.get('asset', '')).startswith('pose/') for s in steps))
 for k in objs:
     f = os.path.join(ROOT, 'data', 'stage', k.replace('/', '-') + '.js'); check('S5 the stage object %s has its picture' % k, os.path.exists(f))
+pk = [s for s in steps if s.get('asset') == 'tom/hdb_pot'][0]['keys']
+check('S6 the pot fades in and out in place (no x or y travel)', all(k.get('x', 0) == 0 and k.get('y', 0) == 0 for k in pk) and pk[0]['a'] == 0 and pk[-1]['a'] == 0, pk)
+cd = [s for s in steps if s.get('do') == 'paint']
+check('S6 the golden crust is the hollow crust-dome on the family, no shield-ward picture', any(s.get('fx') == 'crust-dome' and s.get('on') == 'family' and 4.2 <= s['at'] <= 4.5 for s in cd) and not any(s.get('fx') == 'shield-ward' for s in cd), cd)
+check('S6 the crust-dome is drawn by b3xCrust in normal blend (no lighter or screen blend)', 'function b3xCrust' in open(os.path.join(ROOT, 'engine', 'b3-stage.js'), encoding='utf-8').read() and "globalCompositeOperation='source-over'" in open(os.path.join(ROOT, 'engine', 'b3-stage.js'), encoding='utf-8').read())
 print('FAILS:', fails); sys.exit(1 if fails else 0)

@@ -33,7 +33,8 @@ for s in dr['stage']['steps']:
     if str(s.get('asset', '')).startswith('pose/'): continue
     s = json.loads(json.dumps(s))
     if s.get('asset') == 'tom/dutch_oven': s['asset'] = 'tom/hdb_pot'; s['rest'] = [24, 8]
-    if s.get('fx') == 'shield-ward': s['h'] = 0.7
+    if s.get('fx') == 'shield-ward': s['fx'] = 'crust-dome'; s['h'] = 0.78; s['at'] = 4.3; s['dur'] = 1.2; s.pop('tint', None)   # kfhdb4: a hollow golden-brown crust dome, no white
+    if s.get('asset') == 'tom/hdb_pot': s['keys'] = [{'t': 0, 'x': 0, 'y': 0, 'a': 0}, {'t': 0.4, 'x': 0, 'y': 0, 'a': 1, 'ease': 'out'}, {'t': 5.8, 'x': 0, 'y': 0, 'a': 1}, {'t': 6.2, 'x': 0, 'y': 0, 'a': 0, 'ease': 'in'}]   # kfhdb4: fades in and out in place, never slides across the family
     steps.append(s)
 steps.append({'at': 2.45, 'do': 'say', 'kind': 'five_hundred_degree_boule'})
 steps.sort(key=lambda s: s['at'])
@@ -43,5 +44,5 @@ L['assembly'] = {'assembling': False, 'budget': 7.0, 'parts': parts, 'timing': {
 L['timing'] = {'budget': 7.0, 'contact': {'step': 'hit'}, 'impactMs': 1400, 'hitStop': 3}
 L['stage'] = {'steps': [{'at': 0.6, 'do': 'sfx', 'sfx': 'thud'}]}
 d['rev'] = d.get('rev', 1) + 1
-d['log'].append({'rev': d['rev'], 'at': '2026-12-11T00:50:00Z', 'by': 'claude', 'what': "kfhdb3: assembly built from Tom's keyframe bridges hdb1 and hdb2 (lid out 15 pictures, lid off 11, B held with the mouth swap; the returns play them backward), the animatic staging kept, the pot is Tom's own picture"})
+d['log'].append({'rev': d['rev'], 'at': '2026-12-11T01:40:00Z', 'by': 'claude', 'what': "kfhdb4: golden crust is a hollow translucent crust-dome (b3xCrust), the pot fades in and out in place; kfhdb3: assembly built from Tom's keyframe bridges hdb1 and hdb2 (lid out 15 pictures, lid off 11, B held with the mouth swap; the returns play them backward), the animatic staging kept, the pot is Tom's own picture"})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
