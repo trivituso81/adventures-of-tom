@@ -25233,6 +25233,39 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-stdanim1",
+   "tag": "stdanim1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "std-shared",
+   "title": "Prompts for every standard battle animation",
+   "next": "Writing the keyframe and video prompts for idle, guard, guard idle, hit, dodge, knocked out, victory, level up, run in, give, cast and the common ones missing, for every character.",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "prompt": {
+    "what": "Write keyframe and video prompts for every standard battle animation, generic for every character.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: prompts for a picture and video generator)",
+    "effort": "medium (one prompt set from a method that already works)",
+    "text": "Read CLAUDE.md and claude/studio/keyframe-brief.md, then card c-stdanim1 in data/board.json. Write the standard battle animation prompts into claude/studio/standard-animations-brief.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"i approve full repo access for: animation creation prompts for each of the following idle guard guard idle ...\""
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:51): \"animation creation prompts for each of the following idle, guard, guard idle, getting hit, dodge, knocked out, battle victory, level up, running in, give, cast and any other common animations i missed\". New card, started by this conversation. No session link in context."
+    }
+   ]
   }
  ],
  "sessions": [
