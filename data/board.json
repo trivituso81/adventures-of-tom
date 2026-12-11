@@ -12883,27 +12883,18 @@
    "lane": "tom",
    "col": "prog",
    "theme": "Battle Animations",
-   "ask": "setup",
-   "title": "Frequent Flier: 3 pictures (about $0.12)",
-   "next": "Tap 'Make the pictures (3 pictures)' and confirm (about $0.12). Do not press I did this: the card closes by itself when the pictures are made. Then c-polishloop5 checks the pictures and writes the four clips again on one more card.\n\nDone already (12-10, session of this card): the shrug clip was cut out (one Bria run, $0.23, booked to Baggage Blockade), baked and wired. Baggage Blockade no longer plays an idle stand-in: Tom shrugs up, says I may have overpacked. on the mouth swap, holds, and shrugs down. Nothing left for you on that move.\n\nA fresh critic scored the six clips: the shrug (7) and the staircase (7) pass. Four missed on one thing each, all caused by a picture, not the motion:\n\n| Clip | Score | What went wrong | The one change |\n|---|---|---|---|\n| You lifting the microphone | 4 | the microphone appears out of nothing at your hip and bends while it rises | a picture with the microphone already in your hand at your side |\n| The car arriving | 4 | its paint turns from smooth to sketchy and the TOM card pops in, because the far and side pictures are in two styles | a far picture made from the side picture, same style and card |\n| The rear door opening | 5 | the door turns bronze before it swings | the open door repainted black (done free) |\n| You getting out of the car | 6 | you fade in out of the empty seat | a picture of you sitting inside, behind the open door |\n\nTom (12-10 20:19): you tap the $0.12 button as a first pass. Show him all three pictures before any bridge or matting is paid. If micdown (21) or tomseated (23) drifts on his likeness or the composite, he lifts Gemini for only the ones that miss.",
+   "ask": "pictures",
+   "title": "Frequent Flier: look at 3 new pictures",
+   "next": "Look at the three pictures made 12-10 (fal connector, $0.156): the microphone down at your side (studio-tom-fc-micdown), the car from the three-quarter front (studio-prop-car-front2) and you in the car behind the open door (studio-prop-car-tomseated). They are in studiogen-out/results/batch-02/. Nothing more is paid until you say so: the next paid steps are the bridge clips and the cut-outs. Tell Claude in chat which pictures pass, which miss, and whether to lift Gemini for the misses. Then c-polishloop5 uses the passing pictures for the four clips.",
    "steps": [
-    "Open this card and tap 'Make the pictures (3 pictures)', then again within 4 seconds to confirm.",
-    "Nothing more (no I did this). The card closes by itself when the pictures are made."
+    "Look at the three pictures (Claude shows them in the chat).",
+    "Say in chat which pass and which miss."
    ],
    "blocks": [
     "c-polishloop5"
    ],
    "created": "2026-12-05",
    "changed": "2026-12-10",
-   "studio": {
-    "batch": "batch-02",
-    "steps": [
-     "pictures"
-    ],
-    "cap": 0.2,
-    "done_when_made": true,
-    "want": false
-   },
    "history": [
     {
      "d": "2026-12-05",
@@ -12920,6 +12911,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (20:19): tapping the $0.12 button as a first pass; show all three before any bridge or matting spend; Gemini lifted only for pictures that miss."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (20:50): approved in chat; Claude ran jobs 21 to 23 directly on the fal connector (Nano Banana 2.1 edit, seed 1, one pass each, $0.156 reported by fal, booked $0.16: $0.05 to gate_podium_mic_change, $0.11 to tarmac_porsche_transfer). Outputs kept in studiogen-out/results/batch-02/. Jobs 21 to 23 removed from batch-02 so the card button cannot pay twice. No bridge or matting spend until Tom has seen the pictures."
     }
    ],
    "chat": {
@@ -22802,7 +22797,7 @@
    "theme": "Battle Animations",
    "fix": true,
    "title": "Baggage Blockade: free fixes for the round 4 misses",
-   "next": "Shipped bbfix1: free fixes made, round 5 scored by a separate critic (hard stop, Tom's one-time exception). Lowest lines L12 4, L4 5, L6 5; the critic wants the standing idle at the end, Tom's order is the guard stance.",
+   "next": "Accepted by Tom (12-10 20:50): Baggage Blockade stays as it is after the round 5 hard stop. Shipped bbfix1.",
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
@@ -22837,6 +22832,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped as bbfix1: Baggage Blockade round 4 misses fixed for free (mouth, counter, end join, shadows, tag)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (20:50): Accept Baggage Blockade as is under the Round 5 hard stop ($0.00 further spend). Card closed."
     }
    ],
    "after": "nothing for Tom: c-polishloop5",

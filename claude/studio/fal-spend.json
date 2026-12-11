@@ -1105,6 +1105,22 @@
    "what": "stage-tom-sparkle picture, second try (four points, darker grey)",
    "endpoint": "fal-ai/flux-pro/v1.1",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T04:52Z",
+   "move": "gate_podium_mic_change",
+   "usd": 0.05,
+   "what": "Nano Banana 2.1 edit, micdown picture (batch-02 job 21, t-polish5-fix), seed 1, one pass, fal connector, Tom's go 12-10 20:50; fal reported 0.0472",
+   "endpoint": "google/nano-banana-2.1/edit",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T04:52Z",
+   "move": "tarmac_porsche_transfer",
+   "usd": 0.11,
+   "what": "Nano Banana 2.1 edit, car front2 and tomseated pictures (batch-02 jobs 22 and 23, t-polish5-fix), seed 1, one pass each, fal connector, Tom's go 12-10 20:50; fal reported 0.0459 and 0.0624",
+   "endpoint": "google/nano-banana-2.1/edit",
+   "n": 2
   }
  ]
 }
