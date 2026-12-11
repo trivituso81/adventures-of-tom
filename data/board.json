@@ -20512,7 +20512,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): waits for Tom's Go on the 1a Bria matte (about $0.025, worst case $0.046; art/raw/clips/smb-bridge1a-idle-A0-t1-trim12.mp4). Then, free: bake 1a, 2 (cut at release frame 5, wind-up slowed so the release lands at 0.85 s, squishy erased from frame 5 on) and 3; bake smb-prop-mochi; write the move file in data/moves/ (game-drawn reveal 0.2 to 0.5 s, flash cover at about 0.35 s for the A0 to A change, release, hand and fly steps); wire Battle 3 on the 5.0 s timeline; tests; record at 951x648; Battle Lab SOLO Grace REEL. Rest of this card: nsp: 3a approved. 3b try 2 missed the same way as try 1 (both hands over her face, frames 4 to 9), stopped. Waiting for Tom: nsp-B2.png (hands halfway out and open below her chin, no ball, eyes up) to split 3b into B1 to B2 and B2 to C ($0.1472 for 2 clips), or another plan. Bria only after 3b passes. Spent $0.8096 on nsp.",
+   "next": "nsp: bridges 1a, 2, 3a, 4 approved; 3b dropped (game ball, nsp-B2 beat, snap to nsp-C). nsp-B2 prepped. Waiting for Tom's Go on Bria matting: 4 clips and 3 stills, list $0.2374, ceiling $0.5674. After it: bake, wire (needs every clip baked), tests, recording, critic. Plan claude/studio/nsp-wiring-plan.md.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20698,6 +20698,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1p: Grace's Sparkle-Gel Mochi Bounce, bridge 1a approved and trimmed, Bria matte quoted (nothing paid, nothing wired)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 19:33: 3b dropped, nsp-B2 prepped (piccheck PASS) and committed; wiring plan written (not applied: the game plays an assembly only when every clip is baked, so it goes in with the bake); Bria quote $0.2374 list, ceiling $0.5674, waiting for Go. Nothing spent."
     }
    ],
    "chat": {

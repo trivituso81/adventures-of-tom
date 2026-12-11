@@ -480,5 +480,13 @@
     }
    }
   ]
+ },
+ "bridge3b_dropped": "Tom 2026-12-10 19:33: H3 Max for bridge 3b dropped, no new fal spend; the 0.18 s beat (1.72 to 1.90 s) is game-drawn ball plus stills nsp-B2 (1.72 to 1.81 s) then nsp-C. Failed 3b tries stay as evidence only, never wired. Plan: claude/studio/nsp-wiring-plan.md",
+ "bria_quote_2026_12_10_1933": {
+  "clips": 4,
+  "stills": 3,
+  "list_usd": 0.2374,
+  "ceiling_usd": 0.5674,
+  "note": "claude/studio/nsp-wiring-plan.md; waiting for Tom's Go"
  }
 }

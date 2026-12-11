@@ -1,3 +1,6 @@
+## gracekf1n (2026-12-10): Grace's NeeDoh Stretch Pass, nsp-B2 added, 3b dropped, wiring plan and Bria quote written (nothing spent)
+
+Card c-gracekf1. Tom (19:33): drop H3 Max for bridge 3b; the 0.18 s beat is the game-drawn ball plus nsp-B2 held 0.09 s then nsp-C. nsp-B2 prepped (`tools/polish/nsp_prep_a0.py`, piccheck PASS). `claude/studio/nsp-wiring-plan.md` has the 5.0 s timeline, the ball anchor and the Bria quote (list $0.2374, ceiling $0.5674). The wiring is not applied yet because the game plays an assembly only when every clip is baked. No video, no Bria, nothing wired.
 ## gracekf1p (2026-12-10): Grace's Sparkle-Gel Mochi Bounce, bridge 1a approved, trimmed, Bria matte quoted (nothing paid, nothing wired)
 
 Card c-gracekf1. Tom (19:34): "1a OK. Drop 1b with no retry and use the free game-drawn reveal fallback for 0.2 to 0.5 s (keeping the 0.95 outline-overlap rule) plus your 0 to 11 frame trim on 1a at bake. Quote the Bria matte for 1a and wait for my go." 1a cut to frames 0 to 11 (`art/raw/clips/smb-bridge1a-idle-A0-t1-trim12.mp4`, free). Outline overlap: 1a end vs smb-A0 0.96 (meets 0.95), smb-A0 vs smb-A 0.86 so that change is hidden behind a flash cover. Matte quote for 1a: about $0.025 at the listed $0.05 per second for 0.5 s, worst case $0.046; not run. No game file changed, so the full game test was skipped.
