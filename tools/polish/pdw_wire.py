@@ -31,18 +31,23 @@ objects = {
 }
 HX, HY = 25.0, 47.5                      # the hooked hand in picture A
 W_SHUT, W_OPEN = DH * LH * 1.012, DH * LH * 1.129
+CLEAR = 8.0                              # pdwfix1 (Tom 12-10 16:47): about 14 screen pixels of room between the open front and his legs
+STEP = 130                               # pdwfix1: Tom steps this far out of the line into the open grass (0.4 s), and back from 3.6 s
+CAVITY = (0.55, 0.56, 0.74)              # the open drawer's tray: its middle across the open picture, and the bottom and top of the opening as shares of the drawer's height
 HANDLE = 0.654                           # the handle's middle, from the picture's left edge (share of the width)
 X_SHUT = HX + (HANDLE - 0.5) * W_SHUT    # rows left of the middle where the shut drawer's middle stands so its handle meets the hand
-X_OPEN = X_SHUT - (W_OPEN - W_SHUT) / 2  # the open picture is wider on Tom's side: the cabinet body stays where it was
+X_OPEN = X_SHUT - (W_OPEN - W_SHUT) / 2 + CLEAR  # the open picture is wider on Tom's side: the cabinet body stays where it was, then CLEAR rows further out so the open front keeps its distance from his legs
 RY = 1.0
 def roll(at, asset, rest, keys, **kw):
     d = {'at': at, 'do': 'roll', 'asset': asset, 'rest': [round(rest[0], 1), rest[1]], 'keys': keys}; d.update(kw); return d
 steps = [
  roll(0.0, 'tom/proof_drawer', (X_SHUT, RY), [{'t': 0, 'x': -130, 'y': 0, 'a': 1}, {'t': 0.4, 'x': 0, 'y': 0, 'a': 1, 'ease': 'out'}, {'t': 0.7, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.72, 'x': 0, 'y': 0, 'a': 0}]),
+ {'at': 0.0, 'do': 'stepout', 'px': STEP, 'in': 0.4},
+ {'at': 3.6, 'do': 'stepout', 'px': 0, 'in': 1.3},
  {'at': 0.4, 'do': 'sfx', 'sfx': 'bump'},
  {'at': 0.4, 'do': 'shake', 'dur': 0.1, 'amp': 2, 'curve': 'jolt'},
  roll(0.7, 'tom/proof_drawer_open', (X_OPEN, RY), [{'t': 0, 'x': 0, 'y': 0, 'a': 1}, {'t': 3.3, 'x': 0, 'y': 0, 'a': 1}, {'t': 3.32, 'x': 0, 'y': 0, 'a': 0}]),
- roll(0.7, 'tom/dough_balls', (X_SHUT - 6, 40), [{'t': 0, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.7, 'sy': 0.7}, {'t': 1.2, 'x': 0, 'y': 14, 'a': 1, 'sx': 1, 'sy': 1, 'ease': 'out'}, {'t': 2.7, 'x': 0, 'y': 18, 'a': 1, 'sx': 1.25, 'sy': 1.25, 'ease': 'smooth'}, {'t': 3.3, 'x': 0, 'y': 18, 'a': 1, 'sx': 1.25, 'sy': 1.25}, {'t': 3.32, 'x': 0, 'y': 18, 'a': 0}], front='mover'),
+ roll(0.7, 'tom/dough_balls', (X_OPEN - (CAVITY[0] - 0.5) * W_OPEN - 2, RY + (CAVITY[1] - 0.02) * DH * LH), [{'t': 0, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.45, 'sy': 0.45}, {'t': 1.2, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.6, 'sy': 0.6, 'ease': 'out'}, {'t': 2.7, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.78, 'sy': 0.78, 'ease': 'smooth'}, {'t': 3.3, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.78, 'sy': 0.78}, {'t': 3.32, 'x': 0, 'y': 0, 'a': 0}]),
  roll(3.6, 'tom/proof_drawer', (X_SHUT, RY), [{'t': 0, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.4, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.8, 'x': -130, 'y': 0, 'a': 1, 'ease': 'in'}, {'t': 0.82, 'x': -130, 'y': 0, 'a': 0}]),
  {'at': 0.7, 'do': 'sfx', 'sfx': 'vapor'},
  {'id': 'steam', 'at': 0.7, 'do': 'fly', 'asset': 'tom/proof_steam', 'from': 'drawer_top', 'to': 'target', 'arc': 30, 'dur': 1.15, 'grow': [0.45, 1.0]},
@@ -60,7 +65,7 @@ if __name__ == '__main__':
     d0 = json.load(open(os.path.join(ROOT, 'claude', 'studio', 'drafts', 'proofing_drawer_warmth.draft.json'), encoding='utf-8')); L = d0['live']
     L['assembly'] = {'assembling': False, 'budget': 5.0, 'parts': parts,
       'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [1.9]},
-      'stage': {'anchors': {'latch': [HX, HY], 'drawer_top': [X_OPEN - 4, 56]}, 'objects': objects, 'steps': steps}}
+      'stage': {'anchors': {'latch': [HX, HY], 'drawer_top': [round(X_OPEN - (CAVITY[0] - 0.5) * W_OPEN, 1), round(RY + CAVITY[2] * DH * LH, 1)]}, 'objects': objects, 'steps': steps}}
     L['timing'] = {'budget': 5.0, 'impactMs': 1900, 'hitStop': 3}
     L['stage'] = {'steps': [{'at': 0.5, 'do': 'sfx', 'sfx': 'bump'}]}
     p = os.path.join(ROOT, 'data', 'moves', 'move-proofing-drawer-warmth.json')

@@ -20399,6 +20399,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (16:44, in chat): approved repo access for the Three-Tier Showstopper Cake keyframes and bridges; asked for prep against sb-idle, then a price for two one-pass H3 Max bridges with no spend. Build kfttsx1: four pictures prepped and pushed, bridges quoted ($0.19, at most $0.26), new Tom card t-ttsbridge-go. Nothing spent; Bria held until both bridges pass visual QA."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:47): pdwbake1 passes animation, mouth, timing and hit; fix three staging defects, $0.00. Build pdwfix1: Tom steps out of the line, dough inside the open drawer, steam from the tray opening away from Grace, 8 rows more room at the open front. Test passes, recording r2 done. t-pdwwatch held."
         }
       ],
       "prompt": {
@@ -27693,6 +27697,10 @@
         {
           "d": "2026-12-10",
           "t": "Made by the pdwbake1 session: Tom asked for a phone-size clip of the wired move for final QA. Recording r1 is in tools/shots/polish/proofing_drawer_warmth/r1/."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:47): \"Hold t-pdwwatch (do not close it yet).\" Build pdwfix1 fixed the three staging defects for free; recordings r2 attached in the chat. Still open for his final verification."
         }
       ]
     },

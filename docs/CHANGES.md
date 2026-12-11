@@ -1,3 +1,12 @@
+## pdwfix1 (2026-12-10): Proofing-Drawer Warmth staging fix, free (Tom steps into the open lane, dough in the drawer, steam clear of Grace)
+
+Cards c-polishloop7 and t-pdwwatch (held, not closed). Tom (12-10 16:47): "Hold t-pdwwatch ... Fix these three local Battle 3 staging/positioning defects in one free polish pass" and $0.00 spend.
+
+- Tom steps 130 px out of the line toward the monsters in 0.4 s (stage step `stepout`) and back from 3.6 s over 1.3 s; the drawer, dough and steam are placed relative to him, so Grace and Rose no longer cover the cabinet, and the steam never crosses Grace.
+- The dough balls start inside the open drawer's tray (0.45 scale, bottom on the tray floor) and swell to 0.78 as they rise out of the opening; none sits on the roof.
+- The steam starts at the tray opening above the dough and rolls up and left to the monster. The open drawer is 8 rows (about 14 px) further out from his legs; the shut drawer and the hooked hand are unchanged.
+- `proofing_drawer_warmth_test.py` passes (5.000 s, hit 1.90, no fault, seams). Recording r2 (big and trio, 951 x 648) looked at: lane clear, dough in the cavity, back in his slot at 4.99 s. Not scored by the builder. Nothing spent.
+
 ## pdwbake1 (2026-12-10): Proofing-Drawer Warmth baked and wired on Tom's keyframe bridges, 5.0 s
 
 Cards c-polishloop7, t-pdwbridge-look (approved, done) and the new Tom card t-pdwwatch. Tom (12-10 16:27): "Bridge 2 retry ... PASSES visual QA. Approved spend: up to $0.60 total (expected ~$0.46) to run Bria background removal on the two approved raw bridges ONLY ... then proceed directly (at $0.00 extra API spend) to bake, wire, and test."

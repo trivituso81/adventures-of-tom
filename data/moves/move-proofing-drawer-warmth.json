@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:proofing_drawer_warmth",
- "rev": 2,
+ "rev": 4,
  "draft": null,
  "finished": null,
  "log": [
@@ -13,6 +13,18 @@
   },
   {
    "rev": 2,
+   "at": "2026-12-10T22:30:00Z",
+   "by": "claude",
+   "what": "pdwbake1: wire adjusted"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-10T22:30:00Z",
+   "by": "claude",
+   "what": "pdwbake1: wire adjusted"
+  },
+  {
+   "rev": 4,
    "at": "2026-12-10T22:30:00Z",
    "by": "claude",
    "what": "pdwbake1: wire adjusted"
@@ -147,8 +159,8 @@
       47.5
      ],
      "drawer_top": [
-      28.13171448,
-      56
+      36.0,
+      55.2
      ]
     },
     "objects": {
@@ -235,6 +247,18 @@
       ]
      },
      {
+      "at": 0.0,
+      "do": "stepout",
+      "px": 130,
+      "in": 0.4
+     },
+     {
+      "at": 3.6,
+      "do": "stepout",
+      "px": 0,
+      "in": 1.3
+     },
+     {
       "at": 0.4,
       "do": "sfx",
       "sfx": "bump"
@@ -251,7 +275,7 @@
       "do": "roll",
       "asset": "tom/proof_drawer_open",
       "rest": [
-       32.1,
+       40.1,
        1.0
       ],
       "keys": [
@@ -280,8 +304,8 @@
       "do": "roll",
       "asset": "tom/dough_balls",
       "rest": [
-       30.4,
-       40
+       34.0,
+       40.5604
       ],
       "keys": [
        {
@@ -289,43 +313,42 @@
         "x": 0,
         "y": 0,
         "a": 1,
-        "sx": 0.7,
-        "sy": 0.7
+        "sx": 0.45,
+        "sy": 0.45
        },
        {
         "t": 1.2,
         "x": 0,
-        "y": 14,
+        "y": 0,
         "a": 1,
-        "sx": 1,
-        "sy": 1,
+        "sx": 0.6,
+        "sy": 0.6,
         "ease": "out"
        },
        {
         "t": 2.7,
         "x": 0,
-        "y": 18,
+        "y": 0,
         "a": 1,
-        "sx": 1.25,
-        "sy": 1.25,
+        "sx": 0.78,
+        "sy": 0.78,
         "ease": "smooth"
        },
        {
         "t": 3.3,
         "x": 0,
-        "y": 18,
+        "y": 0,
         "a": 1,
-        "sx": 1.25,
-        "sy": 1.25
+        "sx": 0.78,
+        "sy": 0.78
        },
        {
         "t": 3.32,
         "x": 0,
-        "y": 18,
+        "y": 0,
         "a": 0
        }
-      ],
-      "front": "mover"
+      ]
      },
      {
       "at": 3.6,
