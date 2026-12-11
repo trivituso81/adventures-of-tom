@@ -673,6 +673,14 @@
    "what": "H3 Max 768P bridges ss1-ss2, 2 x 1.625 s at $0.08/s, one pass, Tom's 12-10 Starter Splash keyframes (ssbridge1)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T00:01Z",
+   "move": "starter_splash",
+   "usd": 0.46,
+   "what": "Bria video matte ss1-ss2 (bridges idle-A, A-B), 2 x 1.625 s at $0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (ssbridge2)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 2
   }
  ]
 }
