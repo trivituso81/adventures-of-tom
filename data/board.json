@@ -22630,7 +22630,7 @@
    "id": "c-oliviabrief1",
    "tag": "oliviabrief1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Olivia keyframe brief and her grey anchor",
@@ -22652,6 +22652,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 21:34, in chat): \"now write the same initial prompt (below) for Olivia\". Made by the tnbbrief1 chat as a board-only push. Olivia has no move clips of Tom's in art/raw/clips today (only her standard poses), so all 18 moves are likely briefed; the session checks. Her Vibes: News Anchor (her first), Working Mom (the only one with food: snacks and juice boxes), Rope Champ. Her idle video is 720 wide, so grace_anchor.py needs no crop. TNB's brief added as the first model."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -27691,8 +27695,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "66f507269235643e18436511ca47c9a0017aebf1",
- "synced_at": "2026-12-11T05:41:28+00:00",
+ "synced": "fb45f093fbe2b98aae6b712b366f4e0d4dd4ad52",
+ "synced_at": "2026-12-11T05:46:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
