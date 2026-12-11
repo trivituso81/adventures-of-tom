@@ -35,3 +35,7 @@ gbp-prop-bubble (content x 118 to 598, y 398 to 881, a glossy pink bubble with a
 ## Seen by eye (`gbp-keyframes-sheet.jpg`, feet line in red)
 
 A: chin up, near fingertips on her closed lips, cheeks full, other arm loose. B: leaning forward, eyes closed, lips in a small round O, both hands in loose fists at her sides. C: standing upright, both hands behind her back, eyes on the viewer, small closed-lip smile. Copen: C with the mouth open and the jaw following. No broken pose, no drift. One note: gbp-B has a faint dotted speckle on the background beside her near shoulder (about 180 px away from the figure at 3 to 40 levels off grey, textured so piccheck passes it). It is untouched; a free clean-up of specks outside the figure outline is available if the matte shows it.
+
+## gbp-B speckle clean-up (rosekf1b, 2026-12-10)
+
+Tom (21:44) approved a free clean-up of the faint dotted speckle beside her shoulder. Every pixel 1 to 45 levels off grey that lies outside the figure's silhouette (the strong-colour core grown 6 px, holes filled) was snapped to exactly #808080: 400 px (the speckle plus a few stray dots, none touching the figure). Nothing inside the silhouette changed. Seen on a 6x contrast crop before and after. `piccheck` PASS (ghost, bg, feet 1097).

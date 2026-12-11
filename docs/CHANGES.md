@@ -1,3 +1,6 @@
+## rosekf1b (2026-12-10): Rose's gbp-B background speckle snapped to grey (free, nothing spent)
+
+Card c-rosekf1. Tom (21:44): "Run the free background cleanup on art/raw/keyframes/rose-candy-crusher/gbp-B.png to snap the faint dotted speckle beside her shoulder to exact #808080". 400 px outside the figure's silhouette snapped, piccheck PASS. The candy standing picture he attached did not reach the session, so its prep and the four paid bridges wait (card t-gbp-go). No game file changed.
 ## gracekf2c (2026-12-10): Grace's Golden Squishy Share Bria matte quoted at $0.21 (cap $0.28), nothing spent
 
 Card c-gracekf2. Tom (21:44): "Bridges OK ... quote Bria background removal for all 4 gss bridges before spending anything" with three free bake trims (bridge 1 keep about 0.42 s, bridge 3 about 0.38 s, bridge 4 trim about 0.225 s). Quote in claude/studio/gss-bridges-plan.md: whole clips $0.2188, trimmed $0.1559, plus three stills $0.054. Board: t-gssbridge-look Done, new Tom card t-gssmatte-go. No Bria run, no bake, no wiring, no game file changed (full smoke test skipped under the Battle Guide rule).
