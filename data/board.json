@@ -22693,7 +22693,7 @@
    "id": "c-bbfix1",
    "tag": "bbfix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "fix": true,
    "title": "Baggage Blockade: free fixes for the round 4 misses",
@@ -22728,9 +22728,14 @@
     {
      "d": "2026-12-10",
      "t": "Shipped as bbfix1: round 5 scores L1 7, L2 7, L3 6, L4 5, L5 6, L6 5, L7 6, L8 7, L9 8, L10 7, L11 7, L12 4, L13 7. STOP (hard stop after round 5). $0.00 spent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as bbfix1: Baggage Blockade round 4 misses fixed for free (mouth, counter, end join, shadows, tag)"
     }
    ],
-   "after": "nothing for Tom: c-polishloop5"
+   "after": "nothing for Tom: c-polishloop5",
+   "done": "2026-12-10"
   },
   {
    "id": "b-board-bbfix1",
@@ -26869,8 +26874,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "03775e8ad6b21a798832e8de9092797f374518e1",
- "synced_at": "2026-12-11T04:34:04+00:00",
+ "synced": "35b2c4f3907924ca7f9443030aa1a31d891d0288",
+ "synced_at": "2026-12-11T04:36:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
