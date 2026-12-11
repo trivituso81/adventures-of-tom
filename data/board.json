@@ -25445,6 +25445,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (00:29): start c-gbfopen; breath frame supplied as the inhale peak, one idle bridge under a $0.50 cap, Ivy take for Do NOT smudge it!, transitions handled in chat. gbfopena: bridge made once (seed 1, 2 s requested, 2.33 s delivered), spend $0.16 booked, board moves done in chat."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as gbfopena: Grace Craft Artist idle breath: keyframe prepped, one raw bridge made ($0.16), nothing matted or wired"
     }
    ],
    "after": "t-gbfidle-look"
@@ -29713,8 +29717,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "e518f92a3b875337b04bf762f54bf49d056c085e",
- "synced_at": "2026-12-11T08:33:10+00:00",
+ "synced": "dca46b3b8856214b33dcece70b49e05329cf4c9e",
+ "synced_at": "2026-12-11T08:34:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
