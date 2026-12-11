@@ -1993,6 +1993,214 @@
    "what": "bridge 3 retry sst3 t2 seed 2, 0.92 s x 0.08 = 0.0736 exact",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.32,
+   "what": "clip idle t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.08,
+   "what": "clip guard t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.32,
+   "what": "clip guardidle t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.0736,
+   "what": "clip hit t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.0736,
+   "what": "clip dodge t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.112,
+   "what": "clip ko1 t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.112,
+   "what": "clip ko2 t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.0736,
+   "what": "clip runstart t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.0736,
+   "what": "clip runab t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.0736,
+   "what": "clip runba t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.08,
+   "what": "clip give t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.08,
+   "what": "clip cast t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_ff",
+   "usd": 0.32,
+   "what": "clip tired t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.32,
+   "what": "clip idle t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.08,
+   "what": "clip guard t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.32,
+   "what": "clip guardidle t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.0736,
+   "what": "clip hit t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.0736,
+   "what": "clip dodge t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.112,
+   "what": "clip ko1 t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.112,
+   "what": "clip ko2 t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.0736,
+   "what": "clip runstart t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.0736,
+   "what": "clip runab t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.0736,
+   "what": "clip runba t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.08,
+   "what": "clip give t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.08,
+   "what": "clip cast t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T16:16Z",
+   "move": "std_tom_baker",
+   "usd": 0.32,
+   "what": "clip tired t1 (raw bridge, seed 1)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
