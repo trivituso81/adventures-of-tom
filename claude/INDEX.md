@@ -1172,7 +1172,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-11 |
 | studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-11 |
 | studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-11 |
-| studio/bbp-bridges.json | { | 2026-12-10 |
+| studio/bbp-bridges.json | { | 2026-12-11 |
 | studio/bbp-keyframes-prep.md | Bao-Bun Squishy Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/beats/cartridge_blow.json | { | 2026-12-11 |
 | studio/beats/controller_toss.json | { | 2026-12-11 |
@@ -1201,6 +1201,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/victory-tom.json | { | 2026-12-11 |
 | studio/beats/winged_shell_lock_on.json | { | 2026-12-11 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-11 |
+| studio/deedee-keyframe-brief.md | Deedee keyframe brief |  |
 | studio/drafts/cartridge_blow.draft.json | { | 2026-12-11 |
 | studio/drafts/controller_toss.draft.json | { | 2026-12-11 |
 | studio/drafts/five_hundred_degree_boule.draft.json | { | 2026-12-11 |
@@ -1223,6 +1224,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/nsp-bridges.json | { | 2026-12-10 |
 | studio/nsp-keyframes-prep.md | NeeDoh Stretch Pass keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/nsp-tries.md | nsp (NeeDoh Stretch Pass): every try that missed (three-fails rule, Tom 2026-12-08) | 2026-12-08 |
+| studio/nsp-wiring-plan.md | nsp (NeeDoh Stretch Pass): wiring plan, Tom 2026-12-10 19:33 (card c-gracekf1) | 2026-12-10 |
 | studio/pdw-bridges-plan.md | Proofing-Drawer Warmth bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/pdw-bridges.json | { | 2026-12-11 |
 | studio/pdw-keyframes-prep.md | Proofing-Drawer Warmth keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1272,9 +1274,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-11 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-11 |
-| studio/polish/three_tier_showstopper-r9.jpg | ���� JFIF      �� C  | 2026-12-10 |
-| studio/polish/three_tier_showstopper.json | { | 2026-12-10 |
-| studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper | 2026-12-10 |
+| studio/polish/three_tier_showstopper-r9.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/polish/three_tier_showstopper.json | { | 2026-12-11 |
+| studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper | 2026-12-11 |
 | studio/polish/winged_shell_lock_on.json | { | 2026-12-11 |
 | studio/polish/winged_shell_lock_on.md | Polish log: winged_shell_lock_on | 2026-12-11 |
 | studio/polish/zone_one_blockade-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
