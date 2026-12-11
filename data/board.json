@@ -26721,7 +26721,7 @@
    "id": "c-rosekf6",
    "tag": "rosekf6",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -26766,6 +26766,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf6d: Rose's Sneaky Nose Boop baked and wired as 5 parts over 4.0 s, Bria on bridge 1 and the two stills ($0.0818), recorded at 951x648 in two real fights."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf6e: Sneaky Nose Boop polish: see-through pink light behind Rose, Big One reach, tests fixed; no fal spend"
     }
    ],
    "after": "t-snb-watch",
@@ -26777,8 +26781,7 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/snb-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf6 and t-snb-bridges-go in data/board.json, claude/studio/snb-bridges.json, claude/studio/snb-keyframes-prep.md and claude/studio/workflow-notes.md. Your first push is the commit board: start c-rosekf6. Tom has said GO on the two Sneaky Nose Boop bridges (his note is on t-snb-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/snb-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add sneaky_nose_boop 0.0736 \"bridge snb1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/snb-bridge1-stand-A-t1.mp4 and snb-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (which arm moves, whether the near arm stays loose, whether the feet stay flat, closed eyes, a second finger). Verdict only after looking. 3. Do not run Bria. Write the result into claude/studio/snb-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf6b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "t-snb-bridges-go",
@@ -32710,8 +32713,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "3389681485aa0c2bcdd1954a78a2bc6943f796b2",
- "synced_at": "2026-12-11T18:04:06+00:00",
+ "synced": "0d4fa7e074b1a1a102175a607b7bf5468fee313f",
+ "synced_at": "2026-12-11T18:05:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
