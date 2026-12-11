@@ -7,7 +7,7 @@
  "slot": "s3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "MATTED, BAKED AND WIRED (gracekf1w, 2026-12-10 20:55 Go). Recorded at 951x648 round 1; crunch burst is a painted stand-in until csp-prop-crunch.png arrives.",
+ "status": "MATTED, BAKED AND WIRED (gracekf3a, 2026-12-10 20:55 Go). Recorded at 951x648 round 1; crunch burst is a painted stand-in until csp-prop-crunch.png arrives.",
  "settings": {
   "resolution": "768P",
   "prompt_expansion_mode": "disabled",

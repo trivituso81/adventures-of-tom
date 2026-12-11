@@ -1,0 +1,238 @@
+{
+ "bar": 7,
+ "saw": "Grace, standing beside Tom, brings a small orange cube up to her chest, lunges and punches it straight out toward the big blue fish across the field, a yellow-white flash pops at her fist and on the fish's face at the same instant (18) with a screen jolt, she holds the punch, pulls back, smiles with the cube at her chest for about three seconds, then tucks it away and stands. Poses: holds cube up; lunging straight punch; knee-up pull back; proud smiling hold; hand behind hip.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-1.jpg",
+   "second": 1.51,
+   "why": "With the sound off this reads as Grace throwing an energy punch from across the field: the cube is a 12 to 14 px orange blob, nothing is visibly crushed in her fist, and the fish shows no wind-up before or cancelled move after (the turn bar portraits are in the same order at 0.02 s and 7.01 s). A stranger would say 'she punched a light blast at the fish', not 'she crunched a sugar cube and stopped its attack'.",
+   "fix": "Show the two things the idea is about: give the fish a visible wind-up pose before 1.1 s that snaps off at the hit, and slide its turn-bar portrait back on the hit; make the cube read as a sugar cube (larger, white crystal speckle) and squash it in the fist on the hit frame."
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 4,
+   "frame": "951x648-big-sharp-1.jpg",
+   "second": 1.33,
+   "why": "There is a setup (cube raised at 0.3 to 0.8 s) and a payoff flash at 1.33 s, but the payoff is a generic glow, not a crunch, and it lands about 0.3 s after the fist is already fully out (full reach at about 1.0 s). The proud smile and line come later as a second, quiet beat with 1.4 s of nothing after the line.",
+   "fix": "Put the burst on the frame the fist reaches full extension and squash the cube in the fist on that frame, so the crunch is the one payoff."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 5.01,
+   "why": "The hit lands at 1.33 s against the sheet's 1.1 s, with the arm already fully extended from about 1.0 s; the line's mouth closes about 4.5 s, then Grace stands frozen in the same chest-hold smile until about 5.9 s (0.5 s past the sheet's 5.4 s) before the put-away starts. The move does fill 7.02 s.",
+   "fix": "Move the burst and camera punch to the full-reach frame (about 1.0 to 1.1 s) and start the put-away clip at 5.4 s as the sheet says."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 3.51,
+   "why": "From about 3.0 s to 4.5 s the mouth alternates between a closed smile and a slightly parted smile, a change of a few pixels that barely reads at 951 x 648; she says it in the right pose (cube at chest, smiling). The mouth parts again around 5.1 s after the line should be over. Audio cannot be judged from frames.",
+   "fix": "Use a clearly open mouth oval for the open state so the talking reads at this size, and stop the mouth swap at the last word."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-1.jpg",
+   "second": 1.33,
+   "why": "The punch face is a clear determined frown with lowered brows and the hold is a warm smile, both readable. But her eyes are shut or half shut at three poses: a wink while raising the cube (about 0.3 to 0.6 s), squeezed shut at the knee-up wind-up (about 0.8 s) and at the pull-back (about 2.55 s), and shut again during the put-away (about 6.0 to 6.4 s).",
+   "fix": "Replace the half-closed or shut eyes at the raise and wind-up with open eyes fixed on the fish (brows down, mouth set)."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 1.36,
+   "why": "The punch pose reads at once: far arm straight out at shoulder height, near fist at her ribs, legs in a lunge, same Grace throughout. The pull-back at about 2.55 s shows a lifted knee and tilted head (the wind-up played backward reads as a hop), and she then stands in one chest-hold smile for about 3 s (2.9 to 5.9 s) with only the mouth changing.",
+   "fix": "Shorten the frozen chest hold by starting the put-away at 5.4 s, and trim the knee-up frames out of the reversed punch."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 2.01,
+   "why": "Grace is 168 px tall and the cube in her outstretched fist is about 12 to 14 px, an orange blob with no visible sugar crystals; at the chest it is partly covered by her hands. The bursts are big enough (141 px on the fish, 53 px at the fist).",
+   "fix": "Draw the cube about one and a half times larger with a white crystal sparkle so it reads as a sugar cube at this size."
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-1.jpg",
+   "second": 1.33,
+   "why": "Her fist closes around the cube with no gap, and the fist burst sits on the cube. But the fish is hit about 500 px away with nothing travelling from her fist to it, so the hit on the fish has no visible cause. At the start the cube appears in her empty near hand at her hip between two frames (about 0.03 to 0.05 s).",
+   "fix": "Bring the cube in from behind her back in the first clip instead of appearing in the hand, and add a short streak or shock line from the fist to the fish on the hit frame."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 7,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 2.01,
+   "why": "The cube is drawn in front of her fingers at full reach and in front of her chest during the hold; nothing sits on the wrong side of her body. Tom's raised fist overlaps the back of her hair, but nothing the move draws is behind anyone.",
+   "fix": ""
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 6,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 7.01,
+   "why": "Nothing is cut by the screen edge or hidden by a panel, and the bursts show for about 0.31 to 0.36 s. But a thing the sheet names is missing in the real fight: the turn bar order at the top is the same before and after the hit, so the push back never shows; the fish's wind-up is never on screen.",
+   "fix": "Animate the fish's portrait sliding back along the turn bar on the hit frame."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 7,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 1.36,
+   "why": "Both bursts are painted glows in the same look as the scene, no shape or pixel text drawn in code, no box or halo on Grace or the cube. The bursts are white-yellow, not tangerine, but their drawing is a known placeholder this round.",
+   "fix": ""
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 6,
+   "frame": "951x648-big-strip-1.jpg",
+   "second": 0.49,
+   "why": "It starts and ends on the standing idle, and the punch and return join without a size pop. The cube pops into her empty hand at her hip in the first frames instead of coming out, and the reversed punch at about 2.55 s plays a knee lift and head tilt that reads as a hop back.",
+   "fix": "Start the first clip with the cube coming from behind her back, and cut the reversed punch so it ends before the knee-lift frames."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 6,
+   "frame": "951x648-big-strip-1.jpg",
+   "second": 1.51,
+   "why": "The hit has a camera punch (the whole scene shifts and enlarges at about 1.39 s and eases back over 0.4 s), a 141 px painted burst on the fish, a squash and a flail reaction; the 18 is clean and sits by the fish's mouth, touching the burst's edge. But it all fires about 0.3 s after the fist is fully out, so the weight lands late.",
+   "fix": "Fire the burst and camera punch on the fist's full-reach frame, and nudge the damage number up so it clears the burst."
+  }
+ ]
+}

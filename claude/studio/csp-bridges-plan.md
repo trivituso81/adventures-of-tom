@@ -61,3 +61,34 @@ Tom approved all three raw bridges ("Bridges OK"). Bridge 2 is trimmed for free 
 | **Total** | | **$0.188** (at most $0.24 if billed per started second) |
 
 Endpoint `bria/video/background-removal/v3` at $0.05 a second (fal get_pricing; fal's estimator does not cover it). Move total after: about $0.46. Waits for Tom's Go on t-cspmatte-go.
+
+## Matte, bake, wiring and critic (gracekf3a, 2026-12-10 20:55)
+
+Tom's Go 20:55 (up to $0.24): Bria video matte of the three bridges (bridge 2 from the trim) and cut-outs of csp-C and csp-Copen, booked $0.20 (move total $0.47). Edges checked on magenta: clean hair and fist, no halo. Baked by `tools/clip-bake/csp_bake.py`, wired by `tools/polish/csp_wire.py`, test `studiomove_test.py crunchy_sugar_cube_pop` FAILS: []. The hold 1.1 to 2.2 s is its own clip (`grace_csp_hit`, the punch's last picture), because a part's pad stops at 0.5 s.
+
+Round 1 fixes (free): the punch now ends on picture 10 (the first at full reach) so full reach lands on the 1.1 s crunch; bridge 3 starts at picture 8 (its first eight are a still C) so the put-away moves from 5.4 s.
+
+Separate critic, two rounds at 951 x 648 (cards and films in `claude/studio/csp-critic/`): STOP after round 2, lowest 4 (L2 did not gain).
+
+| Line | Round 1 | Round 2 |
+|---|---|---|
+| L1 | 4 | 5 |
+| L2 | 4 | 4 |
+| L3 | 5 | 5 |
+| L4 | 5 | 6 |
+| L5 | 6 | 6 |
+| L6 | 6 | 7 |
+| L7 | 5 | 5 |
+| L8 | 6 | 5 |
+| L9 | 7 | 7 |
+| L10 | 6 | 6 |
+| L11 | 7 | 7 |
+| L12 | 6 | 6 |
+| L13 | 6 | 7 |
+
+What the critic still names, and what it needs:
+- No visible crunch (L1, L2): the cube in her fist looks the same before and after; the crunch burst is a painted stand-in. Needs Tom's csp-prop-crunch.png (two chat attachments did not arrive; the upload panel was opened).
+- The turn-bar push back does not show (L10): the rule pushes 30, which did not change the order in the Lab fights. A rules question, not an animation fix.
+- The open mouth reads small (L4): csp-Copen's open mouth is a small gap at 951 x 648.
+- The bursts read about 0.1 s after full reach on the fight clock (0.25 s in film seconds); Tom locked the crunch at 1.1 s.
+- About 0.9 s of still hold after the line (4.5 to 5.4 s), as in Tom's locked timeline.

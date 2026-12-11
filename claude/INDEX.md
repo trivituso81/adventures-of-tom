@@ -1210,6 +1210,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/zone_one_blockade.json | { | 2026-12-10 |
 | studio/csp-bridges-plan.md | Crunchy Sugar-Cube Pop: bridge plan and quote (gracekf1t, 2026-12-10) | 2026-12-10 |
 | studio/csp-bridges.json | { | 2026-12-10 |
+| studio/csp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  Zmoov   lmvhd              �  �                                       |  |
+| studio/csp-critic/r1-card.json | { |  |
+| studio/csp-critic/r2-big.mp4 |     ftypisom   isomiso2avc1mp41  nmoov   lmvhd              �                                         |  |
+| studio/csp-critic/r2-card.json | { |  |
+| studio/csp-critic/r2-trio.mp4 |     ftypisom   isomiso2avc1mp41  jmoov   lmvhd              �  �                                       |  |
 | studio/csp-keyframes-prep.md | Crunchy Sugar-Cube Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/deedee-keyframe-brief.md | Deedee keyframe brief | 2026-12-10 |
 | studio/drafts/cartridge_blow.draft.json | { | 2026-12-10 |
@@ -1227,6 +1232,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-10 |
 | studio/fal-spend.json | { | 2026-12-10 |
 | studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-10 |
+| studio/gss-bridges-plan.md | Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf2a, 2026-12-10) | 2026-12-10 |
+| studio/gss-bridges.json | { | 2026-12-10 |
+| studio/gss-keyframes-prep.md | Ultra-Rare Golden Squishy Share keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/gss-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-10 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1252,6 +1261,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/controller_toss-r4.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/controller_toss.json | { | 2026-12-10 |
 | studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-10 |
+| studio/polish/crunchy_sugar_cube_pop-r2.jpg | ���� JFIF      �� C  |  |
+| studio/polish/crunchy_sugar_cube_pop.json | { |  |
+| studio/polish/crunchy_sugar_cube_pop.md | Polish log: crunchy_sugar_cube_pop |  |
 | studio/polish/five_hundred_degree_boule-r1.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/five_hundred_degree_boule.json | { | 2026-12-10 |
 | studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-10 |
