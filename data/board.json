@@ -23576,10 +23576,10 @@
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
-   "next": "Waits on Tom's card t-cspprop. The prop picture still has not arrived (5 tries; the last chat's only attachment was the old csp.zip of keyframes). When it is in the repo (art/raw/keyframes/grace-squishy-collector/csp-prop-crunch.png) or sent in a way that arrives, run the prompt on this card.",
+   "next": "gracekf3c in progress (12-10 22:2x): csp-prop-crunch arrived as the first message attachment. Prepping it (720x1280, grey snap, piccheck, Bria only if the dust fringes), baking, wiring, recording r3, critic. Do not purge grace_cubepop until Tom signs off.",
    "chat": {
     "url": "",
-    "opening": "\"Keyframes for csp attached (Grace, Squishy Collector, Move 4: Crunchy Sugar-Cube Pop\""
+    "opening": "\"i approve repo access for: Clearing up the earlier attachment mix-up: the previous session accidentally received the old csp.zip"
    },
    "after": "t-cspprop",
    "history": [
@@ -23606,6 +23606,10 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card (board: start c-gracekf3). Tom 22:23: csp-prop-crunch is attached to the first message and approved repo access. No session link in context, so chat.url stays blank."
     }
    ],
    "prompt": {
@@ -23713,7 +23717,7 @@
    "title": "Crunchy Sugar-Cube Pop: start a fresh chat with the prop zip",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "setup",
    "thread": "anim-grace-1",
    "next": "The fresh chat got csp.zip (the four old keyframes: Grace holding the cube, punching, two mouth pictures), not csp-prop-crunch.zip, so the prop is still missing after 5 tries. Do this: (1) on your Mac find the file csp-prop-crunch.png itself (the crunch burst picture you made, the one with sugar dust). (2) Zip only that one file and name the zip csp-prop-crunch.zip, so the old csp.zip is not picked again. (3) Open a NEW chat in this Project, attach that zip to the FIRST message and paste the prompt from Claude's card c-gracekf3 (Copy prompt); before sending, check that the attachment chip reads csp-prop-crunch.zip and not csp.zip. If it arrives as csp.zip again, tell that chat so and ask it to build an upload entry for csp-prop-crunch that you fill from your phone (no chat attachment needed).",
@@ -23730,8 +23734,15 @@
     {
      "d": "2026-12-10",
      "t": "Fifth miss: the fresh chat's one attachment was 35c4769e-csp.zip, the old keyframes zip, not the prop. Claude changed nothing and did not make a stand-in prop."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:23): attached csp-prop-crunch to the first message of the new chat. It arrived as an image, so this card is done. Resolved by gracekf3c."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Done: the prop arrived",
+   "note": "Attached csp-prop-crunch (a picture, not a zip) to the first message of a new chat; it arrived."
   },
   {
    "id": "c-rosekf2",
