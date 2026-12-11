@@ -22378,6 +22378,10 @@
     {
      "d": "2026-12-10",
      "t": "rosekf1d: the four gbp bridges were run once each on minimax/h3-max/image-to-video (768P, seed 1, expansion off, no retries): art/raw/clips/gbp-bridge1-stand-A-t1.mp4 to gbp-bridge4-C-stand-t1.mp4, 22 frames each at 24 fps. Logged $0.0736 each, $0.2944 total, inside Tom's $0.55 approval. Stopped for Tom's visual QA; no Bria quote or run."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf1d: Rose's four raw Giant Bubble-Gum POP! bridges made once on fal, spend logged"
     }
    ],
    "chat": {
@@ -28150,8 +28154,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "180cd5e6aeb250c9f1b68962069911b0f7877df5",
- "synced_at": "2026-12-11T06:17:07+00:00",
+ "synced": "98b4359f20ca6d84b85f0cf5e42e07f561a4e085",
+ "synced_at": "2026-12-11T06:18:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
