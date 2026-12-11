@@ -25521,7 +25521,7 @@
    "id": "c-rosekf5",
    "tag": "rosekf5",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -25550,6 +25550,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 01:49) approved the bridges. rosekf5b ran both once each ($0.1472, 22 frames each), logged in fal-spend.json, sent the raw videos for QA. Waits on t-nts-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf5b: Rose's Nerds Toss bridges made once each, $0.1472 spent, waits for Tom's QA"
     }
    ],
    "after": "t-nts-qa",
@@ -25561,8 +25565,7 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/nts-bridges-plan.md, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf5 and t-nts-bridges-go in data/board.json, claude/studio/nts-bridges-plan.md, claude/studio/nts-bridges.json and claude/studio/nts-keyframes-prep.md. Your first push is the commit board: start c-rosekf5. Tom has said GO on the two Nerds Toss bridges (his note is on t-nts-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/nts-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add the_floor_is_lava 0.0736 \"bridge nts1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (closed eyes, a hand swap, the box changing colour or a second box, the back foot lifting). Verdict only after looking. 3. Do not run Bria. Write the result into the plan, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf5a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "t-nts-bridges-go",
@@ -30189,8 +30192,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "593c2196f9469a5c327f95bff97a86fa75cb04aa",
- "synced_at": "2026-12-11T08:55:06+00:00",
+ "synced": "16b9a6c94e6ee1ec31e56f6c4da9a9da6e981328",
+ "synced_at": "2026-12-11T09:52:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
