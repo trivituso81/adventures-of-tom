@@ -22328,8 +22328,15 @@
     {
      "d": "2026-12-10",
      "t": "Made by rosebrief1; waits on Tom's first zip (t-keyframes-rose)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: Tom's zip for Giant Bubble-Gum POP! (gbp) arrived. Step 1 free prep, then bridges plan and quote, then stop for Tom's GO. No session link in context."
     }
-   ]
+   ],
+   "chat": {
+    "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
+   }
   },
   {
    "id": "c-tomanswers1",
