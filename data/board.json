@@ -24831,7 +24831,7 @@
    "id": "c-rosekf4",
    "tag": "rosekf4",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -24852,6 +24852,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped as rosekf4: lwh keyframes prepped (piccheck PASS), 3 bridges quoted $0.2208, nothing spent. Stopped before paying: C swaps the lollipop to the other hand."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as rosekf4: Rose's Lollipop Whack keyframes prepped and three bridges priced, nothing spent"
     }
    ],
    "chat": {
@@ -24868,7 +24872,7 @@
     "effort": "medium (the steps are known)",
     "text": "GO on lwh bridges, up to $0.30 (card c-rosekf4). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal), claude/studio/lwh-bridges-plan.md and claude/studio/lwh-bridges.json, and the card t-lwh-go for Tom's answer on lwh-C. Your first push is the commit board: start c-rosekf4. If Tom remade lwh-C, prep it with tools/polish/lwh_prep.py and use the near-arm wording in the json risk note for bridge 3. Run the three paid bridges once each on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off, first and last frame locked, the exact inputs in the json, no retry and no second seed), log each with python3 tools/polish/spend.py add lamb_tuck_ankle_tackle 0.0736 \"bridge lwh1\" (lwh2, lwh3) --endpoint minimax/h3-max/image-to-video --n 1, extract frames and look at them yourself (first and last frames match the pictures, one lollipop, feet planted), then stop for Tom's QA with a contact sheet. Quote Bria and wait for his OK. Update the ledger and CHANGES (rosekf4a), then python3 tools/ship.py rosekf4a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom"
+   "done": "2026-12-10"
   },
   {
    "id": "t-lwh-go",
@@ -24892,8 +24896,13 @@
     {
      "d": "2026-12-10",
      "t": "rosekf4: quote written ($0.2208) and the hand mismatch in lwh-C reported."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "t-keyframes-boppy",
@@ -29027,8 +29036,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "84f896c53c89989227cb3e1607f58df50c073eab",
- "synced_at": "2026-12-11T07:18:46+00:00",
+ "synced": "d9ed2ba41e6f492289b3fe140ac73e143796d172",
+ "synced_at": "2026-12-11T07:19:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
