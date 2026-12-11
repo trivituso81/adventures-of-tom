@@ -1,3 +1,7 @@
+## rosekf4 (2026-12-10): Rose's Lollipop Whack keyframes prepped and three bridges priced, nothing spent
+
+Card c-rosekf4. Tom sent `c75b7794-lwh.zip` (four 1440x2560 JPEGs on #787878, not PNGs). Prepped free with `tools/polish/lwh_prep.py` (copy of phc_prep.py plus JPEG speck cleanup): 720x1280 PNG, grey exactly #808080 to every edge, A and B on the anchor (feet row 1097, x-centre 357.0), C and Copen on the feet row (lunge), lwh-Copen pasted onto lwh-C at the mouth and jaw only (every other pixel identical). piccheck PASS on all four. Bridges quoted $0.2208 (3 x $0.0736, fal estimate exact). Not run: lwh-C holds the lollipop in the far hand while A and B hold it in the near hand, so bridge 3 would swap hands. Plan: claude/studio/lwh-bridges-plan.md. Nothing spent, no game change.
+
 ## gracekf4b (2026-12-10): Grace's Glitter-Brush Flick bridges held at Tom's word, waiting for the Craft Artist standing picture, nothing spent
 
 Card c-gracekf4. Tom (23:14) held t-gbfbridge-go: the standing picture is the base outfit, Craft Artist wears the apron. His studio-grace-artist-idle-grey.jpeg did not arrive in the chat, so nothing was prepped. Board only; no game file changed.

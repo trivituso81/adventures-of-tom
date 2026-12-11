@@ -24831,7 +24831,7 @@
    "id": "c-rosekf4",
    "tag": "rosekf4",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -24839,7 +24839,7 @@
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
-   "next": "Prepping Lollipop Whack (lwh) keyframes free, then quoting its 3 paid bridges before any spend.",
+   "next": "lwh keyframes are prepped and checked (rosekf4) and the 3 bridges are quoted at $0.2208. Nothing is run: lwh-C holds the lollipop in the other hand than A and B. After Tom's answer on t-lwh-go: run the 3 bridges once each (or after a remade lwh-C), then stop for his QA.",
    "history": [
     {
      "d": "2026-12-10",
@@ -24848,6 +24848,10 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as rosekf4: lwh keyframes prepped (piccheck PASS), 3 bridges quoted $0.2208, nothing spent. Stopped before paying: C swaps the lollipop to the other hand."
     }
    ],
    "chat": {
@@ -24856,14 +24860,15 @@
    },
    "after": "t-lwh-go",
    "prompt": {
-    "what": "Runs the three paid lwh bridges once each after Tom's GO and checks them by frame.",
+    "what": "Runs the three paid lwh bridges once each after Tom's answer, checks them by frame and stops for his QA.",
     "before": [
-     "Nothing to do first."
+     "Answer card t-lwh-go first (remake lwh-C and lwh-Copen, or accept C as is)."
     ],
-    "model": "Claude Sonnet 5.5 (row B: steps are written, checks catch mistakes)",
+    "model": "Claude Sonnet 5.5 (row B: prompts are written, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "GO on lwh bridges (card c-rosekf4). Read CLAUDE.md and claude/studio/lwh-bridges-plan.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+    "text": "GO on lwh bridges, up to $0.30 (card c-rosekf4). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal), claude/studio/lwh-bridges-plan.md and claude/studio/lwh-bridges.json, and the card t-lwh-go for Tom's answer on lwh-C. Your first push is the commit board: start c-rosekf4. If Tom remade lwh-C, prep it with tools/polish/lwh_prep.py and use the near-arm wording in the json risk note for bridge 3. Run the three paid bridges once each on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off, first and last frame locked, the exact inputs in the json, no retry and no second seed), log each with python3 tools/polish/spend.py add lamb_tuck_ankle_tackle 0.0736 \"bridge lwh1\" (lwh2, lwh3) --endpoint minimax/h3-max/image-to-video --n 1, extract frames and look at them yourself (first and last frames match the pictures, one lollipop, feet planted), then stop for Tom's QA with a contact sheet. Quote Bria and wait for his OK. Update the ledger and CHANGES (rosekf4a), then python3 tools/ship.py rosekf4a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "t-lwh-go",
@@ -24872,17 +24877,21 @@
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "anim-rose-1",
-   "title": "Rose's lwh bridges: GO",
+   "title": "Rose's lwh bridges: fix lollipop hand in lwh-C, then GO",
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [
     "c-rosekf4"
    ],
-   "next": "Waiting for the quote from rosekf4 (about $0.22 for 3 bridges). When it is on this card, write in a new chat in this Project: GO on lwh bridges, up to $0.30.",
+   "next": "Quote is $0.2208 for 3 bridges (claude/studio/lwh-bridges-plan.md). Problem: in lwh-C the lollipop is in the far arm, but in lwh-A and lwh-B it is in the near hand, so bridge 3 would swap hands. Recommended: in Gemini remake lwh-C and lwh-Copen with the lollipop in the near-hand arm swung forward and the far hand on the hip (picture: claude/studio/lwh-keyframes-sheet.jpg), zip them and attach them in a new chat in this Project with: Remade lwh-C and lwh-Copen attached, GO on lwh bridges, up to $0.30. Or, to accept C as is, write: GO on lwh bridges with C as is, up to $0.30.",
    "history": [
     {
      "d": "2026-12-10",
      "t": "Made by rosekf4 (placeholder until the quote is written)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "rosekf4: quote written ($0.2208) and the hand mismatch in lwh-C reported."
     }
    ]
   },
