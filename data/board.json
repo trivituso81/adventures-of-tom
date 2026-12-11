@@ -29965,6 +29965,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf12a: Rose's Backup-Lamby Snuggle Tuck keyframes and props prepped, three bridges quoted at $0.2208, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (11:00) GO on t-bst-bridges-go: hard max $0.40, one pass per bridge for B1 to B3, zero retries, zero Bria, zero voice; share raw clips and the ledger, then stop for his QA. Started: this conversation claimed the card. Chat link not in context, url left blank."
     }
    ],
    "after": "t-bst-bridges-go"
@@ -29974,7 +29978,7 @@
    "title": "Snuggle Tuck: spend $0.2208 on three bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-rose-1",
    "created": "2026-12-11",
@@ -29990,7 +29994,10 @@
    "leads": [
     "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
     "Nothing is spent. Claude reads your note and changes the plan first."
-   ]
+   ],
+   "answer": "GO: spend up to $0.23 on the three bridges (Recommended)",
+   "note": "Tom 11:00: GO. Hard max $0.40, one pass per bridge for B1, B2 and B3 only (expected $0.2208). Zero retries, zero Bria, zero voice until he inspects the raw bridges. Share raw MP4s or sheets plus the spend logged in fal-spend.json, then stop for his QA.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-hipkf1",
