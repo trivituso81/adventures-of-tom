@@ -7,7 +7,7 @@
  "slot": "skill-2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RUN 1 DONE 12-11 (rosekf12): three bridges made once each, raw clips on main, waiting on Tom's QA (t-bst-bridges-qa). No retry, no Bria, no voice.",
+ "status": "MATTED, BAKED AND WIRED 12-11 (rosekf13): three Bria mattes + 5 stills once each ($0.2129 list, cap $0.22), 6 clips baked, move file written, recorded at 951x648; waits on Tom's audit (t-bst-play). No voice, no say step, no lines.js entry.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -139,5 +139,12 @@
   "wait_for": "Tom's visual QA of the 3 raw clips (t-bst-bridges-qa)",
   "not_done": "no Bria, no line baked or generated, no retry, no second seed without Tom"
  },
- "spent_note": "List price 3 x $0.0736 (fal estimate_cost, exact). The ledger rows hold $0.07 each because spend.py rounds to two places (total shows $0.21). fal's own billing was not read back."
+ "spent_note": "List price 3 x $0.0736 (fal estimate_cost, exact). The ledger rows hold $0.07 each because spend.py rounds to two places (total shows $0.21). fal's own billing was not read back.",
+ "matte": {
+  "spent_usd_list": 0.2129,
+  "cap_usd": 0.22,
+  "b3_trim_frames": "0-14",
+  "lamb_erase": "Bridge 2 pictures 11 to 18",
+  "notes": "claude/studio/bst-bake-notes.md"
+ }
 }

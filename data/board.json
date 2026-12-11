@@ -30547,12 +30547,12 @@
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose bst: matte, bake, wire (after Tom's QA)",
+   "title": "Rose bst: matte, bake, wire",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "t-bst-matte-go",
-   "next": "Matte quoted, nothing paid (rosekf13a): $0.2129 for B1, B2, B3 (trimmed to 15 frames) plus 5 stills, cap $0.22; claude/studio/bst-matte-quote.md. Waits on Tom's GO (t-bst-matte-go). Then: matte once each, bake, erase the lamb from the B2 release frame (frame 11) with a new cream-lamb rule, trim B3, wire bst, record, stop for his watch. No line voiced until he approves the wiring.",
+   "after": "t-bst-play",
+   "next": "Shipped as rosekf13: matted (3 bridges, 5 stills, $0.2129 list), six clips baked, move file wired at 5.0 s, recorded at 951x648. No voice, no say step, no lines.js entry. Tom audits on t-bst-play.",
    "chat": {
     "url": "",
     "opening": "created by c-rosekf12"
@@ -30590,6 +30590,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (11:14) GO on t-bst-matte-go, up to $0.22: matte B1, B2, B3 (0-14) and 5 stills; bake with B3 trim and the B2 lamb erase from frame 11; use bst-prop-backuplambysit.png for the flight if rose-backuplamby.png pops; share results and a 951x648 Battle Lab clip before sign-off. Started: this conversation claimed the card. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf13: Bria matte once each ($0.2129 list), B3 trimmed to pictures 0 to 14, video lamb erased from Bridge 2 pictures 11 to 18, matted sitting lamb drawn by the game (the old prop would pop), six clips baked, move wired, recorded at 951x648 (claude/studio/bst-fight-big-951x648.mp4). Voice held."
     }
    ]
   },
@@ -31593,6 +31597,20 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bst-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Look at Rose's Backup-Lamby Snuggle Tuck",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Snuggle Tuck (5.0 s) and play the preview, or watch the recordings Claude sent (951 x 648). Look at: the lamb brought out from behind her back, the mouth moving on the draft line (nothing is voiced yet), the lamb tossed to the ally at 2.33 s, the blanket dropping on the ally and the heal glow, DEF UP and SNUGGLE TUCK! at 3.4 s, and the lamb sitting beside the ally. Tap All good, or Something is wrong and say what you saw. Say too if the wiring is approved so the line can be written and voiced.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-rose-1"
   }
  ],
  "sessions": [

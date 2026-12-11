@@ -5570,6 +5570,42 @@
      "job": null
     },
     {
+     "key": "grace/mpm_d1",
+     "name": "the easel with 1 bold paint dab",
+     "entry": "stage-grace-mpm_d1",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "grace/mpm_d2",
+     "name": "the easel with 2 bold paint dabs",
+     "entry": "stage-grace-mpm_d2",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "grace/mpm_d3",
+     "name": "the easel with 3 bold paint dabs",
+     "entry": "stage-grace-mpm_d3",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "grace/mpm_d4",
+     "name": "the easel with 4 bold paint dabs",
+     "entry": "stage-grace-mpm_d4",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
      "key": "grace/mpm_glitter",
      "name": "the glitter blast",
      "entry": "stage-grace-mpm_glitter",
@@ -5786,6 +5822,75 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "launch",
+     "clip": "grace_jhc_launch",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "apex",
+     "clip": "grace_jhc_apex",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "exit",
+     "clip": "grace_jhc_exit",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "land",
+     "clip": "grace_jhc_land",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "grace_jhc_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_jhc_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -5798,7 +5903,7 @@
     "flavor": [
      "clobber"
     ],
-    "shape": "strike",
+    "shape": "",
     "target": "one monster",
     "does": "Light Clobber hit. Grace ends a cartwheel in a jazz-hands pose and springs Airborne until her next turn ends: monster ground sweeps miss her. (1 hit)",
     "listRow": {
@@ -8647,13 +8752,13 @@
    "owner": "rose",
    "kind": "move",
    "name": "Backup-Lamby Snuggle Tuck",
-   "clip": null,
+   "clip": "rose_bst_b2",
    "video": false,
-   "newClip": "rose_backup_lamby_snuggle_tuck",
+   "newClip": "rose_bst_b2",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: BACKUP-LAMBY SNUGGLE TUCK\nFrom her starting relaxed stance, she lunges forward once with one arm in one quick, clear motion, as if making the move \"Backup-Lamby Snuggle Tuck\". Without repeating the motion, she steps back onto the same spot. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: BACKUP-LAMBY SNUGGLE TUCK\nFrom her starting relaxed stance, she reaches one open hand out forward at chest height, palm up, once, as if handing something to a friend. Without repeating the gesture, she pulls her arm back. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -8662,6 +8767,94 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "rose_bst_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holda",
+     "clip": "rose_bst_holda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b2",
+     "clip": "rose_bst_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdb",
+     "clip": "rose_bst_holdb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3",
+     "clip": "rose_bst_b3",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "stand",
+     "clip": "rose_bst_stand",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/bst_lamb",
+     "name": "Backup Lamby",
+     "entry": "stage-rose-bst_lamb",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "rose/bst_blanket",
+     "name": "Fleece blanket",
+     "entry": "stage-rose-bst_blanket",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -8674,7 +8867,7 @@
     "flavor": [
      "support"
     ],
-    "shape": "",
+    "shape": "give",
     "target": "one family member",
     "does": "Rose wraps an ally in a fleece blanket and tucks Backup Lamby in: a 20% heal, clears 1 debuff and gives 15% more Defense for 2 turns."
    },

@@ -3393,6 +3393,70 @@
    "what": "Bria still cut-out jhc-Copen (req 01a26684-94cf-7832-800e-e6b854f21c5a), one pass",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.05,
+   "what": "Bria video matte bst1 (B1, whole 0.917 s at list 0.05/s, v3, Transparent webm_vp9; req 01a26688-9217-7bd1-a58f-8b4e031461b8), Tom GO 12-11 11:14",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.05,
+   "what": "Bria video matte bst2 (B2, whole 0.917 s at list 0.05/s, v3; req 01a26688-91db-73a1-97fb-e2afbea5e7c2)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.03,
+   "what": "Bria video matte bst3 (B3 trimmed to frames 0-14, 0.625 s at list 0.05/s, v3; req 01a26688-91dc-7990-957d-37fcd0ceb18a)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.02,
+   "what": "Bria still cut-out bst-A (req 01a26688-9214-74b1-8d73-cf34d6f20db5)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.02,
+   "what": "Bria still cut-out bst-Aopen (req 01a26688-9217-7512-b34d-4163987f7d25)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.02,
+   "what": "Bria still cut-out bst-B (req 01a26688-9216-7532-a332-ad2329bda337)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.02,
+   "what": "Bria still cut-out bst-prop-blanket (req 01a26688-91dc-7481-8f69-c413b360aa9a)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:16Z",
+   "move": "backup_lamby_snuggle_tuck",
+   "usd": 0.02,
+   "what": "Bria still cut-out bst-prop-backuplambysit (req 01a26688-91db-77d0-8188-0597eb77e87b)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }
