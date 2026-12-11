@@ -3673,6 +3673,38 @@
    "what": "bridge gsp3 B-stand t1 (1.4 s request, fal estimate exact)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T20:19Z",
+   "move": "tte",
+   "usd": 0.05,
+   "what": "Triple-Threat matting bridge 1 (Bria v3, list price 0.92 s x 0.05)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:19Z",
+   "move": "tte",
+   "usd": 0.05,
+   "what": "Triple-Threat matting bridge 2 (Bria v3, list price 0.92 s x 0.05)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:19Z",
+   "move": "tte",
+   "usd": 0.05,
+   "what": "Triple-Threat matting bridge 3 (Bria v3, list price 0.92 s x 0.05)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:19Z",
+   "move": "tte",
+   "usd": 0.05,
+   "what": "Triple-Threat matting bridge 4 (Bria v3, list price 0.92 s x 0.05)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }
