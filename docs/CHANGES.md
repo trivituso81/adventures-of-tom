@@ -1,3 +1,6 @@
+## gracekf1h (2026-12-10): Bao-Bun Squishy Pop critic round 2 logged (FIX, nothing changed in the game)
+
+A separate agent scored round 2 from the packet: FIX. Log in claude/studio/polish/soup_dumpling_squeeze.md.
 ## gracekf1h (2026-12-10): Grace's NeeDoh Stretch Pass, bridge 1 split and bridge 3 try 3 quoted (nothing spent)
 
 Card c-gracekf1. Tom (18:37): bridges 2 and 4 approved; bridge 3 try 2 failed QA (hands in front of her face). nsp-A0 was prepped in the previous push (gracekf1g, `tools/polish/nsp_prep_a0.py`, piccheck PASS). `claude/studio/nsp-bridges.json` now has bridge 1 split (idle to A0, A0 to A) and the bridge 3 try 3 prompt, quoted $0.2208 for the three clips. No video made, no Bria, nothing wired.
