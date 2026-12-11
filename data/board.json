@@ -24987,6 +24987,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-board-bbusignoff",
+   "tag": "board-bbusignoff",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Mystery Blind-Box Unbox signed off by Tom at build gracekf1ad",
+   "next": "Done: Mystery Blind-Box Unbox signed off by Tom at build gracekf1ad",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-bbusignoff. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -29046,8 +29069,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "d9ed2ba41e6f492289b3fe140ac73e143796d172",
- "synced_at": "2026-12-11T07:19:51+00:00",
+ "synced": "239d778107133e0b21e929ff2dbe949be3d42a6b",
+ "synced_at": "2026-12-11T07:20:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
