@@ -56,3 +56,18 @@ t-ttealign asks Tom: apply the free shift as measured (recommended; pixel-exact,
 - Registration of tte-Aopen to tte-A: offset 0, 0.
 - Open issue for Tom: tte-A and tte-C are 762 and 773 px tall against the 752 px anchor; not corrected (shifts only were approved).
 - Contact sheet: claude/studio/tte-keyframes-sheet.jpg. Bridge specs and the fal quote: claude/studio/tte-bridges.json ($0.0736 x 4 = $0.2944, $0.00 spent).
+
+
+## Fixed-factor rescale (12-11, Tom Option 3: no landmark detection)
+
+| File | Factor | Anchor | Height after (px) | piccheck |
+|---|---|---|---|---|
+| tte-A | 752/762 = 0.9869 | scaled about feet centre (369.5, 1095) | 752 | PASS |
+| tte-Aopen | same as tte-A | same | 752 | PASS |
+| tte-B | 1.0 (unscaled) | feet row 1095 (mask bottom 1095) | 762 | PASS |
+| tte-C | 742/773 = 0.9599 | scaled about feet centre (324.5, 1095) | 742 | PASS |
+
+- Head measurement was not used. Tom's Option 3 sets fixed factors; scaling tte-C shrinks its whole figure, head included.
+- piccheck reports tte-B's feet row as 1096 while the mask bottom is 1095; piccheck still passes it.
+- Mouth-only: the composite was warped with tte-A using the same matrix; every pixel outside the mouth mask is identical (asserted; 917,835 pixels).
+- Background: everything outside the figure plus a 4 px margin set to exact #808080 on all four figures.
