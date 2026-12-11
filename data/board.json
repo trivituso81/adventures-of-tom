@@ -23464,6 +23464,10 @@
     {
      "d": "2026-12-10",
      "t": "Split from c-gracekf1 (its build names ran out). Tom 20:55: \"Go. Approved up to $0.24 ... wire the 7.0 s Crunchy Sugar-Cube Pop (csp) move into Battle 3, and send the Battle Lab recording and critic review for sign-off.\" gracekf3a: Bria $0.20 (move total $0.47), baked, wired, studiomove_test passes, recorded at 951x648, critic 2 rounds STOP lowest 4. csp-prop-crunch.png not received (bursts are painted stand-ins). No session link in context, so chat.url is blank."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf3a: Grace's Crunchy Sugar-Cube Pop is wired in Battle 3 from Tom's keyframe bridges (7.0 s), matted for $0.20"
     }
    ],
    "prompt": {
@@ -27515,8 +27519,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "c6f7da1dff6b276a8826f570db4bf1b478b791bc",
- "synced_at": "2026-12-11T05:21:59+00:00",
+ "synced": "9281d3c33f174308efdfe046da949ea996267015",
+ "synced_at": "2026-12-11T05:29:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
