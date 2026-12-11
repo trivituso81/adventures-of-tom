@@ -30163,8 +30163,7 @@
    "title": "Jazz-Hands Cartwheel: look at 2 new bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Waits for c-jhcb2run to make and send bridges 2a and 2b. Then you play them and choose: matte the five bridges (1a, 1b, 2a, 2b, 3) and the five stills, retry one, or something else. Claude's card c-jhckf3 waits on this card.",
@@ -30187,8 +30186,35 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhcb2fix; c-jhcb2run fills in the clips."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: nothing was left for it to wait on."
     }
    ]
+  },
+  {
+   "id": "b-jhcb2fix",
+   "tag": "jhcb2fix",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Grace's Jazz-Hands Cartwheel revised jhc-B2 prepared, bridges 2a and 2b re-quoted $0.1472, nothing spent",
+   "next": "Done: Grace's Jazz-Hands Cartwheel revised jhc-B2 prepared, bridges 2a and 2b re-quoted $0.1472, nothing spent",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as jhcb2fix. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -34133,8 +34159,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "fdc51d209d9e23a251bada869be996136cb60302",
- "synced_at": "2026-12-11T18:57:30+00:00",
+ "synced": "c2e215c217d48cc51a021da09fd3eb0f4125e58f",
+ "synced_at": "2026-12-11T18:59:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
