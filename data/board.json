@@ -27880,6 +27880,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-tnbgames1",
+   "tag": "tnbgames1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "thread": "rules-vibes",
+   "title": "TNB: replace Pizza King with a skill games Vibe (design)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Design session running: read TNB's three Vibes in spec v12.1 and the live kit, write the proposal for the third Vibe (frisbee golf first, golf, cribbage) and any change the other two need. Nothing is built in game code until Tom says go.",
+   "chat": {
+    "url": "",
+    "opening": "\"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets. pottery and long board should remain but the third vibe pizza should be replaced with something skill games related\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "New card from Tom's request (12-11 09:21): \"pottery and long board should remain but the third vibe pizza should be replaced with something skill games related - mainly frisbee golf, but also regular gold, and also highlight cribbage. the archetype can shift from one move set to another if you feel that his skill games vibe doesnt transpose cleanly from the pizza vibe\". Started by this session; no session link in context, so the chat url is blank."
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Designs TNB's third Vibe as a skill games Vibe (frisbee golf first, golf, cribbage) in place of Pizza King, and says what his other two Vibes need. Design only: no game code.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: move design you judge by taste and the real-person test)",
+    "effort": "high (one whole Vibe designed from scratch, one session holds it)",
+    "text": "Read CLAUDE.md (Designing a move), claude/handoff-rules.md, card c-tnbgames1 in data/board.json, claude/battle-spec-v12.1.md section 4.5 and data/b3-kit-tnb.js. Design TNB's third Vibe as a skill games Vibe (mainly frisbee golf, also golf, highlight cribbage) in place of Pizza King; Ceramicist and Longboarder stay. Write the proposal to claude/tnb-skill-games-proposal.md and show it to Tom in chat as a table. Build nothing in game code until he says go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
