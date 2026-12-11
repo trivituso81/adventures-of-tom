@@ -33814,7 +33814,7 @@
    "night": false,
    "thread": "anim-grace-1",
    "title": "Grace Squishy standard animations: prep, quote 15 clips",
-   "next": "Start: the 12 Gemini keyframes of Grace (Squishy Vibe) are unpacked, checked by eye, renamed to their codes, prepped on the idle anchor, and the 15 H3 Max inputs are drafted. Waits on Tom's GO on t-stdanim-grace-go ($2.06 for the 15 raw clips; Bria matting held until raw QA passes).",
+   "next": "Frames and 15 clip inputs are ready (claude/studio/std-gracesq-clips.json; frames in art/raw/keyframes/standard/grace-squishy/). Waits on Tom's GO on t-stdanim-grace-go: 15 H3 Max clips $2.06, $0.00 spent so far. Bria matting not quoted until raw clips pass.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -33832,6 +33832,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by this conversation from Tom's brief (12-11, Grace Squishy standard battle animations). c-stdanim2 left for Tom's own set."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim4a: 12 keyframes unpacked, matched by eye, resized to 720x1280, aligned to the anchor (standing feet within 2 px; koa 6 px and kob 8 px low, run frames airborne as drawn); 15 clip inputs drafted; $0.00 spent. Open: runa/runb near-far order not certain at this size."
     }
    ]
   },
