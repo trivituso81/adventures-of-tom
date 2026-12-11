@@ -58,4 +58,16 @@ if __name__ == '__main__':
                             ('held', 'grace_ovs_held', 'ovs-C cut-out and ovs-Copen cut-out (mouth closed, mouth open; two pictures for the lip sync)'),
                             ('lower', 'grace_ovs_lower', 'ovs4-C-stand video frames 0 to 21: the violin and bow go behind her back and she stands')):
         bake(out, part, cid, stand, what)
-    subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_stage.py'), PROP, 'grace/ovs_wave', '--kind', 'prop', '--bg', 'flatkey', '--px', '512', '--tag', TAG], check=True, cwd=ROOT)
+    # ovskf4 (Tom 12-11 09:17): the thin strokes read pale on the grass. Boost saturation 1.7x and darken the purple a little on a copy; the grey #808080 around them (saturation 0) is untouched, so the key is the same. Tom's own PNG is never changed.
+    from PIL import Image
+    import colorsys
+    im = Image.open(PROP).convert('RGB'); px = im.load()
+    for yy in range(im.size[1]):
+        for xx in range(im.size[0]):
+            r, g, bl = px[xx, yy]
+            if abs(r - 128) + abs(g - 128) + abs(bl - 128) < 6: continue
+            h, sat, v = colorsys.rgb_to_hsv(r / 255, g / 255, bl / 255)
+            sat = min(1.0, sat * 1.7); v = min(1.0, v * (0.8 if 0.7 < h < 0.85 else 1.08))
+            px[xx, yy] = tuple(int(round(c * 255)) for c in colorsys.hsv_to_rgb(h, sat, v))
+    BOOST = os.path.join(os.path.dirname(PROP), 'ovs-prop-screech-boost.png'); im.save(BOOST)
+    subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_stage.py'), BOOST, 'grace/ovs_wave', '--kind', 'prop', '--bg', 'flatkey', '--px', '512', '--tag', TAG], check=True, cwd=ROOT)

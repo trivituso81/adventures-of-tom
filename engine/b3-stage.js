@@ -133,6 +133,7 @@ function b3gPts(name,ctx) {
     case 'target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'each_target': return (ctx.tgts||[]).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'target_near': return (ctx.tgts||[]).slice(0,1).map(k=>{ if(b3gIsFoe(k)&&B3P.foe[k]) { const b=b3FoeBox(k); return {x:b.x+b.w*.5,y:b.y+b.h*.5}; } const s=sp(k); return {x:s.x,y:s.y}; });   // studiowire1: where a monster's body ends on the side the family stands (its box's right edge), for a thing that slides up to it
+    case 'each_target_near': return (ctx.tgts||[]).map(k=>{ const s=sp(k); if(b3gIsFoe(k)&&B3P.foe[k]) { const b=b3FoeBox(k); return {x:b.x+b.w*.5,y:s.y}; } return {x:s.x,y:s.y}; });   // ovskf4: one point on every target at once, where each monster's body ends on the family's side (a roll that sweeps over the whole row)
     case 'target_feet': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.base-3}; });   // polishloop7c: where the one a move is aimed at stands (a family member's feet, a monster's floor point): Sheet-Pan Bribe's pan skids to a stop there
     case 'above_target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.top-30}; });
     case 'prev_target': return ctx.prevTgts&&ctx.prevTgts.length?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.prevTgts[0]):b3gPts('hand',ctx);   // movefile1: where the step before this one (the previous hit) landed; the hand for the first
@@ -328,6 +329,7 @@ function b3gDo(a,ctx0,t0) {
         const P=b3gPts('target',ctx)[0],F=b3gPts('target_feet',ctx)[0],N=b3gPts('target_near',ctx)[0];
         if(P&&F&&N) for(let i=0;i<keys.length;i++) { const k=keys[i]; keys[i]=Object.assign({},k,k.y==='face'?{y:(F.y-P.y)+(k.yo||0)}:null,k.x==='near'?{x:-((N.x-P.x)+(k.xo||0))}:null); }
       }
+ if(a.on&&/^each_/.test(a.on)) { for(const P of b3gPts(a.on,ctx)) B3G.rolls.push({asset,name:R.assets[asset].name,key:rk,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front==='top'?'top':a.front===true,pivot:null,base:{cx:P.x,base:P.y},flip:a.flip===true}); break; }   // ovskf4: `on: each_target_near` sends a copy over every target
  if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,rk); if(u&&!b3gIsFoe(rk)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
       B3G.rolls.push({asset,name:R.assets[asset].name,key:rk,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front==='top'?'top':a.front===true,pivot:a.pivot==='front'?'front':null,base,flip:a.flip===true}); break; }   // polishloop5: `flip` draws the picture mirrored (a staircase made facing the other way)
     case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
@@ -473,7 +475,7 @@ function b3gPlay(R,env) {
   const hitsAt=R.hitsAt&&env.hits.length?R.hitsAt.map(a=>b3gAt(R,CL,a,ids,O)):null;
   if(hitsAt) hitT=hitsAt[0];
   const gp=(R.timing&&R.timing.gap)||msTiming(head).gap,hitMoment=k=>hitsAt?(k<hitsAt.length?hitsAt[k]:hitsAt[hitsAt.length-1]+(k-hitsAt.length+1)*gp):hitT+k*gp;
-  const run=B3G.run={id:head.id,t0:now,hitAt:env.hits.length?hitT:lateT,hitReal:null,marks,ids:Object.assign({},ids),setpiece:!!R.setpiece,budget:R.budget,end:null,len:null,noVideo:standIn&&!R.nobody,clipSec:dur,wrap:R.timing&&typeof R.timing.wrap==='number'?Math.max(0,R.timing.wrap):null};   // lambyhug1: timing.wrap is the wait after the move before the next turn (.6 s when left out)
+  const run=B3G.run={id:head.id,t0:now,hitAt:env.hits.length?hitT:lateT,hitReal:null,marks,ids:Object.assign({},ids),setpiece:!!R.setpiece,budget:R.budget,end:null,len:null,noVideo:standIn&&!R.nobody,clipSec:dur,lift:R.timing&&R.timing.lift===true?src:null,wrap:R.timing&&typeof R.timing.wrap==='number'?Math.max(0,R.timing.wrap):null};   // lambyhug1: timing.wrap is the wait after the move before the next turn (.6 s when left out)
   ctx.ids=ids; ctx.O=O;
   if(env.cue&&!PL) env.cue(env.hits.length?hitT:lateT);   // movefile1: a move of parts has its freezes, shakes and effects as steps   // vfxfight1: the move's library effects play from the hit's moment (engine/b3-vfx.js)
   b3xBegin(steps,run);   // polishloop1: the painted effects of the move are asked for now; the run notes how long its holds and slow motion add

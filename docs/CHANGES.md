@@ -1,3 +1,6 @@
+## ovskf4 (2026-12-11): Violin Screech: Grace drawn over her teammates, a bold lime and purple wave over every monster, free fixes
+
+Cards c-ovskf4 and t-ovssignoff2. Tom (12-11 09:17), Something is wrong on t-ovssignoff: Tom hid Grace's violin and bangle hand, the wave was pale and small on one monster, the rings were pink. Fixes, all free (no fal, no Bria, no voice): a move file may say `timing.lift: true`, which draws the mover over the family standing beside her while the move runs (`lift` on the run in engine/b3-stage.js, the draw order in engine/b3-play.js); a stage anchor `each_target_near` and a roll `on: each_target_near` send one copy of the wave over every target; the wave's picture is a copy of Tom's PNG with saturation raised 1.7x (his file is unchanged), drawn 1.67x bigger, with rings and glow lime (#c6f03c) and the pops purple (#7a2fd0) on every target. Move test passes; recorded in real fights at 951x648 (round 7).
 ## rosekf8b (2026-12-11): Rose's Rubber-Snake Toss four raw bridge clips made once, $0.2944, waiting on Tom's look
 
 One pass of minimax/h3-max, 768P, seed 1, 0.92 s each. 22 frames each, no overrun. Eyes close mid-clip in all four; bridge 2 moves little. No Bria, no retry.

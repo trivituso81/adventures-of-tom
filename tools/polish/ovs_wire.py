@@ -16,7 +16,7 @@ d = json.load(open(p, encoding='utf-8')); L = d['live']
 LINE = "grace|I've only had six lessons, okay?"
 RE, DR, CL, LO = 917, 917, 917, 917
 WAVE = 'grace/ovs_wave'; HIT = 1.5
-PINK, GOLD = '#ff8fd0', '#ffe08a'
+LIME, PURPLE = '#c6f03c', '#7a2fd0'   # ovskf4: sour lime green and royal purple, the wave's own colours
 parts = [
  {'id': 'reach', 'clip': 'grace_ovs_reach', 'budget': 0.7, 'at': 'home', 'pad': 0, 'speed': round(RE / 700, 4), 'action': 'Standing pose to A: the child violin and the bow come out from behind her back and the violin settles on her near shoulder (bridge ovs1, all 22 pictures).'},
  {'id': 'draw', 'clip': 'grace_ovs_draw', 'budget': 0.5, 'at': 'home', 'pad': 0, 'speed': round(DR / 500, 4), 'action': 'A to B: the far arm draws the bow out to full reach and both shoulders scrunch up (bridge ovs2, all 22 pictures).'},
@@ -29,22 +29,22 @@ parts = [
 ]
 steps = [
  {'at': 0.15, 'do': 'sfx', 'sfx': 'whoosh'},
- {'id': 'wave', 'at': 0.8, 'do': 'roll', 'asset': WAVE, 'on': 'foes_floor', 'front': True, 'rest': [0, 70],
-  'keys': [{'t': 0, 'x': -150, 'y': 0, 'a': 0, 'sx': 0.5, 'sy': 0.5}, {'t': 0.15, 'x': -110, 'y': 0, 'a': 1, 'sx': 0.6, 'sy': 0.6, 'ease': 'out'},
-           {'t': 0.9, 'x': 40, 'y': 0, 'a': 1, 'sx': 1.1, 'sy': 1.1, 'ease': 'lin'}, {'t': 1.4, 'x': 120, 'y': 0, 'a': 0, 'sx': 1.5, 'sy': 1.5, 'ease': 'in'}]},
+ {'id': 'wave', 'at': 0.8, 'do': 'roll', 'asset': WAVE, 'on': 'each_target_near', 'front': True, 'rest': [0, 90],
+  'keys': [{'t': 0, 'x': -170, 'y': -112, 'a': 0, 'sx': 0.5, 'sy': 0.5}, {'t': 0.15, 'x': -130, 'y': -112, 'a': 1, 'sx': 0.6, 'sy': 0.6, 'ease': 'out'},
+           {'t': 0.9, 'x': -30, 'y': -112, 'a': 1, 'sx': 1.1, 'sy': 1.1, 'ease': 'lin'}, {'t': 1.4, 'x': 70, 'y': -112, 'a': 0, 'sx': 1.5, 'sy': 1.5, 'ease': 'in'}]},
  {'at': HIT, 'do': 'sfx', 'sfx': 'ding'},
- {'id': 'hit', 'at': HIT, 'do': 'paint', 'fx': 'racket-rings', 'on': 'target', 'h': 0.5, 'dur': 0.5, 'tint': PINK},
- {'at': HIT + 0.08, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.26, 'dur': 0.4, 'tint': GOLD, 'dx': -26, 'dy': -24},
+ {'id': 'hit', 'at': HIT, 'do': 'paint', 'fx': 'racket-rings', 'on': 'each_target', 'h': 0.5, 'dur': 0.5, 'tint': LIME},
+ {'at': HIT + 0.08, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'each_target', 'h': 0.26, 'dur': 0.4, 'tint': PURPLE, 'dx': -26, 'dy': -24},
  {'at': HIT, 'do': 'shake', 'amp': 3, 'dur': 0.4},
- {'at': HIT, 'do': 'glow', 'on': 'target', 'color': PINK, 'dur': 0.7},
+ {'at': HIT, 'do': 'glow', 'on': 'each_target', 'color': LIME, 'dur': 0.7},
  {'at': HIT, 'do': 'foe', 'react': 'squash', 'sy': 0.9, 'sx': 1.05, 'dy': 3, 'dur': 0.3},
  {'at': 2.8, 'do': 'say', 'kind': 'open_strings'},
 ]
-objects = {WAVE: {'name': 'the screech sound wave', 'kind': 'prop', 'bg': 'flat', 'size': {'h': 0.3, 'ar': 3.5}, 'entry': 'stage-grace-ovs_wave',
+objects = {WAVE: {'name': 'the screech sound wave', 'kind': 'prop', 'bg': 'flat', 'size': {'h': 0.5, 'ar': 3.5}, 'entry': 'stage-grace-ovs_wave',
                  'words': "Tom's Gemini ovs-prop-screech.png: a purple and lime-green zigzag sound wave of a violin screech"}}
 L['assembly'] = {'assembling': False, 'budget': 5.0, 'parts': parts, 'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [HIT]},
   'stage': {'anchors': {}, 'objects': objects, 'steps': steps}}
-L['timing'] = {'budget': 5.0, 'contact': {'step': 'hit'}, 'impactMs': int(HIT * 1000), 'hitStop': 3}
+L['timing'] = {'lift': True, 'budget': 5.0, 'contact': {'step': 'hit'}, 'impactMs': int(HIT * 1000), 'hitStop': 3}
 L['stage'] = {'steps': []}
 L['effects'] = []
 L.pop('body', None)   # an assembly move has no single body clip
