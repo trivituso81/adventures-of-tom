@@ -10324,13 +10324,25 @@
    "created": "2026-12-05",
    "changed": "2026-12-10",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukFYEiNM94Wrm9jdRqZ",
+    "url": "https://claude.ai/code/cse_01RXeukGBYnvrKR131qPuq1W",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: justin_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     },
     {
      "d": "2026-12-10",
@@ -10352,7 +10364,7 @@
    },
    "after": "nothing for Tom: end",
    "thread": "tool-night",
-   "started_at": "2026-12-11T07:02:48+00:00"
+   "started_at": "2026-12-11T07:32:48+00:00"
   },
   {
    "id": "c-nt-linegap-test",
@@ -24886,7 +24898,7 @@
    "id": "c-rosekf4",
    "tag": "rosekf4",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -24915,6 +24927,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped as rosekf4a: Tom remade A and B (far hand), 3 bridges run once each, $0.2208, flags on bridges 1 and 3, waits for his QA."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf4a: Rose's Lollipop Whack: A and B remade, three bridges run once each, waits for Tom's QA"
     }
    ],
    "chat": {
@@ -24931,8 +24947,7 @@
     "effort": "medium (the steps are known)",
     "text": "Bridges pass or remake as Tom says on card t-lwh-qa1 (card c-rosekf4). Read CLAUDE.md (The Animation Studio, Three fails, Pictures on fal, The polish loop), claude/studio/lwh-bridges-plan.md, claude/studio/lwh-bridges.json and claude/studio/phc-bridges-plan.md and tools/polish/phc_bake.py and phc_wire.py as the worked example. Your first push is the commit board: start c-rosekf4. Remake only the bridges Tom failed, once each, with the smallest change, log each with python3 tools/polish/spend.py add lamb_tuck_ankle_tackle 0.0736 \"bridge lwh-N t2\" --endpoint minimax/h3-max/image-to-video --n 1. Quote Bria and run it on the passed clips only within Tom's cap, log it, bake and wire Lollipop Whack from the timeline in the plan (data/moves, the rose-sugarburst.png impacts at 1.9 s and 2.7 s, the Rose slide 1.3 to 1.6 s and 3.4 to 3.9 s, the words LOLLIPOP WHACK! from 2.7 s, the held poses and the C and Copen mouth swap 2.7 to 3.4 s; the spoken line stays a draft until Tom approves it), run the tests the phc session ran and record at 951 x 648, then write CHANGES (rosekf4b) and python3 tools/ship.py rosekf4b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "done": "2026-12-10",
-   "waiting_on": "tom"
+   "done": "2026-12-10"
   },
   {
    "id": "t-lwh-go",
@@ -29200,8 +29215,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "239d778107133e0b21e929ff2dbe949be3d42a6b",
- "synced_at": "2026-12-11T07:20:54+00:00",
+ "synced": "ae36a86c0e1b2c4b6c42788292537cb848f08f88",
+ "synced_at": "2026-12-11T07:32:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -29418,6 +29433,11 @@
     {
      "id": "c-nt-justin-test",
      "at": "2026-12-11T07:02:48+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-justin-test",
+     "at": "2026-12-11T07:32:48+00:00",
      "kind": "fix"
     }
    ]
