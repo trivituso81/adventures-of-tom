@@ -31961,7 +31961,7 @@
    "title": "Good-Scrunchie Pirouette: spend $0.27 on 3 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet (claude/studio/gsp-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/gsp-A.png, gsp-Aopen.png, gsp-B.png, gsp-Bopen.png) and the two mouth zooms (claude/studio/gsp-mouth-zoom-A.jpg, gsp-mouth-zoom-B.jpg). Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): B1 $0.0736 + B2 $0.08 + B3 $0.112 (1.4 s so it plays at normal speed) = $0.2656 (worst case $0.4336 if billed on delivered length). Flags: B2 asks for one full 360 degree turn in 1.0 s with the scrunchie kept in the far hand, which is the most likely miss (partial turn, two turns, lost scrunchie); gsp-B was kept as drawn, so her feet move 26 px sideways as they come together; Aopen and Bopen change only the mouth. Nothing is spent until you tap Go. Claude's card c-gspkf2 waits on this card. Plan: claude/studio/gsp-bridges.json.",
@@ -31982,8 +31982,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by gspkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered: Go with two prompt fixes. Used by gspkf2."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "note": "Tom (11:46): \"GO approved on t-gspbridge-go for all 3 gsp bridges (up to $0.45 cap, exact quote $0.2656).\" With two text fixes first: black ballet slippers became dark purple ballet slippers in all three prompts; in gsp3 her feet stay planted in place became her feet step smoothly back apart into her standing stance. Stop after the 3 raw clips and send them for visual QA before any Bria spend or retries.",
+   "answer": "Go: 3 bridges, up to $0.45 (Recommended)"
   },
   {
    "id": "c-gspkf2",
@@ -31997,11 +32004,11 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress (gspkf2): Tom said Go on t-gspbridge-go with two prompt fixes (dark purple slippers; gsp3 feet step back apart). Running the three bridges once each, then stopping for Tom's look before any Bria quote.",
+   "next": "Three bridges made once each (gspkf2, $0.2656 quote, $0.26 in the ledger of the $0.45 cap): raw clips art/raw/clips/gsp-bridge1-stand-A-t1.mp4, gsp-bridge2-A-B-t1.mp4 and gsp-bridge3-B-stand-t1.mp4, sheets claude/studio/gsp-bridge-*-t1-sheet.jpg, notes claude/studio/gsp-bridges-run1.md. All end on their locked pictures; one full turn in gsp2 with the scrunchie kept. Flags: eyes closed for most of the gsp2 spin and for slow blinks in gsp1 and gsp3. No Bria, retry or voice. Waits on Tom's look (t-gspbridge-qa).",
    "prompt": {
     "what": "Takes Grace's Good-Scrunchie Pirouette (gsp, Skill 4) from the priced bridges to the made raw bridges, after Tom's Go.",
     "before": [
-     "Tap Go on t-gspbridge-go (up to $0.45), or say what to change."
+     "Nothing to do first."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/gsp-bridges.json and the srb, fse and jhc runs, checks catch mistakes)",
     "effort": "medium (the steps are known)",
@@ -32015,8 +32022,17 @@
     {
      "d": "2026-12-11",
      "t": "Started by gspkf2: Tom (11:46) approved Go on t-gspbridge-go for all 3 bridges up to $0.45 (exact quote $0.2656), asked two text fixes first (black ballet slippers to dark purple ballet slippers in all three prompts; gsp3 'her feet stay planted in place' to 'her feet step smoothly back apart into her standing stance'), then run once each and stop for visual QA before any Bria spend or retries. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gspkf2: Tom's two prompt fixes applied (dark purple slippers; gsp3 feet step back apart), words check clean, durations 0.92, 1.0, 1.4 s, seed 1, expansion off. Ran once each on minimax/h3-max/image-to-video 768P: gsp1 22 frames, gsp2 39 frames, gsp3 39 frames (0.917, 1.625, 1.625 s). Booked $0.0736 + $0.08 + $0.112 with spend.py (ledger $0.26). Checked frames: first and last match the locked keyframes; gsp2 turns once; scrunchie kept; no second scrunchie. Flags in claude/studio/gsp-bridges-run1.md. Sent to Tom for visual QA; nothing more spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gspkf2: Grace's Good-Scrunchie Pirouette three raw bridges made once each, $0.2656, waiting on Tom's look"
     }
-   ]
+   ],
+   "after": "t-gspbridge-qa"
   },
   {
    "id": "t-srbbridge-qa",
@@ -33076,6 +33092,57 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T20:09:42+00:00"
+  },
+  {
+   "id": "t-gspbridge-qa",
+   "title": "Good-Scrunchie Pirouette: look at 3 raw bridges",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Claude made the three bridges once each ($0.2656 quote, $0.26 in the ledger, under your $0.45 cap) and sent the clips in chat (art/raw/clips/gsp-bridge1-stand-A-t1.mp4, gsp-bridge2-A-B-t1.mp4, gsp-bridge3-B-stand-t1.mp4; frames in claude/studio/gsp-bridge-1-stand-A-t1-sheet.jpg, gsp-bridge-2-A-B-t1-sheet.jpg, gsp-bridge-3-B-stand-t1-sheet.jpg). Your two prompt fixes are in. All three end on their locked pictures. gsp1: hands go behind her back, the scrunchie comes out and up to chest height. gsp2: one full turn on one foot, scrunchie kept in the far hand, ends feet together with arms open facing gsp-B's way. gsp3: arms lower, scrunchie goes behind her back, feet step apart into the standing stance. Flags: her eyes are closed for most of the gsp2 spin and for a slow blink in gsp3 (and a short one in gsp1); gsp2 and gsp3 run 1.625 s against 1.0 s and 1.4 s windows (trim or speed is free, no new video). Nothing more is spent. A retry of one bridge is $0.0736 to $0.112; the Bria matte quote comes next, quoted before anything is paid. Claude's card c-gspkf3 waits on this card.",
+   "blocks": [
+    "c-gspkf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gspkf2."
+    }
+   ]
+  },
+  {
+   "id": "c-gspkf3",
+   "tag": "gspkf3",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace gsp: quote the Bria matte for the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Starts after Tom's look at t-gspbridge-qa. If the bridges pass: quotes the Bria matte (stills and clips) and stops for his GO, nothing paid.",
+   "prompt": {
+    "what": "Quotes the Bria matte for Grace's Good-Scrunchie Pirouette bridges and stills after Tom's QA, and stops for his GO.",
+    "before": [
+     "Answer the card t-gspbridge-qa on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/gsp-bridges-run1.md and the fil matte quote is the precedent, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-gspbridge-qa (Tom's answer and note) and card c-gspkf3 in data/board.json, then claude/studio/gsp-bridges-run1.md, gsp-bridges.json and gsp-keyframes-prep.md, and claude/studio/fil-matte-quote.md as the precedent for the layout of a quote. Your first push is the commit board: start c-gspkf3. If Tom's answer is a retry or something else is off, follow his note and stop; otherwise quote only, spending nothing: the Bria v3 video matte (bria/video/background-removal/v3, $0.05 a second) for the three clips art/raw/clips/gsp-bridge1-stand-A-t1.mp4, gsp-bridge2-A-B-t1.mp4 and gsp-bridge3-B-stand-t1.mp4, and fal-ai/bria/background/remove for the stills gsp-A, gsp-Aopen, gsp-B and gsp-Bopen in art/raw/keyframes/grace-stage-performer/. Use mcp Fal_ai estimate_cost for each price, measure where each clip stops moving (gsp2 turns in about frames 10 to 31 of 39, gsp3 is still from about frame 22 of 39) and decide any trim from the frames, and put a cap on the quote. Write claude/studio/gsp-matte-quote.md, add Tom's GO card (t-gspmatte-go, ask decide, the first choice is the GO and ends (Recommended)) and the next Claude card (c-gspkf4: matte once each, bake, wire Grace's fourth Stage Performer skill, record) with its full prompt, then ship. Pay nothing, run no matte, no retry, no second seed, no voice. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gspkf2. Waits on t-gspbridge-qa."
+    }
+   ]
   }
  ],
  "sessions": [
