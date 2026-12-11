@@ -286,7 +286,7 @@ function b3gDo(a,ctx0,t0) {
       for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage=a.react==='squash'&&a.sy?{t0:now,dur:a.dur||.14,kind:'squash',sy:a.sy,sx:a.sx||1,dy:a.dy||0}:{t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }   // icfinisher1: a squash may name its own shape (sy, sx: how flat and how wide at the hit; dy: pixels down) and springs back over dur
     case 'pop': {
       const pts=a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on,ctx),sz=k=>b3gSize(a.asset,R.assets[a.asset].size,ctx);
-      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0),dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale),grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true}); break; }   // cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
+      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0),dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale),grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,squish:a.squish===true}); break; }   // nspfix1: `squish: true` squashes the picture flat on its foot, springs it tall, then settles (a ball landing); cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
     case 'place': case 'hover': case 'surround': {   // movebench10: the three lasting actions as timed steps: the object stands in front of, floats over or closes around each one for `hold` seconds
       const asset=a.asset; if(!asset||!R.assets[asset]) break;
       const sz=b3gSize(asset,R.assets[asset].size,ctx);
@@ -634,6 +634,7 @@ function b3gDrawIns(t,under) {   // polishloop7c: the back pass (under true) dra
       if(out) ({x,y}=b3gPosOf(i,q)); else if(held) { x=i.to.x; y=i.to.y; } else { const f=i.to,t2=i.backTo||i.from; x=f.x+(t2.x-f.x)*q; y=f.y+(t2.y-f.y)*q-Math.sin(Math.PI*q)*(i.arc||0); }
       rot=i.spin?i.spin*Math.PI*2*(e/total):0; if(i.flip) flip=true; }
     let isz=i.size; if(i.grow){ const g=i.grow[0]+(i.grow[1]-i.grow[0])*b3gEase(Math.min(1,e/Math.max(.01,i.dur))); isz={w:i.size.w*g,h:i.size.h*g}; }
+    if(i.squish&&i.kind==='pop'){ const u=Math.min(1,e/Math.max(.01,i.dur)),K=[[0,1.0,1.0],[.12,1.5,.55],[.32,.85,1.25],[.55,1.08,.94],[.8,1,1],[1,1,1]]; let k=1; while(k<K.length-1&&u>K[k][0]) k++; const a0=K[k-1],b0=K[k],q=b0[0]>a0[0]?(u-a0[0])/(b0[0]-a0[0]):1,sx2=a0[1]+(b0[1]-a0[1])*q,sy2=a0[2]+(b0[2]-a0[2])*q; isz={w:isz.w*sx2,h:isz.h*sy2}; y+=(i.size.h-isz.h)/2; }   // nspfix1: the squash holds the picture's foot still
     if(!b3gDraw1(i.asset,x,y,isz,e*1000,{blend:i.blend,alpha,rot,sq,flip,tint:i.tint})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(Object.assign({},i,{size:isz}),x,y,rot,sq,alpha);
     keep.push(i);
   }

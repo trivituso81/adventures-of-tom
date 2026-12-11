@@ -14,7 +14,7 @@ SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
 # the ranges of plan section b.2 for a stage step's numbers
 STEP_RANGE={'dur':(0.03,6),
-  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,200),'n':(1,120)}
+  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,200),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,200),'n':(1,120)}
 LASTING_DO=['place','hover','surround','glow']
 EM_DASH=chr(0x2014)
 def split_top(s):
@@ -151,6 +151,7 @@ def check_stage(st,path,C,E,W):
             if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
             # nerdstoss1: a step may be drawn in a colour (tint), at a share of its object's size (scale), and run only on a monster that has, or has not, one of some statuses
             if 'tint' in s and not(isinstance(s['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',s['tint'])): E.append(q+'.tint: a colour like #9b5de5')
+            if 'squish' in s and not(s['squish'] is True and s.get('do')=='pop'): E.append(q+'.squish: true on a pop step squashes the picture flat on its foot, springs it tall and settles (nspfix1)')
             if 'scale' in s and not(isnum(s['scale']) and 0.1<=s['scale']<=4): E.append(q+'.scale: a number from 0.1 to 4 (the share of the object size)')
             for kk in ('if_target_has','unless_target_has'):
                 if kk in s and not(isinstance(s[kk],list) and s[kk] and all(isinstance(x,str) and x for x in s[kk])): E.append('%s.%s: a list of status ids'%(q,kk))

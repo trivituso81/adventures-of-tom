@@ -20548,7 +20548,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; FINISHED and locked (Tom 12-10 20:08). nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off).",
+   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20754,6 +20754,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1r: Sparkle-Gel Mochi Bounce signed off and locked"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 12-10 20:08: hold approval, spend $0, polish nsp staging (localize flashes, bigger higher ball, squish and rings at the landing, Bridge 4 from 3.25 s). Done in gracekf1r: sparkles at her hands, ball 0.30 and arc 150, squish plus teal and gold rings, move now 4.65 s. Waiting for his sign-off; old NeeDoh clip and toy not purged."
     }
    ],
    "chat": {
