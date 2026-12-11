@@ -1,3 +1,7 @@
+## ntfix-linegap-test (2026-12-11): the night test linegap_test now forces the no-clip case (test was out of date; game unchanged)
+
+Every line of ch1Amy now has a baked voice clip, so the test's "no clip" check read the with-clip hold (the gap) and failed. The test now sets `DV.page=-1` for that one reading. No game file changed.
+
 ## ntfix-justin-test (2026-12-11): the night test justin_test now expects Justin and Michael at the same height (test was out of date; game unchanged)
 
 The test asked Justin to be taller than Michael, but `data/heights.json` types both at 76 inches on purpose, so the painted walk sheets measure 51 vs 53 rows. The test now checks they are within 3 rows. No game file changed.
