@@ -32089,12 +32089,12 @@
    "title": "Grace Jazz-Hands Cartwheel (jhc): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-grace-1",
    "tag": "jhckf5",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Running: purge the old jhc body clip, job and prompts; mark the move finished.",
+   "next": "Finished and locked. Nothing for Tom.",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Finishes Grace's Jazz-Hands Cartwheel (jhc) after Tom's lock, or fixes it with free changes from his note.",
@@ -32109,8 +32109,13 @@
     {
      "d": "2026-12-11",
      "t": "Started on Tom All good (t-jhclock, 11:59)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as jhckf5: move marked finished, old video prompt purged, ledger updated. $0.00."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "b-rosekf1j",
