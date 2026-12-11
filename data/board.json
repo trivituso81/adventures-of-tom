@@ -24612,7 +24612,7 @@
    "id": "c-boppybrief1",
    "tag": "boppybrief1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Boppy keyframe brief and his grey anchor",
@@ -24646,9 +24646,14 @@
     {
      "d": "2026-12-10",
      "t": "Done by boppybrief1: claude/studio/boppy-keyframe-brief.md and art/raw/stage/studio-boppy-idle-grey.png (made from frame 0 of his 720 px wide idle video, nothing moved or scaled; feet row 1097, top 332, 766 px tall, feet x-centre 346.5) are on main. None of his 18 moves is kept (no Boppy clip of Tom's is wired in a move), so all 18 are briefed: 84 keyframes, 21 prop pictures, 73 paid bridges, about $14.60. His standard videos (idle, run, hit, dodge, knocked out, victory) all exist, so nothing has to be made before a move. Nothing paid."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as boppybrief1: Boppy's keyframe brief for all 18 battle moves, and his grey anchor picture"
     }
    ],
-   "after": "t-keyframes-boppy"
+   "after": "t-keyframes-boppy",
+   "done": "2026-12-10"
   },
   {
    "id": "t-gbp-qa1",
@@ -29001,8 +29006,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "98ab97ce67a944975e2803e00f7c7b3b6dc9c4a7",
- "synced_at": "2026-12-11T07:15:22+00:00",
+ "synced": "42c1dfa2f0894252c44afd9f84ae33c73354b4b1",
+ "synced_at": "2026-12-11T07:16:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
