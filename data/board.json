@@ -23113,6 +23113,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-kfttsx4",
+   "tag": "kfttsx4",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Three-Tier Showstopper Cake, six staging fixes in code (spend $0.00)",
+   "next": "Done: Three-Tier Showstopper Cake, six staging fixes in code (spend $0.00)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as kfttsx4. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27125,8 +27148,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "919aab4d4b42bb16eb00ec5de8229d3186b3c06d",
- "synced_at": "2026-12-11T01:47:07+00:00",
+ "synced": "294e347522e07dc4dc7cb385e6caf745d4d377cc",
+ "synced_at": "2026-12-11T01:55:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
