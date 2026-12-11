@@ -1,3 +1,16 @@
+## ddlines1 (2026-12-11): Deedee's move lines changed to Tom's four new lines
+
+Card c-ddlines1. Tom (12:39): "change lines to: rn: Basic - just a little pinch! skill 4 - bundle up! capstone: I love you to the moon and back! neat: capstone: Stand back, everybody! / All clean!!". Written into claude/studio/deedee-keyframe-brief.md (each move section and the lines table):
+
+| Move | Old line | New line |
+| --- | --- | --- |
+| "Little Pinch!" Syringe Poke | Retired registered nurse! Little pinch! | Just a little pinch! (0.95 s for 1.2 s) |
+| Warm-Blanket Triage Ward | Bundle up! Warm beats cold. (draft) | Bundle up! (0.7 s for 0.8 s) |
+| To the Moon & Back | I love you to the moon... AND BACK! (two parts) | I love you to the moon and back! (one piece, 1.7 s for 2.0 s, said in tmb-A) |
+| Power-Washer Suds Tsunami | Stand back, everybody! / There. Much better. (drafts) | Stand back, everybody! / All clean!! (8.3 s for 0.8 s) |
+
+Calls made: the capstone line is now said whole while she reaches for the moon and ends before her hands go to her heart, so tmb-Bopen (the big-shout mouth) is dropped and the moon flares as her hands reach her heart (totals now 68 keyframes, Registered Nut 20). Nothing in the game changed: these moves are not wired yet, so no line was added to data/lines.js (No unused voice); each line goes in with its move on c-deedeekf1 and needs a take then. The old recorded lines (`nurse`, `moonshot`) still play where battle 2 uses them. Docs only, so the full game test was skipped (Battle Guide pushes rule); board_check passed.
+
 ## gspkf3 (2026-12-11): Grace's Good-Scrunchie Pirouette Bria matte quoted at $0.2428, nothing paid, waiting on Tom's GO
 
 Cards c-gspkf3, t-gspmatte-go, c-gspkf4. Tom (12:24) passed all three bridges (t-gspbridge-qa, All good) and asked for the Bria matte quote with per-clip and total cost, stopping for GO. Rates from fal: $0.05 a second for `bria/video/background-removal/v3` (no fal estimate for it, so rate times frame count), $0.018 a picture for `fal-ai/bria/background/remove`. Trims measured from the frames: gsp1 14 of 22 frames ($0.0292), gsp2 33 of 39 ($0.0688), gsp3 35 of 39 ($0.0729), clips $0.1708; four stills (gsp-A, gsp-Aopen, gsp-B, gsp-Bopen) $0.072; total $0.2428, cap $0.33. gsp3 keeps its blink (a cut at frame 22 ends on a head still tilted up, frame 23 has closed eyes); gsp2's wind-up has no dead frames. Record: `claude/studio/gsp-matte-quote.md`. No matte, no trim, no bake, no wiring, no voice, $0.00 spent. Full game test skipped (docs and board only).

@@ -196,7 +196,7 @@ Rough cost: 57 paid bridges at $0.0736, plus a Bria cut-out each at about $0.13,
 
 The slot lengths: Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner. The game already makes every Capstone's banner from Deedee's bust (`art/stage/deedee-bust.webp`); its 10 seconds start after the banner.
 
-Totals: 69 keyframes and 33 prop pictures (Neat Freak 24 and 12, Registered Nut 21 and 9, Home Cook 24 and 12), and 57 paid bridges (Neat Freak 20, Registered Nut 18, Home Cook 19).
+Totals: 68 keyframes and 33 prop pictures (Neat Freak 24 and 12, Registered Nut 20 and 9, Home Cook 24 and 12), and 57 paid bridges (Neat Freak 20, Registered Nut 18, Home Cook 19).
 
 Where to start: Registered Nut is the Vibe Deedee starts the game with (chapter 1; Neat Freak opens at chapter 5), and its Basic "Little Pinch!" Syringe Poke (lps) needs only three pictures and two paid bridges.
 
@@ -306,7 +306,7 @@ Prop: **lyf-prop-bump** (a painted thump burst of dust and lint at floor level).
 
 ### Power-Washer Suds Tsunami (pws), Capstone, 10.0 s after the banner
 
-The battle dims; Deedee hoists a pressure-washer gun, braces, and a hard jet of water hits the monsters' floor and swells into a towering wall of soap suds that crashes over every monster and scrubs them clean; the suds drain away and she is satisfied. Lines (drafts): "Stand back, everybody!" from 0.8 s for 1.1 s, then "There. Much better." from 8.3 s for 1.0 s.
+The battle dims; Deedee hoists a pressure-washer gun, braces, and a hard jet of water hits the monsters' floor and swells into a towering wall of soap suds that crashes over every monster and scrubs them clean; the suds drain away and she is satisfied. Lines (Tom 2026-12-11): "Stand back, everybody!" from 0.8 s for 1.1 s, then "All clean!!" from 8.3 s for 0.8 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
@@ -334,7 +334,7 @@ Deedee the retired registered nurse of forty years: brisk, firm and kind, every 
 
 ### "Little Pinch!" Syringe Poke (lps), Basic, 4.0 s
 
-Deedee runs up to the monster holding a big syringe like a nurse checking it, announces herself, and gives it a quick jab. Line ★ "Retired registered nurse! Little pinch!" from 0.95 s for 1.8 s.
+Deedee runs up to the monster holding a big syringe like a nurse checking it, warns it, and gives it a quick jab. Line (Tom 2026-12-11) "Just a little pinch!" from 0.95 s for 1.2 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
@@ -410,7 +410,7 @@ Prop: **ccm-prop-cup** (one little clear plastic medicine cup with measuring lin
 
 ### Warm-Blanket Triage Ward (wbt), Skill 4, 7.0 s
 
-Deedee brings out two warm folded hospital blankets, tells the family to bundle up, and flips the stack up from her waist; the blankets split in the air, sail over the family to the two who need them and wrap round them from the waist down, warm and glowing. Line (draft): "Bundle up! Warm beats cold." from 0.7 s for 1.6 s (her own saying, from Nine Scoops).
+Deedee brings out two warm folded hospital blankets, tells the family to bundle up, and flips the stack up from her waist; the blankets split in the air, sail over the family to the two who need them and wrap round them from the waist down, warm and glowing. Line (Tom 2026-12-11): "Bundle up!" from 0.7 s for 0.8 s.
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
@@ -428,14 +428,13 @@ Props: **wbt-prop-folded** (one folded white thermal hospital blanket with a waf
 
 ### To the Moon & Back (tmb), Capstone, 10.0 s after the banner
 
-Night falls over the battle and a huge full moon rises over the monsters; Deedee reaches for it, "I love you to the moon...", then brings her hands back to her heart, "...AND BACK!", and the moon sends a warm wave of moonlight over every monster while a beam lifts the chosen family member back up. Line ★ "I love you to the moon... AND BACK!" in two parts: "I love you to the moon..." from 1.7 s for 1.5 s, then "AND BACK!" from 4.3 s for 0.6 s.
+Night falls over the battle and a huge full moon rises over the monsters; Deedee reaches for it and says "I love you to the moon and back!", then brings her hands back to her heart, and the moon sends a warm wave of moonlight over every monster while a beam lifts the chosen family member back up. Line (Tom 2026-12-11) "I love you to the moon and back!" in one piece, from 1.7 s for 2.0 s, said in tmb-A (it ends before the bridge to tmb-B).
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
 | tmb-A | Standing tall, chin up | Both arms reach forward and up toward the sky above the monsters at shoulder height (never above her head), palms open | Joyful: brows up, eyes open looking up at the sky ahead, a wide warm smile | Closed |
 | tmb-Aopen | Same as tmb-A | Same | Same | Open |
 | tmb-B | Standing, shoulders hunched happily, head tilted a little | Both hands pressed flat over her heart, one over the other | Overjoyed: eyes shut, a huge smile | Closed |
-| tmb-Bopen | Same as tmb-B | Same | Same | Open, a big shout |
 | tmb-C | Standing | Both hands clasped together at her chest | Tender and proud: brows up, eyes open on the viewer, a warm closed-lip smile | Closed |
 
 | Bridge | The one action | On screen |
@@ -445,7 +444,7 @@ Night falls over the battle and a huge full moon rises over the monsters; Deedee
 | tmb-B to tmb-C | Her hands come off her heart and clasp together at her chest as her head straightens | 6.0 to 6.4 s |
 | tmb-C to standing | Her hands come apart and her arms hang at her sides | 9.3 to 10.0 s |
 
-Props: **tmb-prop-moon** (a huge glowing full moon, warm golden white, with soft craters), **tmb-prop-wave** (a wide, low, rolling wave of warm golden moonlight, painted like soft glowing light) and **tmb-prop-beam** (a soft column of warm white moonlight, see-through). The full-screen experience (Tom's eye E25): the battle dims to night and its panels fade 0.0 to 1.0 s; the moon rises over the monsters' side of the sky 0.5 to 2.5 s and brightens 3.3 to 3.9 s; on "BACK!" it flares (4.6 s) and the moonlight wave rolls down over every monster at 5.0 s (the heavy Sizzle hit, 2 Composure off each, a punch, then a 0.5 s slow motion after the line has ended); the beam falls on the chosen member 5.6 to 7.2 s (a knocked-out member stands back up, anyone else heals to full); the moon sets and the battle comes back 8.0 to 9.2 s. Skip: her Capstone banner (the game makes it from her bust). Staging: her reaching arms are at shoulder height, just above Rose's head, during the moon's rise only; the pause in the line ("...") falls on the bridge into tmb-B; this is not Rose's Lamby Group Hug (a hug with her lambs) or Grace's golden squishy (a light-copy sent to one member): it is the moon-and-back gesture and a wave from the moon.
+Props: **tmb-prop-moon** (a huge glowing full moon, warm golden white, with soft craters), **tmb-prop-wave** (a wide, low, rolling wave of warm golden moonlight, painted like soft glowing light) and **tmb-prop-beam** (a soft column of warm white moonlight, see-through). The full-screen experience (Tom's eye E25): the battle dims to night and its panels fade 0.0 to 1.0 s; the moon rises over the monsters' side of the sky 0.5 to 2.5 s and brightens 3.3 to 3.9 s; as her hands reach her heart it flares (4.6 s) and the moonlight wave rolls down over every monster at 5.0 s (the heavy Sizzle hit, 2 Composure off each, a punch, then a 0.5 s slow motion after the line has ended); the beam falls on the chosen member 5.6 to 7.2 s (a knocked-out member stands back up, anyone else heals to full); the moon sets and the battle comes back 8.0 to 9.2 s. Skip: her Capstone banner (the game makes it from her bust). Staging: her reaching arms are at shoulder height, just above Rose's head, during the moon's rise only; the whole line is said in tmb-A and ends before the bridge into tmb-B; this is not Rose's Lamby Group Hug (a hug with her lambs) or Grace's golden squishy (a light-copy sent to one member): it is the moon-and-back gesture and a wave from the moon.
 
 ## Home Cook
 
@@ -583,13 +582,13 @@ Props: **fsd-prop-table** (a long dinner table with a white tablecloth, seen fro
 | Wet-Floor Hazard | "I just mopped! Watch your step!" | 2.2 s, 1.6 s | ★ Deedee's own line (`mop` and `wet_floor` in data/lines.js) |
 | Toilet-Brush Bleach Blitz | "That's what bleach is for!" | 4.0 s, 1.2 s | Draft |
 | "Lift Your Feet!" Vacuum Ram | "Lift your feet!" | 1.0 s, 0.8 s | Draft (the move's own name) |
-| Power-Washer Suds Tsunami | "Stand back, everybody!" then "There. Much better." | 0.8 s, 1.1 s; 8.3 s, 1.0 s | Drafts |
-| "Little Pinch!" Syringe Poke | "Retired registered nurse! Little pinch!" | 0.95 s, 1.8 s | ★ Deedee's own line (`nurse` in data/lines.js) |
+| Power-Washer Suds Tsunami | "Stand back, everybody!" then "All clean!!" | 0.8 s, 1.1 s; 8.3 s, 0.8 s | Tom 2026-12-11 |
+| "Little Pinch!" Syringe Poke | "Just a little pinch!" | 0.95 s, 1.2 s | Tom 2026-12-11 (new line, needs a take) |
 | Deedee Makes It Better | "Registered nut, reporting. Let me see that." | 0.5 s, 2.1 s | ★ Deedee's own line (`registered_nut` in data/lines.js) |
 | Alcohol-Swab Wipe | "Hold still. This'll be cold." | 1.0 s, 1.3 s | Draft |
 | Cherry-Cup Liquid Medicine | "Down the hatch, everybody! It's cherry!" | 0.7 s, 1.9 s | Draft |
-| Warm-Blanket Triage Ward | "Bundle up! Warm beats cold." | 0.7 s, 1.6 s | Draft ("warm beats cold" is her saying from Nine Scoops) |
-| To the Moon & Back | "I love you to the moon... AND BACK!" | 1.7 s, 1.5 s; 4.3 s, 0.6 s (the pause falls on a bridge) | ★ Deedee's own line (`moonshot` in data/lines.js) |
+| Warm-Blanket Triage Ward | "Bundle up!" | 0.7 s, 0.8 s | Tom 2026-12-11 (new line, needs a take) |
+| To the Moon & Back | "I love you to the moon and back!" | 1.7 s, 2.0 s (one piece, in tmb-A) | Tom 2026-12-11 (new line, needs a take) |
 | Wooden-Spoon Taste Test | "Mmm. Needs salt!" | 1.55 s, 0.9 s | Draft |
 | Tupperware Leftover Pack | "Take it! I made too much." | 0.7 s, 1.3 s | Draft |
 | Warm Apple Muffins | "Fresh apple muffins! Careful, it's HOT!" | 0.6 s, 2.0 s | ★ Deedee's own line (`crisp` in data/lines.js) |
