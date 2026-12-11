@@ -22944,6 +22944,29 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md and card c-ptbdome1 in data/board.json. Your first push is the commit board: start c-ptbdome1. Build tag ptbdome1. Pastry-Torch Creme Brulee (signed off by Tom 12-10 at $0.41, critic L11 flat pale-yellow disc) draws its dome with the shared painted sheet art/vfx/shield-ward.webp (paint step shield-ward, tint #c27a1e, back). Do not touch that file. Add a new Art Library entry for an amber caramelized sugar-glass dome (translucent amber glass, crisp glossy golden rim, low center fill so the person inside stays sharp, a few caramel cracks, additive-friendly on a transparent or black ground) using the Art Library prompt files and the pictures prompt rules in CLAUDE.md (each thing said once, revised once before sending). Pictures come from the Art Library only: the first generation is Tom's tap, so create the entry and the Tom pictures card (ask pictures, with done_when.art_approved and its Open in Art Library link) and stop; after he approves, register the effect as its own paint fx (a new name, not shield-ward), point only the shield-ward paint step of data/moves/move-pastry-torch-creme-brulee.json (tools/polish/ptb_wire.py) at it, run python3 -I tools/polish/ptb_wire.py, python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/pastry_torch_test.py, record 951x648 once, and ship with python3 tools/ship.py ptbdome1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "b-kfptb7",
+   "tag": "kfptb7",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Pastry-Torch Creme Brulee signed off, two follow-up backlog cards",
+   "next": "Done: Pastry-Torch Creme Brulee signed off, two follow-up backlog cards",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as kfptb7. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -26956,8 +26979,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "1be08506ad7729ab76206e169e68f54d98b56a6d",
- "synced_at": "2026-12-11T01:23:30+00:00",
+ "synced": "85f89094c6369912e19a952da794100167b8e3b9",
+ "synced_at": "2026-12-11T01:27:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
