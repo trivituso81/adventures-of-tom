@@ -1937,6 +1937,22 @@
    "what": "sst-B, nano-banana-pro/edit 1K 9:16, 1 image",
    "endpoint": "fal-ai/nano-banana-pro/edit",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T09:51Z",
+   "move": "the_floor_is_lava",
+   "usd": 0.07,
+   "what": "bridge nts1 stand to A, seed 1, 768P, 0.92 s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T09:51Z",
+   "move": "the_floor_is_lava",
+   "usd": 0.07,
+   "what": "bridge nts2 A to B, seed 1, 768P, 0.92 s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

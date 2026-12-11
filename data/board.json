@@ -25521,7 +25521,7 @@
    "id": "c-rosekf5",
    "tag": "rosekf5",
    "lane": "claude",
-   "col": "done",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -25529,7 +25529,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Nerds Toss (nts) keyframes are prepped (rosekf5) and 2 bridges quoted at $0.1472; nothing spent. Waits for Tom's GO on t-nts-bridges-go. Then: run the 2 bridges once each, show frames, stop for his QA, quote Bria, bake and wire over the live nerdstoss5 stage.",
+   "next": "Both nts bridges are made (rosekf5b, $0.1472, once each, nothing retried). Raw videos art/raw/clips/nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4 went to Tom in chat for visual QA. Waits for his verdict on t-nts-qa. Then: quote and run Bria matting, bake, wire Nerds Toss into Battle 3 on the 5.0 s slot over the live nerdstoss5 stage.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for nts attached (nts-A.png, nts-B.png, nts-Bopen.png).\""
@@ -25546,9 +25546,13 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf5: Rose's Nerds Toss keyframes prepped, two bridges quoted at $0.1472, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 01:49) approved the bridges. rosekf5b ran both once each ($0.1472, 22 frames each), logged in fal-spend.json, sent the raw videos for QA. Waits on t-nts-qa."
     }
    ],
-   "after": "t-nts-bridges-go",
+   "after": "t-nts-qa",
    "prompt": {
     "what": "Runs Rose's two Nerds Toss bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -25558,12 +25562,12 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf5 and t-nts-bridges-go in data/board.json, claude/studio/nts-bridges-plan.md, claude/studio/nts-bridges.json and claude/studio/nts-keyframes-prep.md. Your first push is the commit board: start c-rosekf5. Tom has said GO on the two Nerds Toss bridges (his note is on t-nts-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/nts-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add the_floor_is_lava 0.0736 \"bridge nts1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (closed eyes, a hand swap, the box changing colour or a second box, the back foot lifting). Verdict only after looking. 3. Do not run Bria. Write the result into the plan, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf5a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "done": "2026-12-11"
+   "waiting_on": "tom"
   },
   {
    "id": "t-nts-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -25590,9 +25594,16 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 01:49): GO. Made by rosekf5b: both bridges run once each, $0.1472 spent."
     }
    ],
-   "fyi": true
+   "done": "2026-12-11",
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom (12-11 01:49): GO on the two nts bridges, up to $0.15. Locked: use the three prepped keyframes as is (no nts-Aopen, closed smile on nerds_have, swap B and Bopen across the three toss lines); keep the four live lines and ignore floor_is_lava; pace the Battle 3 wiring to the 5.0 s slot keeping all nerdstoss5 non-Rose effects. Claude updates the board; Tom never touches it.",
+   "note_seen": true
   },
   {
    "id": "t-chs-watch",
@@ -26119,6 +26130,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-nts-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's two raw Nerds Toss bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf5"
+   ],
+   "next": "Costs nothing. Watch nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4 (chat attachments, or art/raw/clips/ on the repo) with claude/studio/nts-bridges-sheet.jpg (row 1 bridge 1, row 2 bridge 2). My read: bridge 1 brings the box from behind her back and dips the fingers, eyes closed for about 4 frames mid-clip (known risk); bridge 2 winds up with the far arm beside her head, lifts the back foot, throws the arm straight out and ends on nts-B, with a tiny candy speck at the top left in 2 frames. Reply in a new chat in this Project: for example, both pass, GO on Bria up to $0.30, or bridge 1 needs one retry. This unblocks c-rosekf5.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf5b (card c-rosekf5)."
+    }
+   ]
   }
  ],
  "sessions": [
