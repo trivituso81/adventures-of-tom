@@ -24533,6 +24533,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-gracekf1ad",
+   "tag": "gracekf1ad",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Mystery Blind-Box Unbox: the Pep and the golden card never go to Grace",
+   "next": "Done: Mystery Blind-Box Unbox: the Pep and the golden card never go to Grace",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as gracekf1ad. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -28572,8 +28595,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "aac5c3789fa7f9117fdeaaf997acd291a9e9c7fd",
- "synced_at": "2026-12-11T06:43:44+00:00",
+ "synced": "6078b0628cb375fb9ead373de02f062b371bc361",
+ "synced_at": "2026-12-11T06:53:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
