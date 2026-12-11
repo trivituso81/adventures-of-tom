@@ -31239,13 +31239,13 @@
    "title": "Grace Jazz-Hands Cartwheel (jhc): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-grace-1",
    "tag": "jhckf4",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Running: free wiring fixes (Airborne pill position, big-monster spacing), smoke, re-record 951x648.",
-   "after": "nothing for Tom: end",
+   "next": "Fixes shipped as jhckf4 (Airborne pill follows Grace, big monsters stand her 30 px out). Tom confirms on t-jhclock; then purge the old body clip and lock.",
+   "after": "t-jhclock",
    "prompt": {
     "what": "Finishes Grace's Jazz-Hands Cartwheel (jhc) after Tom's sign-off, or fixes it with free changes from his note.",
     "before": [
@@ -31259,8 +31259,14 @@
     {
      "d": "2026-12-11",
      "t": "Started on Tom note (11:34): free fixes only, $0.00. Airborne pill anchored to Grace at the monster; melee stop 25 to 35 px further from big monsters; smoke; verification clip."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as jhckf4: free fixes, $0.00. Waits on t-jhclock."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "blocks": []
   },
   {
    "id": "t-fil-matte-go",
@@ -32061,6 +32067,58 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-jhclock",
+   "title": "Jazz-Hands Cartwheel: lock the fixed move?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Watch the verification clip sent in chat (or BATTLE LAB > SOLO > Grace > Jazz-Hands Cartwheel against the big monster). You should see Grace stand about 30 px further from the fish boss, and the AIRBORNE pill over Grace's head at the monster from about 1.0 s, not over the empty slot by Tom. Claude's card c-jhckf5 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude purges the old body clip, job and prompts, and marks the move finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [
+    "c-jhckf5"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by jhckf4."
+    }
+   ]
+  },
+  {
+   "id": "c-jhckf5",
+   "title": "Grace Jazz-Hands Cartwheel (jhc): finish and lock",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "thread": "anim-grace-1",
+   "tag": "jhckf5",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Waits on t-jhclock. Then purge the old body clip and job and mark the move finished, or apply Tom's free fix note.",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Finishes Grace's Jazz-Hands Cartwheel (jhc) after Tom's lock, or fixes it with free changes from his note.",
+    "before": [
+     "Answer t-jhclock."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow the ovs finish card)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/jhc-bridges-plan.md, tools/polish/jhc_wire.py and the answer and note on t-jhclock, then the ovs finish (card c-ovskf5, docs/CHANGES.md ovskf5). Your first push is the commit board: start c-jhckf5. If Tom said All good: purge the move's old body clip, Wan job and prompts, mark it finished in claude/animation-studio.md section 8 and claude/studio/jhc-bridges.json, run python3 -I tools/movebench/jhc_test.py. If Something is wrong: make only the free change his note names (tools/polish/jhc_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py jazz_hands_cartwheel --round 3 at 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

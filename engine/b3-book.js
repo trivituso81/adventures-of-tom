@@ -817,7 +817,9 @@ function coSafe(e) {
 // where a unit stands, in design px
 function coUnit(key) { const g=B3SB.g,c=B3SB.cv; if(!g||!c||!B3.F||!B3.view) return null;
   if(key[0]==='f') { const p=bcFoePos(g)[key]; return p?{cx:p.cx,top:p.y,mid:p.y+p.h*.5,w:p.w,h:p.h,foe:true}:null; }
-  let s; try { s=b3Spot(key); } catch(e) { return null; } if(!s) return null; const z=g.z,A=coCam(s.x,s.top),B=coCam(s.x,s.base),top=(c.top+A.y*c.k)/z,base=(c.top+B.y*c.k)/z;
+  let s; try { s=b3Spot(key); } catch(e) { return null; } if(!s) return null;
+  if(typeof B3G!=='undefined'&&B3G.at&&B3G.at.key===key&&B3P.body&&B3P.body[key]) s=Object.assign({},s,{x:B3G.at.cx,top:B3G.at.base-(s.base-s.top),base:B3G.at.base});   // jhckf4 (Tom 12-11 11:34): a member who ran to the monster is over where he or she stands now, so a status pill (Airborne on Grace) shows over the mover, not over the empty home slot
+  const z=g.z,A=coCam(s.x,s.top),B=coCam(s.x,s.base),top=(c.top+A.y*c.k)/z,base=(c.top+B.y*c.k)/z;
   return {cx:(c.left+A.x*c.k)/z,top,mid:top+(base-top)*.46,w:90,h:base-top,foe:false}; }
 // lambyhug1: a point of the field as a move's camera shows it (engine/b3-sundae.js b3sdCam, a zoom about a point), so callouts and damage chips stay on their unit while the field is zoomed. z is the zoom.
 function coCam(x,y) { let c=null; try { c=typeof b3sdCam==='function'&&typeof B3P!=='undefined'?b3sdCam(B3P.t):null; } catch(e) {} return c?{x:c.fx+(x-c.fx)*c.z,y:c.fy+c.dy+(y-c.fy)*c.z,z:c.z}:{x,y,z:1}; }

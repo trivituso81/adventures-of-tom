@@ -43,13 +43,13 @@ steps = [
  {'at': 'apex.hit', 'do': 'status'},
  {'at': 1.0, 'do': 'say', 'kind': 'jazz_hands_cartwheel'},
 ]
-L['assembly'] = {'assembling': False, 'budget': 4.0, 'parts': parts, 'timing': {'approach': 'run', 'approachSec': 0.17, 'returnSec': 0.4, 'settle': 0, 'tailSec': 0.3, 'spark': False, 'hits': ['apex.hit']},
+L['assembly'] = {'assembling': False, 'budget': 4.0, 'parts': parts, 'timing': {'approach': 'run', 'approachSec': 0.17, 'returnSec': 0.4, 'settle': 0, 'tailSec': 0.3, 'spark': False, 'hits': ['apex.hit'], 'reachTall': {'minH': 100, 'px': -30}},
   'stage': {'anchors': {}, 'objects': {}, 'steps': steps}}
 L['timing'] = {'budget': 4.0, 'impactMs': 500, 'hitStop': 3}
 L['stage'] = {'steps': []}
 L['effects'] = []
 L.pop('body', None)   # an assembly move has no single body clip
 d['rev'] = d.get('rev', 1) + 1
-d['log'].append({'rev': d['rev'], 'at': '2026-12-11T19:40:00Z', 'by': 'claude', 'what': "jhckf3: Jazz-Hands Cartwheel on Tom's keyframe bridges jhc1a, jhc1b, jhc2a, jhc2b (t2), jhc3 and the stills jhc-C, jhc-Copen (six parts, 4.0 s: run-up 0.0 to 0.17, launch, apex and hit at 0.5 s, exit, land, C held with the line from 1.0 s, lower to 3.3 s, run home to 3.7 s, idle to 4.0 s)."})
+d['log'].append({'rev': d['rev'], 'at': '2026-12-11T19:55:00Z', 'by': 'claude', 'what': "jhckf4 (free fix, Tom 11:34: big monsters stand Grace 30 px further out via timing.reachTall px -30) on jhckf3: Jazz-Hands Cartwheel on Tom's keyframe bridges jhc1a, jhc1b, jhc2a, jhc2b (t2), jhc3 and the stills jhc-C, jhc-Copen (six parts, 4.0 s: run-up 0.0 to 0.17, launch, apex and hit at 0.5 s, exit, land, C held with the line from 1.0 s, lower to 3.3 s, run home to 3.7 s, idle to 4.0 s)."})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
 print('wrote', p, 'rev', d['rev'], 'parts', round(sum(x['budget'] + x['pad'] for x in parts), 3), 's + run in 0.17 + run home 0.4 + tail 0.3')
