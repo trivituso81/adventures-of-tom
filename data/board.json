@@ -26413,7 +26413,7 @@
    "id": "c-ovskf1",
    "tag": "ovskf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Open-String Violin Screech keyframes and bridge quote",
@@ -26444,12 +26444,17 @@
     {
      "d": "2026-12-11",
      "t": "ovskf1: ovs-A, B, C shifted +6, -5 px (all three the same, inside the 6 px limit), Copen pasted mouth and jaw only (1,893 px hull, 0 changed outside), prop resized and snapped. piccheck PASS on all four figures. The zip held five Gemini-named JPEGs, so they were matched to the ovs names by what they show. Bridge quote $0.2944 exact (worst case $0.5184). No fal call, $0.00 spent. Flagged: the voice line (2.8 to 4.4 s) overlaps bridge 4 (starts 4.2 s)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ovskf1: Grace's Open-String Violin Screech keyframes prepped and four bridges quoted, nothing spent"
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-svc-voice-gen",
@@ -30491,8 +30496,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "5ed58ea77d7f64f7996f56543407aba7a6e2fbdc",
- "synced_at": "2026-12-11T16:13:03+00:00",
+ "synced": "fc0df70a1d3ae91cba94e621dbe43535345e0f04",
+ "synced_at": "2026-12-11T16:17:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
