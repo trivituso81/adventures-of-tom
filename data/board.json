@@ -23496,6 +23496,10 @@
     {
      "d": "2026-12-10",
      "t": "gracekf2e shipped: free polish pass per Tom 22:27 notes."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf2e: Golden Squishy Share free polish pass (landing burst and fade, ally glow, hug sway and sparkles), $0.00"
     }
    ],
    "chat": {
@@ -28457,8 +28461,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "a605ed82f18dfa8ae66633909fb580063a446952",
- "synced_at": "2026-12-11T06:33:15+00:00",
+ "synced": "8d639b8265f6dbd4597ab26adac1b1aa12a1fc2c",
+ "synced_at": "2026-12-11T06:39:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
