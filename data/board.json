@@ -31747,29 +31747,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-basswap1",
    "tag": "basswap1",
    "lane": "claude",
@@ -31838,29 +31815,6 @@
     {
      "d": "2026-12-11",
      "t": "Added by board-sync: Tom finished \"Look again at Backup-Lamby Bait & Switch\" with a note and the card blocks nothing."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48861011617",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen started."
     }
    ],
    "blocks": [],
@@ -32013,6 +31967,29 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T19:43:40+00:00"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -32020,7 +31997,7 @@
    "url": "none in context",
    "title": "Rose lbp: run the two Bop bridges once, show the clips",
    "first": "2026-12-11T11:31:48-08:00",
-   "last": "2026-12-11T11:42:12-08:00",
+   "last": "2026-12-11T11:43:44-08:00",
    "tags": [
     "rosekf17a",
     "rosekf15"
@@ -35960,8 +35937,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "f37866728112212372ec3c143327375ba3996a2b",
- "synced_at": "2026-12-11T19:43:40+00:00",
+ "synced": "84a233b87429c7c0c4dd0359df627586d95e18a6",
+ "synced_at": "2026-12-11T19:43:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
