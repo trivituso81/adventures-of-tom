@@ -1,3 +1,14 @@
+## kfspb5 (2026-12-10): Sheet-Pan Bribe rebuilt from the split bridges 2a and 2b (matte $0.26)
+
+Card c-polishloop7; Tom cards t-spb2bridge-look (done) and t-spbbridge-play (rewritten). Tom (12-10 17:05): matte 2a and 2b, repair the shut eyes, trim 2a's tail and the bun prop's puddles, trim 2b, hand off the bun and pan to game props, keep 5.0 s and the line.
+
+- Bria mattes of bridges 2a and 2b ($0.26; Sheet-Pan Bribe fal total $1.02, no alert). Bridges 1 and 3 untouched.
+- Bake (`tools/clip-bake/spb_bake.py`): five clips panout, launch (2a), toss (2b), hold, stand; 28 shut-eye frames repaired by pasting the eyes of the nearest keyframe. The old slide clip and the old sheet pan prop are purged.
+- Props: `tom/sheetbun` (puddles trimmed by `tools/polish/spb_trim_bun.py`) is a game-drawn arc to the target; `tom/emptypan` is a game-drawn backward tumble off to the right. The bun leaves the clip at frame 13 and the pan at frame 13 (measured, not 14 to 17).
+- Timeline: 0.6 pull-out, 0.42 launch, 0.55 toss, whisper from 1.57 s (not 1.5: the three parts before it take 1.57 s), stand. Total 5.0 s; line "Don't tell the others." with spb-B and spb-Bopen swaps.
+- Tests: studiomove_test sheet_pan_bribe passes; record.py round 1 passes on the big and trio fights (5.02 s). Frame check by eye: no duplicate bun or pan at either hand-off.
+- Not done: the separate critique scoring; the line is not baked.
+
 ## kfhdb3 (2026-12-10): Five-Hundred-Degree Boule baked and wired on Tom's keyframe bridges ($0.26 Bria matte), tested and critiqued
 
 Cards c-polishloop7 and t-hdbbridge-look (resolved). Tom (12-10 16:57): "run Bria matting on both hdb bridges (~$0.26), bake the frames plus hdb-B/hdb-Bopen mouth swap and hdb-prop-pot.png, wire Five-Hundred-Degree Boule (hdb, 7.0 s total, line "Oh... that's a good loaf." from 2.45 s for 1.4 s) into Battle 3 with its test, and return the live Battle Lab recording for final QA."

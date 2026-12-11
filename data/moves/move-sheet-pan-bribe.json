@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sheet_pan_bribe",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "motion": "give"
@@ -31,29 +31,38 @@
      "action": "Standing pose to A: the giant sheet pan with the cinnamon roll comes out from behind his back and up to his chest (bridge spb1, pictures 0 to 14 of 22; the static tail is cut, Tom 12-10)."
     },
     {
-     "id": "slide",
-     "clip": "tom_spb_slide",
-     "budget": 0.9,
+     "id": "launch",
+     "clip": "tom_spb_launch",
+     "budget": 0.42,
      "at": "home",
-     "pad": 0.35,
-     "action": "A to B: he dips and pushes the pan forward low; it leaves his hands at 0.9 s and the game's pan takes over.",
-     "speed": 1.6667
+     "pad": 0,
+     "speed": 1.4881,
+     "action": "A to A2: he thrusts the pan forward and the cinnamon roll lifts off it and flies out of the left edge of his frame (pictures 0 to 14 of 22, tail cut)."
+    },
+    {
+     "id": "toss",
+     "clip": "tom_spb_toss",
+     "budget": 0.55,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1364,
+     "action": "A2 to B: he swings the empty pan up over his head and throws it behind him, out of the right edge of his frame, and his far hand goes beside his mouth (pictures 0 to 14 of 22, tail cut)."
     },
     {
      "id": "whisper",
      "clip": "tom_spb_hold",
-     "budget": 2.7,
+     "budget": 2.63,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "tom|Don't tell the others.",
       "sec": 1.3,
-      "hold": 2.7,
+      "hold": 2.63,
       "toggle": 0.1,
       "skip": 0,
       "trim": true
      },
-     "action": "B held (1.5 to 4.2 s): the stage whisper Don't tell the others. on the mouth swap from 1.5 s for 1.3 s, then the secret grin while SUGAR KICK shows and the pan fades."
+     "action": "B held (1.57 to 4.2 s): the stage whisper Don't tell the others. on the mouth swap from 1.57 s for 1.3 s, then the secret grin while SUGAR KICK shows."
     },
     {
      "id": "stand",
@@ -73,9 +82,9 @@
    },
    "stage": {
     "anchors": {
-     "release": [
-      41.5,
-      38.5
+     "bunout": [
+      42.5,
+      66
      ]
     },
     "steps": [
@@ -85,40 +94,75 @@
       "sfx": "whoosh"
      },
      {
-      "id": "pan",
-      "at": 0.89,
+      "id": "bun",
+      "at": 0.99,
       "do": "fly",
-      "asset": "tom/sheetpan",
-      "from": "release",
-      "to": "target_feet",
-      "arc": 0,
-      "dur": 0.51,
-      "dy": -5,
-      "under": true
+      "asset": "tom/sheetbun",
+      "from": "bunout",
+      "to": "target",
+      "arc": 26,
+      "dur": 0.32,
+      "dy": -10
      },
      {
-      "at": 1.4,
-      "do": "pop",
-      "asset": "tom/sheetpan",
-      "on": "target_feet",
-      "dy": -5,
-      "hold": 2.8,
-      "under": true
+      "at": 1.3,
+      "do": "sfx",
+      "sfx": "whoosh"
      },
      {
-      "at": 1.4,
+      "id": "pantumble",
+      "at": 1.53,
+      "do": "roll",
+      "asset": "tom/emptypan",
+      "rest": [
+       -50,
+       64
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1
+       },
+       {
+        "t": 0.2,
+        "x": -70,
+        "y": 25,
+        "rot": 140,
+        "a": 1
+       },
+       {
+        "t": 0.45,
+        "x": -150,
+        "y": -55,
+        "rot": 300,
+        "a": 1
+       },
+       {
+        "t": 0.7,
+        "x": -240,
+        "y": -190,
+        "rot": 470,
+        "a": 0
+       }
+      ]
+     },
+     {
+      "at": 1.31,
       "do": "sfx",
       "sfx": "bump"
      },
      {
-      "at": 1.4,
+      "at": 1.31,
       "do": "shake",
       "dur": 0.12,
       "amp": 2,
       "curve": "jolt"
      },
      {
-      "at": 1.4,
+      "at": 1.25,
       "id": "hit",
       "do": "paint",
       "fx": "heal-cleanse",
@@ -127,7 +171,7 @@
       "dur": 0.8
      },
      {
-      "at": 1.4,
+      "at": 1.31,
       "do": "punch",
       "zoom": 1.08,
       "on": "self",
@@ -136,12 +180,12 @@
       "out": 0.4
      },
      {
-      "at": 1.45,
+      "at": 1.36,
       "do": "sfx",
       "sfx": "heal"
      },
      {
-      "at": 1.5,
+      "at": 1.57,
       "do": "say",
       "kind": "sheet_pan_bribe"
      },
@@ -155,14 +199,23 @@
      }
     ],
     "objects": {
-     "tom/sheetpan": {
-      "name": "Sheet pan with a giant cinnamon roll",
+     "tom/sheetbun": {
+      "name": "Giant glazed cinnamon roll",
       "kind": "prop",
       "bg": "flat",
       "size": {
-       "h": 0.18
+       "h": 0.16
       },
-      "video": "Tom's keyframe spb-prop-pan.png (art/raw/keyframes/star-baker/), cut by bake_stage.py --bg flat"
+      "video": "Tom's keyframe spb-prop-bun.png (art/raw/keyframes/star-baker/), icing puddles trimmed (tools/polish/spb_trim_bun.py), cut by bake_stage.py --bg flat"
+     },
+     "tom/emptypan": {
+      "name": "Empty silver sheet pan",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.155
+      },
+      "video": "Tom's keyframe spb-prop-emptypan.png (art/raw/keyframes/star-baker/), cut by bake_stage.py --bg flat"
      }
     }
    }
@@ -188,6 +241,10 @@
    "at": "2026-12-11T00:35:00Z",
    "by": "claude",
    "what": "kfspb3: wired from Tom's keyframe bridges (spb1 to spb3), four parts, 5.0 s; the pan is a stage object that leaves his hands at 0.89 s"
+  },
+  {
+   "rev": 4,
+   "note": "kfspb5: Tom's fix batch (17:05): the roll and the pan are separate things. Parts panout, launch (bridge 2a), toss (bridge 2b), whisper, stand; the roll flies from the left edge of his frame to the target, the empty pan tumbles off to the right behind him."
   }
  ]
 }

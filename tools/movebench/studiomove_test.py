@@ -50,12 +50,12 @@ MOVES = {
         'lip': ['tom_ho_hold', 'tom_ho_guard'], 'end_flash': True,
     },
     'sheet_pan_bribe': {
-        'file': 'move-sheet-pan-bribe.json', 'sec': 5.0, 'line': ('sheet_pan_bribe', "Don\\'t tell the others.", 1.5),
-        'order': [('panout', 'tom_spb_panout'), ('slide', 'tom_spb_slide'), ('whisper', 'tom_spb_hold'), ('stand', 'tom_spb_stand')],
-        'starts': [('spb panout', 0.0), ('spb slide', 0.6), ('spb hold', 1.5), ('spb stand', 4.2)],
-        'hits': [], 'pads': {'slide': 0.35}, 'flashes': [], 'stepouts': [], 'fly': [0.89],
-        'seams': [('panout end to the slide start', 'tom_spb_panout', -1, 'tom_spb_slide', 0), ('slide end to the hold', 'tom_spb_slide', -1, 'tom_spb_hold', 0), ('hold to the stand start', 'tom_spb_hold', 0, 'tom_spb_stand', 0)],
-        'clips': [('tom_spb_panout', 15, 625), ('tom_spb_slide', 22, 917), ('tom_spb_hold', 2, 83), ('tom_spb_stand', 15, 625)],
+        'file': 'move-sheet-pan-bribe.json', 'sec': 5.0, 'line': ('sheet_pan_bribe', "Don\\'t tell the others.", 1.57),
+        'order': [('panout', 'tom_spb_panout'), ('launch', 'tom_spb_launch'), ('toss', 'tom_spb_toss'), ('whisper', 'tom_spb_hold'), ('stand', 'tom_spb_stand')],
+        'starts': [('spb panout', 0.0), ('spb launch', 0.6), ('spb toss', 1.02), ('spb hold', 1.57), ('spb stand', 4.2)],
+        'hits': [], 'flashes': [], 'stepouts': [], 'fly': [0.99],
+        'seams': [('panout end to the launch start', 'tom_spb_panout', -1, 'tom_spb_launch', 0), ('launch end to the toss start', 'tom_spb_launch', -1, 'tom_spb_toss', 0), ('toss end to the hold', 'tom_spb_toss', -1, 'tom_spb_hold', 0), ('hold to the stand start', 'tom_spb_hold', 0, 'tom_spb_stand', 0)],
+        'clips': [('tom_spb_panout', 15, 625), ('tom_spb_launch', 15, 625), ('tom_spb_toss', 15, 625), ('tom_spb_hold', 2, 83), ('tom_spb_stand', 15, 625)],
         'lip': ['tom_spb_hold'],
     },
     'strategy_guide_bookmark': {
