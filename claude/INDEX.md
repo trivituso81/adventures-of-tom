@@ -1174,6 +1174,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-10 |
 | studio/bbp-bridges.json | { | 2026-12-10 |
 | studio/bbp-keyframes-prep.md | Bao-Bun Squishy Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/bbu-bridge1-sheet.jpg | ���� JFIF      �� C  |  |
+| studio/bbu-bridge2-sheet.jpg | ���� JFIF      �� C  |  |
+| studio/bbu-bridge3-sheet.jpg | ���� JFIF      �� C  |  |
 | studio/bbu-bridges-plan.md | Mystery Blind-Box Unbox: bridge plan and quote (gracekf1w, 2026-12-10) | 2026-12-10 |
 | studio/bbu-bridges.json | { | 2026-12-10 |
 | studio/bbu-keyframes-prep.md | Mystery Blind-Box Unbox keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1312,7 +1315,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/spb-bridges.json | { | 2026-12-10 |
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
-| studio/tnb-keyframe-brief.md | TNB keyframe brief |  |
+| studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-10 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-10 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-10 |
 | studio/tts-bridges-contact.png | �PNG | 2026-12-10 |

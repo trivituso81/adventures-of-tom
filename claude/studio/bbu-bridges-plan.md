@@ -1,6 +1,6 @@
 # Mystery Blind-Box Unbox: bridge plan and quote (gracekf1w, 2026-12-10)
 
-Card c-gracekf1. Grace, Squishy Collector, Skill 4, 7.0 s. Data: `claude/studio/bbu-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/bbu-keyframes-prep.md`. **Quoted only. Nothing has been sent to fal and nothing is spent.**
+Card c-gracekf1. Grace, Squishy Collector, Skill 4, 7.0 s. Data: `claude/studio/bbu-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/bbu-keyframes-prep.md`. Quoted at $0.2592. **Raw bridges made 12-10 21:05 on Tom's Go (gracekf1x), $0.2767 booked at delivered length; not matted.**
 
 Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked to the prepped keyframes, one pass per bridge.
 
@@ -36,3 +36,17 @@ Physical motion words only, zero left or right words (bangle hand, far hand, tow
 ## After the Go
 
 Make the three bridges once each, book the real cost, save the raw clips and send them for Tom's look. Bria matting is quoted and run only after he approves the raw bridges.
+
+## Raw bridges (gracekf1x, 2026-12-10)
+
+Made once each on Tom's Go (approved up to $0.43), seed 1, 768P, prompt expansion off. Delivered 0.917 s (22 pictures), 0.917 s (22) and 1.625 s (39) at 24 fps. Billed at delivered length: $0.0733 + $0.0733 + $0.13 = $0.2767 (ledger rows $0.07, $0.07, $0.13; move total $0.27, under the $2 alert). Files: `art/raw/clips/bbu-bridge1-idle-A-t1.mp4`, `bbu-bridge2-A-B-t1.mp4`, `bbu-bridge3-B-idle-t1.mp4`. Contact sheets: `claude/studio/bbu-bridge1-sheet.jpg`, `-2-`, `-3-`.
+
+| Bridge | What the frames show | Verdict |
+| --- | --- | --- |
+| 1 standing to bbu-A | Standing pictures 0 to 3; the box appears low at her near hip in picture 4 (not out from behind her back, as in bbp and csp bridge 1); pictures 5 to 7 the box is a shapeless lilac blob and in 7 floats just off the hand; a proper cube with the question mark is by her cheek from 8 and the far hand waves from 8; bbu-A reached by 9 and held to 21; eyes shut in a smile 4 to 8; feet row 1157 to 1159 | Usable. The flaw is the blob in pictures 5 to 7, about 0.12 s on screen at 1.53x. |
+| 2 bbu-A to bbu-B | Starts on bbu-A (wave); box up over her mouth 2 to 3; box at her chest, closed, 4 to 13 with several repeated pictures (a stutter); the top opens and the flaps bend back 14 to 17; open box tipped toward the monsters with the open happy mouth 17 to 21 on bbu-B; one box, no duplicate; eyes shut 3, 4 and 11 to 13; feet row 1158 to 1159 | Passes. The tear is the last third of the clip, so at 2.3x it reads as a quick snap; a free trim of the closed-box hold would give the tear more of the 0.4 s. |
+| 3 bbu-B to standing | Starts on bbu-B; the box slides down and tilts 1 to 9; carried low along her far leg 10 to 17 and out of sight behind the hip by 19; hand on hip 19 to 24 with eyes shut in a smile; both arms hang at her sides, hands empty, from 26; standing held 26 to 38 (0.54 s); feet row 1157 to 1158 | Passes. Free trim of the standing hold fits the 1.4 s window at 1.0x. |
+
+Measured: each first and last picture matches its keyframe (outline overlap 0.958 to 0.965, the same as the keyframes' own resize baseline); feet drift 1 to 2 px.
+
+Next: Tom's look (t-bbubridge-look). The Bria matte is quoted only after he approves, and run only after his Go.

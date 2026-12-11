@@ -7,7 +7,7 @@
  "slot": "s4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOT RUN (gracekf1w, 2026-12-10). Waiting for Tom's explicit Go on t-bbubridge-go. Nothing spent.",
+ "status": "RAW BRIDGES MADE, NOT MATTED (gracekf1x, 2026-12-10 21:05). Tom: \"Go. Approved up to $0.43 for the 3 raw bbu bridges ... Log exact spend ... return all 3 raw clips for visual QA before quoting or running any Bria matting.\" $0.2767 at delivered length booked (ledger rows $0.07, $0.07, $0.13). Waiting for Tom's look on t-bbubridge-look.",
  "settings": {
   "resolution": "768P",
   "prompt_expansion_mode": "disabled",
@@ -25,10 +25,12 @@
   "basis": "fal estimate_cost 2026-12-10, confidence exact, $0.08 per video second at 768P, list price before account discounts",
   "worst_case_usd": 0.4272,
   "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62, 1.62 and 2.1 s)",
-  "move_spend_so_far_usd": 0.0,
+  "move_spend_so_far_usd": 0.27,
   "after_run_usd_at_quote": 0.2592,
   "alert_over_usd": 2.0,
-  "log_each_with": "python3 tools/polish/spend.py add mystery_blind_box_unbox <usd> \"bridge bbuN ..., seed 1, one pass (req <id>)\" --endpoint minimax/h3-max/image-to-video --n 1"
+  "log_each_with": "python3 tools/polish/spend.py add mystery_blind_box_unbox <usd> \"bridge bbuN ..., seed 1, one pass (req <id>)\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "booked_usd": 0.2767,
+  "ledger_note": "Ledger rows are rounded to the cent (0.07, 0.07, 0.13 = $0.27); exact at delivered length 0.917, 0.917 and 1.625 s x $0.08 = $0.0733, $0.0733, $0.13 = $0.2767."
  },
  "prompt_rules": "Physical motion words only; zero left or right words (bangle hand, far hand, toward the viewer, toward the monsters); zero emotion metaphors.",
  "timeline": [
@@ -75,7 +77,21 @@
     "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts standing with both arms down. The bangle hand brings a pastel lilac cardboard cube blind box with a big white question mark on its front out from behind her back and up beside her cheek, the question mark toward the viewer, while the far hand rises to wave at shoulder height with the open palm toward the viewer. Her eyes stay open. The motion ends with the box held beside her cheek and the far hand held up still.",
     "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-A.png>"
-   }
+   },
+   "request_id": "01a2637a-22e9-7f13-b3e9-5f4551a636f8",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f390/-AfDrelbD1h-mxGsNmrJV_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 2
+   },
+   "booked_usd": 0.0733,
+   "claude_frames": "Standing frames 0 to 3 (she turns her body slightly); the box appears low at her near hip in frame 4, not out from behind her back; frames 5 to 7 the box is a shapeless lilac blob and in frame 7 floats just off the hand; a proper cube with the question mark is by her cheek from frame 8; the far hand waves from frame 8; bbu-A is reached by frame 9 and held 10 to 21. Eyes shut in a smile frames 4 to 8. Feet steady (feet row 1157 to 1159, x within 1 px)."
   },
   {
    "name": "bbu2-A-B",
@@ -98,7 +114,21 @@
     "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding a pastel lilac cardboard cube blind box with a big white question mark on its front beside her cheek in the bangle hand, the far hand raised at shoulder height. Both hands bring the box down to her chest and tear its top open, the top flaps bending back, and she leans toward the monsters with the open top tipped toward the monsters. The far hand grips a torn flap. Her eyes stay open. The motion ends with the opened box held still at her chest.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-B.png>"
-   }
+   },
+   "request_id": "01a2637a-22ae-7ec0-a119-d2f905512177",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f390/KlrCMow092npsweVbxz3r_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 1
+   },
+   "booked_usd": 0.0733,
+   "claude_frames": "Starts on bbu-A (wave); box up over her mouth frames 2 to 3; box at her chest, closed, frames 4 to 13 while she looks down (several frames repeat, a stutter); the top opens and the flaps bend back frames 14 to 17; open box tipped toward the monsters with the open happy mouth frames 17 to 21 on bbu-B. One box, no duplicate. Eyes shut frames 3, 4, 11 to 13. Feet steady (row 1158 to 1159)."
   },
   {
    "name": "bbu3-B-idle",
@@ -121,7 +151,26 @@
     "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding an open pastel lilac cardboard cube blind box with its flaps bent back in both hands at chest height, the open top tipped toward the monsters. Both hands carry the box down and behind her back, then both arms come down and hang straight at her sides, hands empty. Her eyes stay open. The motion ends with her standing still, arms at her sides.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-B.png>",
     "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
-   }
+   },
+   "request_id": "01a2637a-22ed-7a50-932a-47f03ee5a9bd",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f390/-NoUen1EfgoNM3UWbLxrB_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 1.625,
+    "frames": 39,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 1
+   },
+   "booked_usd": 0.13,
+   "claude_frames": "Starts on bbu-B (open box at her chest, happy open mouth); frames 1 to 9 the box slides down and tilts; frames 10 to 17 she carries it low along her far leg and it passes out of sight behind the hip by frame 19; hand on hip frames 19 to 24 with eyes shut in a smile; both arms hang at her sides, hands empty, from frame 26; standing held frames 26 to 38 (0.54 s). Feet steady (row 1157 to 1158)."
   }
+ ],
+ "bake_notes_free": [
+  "Bridge 1: the pose is reached by frame 9, so the 0.6 s window shows the blob frames 5 to 7 for about 0.12 s at 1.53x.",
+  "Bridge 2: the tear (frames 14 to 17) is the last third of the clip; the closed-box hold at the chest (frames 5 to 13) can be trimmed for free so the tear lands inside the 0.4 s window with less speed-up.",
+  "Bridge 3: the standing hold (frames 26 to 38) can be trimmed so the clip fits the 1.4 s window at 1.0x."
  ]
 }

@@ -1,3 +1,7 @@
+## gracekf1x (2026-12-10): Grace's three Mystery Blind-Box Unbox bridge videos made once each ($0.28), raw, not matted
+
+Tom (21:00): "Go. Approved up to $0.43 for the 3 raw bbu bridges ... Log exact spend ... return all 3 raw clips for visual QA before quoting or running any Bria matting." MiniMax H3 Max, 768P, seed 1, prompt expansion off, one pass each: bridge 1 standing to bbu-A (0.917 s), bridge 2 bbu-A to bbu-B (0.917 s), bridge 3 bbu-B to standing (1.625 s). Billed at delivered length: $0.2767 (ledger rows $0.07, $0.07, $0.13; the move is at $0.27, no alert). Feet steady within 2 px on all three. Bridge 1 has about three blob pictures of the box; bridge 2 tears open late and stutters while the box is closed; bridge 3 carries the box out of sight behind the hip. Files: `art/raw/clips/bbu-bridge1-idle-A-t1.mp4`, `bbu-bridge2-A-B-t1.mp4`, `bbu-bridge3-B-idle-t1.mp4`; contact sheets `claude/studio/bbu-bridge1-sheet.jpg` to `bbu-bridge3-sheet.jpg`. No Bria matte, no wiring. Card t-bbubridge-look waits for Tom's look.
+
 ## board-bbhold1 (2026-12-10): job 22 and job 21 pass, job 23 fails and goes to Gemini (lifted for it only); fal spend on hold
 
 Tom (21:00): job 22 passes, the headlight glow is cleaned in the matte; job 21 passes (the paired studio-tom-fc-mic.png holds the mic in the same far hand); job 23 fails (head above the roofline, muddy shirt print) and Gemini is lifted for job 23 only. Board card t-polish5-fix updated. No picture, clip or game file changed.
