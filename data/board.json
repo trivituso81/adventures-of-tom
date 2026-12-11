@@ -31148,7 +31148,7 @@
    "title": "Jazz-Hands Cartwheel: sign off the wired move?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Open BATTLE LAB > SOLO > Grace and play Jazz-Hands Cartwheel (or watch the two 951x648 recordings sent in the chat). You should see Grace run up and cartwheel into the monster, the hit at 0.5 s with a pink and gold burst and Airborne, then she lands with jazz hands and says 'Ta-Ta, are you WATCHING?' from 1.0 s, lowers her hands and runs home by 3.7 s. Known: the line has no recorded take (synth speech plays), and the engine run video covers the first 0.17 s. Claude's card c-jhckf4 waits on this card.",
@@ -31170,19 +31170,22 @@
      "d": "2026-12-11",
      "t": "Made by jhckf3."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Something is wrong: my note says what",
+   "note": "Tom 11:34: clean bridges. Free fixes: Airborne pill anchored to live recipient; big-monster melee stop 25 to 35 px right; re-run smoke; one verification clip."
   },
   {
    "id": "c-jhckf4",
    "title": "Grace Jazz-Hands Cartwheel (jhc): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "thread": "anim-grace-1",
    "tag": "jhckf4",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Waits on t-jhcsignoff. Then purge the old body clip and job and mark the move finished, or apply Tom's free fix note.",
+   "next": "Running: free wiring fixes (Airborne pill position, big-monster spacing), smoke, re-record 951x648.",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Finishes Grace's Jazz-Hands Cartwheel (jhc) after Tom's sign-off, or fixes it with free changes from his note.",
@@ -31193,7 +31196,12 @@
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/jhc-bridges-plan.md, tools/polish/jhc_wire.py and the answer and note on t-jhcsignoff, then the ovs finish (card c-ovskf5, docs/CHANGES.md ovskf5) for the pattern. Your first push is the commit board: start c-jhckf4. If Tom said All good: purge the move's old body clip, Wan job and prompts, mark it finished in claude/animation-studio.md section 8 and claude/studio/jhc-bridges.json, run python3 -I tools/movebench/jhc_test.py. If Something is wrong: make only the free wiring change his note names (tools/polish/jhc_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py jazz_hands_cartwheel --round 2 at 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom"
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started on Tom note (11:34): free fixes only, $0.00. Airborne pill anchored to Grace at the monster; melee stop 25 to 35 px further from big monsters; smoke; verification clip."
+    }
+   ]
   },
   {
    "id": "t-fil-matte-go",
