@@ -26510,7 +26510,7 @@
    "id": "c-ovskf2",
    "tag": "ovskf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Violin Screech (ovs) bridges and wiring",
@@ -26539,8 +26539,13 @@
     {
      "d": "2026-12-11",
      "t": "ovskf2: four H3 Max bridges run once each on Tom's Go ($0.2944 list, ledger $0.28, move total $0.28, no ALERT). Raw only: no matte, no bake, no wiring. My look at the frames: bridges 1, 2 and 4 clean; bridge 3 has the bow crossing her face at frame 12 and a stretched violin at frames 13 and 14, possible fail. No retry (no second seed on my own)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ovskf2: Grace's Open-String Violin Screech: four raw bridges made once each, $0.2944"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-ffsb-qa",
@@ -30729,8 +30734,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "7e5f263c2b78a2860f4016431616cd8095ab583d",
- "synced_at": "2026-12-11T16:23:29+00:00",
+ "synced": "bf64741a69e594530c3120fa85a419d854b80361",
+ "synced_at": "2026-12-11T16:25:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
