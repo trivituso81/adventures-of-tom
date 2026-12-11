@@ -849,6 +849,22 @@
    "what": "bridge nsp4 C to idle (H3 Max 768P 0.92 s)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T02:30Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp1 retry t2 idle to A (H3 Max 768P 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:30Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp3 retry t2 B to C (H3 Max 768P 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

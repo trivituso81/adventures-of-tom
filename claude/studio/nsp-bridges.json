@@ -7,7 +7,7 @@
  "slot": "skill1",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RETRIES QUOTED (gracekf1e, 2026-12-10 18:24). Tries 1 of bridges 1, 2 and 4 stay as made; try 1 of bridge 3 was declined. Tom: hold Bria, spend nothing yet. Two prompt-only retries (bridges 1 and 3) wait for his Go.",
+ "status": "FOUR BRIDGES MADE, for Tom's QA (gracekf1f, 2026-12-10 18:30). Use: bridge 2 try 1, bridge 3 try 2, bridge 4 try 1. Bridge 1 missed the same way twice (the ball falls in from above): stopped, no third try; waits for Tom's answer. No matte, not wired.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -65,7 +65,7 @@
    "prompt_t1": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down and both hands behind her back. Both hands come out from behind her back together holding a round translucent teal NeeDoh squishy ball and rise to hold it at chest height, the bangle hand underneath it and the far hand on its side. Her eyes stay open and look at the ball. The motion ends with the ball held still.",
    "out_t1": "art/raw/clips/nsp-bridge1-idle-A-t1.mp4",
    "retry": {
-    "status": "QUOTED, not run. Waits for Tom's Go.",
+    "status": "MADE, SAME MISS as try 1 (stop-loss: not run a third time)",
     "changes": "Changes only the prompt: both arms go behind her waist and the ball comes forward from behind her back; empty space above her head. Keeps the camera, background, feet, bangle hand, far hand and ending of try 1. Drops 'NeeDoh' and 'chest height' wording.",
     "out": "art/raw/clips/nsp-bridge1-idle-A-t2.mp4",
     "input": {
@@ -78,7 +78,22 @@
      "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
      "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-A.png>"
     },
-    "try": 2
+    "try": 2,
+    "run": "2026-12-10 18:30, Tom: \"Go. Run both retries once each\"",
+    "request_id": "01a262ef-f7c6-7bd3-a716-f49ea79dbb37",
+    "fal_url": "https://v3b.fal.media/files/b/0ab5f006/uKkCZpo4sFe9qQW_GSxOE_minimax-h3.mp4",
+    "delivered": {
+     "seconds": 0.917,
+     "frames": 22,
+     "fps": 24,
+     "size": [
+      768,
+      1344
+     ],
+     "feet_bottom_row": 1157,
+     "feet_drift_px": 0
+    },
+    "claude_frames": "The ball still falls into the picture from above her head (frames 2 to 8, 0.1 to 0.35 s of the clip), passes the side of her face while her arms bend in front of her waist (frames 6 to 8), and is in both hands in front of her torso from frame 9; held still to frame 21. Her hands never go behind her back. Eyes close frames 6 to 9. Same miss as try 1 with new wording."
    }
   },
   {
@@ -144,7 +159,7 @@
    "prompt_t1": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with both hands held apart at chest height with a long stretched translucent teal NeeDoh between them. Both hands snap together and push upward, and the teal NeeDoh pops straight up out of her open palms and flies up out of the picture. Both hands open empty with the palms facing up and the fingers spread, held apart at shoulder height. Her eyebrows lift and her eyes look up. The motion ends with both hands held open and empty.",
    "out_t1": "art/raw/clips/nsp-bridge3-B-C-t1.mp4",
    "retry": {
-    "status": "QUOTED, not run. Waits for Tom's Go.",
+    "status": "MADE (not declined this time)",
     "changes": "Changes only the prompt: plain neutral physical wording; no snap, pop, shoot, chest, flies out of the picture, eyebrows, fingers spread or NeeDoh. Same camera, background, feet and ending as try 1. Pictures and settings unchanged.",
     "out": "art/raw/clips/nsp-bridge3-B-C-t2.mp4",
     "input": {
@@ -157,7 +172,25 @@
      "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-B.png>",
      "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/nsp-C.png>"
     },
-    "try": 2
+    "try": 2,
+    "run": "2026-12-10 18:30, Tom: \"Go. Run both retries once each\"",
+    "request_id": "01a262ef-f7cc-7c72-a6e6-317b65ac1f92",
+    "fal_url": "https://v3b.fal.media/files/b/0ab5f006/M_xOb4a70HOTAYVxCViae_minimax-h3.mp4",
+    "delivered": {
+     "seconds": 0.917,
+     "frames": 22,
+     "fps": 24,
+     "size": [
+      768,
+      1344
+     ],
+     "feet_bottom_row": [
+      1157,
+      1160
+     ],
+     "feet_drift_px": 3
+    },
+    "claude_frames": "Frames 0 to 3 the stretched toy is held; frames 4 to 10 she brings both hands together, the toy gathers into a small lump, head tilts down, eyes closed from about frame 8; frames 11 to 13 both hands lift the lump up in front of her face (hands cover the lower face, eyes closed); release about frame 13 to 14 (0.54 to 0.58 s of the clip, about 1.76 s on screen, the plan's 1.75 s); the teal ball is above her head frames 14 to 16 and leaves the top of the picture by frame 17 while both hands stay beside her head; hands open and empty from frame 17, palms out, eyes looking up; the last frame is the keyframe pose. Feet row moves 1157 to 1160 (3 px) in the lift."
    }
   },
   {
@@ -204,9 +237,9 @@
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-1.5, 1.5-1.9 (release 1.75), hold nsp-C and nsp-Copen 1.9-3.6, 3.6-5.0; Ivy line 'Tag! You're it!' from 2.0 s for 1.1 s on the nsp-C / nsp-Copen mouth swap; nsp-prop-needoh drawn by the game from her open hands at 1.75 s, high arc over the family's heads to the chosen member (never cut at the video edge, she never reaches toward the family), soft squish and their glow on landing, and the member jumps up the turn bar"
  },
  "spent": {
-  "usd": 0.2208,
-  "ledger": "3 rows of $0.07 in claude/studio/fal-spend.json (the ledger rounds each row to cents, so it shows $0.21)",
-  "billed_on": "0.92 s asked; fal delivered 0.917 s each. The declined bridge 3 produced no output and is not logged; fal showed no charge for it in the reply."
+  "usd": 0.368,
+  "ledger": "5 rows of $0.07 in claude/studio/fal-spend.json (the ledger rounds each row to cents, so it shows $0.35)",
+  "billed_on": "0.92 s asked; fal delivered 0.917 s each. The declined bridge 3 try 1 produced no output and is not logged."
  },
  "retry_price": {
   "per_retry_usd": 0.0736,
@@ -217,5 +250,6 @@
   "total_move_if_run": 0.368,
   "move_to_date_usd": 0.2208,
   "log_each_with": "python3 tools/polish/spend.py add needoh_stretch_pass <usd> \"bridge nspN retry t2 ...\" --endpoint minimax/h3-max/image-to-video --n 1"
- }
+ },
+ "stop_loss": "Bridge 1 missed the same way in try 1 and try 2 (ball enters from above her head, hands never go behind her back). Two different wordings, same picture pair: the words are not the lever. Cause (Claude's reading, not proven): the first frame shows no ball and the last frame shows it held, and the model fills the gap with an object entering from above. Next: Tom supplies one extra keyframe, nsp-A0 (arms bent with both hands behind her waist, elbows a little out, no ball visible); Claude splits bridge 1 into idle to A0 and A0 to A and quotes it."
 }
