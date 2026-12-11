@@ -1,0 +1,57 @@
+{
+ "move": "proofing_drawer_warmth",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOT RUN. Waits on Tom's explicit go (card t-pdwbridge-go).",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true
+ },
+ "bridges": [
+  {
+   "name": "pdw1-idle-A",
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/keyframes/star-baker/sb-idle.png",
+   "last": "art/raw/keyframes/star-baker/pdw-A.png",
+   "out": "art/raw/clips/pdw-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. He bends forward at the waist and his knees soften, and his wristwatch hand reaches forward and down with the fingers curled as if hooking a handle at waist height, while his other arm hangs loose. The motion ends with him holding the bent pose still.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. He bends forward at the waist and his knees soften, and his wristwatch hand reaches forward and down with the fingers curled as if hooking a handle at waist height, while his other arm hangs loose. The motion ends with him holding the bent pose still.",
+    "image_url": "<upload of art/raw/keyframes/star-baker/sb-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/star-baker/pdw-A.png>"
+   }
+  },
+  {
+   "name": "pdw2-A-B",
+   "window_s": [
+    0.5,
+    1.0
+   ],
+   "first": "art/raw/keyframes/star-baker/pdw-A.png",
+   "last": "art/raw/keyframes/star-baker/pdw-B.png",
+   "out": "art/raw/clips/pdw-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron is bent forward at the waist with his wristwatch hand curled forward as if hooking a handle at waist height. He gives one quick tug backward with that hand and lets go, rocks his upper body back upright, then brings both hands together and clasps them at his chest. The motion ends with both hands clasped and still.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron is bent forward at the waist with his wristwatch hand curled forward as if hooking a handle at waist height. He gives one quick tug backward with that hand and lets go, rocks his upper body back upright, then brings both hands together and clasps them at his chest. The motion ends with both hands clasped and still.",
+    "image_url": "<upload of art/raw/keyframes/star-baker/pdw-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/star-baker/pdw-B.png>"
+   }
+  }
+ ],
+ "return": "Free: the same two files played backward (B to A at 3.6 to 4.0 s, A to idle at 4.4 to 5.0 s). No extra generation."
+}

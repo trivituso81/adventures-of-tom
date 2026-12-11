@@ -1,3 +1,11 @@
+## kfpdw1 (2026-12-10): Proofing-Drawer Warmth keyframes prepared, two bridges priced (nothing spent)
+
+Cards c-polishloop7 and t-keyframes-tom; new Tom card t-pdwbridge-go. Tom (12-10 16:03): approved repo access and asked for the keyframes in, the prep, and a bridge plan with the exact fal price, stopping before any spend. No game file changed; the full test was not needed.
+
+- Keyframes: `pdw-A`, `pdw-B`, `pdw-Bopen` and four props (`pdw-prop-drawer-shut`, `-drawer-open`, `-dough`, `-steam`) in `art/raw/keyframes/star-baker/`. The zip held 1530 x 2720 JPEGs (not PNGs) and no sb-idle; the sb-idle on main is the standing endpoint (feet row 1101, x-center 361). Resized to 720 x 1280 PNG and the border grey snapped to exactly #808080 by `tools/polish/pdw_prep.py` (reproduces the files byte for byte).
+- Alignment to sb-idle: pdw-A 0 px, pdw-B 0 px (limit 6). `pdw-Bopen` is pdw-B with only the mouth (x 276 to 412, y 501 to 584) from Tom's open-mouth picture; the other 914,245 pixels are identical to pdw-B. `piccheck` PASS on sb-idle, pdw-A, pdw-B, pdw-Bopen; the props are not figures and are cut out later. Record: `claude/studio/pdw-keyframes-prep.md`.
+- Bridges planned, not run: `claude/studio/pdw-bridges.json` and `pdw-bridges-plan.md` (two H3 Max 768P passes at 0.92 s, seed 1, locked first and last frames; the return plays the same two files backward). Price $0.15 at the requested length (fal estimate $0.1472), at most $0.26; Proofing-Drawer Warmth spend so far $0.00. No Bria matte. Tom decides on t-pdwbridge-go.
+
 ## kfspb1 (2026-12-10): Sheet-Pan Bribe keyframes prepared, three bridges priced (nothing spent)
 
 Cards c-polishloop7 and t-keyframes-tom; new Tom card t-spbbridge-go. Tom (12-10 15:53): approved repo access and asked for the keyframes in, the prep, and a bridge plan with the exact fal price, stopping before any spend. No game file changed; the full test was not needed.
