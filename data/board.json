@@ -27317,274 +27317,284 @@
    "env": "SONNET_MEDIUM",
    "enabled": true
   },
-  {
-   "id": "opus-medium",
-   "model": "Claude Opus 5.5",
-   "effort": "medium",
-   "env": "OPUS_MEDIUM",
-   "enabled": false,
-   "paused": "2026-11-21: after Tom's edit, the first START fire (opus-medium, 00:55 UTC) was claimed but pushed nothing in 10 minutes, and sonnet-high never fired. Fix card c-startfix, Tom card t-startfix-look."
-  },
-  {
-   "id": "sonnet-high",
-   "model": "Claude Sonnet 5.5",
-   "effort": "high",
-   "env": "SONNET_HIGH",
-   "enabled": false,
-   "paused": "2026-11-21: after Tom's edit, the first START fire (opus-medium, 00:55 UTC) was claimed but pushed nothing in 10 minutes, and sonnet-high never fired. Fix card c-startfix, Tom card t-startfix-look."
+  "synced": "1d464b29e9c713bf05b9e4a448aee80c49b1b71f",
+  "synced_at": "2026-12-11T02:40:55+00:00",
+  "routines": [
+    {
+      "id": "sonnet-medium",
+      "model": "Claude Sonnet 5.5",
+      "effort": "medium",
+      "env": "SONNET_MEDIUM",
+      "enabled": true
+    },
+    {
+      "id": "opus-medium",
+      "model": "Claude Opus 5.5",
+      "effort": "medium",
+      "env": "OPUS_MEDIUM",
+      "enabled": false,
+      "paused": "2026-11-21: after Tom's edit, the first START fire (opus-medium, 00:55 UTC) was claimed but pushed nothing in 10 minutes, and sonnet-high never fired. Fix card c-startfix, Tom card t-startfix-look."
+    },
+    {
+      "id": "sonnet-high",
+      "model": "Claude Sonnet 5.5",
+      "effort": "high",
+      "env": "SONNET_HIGH",
+      "enabled": false,
+      "paused": "2026-11-21: after Tom's edit, the first START fire (opus-medium, 00:55 UTC) was claimed but pushed nothing in 10 minutes, and sonnet-high never fired. Fix card c-startfix, Tom card t-startfix-look."
+    }
+  ],
+  "night": {
+    "enabled": true,
+    "max": 5,
+    "from": 23,
+    "to": 6,
+    "fixes_until": 7,
+    "tz": "America/Los_Angeles",
+    "log": {
+      "2026-11-22": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-11-23T07:04:41+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-takes-38383a",
+          "at": "2026-11-23T07:42:47+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-guideflow-6",
+          "at": "2026-11-23T07:48:41+00:00",
+          "kind": "queued"
+        }
+      ],
+      "2026-11-23": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-11-24T07:05:36+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-night-qa",
+          "at": "2026-11-24T07:08:19+00:00",
+          "kind": "standing"
+        }
+      ],
+      "2026-11-24": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-11-25T07:28:27+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-night-qa",
+          "at": "2026-11-25T08:01:12+00:00",
+          "kind": "standing"
+        }
+      ],
+      "2026-11-25": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-11-26T07:39:23+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "t-lastnight",
+          "at": "2026-11-26T08:16:31+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "t-lastnight",
+          "at": "2026-11-26T08:48:13+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-movelab-rose",
+          "at": "2026-11-26T09:55:26+00:00",
+          "kind": "queued"
+        }
+      ],
+      "2026-11-26": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-11-27T07:56:00+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-movebench-6",
+          "at": "2026-11-27T09:22:45+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-movebench-7",
+          "at": "2026-11-27T09:58:25+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-movebench-8",
+          "at": "2026-11-27T10:31:01+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-movebench-9",
+          "at": "2026-11-27T11:38:51+00:00",
+          "kind": "queued"
+        }
+      ],
+      "2026-11-27": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-11-28T07:08:54+00:00",
+          "kind": "standing"
+        }
+      ],
+      "2026-11-28": [],
+      "2026-11-29": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-11-30T07:12:53+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-guidetakes",
+          "at": "2026-11-30T08:07:54+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-bgtest-fix",
+          "at": "2026-11-30T08:17:32+00:00",
+          "kind": "queued"
+        }
+      ],
+      "2026-11-30": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-12-01T07:19:39+00:00",
+          "kind": "standing"
+        }
+      ],
+      "2026-12-01": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-12-02T07:13:59+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-nerdstoss-purge",
+          "at": "2026-12-02T07:19:30+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-sharesies-purge",
+          "at": "2026-12-02T07:36:36+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-sundaestack-purge",
+          "at": "2026-12-02T13:56:37+00:00",
+          "kind": "queued"
+        },
+        {
+          "id": "c-takes-7658b4",
+          "at": "2026-12-02T14:15:57+00:00",
+          "kind": "queued"
+        }
+      ],
+      "2026-12-03": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-12-04T07:32:12+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-b3famsize",
+          "at": "2026-12-04T14:45:00+00:00",
+          "kind": "queued"
+        }
+      ],
+      "2026-12-04": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-12-05T07:03:11+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-nt-art-library-keysecrets2-test",
+          "at": "2026-12-05T07:33:12+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-b3-test",
+          "at": "2026-12-05T07:38:47+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-board-newcard-test",
+          "at": "2026-12-05T07:41:07+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-board-ux1-test",
+          "at": "2026-12-05T07:43:19+00:00",
+          "kind": "fix"
+        }
+      ],
+      "2026-12-05": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-12-06T07:03:11+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-nt-ch18-b3-test",
+          "at": "2026-12-06T08:05:49+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-ch19-b3-test",
+          "at": "2026-12-06T08:52:26+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-ch20-b3-test",
+          "at": "2026-12-06T09:03:12+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-ch5-school-test",
+          "at": "2026-12-06T09:58:12+00:00",
+          "kind": "fix"
+        }
+      ],
+      "2026-12-06": [
+        {
+          "id": "c-night-clean",
+          "at": "2026-12-07T07:00:58+00:00",
+          "kind": "standing"
+        },
+        {
+          "id": "c-nt-closeup-ch4-story-test",
+          "at": "2026-12-07T07:59:53+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-foes-test",
+          "at": "2026-12-07T08:09:55+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-gate00-test",
+          "at": "2026-12-07T08:16:25+00:00",
+          "kind": "fix"
+        },
+        {
+          "id": "c-nt-guide-manifest-test",
+          "at": "2026-12-07T08:30:55+00:00",
+          "kind": "fix"
+        }
+      ]
+    },
+    "reported": "2026-12-10"
   }
- ],
- "night": {
-  "enabled": true,
-  "max": 5,
-  "from": 23,
-  "to": 6,
-  "fixes_until": 7,
-  "tz": "America/Los_Angeles",
-  "log": {
-   "2026-11-22": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-23T07:04:41+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-takes-38383a",
-     "at": "2026-11-23T07:42:47+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-guideflow-6",
-     "at": "2026-11-23T07:48:41+00:00",
-     "kind": "queued"
-    }
-   ],
-   "2026-11-23": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-24T07:05:36+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-night-qa",
-     "at": "2026-11-24T07:08:19+00:00",
-     "kind": "standing"
-    }
-   ],
-   "2026-11-24": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-25T07:28:27+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-night-qa",
-     "at": "2026-11-25T08:01:12+00:00",
-     "kind": "standing"
-    }
-   ],
-   "2026-11-25": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-26T07:39:23+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "t-lastnight",
-     "at": "2026-11-26T08:16:31+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "t-lastnight",
-     "at": "2026-11-26T08:48:13+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movelab-rose",
-     "at": "2026-11-26T09:55:26+00:00",
-     "kind": "queued"
-    }
-   ],
-   "2026-11-26": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-27T07:56:00+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-movebench-6",
-     "at": "2026-11-27T09:22:45+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movebench-7",
-     "at": "2026-11-27T09:58:25+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movebench-8",
-     "at": "2026-11-27T10:31:01+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movebench-9",
-     "at": "2026-11-27T11:38:51+00:00",
-     "kind": "queued"
-    }
-   ],
-   "2026-11-27": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-28T07:08:54+00:00",
-     "kind": "standing"
-    }
-   ],
-   "2026-11-28": [],
-   "2026-11-29": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-30T07:12:53+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-guidetakes",
-     "at": "2026-11-30T08:07:54+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-bgtest-fix",
-     "at": "2026-11-30T08:17:32+00:00",
-     "kind": "queued"
-    }
-   ],
-   "2026-11-30": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-12-01T07:19:39+00:00",
-     "kind": "standing"
-    }
-   ],
-   "2026-12-01": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-12-02T07:13:59+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-nerdstoss-purge",
-     "at": "2026-12-02T07:19:30+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-sharesies-purge",
-     "at": "2026-12-02T07:36:36+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-sundaestack-purge",
-     "at": "2026-12-02T13:56:37+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-takes-7658b4",
-     "at": "2026-12-02T14:15:57+00:00",
-     "kind": "queued"
-    }
-   ],
-   "2026-12-03": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-12-04T07:32:12+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-b3famsize",
-     "at": "2026-12-04T14:45:00+00:00",
-     "kind": "queued"
-    }
-   ],
-   "2026-12-04": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-12-05T07:03:11+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-nt-art-library-keysecrets2-test",
-     "at": "2026-12-05T07:33:12+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-b3-test",
-     "at": "2026-12-05T07:38:47+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-board-newcard-test",
-     "at": "2026-12-05T07:41:07+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-board-ux1-test",
-     "at": "2026-12-05T07:43:19+00:00",
-     "kind": "fix"
-    }
-   ],
-   "2026-12-05": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-12-06T07:03:11+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-nt-ch18-b3-test",
-     "at": "2026-12-06T08:05:49+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-ch19-b3-test",
-     "at": "2026-12-06T08:52:26+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-ch20-b3-test",
-     "at": "2026-12-06T09:03:12+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-ch5-school-test",
-     "at": "2026-12-06T09:58:12+00:00",
-     "kind": "fix"
-    }
-   ],
-   "2026-12-06": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-12-07T07:00:58+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-nt-closeup-ch4-story-test",
-     "at": "2026-12-07T07:59:53+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-foes-test",
-     "at": "2026-12-07T08:09:55+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-gate00-test",
-     "at": "2026-12-07T08:16:25+00:00",
-     "kind": "fix"
-    },
-    {
-     "id": "c-nt-guide-manifest-test",
-     "at": "2026-12-07T08:30:55+00:00",
-     "kind": "fix"
-    }
-   ]
-  },
-  "reported": "2026-12-10"
- }
 }
