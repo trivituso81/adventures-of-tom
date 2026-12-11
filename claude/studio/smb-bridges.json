@@ -7,7 +7,7 @@
  "slot": "skill2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Bridges 2 and 3 matted. Bridge 1a made and passes; 1b missed (ball drops from above), stopped, game-drawn reveal fallback chosen by Tom. Nothing wired, no more paid steps needed before the build.",
+ "status": "Baked and wired (gracekf1q): 7 clips, the game's squishy, the move file on the 5.0 s timeline, tests pass, recorded at 951x648 in the Battle Lab (big and trio fights).",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -291,5 +291,22 @@
   "worst_case_basis": "if billed on the whole 0.917 s raw clip instead of the 0.5 s trimmed one; the two matte runs of bridges 2 and 3 were booked at the list rate for 0.92 s each (0.05)",
   "note": "fal's estimate tool does not cover this endpoint; the figure is the listed rate times the length. Not run, waits for Tom's Go.",
   "move_total_after_usd": 0.475
+ },
+ "matte_1a": {
+  "at": "2026-12-10 19:45",
+  "request_id": "01a26332-0112-7ee1-86bf-4f9a118bbd9d",
+  "in": "art/raw/clips/smb-bridge1a-idle-A0-t1-trim12.mp4",
+  "out": "art/raw/clips/smb-bridge1a-idle-A0-t1-matte.webm",
+  "approved_by": "Tom 12-10 19:42",
+  "check": "12 pictures 768x1344, alpha present, clean on magenta, no halo",
+  "spent_usd": 0.03,
+  "spent_basis": "list rate 0.05 a second x 0.5 s, rounded up to 0.03"
+ },
+ "move_total_usd": 0.48,
+ "bake": {
+  "tool": "tools/clip-bake/smb_bake.py",
+  "wire": "tools/polish/smb_wire.py",
+  "tag": "gracekf1q",
+  "note": "Picture 5 of bridge 2 still has the squishy covering her palm (one piece with her hand), so that picture is cleared by a disc and the game draws its squishy over the same place from the 0.85 s release; from picture 6 on the squishy is cleared as a loose piece."
  }
 }

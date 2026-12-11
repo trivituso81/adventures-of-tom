@@ -20517,6 +20517,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 19:17: smb-A0 attached and used, bridges 2 and 3 OK. Card stays open for the next move of the brief."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "smb is baked and wired (gracekf1q) from bridges 1a, 2 and 3; nothing more needed from you for smb until you watch it."
     }
    ]
   },
@@ -20532,7 +20536,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "nsp: bridges 1a, 2, 3a, 4 approved; 3b dropped (game ball, nsp-B2 beat, snap to nsp-C). nsp-B2 prepped. Waiting for Tom's Go on Bria matting: 4 clips and 3 stills, list $0.2374, ceiling $0.5674. After it: bake, wire (needs every clip baked), tests, recording, critic. Plan claude/studio/nsp-wiring-plan.md.",
+   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: bridges 1a, 2, 3a, 4 approved; 3b dropped (game ball, nsp-B2 beat, snap to nsp-C). nsp-B2 prepped. Waiting for Tom's Go on Bria matting: 4 clips and 3 stills, list $0.2374, ceiling $0.5674. After it: bake, wire (needs every clip baked), tests, recording, critic. Plan claude/studio/nsp-wiring-plan.md.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20722,6 +20726,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom 19:33: 3b dropped, nsp-B2 prepped (piccheck PASS) and committed; wiring plan written (not applied: the game plays an assembly only when every clip is baked, so it goes in with the bake); Bria quote $0.2374 list, ceiling $0.5674, waiting for Go. Nothing spent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1q: Grace's Sparkle-Gel Mochi Bounce (smb) baked and wired on the 5.0 s timeline after Tom's 19:42 go (1a matte $0.03, move total $0.48); move test passes, recorded at 951x648 for review, critic not run."
     }
    ],
    "chat": {
