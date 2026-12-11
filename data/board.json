@@ -31357,7 +31357,7 @@
    "id": "c-rosekf17",
    "tag": "rosekf17",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -31407,6 +31407,10 @@
     {
      "d": "2026-12-11",
      "t": "rosekf17: ran bridge 1 (stand to A) and bridge 2 (A to B) once each on minimax/h3-max/image-to-video, $0.1472 list, ledger $0.14 on pocket_pretzel_and_pat. Both 768x1344, 22 frames. Frames described in claude/studio/lbp-bridges-run1.md: eyes closed 8 frames (B1) and 3 frames (B2), B1 feet drift about 10 px and return, no hand swap seen, both land on the locked pictures. Clips sent to Tom; stopped for his visual QA, no Bria, no retry."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf17: Rose's two Lamby Bop bridges run once each ($0.1472), clips sent to Tom for visual QA"
     }
    ],
    "prompt": {
@@ -31417,7 +31421,8 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lbp-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf17 and card t-lbp-bridges-go (Tom's answer and note) in data/board.json, claude/studio/lbp-bridges.json and claude/studio/lbp-keyframes-prep.md. Your first push is the commit board: start c-rosekf17. If Tom's answer is not GO, follow his note and stop; if it is GO, run the two bridges once each on minimax/h3-max/image-to-video with the settings and prompts of lbp-bridges.json (768P, seed 1, prompt expansion disabled, first and last frame locked, 0.92 s each, no retry and no second seed), with the cap on his card. Upload each first and last picture with the fal upload tool and verify it. Log each with python3 tools/polish/spend.py add pocket_pretzel_and_pat 0.0736 \"bridge lbpN\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/lbp-bridge1-stand-A-t1.mp4 and lbp-bridge2-A-B-t1.mp4. Extract every frame, check the first and last against the locked pictures, make a strip of each, and describe what the frames show (closed eyes, which hand holds the lamb in each frame of bridge 2 and whether it swaps, where the lamb comes from in bridge 1, the feet sliding). Verdict only after looking. Do not run Bria. Write claude/studio/lbp-bridges-run1.md, update lbp-bridges.json and the ledger row in claude/animation-studio.md, create the Tom card t-lbp-bridges-qa (ask animations, visual QA of the two raw clips) and set it as this card's after, then ship with python3 tools/ship.py rosekf17. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "c-gspkf1",
@@ -36350,25 +36355,6 @@
     "c-b3proto",
     "t-b3proto-try"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCdSRAhwGRhiJnAWHZ",
-   "title": "Battle screen: storybook look proposal, every case drawn",
-   "first": "2026-11-27T16:11:58-08:00",
-   "last": "2026-11-27T19:52:18-08:00",
-   "tags": [
-    "board-b3story",
-    "board-b3story2",
-    "board-b3story3",
-    "board-b3proto-plan"
-   ],
-   "cards": [
-    "c-b3story",
-    "b-board-b3story",
-    "b-board-b3story2",
-    "b-board-b3story3",
-    "b-board-b3proto-plan"
-   ]
   }
  ],
  "seen": {
@@ -36530,8 +36516,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "c0cbede8c8019b42143faf4f1c33ff00d333dcbc",
- "synced_at": "2026-12-11T19:51:59+00:00",
+ "synced": "409f478f0be1a063dafe280f669698cb1a756d7d",
+ "synced_at": "2026-12-11T19:54:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
