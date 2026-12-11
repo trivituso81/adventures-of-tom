@@ -1,3 +1,7 @@
+## sstbridge1b (2026-12-11): Gemini-only keyframe rule recorded in claude/studio/workflow-notes.md
+
+Tom (07:59) asked for the rule in CLAUDE.md; the session could not edit that file, so the rule is in `claude/studio/workflow-notes.md` as he allowed. Docs only.
+
 ## sstbridge1 (2026-12-11): Safety-Scissor Trim: Tom's Gemini prop and the raw bridges ($0.368 fal)
 
 Card c-sstbridge1. Tom (07:54, 07:59) passed sst-A, sst-B, sst-C and sst-Copen, replaced `sst-prop-snip.png` with his Gemini picture (720x1280 on #808080, centred) and said keyframes and props come from Gemini, never fal image generation. Four H3 Max bridges (seed 1, $0.2944); his QA: 1, 2 and 4 pass, 3 failed (scissors over her mouth). Bridge 3 remade once (seed 2, $0.0736): `art/raw/clips/sst-bridge3-B-C-t2.mp4`, strip `claude/studio/sst-bridge3-t2-strip.jpg`. Records: `claude/studio/sst-bridges-plan.md`, `sst-bridges.json`. No Bria matte, nothing baked or wired.
