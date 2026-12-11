@@ -1,3 +1,7 @@
+## kfptb5 (2026-12-10): Pastry-Torch Creme Brulee round 4 staging fixes (free), critic round 4 under the bar on five lines
+
+Card c-polishloop7. Tom (12-10 17:01): "fix round 4 ($0.00 spend ...)". In `tools/polish/ptb_wire.py`: Tom steps out 150 px in 0.6 s (the engine's `stepout`, the same one Proofing-Drawer Warmth uses; the field is 120 to 200 px so 150 is inside it) and back from 6.3 s; the flame is 1.35x its natural length so it ends at the monster's mouth now that Tom stands closer; the camera punch is 1.04 about the screen centre; the burst is 0.9 and 22 units higher; the dome is drawn behind the people (`back`), 0.85 size, tint #c27a1e; the mouth has open windows [0, .3], [.65, .9], [.95, 1.1] s. Not done: the damage number's height is not a per-move setting (engine-wide), and the dome's glassy rim and low centre fill are in the shared painted sheet art/vfx/shield-ward.webp, not in the move file.
+Critic round 4 (separate agent, sharp stills): L1 7, L2 6, L3 6, L4 5, L5 6, L6 6, L7 8, L8 7, L9 6, L10 8, L11 5, L12 4, L13 7. The recorder marks the one-big-monster capture not real time (0.22 s lost to slow frames on the 2-core test machine, 45 to 48 frames a second); the trio capture passed. Four rounds are used, so the loop stops here (stop-loss).
 ## pdwsign1 (2026-12-10): Proofing-Drawer Warmth signed off
 
 Cards t-pdwwatch (done) and c-polishloop7. Tom (12-10 17:08): "All good on Proofing-Drawer Warmth ... total spend locked at $0.48." Board and ledger only; no game file changed.

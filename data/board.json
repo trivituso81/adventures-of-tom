@@ -20427,6 +20427,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 17:08): Proofing-Drawer Warmth signed off (pdwfix2 / a476d62), spend locked at $0.48, no further work or spend on it. Build pdwsign1 (board and ledger only)."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Build kfptb5 (Tom 12-10 17:01: fix round 4, $0.00). Tom steps out 150 px, flame ends at the monster mouth, punch 1.04 about the screen centre, burst larger, dome behind the people, mouth windows. Critic round 4: L12 4, L4 5, L11 5, then L2 L3 L5 L6 L9 at 6; L7 8, L10 8. Four rounds used: loop stops. Open: mouth ends open at 2.2 s (windows shift 0.2 s earlier would fix it), Tom ends over Rose at 6.99 (start the step back at 6.2 s), the dome look is the shared shield-ward sheet."
         }
       ],
       "prompt": {
