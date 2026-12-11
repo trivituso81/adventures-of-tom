@@ -1,3 +1,7 @@
+## stdanim1 (2026-12-10): prompts for every standard battle animation, nothing paid
+
+Card c-stdanim1. Tom (23:51): "animation creation prompts for each of the following idle, guard, guard idle, getting hit, dodge, knocked out, battle victory, level up, running in, give, cast and any other common animations i missed". claude/studio/standard-animations-brief.md: 12 keyframe prompts (Nano Banana edit of the person's grey idle) and 15 video prompts (H3 Max, first and last frame locked), the same for every person. Added: a tired (low health) loop. Free from these clips played backward or mirrored: lower guard, get up, stop running, escape. One .txt per prompt in claude/studio/std-prompts/ and prompts.json. Next: Tom makes his 12 keyframes (t-stdanim-keys), then c-stdanim2. No game file changed; full test skipped (docs and board only).
+
 ## rosekf1h (2026-12-10): Rose's Chocolate Sharesies keyframes prepped, two bridges quoted at $0.1472, nothing spent
 
 Card c-rosekf1. Tom sent a zip of five Gemini-named JPEGs for chs. Matched by eye to the order: chs-A (red wrapper, standing), chs-Aopen (same, mouth open) and chs-B (lunge, near hand on hip); the two pink-wrapper variants were not used. `tools/polish/chs_prep.py` (from phc_prep.py): 720x1280 PNG, grey snapped to #808080, A shifted dy -1, B shifted dy -2 and no dx (a lunge, feet row only), Aopen's mouth and jaw pasted onto A with every other pixel identical. piccheck PASS on all three. Files in `art/raw/keyframes/rose-candy-crusher/`, record in `claude/studio/chs-keyframes-prep.md`.

@@ -938,6 +938,33 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | prop-sheets-redo-prompt.txt | IMAGE REQUEST: ONE SINGLE PROP SPRITE SHEET. Return exactly one image, nothing else. Follow the numbered list  | 2026-12-11 |
 | rivituso-row-ffix-prompt.txt | Paint one finished environment painting of a cozy family neighborhood lane for a whimsical family role-playing | 2026-12-11 |
 | squishy-intro-prompt.txt | IMAGE REQUEST: ONE SINGLE PROP IMAGE. Return exactly one image, nothing else. | 2026-12-11 |
+| studio/std-prompts/key-cst.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-ddg.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-giv.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-grd.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-hit.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-koa.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-kob.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-lvl.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-runa.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-runb.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-trd.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/key-vic.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
+| studio/std-prompts/vid-cast.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the p |  |
+| studio/std-prompts/vid-dodge.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick m |  |
+| studio/std-prompts/vid-give.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans  |  |
+| studio/std-prompts/vid-guard.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises |  |
+| studio/std-prompts/vid-guardidle.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds  |  |
+| studio/std-prompts/vid-hit.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body |  |
+| studio/std-prompts/vid-idle.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands |  |
+| studio/std-prompts/vid-ko1.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give  |  |
+| studio/std-prompts/vid-ko2.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling,  |  |
+| studio/std-prompts/vid-levelup.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person thro |  |
+| studio/std-prompts/vid-runab.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in pla |  |
+| studio/std-prompts/vid-runba.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in pla |  |
+| studio/std-prompts/vid-runstart.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person lea |  |
+| studio/std-prompts/vid-tired.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Bent forward with |  |
+| studio/std-prompts/vid-victory.txt | Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person plants |  |
 | style-key-prompt.txt | IMAGE REQUEST: ONE SINGLE ILLUSTRATION. Return exactly one image, nothing else. | 2026-12-11 |
 | walk-sheet-prompt.txt | Copy the style, physical features including colors and proportions EXACTLY the same as the attached picture, c | 2026-12-11 |
 
@@ -1186,6 +1213,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-11 |
 | studio/beats/four_player_couch_co_op.json | { | 2026-12-11 |
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-11 |
+| studio/beats/giant_bubble_gum_pop.json | { | 2026-12-11 |
 | studio/beats/konami_code.json | { | 2026-12-11 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-11 |
 | studio/beats/pastry_torch_creme_brulee.json | { | 2026-12-11 |
@@ -1208,7 +1236,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/victory-tom.json | { | 2026-12-11 |
 | studio/beats/winged_shell_lock_on.json | { | 2026-12-11 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-11 |
-| studio/boppy-keyframe-brief.md | Boppy keyframe brief |  |
+| studio/boppy-keyframe-brief.md | Boppy keyframe brief | 2026-12-10 |
+| studio/chs-bridges-plan.md | Chocolate Sharesies: bridge plan and quote (rosekf1h, 2026-12-10) | 2026-12-10 |
+| studio/chs-bridges.json | { | 2026-12-10 |
+| studio/chs-keyframes-prep.md | Chocolate Sharesies keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/chs-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
 | studio/csp-bridges-plan.md | Crunchy Sugar-Cube Pop: bridge plan and quote (gracekf1t, 2026-12-10) | 2026-12-10 |
 | studio/csp-bridges.json | { | 2026-12-11 |
 | studio/csp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  Zmoov   lmvhd              �  �                                       | 2026-12-11 |
@@ -1216,9 +1248,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/csp-critic/r2-big.mp4 |     ftypisom   isomiso2avc1mp41  nmoov   lmvhd              �                                         | 2026-12-11 |
 | studio/csp-critic/r2-card.json | { | 2026-12-11 |
 | studio/csp-critic/r2-trio.mp4 |     ftypisom   isomiso2avc1mp41  jmoov   lmvhd              �  �                                       | 2026-12-11 |
-| studio/csp-critic/r3-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  �                                       | 2026-12-10 |
-| studio/csp-critic/r3-card.json | { | 2026-12-10 |
-| studio/csp-critic/r3-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  h                                       | 2026-12-10 |
+| studio/csp-critic/r3-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  �                                       | 2026-12-11 |
+| studio/csp-critic/r3-card.json | { | 2026-12-11 |
+| studio/csp-critic/r3-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  h                                       | 2026-12-11 |
 | studio/csp-keyframes-prep.md | Crunchy Sugar-Cube Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/deedee-keyframe-brief.md | Deedee keyframe brief | 2026-12-11 |
 | studio/drafts/cartridge_blow.draft.json | { | 2026-12-11 |
@@ -1235,6 +1267,12 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-11 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-11 |
 | studio/fal-spend.json | { | 2026-12-10 |
+| studio/gbf-bridges-plan.md | Glitter-Brush Flick: bridge plan, quote and wiring plan (gracekf4a, 2026-12-10) | 2026-12-10 |
+| studio/gbf-bridges-raw-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
+| studio/gbf-bridges-retry-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
+| studio/gbf-bridges.json | { | 2026-12-10 |
+| studio/gbf-keyframes-prep.md | Glitter-Brush Flick keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/gbf-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/gbp-bridges-plan.md | Giant Bubble-Gum POP!: bridge plan and quote (rosekf1a, 2026-12-10) | 2026-12-10 |
 | studio/gbp-bridges.json | { | 2026-12-11 |
 | studio/gbp-keyframes-prep.md | Giant Bubble-Gum POP! keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1242,20 +1280,25 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-11 |
 | studio/gss-bridges-plan.md | Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf2a, 2026-12-10) | 2026-12-10 |
 | studio/gss-bridges.json | { | 2026-12-11 |
-| studio/gss-critic/r2-card.json | { | 2026-12-10 |
-| studio/gss-critic/r3-beats-sheet.jpg | ���� JFIF      �� C  | 2026-12-10 |
-| studio/gss-critic/r3-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /                                       | 2026-12-10 |
-| studio/gss-critic/r3-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /                                       | 2026-12-10 |
-| studio/gss-critic/r4-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-10 |
-| studio/gss-critic/r4-card.json | { | 2026-12-10 |
-| studio/gss-critic/r4-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-10 |
+| studio/gss-critic/r2-card.json | { | 2026-12-11 |
+| studio/gss-critic/r3-beats-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gss-critic/r3-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /                                       | 2026-12-11 |
+| studio/gss-critic/r3-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /                                       | 2026-12-11 |
+| studio/gss-critic/r4-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/gss-critic/r4-card.json | { | 2026-12-11 |
+| studio/gss-critic/r4-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/gss-keyframes-prep.md | Ultra-Rare Golden Squishy Share keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/gss-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
-| studio/nara-keyframe-brief.md | Nara keyframe brief | 2026-12-10 |
+| studio/lwh-bridges-plan.md | Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10) | 2026-12-10 |
+| studio/lwh-bridges-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
+| studio/lwh-bridges.json | { | 2026-12-10 |
+| studio/lwh-keyframes-prep.md | Lollipop Whack (lwh): keyframe prep (rosekf4, 2026-12-10) | 2026-12-10 |
+| studio/lwh-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
+| studio/nara-keyframe-brief.md | Nara keyframe brief | 2026-12-11 |
 | studio/nsp-bridges.json | { | 2026-12-11 |
 | studio/nsp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  H                                       | 2026-12-11 |
 | studio/nsp-critic/r1-card.json | { | 2026-12-11 |
@@ -1269,7 +1312,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/pdw-bridges.json | { | 2026-12-11 |
 | studio/pdw-keyframes-prep.md | Proofing-Drawer Warmth keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/phc-bridges-plan.md | Piping-Hot Cocoa Splash: bridge plan and quote (rosekf2, 2026-12-10) | 2026-12-10 |
-| studio/phc-bridges.json | { | 2026-12-10 |
+| studio/phc-bridges.json | { | 2026-12-11 |
 | studio/phc-keyframes-prep.md | Piping-Hot Cocoa Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/phc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/pmu-victory-bridges-plan.md | Pick-Me-Up and Victory bridges: plan and price (2026-12-10). QUOTED, NOT RUN (pickmeup1c) | 2026-12-10 |
@@ -1282,9 +1325,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/controller_toss-r4.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/controller_toss.json | { | 2026-12-11 |
 | studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-11 |
-| studio/polish/crunchy_sugar_cube_pop-r3.jpg | ���� JFIF      �� C  | 2026-12-10 |
-| studio/polish/crunchy_sugar_cube_pop.json | { | 2026-12-10 |
-| studio/polish/crunchy_sugar_cube_pop.md | Polish log: crunchy_sugar_cube_pop | 2026-12-10 |
+| studio/polish/crunchy_sugar_cube_pop-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/polish/crunchy_sugar_cube_pop.json | { | 2026-12-11 |
+| studio/polish/crunchy_sugar_cube_pop.md | Polish log: crunchy_sugar_cube_pop | 2026-12-11 |
 | studio/polish/five_hundred_degree_boule-r1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/five_hundred_degree_boule.json | { | 2026-12-11 |
 | studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-11 |
@@ -1294,15 +1337,18 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/gate_podium_mic_change-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/gate_podium_mic_change.json | { | 2026-12-11 |
 | studio/polish/gate_podium_mic_change.md | Polish log: gate_podium_mic_change | 2026-12-11 |
+| studio/polish/giant_bubble_gum_pop-r4.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/polish/giant_bubble_gum_pop.json | { | 2026-12-11 |
+| studio/polish/giant_bubble_gum_pop.md | Polish log: giant_bubble_gum_pop | 2026-12-11 |
 | studio/polish/konami_code-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/konami_code.json | { | 2026-12-11 |
 | studio/polish/konami_code.md | Polish log: konami_code | 2026-12-11 |
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-11 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-11 |
-| studio/polish/mystery_blind_box_unbox-r6.jpg | ���� JFIF      �� C  | 2026-12-10 |
-| studio/polish/mystery_blind_box_unbox.json | { | 2026-12-10 |
-| studio/polish/mystery_blind_box_unbox.md | Polish log: mystery_blind_box_unbox | 2026-12-10 |
+| studio/polish/mystery_blind_box_unbox-r6.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/polish/mystery_blind_box_unbox.json | { | 2026-12-11 |
+| studio/polish/mystery_blind_box_unbox.md | Polish log: mystery_blind_box_unbox | 2026-12-11 |
 | studio/polish/needoh_stretch_pass-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/needoh_stretch_pass.json | { | 2026-12-11 |
 | studio/polish/needoh_stretch_pass.md | Polish log: needoh_stretch_pass | 2026-12-11 |
@@ -1343,7 +1389,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/ptb-keyframes-prep.md | Pastry-Torch Creme Brulee keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
-| studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-11 |
+| studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-10 |
 | studio/sheet-lessons.md | What Tom changes in a first-draft beat sheet (polishloop7a, 2026-12-06) | 2026-12-06 |
 | studio/smb-bridges.json | { | 2026-12-11 |
 | studio/smb-keyframes-prep.md | Sparkle-Gel Mochi Bounce keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1351,6 +1397,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/spb-bridges.json | { | 2026-12-11 |
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/standard-animations-brief.md | Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10) | 2026-12-10 |
+| studio/std-prompts/prompts.json | { |  |
 | studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-11 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |
