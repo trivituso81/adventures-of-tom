@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "timezone": "America/Los_Angeles",
  "about": "Every charge is taken from a receipt in email. Dates and times are Pacific time. Amounts are US dollars.",
  "services": [
@@ -2554,6 +2554,25 @@
    "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
    "date": "2026-12-09",
    "at": "2026-12-10T05:05:15Z",
+   "read": true
+  },
+  {
+   "service": "elevenlabs",
+   "left": 389673,
+   "limit": 600000,
+   "unit": "credits",
+   "source": "Read from ElevenLabs by the costs-sync job (pro plan, 210,327 credits used).",
+   "date": "2026-12-10",
+   "at": "2026-12-11T07:10:53Z",
+   "read": true
+  },
+  {
+   "service": "fal",
+   "left": 21.63,
+   "unit": "usd",
+   "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
+   "date": "2026-12-10",
+   "at": "2026-12-11T07:10:53Z",
    "read": true
   }
  ]
