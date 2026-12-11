@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|tom|Hey! I said it's paused!",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[dry, calm, fast] Hey! I said it's paused!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[dry, calm, fast] Hey! I said it's paused!",
+   "at": 1796978315942,
+   "rid": "r1796978315942-4ma"
+  }
+ ],
  "cancel": []
 }
