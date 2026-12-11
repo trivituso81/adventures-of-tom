@@ -1,3 +1,7 @@
+## board-gspspend (2026-12-11): the three Good-Scrunchie Pirouette bridge costs ($0.2656) are booked in the fal spend ledger
+
+Card c-gspkf2. The three rows (gsp1 $0.0736, gsp2 $0.08, gsp3 $0.112, endpoint minimax/h3-max/image-to-video) were left out of build gspkf2 because another session changed `claude/studio/fal-spend.json` at the same time; they are added here with `tools/polish/spend.py add`. Ledger total for the move $0.27 at the exact quote, under the $2 alert. Full game test skipped (ledger and docs only).
+
 ## gspkf2 (2026-12-11): Grace's Good-Scrunchie Pirouette three raw bridges made once each, $0.2656, waiting on Tom's look
 
 Cards c-gspkf2, t-gspbridge-go, t-gspbridge-qa, c-gspkf3. Tom's Go (11:46, cap $0.45) with two prompt fixes (dark purple ballet slippers in all three; gsp3 feet step back apart). Run once each on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off, locked first and last frames): `art/raw/clips/gsp-bridge1-stand-A-t1.mp4` (22 frames), `gsp-bridge2-A-B-t1.mp4` (39) and `gsp-bridge3-B-stand-t1.mp4` (39). Quote $0.0736 + $0.08 + $0.112 = $0.2656 booked with `tools/polish/spend.py` (ledger $0.26). All three end on their locked pictures; gsp2 turns once with the scrunchie kept; flags (eyes closed for most of the spin, clips longer than their windows) are in `claude/studio/gsp-bridges-run1.md`. No Bria, retry or voice. Full game test skipped (Battle Guide, art, docs and board only).
