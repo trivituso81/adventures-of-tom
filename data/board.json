@@ -27480,7 +27480,7 @@
       "col": "up",
       "ask": "decide",
       "thread": "anim-tom-3",
-      "next": "HELD by Tom (12-10 16:23): no Bria matte yet. Bridge 1 (sb-idle to pdw-A) passed his QA and is kept as is (art/raw/clips/pdw-bridge1-idle-A-t1.mp4; trim the still tail after about 0.45 s when it is baked). Bridge 2 (pdw-A to pdw-B) failed on its first try (it dipped toward the floor, dropped the wristwatch hand behind the hip, splayed both arms, and grew a chest pocket on the apron). One retry was made with a rewritten prompt: art/raw/clips/pdw-bridge2-A-B-t2.mp4, $0.07. Claude showed you its frames in the chat. Look at it, then tap Go to matte bridge 1 and the retry (about $0.46 for the two), or Change it and say what is still wrong.",
+      "next": "HELD by Tom (12-10 16:23): no Bria matte yet. Bridge 1 (sb-idle to pdw-A) passed his QA and is kept as is (art/raw/clips/pdw-bridge1-idle-A-t1.mp4; trim the still tail after about 0.45 s when it is baked). Bridge 2 (pdw-A to pdw-B) failed on its first try (it dipped toward the floor, dropped the wristwatch hand behind the hip, splayed both arms, and grew a chest pocket on the apron). One retry was made with a rewritten prompt: art/raw/clips/pdw-bridge2-A-B-t2.mp4, $0.07. Claude showed you its frames in the chat. Look at it, then tap Go to matte bridge 1 and the retry (about $0.46 for the two), or Change it and say what is still wrong. Claude card c-polishloop7 (Star Baker) waits on this.",
       "choices": [
         "Go: matte both bridges, about $0.46 (Recommended)",
         "Change it: my note says what is wrong"
