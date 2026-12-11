@@ -24402,12 +24402,12 @@
    "id": "c-rosekf3",
    "tag": "rosekf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Rose: phc Bria matte, wiring, candy idle video",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-rose-1",
    "next": "Shipped as rosekf3c: Bria matte on the four phc bridges ($0.512), baked, the 7.0 s Piping-Hot Cocoa Splash wired in data/moves/move-piping-hot-cocoa-splash.json, the candy idle set as Rose's battle idle. Waits on t-phc-final (your look at the recording). A fix, if you say Something is wrong, changes ONE thing in tools/polish/phc_wire.py and re-records.",
@@ -24442,6 +24442,10 @@
     {
      "d": "2026-12-10",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Rescue: RETIRE. The work shipped as rosekf3c (build in docs/CHANGES.md) and t-phc-final holds Tom's look; nothing left for Claude. Closed."
     }
    ],
    "after": "t-phc-final",
@@ -24456,7 +24460,8 @@
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukETfMWZ8s7aLNQgjQS",
     "opening": "rescue"
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-gsssignoff2",
