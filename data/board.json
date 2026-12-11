@@ -28036,7 +28036,7 @@
    "id": "c-tnbgames2",
    "tag": "tnbgames2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle System",
    "night": false,
    "thread": "rules-vibes",
@@ -28044,7 +28044,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits for Tom's answer on t-tnbgames-go. On Go: replace Pizza King with Frisbee Golfer in the kit, the rules, the spec and the Battle Guide, exactly as claude/tnb-skill-games-proposal.md says. On Change it: apply his note to the proposal first and show him.",
+   "next": "Waits for Tom's answer on t-tnbgames-go (tap Go, or Change it with a note, ADMIN > BOARD, For you). On Go: replace Pizza King with Frisbee Golfer in the kit, the rules, the spec and the Battle Guide, exactly as claude/tnb-skill-games-proposal.md says (revision b, Skill 4 is Cribbage Deal). On Change it: apply his note to the proposal first, show him the changed rows in chat and stop for his go. Then run the prompt on this card in a new conversation.",
    "prompt": {
     "what": "Replaces TNB's Pizza King with the approved Frisbee Golfer Vibe in the game's rules, the kit, the locked spec and the Battle Guide. No animation, no voice, nothing paid.",
     "before": [
@@ -28067,8 +28067,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "tnbgames2: ended without shipping. Read the card t-tnbgames-go again at the start and at the end: Tom has not tapped Go or Change it (no answer, no note), and his 09:51 chat note is already in the proposal (revision b) with 'Not a go yet'. Nothing was built, no game or spec file changed. Back to Waiting on Tom; the prompt on this card is unchanged."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "t-rst-watch-bridges",
