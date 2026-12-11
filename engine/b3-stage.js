@@ -34,6 +34,7 @@ const b3gPartClips=p=>p.talk&&p.talk.clip?[p.clip,p.talk.clip]:[p.clip];   // st
 const b3gGuestClips=R=>{ const out=[]; for(const s of [].concat((R&&R.steps)||[],(R&&R.setpiece&&R.setpiece.steps)||[])) if(s.do==='guest'&&s.clip&&!out.includes(s.clip)) out.push(s.clip); return out; };
 const b3gHoldsAll=R=>!!(R&&[].concat(R.steps||[],R.setpiece&&R.setpiece.steps||[]).some(s=>(s.do==='status'&&s.all===true)||(s.do==='hug'&&s.beat==='care')));   // lambyhug1: the hug's care beat lands the heals and shields one member at a time
 const b3gHoldsStrip=R=>!!(R&&[].concat(R.steps||[],R.setpiece&&R.setpiece.steps||[]).some(s=>s.do==='status'&&s.strip===true));   // sstmatte1: a `status` step with strip:true also holds the strip beat (a shield or buff taken off the monster) until the step (Safety-Scissor Trim's third snip)
+const b3gHoldsPull=R=>!!(R&&[].concat(R.steps||[],R.setpiece&&R.setpiece.steps||[]).some(s=>s.do==='status'&&s.pull===true));   // gspkf4: a `status` step with pull:true shows the turn-bar jump (the end group's `pull` beat) at that step, not after the move
 const b3gHolds=R=>!!(R&&[].concat(R.steps||[],R.setpiece&&R.setpiece.steps||[]).some(s=>s.do==='status'||(s.do==='hug'&&s.beat==='care')));   // candystagea: the move shows its status beat itself, at a step (the buff lands when the first bar does)
 const b3gNoVideo=R=>!!(R&&R.body&&(R.nobody||(!BCLIPS[R.body.clip]&&(b3gBench()||b3gAssembling(R)))));   // movebench15: a row with no body at all (the Super Tag Team, R.nobody) always plays on the stand-in, in the game too
 // The stand-in for the missing clip: as long as the row's budget, with a picture every 1/24 s (a mark {pic:n} is n/24 s, never past 95% of the budget).
@@ -250,7 +251,7 @@ function b3gDo(a,ctx0,t0) {
     case 'punch': case 'impact': case 'beat': case 'slow': case 'takeover': case 'paint': b3xDo(a,ctx,now); break;   // polishloop1: the polish kit (end of this file)
     case 'cam': case 'stepout': case 'wash': case 'launch': case 'shadow': case 'scoop': case 'conehat': case 'detonate': if(typeof b3sdDo==='function') b3sdDo(a,ctx,now); break;
     // candystagea: the status beats the move held back (b3PlayMove, env.held) show now: the buff lands on the one who caught the first bar.
-    case 'status': { const hb=B3G.held.splice(0); for(const b of hb) b3Show(b); if(hb.length&&typeof b3ViewSync==='function') b3ViewSync(); break; }
+    case 'status': { const hb=B3G.held.filter(b=>(b.t==='pull')===(a.pull===true)); B3G.held=B3G.held.filter(b=>!hb.includes(b)); for(const b of hb) { b._sh=true; b3Show(b); } if(hb.length&&typeof b3ViewSync==='function') b3ViewSync(); break; }   // gspkf4: a step with pull:true shows only the turn-bar jump; one without it shows the rest, as before
     // candystagea: the guest (see b3gGuestClips). arrive: she stands in a warm sparkle; play: one of her baked videos (cut and speed like a part's; `face` turns her so a throw goes toward that anchor);
     // sparkle: hides a join between two videos that do not end and start on the same pose; leave: a sparkle and gone. A clip not baked yet (the Workbench and the Lab only) is a pink box of her size.
     case 'guest': {

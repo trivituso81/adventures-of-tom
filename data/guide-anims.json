@@ -6000,6 +6000,64 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "intro",
+     "clip": "grace_gsp_intro",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holda",
+     "clip": "grace_gsp_holda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "turn",
+     "clip": "grace_gsp_turn",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdb",
+     "clip": "grace_gsp_holdb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_gsp_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -6012,7 +6070,7 @@
     "flavor": [
      "support"
     ],
-    "shape": "cast",
+    "shape": "",
     "target": "themself",
     "does": "Poise: +50% Crit Rate for her next attack Skill and nothing on the turn bar can push her. Her next turn comes 30 ticks sooner.",
     "listRow": {

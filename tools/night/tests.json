@@ -716,6 +716,12 @@
       "minutes": 1
     },
     {
+      "id": "movebench_gsp_test",
+      "cmd": "python3 -I tools/movebench/gsp_test.py",
+      "group": "g7",
+      "minutes": 1
+    },
+    {
       "id": "movebench_tte_test",
       "cmd": "python3 -I tools/movebench/tte_test.py",
       "group": "g7",

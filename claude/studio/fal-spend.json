@@ -3777,6 +3777,38 @@
    "what": "Bria still cut-out lbp-heart (req 01a266b9-9819-7be3-a035-98e150ca5933)",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T21:12Z",
+   "move": "good_scrunchie_pirouette",
+   "usd": 0.03,
+   "what": "Bria video matte gsp1 14 pictures 0.583 s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:12Z",
+   "move": "good_scrunchie_pirouette",
+   "usd": 0.07,
+   "what": "Bria video matte gsp2 33 pictures 1.375 s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:12Z",
+   "move": "good_scrunchie_pirouette",
+   "usd": 0.07,
+   "what": "Bria video matte gsp3 35 pictures 1.458 s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:12Z",
+   "move": "good_scrunchie_pirouette",
+   "usd": 0.07,
+   "what": "Bria image matte gsp-A, Aopen, B, Bopen",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 4
   }
  ]
 }

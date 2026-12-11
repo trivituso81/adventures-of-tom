@@ -415,6 +415,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   // A move with no hits (a pass, a ward, a revive) shows its effects when the pose lands, not before: only the cost shows at once.
   const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'||(b3gHoldsAll(SR)&&(b.t==='shield'||b.t==='heal'||b.t==='cleanse'))||(b3gHoldsStrip(SR)&&b.why==='strip'&&(b.t==='statusEnd'||b.t==='shieldEnd'))):[];   // cozyrosie3: a `status` step with all:true holds the shields, heals and cleanses too   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
   if(!held.length&&SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR)) for(const arr of [post,...hits.map(h=>h.beats)]) for(const b of arr.slice()) if(b.t==='status'&&b.tgt&&b.tgt[0]==='p'&&!held.length) { held.push(b); arr.splice(arr.indexOf(b),1); }   // njbfx1: a buff a HIT hands to a family member (Nana's Joy-Buzzer High-Five steals one) is held for the move's `status` step like one from the pre group (the first one only; it comes with the rules' beats in the post group), so the stolen buff can fly to whoever got it
+  const heldPull=(SR&&b3gReady(SR)&&typeof b3gHoldsPull==='function'&&b3gHoldsPull(SR))?tail.filter(b=>b.t==='pull'):[]; for(const b of heldPull) { tail.splice(tail.indexOf(b),1); held.push(b); }   // gspkf4: the move shows its turn-bar jump itself (a `status` step with pull:true); wrap() shows it if the step never ran
   const late=swings.length?[]:pre.filter(b=>b.t!=='act'&&!(b.t==='pep'&&b.n<0)&&!held.includes(b));
   for(const b of pre) if(!late.includes(b)&&!held.includes(b)) b3Show(b);
   const src=head.src,who=b3Name(src);
@@ -423,7 +424,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   // Every time below is written at the old quick pace and stretched by B3_TEMPO (K): at(), the body's keys and poses, things in flight.
   const K=B3_TEMPO,at=(s,fn)=>b3After(s*K,fn);
   const reveal=()=>{ const h=hits[shown++]; if(h) for(const b of h.beats) b3Show(b); };
-  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); const G=typeof B3G!=='undefined'?B3G.run:null; b3After(G&&G.id===head.id&&typeof G.wrap==='number'?G.wrap:.6,done); };   // lambyhug1: a staged move may name its own wait before the next turn (timing.wrap; Lamby Group Hug: 0)
+  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of heldPull) if(!b._sh) { b._sh=true; b3Show(b); } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); const G=typeof B3G!=='undefined'?B3G.run:null; b3After(G&&G.id===head.id&&typeof G.wrap==='number'?G.wrap:.6,done); };   // lambyhug1: a staged move may name its own wait before the next turn (timing.wrap; Lamby Group Hug: 0)
   const react=i=>{ const R=reacts[i]; if(!R) { wrap(); return; }
     if(b3AnswerPlay(R.beats,()=>b3After(.5*K,()=>react(i+1)))) return;   // tomanswers1: a staged answer plays as a move of its own, then the turn goes on
     b3Show(R.beats[0]); b3After(.34*K,()=>{ for(const b of R.beats.slice(1)) b3Show(b); b3After(.5*K,()=>react(i+1)); }); };
