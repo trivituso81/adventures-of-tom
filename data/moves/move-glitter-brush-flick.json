@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:glitter_brush_flick",
- "rev": 6,
+ "rev": 8,
  "live": {
   "timing": {
    "budget": 4.0,
@@ -42,31 +42,13 @@
      "pad": 0,
      "lipsync": {
       "line": "grace|Do NOT smudge it!",
-      "sec": 1.3,
+      "sec": 2.2,
       "hold": 2.2,
       "toggle": 0.1,
       "skip": 0,
-      "trim": true,
-      "windows": [
-       [
-        0.22,
-        0.42
-       ],
-       [
-        0.5,
-        0.85
-       ],
-       [
-        0.95,
-        1.3
-       ],
-       [
-        1.38,
-        1.5
-       ]
-      ]
+      "trim": true
      },
-     "action": "gbf-B held: Do NOT smudge it! from 1.1 s for 1.3 s on the gbf-B / gbf-Bopen mouth swap, ending closed."
+     "action": "gbf-B held: Do NOT smudge it! (the baked Ivy take, voiced 0.3 to 2.15 s into the line) on the gbf-B / gbf-Bopen mouth swap following the real audio envelope, ending closed."
     },
     {
      "id": "lower",
@@ -198,7 +180,7 @@
       "dur": 0.3
      },
      {
-      "at": 1.1,
+      "at": 0.85,
       "do": "say",
       "kind": "glitter_brush_flick"
      }
@@ -252,6 +234,18 @@
    "at": "2026-12-11T08:10:00Z",
    "by": "claude",
    "what": "gracekf4f: assembly from Tom's keyframe bridges (reach, flick, B held with Do NOT smudge it! from 1.1 s, lower; 4.0 s) and the game-drawn glitter splat from the bristles at 0.85 s landing at 1.05 s. The old grace_glitter_brush_flick body clip stays until Tom's sign-off."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T08:55:00Z",
+   "by": "claude",
+   "what": "gbfopenb: the line Do NOT smudge it! is said from 0.9 s (Tom's Ivy take r1796978388056-c17, 2.72 s, voiced 0.3 to 2.15 s into the line) and the mouth swap follows the baked audio envelope (no hand windows). Timeline otherwise as gracekf4f."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T08:55:00Z",
+   "by": "claude",
+   "what": "gbfopenb: the line Do NOT smudge it! is said from 0.85 s (Tom's Ivy take r1796978388056-c17, 2.72 s, speech 0.3 to 2.15 s into the line, then a fade; sec 2.2 is the spoken length, the engine reads the real 2.72 s and its envelope) and the mouth swap follows the baked audio envelope (no hand windows). Timeline otherwise as gracekf4f."
   }
  ]
 }

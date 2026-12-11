@@ -100,7 +100,7 @@ MOVES = {
         'lip': ['grace_csp_held'], 'idle_loop': True,
     },
     'glitter_brush_flick': {   # gracekf4f: Grace's Glitter-Brush Flick (Craft Artist Basic, 4.0 s), Tom's keyframe bridges gbf1 (t2), gbf2 (t1), gbf3 (t2), all 22 pictures each, and the stills gbf-B, gbf-Bopen; the splat is game-drawn from the bristles at 0.85 s
-        'file': 'move-glitter-brush-flick.json', 'sec': 4.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('glitter_brush_flick', 'Do NOT smudge it!', 1.1),
+        'file': 'move-glitter-brush-flick.json', 'sec': 4.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('glitter_brush_flick', 'Do NOT smudge it!', 0.85),
         'order': [('reach', 'grace_gbf_reach'), ('flick', 'grace_gbf_flick'), ('talk', 'grace_gbf_held'), ('lower', 'grace_gbf_lower')],
         'starts': [('gbf reach', 0.0), ('gbf flick', 0.6), ('gbf held', 0.9), ('gbf lower', 3.1)],
         'hits': [1.05], 'flashes': [], 'stepouts': [], 'fly': [0.85],

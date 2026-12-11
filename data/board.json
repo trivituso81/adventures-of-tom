@@ -25439,7 +25439,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gbfopena: breath keyframe prepped (gca-idle-breath.png), one raw idle bridge made (art/raw/clips/grace-craft-artist-idle-t1.mp4, $0.16). Waits on t-gbfidle-look; then Bria matte (about $0.135 quoted), bake and wire as the ping-pong Craft Artist idle. The Ivy take is made by the voice-gen job (card t-gbfvoice).",
+   "next": "gbfopenb: your newest Ivy take of Do NOT smudge it! is merged into the game and the mouth follows its real audio (said from 0.85 s). Waits on t-gbfidle-look (raw idle clip) and t-gbfvoice (listen); then Bria matte (about $0.135 quoted), bake and wire as the ping-pong Craft Artist idle.",
    "prompt": {
     "what": "Tracks the two open Craft Artist items: apron idle video and the Ivy take of Do NOT smudge it.",
     "before": [
@@ -25465,6 +25465,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (00:29) approved the Ivy take of grace|Do NOT smudge it! in chat (16 characters, about 8 credits): voice-gen job started with the commit board: vgen t-gbfvoice."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gbfopenb: Ivy take merged (Tom's own take r1796978388056-c17), move re-synced (say at 0.85 s, mouth follows the baked envelope, no hand windows), move test passes, recorded again at 951x648. fal spend still $0.16 for this card."
     }
    ],
    "after": "t-gbfidle-look"
@@ -25708,39 +25712,28 @@
      "label": "Grace's line"
     }
    ],
-   "next": "When the voice-gen job has run (a few minutes), open ADMIN > VOICE LIBRARY, find grace, Do NOT smudge it! (Glitter-Brush Flick) and play the take. Claude's card c-gbfopen waits on this card.",
+   "next": "Open ADMIN > VOICE LIBRARY, find grace, Do NOT smudge it! (Glitter-Brush Flick) and play the take now in the game (merged in build gbfopenb, from your newest take r1796978388056-c17, the one with the direction 'warning'; the older take is still in the Library). In a Battle Lab fight, Grace says it from the moment the splat leaves the brush and her mouth moves with the sound. Claude's card c-gbfopen waits on this card.",
    "choices": [
     "All good: keep it (Recommended)",
     "Something is wrong: my note says what"
    ],
    "leads": [
-    "Claude syncs the mouth windows of the Glitter-Brush Flick move to the real audio.",
-    "Nothing more is spent; Claude reads your note and plans a rewrite of the direction."
+    "Claude keeps the take and the synced mouth; nothing else changes.",
+    "Nothing more is spent by Claude; your note says what to change (a different take in the Voice Library is free to choose, a new one is your Go)."
    ],
    "blocks": [
     "c-gbfopen"
    ],
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "vgen": {
-    "want": false,
-    "at": "2026-12-11T08:35:36Z",
-    "n": 1,
-    "chars": 16,
-    "est": 8,
-    "run": {
-     "state": "done",
-     "at": "2026-12-11T08:39:26Z",
-     "made": [],
-     "failed": [],
-     "needs_human": [],
-     "note": "every line of this card already has a clip"
-    }
-   },
    "history": [
     {
      "d": "2026-12-11",
      "t": "Made by gbfopena. Tom approved generating 1 voice (about 8 credits) in chat at 00:29."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gbfopenb: the voice-gen job cannot make battle lines (it only does dialogue), so no take was made by the board job. The take Tom made in the Voice Library at 00:39 was merged into the game instead; no ElevenLabs spend by Claude."
     }
    ]
   },
