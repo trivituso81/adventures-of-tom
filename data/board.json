@@ -33704,7 +33704,7 @@
    "id": "c-ddlines2",
    "tag": "ddlines2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Deedee's new move lines in the Voice Library",
@@ -33731,8 +33731,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ddlines2: Deedee's five new move lines are in the game and the Voice Library"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-svc-voice-gen",
@@ -37694,8 +37699,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "98e6df439159dabc5c0e2547680abb729d5b7e75",
- "synced_at": "2026-12-11T20:55:08+00:00",
+ "synced": "4ce2e4050d5aabe8d2667bc679970dbece8f1c0b",
+ "synced_at": "2026-12-11T20:56:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
