@@ -30365,6 +30365,46 @@
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/mpm-bridges-plan.md (Built) and the answer and note on t-mpmsignoff. Your first push is the commit board: start c-mpmkf5. If Tom said All good: remove the old Battle 2 Portrait Mode placeholder body and effect for this move if anything of it is left, mark masterpiece_portrait_makeover finished in the ledger of claude/animation-studio.md section 8, run python3 tools/clip-audit/unused_voice.py (must report 0) and python3 tools/smoke.py. If he said Something is wrong: change only what his note names, by free changes (the wiring file, the stage steps, game-drawn dabs and timing), re-record at 951x648 with KC_PEP='grace:5,tom:0,rose:0,deedee:0' python3 -I tools/polish/record.py masterpiece_portrait_makeover, and put a new sign-off card in the same push. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "waiting_on": "tom"
+  },
+  {
+   "id": "svc-art-bake",
+   "tag": "svc-art-bake-fix",
+   "service": "art-bake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Tools",
+   "title": "art-bake failed",
+   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48853228808",
+   "prompt": {
+    "what": "Finds why the art-bake run failed and fixes it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/48853228808, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "art-bake failed: finished as cancelled"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Re-run failed to start: GitHub answered 403"
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "reruns": 1,
+   "rerun_at": "2026-12-11T19:03:11+00:00"
   }
  ],
  "sessions": [
@@ -34309,8 +34349,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "d7bd9bcd3d36508e89164b89202766635a7f9897",
- "synced_at": "2026-12-11T19:02:55+00:00",
+ "synced": "1ead8ebcc9744da22bf557a9a012d21f5fe5128c",
+ "synced_at": "2026-12-11T19:03:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
