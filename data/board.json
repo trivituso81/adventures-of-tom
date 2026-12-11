@@ -24026,6 +24026,10 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1ab: free polish pass per Tom 22:12 (no spend)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1ac: golden card smaller (0.30) and faster (0.75 s); Pep recipient rule checked (Grace only when strictly lowest)."
     }
    ]
   },

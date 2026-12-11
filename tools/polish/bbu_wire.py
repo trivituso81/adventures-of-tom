@@ -52,7 +52,7 @@ for vol, t0, gap in ((VA, 2.4, 0.06), (VB, 2.9, 0.05)):
         steps.append({'at': land, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'foe_%d' % n, 'dx': dx, 'dy': dy, 'h': 0.4, 'dur': 0.3, 'tint': TINTS[n % 5]})
         n += 1
 steps += [
- {'id': 'gold', 'at': 2.7, 'do': 'fly', 'asset': CARD, 'from': 'boxopen', 'to': 'lowest_pep', 'arc': 120, 'turns': 8, 'dur': 1.1, 'tint': '#ffd23f', 'scale': 1.8},
+ {'id': 'gold', 'at': 2.7, 'do': 'fly', 'asset': CARD, 'from': 'boxopen', 'to': 'lowest_pep', 'arc': 90, 'turns': 6, 'dur': 0.75, 'tint': '#ffd23f', 'scale': 1.36},
  {'at': 2.92, 'do': 'sfx', 'sfx': 'bump'},
  {'id': 'hit', 'at': 3.0, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'target', 'h': 1.2, 'dur': 0.45, 'dy': 16},
  {'at': 3.0, 'do': 'foe', 'react': 'squash', 'sy': 0.88, 'sx': 1.05, 'dy': 4, 'dur': 0.3},
@@ -61,9 +61,9 @@ steps += [
  {'at': 3.5, 'do': 'sfx', 'sfx': 'bump'},
  {'at': 3.5, 'do': 'foe', 'react': 'squash', 'sy': 0.9, 'sx': 1.04, 'dy': 3, 'dur': 0.3},
  {'at': 3.5, 'do': 'shake', 'amp': 3, 'dur': 0.18},
- {'at': 3.8, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'lowest_pep', 'h': 0.7, 'dur': 0.4, 'tint': '#ffd23f'},
- {'at': 3.8, 'do': 'glow', 'on': 'lowest_pep', 'dur': 1.0},
- {'at': 3.8, 'do': 'sfx', 'sfx': 'boing'},
+ {'at': 3.45, 'do': 'paint', 'fx': 'clobber-impact', 'on': 'lowest_pep', 'h': 0.7, 'dur': 0.4, 'tint': '#ffd23f'},
+ {'at': 3.45, 'do': 'glow', 'on': 'lowest_pep', 'dur': 1.15},
+ {'at': 3.45, 'do': 'sfx', 'sfx': 'boing'},
 ]
 objects = {CARD: {'name': "Grace's shiny holographic trading card", 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.22, 'ar': 0.7}, 'entry': 'stage-grace-bbu_holocard',
                   'words': "Tom's bbu-prop-holocard.png: one shiny holographic trading card with rainbow foil and an original sparkly star design"}}

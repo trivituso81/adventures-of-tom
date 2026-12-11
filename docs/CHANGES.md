@@ -1,3 +1,6 @@
+## gracekf1ac (2026-12-10): Mystery Blind-Box Unbox golden card: smaller, shorter flight; Pep rule checked and a tie test added
+
+Tom (12-10 22:38), $0 spent. Golden card 0.30 of Grace's height (was 0.40), flight 0.75 s (2.7 to 3.45 s, arc 90), gold burst and boing at 3.45 s, glow 1.15 s (gone by 4.6 s). Checked both places that pick the Pep recipient: the rule (`lowestPepOther` in engine/b3-ops.js) and the stage anchor (`lowest_pep`, which follows the Pep beat the rule produced) agree. In the earlier films Grace was NOT tied: after paying her 3 Pep she had 0 and Tom, Rose and Deedee had 3 to 4, so she strictly had the least and the card correctly went to her. With a real tie (new recorder switch KC_PEP="grace:3,tom:0,rose:0,deedee:0") the card flies to Tom's chest at 3.5 s and the glow is on Tom at 4.0 s (r7). The default fixture (r8) still sends it to Grace for the reason above. Holo cards, volleys, impacts and Bridge 3 timing are unchanged.
 ## rosekf3b (2026-12-10): two phc bridge retries, Rose's candy idle loop and matte, new wave committed
 
 Card c-rosekf3. Tom (22:37): bridges 1 and 4 wrong, 2 and 3 pass; one prompt-only retry each (up to $0.16); GO up to $0.60 for the 2 s candy idle plus Bria matte; commit the new wave.

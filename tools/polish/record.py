@@ -65,6 +65,7 @@ START = """([move,foes,party,spec,later])=>{
   requestAnimationFrame(tick);
   const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe||B3_CAST[owner].vibes[0]); if(window.__QUIRKS) lo[owner].quirks=window.__QUIRKS.slice(); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
   b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null,loadouts:lo,keepLoadout:[owner]},b3LabFirstOpt({move})));
+  if(window.__PEP) for(const [id,n] of Object.entries(window.__PEP)) { const u=B3.F.party.find(x=>x.id===id); if(u) { u.pep=n; if(B3.view.u[u.key]) B3.view.u[u.key].pep=n; } }   // bbu3: KC_PEP="grace:3,tom:0,rose:0,deedee:0" sets each one's Pep before the cast (a tie test)
   return {owner};
 }"""
 FACTS = """()=>{ const P=window.__pol,r=(B3G.run&&B3G.run.id===window.__pol.move)?B3G.run:(window.__pol.lastRun||B3G.run),cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
@@ -93,6 +94,7 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
         frames.append((ev['metadata']['timestamp'], base64.b64decode(ev['data'])))
         asyncio.ensure_future(cdp.send('Page.screencastFrameAck', {'sessionId': ev['sessionId']}))
     cdp.on('Page.screencastFrame', on_frame)
+    if os.environ.get('KC_PEP'): await pg.evaluate('(q)=>{window.__PEP=Object.fromEntries(q.split(",").map(x=>{const [a,b]=x.split(":");return [a,+b];}))}', os.environ['KC_PEP'])
     if os.environ.get('KC_QUIRKS'): await pg.evaluate('(q)=>{window.__QUIRKS=q}', os.environ['KC_QUIRKS'].split(','))
     st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec, bool(later)])
     if st.get('error'): await ctx.close(); return {'error': st['error']}
