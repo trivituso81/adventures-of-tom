@@ -1,6 +1,6 @@
-# Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf1z, 2026-12-10)
+# Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf2a, 2026-12-10)
 
-Card c-gracekf1. Grace, Squishy Collector, Capstone (live id `colossal_diamond_gold_dumpling`), 10.0 s after the engine's 1.5 s Capstone banner. Data: `claude/studio/gss-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/gss-keyframes-prep.md`. **Nothing is spent. Waits for Tom's Go.**
+Card c-gracekf2. Grace, Squishy Collector, Capstone (live id `colossal_diamond_gold_dumpling`), 10.0 s after the engine's 1.5 s Capstone banner. Data: `claude/studio/gss-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/gss-keyframes-prep.md`. **Nothing is spent. Waits for Tom's Go.**
 
 Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked, one pass per bridge, physical motion words only, no left or right words.
 

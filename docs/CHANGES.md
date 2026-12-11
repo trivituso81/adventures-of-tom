@@ -1,3 +1,10 @@
+## gracekf2a (2026-12-10): Grace's Ultra-Rare Golden Squishy Share keyframes prepped and four bridges priced, nothing spent
+
+Card c-gracekf2 (new: c-gracekf1's one-letter build names ran out at gracekf1z). Tom (21:10): "Please process and implement Move 6 (gss ...)" with his zip and repo approval, quote before spend. Prepped free with `tools/polish/gss_prep.py` (a copy of the bbu one): five JPEGs to 720 x 1280 PNG on #808080, gss-A and gss-C moved down 1 px to the anchor's feet row 1095, gss-B needed none, the mouth and jaw of gss-Aopen pasted onto gss-A (9,119 px mask, every other pixel identical), piccheck PASS on the four figures. Four bridges priced at $0.3328 (worst case $0.5568); nothing sent to fal. Wiring written as a plan only (`claude/studio/gss-bridges-plan.md`), because the game plays an assembly only when every clip is baked. No game file changed, so the full test was not needed.
+
+- `art/raw/keyframes/grace-squishy-collector/`: gss-A, gss-Aopen, gss-B, gss-C, gss-prop-dumpling (PNG).
+- `claude/studio/gss-keyframes-prep.md`, `gss-bridges.json`, `gss-bridges-plan.md`, `gss-keyframes-sheet.jpg`.
+- Decisions (mine): bridges 1 to 3 ask 0.92 s (the model's minimum) and are sped to their windows, bridge 4 asks 1.4 s to play at 1.0x; the dumpling goes to her far cheek so Tom's figure does not cover it.
 ## board-bbclips2 (2026-12-10): four rev 2 clips made once each for Frequent Flier and Million Miler Perk ($0.58), clip 18 fails, stopped before the cut-out
 
 Tom (21:17): go on clips 16, 17, 18, 20. Each run once on the fal connector (H3 Max, 768P, seed 1). Real frames looked at: mic up passes, car arrives passes, Tom gets out passes (car tone drifts from dark to bronze), door opens fails (Tom see-through for about 4 frames). Stopped under his guard 4: no Bria matte, no keying, no baking, no wiring, no game file changed. Files and contact sheets in studiogen-out/results/batch-02/ (-r2.mp4, rev2-sheet-*, rev2-crop-*, rev2-kf-*).

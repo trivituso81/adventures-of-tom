@@ -8,7 +8,7 @@
  "length_s": 10.0,
  "note": "Capstone: the engine's 1.5 s banner plays first, then this 10.0 s timeline starts at 0.0.",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOT RUN (gracekf1z). Waits for Tom's Go.",
+ "status": "QUOTED, NOT RUN (gracekf2a). Waits for Tom's Go.",
  "settings": {
   "resolution": "768P",
   "prompt_expansion_mode": "disabled",

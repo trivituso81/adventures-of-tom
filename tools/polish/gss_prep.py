@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Golden Squishy Share keyframe prep (gracekf1z, 2026-12-10). A copy of gss_prep.py with the names changed. Free, no fal spend.
+"""Golden Squishy Share keyframe prep (gracekf2a, 2026-12-10). A copy of gss_prep.py with the names changed. Free, no fal spend.
 
   python3 -I tools/polish/gss_prep.py <dir with gss-A gss-Aopen gss-B gss-prop-dumpling .jpeg> <out dir>
 

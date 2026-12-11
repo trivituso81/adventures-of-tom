@@ -1,6 +1,6 @@
 # Ultra-Rare Golden Squishy Share keyframes: prep record (2026-12-10)
 
-Card c-gracekf1, thread anim-grace-1. Move: Ultra-Rare Golden Squishy Share (live id `move:colossal_diamond_gold_dumpling`), Grace, Squishy Collector, Capstone, 10.0 s after the engine's 1.5 s banner. Source: Tom's zip `cb9f69cb-gss.zip`. Files: `art/raw/keyframes/grace-squishy-collector/`. Anchor: `art/raw/stage/studio-grace-idle-grey.png` (720x1280, flat #808080, head top 344, feet row 1095, height 752, feet x-centre 369.5). Script: `python3 -I tools/polish/gss_prep.py <zip folder> <out folder>` (a copy of bbu_prep.py; adds gss-C to the aligned set and only logs, not stops, an x gap over 6 px). It reproduces the five PNGs byte for byte (checked). No fal spend.
+Card c-gracekf2, thread anim-grace-1. Move: Ultra-Rare Golden Squishy Share (live id `move:colossal_diamond_gold_dumpling`), Grace, Squishy Collector, Capstone, 10.0 s after the engine's 1.5 s banner. Source: Tom's zip `cb9f69cb-gss.zip`. Files: `art/raw/keyframes/grace-squishy-collector/`. Anchor: `art/raw/stage/studio-grace-idle-grey.png` (720x1280, flat #808080, head top 344, feet row 1095, height 752, feet x-centre 369.5). Script: `python3 -I tools/polish/gss_prep.py <zip folder> <out folder>` (a copy of bbu_prep.py; adds gss-C to the aligned set and only logs, not stops, an x gap over 6 px). It reproduces the five PNGs byte for byte (checked). No fal spend.
 
 ## What the zip held (differs from the message)
 
