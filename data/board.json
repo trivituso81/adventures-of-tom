@@ -32499,7 +32499,7 @@
    "id": "c-gracekftte1",
    "tag": "gracekftte1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -32549,8 +32549,13 @@
     {
      "d": "2026-12-11",
      "t": "Matting ran on Tom GO (12-11 12:17): four Bria v3 runs, $0.184 list. Mattes checked and normalized. Wiring into Battle 3 not started in this session; card moved to Up next."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed 12-11: prep, matting and bridges done; the wiring continues on c-ttewire1."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-ttealign",
@@ -33234,6 +33239,60 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-ttesignoff",
+   "title": "Triple-Threat Encore Finale: sign off the wired move?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Card c-ttewire1 wires Grace Stage Performer Move 6 (tte, Capstone, 10 s after the 1.5 s banner) in Battle 3 and records it at 951 x 648. Watch the recording (link on the card), read the critic report, and tap one answer. Booked spend for the move: $0.552 (fal bridges $0.368, Bria matting $0.184).",
+   "choices": [
+    "Sign off the move (Recommended)",
+    "Redo the parts the critic flagged",
+    "Hold the move"
+   ],
+   "leads": [
+    "The move is locked complete at $0.552 fal total; no further spend.",
+    "Card c-ttewire1 takes the flagged parts in one pass; any new paid run comes back to you first.",
+    "The move stays wired but out of the queue until you ask again."
+   ],
+   "blocks": [
+    "c-ttewire1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-ttewire1 before the wiring started."
+    }
+   ]
+  },
+  {
+   "id": "c-ttewire1",
+   "tag": "ttewire1",
+   "title": "Grace Triple-Threat finale (tte): wire in Battle 3",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-grace-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Bake the tte assets (four bridges, four held pictures with the mouth swap, two props) and wire the 10 s move per claude/studio/grace-keyframe-brief.md, with tests, a Battle Lab check, a 951 x 648 recording and a critic review. Ships only when it plays cleanly.",
+   "after": "t-ttesignoff",
+   "prompt": {
+    "what": "Wires Grace Stage Performer Move 6 (tte, Triple-Threat Encore Finale, Capstone, 10.0 s after the 1.5 s banner) into Battle 3 from the matted bridges and approved pictures. No fal spend.",
+    "before": [
+     "Nothing for Tom before the work; the sign-off card t-ttesignoff comes at the end."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the bake and wire scripts exist: sb_bake.py, ss_wire.py, konami_test.py)",
+    "effort": "high (a new move in a large engine; each step is checked on frames)",
+    "text": "Wire Grace Stage Performer Move 6 (tte, Triple-Threat Encore Finale, Capstone, 10.0 s after the 1.5 s banner) per claude/studio/grace-keyframe-brief.md. Inputs: normalized alpha bridges art/raw/clips/tte-bridge1-norm.mov to tte-bridge4-norm.mov (720x1280, feet row 1095), held pictures art/raw/keyframes/grace-stage-performer/tte-A.png, tte-Aopen.png, tte-B.png, tte-C.png, props tte-prop-curtain.png and tte-prop-rose.png, and the reused srb-prop-spotlight. Bake the clips with tools/clip-bake/bake_clip.py (key exact, stand from the first picture) and the props with tools/clip-bake/bake_stage.py. Write the move in data/move-specs.js with the timings in the brief. Add tests, run python3 tools/smoke.py, check Battle Lab SOLO and the Stage Performer REEL, record at 951 x 648 and run the critic. Spend nothing on fal.ai. Stop before the sign-off. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
