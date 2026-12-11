@@ -31430,7 +31430,7 @@
    "title": "Portrait Makeover: sign off the fixed move?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Watch the two new 951x648 recordings in the chat (or BATTLE LAB > SOLO > Grace > Masterpiece Portrait Makeover, Grace at full Pep). You should see: the easel close enough that the brush touches the canvas edge from 3.2 s; four bold dabs (pink, teal, gold, lilac) that stay and pile up; her leaning into each stroke; at 5.4 s the canvas squeezes away and the portrait opens out in a quarter second; at 5.8 s a soft gold glow, no box, and the glitter swirl on every monster including the far-left flyer. Claude's card c-mpmkf6 waits on this card.",
@@ -31451,8 +31451,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf5."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 11:36: All good, finish and lock it."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: finish and lock it (Recommended)",
+   "note": "Tom 11:36: All good, finish and lock Portrait Makeover."
   },
   {
    "lane": "claude",
