@@ -23001,29 +23001,6 @@
    "note": "Bridges OK. All three raw csp bridges pass visual QA. Quote the Bria matting cost for all 3 bridges before running Bria. Trim bridge 2's trailing static hold so the hit lands on 1.1 s and the reverse starts moving at 2.2 s."
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-10",
-   "changed": "2026-12-10"
-  },
-  {
    "id": "t-cspmatte-go",
    "title": "Crunchy Sugar-Cube Pop: spend up to $0.24 on the Bria matte?",
    "theme": "Battle Animations",
@@ -23051,6 +23028,29 @@
      "t": "Made by gracekf1v: Tom asked for the Bria quote before any matte."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
