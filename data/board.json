@@ -31985,29 +31985,6 @@
    "rerun_at": "2026-12-11T19:43:40+00:00"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-srbbridge-qa",
    "title": "Showstopper Ringmaster Belt: look at 3 bridges, then matte?",
    "theme": "Battle Animations",
@@ -32061,6 +32038,29 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/srb-keyframes-prep.md (section Run 1 result: how a video maps back to 720x1280, scale to 720x1260 and pad 10 rows top and bottom, never a straight stretch) and claude/studio/srb-bridges.json, then claude/studio/fse-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-srbbridge-qa answer. Your first push is the commit board: start c-srbkf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed with bria/video/background-removal/v3 ($0.05 a second) at the full 720x1280 frame, matte the stills srb-A, srb-Aopen and srb-B, book each cost with python3 tools/polish/spend.py add showstopper_ringmaster_belt ..., retry one bridge once only if his note says so. Wire the move from the timeline in srb-bridges.json: bridge 1 at 0 to 0.6 s (motion is pictures 1 to 12, trim the hold), srb-A hold 0.6 to 2.8 s with the mouth swap srb-A / srb-Aopen on the syllables of Ladies and gentlemen... and MONSTERS! from 0.7 s for 2.0 s ending closed, bridge 2 at 2.8 to 3.3 s (motion pictures 1 to 10), srb-B hold 3.3 to 5.6 s with the belted Laaaa! from 3.3 s for 1.6 s and two srb-prop-spotlight cones swept by the game over the monster row 3.3 to 4.9 s (Dazzled) and Grace moved up the turn bar, bridge 3 at 5.6 to 7.0 s (drop its leading 14-picture hold so the motion plays at 1.0x). Add the two lines to data/lines.js with their say steps. Do not record the Ivy voice. Then run the move test and the recording at 951x648. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
