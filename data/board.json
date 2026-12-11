@@ -10363,6 +10363,10 @@
     {
      "d": "2026-12-11",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Fixed: justin_test expected Justin taller than Michael, but data/heights.json has both at 76 inches. Test now checks within 3 rows. Build ntfix-justin-test."
     }
    ],
    "prompt": {

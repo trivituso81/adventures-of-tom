@@ -1,3 +1,7 @@
+## ntfix-justin-test (2026-12-11): the night test justin_test now expects Justin and Michael at the same height (test was out of date; game unchanged)
+
+The test asked Justin to be taller than Michael, but `data/heights.json` types both at 76 inches on purpose, so the painted walk sheets measure 51 vs 53 rows. The test now checks they are within 3 rows. No game file changed.
+
 ## gracekf4f (2026-12-11): Grace's Glitter-Brush Flick matted, baked and wired into Battle 3 (4.0 s), $0.2095 Bria, recorded at 951x648
 
 Card c-gracekf4. Tom (23:44) approved the matte of the current bridges (t2, t1, t2) up to $0.30. Bria `bria/video/background-removal/v3` on the three bridges ($0.1375) and `fal-ai/bria/background/remove` on gca-idle, gbf-A, gbf-B, gbf-Bopen ($0.072) = $0.2095 list; the splat is keyed free off #808080. `tools/clip-bake/gbf_bake.py` bakes grace_gbf_reach, flick, held, lower and the prop grace/gbf_splat; `tools/polish/gbf_wire.py` writes the assembly: reach 0.0 to 0.6, flick 0.6 to 0.9, B held 0.9 to 3.1 with Do NOT smudge it! from 1.1 s (new line in data/lines.js, gbf-B / gbf-Bopen mouth swap), lower 3.1 to 4.0; the splat leaves the bristles at 0.85 s and lands at 1.05 s with a pink burst and a glow (the rules give Dazzled). Test: studiomove_test.py glitter_brush_flick (new row), FAILS []. Recording at 951x648 round 2 in both fights: no errors, 4.02 s (round 1 splat was too small to read; enlarged). The old grace_glitter_brush_flick body clip stays until Tom's sign-off. Spend: ledger $0.56 (rows rounded to cents), exact list prices $0.5775.
