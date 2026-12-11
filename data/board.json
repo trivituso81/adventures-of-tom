@@ -24034,7 +24034,7 @@
    "id": "c-narabrief1",
    "tag": "narabrief1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Nara keyframe brief and her grey anchor",
@@ -24046,7 +24046,7 @@
     "url": "",
     "opening": "\"Make Nara's keyframe brief, the same way the Grace, Rose, Deedee, TNB and Olivia ones were made\""
    },
-   "next": "Writing claude/studio/nara-keyframe-brief.md and her grey anchor. Nothing paid.",
+   "next": "Made. The brief and her grey anchor are on main; Tom makes her idle and run pictures, then keyframes, on t-keyframes-nara. Nothing paid.",
    "prompt": {
     "what": "Writes Nara's keyframe brief for her moves that still need making and makes her grey anchor picture from her Hero picture. Spends nothing.",
     "before": [
@@ -24064,8 +24064,14 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Done by narabrief1: claude/studio/nara-keyframe-brief.md and art/raw/stage/studio-nara-idle-grey.png (feet row 1097, 764 px tall, made from her Hero picture) are on main. None of her 18 moves is kept (no Nara clip of Tom's exists), so all 18 are briefed: 54 keyframes (3 for her idle and run), 31 prop pictures, 57 paid bridges (2 are her idle and run), about $11.40. She has no idle or run video, so those two come first. Nothing paid."
     }
-   ]
+   ],
+   "after": "t-keyframes-nara",
+   "done": "2026-12-10"
   },
   {
    "id": "t-gsssignoff",
@@ -24232,6 +24238,57 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-keyframes-nara",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-nara-1",
+   "title": "Make Nara's idle, run and move keyframes",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-narakf1"
+   ],
+   "next": "Step 1 (before any move): in Gemini, make the three pictures nid-B, nrn-A and nrn-B from the section 'First: her idle and run' of claude/studio/nara-keyframe-brief.md (the file Nara keyframe brief.md), attaching Nara's anchor art/raw/stage/studio-nara-idle-grey.png. Zip them and attach the zip in a Claude chat with the words Keyframes for nid and nrn attached. She has no idle or run video, so nothing else can play until those two bridges (about $0.40 with the cut-outs) are made. Step 2: for the first move, make the pictures of Startled Water-Bowl Flip (wbf), the Basic of Attached Pup, her Main Vibe, zip them and attach them with the words Keyframes for wbf attached. That starts c-narakf1.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by narabrief1: the brief and the anchor are on main. All 18 moves are briefed (none kept): Attached Pup wbf, csn, jso, vcb, dpb, dlm; Guard Dog gcs, bsl, rtw, nto, ppb, ssi; Picky Princess uns, fkn, wpe, oyp, vcc, epd. Her idle and run (nid, nrn) come first."
+    }
+   ]
+  },
+  {
+   "id": "c-narakf1",
+   "tag": "narakf1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Nara: prep her keyframes, quote and make the bridges",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-nara-1",
+   "next": "Waits for Tom's first zip (t-keyframes-nara): her idle and run pictures first, then the first move. Then prep it free, write its bridges JSON and a priced plan, and stop for his Go.",
+   "prompt": {
+    "what": "Takes Nara's idle and run, then one of her moves at a time, from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
+    "before": [
+     "Attach the zip of the pictures (named as in the brief) to the chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in Grace's prep scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Keyframes for Nara are attached as a zip: first her idle and run pictures (codes nid and nrn), then one move at a time (card c-narakf1, brief claude/studio/nara-keyframe-brief.md, anchor art/raw/stage/studio-nara-idle-grey.png: feet row 1097, feet x-centre 295.5, figure x-centre 359.0, 764 px tall; the anchor is her Hero picture cut out, not a video frame; the bridges are 720 px wide like the anchor). Nara is a dog: paws, near paw and far paw by the collar buckle, never left or right, no hands, no spoken word, never upright. She has no idle or run video, so the first zip (Keyframes for nid and nrn attached) is quoted and made before any move: one paid bridge each (the idle, anchor to nid-B; the run, nrn-A to nrn-B, a bound), then Tom's QA, a Bria matte of each, and bake them as her idle and run clips the way Grace's standard clips are wired (look at data/b3-clips.js and docs/MOVE_FILES.md first). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/nsp-keyframes-prep.md with tools/polish/nsp_prep.py (the pattern to copy for a nara prep script). Your first push is the commit board: start c-narakf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (lowest paw row only for crouches, lie-downs, rear-ups and play-bows; airborne poses and the bound by the x-centre only; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-nara-idle-grey.png --feet 1097 on each figure, look at the set, commit to the Vibe's folder in the brief (art/raw/keyframes/nara-pup, nara-guard or nara-princess), and write a keyframes-prep record in claude/studio/ named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right; bridges the brief plays backward or reuses from another move are not paid for) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update Nara's ledger rows in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (narakf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo). Notes: a carried prop (bowl, rope, ball) is picked up from beside her far side in the first bridge and never appears from nothing; if an entrance misses twice the game covers it with a 0.1 s flash and the move starts on keyframe A. In nto the ball leaves her mouth: erase it from the clip after release (--erase) and the game draws it. Food shows only in fkn, oyp and epd. vcb, dpb, dlm, epd and ssi are full of game-drawn set pieces (vacuum, doorbell, door, chair, pie, squirrel, backdrop): prop pictures, never in a keyframe. Her cues are sounds, never spoken words; a draft cue is wired only after Tom approves it."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by narabrief1; waits on Tom's first zip (t-keyframes-nara)."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1244,6 +1244,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
+| studio/nara-keyframe-brief.md | Nara keyframe brief |  |
 | studio/nsp-bridges.json | { | 2026-12-11 |
 | studio/nsp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  H                                       | 2026-12-11 |
 | studio/nsp-critic/r1-card.json | { | 2026-12-11 |
@@ -1252,10 +1253,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/nsp-keyframes-prep.md | NeeDoh Stretch Pass keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/nsp-tries.md | nsp (NeeDoh Stretch Pass): every try that missed (three-fails rule, Tom 2026-12-08) | 2026-12-08 |
 | studio/nsp-wiring-plan.md | nsp (NeeDoh Stretch Pass): wiring plan, Tom 2026-12-10 19:33 (card c-gracekf1) | 2026-12-10 |
-| studio/olivia-keyframe-brief.md | Olivia keyframe brief |  |
+| studio/olivia-keyframe-brief.md | Olivia keyframe brief | 2026-12-11 |
 | studio/pdw-bridges-plan.md | Proofing-Drawer Warmth bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/pdw-bridges.json | { | 2026-12-11 |
 | studio/pdw-keyframes-prep.md | Proofing-Drawer Warmth keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/phc-bridges-plan.md | Piping-Hot Cocoa Splash: bridge plan and quote (rosekf2, 2026-12-10) | 2026-12-10 |
+| studio/phc-bridges.json | { | 2026-12-11 |
+| studio/phc-keyframes-prep.md | Piping-Hot Cocoa Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/phc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/pmu-victory-bridges-plan.md | Pick-Me-Up and Victory bridges: plan and price (2026-12-10). QUOTED, NOT RUN (pickmeup1c) | 2026-12-10 |
 | studio/pmu-victory-bridges.json | { | 2026-12-11 |
 | studio/pmu-victory-prep.md | Tom's two shared animations: prep record (2026-12-10, builds pickmeup1b) | 2026-12-10 |
@@ -1284,6 +1289,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-11 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-11 |
+| studio/polish/mystery_blind_box_unbox.json | { | 2026-12-11 |
+| studio/polish/mystery_blind_box_unbox.md | Polish log: mystery_blind_box_unbox | 2026-12-11 |
 | studio/polish/needoh_stretch_pass-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/needoh_stretch_pass.json | { | 2026-12-11 |
 | studio/polish/needoh_stretch_pass.md | Polish log: needoh_stretch_pass | 2026-12-11 |
