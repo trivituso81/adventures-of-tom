@@ -27668,6 +27668,29 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf8 in data/board.json, claude/studio/rst-bridges.json and claude/studio/rst-keyframes-prep.md. Your first push is the commit board: start c-rosekf8. If the four bridges already ran (see spent in rst-bridges.json), do not run them again: help with Tom's QA notes only. Do not run Bria and do not retry a bridge. Ship with python3 tools/ship.py rosekf8x. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48834885623",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
