@@ -25582,7 +25582,7 @@
      "t": "Tom (12-11 07:59): bridge 2 t2 PASSES with the pre-Bria despeckle. GO on Bria up to $0.30, bake, wire, test, record. Started by rosekf5d."
     }
    ],
-   "after": "nothing for Tom: final sign-off on the recording is asked in chat (a watch card is added when it ships)",
+   "after": "t-nts-signoff",
    "prompt": {
     "what": "Runs Rose's two Nerds Toss bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -26395,6 +26395,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-nts-signoff",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's Nerds Toss in a fight and sign off",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf5"
+   ],
+   "next": "Costs nothing. Claude is wiring Nerds Toss now and will post the 951 x 648 Battle Lab recording in chat for your sign-off. This unblocks c-rosekf5.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf5d (card c-rosekf5)."
+    }
+   ]
   }
  ],
  "sessions": [
