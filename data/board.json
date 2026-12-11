@@ -24438,9 +24438,25 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf3c: Bria matte on the four approved phc bridges ($0.512, phc total $0.94), baked as rose_phc_*, 7.0 s phc timeline wired with the three props and the HOT! Hot hot hot! mouth swap, candy idle baked as rose_candy_idle and set as body:rose:idle. Recorded at 951 x 648 (tools/shots/polish/piping_hot_cocoa_splash/r2/)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
-   "after": "t-phc-final"
+   "after": "t-phc-final",
+   "rescue": {
+    "at": "2026-12-11T07:10:47+00:00",
+    "n": 1,
+    "why": "Its note starts with Shipped but the card is open",
+    "url": "https://claude.ai/code/cse_01RXeukETfMWZ8s7aLNQgjQS",
+    "prev": ""
+   },
+   "started_at": "2026-12-11T07:10:47+00:00",
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukETfMWZ8s7aLNQgjQS",
+    "opening": "rescue"
+   }
   },
   {
    "id": "t-gsssignoff2",
@@ -28799,8 +28815,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "0dac19687fa561ec0d0de6a31b22f1da72267e49",
- "synced_at": "2026-12-11T07:05:17+00:00",
+ "synced": "61074068fd0c8575cee3c644de0fefc6b24a7d38",
+ "synced_at": "2026-12-11T07:10:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
