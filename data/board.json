@@ -33520,7 +33520,7 @@
    "id": "c-ddlines1",
    "tag": "ddlines1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Deedee: four move lines changed by Tom",
@@ -33543,6 +33543,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom: \"change lines to: rn: Basic - just a little pinch! skill 4 - bundle up! capstone: I love you to the moon and back! neat: capstone: Stand back, everybody! / All clean!!\""
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -37483,8 +37487,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "74f1bd578eec53f3729f615226ab68ff254c3f51",
- "synced_at": "2026-12-11T20:32:32+00:00",
+ "synced": "55396b26e4b682c1617a27d4933cc3a173b6051b",
+ "synced_at": "2026-12-11T20:43:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
