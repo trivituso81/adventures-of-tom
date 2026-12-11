@@ -25543,7 +25543,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Both nts bridges are made (rosekf5b, $0.1472, once each, nothing retried). Raw videos art/raw/clips/nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4 went to Tom in chat for visual QA. Waits for his verdict on t-nts-qa. Then: quote and run Bria matting, bake, wire Nerds Toss into Battle 3 on the 5.0 s slot over the live nerdstoss5 stage.",
+   "next": "Bridge 2 retry (t2) made by rosekf5c ($0.0736, total on the move $0.2208, nothing else spent). Bridge 1 passed. Waits for Tom's verdict on t-nts-qa2. If t2 passes (or passes with the free despeckle): quote and run Bria on both bridges, bake, wire Nerds Toss on the 5.0 s slot. No more bridge spend without his word.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for nts attached (nts-A.png, nts-B.png, nts-Bopen.png).\""
@@ -25568,9 +25568,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf5b: Rose's Nerds Toss bridges made once each, $0.1472 spent, waits for Tom's QA"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 07:50): bridge 1 PASS, bridge 2 FAIL, one prompt-only retry authorized. rosekf5c ran it once with his geometry prompt (t2), logged $0.0736, sent for QA. Waits on t-nts-qa2."
     }
    ],
-   "after": "t-nts-qa",
+   "after": "t-nts-qa2",
    "prompt": {
     "what": "Runs Rose's two Nerds Toss bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -26141,7 +26145,7 @@
   {
    "id": "t-nts-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -26156,8 +26160,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf5b (card c-rosekf5)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 07:50) verdict recorded. Done by rosekf5c: bridge 2 retried once ($0.0736)."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Tom (12-11 07:50): Bridge 1 PASS, keep as is. Bridge 2 FAIL (frame 10 the candy box turns semi-transparent and dissolves into her shirt, her nose-side hand rises to her forehead above shoulder height, a hopping knee lift with closed eyes in frames 4 to 8, candy specks upper left at frame 12). No Bria yet. One prompt-only retry of bridge 2 authorized, up to $0.10, with his geometry prompt."
   },
   {
    "id": "t-sstlook2",
@@ -26273,6 +26283,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-nts-qa2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's retried Nerds Toss bridge 2",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf5"
+   ],
+   "next": "Costs nothing. Watch nts-bridge2-A-B-t2.mp4 (chat attachment, or art/raw/clips/ on the repo) with claude/studio/nts-bridge2-t2-sheet.jpg. My read: the box now stays solid and visible at her waist in every frame (fixed), the hop is gone, the arm ends straight out and empty on nts-B; NOT fixed: her eyes close for about 4 frames (2 to 5), her hand comes up near her face in frame 6 and above shoulder height in frames 7 to 8, and the candy specks are worse (a cloud at the upper left in frames 8 to 15). A free cleanup that erases the detached specks works (clip nts-bridge2-A-B-t2-despeckled.mp4). Reply in a new chat in this Project: for example, t2 passes with the despeckle, GO on Bria up to $0.30, or it fails.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf5c (card c-rosekf5)."
+    }
+   ]
   }
  ],
  "sessions": [

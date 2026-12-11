@@ -1969,6 +1969,14 @@
    "what": "sst-Copen and sst-prop-snip, nano-banana-pro/edit 1K 9:16, 1 image each",
    "endpoint": "fal-ai/nano-banana-pro/edit",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T15:51Z",
+   "move": "the_floor_is_lava",
+   "usd": 0.07,
+   "what": "bridge nts2 retry t2 (geometry prompt), seed 1, 768P, 0.92 s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
