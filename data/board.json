@@ -24924,6 +24924,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped rosekf4c: Tom locked all 3 bridges (EP override on bridge 1), Bria matte $0.1375, baked rose_lwh_pull, lick, whack, hot; wired data/moves/move-lamb-tuck-ankle-tackle.json (4.0 s, hits 1.9 and 2.7); recorded at 951x648 in a big and a trio fight."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf4c: Rose's Lollipop Whack matted, baked, wired (4.0 s) and recorded in real fights"
     }
    ],
    "chat": {
@@ -29639,8 +29643,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "6253441f7711df8317f2bdc3666a080db00054f3",
- "synced_at": "2026-12-11T08:22:10+00:00",
+ "synced": "d20380f4ad4d002015f47c892a533581335970da",
+ "synced_at": "2026-12-11T08:25:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
