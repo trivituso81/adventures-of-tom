@@ -34372,6 +34372,27 @@
    "created": "2026-12-11"
   },
   {
+   "id": "t-candyfix-watch",
+   "title": "Watch Rose's six Candy Crusher fixes",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "thread": "anim-rose-1",
+   "ask": "play",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "where": "phone",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose and play each: Lollipop Whack (line starts 1 s earlier, WHACK lands on the second hit), Giant Bubble-Gum POP! (Rose at idle size, bubble twice as big), Nerds Toss (idle size), Piping-Hot Cocoa Splash (wave 3x), Chocolate Sharesies (asks with empty hands, catches Ms. Cathy's second bar at her hip), Ice Cream Fling (idle size, no stand-still before the throw; now about 8 s). Tap All good or Something is wrong with notes.",
+   "blocks": [],
+   "fyi": true,
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by candyfix1 for Tom's watch."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -34393,27 +34414,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-candyfix-watch",
-   "title": "Watch Rose's six Candy Crusher fixes",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "thread": "anim-rose-1",
-   "ask": "play",
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "where": "phone",
-   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose and play each: Lollipop Whack (line starts 1 s earlier, WHACK lands on the second hit), Giant Bubble-Gum POP! (Rose at idle size, bubble twice as big), Nerds Toss (idle size), Piping-Hot Cocoa Splash (wave 3x), Chocolate Sharesies (asks with empty hands, catches Ms. Cathy's second bar at her hip), Ice Cream Fling (idle size, no stand-still before the throw; now about 8 s). Tap All good or Something is wrong with notes.",
-   "blocks": [],
-   "fyi": true,
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Made by candyfix1 for Tom's watch."
-    }
-   ]
   }
  ],
  "sessions": [
