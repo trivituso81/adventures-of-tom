@@ -29896,6 +29896,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf12",
+   "tag": "rosekf12",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: prep bst keyframes, quote the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Free prep of Tom's five Snuggle Tuck pictures (bst-A, bst-Aopen, bst-B, blanket, sitting Backup Lamby), the three-bridge quote, then stop for his GO. Nothing is spent.",
+   "chat": {
+    "url": "",
+    "opening": "\"Keyframes and props for Rose Lamby Lover Skill 2: Backup-Lamby Snuggle Tuck (bst, 5.0 s) are attached as raw Gemini images (not renamed).\""
+   },
+   "prompt": {
+    "what": "Runs Rose's three paid Backup-Lamby Snuggle Tuck bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
+    "before": [
+     "Say GO in the chat (or tap GO on the card t-bst-bridges-go once it exists) with the spend cap you accept."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bst-bridges.json, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf12 in data/board.json, claude/studio/bst-bridges.json and claude/studio/bst-keyframes-prep.md. Your first push is the commit board: start c-rosekf12. Run the three paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's bst zip (five raw Gemini images) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    }
+   ]
   }
  ],
  "sessions": [
