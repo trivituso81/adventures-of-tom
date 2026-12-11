@@ -28036,8 +28036,7 @@
    "id": "c-tnbgames2",
    "tag": "tnbgames2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "thread": "rules-vibes",
@@ -28064,6 +28063,10 @@
     {
      "d": "2026-12-11",
      "t": "tnbgames2: session started (12-11 10:00). No session link was in context, so chat.url is blank. Tom's answer on t-tnbgames-go was not on the card yet (no answer, no note), so nothing is built."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -32702,8 +32705,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "a1d1cd1a79b9b67212ff871f5b3de79106653597",
- "synced_at": "2026-12-11T18:02:49+00:00",
+ "synced": "3389681485aa0c2bcdd1954a78a2bc6943f796b2",
+ "synced_at": "2026-12-11T18:04:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
