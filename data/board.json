@@ -25776,11 +25776,11 @@
    "theme": "Voice Clips",
    "night": false,
    "title": "Merge Tom's 19 kept takes: Grace, Rose and Star Baker lines",
-   "next": "Merging the 19 kept takes from local-clips-pending (12-11 00:44) into the voice files with their scripts, rebuilding the Voice Library list, testing, pushing.",
+   "next": "Shipped as voicemerge1211: Tom's 19 kept takes play in battle (7 Grace, 3 Rose, 9 Tom). Two Tom takes say different words than the game line: card c-voicewords-1211.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "nothing for Tom: c-voicewords-1211",
    "chat": {
     "url": "",
     "opening": "local-clips-pending (16).json, no words"
@@ -25793,6 +25793,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as voicemerge1211: 19 kept takes merged, scripts recorded as sent. One Grace line replaced an older clip (Tom's newer kept take). Two Tom takes differ from the game line, so the clip plays under the old subtitle: Starter Splash (line 'Sorry. He's very active today.', recorded 'Oops. He's very active today.') and Hold On, It's Paused! (line 'Hold on! It's paused! Nobody touch anything!', recorded 'Hold on! I'm pressing pause!'). Not reworded inside a voice merge; card c-voicewords-1211 does it."
     }
    ],
    "prompt": {
@@ -25961,6 +25965,36 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T08:53:57+00:00"
+  },
+  {
+   "id": "c-voicewords-1211",
+   "tag": "voicewords1211",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Voice Clips",
+   "night": false,
+   "title": "Make two Tom lines say what he recorded",
+   "next": "Tom's kept takes say 'Oops. He's very active today.' (Starter Splash) and 'Hold on! I'm pressing pause!' (Hold On, It's Paused!) but the game lines read 'Sorry. ...' and 'Hold on! It's paused! Nobody touch anything!'. Change the screen words to match his recordings and check the move's lip sync length for the shorter Hold On line.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Found while merging local-clips-pending (16) in c-voicemerge-1211: both takes were kept after his rewording while tuning, so his recorded words are the ones to keep (docs/tom-edits.tsv rule: his rewrites are the humor guide)."
+    }
+   ],
+   "prompt": {
+    "what": "Changes two Tom battle lines to the words he recorded, then checks the moves still time correctly.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in docs/VOICE_LIBRARY.md and docs/MOVE_FILES.md)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md. Tom's kept takes in data/voice/tom.js say \"Oops. He's very active today.\" (starter_splash, game line now \"Sorry. He's very active today.\") and \"Hold on! I'm pressing pause!\" (winged_shell_lock_on, game line now \"Hold on! It's paused! Nobody touch anything!\"). Change the screen words to what he recorded: data/lines.js, data/moves/move-starter-splash.json, data/moves/move-winged-shell-lock-on.json and the lipsync line keys and action text in data/move-specs.js (rebuild it the way tools/movebench/apply.py does), then re-run the voice index rebuild and re-merge so each clip is keyed to the new text (docs/VOICE_LIBRARY.md, the --retext map). The Hold On clip is shorter than the 3.05 s lipsync in its spec: measure the real clip length and set the lipsync sec to it. Run python3 tools/clip-audit/unused_voice.py and the move tests for both moves. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "voice-battle"
   }
  ],
  "sessions": [
