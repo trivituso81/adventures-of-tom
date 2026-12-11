@@ -31996,7 +31996,7 @@
    "id": "c-gspkf2",
    "tag": "gspkf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Good-Scrunchie Pirouette bridges",
@@ -32030,9 +32030,14 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as gspkf2: Grace's Good-Scrunchie Pirouette three raw bridges made once each, $0.2656, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gspkf2: Grace's Good-Scrunchie Pirouette three raw bridges made once each, $0.2656, waiting on Tom's look"
     }
    ],
-   "after": "t-gspbridge-qa"
+   "after": "t-gspbridge-qa",
+   "done": "2026-12-11"
   },
   {
    "id": "t-srbbridge-qa",
@@ -37081,8 +37086,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "12700c6158836ecf9a98bcef60cb4e2a0312f3f1",
- "synced_at": "2026-12-11T20:09:42+00:00",
+ "synced": "42c33d6fb75dc23a713ed4ee5905685b355783db",
+ "synced_at": "2026-12-11T20:14:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
