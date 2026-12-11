@@ -26,7 +26,15 @@
        "f": 0.667
       }
      },
-     "action": "Tom looks down with a gentle smile and holds his near hand out palm up, far hand at his side, then lowers it to standing"
+     "action": "From his standing pose Tom looks down with a gentle smile, lifts his near hand out palm up (far hand at his side) and holds it out until the sparkle has left. First picture the grey anchor, last picture pmu-A."
+    },
+    {
+     "id": "lower",
+     "reuse": "reach",
+     "reverse": true,
+     "at": "home",
+     "budget": 0.9,
+     "action": "The same clip played backward brings the hand down to his idle pose while the family member pops up (free, no new video)"
     }
    ],
    "timing": {
@@ -86,27 +94,20 @@
       },
       "do": "sfx",
       "sfx": "heal"
-     },
-     {
-      "at": {
-       "step": "fly",
-       "plus": 1.9
-      },
-      "do": "glow",
-      "on": "target",
-      "color": "#9be39a",
-      "dur": 0.92
      }
     ],
     "objects": {
      "tom/sparkle": {
       "name": "magic sparkle",
       "kind": "prop",
-      "bg": "magenta",
+      "bg": "flat",
       "size": {
        "h": 0.2
       },
-      "entry": "stage-tom-sparkle"
+      "entry": "stage-tom-sparkle",
+      "prompt": "tools/art-library/prompts/stage-tom-sparkle-v1.txt",
+      "words": "One small magic sparkle, a four-pointed twinkling star of soft gold and warm white with three tiny gold dots beside it.",
+      "px": 384
      }
     }
    }
@@ -165,27 +166,20 @@
      },
      "do": "sfx",
      "sfx": "heal"
-    },
-    {
-     "at": {
-      "step": "fly",
-      "plus": 1.9
-     },
-     "do": "glow",
-     "on": "target",
-     "color": "#9be39a",
-     "dur": 0.92
     }
    ],
    "objects": {
     "tom/sparkle": {
      "name": "magic sparkle",
      "kind": "prop",
-     "bg": "magenta",
+     "bg": "flat",
      "size": {
       "h": 0.2
      },
-     "entry": "stage-tom-sparkle"
+     "entry": "stage-tom-sparkle",
+     "prompt": "tools/art-library/prompts/stage-tom-sparkle-v1.txt",
+     "words": "One small magic sparkle, a four-pointed twinkling star of soft gold and warm white with three tiny gold dots beside it.",
+     "px": 384
     }
    }
   }

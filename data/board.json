@@ -13303,14 +13303,14 @@
    "id": "c-victory-pilot",
    "tag": "victorypilot1",
    "lane": "claude",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Victory pilot: Tom, Arms Folded",
-   "next": "Starts after Tom's Go on t-victory-stances and after c-levelup-swap ships. Writes the three studio jobs of claude/victory-pilot-tom.md and one Tom studio card, price first; after each of his taps checks the frames, then bakes Tom's new victory.",
+   "next": "Prep done at $0 (pickmeup1b). Sheet final and approved (claude/studio/beats/victory-tom.json, Tom's 'Go on all nine'): arms folded, 2.0 s, silent, one clip from the grey anchor to vic-A, held, played backward for the level-up lead-in. Anchors on studio-tom-idle-grey.png only: one battle look for every Vibe, no outfit variants. Waits on Tom's keyframe vic-A (t-tomshared-keyframes). Price for the one studio card: $0.48 booked ($0.42 at fal's list rate), at most $0.63, cap $0.70.",
    "blocks": [],
    "created": "2026-12-05",
-   "changed": "2026-12-06",
+   "changed": "2026-12-10",
    "chat": {
     "url": "",
     "opening": "created by c-victoryswap"
@@ -13327,19 +13327,24 @@
     {
      "d": "2026-12-06",
      "t": "Answer from \"New victory stances: approve all nine in words\": Go on all nine"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10) asked for a new Tom Victory card and a finalized sheet; this card already was that item, so it was updated, not duplicated. Sheet approved with his 'Go on all nine'. Nothing paid."
     }
    ],
    "prompt": {
-    "what": "Tom's new victory video (Arms Folded, 2.0 s, silent, held) made by the studio route from his approved sheet, checked frame by frame and baked as his victory state.",
+    "what": "After Tom supplies vic-A: checks it free, writes the clip and matte studio jobs and one Tom studio card with the price, then bakes Tom's new victory and removes him from the victory fallback list.",
     "before": [
-     "Tom chose Go on card t-victory-stances (read his note and answer there first; a change note means rewrite those sheets first).",
-     "Card c-levelup-swap has shipped (the old victory is his levelup clip now)."
+     "Upload vic-A.png to art/raw/keyframes/tom-shared/ on github.com (card t-tomshared-keyframes)."
     ],
-    "model": "Claude Opus 5.5 (row D: faces and poses judged by eye against the sheet)",
-    "effort": "medium (the plan page is written; the work is checking frames)",
-    "text": "Read CLAUDE.md, claude/levelup-plan.md, claude/victory-pilot-tom.md, claude/animation-studio.md (sections 3, 5, 6, 7 and 13), docs/STUDIO_API.md, claude/studio/beats/victory-tom.json and cards c-victory-pilot and t-victory-stances in data/board.json (Tom's answer and note are on t-victory-stances). Your first push is the commit board: start c-victory-pilot. Write jobs 1 to 3 of the plan page into data/studio-requests.json (est and max from studiocheck.estimate, cap 0.70), add one Tom studio card (ask setup, studio steps pictures, clips, matte, done_when_made) that blocks this card, run python3 tools/art-library/studiogen.py --check and push. Never run a paid job yourself. After each of Tom's taps pull the results (studiogen.py --pull) and check them by section 6 (describe the frames literally first, then a verdict). After the cut-out: bake Tom's victory state with tools/clip-bake/bake_clip.py --key exact, remove Tom from the victory fallback of c-levelup-swap, check the clip played backward into his level-up and the Capstone banner picture, record a won fight at 951 x 648 and look at the frames. Add the ledger row, a docs/CHANGES.md entry and one Tom watch card. Ship with tag victorypilot1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/victory-pilot-tom.md and claude/levelup-plan.md)",
+    "effort": "medium (the steps are known and it is one clip)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/victory-pilot-tom.md, claude/studio/pmu-victory-prep.md, claude/studio/beats/victory-tom.json and card c-victory-pilot in data/board.json. Your first push is the commit board: start c-victory-pilot. Check vic-A.png against the grey anchor (animation-studio.md section 6). Write the two studio jobs (clip anchor to vic-A at 2.0 s, Bria matte) with studiocheck.estimate and one Tom studio card, cap $0.70, price about $0.44 for the clip and matte. Pay nothing yourself. After Tom's taps check every frame, bake Tom's victory with tools/clip-bake/bake_clip.py --key exact, take his id off B3_VICTORY_WAITING, run tools/levelupswap_test.py, record a won fight at 951 x 648 and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "thread": "vic-tom"
+   "thread": "vic-tom",
+   "waiting_on": "tom",
+   "after": "t-tomshared-keyframes"
   },
   {
    "id": "c-polishloop6",
@@ -14010,7 +14015,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
-   "next": "Part a shipped (pickmeup1a, a5518de): a shared move can open a Lab fight and the free animatic runs; it plays 4.98 s on both fights. Open from the frames: the fallen member lies under Tom's legs so the sparkle's path is short and hard to read, and the flash washes the whole field. Next: fix the staging for free (a clearer sparkle path), then ONE priced Tom card for the Tom pilot (2 pictures, one 3 s clip, the sparkle picture, about 0.62 dollars). The other 8 keep their give video.",
+   "next": "Prep done at $0 (pickmeup1b). Sheet final (claude/studio/beats/pick_me_up.json): no painted poses, no code-drawn shapes (the green glow step is gone), line at 0.6 s. One bridge: the grey anchor to pmu-A in 3.0 s, played backward by the game to lower the hand. New Art Library entry stage-tom-sparkle (Tom card t-pmu-sparkle). Waits on Tom's keyframes pmu-A and pmu-Aopen (t-tomshared-keyframes). Price for the one studio card: $0.74 booked ($0.65 at fal's list rate), at most $0.89, cap $1.00; sparkle about $0.05 separately. Prep page: claude/studio/pmu-victory-prep.md.",
    "created": "2026-12-06",
    "changed": "2026-12-10",
    "blocks": [],
@@ -14046,18 +14051,23 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10): prep session at $0.00 for Pick-Me-Up and Victory. Done: sheet reviewed against spec v12.1 and finalized, sparkle entry added, one keyframe brief, prices set. Nothing paid. Pick-Me-Up's old $0.62 estimate was low: the cut-out alone is $0.42 (3.0 s x $0.14); the true studio total is $0.74."
     }
    ],
    "prompt": {
-    "what": "Stages Pick-Me-Up from its approved beat sheet: draft move file, the free animatic and its free fixes, then one priced Tom card for the Tom pilot. Spends nothing.",
+    "what": "After Tom supplies pmu-A and pmu-Aopen and approves the sparkle: checks the pictures free, writes the three studio jobs and one Tom studio card with the price, then checks the clip and cut-out frames after each of his taps, wires the Pick-Me-Up animation for Tom only and runs the free animatic and critique loop. The other eight members keep their give video.",
     "before": [
-     "Nothing to do first."
+     "Upload pmu-A.png, pmu-Aopen.png and vic-A.png to art/raw/keyframes/tom-shared/ on github.com (card t-tomshared-keyframes).",
+     "Open ADMIN > ART LIBRARY > Props > Battle stage > magic sparkle (tom, pick me up), press GENERATE, then APPROVE (card t-pmu-sparkle)."
     ],
-    "model": "Claude Opus 5.5 (row D: staging and timing that Tom judges by taste)",
-    "effort": "medium (one move, steps are written in claude/studio/polish-loop.md section 9)",
-    "text": "Read CLAUDE.md (the section The polish loop and the section A move is a timeline of parts), claude/studio/polish-loop.md (section 9 first), claude/animation-studio.md sections 2 to 8, tools/polish/toms-eye.json, the approved sheet claude/studio/beats/pick_me_up.json and the file data/moves/move-pick-me-up.json, then card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. No two people ever touch in a video: the sparkle is the thing that crosses, drawn by the game. Pilot on Tom only; the other family members keep their give video. Write the draft move file, run the animatic (python3 -I tools/polish/record.py pick_me_up --animatic with the draft spec and the beat sheet) at 951 x 648 only, loop.py facts, a fresh critic on the animatic lines, the smallest free fix, again until they pass or the loop stops. Then add ONE priced Tom card for the Tom pilot with the price first. Pay for nothing yourself. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/animation-studio.md section 5 and 13, with tests)",
+    "effort": "medium (the steps are known and it is one move)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, claude/studio/pmu-victory-prep.md, claude/studio/beats/pick_me_up.json, claude/studio/drafts/pick_me_up.draft.json and card c-pickmeup1 in data/board.json. Your first push is the commit board: start c-pickmeup1. Check pmu-A.png, pmu-Aopen.png and vic-A.png against the grey anchor by claude/animation-studio.md section 6 and polish-loop.md 5a (one literal line per picture, then match to the sheet). Write the three studio jobs (pictures are already supplied, so only the clip anchor to pmu-A at 3.0 s and its Bria matte for Pick-Me-Up) with studiocheck.estimate and one Tom studio card with the price (about $0.66 booked for the clip and matte alone, cap $1.00 for the move). Pay nothing yourself. After Tom's taps check every frame, bake Tom's pick-me-up with reverse and lipsync, run tools/polish/loop.py rounds on the Duo sideways at 951 x 648, and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end",
+   "after": "t-tomshared-keyframes",
    "rescue": {
     "at": "2026-12-06T18:00:58+00:00",
     "n": 1,
@@ -17091,6 +17101,10 @@
     {
      "d": "2026-12-10",
      "t": "Done by the board: the card is being worked on again."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Retired by c-pickmeup1: Tom started a new session on it (12-10), so the stuck card is no longer needed."
     }
    ],
    "created": "2026-12-06",
@@ -22390,6 +22404,71 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-pmu-sparkle",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate the Pick-Me-Up sparkle picture (about $0.05)",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage and find the entry 'Battle stage object: magic sparkle (tom, pick me up)' (stage-tom-sparkle). Press GENERATE, look at the picture, then APPROVE it or REJECT it. It should be one small four-pointed gold and white sparkle, centred on flat grey, no glow haze. This is the picture the game flies from Tom's palm to the fallen family member. Costs about 5 cents on xAI. Nothing else is needed for this card. This unblocks card c-pickmeup1 (Pick-Me-Up).",
+   "blocks": [
+    "c-pickmeup1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "done_when": {
+    "art_approved": [
+     "stage-tom-sparkle"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-tom-sparkle"
+     ],
+     "label": "Open the sparkle in the Art Library"
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "made by c-pickmeup1"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by c-pickmeup1 (build pickmeup1b). No existing painted sparkle fits the move, so one new entry was made."
+    }
+   ],
+   "thread": "rules-status"
+  },
+  {
+   "id": "t-tomshared-keyframes",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Supply Tom's 3 keyframes for Pick-Me-Up and Victory",
+   "next": "Read claude/studio/tom-shared-keyframe-brief.md (it is the one brief for all three pictures). Make three 720 x 1280 PNGs on flat grey #808080, each an edit of art/raw/stage/studio-tom-idle-grey.png: pmu-A.png (hand out, mouth closed), pmu-Aopen.png (same, mouth open) and vic-A.png (arms folded). On github.com open the folder art/raw/keyframes/tom-shared/ in the repo trivituso81/adventures-of-tom, choose Add file, Upload files, drop the three PNGs, press Commit changes. Then tell the chat 'Keyframes are up for Pick-Me-Up and Victory'. Each Claude card then checks the pictures free and shows the price on one studio card for your two taps: Pick-Me-Up $0.74 (at most $0.89, cap $1.00), Victory $0.48 (at most $0.63, cap $0.70). Nothing is paid before your taps. This unblocks card c-pickmeup1 (Pick-Me-Up) and card c-victory-pilot (Victory).",
+   "blocks": [
+    "c-pickmeup1",
+    "c-victory-pilot"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "chat": {
+    "url": "",
+    "opening": "made by c-pickmeup1"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by c-pickmeup1 (build pickmeup1b). Tom (12-10): the three keyframes are supplied by him; claude/studio/tom-shared-keyframe-brief.md is the brief."
+    }
+   ],
+   "thread": "rules-status"
   }
  ],
  "sessions": [

@@ -4,7 +4,7 @@
  "who": "tom",
  "slot": "s1",
  "seconds": 5.0,
- "note": "Written for Tom's direction of 12-06 00:49: each player has a short phrase unique to their personality; the helper's video is a quick 3 second gentle expression with one hand held outward; a sparkle of magic moves from the helper's hand to the fallen player; the fallen player gets up quick. No two people touch (a video is a box around one person), so the sparkle is the thing that crosses, drawn by the game. Pilot on Tom; every other member keeps their current give video until the pilot is approved. Phrases, Tom 12-06 00:56: Tom \"You've got this!\", Deedee \"Rise and shine!\", TNB \"Are you OK?\", Boppy \"You look how I feel.\" Still my drafts, yours to word: Grace 'Get up! We need you!' Rose 'Wakey wakey!' Amy 'Shake it off. Let's go!' Justin 'Back on the job, buddy.' Olivia 'Breaking news: you're up!' Nara a happy woof, no words.",
+ "note": "Written for Tom's direction of 12-06 00:49: each player has a short phrase unique to their personality; the helper's video is a quick 3 second gentle expression with one hand held outward; a sparkle of magic moves from the helper's hand to the fallen player; the fallen player gets up quick. No two people touch (a video is a box around one person), so the sparkle is the thing that crosses, drawn by the game. Pilot on Tom; every other member keeps their current give video until the pilot is approved. Phrases, Tom 12-06 00:56: Tom \"You've got this!\", Deedee \"Rise and shine!\", TNB \"Are you OK?\", Boppy \"You look how I feel.\" Still my drafts, yours to word: Grace 'Get up! We need you!' Rose 'Wakey wakey!' Amy 'Shake it off. Let's go!' Justin 'Back on the job, buddy.' Olivia 'Breaking news: you're up!' Nara a happy woof, no words. PREP 12-10 (c-pickmeup1): zero painted poses and zero code-drawn shapes. The three things on screen are Tom's video, a painted sparkle picture, and the painted heal-cleanse effect already in the Art Library; the green code-drawn glow step is removed from the draft move file. Anchor: art/raw/stage/studio-tom-idle-grey.png only (Tom's one battle look; this move is shared, so it never changes with his Vibe). Keyframes: pmu-A (hand out, mouth closed) and pmu-Aopen (same, mouth open). One bridge: the anchor to pmu-A in 3.0 s, then the game plays that same clip backward to bring the hand down (reuse + reverse, free).",
  "idea": "Tom smiles gently and holds out his hand, a sparkle floats from it to the fallen family member, who pops back up.",
  "beat": {
   "kind": "epic",
@@ -16,16 +16,17 @@
  "line": {
   "text": "You've got this!",
   "whose": "tom",
-  "at": 0.3,
+  "at": 0.6,
   "seconds": 1.2,
   "pose": "head tilted down toward the fallen family member, near hand coming up and then held out palm up",
-  "mouth": "two held pictures of the pose swapped on the syllables of the take, ending closed before the sparkle leaves his hand"
+  "mouth": "two held pictures, pmu-A (closed) and pmu-Aopen (same pose, mouth open), swapped by the game on the syllables of the take, ending closed before the sparkle leaves his hand at 2.0 s",
+  "late_why": "the near hand needs 0.6 s to rise into the held pose the two mouth pictures are cut from; the line starts as the pose arrives"
  },
  "beats": [
   {
    "n": 1,
    "at": 0.0,
-   "to": 1.0,
+   "to": 0.6,
    "name": "Kind look",
    "sees": "From his standing idle pose Tom looks down at the fallen family member beside him and his near hand starts to lift, while his far hand stays relaxed at his side.",
    "face": "brows soft and slightly raised, eyes down on the fallen family member, a gentle smile",
@@ -33,7 +34,7 @@
   },
   {
    "n": 2,
-   "at": 1.0,
+   "at": 0.6,
    "to": 2.0,
    "name": "Hand out",
    "sees": "He holds his near hand out toward the fallen family member, palm up and fingers open, with the far hand still at his side, and says the line.",
@@ -54,9 +55,10 @@
    "at": 3.0,
    "to": 3.9,
    "name": "Up",
-   "sees": "The sparkle lands on the fallen family member in a soft painted burst and a quick flash; under the flash the game swaps their knock-out video for their idle video, and they pop up off the ground with one quick hop. Tom is back in his idle video.",
-   "body": "game",
-   "sound": "a soft chime on the landing"
+   "sees": "The sparkle lands on the fallen family member in a soft painted burst and a quick flash; under the flash the game swaps their knock-out video for their idle video and they pop up off the ground with one quick hop. At the same moment Tom's clip plays backward, so his hand comes down to his idle pose, and he is back in his idle video by 3.9 s.",
+   "body": "clip",
+   "sound": "a soft chime on the landing",
+   "face": "a gentle smile, eyes on the family member getting up, mouth closed"
   },
   {
    "n": 5,
@@ -78,7 +80,8 @@
    "flight": true,
    "where": "starts over Tom's near palm and drifts in a low arc to the chest of the fallen family member",
    "enters": "appears over his palm at 2.0 s, small and glowing",
-   "leaves": "ends in the painted burst on the family member at 3.0 s"
+   "leaves": "ends in the painted burst on the family member at 3.0 s",
+   "art": "Art Library entry stage-tom-sparkle, a painted stage object on flat #808080"
   },
   {
    "name": "heal burst",
@@ -106,16 +109,20 @@
  ],
  "paid": [
   {
-   "what": "one picture of Tom with his near hand held out palm up, a gentle smile, mouth closed, and one with his mouth open",
+   "what": "two pictures of Tom from the grey anchor: pmu-A (near hand out palm up, gentle smile, mouth closed) and pmu-Aopen (mouth open)",
    "est": 0.08
   },
   {
-   "what": "one clip of 3.0 s, standing pose to hand out and back to standing, with its cut-out",
-   "est": 0.5
+   "what": "one 3.0 s clip, anchor to pmu-A (H3 Max, 768P)",
+   "est": 0.24
   },
   {
-   "what": "the sparkle: one painted picture of a small glowing magic sparkle",
-   "est": 0.04
+   "what": "cut-out of that clip (Bria, 3.0 s)",
+   "est": 0.42
+  },
+  {
+   "what": "the sparkle: one painted picture, made in the Art Library (stage-tom-sparkle, Tom presses Generate)",
+   "est": 0.05
   }
  ],
  "status": "approved",

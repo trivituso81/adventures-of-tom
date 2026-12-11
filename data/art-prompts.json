@@ -36015,6 +36015,24 @@
     "bg": "magenta",
     "px": 384
    }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-sparkle",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: magic sparkle (tom, pick me up)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne small magic sparkle: a four-pointed twinkling star of soft gold and warm white, with a bright white centre, long thin points and three tiny gold sparkle dots clustered at its upper right. A hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Painted as solid crisp shapes with clean edges, no glow haze, no halo, no lens flare and no motion trail.\n\nSeen straight on from the front. The whole sparkle is centered and fills about half of the picture, with a wide empty margin on every side. Flat, solid mid-grey background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/sparkle",
+    "kind": "prop",
+    "bg": "flat",
+    "px": 384
+   }
   }
  ]
 }

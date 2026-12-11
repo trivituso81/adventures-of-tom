@@ -4,7 +4,7 @@
  "who": "tom",
  "slot": "victory",
  "seconds": 2.0,
- "note": "Written by victoryswap1 (2026-12-05) for card c-victoryswap. Tom (23:05): \"move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". One clip from the idle anchor to one stance picture; it settles into the stance and holds (the game holds its last picture). Different from this person's old victory video, which becomes their level-up video.",
+ "note": "Written by victoryswap1 (2026-12-05) for card c-victoryswap. Tom (23:05): \"move all the current victory animations into the level up animations, they are better suited for it. then we should just redo all the victory animations to be generic proud stances for each character\". One clip from the idle anchor to one stance picture; it settles into the stance and holds (the game holds its last picture). Different from this person's old victory video, which becomes their level-up video. FINAL 12-10 (c-victory-pilot): Tom approved all nine stances in words on t-victory-stances (12-05, \"Go on all nine\"). Anchor: art/raw/stage/studio-tom-idle-grey.png only. Tom has one battle look, so this one clip serves every fight and every Vibe; it is not remade per Vibe. Zero painted poses and zero code-drawn shapes: the stance is one picture (vic-A) used only as the clip's last frame, never drawn in a fight; the game plays the clip once, holds its last picture, and plays it backward for the level-up lead-in (free). Silent, so no mouth pictures. Capstone banner picture reuses the stance (capvictory1).",
  "idea": "Tom folds his arms and stands tall, calm and pleased with himself.",
  "beat": {
   "kind": "epic",
@@ -38,17 +38,22 @@
  "polish": [],
  "paid": [
   {
-   "what": "one stance picture (an edit of the idle anchor: the proud stance and face)",
+   "what": "one stance picture vic-A (an edit of studio-tom-idle-grey.png: the proud stance and face)",
    "est": 0.04
   },
   {
-   "what": "one clip, idle to stance, 2.0 s",
+   "what": "one clip, anchor to vic-A, 2.0 s (H3 Max, 768P)",
    "est": 0.16
   },
   {
-   "what": "cut-out (matte) of the clip",
+   "what": "cut-out (Bria) of the 2.0 s clip",
    "est": 0.28
   }
  ],
- "status": "draft"
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-05 23:14 (answer logged 2026-12-06T07:14:30Z)",
+  "words": "Go on all nine"
+ }
 }

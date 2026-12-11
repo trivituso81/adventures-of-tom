@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:pick_me_up",
- "rev": 3,
+ "rev": 4,
  "live": {
   "timing": {
    "impactMs": 1750
@@ -11,7 +11,24 @@
    "motion": "give"
   }
  },
- "draft": null,
+ "draft": {
+  "stage": {
+   "objects": {
+    "tom/sparkle": {
+     "name": "magic sparkle",
+     "kind": "prop",
+     "bg": "flat",
+     "size": {
+      "h": 0.2
+     },
+     "entry": "stage-tom-sparkle",
+     "prompt": "tools/art-library/prompts/stage-tom-sparkle-v1.txt",
+     "words": "One small magic sparkle, a four-pointed twinkling star of soft gold and warm white with three tiny gold dots beside it.",
+     "px": 384
+    }
+   }
+  }
+ },
  "finished": null,
  "log": [
   {
@@ -31,6 +48,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-10T19:50:00-08:00",
+   "by": "claude",
+   "what": "c-pickmeup1 prep: the painted sparkle's Art Library entry stage-tom-sparkle (draft only; the live move is unchanged)"
   }
  ]
 }
