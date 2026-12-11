@@ -5862,6 +5862,74 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_sst_reach",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "snip",
+     "clip": "grace_sst_snip",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "close",
+     "clip": "grace_sst_close",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "grace_sst_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_sst_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "grace/sst_snip",
+     "name": "the zigzag snip line",
+     "entry": "stage-grace-sst_snip",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",

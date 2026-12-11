@@ -1,3 +1,6 @@
+## sstmatte1b (2026-12-11): Safety-Scissor Trim signed off and locked
+
+Card c-sstmatte1. Tom (08:33): All good, finish and lock it. No old body clip, Wan job or prompt file existed for this move, so nothing was purged; the Battle Guide map was rebuilt (`node tools/guidegen/build_map.js`). The Ivy take of the line is tracked on the backlog card c-sstvoice, nothing paid. $0.00 added fal spend (ledger $1.51). `spec_test.py` and `battle_guide_test.py` still fail the same way without this change.
 ## rosekf6c (2026-12-11): Rose's Sneaky Nose Boop bridge 2 retried once with Tom's prompt, same faults, stopped
 
 Card c-rosekf6. Tom (12-11 08:34): bridge 1 PASS (trim the static hold frames 11 to 21 at bake), bridge 2 FAIL, GO for one prompt-only retry up to $0.08. Ran `minimax/h3-max/image-to-video` once (768P, seed 1, expansion off, first snb-A, last snb-B) with the opening of the old prompt plus Tom's text. $0.0736, ledger row added (move total $0.2208). Clip `art/raw/clips/snb-bridge2-A-B-t2.mp4`, sheet `claude/studio/snb-bridge2-t2-sheet.jpg`.

@@ -26384,7 +26384,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Built and wired as sstmatte1; waits on t-sstsignoff. After Tom's All good: finish and lock the move (purge the old body clip, its Wan job and prompt for safety_scissor_trim). The Ivy take of 'Just a little off the top!' is a separate priced card, nothing queued.",
+   "next": "Shipped and locked (sstmatte1, then sstmatte1b). Open item: Ivy take of the line, on c-sstvoice (backlog).",
    "prompt": {
     "what": "Matte, bake and wire the Safety-Scissor Trim bridges.",
     "before": [
@@ -26394,7 +26394,7 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/studio/sst-bridges-plan.md and claude/studio/gbf-bridges-plan.md (the pattern: gbf_bake.py, gbf_wire.py). Your first push is the commit board: start c-sstmatte1. Run the Bria video matte on bridges 1, 2, 3 (t2) and 4 and the Bria still matte on sst-A, sst-B, sst-C and sst-Copen at the full 720x1280 frame, book the spend, bake, wire the move with the cut-line prop, test and show a 951x648 recording. Never run fal image generation. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-sstsignoff",
+   "after": "nothing for Tom: c-sstvoice",
    "history": [
     {
      "d": "2026-12-11",
@@ -26411,6 +26411,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as sstmatte1: Safety-Scissor Trim is matted, baked and wired (5.0 s, three snips, new `strip` option)"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "sstmatte1b: Tom signed off (08:33). No old body clip, Wan job or prompt file existed for safety_scissor_trim (nothing baked, no job, guide-prompts has none); Battle Guide map rebuilt; $0.00 more fal spend (ledger $1.51)."
     }
    ],
    "done": "2026-12-11"
@@ -26836,7 +26840,7 @@
    "title": "Safety-Scissor Trim: sign off the wired move?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Open BATTLE LAB > SOLO > Grace and play Safety-Scissor Trim (or the two 951x648 recordings in the chat). You should see the apron Grace pull the scissors out, a pink zigzag cut across the monster on three snips (about 0.8, 1.2 and 1.6 s), the LOST CROWN tag and a glitter burst with the third, 'Just a little off the top!' from 2.3 s with the mouth opening, then she lowers the scissors. Known: the line has no recorded take yet, so the mouth follows estimated syllables (synth speech plays); her other battle videos are still the floral outfit. Claude's card c-sstmatte1 waits on this card.",
@@ -26861,9 +26865,16 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 08:33: All good, finish and lock it."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-11",
+   "answer": "All good: finish and lock it (Recommended)",
+   "note": "Tom 08:33: Close t-sstsignoff on card c-sstmatte1 (build sstmatte1, commit 7cf65b3) as \"All good: finish and lock it\"."
   },
   {
    "id": "t-ovsb3-look",
@@ -27132,6 +27143,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-sstvoice",
+   "tag": "sstvoice",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Safety-Scissor Trim: Ivy take of the line",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "thread": "anim-grace-1",
+   "backlog": {
+    "at": "2026-12-11",
+    "from": "up"
+   },
+   "next": "Open item, parked. The line grace|Just a little off the top! has no recorded take (synth speech plays, mouth follows estimated syllables). When Tom wants it: price one Ivy take, post a Tom voice card with the exact quote, run nothing paid before his tap, then merge the take and sync data/lipsync.js to it.",
+   "prompt": {
+    "what": "Get the Ivy take of Grace's Safety-Scissor Trim line and sync her mouth to it.",
+    "before": [
+     "Tom taps Go on a priced voice card; nothing is paid before that."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and the voiceboard1 section. Your first push is the commit board: start c-sstvoice. Post a Tom voice card for the line grace|Just a little off the top! with the exact quote; run nothing paid. After his take is merged, sync data/lipsync.js windows of grace_sst_held to it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by sstmatte1b from Tom's 08:33 message: tracked on the backlog, no paid voice run queued."
+    }
+   ]
   }
  ],
  "sessions": [
