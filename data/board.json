@@ -26317,7 +26317,7 @@
    "title": "Safety-Scissor Trim: watch the bridge 3 retry",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Watch art/raw/clips/sst-bridge3-B-C-t2.mp4 (sent in chat). Bridges 1, 2 and 4 are your PASS. If bridge 3 is good, Claude's card c-sstmatte1 mattes all four bridges and four stills ($0.2553 quoted), then bakes and wires.",
@@ -26340,14 +26340,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by sstbridge1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 08:03: All good, matte the four bridges and four stills; Bria cap $0.32."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: matte the four bridges and four stills (about $0.26) (Recommended)",
+   "note": "Tom 08:03: Close t-sstbridge3look as \"All good: matte the four bridges and four stills (about $0.26)\" and start c-sstmatte1. Bria cap $0.32."
   },
   {
    "id": "c-sstmatte1",
    "tag": "sstmatte1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Safety-Scissor Trim: matte, bake, wire",
@@ -26370,6 +26377,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by sstbridge1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started 08:03. Tom: Bria matting up to $0.32 ($0.2553 quoted), bake, wire Safety-Scissor Trim into Battle 3, studiomove_test, 951x648 recordings."
     }
    ]
   },
