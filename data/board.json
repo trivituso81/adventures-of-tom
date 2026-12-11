@@ -22339,6 +22339,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped rosekf1a: gbp keyframes prepped free, 4 bridges quoted $0.2944, nothing spent. Blocker: studio-rose-candy-idle-grey.png is not on main or in the zip."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf1a: Rose's Giant Bubble-Gum POP! keyframes prepped and four bridges priced, nothing spent"
     }
    ],
    "chat": {
@@ -27607,8 +27611,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "ea7f9a78bf10baf3403b5ac4a52cbc0cfbf41216",
- "synced_at": "2026-12-11T05:36:52+00:00",
+ "synced": "e78d3b47bea4cf0391ecd2d969f5095fe3fa5f17",
+ "synced_at": "2026-12-11T05:38:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
