@@ -26,3 +26,17 @@ Notes for the next steps:
 - bbp-C's far arm is at shoulder height, not chest height as the brief says. The last frame is the hard rule (clip picture rule 1), so bridge 3's prompt says shoulder height.
 - Erasing the bun from bridge 3 after the release: the bun is pink like her t-shirt, so `bake_clip.py --erase` by colour (lime is the only known colour) would eat the shirt. The bake will instead clear every pixel outside bbp-C's figure outline (dilated a few px) from the release frame on: a new rule in `erase_thing`, free, checked on the sheet.
 - Bridge 2's squash is modest (B's bun is a thin bulge), so the two squeezes read as a press of the palms more than a big squash; the game's prop squash on the monster carries the joke.
+
+## Matte, bake and wiring (gracekf1g, 2026-12-10)
+
+Tom (18:05): "bbp bridges OK. All 4 raw bridges pass QA. Proceed to price and run Bria matting on all 4 bridges (stop and ask only if total Bria spend exceeds $0.65), then bake (clearing the released bun outside Grace's bbp-C outline from frame 16 onward in Bridge 3), wire ... run tests, and record Battle Lab footage for critique."
+
+| Step | Result |
+|---|---|
+| Bria | 4 whole clips, Transparent webm_vp9; fal gives no estimate for this endpoint, booked at $0.14/s: $0.51 (under $0.65). Move total $0.81 ($0.80 in the ledger by its rounding). |
+| Settle frames (outline overlap with the end pose) | bbp1 .998 at 10; bbp2 .998 at 13; bbp3 .994 at 19; bbp4 .991 at 15 (cut at 14) |
+| Bun erase | The bun is a separate piece from frame 15 (her hand opens there); every loose piece wholly outside her bbp-C outline (grown 6 px) is cleared from 15 on: 11,239 px at 15, 876 px at 19; Bria had already left it out of 16 to 18. A 5 px matte speck inside her hair at 15 is kept. On screen frame 15 is 1.60 s. |
+| Mouth | bbp-Copen's mouth pasted onto bbp3 frame 21 (face match .986); the two pictures differ only at the mouth (4.0 percent of the figure). |
+| Eyes | Left as the video made them. eyepaste.py (built on Tom's kc-A boxes) doubled her lashes and missed blinks, also with her own boxes: two misses, stop-loss. Blinks stay at lift 5 to 9, squeeze 6 to 9, fling 13 to 15, lower 5 to 9. |
+| Idle join | Her idle loop runs on the battle clock, so the end joins whatever loop picture is current: worst .859, median .913, best .955. Her keyframe anchor is not the idle video's first picture (her two older moves join at .69). |
+| Bun size | Round 1 at 0.14 of her height was 23 px on screen; round 2 at 0.26 is 44 px. |

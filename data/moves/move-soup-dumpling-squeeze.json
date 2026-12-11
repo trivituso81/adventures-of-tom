@@ -1,17 +1,311 @@
 {
  "v": 1,
  "id": "move:soup_dumpling_squeeze",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "grace_squeeze",
    "motion": "strike"
   },
   "timing": {
-   "impactMs": 1250,
+   "budget": 4.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1900,
    "hitStop": 3
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 4.0,
+   "parts": [
+    {
+     "id": "lift",
+     "clip": "grace_bbp_lift",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.916,
+     "action": "Standing pose to A: the sparkling pink bao-bun squishy comes up from her waist and is cupped at her chest, bangle hand underneath (bridge bbp1, pictures 0 to 10 of 22; the still tail is cut)."
+    },
+    {
+     "id": "squeeze1",
+     "clip": "grace_bbp_squeeze",
+     "budget": 0.267,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.7154,
+     "action": "A to B: both palms press the squishy flat (bridge bbp2, pictures 3 to 13 of 22). First squeeze."
+    },
+    {
+     "id": "squeeze2",
+     "clip": "grace_bbp_squeeze",
+     "budget": 0.267,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.7154,
+     "reverse": true,
+     "action": "B to A: the same clip backward, the squishy puffs back up between her palms."
+    },
+    {
+     "id": "squeeze3",
+     "clip": "grace_bbp_squeeze",
+     "budget": 0.266,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.7218,
+     "action": "A to B again: second squeeze, toothy grin."
+    },
+    {
+     "id": "fling",
+     "clip": "grace_bbp_fling",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.0825,
+     "action": "B to C: the far hand takes the squishy and flings it underhand; the hand opens empty at shoulder height at 1.6 s (picture 15 of 20), where the video's bun is cleared and the game's bun takes over."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_bbp_held",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|So satisfying!",
+      "sec": 1.0,
+      "hold": 1.4,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.12,
+        0.3
+       ],
+       [
+        0.4,
+        0.6
+       ],
+       [
+        0.7,
+        1.05
+       ]
+      ]
+     },
+     "action": "C held, delighted: So satisfying! on the bbp-C / bbp-Copen mouth swap from 1.8 s for 1.0 s (the mouth opens from 0.1 s into this part), ending closed."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_bbp_lower",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.6944,
+     "action": "C to standing: the far arm comes down and she stands (bridge bbp4, pictures 0 to 14 of 22; the still tail is cut)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.9
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "bunhand": [
+      32.1,
+      81.1
+     ]
+    },
+    "objects": {
+     "grace/bbp_bun": {
+      "name": "the sparkling pink bao-bun squishy",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.26,
+       "ar": 1.106
+      },
+      "entry": "stage-grace-bbp_bun",
+      "words": "Tom's bbp-prop-bun.png: a round, plump sparkling pink bao-bun squishy with a pinched top and a small smiley face"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.62,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 1.15,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 1.45,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "bun",
+      "at": 1.6,
+      "do": "fly",
+      "asset": "grace/bbp_bun",
+      "from": "bunhand",
+      "to": "target",
+      "arc": 28,
+      "dur": 0.3
+     },
+     {
+      "at": 1.8,
+      "do": "say",
+      "kind": "soup_dumpling_squeeze"
+     },
+     {
+      "id": "hit",
+      "at": 1.9,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.5,
+      "dur": 0.45
+     },
+     {
+      "at": 1.9,
+      "do": "sfx",
+      "sfx": "splat"
+     },
+     {
+      "at": 1.9,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.84,
+      "sx": 1.08,
+      "dy": 4,
+      "dur": 0.4
+     },
+     {
+      "at": 1.9,
+      "do": "punch",
+      "zoom": 1.05,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.14,
+      "out": 0.3
+     },
+     {
+      "id": "bounce",
+      "at": 1.9,
+      "do": "roll",
+      "asset": "grace/bbp_bun",
+      "front": true,
+      "rest": [
+       0,
+       0
+      ],
+      "to": "target_near",
+      "keys": [
+       {
+        "t": 0,
+        "x": "100%",
+        "y": 46,
+        "rot": 0,
+        "a": 1,
+        "sx": 1.45,
+        "sy": 0.55
+       },
+       {
+        "t": 0.08,
+        "x": "100%",
+        "y": 46,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin",
+        "sx": 1.45,
+        "sy": 0.55
+       },
+       {
+        "t": 0.22,
+        "x": "90%",
+        "y": 78,
+        "rot": -14,
+        "a": 1,
+        "ease": "out",
+        "sx": 0.88,
+        "sy": 1.16
+       },
+       {
+        "t": 0.42,
+        "x": "80%",
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in",
+        "sx": 1.32,
+        "sy": 0.68
+       },
+       {
+        "t": 0.56,
+        "x": "80%",
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out",
+        "sx": 0.92,
+        "sy": 1.12
+       },
+       {
+        "t": 0.7,
+        "x": "80%",
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out",
+        "sx": 1,
+        "sy": 1
+       },
+       {
+        "t": 1.3,
+        "x": "80%",
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "sx": 1,
+        "sy": 1
+       },
+       {
+        "t": 1.6,
+        "x": "80%",
+        "y": 0,
+        "rot": 0,
+        "a": 0,
+        "ease": "in",
+        "sx": 1,
+        "sy": 1
+       }
+      ]
+     },
+     {
+      "at": 2.12,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 2.32,
+      "do": "sfx",
+      "sfx": "bump"
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": null,
@@ -33,6 +327,12 @@
    "at": "2026-12-01T03:10:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect; the body video plays alone"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T02:30:00Z",
+   "by": "claude",
+   "what": "gracekf1c: assembly built from Tom's keyframe bridges bbp1 to bbp4 (lift, two squeezes, fling with the bun released at 1.6 s, C held with So satisfying! from 1.8 s, lower); the bun flies from her hand, squashes on the monster at 1.9 s, bounces off and puffs back to full size"
   }
  ]
 }

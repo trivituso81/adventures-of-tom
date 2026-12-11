@@ -865,6 +865,38 @@
    "what": "bridge nsp3 retry t2 B to C (H3 Max 768P 0.92 s)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T02:06Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.13,
+   "what": "Bria video matte bbp1, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-739b-7a63-8194-f421b92c132e",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:06Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.13,
+   "what": "Bria video matte bbp2, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741c-74b1-9695-85e876ed988c",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:06Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.13,
+   "what": "Bria video matte bbp3, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741e-7e23-a149-394365718887",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:06Z",
+   "move": "soup_dumpling_squeeze",
+   "usd": 0.13,
+   "what": "Bria video matte bbp4, whole clip 0.917 s booked at $0.14/s (listed rate $0.05/s), Transparent webm_vp9, Tom approved 12-10 18:05 (gracekf1c), request 01a262da-741c-7230-a40f-7fd9996f7ad5",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

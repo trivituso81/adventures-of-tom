@@ -21684,7 +21684,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "nsp (NeeDoh Stretch Pass): four bridges are made for Tom's QA (gracekf1f, $0.3680 for the move): use bridge 2 try 1, bridge 3 try 2 (toss, release about 1.76 s), bridge 4 try 1. Bridge 1 missed the same way twice (the NeeDoh falls in from above her head), so it is stopped: Tom supplies one extra keyframe nsp-A0 (Grace standing with both arms bent and both hands behind her waist, no ball visible, same size and spot), then split bridge 1 into idle to A0 and A0 to A, quote it, wait for Go. Bria only after Tom's QA. Files art/raw/clips/nsp-bridge*-t1/t2.mp4, sheet nsp-bridges-final-sheet.jpg.",
+   "next": "bbp (Bao-Bun Squishy Pop) is matted, baked, wired and recorded (gracekf1g; fal total $0.81); recording r2 and the critic packet are in tools/shots/polish/soup_dumpling_squeeze/r2, not scored yet. nsp: nsp (NeeDoh Stretch Pass): four bridges are made for Tom's QA (gracekf1f, $0.3680 for the move): use bridge 2 try 1, bridge 3 try 2 (toss, release about 1.76 s), bridge 4 try 1. Bridge 1 missed the same way twice (the NeeDoh falls in from above her head), so it is stopped: Tom supplies one extra keyframe nsp-A0 (Grace standing with both arms bent and both hands behind her waist, no ball visible, same size and spot), then split bridge 1 into idle to A0 and A0 to A, quote it, wait for Go. Bria only after Tom's QA. Files art/raw/clips/nsp-bridge*-t1/t2.mp4, sheet nsp-bridges-final-sheet.jpg.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -21758,6 +21758,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1f: Grace's NeeDoh Stretch Pass, bridge retries run, bridge 1 stopped"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1g: Tom 18:05 \"bbp bridges OK ... run Bria ... bake ... wire ... run tests, and record Battle Lab footage for critique\". Bria $0.51 (move $0.81, under $2). Baked 5 clips and the bun, wired 4.0 s (hit 1.9 s, line 1.8 s), studiomove_test FAILS: [], recorded r1 and r2 (bun 0.14 to 0.26 of her height)."
     }
    ],
    "chat": {

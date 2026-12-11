@@ -2208,6 +2208,12 @@
    "cmd": "python3 -I tools/movebench/studiomove_test.py strategy_guide_bookmark",
    "group": "g2",
    "minutes": 2
+  },
+  {
+   "id": "movebench_studio_soup_dumpling_squeeze",
+   "cmd": "python3 -I tools/movebench/studiomove_test.py soup_dumpling_squeeze",
+   "group": "g2",
+   "minutes": 2
   }
  ]
 }

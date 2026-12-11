@@ -7,7 +7,7 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RUN ONCE EACH (gracekf1b, 2026-12-10 17:44, Tom: \"Go. Run all 4 bbp bridges\"). Raw MP4s saved in art/raw/clips/; no matte, not wired. Waits for Tom's QA.",
+ "status": "MATTED, BAKED AND WIRED (gracekf1g, 2026-12-10). Tom 18:05: \"bbp bridges OK ... price and run Bria matting on all 4 bridges (stop and ask only if total Bria spend exceeds $0.65), then bake ... wire ... run tests, and record Battle Lab footage for critique\".",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -180,5 +180,41 @@
   "usd": 0.2944,
   "ledger": "4 rows of $0.07 in claude/studio/fal-spend.json (the ledger rounds each row to cents, so it shows $0.28)",
   "billed_on": "0.92 s asked; fal delivered 0.917 s, so no extra"
+ },
+ "bria": {
+  "endpoint": "bria/video/background-removal/v3",
+  "input": "whole clip, Transparent, webm_vp9, no audio, no zoom",
+  "price": "no fal estimate for this endpoint; listed $0.05/s, booked at the $0.14/s of earlier rows: 4 x 0.917 s = $0.51 (ledger rows 4 x $0.13)",
+  "requests": [
+   "01a262da-739b-7a63-8194-f421b92c132e",
+   "01a262da-741c-74b1-9695-85e876ed988c",
+   "01a262da-741e-7e23-a149-394365718887",
+   "01a262da-741c-7230-a40f-7fd9996f7ad5"
+  ],
+  "files": "art/raw/keyframes/grace-squishy-collector/bridges/bbp<n>-<from>-<to>.mp4 and -matte.webm"
+ },
+ "bake": {
+  "script": "tools/clip-bake/bbp_bake.py",
+  "clips": {
+   "grace_bbp_lift": "bbp1 frames 0 to 10",
+   "grace_bbp_squeeze": "bbp2 frames 3 to 13",
+   "grace_bbp_fling": "bbp3 frames 0 to 19, loose bun cleared from frame 15 (the frame her hand opens; Tom said 16, 15 already shows the bun loose)",
+   "grace_bbp_held": "bbp3 frame 21 and bbp-Copen mouth",
+   "grace_bbp_lower": "bbp4 frames 0 to 14"
+  },
+  "bun": "grace/bbp_bun from bbp-prop-bun.png",
+  "eyes": "her own blinks kept: eyepaste doubled her lashes (two misses), PASTE_EYES off"
+ },
+ "wire": {
+  "script": "tools/polish/bbp_wire.py",
+  "move_file": "data/moves/move-soup-dumpling-squeeze.json rev 4",
+  "test": "python3 -I tools/movebench/studiomove_test.py soup_dumpling_squeeze (FAILS: [])",
+  "recording": "tools/shots/polish/soup_dumpling_squeeze/r2 (951x648, big and trio; not kept by git)"
+ },
+ "spent_total": {
+  "usd": 0.81,
+  "bridges": 0.2944,
+  "bria": 0.5136,
+  "ledger_shows": 0.8
  }
 }

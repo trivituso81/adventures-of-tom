@@ -1220,6 +1220,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hdb-bridges.json | { | 2026-12-10 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-10 |
+| studio/nsp-bridges.json | { | 2026-12-10 |
+| studio/nsp-keyframes-prep.md | NeeDoh Stretch Pass keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/pdw-bridges-plan.md | Proofing-Drawer Warmth bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/pdw-bridges.json | { | 2026-12-10 |
 | studio/pdw-keyframes-prep.md | Proofing-Drawer Warmth keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1266,7 +1268,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-10 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-10 |
-| studio/polish/three_tier_showstopper-r1.jpg | ���� JFIF      �� C  | 2026-12-10 |
+| studio/polish/three_tier_showstopper-r6.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/three_tier_showstopper.json | { | 2026-12-10 |
 | studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper | 2026-12-10 |
 | studio/polish/winged_shell_lock_on.json | { | 2026-12-10 |

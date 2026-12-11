@@ -49,6 +49,16 @@ MOVES = {
         'clips': [('tom_ho_in', 23, 958), ('tom_ho_hold', 2, 83), ('tom_ho_slam', 9, 375), ('tom_ho_guard', 2, 83), ('tom_ho_out', 39, 1625)],
         'lip': ['tom_ho_hold', 'tom_ho_guard'], 'end_flash': True,
     },
+    'soup_dumpling_squeeze': {   # gracekf1c: Grace's Bao-Bun Squishy Pop (Squishy Collector Basic, 4.0 s), Tom's keyframe bridges bbp1 to bbp4
+        'file': 'move-soup-dumpling-squeeze.json', 'sec': 4.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('soup_dumpling_squeeze', 'So satisfying!', 1.8),
+        'order': [('lift', 'grace_bbp_lift'), ('squeeze1', 'grace_bbp_squeeze'), ('squeeze2', 'grace_bbp_squeeze'), ('squeeze3', 'grace_bbp_squeeze'), ('fling', 'grace_bbp_fling'), ('talk', 'grace_bbp_held'), ('lower', 'grace_bbp_lower')],
+        'starts': [('bbp lift', 0.0), ('bbp squeeze', 0.5), ('bbp fling', 1.3), ('bbp held', 1.7), ('bbp lower', 3.1)],
+        'hits': [1.9], 'flashes': [], 'stepouts': [], 'fly': [1.6],
+        'seams': [('lift end to the squeeze start', 'grace_bbp_lift', -1, 'grace_bbp_squeeze', 0), ('squeeze end to the fling start', 'grace_bbp_squeeze', -1, 'grace_bbp_fling', 0),
+                  ('fling end to the held', 'grace_bbp_fling', -1, 'grace_bbp_held', 0), ('held to the lower start', 'grace_bbp_held', 0, 'grace_bbp_lower', 0)],
+        'clips': [('grace_bbp_lift', 11, 458), ('grace_bbp_squeeze', 11, 458), ('grace_bbp_fling', 20, 833), ('grace_bbp_held', 2, 83), ('grace_bbp_lower', 15, 625)],
+        'lip': ['grace_bbp_held'], 'idle_loop': True,   # her idle loop runs on the battle clock (bclipLoopFrame), so the join is to whatever loop picture is current: the median over the loop is checked, the worst printed
+    },
     'sheet_pan_bribe': {
         'file': 'move-sheet-pan-bribe.json', 'sec': 5.0, 'line': ('sheet_pan_bribe', "Don\\'t tell the others.", 1.57),
         'order': [('panout', 'tom_spb_panout'), ('launch', 'tom_spb_launch'), ('toss', 'tom_spb_toss'), ('whisper', 'tom_spb_hold'), ('stand', 'tom_spb_stand')],
@@ -69,7 +79,7 @@ MOVES = {
         'lip': ['tom_sg_read', 'tom_sg_this'], 'end_flash': True,
     },
 }
-MV = sys.argv[1] if len(sys.argv) > 1 else 'cartridge_blow'; M = MOVES[MV]
+MV = sys.argv[1] if len(sys.argv) > 1 else 'cartridge_blow'; M = MOVES[MV]; WHO = M.get('who', 'tom')   # gracekf1c: 'who' and 'idle' let a move of another family member use this test
 fails = []
 def check(m, c, extra=''):
     print(('ok   ' if c else 'FAIL ') + m + ('' if c else '  ' + str(extra)[:400]), flush=True)
@@ -89,7 +99,7 @@ with sync_playwright() as pw:
           if(p.lipsync) V=b3cLip(base,p.lipsync,null); else { const cv=b3cCut(base,p.cut||null),rv=p.reverse?b3cRev(cv):cv; V=b3cSpeed(rv,p.speed); }
           out.push({id:p.id,dur:V.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,n:V.n,pps:V.n/(V.dur/1000)}); }
         return out; }""", ID)
-    PIC = pg.evaluate("""(ks)=>{ const o={}; for(const k of ks){ const c=BCLIPS[k]; o[k]={n:c.n,src:c.src,rects:c.rects,w:c.w,h:c.h,k:c.k}; } return o; }""", CL + ['tom_idle'])
+    PIC = pg.evaluate("""(ks)=>{ const o={}; for(const k of ks){ const c=BCLIPS[k]; o[k]={n:c.n,src:c.src,rects:c.rects,w:c.w,h:c.h,k:c.k}; } return o; }""", CL + [M.get('idle', 'tom_idle')])
     br.close(); srv.shutdown()
 t = 0.0
 for p in P:
@@ -134,11 +144,15 @@ for i, p in enumerate(parts):
         start = sum(q['budget'] for q in parts[:i]); end = start + p['budget']
         later = any(q.get('lipsync', {}).get('line') == p['lipsync']['line'] or q.get('talk', {}).get('line') == p['lipsync']['line'] for q in parts[i + 1:])   # or carried on by a later part's mouth-open copy   # a line split over two held poses (the Guide's "this!") is checked on its last part
         if not later: check('S4 the line of %s (%.1f s, %.2f s of it already said) ends by %.2f s' % (p['id'], p['lipsync']['sec'], p['lipsync'].get('skip', 0), end), p['lipsync']['sec'] - p['lipsync'].get('skip', 0) <= p['budget'] + 1e-6)
-        check('S4 the lip sync of %s names one of the move\'s lines' % p['id'], p['lipsync']['line'] in ['tom|' + text.replace("\\'", "'")] + (['tom|' + M['line2'][1].replace("\\'", "'")] if M.get('line2') else []), p['lipsync']['line'])
+        check('S4 the lip sync of %s names one of the move\'s lines' % p['id'], p['lipsync']['line'] in [WHO + '|' + text.replace("\\'", "'")] + ([WHO + '|' + M['line2'][1].replace("\\'", "'")] if M.get('line2') else []), p['lipsync']['line'])
 if M.get('end_flash'):   # the last part ends holding the prop; a white flash at the very end takes it away (rule E58), so the cut to the idle is hidden by design
     check('S5 a white flash covers the cut to the idle (at %.2f s or later)' % (M['sec'] - .1), any(d == 'flash' and b >= M['sec'] - .1 for d, b in SS), SS)
-for lab, a, ia, b, ib in M['seams'] + ([] if M.get('end_flash') else [('the last part to the standing idle', parts[-1]['clip'], -1, 'tom_idle', 0)]):
-    v = iou(mask(pics(a)[ia]), mask(pics(b)[ib])); need = .9 if b == 'tom_idle' else .95
+if M.get('idle_loop') and not M.get('end_flash'):   # gracekf1c: the join to the idle loop at any of its pictures
+    c = PIC[M['idle']]; PIC[M['idle']] = c; last = mask(pics(parts[-1]['clip'])[-1]); vs = sorted(iou(last, mask(x)) for x in pics(M['idle']))
+    med = vs[len(vs) // 2]; print('idle loop join: worst %.3f, median %.3f, best %.3f over %d pictures' % (vs[0], med, vs[-1], len(vs)))
+    check('S5 seam no pop: the last part to the standing idle loop  median overlap %.3f (0.90 or more; worst %.3f)' % (med, vs[0]), med >= .9, (vs[0], med, vs[-1]))
+for lab, a, ia, b, ib in M['seams'] + ([] if M.get('end_flash') or M.get('idle_loop') else [('the last part to the standing idle', parts[-1]['clip'], -1, M.get('idle', 'tom_idle'), 0)]):
+    v = iou(mask(pics(a)[ia]), mask(pics(b)[ib])); need = .9 if b == M.get('idle', 'tom_idle') else .95
     check('S5 seam no pop: %s  overlap %.3f (%.2f or more)' % (lab, v, need), v >= need, v)
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('S6 index.html loads the clips', all(('data/clips/%s.js' % c) in idx for c in CL))
