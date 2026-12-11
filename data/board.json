@@ -23212,6 +23212,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-kfttsx5",
+   "tag": "kfttsx5",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Three-Tier Showstopper Cake, painted gold fireworks, cart and return fixed (spend $0.00)",
+   "next": "Done: Three-Tier Showstopper Cake, painted gold fireworks, cart and return fixed (spend $0.00)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as kfttsx5. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27224,8 +27247,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "5b8ec25350789845c0f6e435352b1cd00eab0321",
- "synced_at": "2026-12-11T02:34:28+00:00",
+ "synced": "39ab31e498e6666fb8009e36b7e672ec4c2aeb4d",
+ "synced_at": "2026-12-11T02:36:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
