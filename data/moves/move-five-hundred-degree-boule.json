@@ -327,7 +327,7 @@
     "passive:caramelized_crust": {
      "nobody": true,
      "name": "Caramelized Crust",
-     "budget": 1.2,
+     "budget": 1.4,
      "timing": {
       "approach": "stay",
       "settle": 0,
@@ -374,7 +374,7 @@
         "do": "pop",
         "asset": "tom/caramelshards",
         "on": "target",
-        "hold": 0.35,
+        "hold": 0.5,
         "grow": [
          0.6,
          1.2

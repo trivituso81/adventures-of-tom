@@ -1145,6 +1145,22 @@
    "what": "bridge bbu3 B to idle, 1.625 s delivered, seed 1, one pass (req 01a2637a-22ed-7a50-932a-47f03ee5a9bd), Tom's go 12-10 21:00",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T05:00Z",
+   "move": "five_hundred_degree_boule",
+   "usd": 0.04,
+   "what": "caramelized sugar-glass shards picture (Caramelized Crust stage object)",
+   "endpoint": "fal-ai/nano-banana",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T05:00Z",
+   "move": "three_tier_showstopper",
+   "usd": 0.04,
+   "what": "golden sparkler starburst picture (Sparklers splash stage object)",
+   "endpoint": "fal-ai/nano-banana",
+   "n": 1
   }
  ]
 }

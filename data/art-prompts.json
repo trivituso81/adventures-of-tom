@@ -36035,8 +36035,19 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-caramelshards-v1.png",
+     "date": "2026-12-10",
+     "from": "v1",
+     "at": 1796965210418,
+     "srv": "stage-tom-caramelshards@20261210T210000",
+     "svc": "fal",
+     "try": 1
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-caramelshards",
    "tab": "Props",
@@ -36053,8 +36064,19 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-sparklerburst-v1.png",
+     "date": "2026-12-10",
+     "from": "v1",
+     "at": 1796965210418,
+     "srv": "stage-tom-sparklerburst@20261210T210000",
+     "svc": "fal",
+     "try": 1
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-sparklerburst",
    "tab": "Props",

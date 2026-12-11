@@ -577,7 +577,7 @@
     "via:sparklers": {
      "nobody": true,
      "name": "Sparklers",
-     "budget": 1.0,
+     "budget": 1.4,
      "timing": {
       "approach": "stay",
       "settle": 0,
@@ -594,10 +594,10 @@
         "do": "pop",
         "asset": "tom/sparklerburst",
         "on": "target",
-        "hold": 1.0,
+        "hold": 1.2,
         "grow": [
-         0.6,
-         1.15
+         0.5,
+         1.2
         ]
        },
        {
@@ -612,7 +612,7 @@
         "kind": "prop",
         "bg": "flatkey",
         "size": {
-         "h": 0.6
+         "h": 1.5
         },
         "words": "a golden birthday sparkler starburst",
         "entry": "stage-tom-sparklerburst",

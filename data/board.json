@@ -22339,6 +22339,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped as tomanswers1: Tom's counters, answers, splash and shards are staged from the move files, no more code ball or give video"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (20:59): finish end to end without the browser Art Library. Build tomanswers2: stage-tom-caramelshards and stage-tom-sparklerburst made on fal (about $0.08, logged in claude/studio/fal-spend.json), baked, approved, script tags added; recaptured at 951 x 648 with the real art, the starburst was too small and short so it is 2.5 times larger and holds 1.2 s, the shard landing holds 0.5 s. spec_test, lasting_test, stage_test and svc-art-bake left alone."
     }
    ],
    "prompt": {
@@ -22874,12 +22878,12 @@
   {
    "id": "t-tomanswers-art",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "fyi": true,
    "title": "Approve Tom's shards and sparkler starburst pictures",
-   "next": "Open ADMIN > ART LIBRARY, open the two entries with the buttons on this card (stage-tom-caramelshards: amber caramelized sugar-glass shards; stage-tom-sparklerburst: a golden birthday sparkler starburst), press Generate on each, then Approve or Reject. Until they are approved the shards and the starburst draw nothing in a fight.",
+   "next": "Done: the amber sugar-glass shards and the golden sparkler starburst were made by Claude on fal, baked and recorded approved. Nothing left for you.",
    "done_when": {
     "art_approved": [
      "stage-tom-caramelshards",
@@ -22899,7 +22903,13 @@
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "thread": "anim-tom-2",
-   "history": []
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (20:59): bypass the browser Art Library while svc-art-bake is broken. Claude made both pictures on fal (nano-banana, about $0.08), baked them and recorded them approved in data/art-prompts.json (build tomanswers2). Closed."
+    }
+   ],
+   "done": "2026-12-10"
   },
   {
    "id": "b-board-tnbbrief",

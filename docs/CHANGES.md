@@ -1,3 +1,6 @@
+## tomanswers2 (2026-12-10): the shards and the sparkler starburst are made, baked and live (Caramelized Crust, Sparklers)
+
+Card c-tomanswers1. Tom (20:59): bypass the browser Art Library while svc-art-bake is broken. `stage-tom-caramelshards` and `stage-tom-sparklerburst` made on fal (`fal-ai/nano-banana`, one picture each, about $0.08, rows in `claude/studio/fal-spend.json`), baked with `bake_stage.py` (flatkey), kept in `art/raw/props/` and recorded approved in `data/art-prompts.json`, script tags added in `index.html`. Filmed at 951 x 648 with the real art: the shards burst at the shield's owner, arc to the monster and land; the starburst was small and brief, so it is now `h` 1.5 and holds 1.2 s, and the landing pop holds 0.5 s (budgets 1.4 and 1.4). Beat sheets updated.
 ## gracekf1y (2026-12-10): fixed the spend ledger that gracekf1x shipped with merge markers in it
 
 `claude/studio/fal-spend.json` was committed in gracekf1x with unresolved merge markers from a stash pop, so `spend.py` could not read it. Resolved by keeping every row from both sides (the two rows another session added and the three bbu bridge rows: $0.07, $0.07, $0.13). The ledger parses again and reports the move at $0.27. Nothing was spent.

@@ -231,7 +231,7 @@
       "name": "Sparklers",
       "when": "A Sparklers splash lands on a monster after a hit: a golden birthday sparkler starburst pops on it.",
       "status": "draft",
-      "seconds": 1.0,
+      "seconds": 1.2,
       "note": "New picture: one painted golden sparkler starburst on flat #808080 (Art Library entry stage-tom-sparklerburst). The splash does not reuse sizzle-wave. Until it is approved nothing is drawn.",
       "beats": [
         {
@@ -246,7 +246,7 @@
         {
           "n": 2,
           "at": 0.5,
-          "to": 1.0,
+          "to": 1.2,
           "name": "Fade",
           "sees": "The sparks fade out over the monster and the starburst is gone.",
           "body": "game"
@@ -256,10 +256,10 @@
         {
           "name": "the sparkler starburst",
           "made": "picture",
-          "h": 0.6,
+          "h": 1.5,
           "layer": "front",
           "from": 0.0,
-          "to": 1.0,
+          "to": 1.2,
           "where": "on the monster, clear of the damage number",
           "enters": "pops and grows a little",
           "leaves": "fades out as the sparks die"

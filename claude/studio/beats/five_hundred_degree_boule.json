@@ -195,7 +195,7 @@
       "name": "Caramelized Crust",
       "when": "A baker shield of Tom's breaks or runs out while the Caramelized Crust Quirk is on: sugar-glass shards burst from the shield and fly onto a random monster.",
       "status": "draft",
-      "seconds": 1.2,
+      "seconds": 1.4,
       "note": "New picture: one painted burst of amber sugar-glass shards on flat #808080 (Art Library entry stage-tom-caramelshards). Until it is approved nothing is drawn.",
       "beats": [
         {
@@ -218,7 +218,7 @@
         {
           "n": 3,
           "at": 0.8,
-          "to": 1.2,
+          "to": 1.4,
           "name": "Crunch",
           "sees": "They burst against the monster with a small jolt and the number.",
           "body": "game",
@@ -232,7 +232,7 @@
           "h": 0.45,
           "layer": "front",
           "from": 0.0,
-          "to": 1.15,
+          "to": 1.3,
           "where": "at the one whose shield broke, then on the monster",
           "enters": "burst out, then fly",
           "leaves": "burst apart on the monster and fade"
