@@ -206,7 +206,7 @@ Victory videos (redone, Tom 12-05 23:05: the old victory videos become the level
 | Who | Stance | Length | State |
 |---|---|---|---|
 | Tom | Arms Folded | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; the pilot (c-victory-pilot) |
-| Grace | Hands on Hips | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
+| Grace | Hands on Hips | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; grey anchor made 12-10 (gracebrief1): art/raw/stage/studio-grace-idle-grey.png |
 | Rose | Puffed Up | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
 | Deedee | Proud Mom | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
 | Boppy | Thumbs in Pockets | 2.0 | sheet written 12-05 (victoryswap1), waits for Tom's Go on t-victory-stances; no grey anchor yet |
@@ -223,7 +223,7 @@ Left over from before this process, so the thread is not lost:
 |---|---|---|
 | Rose | Her 12 moves, built 12-01 and 12-02 from Tom's own clips | In the game. Whether they are remade on the new hero is Tom's call when her turn comes. |
 | Rose | Backup-Lamby Bait & Switch, first turn (the lob), and the pictures of Backup Lamby sitting and the sound rings | Still the old video and a stand-in. Was card c-prankster2. |
-| Grace | Eleven moves that only have a filler prompt | Not made. Was card c-gracestage. Made by this process on her turn. |
+| Grace | All 18 moves of her three Vibes | Keyframe brief written 12-10 (gracebrief1): claude/studio/grace-keyframe-brief.md, anchor art/raw/stage/studio-grace-idle-grey.png (feet row 1095, feet x-centre 369.5). Tom makes the keyframes on t-keyframes-grace; c-gracekf1 preps and prices each move. Was card c-gracestage. |
 | Grace, TNB | Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl: a thing leaves the hand inside the old video | Remade by this process, not patched. Was card c-throwstage2. |
 
 ## 9. What is fact, and what is not known yet

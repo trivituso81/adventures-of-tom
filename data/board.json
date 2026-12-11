@@ -27864,7 +27864,7 @@
         "url": "",
         "opening": "\"Create a complete Markdown file named `Grace keyframe brief.md` for Grace's remaining battle Vibe move sets\""
       },
-      "next": "Write claude/studio/grace-keyframe-brief.md (all 18 of Grace's moves in Squishy Collector, Craft Artist and Stage Performer: keyframes, bridges, props, staging, delivery) and make her grey anchor art/raw/stage/studio-grace-idle-grey.png from frame 0 of her battle idle video. Free, nothing spent.",
+      "next": "Shipped gracebrief1: claude/studio/grace-keyframe-brief.md (18 moves, 66 keyframes, 18 prop pictures, 64 bridges) and art/raw/stage/studio-grace-idle-grey.png (frame 0 of her battle idle video on #808080; feet row 1095, top 344, 752 px tall, feet x-centre 369.5). Nothing spent. Tom makes the keyframes on t-keyframes-grace.",
       "prompt": {
         "what": "Writes Grace's keyframe brief and makes her grey anchor picture. Spends nothing.",
         "before": [
@@ -27878,6 +27878,62 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:53, in chat): asked for a complete Markdown brief named Grace keyframe brief.md for Grace's remaining battle Vibe move sets, modeled on the Gamer Geek and Star Baker brief, so Gemini can make every keyframe and prop one move at a time, plus Grace's base standing anchor on #808080 to attach to Gemini. No session link in context."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Shipped gracebrief1: brief and anchor on main; decided no Vibe outfits for Grace (every move starts and ends on her battle idle video); near-hand marker is her three gold bangles. New cards t-keyframes-grace and c-gracekf1."
+        }
+      ],
+      "after": "t-keyframes-grace"
+    },
+    {
+      "id": "t-keyframes-grace",
+      "lane": "tom",
+      "col": "up",
+      "theme": "Battle Animations",
+      "ask": "setup",
+      "thread": "anim-grace-1",
+      "title": "Make Grace's keyframes, one move at a time",
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "blocks": [
+        "c-gracekf1"
+      ],
+      "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/grace-keyframe-brief.md (the file Grace keyframe brief.md), attaching Grace's anchor art/raw/stage/studio-grace-idle-grey.png. Zip that move's approved pictures and attach the zip in a Claude chat with: Keyframes for <move code> attached. Start with Bao-Bun Squishy Pop (bbp). That starts c-gracekf1.",
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Made by gracebrief1: the brief and the anchor are on main."
+        }
+      ]
+    },
+    {
+      "id": "c-gracekf1",
+      "tag": "gracekf1",
+      "lane": "claude",
+      "col": "wait",
+      "waiting_on": "tom",
+      "theme": "Battle Animations",
+      "night": false,
+      "title": "Grace: prep her keyframes, quote and make the bridges",
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "blocks": [],
+      "thread": "anim-grace-1",
+      "next": "Waits on t-keyframes-grace (Tom's zip of one move's keyframes). Then: prep the zip free (resize to 720 x 1280, snap the grey, auto-shift up to 6 px to the anchor, mouth-only composite of each open picture, piccheck), commit to the Vibe's folder, write the move's bridges JSON and plan with the price, and wait for Tom's OK before any fal spend.",
+      "prompt": {
+        "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
+        "before": [
+          "Attach the zip of that move's keyframes and props (named as in the brief) to the chat."
+        ],
+        "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in the Star Baker prep scripts, checks catch mistakes)",
+        "effort": "medium (the steps are known)",
+        "text": "Keyframes for one of Grace's moves are attached as a zip (card c-gracekf1, brief claude/studio/grace-keyframe-brief.md, anchor art/raw/stage/studio-grace-idle-grey.png: feet row 1095, feet x-centre 369.5). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/ptb-keyframes-prep.md with tools/polish/ptb_prep.py (the pattern to copy for a grace prep script). Your first push is the commit board: start c-gracekf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for wide, one-foot and upside-down poses; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-grace-idle-grey.png --feet 1095 on each figure, look at the set, commit to the Vibe's folder in the brief, and write claude/studio/ with a keyframes-prep record named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update the ledger rows for Grace in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (gracekf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+      },
+      "history": [
+        {
+          "d": "2026-12-10",
+          "t": "Made by gracebrief1; waits on Tom's first zip (t-keyframes-grace)."
         }
       ]
     }

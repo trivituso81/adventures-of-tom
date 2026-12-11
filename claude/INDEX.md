@@ -1213,6 +1213,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-10 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-10 |
 | studio/fal-spend.json | { | 2026-12-10 |
+| studio/grace-keyframe-brief.md | Grace keyframe brief |  |
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-10 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1280,7 +1281,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-10 |
-| studio/tts-bridges-contact.png | �PNG |  |
+| studio/tts-bridges-contact.png | �PNG | 2026-12-10 |
 | studio/tts-bridges-plan.md | Three-Tier Showstopper Cake bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfttsx2); no matte ye | 2026-12-10 |
 | studio/tts-bridges.json | { | 2026-12-10 |
 | studio/tts-keyframes-prep.md | Three-Tier Showstopper Cake keyframes: prep record (2026-12-10) | 2026-12-10 |

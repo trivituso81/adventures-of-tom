@@ -1,3 +1,12 @@
+## gracebrief1 (2026-12-10): Grace's keyframe brief for all 18 battle moves, and her grey anchor picture
+
+Card c-gracebrief1; new Tom card t-keyframes-grace, new Claude card c-gracekf1. Tom (12-10 16:53): a complete brief, modeled on the Gamer Geek and Star Baker brief, so Gemini can make every Grace keyframe and prop one move at a time, plus her base standing anchor on #808080. No game file changed, so the full test was not needed. Nothing spent.
+
+- `claude/studio/grace-keyframe-brief.md` (the file Tom has as Grace keyframe brief.md): character lock, per-Vibe outfit locks, keyframe rules, staging constraints from the real fight, delivery by zip in chat (resize, grey snap, auto-shift of at most 6 px, mouth-only composite, piccheck, one H3 Max pass per bridge, quote before spend), the master move table and all 18 moves (66 keyframes, 18 prop pictures, 64 paid bridges, about $16 with cut-outs). Lines are drafts until Tom approves them.
+- `art/raw/stage/studio-grace-idle-grey.png`: frame 0 of her battle idle video (`art/raw/clips/own-grace-idle-t1.mp4`) keyed from magenta onto flat #808080 with edge unmixing and colour bleed (no pink fringe), nothing moved or scaled, so it lies on her idle exactly. Feet row 1095, top 344, 752 px tall, feet x-centre 369.5, figure x-centre 357. `piccheck` PASS. Made by `tools/clip-bake/grace_anchor.py` (reproduces the file byte for byte).
+- Decisions (mine): no Vibe outfits for Grace (a Vibe outfit would change her clothes on screen at both ends of every move, the open problem of Star Baker's apron); her near-hand marker is the three thin gold bangles she already wears (the bangle hand); every prop comes out from behind her back (her outfit has no pockets).
+- Ledger rows for Grace in `claude/animation-studio.md` section 8 updated.
+
 ## pdwfix2 (2026-12-10): Proofing-Drawer Warmth: solid cabinet, drawer fades in place, free
 
 Cards c-polishloop7 and t-pdwwatch (held). Tom (12-10 17:03): "Fix these final two local defects ... still $0.00 spend."
