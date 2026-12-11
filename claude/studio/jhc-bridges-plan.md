@@ -92,3 +92,18 @@ Tom's Go on t-jhcmid-go (10:32). Head check first: face area (skin blob, neck an
 | 1b A to B | Clean. Turns over, handstand by frame 9, then a long hold of the V (frames 12 to 22). |
 | 2a B to B2 | **Possible fail:** legs open into a flat split past both frame edges at frames 11 to 13 (feet cut off); near arm crosses the legs and the hand touches the ankle at frame 17. Face stays clear. |
 | 2b B2 to C | Clean. Two legs throughout, crouch then spring up, jazz hands from frame 16, ends on jhc-C. Eyes shut frames 5 to 16. |
+
+## Revised jhc-B2 and re-quote of 2a and 2b (12-11 10:57)
+
+Tom's QA of the midpoint run (10:41): 1a, 1b, 3 PASS and kept; 2a FAIL (flat split clips both feet off both frame edges 0.3 to 0.6 s, wrong arm lifts so the bangles vanish 0.5 to 0.7 s, hand crosses the ankle at 0.7 s, arms swap at 0.8 s); 2b FAIL (trailing leg vanishes at 0.1 s and fuses onto the raised bare arm, then a squat with eyes closed to 0.6 s). He supplied a revised `jhc-B2.png`: head on the right facing open, three-bangle hand planted at the lower right, bare hand reaching down just above the floor, both legs on the far side in a compact open V clear of both arms. Compare: `jhc-B2-old-vs-new.jpg`.
+
+Prep (free): `tools/polish/jhc_mid_prep.py` with the same 0.9869 scale; background snapped (790,297 px, no enclosed pockets), shift 13 px so the planted palm is row 1095, figure x 53 to 690 (margins 53 left, 29 right). piccheck PASS (feet row 1094). jhc-A.png re-run from the same source came out byte-identical; the other keyframes and bridges 1a, 1b, 3 were not touched. Sheet: `jhc-keyframes-sheet.jpg`.
+
+| Bridge | From, to | Motion (physical words, no left or right, no feelings) |
+| --- | --- | --- |
+| 2a | jhc-B to new jhc-B2 | From the upside-down V, both hands stay on the floor and both legs rotate down sideways together in a compact open V, the legs staying close to the body and clear of both arms, the body turning a quarter turn sideways. |
+| 2b | new jhc-B2 to jhc-C | The planted hand pushes off the floor, the trailing foot lands beside the leading foot, the torso rises upright, and both hands lift to shoulder height with fingers spread, ending standing. The legs stay clear of both arms and both feet stay well inside the frame. |
+
+Changes against the failed prompts: 2a now says both hands stay on the floor, both legs rotate together in a compact open V, close to the body and clear of both arms (the failed one said one foot lands and one arm lifts, which invited the split and the arm swap). 2b keeps its wording and adds that the legs stay clear of both arms and both feet stay well inside the frame. Both: minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, first and last frame locked, 0.92 s. Exact quote $0.1472 ($0.0736 each, list); worst case $0.2592. Spent so far on this move $0.49; $0.64 if both run. Nothing is run until Tom's Go.
+
+Risk: the first pass of 2a went wrong in the middle of the swing where no picture pins the legs; a closer end picture helps but a prompt cannot force the path, so 2a can still fail. Fail count on 2a and 2b: one each so far.

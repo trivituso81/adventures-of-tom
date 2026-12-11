@@ -7,7 +7,7 @@
   "slot": "basic",
   "length_s": 4.0,
   "endpoint": "minimax/h3-max/image-to-video",
-  "status": "Midpoint route: bridges 1a, 1b, 2a, 2b made once each on Tom's Go (12-11 10:32), seed 1, $0.2944 list. Raw only: no matte, no bake, no wiring. Bridge 3 t1 unchanged (PASS). Waits on Tom's QA (t-jhcmid-qa).",
+  "status": "Revised jhc-B2.png (Tom's, 10:57) replaces the first one. Bridges 1a, 1b, 3 PASS and kept. 2a and 2b FAILED QA with the first B2 and are re-quoted: $0.1472 exact for the two, $0.00 spent, waits on Tom's Go (t-jhcb2-go).",
   "blockers": [],
   "warnings": [
     "Bridge 1 is a real cartwheel: the model must plant both hands and swing the legs up into the V while staying side-on. If it rotates the wrong way, turns her to face the camera, drops a hand off the floor or adds a limb, stop and report, no second seed on my own.",
@@ -51,7 +51,7 @@
     "Copen": "art/raw/keyframes/grace-stage-performer/jhc-Copen.png",
     "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
     "A": "art/raw/keyframes/grace-stage-performer/jhc-A.png",
-    "B2": "art/raw/keyframes/grace-stage-performer/jhc-B2.png"
+    "B2": "art/raw/keyframes/grace-stage-performer/jhc-B2.png (revised 12-11 10:57)"
   },
   "timeline": [
     {
@@ -195,7 +195,7 @@
       "seed": 1,
       "request_id": "01a26662-3528-76d3-b74d-c95aea570e89",
       "status": "made once",
-      "tom_qa": "waiting",
+      "tom_qa": "PASS (keep as is)",
       "url": "https://v3b.fal.media/files/b/0ab6069c/i_MKRC54qHznoCJW52Ez9_minimax-h3.mp4",
       "claude_look": "22 frames. Frames 1 to 6 she turns side-on and crouches; 7 to 14 eyes shut, head tipped down, hair streams flat (a little smear of hair at frames 12 to 14), one hand reaches the floor; 15 onward she matches jhc-A and the far leg rises slowly into the scissor, ending on jhc-A. No fused limb, no extra limb seen. Eyes shut frames 7 to 14 (not asked)."
     },
@@ -209,7 +209,7 @@
       "seed": 1,
       "request_id": "01a26662-34f0-76b1-b0c7-f2338c504e3e",
       "status": "made once",
-      "tom_qa": "waiting",
+      "tom_qa": "PASS (keep as is)",
       "url": "https://v3b.fal.media/files/b/0ab6069c/JAgTBH_P_WrpK5z8YtfpX_minimax-h3.mp4",
       "claude_look": "22 frames. Clean. Frames 1 to 8 she turns over through the sideways wheel, handstand by frame 9, then holds the inverted V frames 12 to 22 (half the clip is a hold). Face stays readable, no smear, no fused limb. Ends on jhc-B."
     },
@@ -218,28 +218,40 @@
       "name": "bridge jhc2a jhc-B to jhc-B2 (sideways wheel exit)",
       "first": "art/raw/keyframes/grace-stage-performer/jhc-B.png",
       "last": "art/raw/keyframes/grace-stage-performer/jhc-B2.png",
-      "out": "art/raw/clips/jhc-bridge2a-B-B2-t1.mp4",
-      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. From the upside-down V, both legs rotate down sideways so one foot lands flat on the floor while one hand stays planted flat and the other arm lifts up, torso sideways, a quarter turn of a sideways cartwheel.",
+      "out": "art/raw/clips/jhc-bridge2a-B-B2-t2.mp4",
+      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. From the upside-down V, both hands stay on the floor and both legs rotate down sideways together in a compact open V, the legs staying close to the body and clear of both arms, the body turning a quarter turn sideways.",
       "seed": 1,
-      "request_id": "01a26662-352c-75d1-bcd1-dfde48f8005f",
-      "status": "made once",
-      "tom_qa": "waiting",
-      "url": "https://v3b.fal.media/files/b/0ab6069c/A4mQlDi9oB4wG090zHqZx_minimax-h3.mp4",
-      "claude_look": "22 frames. Possible fail: frames 6 to 14 the legs open into a flat horizontal split that runs past both frame edges (feet cut off at frames 11 to 13). Frames 16 to 18 the near arm sweeps across the legs and in frame 17 the hand touches the ankle (possible fuse). Face stays clear. Frames 19 to 22 she comes down to jhc-B2 and frame 22 is close to it."
+      "request_id": null,
+      "status": "re-quoted, not run",
+      "tom_qa": "not made",
+      "url": null,
+      "claude_look": null,
+      "prior_try": {
+        "request_id": "01a26662-352c-75d1-bcd1-dfde48f8005f",
+        "url": "https://v3b.fal.media/files/b/0ab6069c/A4mQlDi9oB4wG090zHqZx_minimax-h3.mp4",
+        "tom_qa": "FAIL: flat split clips both feet off both frame edges 0.3 to 0.6 s, wrong arm lifts (bangles vanish 0.5 to 0.7 s), hand crosses ankle 0.7 s, arms swap at 0.8 s",
+        "file": "art/raw/clips/jhc-bridge2a-B-B2-t1.mp4"
+      }
     },
     {
       "id": "jhc2b",
       "name": "bridge jhc2b jhc-B2 to jhc-C (spring upright, jazz hands)",
       "first": "art/raw/keyframes/grace-stage-performer/jhc-B2.png",
       "last": "art/raw/keyframes/grace-stage-performer/jhc-C.png",
-      "out": "art/raw/clips/jhc-bridge2b-B2-C-t1.mp4",
-      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The planted hand pushes off the floor, the trailing foot lands beside the leading foot, the torso rises upright, and both hands lift to shoulder height with fingers spread, ending standing.",
+      "out": "art/raw/clips/jhc-bridge2b-B2-C-t2.mp4",
+      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The planted hand pushes off the floor, the trailing foot lands beside the leading foot, the torso rises upright, and both hands lift to shoulder height with fingers spread, ending standing. The legs stay clear of both arms and both feet stay well inside the frame.",
       "seed": 1,
-      "request_id": "01a26662-34f0-7450-b915-4ab71717e101",
-      "status": "made once",
-      "tom_qa": "waiting",
-      "url": "https://v3b.fal.media/files/b/0ab6069c/mGGboPntb2itvcRdCmqMO_minimax-h3.mp4",
-      "claude_look": "22 frames. Clean. Frames 1 to 6 she plants the foot and hand, frames 7 to 12 deep crouch then rise, hands to shoulder height from frame 16, ends on jhc-C from frame 17. Two legs throughout (zoom frame 6). Eyes shut frames 5 to 16 (not asked)."
+      "request_id": null,
+      "status": "re-quoted, not run",
+      "tom_qa": "not made",
+      "url": null,
+      "claude_look": null,
+      "prior_try": {
+        "request_id": "01a26662-34f0-7450-b915-4ab71717e101",
+        "url": "https://v3b.fal.media/files/b/0ab6069c/mGGboPntb2itvcRdCmqMO_minimax-h3.mp4",
+        "tom_qa": "FAIL: at 0.1 s trailing leg vanishes and fuses onto the raised bare arm, then squat with eyes closed to 0.6 s",
+        "file": "art/raw/clips/jhc-bridge2b-B2-C-t1.mp4"
+      }
     }
   ],
   "replacement_price": {
@@ -249,5 +261,19 @@
     "worst_case_usd": 0.5184,
     "worst_case_basis": "if billed at delivered length up to 1.62 s ($0.1296 each)",
     "settings": "768P, seed 1, prompt_expansion_mode disabled, first and last frame locked, 0.92 s (model minimum)"
+  },
+  "requote": {
+    "bridges": [
+      "jhc2a",
+      "jhc2b"
+    ],
+    "per_bridge_usd": 0.0736,
+    "total_usd": 0.1472,
+    "basis": "fal estimate_cost 2026-12-11, minimax/h3-max/image-to-video, 2 requests, exact, 0.92 s x $0.08 each, list price",
+    "worst_case_usd": 0.2592,
+    "worst_case_basis": "if billed at up to 1.62 s each ($0.1296)",
+    "settings": "768P, seed 1, prompt_expansion_mode disabled, first and last frame locked, 0.92 s",
+    "spent_so_far_usd": 0.49,
+    "total_if_run_usd": 0.64
   }
 }

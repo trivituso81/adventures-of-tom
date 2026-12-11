@@ -1,3 +1,7 @@
+## jhcb2fix (2026-12-11): Grace's Jazz-Hands Cartwheel revised jhc-B2 prepared, bridges 2a and 2b re-quoted $0.1472, nothing spent
+
+Tom's revised jhc-B2.png resized, background snapped, same 0.9869 scale, planted palm on row 1095, piccheck PASS; keyframe sheet rebuilt; bridge plan and json carry the new 2a and 2b prompts. Bridges 1a, 1b, 3 and the other keyframes untouched. Docs, art and board only: full game test skipped under the 11-28 rule.
+
 ## rosekf12a (2026-12-11): Rose's Backup-Lamby Snuggle Tuck keyframes and props prepped, three bridges quoted at $0.2208, nothing spent
 
 Card c-rosekf12. Tom's five Gemini files (pink bunny hoodie) identified, resized to 720x1280 on #808080, bst-A and bst-B aligned to studio-rose-cozy-idle-grey (dy -1 each, feet row 1097), bst-Aopen composited mouth and jaw only (every other pixel identical to bst-A; Rose's beauty mark kept), piccheck PASS on all three Rose frames. The blanket and the sitting Backup Lamby (the prop Bait & Switch was waiting for) are resized and snapped only. Bridges file and the fal quote ($0.2208 for three, exact) are written; no fal or Bria run, $0.00 spent, waits on Tom's GO (t-bst-bridges-go). Files: tools/polish/bst_prep.py, art/raw/keyframes/rose-lamby-lover/, claude/studio/bst-keyframes-prep.md, bst-bridges.json. Docs, art and board only: full game test skipped under the 11-28 rule.
