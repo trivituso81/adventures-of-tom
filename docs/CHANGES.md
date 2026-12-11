@@ -1,3 +1,7 @@
+## board-fselock (2026-12-11): Grace's Five-Six-Seven-Eight! locked (Finished at rev 5)
+
+Card t-fselock. Tom (11:43): "Lock it." The fsekf4 recording passed the burst, stand-off and EIGHT mouth fixes; the critic's notes (silent capture and the $0 ElevenLabs deferral, the clap count-in pace, the Vibe-wide pink-tee run clip swap) are non-blocking. `data/moves/move-five-six-seven-eight.json` `finished` is {rev 5, build fsekf4} and its row in `data/moves/index.json` is Finished; the animation-studio ledger row says LOCKED. Nothing in the game changed (data/move-specs.js is byte for byte the same). Total fse spend $0.40, $0 this push.
+
 ## jhckf4 (2026-12-11): Jazz-Hands Cartwheel free fixes: the Airborne pill follows Grace to the monster, big monsters stand her 30 px further out, $0.00
 
 Tom (11:34, answering t-jhcsignoff): the bridges, trim, burst and lip-sync look clean; "AIRBORNE status pill spawns over empty grass at Grace's home party slot ... Anchor the AIRBORNE popup to the actual live recipient position" and "Nudge Grace's melee stop X slightly to the right (about 25 to 35 px further from big monsters)". Engine: `coUnit` (engine/b3-book.js) puts a party member's pill, number and stamp over where a member who ran to the monster stands now (`B3G.at`), not the home slot. Move file: `timing.reachTall {minH 100, px -30}` (tools/polish/jhc_wire.py, a negative px stands the mover further out; monsters under 100 px tall are unchanged). No fal or Bria spend. Verification recording: tools/shots/polish/jazz_hands_cartwheel/r2.

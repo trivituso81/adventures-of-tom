@@ -30754,7 +30754,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Both fixes made (burst at her slipper, 20 px stand-off, open-mouth kick clip so EIGHT opens at 1.95 s); critic round 1 FIX (lowest 0 for the unrecorded line, 3 and 6 and 12 low). Waits on Tom's decision t-fselock.",
+   "next": "Shipped as fsekf4 and locked by Tom (t-fselock, 12-11 11:43). Nothing left on this card.",
    "prompt": {
     "what": "Closes Grace's Five-Six-Seven-Eight! (fse) after Tom's look at it in Battle 3.",
     "before": [
@@ -30785,6 +30785,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as fsekf4: Grace's Five-Six-Seven-Eight! burst moved to her slipper, EIGHT opens at 1.95 s, stand-off 20 px back, critic round 1"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Locked by Tom (t-fselock): Tom (12-11 11:43): Lock it. The fsekf4 951x648 recording passed all three fixes (burst on her kicked slipper, 20 px tall-monster stand-off, EIGHT opens on kick launch). Critic notes accepted as non-blocking: silent capture and the $0 ElevenLabs deferral, the brief-mandated clap count-in pace, and the Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is built. Total fse spend stays $0.40 ($0 in fsekf4). fse is Finished at rev 5, build fsekf4."
     }
    ],
    "done": "2026-12-11"
@@ -31753,7 +31757,7 @@
    "title": "Five-Six-Seven-Eight!: lock it, or what to fix next?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "created": "2026-12-11",
@@ -31775,8 +31779,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by fsekf4 (card c-fsekf4)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 11:43): Lock it. The fsekf4 951x648 recording passed all three fixes (burst on her kicked slipper, 20 px tall-monster stand-off, EIGHT opens on kick launch). Critic notes accepted as non-blocking: silent capture and the $0 ElevenLabs deferral, the brief-mandated clap count-in pace, and the Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is built. Total fse spend stays $0.40 ($0 in fsekf4)."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Lock it as it is (Recommended)",
+   "note": "Lock it. Critic notes non-blocking: silent capture / $0 ElevenLabs deferral, brief-mandated clap count-in pace, Vibe-wide pink-tee run-clip swap until the shared Stage Performer idle and run clip is built."
   },
   {
    "id": "c-basswap1",

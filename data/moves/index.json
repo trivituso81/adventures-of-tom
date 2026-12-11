@@ -48,7 +48,7 @@
  "move:bedazzle_gun_glue_trap":{"status":"novideo","slug":"move-bedazzle-gun-glue-trap","owner":"grace","rev":2},
  "answer:bedazzle_gun_glue_trap":{"status":"novideo","slug":"answer-bedazzle-gun-glue-trap","owner":"grace","rev":0},
  "move:masterpiece_portrait_makeover":{"status":"novideo","slug":"move-masterpiece-portrait-makeover","owner":"grace","rev":2},
- "move:five_six_seven_eight":{"status":"todo","slug":"move-five-six-seven-eight","owner":"grace","rev":5},
+ "move:five_six_seven_eight":{"status":"finished","slug":"move-five-six-seven-eight","owner":"grace","rev":5,"finished":{"rev":5,"at":"2026-12-11T11:43:00-08:00","build":"fsekf4"}},
  "move:jazz_hands_cartwheel":{"status":"novideo","slug":"move-jazz-hands-cartwheel","owner":"grace","rev":2},
  "move:good_scrunchie_pirouette":{"status":"novideo","slug":"move-good-scrunchie-pirouette","owner":"grace","rev":2},
  "move:grand_jete_spotlight_finale":{"status":"novideo","slug":"move-grand-jete-spotlight-finale","owner":"grace","rev":2},
