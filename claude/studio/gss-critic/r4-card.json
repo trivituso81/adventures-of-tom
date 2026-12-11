@@ -1,0 +1,253 @@
+{
+ "bar": 7,
+ "saw": "A banner announces a golden squishy share, then Grace stands nearly still holding a small glowing dumpling while a big dumpling drops onto Tom and bursts in light, and nothing happens to the monster. Grace poses: cheering face-cutin; standing eyes-closed hold; hugging small dumpling.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 6.0,
+   "why": "Banner and a big dumpling reading as a heal on Tom is clear, but the monster never reacts and Grace does no visible action, so it is unclear what the move does.",
+   "fix": "Make Grace throw or lift the dumpling and show it land on the monster or the party with a reaction."
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-9.jpg",
+   "second": 6.39,
+   "why": "The payoff is a glow on Tom's chest with small pops; no big beat, nothing happens after, the monster stays unmoved.",
+   "fix": "Add a real climax: dumpling grows huge, lands, screen flash and a reaction by the monster or party."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 3.0,
+   "why": "Nothing visible happens from 0.5 s to 4.0 s: Grace stands in the same pose for 3.5 s of a 10 s move, then everything is crammed into 6 to 8 s.",
+   "fix": "Fill 0.5 to 4.0 s with a wind-up (Grace lifts, dumpling grows) and drive the drop from her gesture."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 0,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 1.0,
+   "why": "No mouth movement or spoken line can be judged; Grace's eyes are closed and mouth is a small smile.",
+   "fix": "Cannot judge; give her a spoken line with open mouth in the first beat."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 4,
+   "frame": "951x648-big-sharp-3.jpg",
+   "second": 4.01,
+   "why": "Grace has a small closed-eye smile, nearly the same for seconds; the banner cutin face is lively but the in-fight face is tiny and barely acts.",
+   "fix": "Give Grace a distinct face per pose (eyes wide, grin, effort) readable at this size."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 3.0,
+   "why": "Grace holds one static pose with the small dumpling at her chest for most of the move; no action pose, Tom, Rose and Deedee stand still.",
+   "fix": "Add an action pose for Grace (lift, throw) with a visible silhouette change."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 6.0,
+   "why": "The dumpling is 97 px, 0.58 of Grace's height, and does not feel colossal; the small-pop effect is 34 px.",
+   "fix": "Make the dumpling much bigger, several times Grace's height, since size is the title."
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 2,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 6.0,
+   "why": "The big dumpling falls onto Tom's chest instead of travelling to the monster or from Grace's hands; it never leaves her hold; Grace's hands do not touch it when it appears at 4.5 s.",
+   "fix": "Launch it from Grace's hands and fly it to the monster, hit shown at contact."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-3.jpg",
+   "second": 4.01,
+   "why": "Small dumpling is in front of Grace's chest, fine; the big one overlaps Tom and Rose with a glow, ordering unclear.",
+   "fix": "Draw the big dumpling in front of the figures it overlaps."
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 6,
+   "frame": "951x648-big-strip-5.jpg",
+   "second": 7.0,
+   "why": "Dumpling is visible about 2.6 s and not cut by edges; the burst ends at 8 s and leaves empty screen; the dumpling vanishes into the glow with no exit.",
+   "fix": "Let it land and sit one second, then exit."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-9.jpg",
+   "second": 6.39,
+   "why": "Painted dumpling is nice, but white glow blob and thin ring at 6.5 to 8.0 s look like generic code effects and the light cone floor looks like a spotlight box.",
+   "fix": "Replace blob and ring with a painted burst."
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-6.jpg",
+   "second": 9.5,
+   "why": "Ends on idle-ish stand with Grace holding the small dumpling lowered, no jump; but no parts join because nothing moves in between.",
+   "fix": "Add real motion between and finish on the exact idle."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-5.jpg",
+   "second": 6.5,
+   "why": "Burst glows on Tom with no camera push, shake or number; the monster takes no hit and no damage text.",
+   "fix": "Add camera push, shake and damage number on the monster at contact."
+  },
+  {
+   "id": "L14",
+   "name": "Capstone: epic and full screen",
+   "asks": "Capstones only. Banner, then the fight's panels gone, a big beat that really happens on screen, music, and a clean return?",
+   "rules": [
+    "E25",
+    "E26",
+    "E46"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 1.0,
+   "why": "Banner at 1.5 s then a dimmed scene, but the fight panels stay on screen and there is no epic beat; it reads as a small heal.",
+   "fix": "Hide fight panels during the beat and make the 6 to 8 s beat fill the screen."
+  }
+ ]
+}

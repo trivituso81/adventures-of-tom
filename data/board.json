@@ -23442,7 +23442,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf2d (12-10 22:15): Bria matte ran ($0.2103), 7 clips and the golden copy baked, the 10.0 s move wired and recorded, critic round 2 done, round 3 fixed the copy's size and arc. Waits on Tom's sign-off t-gsssignoff; then lock the move and purge pf_grace_sc_cap if unused.",
+   "next": "gracekf2e (12-10 23:00): free polish pass shipped; waits on Tom's sign-off t-gsssignoff2; then lock the move and purge pf_grace_sc_cap if unused.",
    "prompt": {
     "what": "Takes Grace's Ultra-Rare Golden Squishy Share (gss, Capstone) from priced bridges to the made, matted, baked and wired 10.0 s move after Tom's Go.",
     "before": [
@@ -23492,13 +23492,17 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf2d: Grace's Golden Squishy Share baked and wired into Battle 3 (10.0 s Capstone), Bria matte $0.21"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf2e shipped: free polish pass per Tom 22:27 notes."
     }
    ],
    "chat": {
     "url": "n/a",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
    },
-   "after": "t-gsssignoff"
+   "after": "t-gsssignoff2"
   },
   {
    "id": "t-gssbridge-go",
@@ -24087,7 +24091,7 @@
    "title": "Golden Squishy Share: sign off, or send notes",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Golden Squishy Share is wired in Battle 3 (10.0 s after the banner, $0.56 spent in all). Watch it at BATTLE LAB > SOLO > Grace > Ultra-Rare Golden Squishy Share, or the films claude/studio/gss-critic/r3-big.mp4 and r3-trio.mp4. The critic's round 2 had nothing at 7 or more: the golden copy was small and left the screen (fixed in round 3: now 0.8 of Grace's height and stays in view), nothing marks the landing (no burst or push), Grace holds one pose 6.3 to 9 s as you ordered, and the mouth swap could not be judged from frames. Plan: claude/studio/gss-bridges-plan.md. Claude's card c-gracekf2 waits on this tap.",
@@ -24108,8 +24112,15 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracekf2d: Tom asked for the Battle Lab recording and critic notes for visual QA sign-off."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:27, in chat): Notes first, free polish pass. gracekf2e applied all four notes."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Notes first: my note says what to change",
+   "note": "Notes first on t-gsssignoff: one free ($0.00) Battle 3 Canvas polish pass: landing impact and fade, squish width cap, unmistakable ally glow, keep the hug hold alive; re-record r4, critic, ship."
   },
   {
    "id": "t-gbp-qa",
@@ -24378,6 +24389,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gsssignoff2",
+   "title": "Golden Squishy Share polish: sign off, or notes",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Your four polish notes are in (gracekf2e, $0.00 spent, no fal or Bria calls). Watch BATTLE LAB > SOLO > Grace > Ultra-Rare Golden Squishy Share, or claude/studio/gss-critic/r4-big.mp4 and r4-trio.mp4. The blind critic still scored everything under 7 (it did not know the plan; it wanted a throw at the monster and a wind-up, which your timeline does not have). Open point for your eye: the 1.07 camera punch is barely visible. Claude's card c-gracekf2 waits on this tap.",
+   "choices": [
+    "Sign off (Recommended)",
+    "Notes first: my note says what to change"
+   ],
+   "leads": [
+    "Claude locks the move and purges the old pf_grace_sc_cap clip if nothing else uses it.",
+    "Nothing is spent. Claude makes the smallest free change for each note and records again."
+   ],
+   "blocks": [
+    "c-gracekf2"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf2e after the polish pass."
+    }
+   ]
   }
  ],
  "sessions": [

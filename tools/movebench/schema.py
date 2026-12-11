@@ -154,6 +154,7 @@ def check_stage(st,path,C,E,W):
             if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
             # nerdstoss1: a step may be drawn in a colour (tint), at a share of its object's size (scale), and run only on a monster that has, or has not, one of some statuses
             if 'tint' in s and not(isinstance(s['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',s['tint'])): E.append(q+'.tint: a colour like #9b5de5')
+            if 'fade' in s and not(s.get('do')=='pop' and isnum(s['fade']) and .05<=s['fade']<=1): E.append(q+'.fade: seconds (0.05 to 1) a pop picture takes to fade out at the end of its stay (gracekf2e)')
             if 'squish' in s and not(s['squish'] is True and s.get('do')=='pop'): E.append(q+'.squish: true on a pop step squashes the picture flat on its foot, springs it tall and settles (nspfix1)')
             if 'scale' in s and not(isnum(s['scale']) and 0.1<=s['scale']<=4): E.append(q+'.scale: a number from 0.1 to 4 (the share of the object size)')
             for kk in ('if_target_has','unless_target_has'):

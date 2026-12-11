@@ -44,15 +44,40 @@ steps = [
  {'at': 4.0, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'squeeze', 'h': 0.34, 'dur': 0.3, 'tint': '#ffe38a'},
  {'id': 'rise', 'at': 4.0, 'do': 'fly', 'asset': GD, 'from': 'squeeze', 'to': 'target', 'arc': 130, 'spin': 0, 'dur': 2.0, 'grow': [0.5, 1.0], 'blend': 'add'},
  {'at': 4.05, 'do': 'sfx', 'sfx': 'whoosh'},
- {'id': 'land', 'at': 6.0, 'do': 'glow', 'on': 'target', 'color': '#ffd24a', 'dur': 1.5},
- {'at': 6.0, 'do': 'pop', 'asset': GD, 'on': 'target', 'hold': 0.5, 'squish': True},
- {'at': 6.0, 'do': 'paint', 'fx': 'racket-rings', 'on': 'target', 'h': 0.6, 'dur': 0.5, 'tint': '#ffd25a'},
+ {'id': 'land', 'at': 6.0, 'do': 'glow', 'on': 'target', 'color': '#ffd24a', 'dur': 1.8},
+ {'at': 6.2, 'do': 'glow', 'on': 'target', 'color': '#9ff5d0', 'dur': 1.6},
+ {'at': 6.0, 'do': 'pop', 'asset': GD, 'on': 'target', 'hold': 0.6, 'squish': True, 'fade': 0.35},   # gracekf2e: the copy squishes on the ally, then dissolves over 0.35 s into the sparkles below
+ {'at': 6.0, 'do': 'punch', 'zoom': 1.07, 'on': 'target', 'in': 0.08, 'hold': 0.1, 'out': 0.3},
+ {'at': 6.0, 'do': 'paint', 'fx': 'racket-rings', 'on': 'target', 'h': 0.7, 'dur': 0.5, 'tint': '#ffd25a'},
+ {'at': 6.06, 'do': 'paint', 'fx': 'racket-rings', 'on': 'target', 'h': 1.1, 'dur': 0.5, 'tint': '#fff2b0'},
+ {'at': 6.0, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.6, 'dur': 0.45, 'tint': '#ffe38a'},
+ {'at': 6.1, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.3, 'dur': 0.4, 'tint': '#fff6d0', 'dx': -34, 'dy': -22},
+ {'at': 6.14, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.3, 'dur': 0.4, 'tint': '#ffe38a', 'dx': 36, 'dy': -10},
+ {'at': 6.2, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.26, 'dur': 0.4, 'tint': '#fff6d0', 'dx': 4, 'dy': -44},
+ {'at': 6.3, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.34, 'dur': 0.4, 'tint': '#ffe38a', 'dx': -18, 'dy': -20},
+ {'at': 6.38, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.28, 'dur': 0.4, 'tint': '#fff6d0', 'dx': 24, 'dy': -34},
  {'at': 6.0, 'do': 'hop', 'on': 'target', 'px': 14, 'dur': 0.3},
+ {'at': 6.5, 'do': 'hop', 'on': 'target', 'px': 9, 'dur': 0.28},
+ {'at': 6.95, 'do': 'hop', 'on': 'target', 'px': 8, 'dur': 0.28},
  {'at': 6.0, 'do': 'sfx', 'sfx': 'boing'},
+ {'at': 6.4, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'target', 'h': 0.95, 'dur': 1.3, 'tint': '#bfffe0'},
+ {'at': 6.5, 'do': 'paint', 'fx': 'racket-rings', 'on': 'target', 'h': 0.6, 'dur': 0.6, 'tint': '#9ff5d0'},
+ {'at': 7.0, 'do': 'paint', 'fx': 'racket-rings', 'on': 'target', 'h': 0.6, 'dur': 0.6, 'tint': '#ffd25a'},
+ {'at': 7.5, 'do': 'paint', 'fx': 'racket-rings', 'on': 'target', 'h': 0.5, 'dur': 0.5, 'tint': '#9ff5d0'},
+ {'at': 6.5, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.2, 'dur': 0.5, 'tint': '#fff2b0', 'dx': -22, 'dy': -20},
+ {'at': 6.8, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.2, 'dur': 0.5, 'tint': '#bfffe0', 'dx': 20, 'dy': -50},
+ {'at': 7.1, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.2, 'dur': 0.5, 'tint': '#fff2b0', 'dx': -12, 'dy': -80},
+ {'at': 7.4, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.2, 'dur': 0.5, 'tint': '#bfffe0', 'dx': 18, 'dy': -100},
+ {'at': 7.7, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'target', 'h': 0.2, 'dur': 0.5, 'tint': '#fff2b0', 'dx': -6, 'dy': -120},
+ {'at': 6.3, 'do': 'sway', 'kind': 'bob', 'dur': 2.3, 'amp': 1.4, 'hz': 0.9, 'in': 0.4, 'out': 0.5},   # gracekf2e: Tom 12-10 22:27, a gentle happy bob on Grace through the cheek hug (battle only)
+ {'at': 6.9, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'squeeze', 'h': 0.2, 'dur': 0.6, 'tint': '#ffe38a', 'dx': -14, 'dy': -30},
+ {'at': 7.3, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'squeeze', 'h': 0.2, 'dur': 0.6, 'tint': '#fff2b0', 'dx': 16, 'dy': -55},
+ {'at': 7.7, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'squeeze', 'h': 0.2, 'dur': 0.6, 'tint': '#ffe38a', 'dx': -8, 'dy': -80},
+ {'at': 8.1, 'do': 'paint', 'fx': 'detonation-pops', 'on': 'squeeze', 'h': 0.2, 'dur': 0.6, 'tint': '#fff2b0', 'dx': 12, 'dy': -100},
  {'at': 9.6, 'do': 'dim', 'amount': 0, 'in': 0.4},
  {'at': 9.6, 'do': 'spot', 'amount': 0, 'out': 0.4},
 ]
-objects = {GD: {'name': 'the golden light-copy of the dumpling', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.8, 'ar': 1.07}, 'entry': 'stage-grace-gss_dumpling',
+objects = {GD: {'name': 'the golden light-copy of the dumpling', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.65, 'ar': 1.07}, 'entry': 'stage-grace-gss_dumpling',
                 'words': "Tom's gss-prop-dumpling.png: the Ultra-Rare golden squishy dumpling, flown over the family as a glowing copy of itself"}}
 L['assembly'] = {'assembling': False, 'budget': 10.0, 'parts': parts, 'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False},
   'stage': {'anchors': {'squeeze': anc['squeeze']}, 'objects': objects, 'steps': steps}}
@@ -61,6 +86,6 @@ L['stage'] = {'steps': []}
 L['effects'] = []   # the old setpiece_diamond_gold_dumpling is replaced by the staged move (Tom 11-30: set pieces kept only until a staged move exists)
 L.pop('body', None)   # an assembly move has no single body clip (nsp)
 d['rev'] = d.get('rev', 1) + 1
-d['log'].append({'rev': d['rev'], 'at': '2026-12-11T06:10:00Z', 'by': 'claude', 'what': "gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.", 'build': 'gracekf2d'})
+d['log'].append({'rev': d['rev'], 'at': '2026-12-11T06:40:00Z', 'by': 'claude', 'what': "gracekf2e: polish (landing burst, rings, punch and 0.35 s fade, copy 0.65, ally glow and motes, Grace's sway and sparkles in the hold) on gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.", 'build': 'gracekf2e'})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
 print('wrote', p, 'rev', d['rev'], 'parts', round(sum(x['budget'] + x['pad'] for x in parts), 3), 's')

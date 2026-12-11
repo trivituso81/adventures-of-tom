@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:colossal_diamond_gold_dumpling",
- "rev": 7,
+ "rev": 10,
  "live": {
   "timing": {
    "noHit": true,
@@ -135,7 +135,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.8,
+       "h": 0.65,
        "ar": 1.07
       },
       "entry": "stage-grace-gss_dumpling",
@@ -208,24 +208,114 @@
       "do": "glow",
       "on": "target",
       "color": "#ffd24a",
-      "dur": 1.5
+      "dur": 1.8
+     },
+     {
+      "at": 6.2,
+      "do": "glow",
+      "on": "target",
+      "color": "#9ff5d0",
+      "dur": 1.6
      },
      {
       "at": 6.0,
       "do": "pop",
       "asset": "grace/gss_dumpling",
       "on": "target",
-      "hold": 0.5,
-      "squish": true
+      "hold": 0.6,
+      "squish": true,
+      "fade": 0.35
+     },
+     {
+      "at": 6.0,
+      "do": "punch",
+      "zoom": 1.07,
+      "on": "target",
+      "in": 0.08,
+      "hold": 0.1,
+      "out": 0.3
      },
      {
       "at": 6.0,
       "do": "paint",
       "fx": "racket-rings",
       "on": "target",
-      "h": 0.6,
+      "h": 0.7,
       "dur": 0.5,
       "tint": "#ffd25a"
+     },
+     {
+      "at": 6.06,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "target",
+      "h": 1.1,
+      "dur": 0.5,
+      "tint": "#fff2b0"
+     },
+     {
+      "at": 6.0,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.45,
+      "tint": "#ffe38a"
+     },
+     {
+      "at": 6.1,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.3,
+      "dur": 0.4,
+      "tint": "#fff6d0",
+      "dx": -34,
+      "dy": -22
+     },
+     {
+      "at": 6.14,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.3,
+      "dur": 0.4,
+      "tint": "#ffe38a",
+      "dx": 36,
+      "dy": -10
+     },
+     {
+      "at": 6.2,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.26,
+      "dur": 0.4,
+      "tint": "#fff6d0",
+      "dx": 4,
+      "dy": -44
+     },
+     {
+      "at": 6.3,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.34,
+      "dur": 0.4,
+      "tint": "#ffe38a",
+      "dx": -18,
+      "dy": -20
+     },
+     {
+      "at": 6.38,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.28,
+      "dur": 0.4,
+      "tint": "#fff6d0",
+      "dx": 24,
+      "dy": -34
      },
      {
       "at": 6.0,
@@ -235,9 +325,168 @@
       "dur": 0.3
      },
      {
+      "at": 6.5,
+      "do": "hop",
+      "on": "target",
+      "px": 9,
+      "dur": 0.28
+     },
+     {
+      "at": 6.95,
+      "do": "hop",
+      "on": "target",
+      "px": 8,
+      "dur": 0.28
+     },
+     {
       "at": 6.0,
       "do": "sfx",
       "sfx": "boing"
+     },
+     {
+      "at": 6.4,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "target",
+      "h": 0.95,
+      "dur": 1.3,
+      "tint": "#bfffe0"
+     },
+     {
+      "at": 6.5,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.6,
+      "tint": "#9ff5d0"
+     },
+     {
+      "at": 7.0,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.6,
+      "tint": "#ffd25a"
+     },
+     {
+      "at": 7.5,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "target",
+      "h": 0.5,
+      "dur": 0.5,
+      "tint": "#9ff5d0"
+     },
+     {
+      "at": 6.5,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.2,
+      "dur": 0.5,
+      "tint": "#fff2b0",
+      "dx": -22,
+      "dy": -20
+     },
+     {
+      "at": 6.8,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.2,
+      "dur": 0.5,
+      "tint": "#bfffe0",
+      "dx": 20,
+      "dy": -50
+     },
+     {
+      "at": 7.1,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.2,
+      "dur": 0.5,
+      "tint": "#fff2b0",
+      "dx": -12,
+      "dy": -80
+     },
+     {
+      "at": 7.4,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.2,
+      "dur": 0.5,
+      "tint": "#bfffe0",
+      "dx": 18,
+      "dy": -100
+     },
+     {
+      "at": 7.7,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.2,
+      "dur": 0.5,
+      "tint": "#fff2b0",
+      "dx": -6,
+      "dy": -120
+     },
+     {
+      "at": 6.3,
+      "do": "sway",
+      "kind": "bob",
+      "dur": 2.3,
+      "amp": 1.4,
+      "hz": 0.9,
+      "in": 0.4,
+      "out": 0.5
+     },
+     {
+      "at": 6.9,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "squeeze",
+      "h": 0.2,
+      "dur": 0.6,
+      "tint": "#ffe38a",
+      "dx": -14,
+      "dy": -30
+     },
+     {
+      "at": 7.3,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "squeeze",
+      "h": 0.2,
+      "dur": 0.6,
+      "tint": "#fff2b0",
+      "dx": 16,
+      "dy": -55
+     },
+     {
+      "at": 7.7,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "squeeze",
+      "h": 0.2,
+      "dur": 0.6,
+      "tint": "#ffe38a",
+      "dx": -8,
+      "dy": -80
+     },
+     {
+      "at": 8.1,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "squeeze",
+      "h": 0.2,
+      "dur": 0.6,
+      "tint": "#fff2b0",
+      "dx": 12,
+      "dy": -100
      },
      {
       "at": 9.6,
@@ -310,6 +559,27 @@
    "by": "claude",
    "what": "gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
    "build": "gracekf2d"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T06:40:00Z",
+   "by": "claude",
+   "what": "gracekf2e: polish (landing burst, rings, punch and 0.35 s fade, copy 0.65, ally glow and motes, Grace's sway and sparkles in the hold) on gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
+   "build": "gracekf2e"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T06:40:00Z",
+   "by": "claude",
+   "what": "gracekf2e: polish (landing burst, rings, punch and 0.35 s fade, copy 0.65, ally glow and motes, Grace's sway and sparkles in the hold) on gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
+   "build": "gracekf2e"
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-11T06:40:00Z",
+   "by": "claude",
+   "what": "gracekf2e: polish (landing burst, rings, punch and 0.35 s fade, copy 0.65, ally glow and motes, Grace's sway and sparkles in the hold) on gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
+   "build": "gracekf2e"
   }
  ]
 }

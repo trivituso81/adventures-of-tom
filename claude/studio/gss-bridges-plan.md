@@ -106,3 +106,6 @@ Free bake trims from Tom (applied after the matte, no new generation):
 - Bake: tools/clip-bake/gss_bake.py. Seams 0.989, 0.990, 0.996, 0.975 (bridge 3 end to bridge 4 start, the trim has not reached the gss-C pose), 0.992. Squeeze anchor [10.9, 51.0] rows.
 - Wiring: tools/polish/gss_wire.py. Parts lift 0.8, held 2.7 (line 1.0 s to 3.4 s), squeeze 0.6, hold 2.2, cheek 0.7, hug 1.6, lower 1.4 = 10.0 s.
 - Recording at 951x648: round 1 flagged the copy leaving the top bar; round 2 critic: nothing 7 or more (L2 3, L7 3, L8 3, L13 2; mouth not judged from frames); round 3 copy enlarged to 0.8 and arc 130, stays in view. Not yet fixed (free, Tom's call): no contact burst or camera push on the landing, Grace holds one pose 6.3 to 9 s as ordered, no monster reaction (the move has no damage).
+
+## gracekf2e: free polish pass (2026-12-10 23:00)
+Tom's four notes applied (landing burst, fade and punch; copy 0.65; ally glow and motes; hug sway and sparkles). Critic r4 (blind): L1 3, L2 3, L3 3, L4 0 (mouth not judged; Tom verified by eye), L5 4, L6 3, L7 5, L8 2, L9 5, L10 6, L11 5, L12 5, L13 3, L14 3. Its main asks (throw at the monster, a wind-up) contradict the ordered 10.0 s timeline and the ally target, so not applied. No more free rounds without Tom's note.
