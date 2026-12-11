@@ -16,6 +16,23 @@
    "script": "[very very fast, bright nine-year-old, animated] Five, six, seven, [emphasized] EEEIGHT!",
    "at": 1797025778392,
    "rid": "r1797025778392-99b"
+  },
+  {
+   "kind": "tts",
+   "line": "b|grace|Ladies and gentlemen... and MONSTERS!",
+   "voice_id": "JVVJ6VsnUPJAdfGmEBGP",
+   "fallback_ids": [],
+   "text": "[bossy, bright nine-year-old, animated] Ladies and gentlemen!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[bossy, bright nine-year-old, animated] Ladies and gentlemen!",
+   "at": 1797025792073,
+   "rid": "r1797025792073-njq"
   }
  ],
  "cancel": []
