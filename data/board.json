@@ -23222,6 +23222,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-tomanswers2",
+   "tag": "tomanswers2",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "the shards and the sparkler starburst are made, baked and live (Caramelized Crust, Sparklers)",
+   "next": "Done: the shards and the sparkler starburst are made, baked and live (Caramelized Crust, Sparklers)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as tomanswers2. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27260,8 +27283,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "062e990f8161bec4ad09ad6b51c6330e9adf76cd",
- "synced_at": "2026-12-11T05:07:32+00:00",
+ "synced": "b5d1bf1a8db2f369d311455392fa88e97307970c",
+ "synced_at": "2026-12-11T05:09:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
