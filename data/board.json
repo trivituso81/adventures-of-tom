@@ -16682,11 +16682,11 @@
    "id": "c-pausehold1",
    "tag": "pausehold1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Engine: pause hold and counter steps for Hold On",
-   "next": "Limit 4 (a monster held on one picture for seconds) is built as the stage step `pause` (kfhoh3). Still open: limit 5, a counter staged from the move's answer through b3gAnswer so Unpaused can be staged from its sheet (polish-loop.md section 10). Nothing waits on Tom.",
+   "next": "Folded into card c-tomanswers1 (item 2, Unpaused through b3gAnswer). Limit 4 shipped as kfhoh3.",
    "blocks": [],
    "created": "2026-12-06",
    "changed": "2026-12-10",
@@ -16711,9 +16711,14 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Folded into c-tomanswers1 (Tom 12-10 19:25: finish c-pausehold1 as part of that card). Limit 5 is item 2 there."
     }
    ],
-   "thread": "anim-tom-2"
+   "thread": "anim-tom-2",
+   "done": "2026-12-10"
   },
   {
    "id": "c-hudboss1",
@@ -22218,6 +22223,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-tomanswers1",
+   "tag": "tomanswers1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom's counters: replace the code-ball placeholders",
+   "next": "Staging six off-turn moments of Tom from their move files (Million-Miler answer, Unpaused, Sugar Kick, Caramelized Crust shards, Sparklers splash, Suite Door beat 4) so no code ball or tom_give video plays on a reaction. Folds in c-pausehold1 limit 5. Nothing waits on Tom yet.",
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 19:25): audit found six off-turn moments of Tom still on the engine fallback (old tom_give video, code-drawn ball, ANSWER pill); stage every one from its move file. Folded in c-pausehold1 (limit 5). New card, started by this conversation."
+    }
+   ],
+   "prompt": {
+    "what": "Stage six off-turn moments of Tom's kit from their move files and add a test that no Tom react beat plays the code ball or tom_give.\nSpends nothing.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: engine and staging work across several move files)",
+    "effort": "high (six moments, one engine seam, frames looked at in a real fight)",
+    "text": "Card c-tomanswers1. Read CLAUDE.md, claude/animation-studio.md, claude/studio/polish-loop.md, docs/MOVE_FILES.md. Your first push is the commit board: start c-tomanswers1. Tom's off-turn moments still play the engine fallback (old tom_give video, the code-drawn ball pushed as B3P.fx kind proj in engine/b3-play.js when b3gBeat(b) is not true, an ANSWER pill). Stage the six moments from their move files: (1) Million-Miler Status step-in answer, reuse Tom's Reserve Card Flex shoo, trimmed tight, existing gold or purple Frequent Flier burst, beat sheet marked reuse; (2) Unpaused, the counter of Hold On, It's Paused (winged_shell), limit 5 of c-pausehold1, through b3gAnswer, reuse tom_ho_in, tom_ho_slam, tom_ho_out, Frame B mouths, tom/pausedsign and the painted razzle-arc; (3) Sugar Kick, assembly.later of move-sheet-pan-bribe.json, painted heal-cleanse tinted gold; (4) Caramelized Crust shards, one Art Library entry, stage object on flat #808080, burst from the broken shield to a random target monster with motion, scale and rotation; (5) Sparklers splash, one Art Library entry, golden birthday sparkler starburst, no sizzle-wave; (6) Suite Door beat 4 and a smooth chain into item 1. Draw no code shapes and no painted poses; pay for nothing. Look at the frames of each moment in a Battle Lab fight at 951 x 648. Add a test that fails if any Tom react beat plays the code ball or tom_give. Write the result and the two Tom cards (watch the six moments; link the two new Art Library entries) in the same push. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "anim-tom-2"
   }
  ],
  "sessions": [
