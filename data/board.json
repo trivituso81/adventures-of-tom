@@ -34216,7 +34216,7 @@
   {
    "id": "t-gspwatch2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-grace-1",
@@ -34231,14 +34231,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by gspkf5 (card c-gspkf5)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 14:01): All good (12-11 14:01). Both fixes verified clean on both 951x648 recordings and eyes3.png: DOUBLE TURN and POISE in full with no clipping 3.5 to 4.5 s, the 5.4 s turn-bar jump intact, Grace's eyes wide open with no ghosting before the idle returns. Pink-shirt idle swap stays until c-gstopen is built. Lock Good-Scrunchie Pirouette, close the move's cards, confirm the final commit hash. No further fal or Bria spend."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: lock it",
+   "note": "All good (12-11 14:01). Both fixes verified clean on both 951x648 recordings and eyes3.png: DOUBLE TURN and POISE in full with no clipping 3.5 to 4.5 s, the 5.4 s turn-bar jump intact, Grace's eyes wide open with no ghosting before the idle returns. Pink-shirt idle swap stays until c-gstopen is built. Lock Good-Scrunchie Pirouette, close the move's cards, confirm the final commit hash. No further fal or Bria spend."
   },
   {
    "id": "c-gspkf6",
    "tag": "gspkf6",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace gsp: lock Pirouette after final look",
@@ -34246,8 +34253,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "waiting_on": "tom",
-   "next": "Starts after Tom answers t-gspwatch2. All good: marks Good-Scrunchie Pirouette finished and locked. Something is wrong: smallest free change per note, handed back.",
+   "next": "In progress (gspkf6): marking Good-Scrunchie Pirouette finished and locked (Tom 12-11 14:01), closing the move's cards. No spend.",
    "prompt": {
     "what": "Closes Grace's Good-Scrunchie Pirouette (gsp) after Tom's final look at it in Battle 3.",
     "before": [
@@ -34262,6 +34268,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by gspkf5 (card c-gspkf5)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom said All good on t-gspwatch2 (12-11 14:01): lock gsp, close out the move's cards, confirm the final hash. Chat link not in context."
     }
    ]
   },
