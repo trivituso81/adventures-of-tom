@@ -23837,7 +23837,7 @@
   {
    "id": "t-phc-wave",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "anim-rose-1",
@@ -23860,9 +23860,14 @@
     {
      "d": "2026-12-10",
      "t": "Second wave picture still runs edge to edge with a flat bottom (content on x 0 and x 719); not committed."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:37) sent a corrected wave; committed rosekf3b (720x1280, margins 67 to 482 px, snapped to #808080)."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-10"
   },
   {
    "id": "t-gssmatte-go",
@@ -24294,7 +24299,7 @@
   {
    "id": "t-phc-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -24309,13 +24314,18 @@
     {
      "d": "2026-12-10",
      "t": "Bridges made by rosekf3a on fal H3 Max 768P, $0.2944 for the four, logged in claude/studio/fal-spend.json."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:37): Something is wrong on bridges 1 and 4; bridges 2 and 3 pass; hold Bria on phc bridges until two prompt-only retries pass QA."
     }
-   ]
+   ],
+   "done": "2026-12-10"
   },
   {
    "id": "t-candyidle-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -24333,6 +24343,13 @@
    "leads": [
     "A session makes the loop once, shows you the frames, and mattes it only after your OK on the raw clip (the matte is a second tap).",
     "Candy moves keep changing her clothes at the first and last frame until you decide."
+   ],
+   "done": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:37): \"GO up to $0.60 for the 2 s candy-outfit battle idle loop ... plus Bria matte.\" Made as rosekf3b: $0.52."
+    }
    ]
   },
   {
@@ -24347,7 +24364,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "Waits on t-phc-qa (your look at the four bridges), t-phc-wave (a corrected wave picture) and t-candyidle-go (the idle video). Then: Bria on the four phc clips (about $0.52, quoted again first), bake and wire the 7.0 s timeline in data/moves/, and the candy idle video if you said GO.",
+   "next": "Waits on t-phc-qa2 (your look at the two retries and the idle). Then: if bridges 1 and 4 pass or you accept them, Bria on the four phc clips (about $0.52, quoted again first), bake and wire the 7.0 s timeline in data/moves/ with the new wave, and bake and wire the matted candy idle (art/raw/clips/rose-candy-idle-t1-matte.webm) as Rose's battle idle.",
    "prompt": {
     "what": "Takes Rose's phc bridges through Bria matting, baking and wiring, and makes the candy idle video if Tom said GO.",
     "before": [
@@ -24369,7 +24386,7 @@
      "t": "Part shipped as rosekf3a: Rose's four phc bridges made once each ($0.2944), wave picture still clipped"
     }
    ],
-   "after": "t-phc-qa"
+   "after": "t-phc-qa2"
   },
   {
    "id": "t-gsssignoff2",
@@ -24422,6 +24439,27 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-phc-qa2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch the two phc bridge retries and the candy idle",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf3"
+   ],
+   "next": "Open art/raw/clips/phc-bridges-t2-sheet.jpg (row 1 bridge 1 retry, row 2 bridge 4 retry, row 3 the candy idle) and the videos phc-bridge1-stand-A-t2.mp4, phc-bridge4-C-A-t2.mp4, rose-candy-idle-t1.mp4 (matted: rose-candy-idle-t1-matte.webm). My read: both retries still have one frame with her eyes closed (bridge 1 as the mug comes up, bridge 4 as she smiles), so neither fully passes; the idle is a gentle breath and head dip and loops cleanly. Tap All good or Something is wrong and say which. Either way a session will not spend more on bridges 1 and 4 without your word. This unblocks c-rosekf3.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Retries and idle made by rosekf3b, $0.147 for the two retries and $0.52 for the idle with matte."
+    }
+   ]
   }
  ],
  "sessions": [

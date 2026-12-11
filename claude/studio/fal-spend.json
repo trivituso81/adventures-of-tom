@@ -1409,6 +1409,38 @@
    "what": "bridge phc4 C-A t1",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T06:38Z",
+   "move": "piping_hot_cocoa_splash",
+   "usd": 0.07,
+   "what": "bridge phc1 retry t2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:38Z",
+   "move": "piping_hot_cocoa_splash",
+   "usd": 0.07,
+   "what": "bridge phc4 retry t2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:38Z",
+   "move": "rose_candy_idle",
+   "usd": 0.19,
+   "what": "candy idle loop t1, 2.33 s H3 Max 768P",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:38Z",
+   "move": "rose_candy_idle",
+   "usd": 0.33,
+   "what": "Bria matte of candy idle t1, 2.33 s at 0.14 per s",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
   }
  ]
 }

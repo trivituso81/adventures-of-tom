@@ -1,3 +1,13 @@
+## rosekf3b (2026-12-10): two phc bridge retries, Rose's candy idle loop and matte, new wave committed
+
+Card c-rosekf3. Tom (22:37): bridges 1 and 4 wrong, 2 and 3 pass; one prompt-only retry each (up to $0.16); GO up to $0.60 for the 2 s candy idle plus Bria matte; commit the new wave.
+
+- Wave: art/raw/keyframes/rose-candy-crusher/phc-prop-wave.png from Tom's JPEG (1530x2720), box-resized to 720x1280, border grey snapped to #808080. Margins left 68, right 67, top 482, bottom 468 px; no foreground pixel on any edge; nine parts (the wave and its droplets); every other pixel exactly grey.
+- Retries (H3 Max 768P, seed 1, expansion off, same locked first and last frames, Tom's wording): phc-bridge1-stand-A-t2.mp4 and phc-bridge4-C-A-t2.mp4, $0.1472, sheet phc-bridges-t2-sheet.jpg. Frames: bridge 1 the mug now comes up in front of her, the upright mug stays level, but she dips at the waist at the start and the eyes close on one frame; bridge 4 the mug stays upright and her heels settle, but the eyes close on one frame as she smiles. Not a pass on "eyes open throughout". No third try (one retry each was the cap); Tom's eye decides on t-phc-qa2.
+- Candy idle: art/raw/clips/rose-candy-idle-t1.mp4 (56 pictures, 2.33 s, first and last frame the candy anchor, seed 1, expansion off), the head dips about 11 px of 1344 and comes back, feet fixed, loops. Matte rose-candy-idle-t1-matte.webm (Bria, transparent webm vp9, alpha decodes, clean edges on magenta, sheet rose-candy-idle-t1-matte-sheet.jpg). Spend $0.19 plus $0.33 = $0.52, under the $0.60 cap. Not baked or wired.
+- Spend: piping_hot_cocoa_splash $0.42 (under the $2 alert), rose_candy_idle $0.52.
+- No game file changed; full test skipped under the Battle Guide and board rule.
+
 ## rosekf3a (2026-12-10): Rose's four phc bridges made once each ($0.2944), wave picture still clipped
 
 Card c-rosekf2 follow-on, new card c-rosekf3. Tom (22:28): "GO on phc bridges, up to $0.30."

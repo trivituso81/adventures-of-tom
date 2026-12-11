@@ -7,7 +7,7 @@
  "slot": "skill3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RUN once each 12-10 22:35 (rosekf3a), $0.2944 logged. Waits for Tom's look (t-phc-qa). Bria not run.",
+ "status": "Bridges 1 to 4 run 12-10 ($0.2944). Tom: 2 and 3 pass, 1 and 4 wrong. Prompt-only retries t2 of 1 and 4 run 22:45 ($0.1472); both still show one closed-eyes frame. Waits for Tom (t-phc-qa2). Bria not run on phc. Move total $0.42.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
