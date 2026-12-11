@@ -1172,6 +1172,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03-wip/studio-tom-sg-S-e2.png | �PNG | 2026-12-10 |
 | studio/batch-03-wip/studio-tom-sg-S-e3.png | �PNG | 2026-12-10 |
 | studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-10 |
+| studio/bbp-bridges.json | { |  |
+| studio/bbp-keyframes-prep.md | Bao-Bun Squishy Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/beats/cartridge_blow.json | { | 2026-12-10 |
 | studio/beats/controller_toss.json | { | 2026-12-10 |
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-10 |
@@ -1264,7 +1266,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-10 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-10 |
-| studio/polish/three_tier_showstopper-r1.jpg | ���� JFIF      �� C  |  |
+| studio/polish/three_tier_showstopper-r1.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/three_tier_showstopper.json | { | 2026-12-10 |
 | studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper | 2026-12-10 |
 | studio/polish/winged_shell_lock_on.json | { | 2026-12-10 |

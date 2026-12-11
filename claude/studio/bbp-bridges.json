@@ -1,0 +1,123 @@
+{
+ "move": "soup_dumpling_squeeze",
+ "move_code": "bbp",
+ "name": "Bao-Bun Squishy Pop",
+ "who": "grace",
+ "vibe": "grace_squishy",
+ "slot": "basic",
+ "length_s": 4.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "PLANNED (gracekf1a, 2026-12-10). Nothing sent. Waits for Tom's OK before any paid run.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; every window here is shorter (0.4 to 0.9 s), so each clip is sped to its window in the game (parts[].speed, free). fal says output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, confidence exact: 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.2944,
+  "worst_case_usd": 0.52,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.13); earlier tts rows were logged this way",
+  "log_each_with": "python3 tools/polish/spend.py add soup_dumpling_squeeze <usd> \"bridge bbpN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "canon": "The bun is sparkling pink (Tom 2026-12-10, approved canon for bbp; the brief said white).",
+ "bridges": [
+  {
+   "name": "bbp1-idle-A",
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/bbp-A.png",
+   "out": "art/raw/clips/bbp-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. Both hands come out from behind her back together holding a round sparkling pink bao-bun squishy and rise to cup it at chest height, the bangle hand underneath it and the far hand on its side, its small face toward the camera. Her eyes stay open and look at the squishy. The motion ends with the squishy held still.",
+   "plays": "played once at its window; the game holds bbp-A only for the join",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. Both hands come out from behind her back together holding a round sparkling pink bao-bun squishy and rise to cup it at chest height, the bangle hand underneath it and the far hand on its side, its small face toward the camera. Her eyes stay open and look at the squishy. The motion ends with the squishy held still.",
+    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbp-A.png>"
+   }
+  },
+  {
+   "name": "bbp2-A-B",
+   "window_s": [
+    0.5,
+    1.3
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/bbp-A.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/bbp-B.png",
+   "out": "art/raw/clips/bbp-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a round sparkling pink bao-bun squishy in both hands at chest height. Both palms press flat together and squash the squishy flat between them, its sides bulging out past the palms. Her shoulders lift a little and her elbows move out a little. Her mouth widens and shows her teeth. Her eyes stay open on the squishy. The motion ends with the palms held pressed together.",
+   "plays": "played forward, back, forward in 0.8 s (two squeezes, about 0.27 s per pass) with parts[].speed; free",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a round sparkling pink bao-bun squishy in both hands at chest height. Both palms press flat together and squash the squishy flat between them, its sides bulging out past the palms. Her shoulders lift a little and her elbows move out a little. Her mouth widens and shows her teeth. Her eyes stay open on the squishy. The motion ends with the palms held pressed together.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbp-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbp-B.png>"
+   }
+  },
+  {
+   "name": "bbp3-B-C",
+   "window_s": [
+    1.3,
+    1.7
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/bbp-B.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/bbp-C.png",
+   "out": "art/raw/clips/bbp-bridge3-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with both palms pressed together at chest height around a squashed sparkling pink bao-bun squishy. The far hand takes the squishy, swings it down past her hip and forward in one underhand fling up to shoulder height, and the hand opens empty with the fingers spread as the squishy flies out of the picture. The bangle hand drops beside her hip. Her upper body leans a little forward. Her eyebrows lift and her eyes stay open, looking ahead. The motion ends with the far arm held out still.",
+   "plays": "release at full reach = 1.6 s on screen; squishy erased from the clip from the release frame on (see plan); the game flies bbp-prop-bun from the far hand",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with both palms pressed together at chest height around a squashed sparkling pink bao-bun squishy. The far hand takes the squishy, swings it down past her hip and forward in one underhand fling up to shoulder height, and the hand opens empty with the fingers spread as the squishy flies out of the picture. The bangle hand drops beside her hip. Her upper body leans a little forward. Her eyebrows lift and her eyes stay open, looking ahead. The motion ends with the far arm held out still.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbp-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbp-C.png>"
+   }
+  },
+  {
+   "name": "bbp4-C-idle",
+   "window_s": [
+    3.1,
+    4.0
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/bbp-C.png",
+   "last": "art/raw/stage/studio-grace-idle-grey.png",
+   "out": "art/raw/clips/bbp-bridge4-C-idle-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with the far arm held out at shoulder height with the hand open and the bangle hand beside her hip. Both arms lower down to her sides and hang loose. Her upper body straightens. Her eyes stay open. The motion ends with her standing still with both arms at her sides.",
+   "plays": "played once at its window; bbp-C and bbp-Copen hold 1.7 to 3.1 s for the line",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands with the far arm held out at shoulder height with the hand open and the bangle hand beside her hip. Both arms lower down to her sides and hang loose. Her upper body straightens. Her eyes stay open. The motion ends with her standing still with both arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbp-C.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+   }
+  }
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's approval of the four clips (frames checked by Claude first)",
+  "bria": "bria/video/background-removal/v3 on each passed clip, trimmed to its used frames, priced before the run",
+  "wiring": "Battle 3, 4.0 s: Ivy line 'So satisfying!' from 1.8 s for 1.0 s on bbp-C/bbp-Copen; bbp-prop-bun.png drawn by the game from the far hand at 1.6 s, squashes on the monster, bounces off, puffs back to full size"
+ }
+}

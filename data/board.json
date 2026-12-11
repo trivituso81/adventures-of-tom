@@ -21653,6 +21653,10 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracebrief1: the brief and the anchor are on main."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "bbp keyframes received and prepped (gracekf1a). Next: the next move of the brief."
     }
    ]
   },
@@ -21668,7 +21672,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "Waits on t-keyframes-grace (Tom's zip of one move's keyframes). Then: prep the zip free (resize to 720 x 1280, snap the grey, auto-shift up to 6 px to the anchor, mouth-only composite of each open picture, piccheck), commit to the Vibe's folder, write the move's bridges JSON and plan with the price, and wait for Tom's OK before any fal spend.",
+   "next": "bbp (Bao-Bun Squishy Pop) is prepped and priced (gracekf1a): four H3 Max bridges, $0.29 by fal's estimate (at most $0.52 if billed on delivered length), plan claude/studio/bbp-bridges.json. Waits for Tom's OK in the bbp chat; nothing is paid before it. Then: run the four bridges once each (log each with spend.py), check the frames, Tom's QA, price and run Bria, bake (erase the bun after the release by bbp-C's outline, not by colour), wire into Battle 3. Next moves come in as Tom sends their zips.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -21690,12 +21694,17 @@
     {
      "d": "2026-12-10",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1a: bbp prepped free (A and B shifted 1 px down, C and Copen 0; mouth-and-jaw composite 6,515 px, rest byte-identical; piccheck PASS), bridges planned at $0.0736 each, $0.29 total. Tom: \"wait for my approval before running any paid bridge, Bria matting, or Battle 3 wiring\"."
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
-   }
+   },
+   "after": "nothing for Tom: c-gracekf1"
   },
   {
    "id": "t-hdbplay",

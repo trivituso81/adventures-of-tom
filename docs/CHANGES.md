@@ -1,3 +1,7 @@
+## gracekf1a (2026-12-10): Grace's Bao-Bun Squishy Pop keyframes prepped, bridges priced
+
+Card c-gracekf1. Tom's bbp zip (5 JPEGs) prepped free into `art/raw/keyframes/grace-squishy-collector/` by `tools/polish/bbp_prep.py`: 720x1280 PNG, grey snapped to #808080, bbp-A and bbp-B moved 1 px down onto feet row 1095, bbp-C needed no shift, bbp-Copen is a mouth-and-jaw-only paste onto bbp-C (6,515 px; every other pixel identical). piccheck PASS on all four figures. The sparkling pink bun is canon for bbp (Tom). Bridge plan `claude/studio/bbp-bridges.json`: four H3 Max bridges, 768P, seed 1, 0.92 s each (the minimum), $0.0736 each by fal's estimate, $0.29 total. Nothing paid; waits for Tom's OK. Record: `claude/studio/bbp-keyframes-prep.md`. Battle Guide and studio files only: the full game test was skipped (the 2026-11-28 rule).
+
 ## board-spbdone (2026-12-10): Sheet-Pan Bribe signed off and locked
 
 Card c-polishloop7; Tom card t-spbbridge-play resolved. Tom (12-10 17:27): signed off after frame-by-frame QA of both recordings (kfspb5) and locked the move complete at $1.02 fal total. Board and ledger only; no game file changed.
