@@ -27254,8 +27254,8 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Matte quoted (scbkf3a): $0.23 recommended, cap $0.30, nothing run. Starts the matte, bake and wiring when Tom taps Go on t-scbmatte-go.",
-   "after": "t-scbmatte-go",
+   "next": "Shipped as scbkf3: Sticker-Book Collage Bomb matted ($0.24), baked and wired (7.0 s), recorded once. Waits on Tom's look (t-scbwatch).",
+   "after": "t-scbwatch",
    "prompt": {
     "what": "Takes Grace's Sticker-Book Collage Bomb (scb) from the raw bridge clips to matted, wired parts after Tom's look.",
     "before": [
@@ -27285,6 +27285,10 @@
     {
      "d": "2026-12-11",
      "t": "Started on Tom's Go (12-11 09:02): matte, bake, wire."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "scbkf3: Bria mattes and stills run once ($0.24, move total $0.59), checked (margins, halo, Copen locked to C), baked and wired; test passes, recorded at 951x648 in a big and a trio fight. Hands to Tom's look (t-scbwatch)."
     }
    ]
   },
@@ -27542,6 +27546,57 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-scbwatch",
+   "title": "Sticker-Book Collage Bomb: watch it, sign off or notes",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Sticker-Book Collage Bomb is wired in Battle 3 (7.0 s, $0.59 spent in all). Open BATTLE LAB > SOLO > Grace > Sticker-Book Collage Bomb and play it against a big monster and a row of three small ones. Look at: the book thrust at 0.6 s, googly eyes and stars flying from it from 0.9 s and landing on the ground in front of each monster, STICKERED!, the book snapping shut at 2.6 s, 'Everyone gets googly eyes!' from 3.2 s with the mouth opening and closing, the book going behind her back at 5.8 s. Known: the line has no recording yet (the computer voice reads it), one seam (the thrust held to the snap) is a hair under the usual bar, and no critic has scored it. Tap All good to have Claude's card c-scbkf4 lock it, or Something is wrong and say what you saw.",
+   "blocks": [
+    "c-scbkf4"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by scbkf3."
+    }
+   ]
+  },
+  {
+   "id": "c-scbkf4",
+   "tag": "scbkf4",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Sticker-Book Bomb (scb): fix notes, lock, purge",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Starts when Tom answers t-scbwatch: All good locks the move in the ledger of claude/animation-studio.md; Something is wrong means one free fix by his words and another recording.",
+   "prompt": {
+    "what": "Closes Grace's Sticker-Book Collage Bomb (scb) after Tom's look at it in Battle 3.",
+    "before": [
+     "On t-scbwatch tap All good, or Something is wrong."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: free changes to a move file)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Sticker-Book Collage Bomb (scb) is wired in data/moves/move-sticker-book-collage-bomb.json by tools/polish/scb_wire.py (clips baked by tools/clip-bake/scb_bake.py). Read the answer and note on t-scbwatch in data/board.json, claude/studio/scb-bridges-plan.md (last section) and CLAUDE.md (The polish loop, Three fails, Pictures on fal). Your first push is the commit board: start c-scbkf4. If Tom said All good: mark the move finished in data/moves/move-sticker-book-collage-bomb.json and the ledger row of claude/animation-studio.md, and push. If he said what is wrong: make the smallest free change for each note in scb_wire.py (no new fal request without his Go), run python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/studiomove_test.py sticker_book_collage_bomb, record again with python3 -I tools/polish/record.py sticker_book_collage_bomb, and hand back to him. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by scbkf3."
+    }
+   ],
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

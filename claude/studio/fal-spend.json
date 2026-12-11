@@ -2393,6 +2393,22 @@
    "what": "Rose Cozy 15 standard H3 Max 768P clips, try 1, 25.8 s",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 15
+  },
+  {
+   "at": "2026-12-11T17:03Z",
+   "move": "sticker_book_collage_bomb",
+   "usd": 0.16,
+   "what": "Bria video matte scb1 to scb4, four trims 17+14+17+28 f = 3.167 s at list 0.05/s (0.1583, rounded up), Transparent webm_vp9, Tom's go 12-11 09:02",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 4
+  },
+  {
+   "at": "2026-12-11T17:03Z",
+   "move": "sticker_book_collage_bomb",
+   "usd": 0.08,
+   "what": "Bria still cut-outs scb-C, scb-Copen, scb-prop-googly, scb-prop-star, 4 x 0.018 (0.072), Tom's go 12-11 09:02",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 4
   }
  ]
 }

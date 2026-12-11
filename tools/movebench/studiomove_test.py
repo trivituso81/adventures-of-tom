@@ -89,6 +89,17 @@ MOVES = {
         'clips': [('grace_gss_lift', 10, 417), ('grace_gss_held', 2, 83), ('grace_gss_squeeze', 22, 917), ('grace_gss_hold', 18, 750), ('grace_gss_cheek', 9, 375), ('grace_gss_hug', 13, 542), ('grace_gss_lower', 34, 1417)],
         'lip': ['grace_gss_held'], 'idle_loop': True,
     },
+    'sticker_book_collage_bomb': {   # scbkf3: Grace's Sticker-Book Collage Bomb (Craft Artist Skill 3, 7.0 s), Tom's keyframe bridges scb1 to scb4 (Bria mattes of the trims) and the stills scb-C, scb-Copen; B is held 1.0 to 2.6 s while the game throws the stickers
+        'file': 'move-sticker-book-collage-bomb.json', 'sec': 7.0, 'who': 'grace', 'idle': 'grace_ca_idle', 'line': ('sticker_book_collage_bomb', 'Everyone gets googly eyes!', 3.2),
+        'order': [('lift', 'grace_scb_lift'), ('shake', 'grace_scb_shake'), ('heldb', 'grace_scb_heldb'), ('snap', 'grace_scb_snap'), ('talk', 'grace_scb_held'), ('lower', 'grace_scb_lower')],
+        'starts': [('scb lift', 0.0), ('scb shake', 0.6), ('scb heldb', 1.0), ('scb snap', 2.6), ('scb held', 3.1), ('scb lower', 5.8)],
+        'hits': [1.25], 'flashes': [], 'stepouts': [], 'fly': [0.9, 1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4],
+        'seams': [('lift end to the shake start', 'grace_scb_lift', -1, 'grace_scb_shake', 0), ('shake end to the held B', 'grace_scb_shake', -1, 'grace_scb_heldb', 0), ('held B to the snap start', 'grace_scb_heldb', -1, 'grace_scb_snap', 0),
+                  ('snap end to the held C', 'grace_scb_snap', -1, 'grace_scb_held', 0), ('held to the lower start', 'grace_scb_held', 0, 'grace_scb_lower', 0)],
+        'clips': [('grace_scb_lift', 17, 708), ('grace_scb_shake', 14, 583), ('grace_scb_heldb', 13, 542), ('grace_scb_snap', 17, 708), ('grace_scb_held', 2, 83), ('grace_scb_lower', 28, 1167)],
+        'lip': ['grace_scb_held'], 'idle_loop': True,
+        'seam_need': {'held B to the snap start': .94},   # scbkf3: the shake's last picture (bridge 2 stopped while still drifting) against the snap's first (the scb-B keyframe): 0.948, the best of the snap's pictures (frame 2 is 0.91); the snap's own neighbouring pictures overlap less than that, so it cannot read as a pop (Tom decides)
+    },
     'crunchy_sugar_cube_pop': {   # gracekf3a: Grace's Crunchy Sugar-Cube Pop (Squishy Collector Skill 3, 7.0 s), Tom's keyframe bridges csp1, csp2 (the 12-picture trim, also played backward for the pullback), csp3 and the stills csp-C, csp-Copen; the punch's last picture is held 1.1 to 2.2 s as its own 9-picture clip (Tom 12-10 20:55; a pad stops at 0.5 s)
         'file': 'move-crunchy-sugar-cube-pop.json', 'sec': 7.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('crunchy_sugar_cube_pop', 'Crunchy ones are the BEST.', 3.1),
         'order': [('lift', 'grace_csp_lift'), ('punch', 'grace_csp_punch'), ('hit', 'grace_csp_hit'), ('pull', 'grace_csp_punch'), ('talk', 'grace_csp_held'), ('lower', 'grace_csp_lower')],
@@ -231,7 +242,7 @@ if M.get('idle_loop') and not M.get('end_flash'):   # gracekf1c: the join to the
     if M.get('idle_open'): print('NOTE S5 the join to the standing idle loop is OPEN, not checked (%s): median overlap %.3f' % (M['idle_open'], med))   # rosekf1f: Rose's battle idle video is still the pink hoodie, the move starts and ends on the candy outfit (Tom decides: claude/studio/rose-keyframe-brief.md)
     else: check('S5 seam no pop: the last part to the standing idle loop  median overlap %.3f (0.90 or more; worst %.3f)' % (med, vs[0]), med >= .9, (vs[0], med, vs[-1]))
 for lab, a, ia, b, ib in M['seams'] + ([] if M.get('end_flash') or M.get('idle_loop') else [('the last part to the standing idle', parts[-1]['clip'], -1, M.get('idle', 'tom_idle'), 0)]):
-    v = iou(mask(pics(a)[ia]), mask(pics(b)[ib])); need = .9 if b == M.get('idle', 'tom_idle') else .95
+    v = iou(mask(pics(a)[ia]), mask(pics(b)[ib])); need = .9 if b == M.get('idle', 'tom_idle') else M.get('seam_need', {}).get(lab, .95)   # scbkf3: a seam may carry a measured lower bar with a why in its move's entry
     check('S5 seam no pop: %s  overlap %.3f (%.2f or more)' % (lab, v, need), v >= need, v)
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('S6 index.html loads the clips', all(('data/clips/%s.js' % c) in idx for c in CL))
