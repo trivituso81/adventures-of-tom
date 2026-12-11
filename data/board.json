@@ -25758,11 +25758,19 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "vgen": {
-    "want": true,
+    "want": false,
     "at": "2026-12-11T08:35:36Z",
     "n": 1,
     "chars": 16,
-    "est": 8
+    "est": 8,
+    "run": {
+     "state": "done",
+     "at": "2026-12-11T08:39:26Z",
+     "made": [],
+     "failed": [],
+     "needs_human": [],
+     "note": "every line of this card already has a clip"
+    }
    },
    "history": [
     {
