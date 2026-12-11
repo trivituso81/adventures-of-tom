@@ -25635,7 +25635,7 @@
    "col": "up",
    "ask": "animations",
    "thread": "anim-grace-1",
-   "next": "Open the raw clip art/raw/clips/grace-craft-artist-idle-t1.mp4 (sent in chat) and the two frame sheets in claude/studio/idle-breath/. You should see Grace in the apron breathe in once with her arms floating slightly outward, feet planted, eyes open all the time, ending on the inhale picture. Known: the arms are at their widest around 1.5 s and settle a little by the last frame, so the loop is in, a small out, ping-pong back.",
+   "next": "Open the raw clip art/raw/clips/grace-craft-artist-idle-t1.mp4 (sent in chat) and the two frame sheets in claude/studio/idle-breath/. You should see Grace in the apron breathe in once with her arms floating slightly outward, feet planted, eyes open all the time, ending on the inhale picture. Known: the arms are at their widest around 1.5 s and settle a little by the last frame, so the loop is in, a small out, ping-pong back. Claude's card c-gbfopen waits on this card.",
    "choices": [
     "All good: matte it for about $0.135 (Recommended)",
     "Something is wrong: my note says what"
