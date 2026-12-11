@@ -2833,6 +2833,126 @@
    "what": "bridge_jhc3_C_to_stand seed 1 0.92 s, request 01a2664a-137d-7401-9de0-8fd5320c9921",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.22,
+   "what": "Bria video matte idle (4.458 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.08,
+   "what": "Bria video matte guard (1.624 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.22,
+   "what": "Bria video matte guardidle (4.458 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.05,
+   "what": "Bria video matte hit (0.916 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.05,
+   "what": "Bria video matte dodge (0.916 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.08,
+   "what": "Bria video matte ko1 (1.624 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.08,
+   "what": "Bria video matte ko2 (1.624 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.12,
+   "what": "Bria video matte victory (2.333 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.08,
+   "what": "Bria video matte levelup (1.624 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.05,
+   "what": "Bria video matte runstart (0.916 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.05,
+   "what": "Bria video matte runab (0.916 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.05,
+   "what": "Bria video matte runba (0.916 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.08,
+   "what": "Bria video matte give (1.624 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.08,
+   "what": "Bria video matte cast (1.624 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:33Z",
+   "move": "std_rose_cozy",
+   "usd": 0.22,
+   "what": "Bria video matte tired (4.458 s x 0.05 list), Transparent webm_vp9, Tom GO 12-11 09:23",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

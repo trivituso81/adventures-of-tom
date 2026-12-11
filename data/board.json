@@ -25327,7 +25327,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose Cozy: the 15 raw clips are in art/raw/clips/std-rosecozy-*-t1.mp4. Bria matting (bria/video/background-removal, Transparent, webm_vp9, no audio, about $4.21 for 30.0 s delivered) was refused for all 15: fal balance exhausted. When Tom has added credits (t-falcredits-cozy): matte once (raw URLs in this card's history may have expired: re-upload the mp4s with upload_file prepare_upload and a PUT), key with studio_matte.py frames, bake with a Cozy copy of tools/clip-bake/std_rose_bake.py, wire per vibe (B3C_VIBE_STD, new, beside B3C_VIBE_IDLE) so Rose Candy's body:rose:* clips stay, run the standard checks, push.",
+   "next": "Rose Cozy shipped as stdanim3e (Tom watches it on t-stdanim-rosecozy-watch). Still open on this card: Tom's own 13 standard clips, which wait on his keyframes (t-stdanim-keys).",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25416,9 +25416,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:32): \"i refilled my balance, try again\". Part stdanim3e: Bria matte ran once on all 15 raw Rose Cozy clips (30.03 s, $1.5015 booked at list $0.05 a second, 15 ledger rows; Rose Cozy total $3.57 of the $4.50 cap plus the H3 Max clips). Frames looked at: clean edges, the darker grey frames in ko1 and levelup gone, levelup fists at hair-top height. Baked 12 clips (std_rosecozy_bake.py, Candy's lengths), wired 11 for the rose_cozy Vibe through B3C_VIBE_STATE, Rose Candy untouched; stdrosecozy_test, levelup, levelupswap, video_only and clip_size pass, smoke run. Not done: a Battle Guide page for the Cozy states, runstart and tired states."
     }
    ],
-   "after": "t-falcredits-cozy"
+   "after": "t-stdanim-rosecozy-watch"
   },
   {
    "id": "t-lwh-qa2",
@@ -27862,7 +27866,7 @@
   {
    "id": "t-fal-topup-rosecozy",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "thread": "std-shared",
    "ask": "setup",
@@ -27875,15 +27879,20 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-stdanim2: fal returned balance_exhausted on the first Bria submission; nothing was charged."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:32): \"i refilled my balance, try again\". The matte ran (stdanim3e)."
     }
    ],
    "changed": "2026-12-11",
-   "created": "2026-12-11"
+   "created": "2026-12-11",
+   "done": "2026-12-11"
   },
   {
    "id": "t-falcredits-cozy",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "std-shared",
@@ -27898,8 +27907,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim3d (card c-stdanim2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:32): \"i refilled my balance, try again\". The matte ran (stdanim3e)."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-rst-fal-credits",
@@ -28905,6 +28919,26 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-rosecozy-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "thread": "std-shared",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch Rose Cozy's standard states in a fight",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, set her Main Vibe to Lamby Lover and start a fight. You should see her in the pink hoodie: idle breathing, Defend (guard up, held, down), a hit, a dodge, her run, Give, Cast, knock-out (kneel then sit) and, on a win, victory then the level-up cheer. Rose Candy's Vibe still plays her old clips. Nothing waits on this (card c-stdanim2).",
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-stdanim2 (stdanim3e)."
+    }
+   ],
+   "changed": "2026-12-11",
+   "created": "2026-12-11"
   }
  ],
  "sessions": [

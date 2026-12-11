@@ -2135,6 +2135,12 @@
    "minutes": 3
   },
   {
+   "id": "stdrosecozy_test",
+   "cmd": "python3 -I tools/stdrosecozy_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
    "id": "levelupswap_test",
    "cmd": "python3 -I tools/levelupswap_test.py",
    "group": "g6",
