@@ -25420,6 +25420,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (09:32): \"i refilled my balance, try again\". Part stdanim3e: Bria matte ran once on all 15 raw Rose Cozy clips (30.03 s, $1.5015 booked at list $0.05 a second, 15 ledger rows; Rose Cozy total $3.57 of the $4.50 cap plus the H3 Max clips). Frames looked at: clean edges, the darker grey frames in ko1 and levelup gone, levelup fists at hair-top height. Baked 12 clips (std_rosecozy_bake.py, Candy's lengths), wired 11 for the rose_cozy Vibe through B3C_VIBE_STATE, Rose Candy untouched; stdrosecozy_test, levelup, levelupswap, video_only and clip_size pass, smoke run. Not done: a Battle Guide page for the Cozy states, runstart and tired states."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "board-cozydup: a second session also matted Rose Cozy after Tom's 09:32 refill (Bria v1, $4.206, 30.04 s). The first session's stdanim3e (Bria v3, $1.50, baked and wired as rose_cozy_std_*) was already on main, so this session's mattes, bake and wiring were discarded, not pushed. Only the spend is recorded: std_rose_cozy is now about $7.77 with the H3 clips."
     }
    ],
    "after": "t-stdanim-rosecozy-watch"

@@ -1,6 +1,9 @@
 ## rosekf9c (2026-12-11): Rose's Backup-Lamby Bait & Switch four raw bridge clips made once, $0.2944, waiting on Tom's look
 
 Card c-rosekf9. One pass of minimax/h3-max, 768P, seed 1, 0.92 s each, 22 frames each, after Tom's GO on t-bas-bridges-go. B2 (the lob), B3 and B4 look usable; B1 fails (a lamb falls from the top and a yellow starburst fires, against the prompt). No Bria, no retry, no second seed. Docs, art and board only: full game test skipped under the 11-28 rule.
+## board-cozydup (2026-12-11): a duplicate Rose Cozy matte is recorded, nothing else changed, $4.21 wasted
+
+Card c-stdanim2. Two sessions answered Tom's 09:23 GO and 09:32 refill. The one that shipped stdanim3e (Bria v3, $1.50, rose_cozy_std_*) is the one in the game. This session's Bria v1 matte of the same 15 clips ($4.206, 30.04 s) finished after, so its mattes, bake (rose_cz_*) and wiring were discarded unpushed. Only the ledger row is added (claude/studio/fal-spend.json, std_rose_cozy, ALERT over $2). No game file changed.
 
 ## rosekf9b (2026-12-11): Rose Backup-Lamby Bait & Switch turn 1: keyframes re-prepped from Tom's correct (blue SILLY tee) zip, four bridges quoted $0.2944, nothing spent
 
