@@ -24429,10 +24429,10 @@
    "night": false,
    "title": "Rose: phc Bria matte, wiring, candy idle video",
    "created": "2026-12-10",
-   "changed": "2026-12-11",
+   "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "Shipped as rosekf3c: Bria matte on the four phc bridges ($0.512), baked, the 7.0 s Piping-Hot Cocoa Splash wired in data/moves/move-piping-hot-cocoa-splash.json, the candy idle set as Rose's battle idle. Waits on t-phc-final (your look at the recording). A fix, if you say Something is wrong, changes ONE thing in tools/polish/phc_wire.py and re-records.",
+   "next": "Shipped as rosekf3d: steam and rim anchors fixed, wave flies from Rose to the monster row, candy idle halved to 7.6 MB. Waits on t-phc-final2.",
    "prompt": {
     "what": "Takes Rose's phc bridges through Bria matting, baking and wiring, and makes the candy idle video if Tom said GO.",
     "before": [
@@ -24468,9 +24468,13 @@
     {
      "d": "2026-12-11",
      "t": "Rescue: RETIRE. The work shipped as rosekf3c (build in docs/CHANGES.md) and t-phc-final holds Tom's look; nothing left for Claude. Closed."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf3d, fix for t-phc-final: steam anchored on the mug, wave flies from her feet to the monster row (bigger), candy idle at every second picture (15.2 to 7.6 MB), engine sync with rosekf1g checked. Bridges were already playing in the recording; third monster is outside the skill's foe_row target."
     }
    ],
-   "after": "t-phc-final",
+   "after": "t-phc-final2",
    "rescue": {
     "at": "2026-12-11T07:10:47+00:00",
     "n": 1,
@@ -24793,7 +24797,7 @@
   {
    "id": "t-phc-final",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -24807,8 +24811,13 @@
     {
      "d": "2026-12-10",
      "t": "Created by rosekf3c."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:17): Something is wrong on rosekf3c: Rose not playing the bridges, steam missing, wave origin and scale, third monster not hit, idle memory, engine sync check; zero fal spend."
     }
-   ]
+   ],
+   "done": "2026-12-10"
   },
   {
    "id": "t-gbp-qa2",
@@ -25021,6 +25030,26 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-phc-final2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Watch the fixed Piping-Hot Cocoa Splash",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "next": "Open the two recordings sent in the chat (951x648-big.mp4 and 951x648-trio.mp4, also tools/shots/polish/piping_hot_cocoa_splash/r4/). Look for: steam curling up from her mug (0.6 to 2.3 s), the wave leaving her feet at 2.8 s and landing on the monster row at 3.3 s, a splash on each monster in the row. Tap All good or Something is wrong and say what you saw.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Created by rosekf3d."
+    }
+   ]
   }
  ],
  "sessions": [

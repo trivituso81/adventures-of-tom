@@ -1,3 +1,13 @@
+## rosekf3d (2026-12-10): phc fixes: steam on the mug, wave from Rose to the monster row, candy idle at half the memory
+
+Card c-rosekf3. Tom (23:17), t-phc-final: Something is wrong. $0 spent.
+
+- Bridges: the rosekf3c recordings do show Rose playing them (mug up at 0.9 s, slurp at 1.9 to 2.5 s, mug pushed out with her mouth open from 3.2 s, back to the candy idle at 6.8 s), checked on cropped frames of 951x648-big.mp4. No change to the parts.
+- Steam: anchors are in rows of a different scale for a small mover (steam showed over Tom's chest). Steam rest 17.9, 91.0 to 11.6, 59.0; rim anchor 19, 61 to 12.3, 39.6. The steam now curls up from her mug.
+- Wave: a fly from her feet to the foes_floor anchor (was a cross behind the people at the monsters' lane), h 0.6, grows 0.7 to 1.0; it leaves her and lands on the monster row at 3.3 s.
+- Third monster: phc targets foe_row (data/b3-kit-rose.js), the row the target stands in. The Skeeter Swarm stands in the back row, so it is outside the move; not changed.
+- Idle memory: rose_candy_idle baked at every second picture, 26 pictures, 7.6 MB (was 15.2), same 2.17 s loop and motion.
+- Engine sync: pulled main with rosekf1g (scale target on pop); phc_test, studiomove_test and node tools/b3-sim.js check pass.
 ## board-bbusignoff (2026-12-10): Mystery Blind-Box Unbox signed off by Tom at build gracekf1ad
 
 Tom (12-10 23:16): Move 5 is signed off ($0.76 total). Ledger row in claude/animation-studio.md section 8 and the cards t-bbu-look and c-gracekf1 updated; the Ivy line stays queued for the Squishy Collector batch. No game files changed.

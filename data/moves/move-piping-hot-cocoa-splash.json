@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:piping_hot_cocoa_splash",
- "rev": 3,
+ "rev": 5,
  "live": {
   "body": {
    "motion": "cast"
@@ -175,12 +175,8 @@
    "stage": {
     "anchors": {
      "rim": [
-      19.0,
-      61.0
-     ],
-     "mugtop": [
-      17.9,
-      62.0
+      12.3,
+      39.6
      ]
     },
     "objects": {
@@ -200,7 +196,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.42,
+       "h": 0.6,
        "ar": 1.776
       },
       "words": "a low wave of hot chocolate with marshmallows",
@@ -230,8 +226,8 @@
       "asset": "rose/phc_steam",
       "home": true,
       "rest": [
-       17.9,
-       91.0
+       11.6,
+       59.0
       ],
       "front": true,
       "keys": [
@@ -288,13 +284,16 @@
      },
      {
       "at": 2.8,
-      "do": "cross",
+      "do": "fly",
       "asset": "rose/phc_wave",
-      "from": "self_front",
-      "stop": "foes_floor",
-      "lane": "foes",
+      "from": "self_feet",
+      "to": "foes_floor",
+      "dy": -6,
       "dur": 0.5,
-      "under": true
+      "grow": [
+       0.7,
+       1.0
+      ]
      },
      {
       "at": 3.3,
@@ -392,6 +391,18 @@
   },
   {
    "rev": 3,
+   "at": "2026-12-10T23:30:00Z",
+   "by": "claude",
+   "what": "rosekf3c: assembly built from the keyframe bridges phc1 to phc4 (bridge 1 reused backward for the return; the mug steam, the cocoa wave and the splash are three props; HOT! Hot hot hot! on the C / Copen mouth swap)"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-10T23:30:00Z",
+   "by": "claude",
+   "what": "rosekf3c: assembly built from the keyframe bridges phc1 to phc4 (bridge 1 reused backward for the return; the mug steam, the cocoa wave and the splash are three props; HOT! Hot hot hot! on the C / Copen mouth swap)"
+  },
+  {
+   "rev": 5,
    "at": "2026-12-10T23:30:00Z",
    "by": "claude",
    "what": "rosekf3c: assembly built from the keyframe bridges phc1 to phc4 (bridge 1 reused backward for the return; the mug steam, the cocoa wave and the splash are three props; HOT! Hot hot hot! on the C / Copen mouth swap)"

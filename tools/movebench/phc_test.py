@@ -48,7 +48,7 @@ segs = [(s['label'], s['a'] - TICK, s['b'] - TICK) for s in g['video']]; print('
 hits = [b for b in g['beats'] if b['b'] == 'hit']
 check('S2 one hit at 3.30 s on the move clock and none before', hits and all(abs(b['t'] - TICK - 3.3) <= .05 for b in hits), g['beats'])
 SS = [(s['do'], round(s['t'] - TICK, 2)) for s in g['stage']]; print(SS)
-check('S2 the wave crosses from 2.80 s', any(d == 'cross' and abs(b - 2.8) <= .05 for d, b in SS), SS)
+check('S2 the wave flies from 2.80 s', any(d == 'fly' and abs(b - 2.8) <= .05 for d, b in SS), SS)
 check('S2 the steam rolls from 0.60 s', any(d == 'roll' and abs(b - 0.6) <= .05 for d, b in SS), SS)
 check('S2 the line is said at 2.80 s', any(d == 'say' and abs(b - 2.8) <= .05 for d, b in SS), SS)
 check('S2 no fault in the play', not g.get('faults'), g.get('faults'))
