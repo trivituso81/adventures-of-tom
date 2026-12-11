@@ -22475,6 +22475,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-bbshrug1",
+   "tag": "bbshrug1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Baggage Blockade plays Tom's shrug instead of the idle stand-in (cut-out $0.23, wired, tested)",
+   "next": "Done: Baggage Blockade plays Tom's shrug instead of the idle stand-in (cut-out $0.23, wired, tested)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as bbshrug1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -26499,8 +26522,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "112ca0b89ec7a1e82de591c9952f6fcf771594d4",
- "synced_at": "2026-12-11T03:39:59+00:00",
+ "synced": "fcd09993f36cec21a2f27466bdb0be2292d2827d",
+ "synced_at": "2026-12-11T03:44:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
