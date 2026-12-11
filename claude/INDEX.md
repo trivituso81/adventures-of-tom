@@ -1213,7 +1213,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-10 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-10 |
 | studio/fal-spend.json | { | 2026-12-10 |
-| studio/grace-keyframe-brief.md | Grace keyframe brief |  |
+| studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-10 |
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-10 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1228,6 +1228,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/controller_toss-r4.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/controller_toss.json | { | 2026-12-10 |
 | studio/polish/controller_toss.md | Polish log: controller_toss | 2026-12-10 |
+| studio/polish/five_hundred_degree_boule-r1.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/five_hundred_degree_boule.json | { | 2026-12-10 |
 | studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-10 |
 | studio/polish/four_player_couch_co_op-r3.jpg | ���� JFIF      �� C  | 2026-12-10 |
@@ -1263,6 +1264,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/tarmac_porsche_transfer-r3.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/polish/tarmac_porsche_transfer.json | { | 2026-12-10 |
 | studio/polish/tarmac_porsche_transfer.md | Polish log: tarmac_porsche_transfer | 2026-12-10 |
+| studio/polish/three_tier_showstopper-r1.jpg | ���� JFIF      �� C  |  |
 | studio/polish/three_tier_showstopper.json | { | 2026-12-10 |
 | studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper | 2026-12-10 |
 | studio/polish/winged_shell_lock_on.json | { | 2026-12-10 |

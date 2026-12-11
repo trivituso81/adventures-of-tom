@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Five-Hundred-Degree Boule is wired (kfhdb3) and waits on t-hdbplay (Tom watches the recording and signs off or notes a change; a change is free). Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked. Update (kfttsx2): the two Three-Tier Showstopper bridges were run once each ($0.26 booked); the next step is Tom's decision on t-ttsbridge-look, then a Bria matte of both (about $0.26). Update (pdwfix2): Proofing-Drawer Warmth is complete and signed off by Tom (12-10 17:08), spend $0.48, no further work. Ledger row: signed off. Update (kfspb5): Sheet-Pan Bribe was rebuilt from the split bridges 2a and 2b (mattened, wired, tested, recorded) and waits on Tom's sign-off t-spbbridge-play.",
+      "next": "Five-Hundred-Degree Boule is wired (kfhdb3) and waits on t-hdbplay (Tom watches the recording and signs off or notes a change; a change is free). Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked. Update (kfttsx2): the two Three-Tier Showstopper bridges were run once each ($0.26 booked); the next step is Tom's decision on t-ttsbridge-look, then a Bria matte of both (about $0.26). Update (pdwfix2): Proofing-Drawer Warmth is complete and signed off by Tom (12-10 17:08), spend $0.48, no further work. Ledger row: signed off. Update (kfspb5): Sheet-Pan Bribe was rebuilt from the split bridges 2a and 2b (mattened, wired, tested, recorded) and waits on Tom's sign-off t-spbbridge-play. Update (kfttsx3): Three-Tier Showstopper Cake is matted ($0.25, total $0.51), baked, wired (10.0 s) and tested; recording r1 done; critic round 1 is STOP (lowest 4 on L12 motion and joins; 5 of 14 lines at 7). Tom watches it on t-ttswatch. L3 and L8 sit under the bar two rounds running (stop-loss); the fixes the critic named (bring the bow forward so the 4.4 s hold shortens, cart parked clear of Tom's feet and the monster, feather the spotlight edge, land Tom's heal glow after the line) wait on Tom's word.",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20439,6 +20439,10 @@
         {
           "d": "2026-12-10",
           "t": "Part shipped as kfspb5: Sheet-Pan Bribe bridges 2a and 2b mattened (Bria $0.26, fal total $1.02), baked with the shut eyes repaired, the bun and pan are game-drawn props (bun arc, pan backward tumble), move still 5.0 s with the line at 1.57 s, tests and recording pass. Not done: separate critique scoring; the line is not baked (speech synthesis). Waits on Tom's sign-off t-spbbridge-play (this card keeps after t-ttsbridge-look)."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Build kfttsx3 (Tom 12-10 17:01): Three-Tier Showstopper Cake matted, baked, wired, tested; recording r1 and critic round 1 (STOP, lowest 4). Bow mouth reads cleanly at phone size."
         }
       ],
       "prompt": {
@@ -20450,7 +20454,7 @@
         "effort": "high (six moves staged from their sheets; the steps are written, the staging is not)",
         "text": "Continue Tom's third Vibe, Star Baker (tom_baker), on card c-polishloop7: the free stand-in staging pass. Tom approved all six beat sheets on 2026-12-06 02:01 once his fixes were applied (build polishloop7b). Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all, sections 4 and 9 first), claude/studio/sheet-lessons.md, claude/animation-studio.md sections 2 to 8 and 13, tools/polish/toms-eye.json (E53 to E60 are the newest), then card c-polishloop7 in data/board.json (history and note first). Your first push is the commit board: start c-polishloop7. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py first. One screen size only, 951 x 648. The six moves are Starter Splash (starter_splash), Sheet-Pan Bribe (sheet_pan_bribe, its Sugar Kick is under later), Proofing-Drawer Warmth (proofing_drawer_warmth), Pastry-Torch Creme Brulee (pastry_torch_creme_brulee), Five-Hundred-Degree Boule (five_hundred_degree_boule) and Three-Tier Showstopper Cake (three_tier_showstopper); their approved sheets are claude/studio/beats/ plus the id plus .json, and the sheets win. For each move, polish-loop.md section 9 After his Go on a move: write the draft move file from the sheet, play the animatic (python3 -I tools/polish/record.py followed by the id, --animatic, --spec with the draft file and --beats with its sheet), python3 tools/polish/loop.py facts, a fresh general-purpose critic on the animatic lines (loop.py packet and score with --animatic), the smallest free fix, again, until they pass or stop. Every body movement is a clip (E53): a stand-in part plays the idle for its planned seconds, never a still moved in code. Then ONE priced Tom card for the Vibe's pictures and clips (the studio buttons of animation-studio.md section 7, price first; the sheets total about $5.85). Pay for nothing yourself; a session never runs a paid job. Every note Tom gives goes into Tom's eye the same day with python3 tools/polish/eye.py add. Update each ledger row in claude/animation-studio.md section 8 in the push that changes the move. Tests: python3 tools/polish/eye.py check, python3 -I tools/polish/loop_test.py, python3 tools/polish/beatsheet.py check on each sheet, python3 tools/board_check.py, and python3 tools/smoke.py when a game file changed. Write a docs/CHANGES.md heading per build (polishloop7c and so on; polishloop7 only when the Vibe's reel card is made), rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
       },
-      "after": "t-ttsbridge-look",
+      "after": "t-ttswatch",
       "rescue": {
         "at": "2026-12-06T18:00:58+00:00",
         "n": 1,
@@ -27826,7 +27830,7 @@
       "title": "Three-Tier Cake: look at the 2 raw bridges, then matte?",
       "theme": "Battle Animations",
       "lane": "tom",
-      "col": "up",
+      "col": "done",
       "ask": "decide",
       "thread": "anim-tom-3",
       "next": "Open the two raw videos in the repo folder art/raw/clips on github.com: tts-bridge1-idle-A-t1.mp4 (idle to both arms open at waist height, palms up) and tts-bridge2-A-B-t1.mp4 (the bow: the arm wearing the watch out to the side, the bare arm folded across the apron to the chest, eyes shut and a grin). A contact sheet is beside them in claude/studio (tts-bridges-contact.png). They cost $0.26 (Three-Tier Showstopper Cake total $0.26). Claude found no broken pose and each one reaches its last frame. Things to judge by eye: his eyes close for about 0.15 s in the middle of bridge 1 although the prompt said they stay open; in bridge 2 his mouth is wide open mid-bow and settles to the closed grin only at the end; both motions finish early and hold (bridge 1 by 0.6 s, bridge 2 by 0.9 s of 1.625 s), so the game plays them faster to fit 1.0 s and 1.4 s. Nothing is spent on a matte until you choose. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
@@ -27846,13 +27850,12 @@
       "history": [
         {
           "d": "2026-12-10",
-          "t": "Made by the kfspb2 session when the three raw bridges finished (Tom: \"share them for visual QA before running any Bria matting\")."
-        },
-        {
-          "d": "2026-12-10",
-          "t": "Answered in chat: Matte all three. Done by the kfspb3 session."
+          "t": "Closed on Tom's chat approval (12-10 17:01). Bria matte $0.25 (total $0.51), baked and wired in kfttsx3."
         }
-      ]
+      ],
+      "done": "2026-12-10",
+      "answer": "Matte both (about $0.26) (Recommended)",
+      "note": "Tom (12-10 17:01, in chat): \"Approved on both raw bridges from kfttsx2. Close t-ttsbridge-look with this chat approval and proceed directly in this thread (max $0.26 for Bria matting, ~$0.52 total for tts).\""
     },
     {
       "id": "t-spb2bridge-look",
@@ -28001,6 +28004,22 @@
       ],
       "created": "2026-12-10",
       "changed": "2026-12-10"
+    },
+    {
+      "id": "t-ttswatch",
+      "title": "Three-Tier Showstopper: watch the Capstone",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "animations",
+      "thread": "anim-tom-3",
+      "next": "Claude card c-polishloop7 (Star Baker) waits on this. Open BATTLE LAB > SOLO > Tom > REEL (or ADMIN > BATTLE GUIDE > Animations > Three-Tier Showstopper Cake) and watch the 10 second Capstone against the big monster and against three small ones: the cake rolls in, Tom throws his arms open, golden fireworks, \"Cake for everyone!\" as slices fly to the family, the STAR BAKER! bow, then he comes back to standing. Tap All good, or Something is wrong and say what you saw. The critic already scored it below the bar (lowest 4): one-arm presenting pose frozen about 4 s, cart rolling through the family, eruption a white blob, spotlight edge hard, return not ending on idle. Say which of these you want fixed.",
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10",
+      "history": []
     }
   ],
   "sessions": [

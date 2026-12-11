@@ -1,6 +1,146 @@
 {
  "move": "three_tier_showstopper",
- "rounds": [],
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-10 17:19",
+   "changed": null,
+   "saw": "In a dimmed, letterboxed field a three-tier cake on a gold cart rolls in from behind the family to the middle ground, Tom gestures at it, a big yellow-white burst flashes over the cake, slices fly to the family who glow green and get SPARKLERS tags, then STAR BAKER! appears while Tom laughs with a hand on his chest, and the cake rolls back out behind the family. Tom's poses: 'standing apron idle'; 'one-arm palm presenting'; 'laughing hand-on-chest lean'.",
+   "scores": {
+    "L1": 7,
+    "L2": 5,
+    "L3": 5,
+    "L4": 5,
+    "L5": 7,
+    "L6": 5,
+    "L7": 8,
+    "L8": 5,
+    "L9": 7,
+    "L10": 6,
+    "L11": 5,
+    "L12": 4,
+    "L13": 7,
+    "L14": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L3, L8 under the bar two rounds running with no gain (L3 6 then 5, L8 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 8.0,
+     "why": "A cake on a cart rolls in, flashes, slices fly to the family who glow and get SPARKLERS tags, STAR BAKER! appears over Tom: a stranger would say 'Tom serves a celebration cake that heals the family', which is the idea.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "The payoff is one overexposed yellow-white blob that swallows the top two tiers and runs into the top black bar; it does not read as sparkler fireworks raining across the dark field, and at the 3.0 s reveal Tom only puts one arm out, so the setup is small too.",
+     "fix": "Tint the detonation-pops paint gold and spread its sparks wide and down across the field (lower opacity at the core) so the cake stays visible under a fountain, instead of one white ball over it."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 7.5,
+     "why": "Tom holds the same one-arm presenting pose from 3.0 s to 7.4 s (4.4 s frozen); at 10.0 s he is still in that pose with the panels back, so the return never reaches idle inside the 10 s; on screen 10.32 s.",
+     "fix": "Bring the bow clip forward so it follows the slices at about 6.4 s and play the 'reveal backward' to idle before 10.0 s."
+    },
+    {
+     "id": "L4",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.0,
+     "why": "At 5.5 s Tom's mouth is open in a grin, but at 6.0 s his own heal glow turns his whole body and face into a white-green silhouette, so for the middle of 'Cake for everyone!' the mouth cannot be seen; the line is marked a draft.",
+     "fix": "Land Tom's slice and heal glow after the line ends (6.35 s) or draw his glow behind him so his face stays readable while he speaks."
+    },
+    {
+     "id": "L5",
+     "score": 7,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 8.8,
+     "why": "Faces read at this size: a raised-brow, bright-eyed grin at 7.4 s (sharp-5) and a squeezed-eyes, wide-open laugh in the bow at 8.8 s. The bow mouth (wide open laugh, top teeth visible, eyes shut) reads cleanly as a happy laugh, not a glitch; the presenting grin is open-mouthed rather than closed.",
+     "fix": ""
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 7.4,
+     "why": "The presenting pose is the near arm out palm up with the far arm hidden behind Deedee, not both arms thrown wide; the 'deep bow' at 8.8 s is a slight forward lean with a hand on the chest, which reads as laughing, not bowing; the pose is frozen 4.4 s.",
+     "fix": "Remake the bow clip's end picture as a real deep bow (head and shoulders well below standing height, hand on chest) and shorten the hold of the presenting pose."
+    },
+    {
+     "id": "L7",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 5.0,
+     "why": "The cake on its cart is about 327 px tall, taller than Tom, and clearly a three-tier pink, cream and blue cake with sparklers; slices are about 70 px and read as layered cake slices.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.0,
+     "why": "The cart rolls in from the right edge through the family: at 1.0 s its wheels sit under Tom's feet so he looks like he is standing on the cart, and at 1.5 s it passes behind Grace and Rose; in the big fight it parks with its handle touching the monster's gold coin (2.5 s onward).",
+     "fix": "Bring the cart in from the top or the left edge of the open ground (not through the family) and stop it a little to the right so the handle clears the monster."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 9.5,
+     "why": "The cake is drawn behind the family as it passes and on exit (9.5 s), which is the right side; slices and pills are in front. Nothing is held, so no hand to cover.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 4.5,
+     "why": "The burst runs into the top black bar at 4.0 to 4.5 s, the cake is cut by the right edge for its entry and exit through the family, and the cart sits against the monster in the big fight; STAR BAKER! is whole and clear of the bar.",
+     "fix": "Lower the burst's origin or scale so its top stays under the bar, and route the cart's entry and exit so it is not cut while passing through the family."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 7.4,
+     "why": "The spotlight beam ends in a hard vertical box edge at about x 600 (visible in sharp-5, beat-5 and strip frames 1.0, 4.5, 7.5 s); the heal glow at 6.0 s turns Tom into a flat white shape; otherwise painted look is consistent and no code shapes appear.",
+     "fix": "Feather the left edge of the spotlight-beams paint (soft alpha ramp) so it has no straight seam."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.04,
+     "why": "At -0.51 s Tom wears a navy controller T-shirt; at 0.04 s he is in a white apron with no transition (costume pop), and at 10.0 s with panels back he is still in the arm-out presenting pose, not the standing idle.",
+     "fix": "Finish the 'reveal backward' clip before the panels return so the last frame is his standing idle, and start from the same idle outfit he had before the banner."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.5,
+     "why": "At 3.5 s the camera has pushed in (Deedee cut at the right) and a painted burst appears over the cake; the shake is not visible in stills; no damage number clashes with anything.",
+     "fix": ""
+    },
+    {
+     "id": "L14",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 10.0,
+     "why": "The 1.5 s banner shows, then panels go and black bars close in and the field dims, and the eruption does happen on screen; but the eruption is a white blob rather than a field of fireworks and the return ends with Tom frozen arm-out instead of a clean idle.",
+     "fix": "Fix the return to idle and spread the fireworks across the dark field (see L2, L12)."
+    }
+   ]
+  }
+ ],
  "animatic": [
   {
    "round": 1,

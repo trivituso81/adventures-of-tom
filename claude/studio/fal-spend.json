@@ -777,6 +777,22 @@
    "what": "Bria matte of bridges 2a and 2b (Tom's 12-10 17:05 go, kfspb5)",
    "endpoint": "bria/video/background-removal",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T01:19Z",
+   "move": "three_tier_showstopper",
+   "usd": 0.12,
+   "what": "Bria video matte tts1 (idle-A, trimmed to 20 frames, 0.833 s at $0.14/s), Transparent webm_vp9, Tom approved 12-10 17:01 (kfttsx3)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T01:19Z",
+   "move": "three_tier_showstopper",
+   "usd": 0.13,
+   "what": "Bria video matte tts2 (A-B, trimmed to 23 frames, 0.958 s at $0.14/s), Transparent webm_vp9, Tom approved 12-10 17:01 (kfttsx3)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

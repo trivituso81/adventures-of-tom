@@ -85,7 +85,7 @@
  "things": [
   {
    "name": "the three-tier cake on its brass cart",
-   "asset": "cake-cart",
+   "asset": "tom/cake_cart",
    "made": "have",
    "h": 1.4,
    "layer": "back",
