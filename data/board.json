@@ -31036,29 +31036,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-fil-bridges-qa",
    "lane": "tom",
    "col": "up",
@@ -31178,6 +31155,29 @@
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/jhc-bridges-plan.md, tools/polish/jhc_wire.py and the answer and note on t-jhcsignoff, then the ovs finish (card c-ovskf5, docs/CHANGES.md ovskf5) for the pattern. Your first push is the commit board: start c-jhckf4. If Tom said All good: purge the move's old body clip, Wan job and prompts, mark it finished in claude/animation-studio.md section 8 and claude/studio/jhc-bridges.json, run python3 -I tools/movebench/jhc_test.py. If Something is wrong: make only the free wiring change his note names (tools/polish/jhc_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py jazz_hands_cartwheel --round 2 at 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "waiting_on": "tom"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
