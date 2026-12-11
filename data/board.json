@@ -20499,7 +20499,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "nsp: 3a approved. Waiting for Tom's Go on one prompt-only retry of bridge 3b ($0.0736, hands stay below her chin). Bria only after 3b passes. See claude/studio/nsp-bridges.json.",
+   "next": "nsp: 3a approved. 3b try 2 missed the same way as try 1 (both hands over her face, frames 4 to 9), stopped. Waiting for Tom: nsp-B2.png (hands halfway out and open below her chin, no ball, eyes up) to split 3b into B1 to B2 and B2 to C ($0.1472 for 2 clips), or another plan. Bria only after 3b passes. Spent $0.8096 on nsp.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20657,6 +20657,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1l: Grace's NeeDoh Stretch Pass, bridge 3a approved, 3b retry prompt quoted (nothing spent)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 19:27 Go: 3b try 2 made ($0.0736, move $0.8096). Same miss as try 1, worse: both hands over her face and mouth in frames 4 to 9. Stopped; tries in claude/studio/nsp-tries.md; plan: nsp-B2 middle keyframe. No Bria, nothing wired."
     }
    ],
    "chat": {

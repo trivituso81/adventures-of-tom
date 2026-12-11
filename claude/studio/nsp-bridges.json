@@ -264,8 +264,8 @@
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-1.5, 1.5-1.9 (release 1.75), hold nsp-C and nsp-Copen 1.9-3.6, 3.6-5.0; Ivy line 'Tag! You're it!' from 2.0 s for 1.1 s on the nsp-C / nsp-Copen mouth swap; nsp-prop-needoh drawn by the game from her open hands at 1.75 s, high arc over the family's heads to the chosen member (never cut at the video edge, she never reaches toward the family), soft squish and their glow on landing, and the member jumps up the turn bar"
  },
  "spent": {
-  "usd": 0.736,
-  "ledger": "10 rows of $0.07 (ledger shows $0.70)",
+  "usd": 0.8096,
+  "ledger": "11 rows of $0.07 (ledger shows $0.77)",
   "tries": "claude/studio/nsp-tries.md"
  },
  "retry_price": {
@@ -443,7 +443,7 @@
      ]
     },
     "retry2": {
-     "status": "QUOTED, waiting for Tom's Go (2026-12-10 19:23)",
+     "status": "MADE: MISS, both hands go over her face and mouth in frames 4 to 9 with her eyes shut (worse than try 1). Stopped, no third try.",
      "try": 2,
      "changes": "Prompt only, per Tom: both open hands stay below her chin and away from her face, mouth and cheeks the whole clip; ball rises straight up and out of the top; hands sweep outward to her sides and up to shoulder height; eyes stay open looking upward. Pictures, settings, ending unchanged. Dropped from try 1: 'lift outward' (the model lifted the bangle hand to her cheek).",
      "out": "art/raw/clips/nsp-bridge3b-B1-C-t2.mp4",
@@ -465,6 +465,17 @@
       "move_if_run_usd": 0.8096,
       "move_to_date_usd": 0.736,
       "alert_at": 2.0
+     },
+     "request_id": "01a26324-28e4-7373-9e8e-71eef02e0b27",
+     "fal_url": "https://v3b.fal.media/files/b/0ab5f15c/3nBK3i3vFA4fXvHnxySfX_minimax-h3.mp4",
+     "delivered": {
+      "seconds": 0.917,
+      "frames": 22,
+      "fps": 24,
+      "size": [
+       768,
+       1344
+      ]
      }
     }
    }

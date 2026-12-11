@@ -977,6 +977,14 @@
    "what": "Bria matte of bridge smb3 (0.92 s, list rate $0.05 per second)",
    "endpoint": "bria-matte",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T03:27Z",
+   "move": "needoh_stretch_pass",
+   "usd": 0.07,
+   "what": "bridge nsp3b B1 to C t2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

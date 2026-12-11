@@ -1,3 +1,7 @@
+## gracekf1m (2026-12-10): Grace's NeeDoh Stretch Pass, bridge 3b try 2 made, missed the same way (stopped)
+
+Card c-gracekf1. Tom (19:27): "Go." One H3 Max request ($0.0736, $0.8096 for the move). Both hands go over her face and mouth in frames 4 to 9 (try 1: one hand). Stopped by the two-misses rule; plan is a middle keyframe nsp-B2. Files `art/raw/clips/nsp-bridge3b-B1-C-t2.mp4`, `nsp-bridge3b-t2-sheet.jpg`; tries in `claude/studio/nsp-tries.md`. No Bria, nothing wired.
+
 ## gracekf1l (2026-12-10): Grace's NeeDoh Stretch Pass, bridge 3a approved, 3b retry prompt quoted (nothing spent)
 
 Card c-gracekf1. Tom (19:23): 3a approved, 3b retry with both hands strictly below her chin. Prompt written in `claude/studio/nsp-bridges.json` (`split_bridge3`, `retry2`), $0.0736 quoted. No video, no Bria, nothing wired.
