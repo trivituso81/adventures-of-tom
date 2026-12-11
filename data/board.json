@@ -22100,6 +22100,39 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-rosebrief1",
+   "tag": "rosebrief1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Rose keyframe brief and her grey anchor",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-rose-1",
+   "chat": {
+    "url": "",
+    "opening": "\"Make Rose's keyframe brief, the same way the Grace one was made\""
+   },
+   "next": "In progress: write claude/studio/rose-keyframe-brief.md (the moves with no clip of Tom's, plus the first turn of Backup-Lamby Bait & Switch), make art/raw/stage/studio-rose-idle-grey.png from frame 0 of own-rose-idle-t1.mp4, fix one Grace line (mpm), add t-keyframes-rose and c-rosekf1. Nothing paid.",
+   "prompt": {
+    "what": "Writes Rose's keyframe brief for the moves that still need making and makes her grey anchor picture. Spends nothing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: move design and generator wording that Tom judges by taste)",
+    "effort": "high (several moves designed from the kit with nothing written to follow)",
+    "text": "Write Rose's keyframe brief (claude/studio/rose-keyframe-brief.md), modeled on claude/studio/grace-keyframe-brief.md, for the Rose moves in data/b3-kit-rose.js that have no clip of Tom's, and make her grey anchor art/raw/stage/studio-rose-idle-grey.png from frame 0 of art/raw/clips/own-rose-idle-t1.mp4 with tools/clip-bake/grace_anchor.py. Read CLAUDE.md, claude/studio/polish-loop.md, claude/studio/sheet-lessons.md and tools/polish/toms-eye.json first. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (12-10 18:39, in chat): asked for Rose's keyframe brief made the same way as Grace's, only for the moves that still need making, plus her grey anchor from her idle video, a fix to one Grace line in mpm, and a Tom card and a Claude card copied from t-keyframes-grace and c-gracekf1. Nothing paid. No session link in context, so chat.url is blank."
+    }
+   ]
   }
  ],
  "sessions": [
