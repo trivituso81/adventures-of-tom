@@ -28898,6 +28898,26 @@
    ]
   },
   {
+   "id": "t-stdanim-rosecozy-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "thread": "std-shared",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch Rose Cozy's standard states in a fight",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, set her Main Vibe to Lamby Lover and start a fight. You should see her in the pink hoodie: idle breathing, Defend (guard up, held, down), a hit, a dodge, her run, Give, Cast, knock-out (kneel then sit) and, on a win, victory then the level-up cheer. Rose Candy's Vibe still plays her old clips. Nothing waits on this (card c-stdanim2).",
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-stdanim2 (stdanim3e)."
+    }
+   ],
+   "changed": "2026-12-11",
+   "created": "2026-12-11"
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -28919,26 +28939,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-stdanim-rosecozy-watch",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "thread": "std-shared",
-   "ask": "animations",
-   "fyi": true,
-   "title": "Watch Rose Cozy's standard states in a fight",
-   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, set her Main Vibe to Lamby Lover and start a fight. You should see her in the pink hoodie: idle breathing, Defend (guard up, held, down), a hit, a dodge, her run, Give, Cast, knock-out (kneel then sit) and, on a win, victory then the level-up cheer. Rose Candy's Vibe still plays her old clips. Nothing waits on this (card c-stdanim2).",
-   "blocks": [],
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Created by c-stdanim2 (stdanim3e)."
-    }
-   ],
-   "changed": "2026-12-11",
-   "created": "2026-12-11"
   }
  ],
  "sessions": [
