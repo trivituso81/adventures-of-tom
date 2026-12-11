@@ -27635,6 +27635,39 @@
     "url": "(link not in context)",
     "opening": "@\"/mnt/user-data/uploads/13eee676-bgt.zip\" i approve repo access for"
    }
+  },
+  {
+   "id": "c-rosekf8",
+   "tag": "rosekf8",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: prep rst keyframes, run the 4 bridges once",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Prep the rst keyframes, piccheck, then (only if all pass) run the 4 paid bridges once each, up to $0.30, and stop for Tom's visual QA. No Bria, no retries.",
+   "chat": {
+    "url": "this conversation",
+    "opening": "\"Extract rst-assets.zip and implement Rose Prankster Skill 3: Rubber-Snake Toss (rst, 7.0 s)\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 09:16) approved the repo attach, confirmed the file mapping, and approved one pass of 4 bridges up to $0.30 if piccheck passes (bridge 2 as one 0.92 s request). Started by this session."
+    }
+   ],
+   "prompt": {
+    "what": "Preps Rose's Rubber-Snake Toss (rst) keyframes, runs the four paid bridges once each after piccheck passes, and stops for Tom's visual QA.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/rst-bridges.json, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf8 in data/board.json, claude/studio/rst-bridges.json and claude/studio/rst-keyframes-prep.md. Your first push is the commit board: start c-rosekf8. If the four bridges already ran (see spent in rst-bridges.json), do not run them again: help with Tom's QA notes only. Do not run Bria and do not retry a bridge. Ship with python3 tools/ship.py rosekf8x. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
