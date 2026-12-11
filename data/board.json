@@ -28246,7 +28246,7 @@
    "id": "c-mpmkf2",
    "tag": "mpmkf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Portrait Makeover (mpm) bridges and wiring",
@@ -28276,9 +28276,14 @@
     {
      "d": "2026-12-11",
      "t": "mpmkf2: four H3 Max bridges, seed 1, one pass each, no retry; 22, 22, 22 and 39 pictures at 768x1344; booked $0.3328 (list). Bridge 2 may miss (the brush swings up beside her face and no forward dab); bridge 1 brings the brush from the apron pocket and shuts her eyes for a few pictures; 3 and 4 look clean. No matte, no second seed."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as mpmkf2: Grace's Portrait Makeover: four raw bridge clips made once, $0.3328, waiting on Tom's look"
     }
    ],
-   "after": "t-mpmbridge-qa"
+   "after": "t-mpmbridge-qa",
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-ffsb-look",
@@ -32361,8 +32366,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "a878e5a8b0bdc9c32884991f2d41f5fab8bb6a5d",
- "synced_at": "2026-12-11T17:47:12+00:00",
+ "synced": "52eee8c4fee1a0f4d437a67c11a9002e41e2c6e1",
+ "synced_at": "2026-12-11T17:51:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
