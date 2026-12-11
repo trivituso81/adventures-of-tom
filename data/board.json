@@ -27859,29 +27859,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-tnbgames1",
    "tag": "tnbgames1",
    "lane": "claude",
@@ -27914,6 +27891,29 @@
     "effort": "high (one whole Vibe designed from scratch, one session holds it)",
     "text": "Read CLAUDE.md (Designing a move), claude/handoff-rules.md, card c-tnbgames1 in data/board.json, claude/battle-spec-v12.1.md section 4.5 and data/b3-kit-tnb.js. Design TNB's third Vibe as a skill games Vibe (mainly frisbee golf, also golf, highlight cribbage) in place of Pizza King; Ceramicist and Longboarder stay. Write the proposal to claude/tnb-skill-games-proposal.md and show it to Tom in chat as a table. Build nothing in game code until he says go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
