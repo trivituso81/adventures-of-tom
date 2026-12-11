@@ -31928,7 +31928,7 @@
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Final look at Rose's Snuggle Tuck",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Snuggle Tuck and play it, or watch the 951 x 648 recording Claude sent. Look at: the blanket unfolding beside the lamb from 2.8 s, settling behind the ally's shoulders from 3.4 to 4.4 s with the heal glow, then fading, and her mouth moving on the line from 0.6 s. Tap All good for final sign-off, or Something is wrong and say what you saw.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Snuggle Tuck and play it, or watch the 951 x 648 recording Claude sent. Look at: the blanket unfolding beside the lamb from 2.8 s, settling behind the ally's shoulders from 3.4 to 4.4 s with the heal glow, then fading, and her mouth moving on the line from 0.6 s. Tap All good for final sign-off, or Something is wrong and say what you saw. Claude's critic round 2 STOPPED at the stop-loss (the lines about Rose's body and face stay under the bar with free changes only); your sign-off, or a priced card for a new toss clip, decides what happens next.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-11",
@@ -32421,7 +32421,7 @@
      "label": "Rose's line"
     }
    ],
-   "next": "Open this card on the board and tap Generate all 1 voice, then tap again to confirm (28 characters, about 12 credits). The take is made by the voice-gen job, merged into the game and shown in ADMIN > VOICE LIBRARY under rose, You can borrow Backup Lamby! Then play it in the Battle Guide (Rose > Backup-Lamby Snuggle Tuck): she says it from 0.6 s with her mouth moving. Tap All good, or Something is wrong and say what you heard.",
+   "next": "The voice take is not on main yet: at 12:10 this card has no generation recorded and no voice-gen run for it. Open this card on the board and check it: if it shows Generate all 1 voice, tap it and tap again to confirm (28 characters, about 12 credits). Then play it in the Battle Guide (Rose > Backup-Lamby Snuggle Tuck): she says it from 0.6 s with her mouth moving. Tap All good, or Something is wrong and say what you heard.",
    "choices": [
     "All good: keep it (Recommended)",
     "Something is wrong: my note says what"
@@ -32805,6 +32805,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "lane": "claude",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "blocks": [],
+   "prompt": {
+    "what": "One code-only polish pass on Rose's Snuggle Tuck and critic round 2.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bst-bridges.json and the rst and lwh precedents, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/bst-bake-notes.md and card c-rosekf18 in data/board.json, then do what its next says (blanket stage fix, the line wired, tests, a 951x648 recording, a critic score by a separate agent). Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "id": "c-rosekf21",
+   "col": "prog",
+   "tag": "rosekf21",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "title": "Rose bst: polish pass and critic round 2",
+   "after": "t-bst-final",
+   "chat": {
+    "url": "",
+    "opening": "\"Voice line rose.lamby_borrow is now generated via t-bst-voice.\""
+   },
+   "next": "Polish shipped (rosekf21): lamb lands by 3.3 s with a drop and thud, blanket behind the ally 3.25 to 4.4 s, stronger glow. Critic round 2: STOP (L4 0 unjudgeable, no voice on main). Waits on Tom: t-bst-voice and t-bst-final.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12:00) asked for one code-only polish pass (blanket settle by 3.4 s, stronger glow, landing bounce), the voiced recording and critic round 2. The voice take was not on main."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -130,6 +130,136 @@
      "fix": "Add a brief camera push and a larger painted glow on the frame the blanket lands."
     }
    ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-11 12:04",
+   "changed": "Round 2: lamb lands by 3.3 s with a small drop and thud, blanket settles behind the ally from 3.25 s to 4.4 s and is 2.3x size, heal glow 1.05 plus a warm back layer",
+   "saw": "A small girl (Rose) stands between Tom and Deedee holding a plush lamb, then a lamb and a lavender blanket fly over to the taller girl on the left (Grace), who gets a green glow, a DEF UP tag and the words SNUGGLE TUCK!; Rose's poses: hugging the lamb, lamb held up, standing hands down.",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 3,
+    "L4": 0,
+    "L5": 3,
+    "L6": 3,
+    "L7": 6,
+    "L8": 3,
+    "L9": 6,
+    "L10": 6,
+    "L11": 6,
+    "L12": 4,
+    "L13": 4
+   },
+   "lowest": 0,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L3, L4, L5, L6, L8, L11, L12, L13 under the bar two rounds running with no gain (L3 3 then 3, L4 0 then 0, L5 3 then 3, L6 3 then 3, L8 4 then 3, L11 6 then 6, L12 4 then 4, L13 5 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.74,
+     "why": "A stranger can get 'a girl gives the other girl a blanket and a lamb and she gets a shield' only from the pink SNUGGLE TUCK! words and the DEF UP tag; the action itself is tiny (Rose is about 60 px tall) and the blanket just sits beside Grace.",
+     "fix": "Make Rose's hand action large and clear (she visibly tosses the lamb) and have the blanket land over Grace's shoulders so the picture says tuck without the words."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.47,
+     "why": "The payoff is a small green glow on Grace's legs with the lamb sitting on the grass; nothing stops, no camera push, and the blanket is not wrapped round her, so the tuck does not land on a clear beat.",
+     "fix": "Put one clear payoff on the frame the blanket covers Grace (glow on her whole body, a short hold) and keep the lamb beside her after."
+    },
+    {
+     "id": "L3",
+     "score": 3,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.49,
+     "why": "From 0.06 to 2.24 s (about 2.2 of 5 s) Rose stands almost unchanged and nothing else happens, then everything (lamb, blanket, glow, words) happens between 2.28 and 3.5 s; the move does not fill its length with action.",
+     "fix": "Start the lamb and blanket by about 0.5 s and spread the beats over the 5 s: wind-up, toss, tuck, glow, settle."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.24,
+     "why": "No spoken line or visible mouth movement is shown on any frame (Rose's face is about 15 px wide); it cannot be judged.",
+     "fix": "Show the line with the mouth moving at a size that reads, or confirm on the sheet that the move has no line."
+    },
+    {
+     "id": "L5",
+     "score": 3,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.21,
+     "why": "Rose's face is tiny and shows only a faint smile; Tom keeps the same frown the whole time and Grace's face does not react to the blanket, so the faces do not act.",
+     "fix": "Give Rose and Grace a clear warm expression at the toss and at the tuck, readable at this size."
+    },
+    {
+     "id": "L6",
+     "score": 3,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.49,
+     "why": "Rose has no real action pose: she hugs the lamb, then holds it at head height, then is standing with arms down; no throwing or tucking body motion shows, so the pose does not read as the action.",
+     "fix": "Add a body clip of Rose tossing or tucking (one action) instead of a held pose."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.21,
+     "why": "The blanket is about 103 px tall (about 0.9 of the mover) and reads; the lamb is about 50 px and small, and the glow is large (163 px) but the lamb reads only as a white lump.",
+     "fix": "Make the lamb slightly larger so it reads at phone distance."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.21,
+     "why": "At 3.21 the blanket hangs behind and to the left of Grace, touching nothing, and the lamb lands on the grass in front of her feet; nobody's hands touch the blanket or the lamb and it is never tucked around Grace.",
+     "fix": "Make the blanket land on Grace's shoulders and wrap her, with the lamb in her arms or at her feet."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.21,
+     "why": "The blanket is drawn behind Grace and the lamb is in front of her, which is reasonable, but at 2.49 the lamb floats in front of Tom's forehead.",
+     "fix": "Keep the lamb out of Tom's face by routing the throw clear of him."
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.24,
+     "why": "The blanket is on screen about 2 s and is whole and clear of the panels, but it fades out at 4.24 to 4.36 s while the glow is still bright; the lamb stays to 5.73 s.",
+     "fix": "Keep the blanket on Grace for the full glow and fade it after the glow."
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.47,
+     "why": "The SNUGGLE TUCK! lettering and DEF UP pill are in the game's painted style; the glow is a bright yellow-green blob on Grace's legs that looks heavier than the rest of the painting.",
+     "fix": "Soften the glow to a gentler painted sparkle around the whole of Grace."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.49,
+     "why": "The lamb is in Rose's arms at 1.99 s, then at 2.49 s it is above Tom's head and at 2.74 s high near the dock with the blanket, so it jumps from the clip to a game picture with no throw shown, and then ends on the grass.",
+     "fix": "Show the lamb leave Rose's hand in the clip, and have the game picture take over on the release frame."
+    },
+    {
+     "id": "L13",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.74,
+     "why": "The tuck has little weight: no camera push, stop or shake, just a green glow and the words appearing; the number and words do not clash.",
+     "fix": "Add a short stop or camera push on the tuck frame."
+    }
+   ]
   }
  ]
 }

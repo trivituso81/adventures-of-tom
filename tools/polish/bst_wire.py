@@ -39,16 +39,18 @@ A['stage'] = {'anchors': {'release': [11.9, 82.9]},
  'steps': [
   {'at': 0.6, 'do': 'say', 'kind': 'lamby_borrow'},
   {'at': 2.33, 'do': 'sfx', 'sfx': 'whoosh'},
-  {'id': 'toss', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_lamb', 'from': 'release', 'to': 'target_feet', 'dx': -24, 'dy': -15, 'dur': 1.07, 'arc': 95},
-  {'id': 'wrap', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_blanket', 'from': 'release', 'to': 'target', 'dy': -8, 'dur': 1.07, 'arc': 95, 'scale': 2.1, 'grow': [0.05, 1.0], 'under': True},
+  {'id': 'toss', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_lamb', 'from': 'release', 'to': 'target_feet', 'dx': -24, 'dy': -15, 'dur': 0.97, 'arc': 70},
+  {'id': 'wrap', 'at': 2.33, 'do': 'fly', 'asset': 'rose/bst_blanket', 'from': 'release', 'to': 'target', 'dy': -8, 'dur': 0.9, 'arc': 70, 'scale': 2.3, 'grow': [0.05, 1.0], 'under': True},
+  {'id': 'touch', 'at': 3.3, 'do': 'sfx', 'sfx': 'thud'},
   {'id': 'land', 'at': 3.4, 'do': 'sfx', 'sfx': 'heal'},
-  {'at': 3.32, 'do': 'pop', 'asset': 'rose/bst_blanket', 'on': 'target', 'dy': -8, 'scale': 2.1, 'hold': 1.08, 'fade': 0.4, 'under': True},
+  {'at': 3.25, 'do': 'pop', 'asset': 'rose/bst_blanket', 'on': 'target', 'dy': -8, 'scale': 2.3, 'hold': 1.15, 'fade': 0.4, 'under': True},
   {'at': 3.4, 'do': 'hop', 'on': 'target', 'px': 10, 'dur': 0.35},
-  {'at': 3.4, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'target', 'h': 0.7, 'dur': 1.0},
+  {'at': 3.4, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'target', 'h': 1.05, 'dur': 1.0},
+  {'at': 3.4, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'target', 'h': 1.45, 'dur': 1.0, 'tint': '#ffc65a', 'alpha': 0.85, 'back': True},
   {'at': {'step': 'land'}, 'do': 'status', 'all': True},
   {'at': 3.5, 'do': 'words', 'text': 'SNUGGLE TUCK!', 'style': 'story', 'where': 'over:target', 'dy': -24, 'size': 2, 'color': '#ffd6e8', 'hold': 1.0}],
  'lasting': [{'while': 'snuggled', 'on': 'carrier', 'do': 'place', 'asset': 'rose/bst_lamb', 'offset': [-14, 0], 'shadow': True,
-              'enter': {'at': {'step': 'land'}, 'dur': 0.05}, 'exit': {'do': 'fade', 'dur': 0.4}}]}
+              'enter': {'at': {'step': 'touch'}, 'from': 'above', 'dur': 0.22, 'rise': 16}, 'exit': {'do': 'fade', 'dur': 0.4}}]}
 L['stage'] = {'steps': []}
 L['body'] = {'clip': 'rose_bst_b2', 'motion': 'give', 'hand': [12, 83]}
 L['timing'] = {'budget': 5.0, 'noHit': True, 'contact': {'step': 'land'}, 'impactMs': 3400, 'hitStop': 0}

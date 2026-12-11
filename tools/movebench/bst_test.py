@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """movebench/bst_test.py (rosekf13, card c-rosekf13): Rose's Backup-Lamby Snuggle Tuck (Lamby Lover Skill 2, 5.0 s) as a studio assembly on Tom's keyframes (tools/clip-bake/bst_bake.py, tools/polish/bst_wire.py).
   B1 the 6 parts in order, all at home, adding to 5.000 s with the planned starts (line 0.6, release picture 2.1, hold B 2.5, b3 3.4); speeds within 0.25 to 4; the schema passes;
-  B2 the engine's own play (B3BENCH.golden): the line (say step) at 0.6 s, the lamb and the blanket fly from 2.33 s, the blanket settles behind the ally at 3.32 s (under the people), the heal lands at 3.4 s, SNUGGLE TUCK! shows, no hit, no fault;
+  B2 the engine's own play (B3BENCH.golden): the line (say step) at 0.6 s, the lamb and the blanket fly from 2.33 s, the blanket settles behind the ally at 3.25 s (under the people), the lamb touches down at 3.3 s (thud), the heal lands at 3.4 s, SNUGGLE TUCK! shows, no hit, no fault;
   B3 the mouth: holda swaps the two pictures on the line and ends closed;
   B4 the pictures: the video lamb is erased from Bridge 2 pictures 11 to 18 (one piece left each, no second lamb with the game-drawn one);
   B5 index.html loads the six clips and the two stage objects; the line IS in data/lines.js (rose.lamby_borrow; Tom approved it 12-11 11:40, the voice is made on card t-bst-voice).
@@ -49,7 +49,7 @@ near = lambda do, at, sfx=None: any(d == do and (sfx is None or sf == sfx) and a
 check('B2 the lamb flies from 2.33 s', near('fly', 2.33), SS)
 check('B2 the heal lands at 3.4 s with the glow', near('sfx', 3.4, 'heal') and near('paint', 3.4), SS)
 check('B2 the blanket flies beside the lamb from 2.33 s (two flights) and SNUGGLE TUCK! shows', sum(1 for d, _, b in SS if d == 'fly' and abs(b - 2.33) <= .08) == 2 and near('words', 3.5), SS)
-check('B2 the blanket settles behind the ally at 3.32 s, in the back layer, both stage steps', near('pop', 3.32) and all(s.get('under') is True for s in A['stage']['steps'] if s.get('asset') == 'rose/bst_blanket'), SS)
+check('B2 the blanket settles behind the ally at 3.25 s, in the back layer, both stage steps', near('pop', 3.25) and near('sfx', 3.3, 'thud') and all(s.get('under') is True for s in A['stage']['steps'] if s.get('asset') == 'rose/bst_blanket'), SS)
 check('B2 the line is said at 0.6 s', near('say', .6), SS)
 hits = [b for b in g['beats'] if b['b'] == 'hit']
 check('B2 no hit (an ally move)', not hits, hits)
