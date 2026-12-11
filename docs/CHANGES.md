@@ -1,3 +1,7 @@
+## bgtkf2b (2026-12-11): Grace's Glue Trap bridge 2 retried once, prompt only, $0.112, waiting on Tom's look
+
+Tom (10:46): bridges 1 and 3 PASS; bridge 2 failed (gun parked early, blink, froze on the end picture). One prompt-only retry with the rewritten motion prompt: the motion now runs to about frame 35 of 39 and ends on bgt-B with the smile. Faults seen in the frames: eyes closed in about 3 frames, and a pink glue rope drawn by the video fades in and out on the floor. Raw clip only; no Bria, no game file.
+
 ## bgtkf2a (2026-12-11): Grace's Glue Trap three raw bridge clips made once, $0.2976 booked, waiting on Tom's look
 
 Tom (10:40): "Go on t-bgtbridge-go for the 3 H3 Max bridges ... Stop after generating and returning the 3 raw bridge clips for visual QA. Do not run Bria matting until I approve." Ran once each (seed 1, prompt expansion off, no retry): bridge 1 0.917 s, bridges 2 and 3 1.625 s for 1.4 asked. Frames checked: each clip starts and ends on its two keyframes (outline drift 0 px start to end, feet steady), no second gun, no pop-in from above. Raw clips only; no Bria, no bake, no game file.

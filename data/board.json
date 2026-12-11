@@ -27880,7 +27880,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Bridges ran once (build bgtkf2a). Waits on t-bgtbridge-look (Tom's look at the three raw clips). On All good: Bria matte of the three bridges (about $0.21 at the live list price), then bake and wire per the plan.",
+   "next": "Bridge 2 retry t2 made (build bgtkf2b). Waits on t-bgtbridge2look. On All good: Bria matte of bridge 1 t1, bridge 2 t2 and bridge 3 t1 (about $0.21 at the live list price), then bake and wire per the plan.",
    "prompt": {
     "what": "Takes Grace's Bedazzle-Gun Glue Trap (bgt, Skill 4) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -27902,6 +27902,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as bgtkf2a: Grace's Glue Trap three raw bridge clips made once, $0.2976 booked, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Bridge 2 retry t2 made once, prompt only ($0.112 booked, ledger total $0.4096 for the move). Motion now fills the clip and ends on bgt-B; faults: eyes closed in about 3 frames, and the video draws a pink glue rope on the floor that fades. No Bria. Waiting on t-bgtbridge2look."
     }
    ],
    "after": "nothing for Tom: end"
@@ -29794,7 +29798,7 @@
    "title": "Glue Trap: watch the 3 raw bridges",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Watch the three clips sent in chat: bgt-bridge1-stand-A-t1.mp4, bgt-bridge2-A-B-t1.mp4 and bgt-bridge3-B-stand-t1.mp4 (art/raw/clips/, contact sheets claude/studio/bgt-bridge1-t1-strip.jpg to bgt-bridge3-t1-strip.jpg). Look at: the gun coming out and up to her chest (bridge 1), how big the slow sweep reads (bridge 2, the motion is small), the gun leaving behind her back (bridge 3). If they are good, Claude's card c-bgtkf2 mattes the three bridges with Bria (about $0.21 at the live list price).",
@@ -29817,8 +29821,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-bgtkf2 after the three raw bridges ran."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 10:46: bridges 1 and 3 PASS, one prompt-only retry of bridge 2, Bria held."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Redo bridge 2 once (about $0.11)",
+   "note": "Tom 10:46: Bridge 1 and Bridge 3 PASS, keep both as-is. Bridge 2 FAILS: the gun only drops slightly in the first 0.75 s, she blinks mid-clip, the second half freezes on bgt-B without reading as a floor sweep. Approve one prompt-only retry of Bridge 2 (about $0.11). Hold Bria until he reviews it."
   },
   {
    "id": "t-svc-voice-gen",
@@ -29842,6 +29853,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bgtbridge2look",
+   "title": "Glue Trap: watch the bridge 2 retry",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Watch art/raw/clips/bgt-bridge2-A-B-t2.mp4 (sent in chat; sheet claude/studio/bgt-bridge2-t2-strip.jpg). Bridges 1 and 3 are your PASS. Look at: does the sweep fill the whole clip, does her torso follow the nozzle, her eyes (closed in about 3 frames), and the pink glue rope the video draws on the floor (the game is meant to draw that, so it would double). If it is good, Claude's card c-bgtkf2 mattes the three bridges (about $0.21 at the live list price).",
+   "choices": [
+    "All good: Bria matte the 3 bridges (about $0.21) (Recommended)",
+    "Redo bridge 2 once more (about $0.11)",
+    "Something else is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude runs the Bria mattes, bakes and wires Glue Trap.",
+    "Claude changes only what you name in bridge 2's prompt and shows one more pass before any matte.",
+    "Nothing more is spent; Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-bgtkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-bgtkf2 after the bridge 2 retry ran."
+    }
+   ]
   }
  ],
  "sessions": [
