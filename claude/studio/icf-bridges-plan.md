@@ -38,3 +38,10 @@ Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, fi
 1. Run the three bridges once each (no retry without Tom), log each with `spend.py add`, extract frames, look at them, report, stop for Tom's visual QA.
 2. After he passes them: quote Bria for the three clips and the two stills (icf-B, icf-Bopen), stop for GO.
 3. Bake (erase the cone from the release frame), wire `double_lamby_return_cart_blitz` as a timeline of these parts over the live icfbanner1 stage (Sundae Stack, 1.35 camera, banner, SFX and line timings untouched), re-derive the held-scoop tint, run `assembly_test`, `kit_test.py rose --only=double_lamby_return_cart_blitz --speed2`, `b3-sim.js check`, `smoke.py`, look at the frames in portrait and landscape, ship.
+
+## Run record (icfwire1, 2026-12-11, Tom: "GO on t-icf-bridges-go ... end-to-end autonomously", cap $1.00)
+
+- Bridges: each run once on `minimax/h3-max/image-to-video` (768P, seed 1, prompt expansion off), $0.0736 each, no retry. All three passed frame by frame (face, eyes, hands, outfit; the cone leaves the hand at frames 13 to 14 of bridge 2).
+- Matte: Bria video background removal on the three clips and Bria stills of icf-B and icf-Bopen (booked at the list price). Total for the move $0.40 of the $1.00 cap (`claude/studio/fal-spend.json`).
+- Bake and wire: `tools/clip-bake/icf_bake.py` (parts b1, holda, b2a, b2b, held, b3; the cone is erased from video picture 14 on) and `tools/polish/icf_wire.py` (six parts, the line "Ice cream for EVERYBODY!" on the B hold with B and Bopen alternating, release at 3.583 s of the body exactly where the live fling released, every non-Rose step unchanged). The old take, fling and tint clips, `tint_scoops.py` and the held-scoop tint code are deleted.
+- Left as decided: the move keeps its live length (about 7.2 s of body plus the 1.5 s banner); the held cone in the video is three scoops and a cherry while the game flies a five-scoop tower.

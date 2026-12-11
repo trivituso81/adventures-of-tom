@@ -105,9 +105,7 @@
   "spoken_line": "data/lines.js ice_cream_everybody: Ice cream for EVERYBODY! (voice clip in data/voice/rose.js), words ...and the cone! and 1 to 5 scoops drawn by the game"
  },
  "replaced_when_the_new_one_plays": [
-  "rose_ic_take (data/clips/rose-ic-take.js, art/clips/rose-ic-take.webp, art/raw/clips/own-rose-ic-take-t1.mp4)",
-  "rose_ic_fling (data/clips/rose-ic-fling.js, art/clips/rose-ic-fling.webp, art/raw/clips/own-rose-ic-fling-t1.mp4)",
-  "data/clips/rose-ic-tint.js (re-derived from the new frames; keyed to the old clips' frame numbers)"
+  "DONE in rosekf1j: rose_ic_take, rose_ic_fling and rose-ic-tint (data/clips and art/clips files deleted, tint code and tint_scoops.py removed); the raw own videos stay in art/raw/clips"
  ],
  "risks": [
   "Bridge 2: the cone is in the first frame and not in the last, so the model has to take it out of her hand; it may fly it out of frame, shrink it, or leave a ghost. Frames after the release are not used, so only the release frame and the frames before it matter.",

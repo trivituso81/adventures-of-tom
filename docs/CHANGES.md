@@ -1,3 +1,6 @@
+## icfwire1 (2026-12-11): Rose's Ice Cream Fling made from Tom's three keyframes: three bridges ($0.40 fal), matted, baked and wired as six parts over the live stage
+
+Card c-rosekf1. Tom (00:13) approved the run. Three H3 Max bridges passed frame by frame; Bria mattes; `tools/clip-bake/icf_bake.py` and `tools/polish/icf_wire.py`. The release stays at 3.583 s of the body, the line "Ice cream for EVERYBODY!" now plays on the B hold with B and Bopen alternating, the cone is erased from the release picture on. The old take, fling and tint clips, `tint_scoops.py` and the held-scoop tint code are deleted. Real-fight recording at 951x648 passed (54 fps, no page errors); the independent critic scored round 1 FIX (the facts flag the unchanged scoop and cone pieces behind the turn bar). The assembly test's Ice Cream Fling checks were updated; 7 other assembly checks and many golden entries already failed on main.
 ## board-vm1211 (2026-12-11): Card c-voicemerge-1211 started: merge Tom's 19 kept takes
 
 Board only. Nothing in the game changed.

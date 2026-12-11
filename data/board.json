@@ -25372,7 +25372,7 @@
   {
    "id": "t-icf-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -25380,7 +25380,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [
-    "c-rosekf1"
+    "c-icfwire1"
    ],
    "next": "Your three icf keyframes are prepped and pass the checks (icf-B is the follow-through, icf-Bopen its shouting mouth). Three paid bridges (stand to A, A to B, B to stand) on fal H3 Max 768P cost $0.2208 (worst case about $0.39); nothing is spent until you tap. Three things in claude/studio/icf-bridges-plan.md: the live move runs about 7.55 s, not 10.0, and the plan keeps every effect, sound and line time so it does not stretch it; the live move has no repeated scoop or fling cycles to reuse; and the cone has to leave her hand in bridge 2 (the game draws it after the release). Tap one answer. This unblocks c-rosekf1.",
    "choices": [
@@ -25398,10 +25398,13 @@
     },
     {
      "d": "2026-12-11",
-     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+     "t": "Tom (00:13): \"GO on t-icf-bridges-go ... execute Ice Cream Fling end-to-end autonomously\". Approved by icfwire1; $0.40 of the $1.00 cap spent."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "answer": "GO",
+   "note": "GO on t-icf-bridges-go (card c-rosekf1, build rosekf1i): execute Ice Cream Fling end-to-end autonomously, cap $1.00",
+   "done": "2026-12-11"
   },
   {
    "id": "t-gbfsignoff",
@@ -25840,6 +25843,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-icfwire1",
+   "tag": "icfwire1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Rose: Ice Cream Fling from Tom's keyframes",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-rose-1",
+   "next": "icf (Ice Cream Fling) is wired (icfwire1): 3 bridges passed frame by frame, matted, baked, six-part timeline, release at 3.583 s as live, old take/fling/tint clips purged. fal spend $0.40 of $1.00. Independent critic round 1: FIX (L4 unjudgeable, L8 2, L1 to L3 3; most notes are about the unchanged icfbanner1 scoops, banner text and panel overlap). Free fixes can follow.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (00:13): GO on t-icf-bridges-go, run Ice Cream Fling end to end, cap $1.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as icfwire1: Ice Cream Fling bridges run ($0.40), matted, baked, wired over the live icfbanner1 stage; critic round 1 FIX (claude/studio/polish/double_lamby_return_cart_blitz.md)"
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "blocks": [],
+   "prompt": {
+    "what": "Follow-up polish of Rose's Ice Cream Fling (free fixes only) after the icfwire1 build.",
+    "before": [
+     "Nothing: Claude starts this by itself."
+    ],
+    "model": "Claude Sonnet 5.5 (free fixes of a wired move)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/studio/icf-bridges-plan.md and claude/studio/polish/double_lamby_return_cart_blitz.md, then make the smallest free fix for the lowest critic line. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

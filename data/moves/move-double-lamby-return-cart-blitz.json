@@ -1,17 +1,17 @@
 {
  "v": 1,
  "id": "move:double_lamby_return_cart_blitz",
- "rev": 13,
+ "rev": 14,
  "live": {
   "body": {
-   "clip": "rose_ic_fling",
+   "clip": "rose_icf_b2b",
    "motion": "throw",
    "marks": {
     "release": {
-     "pic": 23
+     "pic": 4
     }
    },
-   "until": "rose_ic_fling"
+   "until": "rose_icf_b2b"
   },
   "timing": {
    "contact": {
@@ -41,123 +41,80 @@
    "budget": 10,
    "parts": [
     {
-     "id": "take",
-     "clip": "rose_ic_take",
-     "at": "home",
-     "budget": 1.2,
-     "start": 0.0,
-     "speed": 1.45,
-     "cut": {
-      "n": 50,
-      "lo": 0,
-      "hi": 30,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 49,
-        "speed": 1,
-        "hold": 0
-       }
-      ]
-     },
-     "marks": {
-      "cone": {
-       "f": 0.5
-      },
-      "mouth": {
-       "pic": 7
-      }
-     },
-     "action": "From behind her back Rose brings out a giant waffle cone with a tower of five sprinkle scoops in her near hand",
-     "first": "hero"
-    },
-    {
-     "id": "announce",
-     "clip": "rose_ic_take",
-     "at": "home",
-     "budget": 1.2,
-     "speed": 1.08,
-     "cut": {
-      "n": 50,
-      "lo": 30,
-      "hi": 49,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 49,
-        "speed": 1,
-        "hold": 0
-       }
-      ]
-     },
-     "marks": {
-      "line": {
-       "f": 0.12
-      }
-     },
-     "action": "She raises the full cone high with a big grin, mouth moving"
-    },
-    {
-     "id": "fling",
-     "clip": "rose_ic_fling",
-     "at": "home",
+     "id": "b1",
+     "clip": "rose_icf_b1",
      "budget": 1.0,
-     "speed": 1.2,
-     "cut": {
-      "n": 44,
-      "lo": 7,
-      "hi": 23,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 43,
-        "speed": 1,
-        "hold": 0
-       }
-      ]
-     },
+     "at": "home",
+     "pad": 0,
+     "speed": 0.542,
+     "action": "Standing to A: from behind her back her far hand brings out an ice cream cone with three scoops and a cherry and holds it up at her chest (bridge icf1, pictures 0 to 12 of 22; the still tail is cut)."
+    },
+    {
+     "id": "holda",
+     "clip": "rose_icf_holda",
+     "budget": 1.583,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.3424,
+     "action": "A held, the cone up at her chest (bridge icf1, picture 12 held)."
+    },
+    {
+     "id": "b2a",
+     "clip": "rose_icf_b2a",
+     "budget": 0.833,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5006,
+     "action": "A to B: she leans in, her near hand goes to her hip and the cone swings back for the toss (bridge icf2, pictures 0 to 9)."
+    },
+    {
+     "id": "b2b",
+     "clip": "rose_icf_b2b",
+     "budget": 0.458,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0,
      "marks": {
       "release": {
-       "pic": 23
-      },
-      "wind": {
-       "f": 0.02
+       "pic": 4
       }
      },
-     "action": "A big overhead swing; the part ends as the scoop tower leaves the cone, the empty cone still in her hands"
+     "action": "The toss: her far arm swings forward and up and the cone leaves her hand at picture 4 (bridge icf2, pictures 10 to 20); the cone is erased from the release on and the game draws it."
     },
     {
-     "id": "coneto",
-     "clip": "rose_ic_fling",
+     "id": "talk",
+     "clip": "rose_icf_held",
+     "budget": 2.8,
      "at": "home",
-     "budget": 1.0,
-     "speed": 1.4,
-     "cut": {
-      "n": 44,
-      "lo": 23,
-      "hi": 43,
-      "hit": null,
-      "parts": [
-       {
-        "from": 0,
-        "to": 43,
-        "speed": 1,
-        "hold": 0
-       }
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Ice cream for EVERYBODY!",
+      "sec": 2.8,
+      "hold": 2.8,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.09,
+        1.11
+       ],
+       [
+        1.3,
+        2.64
+       ]
       ]
      },
-     "marks": {
-      "release": {
-       "pic": 24
-      },
-      "end": {
-       "f": 1.0
-      }
-     },
-     "action": "She flings the empty cone up after the scoops, waves, and is standing again"
+     "action": "B held, her open palm out and the other hand on her hip: Ice cream for EVERYBODY! on the icf-B / icf-Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "b3",
+     "clip": "rose_icf_b3",
+     "budget": 0.542,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0,
+     "action": "B to standing: her far arm comes down, her hand leaves her hip and both hands come together in front of her waist (bridge icf3, pictures 0 to 12)."
     }
    ],
    "timing": {
@@ -201,12 +158,12 @@
    "stage": {
     "anchors": {
      "tower": [
-      27.3,
-      83.9
+      30.0,
+      94.8
      ],
      "cone": [
-      21.5,
-      75.2
+      31.8,
+      89.2
      ]
     },
     "steps": [
@@ -243,52 +200,52 @@
       "in": 0.6
      },
      {
-      "at": "take.cone",
+      "at": 0.25,
       "do": "sfx",
       "sfx": "pickup"
      },
      {
-      "at": "take.mouth",
+      "at": 3.874,
       "do": "say",
       "kind": "ice_cream_everybody"
      },
      {
       "id": "launch",
-      "at": "fling.release",
+      "at": "b2b.release",
       "do": "launch",
       "from": "tower",
       "dur": 0.3
      },
      {
-      "at": "fling.release",
+      "at": "b2b.release",
       "do": "cam",
       "tug": 40,
       "dur": 0.3
      },
      {
-      "at": "fling.release",
+      "at": "b2b.release",
       "do": "flash",
       "color": "#FFF1D0",
       "dur": 0.16
      },
      {
-      "at": "fling.release",
+      "at": "b2b.release",
       "do": "sfx",
       "sfx": "thud"
      },
      {
-      "at": "fling.release",
+      "at": "b2b.release",
       "do": "sfx",
       "sfx": "jumpWhistle"
      },
      {
-      "at": "fling.release",
+      "at": "b2b.release",
       "do": "shadow",
       "grow": 0.15
      },
      {
       "id": "conefly",
-      "at": "coneto.release",
+      "at": "b2b.release",
       "do": "fly",
       "asset": "rose/cone",
       "from": "cone",
@@ -940,6 +897,12 @@
    "at": "2026-12-02T02:40:00Z",
    "by": "claude",
    "what": "icfbanner1 (Tom 18:35 and 18:40): the cut-in stays 1.5 s (it was 0.65) and everything after it starts 0.85 s later, so the move runs about 7.55 s; \"Ice cream for EVERYBODY!\" starts on the picture where Rose's mouth opens (picture 7 of the take-out), not after the cone is out."
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-11T08:40:00Z",
+   "by": "claude",
+   "what": "rosekf1j (Tom 12-11 00:13): Ice Cream Fling on Tom's keyframe bridges icf1 to icf3 and the stills icf-B and icf-Bopen (six parts: b1, holda, b2a, b2b, talk, b3, linear, no reverse plays). The live timeline is kept: the fling release stays at 3.583 s, the scoops, cone, bursts, banner, 1.35 camera and exit are unchanged. The cone is erased from the toss picture on and the game draws it from tower and cone anchors; \"Ice cream for EVERYBODY!\" now starts on the B hold on the B / Bopen mouth swap."
   }
  ]
 }

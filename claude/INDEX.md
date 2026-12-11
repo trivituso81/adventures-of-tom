@@ -938,33 +938,33 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | prop-sheets-redo-prompt.txt | IMAGE REQUEST: ONE SINGLE PROP SPRITE SHEET. Return exactly one image, nothing else. Follow the numbered list  | 2026-12-11 |
 | rivituso-row-ffix-prompt.txt | Paint one finished environment painting of a cozy family neighborhood lane for a whimsical family role-playing | 2026-12-11 |
 | squishy-intro-prompt.txt | IMAGE REQUEST: ONE SINGLE PROP IMAGE. Return exactly one image, nothing else. | 2026-12-11 |
-| studio/std-prompts/key-cst.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-ddg.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-giv.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-grd.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-hit.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-koa.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-kob.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-lvl.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-runa.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-runb.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-trd.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/key-vic.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha |  |
-| studio/std-prompts/vid-cast.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the p |  |
-| studio/std-prompts/vid-dodge.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick m |  |
-| studio/std-prompts/vid-give.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans  |  |
-| studio/std-prompts/vid-guard.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises |  |
-| studio/std-prompts/vid-guardidle.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds  |  |
-| studio/std-prompts/vid-hit.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body |  |
-| studio/std-prompts/vid-idle.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands |  |
-| studio/std-prompts/vid-ko1.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give  |  |
-| studio/std-prompts/vid-ko2.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling,  |  |
-| studio/std-prompts/vid-levelup.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person thro |  |
-| studio/std-prompts/vid-runab.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in pla |  |
-| studio/std-prompts/vid-runba.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in pla |  |
-| studio/std-prompts/vid-runstart.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person lea |  |
-| studio/std-prompts/vid-tired.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Bent forward with |  |
-| studio/std-prompts/vid-victory.txt | Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person plants |  |
+| studio/std-prompts/key-cst.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-ddg.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-giv.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-grd.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-hit.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-koa.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-kob.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-lvl.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-runa.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-runb.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-trd.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/key-vic.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-10 |
+| studio/std-prompts/vid-cast.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the p | 2026-12-10 |
+| studio/std-prompts/vid-dodge.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick m | 2026-12-10 |
+| studio/std-prompts/vid-give.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans  | 2026-12-10 |
+| studio/std-prompts/vid-guard.txt | Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises | 2026-12-10 |
+| studio/std-prompts/vid-guardidle.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds  | 2026-12-10 |
+| studio/std-prompts/vid-hit.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body | 2026-12-10 |
+| studio/std-prompts/vid-idle.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands | 2026-12-10 |
+| studio/std-prompts/vid-ko1.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give  | 2026-12-10 |
+| studio/std-prompts/vid-ko2.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling,  | 2026-12-10 |
+| studio/std-prompts/vid-levelup.txt | Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person thro | 2026-12-10 |
+| studio/std-prompts/vid-runab.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in pla | 2026-12-10 |
+| studio/std-prompts/vid-runba.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in pla | 2026-12-10 |
+| studio/std-prompts/vid-runstart.txt | Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person lea | 2026-12-10 |
+| studio/std-prompts/vid-tired.txt | Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Bent forward with | 2026-12-10 |
+| studio/std-prompts/vid-victory.txt | Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person plants | 2026-12-10 |
 | style-key-prompt.txt | IMAGE REQUEST: ONE SINGLE ILLUSTRATION. Return exactly one image, nothing else. | 2026-12-11 |
 | walk-sheet-prompt.txt | Copy the style, physical features including colors and proportions EXACTLY the same as the attached picture, c | 2026-12-11 |
 
@@ -1236,7 +1236,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/victory-tom.json | { | 2026-12-11 |
 | studio/beats/winged_shell_lock_on.json | { | 2026-12-11 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-11 |
-| studio/boppy-keyframe-brief.md | Boppy keyframe brief | 2026-12-10 |
+| studio/boppy-keyframe-brief.md | Boppy keyframe brief | 2026-12-11 |
 | studio/chs-bridges-plan.md | Chocolate Sharesies: bridge plan and quote (rosekf1h, 2026-12-10) | 2026-12-10 |
 | studio/chs-bridges.json | { | 2026-12-10 |
 | studio/chs-keyframes-prep.md | Chocolate Sharesies keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1266,11 +1266,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/drafts/strategy_guide_bookmark.draft.json | { | 2026-12-11 |
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-11 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-11 |
-| studio/fal-spend.json | { | 2026-12-10 |
+| studio/fal-spend.json | { | 2026-12-11 |
 | studio/gbf-bridges-plan.md | Glitter-Brush Flick: bridge plan, quote and wiring plan (gracekf4a, 2026-12-10) | 2026-12-10 |
 | studio/gbf-bridges-raw-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
 | studio/gbf-bridges-retry-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
-| studio/gbf-bridges.json | { | 2026-12-10 |
+| studio/gbf-bridges.json | { | 2026-12-11 |
+| studio/gbf-critic/r2-big-beats-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/gbf-critic/r2-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  `                                       | 2026-12-11 |
+| studio/gbf-critic/r2-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  �                                       | 2026-12-11 |
 | studio/gbf-keyframes-prep.md | Glitter-Brush Flick keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/gbf-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/gbp-bridges-plan.md | Giant Bubble-Gum POP!: bridge plan and quote (rosekf1a, 2026-12-10) | 2026-12-10 |
@@ -1293,12 +1296,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/icf-bridges-plan.md | Ice Cream Fling: bridge plan and quote (rosekf1i, 2026-12-10) | 2026-12-10 |
-| studio/icf-bridges.json | { |  |
+| studio/icf-bridges.json | { | 2026-12-11 |
 | studio/icf-keyframes-prep.md | Ice Cream Fling keyframes: prep record (2026-12-10) | 2026-12-10 |
-| studio/icf-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
+| studio/icf-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
 | studio/lwh-bridges-plan.md | Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-bridges-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
+| studio/lwh-bridges-t2-sheet.jpg | ���� JFIF      �� C  | 2026-12-10 |
 | studio/lwh-bridges.json | { | 2026-12-10 |
 | studio/lwh-keyframes-prep.md | Lollipop Whack (lwh): keyframe prep (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-10 |
@@ -1332,6 +1336,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/crunchy_sugar_cube_pop-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/crunchy_sugar_cube_pop.json | { | 2026-12-11 |
 | studio/polish/crunchy_sugar_cube_pop.md | Polish log: crunchy_sugar_cube_pop | 2026-12-11 |
+| studio/polish/double_lamby_return_cart_blitz.json | { |  |
+| studio/polish/double_lamby_return_cart_blitz.md | Polish log: double_lamby_return_cart_blitz |  |
 | studio/polish/five_hundred_degree_boule-r1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/five_hundred_degree_boule.json | { | 2026-12-11 |
 | studio/polish/five_hundred_degree_boule.md | Polish log: five_hundred_degree_boule | 2026-12-11 |
@@ -1393,7 +1399,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/ptb-keyframes-prep.md | Pastry-Torch Creme Brulee keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
-| studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-10 |
+| studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-11 |
 | studio/sheet-lessons.md | What Tom changes in a first-draft beat sheet (polishloop7a, 2026-12-06) | 2026-12-06 |
 | studio/smb-bridges.json | { | 2026-12-11 |
 | studio/smb-keyframes-prep.md | Sparkle-Gel Mochi Bounce keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1402,7 +1408,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/standard-animations-brief.md | Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10) | 2026-12-10 |
-| studio/std-prompts/prompts.json | { |  |
+| studio/std-prompts/prompts.json | { | 2026-12-10 |
 | studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-11 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |

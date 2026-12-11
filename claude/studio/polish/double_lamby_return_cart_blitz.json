@@ -1,0 +1,144 @@
+{
+ "move": "double_lamby_return_cart_blitz",
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-11 00:39",
+   "changed": "first round: rosekf1j wiring of Tom's three keyframes and three bridges",
+   "saw": "With the sound off: the screen dims, Rose stands and holds an ice cream cone for about 3.5 s, then points at the monster while scoop-count words appear and splat bursts pile ice cream on its head until a giant cone lands, and the monster wails and recovers. Rose poses: holding ice cream; smiling (eyes closed); pointing at monster.",
+   "scores": {
+    "L1": 3,
+    "L2": 3,
+    "L3": 3,
+    "L4": 0,
+    "L5": 4,
+    "L6": 3,
+    "L7": 3,
+    "L8": 2,
+    "L9": 5,
+    "L10": 3,
+    "L11": 4,
+    "L12": 5,
+    "L13": 4,
+    "L14": 4
+   },
+   "lowest": 0,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 3,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.49,
+     "why": "A stranger sees an ice cream pile landing on a monster's head with a scoop counter, but nothing says Double Lamby, a return cart or a blitz; the banner even reads 'Ice Cream Fling'.",
+     "fix": "Show a Lamby plush and a cart on screen and use the move's own banner title."
+    },
+    {
+     "id": "L2",
+     "score": 3,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 7.03,
+     "why": "The payoff '...and the cone!' arrives with the splat and a tiny cone, but the setup is 3.5 s of Rose standing still, and no cart or Lamby gag ever lands.",
+     "fix": "Replace the idle wait with the setup action and land the cart on the punch word."
+    },
+    {
+     "id": "L3",
+     "score": 3,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.49,
+     "why": "Rose stands almost motionless from 0.5 s to 4 s while nothing drives the scoops; the move runs 9.38 s, short of 10 s.",
+     "fix": "Start the action at 0.5 s and stretch the blitz to fill 10 s."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.99,
+     "why": "No spoken line or mouth change can be judged from the frames, and no line is shown.",
+     "fix": "Cannot judge; supply caption or line timing."
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.49,
+     "why": "Rose's face is a small, near-closed-eye smile at 951x648 and does not change while she points; the monster's open-mouth wail reads better than hers.",
+     "fix": "Give Rose a readable bright face change at the payoff."
+    },
+    {
+     "id": "L6",
+     "score": 3,
+     "frame": "951x648-big-beat-6.jpg",
+     "second": 4.5,
+     "why": "Rose is tiny and holds one pointing pose for four seconds with a limp arm; no body action reads as throwing, pushing a cart or blitzing.",
+     "fix": "Add real action clips (push, throw) instead of a held point."
+    },
+    {
+     "id": "L7",
+     "score": 3,
+     "frame": "951x648-big-beat-9.jpg",
+     "second": 5.0,
+     "why": "The scoops are small blobs on the monster's head and 'scoop' words are small; the one big cone is the only readable prop; no cart or Lamby is drawn at all.",
+     "fix": "Draw the cart and Lamby large and enlarge the scoops."
+    },
+    {
+     "id": "L8",
+     "score": 2,
+     "frame": "951x648-big-beat-9.jpg",
+     "second": 5.0,
+     "why": "The scoops pop on the monster's head with no travel from Rose's hand, and her hands touch nothing; the cone just appears over the monster.",
+     "fix": "Fly scoops from the hand to the monster and show contact."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.99,
+     "why": "Nothing Rose holds overlaps her body; the cone over the monster's head is in front of it, but no hand-held prop layering can be judged beyond that.",
+     "fix": "Only fix if a prop is added to her hands."
+    },
+    {
+     "id": "L10",
+     "score": 3,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 6.49,
+     "why": "The giant cone is cut at the top edge at 7.03 s and the facts show icf pieces hidden behind the turn bar up to 94 to 100 percent and cut by edges.",
+     "fix": "Move scoop pieces and cone clear of the top bar and panels."
+    },
+    {
+     "id": "L11",
+     "score": 4,
+     "frame": "951x648-big-beat-9.jpg",
+     "second": 5.0,
+     "why": "The scoop splats look like noisy white snowflake stipple with cog-like blots around the head, rough against the painted monster; the facts report no code-drawn shapes though.",
+     "fix": "Repaint the scoops as smooth painted ice cream splats."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 3.99,
+     "why": "Rose snaps from the cone-holding pose to a pointing pose between 3.49 and 3.99 s with no transition clip, though the move starts and ends on the idle with no pop.",
+     "fix": "Add a clip between the two Rose poses."
+    },
+    {
+     "id": "L13",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 5.49,
+     "why": "A '9' damage number and splats show with a dark dim, but the monster only tilts and the screen shows no push, so the hits feel light; scoop words stack clean.",
+     "fix": "Add a camera punch or hold on the cone hit."
+    },
+    {
+     "id": "L14",
+     "score": 4,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": -1.01,
+     "why": "The banner shows Rose's portrait and then the screen dims with a spotlight on the family, but the big beat is just scoops on a head, not epic, and the banner says Ice Cream Fling.",
+     "fix": "Fix the banner title and make the finale a big full-screen event."
+    }
+   ]
+  }
+ ]
+}
