@@ -1315,7 +1315,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/lwh-keyframes-prep.md | Lollipop Whack (lwh): keyframe prep (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/lwh-solo-strip-r1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/mpm-bridges-plan.md | Masterpiece Portrait Makeover: bridge plan and quote (mpmkf1, 2026-12-11) | 2026-12-11 |
+| studio/mpm-bridges.json | { |  |
+| studio/mpm-keyframes-prep.md | Masterpiece Portrait Makeover keyframes: prep record (mpmkf1, 2026-12-11) | 2026-12-11 |
+| studio/mpm-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C |  |
 | studio/nara-keyframe-brief.md | Nara keyframe brief | 2026-12-11 |
+| studio/njb-bridge1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/njb-bridge2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridges.json | { | 2026-12-11 |
 | studio/njb-keyframes-prep.md | Nana's Joy-Buzzer High-Five keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/njb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |

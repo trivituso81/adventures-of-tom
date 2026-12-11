@@ -28131,7 +28131,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: prep the 7 Gemini images (mpm-A, Aopen, B, C and three props) free, then write claude/studio/mpm-bridges.json and the exact fal H3 Max quote for 4 bridges. Nothing is spent.",
+   "next": "Part 1 shipped as mpmkf1: seven mpm keyframes and props prepped free (piccheck PASS), mouth-only Aopen composite, four-bridge plan and exact quote written. Nothing spent. Waits on t-mpmbridge-go.",
    "prompt": {
     "what": "Preps Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone, 10.0 s) keyframes and writes the bridge plan with a cost quote; no fal.",
     "before": [
@@ -28145,12 +28145,17 @@
     {
      "d": "2026-12-11",
      "t": "Made by mpmkf1: Tom (12-11 09:38) sent mpm.zip (seven Gemini images) and approved repo access, asked for free prep, a strict mouth-only Aopen composite, and a four-bridge plan with an exact fal H3 Max quote. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "mpmkf1: mpm-A, B and C shifted +6, -5 px (inside the 6 px limit, heights 756 to 757), Aopen pasted mouth only (1,933 px hull, 0 changed outside), three props resized and snapped. piccheck PASS on the four figures. The zip held seven Gemini-named JPEGs, so they were matched to the mpm names by what they show. Bridge quote $0.3328 exact (worst case $0.5568). No fal call, $0.00 spent. Flag: mpm-C has an open mouth held 3.1 s."
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "@\"/mnt/user-data/uploads/ee986688-attachment.txt\" @\"/mnt/user-data/uploads/af0c0095-mpm.zip\" i approve repo access for:"
-   }
+   },
+   "after": "t-mpmbridge-go"
   },
   {
    "id": "t-svc-voice-gen",
@@ -28243,6 +28248,66 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T17:44:48+00:00"
+  },
+  {
+   "id": "t-mpmbridge-go",
+   "title": "Portrait Makeover: spend $0.33 on 4 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet sent in chat (claude/studio/mpm-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/mpm-A.png, mpm-Aopen.png, mpm-B.png, mpm-C.png, mpm-prop-easel.png, mpm-prop-portrait.png, mpm-prop-glitterblast.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at 0.92 s $0.0736 each, bridge 4 at 1.4 s $0.112, total $0.3328 (worst case $0.5568 if billed on delivered length). Bria matting stays $0.00 until the raw bridges pass your look. Nothing is spent until you tap Go. Claude's card c-mpmkf2 waits on this card. Plan: claude/studio/mpm-bridges-plan.md.",
+   "choices": [
+    "Go: 4 bridges, up to $0.56 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the four bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-mpmkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf1."
+    }
+   ]
+  },
+  {
+   "id": "c-mpmkf2",
+   "tag": "mpmkf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Portrait Makeover (mpm) bridges and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-mpmbridge-go (Tom's Go on the $0.3328 quote). Then runs the four bridges once each and sends the raw clips.",
+   "prompt": {
+    "what": "Takes Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone) from the priced bridges to the made bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-mpmbridge-go (up to $0.56), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/mpm-bridges-plan.md and the ovs and gbf scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Masterpiece Portrait Makeover (mpm) keyframes are prepped in art/raw/keyframes/grace-craft-artist/ and its four bridges are quoted in claude/studio/mpm-bridges-plan.md and claude/studio/mpm-bridges.json; read both, then continue from Tom's Go on t-mpmbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for the wiring). Your first push is the commit board: start c-mpmkf2. Run the four bridges once each on minimax/h3-max/image-to-video with the exact inputs in mpm-bridges.json, book each cost with python3 tools/polish/spend.py add masterpiece_portrait_makeover ..., stop with no retry and no second seed if bridge 1 makes the brush fall in from above or any bridge shows a second brush, and send Tom the raw clips before any Bria quote. Then follow the plan's wiring section. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf1."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
