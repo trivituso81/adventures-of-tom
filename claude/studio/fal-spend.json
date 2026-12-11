@@ -761,6 +761,14 @@
    "what": "H3 Max 768P bridges spb2a spb-A to spb-A2 and spb2b spb-A2 to spb-B, 2 x 0.917 s at 0.08/s, one pass each, Tom's 12-10 17:02 go (kfspb4)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T01:15Z",
+   "move": "five_hundred_degree_boule",
+   "usd": 0.26,
+   "what": "Bria matte of the two bridges (kfhdb3)",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
   }
  ]
 }

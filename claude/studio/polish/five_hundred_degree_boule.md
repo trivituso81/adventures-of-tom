@@ -9,6 +9,12 @@ The animatic (section 4): the staging lines only, before the staging was made re
 | 1 | 2026-12-06 11:21 | first animatic of the approved sheet: the lid boxes in his clip's layer, the Dutch oven behind him under the lid, the heat wave rolling across the field to every monster, the golden-crust shields on the family | 4 | 4 | 5 | 4 | 3 | 5 | 4 | 3 | FIX |
 | 2 | 2026-12-06 11:29 | the lid held up beside his head on his back side instead of over his face | 4 | 4 | 5 | 5 | 3 | 7 | 4 | 3 | STOP |
 
+The critique loop (section 5): every line, on the move as it plays in the game.
+
+| Round | When | Changed before it | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 | L9 | L10 | L11 | L12 | L13 | Lowest | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-10 17:07 | first round | 6 | 5 | 6 | 2 | 4 | 6 | 5 | 5 | 6 | 4 | 5 | 6 | 5 | 2 | STOP |
+
 
 ## Animatic 1 (2026-12-06 11:21): FIX
 
@@ -38,3 +44,25 @@ The critic saw: A pink placeholder box slides in beside Tom, the whole screen fl
 | L10 Stays in view | 4 | 951x648-big-sharp-6.jpg at 5.4 s | Rose stands in front of the left third of the Dutch oven for the whole move, so the picture the move is about is parked behind a person. Deedee's shield runs off the right screen edge, the shields are nearly solid white at 4.50 and 5.00 s so the family vanishes for about a second, the pot is cut by the right edge as it slides in through Deedee, and the 'B: lid up, misty' box's label runs into the right edge. | Slide the pot to a spot clear of Rose and Grace (in front of Tom's feet, toward the monsters), pull Deedee's shield in or shrink it to stay on screen, and lower the shield paint's brightness so the people stay visible inside it. |
 
 Stopped: stop-loss: L1, L2, L3, L8, L10 under the bar two rounds running with no gain (L1 4 then 4, L2 4 then 4, L3 5 then 5, L8 3 then 3, L10 4 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).
+
+## Round 1 (2026-12-10 17:07): STOP
+
+The critic saw: Tom, in an apron, brings out a red pot lid and a red Dutch oven with a loaf in it, lifts the lid up beside his head, a small flame and a white flash hit the blue fish monster (TOASTY, 17), and then yellow bubbles surround the family before he puts the lid back and stands again. Poses: standing hands-down; lid held out; lid held up beside head.
+
+| Line | Score | Frame | Why | Fix |
+|---|---|---|---|---|
+| L1 Reads at a glance | 6 | 951x648-big-sharp-4.jpg at 2.4 s | Lid-up Tom with a bread-filled red pot and a monster flung back with 17 and a TOASTY pill reads as a cooking blast, but the heat wave itself is only a small flame patch mid-field (1.20 s) so the cause is weak. | Make the heat wave a big orange wall that visibly travels from the pot to the monsters. |
+| L2 The joke or the epic beat lands | 5 | 951x648-big-sharp-4.jpg at 2.4 s | Setup (lid off) and a monster hit exist, but at 2.4-3.0 s Tom just smiles with the lid up; there is no visible tearful gaze at the loaf and the monster's reaction is gone by 3.0 s, so the payoff is muddy. | Hold Tom's gaze and glow on the loaf at 2.4 s and let the monster stay flattened through the line. |
+| L3 Timing | 6 | 951x648-big-strip-3.jpg at 4.51 s | The 2.4 to 4.0 s span shows almost no change on Tom (same pose from 1.99 to 4.0 s) and the move ends with 0.5 s of plain standing; the pot is visible with bread by 0.51 s while the lid is still held out, so beats do not line up with the sheet. | Give the line section a visible pose change or loaf glow and start the pot only under the lid. |
+| L4 The line and the mouth | 2 | 951x648-big-strip-2.jpg at 2.99 s | No mouth-open oval is visible on Tom at 2.49-3.49 s; he shows the same closed grin and no mouth movement, so the line is not seen being said. | Swap the mouth-open oval on the lid-up picture on the syllables from 2.45 s and end closed. |
+| L5 The face | 4 | 951x648-big-sharp-3.jpg at 1.2 s | Tom's face is a small mild smile with raised brows; there are no large sparkling tear-sheen eyes or big emotional grin and the face is small at this size, so misty-eyed pride does not read. | Repaint the lid-up face with larger glistening eyes and a wider grin. |
+| L6 The body | 6 | 951x648-big-sharp-4.jpg at 2.4 s | Tom holds the lid up near his ear with a natural arm and is the same Tom in every frame; the pose reads as showing off a lid, but the arm/hand barely touches the lid edge and the loaf is hidden behind his legs. | Move the pot so the bread reads beside him and hold the lid with both hands. |
+| L7 Size of what the game draws | 5 | 951x648-big-sharp-4.jpg at 2.4 s | The pot is about 84 px tall (0.36 of Tom), smaller than the 0.50 on the sheet and partly behind his legs; the heat wave at 1.2 s is a small flame about 120 px wide, not 1.0 of Tom across the field. | Enlarge the pot to 0.50 of Tom and the wave to fill the field. |
+| L8 Placement and contact | 5 | 951x648-big-sharp-3.jpg at 1.2 s | At 1.2 s the flame sits mid-field, not at the pot, and the wave does not visibly travel to the monster; the hit appears on the monster at 1.99 s without a seen path. | Start the wave at the pot's opening and sweep it to the monster. |
+| L9 In front and behind | 6 | 951x648-big-sharp-4.jpg at 2.4 s | The pot is drawn behind Tom's legs and Rose/Grace overlap it only slightly; the lid is in front of his hand. Mostly right, but Tom's body covers the pot's right side. | Shift the pot left so Tom does not cover its rim. |
+| L10 Stays in view | 4 | 951x648-big-strip-3.jpg at 4.51 s | At 4.51 s the yellow shields are huge washed-out blobs running off the right edge that hide Tom and the others, and the facts show the pot cut by the edge for 0.45 s; the shield effect is not readable as separate crusts. | Make each shield smaller, translucent and kept inside the frame. |
+| L11 Painted, finished look | 5 | 951x648-big-sharp-6.jpg at 5.4 s | The shields are plain glassy yellow bubbles, overlapping each other and drawing over Tom's lid and the pot; they do not look like golden crusts. A full white frame at 1.57 s hides the whole field. | Paint the shields as golden crust domes and shorten the white flash. |
+| L12 Motion and joins | 6 | 951x648-big-strip-4.jpg at 6.51 s | Start and end are standing with no visible jump, and the lid return and pot slide-out play, but the pot slides in already open with bread at 0.51 s and the final 0.5 s is just standing. | Slide the pot in under the lid before the bread shows. |
+| L13 Impact and feel | 5 | 951x648-big-strip-1.jpg at 1.57 s | The impact is two white full-field frames at 1.57 s plus a camera shift; the damage numbers 17 and TOASTY are clean, but the monster only recoils with no visible wave arriving, so weight is thin. | Show the wave striking the monster at the moment of the white frames. |
+
+Stopped: stop-loss: L7, L10 under the bar two rounds running with no gain (L7 5 then 5, L10 4 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).

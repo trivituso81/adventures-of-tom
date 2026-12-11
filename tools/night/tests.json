@@ -626,8 +626,18 @@
   {
    "id": "movebench_proofing_drawer_warmth_test",
    "cmd": "python3 -I tools/movebench/proofing_drawer_warmth_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
    "id": "movebench_pastry_torch_test",
    "cmd": "python3 -I tools/movebench/pastry_torch_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_hdb_test",
+   "cmd": "python3 -I tools/movebench/hdb_test.py",
    "group": "g2",
    "minutes": 1
   },
