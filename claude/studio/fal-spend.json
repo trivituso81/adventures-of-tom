@@ -721,6 +721,14 @@
    "what": "Bria matte of three bridges, 3 x 0.917 s x 0.14",
    "endpoint": "bria/video/background-removal",
    "n": 3
+  },
+  {
+   "at": "2026-12-11T00:28Z",
+   "move": "proofing_drawer_warmth",
+   "usd": 0.26,
+   "what": "Bria video matte pdw1-pdw2 (bridges idle-A t1, A-B t2), 2 x 0.917 s at 0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (cap 0.60)",
+   "endpoint": "bria/video/background-removal",
+   "n": 2
   }
  ]
 }
