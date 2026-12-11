@@ -30923,6 +30923,30 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-srbkf1",
+   "tag": "srbkf1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Showstopper Ringmaster Belt keyframes and bridge quote",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Prepping srb-A, srb-Aopen, srb-B and the spotlight prop free, quoting three bridges, nothing spent.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started by srbkf1: Tom sent srb.zip (three Gemini keyframes and the spotlight prop), approved repo access, asked for free prep, a mouth-only Aopen composite, piccheck, and a three-bridge fal quote with no spend. Chat link not in context, so no session link on this card."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access for: Keyframes and prop for srb (Grace Stage Performer Skill 3: Showstopper Ringmaster Belt, 7.0 s)\""
+   }
   }
  ],
  "sessions": [
