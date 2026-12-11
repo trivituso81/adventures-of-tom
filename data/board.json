@@ -28989,7 +28989,7 @@
    "id": "c-rosekf10",
    "tag": "rosekf10",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -29016,8 +29016,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom 09:48: bridges locked; Bria cap $0.60 (spent $0.549); proceed in one pass. Started by this session (tag renamed from rosekf9, taken by another session)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf10: Rose's Rubber-Snake Toss matted, baked, wired and recorded (7.0 s)"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-rst-watch-move",
@@ -32981,8 +32986,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "e3d97a1abc399f36fcdfe25cb60ced7bb7f051b8",
- "synced_at": "2026-12-11T18:15:10+00:00",
+ "synced": "1bc4c2d05d78fc7273e95f26bead8382e12c204f",
+ "synced_at": "2026-12-11T18:16:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
