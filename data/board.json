@@ -29094,7 +29094,8 @@
     }
    ],
    "answer": "All good",
-   "note": "PASS: rosekf10b signed off. Mouth swaps visible, no impact burst wanted, 2.5 s wiggle matches the brief; automated critic overridden."
+   "note": "PASS: rosekf10b signed off. Mouth swaps visible, no impact burst wanted, 2.5 s wiggle matches the brief; automated critic overridden.",
+   "done": "2026-12-11"
   },
   {
    "id": "t-bas-bridges-qa",
