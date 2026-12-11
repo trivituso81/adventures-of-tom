@@ -1,3 +1,24 @@
+## revbug1 (2026-12-11): backward move parts now always play backward (engine fix), nine moves lose a jump cut
+
+Card c-revbug1. Tom chose "Fix it for all of them" on t-revbug ($0.00 fal spend). Cause: `b3cRev` and `b3cCut` in engine/b3-clips.js built their views with Object.assign and kept the clip's speed cache (`_sp`, and for a cut also `_rev`), so `b3cSpeed` on a backward view handed back the cached FORWARD view whenever a forward part of the same clip had run at exactly that speed (and a cut view could hand back the uncut one). Fix: both views start with `_sp:null,_rev:null` of their own. Nothing paid, no video or picture changed.
+
+What changed on screen, measured on the engine's own pictures (the join is the last picture of the part before and the first of the backward part; before, the ones with numbers were jump cuts back to picture 0):
+| Move | Before | Now |
+|---|---|---|
+| Five Six Seven Eight | claps 2 and 4 replayed the clap forward (jump 5 to 0) | they open back out from the clap (5 to 5) |
+| Konami Code | hops 2, 4, 6, 8, 10 replayed the hop (27 to 0); the second fist pump played backward | each hop comes down from the top (27 to 27); the pump plays up |
+| Lamb Tuck Ankle Tackle | back after the first whack replayed the whack (13 to 0) | it returns from the whack pose (13 to 13) |
+| Lamby Floor Is Lava | back replayed the hop forward | it plays the hop backward |
+| Nana's Joy Buzzer High Five | the two backward bridges (b1brev, b1arev) played forward | they play backward |
+| Piping Hot Cocoa Splash | back lifted the mug again | it lowers the mug |
+| Rubber Snake Toss | windups 2, 4, 6 replayed the throw (21 to 0) | they wind back from the throw (21 to 21) |
+| Soup Dumpling Squeeze | the second squeeze replayed the squeeze (10 to 0) | it releases from the squeeze (10 to 10) |
+| Starter Splash | away took the jar out again | it puts the jar away |
+
+Lamby Bop's 0.2 ms workaround is kept on purpose: Tom marked the move finished and locked at rev 9 (lbpfinish3) while this ran, and removing it changes nothing on screen. It is harmless with the fixed engine; lbp_test.py passes.
+
+Tests: new `python3 -I tools/movebench/revcache_test.py` (every backward part of all 24 move files that have one, 170 parts, in play order with shared caches; 22 fail on the old engine, 0 now; in the night manifest, group g7). All 59 move tests run: 18 fail, every one with the same failures on the old engine (pre-existing: golden records, Battle Guide words and page tests), none new. Full smoke run (only the expected tag stamp before ship). Every changed move recorded at 951x648 on the Big One before and after (tools/polish/record.py --fights big --no-sharp); before and after frames: claude/studio/recordings/revbug1/.
+
 ## ttepolish6 (2026-12-11): Triple-Threat Encore Finale round 6: curtsy held 6.4 to 8.4 s, feet clear of the second monster, roses land at her feet
 
 - tte_wire.py: holdc 2.0 s (tte-C, the last picture of bridge 3); stand3 0.2 s; landing offset 170 px (was 200); step back from 5.1 s; glide home at 9.2 s; rain dur 1.4, rise -150, feet landing, until 2.2 (fade by 8.6 s).

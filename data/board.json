@@ -34116,7 +34116,7 @@
    "tag": "revbug1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Waits on t-revbug. b3cRev and b3cCut copy the clip's speed and reverse caches, so a backward part at exactly its forward part's speed plays forward. Fixing the engine changes the play of about fifteen move files (Konami Code, Rubber Snake Toss, Five Six Seven Eight, Nana's Joy Buzzer, Soup Dumpling Squeeze, Lamb Tuck Ankle Tackle, Lamby Floor Is Lava, Starter Splash, Piping Hot Cocoa Splash and others) that nobody has looked at since.",
+   "next": "Shipped in revbug1. The engine fix is in: a backward part always plays backward. Nine moves changed on screen, each a jump cut gone (Five Six Seven Eight, Konami Code, Lamb Tuck Ankle Tackle, Lamby Floor Is Lava, Nana's Joy Buzzer High Five, Piping Hot Cocoa Splash, Rubber Snake Toss, Soup Dumpling Squeeze, Starter Splash). Lamby Bop's 0.2 ms workaround is kept: Tom locked that move at rev 9 meanwhile and it looks the same either way. Nothing for Tom. Before and after frames: claude/studio/recordings/revbug1/.",
    "after": "nothing for Tom: end",
    "thread": "anim-rose-1",
    "history": [
@@ -34131,6 +34131,10 @@
     {
      "d": "2026-12-11",
      "t": "Started. Tom approved \"Fix it for all of them\" on t-revbug. No session link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "revbug1: engine fixed (b3cRev and b3cCut views get their own caches), new test revcache_test.py, all 59 move tests run (18 fail the same way on the old engine, none new), smoke run, the nine changed moves recorded before and after at 951x648. Lamby Bop workaround kept (locked by lbpfinish3 at rev 9; removing it would change a finished file for nothing visible). $0.00 spent."
     }
    ],
    "prompt": {

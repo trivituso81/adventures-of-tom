@@ -698,6 +698,12 @@
       "minutes": 1
     },
     {
+      "id": "movebench_revcache_test",
+      "cmd": "python3 -I tools/movebench/revcache_test.py",
+      "group": "g7",
+      "minutes": 1
+    },
+    {
       "id": "movebench_njb_test",
       "cmd": "python3 -I tools/movebench/njb_test.py",
       "group": "g7",

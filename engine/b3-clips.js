@@ -57,19 +57,21 @@ function b3cCut(C,K) {
   for(let i=0;i<C.n;i++) { if(kept[i]!=null) { pmap.push(kept[i]); continue; }
     if(i>have[have.length-1]) { pmap.push(seq.length-1); continue; }
     let best=have[0]; for(const h of have) if(Math.abs(h-i)<Math.abs(best-i)) best=h; pmap.push(kept[best]); }
-  const V=Object.assign({},C,{n:seq.length,ms,frames:seq.map(i=>C.frames[i]),dur:ms[ms.length-1]+dLast,cut:K,seq,pmap,_tr:null});
+  const V=Object.assign({},C,{n:seq.length,ms,frames:seq.map(i=>C.frames[i]),dur:ms[ms.length-1]+dLast,cut:K,seq,pmap,_tr:null,_sp:null,_rev:null});
   V.impact=K.hit!=null&&seq.includes(K.hit)?seq.indexOf(K.hit):C.impact==null?null:pmap[Math.max(0,Math.min(C.n-1,C.impact))];
   if(C.rise!=null) V.rise=pmap[Math.max(0,Math.min(C.n-1,C.rise))]; if(C.lower!=null) V.lower=pmap[Math.max(0,Math.min(C.n-1,C.lower))];
   return cache[key]=V;
 }
 // ownclips1: a clip played backward (a part with reverse:true: the lollipop going back into the pocket is the pocket clip run in reverse). Same pictures, last to first,
 // each held as long as it was held going forward; no hit and no rise or lower of its own. The same object comes back for the same clip.
+// revbug1 (2026-12-11, card c-revbug1): every view (backward, cut) starts with empty caches of its own (_sp, _tr, _rev). A view that kept its clip's speed cache answered b3cSpeed with the
+// FORWARD, uncut view whenever a forward part of the same clip had already run at exactly that speed, so a backward part at its forward part's speed played forward.
 function b3cRev(C) {
   if(!C||C.standIn) return C; if(C._rev) return C._rev;
   const n=C.n,d=[]; for(let i=0;i<n;i++) d.push(i+1<n?C.ms[i+1]-C.ms[i]:Math.max(1,C.dur-C.ms[i]));
   const ms=[0],seq=[]; for(let k=0;k<n;k++) seq.push(n-1-k);
   for(let k=1;k<n;k++) ms.push(ms[k-1]+d[seq[k-1]]);
-  const V=Object.assign({},C,{frames:seq.map(i=>C.frames[i]),ms,dur:ms[n-1]+d[seq[n-1]],impact:null,rise:null,lower:null,seq,pmap:seq.slice().reverse(),_tr:null,_rev:null,rev:true});
+  const V=Object.assign({},C,{frames:seq.map(i=>C.frames[i]),ms,dur:ms[n-1]+d[seq[n-1]],impact:null,rise:null,lower:null,seq,pmap:seq.slice().reverse(),_tr:null,_rev:null,_sp:null,rev:true});
   return C._rev=V;
 }
 // partsflow4: a part's play speed (parts[].speed of an assembly, 0.25 to 13, 1 is the clip as baked). A view of the clip with every picture held 1/speed as long (the same pictures, so no new
