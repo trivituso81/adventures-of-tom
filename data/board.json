@@ -28422,6 +28422,27 @@
    "after": "nothing for Tom: end"
   },
   {
+   "id": "t-njb-qa2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Joy-Buzzer: watch the 4 split bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf7"
+   ],
+   "next": "Open the 4 clips art/raw/clips/njb-bridge1a-stand-mid1-t1.mp4, 1b-mid1-A, 2a-A-mid2, 2b-mid2-B (every-frame sheets in claude/studio/). My read: arm paths, feet and end poses are right; eyes close for a few frames in all four, and in 2a the buzzer floats away above her head. Tap All good or Something is wrong and say which bridges. This unblocks c-rosekf7. Nothing is spent without your GO.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf7d (card c-rosekf7)."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -28443,27 +28464,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-njb-qa2",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "title": "Joy-Buzzer: watch the 4 split bridges",
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf7"
-   ],
-   "next": "Open the 4 clips art/raw/clips/njb-bridge1a-stand-mid1-t1.mp4, 1b-mid1-A, 2a-A-mid2, 2b-mid2-B (every-frame sheets in claude/studio/). My read: arm paths, feet and end poses are right; eyes close for a few frames in all four, and in 2a the buzzer floats away above her head. Tap All good or Something is wrong and say which bridges. This unblocks c-rosekf7. Nothing is spent without your GO.",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Added by rosekf7d (card c-rosekf7)."
-    }
-   ]
   }
  ],
  "sessions": [
