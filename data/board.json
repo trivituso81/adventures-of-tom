@@ -31184,7 +31184,7 @@
   {
    "id": "t-fil-matte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -31209,14 +31209,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf15 (card c-rosekf15)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO, cap $0.21 for both clips and all six stills, once each. Run by rosekf16."
     }
-   ]
+   ],
+   "answer": "GO: matte once each, up to $0.21 (Recommended)",
+   "note": "Tom (11:30): \"GO on t-fil-matte-go: matte once each, up to a $0.21 cap (including both bridges and all 6 stills: fil-A, fil-Aopen, fil-B, fil-prop-cushion, fil-prop-lava, and fil-prop-lavasplash). Proceed with c-rosekf16: matte Bridge 1 trimmed to 19 frames (0.792 s), Bridge 2 whole (0.917 s), and all 6 stills once each under ledger id lamby_floor_is_lava. Leave existing data/moves/move-the-floor-is-lava.json untouched and create a separate move file for lamby_floor_is_lava. Keep the spoken line unbaked for now. Bake, wire the move, record the Battle Lab watch clip at iPhone Duo size (951x648), log exact spend, and STOP for my visual watch review.\"",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf16",
    "tag": "rosekf16",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -31243,6 +31250,10 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-rosekf15 as the follow-on to Tom's matte GO."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (11:30) GO on t-fil-matte-go: matte B1 (19 frames), B2 whole and the six stills once each, hard cap $0.21 under lamby_floor_is_lava; leave move-the-floor-is-lava.json untouched and make a separate move file; spoken line stays unbaked; bake, wire, record at 951x648, log spend, stop for his watch. Started: this conversation claimed the card. Chat link not in context, url left blank."
     }
    ]
   },
