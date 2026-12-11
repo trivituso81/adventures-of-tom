@@ -1,7 +1,7 @@
 {
  "move": "sheet_pan_bribe",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOT RUN. Waits on Tom's explicit go (card t-spbbridge-go).",
+ "status": "RUN ONCE EACH 2026-12-10 (kfspb2). Raw videos in art/raw/clips/spb-bridge*-t1.mp4; $0.22 booked.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -29,6 +29,11 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron starts standing with his arms down. In one quick motion he swings a silver sheet pan carrying one giant glazed cinnamon roll out from behind his back, up and forward, and holds it level at chest height with both hands. His head tilts slightly down toward the roll. The motion ends with the pan held still.",
     "image_url": "<upload of art/raw/keyframes/star-baker/sb-idle.png>",
     "end_image_url": "<upload of art/raw/keyframes/star-baker/spb-A.png>"
+   },
+   "result": {
+    "fal_file": "https://v3b.fal.media/files/b/0ab5eca2/Jn5LXPK5N7YeVVbkSJERp_minimax-h3.mp4",
+    "frames": 22,
+    "seconds": 0.917
    }
   },
   {
@@ -50,6 +55,11 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron holds a silver sheet pan carrying one giant glazed cinnamon roll level at chest height with both hands. He bends his knees slightly and dips his upper body, then slides the pan forward along a flat low line at waist height, both arms extending. About a third of the way through the clip his hands let go, and the pan keeps sliding forward in the direction he faces and exits the frame. His wristwatch hand stays extended forward with the palm open and facing up. His far hand, the one without the wristwatch, rises to beside his mouth with the fingers together. The motion ends with both hands still.",
     "image_url": "<upload of art/raw/keyframes/star-baker/spb-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/star-baker/spb-B.png>"
+   },
+   "result": {
+    "fal_file": "https://v3b.fal.media/files/b/0ab5eca2/X-qVUPjZMMqfKuLO9GCXi_minimax-h3.mp4",
+    "frames": 22,
+    "seconds": 0.917
    }
   },
   {
@@ -71,6 +81,11 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A man in a white apron stands with his far hand raised beside his mouth and his wristwatch hand extended forward with the palm open. He lowers both arms down to his sides, straightens his upper body to standing height and turns his head to the standing pose. The motion ends with both arms hanging down, the body still and the mouth closed.",
     "image_url": "<upload of art/raw/keyframes/star-baker/spb-B.png>",
     "end_image_url": "<upload of art/raw/keyframes/star-baker/sb-idle.png>"
+   },
+   "result": {
+    "fal_file": "https://v3b.fal.media/files/b/0ab5eca2/_fzI2a8MQMcTxL7Y6kqlC_minimax-h3.mp4",
+    "frames": 22,
+    "seconds": 0.917
    }
   }
  ]

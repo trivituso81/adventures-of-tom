@@ -1,3 +1,11 @@
+## kfspb2 (2026-12-10): Sheet-Pan Bribe: three raw bridge videos made once each ($0.22), no matte
+
+Cards c-polishloop7, t-spbbridge-go (resolved at Tom's request) and the new Tom card t-spbbridge-look. Tom (12-10 16:05): "go ahead and spend up to $0.39 to run all three Sheet-Pan Bribe bridges once each ... Stop immediately after the three raw bridge videos finish and share them for visual QA before running any Bria matting." No game file changed; the full test was not needed.
+
+- Ran `minimax/h3-max/image-to-video` 768P, seed 1, prompt expansion off, first and last frame locked, one pass each from `claude/studio/spb-bridges.json`: sb-idle to spb-A, spb-A to spb-B, spb-B to sb-idle. Each came back as 22 frames, 0.917 s, 768 x 1344, 24 fps. Booked $0.22 (3 x 0.917 s x $0.08); Sheet-Pan Bribe total $0.22.
+- Raw files: `art/raw/clips/spb-bridge1-idle-A-t1.mp4`, `spb-bridge2-A-B-t1.mp4`, `spb-bridge3-B-idle-t1.mp4`, and a contact sheet `spb-bridges-t1-sheet.png`.
+- Checked on the real frames: each reaches its last frame (mean difference 4.0 to 4.4 against the keyframe fitted the same way), feet row and x never move, no broken pose, no duplicate pan, spb2's pan leaves the frame completely. Flags for Tom's eye (in `claude/studio/spb-bridges-plan.md`): eyes closed 0.2 to 0.3 s mid-clip in all three; spb2 releases the pan at 0.54 s into the clip (planned 0.3 s) and it drops to knee height as it leaves; spb1's pan comes up from his side.
+- No Bria matte. Tom decides on t-spbbridge-look.
 ## kfpdw1 (2026-12-10): Proofing-Drawer Warmth keyframes prepared, two bridges priced (nothing spent)
 
 Cards c-polishloop7 and t-keyframes-tom; new Tom card t-pdwbridge-go. Tom (12-10 16:03): approved repo access and asked for the keyframes in, the prep, and a bridge plan with the exact fal price, stopping before any spend. No game file changed; the full test was not needed.

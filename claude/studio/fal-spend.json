@@ -681,6 +681,14 @@
    "what": "Bria video matte ss1-ss2 (bridges idle-A, A-B), 2 x 1.625 s at $0.14/s booked, Transparent webm_vp9, Tom approved 12-10 (ssbridge2)",
    "endpoint": "bria/video/background-removal/v3",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T00:07Z",
+   "move": "sheet_pan_bribe",
+   "usd": 0.22,
+   "what": "H3 Max 768P bridges spb1-spb3, 3 x 0.917 s (22 frames) at $0.08/s, one pass, Tom's 12-10 16:05 go (kfspb2)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 3
   }
  ]
 }
