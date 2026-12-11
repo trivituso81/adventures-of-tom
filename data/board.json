@@ -23379,7 +23379,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf2b (12-10 21:50): gss bridges made once each on Tom's Go (seed 1, no retries, $0.3508 booked at delivered length), raw clips sent to Tom; bridge 1 did not drop the dumpling in from above. Waits on t-gssbridge-look. Then: Bria matte quote, wait for his Go, bake, wire (plan: claude/studio/gss-bridges-plan.md).",
+   "next": "gracekf2c (12-10 21:50): Tom approved the four raw bridges; Bria matte quoted (recommended $0.2099, cap $0.28), nothing spent. Waits on t-gssmatte-go. Then: matte once, check edges, bake with Tom's three trims (bridge 1 keep 0.42 s, bridge 3 keep 0.38 s, bridge 4 keep 1.4 s), wire per claude/studio/gss-bridges-plan.md, record.",
    "prompt": {
     "what": "Takes Grace's Ultra-Rare Golden Squishy Share (gss, Capstone) from priced bridges to the made, matted, baked and wired 10.0 s move after Tom's Go.",
     "before": [
@@ -23413,13 +23413,21 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf2b: Golden Squishy Share's four raw bridges made for Tom to look at"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf2c: Tom (21:44) approved t-gssbridge-look; Bria matte quoted, nothing spent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf2c: Golden Squishy Share Bria matte quoted for Tom's Go, nothing spent"
     }
    ],
    "chat": {
     "url": "n/a",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
    },
-   "after": "t-gssbridge-look"
+   "after": "t-gssmatte-go"
   },
   {
    "id": "t-gssbridge-go",
@@ -23593,7 +23601,7 @@
    "title": "Golden Squishy Share: look at 4 raw bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the four Golden Squishy Share bridges once each ($0.3508 booked, move total $0.35) and sent them in the chat (gss-bridge1-idle-A-t1.mp4, gss-bridge2-A-B-t1.mp4, gss-bridge3-B-C-t1.mp4, gss-bridge4-C-idle-t1.mp4). Bridge 1: the dumpling does NOT drop in from above; it comes up from her hip height in both hands to her chest and is held, but her eyes close for about four pictures in the middle and a faint gold smudge shows on her shirt in picture 2. Bridge 2: thumbs press and the dumpling squishes only slightly, her eyes close and reopen, her gaze drifts to the side by the end. Bridge 3: the dumpling goes to her cheek and her eyes close; nearly all the motion is in the first quarter, then it holds still. Bridge 4: asked 1.4 s, fal delivered 1.625 s; the dumpling lowers past her hip at the lower left and is gone by picture 30, arms down, ends close to the standing picture. Feet steady within 1 px on all four. Notes: claude/studio/gss-bridges-plan.md. Approving starts the Bria matte quote (priced in the chat before anything is run). Claude's card c-gracekf2 waits on this tap.",
@@ -23614,8 +23622,15 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracekf2b: Tom asked to see the four raw gss bridges before any matting or wiring."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:44, in chat): Bridges OK, quote the Bria matte. Resolved by gracekf2c: quote written, nothing spent."
     }
-   ]
+   ],
+   "answer": "Bridges OK: quote the Bria matte (Recommended)",
+   "done": "2026-12-10",
+   "note": "Bridges OK on t-gssbridge-look. Mark it approved (\"Bridges OK: quote the Bria matte\") and quote Bria background removal for all 4 gss bridges before spending anything. Free post-matte bake trims: bridge 1 (0.0 to 0.8 s) trim the static gss-A tail after about 0.42 s; bridge 3 (6.3 to 7.0 s) trim the static gss-C tail after about 0.38 s; bridge 4 (8.6 to 10.0 s) trim about 0.225 s off the static idle tail so it hits 1.4 s at 1.0x. Stop after the quote and board update; wait for my Go before spending anything on Bria."
   },
   {
    "id": "t-cspprop",
@@ -23795,6 +23810,35 @@
    "changed": "2026-12-10",
    "reruns": 1,
    "rerun_at": "2026-12-11T05:47:20+00:00"
+  },
+  {
+   "id": "t-gssmatte-go",
+   "title": "Golden Squishy Share: spend up to $0.28 on the Bria matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Your four Golden Squishy Share bridges are approved. Bria video background removal (endpoint bria/video/background-removal/v3, $0.05 a second, the price used on the Crunchy Sugar-Cube Pop matte today) priced two ways. Your four clips whole: 0.917 + 0.917 + 0.917 + 1.625 s = 4.376 s = $0.2188. Recommended, matting only what survives your free trims (bridge 1 first 0.42 s, bridge 2 whole, bridge 3 first 0.38 s, bridge 4 first 1.4 s = 3.117 s): $0.1559. Plus three still cut-outs the move needs at $0.018 each ($0.054): gss-A and gss-Aopen for the spoken line and the dumpling prop for the golden light-copy. Recommended total $0.2099, cap $0.28 (everything whole plus the stills: $0.2728). The move has cost $0.35 so far; about $0.56 after the recommended run, at most $0.62. Plan: claude/studio/gss-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-gracekf2 waits on this tap.",
+   "choices": [
+    "Go: spend up to $0.28 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the Bria cut-outs once, books the real cost, checks the edges on magenta, applies your three trims at the bake, then wires the 10.0 s move into Battle 3.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-gracekf2"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf2c: Tom asked for the Bria quote before any matte."
+    }
+   ]
   }
  ],
  "sessions": [

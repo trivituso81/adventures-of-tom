@@ -77,3 +77,26 @@ What the real frames show (extracted with ffmpeg, contact sheets looked at):
 - Feet: row 1159 +/- 1 px and x between 392.5 and 394 in every picture of all four. The grey is 124 (the video codec), not 128; the mean difference to each locked first and last keyframe is 4.9 to 5.4 levels, the same size on all eight ends.
 
 Free changes still open (none done): bridge 4 plays 1.16x to fit its 1.4 s window or is trimmed; bridges 1 to 3 are sped to their windows as planned; the closed-eye pictures in bridge 1 may need a trim at the bake. Nothing matted, baked or wired.
+
+
+## Bria matte quote (gracekf2c, 2026-12-10 21:50)
+
+Tom (21:44) approved the four raw bridges. Endpoint `bria/video/background-removal/v3` at $0.05 a second (the price booked on the Crunchy Sugar-Cube Pop matte today; fal's estimator does not cover it). Bria stills at $0.018. Nothing run.
+
+| Item | Length | Whole clip | Trimmed (recommended) |
+|---|---|---|---|
+| Bridge 1 idle to gss-A | 0.917 s | $0.0458 | first 0.42 s: $0.0210 |
+| Bridge 2 gss-A to gss-B | 0.917 s | $0.0458 | whole: $0.0458 |
+| Bridge 3 gss-B to gss-C | 0.917 s | $0.0458 | first 0.38 s: $0.0190 |
+| Bridge 4 gss-C to idle | 1.625 s | $0.0813 | first 1.4 s: $0.0700 |
+| Four bridges | 4.376 s | $0.2188 | 3.117 s: $0.1559 |
+| Stills: gss-A, gss-Aopen (the spoken line), gss-prop-dumpling (the golden light-copy) | 3 | $0.054 | $0.054 |
+| Total | | $0.2728 (the cap, $0.28) | $0.2099 |
+
+Move total after: $0.56 recommended, $0.62 at most (now $0.35). Bridge 2 is not trimmed.
+
+Free bake trims from Tom (applied after the matte, no new generation):
+- Bridge 1 (window 0.0 to 0.8 s): keep about the first 0.42 s so the lift fills the window smoothly; the static gss-A tail goes. Pictures 2 to 8 hold the lift (0.08 to 0.33 s).
+- Bridge 3 (window 6.3 to 7.0 s): keep about the first 0.38 s so the cheek-hug lift paces across the 0.7 s window instead of snapping early and freezing. The motion is in pictures 0 to 6.
+- Bridge 4 (window 8.6 to 10.0 s): trim about 0.225 s off the static idle tail (she settles on idle by about 1.17 s) so it fills 1.4 s at 1.0x.
+- Decision (mine): the 7.0 to 8.6 s hold is the last matted picture of bridge 3 (no extra still); the trimmed lengths are what is matted, which saves $0.06. If the bake needs more length than a trim keeps, the whole clip is inside the $0.28 cap.

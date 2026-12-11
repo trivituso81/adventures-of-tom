@@ -1,3 +1,6 @@
+## gracekf2c (2026-12-10): Grace's Golden Squishy Share Bria matte quoted at $0.21 (cap $0.28), nothing spent
+
+Card c-gracekf2. Tom (21:44): "Bridges OK ... quote Bria background removal for all 4 gss bridges before spending anything" with three free bake trims (bridge 1 keep about 0.42 s, bridge 3 about 0.38 s, bridge 4 trim about 0.225 s). Quote in claude/studio/gss-bridges-plan.md: whole clips $0.2188, trimmed $0.1559, plus three stills $0.054. Board: t-gssbridge-look Done, new Tom card t-gssmatte-go. No Bria run, no bake, no wiring, no game file changed (full smoke test skipped under the Battle Guide rule).
 ## rosekf2 (2026-12-10): Rose's Piping-Hot Cocoa Splash keyframes prepped and four bridges priced, nothing spent
 
 Card c-rosekf2. Tom (21:41): "Process the attached zip file containing the newly generated keyframes and props for Rose Candy Crusher Skill 3: Piping-Hot Cocoa Splash (phc, 7.0 s) ... Provide the exact estimated cost for the 4 paid bridges ... and wait for Tom's sign-off before executing." Prepped free with `tools/polish/phc_prep.py` (a copy of gbp_prep.py): seven JPEGs to 720 x 1280 PNG on #808080, phc-A, B, C aligned on feet row 1097 (shifts of 1 to 3 px), phc-Copen pasted onto phc-C as mouth and jaw only (every other pixel byte-identical), piccheck PASS on the four figures.
