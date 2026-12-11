@@ -28388,7 +28388,7 @@
    "id": "c-mpmkf2",
    "tag": "mpmkf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Portrait Makeover (mpm) bridges and wiring",
@@ -28426,9 +28426,14 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as mpmkf2b: Portrait Makeover bridge 2 retried once, missed the same way, stopped"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as mpmkf2: Grace's Portrait Makeover: four raw bridge clips made once, $0.3328, waiting on Tom's look"
     }
    ],
-   "after": "t-mpmb2-look"
+   "after": "t-mpmb2-look",
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-ffsb-look",
@@ -32122,6 +32127,236 @@
     {
      "d": "2026-12-11",
      "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1j",
+   "tag": "rosekf1j",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Chocolate Sharesies free polish pass 2, $0.00 spent, critic round 3 still under the bar",
+   "next": "Done: Chocolate Sharesies free polish pass 2, $0.00 spent, critic round 3 still under the bar",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1j. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1h",
+   "tag": "rosekf1h",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Rose's Chocolate Sharesies keyframes prepped, two bridges quoted at $0.1472, nothing spent",
+   "next": "Done: Rose's Chocolate Sharesies keyframes prepped, two bridges quoted at $0.1472, nothing spent",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1h. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1e",
+   "tag": "rosekf1e",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Tom passed Rose's four gbp bridges; Bria matte quoted at $0.2193, nothing spent",
+   "next": "Done: Tom passed Rose's four gbp bridges; Bria matte quoted at $0.2193, nothing spent",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1e. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1d",
+   "tag": "rosekf1d",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Rose's four raw Giant Bubble-Gum POP! bridges made once on fal, spend logged",
+   "next": "Done: Rose's four raw Giant Bubble-Gum POP! bridges made once on fal, spend logged",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1d. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1c",
+   "tag": "rosekf1c",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Rose's three Basic attacks moved into the keyframe brief, candy anchor made the base",
+   "next": "Done: Rose's three Basic attacks moved into the keyframe brief, candy anchor made the base",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1c. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1b",
+   "tag": "rosekf1b",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Rose's gbp-B background speckle snapped to grey (free, nothing spent)",
+   "next": "Done: Rose's gbp-B background speckle snapped to grey (free, nothing spent)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1b. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1a",
+   "tag": "rosekf1a",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Rose's Giant Bubble-Gum POP! keyframes prepped and four bridges priced, nothing spent",
+   "next": "Done: Rose's Giant Bubble-Gum POP! keyframes prepped and four bridges priced, nothing spent",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1a. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-graceidle1",
+   "tag": "graceidle1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Battle System",
+   "title": "Grace's battle idle no longer looks jerky",
+   "next": "Done: Grace's battle idle no longer looks jerky",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as graceidle1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1f",
+   "tag": "rosekf1f",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Rose's Giant Bubble-Gum POP! baked and wired; critic scores low, Tom decides next",
+   "next": "Done: Rose's Giant Bubble-Gum POP! baked and wired; critic scores low, Tom decides next",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1f. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-rosekf1g",
+   "tag": "rosekf1g",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Giant Bubble-Gum POP! four free fixes from Tom's 23:02 note",
+   "next": "Done: Giant Bubble-Gum POP! four free fixes from Tom's 23:02 note",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf1g. Added by board-sync because the build had no card."
     }
    ],
    "blocks": [],
@@ -36074,8 +36309,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "84a233b87429c7c0c4dd0359df627586d95e18a6",
- "synced_at": "2026-12-11T19:43:55+00:00",
+ "synced": "7ef571a8af605982aac809ba5a1d967623117c90",
+ "synced_at": "2026-12-11T19:47:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
