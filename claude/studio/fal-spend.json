@@ -1441,6 +1441,54 @@
    "what": "Bria matte of candy idle t1, 2.33 s at 0.14 per s",
    "endpoint": "bria/video/background-removal",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T06:50Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0458,
+   "what": "Bria video matte gbp1 (bridge 1, whole clip 0.917 s at list $0.05/s, v3, Transparent webm_vp9; req 01a263d4-c927-7832-8278-5b09c9821a22), Tom's go 12-10 22:39",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:50Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0458,
+   "what": "Bria video matte gbp2 (bridge 2, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c928-7510-9403-f0b542a11130), Tom's go 12-10 22:39",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:50Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0458,
+   "what": "Bria video matte gbp3 (bridge 3, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c928-7980-92af-cc773df9fa7c), Tom's go 12-10 22:39",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:50Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.0458,
+   "what": "Bria video matte gbp4 (bridge 4, whole clip 0.917 s at list $0.05/s, v3; req 01a263d4-c929-7992-afbb-dac04fec47f9), Tom's go 12-10 22:39",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:50Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.018,
+   "what": "Bria still cut-out gbp-C (req 01a263d4-c98a-77e2-8eac-c109d244ec02) at list $0.018, one pass",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T06:50Z",
+   "move": "giant_bubble_gum_pop",
+   "usd": 0.018,
+   "what": "Bria still cut-out gbp-Copen (req 01a263d4-c989-7c42-b7ad-d154a5835776) at list $0.018, one pass",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }
