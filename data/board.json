@@ -30843,7 +30843,7 @@
    "id": "c-hipkf3",
    "tag": "hipkf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Hip-Hop Isolation Pop (hip) matte, bake and wiring",
@@ -30851,8 +30851,8 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: Tom said Go on t-hipbridge-qa (12-11 11:30); matting four bridges (up to $0.25), baking and wiring Hip-Hop Isolation Pop.",
-   "after": "nothing for Tom: end",
+   "next": "Shipped as hipkf3: four bridges matted ($0.13 booked, move total $0.48), baked (12 clips) and wired at 5.0 s on her spot; test tools/movebench/hip_test.py passes; full game test passes. Waits on Tom's watch t-hipwatch (claude/studio/hip-fight-big-951x648.mp4). No critic round (the builder never scores it). The three words have no Ivy recording.",
+   "after": "t-hipwatch",
    "prompt": {
     "what": "Takes Grace's Hip-Hop Isolation Pop (hip, Skill 2) from the QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
     "before": [
@@ -30870,12 +30870,17 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 11:30): \"Bridge 2 OK: matte all four, up to $0.25.\" Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf3: mattes ($0.13), twelve clips, move file rev 2 (a hit-stop gap at hit 3 found in the first film and fixed by ending the stomp part at 2.2 s), test hip_test.py, recorded once at 951x648 (big fight; the sandbox's cores lost 0.39 s of frames, so the real-time check flags it). Waits on t-hipwatch."
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "\"Tom approves Grace Stage Performer Move 3 (Hip-Hop Isolation Pop, hip) Bridge 2 try 2 ...\""
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-fil-bridges-go",
@@ -32578,6 +32583,58 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-hipwatch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "title": "Hip-Hop Isolation Pop: watch the wired move",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-hipkf4"
+   ],
+   "next": "Hip-Hop Isolation Pop is wired in Battle 3 (5.0 s, $0.48 spent in all). Open BATTLE LAB > SOLO > Grace > Hip-Hop Isolation Pop and play it against a big monster and a row of three small ones (or open claude/studio/hip-fight-big-951x648.mp4). Look at: Pop! at 0.6 s (the chest pop and a burst on the monster), Wave! at 1.3 s with the arms sweeping out and the second burst at 1.4 s, the knee lift and hop, the far foot landing and STOMP! at 2.2 s (hit stop, ground shake, punch-in, bigger burst, the Popped pill on the monster), the far arm pointing with her hand on her hip held to 3.8 s, then the walk back to standing. She stays on her spot the whole time. Known: the three words have no recording yet (the computer voice reads them), the STOMP! mouth opens only from about 2.4 s because the first landing pictures turn her head, the hold from 2.6 s to 3.8 s is one still picture, the trio recording was not made and no critic has scored it, and the sandbox lost 0.39 s of frames in the film (the real game is not affected). Tap All good to have Claude's card c-hipkf4 lock it, or Something is wrong and say what you saw.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by hipkf3 (card c-hipkf3)."
+    }
+   ]
+  },
+  {
+   "id": "c-hipkf4",
+   "tag": "hipkf4",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Hip-Hop Isolation Pop (hip): fix notes, lock",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on Tom's watch t-hipwatch (All good locks hip, Something is wrong gives the notes to fix).",
+   "prompt": {
+    "what": "Closes Grace's Hip-Hop Isolation Pop (hip) after Tom's look at it in Battle 3.",
+    "before": [
+     "On t-hipwatch tap All good, or Something is wrong."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: free changes to a move file)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Hip-Hop Isolation Pop (hip) is wired in data/moves/move-hip-hop-isolation-pop.json by tools/polish/hip_wire.py (clips baked by tools/clip-bake/hip_bake.py, test tools/movebench/hip_test.py). Read the answer and note on t-hipwatch in data/board.json, claude/studio/hip-bridges-plan.md (last sections) and CLAUDE.md (The polish loop, Three fails, Pictures on fal). Your first push is the commit board: start c-hipkf4. If Tom said All good: mark the move finished in data/moves/move-hip-hop-isolation-pop.json and the hip sentence in the Grace ledger row of claude/animation-studio.md, and push. If he said what is wrong: make the smallest free change for each note in hip_wire.py (no new fal request without his Go; a mouth, timing, shake or burst note is free; never a freeze across a part boundary), run python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/hip_test.py, record again with python3 -I tools/polish/record.py hip_hop_isolation_pop, and hand back to him. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf3."
+    }
+   ]
   }
  ],
  "sessions": [

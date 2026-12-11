@@ -1,272 +1,321 @@
 {
-  "move": "hip_hop_isolation_pop",
-  "move_code": "hip",
-  "name": "Hip-Hop Isolation Pop",
-  "who": "grace",
-  "vibe": "stage_performer",
-  "slot": "s2",
-  "length_s": 5.0,
-  "endpoint": "minimax/h3-max/image-to-video",
-  "status": "run 1 made 2026-12-11; bridge 2 retried once (t2) on Tom's note; waiting on Tom's look (t-hipbridge-qa); no Bria run",
-  "blockers": [],
-  "warnings": [
-    "Bridge 1 has 0.4 s on screen (0.2 to 0.6 s): the 0.92 s clip plays at about 2.3x, under 4x. Bridges 2 and 3 play at about 1.3x; bridge 4 plays at about 0.77x (slower than the clip, 1.2 s window). The model's minimum is 0.92 s, so every bridge is 0.92 s; the clips are sped or slowed to their windows in the game (parts[].speed, free).",
-    "hip-A reads as a mild pop: knees bent only slightly, elbows bent with the forearms angled a little outward and loose fists at hip height, chest pushed forward only a little. Not redrawn. If bridge 1 lands too soft, the engine's beat burst and shake carry the pop.",
-    "hip-B: both arms out at about shoulder height, sloping slightly downward; the far wrist bends so the far hand hangs down (as asked); the bangle arm is straight with the hand slightly down. Mouth open (Wave!).",
-    "hip-C and hip-Copen: wide bent-knee stance, far foot planted forward, far arm pointing at shoulder height, bangle hand on her hip. The stance is wide (x 94 to 567), so only the feet row was aligned (1095); feet x-centre is 383, 13.5 px right of the standing 369.5, and she is 753 px tall. Nothing is cropped (margins 94 px and 152 px).",
-    "Bridge 3 is the stomp. If the model steps forward off her spot, turns her to face the camera, lifts the near foot, adds a limb or travels across the frame, stop and report: no second seed on my own. Bridge 4 starts from the wide stance and ends on gpf-idle.png; if it slides her feet, report the measured drift.",
-    "Earlier Grace bridges (fse, bgt) showed the model adding eyes shut for a few frames and a knee dip nobody asked for; they are checked frame by frame at the look, as before.",
-    "Mouth: hip-A and hip-B are drawn open (Pop!, Wave!) and stay open through their bridges; bridge 3 ends on hip-C (mouth closed), and the engine swaps hip-C to hip-Copen on STOMP! at 2.2 s. The mouth change is the engine's, not the video's.",
-    "Matte rule (Tom 12-10 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure. hip-B spans x 102 to 626 (margins 102 and 93) and hip-C x 94 to 567: nothing is cropped."
+ "move": "hip_hop_isolation_pop",
+ "move_code": "hip",
+ "name": "Hip-Hop Isolation Pop",
+ "who": "grace",
+ "vibe": "stage_performer",
+ "slot": "s2",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "all four bridges approved by Tom 12-11 11:30 (bridge 2 is try 2); matted, baked and wired at build hipkf3; waits on Tom's play of the fight recording (Gate 6)",
+ "blockers": [],
+ "warnings": [
+  "Bridge 1 has 0.4 s on screen (0.2 to 0.6 s): the 0.92 s clip plays at about 2.3x, under 4x. Bridges 2 and 3 play at about 1.3x; bridge 4 plays at about 0.77x (slower than the clip, 1.2 s window). The model's minimum is 0.92 s, so every bridge is 0.92 s; the clips are sped or slowed to their windows in the game (parts[].speed, free).",
+  "hip-A reads as a mild pop: knees bent only slightly, elbows bent with the forearms angled a little outward and loose fists at hip height, chest pushed forward only a little. Not redrawn. If bridge 1 lands too soft, the engine's beat burst and shake carry the pop.",
+  "hip-B: both arms out at about shoulder height, sloping slightly downward; the far wrist bends so the far hand hangs down (as asked); the bangle arm is straight with the hand slightly down. Mouth open (Wave!).",
+  "hip-C and hip-Copen: wide bent-knee stance, far foot planted forward, far arm pointing at shoulder height, bangle hand on her hip. The stance is wide (x 94 to 567), so only the feet row was aligned (1095); feet x-centre is 383, 13.5 px right of the standing 369.5, and she is 753 px tall. Nothing is cropped (margins 94 px and 152 px).",
+  "Bridge 3 is the stomp. If the model steps forward off her spot, turns her to face the camera, lifts the near foot, adds a limb or travels across the frame, stop and report: no second seed on my own. Bridge 4 starts from the wide stance and ends on gpf-idle.png; if it slides her feet, report the measured drift.",
+  "Earlier Grace bridges (fse, bgt) showed the model adding eyes shut for a few frames and a knee dip nobody asked for; they are checked frame by frame at the look, as before.",
+  "Mouth: hip-A and hip-B are drawn open (Pop!, Wave!) and stay open through their bridges; bridge 3 ends on hip-C (mouth closed), and the engine swaps hip-C to hip-Copen on STOMP! at 2.2 s. The mouth change is the engine's, not the video's.",
+  "Matte rule (Tom 12-10 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure. hip-B spans x 102 to 626 (margins 102 and 93) and hip-C x 94 to 567: nothing is cropped."
+ ],
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum (schema minimum 0.92). Windows are 0.4, 0.7, 0.7 and 1.2 s; the clips are sped or slowed to their windows in the game."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "total_usd": 0.2944,
+  "basis": "fal estimate_cost on 2026-12-11, minimax/h3-max/image-to-video, 4 requests, duration 0.92, 768P, confidence exact: 0.92 s x $0.08 = $0.0736 each, $0.2944 total, list price before account discounts",
+  "worst_case_usd": 0.5184,
+  "worst_case_basis": "if each is billed on delivered length (the schema says up to about 0.7 s longer than requested, so 1.62 s each, $0.1296, estimate_cost on 2026-12-11, confidence exact)",
+  "spent_on_this_move_usd": 0.0,
+  "log_each_with": "python3 tools/polish/spend.py add hip_hop_isolation_pop <usd> \"bridge hipN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Hands are named by position and by the three gold bangles (the bangle hand), never left or right. The far hand is the one without the bangles (the arm that points at the monster in hip-C); the near leg stays planted and the far leg stamps.",
+ "line": {
+  "text": "Pop! Wave! STOMP!",
+  "voice": "ElevenLabs Ivy",
+  "words": [
+   {
+    "word": "Pop!",
+    "at_s": 0.6,
+    "frame": "hip-A (mouth drawn open)"
+   },
+   {
+    "word": "Wave!",
+    "at_s": 1.3,
+    "frame": "hip-B (mouth drawn open)"
+   },
+   {
+    "word": "STOMP!",
+    "at_s": 2.2,
+    "frame": "hip-C to hip-Copen mouth swap, then closed"
+   }
   ],
-  "settings": {
+  "note": "One word on each pose. New entry in data/lines.js with its say steps when wired. No Ivy recording until Tom asks to batch-record Grace's lines."
+ },
+ "props": [],
+ "prop_files": "0: the game draws a painted beat burst on the monster on each beat (0.6, 1.4, 2.2 s), a ground shake on the stomp, and the Ruckus and Defense pills.",
+ "keyframes": {
+  "A": "art/raw/keyframes/grace-stage-performer/hip-A.png",
+  "B": "art/raw/keyframes/grace-stage-performer/hip-B.png",
+  "C": "art/raw/keyframes/grace-stage-performer/hip-C.png",
+  "Copen": "art/raw/keyframes/grace-stage-performer/hip-Copen.png",
+  "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png"
+ },
+ "standing_endpoint": "gpf-idle.png (the performer idle, pixel-identical to the attached studio-grace-performer-idle-grey.jpeg after the standard prep: feet row 1095, feet x 369.5, figure height 752) is the first frame of bridge 1 and the last frame of bridge 4. No performer idle video exists; the bridges need only the still.",
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.2
+   ],
+   "part": "hold standing, gpf-idle (she is on her spot; no run in)"
+  },
+  {
+   "s": [
+    0.2,
+    0.6
+   ],
+   "part": "bridge hip1 standing to hip-A (chest pops forward, elbows snap down); beat 1 and the word Pop! at 0.6 s; game draws the beat burst on the monster"
+  },
+  {
+   "s": [
+    0.6,
+    0.7
+   ],
+   "part": "hold hip-A"
+  },
+  {
+   "s": [
+    0.7,
+    1.4
+   ],
+   "part": "bridge hip2 hip-A to hip-B (the wave); word Wave! starts at 1.3 s; beat 2 at 1.4 s; beat burst"
+  },
+  {
+   "s": [
+    1.4,
+    1.5
+   ],
+   "part": "hold hip-B"
+  },
+  {
+   "s": [
+    1.5,
+    2.2
+   ],
+   "part": "bridge hip3 hip-B to hip-C (far knee lifts, stamp, stays on her spot); beat 3 at 2.2 s: word STOMP! with hip-C to hip-Copen swap, burst on the monster and the ground shake"
+  },
+  {
+   "s": [
+    2.2,
+    3.8
+   ],
+   "part": "hold hip-C (mouth swap ends closed); Ruckus and Defense pills drawn by the game"
+  },
+  {
+   "s": [
+    3.8,
+    5.0
+   ],
+   "part": "bridge hip4 hip-C to standing (she straightens up, arms down)"
+  }
+ ],
+ "bridges": [
+  {
+   "name": "hip1-stand-A",
+   "window_s": [
+    0.2,
+    0.6
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "last": "art/raw/keyframes/grace-stage-performer/hip-A.png",
+   "out": "art/raw/clips/hip-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Her chest pushes forward and her shoulders pull back while both knees bend slightly. Both elbows snap down and bend beside her sides, forearms angled slightly out, both hands in loose fists at hip height. Her mouth opens. Her feet stay planted on the same spot. The motion ends in that pose.",
+   "plays": "played once at its window (0.4 s, about 2.3x)",
+   "speed_note": "0.92 s clip into 0.4 s = 2.30x",
+   "beat": "beat 1 (Pop!) at 0.6 s",
+   "input": {
     "duration": 0.92,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "duration_note": "0.92 s is the model's minimum (schema minimum 0.92). Windows are 0.4, 0.7, 0.7 and 1.2 s; the clips are sped or slowed to their windows in the game."
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Her chest pushes forward and her shoulders pull back while both knees bend slightly. Both elbows snap down and bend beside her sides, forearms angled slightly out, both hands in loose fists at hip height. Her mouth opens. Her feet stay planted on the same spot. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-A.png>"
+   },
+   "request_id": "01a26683-1f61-7243-b603-60b36dddb43e",
+   "tom_qa": "waiting (t-hipbridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab60774/XXCfm9Bll42oMf0-Vwo2P_minimax-h3.mp4",
+   "claude_look": "Frames 0 to 3 are the standing idle held still (0.17 s). Motion runs frames 4 to 12: eyes shut frames 6 to 10, hands go to the hips, then both fists rise to chest height with elbows out (frame 9, an overshoot), then settle to fists at hip height with the mouth open. Frames 13 to 21 are static on hip-A's pose. No extra limbs, feet planted. The move fills 0.375 s of a 0.92 s clip.",
+   "sheet": "claude/studio/hip-bridge-1-stand-A-t1-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent"
   },
-  "price": {
-    "per_bridge_usd": 0.0736,
-    "total_usd": 0.2944,
-    "basis": "fal estimate_cost on 2026-12-11, minimax/h3-max/image-to-video, 4 requests, duration 0.92, 768P, confidence exact: 0.92 s x $0.08 = $0.0736 each, $0.2944 total, list price before account discounts",
-    "worst_case_usd": 0.5184,
-    "worst_case_basis": "if each is billed on delivered length (the schema says up to about 0.7 s longer than requested, so 1.62 s each, $0.1296, estimate_cost on 2026-12-11, confidence exact)",
-    "spent_on_this_move_usd": 0.0,
-    "log_each_with": "python3 tools/polish/spend.py add hip_hop_isolation_pop <usd> \"bridge hipN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+  {
+   "name": "hip2-A-B",
+   "window_s": [
+    0.7,
+    1.4
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/hip-A.png",
+   "last": "art/raw/keyframes/grace-stage-performer/hip-B.png",
+   "out": "art/raw/clips/hip-bridge2-A-B-t2.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The girl stays standing on her spot with eyes open and mouth open while her knees straighten; keeping both arms strictly at or below shoulder height and away from her face, her bangle arm extends outward to shoulder height first, then a smooth horizontal wave ripples from her bangle elbow through both shoulders out through her far elbow and into her far hand until both arms stretch straight out to her sides at shoulder height with the far wrist bent downward.",
+   "plays": "played once at its window (0.7 s, about 1.3x)",
+   "speed_note": "0.92 s clip into 0.7 s = 1.31x",
+   "beat": "beat 2 (Wave!) at 1.4 s",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The girl stays standing on her spot with eyes open and mouth open while her knees straighten; keeping both arms strictly at or below shoulder height and away from her face, her bangle arm extends outward to shoulder height first, then a smooth horizontal wave ripples from her bangle elbow through both shoulders out through her far elbow and into her far hand until both arms stretch straight out to her sides at shoulder height with the far wrist bent downward.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-B.png>"
+   },
+   "request_id": "01a2668b-1183-7d00-a36e-6a951e55eff9",
+   "tom_qa": "waiting (t-hipbridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab607a8/rn-V0u6LMoNiXb-MCLpa__minimax-h3.mp4",
+   "claude_look": "Retry (t2, Tom's prompt, seed 1). Head top stays within 351 to 362 px for all 22 frames, so no arm rises to the head. Both arms stay at or below shoulder height. Knees dip (frames 2 to 5) instead of straightening, and she turns slightly toward the viewer. The arm on the viewer's left (the far arm) goes out first, not the bangle arm; its forearm crosses the chest (frames 8 to 14) below the chin, eyes shut frames 6 to 9. The bangle arm then opens out and the far wrist bends down (frames 15 to 21). Static from frame 20. Last frame matches hip-B (mean diff 4.5). Not a shoulder-roll wave: a one-arm sweep across the chest, then both arms open.",
+   "sheet": "claude/studio/hip-bridge-2-A-B-t2-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent",
+   "run1": {
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing with both elbows bent beside her sides and both hands in loose fists at hip height, her mouth open. The hand wearing three gold bangles opens and lifts, and a wave rolls up that arm, through both shoulders and out along the other arm to its hand. Both arms stretch straight out to her sides at shoulder height, and the wrist of the far hand bends so that the far hand hangs down at the end of the wave. Her chest, head and feet stay still. The motion ends in that pose.",
+    "input_prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing with both elbows bent beside her sides and both hands in loose fists at hip height, her mouth open. The hand wearing three gold bangles opens and lifts, and a wave rolls up that arm, through both shoulders and out along the other arm to its hand. Both arms stretch straight out to her sides at shoulder height, and the wrist of the far hand bends so that the far hand hangs down at the end of the wave. Her chest, head and feet stay still. The motion ends in that pose.",
+    "out": "art/raw/clips/hip-bridge2-A-B-t1.mp4",
+    "request_id": "01a26683-1f63-7031-8fb1-c7fb1a2c7a5e",
+    "url": "https://v3b.fal.media/files/b/0ab60774/CCdgT4Ihi3j_8gO8Aog52_minimax-h3.mp4",
+    "sheet": "claude/studio/hip-bridge-2-A-B-t1-sheet.jpg",
+    "tom_qa": "failed: hands fold onto her face at 0.33 to 0.58 s, then a high V above shoulder height"
+   }
   },
-  "hands": "Hands are named by position and by the three gold bangles (the bangle hand), never left or right. The far hand is the one without the bangles (the arm that points at the monster in hip-C); the near leg stays planted and the far leg stamps.",
-  "line": {
-    "text": "Pop! Wave! STOMP!",
-    "voice": "ElevenLabs Ivy",
-    "words": [
-      {
-        "word": "Pop!",
-        "at_s": 0.6,
-        "frame": "hip-A (mouth drawn open)"
-      },
-      {
-        "word": "Wave!",
-        "at_s": 1.3,
-        "frame": "hip-B (mouth drawn open)"
-      },
-      {
-        "word": "STOMP!",
-        "at_s": 2.2,
-        "frame": "hip-C to hip-Copen mouth swap, then closed"
-      }
-    ],
-    "note": "One word on each pose. New entry in data/lines.js with its say steps when wired. No Ivy recording until Tom asks to batch-record Grace's lines."
+  {
+   "name": "hip3-B-C",
+   "window_s": [
+    1.5,
+    2.2
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/hip-B.png",
+   "last": "art/raw/keyframes/grace-stage-performer/hip-C.png",
+   "out": "art/raw/clips/hip-bridge3-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing tall on both feet with both arms stretched straight out to her sides at shoulder height and her mouth open. Her far knee lifts high in front of her and her far foot stamps down hard on the floor, ending in a wide bent-knee stance with her body leaning forward in the direction she faces. The far arm stays out and points straight ahead at shoulder height. The hand wearing three gold bangles comes in and rests on her hip. Her mouth closes. She stamps on the same spot and does not step forward. The motion ends in that pose.",
+   "plays": "played once at its window (0.7 s, about 1.3x); the foot lands at the end, 2.2 s",
+   "speed_note": "0.92 s clip into 0.7 s = 1.31x",
+   "beat": "beat 3 (STOMP!) at 2.2 s on the landing; stays on her spot",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing tall on both feet with both arms stretched straight out to her sides at shoulder height and her mouth open. Her far knee lifts high in front of her and her far foot stamps down hard on the floor, ending in a wide bent-knee stance with her body leaning forward in the direction she faces. The far arm stays out and points straight ahead at shoulder height. The hand wearing three gold bangles comes in and rests on her hip. Her mouth closes. She stamps on the same spot and does not step forward. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-C.png>"
+   },
+   "request_id": "01a26683-1f62-7f61-b0ce-f79d224f8a65",
+   "tom_qa": "waiting (t-hipbridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab60774/sJXtZZ6C30vByAuwVffXc_minimax-h3.mp4",
+   "claude_look": "Stop conditions not met. Frames 1 to 9: the far knee lifts high and forward (frames 4 to 8) while she rises on the standing leg; she hops: lowest point of the figure is 31 px above the floor at frame 8 (768x1344) and both feet are off the floor frames 6 to 9. The far foot lands at frame 10 (0.42 s) into a wide bent-knee stance; contact is at 45 percent of the clip, the rest settles (static from frame 19). She does not step forward (stance centre moves 15 px of 768), is not turned to the camera (head and body face the viewer's left throughout), lifts the far foot not the near, and no extra limb. Bangle hand to the hip frames 11 to 14, far arm points straight ahead from frame 13, mouth closes frame 12. Eyes shut frames 2 to 4 and 11 to 13.",
+   "sheet": "claude/studio/hip-bridge-3-B-C-t1-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent"
   },
-  "props": [],
-  "prop_files": "0: the game draws a painted beat burst on the monster on each beat (0.6, 1.4, 2.2 s), a ground shake on the stomp, and the Ruckus and Defense pills.",
-  "keyframes": {
-    "A": "art/raw/keyframes/grace-stage-performer/hip-A.png",
-    "B": "art/raw/keyframes/grace-stage-performer/hip-B.png",
-    "C": "art/raw/keyframes/grace-stage-performer/hip-C.png",
-    "Copen": "art/raw/keyframes/grace-stage-performer/hip-Copen.png",
-    "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png"
-  },
-  "standing_endpoint": "gpf-idle.png (the performer idle, pixel-identical to the attached studio-grace-performer-idle-grey.jpeg after the standard prep: feet row 1095, feet x 369.5, figure height 752) is the first frame of bridge 1 and the last frame of bridge 4. No performer idle video exists; the bridges need only the still.",
-  "timeline": [
-    {
-      "s": [
-        0.0,
-        0.2
-      ],
-      "part": "hold standing, gpf-idle (she is on her spot; no run in)"
-    },
-    {
-      "s": [
-        0.2,
-        0.6
-      ],
-      "part": "bridge hip1 standing to hip-A (chest pops forward, elbows snap down); beat 1 and the word Pop! at 0.6 s; game draws the beat burst on the monster"
-    },
-    {
-      "s": [
-        0.6,
-        0.7
-      ],
-      "part": "hold hip-A"
-    },
-    {
-      "s": [
-        0.7,
-        1.4
-      ],
-      "part": "bridge hip2 hip-A to hip-B (the wave); word Wave! starts at 1.3 s; beat 2 at 1.4 s; beat burst"
-    },
-    {
-      "s": [
-        1.4,
-        1.5
-      ],
-      "part": "hold hip-B"
-    },
-    {
-      "s": [
-        1.5,
-        2.2
-      ],
-      "part": "bridge hip3 hip-B to hip-C (far knee lifts, stamp, stays on her spot); beat 3 at 2.2 s: word STOMP! with hip-C to hip-Copen swap, burst on the monster and the ground shake"
-    },
-    {
-      "s": [
-        2.2,
-        3.8
-      ],
-      "part": "hold hip-C (mouth swap ends closed); Ruckus and Defense pills drawn by the game"
-    },
-    {
-      "s": [
-        3.8,
-        5.0
-      ],
-      "part": "bridge hip4 hip-C to standing (she straightens up, arms down)"
-    }
-  ],
-  "bridges": [
-    {
-      "name": "hip1-stand-A",
-      "window_s": [
-        0.2,
-        0.6
-      ],
-      "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
-      "last": "art/raw/keyframes/grace-stage-performer/hip-A.png",
-      "out": "art/raw/clips/hip-bridge1-stand-A-t1.mp4",
-      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Her chest pushes forward and her shoulders pull back while both knees bend slightly. Both elbows snap down and bend beside her sides, forearms angled slightly out, both hands in loose fists at hip height. Her mouth opens. Her feet stay planted on the same spot. The motion ends in that pose.",
-      "plays": "played once at its window (0.4 s, about 2.3x)",
-      "speed_note": "0.92 s clip into 0.4 s = 2.30x",
-      "beat": "beat 1 (Pop!) at 0.6 s",
-      "input": {
-        "duration": 0.92,
-        "resolution": "768P",
-        "prompt_expansion_mode": "disabled",
-        "seed": 1,
-        "enable_safety_checker": true,
-        "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Her chest pushes forward and her shoulders pull back while both knees bend slightly. Both elbows snap down and bend beside her sides, forearms angled slightly out, both hands in loose fists at hip height. Her mouth opens. Her feet stay planted on the same spot. The motion ends in that pose.",
-        "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>",
-        "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-A.png>"
-      },
-      "request_id": "01a26683-1f61-7243-b603-60b36dddb43e",
-      "tom_qa": "waiting (t-hipbridge-qa)",
-      "url": "https://v3b.fal.media/files/b/0ab60774/XXCfm9Bll42oMf0-Vwo2P_minimax-h3.mp4",
-      "claude_look": "Frames 0 to 3 are the standing idle held still (0.17 s). Motion runs frames 4 to 12: eyes shut frames 6 to 10, hands go to the hips, then both fists rise to chest height with elbows out (frame 9, an overshoot), then settle to fists at hip height with the mouth open. Frames 13 to 21 are static on hip-A's pose. No extra limbs, feet planted. The move fills 0.375 s of a 0.92 s clip.",
-      "sheet": "claude/studio/hip-bridge-1-stand-A-t1-sheet.jpg",
-      "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent"
-    },
-    {
-      "name": "hip2-A-B",
-      "window_s": [
-        0.7,
-        1.4
-      ],
-      "first": "art/raw/keyframes/grace-stage-performer/hip-A.png",
-      "last": "art/raw/keyframes/grace-stage-performer/hip-B.png",
-      "out": "art/raw/clips/hip-bridge2-A-B-t2.mp4",
-      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The girl stays standing on her spot with eyes open and mouth open while her knees straighten; keeping both arms strictly at or below shoulder height and away from her face, her bangle arm extends outward to shoulder height first, then a smooth horizontal wave ripples from her bangle elbow through both shoulders out through her far elbow and into her far hand until both arms stretch straight out to her sides at shoulder height with the far wrist bent downward.",
-      "plays": "played once at its window (0.7 s, about 1.3x)",
-      "speed_note": "0.92 s clip into 0.7 s = 1.31x",
-      "beat": "beat 2 (Wave!) at 1.4 s",
-      "input": {
-        "duration": 0.92,
-        "resolution": "768P",
-        "prompt_expansion_mode": "disabled",
-        "seed": 1,
-        "enable_safety_checker": true,
-        "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The girl stays standing on her spot with eyes open and mouth open while her knees straighten; keeping both arms strictly at or below shoulder height and away from her face, her bangle arm extends outward to shoulder height first, then a smooth horizontal wave ripples from her bangle elbow through both shoulders out through her far elbow and into her far hand until both arms stretch straight out to her sides at shoulder height with the far wrist bent downward.",
-        "image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-A.png>",
-        "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-B.png>"
-      },
-      "request_id": "01a2668b-1183-7d00-a36e-6a951e55eff9",
-      "tom_qa": "waiting (t-hipbridge-qa)",
-      "url": "https://v3b.fal.media/files/b/0ab607a8/rn-V0u6LMoNiXb-MCLpa__minimax-h3.mp4",
-      "claude_look": "Retry (t2, Tom's prompt, seed 1). Head top stays within 351 to 362 px for all 22 frames, so no arm rises to the head. Both arms stay at or below shoulder height. Knees dip (frames 2 to 5) instead of straightening, and she turns slightly toward the viewer. The arm on the viewer's left (the far arm) goes out first, not the bangle arm; its forearm crosses the chest (frames 8 to 14) below the chin, eyes shut frames 6 to 9. The bangle arm then opens out and the far wrist bends down (frames 15 to 21). Static from frame 20. Last frame matches hip-B (mean diff 4.5). Not a shoulder-roll wave: a one-arm sweep across the chest, then both arms open.",
-      "sheet": "claude/studio/hip-bridge-2-A-B-t2-sheet.jpg",
-      "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent",
-      "run1": {
-        "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing with both elbows bent beside her sides and both hands in loose fists at hip height, her mouth open. The hand wearing three gold bangles opens and lifts, and a wave rolls up that arm, through both shoulders and out along the other arm to its hand. Both arms stretch straight out to her sides at shoulder height, and the wrist of the far hand bends so that the far hand hangs down at the end of the wave. Her chest, head and feet stay still. The motion ends in that pose.",
-        "input_prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing with both elbows bent beside her sides and both hands in loose fists at hip height, her mouth open. The hand wearing three gold bangles opens and lifts, and a wave rolls up that arm, through both shoulders and out along the other arm to its hand. Both arms stretch straight out to her sides at shoulder height, and the wrist of the far hand bends so that the far hand hangs down at the end of the wave. Her chest, head and feet stay still. The motion ends in that pose.",
-        "out": "art/raw/clips/hip-bridge2-A-B-t1.mp4",
-        "request_id": "01a26683-1f63-7031-8fb1-c7fb1a2c7a5e",
-        "url": "https://v3b.fal.media/files/b/0ab60774/CCdgT4Ihi3j_8gO8Aog52_minimax-h3.mp4",
-        "sheet": "claude/studio/hip-bridge-2-A-B-t1-sheet.jpg",
-        "tom_qa": "failed: hands fold onto her face at 0.33 to 0.58 s, then a high V above shoulder height"
-      }
-    },
-    {
-      "name": "hip3-B-C",
-      "window_s": [
-        1.5,
-        2.2
-      ],
-      "first": "art/raw/keyframes/grace-stage-performer/hip-B.png",
-      "last": "art/raw/keyframes/grace-stage-performer/hip-C.png",
-      "out": "art/raw/clips/hip-bridge3-B-C-t1.mp4",
-      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing tall on both feet with both arms stretched straight out to her sides at shoulder height and her mouth open. Her far knee lifts high in front of her and her far foot stamps down hard on the floor, ending in a wide bent-knee stance with her body leaning forward in the direction she faces. The far arm stays out and points straight ahead at shoulder height. The hand wearing three gold bangles comes in and rests on her hip. Her mouth closes. She stamps on the same spot and does not step forward. The motion ends in that pose.",
-      "plays": "played once at its window (0.7 s, about 1.3x); the foot lands at the end, 2.2 s",
-      "speed_note": "0.92 s clip into 0.7 s = 1.31x",
-      "beat": "beat 3 (STOMP!) at 2.2 s on the landing; stays on her spot",
-      "input": {
-        "duration": 0.92,
-        "resolution": "768P",
-        "prompt_expansion_mode": "disabled",
-        "seed": 1,
-        "enable_safety_checker": true,
-        "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing tall on both feet with both arms stretched straight out to her sides at shoulder height and her mouth open. Her far knee lifts high in front of her and her far foot stamps down hard on the floor, ending in a wide bent-knee stance with her body leaning forward in the direction she faces. The far arm stays out and points straight ahead at shoulder height. The hand wearing three gold bangles comes in and rests on her hip. Her mouth closes. She stamps on the same spot and does not step forward. The motion ends in that pose.",
-        "image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-B.png>",
-        "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-C.png>"
-      },
-      "request_id": "01a26683-1f62-7f61-b0ce-f79d224f8a65",
-      "tom_qa": "waiting (t-hipbridge-qa)",
-      "url": "https://v3b.fal.media/files/b/0ab60774/sJXtZZ6C30vByAuwVffXc_minimax-h3.mp4",
-      "claude_look": "Stop conditions not met. Frames 1 to 9: the far knee lifts high and forward (frames 4 to 8) while she rises on the standing leg; she hops: lowest point of the figure is 31 px above the floor at frame 8 (768x1344) and both feet are off the floor frames 6 to 9. The far foot lands at frame 10 (0.42 s) into a wide bent-knee stance; contact is at 45 percent of the clip, the rest settles (static from frame 19). She does not step forward (stance centre moves 15 px of 768), is not turned to the camera (head and body face the viewer's left throughout), lifts the far foot not the near, and no extra limb. Bangle hand to the hip frames 11 to 14, far arm points straight ahead from frame 13, mouth closes frame 12. Eyes shut frames 2 to 4 and 11 to 13.",
-      "sheet": "claude/studio/hip-bridge-3-B-C-t1-sheet.jpg",
-      "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent"
-    },
-    {
-      "name": "hip4-C-stand",
-      "window_s": [
-        3.8,
-        5.0
-      ],
-      "first": "art/raw/keyframes/grace-stage-performer/hip-C.png",
-      "last": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
-      "out": "art/raw/clips/hip-bridge4-C-stand-t1.mp4",
-      "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts in a wide bent-knee stance with her far arm pointing straight ahead at shoulder height and the hand wearing three gold bangles resting on her hip. She straightens her knees and brings her feet together to stand on both feet. The far arm lowers and the hand on her hip drops, so both arms hang at her sides. Her mouth stays closed. The motion ends standing with her arms at her sides.",
-      "plays": "played once at its window (1.2 s, about 0.77x, slower than the clip)",
-      "speed_note": "0.92 s clip into 1.2 s = 0.77x",
-      "beat": "no beat",
-      "input": {
-        "duration": 0.92,
-        "resolution": "768P",
-        "prompt_expansion_mode": "disabled",
-        "seed": 1,
-        "enable_safety_checker": true,
-        "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts in a wide bent-knee stance with her far arm pointing straight ahead at shoulder height and the hand wearing three gold bangles resting on her hip. She straightens her knees and brings her feet together to stand on both feet. The far arm lowers and the hand on her hip drops, so both arms hang at her sides. Her mouth stays closed. The motion ends standing with her arms at her sides.",
-        "image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-C.png>",
-        "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>"
-      },
-      "request_id": "01a26683-1f9b-7e71-937e-d07ec4d8a0cf",
-      "tom_qa": "waiting (t-hipbridge-qa)",
-      "url": "https://v3b.fal.media/files/b/0ab60774/zKGkeVXmtahrjKoepfqoo_minimax-h3.mp4",
-      "claude_look": "Static for 4 frames, then the far arm lifts and sweeps out and back (frames 6 to 9, a flourish not in the prompt), knees straighten and feet come together by frame 14, both arms hang at the sides, eyes shut frames 8 to 11, settled and static from frame 17 on the idle pose. Mouth closed throughout. No extra limbs.",
-      "sheet": "claude/studio/hip-bridge-4-C-stand-t1-sheet.jpg",
-      "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent"
-    }
-  ],
-  "spent": {
-    "ledger_usd": 0.35,
-    "list_usd": 0.368,
-    "note": "5 rows in claude/studio/fal-spend.json (4 bridges plus the bridge 2 retry); list price 5 x $0.0736"
-  },
-  "uploads": {
-    "gpf-idle": "https://v3b.fal.media/files/b/0ab60771/9W5ADgd31N2o_G67HRBpl_gpf-idle.png",
-    "hip-A": "https://v3b.fal.media/files/b/0ab60772/DzOmw48-T9skAQdXGceUU_hip-A.png",
-    "hip-B": "https://v3b.fal.media/files/b/0ab60772/niCFUaeSsFaK06G1v3UXY_hip-B.png",
-    "hip-C": "https://v3b.fal.media/files/b/0ab60772/p0F3fkLwKFzjOHPJC2oji_hip-C.png"
+  {
+   "name": "hip4-C-stand",
+   "window_s": [
+    3.8,
+    5.0
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/hip-C.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "out": "art/raw/clips/hip-bridge4-C-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts in a wide bent-knee stance with her far arm pointing straight ahead at shoulder height and the hand wearing three gold bangles resting on her hip. She straightens her knees and brings her feet together to stand on both feet. The far arm lowers and the hand on her hip drops, so both arms hang at her sides. Her mouth stays closed. The motion ends standing with her arms at her sides.",
+   "plays": "played once at its window (1.2 s, about 0.77x, slower than the clip)",
+   "speed_note": "0.92 s clip into 1.2 s = 0.77x",
+   "beat": "no beat",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts in a wide bent-knee stance with her far arm pointing straight ahead at shoulder height and the hand wearing three gold bangles resting on her hip. She straightens her knees and brings her feet together to stand on both feet. The far arm lowers and the hand on her hip drops, so both arms hang at her sides. Her mouth stays closed. The motion ends standing with her arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/hip-C.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>"
+   },
+   "request_id": "01a26683-1f9b-7e71-937e-d07ec4d8a0cf",
+   "tom_qa": "waiting (t-hipbridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab60774/zKGkeVXmtahrjKoepfqoo_minimax-h3.mp4",
+   "claude_look": "Static for 4 frames, then the far arm lifts and sweeps out and back (frames 6 to 9, a flourish not in the prompt), knees straighten and feet come together by frame 14, both arms hang at the sides, eyes shut frames 8 to 11, settled and static from frame 17 on the idle pose. Mouth closed throughout. No extra limbs.",
+   "sheet": "claude/studio/hip-bridge-4-C-stand-t1-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s), audio stream silent"
   }
+ ],
+ "spent": {
+  "bridges_booked_usd": 0.35,
+  "bridges_list_usd": 0.368,
+  "mattes_booked_usd": 0.13,
+  "mattes_list_usd": 0.1354,
+  "total_booked_usd": 0.48,
+  "note": "9 rows in claude/studio/fal-spend.json (5 bridge runs, 4 mattes); mattes cap was $0.25 (Tom 12-11 11:30); no further H3 Max run"
+ },
+ "uploads": {
+  "gpf-idle": "https://v3b.fal.media/files/b/0ab60771/9W5ADgd31N2o_G67HRBpl_gpf-idle.png",
+  "hip-A": "https://v3b.fal.media/files/b/0ab60772/DzOmw48-T9skAQdXGceUU_hip-A.png",
+  "hip-B": "https://v3b.fal.media/files/b/0ab60772/niCFUaeSsFaK06G1v3UXY_hip-B.png",
+  "hip-C": "https://v3b.fal.media/files/b/0ab60772/p0F3fkLwKFzjOHPJC2oji_hip-C.png"
+ },
+ "matte": {
+  "endpoint": "bria/video/background-removal/v3",
+  "requests": {
+   "1": "01a26699-fdcf-7623-ba7e-ac4084b75089",
+   "2": "01a26699-fdce-7f70-8318-0cdde1fac9a5",
+   "3": "01a26699-fdcf-7561-ae06-580a231be185",
+   "4": "01a26699-fe18-77b1-adf8-02f9e75559c1"
+  },
+  "trim_frames": {
+   "1": 11,
+   "2": 19,
+   "3": 20,
+   "4": 15
+  },
+  "trims": {
+   "1": "hip-bridge1 t1 frames 3 to 13",
+   "2": "hip-bridge2 t2 frames 1 to 19",
+   "3": "hip-bridge3 t1 frames 0 to 19",
+   "4": "hip-bridge4 t1 frames 3 to 17"
+  },
+  "price_list_usd": 0.1354,
+  "booked_usd": 0.13,
+  "stills": 0,
+  "build": "hipkf3"
+ },
+ "baked": {
+  "clips": [
+   "grace_hip_lead",
+   "grace_hip_stand",
+   "grace_hip_holda",
+   "grace_hip_wave",
+   "grace_hip_holdb",
+   "grace_hip_stomp",
+   "grace_hip_settle",
+   "grace_hip_settleo",
+   "grace_hip_holdc",
+   "grace_hip_holdco",
+   "grace_hip_land",
+   "grace_hip_holdi"
+  ],
+  "tool": "tools/clip-bake/hip_bake.py",
+  "wire": "tools/polish/hip_wire.py",
+  "move_file": "data/moves/move-hip-hop-isolation-pop.json",
+  "test": "tools/movebench/hip_test.py",
+  "build": "hipkf3"
+ }
 }

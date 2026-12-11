@@ -36,3 +36,28 @@ Tom (12-11 11:18): Bridges 1, 3, 4 pass; bridge 2 at 0.33 to 0.58 s folds her ha
 ## Bridge 3 bake note (from Tom, 12-11 11:18)
 
 Trim the trailing static hold frames of bridge 3 so the foot stomp lands on beat 3 (2.2 s) instead of 1.9 s. The far foot lands at frame 10 and the clip settles from frame 19, so the bake plays frames 1 to 10 plus only the landing settle, shifts the bridge later so frame 10 falls at 2.2 s, and holds hip-C from there. The bake decides the exact start.
+
+## Matte, bake and wire (hipkf3, 2026-12-11, Tom's "Bridge 2 OK: matte all four, up to $0.25")
+
+Free trims first (ffmpeg, no generation): bridge 1 t1 frames 3 to 13 (11 pictures), bridge 2 **t2** frames 1 to 19 (19), bridge 3 t1 frames 0 to 19 (20; the settle after the landing is kept), bridge 4 t1 frames 3 to 17 (15): 65 pictures, 2.708 s. One Bria v3 matte per trim (transparent, webm, no auto zoom): $0.1354 at list, booked $0.13 (each row to the cent), under the $0.25 cap. No H3 Max bridge was run again. The move's ledger total is $0.48.
+
+Keyed pictures checked on a contact sheet: no grey halo, ponytail, hands, bangles and both slippers whole on every frame looked at; the repair filled 0, 0, 0 and 3 hole pixels. Mouth: hip-Copen pasted onto the settle pictures (bridge 3 frames) 15 to 19 (match 0.93 to 0.98; pictures 11 to 14 turn the head and score 0.62 to 0.68, so they keep their own mouth) and onto the held C.
+
+| Part | Seconds | What plays |
+| --- | --- | --- |
+| lead | 0.00 to 0.20 | standing, held |
+| stand | 0.20 to 0.60 | bridge 1, 11 pictures at 1.15x; hit 1 at 0.60 |
+| holda | 0.60 to 0.70 | A held (Pop!) |
+| wave | 0.70 to 1.40 | bridge 2 try 2, 19 pictures at 1.13x (27 pictures a second shown); hit 2 at 1.40 |
+| holdb | 1.40 to 1.70 | B held |
+| stomp | 1.70 to 2.20 | bridge 3 pictures 0 to 9 at 0.83x (the knee lifts, the hop) |
+| settle | 2.20 to 2.617 | bridge 3 pictures 10 to 19 at 1x: the far foot lands on picture 10, the first picture of the part, at 2.20 s; hit 3 at 2.20; STOMP! mouth swap |
+| holdc | 2.617 to 3.80 | C held, slow (0.28x of eight identical pictures); STOMP! mouth swap to 2.7 s |
+| land | 3.80 to 4.425 | bridge 4 at 1x |
+| holdi | 4.425 to 5.00 | standing, held |
+
+Three hit groups at 0.6, 1.4 and 2.2 s (the kit has two flavors, clobber and racket, so each group lands two numbers at one moment); each with a freeze, ding, squash, punch-in and a painted burst; the stomp shakes the ground once; one `status` step at 2.2 s holds the Popped (Defense) pill for the third hit. Words: three lines (Pop!, Wave!, STOMP!), one say step each at 0.6, 1.3 and 2.2 s, played by speech until Tom records them. Test: `python3 -I tools/movebench/hip_test.py`.
+
+**A fault found in the first recording and fixed (free).** In the first film the idle clip (Grace in her everyday pink top and dotted leggings) showed through for about 0.1 s at hit 3: the 80 ms hit stop at 2.2 s straddled the boundary between the stomp part (ended 2.25 s) and the settle part, and the game drew the idle clip in the gap. The other two hits sit inside holds and were clean. Fix: the stomp part now ends exactly at 2.2 s (pictures 0 to 9) and the landing picture (10) starts the settle part, so the hit stop falls inside a part. Rebaked, rewired (move file rev 2), rerecorded: no frame of the second film lacks the purple leotard. Rule for a later move: do not put a freeze across a part boundary.
+
+**Recording.** `claude/studio/hip-fight-big-951x648.mp4`, the big fight at 951 x 648, real time. This sandbox's two cores lost 0.39 s to slow frames (the strict check allows 0.12 s), so the script marks the capture FAIL for real time; the film's screen time is 5.02 s against a move clock of 5.02 s and no page error was raised. The trio fight was not filmed (same cores). No critic round was run (the builder never scores it).
