@@ -43,12 +43,12 @@ def roll(at, asset, rest, keys, **kw):
 steps = [
  roll(0.0, 'tom/proof_drawer', (X_SHUT, RY), [{'t': 0, 'x': -130, 'y': 0, 'a': 1}, {'t': 0.4, 'x': 0, 'y': 0, 'a': 1, 'ease': 'out'}, {'t': 0.7, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.72, 'x': 0, 'y': 0, 'a': 0}]),
  {'at': 0.0, 'do': 'stepout', 'px': STEP, 'in': 0.4},
- {'at': 3.6, 'do': 'stepout', 'px': 0, 'in': 1.3},
+ {'at': 4.3, 'do': 'stepout', 'px': 0, 'in': 0.7},   # pdwfix2: he walks back only after the drawer has faded out where it stood
  {'at': 0.4, 'do': 'sfx', 'sfx': 'bump'},
  {'at': 0.4, 'do': 'shake', 'dur': 0.1, 'amp': 2, 'curve': 'jolt'},
  roll(0.7, 'tom/proof_drawer_open', (X_OPEN, RY), [{'t': 0, 'x': 0, 'y': 0, 'a': 1}, {'t': 3.3, 'x': 0, 'y': 0, 'a': 1}, {'t': 3.32, 'x': 0, 'y': 0, 'a': 0}]),
  roll(0.7, 'tom/dough_balls', (X_OPEN - (CAVITY[0] - 0.5) * W_OPEN - 2, RY + (CAVITY[1] - 0.02) * DH * LH), [{'t': 0, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.45, 'sy': 0.45}, {'t': 1.2, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.6, 'sy': 0.6, 'ease': 'out'}, {'t': 2.7, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.78, 'sy': 0.78, 'ease': 'smooth'}, {'t': 3.3, 'x': 0, 'y': 0, 'a': 1, 'sx': 0.78, 'sy': 0.78}, {'t': 3.32, 'x': 0, 'y': 0, 'a': 0}]),
- roll(3.6, 'tom/proof_drawer', (X_SHUT, RY), [{'t': 0, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.4, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.8, 'x': -130, 'y': 0, 'a': 1, 'ease': 'in'}, {'t': 0.82, 'x': -130, 'y': 0, 'a': 0}]),
+ roll(3.6, 'tom/proof_drawer', (X_SHUT, RY), [{'t': 0, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.4, 'x': 0, 'y': 0, 'a': 1}, {'t': 0.7, 'x': 0, 'y': 0, 'a': 0, 'sx': 0.85, 'sy': 0.85, 'ease': 'in'}, {'t': 0.72, 'x': 0, 'y': 0, 'a': 0}]),
  {'at': 0.7, 'do': 'sfx', 'sfx': 'vapor'},
  {'id': 'steam', 'at': 0.7, 'do': 'fly', 'asset': 'tom/proof_steam', 'from': 'drawer_top', 'to': 'target', 'arc': 30, 'dur': 1.15, 'grow': [0.45, 1.0]},
  {'at': 1.15, 'do': 'say', 'kind': 'proofing_drawer_warmth'},

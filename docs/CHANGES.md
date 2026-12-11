@@ -1,3 +1,11 @@
+## pdwfix2 (2026-12-10): Proofing-Drawer Warmth: solid cabinet, drawer fades in place, free
+
+Cards c-polishloop7 and t-pdwwatch (held). Tom (12-10 17:03): "Fix these final two local defects ... still $0.00 spend."
+
+- The two drawer props are re-cut by `tools/clip-bake/pdw_props.py`: only the grey connected to the picture's edge is removed, the edge eroded one pixel, holes inside the outline filled. Checked: no pixel inside the outline has alpha under 255 (shut and open), and over a green field the metal side wall and counter top are solid.
+- The shut drawer no longer slides back with Tom: from 3.6 s it holds where it stood, then fades and shrinks to 0.85 by 4.3 s. Tom's walk back to his slot now starts at 4.3 s (0.7 s) so he returns empty-handed and nothing travels over Grace or Rose.
+- `proofing_drawer_warmth_test.py` passes (5.000 s, hit 1.90, no fault, seams). Recording r3 (big and trio) looked at. Not scored by the builder. Nothing spent.
+
 ## kfspb4 (2026-12-10): Sheet-Pan Bribe fix batch: three new keyframes prepared, two split bridges made (raw only, $0.15)
 
 Card c-polishloop7; new Tom card t-spb2bridge-look. Tom (12-10 16:59 and 17:02): separate the bun from the pan; run Bridge 2a (spb-A to spb-A2) and 2b (spb-A2 to spb-B) once each, "hard stop before Bria matting".

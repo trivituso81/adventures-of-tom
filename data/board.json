@@ -20419,6 +20419,10 @@
         {
           "d": "2026-12-10",
           "t": "Part shipped as kfspb4: Sheet-Pan Bribe fix batch keyframes prepared, bridges 2a and 2b made once each ($0.15, fal total $0.76), raw only. Not done: no matte, no wiring; the game still plays kfspb3. Waits on t-spb2bridge-look (this card keeps after t-pdwbridge-look)."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 17:03): pdwfix1 accepted (step-out, dough, steam). Build pdwfix2: solid drawer cut-outs (exterior flood fill) and the cabinet fades in place so it never drags over Grace. Test passes, r3 recorded, $0.00."
         }
       ],
       "prompt": {
@@ -27726,6 +27730,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:47): \"Hold t-pdwwatch (do not close it yet).\" Build pdwfix1 fixed the three staging defects for free; recordings r2 attached in the chat. Still open for his final verification."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 17:03): still held. Build pdwfix2: drawer props re-cut solid, cabinet fades in place at 4.0 to 4.3 s, Tom walks back from 4.3 s. Recording r3 attached in the chat."
         }
       ]
     },
