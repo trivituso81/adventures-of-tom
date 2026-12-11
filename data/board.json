@@ -29587,6 +29587,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "b-board-stdnext",
+   "tag": "board-stdnext",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Game Shell",
+   "title": "Bria v3 is the matting default for standard sets, $0.00 spent",
+   "next": "Done: Bria v3 is the matting default for standard sets, $0.00 spent",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-stdnext. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -33531,8 +33554,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "8955e07a0cf78f330461f04b059f6171aaf1d444",
- "synced_at": "2026-12-11T18:29:59+00:00",
+ "synced": "c4d096898130627cdd028a0e61698386e78608a4",
+ "synced_at": "2026-12-11T18:31:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
