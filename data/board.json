@@ -26622,6 +26622,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf6",
+   "tag": "rosekf6",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: prep snb keyframes (Sneaky Nose Boop), quote the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Prepping the snb keyframes and the Silly anchor, then quoting two bridges. Nothing is spent. Waits on Tom's GO (t-snb-bridges-go).",
+   "chat": {
+    "url": "this conversation",
+    "opening": "\"Keyframes for snb attached.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's zip for Sneaky Nose Boop (snb, Prankster Basic) arrived, then the Silly standing anchor. Free prep, then bridges file and quote, then stop for Tom's GO."
+    }
+   ],
+   "after": "t-snb-bridges-go",
+   "prompt": {
+    "what": "Runs Rose's two Sneaky Nose Boop bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
+    "before": [
+     "Tap GO on the card t-snb-bridges-go (Board > For you)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/snb-bridges.json, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf6 and t-snb-bridges-go in data/board.json, claude/studio/snb-bridges.json, claude/studio/snb-keyframes-prep.md and claude/studio/workflow-notes.md. Your first push is the commit board: start c-rosekf6. Tom has said GO on the two Sneaky Nose Boop bridges (his note is on t-snb-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/snb-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add sneaky_nose_boop 0.0736 \"bridge snb1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/snb-bridge1-stand-A-t1.mp4 and snb-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (which arm moves, whether the near arm stays loose, whether the feet stay flat, closed eyes, a second finger). Verdict only after looking. 3. Do not run Bria. Write the result into claude/studio/snb-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf6b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
