@@ -8548,13 +8548,13 @@
    "owner": "rose",
    "kind": "move",
    "name": "Rubber-Snake Toss",
-   "clip": null,
+   "clip": "rose_rst_b3pre",
    "video": false,
-   "newClip": "rose_rubber_snake_toss",
+   "newClip": "rose_rst_b3pre",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: RUBBER-SNAKE TOSS\nFrom her starting relaxed stance, she lunges forward once with one arm in one quick, clear motion, as if making the move \"Rubber-Snake Toss\". Without repeating the motion, she steps back onto the same spot. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: RUBBER-SNAKE TOSS\nFrom her starting relaxed stance, she draws both open hands in to her chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, she lowers her arms. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -8563,6 +8563,165 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "rose_rst_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "w1",
+     "clip": "rose_rst_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "w2",
+     "clip": "rose_rst_b2",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "w3",
+     "clip": "rose_rst_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "w4",
+     "clip": "rose_rst_b2",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "w5",
+     "clip": "rose_rst_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "w6",
+     "clip": "rose_rst_b2",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3pre",
+     "clip": "rose_rst_b3pre",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3post",
+     "clip": "rose_rst_b3post",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk1",
+     "clip": "rose_rst_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk2",
+     "clip": "rose_rst_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b4",
+     "clip": "rose_rst_b4",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "stand",
+     "clip": "rose_rst_stand",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/rst_snake",
+     "name": "the rubber snake",
+     "entry": "stage-rose-rst_snake",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -8575,7 +8734,7 @@
     "flavor": [
      "racket"
     ],
-    "shape": "",
+    "shape": "cast",
     "target": "one row of monsters",
     "does": "Rose flings a rubber snake across the floor: a standard Racket hit on a row that pushes each monster 15 ticks back down the turn bar and drops Guard Stance. (1 hit)"
    },
