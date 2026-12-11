@@ -1,3 +1,7 @@
+## board-spbdone (2026-12-10): Sheet-Pan Bribe signed off and locked
+
+Card c-polishloop7; Tom card t-spbbridge-play resolved. Tom (12-10 17:27): signed off after frame-by-frame QA of both recordings (kfspb5) and locked the move complete at $1.02 fal total. Board and ledger only; no game file changed.
+
 ## kfptb7 (2026-12-10): Pastry-Torch Creme Brulee signed off, two follow-up backlog cards
 
 Card c-polishloop7. Tom (12-10 17:25): "sign off on Pastry-Torch Creme Brulee (kfptb6, commit a518cc0) and close the move at $0.41 total spend." No game change. The ledger row in claude/animation-studio.md says signed off. Two cards parked in the backlog: c-sbidle1 (sb-idle as Tom's standing idle while the Star Baker Vibe is active) and c-ptbdome1 (an amber sugar-glass dome picture from the Art Library for this move only; art/vfx/shield-ward.webp stays as it is).
