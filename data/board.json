@@ -20391,6 +20391,10 @@
         {
           "d": "2026-12-10",
           "t": "Tom (12-10 16:27): approved up to $0.60 for the Bria matte of both approved raw bridges, then bake, wire, test and record at no extra spend. Build pdwbake1: matte run once on each bridge ($0.26 booked, move total $0.48), hook 12 pictures and tug 13 trimmed to the live action, mouth pair from pdw-B and pdw-Bopen, four props cut, move wired to exactly 5.0 s, line added to data/lines.js, test proofing_drawer_warmth_test.py passes, real-fight recording r1 looked at (drawer, hand on handle, steam, Toasty, return). Not scored by the builder."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Build kfptb3 (Tom 12-10 16:27: matte both, bake, wire, test and critique Pastry-Torch Creme Brulee). Bria matte of both bridges $0.26 booked (move total $0.41, under $2). Bridges trimmed to their settle frames (clip 1 frames 0 to 15, clip 2 frames 0 to 9) so the draw is 0.6 s and the brace 0.4 s. Baked tom_ptb_torchout, tom_ptb_squeeze, tom_ptb_braced (mouth pair), tom/ptb_flame (blue base on the nozzle tip, rolls out to the monster by 2.1 s); wired in data/moves/move-pastry-torch-creme-brulee.json, line added to data/lines.js. tools/movebench/pastry_torch_test.py passes; Battle Lab recorded at 951x648 in two fights, critic round 1 lowest L4 (no sharp stills, unjudgeable), L5 4, L10 4 (punch zoom 1.12 cut Tom at the right edge; the 4.8 s heal-cleanse whited out Grace): both fixed free in round 2. The test machine lost 0.2 s to slow frames, so the recorder flags both captures not real time. Not re-scored by a critic."
         }
       ],
       "prompt": {
@@ -27584,7 +27588,7 @@
       "title": "Pastry-Torch Brulee: look at the 2 raw bridges, then matte?",
       "theme": "Battle Animations",
       "lane": "tom",
-      "col": "up",
+      "col": "done",
       "ask": "decide",
       "thread": "anim-tom-3",
       "next": "Open the two raw videos in the repo folder art/raw/clips on github.com: ptb-bridge1-idle-A-t1.mp4 (idle to the torch held at his chest) and ptb-bridge2-A-B-t1.mp4 (the torch swings level, he squeezes the trigger, widens his stance and leans back). A contact sheet of every frame is beside them (ptb-bridges-t1-sheet.png). They cost $0.15 (Pastry-Torch Creme Brulee total $0.15). Claude found no warping or detachment in bridge 2: the canister, handle, nozzle and both hands stay joined in every frame, and each clip reaches its last frame. Three things to judge by eye: his eyes close for about 0.25 s in bridge 1 and 0.12 s in bridge 2; in bridge 1 the torch comes up from his side rather than from behind his back; in bridge 2 the nozzle dips to hip height for two frames on its way level and the torch grows from the small one in the first picture to the oversized one in the last. The returns (3.1 to 3.6 s and 6.3 to 7.0 s) will be these two videos played backward. Nothing is spent on a matte until you choose. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
@@ -27605,8 +27609,15 @@
         {
           "d": "2026-12-10",
           "t": "Made by the kfptb2 session when the two raw bridges finished (Tom: \"share the two unmatted bridge videos (or frame strips) here for visual approval before running Bria or wiring Battle 3\")."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (12-10 16:27) chose Matte both. Done in build kfptb3."
         }
-      ]
+      ],
+      "done": "2026-12-10",
+      "answer": "Matte both (about $0.26) (Recommended)",
+      "note": "Tom (12-10 16:27): \"Matte both (up to $0.26), then bake, wire Move 4: Pastry-Torch Creme Brulee (ptb) into Battle 3, and run the Battle Lab test and critique pass.\""
     },
     {
       "id": "t-spbbridge-play",

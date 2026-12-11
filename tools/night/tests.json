@@ -626,6 +626,8 @@
   {
    "id": "movebench_proofing_drawer_warmth_test",
    "cmd": "python3 -I tools/movebench/proofing_drawer_warmth_test.py",
+   "id": "movebench_pastry_torch_test",
+   "cmd": "python3 -I tools/movebench/pastry_torch_test.py",
    "group": "g2",
    "minutes": 1
   },
