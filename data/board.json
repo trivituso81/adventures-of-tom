@@ -32570,8 +32570,8 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Waits on Tom's visual QA of the two Lamby Bop bridges (t-lbp-bridges-qa). Then: quote the Bria v3 matte for the two clips and the stills lbp-A, lbp-Aopen, lbp-B and the heart prop, spend nothing, cap the quote, and stop for his GO (t-lbp-matte-go).",
+   "after": "t-lbp-matte-go",
+   "next": "Matte quoted, nothing paid (rosekf19): $0.1491 for B1 (trimmed to 19 frames, 0.792 s) and B2 (trimmed to 18 frames, 0.75 s) plus 4 stills (lbp-A, lbp-Aopen, lbp-B, the heart), cap $0.18 (covers rounding each clip up to a second); claude/studio/lbp-matte-quote.md. Waits on Tom's GO (t-lbp-matte-go). Then: c-rosekf20 mattes once each, bakes, wires Lamby Bop, records, and stops for his watch.",
    "history": [
     {
      "d": "2026-12-11",
@@ -32580,6 +32580,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom passed both bridges on t-lbp-bridges-qa. Quote only, nothing spent, stop for his GO. No chat link in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf19: Bria matte quoted, nothing paid. Bria rates from get_pricing ($0.05 a second, $0.018 a still); fal has no estimate for either endpoint. Total $0.1491, cap $0.18. B1 still from frame 18, B2 still from frame 16, both trimmed after they reach the locked last picture. Wrote claude/studio/lbp-matte-quote.md, added t-lbp-matte-go and c-rosekf20. Stopped for Tom's GO."
     }
    ],
    "prompt": {
@@ -32716,6 +32720,76 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lbp-matte-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Lamby Bop: spend up to $0.18 on the Bria matte?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf20"
+   ],
+   "next": "Matte quoted, nothing paid: the two raw bridges and four stills (Rose's three held pictures lbp-A, lbp-Aopen, lbp-B and the heart) cost $0.1491 at fal's list rate; claude/studio/lbp-matte-quote.md has the table. fal has no estimate for either Bria endpoint and I do not know if the video one rounds a clip up to a whole second, so the cap is $0.18 (that case is $0.1720). B1 is cut to its first 19 pictures (still from frame 18) and B2 to its first 18 (still from frame 16); both cuts are after the clip reaches its locked last picture, your f3 handoff is untouched, and the whole clips stay on file. The heart is matted so the engine can draw its flight. Tap one answer. This unblocks c-rosekf20, which mattes once each, bakes, wires Rose's Lamby Bop (replacing the old build), records it and stops for your watch.",
+   "choices": [
+    "GO: matte once each, up to $0.18 (Recommended)",
+    "GO without the heart still: up to $0.16",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session mattes the two clips and four stills once each, bakes and wires the move, and stops for your watch.",
+    "Same, but the heart is not matted now; the move is wired with a stand-in for it.",
+    "Nothing is spent. Claude reads your note and changes the quote first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf19 (card c-rosekf19)."
+    }
+   ],
+   "chat": {
+    "url": "none in context",
+    "opening": "unknown"
+   }
+  },
+  {
+   "id": "c-rosekf20",
+   "tag": "rosekf20",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose lbp: matte, bake, wire (after Tom's GO)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on Tom's GO (t-lbp-matte-go). Then: matte the two bridges and the stills once each within his cap, bake, wire Lamby Bop as Rose's Lamby Lover Basic (4.0 s, replacing the old build), record it, and stop for his watch. No line voiced and no retry.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf19 (card c-rosekf19)."
+    }
+   ],
+   "prompt": {
+    "what": "Mattes Rose's Lamby Bop bridges and stills once each after Tom's GO, bakes and wires the move, records it, and stops for his watch.",
+    "before": [
+     "Answer the card t-lbp-matte-go on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lbp-matte-quote.md and the fil and bst precedents, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-lbp-matte-go (Tom's answer and note) and card c-rosekf20 in data/board.json, then claude/studio/lbp-matte-quote.md, lbp-bridges-run1.md, lbp-bridges.json and lbp-keyframes-prep.md, and claude/studio/bst-bake-notes.md and fil-matte-quote.md as precedents. Your first push is the commit board: start c-rosekf20. If Tom's answer is a change or something else is off, follow his note and stop; otherwise run within his cap, once each, no retry and no second seed: cut art/raw/clips/lbp-bridge1-stand-A-t1.mp4 to frames 0 to 18 and lbp-bridge2-A-B-t1.mp4 to frames 0 to 17 (both on main so fal reaches them by public link), matte both with bria/video/background-removal/v3, matte the stills lbp-A, lbp-Aopen, lbp-B and lbp-prop-heart in art/raw/keyframes/rose-lamby-lover/ with fal-ai/bria/background/remove (or leave the heart out if Tom chose that), and log each request with python3 tools/polish/spend.py add pocket_pretzel_and_pat. Then bake and wire Rose's Lamby Bop (move id pocket_pretzel_and_pat, 4.0 s: bridge 1 0.0 to 0.5 s, lbp-A held 0.5 to 1.8 s with lbp-Aopen swapped in 0.6 to 1.4 s, Rose slides 1.5 to 1.8 s, bridge 2 1.8 to 2.1 s, lbp-B held 2.1 to 2.7 s with the bop at 2.1 s and the heart flying 2.25 to 2.95 s with PAT PAT from 2.4 s, bridge 2 backward 2.7 to 3.0 s, lbp-A held 3.0 to 3.5 s with Rose sliding home 3.1 to 3.5 s and the pink glow 3.0 to 4.0 s, bridge 1 backward 3.5 to 4.0 s) as in lbp-keyframes-prep.md, replacing the old build in data/moves/move-pocket-pretzel-and-pat.json and data/move-specs.js and purging its old clip, picture and prompts in the same push. Keep the lamby_bop line unbaked: no voice. Record it at iPhone Duo size (951x648), run python3 -I tools/polish tests of what you touched, write claude/studio/lbp-bake-notes.md, add Tom's watch card with its ask and the next Claude card, then ship with python3 tools/ship.py. Do not score your own move. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "none in context",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
