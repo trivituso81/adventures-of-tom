@@ -25317,7 +25317,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose's standard states are baked and wired (stdanim2c): hit, dodge, ko, guard, guardidle, run, give, cast, levelup, victory; tired and runstart are baked but not wired (no low-health or run-start state yet). Rose total $5.41. Left: Tom's own 10 keyframes (t-stdanim-keys) are still not uploaded, then the same 13 clips for each of them; the old rose-hit, dodge, ko, guard, guardidle, run, give, cast and levelup clip files can be purged once wangen-jobs.json and guide-anims.json stop naming them.",
+   "next": "Rose's standard states are done and verified at 951 x 648 (stdanim2d): 11 states checked, the legacy rose-hit, dodge, ko, guard, guardidle, run, give, cast and levelup clips and their jobs deleted. Left: Tom's own 10 keyframes (t-stdanim-keys) are still not uploaded, then the same clips for each of the other family members; tired and runstart are baked for Rose but not wired (no state for them yet).",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25354,9 +25354,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim2c: Rose's 13 standard clips and a passing levelup retry baked and wired into Battle 3, ko seat lowered onto the floor, Rose off the victory waiting list, $5.41 spent in all. Tom (00:55): 'Run ONE retry of Rose's levelup clip ... Bake and wire all 13 passing matted clips'."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim2d: Rose's wired standard states verified at 951 x 648 for $0.00, legacy standard clips, their wangen jobs, prompt files, Art Library entries and guide references purged, the watch card closed. Tom (01:25): 'Handle all verification, board state updates, and cleanup directly'."
     }
    ],
-   "after": "t-stdanim-rose-watch"
+   "after": "t-stdanim-keys"
   },
   {
    "id": "t-lwh-qa2",
@@ -25913,16 +25917,14 @@
   {
    "id": "t-stdanim-rose-review",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "std-shared",
    "title": "Rose standard clips: bake 13, retry levelup once?",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [
-    "c-stdanim2"
-   ],
+   "blocks": [],
    "next": "13 of Rose's 14 new clips passed the frame checks and are matted; levelup was held because both fists go above her head (frames 11 to 16). Contact sheets and numbers: claude/studio/std-rose-clips-review.md; the clip files are in art/raw/clips/ as std-rose-<code>-t1.mp4 with a -matte.webm beside each. Spent so far on Rose: $5.07 (over the $2 line). Pick one answer. This unblocks c-stdanim2.",
    "choices": [
     "Bake and wire the 13 passing clips now; retry levelup once with the arms kept at shoulder height, about $0.11 plus $0.20 matte (Recommended)",
@@ -25938,8 +25940,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim2b (card c-stdanim2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed: Tom chose option 1 and it shipped as stdanim2c."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-voicewords-1211",
@@ -25999,7 +26006,7 @@
    "title": "Look at Rose's new battle states on your phone",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "fyi": true,
@@ -26012,8 +26019,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by stdanim2c (card c-stdanim2): the look-and-feel check for Rose's new standard states; every yes or no fact was tested by the session."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Claude (Tom, 12-11: no manual phone QA): Rose's 11 states were checked by the session at 951 x 648, see c-stdanim2."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-sstkf1",
