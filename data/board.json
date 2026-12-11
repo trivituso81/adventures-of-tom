@@ -23519,6 +23519,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-board-oliviabrief",
+   "tag": "board-oliviabrief",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "a ready prompt for Olivia's keyframe brief",
+   "next": "Done: a ready prompt for Olivia's keyframe brief",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-oliviabrief. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27558,8 +27581,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "b293f1d593b9840cb7b7eb6312a427625ae7fba9",
- "synced_at": "2026-12-11T05:33:15+00:00",
+ "synced": "ea7f9a78bf10baf3403b5ac4a52cbc0cfbf41216",
+ "synced_at": "2026-12-11T05:36:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
