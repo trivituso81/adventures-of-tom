@@ -29237,7 +29237,7 @@
    "id": "c-mpmkf4",
    "tag": "mpmkf4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Portrait Makeover (mpm) matte, bake and wiring",
@@ -29267,6 +29267,10 @@
     {
      "d": "2026-12-11",
      "t": "mpmkf4: Bria matte once each ($0.3171), six parts baked, move wired and recorded at 951x648 (big and trio). Move total on fal $0.85."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as mpmkf4: Grace's Masterpiece Portrait Makeover matted, baked and wired, 10.0 s"
     }
    ],
    "after": "t-mpmsignoff",
@@ -34305,8 +34309,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "8a5b4bbbc68bdc093bedfadcf0b835501e2d31eb",
- "synced_at": "2026-12-11T19:01:25+00:00",
+ "synced": "d7bd9bcd3d36508e89164b89202766635a7f9897",
+ "synced_at": "2026-12-11T19:02:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
