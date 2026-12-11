@@ -22818,6 +22818,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-board-tnbbrief",
+   "tag": "board-tnbbrief",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "a ready prompt for TNB's keyframe brief",
+   "next": "Done: a ready prompt for TNB's keyframe brief",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-tnbbrief. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -26842,8 +26865,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "61737ea54df02f106025be90bd8e5c9929120c02",
- "synced_at": "2026-12-11T04:27:43+00:00",
+ "synced": "03775e8ad6b21a798832e8de9092797f374518e1",
+ "synced_at": "2026-12-11T04:34:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
