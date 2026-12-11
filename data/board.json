@@ -27935,29 +27935,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-tnbgames-go",
    "title": "TNB's new third Vibe, Frisbee Golfer: go or notes?",
    "theme": "Battle System",
@@ -28010,6 +27987,29 @@
     "effort": "high (a stage of a written spec across several files; no save format changes because the ids stay)",
     "text": "Read CLAUDE.md (Designing a move, Battle animations are out of scope for the battle system, Purge replaced files completely, No unused voice), claude/handoff-rules.md, cards c-tnbgames2 and t-tnbgames-go in data/board.json, claude/tnb-skill-games-proposal.md, docs/BATTLE3.md and docs/handoff/v12kitsc.md. Your first push is the commit board: start c-tnbgames2. Tom's answer and note are on t-tnbgames-go: if he chose Change it, apply his note to the proposal, show him the changed rows in chat and stop for his go. On Go, build TNB's third Vibe as Frisbee Golfer exactly as sections 2 and 5 of the proposal say. Keep the Vibe id tnb_scream. Rewrite the Pizza King block of data/b3-kit-tnb.js and its rows in data/b3-forks.js, data/b3-overpep.js, data/b3-status.js, data/move-specs.js, data/moves/ and the Battle Guide lists and pictures. Add the counter pegs, the statuses lined_up and heads_up and the Muggins listener. Delete Greased, Strung Up, Eight Even Slices and every rule only they used, then grep for zero references. In claude/battle-spec-v12.1.md replace Vibe 3 of section 4.5 and the Pizza King rows of sections 1.2, 2.4, 2.6, 5.2a and 7. Update the tools/b3-check files and tests that name the old moves. Replace the six Pizza King entries of claude/studio/tnb-keyframe-brief.md with six Frisbee Golfer entries and change the TNB rows of the ledger in claude/animation-studio.md. Add an Art Library entry for the Frisbee Golfer Vibe icon with a Tom pictures card. Add one dated line to claude/canon-addendum.md in the repo and in the Project. Kit rows keep line:null. Do not touch Ceramicist, Longboarder, any animation, or the old battle's round_with_jojo. Run node tools/b3-sim.js check, the python3 tools/b3_test.py stages that cover TNB, node tools/guidegen/build_map.js --check, python3 tools/battle_guide_test.py and python3 tools/smoke.py, look at TNB's Vibes page and one Battle Lab fight with Frisbee Golfer as Main, then python3 tools/ship.py tnbgames2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
