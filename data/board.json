@@ -23974,6 +23974,29 @@
      "t": "Added by gracekf1aa: the one look at the finished move; the critic's scores are in claude/studio/polish/mystery_blind_box_unbox.md."
     }
    ]
+  },
+  {
+   "id": "b-gracekf1aa",
+   "tag": "gracekf1aa",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Battle System",
+   "title": "Grace's Mystery Blind-Box Unbox (Skill 4, 7.0 s) matted, baked and wired into Battle 3",
+   "next": "Done: Grace's Mystery Blind-Box Unbox (Skill 4, 7.0 s) matted, baked and wired into Battle 3",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as gracekf1aa. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -28013,8 +28036,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "6f9ee44359d7a1942e92239db43f2eb468f4f6f5",
- "synced_at": "2026-12-11T06:03:40+00:00",
+ "synced": "f43bbaa16b35b06ad11eb20ba2f389d1332065de",
+ "synced_at": "2026-12-11T06:04:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
