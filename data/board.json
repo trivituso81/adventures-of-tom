@@ -31924,8 +31924,7 @@
    "id": "c-gspkf2",
    "tag": "gspkf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Good-Scrunchie Pirouette bridges",
@@ -31933,7 +31932,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Starts after Tom's Go on t-gspbridge-go. Runs the three priced bridges once each and sends Tom the raw clips.",
+   "next": "In progress (gspkf2): Tom said Go on t-gspbridge-go with two prompt fixes (dark purple slippers; gsp3 feet step back apart). Running the three bridges once each, then stopping for Tom's look before any Bria quote.",
    "prompt": {
     "what": "Takes Grace's Good-Scrunchie Pirouette (gsp, Skill 4) from the priced bridges to the made raw bridges, after Tom's Go.",
     "before": [
@@ -31947,6 +31946,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by gspkf1. Waits on t-gspbridge-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by gspkf2: Tom (11:46) approved Go on t-gspbridge-go for all 3 bridges up to $0.45 (exact quote $0.2656), asked two text fixes first (black ballet slippers to dark purple ballet slippers in all three prompts; gsp3 'her feet stay planted in place' to 'her feet step smoothly back apart into her standing stance'), then run once each and stop for visual QA before any Bria spend or retries. Chat link not in context, so no session link on this card."
     }
    ]
   },
