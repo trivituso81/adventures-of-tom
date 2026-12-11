@@ -30680,7 +30680,7 @@
    "id": "c-fsekf4",
    "tag": "fsekf4",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Five-Six-Seven-Eight! (fse): fix notes, lock",
@@ -30699,11 +30699,14 @@
     "text": "Grace's Five-Six-Seven-Eight! (fse) is wired in data/moves/move-five-six-seven-eight.json by tools/polish/fse_wire.py (clips baked by tools/clip-bake/fse_bake.py, test tools/movebench/fse_test.py). Read the answer and note on t-fsewatch in data/board.json, claude/studio/fse-bridges-plan.md (last section) and CLAUDE.md (The polish loop, Three fails, Pictures on fal). Your first push is the commit board: start c-fsekf4. If Tom said All good: mark the move finished in data/moves/move-five-six-seven-eight.json and the fse sentence in the Grace ledger row of claude/animation-studio.md, and push. If he said what is wrong: make the smallest free change for each note in fse_wire.py (no new fal request without his Go; a mouth, timing or burst note is free), run python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/fse_test.py, record again with python3 -I tools/polish/record.py five_six_seven_eight, and hand back to him. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "waiting_on": "tom",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Made by fsekf3."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -34877,8 +34880,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "ae401f99cc7a046c43821051ec3a190343ad3733",
- "synced_at": "2026-12-11T19:20:04+00:00",
+ "synced": "4b5f88e8129317bff73479621ff7415de5d158c2",
+ "synced_at": "2026-12-11T19:21:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
