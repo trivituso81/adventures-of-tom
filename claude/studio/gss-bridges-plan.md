@@ -1,0 +1,56 @@
+# Ultra-Rare Golden Squishy Share: bridge plan, quote and wiring plan (gracekf1z, 2026-12-10)
+
+Card c-gracekf1. Grace, Squishy Collector, Capstone (live id `colossal_diamond_gold_dumpling`), 10.0 s after the engine's 1.5 s Capstone banner. Data: `claude/studio/gss-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/gss-keyframes-prep.md`. **Nothing is spent. Waits for Tom's Go.**
+
+Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked, one pass per bridge, physical motion words only, no left or right words.
+
+## Timeline (10.0 s, starting after the 1.5 s banner)
+
+| Seconds | Part | Source | Cost |
+| --- | --- | --- | --- |
+| 0.0 to 0.8 | Bridge 1: both hands come out from behind her back holding the golden dumpling up to her chest | gss1, standing to gss-A, 0.92 s clip at about 1.15x | $0.0736 |
+| 0.8 to 3.5 | Hold gss-A; line "Only two in the whole world. Be GENTLE." from 1.0 s for 2.4 s | gss-A / gss-Aopen mouth swap | free |
+| 3.5 to 4.1 | Bridge 2: both thumbs press gently into the dumpling | gss2, gss-A to gss-B, 0.92 s clip at about 1.5x | $0.0736 |
+| 4.1 to 6.3 | Hold gss-B (the golden light-copy rises at 4.0 s and floats to the chosen member by 6.0 s) | gss-B still | free |
+| 6.3 to 7.0 | Bridge 3: both hands bring the dumpling up to her far cheek, head tilts onto it | gss3, gss-B to gss-C, 0.92 s clip at about 1.3x | $0.0736 |
+| 7.0 to 8.6 | Hold gss-C, the real dumpling cradled | gss-C still | free |
+| 8.6 to 10.0 | Bridge 4: dumpling goes behind her back, arms return to her sides | gss4, gss-C to standing, asked as 1.4 s so it plays at about 1.0x | $0.112 |
+
+Decisions (mine): bridges 1 to 3 ask the model's 0.92 s minimum and are sped (a faster press, lift and cheek tilt read as quick and playful; speeds under the 4x limit, far over the 8 pictures a second minimum); bridge 4 asks 1.4 s, its window, so its two-step motion plays at real speed, as bbu bridge 3 did. The cheek is named "her far cheek" (the side away from the viewer) so Tom's figure, drawn over her near side, does not cover the dumpling.
+
+## Quote
+
+| Item | Price |
+| --- | --- |
+| 4 bridges (fal estimate_cost, confidence exact, list price, $0.08 a video second) | **$0.3328** ($0.0736 x 3 + $0.112) |
+| Worst case if billed on delivered length (up to +0.7 s each: 1.62, 1.62, 1.62, 2.1 s) | $0.5568 |
+| Spent on this move so far (ledger) | $0.00 |
+
+Logging: each paid bridge becomes a row in `claude/studio/fal-spend.json` right after it is sent (`python3 tools/polish/spend.py add colossal_diamond_gold_dumpling ...`). Bria matting is priced only after Tom has looked at the raw bridges.
+
+## Risks to know before Go
+
+| Risk | Evidence | What I would do |
+| --- | --- | --- |
+| Bridge 1 makes the dumpling pop into the hands at her side instead of coming out from behind her back | bbp, csp and bbu bridge 1 all did this and Tom accepted them; nsp and smb bridge 1 missed twice (the prop fell in from above) and needed an extra keyframe | Run once. If it falls in from above, stop and say so (no second seed on my own). |
+| The first frame is the standing anchor, the hands behind her back are not visible | same as the moves above | none |
+| gss-B legs: print and shoe lacing redrawn against gss-A | prep record | the bridge between them is 0.6 s on screen; mention if it flickers |
+
+## Wiring plan (Battle 3, 10.0 s timeline after the 1.5 s banner), not applied
+
+The game plays an assembly only when every clip and still of it is baked (docs/MOVE_FILES.md); until then the move plays its own `body` clip (`pf_grace_sc_cap`, motion give) and `setpiece_diamond_gold_dumpling`. So the wiring is written and tested in the same push as the bake, after the bridges are made, approved and matted (modelled on bbp, nsp and bbu: `tools/clip-bake/gss_bake.py`, `tools/polish/gss_wire.py`).
+
+| On screen | Step | How |
+| --- | --- | --- |
+| banner 1.5 s | engine Capstone banner (`b3gCapBanner`, bust from `make_bust.py`, already made) | not changed |
+| 0.0 | `dim` (the stage dimmed) and `spot` on Grace (`amount` about .8, `in` 0.4 s; the banner hands over to it); `music` not touched | stays to the end |
+| 0.0 to 0.8 | bridge 1 | assembly part |
+| 1.0 to 3.4 | `say` "Only two in the whole world. Be GENTLE." (2.4 s), `lipsync` gss-A / gss-Aopen alternated by the engine, ending closed | new line in `data/lines.js` with its `say` step in the same change; plays through speech synthesis until Tom has the Ivy take recorded (no paid voice run until he asks to batch-record Grace's lines) |
+| 3.5 to 4.1 | bridge 2 | assembly part |
+| 4.0 | `pop` of `gss-prop-dumpling` big and golden (`tint` gold, glow, `grow` from 0.15 to 0.5 of her height) rising from her squeeze point (anchor measured from the baked last picture of bridge 2, as bbp's `bunhand`) | game-drawn light copy; the real dumpling stays in her hands |
+| 4.0 to 6.0 | `fly` from that point to the chosen family member (`target` = the one the player chose, `prev_target` not used), a high arc over everyone's heads, never cut by the video edge, Grace never reaches toward the family | `under: false`; lands by 6.0 s |
+| 6.0 to 7.5 | on the chosen member: `glow` (heal green, cleanse white, Pep gold) and the heal, cleanse and Pep numbers by the kit's `status` step (`all: true` holds the rules beat to this step); Grace's own Pep +1 glow at the same time | rules unchanged (heal 30 %, cleanse, Pep +1 each, then the free Skill of 4 Pep or less is the engine's grant, not part of this timeline) |
+| 6.3 to 7.0 | bridge 3 | assembly part |
+| 8.6 to 10.0 | bridge 4; `spot` and `dim` out at 9.6 to 10.0 | assembly part |
+
+Prop: `gss-prop-dumpling` baked as a stage object by `bake_stage.py --bg flatkey` (flat #808080 background). Scripts to write then: the Bria cut of bridges 1 to 4 and of the held stills gss-A, gss-Aopen, gss-B and gss-C (gss-C has no open picture and no spoken line, so no mouth swap there). Checks then: `python3 -I tools/movebench/bundle.py`, `studiomove_test.py colossal_diamond_gold_dumpling`, `spec_test.py`, `assembly_test.py`, `golden_test.py`, a recording at 951 x 648 in a real fight, the separate critic, the Battle Lab SOLO > Grace > REEL entry.

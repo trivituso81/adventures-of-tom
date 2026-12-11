@@ -23326,6 +23326,81 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "c-gracekf2",
+   "tag": "gracekf2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace: Golden Squishy Share (gss) bridges and wiring",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "thread": "anim-grace-1",
+   "next": "gracekf2a (12-10 21:35): gss (Ultra-Rare Golden Squishy Share, Capstone, 10.0 s after the 1.5 s banner) keyframes prepped free (A, Aopen, B, C, dumpling prop; piccheck PASS), four bridges quoted at $0.3328 (worst case $0.5568), nothing spent; waits for Tom's Go on t-gssbridge-go. Then: raw bridges to Tom, Bria quote, bake, wire (plan: claude/studio/gss-bridges-plan.md).",
+   "prompt": {
+    "what": "Takes Grace's Ultra-Rare Golden Squishy Share (gss, Capstone) from priced bridges to the made, matted, baked and wired 10.0 s move after Tom's Go.",
+    "before": [
+     "Tap Go on t-gssbridge-go (up to $0.56), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in the Star Baker prep scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Golden Squishy Share (gss) keyframes are already prepped in art/raw/keyframes/grace-squishy-collector/ and its four bridges are quoted in claude/studio/gss-bridges-plan.md; read that plan, then continue from Tom's Go on t-gssbridge-go. Background: Keyframes for one of Grace's moves were attached as a zip (card c-gracekf2, brief claude/studio/grace-keyframe-brief.md, anchor art/raw/stage/studio-grace-idle-grey.png: feet row 1095, feet x-centre 369.5). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/ptb-keyframes-prep.md with tools/polish/ptb_prep.py (the pattern to copy for a grace prep script). Your first push is the commit board: start c-gracekf2. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for wide, one-foot and upside-down poses; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-grace-idle-grey.png --feet 1095 on each figure, look at the set, commit to the Vibe's folder in the brief, and write claude/studio/ with a keyframes-prep record named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update the ledger rows for Grace in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (gracekf2b and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf2a: c-gracekf1 ran out of one-letter build names (gracekf1z was taken by the bbu session), so Golden Squishy Share (gss) has its own card."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started on gss: Tom sent the zip \"cb9f69cb-gss.zip\", approved repo access and asked for prep, a priced bridge plan (quote before spend) and the Battle 3 wiring."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf2a: gss prepped free (A and C moved down 1 px, B none; mouth-and-jaw composite 9,119 px, rest byte-identical; piccheck PASS), four bridges planned at $0.0736 x 3 + $0.112 = $0.3328 (worst case $0.5568). Nothing spent. Wiring is a plan only: the game plays an assembly only when every clip is baked."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf2a: Grace's Ultra-Rare Golden Squishy Share keyframes prepped and four bridges priced, nothing spent"
+    }
+   ],
+   "chat": {
+    "url": "n/a",
+    "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
+   },
+   "after": "t-gssbridge-go"
+  },
+  {
+   "id": "t-gssbridge-go",
+   "title": "Golden Squishy Share: spend up to $0.56 on 4 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Your gss keyframes are prepped and pass the checks. Four H3 Max bridges (768P, one pass each, seed 1) cost $0.3328 exactly at list price: standing to gss-A, gss-A to gss-B, gss-B to gss-C at $0.0736 each and gss-C to standing at $0.112. The most they can bill if fal charges on the longer delivered clips is $0.5568. Nothing has been spent on this move. One known risk: bridge 1 has twice made the prop fall in from above on other moves (nsp, smb); if it does, Claude stops and tells you, with no second seed. Plan: claude/studio/gss-bridges-plan.md. Nothing is spent until you tap Go. Claude's card c-gracekf2 waits on this tap.",
+   "choices": [
+    "Go: spend up to $0.56 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the four bridges once, books the real cost, and sends you the raw clips to look at before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-gracekf2"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf2a: Tom asked for the gss bridge quote before any spend."
+    }
+   ]
   }
  ],
  "sessions": [
