@@ -33727,7 +33727,7 @@
    "id": "c-ddlines2",
    "tag": "ddlines2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Deedee's new move lines in the Voice Library",
@@ -33750,6 +33750,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12:45): \"make sure the voice library is updated accordingly\""
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -37690,8 +37694,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "150e5029aea2e21d2b82c12a75c11529d2ce91ee",
- "synced_at": "2026-12-11T20:45:27+00:00",
+ "synced": "98e6df439159dabc5c0e2547680abb729d5b7e75",
+ "synced_at": "2026-12-11T20:55:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
