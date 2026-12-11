@@ -26372,7 +26372,7 @@
    "id": "c-sstmatte1",
    "tag": "sstmatte1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Safety-Scissor Trim: matte, bake, wire",
@@ -26403,8 +26403,13 @@
     {
      "d": "2026-12-11",
      "t": "sstmatte1: Bria mattes on 4 bridges and 4 stills ($0.2553 list, ledger $0.18 + $0.07, move total $1.51), baked 5 clips and the cut-line prop, wired Safety-Scissor Trim 5.0 s (hits at 0.8, 1.2, 1.6 s; line at 2.3 s), studiomove_test passes, 951x648 recordings made. New engine option: a status step with strip:true holds the strip beat to the third snip."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as sstmatte1: Safety-Scissor Trim is matted, baked and wired (5.0 s, three snips, new `strip` option)"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-nts-signoff",
@@ -26878,8 +26883,13 @@
     {
      "d": "2026-12-11",
      "t": "Made by sstmatte1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   }
  ],
  "sessions": [
@@ -30831,8 +30841,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "ed2787b526339c196c22ad667d210241957cdb4d",
- "synced_at": "2026-12-11T16:29:33+00:00",
+ "synced": "7cf65b3f4737bcda40e33b7503d3a08c43300459",
+ "synced_at": "2026-12-11T16:31:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
