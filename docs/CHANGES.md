@@ -14,6 +14,10 @@ Card c-oliviabrief1; new Tom card t-keyframes-olivia, new Claude card c-oliviakf
 - `art/raw/stage/studio-olivia-idle-grey.png`: frame 0 of her battle idle video (`art/raw/clips/own-olivia-idle-t1.mp4`) keyed from magenta onto flat #808080 by `tools/clip-bake/grace_anchor.py`, nothing moved or scaled (the video is 720 wide, so no crop). Feet row 1097, top 334, 764 px tall, feet x-centre 358.5, figure x-centre 358.5. `piccheck --feet 1097` PASS.
 - Decisions (mine): no Vibe outfits (her idle video is in the cardigan and leopard skirt at both ends of every move); her near hand is the earring-side hand (gold hoop in the near ear, nothing on her wrists); every held prop comes from behind her back; Lachlan, Michael and the kids are game-drawn cameo prop pictures only, she mimes holding a toddler; seven moves run in with her own run video; her own canon lines are used word for word where they fit and the rest are drafts; Working Mom holds the only food and drink; rcf reuses cdu's pictures and first two bridges.
 - Olivia's ledger rows in `claude/animation-studio.md` section 8 updated (all 18 moves and her victory row's anchor note).
+## rosekf1e (2026-12-10): Tom passed Rose's four gbp bridges; Bria matte quoted at $0.2193, nothing spent
+
+Card c-rosekf1. Tom (22:27): the four raw bridges PASS visual QA. The Bria matte is quoted in claude/studio/gbp-bridges-plan.md (four video mattes $0.1833 at $0.05 a second, two still cut-outs $0.036, total $0.2193, at most $0.25; the remaining free steps are listed there). Waits on Tom's Go (t-gbp-matte-go). Board only plus the plan file; no game file, nothing paid.
+
 ## rosekf1d (2026-12-10): Rose's four raw Giant Bubble-Gum POP! bridges made once on fal, spend logged
 
 Card c-rosekf1. Tom (12-10 22:12): GO on the gbp bridges, $0.55 approval stands; the candy standing picture is his attached studio-rose-candy-idle-grey.jpeg. It was already on main as art/raw/stage/studio-rose-candy-idle-grey.png; prepped again from his attachment (720x1280 box filter, border grey snapped, feet row 1097) it came out byte for byte the same and passes piccheck, so nothing new was committed for it.

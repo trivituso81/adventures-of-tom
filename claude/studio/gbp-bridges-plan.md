@@ -40,3 +40,29 @@ Physical joint and head motion words only. No word left or right (hands are the 
 - gbp-B's stance is 54 px wider on the back foot than gbp-A and gbp-C. Bridges 2 and 3 therefore say her feet shift apart and slide back together, because the last frame is a hard rule. If the video keeps her feet planted it will slide them at the end.
 - gbp-A's gumball no longer shows (it is in her mouth), as the brief says.
 - The line is a draft pending Tom's approval; nothing about the voice is wired by this step.
+
+## Tom's look and the Bria quote (rosekf1e, 2026-12-10 22:40)
+
+Tom (22:27): "All 4 raw gbp bridges (gbp-bridge1-stand-A-t1.mp4 through gbp-bridge4-C-stand-t1.mp4 from build rosekf1d) PASS visual QA." The four raw bridges were made at $0.2944. Nothing below is run until Tom's Go.
+
+| Item | Quote |
+| --- | --- |
+| Endpoint | `bria/video/background-removal/v3`, list $0.05 per second (the price booked on the Crunchy Sugar-Cube Pop and Colossal Diamond Gold Dumpling mattes; fal gives no total estimate), whole clips, transparent WebM VP9 |
+| Video mattes, 4 clips | 4 x 0.917 s = 3.667 s x $0.05 = **$0.1833** ($0.0458 each) |
+| Still cut-outs gbp-C and gbp-Copen (the spoken-line mouth swap), `fal-ai/bria/background/remove`, $0.018 each | **$0.036** |
+| Total | **$0.2193**, at most $0.25 booked by the cent |
+| Move total after | about $0.51 (now $0.2944), far under the $2 alert |
+| If fal bills the mattes at $0.14 a second, as the bbp rows were booked | mattes $0.5133, total $0.5493, move total $0.8437 |
+
+Free, no Bria: gbp-A and gbp-B holds come from the matted clips' own pictures; the three props (gbp-prop-bubble, -pop, -goo) are flat grey and are keyed free by `bake_stage.py --bg flatkey`; trims to each window are applied at bake. One pass each; a matte that fails the edge check is reported to Tom, never re-run on my own.
+
+## Remaining steps after the matte (nothing here spends)
+
+1. Check the four mattes on magenta (hair, fist, gum, no halo), and the two stills.
+2. Bake: `tools/clip-bake/gbp_bake.py` (modelled on `csp_bake.py` and `bbu_bake.py`) cuts each bridge to its window (0.0 to 0.6, 0.9 to 1.3, 3.0 to 3.4, 4.5 to 5.0 s), packs the clips, bakes the holds (A, B, C, Copen) and the three props.
+3. Wire: `tools/polish/gbp_wire.py` writes `data/moves/move-giant-bubble-gum-pop.json` (bridges, holds, the bubble growing at her lips 1.3 to 2.5 s, floating to the monster, the pop at 3.2 s with the goo on the monster, the line on the C / Copen mouth swap), then `python3 -I tools/movebench/bundle.py` rebuilds `data/move-specs.js`.
+4. Tests: `python3 -I tools/movebench/studiomove_test.py giant_bubble_gum_pop`, `python3 tools/smoke.py` (the push changes files the game loads), `python3 tools/clip-audit/unused_voice.py` if a line is wired.
+5. Real-fight recording at 951 x 648 (iPhone Duo unfolded sideways, one big monster and three small) with `tools/polish/record.py`, then the separate critic (`loop.py facts`, `packet`, `score`): PASS is every line 7 or more, STOP after 4 rounds or two rounds with no gain.
+6. Ship with `tools/ship.py`, a CHANGES entry and the ledger row; Tom watches the Candy Crusher reel, not a single move.
+
+Open for Tom: the line "It was just ONE piece!" is a draft and is not in `data/lines.js`. It is wired only once he approves the words, and then he records it himself.

@@ -22332,7 +22332,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "gbp: the 4 raw bridges were made once each (rosekf1d, $0.2944 at list price, ledger $0.2944 for the move) and are waiting for Tom's visual QA in chat. No Bria quote and no Bria run until he says so. The other five Rose moves and her three Basics wait for their zips (t-keyframes-rose).",
+   "next": "gbp: Tom passed the four raw bridges (22:27). Bria quote written (claude/studio/gbp-bridges-plan.md): four video mattes $0.1833 plus two still cut-outs $0.036 = $0.2193, at most $0.25. Waits for Tom's Go on t-gbp-matte-go. Then: matte once each, check edges, bake (gbp_bake.py), wire (gbp_wire.py), tests, 951x648 recording, critic loop, ship. The line 'It was just ONE piece!' is a draft until Tom approves it. Other Rose moves wait for their zips (t-keyframes-rose).",
    "prompt": {
     "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22382,12 +22382,16 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf1d: Rose's four raw Giant Bubble-Gum POP! bridges made once on fal, spend logged"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "rosekf1e: Tom passed the four gbp bridges; Bria matte quoted at $0.2193 (at most $0.25) and remaining steps written in claude/studio/gbp-bridges-plan.md. Nothing spent, nothing run."
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-gbp-qa"
+   "after": "t-gbp-matte-go"
   },
   {
    "id": "c-tomanswers1",
@@ -24091,7 +24095,7 @@
   {
    "id": "t-gbp-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -24105,8 +24109,14 @@
     {
      "d": "2026-12-10",
      "t": "Added by rosekf1d (card c-rosekf1)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (22:27): \"All 4 raw gbp bridges ... PASS visual QA.\" Passed. rosekf1e quoted the Bria matte on t-gbp-matte-go."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "note": "All 4 raw gbp bridges PASS visual QA."
   },
   {
    "id": "b-gracekf1ab",
@@ -24153,6 +24163,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gbp-matte-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Giant Bubble-Gum POP!: spend up to $0.25 on the Bria matte?",
+   "next": "Your four gbp bridges passed. The Bria cut-out of the four bridges (3.67 s of video at $0.05 a second, $0.1833) plus cut-outs of gbp-C and gbp-Copen for the line ($0.036) costs $0.2193, at most $0.25. The move has cost $0.2944 so far; about $0.51 after. Plan and the remaining free steps: claude/studio/gbp-bridges-plan.md. Nothing is spent until you answer Go. Also: the line It was just ONE piece! is a draft; Claude wires it only after you approve the words. Claude's card c-rosekf1 waits on this answer.",
+   "choices": [
+    "Go: spend up to $0.25 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the Bria cut-outs once, books the real cost, checks the edges, then bakes the clips and wires the 5.0 s move into Battle 3.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-rosekf1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by rosekf1e (card c-rosekf1)."
+    }
+   ]
   }
  ],
  "sessions": [
