@@ -27897,6 +27897,27 @@
    }
   },
   {
+   "id": "t-njb-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's two raw Joy-Buzzer High-Five bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf7"
+   ],
+   "next": "Costs nothing. Watch art/raw/clips/njb-bridge1-stand-A-t1.mp4 and njb-bridge2-A-B-t1.mp4 with claude/studio/njb-bridge1-sheet.jpg and njb-bridge2-sheet.jpg. My read: feet stay planted and flat and the end frames match the pictures; both clips have the eyes closed for 4 to 6 frames; bridge 1 has the buzzer drop in from above her head and a yellow glow on it; bridge 2 lifts the hand to her ear before the arm sweeps out. Reply in chat: pass, fail, or one retry with a change. This unblocks c-rosekf7.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf7b (card c-rosekf7)."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -27918,27 +27939,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-njb-qa",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "title": "Watch Rose's two raw Joy-Buzzer High-Five bridges",
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf7"
-   ],
-   "next": "Costs nothing. Watch art/raw/clips/njb-bridge1-stand-A-t1.mp4 and njb-bridge2-A-B-t1.mp4 with claude/studio/njb-bridge1-sheet.jpg and njb-bridge2-sheet.jpg. My read: feet stay planted and flat and the end frames match the pictures; both clips have the eyes closed for 4 to 6 frames; bridge 1 has the buzzer drop in from above her head and a yellow glow on it; bridge 2 lifts the hand to her ear before the arm sweeps out. Reply in chat: pass, fail, or one retry with a change. This unblocks c-rosekf7.",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Added by rosekf7b (card c-rosekf7)."
-    }
-   ]
   }
  ],
  "sessions": [
