@@ -245,5 +245,17 @@
     "frames_seen": "Claude's read: eyes closed about frames 2 to 4; hand sweeps straight forward at shoulder height, no buzzer, lunge with both soles flat, held. Ends on njb-B."
    }
   }
- }
+ },
+ "bria": {
+  "requests": {
+   "1a": "01a26641-2f0b-7870-bfdb-ac48099d2557",
+   "1b": "01a26641-2ed3-7853-a939-777436295a1e",
+   "2b": "01a26641-2ed3-7dc1-a05c-91db70b51dab",
+   "prop_still": "01a26641-2ed4-72b2-9de7-f93e026a900c"
+  },
+  "spend_usd": 0.1554,
+  "status": "matted, baked, wired (rosekf7e)",
+  "note": "2a dropped by Tom 12-11 09:56; lines held; njb-Aopen not baked"
+ },
+ "total_usd": 0.7442
 }

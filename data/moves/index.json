@@ -86,7 +86,7 @@
  "move:piping_hot_cocoa_splash":{"status":"novideo","slug":"move-piping-hot-cocoa-splash","owner":"rose","rev":5},
  "move:backup_lamby_snuggle_tuck":{"status":"novideo","slug":"move-backup-lamby-snuggle-tuck","owner":"rose","rev":0},
  "move:lamby_floor_is_lava":{"status":"novideo","slug":"move-lamby-floor-is-lava","owner":"rose","rev":0},
- "move:nanas_joy_buzzer_high_five":{"status":"novideo","slug":"move-nanas-joy-buzzer-high-five","owner":"rose","rev":0},
+ "move:nanas_joy_buzzer_high_five":{"status":"todo","slug":"move-nanas-joy-buzzer-high-five","owner":"rose","rev":1},
  "move:rubber_snake_toss":{"status":"novideo","slug":"move-rubber-snake-toss","owner":"rose","rev":0},
  "body:deedee:idle":{"status":"todo","slug":"body-deedee-idle","owner":"deedee","rev":3},
  "body:deedee:guard":{"status":"todo","slug":"body-deedee-guard","owner":"deedee","rev":2},

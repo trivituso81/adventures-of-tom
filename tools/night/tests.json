@@ -666,6 +666,12 @@
    "minutes": 2
   },
   {
+   "id": "movebench_njb_test",
+   "cmd": "python3 -I tools/movebench/njb_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
    "id": "movebench_nts_test",
    "cmd": "python3 -I tools/movebench/nts_test.py",
    "group": "g2",

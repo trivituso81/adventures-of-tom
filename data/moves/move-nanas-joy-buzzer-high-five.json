@@ -1,0 +1,229 @@
+{
+ "v": 1,
+ "id": "move:nanas_joy_buzzer_high_five",
+ "rev": 1,
+ "live": {
+  "body": {
+   "motion": "strike"
+  },
+  "timing": {
+   "budget": 5.0,
+   "impactMs": 1000,
+   "hitStop": 2
+  },
+  "stage": {
+   "steps": []
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "b1a",
+     "clip": "rose_njb_b1a",
+     "budget": 0.25,
+     "at": "target",
+     "pad": 0,
+     "speed": 2.0,
+     "first": "hero",
+     "marks": {
+      "start": {
+       "f": 0
+      }
+     },
+     "action": "Standing to mid1: her leading arm swings back and tucks behind her back, her trailing arm hangs relaxed (bridge njb1a, pictures 0 to 11; the still tail is cut)."
+    },
+    {
+     "id": "b1b",
+     "clip": "rose_njb_b1b",
+     "budget": 0.25,
+     "at": "target",
+     "pad": 0,
+     "speed": 3.168,
+     "action": "Mid1 to A: the arm comes round from behind her back and lifts the small silver buzzer to chest height in both hands, knees bent a little (bridge njb1b, pictures 0 to 18)."
+    },
+    {
+     "id": "holda1",
+     "clip": "rose_njb_holda",
+     "budget": 0.55,
+     "at": "target",
+     "pad": 0,
+     "speed": 0.9855,
+     "action": "A held: the buzzer in both hands (bridge njb1b, picture 18 held)."
+    },
+    {
+     "id": "b2b",
+     "clip": "rose_njb_b2b",
+     "budget": 0.35,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.7857,
+     "action": "Clean comic cut from A into the sweep: the arm goes straight out into a flat open palm and she steps into the lunge (bridge njb2b, pictures 0 to 14)."
+    },
+    {
+     "id": "holdb",
+     "clip": "rose_njb_holdb",
+     "budget": 0.15,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.1133,
+     "marks": {
+      "hit": {
+       "f": 0
+      }
+     },
+     "action": "B held: the high five lands on the monster (bridge njb2b, picture 14 held)."
+    },
+    {
+     "id": "b2brev",
+     "clip": "rose_njb_b2b",
+     "budget": 0.4,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.5625,
+     "reuse": "b2b",
+     "reverse": true,
+     "action": "B back to mid2: bridge 2b backward; the next part cuts straight to A."
+    },
+    {
+     "id": "holda2",
+     "clip": "rose_njb_holda",
+     "budget": 1.2,
+     "at": "target",
+     "pad": 0,
+     "speed": 0.4517,
+     "reuse": "holda1",
+     "action": "A held again."
+    },
+    {
+     "id": "b1brev",
+     "clip": "rose_njb_b1b",
+     "budget": 0.25,
+     "at": "target",
+     "pad": 0,
+     "speed": 3.168,
+     "reuse": "b1b",
+     "reverse": true,
+     "action": "A back to mid1: bridge 1b backward, the buzzer goes round behind her back."
+    },
+    {
+     "id": "b1arev",
+     "clip": "rose_njb_b1a",
+     "budget": 0.25,
+     "at": "target",
+     "pad": 0,
+     "speed": 2.0,
+     "reuse": "b1a",
+     "reverse": true,
+     "action": "Mid1 to standing: bridge 1a backward."
+    }
+   ],
+   "timing": {
+    "approach": "run",
+    "approachSec": 0.45,
+    "returnSec": 0.4,
+    "settle": 0,
+    "tailSec": 0.5,
+    "spark": false,
+    "hits": [
+     "holdb.hit"
+    ]
+   },
+   "stage": {
+    "objects": {
+     "rose/njb_zap": {
+      "name": "the zap burst",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.6,
+       "ar": 0.981
+      },
+      "entry": "stage-rose-njb_zap",
+      "words": "Tom's njb-prop-zap.png: a hand-painted yellow and white lightning burst with sparks, round, no background"
+     }
+    },
+    "steps": [
+     {
+      "at": "holdb.hit",
+      "do": "freeze",
+      "ms": 80,
+      "for_hit": 1
+     },
+     {
+      "at": "holdb.hit",
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": "holdb.hit",
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 1
+     },
+     {
+      "at": "holdb.hit",
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.18
+     },
+     {
+      "at": "holdb.hit",
+      "do": "pop",
+      "asset": "rose/njb_zap",
+      "on": "target",
+      "hold": 0.35,
+      "fade": 0.15,
+      "scale": "target",
+      "grow": [
+       0.55,
+       1.0
+      ]
+     },
+     {
+      "at": 2.0,
+      "do": "fly",
+      "asset": "rose/njb_zap",
+      "from": "target",
+      "to": "carrier",
+      "dur": 0.9,
+      "arc": 120,
+      "grow": [
+       0.22,
+       0.22
+      ],
+      "if_carrier": true
+     },
+     {
+      "at": 2.9,
+      "do": "status"
+     },
+     {
+      "at": 2.9,
+      "do": "sfx",
+      "sfx": "pickup",
+      "if_carrier": true
+     },
+     {
+      "at": 2.9,
+      "do": "hop",
+      "on": "carrier",
+      "px": 14,
+      "if_carrier": true
+     }
+    ]
+   }
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-11T18:30:00Z",
+   "by": "claude",
+   "what": "rosekf7e (Tom 12-11 09:56): Nana's Joy-Buzzer High-Five on Tom's keyframes: run in 0.45 s, bridge 1a and 1b (the buzzer comes up from behind her back), A held, a clean cut into bridge 2b and the high five at 1.85 s with hit stop, shake, squash and the zap burst, 2b backward and a cut to A, the stolen buff arcs to the one who got it, A held, 1b and 1a backward, run home 0.4 s, standing hold to 5.0 s; 9 parts. Bridge 2a was dropped. The lines Up top! and Gotcha! are held."
+  }
+ ]
+}

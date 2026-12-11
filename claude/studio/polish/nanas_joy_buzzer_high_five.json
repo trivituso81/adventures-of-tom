@@ -1,0 +1,135 @@
+{
+ "move": "nanas_joy_buzzer_high_five",
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-11 10:18",
+   "changed": null,
+   "saw": "Rose runs across the field to a big blue fish monster, stands pressing her hand to its gold coin for about a second and a half, the monster suddenly flings its arms up and wails with a 37 and a spark on its head, then settles and Rose runs back to the family. Poses: running over; standing hand-raised; standing holding buzzer.",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 4,
+    "L4": 0,
+    "L5": 4,
+    "L6": 5,
+    "L7": 3,
+    "L8": 6,
+    "L9": 7,
+    "L10": 3,
+    "L11": 6,
+    "L12": 6,
+    "L13": 4
+   },
+   "lowest": 0,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.27,
+     "why": "A stranger sees a girl run up, touch the monster's coin, and the monster react with a spark and 37, but the touch is a long static stand and the buzzer in her palm is never visible until after the hit, so the shock idea is only guessable.",
+     "fix": "Show the buzzer in her palm as she reaches (a bigger painted buzzer or a close-up cut) and shorten the stand before the zap."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 2.05,
+     "why": "Setup is a long near-motionless hand-on-coin hold (0.5 to 2.0 s) with no build; payoff is a 0.29 s spark and the monster flopping, then 37 appearing. The reaction is funny but the gag itself passes in a blink and there is no pause after for the joke to land.",
+     "fix": "Cut the dead hold to about 0.5 s, make the buzz a visible vibrating shake of Rose's hand and the coin, and hold the monster's wail for a beat before it recovers."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.55,
+     "why": "Run-in takes 0.5 s, then roughly 1.5 s is spent on one unchanging pose, the zap lasts 0.29 s, and the last second is Rose standing still after the hit; the move fills 5 s only by waiting.",
+     "fix": "Compress the hold, add a hand-shake build-up before the zap, and use the freed time for a longer monster reaction and a clear high-five or buzz beat."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.27,
+     "why": "No spoken line or mouth movement can be judged from the frames; Rose's face at this size shows no open mouth in any frame, and no line caption is visible.",
+     "fix": "If the move has a line, put it as the hand lands and animate the mouth open-shut-closed over the words."
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.17,
+     "why": "Rose's face is a small calm smile or neutral look in every pose, about 15 px of face, with no change between setup and payoff; the monster's face acts well (eyes shut, wailing mouth) but Rose does not.",
+     "fix": "Give Rose a sly grin while she holds the hand on the coin and a delighted laugh at the zap."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.17,
+     "why": "Rose is the same girl in every frame and her arm is natural, but the stand-and-reach pose does not read as a high five or buzz, and in the post-hit pose she stands stiffly with her hands at her chest.",
+     "fix": "Add a clear windup and a snapped palm-slap pose with the arm fully extended and the body leaning in."
+    },
+    {
+     "id": "L7",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.12,
+     "why": "The spark burst is about 66 px, roughly half the mover's height, and the joy buzzer itself is a tiny red dot in her palm at 3.03; for a joke whose whole idea is a buzzer it is unreadable at 951 x 648.",
+     "fix": "Draw the buzzer comically big (at least the size of Rose's head) and make the zap burst larger than the monster's head."
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.12,
+     "why": "Rose's palm touches the monster's gold coin and the burst lands on the monster's head, so contact reads; but the zap appears on the helmet rather than on the touched hand-coin, and Rose walks to stand a bit off the coin in some frames (0.52 s).",
+     "fix": "Start the burst at the point where her palm meets the coin and travel it up the arm to the head."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.12,
+     "why": "Rose is drawn in front of the monster's belly and her extended hand overlaps the coin correctly; nothing is drawn on the wrong side.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 3,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 2.05,
+     "why": "The only game-drawn thing, the zap, is on screen 0.29 s, too short to read as a buzz; the 37 stays a bit longer but the buzzer prop never appears whole.",
+     "fix": "Keep the zap on screen at least 0.6 s and show the buzzer for the whole hold."
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 2.05,
+     "why": "Painted look is consistent and no code text appears, but the spark burst is a flat starburst glow that looks different from the hand-painted characters, and the 37 is plain white-outline type.",
+     "fix": "Paint the burst in the same style as the characters, with brush-stroke edges."
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 5.0,
+     "why": "Rose starts at the family and ends at the family, the monster returns to its idle, and the run reads as a run, but at 4.77-5.00 s Rose ends in front of Tom in a different spot than she started (beside Grace), with a slight pop at 4.50 s.",
+     "fix": "Return her to her exact starting spot beside Grace and ease the last step."
+    },
+    {
+     "id": "L13",
+     "score": 4,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.12,
+     "why": "The hit has a spark and a monster flop (the monster drops to the ground for a moment), but the screen does not push in or freeze, the shake is not visible, and the 37 floats without weight.",
+     "fix": "Add a 2-3 frame freeze and a stronger camera shake at the zap and let the 37 pop in with a scale punch."
+    }
+   ]
+  }
+ ]
+}

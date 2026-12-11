@@ -27479,11 +27479,11 @@
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose: prep njb keyframes, quote the bridges",
+   "title": "Rose: njb bridges matted, baked and wired",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Split bridges ran once ($0.2944, move total $0.5888). Waits on Tom's QA t-njb-qa2. Bria and lines on hold.",
+   "next": "njb wired at 5.0 s from 3 passed bridges ($0.74 total). Waits on Tom's watch t-njb-watch: recordings in claude/studio/njb-fight-*.mp4. Critic round 1 scored it low (see claude/studio/polish/nanas_joy_buzzer_high_five.md). Lines held.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for njb attached.\""
@@ -27516,9 +27516,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf7d: midpoints prepped, 4 split bridges run once."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf7e: Bria on 1a, 1b, 2b and the zap prop ($0.1554 booked), baked, wired njb at 5.0 s per Tom's timeline, njb test and smoke pass, recorded at 951x648; critic round 1 low. Lines held."
     }
    ],
-   "after": "t-njb-qa2",
+   "after": "t-njb-watch",
    "prompt": {
     "what": "Runs Rose's two paid Nana's Joy-Buzzer High-Five bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -28566,23 +28570,28 @@
   {
    "id": "t-njb-qa2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "title": "Joy-Buzzer: watch the 4 split bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf7"
-   ],
+   "blocks": [],
    "next": "Open the 4 clips art/raw/clips/njb-bridge1a-stand-mid1-t1.mp4, 1b-mid1-A, 2a-A-mid2, 2b-mid2-B (every-frame sheets in claude/studio/). My read: arm paths, feet and end poses are right; eyes close for a few frames in all four, and in 2a the buzzer floats away above her head. Tap All good or Something is wrong and say which bridges. This unblocks c-rosekf7. Nothing is spent without your GO.",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Added by rosekf7d (card c-rosekf7)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat by Tom: 1a, 1b, 2b PASS, 2a FAIL and DROP. Closed by rosekf7e."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "note": "Tom 12-11 09:56: Bridges 1a, 1b, 2b PASS; 2a FAIL (floating buzzer, frames 9 to 20) and DROP, no retry.",
+   "answer": "1a, 1b, 2b pass; 2a dropped"
   },
   {
    "id": "t-mpmb2-look",
@@ -29356,6 +29365,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-njb-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Joy-Buzzer: watch the wired move",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf7"
+   ],
+   "next": "Open claude/studio/njb-fight-big-951x648.mp4 and njb-fight-trio-951x648.mp4. Tap All good or Something is wrong and name what to change. This unblocks c-rosekf7. Nothing is spent without your GO.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf7e (card c-rosekf7)."
+    }
+   ]
   }
  ],
  "sessions": [

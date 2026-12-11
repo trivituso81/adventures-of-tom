@@ -3017,6 +3017,38 @@
    "what": "DUPLICATE: second Rose Cozy matte, bria/video/background-removal (v1 at 0.14/s) on 15 clips, 30.04 s; a parallel session had matted the same 15 with bria v3 at 10:10; v1 mattes discarded, not baked",
    "endpoint": "bria/video/background-removal",
    "n": 15
+  },
+  {
+   "at": "2026-12-11T18:23Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.05,
+   "what": "Bria video matte njb1a",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:23Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.05,
+   "what": "Bria video matte njb1b",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:23Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.05,
+   "what": "Bria video matte njb2b",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T18:23Z",
+   "move": "nanas_joy_buzzer_high_five",
+   "usd": 0.02,
+   "what": "Bria still cut-out njb-prop-zap",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }
