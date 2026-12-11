@@ -3705,6 +3705,30 @@
    "what": "Triple-Threat matting bridge 4 (Bria v3, list price 0.92 s x 0.05)",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T19:53Z",
+   "move": "showstopper_ringmaster_belt",
+   "usd": 0.03,
+   "what": "matte srb1 trim 0-14 (0.625 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:53Z",
+   "move": "showstopper_ringmaster_belt",
+   "usd": 0.03,
+   "what": "matte srb2 trim 0-11 (0.5 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T19:53Z",
+   "move": "showstopper_ringmaster_belt",
+   "usd": 0.05,
+   "what": "matte srb3 trim 13-38 (1.083 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

@@ -250,5 +250,52 @@
   "mapping_back": "scale each frame uniformly to 720x1260 and pad 10 rows top and bottom (the model scales 720 to 768 wide and centre-crops 10 rows off 1344 tall); a straight stretch to 720x1280 puts the feet 9 px low",
   "feet": "bottom row 1096 and x-centre 369.5 to 370.0 on every frame of all three",
   "stops_hit": []
+ },
+ "matte": {
+  "build": "srbkf3",
+  "endpoint": "bria/video/background-removal/v3",
+  "price": "$0.05 per video second",
+  "trims": {
+   "srb1-stand-A-0-14": {
+    "pictures": 15,
+    "sec": 0.625,
+    "request_id": "01a266aa-bfa4-7a10-813c-bbdf1c53530d",
+    "booked_usd": 0.0313
+   },
+   "srb2-A-B-0-11": {
+    "pictures": 12,
+    "sec": 0.5,
+    "request_id": "01a266aa-bfa2-7e41-84a2-83398df6f0fe",
+    "booked_usd": 0.025
+   },
+   "srb3-B-stand-13-38": {
+    "pictures": 26,
+    "sec": 1.083,
+    "request_id": "01a266aa-bfa3-7941-853e-aee665b09be7",
+    "booked_usd": 0.0542
+   }
+  },
+  "total_usd": 0.11,
+  "move_total_usd": 0.36,
+  "stills_matted": false
+ },
+ "bake": {
+  "build": "srbkf3",
+  "script": "tools/clip-bake/srb_bake.py",
+  "wire": "tools/polish/srb_wire.py",
+  "test": "tools/movebench/srb_test.py",
+  "clips": {
+   "grace_srb_intro": 15,
+   "grace_srb_holda": 2,
+   "grace_srb_turn": 12,
+   "grace_srb_holdb": 14,
+   "grace_srb_lower": 34
+  },
+  "prop": "grace/srb_spot (alpha light copy, 0.55 strength)",
+  "recordings": [
+   "claude/studio/srb-fight-big-951x648.mp4",
+   "claude/studio/srb-fight-trio-951x648.mp4"
+  ],
+  "status": "wired, waiting on Tom's watch (t-srbwatch)"
  }
 }

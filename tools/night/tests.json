@@ -704,6 +704,12 @@
    "minutes": 1
   },
   {
+   "id": "movebench_srb_test",
+   "cmd": "python3 -I tools/movebench/srb_test.py",
+   "group": "g7",
+   "minutes": 1
+  },
+  {
    "id": "movebench_hip_test",
    "cmd": "python3 -I tools/movebench/hip_test.py",
    "group": "g7",
