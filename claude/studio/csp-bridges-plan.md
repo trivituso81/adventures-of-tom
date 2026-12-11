@@ -1,6 +1,6 @@
 # Crunchy Sugar-Cube Pop: bridge plan and quote (gracekf1t, 2026-12-10)
 
-Card c-gracekf1. Grace, Squishy Collector, Skill 3, 7.0 s. Data: `claude/studio/csp-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/csp-keyframes-prep.md`. Nothing spent.
+Card c-gracekf1. Grace, Squishy Collector, Skill 3, 7.0 s. Data: `claude/studio/csp-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/csp-keyframes-prep.md`. Raw bridges made 12-10 20:42 on Tom's Go ($0.2752 booked, gracekf1u); not matted.
 
 Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked, one pass per bridge.
 
@@ -35,3 +35,15 @@ Physical motion words only; no left or right words; no emotion metaphors. Full t
 ## Still missing
 
 `csp-prop-crunch.png` (the tangerine-orange and white crunch burst) was not in the zip. Needed only for wiring (Step 3).
+
+## Raw bridges (gracekf1u, 2026-12-10)
+
+Made once each on Tom's Go, $0.2752 booked (move total $0.27). Files: `art/raw/clips/csp-bridge1-idle-A-t1.mp4`, `csp-bridge2-A-B-t1.mp4`, `csp-bridge3-C-idle-t1.mp4`.
+
+| Bridge | Delivered | What the frames show | Verdict |
+|---|---|---|---|
+| 1 standing to csp-A | 0.917 s, 22 pictures | Cube pops into the far hand at her side (pictures 1 to 2), not from behind her back; up to the chest by 8, held on csp-A 10 to 21; eyes shut in a smile 5 to 9; feet steady | Usable. Same entry as bbp bridge 1, which you accepted. |
+| 2 csp-A to csp-B | 0.917 s, 22 pictures | Holds A 0 to 3, lunge with the cube raised by her face as a wind-up 4 to 7, full punch at 9, holds B 10 to 21; one cube, no duplicate; feet land on B's spot | Passes. Free bake trim so full reach lands on the 1.1 s crunch. |
+| 3 csp-C to standing | 1.625 s, 39 pictures | Bangle hand takes the cube to her hip 9 to 17, out of sight behind the hip at 18; hand on hip 18 to 22; arms at her sides from 24, idle held 24 to 38; eyes shut in a smile 13 to 23 | Passes. |
+
+Next: Bria matte only after Tom's look (t-cspbridge-look). Still missing: csp-prop-crunch.png.

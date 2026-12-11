@@ -7,7 +7,7 @@
  "slot": "s3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOTHING SPENT (gracekf1t, 2026-12-10). Waiting for Tom's OK on the quote.",
+ "status": "RAW BRIDGES MADE, NOT MATTED (gracekf1u, 2026-12-10 20:42). Tom: \"Go. Approved up to $0.44 for the 3 unique csp bridges ... Send the 3 raw bridge clips for visual QA before paying for Bria matting.\" $0.2752 booked. Waiting for Tom's look on t-cspbridge-look.",
  "settings": {
   "resolution": "768P",
   "prompt_expansion_mode": "disabled",
@@ -27,8 +27,9 @@
   "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62, 1.62, 2.3 s)",
   "reverse_reuse_usd": 0.0,
   "log_each_with": "python3 tools/polish/spend.py add crunchy_sugar_cube_pop <usd> \"bridge cspN ..., seed 1, one pass (req <id>)\" --endpoint minimax/h3-max/image-to-video --n 1",
-  "move_spend_so_far_usd": 0.0,
-  "move_spend_note": "Ledger claude/studio/fal-spend.json has no row for this move; the retired 11-30 Sugar-Cube Pop video ($0.50) predates the ledger and is not counted. spend.py add prints ALERT past $2."
+  "move_spend_so_far_usd": 0.27,
+  "move_spend_note": "Ledger claude/studio/fal-spend.json has no row for this move; the retired 11-30 Sugar-Cube Pop video ($0.50) predates the ledger and is not counted. spend.py add prints ALERT past $2.",
+  "booked_usd": 0.2752
  },
  "colour_lock": "Tom 2026-12-10: the squishy and the crunch burst are bright vivid tangerine-orange with sparkly crunchy white and tangerine sugar crystals (replaces the brief's pastel pink).",
  "prompt_rules": "Physical motion words only; no left or right words; no emotion metaphors. Hands named as far hand and bangle hand.",
@@ -55,7 +56,21 @@
     "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts standing with both arms down. Both hands come out from behind her back together holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals, and rise to hold it at chest height. Her eyes stay open. The motion ends with the squishy held still at her chest.",
     "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-A.png>"
-   }
+   },
+   "request_id": "01a26369-ec96-7f30-9490-17574d954c6a",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f325/q7nDZ8NleW9w2BSpFOpmz_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 0
+   },
+   "claude_frames": "The cube pops into the far hand at her side (frames 1 to 2), not out from behind her back; lifted to the chest by frame 8, held from frame 10 to 21 on csp-A. Eyes closed in a smile frames 5 to 9. Feet steady. Same kind of entry as bbp bridge 1, which was accepted.",
+   "booked_usd": 0.0736
   },
   {
    "name": "csp2-A-B",
@@ -78,7 +93,21 @@
     "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals in both hands at chest height. She lunges forward toward the side she is facing: the front knee bends and the back leg stretches out. The far arm punches straight out at shoulder height, the far fist squeezing the squishy hard so it squashes and bulges between the fingers. The bangle hand pulls back into a fist at her ribs. Her brows go down and her eyes stay open, looking along the punching arm. The motion ends with the punch held still.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-B.png>"
-   }
+   },
+   "request_id": "01a26369-ecd0-74c1-8f14-ad7f7f117c48",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f326/UkpU3NlluD1u5Z735wHFR_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 0
+   },
+   "claude_frames": "Holds csp-A frames 0 to 3; lunges with the cube raised by her face as a wind-up frames 4 to 7; punch reaches full reach at frame 9; holds csp-B frames 10 to 21. Eyes squint shut frames 7 and 8. Cube stays one cube in the fist, no duplicate. Feet land on csp-B's spot. Bake note (free): the punch lands at frame 9 of 22, so the bake trims the hold so the fist reaches full reach on the 1.1 s crunch.",
+   "booked_usd": 0.0736
   },
   {
    "name": "csp3-C-idle",
@@ -101,7 +130,21 @@
     "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding a bright tangerine-orange cube squishy coated in sparkly white and tangerine sugar crystals in both hands at chest height. Both hands carry the squishy down and behind her back, then both arms come down and hang straight at her sides, hands empty. Her eyes stay open. The motion ends with her standing still, arms at her sides.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/csp-C.png>",
     "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
-   }
+   },
+   "request_id": "01a26369-eccf-7fc2-a382-2b0b85d0477c",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f325/pjfGQDhy9ML_IAfL5t65R_minimax-h3.mp4",
+   "delivered": {
+    "seconds": 1.625,
+    "frames": 39,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 2
+   },
+   "claude_frames": "Holds csp-C frames 0 to 8; the bangle hand takes the cube down to her hip frames 9 to 17 and it goes out of sight behind the hip at frame 18 (reads as behind her back from the front); the bangle hand rests on the hip frames 18 to 22, then both arms hang at her sides from frame 24; standing idle held frames 24 to 38. Eyes closed in a smile frames 13 to 23. Delivered 1.625 s for 1.6 s asked.",
+   "booked_usd": 0.128
   }
  ],
  "reverse_reuse": {

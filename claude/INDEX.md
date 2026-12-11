@@ -1176,20 +1176,20 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bbp-keyframes-prep.md | Bao-Bun Squishy Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/beats/cartridge_blow.json | { | 2026-12-11 |
 | studio/beats/controller_toss.json | { | 2026-12-11 |
-| studio/beats/five_hundred_degree_boule.json | { | 2026-12-11 |
+| studio/beats/five_hundred_degree_boule.json | { | 2026-12-10 |
 | studio/beats/four_player_couch_co_op.json | { | 2026-12-11 |
 | studio/beats/gate_podium_mic_change.json | { | 2026-12-11 |
 | studio/beats/konami_code.json | { | 2026-12-11 |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-11 |
 | studio/beats/pastry_torch_creme_brulee.json | { | 2026-12-11 |
-| studio/beats/pick_me_up.json | { | 2026-12-11 |
+| studio/beats/pick_me_up.json | { | 2026-12-10 |
 | studio/beats/proofing_drawer_warmth.json | { | 2026-12-11 |
 | studio/beats/sheet_pan_bribe.json | { | 2026-12-11 |
 | studio/beats/starter_splash.json | { | 2026-12-11 |
 | studio/beats/strategy_guide_bookmark.json | { | 2026-12-11 |
-| studio/beats/suite_door_slide.json | { | 2026-12-11 |
+| studio/beats/suite_door_slide.json | { | 2026-12-10 |
 | studio/beats/tarmac_porsche_transfer.json | { | 2026-12-11 |
-| studio/beats/three_tier_showstopper.json | { | 2026-12-11 |
+| studio/beats/three_tier_showstopper.json | { | 2026-12-10 |
 | studio/beats/victory-amy.json | { | 2026-12-11 |
 | studio/beats/victory-boppy.json | { | 2026-12-11 |
 | studio/beats/victory-deedee.json | { | 2026-12-11 |
@@ -1198,37 +1198,37 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/beats/victory-olivia.json | { | 2026-12-11 |
 | studio/beats/victory-rose.json | { | 2026-12-11 |
 | studio/beats/victory-tnb.json | { | 2026-12-11 |
-| studio/beats/victory-tom.json | { | 2026-12-11 |
+| studio/beats/victory-tom.json | { | 2026-12-10 |
 | studio/beats/winged_shell_lock_on.json | { | 2026-12-11 |
 | studio/beats/zone_one_blockade.json | { | 2026-12-11 |
 | studio/csp-bridges-plan.md | Crunchy Sugar-Cube Pop: bridge plan and quote (gracekf1t, 2026-12-10) | 2026-12-10 |
-| studio/csp-bridges.json | { |  |
+| studio/csp-bridges.json | { | 2026-12-10 |
 | studio/csp-keyframes-prep.md | Crunchy Sugar-Cube Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
-| studio/deedee-keyframe-brief.md | Deedee keyframe brief | 2026-12-11 |
+| studio/deedee-keyframe-brief.md | Deedee keyframe brief | 2026-12-10 |
 | studio/drafts/cartridge_blow.draft.json | { | 2026-12-11 |
 | studio/drafts/controller_toss.draft.json | { | 2026-12-11 |
 | studio/drafts/five_hundred_degree_boule.draft.json | { | 2026-12-11 |
 | studio/drafts/four_player_couch_co_op.draft.json | { | 2026-12-11 |
 | studio/drafts/konami_code.draft.json | { | 2026-12-11 |
 | studio/drafts/pastry_torch_creme_brulee.draft.json | { | 2026-12-11 |
-| studio/drafts/pick_me_up.draft.json | { | 2026-12-11 |
+| studio/drafts/pick_me_up.draft.json | { | 2026-12-10 |
 | studio/drafts/proofing_drawer_warmth.draft.json | { | 2026-12-11 |
 | studio/drafts/sheet_pan_bribe.draft.json | { | 2026-12-11 |
 | studio/drafts/starter_splash.draft.json | { | 2026-12-11 |
 | studio/drafts/strategy_guide_bookmark.draft.json | { | 2026-12-11 |
 | studio/drafts/three_tier_showstopper.draft.json | { | 2026-12-11 |
 | studio/drafts/winged_shell_lock_on.draft.json | { | 2026-12-11 |
-| studio/fal-spend.json | { | 2026-12-11 |
+| studio/fal-spend.json | { | 2026-12-10 |
 | studio/grace-keyframe-brief.md | Grace keyframe brief | 2026-12-11 |
 | studio/hdb-bridges-plan.md | Five-Hundred-Degree Boule bridges: plan and price (2026-12-10). QUOTED, NOT RUN. | 2026-12-10 |
 | studio/hdb-bridges.json | { | 2026-12-11 |
 | studio/hdb-keyframes-prep.md | Five-Hundred-Degree Boule keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/keyframe-brief.md | Gamer Geek and Star Baker keyframe brief | 2026-12-11 |
-| studio/nsp-bridges.json | { | 2026-12-11 |
-| studio/nsp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  H                                       | 2026-12-11 |
-| studio/nsp-critic/r1-card.json | { | 2026-12-11 |
-| studio/nsp-critic/r2-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  �                                       | 2026-12-11 |
-| studio/nsp-critic/r2-card.json | { | 2026-12-11 |
+| studio/nsp-bridges.json | { | 2026-12-10 |
+| studio/nsp-critic/r1-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  H                                       | 2026-12-10 |
+| studio/nsp-critic/r1-card.json | { | 2026-12-10 |
+| studio/nsp-critic/r2-big.mp4 |     ftypisom   isomiso2avc1mp41  	�moov   lmvhd              �  �                                       | 2026-12-10 |
+| studio/nsp-critic/r2-card.json | { | 2026-12-10 |
 | studio/nsp-keyframes-prep.md | NeeDoh Stretch Pass keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/nsp-tries.md | nsp (NeeDoh Stretch Pass): every try that missed (three-fails rule, Tom 2026-12-08) | 2026-12-08 |
 | studio/nsp-wiring-plan.md | nsp (NeeDoh Stretch Pass): wiring plan, Tom 2026-12-10 19:33 (card c-gracekf1) | 2026-12-10 |
@@ -1236,7 +1236,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/pdw-bridges.json | { | 2026-12-11 |
 | studio/pdw-keyframes-prep.md | Proofing-Drawer Warmth keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/pmu-victory-bridges-plan.md | Pick-Me-Up and Victory bridges: plan and price (2026-12-10). QUOTED, NOT RUN (pickmeup1c) | 2026-12-10 |
-| studio/pmu-victory-bridges.json | { | 2026-12-11 |
+| studio/pmu-victory-bridges.json | { | 2026-12-10 |
 | studio/pmu-victory-prep.md | Tom's two shared animations: prep record (2026-12-10, builds pickmeup1b) | 2026-12-10 |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
 | studio/polish/cartridge_blow-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1260,9 +1260,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/lounge_pass_flex-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/lounge_pass_flex.json | { | 2026-12-11 |
 | studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex | 2026-12-11 |
-| studio/polish/needoh_stretch_pass-r2.jpg | ���� JFIF      �� C  | 2026-12-11 |
-| studio/polish/needoh_stretch_pass.json | { | 2026-12-11 |
-| studio/polish/needoh_stretch_pass.md | Polish log: needoh_stretch_pass | 2026-12-11 |
+| studio/polish/needoh_stretch_pass-r2.jpg | ���� JFIF      �� C  | 2026-12-10 |
+| studio/polish/needoh_stretch_pass.json | { | 2026-12-10 |
+| studio/polish/needoh_stretch_pass.md | Polish log: needoh_stretch_pass | 2026-12-10 |
 | studio/polish/overhead_bin_bag_bash-r5.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-11 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-11 |
@@ -1292,9 +1292,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/polish/three_tier_showstopper.md | Polish log: three_tier_showstopper | 2026-12-11 |
 | studio/polish/winged_shell_lock_on.json | { | 2026-12-11 |
 | studio/polish/winged_shell_lock_on.md | Polish log: winged_shell_lock_on | 2026-12-11 |
-| studio/polish/zone_one_blockade-r4.jpg | ���� JFIF      �� C  | 2026-12-11 |
-| studio/polish/zone_one_blockade.json | { | 2026-12-11 |
-| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-11 |
+| studio/polish/zone_one_blockade-r5.jpg | ���� JFIF      �� C  | 2026-12-10 |
+| studio/polish/zone_one_blockade.json | { | 2026-12-10 |
+| studio/polish/zone_one_blockade.md | Polish log: zone_one_blockade | 2026-12-10 |
 | studio/ptb-bridges-plan.md | Pastry-Torch Creme Brulee bridges: plan and price (2026-12-10). RUN ONCE EACH (kfptb2); no matte yet. | 2026-12-10 |
 | studio/ptb-bridges.json | { | 2026-12-11 |
 | studio/ptb-keyframes-prep.md | Pastry-Torch Creme Brulee keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1302,14 +1302,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
 | studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-11 |
 | studio/sheet-lessons.md | What Tom changes in a first-draft beat sheet (polishloop7a, 2026-12-06) | 2026-12-06 |
-| studio/smb-bridges.json | { | 2026-12-11 |
+| studio/smb-bridges.json | { | 2026-12-10 |
 | studio/smb-keyframes-prep.md | Sparkle-Gel Mochi Bounce keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/spb-bridges-plan.md | Sheet-Pan Bribe bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfspb2); no matte yet. | 2026-12-10 |
 | studio/spb-bridges.json | { | 2026-12-11 |
 | studio/spb-keyframes-prep.md | Sheet-Pan Bribe keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
-| studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |
+| studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-10 |
 | studio/tts-bridges-contact.png | �PNG | 2026-12-11 |
 | studio/tts-bridges-plan.md | Three-Tier Showstopper Cake bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfttsx2); no matte ye | 2026-12-10 |
 | studio/tts-bridges.json | { | 2026-12-11 |

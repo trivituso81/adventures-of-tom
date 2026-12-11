@@ -20583,7 +20583,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then). gracekf1t (12-10 20:31): csp keyframes prepped; three bridges quoted at $0.2752, waiting for Tom's Go on t-cspbridge-go; csp-prop-crunch.png missing from the zip (needed at wiring).",
+   "next": "smb (Sparkle-Gel Mochi Bounce): baked, wired (gracekf1q) and recorded at 951x648; waits for Tom's look at BATTLE LAB > SOLO > Grace > REEL. nsp: wired in Battle 3 (gracekf1o) and recorded at 951x648; critic rounds 1 and 2 scored 0 to 6 per line (stop-loss, details in claude/studio/nsp-critic/). Waiting for Tom's sign-off or notes at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass. Old NeeDoh body clip and toy picture not purged yet (after sign-off). gracekf1r (12-10 20:30): nsp staging polish shipped per Tom's four notes (move now 4.65 s); still waiting for Tom's sign-off at BATTLE LAB > SOLO > Grace > NeeDoh Stretch Pass; purge old NeeDoh body clip and toy only after approval. gracekf1s (12-10 20:45): nsp APPROVED and locked at 4.65 s, old NeeDoh assets purged. Held: Ivy recording of 'Tag! You're it!' until Tom asks to batch-record Grace's lines (no paid voice run before then). gracekf1t (12-10 20:31): csp keyframes prepped; three bridges quoted at $0.2752, waiting for Tom's Go on t-cspbridge-go; csp-prop-crunch.png missing from the zip (needed at wiring). gracekf1u (12-10 20:42): three csp bridges made ($0.27), raw, waiting for Tom's look on t-cspbridge-look before Bria; csp-prop-crunch.png still not received.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20809,13 +20809,17 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1t: Grace's Crunchy Sugar-Cube Pop keyframes prepped and three bridges priced, nothing spent"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom 20:42: \"Go. Approved up to $0.44 ... Keeping the closed determined mouth on csp-B as-is (intentional style lock)\". gracekf1u: three csp bridges made once each, $0.2752 booked (move total $0.27), raw clips sent to Tom; no matte. csp-prop-crunch.png said attached but did not arrive."
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
    },
-   "after": "nothing for Tom: c-gracekf1"
+   "after": "t-cspbridge-look"
   },
   {
    "id": "t-hdbplay",
@@ -22896,7 +22900,7 @@
    "title": "Crunchy Sugar-Cube Pop: spend up to $0.44 on three bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Crunchy Sugar-Cube Pop keyframes are in (csp-A, csp-B, csp-C, csp-Copen, all pass). Claude prepared three H3 Max bridge videos (768P, seed 1, first and last frame locked, one try each): standing to csp-A (0.0 to 0.6 s, the cube comes out from behind her back to her chest), csp-A to csp-B (0.6 to 1.1 s, the lunge and punch, crunch at 1.1 s) and csp-C to standing (5.4 to 7.0 s, asked at 1.6 s so it plays at real speed). The return at 2.2 to 2.8 s is bridge 2 played backward, free. Price: $0.2752 at the length asked, at most $0.44. Crunchy Sugar-Cube Pop has cost $0.00 so far. Plan: claude/studio/csp-bridges-plan.md. Nothing is spent until you tap Go; no Bria matte until you have looked at the three raw videos. Also needed before wiring: csp-prop-crunch.png, which was not in the zip. Claude's card c-gracekf1 waits on this tap.",
@@ -22917,8 +22921,15 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracekf1t: Tom asked for a quote before any spend on the csp bridges."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (20:42, in chat): Go, up to $0.44; csp-B's closed mouth kept on purpose; 1.6 s for bridge 3 approved. Resolved by gracekf1u: three bridges made once each, $0.2752 booked."
     }
-   ]
+   ],
+   "answer": "Go: spend up to $0.44 (Recommended)",
+   "done": "2026-12-10",
+   "note": "Go. Approved up to $0.44 for the 3 unique csp bridges (1 pass each on MiniMax H3 Max 768P, seed 1, prompt expansion off). Keeping the closed determined mouth on csp-B as-is (intentional style lock), and approved on the 1.6 s duration for Bridge 3."
   },
   {
    "id": "t-tomshared-watch",
@@ -22963,6 +22974,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-cspbridge-look",
+   "title": "Crunchy Sugar-Cube Pop: look at 3 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the three Crunchy Sugar-Cube Pop bridge videos once each ($0.27 spent, move total $0.27) and sent them in the chat (csp-bridge1-idle-A-t1.mp4, csp-bridge2-A-B-t1.mp4, csp-bridge3-C-idle-t1.mp4). Bridge 1: the cube pops into her hand at her side instead of from behind her back, as in Bao-Bun bridge 1. Bridge 2: lunge, wind-up and punch, one cube, holds csp-B. Bridge 3: the cube goes behind her hip, arms come down to standing. Notes: claude/studio/csp-bridges-plan.md. Approving starts the Bria matte of all three (priced first in the chat, about $0.20 at $0.05 a second), the bake and the wiring into Battle 3. Also needed for wiring: attach csp-prop-crunch.png in the chat (it did not arrive). Claude's card c-gracekf1 waits on this tap.",
+   "choices": [
+    "Bridges OK: matte, bake and wire (Recommended)",
+    "Something is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude prices and runs the Bria matte on the three bridges, bakes them and wires Crunchy Sugar-Cube Pop into Battle 3 with the 7.0 s timeline.",
+    "Nothing more is spent. Claude reads your note and plans the smallest fix for the bridge you name."
+   ],
+   "blocks": [
+    "c-gracekf1"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf1u: Tom asked to see the raw bridges before any Bria matte."
+    }
+   ]
   }
  ],
  "sessions": [
