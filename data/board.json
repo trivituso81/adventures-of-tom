@@ -12881,7 +12881,7 @@
   {
    "id": "t-polish5-fix",
    "lane": "tom",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Frequent Flier: 3 pictures and 1 cut-out (about $0.35)",
@@ -12895,7 +12895,7 @@
     "c-polishloop5"
    ],
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-10",
    "studio": {
     "batch": "batch-02",
     "steps": [
@@ -12910,13 +12910,18 @@
     {
      "d": "2026-12-05",
      "t": "Made by polishloop5a (card c-polishloop5): a fresh critic scored batch 2's six clips (shrug 7, staircase 7 pass; microphone 4, car arriving 4, door 5, getting out 6). Pictures 21 to 23 fix the four misses; job 24 cuts out the shrug."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukD5FSCyis3cow4srrd",
     "opening": "unknown"
    },
-   "thread": "anim-tom-1"
+   "thread": "anim-tom-1",
+   "quiet": true
   },
   {
    "id": "c-studiopipe2",
@@ -26316,8 +26321,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "c1555f68a70be08b421f047a12bdeb7564ebc3f0",
- "synced_at": "2026-12-11T03:31:08+00:00",
+ "synced": "72561387ff61d3897b371c682b3d70ce02c74934",
+ "synced_at": "2026-12-11T03:31:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
