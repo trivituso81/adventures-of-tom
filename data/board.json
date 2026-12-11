@@ -32472,7 +32472,7 @@
     "url": "https://claude.ai (Little Elsewhere project, 2026-12-11)",
     "opening": "\"i approve repo access for: Keyframes and props for Grace Stage Performer Move 6\""
    },
-   "next": "Prep done and checked: six pictures saved to art/raw/keyframes/grace-stage-performer/, contact sheet claude/studio/tte-keyframes-sheet.jpg, bridges quoted at $0.2944 (claude/studio/tte-bridges.json), $0.00 spent. Waits on t-ttebridge-go (Tom GO before any fal spend).",
+   "next": "Four raw bridges run ($0.2944 spent) and pushed with frame strips. Waits on t-ttebridge-qa: pass the raw clips to matting, or redo bridge 3. No matting or retry is spent until Tom says so.",
    "prompt": {
     "what": "Runs Grace's Triple-Threat Encore Finale (tte, Capstone) four bridge clips on fal.ai after Tom's GO, one pass each, then checks the frames.",
     "before": [
@@ -32502,9 +32502,13 @@
     {
      "d": "2026-12-11",
      "t": "Ended without shipping (12-11 12:01): Tom chose Option 2 (eye and ear landmarks). Eye detection by dark blobs merged with hair and gave inconsistent points; OpenCV face and eye cascades are not installed here. No rescale, no fal spend ($0.00). Waits on Tom: mark the eyes and the earring on the four pictures, or install a landmark model."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Keyframes rescaled by the fixed factors (tte-A 0.9869, tte-C 0.9599, tte-B unscaled), piccheck PASS on all four. Four bridges run once each on minimax/h3-max/image-to-video, $0.2944 spent. Strips in claude/studio/tte-bridge-strips/. Bridge 3 drifts; QA card t-ttebridge-qa."
     }
    ],
-   "after": "t-ttebridge-go",
+   "after": "t-ttebridge-qa",
    "waiting_on": "tom"
   },
   {
@@ -32703,7 +32707,7 @@
    "title": "Triple-Threat bridges: spend $0.29 on fal?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "The Triple-Threat keyframes are prepped and pass the checks (tte-A, tte-Aopen, tte-B, tte-C, both props). Four bridge clips would cost $0.2944 in total on fal (four passes at 0.92 s, $0.0736 each, 768P). Tap one answer below. Card c-gracekftte1 waits on your answer.",
    "choices": [
@@ -32731,8 +32735,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 12:01): Option 2 GO. Stopped at step 1: landmark detection not reliable here; nothing sent to fal."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Bridges run on Tom GO (12-11). Four passes done, $0.2944 spent. Raw clips in art/raw/clips/tte-bridge*-t1.mp4."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-lbp-matte-go",
@@ -33052,6 +33061,36 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T20:09:42+00:00"
+  },
+  {
+   "id": "t-ttebridge-qa",
+   "title": "Triple-Threat raw bridges: pass to matting?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Card c-gracekftte1 has four raw bridge clips with frame strips (claude/studio/tte-bridge-strips/). Bridges 1, 2 and 4 read as planned. Bridge 3 (B to C) drifts: the arms move around and the curtsy does not settle on the tte-C pose. Tap one answer. Nothing else is spent until you say so.",
+   "choices": [
+    "Pass all four; wait for the matting GO (Recommended)",
+    "Redo bridge 3 once, about $0.07",
+    "Hold the move"
+   ],
+   "leads": [
+    "Card c-gracekftte1 waits. The matting step (Bria, $0.05 a second) starts only when you give the GO.",
+    "One more pass of bridge 3 with the same settings, about $0.07; you review it before anything else.",
+    "The raw clips stay in the repo and the move stops here."
+   ],
+   "blocks": [
+    "c-gracekftte1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-gracekftte1 after the four bridges ran ($0.2944 spent)."
+    }
+   ]
   }
  ],
  "sessions": [

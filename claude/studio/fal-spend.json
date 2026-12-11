@@ -3609,6 +3609,38 @@
    "what": "Bria still cut-outs x2 (bgt-B, bgt-Bopen), 2 x 0.018 = 0.036 list",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 2
+  },
+  {
+   "at": "2026-12-11T20:10Z",
+   "move": "tte",
+   "usd": 0.07,
+   "what": "Triple-Threat bridge 1 (gpf-idle to tte-A), 0.92 s at 768P, one pass",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:10Z",
+   "move": "tte",
+   "usd": 0.07,
+   "what": "Triple-Threat bridge 2 (tte-A to tte-B), 0.92 s at 768P, one pass",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:10Z",
+   "move": "tte",
+   "usd": 0.07,
+   "what": "Triple-Threat bridge 3 (tte-B to tte-C), 0.92 s at 768P, one pass",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:10Z",
+   "move": "tte",
+   "usd": 0.07,
+   "what": "Triple-Threat bridge 4 (tte-C to gpf-idle), 0.92 s at 768P, one pass",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
