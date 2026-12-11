@@ -20247,7 +20247,7 @@
       "theme": "Battle Animations",
       "night": false,
       "title": "Star Baker: beat sheets, then the polish loop",
-      "next": "Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores).",
+      "next": "Sheet-Pan Bribe is wired (kfspb3) and waits on t-spbbridge-play (Tom watches the recording and signs off or notes a change; a change is free: trim, anchor, speed, pad). The other four Star Baker moves still wait on keyframes (t-keyframes-tom). Pastry-Torch Creme Brulee: keyframes are in and two bridges (sb-idle to ptb-A, ptb-A to ptb-B) are quoted at $0.15, at most $0.26, waiting on t-ptbbridge-go; same steps from claude/studio/ptb-bridges.json, raw MP4s to art/raw/clips/ptb-bridge<n>-*-t1.mp4, no matte before Tom has looked; the returns are those files played backward and the flame goes on the ptb-B nozzle tip at 1.0 to 3.1 s. Update (kfptb2): the two Pastry-Torch bridges were run once each ($0.15 booked, raw MP4s in art/raw/clips/ptb-bridge<n>-*-t1.mp4); the next step is Tom's decision on t-ptbbridge-look, then a Bria matte of both (about $0.26). Bridge 2 retry t2 made (kfpdw3), waits on Tom's QA through t-pdwbridge-look; no matte until he approves. Update (pdwbake1): Proofing-Drawer Warmth is mattened (Bria, $0.26), baked, wired and tested; recording r1 done; Tom watches it on t-pdwwatch. Not yet done: the separate critique scoring (a different agent runs python3 tools/polish/loop.py packet and score; the builder never scores). Update (kfttsx1): Three-Tier Showstopper Cake keyframes are in and two bridges (sb-idle to tts-A, tts-A to tts-B) are quoted at $0.19, at most $0.26, waiting on t-ttsbridge-go; inputs in claude/studio/tts-bridges.json, raw MP4s to art/raw/clips/tts-bridge<n>-*-t1.mp4, no matte before Tom has looked.",
       "created": "2026-12-06",
       "changed": "2026-12-10",
       "blocks": [],
@@ -20395,6 +20395,10 @@
         {
           "d": "2026-12-10",
           "t": "Build kfptb3 (Tom 12-10 16:27: matte both, bake, wire, test and critique Pastry-Torch Creme Brulee). Bria matte of both bridges $0.26 booked (move total $0.41, under $2). Bridges trimmed to their settle frames (clip 1 frames 0 to 15, clip 2 frames 0 to 9) so the draw is 0.6 s and the brace 0.4 s. Baked tom_ptb_torchout, tom_ptb_squeeze, tom_ptb_braced (mouth pair), tom/ptb_flame (blue base on the nozzle tip, rolls out to the monster by 2.1 s); wired in data/moves/move-pastry-torch-creme-brulee.json, line added to data/lines.js. tools/movebench/pastry_torch_test.py passes; Battle Lab recorded at 951x648 in two fights, critic round 1 lowest L4 (no sharp stills, unjudgeable), L5 4, L10 4 (punch zoom 1.12 cut Tom at the right edge; the 4.8 s heal-cleanse whited out Grace): both fixed free in round 2. The test machine lost 0.2 s to slow frames, so the recorder flags both captures not real time. Not re-scored by a critic."
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Tom (16:44, in chat): approved repo access for the Three-Tier Showstopper Cake keyframes and bridges; asked for prep against sb-idle, then a price for two one-pass H3 Max bridges with no spend. Build kfttsx1: four pictures prepped and pushed, bridges quoted ($0.19, at most $0.26), new Tom card t-ttsbridge-go. Nothing spent; Bria held until both bridges pass visual QA."
         }
       ],
       "prompt": {
@@ -27691,6 +27695,29 @@
           "t": "Made by the pdwbake1 session: Tom asked for a phone-size clip of the wired move for final QA. Recording r1 is in tools/shots/polish/proofing_drawer_warmth/r1/."
         }
       ]
+    },
+    {
+      "id": "t-ttsbridge-go",
+      "title": "Three-Tier Cake: spend up to $0.26 on two bridges?",
+      "theme": "Battle Animations",
+      "lane": "tom",
+      "col": "up",
+      "ask": "decide",
+      "thread": "anim-tom-3",
+      "next": "Three-Tier Showstopper Cake keyframes are in and checked (feet row 1101 like sb-idle, mouth-only composite on tts-A). Claude prepared two H3 Max bridge videos (768P, first and last frame locked, one try each): sb-idle to tts-A (on screen 2.2 to 3.2 s, both arms swing wide open to waist height with palms turning upward, torso upright) and tts-A to tts-B (7.4 to 8.8 s, upper body hinges into a bow, near arm sweeps across the waist to the chest, far arm sweeps out to the side, eyelids close into a full grin). The return (8.8 to 10.0 s) is those two files played backward at 2x, so it costs nothing; the cake slice picture flies to each family member, drawn by the game. Price: $0.19 at the lengths asked, at most $0.26. This move's bridges have cost $0.00 so far. Plan, prompts and exact inputs: claude/studio/tts-bridges-plan.md. Nothing is spent until you tap Go. No Bria matte is run until both raw videos pass visual QA. Claude's card c-polishloop7 (Star Baker) waits on this tap.",
+      "choices": [
+        "Go: spend up to $0.26 (Recommended)",
+        "Change it: my note says how"
+      ],
+      "leads": [
+        "Claude makes the two bridges once each, books the real cost, saves the raw videos and checks the frames. It stops there; no matte until both pass QA.",
+        "Nothing is spent. Write what to change (a different prompt, a different length) in the note; Claude rewrites the plan before anything is paid."
+      ],
+      "blocks": [
+        "c-polishloop7"
+      ],
+      "created": "2026-12-10",
+      "changed": "2026-12-10"
     }
   ],
   "sessions": [

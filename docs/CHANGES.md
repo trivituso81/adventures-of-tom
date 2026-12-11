@@ -44,6 +44,14 @@ Cards c-polishloop7 and t-pdwbridge-look (held). Tom (12-10 16:23): bridge 1 pas
 - Cost $0.0733, booked $0.07; Proofing-Drawer Warmth total $0.22 (under the $0.26 cap and the $2 alert).
 - Looked at all 22 frames: feet row 1164 to 1165 and x-center 385 throughout. The pull-back stays at waist height, no apron pocket seen, torso rises into the clasp by about 0.5 s. Still present: the arm without the wristwatch swings out to the side around 0.25 to 0.35 s (upper body width 320 px at frame 1, 375 at frame 7, 242 at the end). Not matted.
 
+## kfttsx1 (2026-12-10): Three-Tier Showstopper Cake keyframes prepared, two bridges priced (nothing spent)
+
+Card c-polishloop7; new Tom card t-ttsbridge-go. Tom (12-10 16:44): approved repo access, asked for the four pictures in `art/raw/keyframes/star-baker/`, prepped against sb-idle, and the two bridges priced without spending. No game file changed; the full test was not needed.
+
+- Keyframes: `tts-A`, `tts-B`, `tts-Aopen`, `tts-prop-slice`. The zip held JPEGs and no sb-idle; only the prepped PNGs are kept. Resized to 720 x 1280, border grey snapped to exactly #808080 by `tools/polish/tts_prep.py` (reproduces the four files byte for byte).
+- Alignment to sb-idle: tts-A and tts-B were each 1 px low (feet row 1102) and moved 1 px up to 1101; feet x-center 361.0 and 361.5 against 361.0 (limit 6 px). `tts-Aopen` is tts-A with only the mouth and jaw pasted on (x 270 to 421, y 484 to 599, 9,970 px); the other 911,630 pixels are identical. `piccheck` PASS on all three. No broken pose. Record: `claude/studio/tts-keyframes-prep.md`.
+- Planned, not run: `claude/studio/tts-bridges.json` and `tts-bridges-plan.md`: two H3 Max 768P bridges (sb-idle to tts-A for 2.2 to 3.2 s, tts-A to tts-B for 7.4 to 8.8 s); the return 8.8 to 10.0 s is bridge 2 then bridge 1 played backward at 2x (free). One call of mine: the watch is on the far arm in the pictures, so bridge 2's prompt says so. Price $0.19, at most $0.26. Spend so far $0.00. Tom decides on t-ttsbridge-go. Bria is held until both raw bridges pass visual QA.
+
 ## kfhdb1 (2026-12-10): Five-Hundred-Degree Boule keyframes prepared, two bridges priced (nothing spent)
 
 Card c-polishloop7; new Tom card t-hdbbridge-go. Tom (12-10 16:35): approved repo access, asked for the four pictures in `art/raw/keyframes/star-baker/`, prepped against sb-idle, and the two bridges priced without spending. No game file changed; the full test was not needed.
