@@ -27880,7 +27880,7 @@
    "id": "c-bgtkf2",
    "tag": "bgtkf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Glue Trap (bgt) bridges and wiring",
@@ -27888,7 +27888,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Bridge 2 retry t3 made (build bgtkf2c). Waits on t-bgtbridge3look. On All good: Bria matte of bridge 1 t1, bridge 2 t3 and bridge 3 t1 (about $0.21 at the live list price), then bake and wire per the plan.",
+   "next": "Shipped (bgtkf2). Open item: Ivy take of the line, on c-bgtvoice (backlog). Tom signs off on t-bgtsignoff.",
    "prompt": {
     "what": "Takes Grace's Bedazzle-Gun Glue Trap (bgt, Skill 4) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -27926,9 +27926,14 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as bgtkf2c: Grace's Glue Trap bridge 2 retried a second time, prompt only, $0.112, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as bgtkf2: Glue Trap matted (Bria $0.2443), baked and wired, 7.0 s, recorded at 951x648 (7.02 s on screen). Ledger $0.7576."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-bgtsignoff",
+   "done": "2026-12-11"
   },
   {
    "id": "t-fal-topup-rosecozy",
@@ -30205,7 +30210,7 @@
    "title": "Glue Trap: watch the bridge 2 retry t3",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Watch art/raw/clips/bgt-bridge2-A-B-t3.mp4 (sent in chat; sheet claude/studio/bgt-bridge2-t3-strip.jpg). Bridges 1 and 3 are your PASS. Look at: the pink rope is gone; is the faint grey puff at the nozzle (about 0.5 s) acceptable after matting; is the sideways arc wide enough; the wink near 1.25 s. If it is good, Claude's card c-bgtkf2 mattes the three bridges (about $0.21 at the live list price).",
@@ -30228,8 +30233,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-bgtkf2 after the bridge 2 retry t3 ran."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed by Tom 10:57: All good, Bria matte the 3 bridges."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: Bria matte the 3 bridges (about $0.21) (Recommended)",
+   "note": "Tom 10:57: All good on t-bgtbridge3look. Bridge 2 t3 passes; approved Bria background removal on the 3 passing bridges."
   },
   {
    "id": "c-jhcb2run",
@@ -32905,6 +32917,68 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bgtsignoff",
+   "title": "Glue Trap: sign off the wired move?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "next": "Open BATTLE LAB > SOLO > Grace and play Bedazzle-Gun Glue Trap (or the two 951x648 recordings in the chat). You should see Grace pull the pink glue gun from behind her back, sweep it along the floor while a wavy line of rhinestone glue spreads across to the monsters (0.7 to 2.0 s), say \"Careful! It's still wet!\" from 2.1 s with the mouth opening, put the gun behind her back and stand; the glue twinkles and fades by 7.0 s. Known: the line has no recorded take yet (synth speech plays, mouth follows estimated syllables); the glue trap rules themselves are unchanged; a faint puff at the nozzle in bridge 2 was erased from the matte.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude marks the move finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by c-bgtkf2."
+    }
+   ],
+   "fyi": true
+  },
+  {
+   "id": "c-bgtvoice",
+   "tag": "bgtvoice",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Glue Trap: Ivy take of the line",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "thread": "anim-grace-1",
+   "backlog": {
+    "at": "2026-12-11",
+    "from": "up"
+   },
+   "next": "Open item, parked. The line grace|Careful! It's still wet! has no recorded take (synth speech plays, mouth follows estimated syllables). When Tom wants it: price one Ivy take, post a Tom voice card with the exact quote, run nothing paid before his tap, then merge the take and sync data/lipsync.js to it.",
+   "prompt": {
+    "what": "Get the Ivy take of Grace's Glue Trap line and sync her mouth to it.",
+    "before": [
+     "Tom taps Go on a priced voice card; nothing is paid before that."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and the voiceboard1 section. Your first push is the commit board: start c-bgtvoice. Post a Tom voice card for the line grace|Careful! It's still wet! with the exact quote; run nothing paid. After his take is merged, sync data/lipsync.js windows of grace_bgt_held to it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by bgtkf2: tracked on the backlog, no paid voice run queued."
+    }
+   ]
   }
  ],
  "sessions": [
