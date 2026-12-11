@@ -21,7 +21,7 @@ TO, SQ = 667, 417   # clip lengths in ms
 parts = [
  {'id': 'torchout', 'clip': 'tom_ptb_torchout', 'budget': 0.6, 'at': 'home', 'pad': 0, 'speed': round(TO / 1000 / 0.6, 4), 'action': 'Standing pose to A: the giant torch swings out from his side into both hands at his chest (clip 1).'},
  {'id': 'squeeze', 'clip': 'tom_ptb_squeeze', 'budget': 0.4, 'at': 'home', 'pad': 0, 'speed': round(SQ / 1000 / 0.4, 4), 'action': 'A to B: he squeezes the trigger, widens his stance and leans back (clip 2).'},
- {'id': 'talk', 'clip': 'tom_ptb_braced', 'budget': 2.1, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 1.2, 'hold': 2.1, 'toggle': 0.1, 'windows': [[0.0, 0.3], [0.65, 0.9], [0.95, 1.1]], 'skip': 0, 'trim': True}, 'action': 'B held, braced, the flame roaring (the game draws it); Just a little toasty. on the mouth swap from 1.0 s, ending closed.'},
+ {'id': 'talk', 'clip': 'tom_ptb_braced', 'budget': 2.1, 'at': 'home', 'pad': 0, 'lipsync': {'line': LINE, 'sec': 1.2, 'hold': 2.1, 'toggle': 0.1, 'windows': [[0.0, 0.1], [0.45, 0.7], [0.75, 0.9]], 'skip': 0, 'trim': True}, 'action': 'B held, braced, the flame roaring (the game draws it); Just a little toasty. on the mouth swap from 1.0 s, ending closed.'},
  {'id': 'down', 'clip': 'tom_ptb_squeeze', 'budget': 0.5, 'at': 'home', 'pad': 0, 'speed': round(SQ / 1000 / 0.5, 4), 'reverse': True, 'action': 'B to A: clip 2 played backward, the torch back upright.'},
  {'id': 'proud', 'clip': 'tom_ptb_squeeze', 'budget': 2.7, 'at': 'home', 'pad': 0, 'speed': 0.9956, 'cut': {'n': 10, 'lo': 0, 'hi': 0, 'parts': [{'from': 0, 'to': 0, 'speed': 1, 'hold': 63}]}, 'action': 'A held while the spark flies, the sugar-glass dome forms and the shine sweeps it.'},
  {'id': 'away', 'clip': 'tom_ptb_torchout', 'budget': 0.7, 'at': 'home', 'pad': 0, 'speed': round(TO / 1000 / 0.7, 4), 'reverse': True, 'action': 'A to standing: clip 1 played backward.'},
@@ -38,7 +38,7 @@ L['assembly'] = {'assembling': False, 'budget': 7.0, 'parts': parts,
     'objects': {'tom/ptb_flame': {'name': 'Torch flame jet', 'kind': 'prop', 'bg': 'alpha', 'size': {'h': 0.331, 'ar': 2.586}, 'words': 'one roaring jet of blue and orange kitchen blowtorch flame, blue at the nozzle end', 'entry': 'stage-tom-ptb_flame'}},
     'steps': [
       {'at': 0.0, 'do': 'stepout', 'px': STEP, 'in': 0.6},
-      {'at': 6.3, 'do': 'stepout', 'px': 0, 'in': 0.7},
+      {'at': 6.15, 'do': 'stepout', 'px': 0, 'in': 0.8},
       {'at': 0.6, 'do': 'sfx', 'sfx': 'charge'},
       {'at': 1.0, 'do': 'sfx', 'sfx': 'fireball'},
       {'at': 1.0, 'do': 'roll', 'asset': 'tom/ptb_flame', 'rest': REST, 'front': True, 'keys': keys},

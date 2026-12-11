@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:pastry_torch_creme_brulee",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "motion": "cast"
@@ -48,15 +48,15 @@
       "windows": [
        [
         0.0,
-        0.3
+        0.1
        ],
        [
-        0.65,
+        0.45,
+        0.7
+       ],
+       [
+        0.75,
         0.9
-       ],
-       [
-        0.95,
-        1.1
        ]
       ],
       "skip": 0,
@@ -144,10 +144,10 @@
       "in": 0.6
      },
      {
-      "at": 6.3,
+      "at": 6.15,
       "do": "stepout",
       "px": 0,
-      "in": 0.7
+      "in": 0.8
      },
      {
       "at": 0.6,
@@ -318,6 +318,12 @@
   },
   {
    "rev": 4,
+   "at": "2026-12-10T23:55:00Z",
+   "by": "claude",
+   "what": "kfptb5 r4 (free): Tom steps out 150 px, punch 1.04 about the screen centre, burst 0.9 up 22, dome behind the people at 0.85, mouth windows; kfptb3 r2 (free): flame tapers off 2.4 to 2.7 s, dome tint #f2a33a to #b8651a (it showed as a white disc); kfptb3 r1 critic fixes (free): punch zoom 1.12 to 1.08 (cut Tom off the right edge), the 4.8 s heal-cleanse removed (whited out Grace); kfptb3: assembly built from Tom's keyframe bridges ptb1 and ptb2 (torch out 16 pictures, squeeze 10, braced 2 with the mouth swap; the returns play them backward; the flame is a roll on the nozzle)"
+  },
+  {
+   "rev": 5,
    "at": "2026-12-10T23:55:00Z",
    "by": "claude",
    "what": "kfptb5 r4 (free): Tom steps out 150 px, punch 1.04 about the screen centre, burst 0.9 up 22, dome behind the people at 0.85, mouth windows; kfptb3 r2 (free): flame tapers off 2.4 to 2.7 s, dome tint #f2a33a to #b8651a (it showed as a white disc); kfptb3 r1 critic fixes (free): punch zoom 1.12 to 1.08 (cut Tom off the right edge), the 4.8 s heal-cleanse removed (whited out Grace); kfptb3: assembly built from Tom's keyframe bridges ptb1 and ptb2 (torch out 16 pictures, squeeze 10, braced 2 with the mouth swap; the returns play them backward; the flame is a roll on the nozzle)"

@@ -1,3 +1,6 @@
+## kfptb6 (2026-12-10): Pastry-Torch Creme Brulee round 5, two timing fixes (free)
+
+Card c-polishloop7. Tom (12-10 17:14): "fix the two small ones ($0.00 spend ...)". In `tools/polish/ptb_wire.py`: the mouth open windows moved about 0.2 s earlier ([0, .1], [.45, .7], [.75, .9]) so the mouth is closed by 2.2 s; Tom's step back starts at 6.15 s over 0.8 s (was 6.3 s over 0.7 s), so he is in his spot by 6.95 s. Keyframes, mattes and art/vfx/shield-ward.webp untouched. Idle check: Tom's battle idle in the game is `data/clips/tom-idle.js` (navy NES shirt, grey jeans); sb-idle.png (apron) is only the first picture of the Star Baker clips and is not wired as his idle, so the apron to shirt switch after the move is the Battle Lab idle, not a fault of the clips. Recorded at 951 x 648 in real time (round 5 recording r5), stills at 2.2 s, 5.0 s and 6.97 s. Not scored by a critic (four rounds are used).
 ## kfspb5 (2026-12-10): Sheet-Pan Bribe rebuilt from the split bridges 2a and 2b (matte $0.26)
 
 Card c-polishloop7; Tom cards t-spb2bridge-look (done) and t-spbbridge-play (rewritten). Tom (12-10 17:05): matte 2a and 2b, repair the shut eyes, trim 2a's tail and the bun prop's puddles, trim 2b, hand off the bun and pan to game props, keep 5.0 s and the line.
