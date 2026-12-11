@@ -22310,7 +22310,7 @@
    "id": "c-tomanswers1",
    "tag": "tomanswers1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom's counters: replace the code-ball placeholders",
@@ -22326,6 +22326,10 @@
     {
      "d": "2026-12-10",
      "t": "Shipped build tomanswers1: Unpaused, Million-Miler answer, Sugar Kick, Suite Door beat 4 staged and filmed at 951 x 648; Caramelized Crust shards and Sparklers starburst staged with two new Art Library entries (draw nothing until approved). Limits 4 and 5 of c-pausehold1 fixed. Nothing paid."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as tomanswers1: Tom's counters, answers, splash and shards are staged from the move files, no more code ball or give video"
     }
    ],
    "prompt": {
@@ -22338,7 +22342,8 @@
     "text": "Card c-tomanswers1. Read CLAUDE.md, claude/animation-studio.md, claude/studio/polish-loop.md, docs/MOVE_FILES.md. Your first push is the commit board: start c-tomanswers1. Tom's off-turn moments still play the engine fallback (old tom_give video, the code-drawn ball pushed as B3P.fx kind proj in engine/b3-play.js when b3gBeat(b) is not true, an ANSWER pill). Stage the six moments from their move files: (1) Million-Miler Status step-in answer, reuse Tom's Reserve Card Flex shoo, trimmed tight, existing gold or purple Frequent Flier burst, beat sheet marked reuse; (2) Unpaused, the counter of Hold On, It's Paused (winged_shell), limit 5 of c-pausehold1, through b3gAnswer, reuse tom_ho_in, tom_ho_slam, tom_ho_out, Frame B mouths, tom/pausedsign and the painted razzle-arc; (3) Sugar Kick, assembly.later of move-sheet-pan-bribe.json, painted heal-cleanse tinted gold; (4) Caramelized Crust shards, one Art Library entry, stage object on flat #808080, burst from the broken shield to a random target monster with motion, scale and rotation; (5) Sparklers splash, one Art Library entry, golden birthday sparkler starburst, no sizzle-wave; (6) Suite Door beat 4 and a smooth chain into item 1. Draw no code shapes and no painted poses; pay for nothing. Look at the frames of each moment in a Battle Lab fight at 951 x 648. Add a test that fails if any Tom react beat plays the code ball or tom_give. Write the result and the two Tom cards (watch the six moments; link the two new Art Library entries) in the same push. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "anim-tom-2",
-   "after": "t-tomanswers-watch"
+   "after": "t-tomanswers-watch",
+   "done": "2026-12-10"
   },
   {
    "id": "c-dmgnum1",
@@ -26800,8 +26805,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "2bd2b46473a0465c5e717426dbaa4c5b00978755",
- "synced_at": "2026-12-11T04:24:08+00:00",
+ "synced": "3e231970bfbea0f8ef548ae48642b9b7d918d4d0",
+ "synced_at": "2026-12-11T04:26:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
