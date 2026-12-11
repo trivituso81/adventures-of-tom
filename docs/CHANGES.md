@@ -1,3 +1,7 @@
+## gracekf1y (2026-12-10): fixed the spend ledger that gracekf1x shipped with merge markers in it
+
+`claude/studio/fal-spend.json` was committed in gracekf1x with unresolved merge markers from a stash pop, so `spend.py` could not read it. Resolved by keeping every row from both sides (the two rows another session added and the three bbu bridge rows: $0.07, $0.07, $0.13). The ledger parses again and reports the move at $0.27. Nothing was spent.
+
 ## board-bbcar1 (2026-12-10): Tom's Gemini picture installed as job 23 (Tom seated in the car), clips and cut-out quoted, nothing spent
 
 Tom (21:04): job 23's fal picture replaced by his Gemini PNG, resized to 1264 x 848 on exact #FF00FF and checked against studio-clip-car-openb.png (car box within 5 px, head below the roofline). Jobs 21 and 22 pass as made. Board card t-polish5-fix updated with the quote for the four rev 2 clips and the mic cut-out. No fal spend, no game file changed.
