@@ -1,0 +1,210 @@
+{
+ "move": "bedazzle_gun_glue_trap",
+ "name": "Bedazzle-Gun Glue Trap",
+ "who": "grace",
+ "slot": "s4",
+ "seconds": 7.0,
+ "note": "Written by bgtpolish1 (card c-bgtpolish1) from the wired move (build bgtkf2) after the critic's first pass. A field hazard: no hit, a trap on the monsters' floor that lasts two rounds.",
+ "idea": "Grace sweeps a bedazzle glue gun along the floor, a line of rhinestone glue spreads out to the monsters' feet and sticks them, and she warns that it is still wet.",
+ "beat": {
+  "kind": "joke",
+  "what": "A girl crafts a line of sparkly glue across the floor and the monsters walk right into it: their feet stick, they wobble, a burst of rhinestones pops at their feet and STUCK! shows, while she cheerfully says it is still wet",
+  "setup_at": 0.7,
+  "payoff_at": 2.0,
+  "room": 0.3
+ },
+ "line": {
+  "text": "Careful! It's still wet!",
+  "whose": "draft",
+  "at": 2.1,
+  "seconds": 1.5,
+  "pose": "B: knees a little bent, leaning toward the floor, both hands on the glue gun held low with the nozzle down, head tilted down to the glue",
+  "mouth": "mouth swaps between the bgt-B and bgt-Bopen pictures on the syllables from 2.1 s to 3.6 s, ending closed",
+  "late_why": "The sweep (0.6 to 2.0 s) is the move's own action, so the line starts as she finishes it."
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.6,
+   "name": "The gun comes round",
+   "sees": "Grace stands with her hands at her sides; the pink glue gun comes up from behind her back to her chest, nozzle down.",
+   "face": "calm, eyes open, a little smile",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 0.6,
+   "to": 2.0,
+   "name": "The sweep",
+   "sees": "Both hands push the nozzle down toward her knees and swing it in one wide arc; from 0.7 s a wavy line of glue with pink, teal and silver rhinestones spreads along the floor from her slippers to the monsters' feet line, small glints sparkling along its growing edge.",
+   "face": "head tilted down, eyes on the nozzle, brows focused",
+   "body": "clip"
+  },
+  {
+   "n": 3,
+   "at": 2.0,
+   "to": 2.3,
+   "name": "They stick",
+   "sees": "At 2.0 s the glue reaches the monsters: each one's feet stick and it wobbles for about half a second, a rhinestone sparkle burst pops at their feet with a teal glow, and STUCK! shows above them.",
+   "face": "head down, a proud little smile",
+   "body": "hold"
+  },
+  {
+   "n": 4,
+   "at": 2.3,
+   "to": 3.6,
+   "name": "Careful! It's still wet!",
+   "sees": "She says the line leaning over the gun from 2.1 s; the glue line stays on the floor and glints, STUCK! stays up to 3.4 s.",
+   "face": "mouth moving with the line, ending closed, cheerful",
+   "body": "hold"
+  },
+  {
+   "n": 5,
+   "at": 3.6,
+   "to": 4.6,
+   "name": "The trap sits",
+   "sees": "She holds the pose; the glue glints with alternating pink, teal, silver and gold twinkles.",
+   "face": "proud grin, eyes on the trap",
+   "body": "hold"
+  },
+  {
+   "n": 6,
+   "at": 4.6,
+   "to": 6.0,
+   "name": "The gun goes away",
+   "sees": "The gun goes behind her back and she straightens up, arms at her sides; the twinkles go on.",
+   "face": "calm, closed smile",
+   "body": "clip"
+  },
+  {
+   "n": 7,
+   "at": 6.0,
+   "to": 7.0,
+   "name": "Clean exit",
+   "sees": "She stands; from 6.1 s the glue line fades out and is fully gone by 6.85 s.",
+   "face": "calm, closed smile",
+   "body": "hold"
+  }
+ ],
+ "things": [
+  {
+   "name": "glue line",
+   "made": "have",
+   "h": 0.5,
+   "layer": "front",
+   "key": true,
+   "from": 0.7,
+   "to": 6.85,
+   "where": "on the grass from Grace's slippers to the monsters' feet line, in front of her slippers, in plan view, wavy, with rhinestones",
+   "enters": "grows along the floor from 0.7 to 2.0 s",
+   "leaves": "fades out from 6.1 to 6.85 s"
+  },
+  {
+   "name": "glue shadow",
+   "made": "have",
+   "h": 0.5,
+   "layer": "front",
+   "from": 0.7,
+   "to": 6.85,
+   "where": "a soft dark contact shadow under the glue line so it sits on the grass",
+   "enters": "with the glue line",
+   "leaves": "with the glue line"
+  },
+  {
+   "name": "rhinestone glints and twinkles",
+   "made": "paint",
+   "h": 0.17,
+   "layer": "front",
+   "from": 0.8,
+   "to": 6.0,
+   "where": "small sparkles along the growing edge (0.8 to 2.0 s) and alternating pink, teal, silver and gold twinkles along the strand (2.6 to 6.0 s)",
+   "enters": "pop in one at a time",
+   "leaves": "fade in 0.4 s"
+  },
+  {
+   "name": "sparkle burst",
+   "made": "paint",
+   "h": 0.5,
+   "layer": "front",
+   "from": 2.0,
+   "to": 2.6,
+   "where": "at the feet of every monster",
+   "enters": "bursts at 2.0 s",
+   "leaves": "fades by 2.6 s"
+  },
+  {
+   "name": "STUCK!",
+   "made": "words",
+   "h": 0.12,
+   "layer": "front",
+   "from": 2.1,
+   "to": 3.4,
+   "where": "over the monsters, clear of the turn bar",
+   "enters": "pops at 2.1 s",
+   "leaves": "fades by 3.4 s"
+  }
+ ],
+ "polish": [
+  {
+   "at": 2.0,
+   "do": "shake",
+   "why": "a short jolt as the glue lands on the monsters"
+  },
+  {
+   "at": 2.0,
+   "do": "paint",
+   "why": "a rhinestone sparkle burst at the monsters' feet"
+  }
+ ],
+ "paid": [],
+ "status": "draft",
+ "later": [
+  {
+   "name": "A monster steps in the glue",
+   "when": "A monster that acts while the glue lies on the floor (2 rounds) takes a light Sizzle and Razzle hit and waits 20% longer after its move (the game's glue_trap hazard).",
+   "status": "glue_trap",
+   "seconds": 1.5,
+   "beats": [
+    {
+     "n": 1,
+     "at": 0,
+     "to": 0.5,
+     "name": "Feet stick",
+     "sees": "As the monster starts its move its feet stick in the glue line: it wobbles in place and a few rhinestones twinkle at its feet.",
+     "body": "game"
+    },
+    {
+     "n": 2,
+     "at": 0.5,
+     "to": 1.0,
+     "name": "STUCK!",
+     "sees": "The light hit number pops over the monster with STUCK!, a pink glow on its feet.",
+     "body": "game"
+    },
+    {
+     "n": 3,
+     "at": 1.0,
+     "to": 1.5,
+     "name": "It waits",
+     "sees": "The monster settles, slower, and the glue keeps glinting under it.",
+     "body": "game"
+    }
+   ],
+   "things": [
+    {
+     "name": "glue line",
+     "made": "have",
+     "h": 0.5,
+     "layer": "front",
+     "from": 0,
+     "to": 1.5,
+     "where": "as the move left it, on the monsters' floor",
+     "enters": "already there",
+     "leaves": "stays for the rest of the 2 rounds"
+    }
+   ],
+   "polish": []
+  }
+ ]
+}

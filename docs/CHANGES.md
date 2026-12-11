@@ -1,3 +1,6 @@
+## bgtpolish1 (2026-12-11): Grace's Glue Trap gets a longer strand, a ground shadow, a landing beat and a clean fade
+
+Tom (12:27): polish the Bedazzle-Gun Glue Trap with no clip change and no fal spend. Stage only (tools/polish/bgt_wire.py, move file rev 5): the glue strand is scaled to run from Grace's slippers to the monsters' feet line, a new soft ground shadow prop (grace/bgt_shadow) sits under it, edge glints along the growing strand, a landing at 2.0 s (wobble of every monster, sparkle burst at their feet, teal glow, short shake, STUCK! over them kept clear of the turn bar), twinkles along the strand from 2.6 to 6.0 s, and a fade from 6.1 to 6.85 s. Beat sheet claude/studio/beats/bedazzle_gun_glue_trap.json. Fresh critic, round 5: lowest 2 (L4, a mouth the frame crops show moving), bar 7; stop-loss on L5, L9, L10, L11, L12. Fal spend $0.00.
 ## ddlines1 (2026-12-11): Deedee's move lines changed to Tom's four new lines
 
 Card c-ddlines1. Tom (12:39): "change lines to: rn: Basic - just a little pinch! skill 4 - bundle up! capstone: I love you to the moon and back! neat: capstone: Stand back, everybody! / All clean!!". Written into claude/studio/deedee-keyframe-brief.md (each move section and the lines table):

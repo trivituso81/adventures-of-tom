@@ -33014,7 +33014,7 @@
    "col": "up",
    "ask": "animations",
    "thread": "anim-grace-1",
-   "next": "Open BATTLE LAB > SOLO > Grace and play Bedazzle-Gun Glue Trap (or the two 951x648 recordings in the chat). You should see Grace pull the pink glue gun from behind her back, sweep it along the floor while a wavy line of rhinestone glue spreads across to the monsters (0.7 to 2.0 s), say \"Careful! It's still wet!\" from 2.1 s with the mouth opening, put the gun behind her back and stand; the glue twinkles and fades by 7.0 s. Known: the line has no recorded take yet (synth speech plays, mouth follows estimated syllables); the glue trap rules themselves are unchanged; a faint puff at the nozzle in bridge 2 was erased from the matte.",
+   "next": "Glue Trap polish build bgtpolish1 is in (no fal spend). Open BATTLE LAB > SOLO > Grace and play Bedazzle-Gun Glue Trap: the rhinestone strand now runs from Grace's slippers to the monsters' feet with a ground shadow, at 2.0 s the monsters wobble with a burst and STUCK!, twinkles along the strand from 2.6 s, fade out 6.1 to 6.85 s. Critic round 5 (fresh agent, beat sheet attached): STOP, lowest 2, bar 7. L1 5, L2 5, L3 5, L4 2, L5 4, L6 5, L7 6, L8 4, L9 4, L10 5, L11 6, L12 5, L13 3. The critic still flags: little body motion from Grace, no mouth movement readable at size (frame crops show the mouth does open and close, so L4 is likely a misread, not overruled), burst and shake small. Two rounds without gain on L5, L9, L10, L11, L12, so no third automatic try; what is left needs a new clip or picture (a priced card) or your eye.",
    "choices": [
     "All good: finish and lock it (Recommended)",
     "Something is wrong: my note says what"
@@ -33030,9 +33030,14 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-bgtkf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12:27) rejected the sign-off on bgtkf2 and asked for a $0.00 Canvas polish; built as bgtpolish1 by c-bgtpolish1. Critic round 5 (fresh agent, beat sheet attached): STOP, lowest 2, bar 7. L1 5, L2 5, L3 5, L4 2, L5 4, L6 5, L7 6, L8 4, L9 4, L10 5, L11 6, L12 5, L13 3."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "after": null
   },
   {
    "id": "c-bgtvoice",
@@ -33615,6 +33620,66 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-assemblyfix1",
+   "tag": "assemblyfix1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "thread": "std-shared",
+   "title": "Fix: assembly_test stale (Just One Lick hit steps)",
+   "next": "Point the test's Just One Lick check at the hit steps of move:lamb_tuck_ankle_tackle as the move file now has them (rev 13 has no step ids 'whack.hit'). Tools only, no game change.",
+   "after": "nothing for Tom: end",
+   "auto": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made after Tom asked for a full smoke check on clean main (7702ae69): assembly_test (the hits are the two whack marks) fails with KeyError 'whack.hit'. JOL is move:lamb_tuck_ankle_tackle (data/moves/move-lamb-tuck-ankle-tackle.json, rev 13), rebuilt by rosekf4c without those named step ids, so the test is stale. Not caused by bgtkf2."
+    }
+   ],
+   "prompt": {
+    "what": "Makes tools/movebench/assembly_test.py pass again by pointing its Just One Lick check at the move's current hit steps.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium (one test-file edit)",
+    "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder. Read card c-assemblyfix1 in data/board.json. Your first push is the commit board: start c-assemblyfix1.\n\nRun python3 -I tools/movebench/assembly_test.py. The check 'Just One Lick: the hits are the two whack marks' fails with KeyError 'whack.hit'. In the test, JOL = 'move:lamb_tuck_ankle_tackle', whose file data/moves/move-lamb-tuck-ankle-tackle.json (rev 13) was rebuilt by build rosekf4c and its stage steps no longer carry the ids 'whack.hit' and the like. The game is right and the test is stale. Open the move file, find the steps that are now the two hit marks (the contact steps of its stage), and change the test to read those from the file by what they are (the steps with a contact or hit mark), not by a name that can change again. Touch no clip and no move file, and spend no fal credits. Run the test until it prints no FAIL.\n\nThis push touches only tools/, so run only the tests of what you touched plus python3 tools/board_check.py (Battle Guide rule: the full smoke is skipped for tools-only pushes under tools/movebench). Write the build heading in docs/CHANGES.md first, then python3 tools/ship.py assemblyfix1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-bgtpolish1",
+   "tag": "bgtpolish1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Glue Trap polish: reach, shadow, landing, fade",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Shipped (bgtpolish1). Critic round 5 (fresh agent, beat sheet attached): STOP, lowest 2, bar 7. L1 5, L2 5, L3 5, L4 2, L5 4, L6 5, L7 6, L8 4, L9 4, L10 5, L11 6, L12 5, L13 3.",
+   "after": "t-bgtsignoff",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom 12:27: polish bgt without touching clips or spending fal. Done in the game's stage only. Critic round 5 (fresh agent, beat sheet attached): STOP, lowest 2, bar 7. L1 5, L2 5, L3 5, L4 2, L5 4, L6 5, L7 6, L8 4, L9 4, L10 5, L11 6, L12 5, L13 3."
+    }
+   ],
+   "prompt": {
+    "what": "Polishes Grace's Glue Trap in the game's stage (no clips, no fal).",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Done in the same session as c-bgtkf2; see docs/CHANGES.md bgtpolish1."
+   },
+   "done": "2026-12-11"
   }
  ],
  "sessions": [
