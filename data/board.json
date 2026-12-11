@@ -23061,6 +23061,29 @@
    ],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-kfhdb4",
+   "tag": "kfhdb4",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Boule golden crust is a hollow translucent dome and the pot fades in place (free, no fal spend)",
+   "next": "Done: Boule golden crust is a hollow translucent dome and the pot fades in place (free, no fal spend)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as kfhdb4. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27073,8 +27096,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "98ad78afba993ebb6500f633d2b86b39c33a0287",
- "synced_at": "2026-12-11T01:38:53+00:00",
+ "synced": "b323019c4f55f2a1db0373153e1f7102c944b7e5",
+ "synced_at": "2026-12-11T01:43:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
