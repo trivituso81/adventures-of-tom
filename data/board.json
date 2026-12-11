@@ -28665,8 +28665,7 @@
    "id": "c-jhckf2",
    "tag": "jhckf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel bridges and wiring",
@@ -28674,7 +28673,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-jhcbridge-go (Tom taps Go on the $0.2208 quote). Then runs the three bridges once each.",
+   "next": "Tom said Go on t-jhcbridge-go. Running the three bridges once each.",
    "prompt": {
     "what": "Takes Grace's Jazz-Hands Cartwheel (jhc, Basic) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -28688,6 +28687,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhckf1. Waits on t-jhcbridge-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (12-11 10:06) said Go on t-jhcbridge-go: zip mapping, 0.986x scaling, gpf-idle naming and no redraw of jhc-C approved; line approved as written; one pass per bridge, no extra seeds, no Bria, share all 3 raw bridges first. Chat link not in context, so no session link."
     }
    ]
   },
@@ -28696,7 +28699,7 @@
    "title": "Jazz-Hands Cartwheel: spend $0.22 on 3 bridges?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet in chat (claude/studio/jhc-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/jhc-B.png, jhc-C.png, jhc-Copen.png and gpf-idle.png, the performer idle you attached) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): 3 bridges $0.0736 each = $0.2208 (worst case $0.3888 if billed on delivered length). Flag: bridges 1 and 2 are a real cartwheel; if the model breaks it Claude stops with no second seed. Nothing is spent until you tap Go. Claude's card c-jhckf2 waits on this card. Plan: claude/studio/jhc-bridges-plan.md.",
@@ -28717,8 +28720,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhckf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 10:06): \"Go on t-jhcbridge-go to run c-jhckf2 (3 bridges, $0.2208 quoted, $0.3888 max).\""
     }
-   ]
+   ],
+   "answer": "Go: 3 bridges, up to $0.39 (Recommended)",
+   "note": "Zip mapping, 0.986x scaling to 752 px, gpf-idle.png naming and no redraw of jhc-C approved. Line \"Ta-Ta, are you WATCHING?\" approved as written. 1 pass per bridge, no extra seeds, no Bria yet; share all 3 raw bridges for QA.",
+   "done": "2026-12-11"
   },
   {
    "id": "svc-art-bake",
