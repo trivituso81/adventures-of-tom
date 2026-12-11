@@ -31306,20 +31306,20 @@
    "id": "c-rosekf17",
    "tag": "rosekf17",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose lbp: prep Lamby Bop keyframes, quote the bridges",
+   "title": "Rose lbp: run the two Bop bridges once, show the clips",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Started: Tom's lbp zip (four Gemini files) arrived with repo access approved. Free prep, bridges file, work order and quote, then stop for his GO. Nothing is spent by this card.",
+   "next": "Keyframes prepped and the two bridges quoted (rosekf17a, nothing spent): lbp-A, lbp-Aopen (mouth and jaw only), lbp-B and the heart are in art/raw/keyframes/rose-lamby-lover/, claude/studio/lbp-bridges.json holds the two requests ($0.1472 list, cap $0.15, worst case $0.2592), notes claude/studio/lbp-keyframes-prep.md. Flag: the arm holding Lamby in lbp-B looks like the other arm from lbp-A's, so bridge 2 may swap hands. Waits on Tom's answer on t-lbp-bridges-go. Then: run each bridge once, show the raw clips, stop for his visual QA. No Bria, retry or voice.",
    "chat": {
     "url": "none in context",
     "opening": "\"Please process and wire Rose Lamby Lover Basic: Lamby Bop (lbp, 4.0 s) using the attached images.\""
    },
-   "after": "nothing for Tom: end",
+   "after": "t-lbp-bridges-go",
    "history": [
     {
      "d": "2026-12-11",
@@ -31328,17 +31328,26 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf17a: four Gemini files identified by eye (A, A open, B, heart), prepped on the cozy anchor (A: feet row and x, 1 px up; B: feet row only), piccheck PASS on the three Rose frames. lbp-Aopen is mouth and jaw only. claude/studio/lbp-bridges.json written, 2 bridges quoted $0.1472, nothing spent. Waits on t-lbp-bridges-go. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf17a: Rose's Lamby Bop keyframes and heart prepped, two bridges quoted at $0.1472, nothing spent"
     }
    ],
    "prompt": {
-    "what": "Prepares Rose's Lamby Bop keyframes and quotes the two paid bridges, then stops for Tom's GO.",
+    "what": "Runs Rose's two paid Lamby Bop bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
-     "Nothing to do first."
+     "Answer the card t-lbp-bridges-go on the board (open it from the link in the reply): tap GO, or one of the other two answers with a note."
     ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/rose-keyframe-brief.md and the fil prep is the precedent, tests catch mistakes)",
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lbp-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf17 in data/board.json and claude/studio/rose-keyframe-brief.md (Lamby Bop section), with claude/studio/fil-keyframes-prep.md as the precedent. Your first push is the commit board: start c-rosekf17. Prep the lbp keyframes free, write claude/studio/lbp-bridges.json, quote the two bridges and stop for Tom's GO; pay nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf17 and card t-lbp-bridges-go (Tom's answer and note) in data/board.json, claude/studio/lbp-bridges.json and claude/studio/lbp-keyframes-prep.md. Your first push is the commit board: start c-rosekf17. If Tom's answer is not GO, follow his note and stop; if it is GO, run the two bridges once each on minimax/h3-max/image-to-video with the settings and prompts of lbp-bridges.json (768P, seed 1, prompt expansion disabled, first and last frame locked, 0.92 s each, no retry and no second seed), with the cap on his card. Upload each first and last picture with the fal upload tool and verify it. Log each with python3 tools/polish/spend.py add pocket_pretzel_and_pat 0.0736 \"bridge lbpN\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/lbp-bridge1-stand-A-t1.mp4 and lbp-bridge2-A-B-t1.mp4. Extract every frame, check the first and last against the locked pictures, make a strip of each, and describe what the frames show (closed eyes, which hand holds the lamb in each frame of bridge 2 and whether it swaps, where the lamb comes from in bridge 1, the feet sliding). Verdict only after looking. Do not run Bria. Write claude/studio/lbp-bridges-run1.md, update lbp-bridges.json and the ledger row in claude/animation-studio.md, create the Tom card t-lbp-bridges-qa (ask animations, visual QA of the two raw clips) and set it as this card's after, then ship with python3 tools/ship.py rosekf17. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "c-gspkf1",
@@ -31616,6 +31625,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lbp-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Lamby Bop: spend $0.1472 on two bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf17"
+   ],
+   "next": "Your four lbp pictures are prepped and pass the checks: Rose standing with Lamby at her belly (closed mouth and shouting mouth), Rose in the bop lunge swinging Lamby by a hind leg, and the heart. Two paid bridges (standing to A for 0.0 to 0.5 s, A to B for 1.8 to 2.1 s) on fal H3 Max 768P cost $0.1472 before the Bria matte (worst case about $0.26); nothing is spent until you answer. The other two bridges are the same clips played backward, free. Check first: I matched the four zip files to names by sight (your mapping used other file names); say so in a note if one is wrong. One thing for your eye, nothing redrawn: in lbp-A the arm hugging Lamby looks like the other arm from the one swinging him in lbp-B, so bridge 2 may show Lamby changing hands. GO runs it as is; the second answer has Claude wait so you can remake lbp-B. Tap one answer. This unblocks c-rosekf17.",
+   "choices": [
+    "GO: spend up to $0.15 on the two bridges (Recommended)",
+    "Remake lbp-B first so the same arm holds Lamby: spend nothing yet",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Send the new lbp-B in the chat and Claude preps it the same way, then asks again.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf17a (card c-rosekf17)."
+    }
+   ]
   }
  ],
  "sessions": [

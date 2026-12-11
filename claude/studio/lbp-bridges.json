@@ -1,0 +1,153 @@
+{
+ "move": "pocket_pretzel_and_pat",
+ "move_code": "lbp",
+ "name": "Lamby Bop",
+ "who": "rose",
+ "vibe": "lamby_lover",
+ "slot": "basic",
+ "length_s": 4.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED 12-11 (rosekf17). Nothing sent to fal, nothing spent. Waits on Tom's GO (t-lbp-bridges-go).",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words (hands named by distance from the camera); zero emotion words; positive wording only, no negations; script-checked (prompt_check on each bridge)",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 2,
+  "total_usd": 0.1472,
+  "basis": "fal estimate_cost, 2 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts). Same figure as every earlier bridge in the ledger.",
+  "bria_matte_not_included": "~$0.13 per passed bridge later, quoted separately after Tom's QA (the $0.1472 is before Bria matting)",
+  "suggested_cap_usd": 0.15,
+  "worst_case_usd": 0.2592,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 2); earlier bridges delivered 0.917 s with no overrun",
+  "log_each_with": "python3 tools/polish/spend.py add pocket_pretzel_and_pat 0.0736 \"bridge lbpN\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "ledger_trap": "claude/studio/fal-spend.json ids are game move ids; this move is pocket_pretzel_and_pat (Lamby Bop), $0.00 so far."
+ },
+ "spent_usd": 0.0,
+ "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+ "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, feet x-centre 356.5. Tom's attached copy is byte-identical to the repo file. The brief's per-Vibe table still says the candy anchor for Lamby Lover; Tom's work order wins (same as bst and fil).",
+ "keyframes": {
+  "lbp-A": "standing, feet together; Lamby (faded grey-beige plush) hugged against her belly by the hand nearer the camera, his face toward the viewer; the other hand hangs open at her side; closed smile",
+  "lbp-Aopen": "lbp-A with the mouth open and happy for the line (mouth-and-jaw-only composite; every other pixel identical to lbp-A; her beauty mark moves 2 px right and 5 px down with the jaw and is taken from the open picture, one mark in the composite)",
+  "lbp-B": "the bop: leaning forward in a lunge, front knee bent, back heel lifted; one arm straight out ahead at chest height holding Lamby by a hind leg, his body flopped forward; the other arm out behind with an open palm; closed smile, eyes wide"
+ },
+ "held_states_and_dialog": {
+  "lines": [
+   {
+    "line": "Lamby bop!",
+    "key": "lamby_bop",
+    "start_s": 0.6,
+    "len_s": 0.8,
+    "status": "Rose's own line, already in data/lines.js (lamby_bop). No voice generated or baked by this card."
+   }
+  ],
+  "mouth": "alternate lbp-A and lbp-Aopen while the line plays (0.6 s for 0.8 s), ending closed"
+ },
+ "props": {
+  "heart": "art/raw/keyframes/rose-lamby-lover/lbp-prop-heart.png (one small plump glossy pink heart, soft white highlight, whole, centred on #808080; 257 x 223 px, bbox 231,529 to 488,751)",
+  "lamby": "none: Lamby is never separate from her hand"
+ },
+ "bridges": [
+  {
+   "name": "lbp1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "speed_scale": 1.84,
+   "first": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/lbp-A.png",
+   "out": "art/raw/clips/lbp-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back. Then the hand nearer the camera brings a small faded grey-beige plush toy lamb with floppy ears out from behind her back and holds it against her belly with the lamb's face toward the camera, while the hand farther from the camera hangs open at her side. Her lips stay closed and curve upward at the ends. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back. Then the hand nearer the camera brings a small faded grey-beige plush toy lamb with floppy ears out from behind her back and holds it against her belly with the lamb's face toward the camera, while the hand farther from the camera hangs open at her side. Her lips stay closed and curve upward at the ends. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lbp-A.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 151
+   },
+   "plays": "Lamby comes out from behind her back to her belly (0.0 to 0.5 s). Held lbp-A, with lbp-Aopen swapped in for the line (0.6 s for 0.8 s), 0.5 to 1.8 s. FREE: the same clip played backward is 3.5 to 4.0 s (Lamby goes behind her back, the hands come together at her waist)."
+  },
+  {
+   "name": "lbp2-A-B",
+   "paid": true,
+   "window_s": [
+    1.8,
+    2.1
+   ],
+   "speed_scale": 3.07,
+   "first": "art/raw/keyframes/rose-lamby-lover/lbp-A.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/lbp-B.png",
+   "out": "art/raw/clips/lbp-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She stands holding a small faded grey-beige plush toy lamb against her belly with the hand nearer the camera, the lamb's face toward the camera, while the other hand hangs open at her side. Her torso leans forward and one foot steps ahead into a lunge with the front knee bent, while the back foot stays planted with its heel lifted. The arm holding the lamb swings forward and up until it is straight out in front of her at chest height, the hand gripping one of the lamb's hind legs so the lamb hangs from it with its body flopped forward. The other arm swings out behind her with an open palm. Her lips stay closed and curve upward at the ends. Her eyes stay wide open and look ahead. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She stands holding a small faded grey-beige plush toy lamb against her belly with the hand nearer the camera, the lamb's face toward the camera, while the other hand hangs open at her side. Her torso leans forward and one foot steps ahead into a lunge with the front knee bent, while the back foot stays planted with its heel lifted. The arm holding the lamb swings forward and up until it is straight out in front of her at chest height, the hand gripping one of the lamb's hind legs so the lamb hangs from it with its body flopped forward. The other arm swings out behind her with an open palm. Her lips stay closed and curve upward at the ends. Her eyes stay wide open and look ahead. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lbp-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lbp-B.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 190
+   },
+   "plays": "She leans in, steps into the lunge and swings Lamby forward in one bop; the bop lands at 2.1 s (1.8 to 2.1 s). Held lbp-B 2.1 to 2.7 s. FREE: the same clip played backward is 2.7 to 3.0 s (Lamby swings back to her belly); then lbp-A held 3.0 to 3.5 s.",
+   "risk": "By my reading of the pictures (see claude/studio/lbp-keyframes-prep.md, For Tom's eye) the arm holding Lamby in lbp-B is the other arm from the one holding him in lbp-A. The prompt names the lamb arm by its job (the arm holding the lamb), never by side, so the model can resolve it; the locked last picture decides."
+  }
+ ],
+ "timeline_s": [
+  [
+   "0.0-0.5",
+   "bridge 1, standing to lbp-A (paid)"
+  ],
+  [
+   "0.5-1.8",
+   "lbp-A held; lbp-Aopen for the line 0.6-1.4; the game slides Rose to the monster 1.5-1.8"
+  ],
+  [
+   "1.8-2.1",
+   "bridge 2, lbp-A to lbp-B (paid); the bop lands 2.1"
+  ],
+  [
+   "2.1-2.7",
+   "lbp-B held; the game bops the monster at 2.1, flies the heart 2.25-2.95, PAT PAT from 2.4"
+  ],
+  [
+   "2.7-3.0",
+   "bridge 2 played backward (free)"
+  ],
+  [
+   "3.0-3.5",
+   "lbp-A held; the game slides Rose home 3.1-3.5; the soft pink glow 3.0-4.0 (the 5 percent heal)"
+  ],
+  [
+   "3.5-4.0",
+   "bridge 1 played backward (free)"
+  ]
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's GO; then Tom's visual QA of the 2 raw clips",
+  "not_done": "no fal request, no Bria, no line baked or generated, no retry, no second seed without Tom"
+ }
+}
