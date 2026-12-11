@@ -8,8 +8,18 @@ import sys, subprocess, json
 import numpy as np
 from PIL import Image
 src, out = sys.argv[1], sys.argv[2]; n = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+W = int(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width','-of','csv=p=0',src],
+  capture_output=True,check=True,text=True).stdout.strip())
 raw = subprocess.run(['ffmpeg','-v','error','-i',src,'-vf',f'select=eq(n\\,{n})','-vframes','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True,check=True).stdout
-a = np.frombuffer(raw, np.uint8).reshape(1280, 720, 3).astype(np.float32)
+a = np.frombuffer(raw, np.uint8).reshape(1280, W, 3).astype(np.float32)
+crop = 0
+if W > 720:
+    # tnbbrief1: TNB's own videos are 730 wide. Cut the same number of screen columns off each side (5 and 5), never the figure:
+    # nothing is moved or scaled inside the 720 canvas; anchor x = video x - crop.
+    crop = (W - 720) // 2
+    cut = np.concatenate([a[:, :crop], a[:, crop + 720:]], axis=1)
+    assert (np.minimum(cut[..., 0], cut[..., 2]) - cut[..., 1]).min() > 150, 'the crop would cut the figure'
+    a = np.ascontiguousarray(a[:, crop:crop + 720])
 R, G, B = a[...,0], a[...,1], a[...,2]
 m = np.minimum(R, B) - G                      # magenta-ness: about 250 on the screen, below 60 on the figure
 alpha = np.clip((150.0 - m) / (150.0 - 40.0), 0, 1)
@@ -36,6 +46,6 @@ mask = np.abs(outp.astype(int) - 128).max(axis=2) > 14
 rows = np.where(mask.sum(1) > 3)[0]; top, feet = int(rows.min()), int(rows.max())
 band = mask[feet-40:feet+1]; c = np.where(band.sum(0) > 0)[0]
 cols = np.where(mask.sum(0) > 3)[0]
-print(json.dumps(dict(frame=n, top=top, feet=feet, height=feet-top+1, feet_x_center=(int(c.min())+int(c.max()))/2,
+print(json.dumps(dict(frame=n, crop=crop, top=top, feet=feet, height=feet-top+1, feet_x_center=(int(c.min())+int(c.max()))/2,
   feet_x=[int(c.min()), int(c.max())], figure_x=[int(cols.min()), int(cols.max())], figure_x_center=(int(cols.min())+int(cols.max()))/2,
   border_pixels_not_grey=int((np.abs(np.concatenate([outp[0],outp[-1],outp[:,0],outp[:,-1]]).astype(int)-128).max(axis=1)>0).sum()))))
