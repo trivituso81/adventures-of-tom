@@ -25458,7 +25458,7 @@
    "id": "c-gbfopen",
    "tag": "gbfopen",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Craft Artist: apron idle and Ivy line",
@@ -25466,7 +25466,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gbfopenb: your newest Ivy take of Do NOT smudge it! is merged into the game and the mouth follows its real audio (said from 0.85 s). Waits on t-gbfidle-look (raw idle clip) and t-gbfvoice (listen); then Bria matte (about $0.135 quoted), bake and wire as the ping-pong Craft Artist idle.",
+   "next": "Shipped as gbfopenc: Craft Artist apron idle (grace_ca_idle) is wired for Grace on the Craft Artist Vibe. Her hit, run, guard, knock-out and victory videos are still the floral outfit.",
    "prompt": {
     "what": "Tracks the two open Craft Artist items: apron idle video and the Ivy take of Do NOT smudge it.",
     "before": [
@@ -25500,9 +25500,14 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as gbfopenb: Glitter-Brush Flick says its line in Grace's Ivy voice; the mouth follows the real audio"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gbfopenc: Bria matte of the idle breath clip ($0.1167 exact) and of gca-idle-breath ($0.018), baked as one breath a 4.0 s cycle (picture 0 up to the chest peak at 26, back, rest), wired for the grace_craft Vibe through B3C_VIBE_IDLE. Idle join of the move median 0.930 (worst 0.915; was 0.876 and 0.828). Card fal total $0.2947 (ledger $0.30) of $0.50. Tom (12-11 00:56): \"Approve both t-gbfidle-look (All good: matte it for about $0.135) and t-gbfvoice (keep the merged Ivy warning take r1796978388056-c17) on card c-gbfopen, and close both Tom actions for me.\""
     }
    ],
-   "after": "t-gbfidle-look"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf5",
@@ -25678,7 +25683,7 @@
    "title": "Craft Artist idle breath: look at the raw clip",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Open the raw clip art/raw/clips/grace-craft-artist-idle-t1.mp4 (sent in chat) and the two frame sheets in claude/studio/idle-breath/. You should see Grace in the apron breathe in once with her arms floating slightly outward, feet planted, eyes open all the time, ending on the inhale picture. Known: the arms are at their widest around 1.5 s and settle a little by the last frame, so the loop is in, a small out, ping-pong back. Claude's card c-gbfopen waits on this card.",
@@ -25699,8 +25704,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by gbfopena."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 00:56): \"Approve both t-gbfidle-look (All good: matte it for about $0.135) and t-gbfvoice (keep the merged Ivy warning take r1796978388056-c17) on card c-gbfopen, and close both Tom actions for me.\""
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: matte it for about $0.135 (Recommended)",
+   "note": "Approve both ... close both Tom actions for me (chat 12-11 00:56)"
   },
   {
    "id": "t-stdanim-rose-go",
@@ -25738,7 +25750,7 @@
    "title": "Do NOT smudge it!: listen to Grace's new take",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "voice",
    "thread": "anim-grace-1",
    "voices": [
@@ -25775,8 +25787,15 @@
     {
      "d": "2026-12-11",
      "t": "gbfopenb: the voice-gen job cannot make battle lines (it only does dialogue), so no take was made by the board job. The take Tom made in the Voice Library at 00:39 was merged into the game instead; no ElevenLabs spend by Claude."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat. Tom (12-11 00:56): \"Approve both t-gbfidle-look (All good: matte it for about $0.135) and t-gbfvoice (keep the merged Ivy warning take r1796978388056-c17) on card c-gbfopen, and close both Tom actions for me.\""
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: keep it (Recommended)",
+   "note": "keep the merged Ivy warning take r1796978388056-c17 (chat 12-11 00:56)"
   },
   {
    "id": "c-voicemerge-1211",

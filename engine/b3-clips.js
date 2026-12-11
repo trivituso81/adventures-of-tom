@@ -15,7 +15,9 @@ const B3C_KEEP=4500;   // ms a clip stays wanted after it was last asked for
 function b3cOver(owner) { const O=B3C.over; return O&&typeof B3!=='undefined'&&B3.active&&B3.F===O.F?O.map[owner]||null:null; }
 // The clip id for an owner (a family member's or a monster's id) in a state, or null.
 // levelup1: `levelup` is a standard state beside victory (B3_STD_STATES, data/b3-clips.js); body:<owner>:levelup has no spec until that person's video is made, so this answers null and the level-up turn keeps the idle loop and the glow.
-function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||msStateClip(owner,state)||b3cVictoryFallback(owner,state); return id&&BCLIPS[id]?id:null; }
+// gbfopenc: the idle of a fighter whose main Vibe has its own idle loop (B3C_VIBE_IDLE, data/b3-clips.js), once that clip is defined.
+function b3cVibeIdle(owner,state) { if(state!=='idle'||typeof B3==='undefined'||!B3.active||!B3.F||typeof B3C_VIBE_IDLE==='undefined') return null; const u=B3.F.units.find(x=>x.id===owner&&x.side==='party'); const id=u&&B3C_VIBE_IDLE[u.vibe]; return id&&BCLIPS[id]?id:null; }
+function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||b3cVibeIdle(owner,state)||msStateClip(owner,state)||b3cVictoryFallback(owner,state); return id&&BCLIPS[id]?id:null; }
 // levelupswap1 (Tom 2026-12-05 23:05: "move all the current victory animations into the level up animations ... then we should just redo all the victory animations to be generic proud stances"): the nine old
 // victory videos are the levelup clips now. Until a person's new proud stance is baked (their id is in B3_VICTORY_WAITING, data/b3-clips.js) their victory state, and so the Capstone banner picture (capvictory1), shows their levelup clip.
 // The session that bakes the ninth new victory deletes this function, the list, the b3cStateCut line and the test's fallback check.
