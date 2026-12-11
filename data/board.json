@@ -22699,6 +22699,29 @@
     }
    ],
    "after": "nothing for Tom: c-polishloop5"
+  },
+  {
+   "id": "b-board-bbfix1",
+   "tag": "board-bbfix1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Game Shell",
+   "title": "Baggage Blockade round 4 logged (STOP, lowest 5) and a free fix card opened",
+   "next": "Done: Baggage Blockade round 4 logged (STOP, lowest 5) and a free fix card opened",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as board-bbfix1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -26723,8 +26746,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "e1f965c3549febb6e99b09e12900901267bb256b",
- "synced_at": "2026-12-11T04:11:51+00:00",
+ "synced": "34840110dd2c6d9c49013bf9d07ea7c8220aa587",
+ "synced_at": "2026-12-11T04:21:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
