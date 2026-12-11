@@ -1,0 +1,125 @@
+{
+ "move": "bedazzle_gun_glue_trap",
+ "move_code": "bgt",
+ "name": "Bedazzle-Gun Glue Trap",
+ "who": "grace",
+ "vibe": "craft_artist",
+ "slot": "s4",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED ONLY (bgtkf1, 12-11). Nothing run, nothing spent. Waits on Tom's Go (t-bgtbridge-go).",
+ "blockers": [],
+ "warnings": [
+  "Bridge 1: the standing anchor has empty hands, so the glue gun has to come out from behind her back. Earlier bridges (nsp 1, smb 1) had props fall in from above. If the gun falls in or pops in, or a second gun appears in any bridge, stop and report, no second seed on my own.",
+  "Bridge 3 ends on empty hands: the gun has to leave the picture behind her back. If it stays visible at her side or turns into a second prop, stop and report.",
+  "The pictures are two different faces on one pose: bgt-A is a serious closed mouth, bgt-B a proud smile. Bridge 2 therefore also changes her face; the prompt names the grin once.",
+  "Keep every matte, bridge and still at the full 720x1280 frame, never cropped to the figure (Tom 12-10 23:14)."
+ ],
+ "settings": {
+  "duration": "0.92 for bridge 1 (the model's minimum, sped to its 0.6 s window in the game, about 1.53x, parts[].speed, free); 1.4 for bridges 2 and 3 (their windows, played at 1.0x)",
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "Windows are 0.6, 1.4 and 1.4 s. fal says output can run up to about 0.7 s longer than asked."
+ },
+ "timeline": [
+  {"s": [0.0, 0.6], "part": "bridge bgt1 standing to bgt-A: gun comes out from behind her back up to chest height, nozzle down"},
+  {"s": [0.6, 2.0], "part": "bridge bgt2 bgt-A to bgt-B: gun sweeps slowly across the floor in front of her, she leans further forward"},
+  {"s": [0.7, 2.0], "part": "game draws bgt-prop-glue in floor perspective along the sweep path; it stays on screen and its rhinestones twinkle until 7.0 s"},
+  {"s": [2.0, 4.6], "part": "hold bgt-B; line 'Careful! It's still wet!' (ElevenLabs Ivy) from 2.1 s for 1.5 s (ends 3.6 s), bgt-B / bgt-Bopen swapped by the engine, glue glistens"},
+  {"s": [4.6, 6.0], "part": "bridge bgt3 bgt-B to standing: gun goes behind her back, she straightens up, arms at her sides"},
+  {"s": [6.0, 7.0], "part": "hold gca-idle; prop still twinkling"}
+ ],
+ "price": {
+  "per_bridge_usd": [0.0736, 0.112, 0.112],
+  "total_usd": 0.2976,
+  "basis": "fal estimate_cost 2026-12-11, minimax/h3-max/image-to-video, 3 requests (0.92 s, 1.4 s, 1.4 s), confidence exact, $0.08 per video second at 768P, list price before account discounts",
+  "worst_case_usd": 0.4656,
+  "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62 s = $0.1296, 2.1 s = $0.168 twice)",
+  "cheaper_option_usd": 0.2208,
+  "cheaper_option_basis": "all three at 0.92 s, bridges 2 and 3 slowed to about 0.66x in the game; not recommended, the sweep and the put-away would run at about 16 pictures a second",
+  "log_each_with": "python3 tools/polish/spend.py add bedazzle_gun_glue_trap <usd> \"bridge bgtN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Both hands do the same job in every bridge, so no hand is named left or right and no near or far hand is needed. The gun is named once per prompt (a chunky pink glue gun), then 'it'.",
+ "line": {
+  "text": "Careful! It's still wet!",
+  "voice": "ElevenLabs Ivy",
+  "from_s": 2.1,
+  "length_s": 1.5,
+  "frames": ["bgt-B", "bgt-Bopen"],
+  "note": "2.1 to 3.6 s sits inside the hold on bgt-B (2.0 to 4.6 s), clear of bridge 2 (ends 2.0 s) and bridge 3 (starts 4.6 s); the engine alternates bgt-B / bgt-Bopen while it plays and ends closed"
+ },
+ "props": {
+  "glue": {
+   "file": "art/raw/keyframes/grace-craft-artist/bgt-prop-glue.png",
+   "content": "bbox x 48 to 671, y 593 to 706 (624 x 114 px), centre 359.5, 649.5; margins left 48, right 48, top 593, bottom 573",
+   "note": "game-drawn, never in a video: a long wavy line of clear glue with pink, teal and silver rhinestones, drawn in perspective along the floor path during the sweep (0.7 to 2.0 s), then twinkling until 7.0 s. Not a figure, so the feet check does not apply."
+  }
+ },
+ "bridges": [
+  {
+   "name": "bgt1-stand-A",
+   "window_s": [0.0, 0.6],
+   "first": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+   "last": "art/raw/keyframes/grace-craft-artist/bgt-A.png",
+   "out": "art/raw/clips/bgt-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. Both hands bring a chunky pink glue gun out from behind her back and lift it to chest height, its nozzle pointing down at the floor in front of her, her eyes open and looking at the floor ahead with a focused face. Both hands hold it there. The motion ends in that pose.",
+   "plays": "played once at its window (0.6 s, sped about 1.53x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. Both hands bring a chunky pink glue gun out from behind her back and lift it to chest height, its nozzle pointing down at the floor in front of her, her eyes open and looking at the floor ahead with a focused face. Both hands hold it there. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-A.png>"
+   },
+   "request_id": null,
+   "tom_qa": "not made yet"
+  },
+  {
+   "name": "bgt2-A-B",
+   "window_s": [0.6, 2.0],
+   "first": "art/raw/keyframes/grace-craft-artist/bgt-A.png",
+   "last": "art/raw/keyframes/grace-craft-artist/bgt-B.png",
+   "out": "art/raw/clips/bgt-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts holding a pink glue gun at chest height in both hands, its nozzle pointing down at the floor in front of her. Both hands swing it slowly in one smooth arc along the floor, ending lower and nearer to her, her upper body leaning further forward, her eyes open on the floor and a proud grin. The motion ends with the nozzle pointing down close in front of her and held.",
+   "plays": "played once at its window (1.4 s, 1.0x); the game draws the glue line along the arc from 0.7 s, inside this bridge",
+   "input": {
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts holding a pink glue gun at chest height in both hands, its nozzle pointing down at the floor in front of her. Both hands swing it slowly in one smooth arc along the floor, ending lower and nearer to her, her upper body leaning further forward, her eyes open on the floor and a proud grin. The motion ends with the nozzle pointing down close in front of her and held.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-B.png>"
+   },
+   "request_id": null,
+   "tom_qa": "not made yet"
+  },
+  {
+   "name": "bgt3-B-stand",
+   "window_s": [4.6, 6.0],
+   "first": "art/raw/keyframes/grace-craft-artist/bgt-B.png",
+   "last": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+   "out": "art/raw/clips/bgt-bridge3-B-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning forward, holding a pink glue gun low in both hands, its nozzle pointing down close in front of her. Both hands lift it and take it behind her back out of sight while she straightens up to standing, both arms relaxed at her sides, her eyes open and a calm smile. The motion ends in that standing pose with both hands empty.",
+   "plays": "played once at its window (1.4 s, 1.0x); the glue prop stays on screen after it",
+   "input": {
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning forward, holding a pink glue gun low in both hands, its nozzle pointing down close in front of her. Both hands lift it and take it behind her back out of sight while she straightens up to standing, both arms relaxed at her sides, her eyes open and a calm smile. The motion ends in that standing pose with both hands empty.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/bgt-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>"
+   },
+   "request_id": null,
+   "tom_qa": "not made yet"
+  }
+ ]
+}

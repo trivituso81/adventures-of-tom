@@ -27615,7 +27615,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Prepping Grace's Bedazzle-Gun Glue Trap (bgt, Craft Artist Skill 4, 7.0 s) keyframes free and quoting three bridges; no fal run.",
+   "next": "Part 1 shipped as bgtkf1: four bgt keyframes prepped free (piccheck PASS), mouth-only Bopen composite, three-bridge plan and exact quote written. Nothing spent. Waits on t-bgtbridge-go.",
    "prompt": {
     "what": "Preps Grace's Bedazzle-Gun Glue Trap (bgt, Craft Artist Skill 4, 7.0 s) keyframes and writes the bridge plan with a cost quote; no fal.",
     "before": [
@@ -27629,12 +27629,25 @@
     {
      "d": "2026-12-11",
      "t": "Made by bgtkf1: Tom (12-11 09:14) sent bgt.zip (four Gemini keyframes), approved repo access, asked for free prep, a strict mouth-only Bopen composite, and a three-bridge plan with an exact fal H3 Max quote. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "bgtkf1: bgt-A and bgt-B shifted +6, -5 px (inside the 6 px limit, height 756), Bopen pasted mouth only (2,217 px hull, 0 changed outside), prop resized and snapped. piccheck PASS on all three figures. The zip held four Gemini-named JPEGs, so they were matched to the bgt names by what they show. Bridge quote $0.2976 exact (worst case $0.4656). No fal call, $0.00 spent. No voice flag: the line 2.1 to 3.6 s sits inside the bgt-B hold."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as bgtkf1: Grace's Bedazzle-Gun Glue Trap keyframes prepped and three bridges quoted, nothing spent"
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "@\"/mnt/user-data/uploads/13eee676-bgt.zip\" i approve repo access for"
-   }
+   },
+   "after": "t-bgtbridge-go"
   },
   {
    "id": "c-rosekf8",
@@ -27691,6 +27704,66 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-bgtbridge-go",
+   "title": "Glue Trap: spend $0.30 on 3 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet sent in chat (claude/studio/bgt-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/bgt-A.png, bgt-B.png, bgt-Bopen.png, bgt-prop-glue.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show (A is the serious one, B the smiling one with the lower gun, Bopen the open mouth of B). Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridge 1 at 0.92 s $0.0736, bridges 2 and 3 at 1.4 s $0.112 each, total $0.2976 (worst case $0.4656 if billed on delivered length). Nothing is spent until you tap Go. Claude's card c-bgtkf2 waits on this card. Plan: claude/studio/bgt-bridges-plan.md.",
+   "choices": [
+    "Go: 3 bridges, up to $0.47 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the three bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-bgtkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by bgtkf1."
+    }
+   ]
+  },
+  {
+   "id": "c-bgtkf2",
+   "tag": "bgtkf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Glue Trap (bgt) bridges and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-bgtbridge-go (Tom's Go on the $0.2976 quote). Then runs the three bridges once each and sends the raw clips.",
+   "prompt": {
+    "what": "Takes Grace's Bedazzle-Gun Glue Trap (bgt, Skill 4) from the priced bridges to the made bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-bgtbridge-go (up to $0.47), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bgt-bridges-plan.md and the ovs and gbf scripts, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Bedazzle-Gun Glue Trap (bgt) keyframes are prepped in art/raw/keyframes/grace-craft-artist/ and its three bridges are quoted in claude/studio/bgt-bridges-plan.md and claude/studio/bgt-bridges.json; read both, then continue from Tom's Go on t-bgtbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for the wiring). Your first push is the commit board: start c-bgtkf2. Run the three bridges once each on minimax/h3-max/image-to-video with the exact inputs in bgt-bridges.json, book each cost with python3 tools/polish/spend.py add bedazzle_gun_glue_trap ..., stop with no retry and no second seed if bridge 1 makes the glue gun fall in from above or any bridge shows a second gun, and send Tom the raw clips before any Bria quote. Then follow the plan's wiring section. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by bgtkf1."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
