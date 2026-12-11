@@ -26655,6 +26655,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (09:04): \"Do NOT wait for manual board taps. Update t-stdanim-ffsb-qa and c-stdanim3 yourself\": retake the 4 run-loop clips (seed 2), gate them, Bria on passing clips (cap about $7.60 all in), bake and wire. Started by this conversation. No session link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim3b: Rose Cozy clips not run, the idle anchor did not arrive, $0.00 spent"
     }
    ]
   },
@@ -31294,8 +31298,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "bfc49641031df9c988733f946131b8f3dac48095",
- "synced_at": "2026-12-11T17:03:44+00:00",
+ "synced": "a1d47ea43695d441458bb1d939e6f4666325ef05",
+ "synced_at": "2026-12-11T17:09:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
