@@ -22345,7 +22345,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "gbp: four free fixes shipped (rosekf1g). Critic round 4: L1 7 L2 7 L3 6 L4 4 L5 5 L6 5 L7 5 L8 6 L9 7 L10 5 L11 5 L12 6 L13 6 (stop-loss on L11, L13). Remaining low lines need new body keyframes or a re-cut monster frame, not free wiring. Waits on Tom's t-gbp-qa2. Other Rose moves wait for their zips (t-keyframes-rose).",
+   "next": "gbp (Giant Bubble-Gum POP!) is DONE: Tom signed off as first pass 12-10 23:19 (build rosekf1g, a8978ed; spend about $0.51, $0.00 on the polish pass). Open and tracked separately: the pink-hoodie idle swap (shared Candy Crusher idle loop) and Tom's recording of 'It was just ONE piece!'. This card now waits for the next Rose move: Tom sends a zip on t-keyframes-rose (lwh, lbp, snb and the rest).",
    "prompt": {
     "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22419,12 +22419,16 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf1g: Giant Bubble-Gum POP! four free fixes from Tom's 23:02 note"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:19) signed off gbp as first pass; no remake, 0.55 s pop kept. gbp complete; card stays open for Rose's other moves."
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-gbp-qa2"
+   "after": "t-keyframes-rose"
   },
   {
    "id": "c-tomanswers1",
@@ -24809,7 +24813,7 @@
   {
    "id": "t-gbp-qa2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -24834,8 +24838,15 @@
     {
      "d": "2026-12-10",
      "t": "Added by rosekf1g (card c-rosekf1)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:19): \"Accept as first pass on t-gbp-qa2 and sign off on Move 1 (gbp ... build rosekf1g / commit a8978ed).\""
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "note": "Tom (23:19): Accept as first pass. No $0.25 remake; keep the 0.55 s pop; hoodie idle swap tracked with the Candy Crusher idle loop; voice file pending Tom's recording.",
+   "answer": "Accept as Move 1 first pass and go on to Rose's next move (Recommended)"
   },
   {
    "id": "c-rosekf4",
