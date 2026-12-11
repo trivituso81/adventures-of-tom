@@ -1,0 +1,139 @@
+{
+ "move": "backup_lamby_snuggle_tuck",
+ "move_code": "bst",
+ "name": "Backup-Lamby Snuggle Tuck",
+ "who": "rose",
+ "vibe": "lamby_lover",
+ "slot": "skill-2",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT 12-11 (rosekf12). Keyframes and props prepped on the cozy anchor, piccheck PASS. Three bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words; zero emotion words; positive wording only, no negations (Tom 12-11: the bas B1 negations 'nothing falls, no glow' came back as a falling lamb and a starburst); script-checked",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 3,
+  "total_usd": 0.2208,
+  "basis": "fal estimate_cost, 3 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts). get_pricing still lists $0.05 per second for this endpoint, which would be $0.046 per bridge and $0.138 in all; the spend ledger has used the $0.08 list figure for every earlier bridge, so this file does too.",
+  "suggested_cap_usd": 0.23,
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 3); earlier bridges delivered 0.917 s with no overrun",
+  "log_each_with": "python3 tools/polish/spend.py add backup_lamby_snuggle_tuck 0.0736 \"bridge bstN\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "spent_usd": 0.0,
+ "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+ "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, the same anchor as the Cozy standard states.",
+ "keyframes": {
+  "bst-A": "standing, both hands hold white Backup Lamby at chest height, face toward the viewer, closed-lip smile, eyes down on him",
+  "bst-Aopen": "bst-A with an open speaking mouth (mouth-and-jaw-only composite; Rose's beauty mark kept)",
+  "bst-B": "standing tall, chin up, both hands open and empty in front of her with the palms up, closed-lip smile, looking up"
+ },
+ "held_states_and_dialog": {
+  "lines": [
+   {
+    "line": "You can borrow Backup Lamby!",
+    "key": null,
+    "start_s": 0.6,
+    "len_s": 1.4,
+    "status": "DRAFT from the brief. Not in data/lines.js yet. Voice generation is held until Tom approves the wiring."
+   }
+  ],
+  "mouth": "alternate bst-A and bst-Aopen while the line plays, ending closed"
+ },
+ "props": {
+  "blanket": "art/raw/keyframes/rose-lamby-lover/bst-prop-blanket.png (new, pastel lilac fleece with a small white lamb print, rumpled, three-quarter)",
+  "sitting_backup_lamby": "art/raw/keyframes/rose-lamby-lover/bst-prop-backuplambysit.png (new; also satisfies the sitting Backup Lamby prop that bas reuses)",
+  "flight": "art/raw/stage/rose-backuplamby.png (exists, skipped)"
+ },
+ "bridges": [
+  {
+   "name": "bst1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/bst-A.png",
+   "out": "art/raw/clips/bst-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back, then come forward and up together, bringing a small white fluffy plush toy lamb with a pink face and floppy ears out to chest height, held in both hands with its face toward the viewer. Her head tips down toward the lamb and her lips close in a small smile. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back, then come forward and up together, bringing a small white fluffy plush toy lamb with a pink face and floppy ears out to chest height, held in both hands with its face toward the viewer. Her head tips down toward the lamb and her lips close in a small smile. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/bst-A.png>"
+   },
+   "plays": "Both hands bring Backup Lamby out from behind her back up to her chest (0.0 to 0.6 s). Held bst-A, with bst-Aopen swapped in for the line (0.6 s for 1.4 s), 0.6 to 2.1 s.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  },
+  {
+   "name": "bst2-A-B",
+   "paid": true,
+   "window_s": [
+    2.1,
+    2.5
+   ],
+   "first": "art/raw/keyframes/rose-lamby-lover/bst-A.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/bst-B.png",
+   "out": "art/raw/clips/bst-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt, pink leggings and pink sneakers. She stands holding a small white fluffy plush toy lamb with a pink face and floppy ears in both hands at chest height, its face toward the viewer. Both hands lift together and push straight up, and the lamb rises straight up out of both palms and continues up out of the top of the picture. Both hands end open, palms up and empty, at shoulder height in front of her. Her body stretches tall, her chin lifts and her eyes look up. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose, both hands empty.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt, pink leggings and pink sneakers. She stands holding a small white fluffy plush toy lamb with a pink face and floppy ears in both hands at chest height, its face toward the viewer. Both hands lift together and push straight up, and the lamb rises straight up out of both palms and continues up out of the top of the picture. Both hands end open, palms up and empty, at shoulder height in front of her. Her body stretches tall, her chin lifts and her eyes look up. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose, both hands empty.",
+    "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/bst-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/bst-B.png>"
+   },
+   "plays": "Both hands lift and pop Backup Lamby straight up out of her palms; he is erased from the clip at the release (2.4 s) and the game takes him on from there. Held bst-B 2.5 to 3.4 s.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  },
+  {
+   "name": "bst3-B-stand",
+   "paid": true,
+   "window_s": [
+    3.4,
+    3.9
+   ],
+   "first": "art/raw/keyframes/rose-lamby-lover/bst-B.png",
+   "last": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+   "out": "art/raw/clips/bst-bridge3-B-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt, pink leggings and pink sneakers. She stands tall with both arms in front of her at shoulder height, both hands open and empty with the palms up, her chin lifted and her eyes looking up. Both arms come down and both hands meet and clasp together in front of her waist. Her chin lowers and her head turns to face forward. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still, hands clasped at her waist.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt, pink leggings and pink sneakers. She stands tall with both arms in front of her at shoulder height, both hands open and empty with the palms up, her chin lifted and her eyes looking up. Both arms come down and both hands meet and clasp together in front of her waist. Her chin lowers and her head turns to face forward. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still, hands clasped at her waist.",
+    "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/bst-B.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>"
+   },
+   "plays": "Both hands come down and clasp in front of her waist (3.4 to 3.9 s). Standing held 3.9 to 5.0 s.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  }
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's go; then Tom's visual QA of the 3 raw clips",
+  "not_done": "no Bria, no line baked or generated, no retry, no second seed without Tom"
+ }
+}

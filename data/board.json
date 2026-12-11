@@ -29174,6 +29174,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom 10:32 passed the B1 retry and said matte B1 to B4 and wire bas; proceed if Bria is at or under $0.60. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "bst-prop-backuplambysit.png is on main (art/raw/keyframes/rose-lamby-lover/, from rosekf12a): swap it in for rose-backuplamby.png where Backup Lamby sits."
     }
    ],
    "prompt": {
@@ -29909,7 +29913,7 @@
    "id": "c-rosekf12",
    "tag": "rosekf12",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -29917,7 +29921,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Free prep of Tom's five Snuggle Tuck pictures (bst-A, bst-Aopen, bst-B, blanket, sitting Backup Lamby), the three-bridge quote, then stop for his GO. Nothing is spent.",
+   "next": "Prep done (rosekf12a): five pictures on main, piccheck PASS, three bridges quoted at $0.2208 (fal estimate, exact), nothing spent. Waits on t-bst-bridges-go (Tom's GO). Then: run the three bridges once each, show the raw frames, stop for his look; no Bria until he passes them.",
    "chat": {
     "url": "",
     "opening": "\"Keyframes and props for Rose Lamby Lover Skill 2: Backup-Lamby Snuggle Tuck (bst, 5.0 s) are attached as raw Gemini images (not renamed).\""
@@ -29935,7 +29939,36 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's bst zip (five raw Gemini images) arrived with repo access approved. Free prep, bridges file and quote, then stop for his GO. No chat link in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf12a: five Gemini files identified by eye (A, A open, B, blanket, sitting Backup Lamby), prepped on the cozy anchor, piccheck PASS on the three Rose frames. bst-Aopen is mouth and jaw only, with Rose's beauty mark kept from bst-A. claude/studio/bst-bridges.json written, 3 bridges quoted $0.2208, nothing spent. Chat link not in context, url left blank."
     }
+   ],
+   "waiting_on": "tom",
+   "after": "t-bst-bridges-go"
+  },
+  {
+   "id": "t-bst-bridges-go",
+   "title": "Snuggle Tuck: spend $0.2208 on three bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf12"
+   ],
+   "next": "Your five Snuggle Tuck pictures are prepped and pass the checks: Rose standing with Backup Lamby (closed and speaking mouth), Rose with empty open hands, the lilac blanket, and the sitting Backup Lamby (the one Bait & Switch was waiting for). Three paid bridges (standing to A, A to B, B to standing) on fal H3 Max 768P cost $0.2208 (worst case about $0.39); nothing is spent until you answer. Tap one answer. This unblocks c-rosekf12.",
+   "choices": [
+    "GO: spend up to $0.23 on the three bridges (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
    ]
   },
   {
