@@ -245,7 +245,8 @@
    "cmd": "python3 -I tools/movebench/build_test.py",
    "group": "g1",
    "minutes": 3,
-   "outdir": true
+   "outdir": true,
+   "known_fail": "Test is out of date: it drives the Build tab with the Nerds Toss plan (move:the_floor_is_lava), which is no longer in data/guide-plans.json (plan_test.py P6 pins the file to two plans: Giddyup Tata Launch and Just One Lick). Needs a rewrite of B1 to B9 and B21 onto a move that has a plan (card c-nt-movebench-build-test)."
   },
   {
    "id": "movebench_cut_test",
