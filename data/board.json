@@ -13309,7 +13309,7 @@
    "id": "c-victory-pilot",
    "tag": "victorypilot1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Victory pilot: Tom, Arms Folded",
@@ -13345,6 +13345,26 @@
     {
      "d": "2026-12-10",
      "t": "Built in pickmeup1d: tom_victory baked ($0.52) and wired, Tom is off B3_VICTORY_WAITING; looked at in a won fight at 951 x 648. Waits for Tom's look on t-tomshared-watch."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Unblocked: New victory stances: approve all nine in words, Move the nine victory videos to level-up, Supply Tom's 3 keyframes for Pick-Me-Up and Victory, Victory: spend up to $0.59 on one clip and its cut-out? is done."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Answer from \"New victory stances: approve all nine in words\": Go on all nine"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Answer from \"Supply Tom's 3 keyframes for Pick-Me-Up and Victory\": Keyframes are up"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Note from \"Supply Tom's 3 keyframes for Pick-Me-Up and Victory\": Keyframes are up for Pick-Me-Up and Victory (pmu-A.png, pmu-Aopen.png, vic-A.png), attached in chat."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Answer from \"Victory: spend up to $0.59 on one clip and its cut-out?\": Go"
     }
    ],
    "prompt": {
@@ -13357,7 +13377,6 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/victory-pilot-tom.md, claude/studio/pmu-victory-bridges-plan.md, claude/studio/pmu-victory-bridges.json, claude/studio/beats/victory-tom.json and card c-victory-pilot in data/board.json. Your first push is the commit board: start c-victory-pilot. Continue only if Tom's answer on t-vic-go is Go. Run the vic-bridge clip once with the fal connector exactly as in the json, log it with python3 tools/polish/spend.py add, check every frame and make a contact sheet. Only if it passes, run the Bria cut-out and log it; if it fails, stop and show Tom the frames. Then bake Tom's victory with tools/clip-bake/bake_clip.py --key exact, take his id off B3_VICTORY_WAITING, run tools/levelupswap_test.py, record a won fight at 951 x 648 and push with python3 tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "vic-tom",
-   "waiting_on": "tom",
    "after": "t-tomshared-watch"
   },
   {
@@ -14025,7 +14044,7 @@
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
@@ -14085,6 +14104,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 20:18) approved the two bridges. Build pickmeup1d: both baked and wired, $0.67 spent on Pick-Me-Up; Pick-Me-Up plays Tom's clip as soon as the approved sparkle picture is baked (the art-bake Action does it when the approval reaches main)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as pickmeup1d: Tom's Victory and Pick-Me-Up baked from his own keyframes and wired ($1.19 spent; Pick-Me-Up waits only for the approved sparkle picture to reach main)"
     }
    ],
    "prompt": {
@@ -14106,8 +14129,7 @@
     "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
    },
    "started_at": "2026-12-06T18:00:58+00:00",
-   "thread": "rules-status",
-   "waiting_on": "tom"
+   "thread": "rules-status"
   },
   {
    "id": "c-levelup2",
@@ -26965,8 +26987,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "04c4d909bdde34318e7bb29cb3ffea486e00aba1",
- "synced_at": "2026-12-11T04:38:04+00:00",
+ "synced": "7e738afb0c9ea45f8451c010a031c1d5ed355786",
+ "synced_at": "2026-12-11T04:45:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
