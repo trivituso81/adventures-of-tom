@@ -24422,6 +24422,27 @@
    ]
   },
   {
+   "id": "t-phc-qa2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch the two phc bridge retries and the candy idle",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf3"
+   ],
+   "next": "Open art/raw/clips/phc-bridges-t2-sheet.jpg (row 1 bridge 1 retry, row 2 bridge 4 retry, row 3 the candy idle) and the videos phc-bridge1-stand-A-t2.mp4, phc-bridge4-C-A-t2.mp4, rose-candy-idle-t1.mp4 (matted: rose-candy-idle-t1-matte.webm). My read: both retries still have one frame with her eyes closed (bridge 1 as the mug comes up, bridge 4 as she smiles), so neither fully passes; the idle is a gentle breath and head dip and loops cleanly. Tap All good or Something is wrong and say which. Either way a session will not spend more on bridges 1 and 4 without your word. This unblocks c-rosekf3.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Retries and idle made by rosekf3b, $0.147 for the two retries and $0.52 for the idle with matte."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -24443,27 +24464,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-phc-qa2",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "title": "Watch the two phc bridge retries and the candy idle",
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "blocks": [
-    "c-rosekf3"
-   ],
-   "next": "Open art/raw/clips/phc-bridges-t2-sheet.jpg (row 1 bridge 1 retry, row 2 bridge 4 retry, row 3 the candy idle) and the videos phc-bridge1-stand-A-t2.mp4, phc-bridge4-C-A-t2.mp4, rose-candy-idle-t1.mp4 (matted: rose-candy-idle-t1-matte.webm). My read: both retries still have one frame with her eyes closed (bridge 1 as the mug comes up, bridge 4 as she smiles), so neither fully passes; the idle is a gentle breath and head dip and loops cleanly. Tap All good or Something is wrong and say which. Either way a session will not spend more on bridges 1 and 4 without your word. This unblocks c-rosekf3.",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Retries and idle made by rosekf3b, $0.147 for the two retries and $0.52 for the idle with matte."
-    }
-   ]
   }
  ],
  "sessions": [
