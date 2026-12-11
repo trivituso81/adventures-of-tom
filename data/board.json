@@ -27475,15 +27475,15 @@
    "id": "c-rosekf7",
    "tag": "rosekf7",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
-   "title": "Rose: njb bridges matted, baked and wired",
+   "title": "Rose: Nana's Joy-Buzzer High-Five signed off",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Free Stage FX pass shipped (rosekf7f, $0 spent). Waits on Tom's watch t-njb-watch2: claude/studio/njb-fight-big-buff-951x648.mp4 and njb-fight-trio-buff-951x648.mp4. Critic round 2 still under the bar on most lines (polish log); stop-loss on L1, L3, L4, L5, L6, L8, L11, L12. Lines held.",
+   "next": "Done. njb signed off by Tom 12-11 11:09 ($0.74 of fal in total). Lines Up top! and Gotcha! and njb-Aopen held for a later batch voice pass.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for njb attached.\""
@@ -27524,9 +27524,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf7f: free Stage FX pass per Tom 10:31 (zap at palm 2.2x with 0.58 s flicker, BZZZT!, monster buzz then recoil, shock hold 0.58 s funded from the post-hit A hold, bob on holds, glint on the buzzer, stolen buff arc now plays). Engine: foe react buzz, a hit's stolen buff held for the status step. njb test passes; critic round 2 low, stop-loss. $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf7g: Tom signed off njb (All good on rosekf7f). Open items by his decision: the lavender run and idle clips become the shared card c-rose-base-outfit; the small buzzer and 25 px face are accepted; lines and njb-Aopen stay held for a batch voice pass. No further spend."
     }
    ],
-   "after": "t-njb-watch2",
+   "after": "nothing for Tom: c-rose-base-outfit is parked in the backlog",
    "prompt": {
     "what": "Runs Rose's two paid Nana's Joy-Buzzer High-Five bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -27536,7 +27540,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf7 and t-njb-bridges-go in data/board.json, claude/studio/njb-bridges.json, claude/studio/njb-keyframes-prep.md and claude/studio/workflow-notes.md. Your first push is the commit board: start c-rosekf7. Tom has said GO on the two Nana's Joy-Buzzer High-Five bridges (his note is on t-njb-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two paid bridges once each on minimax/h3-max/image-to-video with the settings and prompt fields of claude/studio/njb-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add nanas_joy_buzzer_high_five 0.0736 \"bridge njb1\" --endpoint minimax/h3-max/image-to-video --n 1 (njb2 for the second). Save the clips as art/raw/clips/njb-bridge1-stand-A-t1.mp4 and njb-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (which arm moves, the near hand, the feet, closed eyes, whether the buzzer appears or vanishes cleanly). Verdict only after looking. 3. Do not run Bria and do not bake the lines. Write the result into claude/studio/njb-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf7b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom"
+   "waiting_on": "tom",
+   "done": "2026-12-11"
   },
   {
    "id": "t-njb-bridges-go",
@@ -30363,23 +30368,28 @@
   {
    "id": "t-njb-watch2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "title": "Joy-Buzzer: watch the Stage FX pass",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [
-    "c-rosekf7"
-   ],
+   "blocks": [],
    "next": "Open claude/studio/njb-fight-big-buff-951x648.mp4 and njb-fight-trio-buff-951x648.mp4 (the monster holds a buff, so the stolen-buff arc shows). Tap All good or Something is wrong and name what to change. This unblocks c-rosekf7. Nothing is spent without your GO.",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Added by rosekf7f (card c-rosekf7)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat by Tom: All good. Closed by rosekf7g."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "note": "Tom 12-11 11:09: All good on rosekf7f. Sign off njb as complete.",
+   "answer": "All good; njb signed off"
   },
   {
    "id": "c-note-njb-watch",
@@ -30866,6 +30876,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rose-base-outfit",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose: replace the lavender run and idle clips with her blue SILLY outfit (all 10 briefed moves)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "backlog": {
+    "at": "2026-12-11T19:10:00Z",
+    "from": "up"
+   },
+   "next": "One shared Rose base-asset task (Tom 12-11 11:09): the old run video and idle loop show a lavender outfit with a ponytail while the keyframes show the blue SILLY shirt with hair down, so a swap shows in every move (critic L12 on njb). Replace those clips once for all 10 briefed Rose moves. Plan first and price it; nothing is spent without Tom's GO.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf7g from Tom's decision on njb L12. Parked in the backlog."
+    }
+   ]
   }
  ],
  "sessions": [
