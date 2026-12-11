@@ -31384,8 +31384,7 @@
    "id": "c-gspkf1",
    "tag": "gspkf1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Good-Scrunchie Pirouette keyframes and bridge quote",
@@ -31393,7 +31392,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-gspb-x. Keyframes are not prepped yet: gsp-A fits exactly, gsp-B's feet x-centre is 26 px off the anchor (stance, not drift), so Tom's 6 px rule stopped the run. Then Claude preps the four PNGs, commits them and quotes the three bridges.",
+   "next": "In progress (gspkf1 resumed): prepping the four PNGs with gsp-B x untouched, piccheck, commit, then gsp-bridges.json and the three-bridge quote. Nothing spent.",
    "history": [
     {
      "d": "2026-12-11",
@@ -31402,6 +31401,10 @@
     {
      "d": "2026-12-11",
      "t": "gspkf1 ended without shipping: stopped at Tom's rule (a pose frame more than 6 px off the anchor: stop, report exact offsets, no redraw). After the anchor's own transform (scale 0.9869, +7, +9) gsp-A and gsp-Aopen need residual 0, 0; gsp-B needs dx +26.0, dy 0 and gsp-Bopen dx +26.0, dy -1 on the feet x-centre. Head and shorts match A within 2 px, so it is stance (feet together against apart). Nothing redrawn, nothing committed to art/, $0.00 spent. Record: claude/studio/gsp-keyframes-prep.md. Waits on t-gspb-x."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Resumed by gspkf1 after Tom's answer on t-gspb-x (keep gsp-B as drawn). Chat link not in context, so no session link on this card."
     }
    ],
    "chat": {
@@ -31425,7 +31428,7 @@
    "title": "Pirouette: keep gsp-B's feet where Gemini drew them?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Look at the sheet claude/studio/gsp-keyframes-sheet.jpg (anchor, gsp-A, gsp-B as drawn, gsp-B shifted 26 px right; magenta line is the feet row, cyan line the feet centre). Your 6 px rule stopped the run: gsp-B's two feet are together, so their middle sits 26 px left of the anchor's, while her head and hips are within 2 px of gsp-A. Shifting 26 px to hit the line would move her head 26 px right. Nothing is committed or spent. Claude's card c-gspkf1 waits on this card.",
@@ -31448,8 +31451,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by gspkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 11:35): \"Option 1 approved on t-gspb-x: keep gsp-B's x untouched (align feet row to y 1095 only, matching fse-C and hip-C) because her torso and head are already within 1 to 2 px of gsp-A.\" Done."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Keep gsp-B as drawn: no x shift, feet row aligned (Recommended)",
+   "note": "Option 1 approved on t-gspb-x: keep gsp-B's x untouched (align feet row to y 1095 only, matching fse-C and hip-C) because her torso and head are already within 1 to 2 px of gsp-A. Proceed with Step 1 and Step 2, still $0.00 fal spend."
   },
   {
    "id": "b-board-gspkf1",
