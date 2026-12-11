@@ -4,7 +4,7 @@ Dec 10, 2026 · for Tom Rivituso · repo copy: `claude/studio/rose-keyframe-brie
 
 ## What this brief is for
 
-This brief lists every keyframe and prop picture still needed for Rose's battle moves. Gemini paints them one move at a time; Claude turns them into the animation. It covers only the moves that have no clip of Tom's: two Candy Crusher moves, two Lamby Lover moves, two Prankster moves, and the first turn of Backup-Lamby Bait & Switch (its second turn is Tom's own leap-out video and stays). Rose's 12 moves built on 12-01 and 12-02 from Tom's own clips stay in the game untouched; they are listed in one table below so the split is plain.
+This brief lists every keyframe and prop picture still needed for Rose's battle moves. Gemini paints them one move at a time; Claude turns them into the animation. It covers the moves being made from keyframes: three Candy Crusher moves, three Lamby Lover moves, three Prankster moves, and the first turn of Backup-Lamby Bait & Switch (its second turn is Tom's own leap-out video and stays). That includes Rose's three Basic attacks, which were built on 12-01 from Tom's own clips and are now being remade from keyframes (12-10). Rose's other 9 moves built on 12-01 and 12-02 from Tom's own clips stay in the game untouched; they are listed in one table below so the split is plain.
 
 **The game.** The Adventures of Tom is a phone RPG starring Tom's real family, painted in a realistic caricature style: an oversized head, a slim body, soft shading and warm light from the upper left. Rose is Tom's niece: 6 years old, 3 ft 4, silly and jumpy, she loves sneaking up to say "Boo!", and she has two lambs: Lamby (old, worn and much loved) and Backup Lamby (brand new). She calls Tom "Tata".
 
@@ -28,19 +28,16 @@ This brief lists every keyframe and prop picture still needed for Rose's battle 
 
 ## Kept and briefed: the split
 
-Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade):
+Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade). The three Basics that were in this table until 12-10 moved to the briefed table below; their old builds stay in the game until the new ones are wired:
 
 | Vibe | Slot | Move (id) | Tom's clips it plays | Build |
 | --- | --- | --- | --- | --- |
-| Candy Crusher | Basic | Lollipop Whack (`lamb_tuck_ankle_tackle`) | jol-pull, jol-lick, jol-whack | movefile1 |
 | Candy Crusher | Skill 2 | Nerds Toss (`the_floor_is_lava`) | nerds-take, nerds-toss | nerdstoss5 |
 | Candy Crusher | Skill 4 | Chocolate Sharesies (`giddyup_tata_launch`) | share-ask, share-smack | sharesiesbake |
 | Candy Crusher | Capstone | Ice Cream Fling (`double_lamby_return_cart_blitz`) | ic-take, ic-fling | icfbanner1 |
-| Lamby Lover | Basic | Lamby Bop (`pocket_pretzel_and_pat`) | lamby-bop | cozyrosie2 |
 | Lamby Lover | Skill 1 | Lamby Launch (`tattered_lamby_boomerang`) | lamby-throw, lamby-tackle | cozyrosie2 |
 | Lamby Lover | Skill 4 | Fort Lamby (`sofa_cushion_citadel`) | lamby-fort | cozyrosie3 |
 | Lamby Lover | Capstone | Lamby Group Hug (`kingdom_of_ten_thousand_blankets`) | lamby-hug | lambyhug1 |
-| Prankster | Basic | Sneaky Nose Boop (`sneaky_nose_boop`) | prank-boop | prankster2a |
 | Prankster | Skill 1 | Supersonic Raspberry (`supersonic_raspberry`) | prank-raspberry | prankster2a |
 | Prankster | Skill 4 | Backup-Lamby Bait & Switch (`backup_lamby_bait_and_switch`), turn 2 only | prank-leapout | prankster2b |
 | Prankster | Capstone | Mega Whoopee-Cushion Trap (`mega_whoopee_cushion_trap`) | prank-slide, prank-brace, prank-pose | whoopee1 |
@@ -49,51 +46,53 @@ Briefed here (no clip of Tom's):
 
 | Vibe | Slot | Move (id) | Code | Why it is here |
 | --- | --- | --- | --- | --- |
+| Candy Crusher | Basic | Lollipop Whack (`lamb_tuck_ankle_tackle`) | lwh | Remade from keyframes 12-10; old build is Tom's jol-pull, jol-lick, jol-whack (movefile1) |
 | Candy Crusher | Skill 1 | Giant Bubble-Gum POP! (`giant_bubble_gum_pop`) | gbp | New in spec v12.1, never animated |
 | Candy Crusher | Skill 3 | Piping-Hot Cocoa Splash (`piping_hot_cocoa_splash`) | phc | New in spec v12.1, never animated |
+| Lamby Lover | Basic | Lamby Bop (`pocket_pretzel_and_pat`) | lbp | Remade from keyframes 12-10; old build is Tom's lamby-bop (cozyrosie2) |
 | Lamby Lover | Skill 2 | Backup-Lamby Snuggle Tuck (`backup_lamby_snuggle_tuck`) | bst | New in spec v12.1, never animated |
 | Lamby Lover | Skill 3 | The Floor Is Lava! (`lamby_floor_is_lava`) | fil | New in spec v12.1, never animated |
+| Prankster | Basic | Sneaky Nose Boop (`sneaky_nose_boop`) | snb | Remade from keyframes 12-10; old build is Tom's prank-boop (prankster2a) |
 | Prankster | Skill 2 | Nana's Joy-Buzzer High-Five (`nanas_joy_buzzer_high_five`) | njb | New in spec v12.1, never animated |
 | Prankster | Skill 3 | Rubber-Snake Toss (`rubber_snake_toss`) | rst | New in spec v12.1, never animated |
 | Prankster | Skill 4 | Backup-Lamby Bait & Switch, turn 1 (the lob) | bas | Still the old video and a stand-in: Tom's lob video never arrived (ledger, card c-prankster2) |
 
 ## Rose character lock
 
-**The anchor.** `art/raw/stage/studio-rose-idle-grey.png` in `trivituso81/adventures-of-tom` (branch `main`). Public link to attach to Gemini: https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-rose-idle-grey.png
+**The anchor.** `art/raw/stage/studio-rose-candy-idle-grey.png` in `trivituso81/adventures-of-tom` (branch `main`). Public link to attach to Gemini: https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-rose-candy-idle-grey.png
 
-It is the first frame of her battle idle video (`art/raw/clips/own-rose-idle-t1.mp4`, the idle the game plays), keyed from magenta onto flat #808080 by `tools/clip-bake/grace_anchor.py` with nothing moved or scaled, so every keyframe made from it lines up with her idle exactly. `piccheck` PASS (no ghost shapes, flat border, feet row 1097).
+It is Rose's base anchor from 12-10 (Tom's candy-outfit standing picture, normalised to the canvas below with nothing redrawn). It replaces `studio-rose-idle-grey.png` (the pink hoodie picture, the first frame of her current battle idle video), which stays on main for the kept moves.
 
 | Measure (720 x 1280 canvas) | Value |
 | --- | --- |
 | Canvas | 720 x 1280 PNG, flat #808080 to every edge |
 | Feet row (lowest shoe sole) | y 1097 |
-| Top (tip of the hair bow) | y 334 |
-| Figure height | 764 px |
-| Feet x-centre (the two shoes) | x 356.5 (shoes span x 264 to 449) |
-| Figure x-centre (widest extent) | x 354.5 (figure spans x 212 to 497) |
-| Head (top of hair to chin) | about one third of her height (chin near y 618) |
+| Top (top of her hair) | y 340 |
+| Figure height | 758 px (the work order for the Basics said 764; the file measures 758 and every candy keyframe so far measures 758 to 759, so match the file, not 764) |
+| Feet x-centre (the two shoes) | x 357.0 (shoes span x 265 to 449) |
+| Figure x-centre (widest extent, ponytail included) | x 390 (figure spans x 218 to 562) |
+| Head (top of hair to chin) | about one third of her height |
 
-**Body and face.** A 6-year-old girl in the game's caricature proportions: a big head (about one third of her height), a small slim body, short legs. Big round grey-blue eyes with dark upper lashes, light brown brows, rosy cheeks, a small button nose, a small closed-lip smile, and a small dark beauty mark below the far corner of her mouth. Shoulder-length straight light-brown hair with golden highlights, parted on the side. A pink hairband with a pink bow and a small cream flower cluster on the far side of her head. Her near ear shows through her hair. She stands with both hands clasped in front of her waist, feet a little apart, three-quarter view facing the viewer's left.
+**Body and face.** A 6-year-old girl in the game's caricature proportions: a big head (about one third of her height), a small slim body, short legs. Big round dark eyes with dark upper lashes, light brown brows, rosy cheeks, a small button nose and a small closed-lip smile. Light brown hair with golden highlights pulled into a high ponytail that curls out behind her head, a few wisps by her cheek, parted on the side. A pink and white striped candy-wrapper hair tie on the ponytail. Her near ear shows through her hair. She stands with both hands clasped in front of her waist, feet a little apart, three-quarter view facing the viewer's left.
 
 **Default outfit (every frame of every Vibe).**
 
 | Item | Lock |
 | --- | --- |
-| Top | Pink zip-up hoodie with a white bunny print and a few small hearts, ribbed cuffs and waistband, zipped up, hood down behind her neck |
-| Bottom | Short cream two-tier ruffled skirt with a tiny orange and pink flower print |
-| Legs | Pale pink tights |
-| Shoes | Pink sneakers with one velcro strap and white soles |
-| Hair | Pink hairband with a pink bow and a small cream flower cluster on the far side |
-| Never | No gingham dress (the battle idle wears the hoodie), no logos, no words, no jewellery, no bracelet, no watch, no backpack |
+| Top | Short-sleeved lavender t-shirt with a round rainbow swirl lollipop picture on the chest, a pink bow on its stick |
+| Bottom | Pastel rainbow-striped leggings, ankle length |
+| Shoes | Lavender sneakers with one velcro strap and white soles |
+| Hair | High ponytail with a pink and white striped candy-wrapper hair tie |
+| Never | No hoodie, no skirt, no hairband, no logos, no other words, no jewellery, no bracelet, no watch, no backpack |
 
-**The near-hand marker.** Rose wears nothing on either wrist (no bracelet, watch or band, and her two hoodie cuffs are the same), so she has no mark like Tom's watch or Grace's bangles. The clearest near-side mark is her **ear**: her near ear shows through her hair and her far ear never does. The sheets call the near hand (the one on the picture's right, closest to the viewer) the **ear-side hand**, and the far hand the **bow-side hand** (the side of her hairband's bow and cream flower). Every keyframe says what both hands do. A prompt names the hand by the ear or the bow, never by left or right.
+**The near-hand marker.** Rose wears nothing on either wrist, so she has no mark like Tom's watch or Grace's bangles. The clearest near-side mark is her **ear**: her near ear shows through her hair and her far ear never does. The sheets call the near hand (the one on the picture's right, closest to the viewer) the **ear-side hand**, and the far hand (the one on the picture's left, on the side her nose points to) the **nose-side hand**. Every keyframe says what both hands do. A prompt names the hand by the ear or the nose, never by left or right.
 
 **Lamby and Backup Lamby** are props, written exactly so, with no other word in front of Lamby:
 
 | Lamb | Look | Hand |
 | --- | --- | --- |
 | Lamby | Her old, much-loved plush lamb: faded grey-beige fleece, a little flat and matted from years of hugs, floppy ears, about the size of her torso | Ear-side hand |
-| Backup Lamby | A brand-new plush lamb: bright white fluffy fleece, a soft pink nose, floppy ears, about the size of her torso | Bow-side hand, or both hands when it is the only prop |
+| Backup Lamby | A brand-new plush lamb: bright white fluffy fleece, a soft pink nose, floppy ears, about the size of her torso | Nose-side hand, or both hands when it is the only prop |
 
 Tom's Lamby Lover rule (12-01) puts Lamby in the near hand and Backup Lamby in the far hand. Decision (Claude's): the new Lamby Lover moves hold one lamb each, the one the move is about, because these keyframes allow at most one held prop. His four kept Lamby Lover moves keep both lambs.
 
@@ -101,11 +100,11 @@ Tom's Lamby Lover rule (12-01) puts Lamby in the near hand and Backup Lamby in t
 
 | Vibe | Anchor | Why |
 | --- | --- | --- |
-| Candy Crusher | Base anchor `studio-rose-idle-grey.png`. No Vibe anchor. | The treats are the costume. |
-| Lamby Lover | Base anchor `studio-rose-idle-grey.png`. No Vibe anchor. | The lambs are the costume. |
-| Prankster | Base anchor `studio-rose-idle-grey.png`. No Vibe anchor. | A prank works best in everyday clothes. |
+| Candy Crusher | Base anchor `studio-rose-candy-idle-grey.png`. No Vibe anchor. | The treats are the costume. |
+| Lamby Lover | Base anchor `studio-rose-candy-idle-grey.png`. No Vibe anchor. | The lambs are the costume. |
+| Prankster | Base anchor `studio-rose-candy-idle-grey.png`. No Vibe anchor. | A prank works best in everyday clothes. |
 
-Decision (Claude's): no Vibe outfits for Rose. Every move starts and ends on her battle idle video, which is in the default outfit; a Vibe outfit would change her clothes on screen at both ends of every move (Star Baker has exactly this open problem: his apron has no idle video). Her 12 kept moves are in the same everyday clothes. If a Vibe outfit is wanted later, it needs a new empty-handed anchor `<vibe>-idle.png` AND a matching idle video first.
+Decision (Claude's): no Vibe outfits for Rose; one base anchor for all three Vibes. As of 12-10 that anchor is the candy outfit (Tom's picture). **Open, for Tom:** her battle idle video and her 9 kept moves still show the pink hoodie, so a move made from the candy anchor changes her clothes at its first and last frame until a candy-outfit idle video exists. If a Vibe outfit is wanted later, it needs a new empty-handed anchor `<vibe>-idle.png` AND a matching idle video first.
 
 ## Rules for every keyframe
 
@@ -115,11 +114,11 @@ Every keyframe is an edit of Rose's anchor: same canvas, same size, same spot, s
 | --- | --- |
 | Canvas | 720 x 1280 pixels (portrait 9:16), PNG. A JPEG or a bigger 9:16 picture is fine: Claude converts it. |
 | Background | Flat solid grey #808080 to every edge. No floor, no shadow, no gradient, no vignette. |
-| Start from the anchor | Edit `studio-rose-idle-grey.png`. Keep her face, head size, body proportions, hair, hairband, outfit and drawing style exactly. Change only what the pose needs. |
-| Same size and spot | Her lowest foot stays on row 1097, she stays 764 px tall and centred on the same x (feet x-centre 356.5). A crouch, a lean or a hop pose bends the body; it never shrinks or moves the figure. fil-B is drawn standing on the grey: the game lifts her onto the cushion. |
+| Start from the anchor | Edit `studio-rose-candy-idle-grey.png`. Keep her face, head size, body proportions, hair, hair tie, outfit and drawing style exactly. Change only what the pose needs. |
+| Same size and spot | Her lowest foot stays on row 1097, she stays the anchor's 758 px tall and her feet stay on the same x (feet x-centre 357.0). A crouch, a lean or a hop pose bends the body; it never shrinks or moves the figure. fil-B is drawn standing on the grey: the game lifts her onto the cushion. |
 | Whole body | Head to shoes in frame with a clear margin. Nothing cropped, including a flung arm, a dangling snake or a held lamb. |
 | Facing | She faces the viewer's left in three-quarter view, toward the monsters, as in the anchor. Never turn her to face right. |
-| Outfit | The default outfit in every frame (table above), hairband and bow included. |
+| Outfit | The default outfit in every frame (table above), hair tie included. |
 | Arms | No arms raised above her head: her head is a third of her height, so a hand above it looks wrong. Every reach, point and toss stays at shoulder height or lower. |
 | Props | At most one held prop per keyframe, clearly separate from the body, held the same way in every keyframe of the move. A prop is the real object at a size a 6-year-old holds and uses the real way, a little oversized at most. Its working part (the mug's cocoa, the buzzer's face) faces the viewer. |
 | Faces | Eyes open unless the entry says shut. Clear, warm faces in the painted look, the way a real child makes the face: never cartoonish, manic, scary or smug, never half-closed eyes. A surprised face is subtle: brows up a little, eyes a little wider. |
@@ -140,7 +139,7 @@ Every keyframe is an edit of Rose's anchor: same canvas, same size, same spot, s
 | Nothing on a monster's body | A monster's head moves inside its video, so gum, lava, a snake or a lamb lands on the ground line in front of it, never stuck on it. |
 | No arms over her head | See the rules above. A toss goes straight up out of her palms at shoulder height (the game carries it higher). |
 | No food outside Candy Crusher | Only gbp and phc hold food. Lamby Lover and Prankster hold no food, sweet or snack. |
-| One figure size | Every keyframe keeps the anchor's 764 px height. |
+| One figure size | Every keyframe keeps the anchor's 758 px height. |
 | Kid-real moves only | Every move is something a real 6-year-old does or knows. |
 | Write what should be seen | Name brows, eyes and mouth plainly; never a novelist's hint (an old Grace prompt's "tip of her tongue poking out in concentration" gave a girl sticking her tongue out). |
 | An attack reads as an attack | Eyes on the monster, a wind-up, the body going toward it, a held hit pose. |
@@ -150,7 +149,7 @@ Every keyframe is an edit of Rose's anchor: same canvas, same size, same spot, s
 
 | What | Where and how |
 | --- | --- |
-| Make | In Gemini, one move at a time: attach `studio-rose-idle-grey.png` and this brief, ask for that move's keyframes and props by file name. |
+| Make | In Gemini, one move at a time: attach `studio-rose-candy-idle-grey.png` and this brief, ask for that move's keyframes and props by file name. |
 | Send | Zip the approved pictures of one move and attach the zip to Claude in the chat with "Keyframes for <move code> attached" (for example "Keyframes for gbp attached"). No github.com upload. |
 | Names in the zip | `<move code>-<frame>.png` (or .jpeg), for example `gbp-A.png`, `gbp-Copen.png`; props `<move code>-prop-<thing>.png`, for example `gbp-prop-bubble.png`. |
 | Candy Crusher folder | `art/raw/keyframes/rose-candy-crusher/` |
@@ -162,10 +161,10 @@ What Claude does with the zip (free, no spend):
 
 1. **Resize:** every picture to 720 x 1280 PNG (box filter).
 2. **Background:** the grey connected to the border, within 14 levels of #808080, snapped to exactly #808080.
-3. **Auto-shift:** each figure keyframe is aligned to the anchor (feet row 1097, feet x-centre 356.5) by up to plus or minus 6 px on #808080. A picture more than 6 px off goes back to Tom with the measurement; nothing is redrawn. A wide stance, a lunge, a crouch or a one-foot pose aligns its feet row only.
+3. **Auto-shift:** each figure keyframe is aligned to the anchor (feet row 1097, feet x-centre 357.0) by up to plus or minus 6 px on #808080. A picture more than 6 px off goes back to Tom with the measurement; nothing is redrawn. A wide stance, a lunge, a crouch or a one-foot pose aligns its feet row only.
 4. **Mouth-only composite:** every `*open` picture is lined up to its closed twin on the upper face, then only its mouth and jaw are pasted onto the closed picture (hard outer edge, 4 px feather inside); every other pixel is identical to the closed picture, and the script asserts it.
 5. **Props:** resized and background-snapped only.
-6. **Check:** `python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-rose-idle-grey.png --feet 1097` on each figure (no ghost shapes, flat background, feet row) and a look at the whole set side by side. A picture that fails goes back to Tom with the reason; nothing is fixed by guessing. Record: `claude/studio/<code>-keyframes-prep.md`.
+6. **Check:** `python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-rose-candy-idle-grey.png --feet 1097` on each figure (no ghost shapes, flat background, feet row) and a look at the whole set side by side. A picture that fails goes back to Tom with the reason; nothing is fixed by guessing. Record: `claude/studio/<code>-keyframes-prep.md`.
 7. **Commit** the prepped PNGs to the Vibe's folder.
 
 Then the paid steps, each quoted before any spend:
@@ -177,27 +176,56 @@ Then the paid steps, each quoted before any spend:
 5. **Wire and test:** the move file is written from the timings below with the props, line and game-drawn effects; a test is added; the move is recorded in real fights at the iPhone Duo size (951 x 648) and scored by a separate critic.
 6. **Reel:** BATTLE LAB, SOLO, Rose, then REEL plays every finished move of the Vibe in a row.
 
-Rough cost: 23 paid bridges at $0.0736, plus a Bria cut-out each at about $0.13, so about $0.20 a bridge and about $4.60 for all seven entries, plus any retries. Repeated actions (wiggles, the hop down, the way back) reuse one bridge played forward and back for free.
+Rough cost: 30 paid bridges at $0.0736 ($2.21), plus a Bria cut-out each at about $0.13 ($3.90), so about $0.20 a bridge and about $6.10 for all ten entries, plus any retries (the three Basics are 7 bridges, about $1.43 with cut-outs). Repeated actions (wiggles, the hop down, the way back) reuse one bridge played forward and back for free.
 
 ## Master move table
 
 | Vibe | Move | Code | Slot | Length |
 | --- | --- | --- | --- | --- |
+| Candy Crusher | Lollipop Whack | lwh | Basic | 4.0 s |
 | Candy Crusher | Giant Bubble-Gum POP! | gbp | Skill 1 | 5.0 s |
 | Candy Crusher | Piping-Hot Cocoa Splash | phc | Skill 3 | 7.0 s |
+| Lamby Lover | Lamby Bop | lbp | Basic | 4.0 s |
 | Lamby Lover | Backup-Lamby Snuggle Tuck | bst | Skill 2 | 5.0 s |
 | Lamby Lover | The Floor Is Lava! | fil | Skill 3 | 7.0 s |
+| Prankster | Sneaky Nose Boop | snb | Basic | 4.0 s |
 | Prankster | Nana's Joy-Buzzer High-Five | njb | Skill 2 | 5.0 s |
 | Prankster | Rubber-Snake Toss | rst | Skill 3 | 7.0 s |
 | Prankster | Backup-Lamby Bait & Switch, turn 1 | bas | Skill 4 | 7.0 s (this turn; turn 2 is kept) |
 
-The slot lengths: Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner. A move that spans two turns gets the length per turn. None of Rose's Basics or Capstones is in this brief.
+The slot lengths: Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner. A move that spans two turns gets the length per turn. Rose's three Basics are in this brief; her Capstones are not.
 
-Totals: 25 keyframes and 13 prop pictures (Candy Crusher 8 and 6, Lamby Lover 6 and 5, Prankster 11 and 2), and 23 paid bridges.
+Totals: 35 keyframes and 15 prop pictures (Candy Crusher 12 and 6, Lamby Lover 9 and 6, Prankster 14 and 3), and 30 paid bridges (the three Basics add 10 keyframes, 2 prop pictures and 7 paid bridges: lwh 4, 0 and 3, lbp 3, 1 and 2, snb 3, 1 and 2).
 
 ## Candy Crusher
 
-Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Two moves, 8 keyframes, 6 prop pictures.
+Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Three moves, 12 keyframes, 6 prop pictures (the Basic's sugar burst already exists).
+
+### Lollipop Whack (lwh), Basic, 4.0 s
+
+Rose pulls a giant swirl lollipop out from behind her back, gives it one big lick, dashes at the monster and whacks it twice with the lollipop, shouting the move's name, then puts the lollipop away behind her back. Line (draft; the game has no spoken line for this move, only the words LOLLIPOP WHACK! on screen): "Lollipop WHACK!" from 2.7 s for 0.7 s (on the second whack).
+
+| File | Pose | Hands and prop | Face | Mouth |
+| --- | --- | --- | --- | --- |
+| lwh-A | Standing | Ear-side hand holds a giant swirl lollipop by the bottom of its stick at chest height, the round rainbow swirl candy a little bigger than her face, turned toward the viewer (the one held prop, held the same way in every keyframe); nose-side hand loose at her side | Sly grin with closed lips, brows up a little, eyes open on the monster | Closed |
+| lwh-B | The lick: standing, chin up | Ear-side hand raises the lollipop to her mouth with the swirl against her lips; nose-side hand loose at her side | Eyes open on the monster, her tongue touching the lollipop's candy, a sly look | Closed, tongue on the candy |
+| lwh-C | The whack: leaning toward the monster, front knee bent | Ear-side arm swung forward at shoulder height, the lollipop held out at the end of it by the stick with the swirl toward the monster; nose-side hand on her hip | Fierce and determined: brows down, eyes fixed on the monster | Closed, lips pressed |
+| lwh-Copen | Same as lwh-C | Same | Same | Open, shouting |
+
+| Bridge | The one action | On screen |
+| --- | --- | --- |
+| standing to lwh-A (paid) | The ear-side hand brings the lollipop out from behind her back up to her chest | 0.0 to 0.5 s |
+| lwh-A to lwh-B (paid) | The ear-side hand lifts the lollipop to her mouth and she licks it once | 0.7 to 1.1 s |
+| lwh-A to lwh-B, played backward (free) | The lollipop comes down from her mouth to her chest | 1.3 to 1.6 s |
+| lwh-A to lwh-C (paid) | She leans in and swings the lollipop forward in one whack (first whack lands at 1.9 s) | 1.6 to 1.9 s |
+| lwh-A to lwh-C, played backward (free) | The lollipop swings back to her chest | 2.1 to 2.4 s |
+| lwh-A to lwh-C, played again forward (free) | The second whack (lands at 2.7 s) | 2.4 to 2.7 s |
+| lwh-A to lwh-C, played backward (free) | The lollipop swings back to her chest | 3.4 to 3.65 s |
+| lwh-A to standing (bridge 1 played backward, free) | The lollipop goes behind her back and her hands come together at her waist | 3.65 to 4.0 s |
+
+The rest of the 4.0 s is held pictures: lwh-A 0.5 to 0.7 s, lwh-B 1.1 to 1.3 s, lwh-C 1.9 to 2.1 s, then lwh-C and lwh-Copen 2.7 to 3.4 s for the line. Three paid bridges; every other bridge is one of those played backward or again. No existing video is reused: the old build used Tom's jol-pull, jol-lick and jol-whack clips, which stay until this build replaces them. No run video is used either, because her hands are not free to run.
+
+Props: none new. **Skip:** the sugar burst already exists (`art/raw/stage/rose-sugarburst.png`); the game pops it on the monster at each whack (1.9 s and 2.7 s, each a short stop, a small shake and a knock-back), with the words LOLLIPOP WHACK! over the monster from 2.7 s. The game slides Rose, still in her pose, from her spot to the monster during the backward bridge at 1.3 to 1.6 s (0.3 s) and slides her home 3.4 to 3.9 s. Staging: the lollipop is the one held prop and is the real object, a little oversized, with strong colours so it reads at her small size; nothing is in front of her mouth while she speaks (the line is on lwh-C, lollipop at arm's length); she whacks the monster's front, so it does not repeat Nerds Toss (a toss) or Chocolate Sharesies (a smack).
 
 ### Giant Bubble-Gum POP! (gbp), Skill 1, 5.0 s
 
@@ -205,14 +233,14 @@ Rose pops one big pink gumball in her mouth, blows a bubble bigger than her head
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
-| gbp-A | Standing, chin up | Bow-side fingertips resting on her closed lips, having just popped a big pink gumball into her mouth (the gumball no longer shows); ear-side hand loose at her side | Cheeky grin with closed lips, cheeks round and full, brows up, eyes open on the monster | Closed, cheeks full |
+| gbp-A | Standing, chin up | Nose-side fingertips resting on her closed lips, having just popped a big pink gumball into her mouth (the gumball no longer shows); ear-side hand loose at her side | Cheeky grin with closed lips, cheeks round and full, brows up, eyes open on the monster | Closed, cheeks full |
 | gbp-B | Blowing, leaning a little forward toward the monster, chin forward | Both hands in loose fists at her sides | Cheeks round, eyes gently closed (the classic blowing face) | Lips pushed out in a small round O |
 | gbp-C | Standing straight | Both hands clasped behind her back | Innocent: brows up a little, eyes open on the viewer, small closed-lip smile | Closed |
 | gbp-Copen | Same as gbp-C | Same | Same | Open |
 
 | Bridge | The one action | On screen |
 | --- | --- | --- |
-| standing to gbp-A | The bow-side hand comes out from behind her back and pops a big pink gumball into her mouth | 0.0 to 0.6 s |
+| standing to gbp-A | The nose-side hand comes out from behind her back and pops a big pink gumball into her mouth | 0.0 to 0.6 s |
 | gbp-A to gbp-B | The hand drops to her side as she leans forward into a blow | 0.9 to 1.3 s |
 | gbp-B to gbp-C | She straightens up and puts both hands behind her back | 3.0 to 3.4 s |
 | gbp-C to standing | Both hands come out from behind her back and clasp in front of her waist | 4.5 to 5.0 s |
@@ -242,7 +270,28 @@ Props: **phc-prop-steam** (soft white steam curls rising), **phc-prop-wave** (a 
 
 ## Lamby Lover
 
-Rose and her lambs, all comfort and pillow forts, no food. Two moves, 6 keyframes, 5 prop pictures (2 more pictures already exist and are reused).
+Rose and her lambs, all comfort and pillow forts, no food. Three moves, 9 keyframes, 6 prop pictures (2 more pictures already exist and are reused).
+
+### Lamby Bop (lbp), Basic, 4.0 s
+
+Rose pulls Lamby out from behind her back, announces the bop, dashes up and bops the monster with Lamby, and a tiny cozy heart flies from the monster to the most-hurt family member; she dashes home and puts Lamby away behind her back. Line ★ "Lamby bop!" (`lamby_bop` in data/lines.js) from 0.6 s for 0.8 s.
+
+| File | Pose | Hands and prop | Face | Mouth |
+| --- | --- | --- | --- | --- |
+| lbp-A | Standing | Ear-side hand grips Lamby by the middle at belly height so his face is toward the viewer, well below her chin (the one held prop, Lamby only, held the same way in every keyframe); nose-side hand open at her side | Sweet mischievous smile, brows up a little, eyes open on the monster | Closed |
+| lbp-Aopen | Same as lbp-A | Same | Same | Open, a happy "Lamby bop!" shape |
+| lbp-B | The bop: leaning toward the monster, front knee bent | Ear-side arm swung forward at shoulder height holding Lamby by one hind leg, his body flopped forward at the end of it; nose-side arm out to the side for balance | Gleeful: brows up, eyes open and fixed on the monster | Closed, a big smile |
+
+| Bridge | The one action | On screen |
+| --- | --- | --- |
+| standing to lbp-A (paid) | The ear-side hand brings Lamby out from behind her back up to her middle | 0.0 to 0.5 s |
+| lbp-A to lbp-B (paid) | She leans in and swings Lamby forward in one bop (lands at 2.1 s) | 1.8 to 2.1 s |
+| lbp-A to lbp-B, played backward (free) | Lamby swings back to her middle | 2.7 to 3.0 s |
+| lbp-A to standing (bridge 1 played backward, free) | Lamby goes behind her back and her hands come together at her waist | 3.5 to 4.0 s |
+
+The rest of the 4.0 s is held pictures: lbp-A and lbp-Aopen 0.5 to 1.8 s (the line 0.6 to 1.4 s), lbp-B 2.1 to 2.7 s, lbp-A again 3.0 to 3.5 s. Two paid bridges. No existing video is reused: the old build used Tom's lamby-bop clip, which stays until this build replaces it.
+
+Prop: **lbp-prop-heart** (one small plump glossy pink heart with a soft white highlight, whole, centred). The game bops the monster at 2.1 s (a short stop, a small shake, a squash), flies the heart from the monster in a high arc above everyone's heads to the most-hurt family member 2.25 to 2.95 s, and glows that member soft pink 3.0 to 4.0 s (the tiny 5 percent heal), with the words PAT PAT over them from 2.4 s. The game slides Rose, still in lbp-A, to the monster 1.5 to 1.8 s and home 3.1 to 3.5 s. **Skip:** Backup Lamby: he is not held (one prop per keyframe, and the Lamby Lover rule above gives each move one lamb) and the heart is the only thing he used to do; **Backup Lamby in flight** and **sitting** pictures are not needed. Staging: no lamb or fleece in front of her chin while she speaks; the heart goes clear of Tom's head and she never reaches toward the family; the bop is a gentle plush flop on the monster's front, so it does not repeat Lamby Launch (a hammer throw of Lamby).
 
 ### Backup-Lamby Snuggle Tuck (bst), Skill 2, 5.0 s
 
@@ -268,13 +317,13 @@ Rose shouts that the floor is lava, the monsters' floor turns into bubbling pret
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
-| fil-A | Standing, knees a little bent, leaning toward the monsters | Ear-side hand holds Lamby against her chest; bow-side arm points straight out and down at the floor in front of the monsters, at hip height | Excited and bossy: brows up, eyes wide open, on the floor ahead | Closed |
+| fil-A | Standing, knees a little bent, leaning toward the monsters | Ear-side hand holds Lamby against her chest; nose-side arm points straight out and down at the floor in front of the monsters, at hip height | Excited and bossy: brows up, eyes wide open, on the floor ahead | Closed |
 | fil-Aopen | Same as fil-A | Same | Same | Open, shouting |
-| fil-B | A hop pose: up on her toes, knees bent, both feet together (drawn on the grey at row 1097; the game lifts her onto the cushion) | Ear-side hand holds Lamby against her chest; bow-side arm out to the side at shoulder height for balance | Thrilled grin, eyes open, on the monsters | Closed |
+| fil-B | A hop pose: up on her toes, knees bent, both feet together (drawn on the grey at row 1097; the game lifts her onto the cushion) | Ear-side hand holds Lamby against her chest; nose-side arm out to the side at shoulder height for balance | Thrilled grin, eyes open, on the monsters | Closed |
 
 | Bridge | The one action | On screen |
 | --- | --- | --- |
-| standing to fil-A | The ear-side hand brings Lamby out from behind her back to her chest as the bow-side arm points down at the floor ahead | 0.0 to 0.5 s |
+| standing to fil-A | The ear-side hand brings Lamby out from behind her back to her chest as the nose-side arm points down at the floor ahead | 0.0 to 0.5 s |
 | fil-A to fil-B | She crouches and hops straight up, landing on her toes with both feet together (the game sets her on the cushion at the landing, 3.0 s) | 2.6 to 3.0 s |
 | fil-A to fil-B, played backward | She hops back down into the pointing pose (the game sets her back on the grass) | 5.2 to 5.6 s |
 | fil-A to standing (bridge 1 played backward) | Lamby goes behind her back and her pointing arm comes down | 6.4 to 7.0 s |
@@ -283,7 +332,28 @@ Props: **fil-prop-lava** (a wide puddle of bright orange-red pretend lava with r
 
 ## Prankster
 
-Rose the giggling prankster with Nana's tricks: every prank is a real toy prank a 6-year-old pulls. Three entries, 11 keyframes, 2 prop pictures (the other pictures already exist and are reused).
+Rose the giggling prankster with Nana's tricks: every prank is a real toy prank a 6-year-old pulls. Four entries, 14 keyframes, 3 prop pictures (the other pictures already exist and are reused).
+
+### Sneaky Nose Boop (snb), Basic, 4.0 s
+
+Rose tiptoes over to the monster, boops its nose with one finger and says "Boop!", and a small speed arrow slides from the monster to her (she steals 10 percent Speed); then she tiptoes home. Line ★ "Boop!" (`boop` in data/lines.js) from 1.8 s for 0.5 s (as the finger lands).
+
+| File | Pose | Hands and prop | Face | Mouth |
+| --- | --- | --- | --- | --- |
+| snb-A | Sneaking: up on her toes, knees a little bent, leaning slightly toward the monster | Ear-side hand raised in front of her at shoulder height, elbow bent close to her body, one index finger pointing forward and the other fingers curled; nose-side hand loose at her side. No prop | Sly grin with closed lips, brows up, eyes open on the monster | Closed |
+| snb-B | The boop: still up on her toes, leaning forward | Ear-side arm straight out forward at shoulder height, index finger pointing forward, the other fingers curled; nose-side hand loose at her side | Delighted: brows up, eyes open on the monster, a big grin | Closed |
+| snb-Bopen | Same as snb-B | Same | Same | Open, a round "Boop!" |
+
+| Bridge | The one action | On screen |
+| --- | --- | --- |
+| standing to snb-A (paid) | She rises onto her toes, leans in and brings one finger up in front of her | 0.0 to 0.5 s |
+| snb-A to snb-B (paid) | The arm extends straight forward and the finger taps (lands at 1.8 s) | 1.5 to 1.8 s |
+| snb-A to snb-B, played backward (free) | The arm pulls back and the finger comes in to her chest | 2.6 to 2.9 s |
+| snb-A to standing (bridge 1 played backward, free) | She settles onto flat feet and her hands come together at her waist | 3.4 to 4.0 s |
+
+The rest of the 4.0 s is held pictures: snb-A 0.5 to 1.5 s, snb-B and snb-Bopen 1.8 to 2.6 s (the line 1.8 to 2.3 s), snb-A again 2.9 to 3.4 s. Two paid bridges. No existing video is reused: the old build used Tom's prank-boop clip, which stays until this build replaces it.
+
+Prop: **snb-prop-speedarrow** (a small glossy pink and white double chevron arrow pointing to the picture's right, whole, centred; the game turns it to point at Rose). The game slides Rose, still in snb-A, to the monster in a slow creeping slide 0.6 to 1.5 s and home 2.9 to 3.4 s; at 1.8 s the boop lands (a short stop and a squash on the monster) with the words BOOP! over it, and the speed arrow slides from the monster to Rose 2.0 to 2.4 s with a soft pink glow on her. Skip: nothing else exists for this move; the old build's ribbon is not used. Staging: one finger, not a palm, so it does not repeat the Joy-Buzzer High-Five; the finger points at the monster's nose, and the game sets how far she slides so a tall monster and a small one both get booted on the nose; no prop in her hands.
 
 ### Nana's Joy-Buzzer High-Five (njb), Skill 2, 5.0 s
 
@@ -291,14 +361,14 @@ Rose runs up to the monster, shows the viewer the joy buzzer hidden in her palm,
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
-| njb-A | Standing | Bow-side hand palm up at chest height, showing a joy buzzer in the palm toward the viewer (a round silver joy buzzer with a red button in the middle, a little bigger than a real one, filling her palm); ear-side hand cupped beside it, hiding it from the monster | Sneaky big grin, brows up, eyes open on the viewer | Closed |
+| njb-A | Standing | Nose-side hand palm up at chest height, showing a joy buzzer in the palm toward the viewer (a round silver joy buzzer with a red button in the middle, a little bigger than a real one, filling her palm); ear-side hand cupped beside it, hiding it from the monster | Sneaky big grin, brows up, eyes open on the viewer | Closed |
 | njb-Aopen | Same as njb-A | Same | Same | Open |
-| njb-B | The high five: leaning toward the monster, front knee bent | Bow-side arm stretched forward at shoulder height, palm flat and open toward the monster (the buzzer pressed in the palm, out of sight); ear-side hand on her hip | Bright innocent smile, eyes open on the monster | Closed |
+| njb-B | The high five: leaning toward the monster, front knee bent | Nose-side arm stretched forward at shoulder height, palm flat and open toward the monster (the buzzer pressed in the palm, out of sight); ear-side hand on her hip | Bright innocent smile, eyes open on the monster | Closed |
 
 | Bridge | The one action | On screen |
 | --- | --- | --- |
-| standing to njb-A | The bow-side hand comes out from behind her back palm up with the buzzer as the ear-side hand cups beside it | 0.45 to 0.95 s (after her run video brings her to the monster, 0.0 to 0.45 s) |
-| njb-A to njb-B | The bow-side arm swings forward and slaps her open palm out at the monster (contact 1.85 s) | 1.5 to 1.85 s |
+| standing to njb-A | The nose-side hand comes out from behind her back palm up with the buzzer as the ear-side hand cups beside it | 0.45 to 0.95 s (after her run video brings her to the monster, 0.0 to 0.45 s) |
+| njb-A to njb-B | The nose-side arm swings forward and slaps her open palm out at the monster (contact 1.85 s) | 1.5 to 1.85 s |
 | njb-A to njb-B, played backward | The arm pulls back and the palm turns up to show the buzzer again | 2.0 to 2.4 s |
 | njb-A to standing (bridge 1 played backward) | The buzzer goes behind her back and her hands come together at her waist | 3.6 to 4.1 s (then her run video takes her home, 4.1 to 4.5 s) |
 
@@ -310,14 +380,14 @@ Rose dangles a floppy rubber snake, wiggles it like it is alive, flings it low a
 
 | File | Pose | Hands and prop | Face | Mouth |
 | --- | --- | --- | --- | --- |
-| rst-A | Standing | Bow-side hand holds a long rubber snake by the tail at chest height, the snake hanging down to her knees (a floppy toy rubber snake, bright green with yellow stripes, a little longer than her arm); ear-side hand loose at her side | Sneaky grin, brows up, eyes open on the monsters | Closed |
-| rst-A2 | Same body as rst-A | The bow-side hand a little lower and nearer her body, the snake curled up in an S shape | Same | Closed |
-| rst-B | Follow-through of a low fling: crouched, knees bent, leaning toward the monsters | Bow-side arm swung forward and low at knee height, hand open and empty; ear-side hand on her knee | Excited: brows up, eyes wide open, on the floor ahead | Closed |
+| rst-A | Standing | Nose-side hand holds a long rubber snake by the tail at chest height, the snake hanging down to her knees (a floppy toy rubber snake, bright green with yellow stripes, a little longer than her arm); ear-side hand loose at her side | Sneaky grin, brows up, eyes open on the monsters | Closed |
+| rst-A2 | Same body as rst-A | The nose-side hand a little lower and nearer her body, the snake curled up in an S shape | Same | Closed |
+| rst-B | Follow-through of a low fling: crouched, knees bent, leaning toward the monsters | Nose-side arm swung forward and low at knee height, hand open and empty; ear-side hand on her knee | Excited: brows up, eyes wide open, on the floor ahead | Closed |
 | rst-Bopen | Same as rst-B | Same | Same | Open, shouting |
 
 | Bridge | The one action | On screen |
 | --- | --- | --- |
-| standing to rst-A | The bow-side hand brings the snake out from behind her back and lets it dangle | 0.0 to 0.6 s |
+| standing to rst-A | The nose-side hand brings the snake out from behind her back and lets it dangle | 0.0 to 0.6 s |
 | rst-A to rst-A2 | The hand jiggles and the snake wriggles (played forward and back: three wiggles) | 0.7 to 2.5 s |
 | rst-A to rst-B | She crouches and flings the snake forward low along the ground (release 2.9 s; erased from the clip there) | 2.6 to 3.0 s |
 | rst-B to standing | She straightens up and her hands come together in front of her waist | 5.4 to 5.9 s |
@@ -333,7 +403,7 @@ Rose whispers to Backup Lamby, lobs him to sit in front of the monster as bait, 
 | bas-A | Standing | Both hands hold Backup Lamby at chest height, his face toward her | Sneaky whisper face: brows up, eyes open, looking down at Backup Lamby, lips pressed together | Closed |
 | bas-Aopen | Same as bas-A | Same | Same | Open, a small whisper shape |
 | bas-B | Follow-through of a two-handed underhand lob, leaning a little toward the monster | Both arms swung forward to chest height toward the monster, hands open and empty | Sneaky grin, eyes open, on the monster | Closed |
-| bas-C | Hiding: crouched down low, knees bent deep, head ducked a little | Bow-side index finger pressed to her closed lips (shh); ear-side hand on her knee | Sneaky: brows up, eyes open, peeking at the monsters | Closed |
+| bas-C | Hiding: crouched down low, knees bent deep, head ducked a little | Nose-side index finger pressed to her closed lips (shh); ear-side hand on her knee | Sneaky: brows up, eyes open, peeking at the monsters | Closed |
 
 | Bridge | The one action | On screen |
 | --- | --- | --- |
@@ -348,6 +418,9 @@ Props: none new. The game flies Backup Lamby in a low arc from her hands and lan
 
 | Move | Line | Start, length | Source |
 | --- | --- | --- | --- |
+| Lollipop Whack | "Lollipop WHACK!" | 2.7 s, 0.7 s | Draft (no spoken line in data/lines.js; the game shows the words LOLLIPOP WHACK!) |
+| Lamby Bop | "Lamby bop!" | 0.6 s, 0.8 s | ★ Rose's own line (`lamby_bop` in data/lines.js) |
+| Sneaky Nose Boop | "Boop!" | 1.8 s, 0.5 s | ★ Rose's own line (`boop` in data/lines.js) |
 | Giant Bubble-Gum POP! | "It was just ONE piece!" | 3.5 s, 1.0 s | Draft |
 | Piping-Hot Cocoa Splash | "HOT! Hot hot hot!" | 2.8 s, 1.2 s | Draft |
 | Backup-Lamby Snuggle Tuck | "You can borrow Backup Lamby!" | 0.6 s, 1.4 s | Draft |

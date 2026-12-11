@@ -22304,11 +22304,15 @@
    "blocks": [
     "c-rosekf1"
    ],
-   "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/rose-keyframe-brief.md (the file Rose keyframe brief.md), attaching Rose's anchor art/raw/stage/studio-rose-idle-grey.png. Zip that move's approved pictures and attach the zip in a Claude chat with the words Keyframes for gbp attached (use that move's code). Start with Giant Bubble-Gum POP! (gbp). That starts c-rosekf1.",
+   "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/rose-keyframe-brief.md (the file Rose keyframe brief.md, now with ten entries including Rose's three Basics: Lollipop Whack lwh, Lamby Bop lbp, Sneaky Nose Boop snb), attaching Rose's anchor art/raw/stage/studio-rose-candy-idle-grey.png (the candy outfit). Zip that move's approved pictures and attach the zip in a Claude chat with the words Keyframes for lwh attached (use that move's code). That starts c-rosekf1.",
    "history": [
     {
      "d": "2026-12-10",
      "t": "Made by rosebrief1: the brief and the anchor are on main. Seven entries: gbp, phc, bst, fil, njb, rst and the first turn of Backup-Lamby Bait & Switch (bas); Rose's 12 moves from Tom's own clips are kept."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "rosekf1c: the brief now has the three Basics and the candy anchor as base."
     }
    ]
   },
@@ -22324,7 +22328,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "gbp (Giant Bubble-Gum POP!) is prepped (rosekf1a) and its 4 bridges are quoted at $0.2944 (claude/studio/gbp-bridges-plan.md). Waits for Tom's GO and the candy-outfit standing picture (t-gbp-go). Then: make the 4 raw bridges once each, log them in fal-spend.json, stop for Tom's visual QA, then quote Bria. The other five Rose moves wait for their zips (t-keyframes-rose).",
+   "next": "gbp (Giant Bubble-Gum POP!) is prepped (rosekf1a) and its 4 bridges are quoted at $0.2944 (claude/studio/gbp-bridges-plan.md). Waits for Tom's GO and the candy-outfit standing picture (t-gbp-go). Then: make the 4 raw bridges once each, log them in fal-spend.json, stop for Tom's visual QA, then quote Bria. The other five Rose moves wait for their zips (t-keyframes-rose). Rose's three Basics (lwh, lbp, snb) are briefed too (rosekf1c); each waits for its own zip from t-keyframes-rose.",
    "prompt": {
     "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22358,6 +22362,10 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as rosekf1b: Rose's gbp-B background speckle snapped to grey (free, nothing spent)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf1c: Rose's three Basic attacks are in the keyframe brief (lwh, lbp, snb) and the candy anchor is the base."
     }
    ],
    "chat": {

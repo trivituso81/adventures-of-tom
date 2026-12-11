@@ -1,3 +1,13 @@
+## rosekf1c (2026-12-10): Rose's three Basic attacks moved into the keyframe brief, candy anchor made the base
+
+Card c-rosekf1. Tom (21:57): "Update claude/studio/rose-keyframe-brief.md ... move all three of Rose's Basic attacks out of the Kept table and into the Briefed keyframe-bridge queue (using the updated base anchor art/raw/stage/studio-rose-candy-idle-grey.png ...)". Brief only; no game file, no picture, nothing spent.
+
+- Three new entries in `claude/studio/rose-keyframe-brief.md`: Lollipop Whack (lwh, 4 keyframes, 3 paid bridges, no new prop, line draft "Lollipop WHACK!" 2.7 s for 0.7 s), Lamby Bop (lbp, 3 keyframes, 2 paid bridges, prop lbp-prop-heart, line ★ "Lamby bop!" 0.6 s for 0.8 s) and Sneaky Nose Boop (snb, 3 keyframes, 2 paid bridges, prop snb-prop-speedarrow, line ★ "Boop!" 1.8 s for 0.5 s). Every window is 4.0 s, every bridge is at most 3.7x the 0.92 s clip, every other bridge is one of those played backward or again.
+- Totals now 35 keyframes, 15 prop pictures, 30 paid bridges (was 25, 13, 23), about $6.10 with cut-outs ($2.21 of it bridges).
+- The anchor, outfit lock, rules and delivery steps now name the candy anchor; `bow-side` became `nose-side` everywhere (the candy anchor has no bow); the hoodie anchor stays on main for the kept moves.
+- Decisions (mine): the anchor numbers are the file's own (758 px tall, feet x-centre 357.0), not the 764 and 356.5 of the work order; Lamby Bop holds Lamby only (one prop) and its heart is a painted prop flown by the game from the monster; Lollipop Whack gets a draft spoken line because the game has none; the old builds (jol, lamby-bop, prank-boop clips) stay until the new ones are wired.
+- Open for Tom: her battle idle video and the 9 kept moves are the pink hoodie, so a candy-outfit move changes her clothes at its first and last frame until a candy idle video exists.
+- No game file changed, so the full test was skipped under the Battle Guide rule.
 ## board-polish5close (2026-12-10): t-polish5-fix closed, c-polishloop5 to Up next
 
 Tom (21:57): both Flight Canceled and Million Miler Perk look good at full speed in Battle Lab. Board only, $0.00.
