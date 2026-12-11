@@ -307,7 +307,7 @@ function b3gDo(a,ctx0,t0) {
       for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage=a.react==='squash'&&a.sy?{t0:now,dur:a.dur||.14,kind:'squash',sy:a.sy,sx:a.sx||1,dy:a.dy||0}:a.react==='buzz'?{t0:now,dur:a.dur||.5,kind:'buzz',px:a.px||4,hz:a.hz||26}:{t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }   // njbfx1: `buzz` is a rapid side to side electric judder (px each way, hz a second, over dur) that settles in its last sixth; a following `knock` is the recoil   // icfinisher1: a squash may name its own shape (sy, sx: how flat and how wide at the hit; dy: pixels down) and springs back over dur
     case 'pop': {
       const pts=a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on,ctx),sz=k=>b3gSize(a.asset,R.assets[a.asset].size,ctx);
-      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0),dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale==='target'?b3gTargetScale(ctx):a.scale),grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,squish:a.squish===true,fadeOut:a.fade>0?a.fade:null,rot:+a.rot||0,flat:a.flat>0?a.flat:0}); break; }   // gracekf2e: `fade` (seconds, 0.05 to 1) is how long the picture fades out at the end of its stay (default 0.12)   // nspfix1: `squish: true` squashes the picture flat on its foot, springs it tall, then settles (a ball landing); cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
+      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x+(a.dx||0),y:p.y+(a.dy||0)-(a.sit?sz().h*.5+2:0),ghost:a.while_ghost?ctx.src:null,dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale==='target'?b3gTargetScale(ctx):a.scale),grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,squish:a.squish===true,fadeOut:a.fade>0?a.fade:null,rot:+a.rot||0,flat:a.flat>0?a.flat:0}); break; }   // gracekf2e: `fade` (seconds, 0.05 to 1) is how long the picture fades out at the end of its stay (default 0.12)   // nspfix1: `squish: true` squashes the picture flat on its foot, springs it tall, then settles (a ball landing); cozyrosie3: `grow` [from, to] scales the picture over its whole stay (the lamb spirits of the Group Hug swell to fill the screen)
     case 'place': case 'hover': case 'surround': {   // movebench10: the three lasting actions as timed steps: the object stands in front of, floats over or closes around each one for `hold` seconds
       const asset=a.asset; if(!asset||!R.assets[asset]) break;
       const sz=b3gSize(asset,R.assets[asset].size,ctx);
@@ -350,6 +350,7 @@ function b3gDo(a,ctx0,t0) {
         const y=a.lane?b3gLane(a.lane,ctx):b3gPt(a.from,ctx).y; const f=b3gPt(a.from||'screen_right',ctx),tt=b3gPt(a.stop||a.to||'screen_left',ctx);
         from={x:f.x,y}; to={x:tt.x,y}; }
       else { from=fromP; to=toP; if(toName==='top') to={x:from.x,y:-60}; if(a.dx||a.dy) { to={x:to.x+(a.dx||0),y:to.y+(a.dy||0)}; from={x:from.x+(a.dx||0)*.2,y:from.y}; } }
+      if(a.sit&&a.do==='fly') to={x:to.x,y:to.y-sz.h*.5-2};   // bait2: the picture stands on the floor point (its foot, not its middle, rests there): the same spot as a `pop` with `sit`
       const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz,a.scale),back:a.back||null,skid:a.skid||0,id:a.id,grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,turns:a.turns||0};   // bbu1: `turns` (1 to 12) is how many half turns a card flips on its way (width 1 to 0 to 1, mirrored on the far side); polishloop6f: `flip: true` on a fly or pop draws the picture mirrored (Konami's wave curls toward the monsters)
       if(a.back===true) o.back={to:a.from||'self_front'}; else if(a.back&&a.back.to) o.back={to:a.back.to,at:a.back.at};
       if(a.hide&&ctx.el) ctx.el.hideUntil=now+(a.dur||.4)*(o.back?2:1)+.2;
@@ -469,7 +470,7 @@ function b3gPlay(R,env) {
   if(hitName0&&marks[hitName0]!=null) hit0=marks[hitName0]; else if(!hitName0&&!R.hitsAt) { try { hit0=b3cLandAt(CL,msTiming(head))+O; } catch(e) { hit0=null; } }
   if(hit0!=null) ids.$hit=hit0;
   let hitT=null,lastEnd=dur+O;
-  for(const s of steps) { const T=b3gAt(R,CL,s.at,ids,O); if(s.id) ids[s.id]=T; s._T=T; lastEnd=Math.max(lastEnd,T+(s.dur||s.hold||0)); }
+  for(const s of steps) { const T=b3gAt(R,CL,s.at,ids,O); if(s.id) ids[s.id]=T; s._T=T; if(!s.while_ghost&&s.do!=='ghost') lastEnd=Math.max(lastEnd,T+(s.dur||s.hold||0)); }   // bait2: a pop that waits for the see-through to end never holds the move open
   const hitName=R.hit;
   if(hitName&&hitName!=='late') hitT=ids[hitName]!=null?ids[hitName]:(marks[hitName]!=null?marks[hitName]:null);
   for(const s of steps) { if(s.hit===true&&hitT==null) hitT=s._T+(s.dur||0); if(s.hit==='first'&&hitT==null) hitT=s._T+(s.dur||2)*.35; }
@@ -676,6 +677,7 @@ function b3gDrawIns(t,under) {   // polishloop7c: the back pass (under true) dra
     if(!!i.under!==!!under) { keep.push(i); continue; }
     const e=t-i.t0; if(e<0) { keep.push(i); continue; }
     let x,y,alpha=1,rot=0,sq=1,flip=false,drawSz=null;
+    if(i.ghost) { if(B3G.ghosts[i.ghost]) i.seen=true; else if(i.seen) i.dur=Math.min(i.dur,e+(i.fadeOut||.12)); }   // bait2: `while_ghost` keeps a pop on screen until the mover's see-through ends (Backup Lamby sits where she landed while Rose hides)
     const total=i.back?i.dur*2+(i.hold||0):i.dur;
     if(e>total+(i.kind==='pop'?0:.05)) { if(i.kind==='fall'&&i.burst&&!i.burstDone) { i.burstDone=true; B3P.fx.push({kind:'burst',x:i.to.x,y:i.to.y,color:'#ffd27a',t0:t,dur:.35}); } continue; }
     if(i.kind==='ribbon') { const q=Math.min(1,e/i.dur),pt=u=>{ const z=b3gEase(Math.max(0,Math.min(1,u))); return {x:i.from.x+(i.to.x-i.from.x)*z,y:i.from.y+(i.to.y-i.from.y)*z-Math.sin(Math.PI*z)*i.arc}; },al=e>i.dur-.15?Math.max(0,(i.dur-e)/.15):1;
@@ -856,7 +858,8 @@ function b3gMemberTf(key,t) {
   return any?{sx,sy,k}:null;
 }
 // bait1: the see-through of a hidden mover (the `ghost` step): 1 is solid. Dropped once the status is gone and the step's own time is up.
-function b3gGhostA(u,t) { const g=B3G.ghosts[u.key]; if(!g) return 1; if(t<g.t0) return 1; if(!b3HasFlag(u,'untargetable')&&t>g.t0+g.dur) { delete B3G.ghosts[u.key]; return 1; } return 1-(1-g.a)*Math.min(1,(t-g.t0)/g.inn); }
+function b3gHidden(u) { const vu=B3.view&&B3.view.u&&B3.view.u[u.key]; return vu&&vu.st?vu.st.some(id=>B3_STATUS[id]&&B3_STATUS[id].flags.includes('untargetable')):b3HasFlag(u,'untargetable'); }   // bait2: what the screen shows (the view), not the rules' state that is already a turn ahead
+function b3gGhostA(u,t) { const g=B3G.ghosts[u.key]; if(!g) return 1; if(t<g.t0) return 1; if(!b3gHidden(u)&&t>g.t0+g.dur) { delete B3G.ghosts[u.key]; return 1; } return 1-(1-g.a)*Math.min(1,(t-g.t0)/g.inn); }
 function b3gHopOf(key,t) { let h=0; for(const o of B3G.hops) if(o.key===key&&t>=o.t0&&t<o.t0+o.dur) h+=o.px*Math.sin(Math.PI*(t-o.t0)/o.dur); return h; }
 function b3gDrawGlows(t) {
   B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur); B3G.hops=B3G.hops.filter(o=>t-o.t0<o.dur);
@@ -906,7 +909,7 @@ function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) dra
 function b3gDrawAfter(key,t) { try { b3gDrawRolls(t,true,key); b3gDrawEls(t,key); } catch(e) { gameFault('stage',e); } }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(B3G.ins.some(i=>i.under)) b3gDrawIns(t,true); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); b3gDrawRolls(t,'top'); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { B3G.quietHit=0; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.tfs=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gReset() { B3G.quietHit=0; B3G.ghosts={}; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.tfs=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
 
 // ---------- polishloop1: the polish kit (claude/studio/polish-loop.md section 6; Tom 2026-12-05: "I want polish. I want the timing to be perfect ... the capstone needs to be epic") ----------
 // Six stage actions any move file may use, so a move is staged like a finished animation and not only moved around the field:

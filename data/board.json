@@ -30596,7 +30596,7 @@
   {
    "id": "t-bas-play",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Look at Rose's Backup-Lamby Bait & Switch",
@@ -30605,7 +30605,16 @@
    "fyi": true,
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "thread": "anim-rose-1"
+   "thread": "anim-rose-1",
+   "done": "2026-12-11",
+   "answer": "Something is wrong",
+   "note": "Tom 11:11: double lamb at launch, thin sliver mid-flight, trio landing teleport, stealth and decoy end at 7.0 s, SHHHH too big. Fix in Battle 3 wiring.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Something is wrong (Tom 11:11): fixed in basfix1, new look card t-bas-play2."
+    }
+   ]
   },
   {
    "id": "t-bst-matte-go",
@@ -31492,6 +31501,52 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-basfix1",
+   "tag": "basfix1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose bas: staging fixes from Tom's QA",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "t-bas-play2",
+   "reports": [
+    "Tom 11:11: double lamb and wrong launch origin; mid-flight vertical sliver; trio landing teleport; stealth and decoy gone at 7.0 s; SHHHH too big and over Grace, Tom, Deedee."
+   ],
+   "next": "Shipped basfix1: launch from her hands, no flip, one floor point for landing and decoy, see-through reaches the video and lasts while hiding, SHHHH smaller. Waits on Tom's look (t-bas-play2). Swap bst-prop-backuplambysit.png for the placeholder when it lands on main.",
+   "prompt": {
+    "what": "Fix Rose's Backup-Lamby Bait & Switch staging after Tom's QA",
+    "before": "Read t-bas-play's note, docs/CHANGES.md basfix1, tools/polish/bas_wire.py.",
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read the reports on c-basfix1 and tools/polish/bas_wire.py. Change only what the reports name, rerun python3 tools/polish/bas_wire.py, python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/bas_test.py, record with tools/polish/record.py at 951x648. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped basfix1 after Tom's Something is wrong on t-bas-play."
+    }
+   ]
+  },
+  {
+   "id": "t-bas-play2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Look again at Backup-Lamby Bait & Switch",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Bait & Switch, or watch the new recordings (951 x 648). Look at: the lamb leaves her hands at 2.4 s with no second lamb, flies flat (no hairline) and lands on the grass in front of the monster, SHHHH... is smaller, and Rose stays see-through with the lamb sitting there after 7.0 s. The lamb picture is still a placeholder. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-rose-1"
   }
  ],
  "sessions": [

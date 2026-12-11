@@ -27,23 +27,23 @@ parts = [part('b1', 'rose_bas_b1', 0.5, 833, first='hero', marks={'start': {'f':
          part('b4', 'rose_bas_b4', 0.6, 542, action='C back to standing (bridge bas4, pictures 0 to 12).'),
          part('stand', 'rose_bas_stand', 0.55, 542, pad=0.25, action='Standing held to the end of the move (bridge bas4, picture 12 held, 13 copies).')]
 A['assembling'] = False; A['budget'] = 7.0; A['parts'] = parts
-A['timing'] = {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [3.0]}
+A['timing'] = {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [3.02]}
 puff = A['later']['stage']['objects']['cathy/puff']
 A['stage'] = {'objects': dict(old['objects'], **{'cathy/puff': puff}),
  'steps': [
   {'at': 0.5, 'do': 'say', 'kind': 'bait_lob'},
-  {'at': 2.35, 'do': 'sfx', 'sfx': 'whoosh'},
-  {'id': 'toss', 'at': 2.35, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'hand', 'to': 'target_feet', 'dur': 0.65, 'arc': 50, 'turns': 1},
-  {'id': 'land', 'at': 3.0, 'do': 'sfx', 'sfx': 'thud'},
-  {'at': 3.6, 'do': 'words', 'text': 'SHHHH...', 'style': 'story', 'where': 'over:self', 'dy': -20, 'size': 2, 'color': '#ffe9b0', 'hold': 1.2},
+  {'at': 2.42, 'do': 'sfx', 'sfx': 'whoosh'},
+  {'id': 'toss', 'at': 2.42, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'hand', 'to': 'foes_floor', 'dx': 22, 'sit': True, 'dur': 0.6, 'arc': 40, 'spin': 0.15},
+  {'id': 'land', 'at': 3.02, 'do': 'sfx', 'sfx': 'thud'},
+  {'at': 3.6, 'do': 'words', 'text': 'SHHHH...', 'style': 'story', 'where': 'over:self', 'dy': 4, 'size': 1, 'color': '#ffe9b0', 'hold': 1.2},
   {'at': 4.8, 'do': 'pop', 'asset': 'cathy/puff', 'on': 'self', 'hold': 0.5, 'fade': 0.3, 'scale': 0.5},
   {'at': 4.8, 'do': 'sfx', 'sfx': 'pickup'},
-  {'at': 3.0, 'do': 'place', 'asset': 'rose/backuplamby', 'on': 'target', 'hold': 4.0},
-  {'at': 5.0, 'do': 'ghost', 'a': 0.38, 'in': 0.3}]}
+  {'at': 3.02, 'do': 'pop', 'asset': 'rose/backuplamby', 'on': 'foes_floor', 'dx': 22, 'sit': True, 'hold': 60, 'fade': 0.3, 'while_ghost': True},
+  {'at': 5.0, 'do': 'ghost', 'a': 0.38, 'in': 0.3, 'dur': 2.5}]}
 A['stage']['objects']['rose/backuplamby'] = dict(A['stage']['objects']['rose/backuplamby'], size={'h': 0.3})
 L['stage'] = {'steps': []}
-L['body'] = {'clip': 'rose_bas_b3', 'motion': 'cast', 'hand': [50, 92]}
-L['timing'] = {'budget': 7.0, 'noHit': True, 'contact': {'step': 'land'}, 'impactMs': 3000, 'hitStop': 0}
+L['body'] = {'clip': 'rose_bas_b3', 'motion': 'cast', 'hand': [24, 41]}
+L['timing'] = {'budget': 7.0, 'noHit': True, 'contact': {'step': 'land'}, 'impactMs': 3020, 'hitStop': 0}
 d['rev'] += 1
 d['log'] = [x for x in d['log'] if not x['what'].startswith('rosekf')]
 d['log'].append({'rev': d['rev'], 'at': '2026-12-11T20:00:00Z', 'by': 'claude', 'what': "rosekf11 (Tom 12-11 10:32): Backup-Lamby Bait & Switch turn 1 on Tom's keyframes: bridge 1 (the lamb from behind her back), the line on the A / Aopen mouth swap 0.5 to 2.1 s, bridge 2 with the lamb let go at 2.35 s (the game flies it and seats it at 3.0 s), bridge 3 to the squat, SHHHH... 3.6 to 4.8 s, the puff at 4.8 s, see-through from 5.0 s, bridge 4 back to standing; 7.0 s. Turn 2 untouched. The lamb picture is the placeholder rose-backuplamby until bst-prop-backuplambysit lands."})

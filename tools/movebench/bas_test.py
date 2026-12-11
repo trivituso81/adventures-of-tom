@@ -19,7 +19,7 @@ ID = 'move:backup_lamby_bait_and_switch'; TICK = .017
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-backup-lamby-bait-and-switch.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; objs = A['stage']['objects']
 check('B1 the parts in order', [p['id'] for p in parts] == ['b1', 'holda', 'b2', 'holdb', 'b3', 'holdc', 'b4', 'stand'], [p['id'] for p in parts])
-check('B1 all parts at home, she stays put, no hit', all(p['at'] == 'home' for p in parts) and A['timing']['approach'] == 'stay' and A['timing']['hits'] == [3.0])
+check('B1 all parts at home, she stays put, no hit', all(p['at'] == 'home' for p in parts) and A['timing']['approach'] == 'stay' and A['timing']['hits'] == [3.02])
 check('B1 turn 2 (later) is the leap-out, untouched', A['later']['parts'][0]['clip'] == 'rose_prank_leapout' and A['later']['budget'] == 5.5)
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('B1 the assembly passes the move file schema', not E, E)
@@ -46,8 +46,11 @@ check('B1 starts: holda 0.5, b2 2.1, b3 3.0, holdC 3.5, b4 5.6', all(abs(starts[
 check('B1 the eight clips are loaded in the game', ok_clips)
 SS = [(s['do'], s.get('sfx'), round(s['t'] - TICK, 2)) for s in g['stage']]; print(SS)
 near = lambda do, at, sfx=None: any(d == do and (sfx is None or sf == sfx) and abs(b - at) <= .08 for d, sf, b in SS)
+_st = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-backup-lamby-bait-and-switch.json')))['live']['assembly']['stage']['steps']
+_fly = [x for x in _st if x['do'] == 'fly'][0]; _pop = [x for x in _st if x['do'] == 'pop' and x.get('while_ghost')]
+check('B2 bait2: the lamb flies on a flat arc (no turns), ends on the floor in front of the monsters where it then sits (same dx, sit)', 'turns' not in _fly and _fly['to'] == 'foes_floor' and _fly.get('sit') is True and len(_pop) == 1 and _pop[0]['on'] == 'foes_floor' and _pop[0]['dx'] == _fly['dx'] and _pop[0].get('sit') is True and _pop[0]['at'] == 3.02, (_fly, _pop))
 check('B2 the line at 0.5 s', near('say', .5), SS)
-check('B2 the lamb flies from 2.35 s and lands (thud) at 3.0 s', near('fly', 2.35) and near('sfx', 3.0, 'thud'), SS)
+check('B2 the lamb flies from 2.42 s and lands (thud) at 3.02 s', near('fly', 2.42) and near('sfx', 3.02, 'thud'), SS)
 check('B2 SHHHH... at 3.6 s, the puff at 4.8 s, the ghost at 5.0 s', near('words', 3.6) and near('pop', 4.8) and near('ghost', 5.0), SS)
 hits = [b for b in g['beats'] if b['b'] == 'hit']
 check('B2 no hit in turn 1', not hits, hits)

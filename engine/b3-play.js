@@ -657,10 +657,11 @@ function b3DrawMember(u,t) {
   activeKneelCut=frame===sp.kneel&&!sp.noShift?Math.round(sp.idle.length*.62):0;
   if(bFade>0) { const UF=bFrame||(VO?b3cStandIn(u,vu,t,false,t):null); if(UF) { const uw=UF[0].length*sp.scale,uh=UF.length*sp.scale; drawSprite(UF,sp.pal,Math.round(cx-uw/2),Math.round(base-uh-hop),sp.scale,{flash}); gfx.globalAlpha=Math.max(0,Math.min(1,bFade)); } else bFade=0; }   // bbfix1: the idle under, the move's last picture fading out over it
   const GA=!bFade&&typeof b3gGhostA==='function'?b3gGhostA(u,t):1; if(GA<1) gfx.globalAlpha=GA;   // bait1: a hidden mover is drawn see-through
+  const SO=GA<1?{flash,alpha:GA}:{flash};   // bait2: drawSprite sets its own alpha, so the see-through goes in its options
   const MT=(typeof b3hgMemberTf==='function'?b3hgMemberTf(u.key,t):null)||(typeof b3wpMemberTf==='function'?b3wpMemberTf(u.key,t):null)||(typeof b3gMemberTf==='function'?b3gMemberTf(u.key,t):null);   // whoopee1 (the Whoopee blast's lean) and lambyhug1: the Group Hug's cozy squeeze and wind lean, about the feet
-  if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
-  else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
-  else drawSprite(frame,sp.pal,x,y,sp.scale,{flash});
+  if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,SO); gfx.restore(); }
+  else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,SO); gfx.restore(); }
+  else drawSprite(frame,sp.pal,x,y,sp.scale,SO);
   if(bFade>0||GA<1) gfx.globalAlpha=1;
   if(lvOn) b3LvGlow(cx,base,h,t,true);
   activeKneelCut=0;

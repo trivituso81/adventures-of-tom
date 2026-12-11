@@ -140,12 +140,15 @@ def check_stage(st,path,C,E,W):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
             if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the stage actions'%(q,s.get('do')))
+            if 'sit' in s and not (s['sit'] is True and s.get('do') in ('fly','pop')): E.append(q+'.sit: true on a fly or pop step stands the picture on its end point by its foot (bait2)')
+            if 'while_ghost' in s and not (s['while_ghost'] is True and s.get('do')=='pop'): E.append(q+'.while_ghost: true on a pop step keeps it up while the mover is see-through (bait2)')
             if 'under' in s and not (s['under'] is True and s.get('do') in ('fly','drop','cross','pop')): E.append(q+'.under: true on a fly, drop, cross or pop step draws the thing behind the people (polishloop7c)')
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k=='ms' and s.get('do') in ('hug','whoopee'): continue   # whoopee1: the ms of a hug or whoopee callout is how long the pill stays (checked below)
                 if k=='px' and s.get('do')=='stepout': continue   # milertransfer1: a stepout's px is checked below (it may be negative)
                 if s.get('do') in ('punch','takeover','paint') and k in ('hold','in','out','dur'): continue   # polishloop1: the polish kit's own ranges are checked below
+                if k=='hold' and s.get('while_ghost') is True and s.get('do')=='pop': hi=60   # bait2: a pop that waits for the see-through to end may stay up to a minute
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
             if s.get('do') in ('hug','whoopee') and 'ms' in s and not(isnum(s['ms']) and 200<=s['ms']<=2000): E.append(q+'.ms: how long the callout stays, 200 to 2000 ms')
             if s.get('do')=='bodyclip' and not(isinstance(s.get('clip'),str) and s['clip']): E.append(q+'.clip: the id of a video of the move (tomanswers1: bodyclip puts the mover on it)')
