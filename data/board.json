@@ -28531,7 +28531,7 @@
    "theme": "Battle Animations",
    "lane": "claude",
    "thread": "anim-grace-1",
-   "col": "prog",
+   "col": "done",
    "tag": "ovskf5",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -28550,8 +28550,13 @@
     {
      "d": "2026-12-11",
      "t": "ovskf5: Tom (09:45) All good, finish and lock it. Move file marked finished at rev 12, ledger row updated; no old body clip exists to purge."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ovskf5: Open-String Violin Screech finished and locked"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   }
  ],
  "sessions": [
@@ -32496,8 +32501,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "e4d42093847dc70e3d2cffedfd27945559310181",
- "synced_at": "2026-12-11T17:55:52+00:00",
+ "synced": "3e44f0e2f3475052e002ab36e2633fb1b58bfa8a",
+ "synced_at": "2026-12-11T17:57:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
