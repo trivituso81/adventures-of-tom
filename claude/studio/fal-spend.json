@@ -921,6 +921,30 @@
    "what": "bridge nsp3 B to C t3",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T02:56Z",
+   "move": "sparkle_gel_mochi_bounce",
+   "usd": 0.07,
+   "what": "bridge smb1 idle to A, t1, seed 1, 0.92 s, request 01a26305-7dbb-76d0-92a5-ac81e467f0b4 (Tom Go 12-10 18:53, gracekf1k)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:56Z",
+   "move": "sparkle_gel_mochi_bounce",
+   "usd": 0.07,
+   "what": "bridge smb2 A to B, t1, seed 1, 0.92 s, request 01a26305-7dbb-73c3-aa82-7aced02ca073 (Tom Go 12-10 18:53, gracekf1k)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T02:56Z",
+   "move": "sparkle_gel_mochi_bounce",
+   "usd": 0.07,
+   "what": "bridge smb3 B to idle, t1, seed 1, 0.92 s, request 01a26305-7dba-7f70-8017-1b86249c9e2b (Tom Go 12-10 18:53, gracekf1k)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

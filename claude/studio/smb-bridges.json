@@ -7,7 +7,7 @@
  "slot": "skill2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOT RUN (gracekf1h, 2026-12-10). Waits for Tom's Go. Nothing paid.",
+ "status": "THREE BRIDGES MADE, for Tom's QA (gracekf1k, 2026-12-10 18:55). Bridge 1 MISSED (same miss as nsp bridge 1, stopped, no second try). Bridge 2 and 3 match the action; bridge 2 releases early (see release_finding). No matte, not wired.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -49,7 +49,26 @@
     "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She starts standing with both arms down. The far hand reaches behind her back, brings a round purple glitter toy ball forward and up, and raises it beside her shoulder with the elbow bent, the ball held in the open hand. The bangle hand stays down at her side. The space above her head stays empty and nothing falls into the picture. Her eyes stay open. The motion ends with the ball held still beside her shoulder.",
     "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-A.png>"
-   }
+   },
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 2,
+    "feet_bottom_row": [
+     1157,
+     1159
+    ]
+   },
+   "request_id": "01a26305-7dbb-76d0-92a5-ac81e467f0b4",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f093/F6aF_6DxGWM099BSge47X_minimax-h3.mp4",
+   "verdict": "MISS",
+   "claude_frames": "MISS on the action, the same as nsp bridge 1: the far hand never goes behind her back (frames 3 to 8 it sits on her hip), a purple ball falls into the picture from above her head (frames 7 to 10, 0.29 to 0.42 s of the clip), the far hand comes up and catches it at shoulder height by frame 11; eyes closed frames 10 and 11; held still frames 12 to 21 in the smb-A pose. Last frame is the keyframe.",
+   "run": "2026-12-10 18:55, Tom: \"go\""
   },
   {
    "name": "smb2-A-B",
@@ -71,7 +90,26 @@
     "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands holding a round purple glitter toy ball in the far hand beside her shoulder. The far arm swings down fast and straight in front of her, the hand opens and lets go of the ball toward the floor, and the arm ends stretched down with the open hand empty. Her upper body leans forward with the arm and the bangle arm is held out beside her. Her eyes stay open. The motion ends with both hands empty.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-B.png>"
-   }
+   },
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 1,
+    "feet_bottom_row": [
+     1157,
+     1159
+    ]
+   },
+   "request_id": "01a26305-7dbb-73c3-aa82-7aced02ca073",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f093/_DLa1ZHeuM4aPUQkTPTcm_minimax-h3.mp4",
+   "verdict": "ACTION MATCHES, RELEASE EARLY",
+   "claude_frames": "Frames 0 to 3 the ball is held beside her shoulder while the arm starts down; frame 4 the ball is in the open hand at waist height; release between frames 4 and 5 (frame 5, 0.21 s of the clip), the ball is ahead of the hand at hip height in frame 5; it touches the floor level in frame 7, bounces up and leaves the picture at the edge by frame 16. The far arm swings down and ends stretched low with the open hand empty from frame 6, her body leans forward, head turns down, eyes closed frames 10 to 12; frames 17 to 21 settle into the smb-B pose (the last frame is the keyframe). The ball goes down and forward, not straight under the hand.",
+   "run": "2026-12-10 18:55, Tom: \"go\""
   },
   {
    "name": "smb3-B-idle",
@@ -93,7 +131,26 @@
     "prompt": "Locked camera, flat grey background, feet planted on the same spot. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). She stands leaning forward with the far arm stretched down and the bangle arm held out beside her. Her upper body straightens up. Both arms come down to her sides and hang loose. Her eyes stay open. The motion ends with her standing still with both arms at her sides.",
     "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/smb-B.png>",
     "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
-   }
+   },
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ],
+    "feet_drift_px": 1,
+    "feet_bottom_row": [
+     1157,
+     1159
+    ]
+   },
+   "request_id": "01a26305-7dba-7f70-8017-1b86249c9e2b",
+   "fal_url": "https://v3b.fal.media/files/b/0ab5f093/fn1mZlkmoaEb3MPUh9tcv_minimax-h3.mp4",
+   "verdict": "ACTION MATCHES",
+   "claude_frames": "Frames 0 to 12 she stays in the follow-through with both arms held out and sways a little (head tilts, eyes closed frames 9 to 13); the upper body straightens and both arms come down to her sides over frames 13 to 21; frame 21 is the keyframe pose, arms at her sides. The arms are low only from about frame 16, so on screen they come down in the last 0.35 s of the 4.1 to 5.0 s window.",
+   "run": "2026-12-10 18:55, Tom: \"go\""
   }
  ],
  "timeline": "0.0-0.5 bridge 1; 0.5-0.9 bridge 2 (release 0.85); 0.9-4.1 hold smb-B, mouth swap smb-B / smb-Bopen for the line 'Did you guys SEE that?' (Ivy) from 1.6 s for 1.4 s; 4.1-5.0 bridge 3.",
@@ -106,5 +163,14 @@
   "wait_for": "Tom's approval of the three raw clips (frames checked by Claude first)",
   "bria": "bria/video/background-removal/v3 on each passed clip only, priced before the run",
   "wiring": "Battle 3, 5.0 s: parts 0.0-0.5, 0.5-0.9 (release 0.85), hold smb-B and smb-Bopen 0.9-4.1, 4.1-5.0; Ivy line 'Did you guys SEE that?' from 1.6 s for 1.4 s on the smb-B / smb-Bopen mouth swap; smb-prop-mochi drawn by the game from 0.85 s (bounce off the ground 1.0 s, arc to the monster's forehead 1.45 s for the hit, then drop and fade); tests; recording at 951x648; Battle Lab SOLO Grace REEL."
- }
+ },
+ "spent": {
+  "usd": 0.2208,
+  "ledger": "3 rows of $0.07 in claude/studio/fal-spend.json (rounded to cents, shows $0.21)",
+  "billed_on": "0.92 s asked; fal delivered 0.917 s each",
+  "move_total_usd": 0.2208,
+  "alert_at_usd": 2.0
+ },
+ "release_finding": "Bridge 2: the squishy leaves her hand at source frame 5 (0.21 s), about 0.59 s on screen at the planned 2.3x, not 0.85 s (frame 19). Free fix at the bake, nothing regenerated: cut the clip at the release frame into two parts, frames 0 to 5 played slowed (about 0.6x) over 0.5 to 0.85 s so the release lands at 0.85 s, and frames 5 to 21 as made (about 2.3x, 0.85 to 1.14 s) as the follow-through, the squishy erased from frame 5 on; the smb-B hold then starts at 1.14 s instead of 0.9 s (the line at 1.6 s is unchanged). Tom's QA of the raw clip comes first.",
+ "stop_loss": "Bridge 1 missed once, the same way nsp bridge 1 missed twice (the ball enters from above her head and she catches it). The first frame shows no ball and the last frame shows it held, and the model fills the gap with an object entering. Not run a second time. Next: Tom supplies one extra keyframe smb-A0 (Grace standing with the far hand behind her back, the bangle arm down, no squishy visible, same size and spot as the anchor); Claude splits bridge 1 into idle to A0 and A0 to A, quotes it, and waits for Go."
 }

@@ -1,3 +1,7 @@
+## gracekf1k (2026-12-10): Grace's Sparkle-Gel Mochi Bounce, three raw bridge videos made, bridge 1 missed (no matte, no wiring)
+
+Card c-gracekf1. Tom (18:53): "go". Three H3 Max requests (768P, seed 1, expansion off, 0.92 s, first and last frame locked), one each, as in `claude/studio/smb-bridges.json`; all came back at 0.917 s, 22 frames, 768x1344, feet on the same row (drift 1 to 2 px). What the frames show: bridge 1 misses the planned action the same way nsp bridge 1 did (a ball falls in from above her head and she catches it; the hand never goes behind her back), so it is stopped; bridge 2 swings the far arm down and lets go of the squishy but releases at 0.21 s of the clip (about 0.59 s on screen, plan 0.85 s), a free re-time at the bake; bridge 3 lowers both arms to her sides in the last 0.35 s of its window. Spent $0.2208 (3 ledger rows, move total $0.21 in the ledger, under $2). Files `art/raw/clips/smb-bridge1-idle-A-t1.mp4`, `smb-bridge2-A-B-t1.mp4`, `smb-bridge3-B-idle-t1.mp4`, sheet `smb-bridges-t1-sheet.jpg`. No Bria, no wiring.
+
 ## rosebrief1 (2026-12-10): Rose's keyframe brief for her moves still to make, and her grey anchor picture
 
 Card c-rosebrief1; new Tom card t-keyframes-rose, new Claude card c-rosekf1. Tom (12-10 18:39): Rose's keyframe brief made the same way as Grace's, only for the moves that still need making, plus her grey anchor from her idle video, and one Grace line fixed. No game file changed, so the full test was not needed. Nothing spent.

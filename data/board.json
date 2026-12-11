@@ -20490,7 +20490,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "nsp: bridges 2 and 4 approved, 1a passes (idle to nsp-A0). Bridge 1b missed a third time (ball falls in from above) and bridge 3 try 3 missed (hands over her face); all tries in claude/studio/nsp-tries.md. Waiting for Tom: pick the plan (game draws the ball appearing, and a nsp-B1 picture for the toss). Bria only after QA. Spent $0.5888 on nsp.",
+   "next": "smb (Sparkle-Gel Mochi Bounce): three bridges made for Tom's QA (gracekf1k, $0.2208): use bridge 2 (action matches; the squishy leaves her hand at 0.21 s of the clip, about 0.59 s on screen, so the bake splits it at the release and slows the wind-up to land the release at 0.85 s) and bridge 3 (matches). Bridge 1 missed once the same way nsp bridge 1 did (a ball falls in from above her head), so it is stopped: Tom supplies one extra keyframe smb-A0 (Grace standing, far hand behind her back, bangle arm down, no squishy visible, same size and spot), then split bridge 1 into idle to A0 and A0 to A, quote it, wait for Go. Bria only after Tom's QA. Files art/raw/clips/smb-bridge*-t1.mp4, sheet smb-bridges-t1-sheet.jpg, plan claude/studio/smb-bridges.json. nsp: bridges 2 and 4 approved, 1a passes (idle to nsp-A0). Bridge 1b missed a third time (ball falls in from above) and bridge 3 try 3 missed (hands over her face); all tries in claude/studio/nsp-tries.md. Waiting for Tom: pick the plan (game draws the ball appearing, and a nsp-B1 picture for the toss). Bria only after QA. Spent $0.5888 on nsp.",
    "prompt": {
     "what": "Takes one Grace move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -20612,6 +20612,14 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf1j: Bao-Bun Squishy Pop round 3, bun 0.4, bigger lower burst, bun gone by 3.2 s (free, no new video)"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "gracekf1k: Tom 18:53 \"go\". Three smb bridges run once each ($0.2208, move total under $2). Bridge 1 missed like nsp bridge 1 (ball falls in from above her head), stopped; bridge 2 action matches but releases at 0.21 s of the clip (plan 0.85 s on screen); bridge 3 matches. No matte, not wired."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1k: Grace's Sparkle-Gel Mochi Bounce, three raw bridge videos made, bridge 1 missed (no matte, no wiring)"
     }
    ],
    "chat": {
