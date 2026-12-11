@@ -1,3 +1,11 @@
+## kfpdw2 (2026-12-10): Proofing-Drawer Warmth bridges made (two H3 Max passes, $0.15), raw only
+
+Cards c-polishloop7, t-pdwbridge-go (answered from the chat) and new Tom card t-pdwbridge-look. Tom (12-10 16:11): approved up to $0.26 for one pass each of the two unique bridges, stop after the raw MP4s, no Bria matte until he approves. No game file changed; the full test was not needed.
+
+- Made once each on `minimax/h3-max/image-to-video`, 768P, seed 1, prompt expansion off, first and last frame locked, the exact prompts of `claude/studio/pdw-bridges.json` (no left or right words; the hooking hand is the wristwatch hand). Raw files: `art/raw/clips/pdw-bridge1-idle-A-t1.mp4` (sb-idle to pdw-A) and `pdw-bridge2-A-B-t1.mp4` (pdw-A to pdw-B), each 0.917 s, 22 frames, 768 x 1344, 24 fps.
+- Cost: fal delivered 0.917 s each (it asked 0.92), so $0.0733 per bridge at $0.08 a second; booked $0.15 in `claude/studio/fal-spend.json`. Proofing-Drawer Warmth total $0.15, under the $2 alert.
+- Looked at every second frame: feet row 1164 to 1165 and x-center 385 in every frame, background flat grey, both clips start on their first picture and end on their last. Bridge 1 reaches the bent pose by about 0.4 s, with a brief reach past it, then holds. Bridge 2 dips and swings the wristwatch arm back, rocks upright and clasps his hands by about 0.6 s, then holds. Not matted, not baked, not wired.
+
 ## kfspb2 (2026-12-10): Sheet-Pan Bribe: three raw bridge videos made once each ($0.22), no matte
 
 Cards c-polishloop7, t-spbbridge-go (resolved at Tom's request) and the new Tom card t-spbbridge-look. Tom (12-10 16:05): "go ahead and spend up to $0.39 to run all three Sheet-Pan Bribe bridges once each ... Stop immediately after the three raw bridge videos finish and share them for visual QA before running any Bria matting." No game file changed; the full test was not needed.

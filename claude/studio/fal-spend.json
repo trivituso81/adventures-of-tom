@@ -689,6 +689,14 @@
    "what": "H3 Max 768P bridges spb1-spb3, 3 x 0.917 s (22 frames) at $0.08/s, one pass, Tom's 12-10 16:05 go (kfspb2)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 3
+  },
+  {
+   "at": "2026-12-11T00:13Z",
+   "move": "proofing_drawer_warmth",
+   "usd": 0.15,
+   "what": "H3 Max bridges pdw1 sb-idle to pdw-A and pdw2 pdw-A to pdw-B, 0.917 s each at 768P, one pass each (0.0736 per fal estimate, 2 x 0.917 s x 0.08 = 0.147)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 2
   }
  ]
 }
