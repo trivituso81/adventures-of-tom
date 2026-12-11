@@ -22323,7 +22323,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom's counters: replace the code-ball placeholders",
-   "next": "Staged the six off-turn moments of Tom from his move files (a new `assembly.on` section, docs/MOVE_FILES.md) and added the test tools/polish/tom_answers_test.py. Waiting only on Tom's two cards: watch the six moments, and approve the two new pictures (the shards and the starburst draw nothing until then).",
+   "next": "Done: all six off-turn moments staged and watched; shards and starburst approved.",
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10",
@@ -22343,6 +22343,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (20:59): finish end to end without the browser Art Library. Build tomanswers2: stage-tom-caramelshards and stage-tom-sparklerburst made on fal (about $0.08, logged in claude/studio/fal-spend.json), baked, approved, script tags added; recaptured at 951 x 648 with the real art, the starburst was too small and short so it is 2.5 times larger and holds 1.2 s, the shard landing holds 0.5 s. spec_test, lasting_test, stage_test and svc-art-bake left alone."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:12): watched tomanswers2 in the Battle Lab, the Caramelized Crust shards and the Sparklers starburst both look good. Marked Done in data/board.json by Claude on his instruction (no board clicking)."
     }
    ],
    "prompt": {
@@ -22863,17 +22867,23 @@
   {
    "id": "t-tomanswers-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "where": "phone",
    "title": "Watch Tom's six off-turn moments in a fight",
-   "next": "Open ADMIN > BATTLE LAB > SOLO > Tom on the Duo sideways. Pick the Frequent Flier Vibe with Million-Miler Status, fight, let a monster hit; Tom should step in with the quick card flick and a gold burst (no ball). Then pick Gamer Geek, use \"Hold On, It's Paused!\" and wait for the monster to attack: Tom answers with the slam and says \"Hey! I said it's paused!\". Then Star Baker: Sheet-Pan Bribe, and at his next turn a gold glow and SUGAR KICK on the fed one, Tom standing still. Suite Door Slide: the DO NOT DISTURB hanger swings on the doors. The shards (Caramelized Crust) and the sparkler starburst show nothing until you approve their pictures on the other card. Look for any ball or old give video, then press All good, or Something is wrong and type what you saw.",
+   "next": "Done: watched in the Battle Lab, all good.",
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "thread": "anim-tom-2",
-   "history": [],
-   "fyi": true
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Tom (21:12): watched tomanswers2 in the Battle Lab, the Caramelized Crust shards and the Sparklers starburst both look good. Marked Done in data/board.json by Claude on his instruction (no board clicking)."
+    }
+   ],
+   "fyi": true,
+   "done": "2026-12-10"
   },
   {
    "id": "t-tomanswers-art",
