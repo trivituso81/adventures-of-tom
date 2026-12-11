@@ -22653,7 +22653,7 @@
    "id": "c-oliviabrief1",
    "tag": "oliviabrief1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Olivia keyframe brief and her grey anchor",
@@ -22683,9 +22683,14 @@
     {
      "d": "2026-12-10",
      "t": "Done by oliviabrief1: claude/studio/olivia-keyframe-brief.md and art/raw/stage/studio-olivia-idle-grey.png (feet row 1097, 764 px tall) are on main. None of her 18 moves is kept (her own videos are standard poses only), so all 18 are briefed: 66 keyframes, 39 prop pictures, 62 paid bridges, about $12.40. Nothing paid."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as oliviabrief1: Olivia's keyframe brief for all 18 battle moves, and her grey anchor picture"
     }
    ],
-   "after": "t-keyframes-olivia"
+   "after": "t-keyframes-olivia",
+   "done": "2026-12-10"
   },
   {
    "id": "b-board-deedeebrief",
@@ -27975,8 +27980,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "f538881155b63b47c015b49629de130f16e191b3",
- "synced_at": "2026-12-11T06:00:56+00:00",
+ "synced": "6f9ee44359d7a1942e92239db43f2eb468f4f6f5",
+ "synced_at": "2026-12-11T06:03:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
