@@ -25878,29 +25878,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-stdanim-rose-review",
    "lane": "tom",
    "col": "up",
@@ -26000,6 +25977,29 @@
     "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md. Tom's kept takes in data/voice/tom.js say \"Oops. He's very active today.\" (starter_splash, game line now \"Sorry. He's very active today.\") and \"Hold on! I'm pressing pause!\" (winged_shell_lock_on, game line now \"Hold on! It's paused! Nobody touch anything!\"). Change the screen words to what he recorded: data/lines.js, data/moves/move-starter-splash.json, data/moves/move-winged-shell-lock-on.json and the lipsync line keys and action text in data/move-specs.js (rebuild it the way tools/movebench/apply.py does), then re-run the voice index rebuild and re-merge so each clip is keyed to the new text (docs/VOICE_LIBRARY.md, the --retext map). The Hold On clip is shorter than the 3.05 s lipsync in its spec: measure the real clip length and set the lipsync sec to it. Run python3 tools/clip-audit/unused_voice.py and the move tests for both moves. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "voice-battle"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
