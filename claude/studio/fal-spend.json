@@ -1009,6 +1009,14 @@
    "what": "Bria cut-out of the shrug clip bb-shrugup (job 24, t-polish5-fix), fal connector, 1.625 s at $0.14 a second",
    "endpoint": "bria-matte",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T04:00Z",
+   "move": "sparkle_gel_mochi_bounce",
+   "usd": 0.03,
+   "what": "Bria matte of the 0.5 s trim of bridge 1a (12 pictures, list 0.05 a second, rounded up), Tom's go 12-10 19:42",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

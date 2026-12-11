@@ -59,6 +59,16 @@ MOVES = {
         'clips': [('grace_bbp_lift', 11, 458), ('grace_bbp_squeeze', 11, 458), ('grace_bbp_fling', 20, 833), ('grace_bbp_held', 2, 83), ('grace_bbp_lower', 15, 625)],
         'lip': ['grace_bbp_held'], 'idle_loop': True,   # her idle loop runs on the battle clock (bclipLoopFrame), so the join is to whatever loop picture is current: the median over the loop is checked, the worst printed
     },
+    'sparkle_gel_mochi_bounce': {   # gracekf1q: Grace's Sparkle-Gel Mochi Bounce (Squishy Collector Skill 2, 5.0 s), Tom's keyframe bridges 1a, 2 and 3; the white flash at 0.33 s hides the A0 to A swap
+        'file': 'move-sparkle-gel-mochi-bounce.json', 'sec': 5.0, 'who': 'grace', 'idle': 'grace_idle', 'line': ('sparkle_gel_mochi_bounce', 'Did you guys SEE that?', 1.6),
+        'order': [('reach', 'grace_smb_reach'), ('a0', 'grace_smb_a0'), ('a', 'grace_smb_a'), ('windup', 'grace_smb_windup'), ('follow', 'grace_smb_follow'), ('talk', 'grace_smb_held'), ('lower', 'grace_smb_lower')],
+        'starts': [('smb reach', 0.0), ('smb a0', 0.2), ('smb a', 0.35), ('smb windup', 0.5), ('smb follow', 0.85), ('smb held', 1.14), ('smb lower', 4.1)],
+        'hits': [1.45], 'flashes': [0.33], 'stepouts': [], 'fly': [0.2, 0.85, 1.0],
+        'seams': [('reach end to the A0', 'grace_smb_reach', -1, 'grace_smb_a0', 0), ('A to the windup start', 'grace_smb_a', -1, 'grace_smb_windup', 0), ('windup end to the follow start', 'grace_smb_windup', -1, 'grace_smb_follow', 0),
+                  ('follow end to the held', 'grace_smb_follow', -1, 'grace_smb_held', 0), ('held to the lower start', 'grace_smb_held', 0, 'grace_smb_lower', 0)],
+        'clips': [('grace_smb_reach', 12, 500), ('grace_smb_a0', 2, 83), ('grace_smb_a', 2, 83), ('grace_smb_windup', 6, 250), ('grace_smb_follow', 17, 708), ('grace_smb_held', 2, 83), ('grace_smb_lower', 22, 917)],
+        'lip': ['grace_smb_held'], 'idle_loop': True,
+    },
     'sheet_pan_bribe': {
         'file': 'move-sheet-pan-bribe.json', 'sec': 5.0, 'line': ('sheet_pan_bribe', "Don\\'t tell the others.", 1.57),
         'order': [('panout', 'tom_spb_panout'), ('launch', 'tom_spb_launch'), ('toss', 'tom_spb_toss'), ('whisper', 'tom_spb_hold'), ('stand', 'tom_spb_stand')],
