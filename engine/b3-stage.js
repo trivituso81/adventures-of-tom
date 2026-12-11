@@ -306,7 +306,12 @@ function b3gDo(a,ctx0,t0) {
       const sz=b3gSize(asset,R.assets[asset].size,ctx); let reach=0;
       if(a.to) { const P=b3gPts(a.to,ctx)[0],h=b3gHomeOf(ctx.src),rs=a.rest||[0,0]; if(P) reach=Math.max(0,((h.cx-rs[0]*h.sc*h.dir-h.dir*sz.w*.5)-P.x)*h.dir); }
       const keys=a.keys.map(k=>{ const m=typeof k.x==='string'?/^(-?[0-9.]+)%$/.exec(k.x):null; return m?Object.assign({},k,{x:reach*parseFloat(m[1])/100}):k; });
-      let base=null; if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,ctx.src); if(u&&!b3gIsFoe(ctx.src)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
+      let base=null;
+      if(a.on==='target_feet') {   // onefly1 (Tom 12-10, Bao-Bun Squishy Pop: two buns at once): a roll that starts where a thrown thing lands on the monster. Keys may say `y: 'face'` (the height of the target's middle above its floor point, plus an optional `yo`) and `x: 'near'` (the distance from the target's middle to its edge on the family's side, plus an optional `xo`, toward the family), so one picture can go from the hit to the grass in front of any monster
+        const P=b3gPts('target',ctx)[0],F=b3gPts('target_feet',ctx)[0],N=b3gPts('target_near',ctx)[0];
+        if(P&&F&&N) for(let i=0;i<keys.length;i++) { const k=keys[i]; keys[i]=Object.assign({},k,k.y==='face'?{y:(F.y-P.y)+(k.yo||0)}:null,k.x==='near'?{x:-((N.x-P.x)+(k.xo||0))}:null); }
+      }
+ if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,ctx.src); if(u&&!b3gIsFoe(ctx.src)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
       B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front===true,pivot:a.pivot==='front'?'front':null,base,flip:a.flip===true}); break; }   // polishloop5: `flip` draws the picture mirrored (a staircase made facing the other way)
     case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
     case 'rings': push({kind:'rings',at:b3gPt(a.on||a.from||'self_front',ctx),dur:a.dur||1,r:a.px||190,n:Math.max(1,Math.min(6,a.n||3)),color:a.color||'#ffb3d9'}); break;

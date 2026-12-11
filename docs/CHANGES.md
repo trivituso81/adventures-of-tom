@@ -1,3 +1,7 @@
+## gracekf1k (2026-12-10): Bao-Bun Squishy Pop round 4, one bun on every frame (roll starts on the monster), critic round 4 logged
+
+Tom 12-10 19:15. New roll anchor `on: target_feet` with key `y: face` and `x: near` (engine/b3-stage.js, tools/movebench/schema.py); fly shortened to 0.24 s so it is gone before the roll starts.
+
 ## gracekf1m (2026-12-10): Grace's Sparkle-Gel Mochi Bounce, bridges 2 and 3 matted, smb-A0 prepped, bridge 1 split and quoted (nothing wired)
 
 Card c-gracekf1. Tom (19:17): "bridge 2 OK (approved with your free bake retime to 0.85 s release and ball erase from frame 5 on). bridge 3 OK. Go ahead and run Bria matting on bridge 2 and bridge 3." and "Keyframes for smb-A0 attached." Bria (`bria/video/background-removal/v3`, Transparent, webm_vp9, whole clip, no audio) ran once on each: `art/raw/clips/smb-bridge2-A-B-t1-matte.webm`, `smb-bridge3-B-idle-t1-matte.webm` (22 frames, 768x1344, alpha present, clean on magenta). smb-A0 prepped with `tools/polish/smb_a0_prep.py` (no shift needed, feet row 1095, x-centre 369.5, piccheck PASS): far hand behind her back, bangle arm down, no squishy. Bridge 1 split in `claude/studio/smb-bridges.json` (1a idle to A0 at 0.0 to 0.2 s, 1b A0 to A at 0.2 to 0.5 s), quoted $0.1472, not run. Spend: matte $0.10 booked at list rate, move total $0.31. Not wired, no game file changed, so the full game test was skipped.
