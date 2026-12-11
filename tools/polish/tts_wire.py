@@ -40,7 +40,7 @@ steps = [
  S(3.2, 'punch', zoom=1.1, on='cake_mid', hold=0.5, out=0.6, **{'in': 0.1}), S(3.2, 'sfx', sfx='fanfare'),
  S(3.2, 'paint', fx='detonation-pops', on='cake_top', h=1.1, dur=1.1, tint='#ffc93c'), S(3.35, 'paint', fx='detonation-pops', on='fw_l', h=0.9, dur=0.9, tint='#ffdf7a'),
  S(3.5, 'paint', fx='detonation-pops', on='fw_r', h=0.9, dur=0.9, tint='#ffb347'), S(3.65, 'paint', fx='detonation-pops', on='fw_hi', h=0.8, dur=0.9, tint='#fff0b0'),
- S(3.3, 'sprinkles', embers=True, n=70, dur=1.2, cx=270, spread=90, y0=190, rise=150), S(4.0, 'sprinkles', embers=True, n=50, dur=1.0, cx=270, spread=110, y0=190, rise=140),
+ S(3.3, 'sprinkles', embers=True, n=70, dur=1.2, cx=322, spread=80, y0=190, rise=150), S(4.0, 'sprinkles', embers=True, n=50, dur=1.0, cx=322, spread=100, y0=190, rise=140),
  S(3.3, 'slow', rate=0.4, sec=0.5),
  S(5.05, 'say', kind='three_tier_showstopper'),
 ]
@@ -49,12 +49,13 @@ for k, (who, g) in enumerate((('grace_mid', 5.05), ('rose_mid', 5.35), ('deedee_
     steps.append(S(round(g + 0.3, 2) if who != 'self' else 6.4, 'paint', fx='heal-cleanse', on=who, h=0.9 if who != 'self' else 0.6, dur=0.8, **({} if who != 'self' else {'tint': '#ffe9a8'})))
 steps += [S(5.35, 'sfx', sfx='heal', id='hit'), S(5.4, 'status'),
  S(6.8, 'words', text='STAR BAKER!', where='over:self', size=2.4, hold=2.2, style='story', color='#ffd84a'),
- S(7.9, 'sprinkles', embers=True, n=40, dur=0.9, cx=225, spread=60, y0=215, rise=90),
+ S(7.9, 'sprinkles', embers=True, n=40, dur=0.9, cx=322, spread=50, y0=215, rise=90),
  S(9.4, 'stepout', px=0, **{'in': 0.5}),
  S(9.65, 'takeover', end=True, out=0.35), S(9.65, 'dim', amount=0, out=0.35), S(9.65, 'spot', amount=0, **{'in': 0.35})]
 objs = dict(D['objects']); objs = {k: v for k, v in objs.items() if not k.startswith('pose/')}
 objs['tom/cake_cart'] = dict(objs.pop('cake-cart'), entry='stage-tom-cake_cart')
-anchors = dict(D['anchors'], cake_top=[179, 108], cake_mid=[179, 68], fw_l=[198, 118], fw_r=[190, 98], fw_hi=[179, 140])
+STEP = 110   # kfttsx4: anchors are measured from where Tom stands NOW (he is stepped out STEP px at 0 s), so every x loses STEP
+anchors = {k: [v[0] - STEP, v[1]] for k, v in dict(D['anchors'], cake_top=[179, 108], cake_mid=[179, 68], fw_l=[198, 118], fw_r=[190, 98], fw_hi=[179, 140]).items()}
 L['assembly'] = {'assembling': False, 'budget': 10.0, 'parts': parts, 'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False},
                  'stage': {'anchors': anchors, 'objects': objs, 'steps': steps}}
 L['timing'] = {'budget': 10.0, 'noHit': True, 'impactMs': 5350}

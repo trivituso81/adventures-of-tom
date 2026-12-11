@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:three_tier_showstopper",
- "rev": 11,
+ "rev": 13,
  "live": {
   "body": {
    "motion": "cast"
@@ -168,35 +168,35 @@
    "stage": {
     "anchors": {
      "cake_top": [
-      179,
+      69,
       108
      ],
      "cake_mid": [
-      179,
+      69,
       68
      ],
      "grace_mid": [
-      49,
+      -61,
       32
      ],
      "rose_mid": [
-      36,
+      -74,
       -12
      ],
      "deedee_mid": [
-      -20,
+      -130,
       8
      ],
      "fw_l": [
-      198,
+      88,
       118
      ],
      "fw_r": [
-      190,
+      80,
       98
      ],
      "fw_hi": [
-      179,
+      69,
       140
      ]
     },
@@ -400,8 +400,8 @@
       "embers": true,
       "n": 70,
       "dur": 1.2,
-      "cx": 270,
-      "spread": 90,
+      "cx": 322,
+      "spread": 80,
       "y0": 190,
       "rise": 150
      },
@@ -411,8 +411,8 @@
       "embers": true,
       "n": 50,
       "dur": 1.0,
-      "cx": 270,
-      "spread": 110,
+      "cx": 322,
+      "spread": 100,
       "y0": 190,
       "rise": 140
      },
@@ -554,8 +554,8 @@
       "embers": true,
       "n": 40,
       "dur": 0.9,
-      "cx": 225,
-      "spread": 60,
+      "cx": 322,
+      "spread": 50,
       "y0": 215,
       "rise": 90
      },
@@ -661,6 +661,18 @@
   },
   {
    "rev": 11,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 13,
    "at": "2026-12-10T18:00:00Z",
    "by": "claude",
    "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
