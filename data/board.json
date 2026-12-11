@@ -23391,29 +23391,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-10",
-   "changed": "2026-12-10"
-  },
-  {
    "id": "t-cspsignoff",
    "title": "Crunchy Sugar-Cube Pop: sign off, or send notes",
    "theme": "Battle Animations",
@@ -23480,6 +23457,29 @@
     "effort": "medium (the steps are known)",
     "text": "Continue Grace's Crunchy Sugar-Cube Pop (csp, live id crunchy_sugar_cube_pop) on card c-gracekf3. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/csp-bridges-plan.md and claude/studio/csp-bridges.json, then Tom's answer and note on t-cspsignoff. Your first push is the commit board: start c-gracekf3. If csp-prop-crunch.png is attached: resize it to 720 x 1280 PNG (box filter), snap border grey within 14 levels to #808080, run tools/polish/piccheck.py on it, and if a grey key leaves grey fringe on the sugar dust run one Bria still cut-out (fal-ai/bria/background/remove, about $0.02, pre-approved by Tom within the move's matte cap) and log it with python3 tools/polish/spend.py add crunchy_sugar_cube_pop. Save it as art/raw/keyframes/grace-squishy-collector/csp-prop-crunch.png, then run python3 -I tools/clip-bake/csp_bake.py /tmp/w and python3 -I tools/polish/csp_wire.py (it switches the two bursts at 1.1 s to the prop), python3 -I tools/movebench/bundle.py, python3 -I tools/movebench/studiomove_test.py crunchy_sugar_cube_pop, python3 tools/smoke.py, then record with python3 -I tools/polish/record.py crunchy_sugar_cube_pop --round 3 and look at the frames. Apply only the notes Tom gives, each by the smallest free change. After his sign-off, purge the old grace_cubepop clip (data/clips/grace-cubepop.js, its art, its index.html tag, the move file's body section, data/guide-anims.json entries) and mark the move file finished. Update the ledger row in claude/animation-studio.md, write a docs/CHANGES.md heading per build (gracekf3b and on; gracekf3 when the move is locked), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
