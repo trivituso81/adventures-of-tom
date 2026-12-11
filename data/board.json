@@ -22646,7 +22646,7 @@
    "id": "c-bbfix1",
    "tag": "bbfix1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "fix": true,
    "title": "Baggage Blockade: free fixes for the round 4 misses",
@@ -22673,6 +22673,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (chat, 20:19): fix card, free wiring only, keep the guard stance, critic must open all sharp stills and the trio captures."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: c-polishloop5"
@@ -26746,8 +26750,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "34840110dd2c6d9c49013bf9d07ea7c8220aa587",
- "synced_at": "2026-12-11T04:21:12+00:00",
+ "synced": "2bd2b46473a0465c5e717426dbaa4c5b00978755",
+ "synced_at": "2026-12-11T04:24:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
