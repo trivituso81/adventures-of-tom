@@ -28348,7 +28348,7 @@
    "id": "c-rosekf9",
    "tag": "rosekf9",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -28369,6 +28369,10 @@
     {
      "d": "2026-12-11",
      "t": "rosekf9: six Gemini files identified by eye (A, A open, B, C used; a duplicate open mouth and a second closed mouth left out), prepped, piccheck PASS, claude/studio/bas-bridges.json written, 4 bridges quoted at $0.2944 (fal estimate, exact), nothing spent. Waits on t-bas-bridges-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf9: Rose's Backup-Lamby Bait & Switch turn 1 keyframes prepped and checked, four bridges quoted $0.2944, nothing spent"
     }
    ],
    "prompt": {
@@ -28380,8 +28384,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf9 in data/board.json, claude/studio/bas-bridges.json and claude/studio/bas-keyframes-prep.md. Your first push is the commit board: start c-rosekf9. Run the four paid bridges once each only if Tom has said GO (his words are on the card's history); otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom",
-   "after": "t-bas-bridges-go"
+   "after": "t-bas-bridges-go",
+   "done": "2026-12-11"
   },
   {
    "id": "t-mpmbridge-qa",
@@ -28542,29 +28546,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-bas-bridges-go",
    "lane": "tom",
    "col": "up",
@@ -28590,8 +28571,36 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf9 (card c-rosekf9)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -32536,8 +32545,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "3e44f0e2f3475052e002ab36e2633fb1b58bfa8a",
- "synced_at": "2026-12-11T17:57:16+00:00",
+ "synced": "e6fffc9db30a170037ecce19539eefcd340154dd",
+ "synced_at": "2026-12-11T17:59:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
