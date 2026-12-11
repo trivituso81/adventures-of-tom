@@ -1,3 +1,7 @@
+## board-deedeebrief (2026-12-10): a ready prompt for Deedee's keyframe brief
+
+New Claude card c-deedeebrief1 (Opus 5.5, high) with the full prompt to make Deedee's keyframe brief and grey anchor the same way as Rose's (rosebrief1). Tom (19:31): "now make a prompt so i can do this process for deedee". Board only; no game file changed, nothing spent.
+
 ## gracekf1o (2026-12-10): Bao-Bun Squishy Pop finished and locked at gracekf1k; card c-dmgnum1 added (docs only)
 
 Tom 12-10 19:27: 'bbp is finished.' No game file changed.
