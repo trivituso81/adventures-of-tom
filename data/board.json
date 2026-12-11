@@ -31365,12 +31365,12 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Keyframes prepped and the two bridges quoted (rosekf17a, nothing spent): lbp-A, lbp-Aopen (mouth and jaw only), lbp-B and the heart are in art/raw/keyframes/rose-lamby-lover/, claude/studio/lbp-bridges.json holds the two requests ($0.1472 list, cap $0.15, worst case $0.2592), notes claude/studio/lbp-keyframes-prep.md. Flag: the arm holding Lamby in lbp-B looks like the other arm from lbp-A's, so bridge 2 may swap hands. Waits on Tom's answer on t-lbp-bridges-go. Then: run each bridge once, show the raw clips, stop for his visual QA. No Bria, retry or voice.",
+   "next": "Both Lamby Bop bridges run once each (rosekf17, $0.1472 list, $0.14 in the ledger, under Tom's $0.15 cap); raw clips art/raw/clips/lbp-bridge1-stand-A-t1.mp4 and lbp-bridge2-A-B-t1.mp4, frames in claude/studio/lbp-bridge1-t1-strip.jpg and lbp-bridge2-t1-strip.jpg, notes claude/studio/lbp-bridges-run1.md. Both land on lbp-A and lbp-B (outline overlap 0.957 and 0.950). Eyes closed 8 frames in bridge 1 and 3 in bridge 2; no hand swap seen. Waits on Tom's visual QA (t-lbp-bridges-qa). No Bria, retry or voice.",
    "chat": {
     "url": "none in context",
     "opening": "\"Please process and wire Rose Lamby Lover Basic: Lamby Bop (lbp, 4.0 s) using the attached images.\""
    },
-   "after": "t-lbp-bridges-go",
+   "after": "t-lbp-bridges-qa",
    "history": [
     {
      "d": "2026-12-11",
@@ -31403,6 +31403,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom GO on t-lbp-bridges-go, $0.15 cap, run each bridge once, post the raw clips for visual QA, stop before any matting spend. Chat link not in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf17: ran bridge 1 (stand to A) and bridge 2 (A to B) once each on minimax/h3-max/image-to-video, $0.1472 list, ledger $0.14 on pocket_pretzel_and_pat. Both 768x1344, 22 frames. Frames described in claude/studio/lbp-bridges-run1.md: eyes closed 8 frames (B1) and 3 frames (B2), B1 feet drift about 10 px and return, no hand swap seen, both land on the locked pictures. Clips sent to Tom; stopped for his visual QA, no Bria, no retry."
     }
    ],
    "prompt": {
@@ -32499,6 +32503,76 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lbp-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Lamby Bop: look at 2 raw bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf19"
+   ],
+   "next": "Claude made the two Lamby Bop bridges once each ($0.1472 list, $0.14 in the ledger, under your $0.15 cap) and sent both clips in chat (art/raw/clips/lbp-bridge1-stand-A-t1.mp4 and lbp-bridge2-A-B-t1.mp4; frames in claude/studio/lbp-bridge1-t1-strip.jpg and lbp-bridge2-t1-strip.jpg). Both 768x1344, 22 pictures. B1: her hands go behind her back, Lamby comes out to her belly; eyes closed for 8 frames (0.18 s in the game) and her feet slide about 10 px and come back; it is still from frame 15. B2: she leans into the lunge and swings Lamby out and up; eyes closed for 3 frames; the same arm holds Lamby the whole way, so I see no hand swap (your eye decides); most of the motion is in the first 9 frames and the last 13 hold. Nothing more is spent. A retry of one bridge is $0.0736; the Bria matte for the two clips is about $0.09 plus the stills, quoted again before anything is paid. Claude's card c-rosekf19 waits on this card.",
+   "choices": [
+    "Bridges OK as they are: quote the matte (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude quotes the Bria v3 matte first, then stops for your GO before matting, baking or wiring.",
+    "Claude changes only what your note names and retries that bridge once, then shows you the frames.",
+    "Claude reads your note and changes that bridge only."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf17 (card c-rosekf17)."
+    }
+   ],
+   "chat": {
+    "url": "none in context",
+    "opening": "unknown"
+   }
+  },
+  {
+   "id": "c-rosekf19",
+   "tag": "rosekf19",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose lbp: quote the Bria matte for the two bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on Tom's visual QA of the two Lamby Bop bridges (t-lbp-bridges-qa). Then: quote the Bria v3 matte for the two clips and the stills lbp-A, lbp-Aopen, lbp-B and the heart prop, spend nothing, cap the quote, and stop for his GO (t-lbp-matte-go).",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf17 (card c-rosekf17)."
+    }
+   ],
+   "prompt": {
+    "what": "Quotes the Bria matte for Rose's Lamby Bop bridges, stills and heart prop after Tom's QA, and stops for his GO.",
+    "before": [
+     "Answer the card t-lbp-bridges-qa on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lbp-bridges-run1.md and the fil matte quote is the precedent, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-lbp-bridges-qa (Tom's answer and note) and card c-rosekf19 in data/board.json, then claude/studio/lbp-bridges-run1.md, lbp-bridges.json and lbp-keyframes-prep.md, and claude/studio/fil-matte-quote.md as the precedent for the layout of a quote. Your first push is the commit board: start c-rosekf19. If Tom's answer is a retry or something else is off, follow his note and stop; otherwise quote only, spending nothing: the Bria v3 video matte (bria/video/background-removal/v3, $0.05 a second) for the two clips art/raw/clips/lbp-bridge1-stand-A-t1.mp4 and lbp-bridge2-A-B-t1.mp4, and fal-ai/bria/background/remove for the stills lbp-A, lbp-Aopen, lbp-B and the prop lbp-prop-heart in art/raw/keyframes/rose-lamby-lover/. Use mcp Fal_ai estimate_cost for each price, say which stills the move really needs matted, measure where each clip stops moving (B1 is still from about frame 15, B2 is still from about frame 15 after a small settle from frame 9) and decide any trim from the frames (only fal overrun past the frame that reaches the locked last picture may be trimmed), and put a cap on the quote. Write claude/studio/lbp-matte-quote.md, add Tom's GO card (t-lbp-matte-go, ask decide, the first choice is the GO and ends (Recommended)) and the next Claude card c-rosekf20 (matte once each, bake, wire Rose's Lamby Bop, record) with its full prompt, then ship. Pay nothing, run no matte, no retry, no second seed, no voice: the line Lamby bop! is already in data/lines.js and is not baked or generated. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "none in context",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [

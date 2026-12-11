@@ -7,7 +7,7 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED 12-11 (rosekf17). Nothing sent to fal, nothing spent. Waits on Tom's GO (t-lbp-bridges-go).",
+ "status": "RUN 12-11 (rosekf17), one pass each, both delivered. Waits on Tom's visual QA (t-lbp-bridges-qa). Notes: claude/studio/lbp-bridges-run1.md",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -27,9 +27,9 @@
   "worst_case_usd": 0.2592,
   "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 2); earlier bridges delivered 0.917 s with no overrun",
   "log_each_with": "python3 tools/polish/spend.py add pocket_pretzel_and_pat 0.0736 \"bridge lbpN\" --endpoint minimax/h3-max/image-to-video --n 1",
-  "ledger_trap": "claude/studio/fal-spend.json ids are game move ids; this move is pocket_pretzel_and_pat (Lamby Bop), $0.00 so far."
+  "ledger_trap": "claude/studio/fal-spend.json ids are game move ids; this move is pocket_pretzel_and_pat (Lamby Bop), $0.14 so far (2 rows of $0.07)."
  },
- "spent_usd": 0.0,
+ "spent_usd": 0.1472,
  "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
  "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, feet x-centre 356.5. Tom's attached copy is byte-identical to the repo file. The brief's per-Vibe table still says the candy anchor for Lamby Lover; Tom's work order wins (same as bst and fil).",
  "keyframes": {
@@ -82,7 +82,18 @@
     "negations": [],
     "words": 151
    },
-   "plays": "Lamby comes out from behind her back to her belly (0.0 to 0.5 s). Held lbp-A, with lbp-Aopen swapped in for the line (0.6 s for 0.8 s), 0.5 to 1.8 s. FREE: the same clip played backward is 3.5 to 4.0 s (Lamby goes behind her back, the hands come together at her waist)."
+   "plays": "Lamby comes out from behind her back to her belly (0.0 to 0.5 s). Held lbp-A, with lbp-Aopen swapped in for the line (0.6 s for 0.8 s), 0.5 to 1.8 s. FREE: the same clip played backward is 3.5 to 4.0 s (Lamby goes behind her back, the hands come together at her waist).",
+   "request_id": "01a266a2-804f-78c3-8fdb-41d17b833e49",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60841/vAaPSZ4bxWVTN6njTmo4Z_minimax-h3.mp4",
+   "frames": 22,
+   "size": "768x1344",
+   "frames_seen": {
+    "eyes_closed": "frames 6 to 13 (8)",
+    "feet_drift_px": 10,
+    "last_frame_iou": 0.957,
+    "still_from_frame": 15
+   },
+   "spent_usd": 0.0736
   },
   {
    "name": "lbp2-A-B",
@@ -113,7 +124,18 @@
     "words": 190
    },
    "plays": "She leans in, steps into the lunge and swings Lamby forward in one bop; the bop lands at 2.1 s (1.8 to 2.1 s). Held lbp-B 2.1 to 2.7 s. FREE: the same clip played backward is 2.7 to 3.0 s (Lamby swings back to her belly); then lbp-A held 3.0 to 3.5 s.",
-   "risk": "By my reading of the pictures (see claude/studio/lbp-keyframes-prep.md, For Tom's eye) the arm holding Lamby in lbp-B is the other arm from the one holding him in lbp-A. The prompt names the lamb arm by its job (the arm holding the lamb), never by side, so the model can resolve it; the locked last picture decides."
+   "risk": "By my reading of the pictures (see claude/studio/lbp-keyframes-prep.md, For Tom's eye) the arm holding Lamby in lbp-B is the other arm from the one holding him in lbp-A. The prompt names the lamb arm by its job (the arm holding the lamb), never by side, so the model can resolve it; the locked last picture decides.",
+   "request_id": "01a266a2-8089-7993-b27c-96482602173c",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60841/T1wmN9OduTw9WGUuevADH_minimax-h3.mp4",
+   "frames": 22,
+   "size": "768x1344",
+   "frames_seen": {
+    "eyes_closed": "frames 3 to 5 (3)",
+    "hand_swap_seen": false,
+    "last_frame_iou": 0.95,
+    "still_from_frame": 15
+   },
+   "spent_usd": 0.0736
   }
  ],
  "timeline_s": [
