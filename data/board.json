@@ -33292,29 +33292,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-filfix1",
    "tag": "filfix1",
    "lane": "claude",
@@ -33352,6 +33329,29 @@
     "text": "Done: read claude/studio/fil-fix1.md for what changed and why. Nothing is left on this card; Tom's final watch is t-filwatch and the follow-up is c-filfinish1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "done": "2026-12-11"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
