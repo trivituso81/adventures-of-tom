@@ -33337,7 +33337,16 @@
      "d": "2026-12-11",
      "t": "Made from Tom's note on t-filwatch; shipped by filfix1."
     }
-   ]
+   ],
+   "prompt": {
+    "what": "Three free fixes to Rose's The Floor Is Lava! from Tom's first watch (already done by filfix1).",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Sonnet 5.5 (row B)",
+    "effort": "medium",
+    "text": "Done: read claude/studio/fil-fix1.md for what changed and why. Nothing is left on this card; Tom's final watch is t-filwatch and the follow-up is c-filfinish1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
