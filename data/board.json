@@ -14055,6 +14055,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10): prep session at $0.00 for Pick-Me-Up and Victory. Done: sheet reviewed against spec v12.1 and finalized, sparkle entry added, one keyframe brief, prices set. Nothing paid. Pick-Me-Up's old $0.62 estimate was low: the cut-out alone is $0.42 (3.0 s x $0.14); the true studio total is $0.74."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as pickmeup1b: prep for Tom's Pick-Me-Up and Victory animations, nothing paid, no game file changed"
     }
    ],
    "prompt": {
@@ -22476,8 +22480,10 @@
    "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
    "title": "Pick-Me-Up: animatic and staging for the pilot",
    "first": "2026-12-10T19:32:05-08:00",
-   "last": "2026-12-10T19:32:05-08:00",
-   "tags": [],
+   "last": "2026-12-10T19:39:44-08:00",
+   "tags": [
+    "pickmeup1b"
+   ],
    "cards": [
     "c-pickmeup1"
    ]
@@ -26491,8 +26497,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "d28b687bee26124e08197d5c0998e590ca82aa4b",
- "synced_at": "2026-12-11T03:34:36+00:00",
+ "synced": "112ca0b89ec7a1e82de591c9952f6fcf771594d4",
+ "synced_at": "2026-12-11T03:39:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
