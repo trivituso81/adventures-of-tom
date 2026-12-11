@@ -27157,29 +27157,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-scbbridge-look",
    "lane": "tom",
    "col": "up",
@@ -27224,6 +27201,29 @@
     "effort": "medium (the steps are known)",
     "text": "Grace's Sticker-Book Collage Bomb (scb) has four raw bridge clips in art/raw/clips (scb-bridge1-stand-A-t1.mp4 to scb-bridge4-C-stand-t1.mp4), made once each in scbkf2; read claude/studio/scb-bridges-plan.md and scb-bridges.json, CLAUDE.md (The Animation Studio, Pictures on fal) and claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern). Your first push is the commit board: start c-scbkf3. Quote the Bria matte for the four clips at the full 720x1280 frame (scb-B's book reaches x 44, never crop), send Tom the price and wait for his paste before any matte spend; then matte, check, wire the move, and book each cost with python3 tools/polish/spend.py add sticker_book_collage_bomb. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
