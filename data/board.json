@@ -23807,6 +23807,29 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "b-fcmic1tp",
+   "tag": "fcmic1tp",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-10",
+   "theme": "Battle Animations",
+   "title": "Flight Canceled gets the microphone and Million Miler Perk gets the new car clips (Bria $0.23, clip 18 retry $0.13)",
+   "next": "Done: Flight Canceled gets the microphone and Million Miler Perk gets the new car clips (Bria $0.23, clip 18 retry $0.13)",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Shipped as fcmic1tp. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-10",
+   "changed": "2026-12-10"
   }
  ],
  "sessions": [
@@ -27846,8 +27869,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "f0a38dfde3ec5a1599e39bc69608406fba00b950",
- "synced_at": "2026-12-11T05:50:18+00:00",
+ "synced": "9782e240c434b1779071cde4be9d2a356e8bb076",
+ "synced_at": "2026-12-11T05:53:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
