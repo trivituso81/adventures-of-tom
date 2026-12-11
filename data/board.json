@@ -26651,7 +26651,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Tom said GO (12-11 08:25). rosekf6b ran both bridges once each ($0.1472, 22 frames each), logged in fal-spend.json, sent the raw videos for QA. Bria on hold. Waits on t-snb-qa.",
+   "next": "Bridge 1 passed. Bridge 2 failed twice the same way (eyes closed, finger up, snap); stop-loss. Waits on Tom's decision t-snb-b2-decide. Bria on hold.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for snb attached.\""
@@ -26680,9 +26680,13 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf6b: Rose's Sneaky Nose Boop bridges made once each, $0.1472 spent, waits for Tom's QA"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf6c: bridge 2 retried once with Tom's prompt, same faults, stopped. $0.2208 spent in total."
     }
    ],
-   "after": "t-snb-qa",
+   "after": "t-snb-b2-decide",
    "prompt": {
     "what": "Runs Rose's two Sneaky Nose Boop bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -26802,7 +26806,7 @@
   {
    "id": "t-snb-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -26817,8 +26821,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf6b (card c-rosekf6)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom's verdict recorded. Retry ran by rosekf6c, same faults; next is t-snb-b2-decide."
     }
-   ]
+   ],
+   "answer": "Bridge 1 pass, bridge 2 fail, one prompt-only retry",
+   "done": "2026-12-11",
+   "note": "Tom (12-11 08:34): Bridge 1 PASS (trim hold frames 11-21 during bake). Bridge 2 FAIL: eyes closed frames 3-7, finger vertical beside head, snap to horizontal between frames 7 and 8. Bria on hold. GO for 1 prompt-only retry of bridge 2, up to $0.08."
   },
   {
    "id": "t-sstsignoff",
@@ -27090,6 +27101,37 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-11T16:38:48+00:00"
+  },
+  {
+   "id": "t-snb-b2-decide",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Rose snb bridge 2 missed twice: pick the next step",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf6"
+   ],
+   "choices": [
+    "Replace the bridge with a free cut: use snb-A to snb-B as a 2-frame hold plus a quick crossfade, no video (Recommended)",
+    "Send new keyframes from Gemini with the arm halfway, then bridge A to halfway and halfway to B",
+    "One more video try with a different seed or model, up to $0.08"
+   ],
+   "leads": [
+    "Costs $0. Eyes stay open and the finger never goes up, but the arm snaps in 0.3 s with no in-between. I would check it in the reel.",
+    "Costs about $0.15 for two short bridges. Gives the model a middle picture so it cannot route the hand up beside the head. Needs your Gemini picture.",
+    "Third video try of the same fault, which the stop-loss rule says to avoid; only the seed or model changes."
+   ],
+   "next": "Bridge 2 missed twice the same way. Watch snb-bridge2-A-B-t2.mp4 and snb-bridge2-t2-sheet.jpg (eyes closed frames 3 to 7, finger up beside the head, snap at frame 8). Pick one choice. Bridge 1 stays as passed.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf6c (card c-rosekf6)."
+    }
+   ]
   }
  ],
  "sessions": [

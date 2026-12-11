@@ -2313,6 +2313,14 @@
    "what": "bridge 3 retry t3 (new prompt, seed 2)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T16:37Z",
+   "move": "sneaky_nose_boop",
+   "usd": 0.07,
+   "what": "bridge snb2 retry t2, prompt-only, seed 1, req 01a265f5-1246-7531-8b74-af3f424fa372",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
