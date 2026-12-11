@@ -32832,29 +32832,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-filwatch",
    "title": "The Floor Is Lava!: watch the wired move and sign off?",
    "theme": "Battle Animations",
@@ -32905,6 +32882,29 @@
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/fil-matte-run1.md, tools/polish/fil_wire.py and the answer and note on t-filwatch in data/board.json, then the jhc finish (card c-jhckf4) for the pattern. Your first push is the commit board: start c-filfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/fil-bridges.json, run python3 -I tools/movebench/fil_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/fil_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py lamby_floor_is_lava --round 3 --sizes 951x648, send the film. Spend nothing. Never edit data/moves/move-the-floor-is-lava.json (that is Nerds Toss). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "waiting_on": "tom"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
