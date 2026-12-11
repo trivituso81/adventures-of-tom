@@ -14006,13 +14006,13 @@
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
    "next": "Part a shipped (pickmeup1a, a5518de): a shared move can open a Lab fight and the free animatic runs; it plays 4.98 s on both fights. Open from the frames: the fallen member lies under Tom's legs so the sparkle's path is short and hard to read, and the flash washes the whole field. Next: fix the staging for free (a clearer sparkle path), then ONE priced Tom card for the Tom pilot (2 pictures, one 3 s clip, the sparkle picture, about 0.62 dollars). The other 8 keep their give video.",
    "created": "2026-12-06",
-   "changed": "2026-12-06",
+   "changed": "2026-12-10",
    "blocks": [],
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
@@ -14042,6 +14042,10 @@
     {
      "d": "2026-12-06",
      "t": "Stuck twice: The rescue started 10:00 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-pickmeup1)."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -14062,7 +14066,6 @@
     "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
    },
    "started_at": "2026-12-06T18:00:58+00:00",
-   "waiting_on": "tom",
    "thread": "rules-status"
   },
   {
@@ -17064,7 +17067,7 @@
   {
    "id": "t-stuck-pickmeup1",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "unstick",
    "unstick": {
@@ -17084,11 +17087,16 @@
     {
      "d": "2026-12-06",
      "t": "Added by board-sync: card c-pickmeup1 stalled after its rescue"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Done by the board: the card is being worked on again."
     }
    ],
    "created": "2026-12-06",
-   "changed": "2026-12-06",
-   "thread": "rules-status"
+   "changed": "2026-12-10",
+   "thread": "rules-status",
+   "done": "2026-12-10"
   },
   {
    "id": "t-stuck-polishloop7",
@@ -22313,6 +22321,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
+   "title": "Pick-Me-Up: animatic and staging for the pilot",
+   "first": "2026-12-10T19:32:05-08:00",
+   "last": "2026-12-10T19:32:05-08:00",
+   "tags": [],
+   "cards": [
+    "c-pickmeup1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGP1s73arj5bS15QwB",
    "title": "Star Baker: beat sheets, then the polish loop",
    "first": "2026-12-06T10:12:50-08:00",
@@ -26321,8 +26339,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "72561387ff61d3897b371c682b3d70ce02c74934",
- "synced_at": "2026-12-11T03:31:28+00:00",
+ "synced": "72e9137a181e7db1cbe9c6524f9df09bb77445d9",
+ "synced_at": "2026-12-11T03:32:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
