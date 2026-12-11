@@ -3809,6 +3809,134 @@
    "what": "Bria image matte gsp-A, Aopen, B, Bopen",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 4
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.32,
+   "what": "H3 Max std clip 1 idle 4s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.08,
+   "what": "H3 Max std clip 2 grd 1s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.32,
+   "what": "H3 Max std clip 3 guardidle 4s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.07,
+   "what": "H3 Max std clip 4 hit 0.92s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.07,
+   "what": "H3 Max std clip 5 dodge 0.92s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.11,
+   "what": "H3 Max std clip 6 ko1 1.4s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.11,
+   "what": "H3 Max std clip 7 ko2 1.4s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.16,
+   "what": "H3 Max std clip 8 victory 2s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.11,
+   "what": "H3 Max std clip 9 levelup 1.4s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.07,
+   "what": "H3 Max std clip 10 runstart 0.92s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.07,
+   "what": "H3 Max std clip 11 runab 0.92s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.07,
+   "what": "H3 Max std clip 12 runba 0.92s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.08,
+   "what": "H3 Max std clip 13 give 1s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.08,
+   "what": "H3 Max std clip 14 cast 1s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:27Z",
+   "move": "grace-squishy",
+   "usd": 0.32,
+   "what": "H3 Max std clip 15 tired 4s",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T21:28Z",
+   "move": "grace-squishy",
+   "usd": 0.02,
+   "what": "rounding correction: H3 Max 0.08 per second, 25.8 s = 2.064",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 15
   }
  ]
 }
