@@ -29059,6 +29059,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom 10:19 QA: FAIL on staging and wiring only. Fixed in rosekf10b: snake leaves Rose's low hand (body.hand [38,41]), flies low (arc 18), lands flat on the grass in front of the monsters (foes_floor, rot 90, flat 0.6); engine bug found: a stay-in-place move drew its mover nowhere (swallowed else branch in b3-stage.js), fixed. No fal or Bria spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 10:53: rosekf10b signed off (PASS). Closed."
     }
    ],
    "done": "2026-12-11"
@@ -29066,7 +29070,7 @@
   {
    "id": "t-rst-watch-move",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -29083,8 +29087,14 @@
     {
      "d": "2026-12-11",
      "t": "Tom 10:19: FAIL on staging and wiring only. Four code fixes shipped in rosekf10b; new 951x648 boss and trio recordings made."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 10:53: PASS / All good. Signed off rosekf10b, spend locked at $0.91."
     }
-   ]
+   ],
+   "answer": "All good",
+   "note": "PASS: rosekf10b signed off. Mouth swaps visible, no impact burst wanted, 2.5 s wiggle matches the brief; automated critic overridden."
   },
   {
    "id": "t-bas-bridges-qa",
