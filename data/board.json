@@ -34245,18 +34245,6 @@
     "b-board-b3story3",
     "b-board-b3proto-plan"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFUh8sJasfXzMouUXk",
-   "title": "Move Workbench 15: Family Ruckus",
-   "first": "2026-11-27T17:53:53-08:00",
-   "last": "2026-11-27T19:04:55-08:00",
-   "tags": [
-    "movebench15"
-   ],
-   "cards": [
-    "c-movebench-15"
-   ]
   }
  ],
  "seen": {
@@ -34418,8 +34406,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "1ead8ebcc9744da22bf557a9a012d21f5fe5128c",
- "synced_at": "2026-12-11T19:03:12+00:00",
+ "synced": "d8430501ce176be57d97166b38103d8df314c6ab",
+ "synced_at": "2026-12-11T19:05:52+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
