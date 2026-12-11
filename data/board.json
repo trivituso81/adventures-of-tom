@@ -32058,7 +32058,7 @@
    "title": "Jazz-Hands Cartwheel: lock the fixed move?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-grace-1",
    "next": "Watch the verification clip sent in chat (or BATTLE LAB > SOLO > Grace > Jazz-Hands Cartwheel against the big monster). You should see Grace stand about 30 px further from the fish boss, and the AIRBORNE pill over Grace's head at the monster from about 1.0 s, not over the empty slot by Tom. Claude's card c-jhckf5 waits on this card.",
@@ -32080,20 +32080,22 @@
      "d": "2026-12-11",
      "t": "Made by jhckf4."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: finish and lock it (Recommended)",
+   "note": "Tom 11:59: verification clip passed; lock and purge."
   },
   {
    "id": "c-jhckf5",
    "title": "Grace Jazz-Hands Cartwheel (jhc): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "thread": "anim-grace-1",
    "tag": "jhckf5",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Waits on t-jhclock. Then purge the old body clip and job and mark the move finished, or apply Tom's free fix note.",
+   "next": "Running: purge the old jhc body clip, job and prompts; mark the move finished.",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Finishes Grace's Jazz-Hands Cartwheel (jhc) after Tom's lock, or fixes it with free changes from his note.",
@@ -32103,7 +32105,13 @@
     "model": "Claude Sonnet 5.5 (row B: the steps follow the ovs finish card)",
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/jhc-bridges-plan.md, tools/polish/jhc_wire.py and the answer and note on t-jhclock, then the ovs finish (card c-ovskf5, docs/CHANGES.md ovskf5). Your first push is the commit board: start c-jhckf5. If Tom said All good: purge the move's old body clip, Wan job and prompts, mark it finished in claude/animation-studio.md section 8 and claude/studio/jhc-bridges.json, run python3 -I tools/movebench/jhc_test.py. If Something is wrong: make only the free change his note names (tools/polish/jhc_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py jazz_hands_cartwheel --round 3 at 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started on Tom All good (t-jhclock, 11:59)."
+    }
+   ]
   },
   {
    "id": "b-rosekf1j",
