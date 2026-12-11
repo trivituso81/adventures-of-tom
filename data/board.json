@@ -25265,8 +25265,8 @@
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "std-shared",
-   "title": "Make Tom's 12 standard keyframes",
-   "next": "Open claude/studio/standard-animations-brief.md on github.com. Make the 12 keyframes (grd, hit, ddg, koa, kob, vic, lvl, runa, runb, giv, cst, trd) in Nano Banana edit, each with the prompt in its row and art/raw/stage/studio-tom-idle-grey.png attached. Upload them on github.com to art/raw/keyframes/standard/tom/ named <code>.png (for example grd.png). Then say in the chat: Standard keyframes are up for Tom. That starts c-stdanim2.",
+   "title": "Make Tom's 10 standard keyframes",
+   "next": "Open claude/studio/standard-animations-brief.md on github.com. Make 10 keyframes (grd, hit, ddg, koa, kob, runa, runb, giv, cst, trd; skip vic and lvl, Tom already has those) in Nano Banana edit, each with the prompt in its row and art/raw/stage/studio-tom-idle-grey.png attached. Upload them on github.com to art/raw/keyframes/standard/tom/ named <code>.png (for example grd.png). Then start c-stdanim2 with its prompt. That card makes the 13 clips.",
    "blocks": [
     "c-stdanim2"
    ],
@@ -25288,19 +25288,19 @@
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
-   "title": "Tom's standard animations: check keyframes, make 15 clips",
-   "next": "Waits on Tom's keyframes (t-stdanim-keys). Then: check the 12 pictures for free, quote the 15 clips and cut-outs (about $5.67) on a Tom go card, run them after his go, check every frame, bake, wire.",
+   "title": "Tom's standard animations: check keyframes, make 13 clips",
+   "next": "Waits on Tom's 10 keyframes (t-stdanim-keys). Then: check them for free, quote the 13 clips and cut-outs (about $4.36) on a Tom go card, run them after his go, check every frame, bake, wire. Tom skips victory and level up (he has both).",
    "created": "2026-12-10",
    "changed": "2026-12-10",
    "blocks": [],
    "prompt": {
     "what": "Check Tom's 12 standard keyframes, quote and (after his go) make the 15 standard clips and cut-outs, bake and wire them.",
     "before": [
-     "Upload the 12 keyframes to art/raw/keyframes/standard/tom/ (card t-stdanim-keys)."
+     "Upload the 10 keyframes to art/raw/keyframes/standard/tom/ (card t-stdanim-keys)."
     ],
     "model": "Claude Sonnet 5.5 (row B: written steps in the brief, frame checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/animation-studio.md and claude/studio/standard-animations-brief.md, then card c-stdanim2 in data/board.json. Check Tom's keyframes in art/raw/keyframes/standard/tom/ (size, #808080, feet row, hands, face) and fix them for free. Write the 15 clip inputs from claude/studio/std-prompts/prompts.json, quote them, add one Tom go card, and pay for nothing before his go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/animation-studio.md and claude/studio/standard-animations-brief.md, then card c-stdanim2 in data/board.json. Tom skips victory and level up (he has both). Check Tom's 10 keyframes in art/raw/keyframes/standard/tom/ (size, #808080, feet row, hands, face) and fix them for free. Write the 13 clip inputs (all but victory and levelup) from claude/studio/std-prompts/prompts.json, quote them, add one Tom go card, and pay for nothing before his go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
