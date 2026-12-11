@@ -28254,7 +28254,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: running the four mpm bridges once each (Tom's Go, 12-11 09:47), then sending the raw clips. No Bria until they pass his QA.",
+   "next": "Part shipped as mpmkf2: the four mpm bridges made once each ($0.3328 booked), raw only, sent to Tom. Waits on t-mpmbridge-qa; the matte, bake and wiring are the next card c-mpmkf3.",
    "prompt": {
     "what": "Takes Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone) from the priced bridges to the made bridges, after Tom's Go.",
     "before": [
@@ -28272,9 +28272,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's Go on t-mpmbridge-go arrived 09:47. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "mpmkf2: four H3 Max bridges, seed 1, one pass each, no retry; 22, 22, 22 and 39 pictures at 768x1344; booked $0.3328 (list). Bridge 2 may miss (the brush swings up beside her face and no forward dab); bridge 1 brings the brush from the apron pocket and shuts her eyes for a few pictures; 3 and 4 look clean. No matte, no second seed."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-mpmbridge-qa"
   },
   {
    "id": "t-stdanim-ffsb-look",
@@ -28351,6 +28355,68 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-mpmbridge-qa",
+   "title": "Portrait Makeover: look at 4 raw bridges, then matte?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude made the four Portrait Makeover bridges once each ($0.3328 booked) and sent them in the chat (mpm-bridge1-stand-A-t1.mp4 to mpm-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/mpm-bridge1-t1-strip.jpg to mpm-bridge4-t1-strip.jpg). All are 768x1344. Bridges 3 and 4 look clean to Claude: one brush, ends on the right picture. Bridge 2 may fail: the brush swings up beside her face with her eyes shut (pictures 3 to 9) before the arm reaches forward, then holds still, so there is no forward dab and the four strokes would each repeat the swing. Bridge 1 brings the brush from the apron pocket, not from behind her back, and her eyes are shut for a few pictures. Bridge 4 came out 1.625 s long against the 1.4 s window. Bria matte is not run (rough estimate $0.35, priced exactly before any run). A retry of bridge 2 is $0.0736 (0.92 s). Nothing more is spent until you say Go. Claude's card c-mpmkf3 waits on this card.",
+   "choices": [
+    "Bridges OK: price the matte, then matte all four (Recommended)",
+    "Retry bridge 2 once: my note says what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude prices the Bria matte exactly, tells you the number and waits for your Go, then bakes and wires Portrait Makeover for free.",
+    "Claude retries bridge 2 only, once, with your change, and sends it before any matte.",
+    "Nothing is spent. Claude reads your note and plans the smallest change."
+   ],
+   "blocks": [
+    "c-mpmkf3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf2."
+    }
+   ]
+  },
+  {
+   "id": "c-mpmkf3",
+   "tag": "mpmkf3",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Portrait Makeover (mpm) matte, bake and wiring",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Waits on t-mpmbridge-qa (Tom's look at the four raw bridges). Then prices the Bria matte exactly, asks for Go, mattes, bakes and wires the move.",
+   "prompt": {
+    "what": "Takes Grace's Masterpiece Portrait Makeover (mpm, Craft Artist Capstone) from the QA-approved raw bridges to the matted, baked and wired 10.0 s move.",
+    "before": [
+     "Answer t-mpmbridge-qa (and give Go on the matte number)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow gbf_wire.py and the gbf plan, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/mpm-bridges-plan.md and claude/studio/mpm-bridges.json, then claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern for matting, baking and wiring), and read the card t-mpmbridge-qa answer. Your first push is the commit board: start c-mpmkf3. Price the Bria matte exactly (four bridges at the full 720x1280 frame, stills mpm-A, mpm-Aopen, mpm-B, mpm-C and the three props) and spend only what Tom's answer allows; book each cost with python3 tools/polish/spend.py add masterpiece_portrait_makeover ...; retry bridge 2 once only if his note says so. Wire the move: Capstone banner 1.5 s then 10 s, mpm-prop-easel on open grass from 0.3 s (never over a family member) fading out by 9.0 s, mpm-A / mpm-Aopen mouth swap for the line 0.8 to 2.8 s, four brush strokes 2.9 to 5.0 s, reveal 5.0 to 5.5 s, canvas swapped to mpm-prop-portrait at 5.4 s, Ta-da at 5.5 s on mpm-C (mouth stays open as is), mpm-prop-glitterblast heavy hit with punch and slow at 5.8 s. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by mpmkf2."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [

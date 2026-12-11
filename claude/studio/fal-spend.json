@@ -2721,6 +2721,38 @@
    "what": "Bria matte tired (4.459 s delivered x $0.14)",
    "endpoint": "bria/video/background-removal",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T17:48Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.07,
+   "what": "bridge mpm1 t1 (seed 1, one pass, list price)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:48Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.07,
+   "what": "bridge mpm2 t1 (seed 1, one pass, list price)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:48Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.07,
+   "what": "bridge mpm3 t1 (seed 1, one pass, list price)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T17:48Z",
+   "move": "masterpiece_portrait_makeover",
+   "usd": 0.11,
+   "what": "bridge mpm4 t1 (seed 1, one pass, list price)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

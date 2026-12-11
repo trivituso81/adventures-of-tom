@@ -1,6 +1,6 @@
 # Masterpiece Portrait Makeover: bridge plan and quote (mpmkf1, 2026-12-11)
 
-Card c-mpmkf1. Grace, Craft Artist, Capstone (`masterpiece_portrait_makeover`, code mpm), 10.0 s after the 1.5 s Capstone banner. Data: `claude/studio/mpm-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/mpm-keyframes-prep.md`. **QUOTED ONLY. Nothing run, nothing spent. Waits on Tom's Go (t-mpmbridge-go).**
+Card c-mpmkf1. Grace, Craft Artist, Capstone (`masterpiece_portrait_makeover`, code mpm), 10.0 s after the 1.5 s Capstone banner. Data: `claude/studio/mpm-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/mpm-keyframes-prep.md`. **Ran once each on 12-11 after Tom's Go (09:47, c-mpmkf2). Raw only: no matte, no bake, no wiring. Waits on Tom's QA (t-mpmbridge-qa).**
 
 Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked, one pass per bridge, physical joint and prop motion words only (no left or right word, no emotion words), hands named by position (near bangle hand, far hand), the brush named once per prompt.
 
@@ -48,3 +48,16 @@ Each paid bridge becomes a row in `claude/studio/fal-spend.json` right after it 
 ## Battle 3 wiring (after raw bridge QA and Bria matting)
 
 1.5 s Capstone banner, stage dim, mpm-prop-easel on open grass from 0.3 s, mpm-A / mpm-Aopen mouth swap for the line (0.8 to 2.8 s), four brush strokes (2.9 to 5.0 s), reveal (5.0 to 5.5 s), canvas swapped to mpm-prop-portrait at 5.4 s, "Ta-da!" at 5.5 s, mpm-prop-glitterblast heavy hit with punch and slow at 5.8 s, easel faded out by 9.0 s. Pattern: `tools/polish/gbf_wire.py` and `claude/studio/gbf-bridges-plan.md`.
+
+## Run 1 result (mpmkf2, 12-11)
+
+Four H3 Max passes, seed 1, no retry. Files: `art/raw/clips/mpm-bridge1-stand-A-t1.mp4`, `mpm-bridge2-A-B-t1.mp4`, `mpm-bridge3-B-C-t1.mp4`, `mpm-bridge4-C-stand-t1.mp4` (768x1344, 24 fps; 22, 22, 22 and 39 pictures). Request ids are in `mpm-bridges.json`. Booked $0.3328 (list price; move total $0.33, under the $2 alert). Strips: `mpm-bridge1-t1-strip.jpg` to `mpm-bridge4-t1-strip.jpg`, zooms `mpm-bridge1-t1-zoom-f5-14.jpg`, `mpm-bridge4-t1-zoom-f15-39.jpg`. Every first and last picture matches its locked keyframe as closely as the others (mean difference about 5 levels of 255 in all eight, so none is an outlier).
+
+| Bridge | What I saw in the frames (Tom's eye decides) |
+| --- | --- |
+| 1 gca-idle to mpm-A | Ends on mpm-A. The bangle hand goes onto the hip by picture 4. The far hand crosses to the apron pocket (pictures 9 and 10), comes up beside her face and the brush is in it at picture 13: it is not brought from behind her back. One brush in the hand. Eyes shut in pictures 5 to 10, which the prompt did not ask for. |
+| 2 mpm-A to mpm-B | Ends on mpm-B. **Possible miss.** Pictures 3 to 9: the brush swings up beside her face and her eyes shut (6 to 9) before the arm reaches forward at 10; pictures 10 to 22 hold still. There is no forward dab, so played forward and back seven times the strokes would repeat the swing up beside her face. |
+| 3 mpm-B to mpm-C | Ends on mpm-C. Arms fold in toward her face (pictures 5 to 9, eyes shut 6 to 9), then both swing wide with the brush gripped in the far hand; one brush all the way; pictures 11 to 22 hold still. |
+| 4 mpm-C to gca-idle | Ends on gca-idle. Arms lower, the brush goes down by her far leg (15 to 17) and behind her far hip (bristle tip visible at 23 to 26), gone from picture 27. One brush. Eyes shut 16 to 22. Pictures 27 to 39 are a held settle. Delivered 1.625 s against the 1.4 s window (about 1.16x in the game). |
+
+Bria matte, not run (Tom: $0.00 until all four pass his QA): rough estimate only, about $0.22 for four video mattes (105 pictures, carried from the sst and scb rates) plus $0.126 for seven stills (mpm-A, Aopen, B, C and the three props at $0.018), about $0.35 in all; priced exactly before any run.

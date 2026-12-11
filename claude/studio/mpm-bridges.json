@@ -7,7 +7,7 @@
   "slot": "capstone",
   "length_s": 10.0,
   "endpoint": "minimax/h3-max/image-to-video",
-  "status": "QUOTED ONLY (mpmkf1, 12-11). Nothing run, nothing spent. Waits on Tom's Go.",
+  "status": "Run 1 made 12-11 (c-mpmkf2, after Tom's Go 09:47): four H3 Max passes, seed 1, no retry. Raw only: no matte, no bake, no wiring. Waits on Tom's QA (t-mpmbridge-qa).",
   "blockers": [],
   "warnings": [
     "Bridge 1: the anchor's hands are empty, so the brush has to come out from behind her back. Earlier bridges had props fall in or pop in. If the brush falls in, pops in, or a second brush appears in any bridge, stop and report, no second seed on my own.",
@@ -37,7 +37,9 @@
     "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62 s = $0.1296 three times, 2.1 s = $0.168)",
     "cheaper_option_usd": 0.2944,
     "cheaper_option_basis": "bridge 4 at 0.92 s too, slowed to about 0.66x in the game; not recommended, the settle would run at about 16 pictures a second",
-    "log_each_with": "python3 tools/polish/spend.py add masterpiece_portrait_makeover <usd> \"bridge mpmN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+    "log_each_with": "python3 tools/polish/spend.py add masterpiece_portrait_makeover <usd> \"bridge mpmN ...\" --endpoint minimax/h3-max/image-to-video --n 1",
+    "booked_usd": 0.3328,
+    "booked_note": "ledger rows $0.0736 x 3 and $0.112 (list price from the estimate). Bridge 4 delivered 1.625 s (39 pictures) against 1.4 s asked; billed on delivered length it would be $0.13 (+$0.018)."
   },
   "hands": "Hands are named by position: the near bangle hand (near hand, wears three thin gold bangles) goes to her hip and stays there; the far hand holds the fat paintbrush. Near and far only, no left or right word in any prompt. The brush is named once per prompt (a fat paintbrush), then 'the brush'.",
   "line": {
@@ -159,8 +161,8 @@
         "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>",
         "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-A.png>"
       },
-      "request_id": null,
-      "tom_qa": "not made yet"
+      "request_id": "01a26638-6d29-7850-ae3b-4bb8a2be4141",
+      "tom_qa": "made, waits on Tom's look. Claude saw: ends on mpm-A; the far hand crosses to the apron pocket (pictures 9 and 10) and the brush appears in it at picture 13, not from behind her back; one brush in hand; eyes shut pictures 5 to 10 (not asked for)."
     },
     {
       "name": "mpm2-A-B",
@@ -183,8 +185,8 @@
         "image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-A.png>",
         "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-B.png>"
       },
-      "request_id": null,
-      "tom_qa": "not made yet"
+      "request_id": "01a26638-6d29-7850-ae3b-4ba2bb6b50ce",
+      "tom_qa": "made, waits on Tom's look. Claude saw: ends on mpm-B; pictures 3 to 9 the brush swings up beside her face and the eyes shut (6 to 9) before the arm reaches forward at 10, then pictures 10 to 22 hold still. There is no forward dab, so seven passes would repeat the swing up beside her face."
     },
     {
       "name": "mpm3-B-C",
@@ -207,8 +209,8 @@
         "image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-B.png>",
         "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-C.png>"
       },
-      "request_id": null,
-      "tom_qa": "not made yet"
+      "request_id": "01a26638-6d60-7ef3-8ac5-cfe3776a7a9d",
+      "tom_qa": "made, waits on Tom's look. Claude saw: ends on mpm-C; arms fold in toward her face (pictures 5 to 9, eyes shut 6 to 9), then both arms swing wide with the brush gripped; one brush all the way; pictures 11 to 22 hold still."
     },
     {
       "name": "mpm4-C-stand",
@@ -231,8 +233,41 @@
         "image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-C.png>",
         "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>"
       },
-      "request_id": null,
-      "tom_qa": "not made yet"
+      "request_id": "01a26638-6d5e-7590-9be2-4b543eb810eb",
+      "tom_qa": "made, waits on Tom's look. Claude saw: ends on gca-idle; arms lower, the brush goes down by her far leg (15 to 17) and behind her far hip (tip visible at 23 to 26), gone from 27; one brush; eyes shut 16 to 22; pictures 27 to 39 are a held settle."
     }
-  ]
+  ],
+  "run1": {
+    "made": "2026-12-11",
+    "delivered": [
+      {
+        "bridge": 1,
+        "pictures": 22,
+        "seconds": 0.917,
+        "size": "768x1344",
+        "file": "art/raw/clips/mpm-bridge1-stand-A-t1.mp4"
+      },
+      {
+        "bridge": 2,
+        "pictures": 22,
+        "seconds": 0.917,
+        "size": "768x1344",
+        "file": "art/raw/clips/mpm-bridge2-A-B-t1.mp4"
+      },
+      {
+        "bridge": 3,
+        "pictures": 22,
+        "seconds": 0.917,
+        "size": "768x1344",
+        "file": "art/raw/clips/mpm-bridge3-B-C-t1.mp4"
+      },
+      {
+        "bridge": 4,
+        "pictures": 39,
+        "seconds": 1.625,
+        "size": "768x1344",
+        "file": "art/raw/clips/mpm-bridge4-C-stand-t1.mp4"
+      }
+    ]
+  }
 }

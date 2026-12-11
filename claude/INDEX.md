@@ -1315,12 +1315,20 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/lwh-keyframes-prep.md | Lollipop Whack (lwh): keyframe prep (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/lwh-solo-strip-r1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/mpm-bridge1-t1-strip.jpg | ���� JFIF      �� C 				 |  |
+| studio/mpm-bridge1-t1-zoom-f5-14.jpg | ���� JFIF      �� C 	!"$"$�� C |  |
+| studio/mpm-bridge2-t1-strip.jpg | ���� JFIF      �� C 				 |  |
+| studio/mpm-bridge3-t1-strip.jpg | ���� JFIF      �� C 				 |  |
+| studio/mpm-bridge4-t1-strip.jpg | ���� JFIF      �� C 				 |  |
+| studio/mpm-bridge4-t1-zoom-f15-39.jpg | ���� JFIF      �� C 	!"$"$�� C |  |
 | studio/mpm-bridges-plan.md | Masterpiece Portrait Makeover: bridge plan and quote (mpmkf1, 2026-12-11) | 2026-12-11 |
-| studio/mpm-bridges.json | { |  |
+| studio/mpm-bridges.json | { | 2026-12-11 |
 | studio/mpm-keyframes-prep.md | Masterpiece Portrait Makeover keyframes: prep record (mpmkf1, 2026-12-11) | 2026-12-11 |
-| studio/mpm-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C |  |
+| studio/mpm-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/nara-keyframe-brief.md | Nara keyframe brief | 2026-12-11 |
+| studio/njb-bridge1-sheet-t2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridge1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/njb-bridge2-sheet-t2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridge2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/njb-bridges.json | { | 2026-12-11 |
 | studio/njb-keyframes-prep.md | Nana's Joy-Buzzer High-Five keyframes: prep record (2026-12-11) | 2026-12-11 |
@@ -1484,6 +1492,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-ff-bridges-sheet-3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-ff-clips.json | { | 2026-12-11 |
 | studio/std-ff-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-ff-sb-alpha-guard-ko2-cast.jpg | ���� JFIF      �� C 		 | 2026-12-11 |
 | studio/std-prompts/prompts.json | { | 2026-12-11 |
 | studio/std-rose-clips-review.md | Rose standard clips: first pass (stdanim2b, 2026-12-11) | 2026-12-11 |
 | studio/std-rose-clips.json | { | 2026-12-11 |
