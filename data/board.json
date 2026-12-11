@@ -10322,9 +10322,9 @@
    "title": "Fix the night test justin_test",
    "next": "The night test run found that justin_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukGBYnvrKR131qPuq1W",
+    "url": "https://claude.ai/code/cse_01RXeukFE1MBXUmFP5YQmn1Q",
     "opening": "not started"
    },
    "history": [
@@ -10351,6 +10351,18 @@
     {
      "d": "2026-12-10",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -10364,7 +10376,7 @@
    },
    "after": "nothing for Tom: end",
    "thread": "tool-night",
-   "started_at": "2026-12-11T07:32:48+00:00"
+   "started_at": "2026-12-11T08:03:16+00:00"
   },
   {
    "id": "c-nt-linegap-test",
@@ -22350,8 +22362,7 @@
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-icf-bridges-go",
-   "quiet": true
+   "after": "t-icf-bridges-go"
   },
   {
    "id": "c-tomanswers1",
@@ -29341,8 +29352,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "14ffa79351b234b55de20735cb234d74641b1629",
- "synced_at": "2026-12-11T08:00:40+00:00",
+ "synced": "ce775ec1c8ddac2baea9b65e07ce92c91bdb2880",
+ "synced_at": "2026-12-11T08:03:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -29564,6 +29575,11 @@
     {
      "id": "c-nt-justin-test",
      "at": "2026-12-11T07:32:48+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-justin-test",
+     "at": "2026-12-11T08:03:16+00:00",
      "kind": "fix"
     }
    ]
