@@ -14017,7 +14017,7 @@
    "id": "c-pickmeup1",
    "tag": "pickmeup1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Pick-Me-Up: animatic and staging for the pilot",
@@ -14069,6 +14069,10 @@
     {
      "d": "2026-12-10",
      "t": "Tom (12-10 20:06): \"Keyframes are up for Pick-Me-Up and Victory\"; QA free, wait for approval before any video or matting. Part shipped as pickmeup1c: keyframes fixed (720 x 1280, exact #808080, feet row 1101, mouth composite), bridge inputs and quote written, nothing paid."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -14090,8 +14094,7 @@
     "prev": "https://claude.ai/code/session_01RXeukGGh6qLbtkuSA9o34D"
    },
    "started_at": "2026-12-06T18:00:58+00:00",
-   "thread": "rules-status",
-   "waiting_on": "tom"
+   "thread": "rules-status"
   },
   {
    "id": "c-levelup2",
@@ -26677,8 +26680,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "f16ec76f6a1a83696ec965efd373e6d48e990e68",
- "synced_at": "2026-12-11T04:10:33+00:00",
+ "synced": "e1f965c3549febb6e99b09e12900901267bb256b",
+ "synced_at": "2026-12-11T04:11:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
