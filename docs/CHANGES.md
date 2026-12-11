@@ -1,3 +1,6 @@
+## rosekf8b (2026-12-11): Rose's Rubber-Snake Toss four raw bridge clips made once, $0.2944, waiting on Tom's look
+
+One pass of minimax/h3-max, 768P, seed 1, 0.92 s each. 22 frames each, no overrun. Eyes close mid-clip in all four; bridge 2 moves little. No Bria, no retry.
 ## tnbgames1 (2026-12-11): TNB's third Vibe: a Frisbee Golfer proposal to replace Pizza King, nothing built
 
 Docs and board only. Card c-tnbgames1. Tom (12-11 09:21): "pottery and long board should remain but the third vibe pizza should be replaced with something skill games related - mainly frisbee golf, but also regular gold, and also highlight cribbage." Wrote claude/tnb-skill-games-proposal.md: Frisbee Golfer (Striker, id tnb_scream kept) with Chain-Rattle Putt, Frisbee Tee-Off, Fifteen-Two, Fore!, Frisbee Roller and Round with Jojo, the cribbage board counter Pegs as the Trait, the Quirks Muggins and Snack at Every Hole, and the new mark Lined Up in place of Greased. Ceramicist and Longboarder keep every rule and number. No game file, spec section or kit row is changed: the build is card c-tnbgames2 and waits for Tom's answer on t-tnbgames-go. The six Pizza King moves in claude/studio/tnb-keyframe-brief.md are marked do not paint, and card t-keyframes-tnb says to skip them. The full game test was not run (docs and board only).

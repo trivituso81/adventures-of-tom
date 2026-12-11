@@ -27709,7 +27709,7 @@
    "id": "c-rosekf8",
    "tag": "rosekf8",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -27717,7 +27717,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "rst keyframes prepped and piccheck PASS; 4 bridges quoted $0.2944 (rst-bridges.json). The one authorized pass was rejected by fal: account out of credits, $0.00 spent. Waits on t-rst-fal-credits. Then: run the 4 bridges once, log, stop for Tom's visual QA. No Bria, no retries.",
+   "next": "Four raw bridges made ($0.2944) and waiting on Tom QA (t-rst-watch-bridges). Next: if approved, quote Bria matting; if a bridge is rejected, Tom says which one to redo.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Extract rst-assets.zip and implement Rose Prankster Skill 3: Rubber-Snake Toss (rst, 7.0 s)\""
@@ -27734,6 +27734,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf8a: Rose's Rubber-Snake Toss keyframes prepped and checked, four bridges quoted $0.2944, fal out of credits, $0.00 spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Ran the 4 bridges once, $0.2944, all delivered. Eyes close mid-clip in all four; bridge 2 moves little. Not retried, no Bria."
     }
    ],
    "prompt": {
@@ -27745,7 +27749,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-rosekf8 and t-rst-fal-credits in data/board.json, claude/studio/rst-bridges.json and claude/studio/rst-keyframes-prep.md. Your first push is the commit board: start c-rosekf8. Tom authorized this spend on 12-11 at 09:16 (his words are in the card's history): one pass of the 4 bridges of rst-bridges.json on minimax/h3-max/image-to-video, up to $0.30 total ($0.2944 quoted), seed 1, prompt expansion off, no retry and no second seed, and only because piccheck passed (it did). If the card shows the bridges already ran (spent above 0 in rst-bridges.json), do not run them again. 1. Call check_account_status; if the balance is still empty, stop and write ended without shipping. 2. Upload art/raw/stage/studio-rose-silly-idle-grey.png and the keyframes rst-A, rst-A2 and rst-B (upload_file with prepare_upload, PUT with curl, verify_upload), then submit the four requests once with the prompt and settings fields of rst-bridges.json. 3. Save the clips as the out paths of the file, log each with python3 tools/polish/spend.py add rubber_snake_toss 0.0736 \"bridge rstN\" --endpoint minimax/h3-max/image-to-video --n 1, extract every frame, check the first and last against the pictures, look at a contact sheet per bridge, and describe what the frames show before giving a verdict. 4. Do not run Bria and do not bake the lines. Write the result into rst-bridges.json, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA of the four raw clips, ship with python3 tools/ship.py rosekf8b. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-rst-fal-credits"
+   "after": "t-rst-watch-bridges",
+   "waiting_on": "tom"
   },
   {
    "id": "t-bgtbridge-go",
@@ -27852,7 +27857,7 @@
   {
    "id": "t-rst-fal-credits",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "anim-rose-1",
@@ -27867,8 +27872,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf8a (card c-rosekf8): fal returned balance_exhausted on the approved bridge pass."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (09:32): \"i refilled my balance, try again\". Bridges ran."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-tnbgames1",
@@ -28010,6 +28020,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-rst-watch-bridges",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's four Rubber-Snake Toss bridge clips",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf8"
+   ],
+   "next": "Open the four files in art/raw/clips/ (rst-bridge1-stand-A-t1, rst-bridge2-A-A2-t1, rst-bridge3-A-B-t1, rst-bridge4-B-stand-t1), also sent in chat. Say which to keep and which to redo. Things I saw: eyes close mid-clip in all four, bridge 2 wiggle is small, bridge 3 snake flies out of the hand. This card blocks c-rosekf8, which waits for your answer.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf8b."
+    }
+   ]
   }
  ],
  "sessions": [
