@@ -1,3 +1,7 @@
+## board-bbclips2 (2026-12-10): four rev 2 clips made once each for Frequent Flier and Million Miler Perk ($0.58), clip 18 fails, stopped before the cut-out
+
+Tom (21:17): go on clips 16, 17, 18, 20. Each run once on the fal connector (H3 Max, 768P, seed 1). Real frames looked at: mic up passes, car arrives passes, Tom gets out passes (car tone drifts from dark to bronze), door opens fails (Tom see-through for about 4 frames). Stopped under his guard 4: no Bria matte, no keying, no baking, no wiring, no game file changed. Files and contact sheets in studiogen-out/results/batch-02/ (-r2.mp4, rev2-sheet-*, rev2-crop-*, rev2-kf-*).
+
 ## gracekf1z (2026-12-10): Bria matte for Grace's three bbu bridges quoted at $0.484, not run
 
 Tom (21:14) approved the raw bridges and asked for a quote and a wait for his Go. Quote and the three bake trims are in `claude/studio/bbu-bridges-plan.md` and `bbu-bridges.json`. Card t-bbumatte-go waits. Nothing was spent.
