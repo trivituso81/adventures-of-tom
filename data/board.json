@@ -26663,6 +26663,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim3b: Rose Cozy clips not run, the idle anchor did not arrive, $0.00 spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim3c: Rose Cozy anchor checked, 15 raw H3 Max clips made for $2.064, matting held"
     }
    ]
   },
@@ -31532,8 +31536,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "04a67eddfe810b3b8129330af4b5c9233984ab8f",
- "synced_at": "2026-12-11T17:13:31+00:00",
+ "synced": "ab1d2808e860c41d466c1898037499b9d72a543a",
+ "synced_at": "2026-12-11T17:14:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
