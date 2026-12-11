@@ -14112,6 +14112,10 @@
     {
      "d": "2026-12-10",
      "t": "Build pickmeup1e: the sparkle picture is made, baked and wired, so Tom's Pick-Me-Up plays live. Checked at 951 x 648 with the real sparkle; Grace keeps her give motion. Total spent on Pick-Me-Up $0.75."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as pickmeup1e: Tom's Pick-Me-Up goes live with its sparkle picture ($0.08 on fal)"
     }
    ],
    "prompt": {
@@ -27089,8 +27093,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "eca4ba206c078543cc3262076c4a3b36277b07c2",
- "synced_at": "2026-12-11T04:52:37+00:00",
+ "synced": "4a5ef949e67953aba1f9d51bb2b225a2f0d90977",
+ "synced_at": "2026-12-11T04:54:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
