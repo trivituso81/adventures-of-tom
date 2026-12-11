@@ -26805,7 +26805,7 @@
    "id": "c-ovskf3",
    "tag": "ovskf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Violin Screech (ovs) matte, bake and wiring",
@@ -26832,8 +26832,13 @@
     {
      "d": "2026-12-11",
      "t": "ovskf3: Bria matte of the four bridges (t1, t1, t3, t1) and four stills ($0.2553 list), baked six clips and the sound wave prop, wired five seconds with the C/Copen mouth held to 4.4 s; move test, two real-fight recordings at 951x648 and smoke passed."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as ovskf3: Grace's Open-String Violin Screech: bridges matted, baked and wired; the move now plays from the new clips, $0.26"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-snb-qa",
@@ -27378,8 +27383,13 @@
     {
      "d": "2026-12-11",
      "t": "Made by ovskf3."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   }
  ],
  "sessions": [
@@ -31331,8 +31341,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "a1d47ea43695d441458bb1d939e6f4666325ef05",
- "synced_at": "2026-12-11T17:09:05+00:00",
+ "synced": "861e74ea5e6bb04fbb807614f35b55b49b50021a",
+ "synced_at": "2026-12-11T17:10:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
