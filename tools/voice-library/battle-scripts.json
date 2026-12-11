@@ -161,6 +161,7 @@
 "grace|dumpling_drop|Dumpling drop! My whole collection! Incoming!": "[bossy, bright, animated] Dumpling drop! [bragging] My whole collection! [warning] Incoming!",
 "grace|dance_battle|Dance battle! Five, six, seven, eight!": "[bossy, bright, animated] Dance battle! [fast]Five, six, seven, eight!",
 "grace|dancebattle|Dance battle! Five, six, seven, eight!": "[bossy, bright, animated] Dance battle! [fast]Five, six, seven, eight!",
+"grace|five_six_seven_eight|Five, six, seven, EIGHT!": "[bossy, bright nine-year-old, animated] Five, six, seven, [emphasized] EEEIGHT!",
 "grace|open_strings|I've only had six lessons, okay?": "[bossy, bright nine-year-old] I've only had six lessons, okay?",
 "grace|mpm_hold|Hold that pose. Perfect. Don't move.": "[bossy, bright nine-year-old] Hold that pose. Perfect. Don't move.",
 "grace|mpm_tada|Ta-da!": "[bossy, bright nine-year-old, animated] Ta-da!",
