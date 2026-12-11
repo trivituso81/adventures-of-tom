@@ -24,3 +24,15 @@ The brief's stop conditions for bridge 3 (steps forward off her spot, turns her 
 | 4 C to stand | Held static frames 0 to 3, far arm flourish out and back (frames 6 to 9, not in the prompt), knees straighten, feet together by 14, arms at the sides, static from 17. Eyes shut 8 to 11. | Frames 3 to 17 into the 1.2 s window (3.8 to 5.0 s), about 0.5x (slow), then hold the idle. |
 
 First and last frames match the locked pictures on all four (mean difference 4.4 to 4.8 grey levels against 6.2 to 9.3 for the wrong picture, the size of the 768x1344 re-encode), and the join pictures agree across bridges (feet at the same columns on bridge 1 frame 0 and bridge 4 frame 21). Closed eyes mid-motion on all four, as on jhc and fse, not prompted around.
+
+## Bridge 2 retry (hipkf2b, 2026-12-11, Tom's note on t-hipbridge-qa)
+
+Tom (12-11 11:18): Bridges 1, 3, 4 pass; bridge 2 at 0.33 to 0.58 s folds her hands onto her face and flings them into a high V. Retry once with his prompt (arms strictly at or below shoulder height, away from her face; bangle arm out first, then a horizontal wave to the far hand). Only the prompt changed (the shared first sentence about camera, background and outfit is kept); same pictures, seed 1, 0.92 s, 768P. One request, $0.0736 (ledger $0.35 on this move in all). Clip `art/raw/clips/hip-bridge2-A-B-t2.mp4`, sheet `claude/studio/hip-bridge-2-A-B-t2-sheet.jpg`; the first try stays as `hip-bridge2-A-B-t1.mp4`. No Bria, nothing wired.
+
+| What the frames show (Claude's look; Tom's eye decides) | Bake plan (free) |
+| --- | --- |
+| No arm rises toward the head (head top stays within 351 to 362 px of 1344 on all frames). Knees dip first and she turns a little toward the viewer. The viewer's-left arm (far arm) goes out first, not the bangle arm, with the forearm crossing the chest below the chin (frames 8 to 14, eyes shut 6 to 9); the bangle arm then opens and the far wrist bends down; static from frame 20. Pictures come in pairs again. | Frames 2 to 19 into the 0.7 s window (0.7 to 1.4 s), about 1x. |
+
+## Bridge 3 bake note (from Tom, 12-11 11:18)
+
+Trim the trailing static hold frames of bridge 3 so the foot stomp lands on beat 3 (2.2 s) instead of 1.9 s. The far foot lands at frame 10 and the clip settles from frame 19, so the bake plays frames 1 to 10 plus only the landing settle, shifts the bridge later so frame 10 falls at 2.2 s, and holds hip-C from there. The bake decides the exact start.

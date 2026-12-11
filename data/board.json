@@ -30721,16 +30721,16 @@
   },
   {
    "id": "t-hipbridge-qa",
-   "title": "Hip-Hop Isolation Pop: look at 4 raw bridges, then matte?",
+   "title": "Hip-Hop Isolation Pop: look at the new Bridge 2, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
-   "next": "Claude made the four Hip-Hop Isolation Pop bridges once each ($0.28 booked, $0.2944 list) and sent them in the chat (hip-bridge1-stand-A-t1.mp4, hip-bridge2-A-B-t1.mp4, hip-bridge3-B-C-t1.mp4, hip-bridge4-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/hip-bridge-<n>-t1-sheet.jpg). All are 768x1344, 22 pictures. Bridge 3 (the stomp) passed the stop checks: she stays on her spot, faces the same way, the far foot is the one lifted, no extra limb. Not asked for: she hops (both feet up to 31 px of 1344 for about 0.15 s) before the stomp lands at 0.42 s of the 0.92 s clip; bridge 4 adds an arm flourish; eyes close mid-motion on all four. Bria v3 matte quote, not run: about $0.25 (four video mattes about $0.18, four stills about $0.07). A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-hipkf3 waits on this card.",
+   "next": "Bridges 1, 3 and 4 passed on your 12-11 11:18 note. Claude retried Bridge 2 once with your prompt ($0.0736; hip-bridge2-A-B-t2.mp4, frames in claude/studio/hip-bridge-2-A-B-t2-sheet.jpg). In the frames no arm rises toward her head and both arms stay at or below shoulder height. Not as asked: her knees dip (not straighten), the far arm goes out first across her chest before the bangle arm opens, so it reads as a sweep more than a shoulder wave. Bria v3 matte quote, not run: about $0.25 (four video mattes about $0.18, four stills about $0.07). Another retry is $0.0736. Nothing more is spent until you say Go. Bake note kept for c-hipkf3: Bridge 3 trims its trailing static frames so the stomp lands at 2.2 s. Claude's card c-hipkf3 waits on this card.",
    "choices": [
-    "Bridges OK: matte all four, up to $0.25 (Recommended)",
-    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Bridge 2 OK: matte all four, up to $0.25 (Recommended)",
+    "Retry Bridge 2 once more: my note says what to change (up to $0.10)",
     "Something else is off: my note says which bridge"
    ],
    "leads": [
@@ -30751,10 +30751,13 @@
     {
      "d": "2026-12-11",
      "t": "Answered in chat. Tom (12-11 11:18): \"Retry Bridge 2 (hip-A to hip-B) once only (Bridges 1, 3, and 4 PASS; hold all Bria matting until Bridge 2 passes).\""
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Reopened by hipkf2b for the look at the new Bridge 2 (Tom's note moved to the history above, no answer yet)."
     }
    ],
-   "note": "Bridges 1, 3, 4 PASS. Retry Bridge 2 once: hands folded onto her face at 0.33 to 0.58 s then a high V above shoulder height. New prompt keeps both arms at or below shoulder height, away from face, a horizontal wave from the bangle elbow through both shoulders to the far hand. Hold all Bria matting until Bridge 2 passes. Bake note for Bridge 3: trim the trailing static hold frames so the stomp lands on beat 3 (2.2 s), not 1.9 s.",
-   "answer": "Retry one bridge once: my note says which and what to change (up to $0.10)"
+   "note": "Bridges 1, 3, 4 PASS. Retry Bridge 2 once: hands folded onto her face at 0.33 to 0.58 s then a high V above shoulder height. New prompt keeps both arms at or below shoulder height, away from face, a horizontal wave from the bangle elbow through both shoulders to the far hand. Hold all Bria matting until Bridge 2 passes. Bake note for Bridge 3: trim the trailing static hold frames so the stomp lands on beat 3 (2.2 s), not 1.9 s."
   },
   {
    "id": "c-hipkf3",
@@ -30769,7 +30772,7 @@
    "thread": "anim-grace-1",
    "blocks": [],
    "waiting_on": "tom",
-   "next": "Waits on t-hipbridge-qa (Tom's look at the four raw bridges and Go on the matte number).",
+   "next": "Waits on t-hipbridge-qa (Tom's look at the new Bridge 2 and Go on the matte number).",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Takes Grace's Hip-Hop Isolation Pop (hip, Skill 2) from the QA-approved raw bridges to the matted, baked and wired 5.0 s move.",
@@ -30778,7 +30781,7 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps follow the fse and jhc plans, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/hip-bridges-plan.md (section Run 1 result) and claude/studio/hip-bridges.json, then claude/studio/fse-bridges-plan.md and claude/studio/jhc-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-hipbridge-qa answer. Your first push is the commit board: start c-hipkf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed with bria/video/background-removal/v3 ($0.05 a second) at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add hip_hop_isolation_pop ..., retry one bridge once only if his note says so. Wire the move from the timeline in hip-bridges.json and the bake plan table of hip-bridges-plan.md: Pop at 0.6 s, Wave at 1.3 s, STOMP landing at the frame where the far foot lands (bridge 3 frame 10, about 1.9 s at 1.07x) with the ground shake and the Ruckus and Defense pills drawn by the game, hold hip-C to 3.8 s, bridge 4 to 5.0 s, mouth swap hip-C / hip-Copen on the word STOMP, line Pop! Wave! STOMP! in data/lines.js with its say step. Do not record the Ivy voice. Then run the move test and the recording at 951x648. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/hip-bridges-plan.md (section Run 1 result) and claude/studio/hip-bridges.json, then claude/studio/fse-bridges-plan.md and claude/studio/jhc-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-hipbridge-qa answer. Your first push is the commit board: start c-hipkf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed with bria/video/background-removal/v3 ($0.05 a second) at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add hip_hop_isolation_pop ..., retry one bridge once only if his note says so. Use Bridge 2 from hip-bridge2-A-B-t2.mp4 (frames 2 to 19) and trim Bridge 3 so its landing (frame 10) falls at 2.2 s, not 1.9 s (Tom's note). Wire the move from the timeline in hip-bridges.json and the bake plan table of hip-bridges-plan.md: Pop at 0.6 s, Wave at 1.3 s, STOMP landing at the frame where the far foot lands (bridge 3 frame 10, placed at 2.2 s) with the ground shake and the Ruckus and Defense pills drawn by the game, hold hip-C to 3.8 s, bridge 4 to 5.0 s, mouth swap hip-C / hip-Copen on the word STOMP, line Pop! Wave! STOMP! in data/lines.js with its say step. Do not record the Ivy voice. Then run the move test and the recording at 951x648. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -30827,7 +30830,7 @@
    "id": "c-hipkf2b",
    "tag": "hipkf2b",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Hip-Hop Isolation Pop: retry Bridge 2 once",
@@ -30835,7 +30838,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress: one retry of Bridge 2 (hip-A to hip-B) with Tom's new prompt, $0.0736; raw clip goes to Tom before any matte.",
+   "next": "Shipped as hipkf2b: Bridge 2 retried once ($0.0736). Waits on t-hipbridge-qa (Tom's look at the new Bridge 2); then c-hipkf3 mattes and wires.",
    "after": "t-hipbridge-qa",
    "prompt": {
     "what": "One retry of Bridge 2 of Hip-Hop Isolation Pop with Tom's prompt (arms at or below shoulder height).",
@@ -30850,8 +30853,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (12-11 11:18) asked for one retry of Bridge 2 with his prompt. Chat link not in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made by hipkf2b: Bridge 2 once with Tom's prompt, seed 1, raw clip sent in the chat, no matte."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-rose-base-outfit",
