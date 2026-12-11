@@ -25342,6 +25342,10 @@
     {
      "d": "2026-12-11",
      "t": "stdanim2b: shifted vic, trd, runb (and koa) to the anchor, reused the candy idle, ran 14 H3 Max clips once each ($1.72) and matted the 13 that passed ($3.35). Levelup failed the no-arms-above-head rule, no matte. Record: claude/studio/std-rose-clips-review.md."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim2b: Rose's standard clips made once: 13 of 14 pass and are matted, levelup held, idle reused, $5.07 spent"
     }
    ],
    "after": "t-stdanim-rose-review"
@@ -29955,8 +29959,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "9f4a26ceb27c0a3e557e902d0085c892dd32e469",
- "synced_at": "2026-12-11T08:52:24+00:00",
+ "synced": "aca985cc17007cfc91a6f0ae6bc8bdd6db9346a1",
+ "synced_at": "2026-12-11T08:53:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
