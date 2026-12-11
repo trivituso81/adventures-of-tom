@@ -29789,7 +29789,7 @@
    "id": "c-fsekf3",
    "tag": "fsekf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Five-Six-Seven-Eight! (fse) matte, bake and wiring",
@@ -29819,13 +29819,18 @@
     {
      "d": "2026-12-11",
      "t": "fsekf3: Bria mattes of the four trims run once each ($0.12 booked, $0.0958 list, no stills, move total $0.40), nine clips baked (clap and held B also with an open-mouth copy), wired per Tom's timeline with the count-word mouth swaps and a painted burst (no prop), line added to data/lines.js (not recorded), fse_test and rules sim pass, smoke run, recorded at 951x648 (big fight real time; trio failed the real-time check on this sandbox). Hands to Tom's look (t-fsewatch)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as fsekf3: Grace's Five-Six-Seven-Eight! matted, baked and wired at 5.0 s, count-word mouth swaps, painted burst, no prop"
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "\"Bridges OK: matte all four, up to $0.25.\""
    },
-   "after": "t-fsewatch"
+   "after": "t-fsewatch",
+   "done": "2026-12-11"
   },
   {
    "id": "b-board-bgtresend",
@@ -34650,8 +34655,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "e98d0e00ef4ad5472c1ca44883255e0682f39e1d",
- "synced_at": "2026-12-11T19:12:14+00:00",
+ "synced": "82f8a88c4d20f789841206dc579d696b4f94ba53",
+ "synced_at": "2026-12-11T19:14:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
