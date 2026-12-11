@@ -31833,6 +31833,54 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "lane": "claude",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "blocks": [],
+   "id": "c-rosekf18",
+   "col": "prog",
+   "tag": "rosekf18",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "title": "Rose bst: blanket cape, line wired, critic",
+   "after": "t-bst-final",
+   "next": "Tom's audit of rosekf13 (11:40): wiring approved, $0 more spend. Fix the blanket (unfold beside the lamb from 2.8 s, settle behind the ally's shoulders 3.4 to 4.4 s, fade), wire the line 'You can borrow Backup Lamby!' (0.6 s for 1.4 s, lines.js, say step), re-run bst_test and smoke, record 951x648, separate critic score; then Tom gives final sign-off on t-bst-final and taps the voice card t-bst-voice.",
+   "chat": {
+    "url": "",
+    "opening": "\"Audit of build rosekf13 (a147cb4) complete\""
+   },
+   "prompt": {
+    "what": "Fixes the blanket staging of Rose's Backup-Lamby Snuggle Tuck, wires its line, records and has it scored.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/bst-bridges.json and the rst and lwh precedents, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/bst-bake-notes.md and card c-rosekf18 in data/board.json, then do what its next says (blanket stage fix, the line wired, tests, a 951x648 recording, a critic score by a separate agent). Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom's audit of rosekf13 (11:40): approved the core wiring, the draft line for lines.js, voice and the mouth swap; blanket must unfold beside the lamb from 2.8 s and settle behind the ally's shoulders 3.4 to 4.4 s."
+    }
+   ]
+  },
+  {
+   "id": "t-bst-final",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Final look at Rose's Snuggle Tuck",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Rose > Backup-Lamby Snuggle Tuck and play it, or watch the 951 x 648 recording Claude sent. Look at: the blanket unfolding beside the lamb from 2.8 s, settling behind the ally's shoulders from 3.4 to 4.4 s with the heal glow, then fading, and her mouth moving on the line from 0.6 s. Tap All good for final sign-off, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-rose-1"
   }
  ],
  "sessions": [
