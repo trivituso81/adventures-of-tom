@@ -1,10 +1,10 @@
 # Rose keyframe brief
 
-Dec 10, 2026 · for Tom Rivituso · repo copy: `claude/studio/rose-keyframe-brief.md`
+Dec 11, 2026 · for Tom Rivituso · repo copy: `claude/studio/rose-keyframe-brief.md`
 
 ## What this brief is for
 
-This brief lists every keyframe and prop picture still needed for Rose's battle moves. Gemini paints them one move at a time; Claude turns them into the animation. It covers the moves being made from keyframes: five Candy Crusher moves (its Basic, three Skills and its Capstone, Ice Cream Fling), three Lamby Lover moves, three Prankster moves, and the first turn of Backup-Lamby Bait & Switch (its second turn is Tom's own leap-out video and stays). That includes Rose's three Basic attacks, which were built on 12-01 from Tom's own clips and are now being remade from keyframes (12-10). Rose's other 7 moves built on 12-01 and 12-02 from Tom's own clips stay in the game untouched; they are listed in one table below so the split is plain.
+This brief lists every keyframe and prop picture still needed for Rose's battle moves. Gemini paints them one move at a time; Claude turns them into the animation. It covers the moves being made from keyframes: six Candy Crusher moves (its Basic, four Skills and its Capstone, Ice Cream Fling), three Lamby Lover moves, three Prankster moves, and the first turn of Backup-Lamby Bait & Switch (its second turn is Tom's own leap-out video and stays). That includes Rose's three Basic attacks, which were built on 12-01 from Tom's own clips and are now being remade from keyframes (12-10). Rose's other 6 moves built on 12-01 and 12-02 from Tom's own clips stay in the game untouched; they are listed in one table below so the split is plain.
 
 **The game.** The Adventures of Tom is a phone RPG starring Tom's real family, painted in a realistic caricature style: an oversized head, a slim body, soft shading and warm light from the upper left. Rose is Tom's niece: 6 years old, 3 ft 4, silly and jumpy, she loves sneaking up to say "Boo!", and she has two lambs: Lamby (old, worn and much loved) and Backup Lamby (brand new). She calls Tom "Tata".
 
@@ -28,11 +28,10 @@ This brief lists every keyframe and prop picture still needed for Rose's battle 
 
 ## Kept and briefed: the split
 
-Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade). The three Basics that were in this table until 12-10, Chocolate Sharesies from 12-10 (rosekf1h) and Ice Cream Fling from 12-10 (rosekf1i), moved to the briefed table below; their old builds stay in the game until the new ones are wired:
+Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade). The three Basics that were in this table until 12-10, Chocolate Sharesies from 12-10 (rosekf1h), Ice Cream Fling from 12-10 (rosekf1i) and Nerds Toss from 12-11 (rosekf5), moved to the briefed table below; their old builds stay in the game until the new ones are wired:
 
 | Vibe | Slot | Move (id) | Tom's clips it plays | Build |
 | --- | --- | --- | --- | --- |
-| Candy Crusher | Skill 2 | Nerds Toss (`the_floor_is_lava`) | nerds-take, nerds-toss | nerdstoss5 |
 | Lamby Lover | Skill 1 | Lamby Launch (`tattered_lamby_boomerang`) | lamby-throw, lamby-tackle | cozyrosie2 |
 | Lamby Lover | Skill 4 | Fort Lamby (`sofa_cushion_citadel`) | lamby-fort | cozyrosie3 |
 | Lamby Lover | Capstone | Lamby Group Hug (`kingdom_of_ten_thousand_blankets`) | lamby-hug | lambyhug1 |
@@ -46,6 +45,7 @@ Briefed here (no clip of Tom's):
 | --- | --- | --- | --- | --- |
 | Candy Crusher | Basic | Lollipop Whack (`lamb_tuck_ankle_tackle`) | lwh | Remade from keyframes 12-10; old build is Tom's jol-pull, jol-lick, jol-whack (movefile1) |
 | Candy Crusher | Skill 1 | Giant Bubble-Gum POP! (`giant_bubble_gum_pop`) | gbp | New in spec v12.1, never animated |
+| Candy Crusher | Skill 2 | Nerds Toss (`the_floor_is_lava`) | nts | Remade from keyframes 12-11 (Tom's zip); old build nerdstoss5 plays Tom's nerds-take and nerds-toss clips until the new one is wired |
 | Candy Crusher | Skill 3 | Piping-Hot Cocoa Splash (`piping_hot_cocoa_splash`) | phc | New in spec v12.1, never animated |
 | Candy Crusher | Skill 4 | Chocolate Sharesies (`giddyup_tata_launch`) | chs | Remade from keyframes 12-10 (Tom's zip); old build sharesiesbake plays Tom's share-ask and share-smack clips until the new one is wired |
 | Candy Crusher | Capstone | Ice Cream Fling (`double_lamby_return_cart_blitz`) | icf | Remade from keyframes 12-10 (Tom's zip); old build icfbanner1 plays Tom's ic-take and ic-fling clips until the new one is wired |
@@ -176,7 +176,7 @@ Then the paid steps, each quoted before any spend:
 5. **Wire and test:** the move file is written from the timings below with the props, line and game-drawn effects; a test is added; the move is recorded in real fights at the iPhone Duo size (951 x 648) and scored by a separate critic.
 6. **Reel:** BATTLE LAB, SOLO, Rose, then REEL plays every finished move of the Vibe in a row.
 
-Rough cost: 35 paid bridges at $0.0736 ($2.58), plus a Bria cut-out each at about $0.13 ($4.55), so about $0.20 a bridge and about $7.13 for all twelve entries, plus any retries (the three Basics are 7 bridges, about $1.43 with cut-outs). Repeated actions (wiggles, the hop down, the way back) reuse one bridge played forward and back for free.
+Rough cost: 37 paid bridges at $0.0736 ($2.72), plus a Bria cut-out each at about $0.13 ($4.81), so about $0.20 a bridge and about $7.53 for all thirteen entries, plus any retries (the three Basics are 7 bridges, about $1.43 with cut-outs). Repeated actions (wiggles, the hop down, the way back) reuse one bridge played forward and back for free.
 
 ## Master move table
 
@@ -184,6 +184,7 @@ Rough cost: 35 paid bridges at $0.0736 ($2.58), plus a Bria cut-out each at abou
 | --- | --- | --- | --- | --- |
 | Candy Crusher | Lollipop Whack | lwh | Basic | 4.0 s |
 | Candy Crusher | Giant Bubble-Gum POP! | gbp | Skill 1 | 5.0 s |
+| Candy Crusher | Nerds Toss | nts | Skill 2 | 5.0 s |
 | Candy Crusher | Piping-Hot Cocoa Splash | phc | Skill 3 | 7.0 s |
 | Candy Crusher | Chocolate Sharesies | chs | Skill 4 | 7.0 s |
 | Candy Crusher | Ice Cream Fling | icf | Capstone | 10.0 s after the 1.5 s banner |
@@ -197,11 +198,11 @@ Rough cost: 35 paid bridges at $0.0736 ($2.58), plus a Bria cut-out each at abou
 
 The slot lengths: Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner. A move that spans two turns gets the length per turn. Rose's three Basics are in this brief; of her Capstones only Ice Cream Fling is.
 
-Totals: 41 keyframes and 15 prop pictures (Candy Crusher 18 and 6, Lamby Lover 9 and 6, Prankster 14 and 3), and 35 paid bridges (the three Basics add 10 keyframes, 2 prop pictures and 7 paid bridges: lwh 4, 0 and 3, lbp 3, 1 and 2, snb 3, 1 and 2; Chocolate Sharesies adds 3 keyframes, no prop pictures and 2 paid bridges; Ice Cream Fling adds 3 keyframes, no prop pictures and 3 paid bridges).
+Totals: 44 keyframes and 15 prop pictures (Candy Crusher 21 and 6, Lamby Lover 9 and 6, Prankster 14 and 3), and 37 paid bridges (the three Basics add 10 keyframes, 2 prop pictures and 7 paid bridges: lwh 4, 0 and 3, lbp 3, 1 and 2, snb 3, 1 and 2; Chocolate Sharesies adds 3 keyframes, no prop pictures and 2 paid bridges; Ice Cream Fling adds 3 keyframes, no prop pictures and 3 paid bridges; Nerds Toss adds 3 keyframes, no prop pictures and 2 paid bridges).
 
 ## Candy Crusher
 
-Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Five moves, 18 keyframes, 6 prop pictures (the Basic's sugar burst already exists; the Capstone needs no new prop picture).
+Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Six moves, 21 keyframes, 6 prop pictures (the Basic's sugar burst already exists; the Capstone needs no new prop picture).
 
 ### Lollipop Whack (lwh), Basic, 4.0 s
 
@@ -250,6 +251,36 @@ Rose pops one big pink gumball in her mouth, blows a bubble bigger than her head
 | gbp-C to standing | Both hands come out from behind her back and clasp in front of her waist | 4.5 to 5.0 s |
 
 Props: **gbp-prop-bubble** (a big round glossy pink bubble-gum bubble with soft white highlights), **gbp-prop-pop** (a painted burst of popped pink gum shreds and strings flying outward) and **gbp-prop-goo** (a flat puddle of stretchy pink gum with a few strings, lying in the floor's perspective, wide). The game grows the bubble at her lips 1.3 to 2.5 s to about 1.3 times her head, floats it off her lips to the monster, pops it at 3.2 s (the hit, a punch and the painted pop burst in front of the monster), and lays the goo on the ground around the monster's feet for the Bubble Gum status. Skip: nothing exists for this move. Staging: she says nothing while the bubble is at her lips; the gumball is small and shows only inside the first bridge, so it needs no picture.
+
+### Nerds Toss (nts), Skill 2, 5.0 s
+
+Rose takes a box of Nerds from behind her back, plucks one piece, tosses it at a monster and calls its flavour; she does it three times, three random monsters, each Nerd a different colour (grape, strawberry, lemon), and each landing is a candy pop, a freeze and a knock-back. Each hit is 25 percent harder on a Toasty or Dazzled monster (gold pop). Lines (the game's own, kept, read from `data/lines.js` on main): ★ "Have some Nerds!" as the box comes out (2.69 s clip), then ★ "Grape!", "Strawberry!" and "Lemon!" as each Nerd leaves (1.15, 1.57 and 1.49 s clips). The key `floor_is_lava` ("The floor is LAVA! Get on a cushion!") is not spoken in this move: it is Lamby Lover's, and this move has had no lava since nerdstoss2. Keyframes made by Tom 12-11 and prepped (rosekf5, `claude/studio/nts-keyframes-prep.md`); bridges quoted in `claude/studio/nts-bridges-plan.md`.
+
+| File | Pose | Hands and prop | Face | Mouth |
+| --- | --- | --- | --- | --- |
+| nts-A | Standing | Ear-side (near) hand holds an open pastel pink-and-purple candy box at her lower chest (the one held prop, held the same way in every keyframe); nose-side (far) hand dips its fingers into the open top of the box | Closed-lip smile, brows slightly up, eyes open | Closed |
+| nts-B | The toss follow-through: leaning forward in a stride, front knee bent | Nose-side arm straight out at shoulder height, fingers open and empty; ear-side hand keeps the box tucked against her waist | Eyes wide, a wide smile | A small open smile |
+| nts-Bopen | Same as nts-B | Same | Same | Open wide, speaking the flavour (a mouth-only edit; Claude composites it) |
+
+| Bridge | The one action | On screen |
+| --- | --- | --- |
+| standing to nts-A | The ear-side hand brings the box out from behind her back to her lower chest as the nose-side hand dips into it | 0.0 to 0.55 s |
+| nts-A to nts-B | She leans into the stride and the nose-side arm swings out in a tossing follow-through (release near the end; played forward again for the second and third toss, free) | 0.90 to 1.35 s, 1.85 to 2.30 s, 2.80 to 3.25 s |
+| nts-B to nts-A (bridge 2 played backward) | The arm pulls back and the hand returns to the box, after each toss | 1.50 to 1.85 s, 2.45 to 2.80 s, 3.55 to 3.95 s |
+| nts-A to standing (bridge 1 played backward) | The box goes behind her back and her hands clasp at her waist | 4.25 to 4.80 s |
+
+Props: none new, no new prop pictures. **Reused verbatim from the live build (nerdstoss5, spec `data/moves/move-the-floor-is-lava.json`, mirrored in `data/move-specs.js`), none of them Rose's body:**
+
+| Asset | Used for | Files |
+| --- | --- | --- |
+| `rose/nerdgrape`, `rose/nerdstrawberry`, `rose/nerdlemon` | The three Nerds that fly from the far hand to each monster | `art/raw/stage/rose-nerd{grape,strawberry,lemon}.png`, `art/stage/rose-nerd{grape,strawberry,lemon}.webp`, `data/stage/rose-nerd{grape,strawberry,lemon}.js` (entry `stage-rose-nerds`, prompt `tools/art-library/prompts/stage-rose-nerds-v1.txt`) |
+| `rose/sugarburst`, the candy pop | The sparkle at the box and on each landing (violet, pink, yellow; gold and bigger on Toasty or Dazzled) | `art/raw/stage/rose-sugarburst.png`, `art/stage/rose-sugarburst.webp`, `data/stage/rose-sugarburst.js` |
+| Sounds | pickup, whoosh, stun, ding | the game's own (`engine/audio.js`) |
+| Lines | Rose's four | `data/lines.js`: `nerds_have`, `nerds_grape`, `nerds_strawberry`, `nerds_lemon`; audio `data/voice/rose.js` |
+
+Replaced (Rose's own body clips): `rose_nerds_take` and `rose_nerds_toss` (`data/clips/rose-nerds-take.js`, `data/clips/rose-nerds-toss.js`, `art/clips/rose-nerds-take.webp`, `art/clips/rose-nerds-toss.webp`, from `art/raw/clips/own-rose-nerds-take-t1.mp4` and `own-rose-nerds-toss-t1.mp4`). They are purged only when the new move plays.
+
+Skip: everything in the table above; there is no banner, floor prop, spill or other projectile on this move. Keep verbatim: the freeze, knock-back, shake and the 25 percent bonus, and the three Nerds' colours. Staging: three tosses as the live move has (bridge 2 played forward three times); the anchors `pocket`, `box` and `refill` are re-measured on nts-A and nts-B at wiring.
 
 ### Piping-Hot Cocoa Splash (phc), Skill 3, 7.0 s
 
@@ -492,6 +523,7 @@ Props: none new. The game flies Backup Lamby in a low arc from her hands and lan
 | Lamby Bop | "Lamby bop!" | 0.6 s, 0.8 s | ★ Rose's own line (`lamby_bop` in data/lines.js) |
 | Sneaky Nose Boop | "Boop!" | 1.8 s, 0.5 s | ★ Rose's own line (`boop` in data/lines.js) |
 | Giant Bubble-Gum POP! | "It was just ONE piece!" | 3.5 s, 1.0 s | Draft |
+| Nerds Toss | "Have some Nerds!", then "Grape!", "Strawberry!", "Lemon!" | About 0.0 s (2.69 s clip), then at each Nerd (about 2.2 s, 2.5 s, 3.2 s on the live build; 1.15, 1.57, 1.49 s clips) | ★ Rose's own lines (`nerds_have`, `nerds_grape`, `nerds_strawberry`, `nerds_lemon` in data/lines.js). The key `floor_is_lava` in that file is Lamby Lover's, not this move's |
 | Piping-Hot Cocoa Splash | "HOT! Hot hot hot!" | 2.8 s, 1.2 s | Draft |
 | Ice Cream Fling | "Ice cream for EVERYBODY!" | Live time (take.mouth), kept | ★ Rose's own line (`ice_cream_everybody` in data/lines.js) |
 | Backup-Lamby Snuggle Tuck | "You can borrow Backup Lamby!" | 0.6 s, 1.4 s | Draft |

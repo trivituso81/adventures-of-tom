@@ -25443,7 +25443,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Started: Tom's nts zip arrived. Free prep, brief update, bridge quote, then stop for Tom's GO.",
+   "next": "Nerds Toss (nts) keyframes are prepped (rosekf5) and 2 bridges quoted at $0.1472; nothing spent. Waits for Tom's GO on t-nts-bridges-go. Then: run the 2 bridges once each, show frames, stop for his QA, quote Bria, bake and wire over the live nerdstoss5 stage.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for nts attached (nts-A.png, nts-B.png, nts-Bopen.png).\""
@@ -25452,6 +25452,49 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom's zip for Nerds Toss (nts, the_floor_is_lava, Candy Crusher Skill 2) arrived. Step 1 free prep, then bridges plan and quote, then stop for Tom's GO."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf5: nts keyframes prepped (A, B, Bopen), brief and ledger updated, 2 bridges quoted at $0.1472, nothing spent. Waits on t-nts-bridges-go."
+    }
+   ],
+   "after": "t-nts-bridges-go",
+   "prompt": {
+    "what": "Runs Rose's two Nerds Toss bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
+    "before": [
+     "Tap GO on the card t-nts-bridges-go (Board > For you)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/nts-bridges-plan.md, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf5 and t-nts-bridges-go in data/board.json, claude/studio/nts-bridges-plan.md, claude/studio/nts-bridges.json and claude/studio/nts-keyframes-prep.md. Your first push is the commit board: start c-rosekf5. Tom has said GO on the two Nerds Toss bridges (his note is on t-nts-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields of claude/studio/nts-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add the_floor_is_lava 0.0736 \"bridge nts1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/nts-bridge1-stand-A-t1.mp4 and nts-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (closed eyes, a hand swap, the box changing colour or a second box, the back foot lifting). Verdict only after looking. 3. Do not run Bria. Write the result into the plan, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf5a. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-nts-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Nerds Toss: spend $0.1472 on two bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf5"
+   ],
+   "next": "Your three nts keyframes are prepped and pass the checks (the zip had four pictures; I used l9gh as nts-A and kept tflb as a spare, see claude/studio/nts-keyframes-prep.md). Two paid bridges (stand to A, A to B) on fal H3 Max 768P cost $0.1472 (worst case about $0.26); nothing is spent until you tap. The tosses repeat three times by playing bridge 2 forward and back for free. Tap one answer. This unblocks c-rosekf5.",
+   "choices": [
+    "GO: spend up to $0.15 on the two bridges (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf5 (card c-rosekf5)."
     }
    ]
   }

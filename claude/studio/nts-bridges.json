@@ -1,0 +1,63 @@
+{
+ "move": "the_floor_is_lava",
+ "move_code": "nts",
+ "name": "Nerds Toss",
+ "who": "rose",
+ "vibe": "candy_crusher",
+ "slot": "skill2",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Keyframes prepped (rosekf5). Two paid bridges quoted at $0.1472; nothing spent, waits for Tom's GO. Bria not quoted yet.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; each window is shorter, so each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, confidence exact (2026-12-11, count 2): 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.1472,
+  "worst_case_usd": 0.26,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, about $0.13)",
+  "spent_so_far_on_move_usd": 0.0,
+  "log_each_with": "python3 tools/polish/spend.py add the_floor_is_lava <usd> \"bridge nts1 ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Near hand is the one closest to the viewer (ear-side), far hand the other (nose-side). In nts-A the ear-side hand holds the open candy box at her lower chest and the nose-side hand dips into its top; in nts-B the nose-side arm is out and empty and the ear-side hand keeps the box tucked at her waist.",
+ "bridges": [
+  {
+   "name": "nts1-stand-A",
+   "window_s": [
+    0.0,
+    0.55
+   ],
+   "first": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/nts-A.png",
+   "out": "art/raw/clips/nts-bridge1-stand-A-t1.mp4",
+   "plays": "forward once at 0.0 to 0.55 s (sped about 1.7x); reversed at the end of the move (free)",
+   "prompt": "From standing with hands clasped at her waist, the child brings her ear-side hand from behind her back up to her lower chest holding an open pastel pink-and-purple candy box while her nose-side hand lifts and dips its fingers into the open top of the box, feet planted steady, brows rising slightly and closed lips curving upward."
+  },
+  {
+   "name": "nts2-A-B",
+   "window_s": [
+    0.9,
+    1.35
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/nts-A.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/nts-B.png",
+   "out": "art/raw/clips/nts-bridge2-A-B-t1.mp4",
+   "plays": "forward for each of the three tosses (sped about 2x, release near the end); each time reversed afterwards (free)",
+   "prompt": "The child bends her front knee and leans her torso forward toward the side she faces while her nose-side arm swings straight forward at shoulder height with fingers opening empty in a tossing follow-through, her ear-side hand keeping the open pastel pink-and-purple candy box tucked steady against her waist, eyes widening and lips curving into a wide smile.",
+   "note": "nts-B is a stride (shoe span x 264 to 575); aligned on the feet row only, as ordered."
+  }
+ ],
+ "free_plays": [
+  "Bridge 2 played backward (nts-B to nts-A): the arm pulls back and the hand returns to the box, after each toss",
+  "Bridge 2 played forward again for the second and third tosses (the live nerdstoss5 move has three tosses, so the repeat is needed, not optional)",
+  "Bridge 1 played backward (nts-A to the standing picture): the box goes behind her back and her hands clasp at her waist"
+ ],
+ "prompt_check": "Both prompts are word for word the work order's. They contain no left or right word and no feeling metaphor; the face words (brows rising slightly, closed lips curving upward, eyes widening, lips curving into a wide smile) are physical.",
+ "inputs_note": "Each input is the settings above plus prompt, image_url (the first picture uploaded) and end_image_url (the last picture uploaded)."
+}
