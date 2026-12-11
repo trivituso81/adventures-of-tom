@@ -1,3 +1,7 @@
+## board-ssok1210 (2026-12-10): Starter Splash: Tom's okay on the approach version recorded on c-polishloop7
+
+Tom (12-10 16:36): "looks good" on the round 3 recording of Starter Splash (build polishloop7g). Ledger row and card history only.
+
 ## polishloop7g (2026-12-10): Starter Splash: Tom walks up to the monster and spills the starter on it
 
 Card c-polishloop7. Tom (12-10 16:29): "i dont like it - he should approach the enemy and spill it on them". One change in `tools/polish/ss_wire.py`: a `stepout` of 200 px toward the monsters from 0 to 0.5 s (the jar-out clip plays while he walks up) and back from 3.0 to 3.5 s (the two backward clips play while he walks home); the fling, the glob (0.85 s, now a short spill onto the monster), the 1.30 s hit and the line are as before. Recorded in real time at 951 x 648 (round 3, not scored by a critic): he stands beside the monster at the fling and the glob lands on its belly. `starter_splash_test.py` passes; smoke fails only on the known `board_sync_test` and this build's tag bump. No generation was paid for.
