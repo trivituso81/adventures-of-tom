@@ -1174,6 +1174,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-03.md | Batch 3: Gamer Geek, Tom's own six sheets (12-06) | 2026-12-10 |
 | studio/bbp-bridges.json | { | 2026-12-10 |
 | studio/bbp-keyframes-prep.md | Bao-Bun Squishy Pop keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/bbu-bridges-plan.md | Mystery Blind-Box Unbox: bridge plan and quote (gracekf1w, 2026-12-10) | 2026-12-10 |
+| studio/bbu-bridges.json | { |  |
+| studio/bbu-keyframes-prep.md | Mystery Blind-Box Unbox keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/bbu-keyframes-sheet.jpg | ���� JFIF      �� C 				 |  |
 | studio/beats/cartridge_blow.json | { | 2026-12-10 |
 | studio/beats/controller_toss.json | { | 2026-12-10 |
 | studio/beats/five_hundred_degree_boule.json | { | 2026-12-10 |

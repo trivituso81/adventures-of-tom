@@ -1,0 +1,127 @@
+{
+ "move": "mystery_blind_box_unbox",
+ "move_code": "bbu",
+ "name": "Mystery Blind-Box Unbox",
+ "who": "grace",
+ "vibe": "grace_squishy",
+ "slot": "s4",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOT RUN (gracekf1w, 2026-12-10). Waiting for Tom's explicit Go on t-bbubridge-go. Nothing spent.",
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "Bridges 1 and 2 ask the model's minimum 0.92 s and are sped to their 0.6 s and 0.4 s windows; bridge 3 asks 1.4 s to match its window. One pass per bridge, seed 1. fal says output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": [
+   0.0736,
+   0.0736,
+   0.112
+  ],
+  "total_usd": 0.2592,
+  "basis": "fal estimate_cost 2026-12-10, confidence exact, $0.08 per video second at 768P, list price before account discounts",
+  "worst_case_usd": 0.4272,
+  "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62, 1.62 and 2.1 s)",
+  "move_spend_so_far_usd": 0.0,
+  "after_run_usd_at_quote": 0.2592,
+  "alert_over_usd": 2.0,
+  "log_each_with": "python3 tools/polish/spend.py add mystery_blind_box_unbox <usd> \"bridge bbuN ..., seed 1, one pass (req <id>)\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "prompt_rules": "Physical motion words only; zero left or right words (bangle hand, far hand, toward the viewer, toward the monsters); zero emotion metaphors.",
+ "timeline": [
+  [
+   "0.0-0.6",
+   "Bridge 1: standing to bbu-A"
+  ],
+  [
+   "0.6-2.0",
+   "Hold bbu-A; line 'Hi guys! Unboxing time!' from 0.7 s for 1.3 s (bbu-A / bbu-Aopen mouth swap)"
+  ],
+  [
+   "2.0-2.4",
+   "Bridge 2: bbu-A to bbu-B; burst at 2.4 s"
+  ],
+  [
+   "2.4-5.6",
+   "Hold bbu-B; holo-card fan over the monster row; one golden card flips to the family member with the least Pep"
+  ],
+  [
+   "5.6-7.0",
+   "Bridge 3: bbu-B to standing"
+  ]
+ ],
+ "bridges": [
+  {
+   "name": "bbu1-idle-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/bbu-A.png",
+   "out": "art/raw/clips/bbu-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts standing with both arms down. The bangle hand brings a pastel lilac cardboard cube blind box with a big white question mark on its front out from behind her back and up beside her cheek, the question mark toward the viewer, while the far hand rises to wave at shoulder height with the open palm toward the viewer. Her eyes stay open. The motion ends with the box held beside her cheek and the far hand held up still.",
+   "plays": "played once in its 0.6 s window (0.92 s clip sped about 1.53x); bbu-A holds 0.6 to 2.0 s, line 'Hi guys! Unboxing time!' from 0.7 s for 1.3 s with the bbu-A / bbu-Aopen mouth swap",
+   "usd": 0.0736,
+   "input": {
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "duration": 0.92,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts standing with both arms down. The bangle hand brings a pastel lilac cardboard cube blind box with a big white question mark on its front out from behind her back and up beside her cheek, the question mark toward the viewer, while the far hand rises to wave at shoulder height with the open palm toward the viewer. Her eyes stay open. The motion ends with the box held beside her cheek and the far hand held up still.",
+    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-A.png>"
+   }
+  },
+  {
+   "name": "bbu2-A-B",
+   "window_s": [
+    2.0,
+    2.4
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/bbu-A.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/bbu-B.png",
+   "out": "art/raw/clips/bbu-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding a pastel lilac cardboard cube blind box with a big white question mark on its front beside her cheek in the bangle hand, the far hand raised at shoulder height. Both hands bring the box down to her chest and tear its top open, the top flaps bending back, and she leans toward the monsters with the open top tipped toward the monsters. The far hand grips a torn flap. Her eyes stay open. The motion ends with the opened box held still at her chest.",
+   "plays": "played once in its 0.4 s window (0.92 s clip sped about 2.3x); the burst (spinning fan of bbu-prop-holocard from the box opening over the monster row, one golden card to the family member with the least Pep) fires at 2.4 s on its last picture; bbu-B holds 2.4 to 5.6 s",
+   "usd": 0.0736,
+   "input": {
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "duration": 0.92,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding a pastel lilac cardboard cube blind box with a big white question mark on its front beside her cheek in the bangle hand, the far hand raised at shoulder height. Both hands bring the box down to her chest and tear its top open, the top flaps bending back, and she leans toward the monsters with the open top tipped toward the monsters. The far hand grips a torn flap. Her eyes stay open. The motion ends with the opened box held still at her chest.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-B.png>"
+   }
+  },
+  {
+   "name": "bbu3-B-idle",
+   "window_s": [
+    5.6,
+    7.0
+   ],
+   "first": "art/raw/keyframes/grace-squishy-collector/bbu-B.png",
+   "last": "art/raw/stage/studio-grace-idle-grey.png",
+   "out": "art/raw/clips/bbu-bridge3-B-idle-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding an open pastel lilac cardboard cube blind box with its flaps bent back in both hands at chest height, the open top tipped toward the monsters. Both hands carry the box down and behind her back, then both arms come down and hang straight at her sides, hands empty. Her eyes stay open. The motion ends with her standing still, arms at her sides.",
+   "plays": "played once in its 1.4 s window at about 1.0x (asked at 1.4 s so the two-step motion is not slowed)",
+   "usd": 0.112,
+   "input": {
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "duration": 1.4,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink floral t-shirt and dark floral leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She stands holding an open pastel lilac cardboard cube blind box with its flaps bent back in both hands at chest height, the open top tipped toward the monsters. Both hands carry the box down and behind her back, then both arms come down and hang straight at her sides, hands empty. Her eyes stay open. The motion ends with her standing still, arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/bbu-B.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+   }
+  }
+ ]
+}
