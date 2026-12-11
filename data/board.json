@@ -27159,7 +27159,7 @@
   {
    "id": "t-scbbridge-look",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Look at the four Sticker-Book Bomb bridge clips",
@@ -27174,15 +27174,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by scbkf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom: All good."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good",
+   "note": "Tom (12-11 08:56): All good. Single book throughout, clean behind-the-back entry and exit, natural blinks, full-frame margins kept. Proceed with c-scbkf3: quote the Bria matte (full frame, register back to 720x1280), say whether trimming the hold tails cuts the cost, wait for his OK before any matte spend."
   },
   {
    "id": "c-scbkf3",
    "tag": "scbkf3",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Bomb (scb): quote the matte, then wire",
@@ -27200,7 +27206,13 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are known from the gbf and ovs moves)",
     "effort": "medium (the steps are known)",
     "text": "Grace's Sticker-Book Collage Bomb (scb) has four raw bridge clips in art/raw/clips (scb-bridge1-stand-A-t1.mp4 to scb-bridge4-C-stand-t1.mp4), made once each in scbkf2; read claude/studio/scb-bridges-plan.md and scb-bridges.json, CLAUDE.md (The Animation Studio, Pictures on fal) and claude/studio/gbf-bridges-plan.md with tools/polish/gbf_wire.py (the pattern). Your first push is the commit board: start c-scbkf3. Quote the Bria matte for the four clips at the full 720x1280 frame (scb-B's book reaches x 44, never crop), send Tom the price and wait for his paste before any matte spend; then matte, check, wire the move, and book each cost with python3 tools/polish/spend.py add sticker_book_collage_bomb. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started on Tom's All good (12-11 08:56): quote the Bria matte for the four bridges, no spend until his OK."
+    }
+   ]
   },
   {
    "id": "t-svc-voice-gen",
