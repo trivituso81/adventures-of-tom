@@ -25319,7 +25319,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose Cozy: 12 keyframes prepped (art/raw/keyframes/standard/rose-cozy/, sheet claude/studio/std-rose-cozy-keyframes-sheet.jpg) and 15 clip inputs written (claude/studio/std-rosecozy-clips.json); nothing paid. Waits on Tom's go on t-stdanim-rosecozy-go and on the Cozy idle anchor art/raw/stage/studio-rose-cozy-idle-grey.png, which was not in the zip. Then run each clip once, log under std_rose_cozy, inspect every frame, matte the passes, bake and wire like stdanim2c. Tom's own keyframes (t-stdanim-keys) are still not uploaded.",
+   "next": "Rose Cozy: waits only on the idle anchor studio-rose-cozy-idle-grey.png (not received in the 09:07 chat). Once it arrives: standardize it to art/raw/stage/, check feet row 1097 and x 357 against the 12 keyframes, run the 15 H3 Max clips once (about $2.06, std_rose_cozy), NO Bria until Tom has looked at the raw clips.",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25384,6 +25384,10 @@
     {
      "d": "2026-12-11",
      "t": "Part stdanim3a: Rose Cozy keyframes and clip inputs prepared for $0.00, runb prompt fixed for future characters. Tom (08:59): 'Do this in one prep pass ($0.00 spent)... quote the exact fal.ai cost... spend $0.00 until I tap go.'"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ended without shipping: Tom (09:07) approved H3 Max only for Rose Cozy, but studio-rose-cozy-idle-grey.png did not arrive (the chat holds only the Candy poses zip and the Cozy poses zip; nothing else uploaded). No fal call made, $0.00 spent. Waits on the anchor upload."
     }
    ],
    "after": "t-stdanim-rosecozy-go"

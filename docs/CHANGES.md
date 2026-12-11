@@ -1,3 +1,7 @@
+## stdanim3b (2026-12-11): Rose Cozy clips not run, the idle anchor did not arrive, $0.00 spent
+
+Card c-stdanim2. Tom approved the 15 H3 Max clips (no Bria yet), but the attached studio-rose-cozy-idle-grey.png was not in the chat uploads. Nothing sent to fal. The card's next step says what happens when it arrives.
+
 ## stdanim3a (2026-12-11): Rose Cozy standard keyframes and clip inputs prepared, runb prompt fixed, $0.00 spent
 
 Card c-stdanim2. Tom's 12 Rose Cozy poses are matched, moved onto the feet row and saved in art/raw/keyframes/standard/rose-cozy/ (koa 65 px down onto the floor, runa, runb, vic and trd 9 to 13 px; sheet and table in claude/studio/std-rosecozy-keyframes-prep.md). 15 H3 Max inputs are written in claude/studio/std-rosecozy-clips.json (Give: far arm out palm up, near arm still; levelup uses the tight prompt that passed for Candy; no left or right words), $5.68 with Bria, nothing sent. The Cozy idle anchor is not in the repo, so the go card t-stdanim-rosecozy-go says to attach it. key-runb.txt, prompts.json and the brief now describe the run B pose as counter-rotated shoulders with the near arm across the front torso and the far arm behind the back, with no "running in place". `tools/polish/std_prep.py` takes `--anchor` and `--map`.
