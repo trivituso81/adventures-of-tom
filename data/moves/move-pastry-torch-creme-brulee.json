@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:pastry_torch_creme_brulee",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "motion": "cast"
@@ -163,15 +163,15 @@
         "a": 1
        },
        {
-        "t": 2.0,
+        "t": 1.4,
         "x": 86.7,
         "sx": 3.0,
         "a": 1
        },
        {
-        "t": 2.1,
-        "x": 21.7,
-        "sx": 1.5,
+        "t": 1.7,
+        "x": 8.7,
+        "sx": 1.2,
         "a": 0
        }
       ]
@@ -247,7 +247,7 @@
       "on": "most_hurt",
       "h": 1.0,
       "dur": 2.5,
-      "tint": "#f2a33a"
+      "tint": "#b8651a"
      },
      {
       "at": 3.8,
@@ -275,6 +275,12 @@
    "at": "2026-12-10T23:55:00Z",
    "by": "claude",
    "what": "kfptb3 r1 critic fixes (free): punch zoom 1.12 to 1.08 (cut Tom off the right edge), the 4.8 s heal-cleanse removed (whited out Grace); kfptb3: assembly built from Tom's keyframe bridges ptb1 and ptb2 (torch out 16 pictures, squeeze 10, braced 2 with the mouth swap; the returns play them backward; the flame is a roll on the nozzle)"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-10T23:55:00Z",
+   "by": "claude",
+   "what": "kfptb3 r2 (free): flame tapers off 2.4 to 2.7 s, dome tint #f2a33a to #b8651a (it showed as a white disc); kfptb3 r1 critic fixes (free): punch zoom 1.12 to 1.08 (cut Tom off the right edge), the 4.8 s heal-cleanse removed (whited out Grace); kfptb3: assembly built from Tom's keyframe bridges ptb1 and ptb2 (torch out 16 pictures, squeeze 10, braced 2 with the mouth swap; the returns play them backward; the flame is a roll on the nozzle)"
   }
  ]
 }

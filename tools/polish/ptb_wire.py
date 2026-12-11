@@ -30,7 +30,7 @@ REST = [round(37.5 + WR / 2, 2), round(64.5 - HR / 2, 2)]
 wpx = WR * SC
 def kx(sx): return round((sx - 1) * wpx / 2, 1)
 keys = [{'t': 0.0, 'x': kx(0.2), 'sx': 0.2, 'a': 1}, {'t': 0.1, 'x': kx(1.0), 'sx': 1.0, 'a': 1, 'ease': 'out'}, {'t': 1.1, 'x': kx(SX_END), 'sx': SX_END, 'a': 1},
-        {'t': 2.0, 'x': kx(SX_END), 'sx': SX_END, 'a': 1}, {'t': 2.1, 'x': kx(SX_END * 0.5), 'sx': SX_END * 0.5, 'a': 0}]
+        {'t': 1.4, 'x': kx(SX_END), 'sx': SX_END, 'a': 1}, {'t': 1.7, 'x': kx(1.2), 'sx': 1.2, 'a': 0}]   # kfptb3 r2: the flame tapers off between 2.4 and 2.7 s so the hit has the room; Tom holds B to 3.1
 L['assembly'] = {'assembling': False, 'budget': 7.0, 'parts': parts,
   'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [2.1]},
   'stage': {'anchors': {'nozzle': [37.5, 64.5]},
@@ -49,10 +49,10 @@ L['assembly'] = {'assembling': False, 'budget': 7.0, 'parts': parts,
       {'at': 3.1, 'do': 'sfx', 'sfx': 'vapor'},
       {'at': 3.1, 'do': 'paint', 'fx': 'heal-cleanse', 'on': 'nozzle', 'h': 0.2, 'dur': 0.4, 'tint': '#ffe7a8'},
       {'at': 1.0, 'do': 'say', 'kind': 'pastry_torch_creme_brulee'},
-      {'at': 3.8, 'do': 'paint', 'fx': 'shield-ward', 'on': 'most_hurt', 'h': 1.0, 'dur': 2.5, 'tint': '#f2a33a'},
+      {'at': 3.8, 'do': 'paint', 'fx': 'shield-ward', 'on': 'most_hurt', 'h': 1.0, 'dur': 2.5, 'tint': '#b8651a'},
       {'at': 3.8, 'do': 'sfx', 'sfx': 'guard'}]}}
 L['timing'] = {'budget': 7.0, 'impactMs': 2100, 'hitStop': 3}
 L['stage'] = {'steps': [{'at': 0.6, 'do': 'sfx', 'sfx': 'charge'}]}   # the shell the engine reads for the move; the timeline is assembly.stage
 d['rev'] = d.get('rev', 1) + (0 if NEW else 1)
-d['log'].append({'rev': d['rev'], 'at': '2026-12-10T23:55:00Z', 'by': 'claude', 'what': "kfptb3 r1 critic fixes (free): punch zoom 1.12 to 1.08 (cut Tom off the right edge), the 4.8 s heal-cleanse removed (whited out Grace); "+"kfptb3: assembly built from Tom's keyframe bridges ptb1 and ptb2 (torch out 16 pictures, squeeze 10, braced 2 with the mouth swap; the returns play them backward; the flame is a roll on the nozzle)"})
+d['log'].append({'rev': d['rev'], 'at': '2026-12-10T23:55:00Z', 'by': 'claude', 'what': "kfptb3 r2 (free): flame tapers off 2.4 to 2.7 s, dome tint #f2a33a to #b8651a (it showed as a white disc); kfptb3 r1 critic fixes (free): punch zoom 1.12 to 1.08 (cut Tom off the right edge), the 4.8 s heal-cleanse removed (whited out Grace); "+"kfptb3: assembly built from Tom's keyframe bridges ptb1 and ptb2 (torch out 16 pictures, squeeze 10, braced 2 with the mouth swap; the returns play them backward; the flame is a roll on the nozzle)"})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')

@@ -1,3 +1,6 @@
+## kfptb4 (2026-12-10): Pastry-Torch Creme Brulee round 2 and 3 verification, two free fixes (no spend)
+
+Card c-polishloop7. Tom (12-10 16:52): hold sign-off, finish the free verification, taper the flame if it crowds the hit. Clean real-time recordings at 951x648 with sharp stills at 1.2, 1.6, 2.1, 2.55 and 4.5 s. Free fixes in `tools/polish/ptb_wire.py`: the flame tapers off between 2.4 and 2.7 s (Tom holds B to 3.1 s), the dome tint goes from #f2a33a to #b8651a (it showed as a white disc). Round 3 critic (separate agent, with stills): L1 8, L2 7, L3 7, L4 5, L5 6, L6 6, L7 6, L8 6, L9 6, L10 5, L11 5, L12 7, L13 6; under the bar of 7: mouth change between syllables not visible, camera punch pushes Deedee off the right edge, dome still a bright yellow ball. Not signed off.
 ## pdwfix1 (2026-12-10): Proofing-Drawer Warmth staging fix, free (Tom steps into the open lane, dough in the drawer, steam clear of Grace)
 
 Cards c-polishloop7 and t-pdwwatch (held, not closed). Tom (12-10 16:47): "Hold t-pdwwatch ... Fix these three local Battle 3 staging/positioning defects in one free polish pass" and $0.00 spend.
