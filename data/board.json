@@ -27418,7 +27418,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "njb keyframes prepped and checked, bridges drafted, quote $0.1472. Waits on Tom's GO (t-njb-bridges-go). Lines Up top! and Gotcha! stay held. Bria on hold.",
+   "next": "Tom said GO (cap $0.26) but fal refused both bridges: balance_exhausted (403), nothing submitted, $0.00 spent. Waits on Tom adding fal credits, then a session runs the two bridges once each from claude/studio/njb-bridges.json (fal uploads of the three pictures already exist but may expire; re-upload if needed).",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for njb attached.\""
@@ -27435,6 +27435,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf7: Rose's Nana's Joy-Buzzer High-Five keyframes prepped, two bridges quoted at $0.1472, nothing spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ended without shipping: Tom's GO (12-11 09:24, cap $0.26) reached fal, which refused both bridge submissions with balance_exhausted. Nothing was spent or retried. Waits on fal credits."
     }
    ],
    "after": "t-njb-bridges-go",
