@@ -33801,7 +33801,7 @@
   },
   {
    "id": "c-lbpfinish2",
-   "title": "Rose Lamby Bop (lbp): finish and lock",
+   "title": "Rose Lamby Bop (lbp): fix the glide home snapping to lbp-B",
    "theme": "Battle Animations",
    "lane": "claude",
    "col": "prog",
@@ -33809,8 +33809,8 @@
    "tag": "lbpfinish2",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Waits on t-lbpwatch2. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/lbp-bridges.json), or apply Tom's free fix note.",
-   "after": "nothing for Tom: end",
+   "next": "Done by lbpfinish2: the backward parts were played forward by the engine's speed cache; rev 9 gives them their own speed, the glide home stays on lbp-A, lbp_test L7 added, re-recorded at 951x648. Spent $0.00. Waits on Tom's final sign-off (t-lbpwatch3).",
+   "after": "t-lbpwatch3",
    "prompt": {
     "what": "Finishes Rose's Lamby Bop (lbp) after Tom's final sign-off, or fixes it with free changes from his note.",
     "before": [
@@ -33824,6 +33824,10 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-lbpfinish2. Tom (13:23): the return glide snaps back to the lbp-B lunge pose at 3.4 to 3.8 s; fix the return glide so Rose holds upright lbp-A across the glide home. $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lbpfinish2: cause found (b3cRev shares the speed cache, backward parts at the forward speed play forward), move file only, engine untouched, L7 added, round 5 recorded, smoke clean. Spend $0.00."
     }
    ]
   },
@@ -34030,6 +34034,122 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lbpwatch3",
+   "title": "Lamby Bop: final sign-off after the return glide fix?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "next": "Open BATTLE LAB > SOLO > Rose and play Lamby Bop (or watch the two 951x648 recordings sent in the chat). New: after the lunge and the swing back, Rose stands upright holding Lamby at her belly and glides home in that one pose, 3.0 to 3.5 s; no jump back into the lunge. Everything else is as you passed it. Known: eyes closed about 0.21 s in the first move and 0.07 s in the lunge; Lamby meets the monster low, near her hip. c-lbpfinish3 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude marks the move finished in the ledger; nothing more is spent.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "blocks": [
+    "c-lbpfinish3"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by lbpfinish2."
+    }
+   ]
+  },
+  {
+   "id": "c-lbpfinish3",
+   "title": "Rose Lamby Bop (lbp): finish and lock",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "wait",
+   "thread": "anim-rose-1",
+   "tag": "lbpfinish3",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Waits on t-lbpwatch3. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/lbp-bridges.json), or apply Tom's free fix note.",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Finishes Rose's Lamby Bop (lbp) after Tom's final sign-off, or fixes it with free changes from his note.",
+    "before": [
+     "Answer t-lbpwatch3."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps follow the fil finish card)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lbp-bake-notes.md, tools/polish/lbp_wire.py and the answer and note on t-lbpwatch3 in data/board.json, then the fil finish (card c-filfinish1) for the pattern. Your first push is the commit board: start c-lbpfinish3. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lbp-bridges.json, run python3 -I tools/movebench/lbp_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/lbp_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py pocket_pretzel_and_pat --round 5 --sizes 951x648, send the film. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by lbpfinish2."
+    }
+   ],
+   "waiting_on": "tom"
+  },
+  {
+   "id": "c-revbug1",
+   "title": "Engine: backward parts at the forward speed play forward",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "tag": "revbug1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Waits on t-revbug. b3cRev and b3cCut copy the clip's speed and reverse caches, so a backward part at exactly its forward part's speed plays forward. Fixing the engine changes the play of about fifteen move files (Konami Code, Rubber Snake Toss, Five Six Seven Eight, Nana's Joy Buzzer, Soup Dumpling Squeeze, Lamb Tuck Ankle Tackle, Lamby Floor Is Lava, Starter Splash, Piping Hot Cocoa Splash and others) that nobody has looked at since.",
+   "after": "nothing for Tom: end",
+   "thread": "anim-rose-1",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Found by lbpfinish2 (cause of the lbp glide snap). Engine left unchanged."
+    }
+   ],
+   "prompt": {
+    "what": "Fix the engine speed cache so a backward part always plays backward, then re-record each move whose play changes.",
+    "before": [
+     "Answer t-revbug."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/studio/lbp-bake-notes.md (section The return glide snapped back to B), engine/b3-clips.js b3cRev, b3cCut and b3cSpeed, and the answer on t-revbug in data/board.json. Your first push is the commit board: start c-revbug1. If Tom said fix it: add `_sp:null,_rev:null` to the views b3cRev and b3cCut build, list every move file in data/moves with a reverse part at its forward part's speed, record each with python3 -I tools/polish/record.py MOVE_ID --round n> --sizes 951x648 before and after, send the changed ones to Tom as one list with one line each, run the move tests and the full smoke. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-revbug",
+   "title": "Fix backward parts playing forward in about 15 moves?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "next": "Lamby Bop's glide snapped because the engine plays a backward part forward when it runs at exactly the speed of a forward part of the same clip. I fixed Lamby Bop in its own file only. About fifteen other moves have the same pattern, so they currently play those parts forward. Decide whether the engine is fixed for all of them (their play will change and each needs a look) or left alone. Claude's card c-revbug1 waits on this card.",
+   "choices": [
+    "Fix it for all of them (Recommended)",
+    "Leave the engine alone"
+   ],
+   "leads": [
+    "Claude fixes the engine and re-records the moves that change; you review nothing one by one.",
+    "Nothing changes; the other moves keep playing as they do now."
+   ],
+   "blocks": [
+    "c-revbug1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by lbpfinish2."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -4,6 +4,7 @@
   L1 the six parts in order with their clips; the parts plus the two glides add to 4.0 s; every bridge within 0.25 to 4x and 8 pictures a second; each part lasts its plan; the schema passes
   L2 the engine's own play (B3BENCH.golden): one hit at 2.1 s, the squash, the heart from the monster to the most hurt member, PAT PAT, the heal sound, the pink glow, the line said at 0.6 s; no fault;
   L6 Rose is stood at the targeted monster's near edge and ground line (timing.approach slide), so Lamby lands on it in a single big monster and in a trio
+  L7 (lbpfinish2) the backward parts really play backward and the glide home stays on lbp-A: 'back' starts on B and ends on A, 'out' starts on A and ends on the standing picture, and the picture shown through the glide home (the last picture of 'back') is A; a backward part at exactly its forward part's speed would be played forward by the engine's speed cache, so the speeds differ
   L3 the five clips and the heart picture are loaded in the game
   L4 the line is Rose's in data/lines.js and played by the say step; no voice is baked for it
   L5 index.html loads the five clips and the heart script; the old clip and Wan job are gone
@@ -35,7 +36,7 @@ with sync_playwright() as pw:
     JS = """(id)=>{ const R=msStageRow0(id).alt,out=[];
         for(const p of R.parts){ const base=BCLIPS[p.clip]; let V;
           if(p.lipsync) V=b3cLip(base,p.lipsync,null); else { const cv=b3cCut(base,p.cut||null),rv=p.reverse?b3cRev(cv):cv; V=b3cSpeed(rv,p.speed); }
-          out.push({id:p.id,dur:V.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,n:V.n,pps:V.n/(V.dur/1000)}); }
+          out.push({id:p.id,dur:V.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,n:V.n,pps:V.n/(V.dur/1000),nb:base.n,f0:base.frames.indexOf(V.frames[0]),fl:base.frames.indexOf(V.frames[V.n-1]),glide:base.frames.indexOf(b3cOnce(V,Math.max(0,V.dur-1)))}); }
         return {parts:out}; }"""
     P = pg.evaluate(JS, ID)
     ok_clips = pg.evaluate("(k)=>k.every(x=>!!BCLIPS['rose_lbp_'+x])", list(CLIPS))
@@ -50,6 +51,14 @@ for p in parts:
     if 'lipsync' in p or p['clip'] == 'rose_lbp_heldb': continue
     check('L1 %s at %.2fx, within 0.25 to 4, shows %.0f pictures a second' % (p['id'], p['speed'], pp['pps']), .25 <= p['speed'] <= 4.0 and pp['pps'] >= 8, (p['speed'], pp['pps']))
     check('L1 %s lasts its planned %.2f s (is %.3f)' % (p['id'], p['budget'], pp['dur'] + pp['pad']), abs((pp['dur'] + pp['pad']) - p['budget']) <= .06, pp)
+part_speed = lambda i: [p for p in parts if p['id'] == i][0].get('speed')
+def part(i): return [q for q in P['parts'] if q['id'] == i][0]
+bk, bp, ot, inn = part('back'), part('bop'), part('out'), part('in')
+check('L7 bop plays forward, A to B (first picture 0, last picture n-1)', bp['f0'] == 0 and bp['fl'] == bp['nb'] - 1, bp)
+check('L7 back plays bridge 2 backward: starts on B (last picture), ends on A (picture 0)', bk['f0'] == bk['nb'] - 1 and bk['fl'] == 0, bk)
+check('L7 the glide home is drawn on lbp-A (the last picture of back is picture 0), never lbp-B', bk['glide'] == 0, bk)
+check('L7 in plays forward and out plays bridge 1 backward (standing picture last)', inn['f0'] == 0 and inn['fl'] == inn['nb'] - 1 and ot['f0'] == ot['nb'] - 1 and ot['fl'] == 0, (inn, ot))
+check('L7 a backward part is not at exactly its forward part\'s speed (the engine cache would play it forward)', part_speed('back') != part_speed('bop') and part_speed('out') != part_speed('in'), [p.get('speed') for p in parts])
 check('L3 the four clips are loaded; the mouth clip is two pictures, the held B two copies', ok_clips and held == {'a': 2, 'c': 2}, held)
 check('L3 the heart picture is loaded', bool(heart), heart)
 hits = sorted(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'); print('hits', hits)

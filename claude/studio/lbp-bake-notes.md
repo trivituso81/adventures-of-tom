@@ -24,7 +24,7 @@ Both raw clips end with a long still tail, so each was cut to the pictures it ne
 
 Both mattes are 768x1344, 24 fps, 19 and 18 pictures. Holes inside the figure were filled by studio_matte (B1 0 pixels, B2 222). One connected piece per picture except Bridge 2 pictures 8 and 16, which keep a stray piece of 2 and 8 pixels (not visible). The four stills are 720x1280 cut-outs; lbp-Aopen takes lbp-A's outline (they differ by 23 pixels), so the mouth swap cannot shift her. Joins by outline overlap: Bridge 1 end to held A 0.990, held A to Bridge 2 start 0.990, Bridge 2 end to held B 0.987.
 
-## Wired move (rev 8, lbpfinish1; rev 7 of rosekf20 used a fixed 200 px slide)
+## Wired move (rev 9, lbpfinish2; rev 8 lbpfinish1; rev 7 of rosekf20 used a fixed 200 px slide)
 
 data/moves/move-pocket-pretzel-and-pat.json (id move:pocket_pretzel_and_pat), written by tools/polish/lbp_wire.py. The whole old build is replaced (the one-part clip rose_lamby_bop, the body clip rose_pretzel, the code-drawn heart and the run in). Six parts and two glides, 4.0 s, every bridge within 0.25 to 4x. Rose glides with the engine's own `timing.approach: "slide"` (approachSec 0.3, returnSec 0.5, as Sneaky Nose Boop does), so b3cStand stands her at the targeted monster's near edge and ground line in every formation:
 
@@ -42,6 +42,11 @@ data/moves/move-pocket-pretzel-and-pat.json (id move:pocket_pretzel_and_pat), wr
 | 2.95 and 3.0 | heal sound; pink glow on the member 3.0 to 4.0 (the 5 percent heal) |
 | 3.0 to 3.5 | the game glides Rose home on A |
 | 3.5 to 4.0 | Bridge 1 backward at 1.58x, at home |
+
+## The return glide snapped back to B (lbpfinish2, Tom's note on t-lbpwatch2, 12-11 13:23)
+
+Cause (found, not guessed): `b3cRev` in engine/b3-clips.js copies the clip's speed cache (`_sp`) into the reversed view, so `b3cSpeed(reversedView, s)` returns the cached FORWARD view when a forward part of the same clip already ran at exactly speed s. Bop and back were both 2.5x, in and out both 1.584x, so `back` played bridge 2 forward again (A to B) and the glide home was drawn on its last picture, B; `out` played bridge 1 forward at home. Fix, free, in the move file only: a backward part's window is 0.2 ms shorter (REV in tools/polish/lbp_wire.py), a different speed (2.5017 and 1.5847), so it is really reversed: `back` ends on A and the glide home is drawn on A. lbp_test.py L7 checks it on the engine's own clips (it fails on the rev 8 file, passes on rev 9). Round 5 recorded at 951x648, frames every 0.04 s from the end of the lunge through the glide: B once, then upright A all the way home, no snap.
+Not changed on purpose: the engine cache. About fifteen other move files have a backward part at its forward part's speed (for example Konami Code, Rubber Snake Toss, Five Six Seven Eight, Nana's Joy Buzzer, Soup Dumpling Squeeze, Lamb Tuck); fixing the engine would change how those play without anyone having looked. Card t-revbug asks Tom.
 
 ## Purged
 

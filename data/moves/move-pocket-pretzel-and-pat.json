@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:pocket_pretzel_and_pat",
- "rev": 8,
+ "rev": 9,
  "live": {
   "timing": {
    "budget": 4.0,
@@ -87,10 +87,10 @@
      "clip": "rose_lbp_bop",
      "reuse": "bop",
      "reverse": true,
-     "budget": 0.3,
+     "budget": 0.2998,
      "at": "target",
      "pad": 0,
-     "speed": 2.5,
+     "speed": 2.5017,
      "action": "B to A: bridge 2 played backward, Lamby comes back to her belly."
     },
     {
@@ -98,10 +98,10 @@
      "clip": "rose_lbp_in",
      "reuse": "in",
      "reverse": true,
-     "budget": 0.5,
+     "budget": 0.4998,
      "at": "home",
      "pad": 0,
-     "speed": 1.584,
+     "speed": 1.5846,
      "action": "A to standing: bridge 1 played backward, Lamby goes behind her back."
     }
    ],
@@ -245,6 +245,12 @@
   },
   {
    "rev": 8,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (six parts and two glides, Rose glides to the targeted monster's edge and ground line (rosekf20b): in 0.0 to 0.5, the line from 0.6 s, the glide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the glide home 3.0 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."
+  },
+  {
+   "rev": 9,
    "at": "2026-12-11T20:30:00Z",
    "by": "claude",
    "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (six parts and two glides, Rose glides to the targeted monster's edge and ground line (rosekf20b): in 0.0 to 0.5, the line from 0.6 s, the glide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the glide home 3.0 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."

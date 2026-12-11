@@ -19,6 +19,10 @@ MS = {'in': 792, 'bop': 750, 'helda': 83, 'heldb': 2000}   # baked clip lengths,
 W = {'in': .5, 'talk': 1.0, 'bop': .3, 'heldb': .6, 'back': .3, 'out': .5}
 SLIDE_IN, SLIDE_HOME = .3, .5   # the glides to and from the monster, in the move's seconds (timing.approachSec and returnSec)
 sp = lambda clip, w: round(MS[clip] / (w * 1000), 4)
+# lbpfinish2: b3cRev copies the clip's speed cache, so a backward part at EXACTLY the speed of a forward part of the same clip is played FORWARD (b3cSpeed returns the cached forward view).
+# Here that put Rose back in lunge pose B during the glide home and replayed bridge 1 forward at home. A backward part's window is 0.2 ms shorter, a different speed key, so it is really reversed.
+# (The engine's cache is not changed: about fifteen other move files have a backward part at its forward part's speed, and their play would change without anyone having looked at it.)
+REV = .0002
 parts = [
  {'id': 'in', 'clip': 'rose_lbp_in', 'budget': W['in'], 'at': 'home', 'pad': 0, 'speed': sp('in', W['in']), 'first': 'hero',
   'action': 'Standing to A: Lamby comes round from behind her back to her belly (bridge lbp1, pictures 1 to 19; the still tail is cut).'},
@@ -30,9 +34,9 @@ parts = [
   'action': 'A to B: she leans and steps into the lunge and swings Lamby out in front (bridge lbp2, all 18 pictures; the still tail is cut).'},
  {'id': 'heldb', 'clip': 'rose_lbp_heldb', 'budget': W['heldb'], 'at': 'target', 'pad': 0, 'speed': sp('heldb', W['heldb']),
   'action': 'B held: Lamby swung out in front of her, a gentle plush flop on the monster. The game bops the monster and flies the heart from it to the most hurt family member.'},
- {'id': 'back', 'clip': 'rose_lbp_bop', 'reuse': 'bop', 'reverse': True, 'budget': W['back'], 'at': 'target', 'pad': 0, 'speed': sp('bop', W['back']),
+ {'id': 'back', 'clip': 'rose_lbp_bop', 'reuse': 'bop', 'reverse': True, 'budget': round(W['back'] - REV, 4), 'at': 'target', 'pad': 0, 'speed': sp('bop', W['back'] - REV),
   'action': 'B to A: bridge 2 played backward, Lamby comes back to her belly.'},
- {'id': 'out', 'clip': 'rose_lbp_in', 'reuse': 'in', 'reverse': True, 'budget': W['out'], 'at': 'home', 'pad': 0, 'speed': sp('in', W['out']),
+ {'id': 'out', 'clip': 'rose_lbp_in', 'reuse': 'in', 'reverse': True, 'budget': round(W['out'] - REV, 4), 'at': 'home', 'pad': 0, 'speed': sp('in', W['out'] - REV),
   'action': 'A to standing: bridge 1 played backward, Lamby goes behind her back.'},
 ]
 steps = [
