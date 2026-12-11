@@ -22921,6 +22921,27 @@
    ]
   },
   {
+   "id": "t-tomshared-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Watch Tom's Victory (and Pick-Me-Up once the sparkle is in)",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [],
+   "next": "Open the game, tap RELOAD on the title, and check the build chip says pickmeup1d or later. Win a Battle Lab fight (ADMIN > BATTLE LAB > NEW BATTLE > NEW 1): Tom should fold his arms across his chest, lift his chin and hold the pose while Grace and Rose play theirs, then the victory card opens. Look at the arms and the watch, and whether he looks proud and not odd when his eyes shut for a moment. Pick-Me-Up is wired but plays its old motion until the sparkle picture you approved reaches the game; that needs nothing from you. Tap All good, or Something is wrong and say which moment looks off.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by c-pickmeup1 (build pickmeup1d). Victory is judged by eye; Pick-Me-Up is added to this watch once the sparkle is baked."
+    }
+   ],
+   "thread": "vic-tom"
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -22942,27 +22963,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-tomshared-watch",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "play",
-   "where": "phone",
-   "fyi": true,
-   "title": "Watch Tom's Victory (and Pick-Me-Up once the sparkle is in)",
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "blocks": [],
-   "next": "Open the game, tap RELOAD on the title, and check the build chip says pickmeup1d or later. Win a Battle Lab fight (ADMIN > BATTLE LAB > NEW BATTLE > NEW 1): Tom should fold his arms across his chest, lift his chin and hold the pose while Grace and Rose play theirs, then the victory card opens. Look at the arms and the watch, and whether he looks proud and not odd when his eyes shut for a moment. Pick-Me-Up is wired but plays its old motion until the sparkle picture you approved reaches the game; that needs nothing from you. Tap All good, or Something is wrong and say which moment looks off.",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Added by c-pickmeup1 (build pickmeup1d). Victory is judged by eye; Pick-Me-Up is added to this watch once the sparkle is baked."
-    }
-   ],
-   "thread": "vic-tom"
   }
  ],
  "sessions": [
