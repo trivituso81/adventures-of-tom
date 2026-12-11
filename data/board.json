@@ -22293,7 +22293,7 @@
   },
   {
    "id": "c-rosekf1",
-   "tag": "rosekf1",
+   "tag": "rosekf1i",
    "lane": "claude",
    "col": "prog",
    "theme": "Battle Animations",
@@ -22303,7 +22303,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "icf (Ice Cream Fling, Capstone) keyframes are prepped (rosekf1i) and 3 bridges quoted at $0.2208; nothing spent. Waits for Tom's GO on t-icf-bridges-go (and t-chs-bridges-go for chs). Then: run the bridges once each, show frames, stop for his QA, quote Bria, bake and wire over the live icfbanner1 stage.",
+   "next": "chs (Chocolate Sharesies) is baked and wired (rosekf1i), $0.28 spent, critic round 1 not at the bar (no line 7 or more; free polish pass 1 applied). Waits for Tom's look on t-chs-watch. Next Rose move: the one after Chocolate Sharesies in the Candy Crusher order.",
    "prompt": {
     "what": "Runs Rose's two Chocolate Sharesies bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -22391,18 +22391,14 @@
      "t": "Part shipped as rosekf1h: Rose's Chocolate Sharesies keyframes prepped (piccheck PASS), brief updated, two bridges quoted at $0.1472, nothing spent"
     },
     {
-     "d": "2026-12-10",
-     "t": "Started: Tom's zip for Ice Cream Fling (icf, Capstone) arrived with repo access approved. Free prep, brief update, bridge quote, then stop for his GO. No session link in context."
-    },
-    {
      "d": "2026-12-11",
-     "t": "Part shipped as rosekf1i: Rose's Ice Cream Fling keyframes prepped (piccheck PASS), brief updated, three bridges quoted at $0.2208, nothing spent"
+     "t": "Shipped rosekf1i: both bridges run once each and passed self-QA, Bria mattes done, chs baked and wired on the 7.0 s Skill 4 timeline, second bar flight dropped, old share clips purged, recorded at 951x648, critic round 1 FIX, one free polish pass. Spend $0.28."
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-icf-bridges-go"
+   "after": "t-chs-watch"
   },
   {
    "id": "c-tomanswers1",
@@ -25169,13 +25165,13 @@
   {
    "id": "t-chs-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
    "title": "Chocolate Sharesies: spend $0.1472 on two bridges?",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [
     "c-rosekf1"
    ],
@@ -25192,8 +25188,16 @@
     {
      "d": "2026-12-10",
      "t": "Added by rosekf1h (card c-rosekf1)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom pre-authorized GO and the wiring call. rosekf1i ran both bridges once each ($0.1472) and the mattes ($0.1338); total $0.28."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom (12-10 23:55): GO on both bridges and Bria matting, hard cap $0.75, one prompt-only retry each, nose-points prompt fix, drop only the duplicate second bar flight.",
+   "note_seen": true
   },
   {
    "id": "c-stdanim1",
@@ -25507,6 +25511,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-chs-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's Chocolate Sharesies in a fight",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf1"
+   ],
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose > Chocolate Sharesies (or Battle Guide > Rose > Chocolate Sharesies > See it in a fight). Watch the whole 7 s. A critic scored round 1 under 7 on every line; look at whether Rose reads as the actor, the bar and splat sizes, and the dead gap before the lunge (about 3.5 to 4.3 s). Then tell Claude what to fix, or accept it as a first pass; this unblocks c-rosekf1.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf1i (card c-rosekf1)."
+    }
+   ]
   }
  ],
  "sessions": [
