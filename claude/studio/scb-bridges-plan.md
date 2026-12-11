@@ -1,6 +1,6 @@
 # Sticker-Book Collage Bomb: bridge plan and quote (scbkf1, 2026-12-11)
 
-Card c-scbkf1. Grace, Craft Artist, Skill 3 (`sticker_book_collage_bomb`, code scb), 7.0 s. Data: `claude/studio/scb-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/scb-keyframes-prep.md`. **Quoted only. Nothing run, nothing spent. Waits on Tom's Go (t-scbbridge-go).**
+Card c-scbkf1. Grace, Craft Artist, Skill 3 (`sticker_book_collage_bomb`, code scb), 7.0 s. Data: `claude/studio/scb-bridges.json` (prompts and exact inputs). Keyframes: `claude/studio/scb-keyframes-prep.md`. **Quoted only. Nothing run, nothing spent. ON HOLD (Tom 12-11 08:42): scbkf1 had swapped scb-A and scb-C; fixed in scbkf1b. Waits on Tom's OK of the corrected sheet, then his Go (t-scbbridge-go).** The prompts and the quote did not change: they already described A as the open book at the chest and C as the closed book; only the files were swapped.
 
 Endpoint `minimax/h3-max/image-to-video`: 768P, seed 1, prompt expansion off, first and last frame locked on two different pictures, one pass per bridge, physical motion words only, no left or right word, no emotion metaphors, the book named once per prompt.
 
@@ -42,5 +42,4 @@ Each paid bridge becomes a row in `claude/studio/fal-spend.json` right after it 
 | Bridge 1 has to bring the book out: the anchor's hands are empty | nsp 1 and smb 1 had props fall in from above; ovs 1 had the violin appear at her side | Run once. If the book falls in, pops in, or a second book appears, stop and report, no second seed on my own. |
 | Bridge 4 has to make the book leave: scb-C holds it and gca-idle does not | measured | Run once. If the book stays at her side or becomes a second prop, stop and report. |
 | scb-B's book is 44 px from the left edge of the canvas | measured | Matte and keep every bridge and still at the full 720x1280 frame, never cropped to the figure. |
-| scb-Copen as supplied is not a mouth-only edit of scb-C (book, hand and shirt differ) | pixel comparison, prep record | Only the mouth (1,405 px) is used; nothing in a bridge changes. |
 | The line fits: 3.2 to 4.8 s is inside the hold on scb-C (3.1 to 5.8 s) | windows in your message | None needed. |

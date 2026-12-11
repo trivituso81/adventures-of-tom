@@ -1332,6 +1332,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/ovs-bridge3-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/ovs-bridge3-t2-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/ovs-bridge3-t2-zoom-f8-13.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/ovs-bridge3-t3-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/ovs-bridge3-t3-zoom-f7-17.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/ovs-bridge3-zoom-f9-14.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/ovs-bridge4-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/ovs-bridges-plan.md | Open-String Violin Screech: bridge plan and quote (ovskf1, 2026-12-11) | 2026-12-11 |
@@ -1428,14 +1430,15 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/rose-keyframe-brief-silly.md | Rose, Silly outfit: anchor and notes for the Silly moves | 2026-12-11 |
 | studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-11 |
 | studio/scb-bridges-plan.md | Sticker-Book Collage Bomb: bridge plan and quote (scbkf1, 2026-12-11) | 2026-12-11 |
-| studio/scb-bridges.json | { |  |
-| studio/scb-keyframes-prep.md | Sticker-Book Collage Bomb keyframes: prep record (2026-12-11) | 2026-12-11 |
-| studio/scb-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
+| studio/scb-bridges.json | { | 2026-12-11 |
+| studio/scb-keyframes-prep.md | Sticker-Book Collage Bomb keyframes: prep record (2026-12-11, corrected by scbkf1b) | 2026-12-11 |
+| studio/scb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/sheet-lessons.md | What Tom changes in a first-draft beat sheet (polishloop7a, 2026-12-06) | 2026-12-06 |
 | studio/smb-bridges.json | { | 2026-12-11 |
 | studio/smb-keyframes-prep.md | Sparkle-Gel Mochi Bounce keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/snb-bridge1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/snb-bridge2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/snb-bridge2-t2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/snb-bridges.json | { | 2026-12-11 |
 | studio/snb-keyframes-prep.md | Sneaky Nose Boop keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/snb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |

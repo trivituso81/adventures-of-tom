@@ -7,13 +7,13 @@
  "slot": "s3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED ONLY (scbkf1, 12-11). Nothing run, nothing spent. Waits on Tom's Go (t-scbbridge-go).",
+ "status": "QUOTED ONLY (scbkf1, corrected by scbkf1b, 12-11). Nothing run, nothing spent. ON HOLD until Tom OKs the corrected keyframes sheet, then his Go (t-scbbridge-go).",
  "blockers": [],
  "warnings": [
   "Bridge 1: the standing anchor has empty hands, so the book has to appear from behind her back. Earlier bridges (nsp 1, smb 1) had props fall in from above. If the book falls in or pops in, or a second book appears in any bridge, stop and report, no second seed on my own.",
   "Bridge 4 ends on empty hands: the book has to leave the picture behind her back. If it stays visible at her side or turns into a second prop, stop and report.",
   "scb-B's open book reaches x 44 (44 px from the left edge of the canvas, measured on the prep), so matte every bridge and still at the full 720x1280 frame, never cropped to the figure (Tom 12-10 23:14).",
-  "scb-Copen as supplied is NOT a mouth-only edit of scb-C: the book, hand and shirt differ between the two images. Only the mouth was taken from it (1,405 px). The game's mouth swap uses this composite."
+  "scbkf1 swapped scb-A and scb-C on the first filing (Tom 12-11 08:42); corrected in scbkf1b before any bridge ran. Bridge 1 ends on scb-A (open book at the chest), bridge 3 ends on scb-C (closed book against the chest)."
  ],
  "settings": {
   "duration": "0.92 for bridges 1 to 3 (the model's minimum, sped to the window in the game, parts[].speed, free); 1.2 for bridge 4 (its window)",

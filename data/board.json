@@ -26918,7 +26918,7 @@
    "id": "c-scbkf1",
    "tag": "scbkf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Collage Bomb keyframes and bridge quote",
@@ -26926,7 +26926,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Fixing the scb-A and scb-C swap found by Tom (12-11 08:42) as scbkf1b. Nothing spent. t-scbbridge-go is on hold.",
+   "next": "Shipped as scbkf1b: scb-A and scb-C swap fixed, Copen redone on the corrected C (0 px outside the mouth), alignment and piccheck redone. Nothing spent. Waits on Tom's OK of the corrected sheet, then t-scbbridge-go.",
    "prompt": {
     "what": "Preps Grace's Sticker-Book Collage Bomb (scb, Craft Artist Skill 3, 7.0 s) keyframes and writes the bridge plan with a cost quote; no fal run.",
     "before": [
@@ -26956,13 +26956,22 @@
     {
      "d": "2026-12-11",
      "t": "Started: reopened for scbkf1b. Tom (12-11 08:42) found that scb-A and scb-C were swapped in scbkf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "scbkf1b: scb-A (open book at chest) and scb-C (closed book, pink star) filed correctly, Copen composited again onto the true C (1,657 px, 0 outside), alignment within 6 px, piccheck PASS. Nothing spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as scbkf1b: Grace's Sticker-Book keyframes scb-A and scb-C swap corrected, nothing spent"
     }
    ],
    "chat": {
     "url": "(link not in context)",
     "opening": "\"i approve repo access for: Extract the attached scb assets to art/raw/keyframes/grace-craft-artist/\""
    },
-   "after": "t-scbbridge-go"
+   "after": "t-scbbridge-go",
+   "done": "2026-12-11"
   },
   {
    "id": "t-scbbridge-go",
@@ -26972,7 +26981,7 @@
    "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
-   "next": "ON HOLD (Tom 12-11 08:42): do not tap Go. Claude swapped scb-A and scb-C by mistake in build scbkf1 and is fixing the files; no fal bridge runs and nothing is spent until Tom says OK. Corrected sheet will be sent in chat. Original text: Look at the sheet sent in chat (claude/studio/scb-keyframes-sheet.jpg; files art/raw/keyframes/grace-craft-artist/scb-A.png, scb-B.png, scb-C.png, scb-Copen.png, scb-prop-googly.png, scb-prop-star.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at $0.0736 and bridge 4 at $0.096 = $0.3168 (worst case $0.5408 if billed on delivered length). Nothing is spent until you tap Go. Claude's card c-scbkf2 (Grace Sticker-Book Bomb bridges and wiring) waits on this card. Plan: claude/studio/scb-bridges-plan.md.",
+   "next": "Do not tap Go until you have OKed the corrected sheet sent in chat (claude/studio/scb-keyframes-sheet.jpg, order gca-idle, scb-A, scb-B, scb-C, scb-Copen). The first filing swapped scb-A and scb-C; fixed in scbkf1b. Files: art/raw/keyframes/grace-craft-artist/scb-A.png (open book at chest), scb-B.png (open book thrust forward), scb-C.png (closed book, pink star), scb-Copen.png, scb-prop-googly.png, scb-prop-star.png. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): bridges 1 to 3 at $0.0736 and bridge 4 at $0.096 = $0.3168 (worst case $0.5408). Nothing is spent until you tap Go. Claude's card c-scbkf2 (Grace Sticker-Book Bomb bridges and wiring) waits on this card. Plan: claude/studio/scb-bridges-plan.md.",
    "choices": [
     "Go: 4 bridges, up to $0.55 (Recommended)",
     "Change it: my note says how"
@@ -26998,6 +27007,10 @@
     {
      "d": "2026-12-11",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Corrected by scbkf1b; still not run. Waiting for Tom's OK of the corrected sheet."
     }
    ]
   },
