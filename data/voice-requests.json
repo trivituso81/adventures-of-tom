@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|grace|Laaaa!",
-   "voice_id": "JVVJ6VsnUPJAdfGmEBGP",
-   "fallback_ids": [],
-   "text": "[singing loudly] Laaaa!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[singing loudly] Laaaa!",
-   "at": 1797025808917,
-   "rid": "r1797025808917-yqm"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
