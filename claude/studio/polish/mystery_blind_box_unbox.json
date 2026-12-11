@@ -1,0 +1,135 @@
+{
+ "move": "mystery_blind_box_unbox",
+ "rounds": [
+  {
+   "round": 3,
+   "when": "2026-12-10 22:01",
+   "changed": "card size 0.5, gold card to chest height, bigger burst and punch",
+   "saw": "Grace waves at the group for two seconds, a big holographic card appears at her side, a pile of identical cards flies over to the monster and a gold card lands in front of her, the monster is blasted back with a 13, then Grace stands holding a small purple box while everyone returns to idle. Grace poses: waving hello; hiding behind card; holding small box.",
+   "scores": {
+    "L1": 5,
+    "L2": 5,
+    "L3": 5,
+    "L4": 0,
+    "L5": 4,
+    "L6": 5,
+    "L7": 5,
+    "L8": 4,
+    "L9": 5,
+    "L10": 7,
+    "L11": 6,
+    "L12": 5,
+    "L13": 5
+   },
+   "lowest": 0,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.98,
+     "why": "Cards fly and a gold one lands, monster reels with a 13, so a hit reads; but why a blind box is opened is unclear, Grace is hidden behind cards for the key second.",
+     "fix": "Show Grace tearing open or lifting a box before the cards, and keep her visible."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 2.58,
+     "why": "Setup is a lone holo card, payoff is a gold card and a 13 hit with a burst on the monster; the gold reveal covers Grace and does not land on a clear moment, then little room follows.",
+     "fix": "Make the gold card flip in front of Grace's face with a hold of 0.4 s, then fire the hit on that beat."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 1.56,
+     "why": "Nothing but a small wave happens for 2.4 s, then everything lands in about 1.2 s; the second half 4.5 to 7 s is a slow stand with a small box. Move is front-empty and back-empty.",
+     "fix": "Start the card at about 0.8 s and spread the cards and hit across 1.5 to 4 s."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 1.0,
+     "why": "No spoken line, mouth or caption can be judged from the frames; Grace's mouth is too small to read.",
+     "fix": "Provide a visible line with a mouth that moves and ends closed."
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 2.48,
+     "why": "Grace's face is about 20 px, a faint smile only; at 2.98 and 3.5 it is mostly covered by the card. Monster has a clear open-mouth shriek at 3.5.",
+     "fix": "Add a big surprised or delighted face pose for Grace at the reveal, drawn larger."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.5,
+     "why": "Poses are a wave, a half-hidden crouch behind the card, and a standing hold; none reads as opening a box. Same Grace each frame, limbs natural.",
+     "fix": "Add a distinct pose of her ripping a box open and throwing cards out with both hands."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-11.jpg",
+     "second": 3.07,
+     "why": "Holo cards are about 90 px (0.53 of Grace) and the gold card about 90 to 150 px; readable but timid for a joke about a big reveal. The burst is 267 px.",
+     "fix": "Make the gold card at least 1.5 times Grace's height."
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 2.58,
+     "why": "Cards appear from beside Grace and from the sky with no hand throwing them; no hand touches them and the monster is hit with no card landing on it.",
+     "fix": "Have Grace's hand release the cards and let the gold card travel to the monster."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 2.58,
+     "why": "The gold card stands in front of Tom and covers Grace completely, but the cards in flight overlap Tom and Rose's reach inconsistently; at 2.5 the card sits in front of Grace's body with no hand.",
+     "fix": "Draw the card over Grace's hand and keep it off Tom."
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.98,
+     "why": "Cards and burst stay whole on screen and not cut by an edge; holo card is on screen 1.2 s. The box in Grace's hand at 4 to 6 s is only a tiny object.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-sharp-11.jpg",
+     "second": 3.07,
+     "why": "Cards and burst are painted and the look matches; the 13 is a small plain number and the monster has a bright yellow glow without clear shape. No stray boxes.",
+     "fix": "Paint a larger damage number with the same look."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "Ends on idle at 7.0 s with no jump, but the held box vanishes between 6.5 and 7.0 and Grace changes pose abruptly at 6.0 to 6.5; the monster flicks back from flight to its idle quickly.",
+     "fix": "Fade the box out with a swipe and return Grace to idle over 0.3 s."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.5,
+     "why": "The monster is flung up with a golden glow and a 13, so there is some weight; no camera push, no stop and no shake can be seen, and the number is small.",
+     "fix": "Add a 0.1 s freeze and a shake on the hit and enlarge the 13."
+    }
+   ]
+  }
+ ]
+}

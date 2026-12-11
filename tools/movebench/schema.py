@@ -215,6 +215,7 @@ def check_stage(st,path,C,E,W):
                 if s.get('do') in ('fly','pop'):
                     if not(isinstance(s['grow'],list) and len(s['grow'])==2 and all(isnum(x) and .05<=x<=12 for x in s['grow'])): E.append(q+'.grow: [from, to], each from 0.05 to 12, on a fly or pop step')
                 elif not(s.get('do')=='shadow' and isnum(s['grow']) and .05<=s['grow']<=2): E.append(q+'.grow: seconds, on a shadow step')
+            if 'turns' in s and not(s.get('do')=='fly' and isnum(s['turns']) and 1<=s['turns']<=12): E.append(q+'.turns: 1 to 12 half turns, on a fly step (a card flipping on its way, bbu1)')
             for kk in ('dx','dy'):
                 if kk in s and s.get('do') in ('fly','pop') and not(isnum(s[kk]) and -300<=s[kk]<=300): E.append('%s.%s: pixels off the point, on a fly or pop step (-300 to 300)'%(q,kk))
             if 'solo' in s and not(s.get('do')=='dim' and s['solo'] is True): E.append(q+'.solo: true, on a dim step (the dim covers the other family members)')

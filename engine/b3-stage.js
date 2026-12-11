@@ -139,6 +139,7 @@ function b3gPts(name,ctx) {
     case 'above_carrier': return ctx.carrier?(k=>{ const s=sp(k); return one(s.x,s.top-26); })(ctx.carrier):[];
     case 'most_hurt': return b3gKeysOf('most_hurt',ctx).map(k=>{ const z=sp(k); return {x:z.x,y:z.y}; });   // cozyrosie2: the family member the move's heal goes to
     case 'family': return b3gKeysOf('family',ctx).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
+    case 'lowest_pep': return b3gKeysOf('lowest_pep',ctx).map(k=>{ const z=sp(k); return {x:z.x,y:z.y}; });   // bbu1: the family member who got the move's Pep (Mystery Blind-Box Unbox's golden card)
     case 'ally': case 'each_ally': return b3gAllies(src).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; }).slice(0,name==='ally'?1:9);
     case 'foes_front': return one(front().x,front().y);
     case 'foes_floor': { const ks=b3gLiveFoes(); let r=0,y=0; for(const k of ks) { const b=b3FoeBox(k),z=b3Spot(k); r=Math.max(r,b.x+b.w*.5); y=Math.max(y,z.base); } return ks.length?one(r,y):one(220,300); }   // polishloop5: the family-side edge of the monsters, on the floor line of the front row (where a thing that lands on them stands: Million Miler Perk's staircase, on one big monster or three small ones)
@@ -164,6 +165,7 @@ function b3gKeysOf(name,ctx) {
     case 'attacker': return ctx.attacker?[ctx.attacker]:[];
     case 'carrier': return ctx.carrier?[ctx.carrier]:[];
     case 'most_hurt': { const l=B3.F.party.filter(u=>B3.view.u[u.key]&&!B3.view.u[u.key].ko).sort((x,y)=>B3.view.u[x.key].hp/B3.view.u[x.key].maxHp-B3.view.u[y.key].hp/B3.view.u[y.key].maxHp||x.slot-y.slot); return l.length?[l[0].key]:[ctx.src]; }   // cozyrosie2: the same pick as the heal's lowestAlly (engine/b3-ops.js)
+    case 'lowest_pep': { let k=ctx.pepTo; if(!k) { const l=B3.F.party.filter(u=>B3.view.u[u.key]&&!B3.view.u[u.key].ko&&B3.view.u[u.key].pep!=null).sort((x,y)=>B3.view.u[x.key].pep-B3.view.u[y.key].pep||x.slot-y.slot); k=l.length?l[0].key:ctx.src; } return [k]; }   // bbu1: the member the move's Pep beat names; with none, the one with the least Pep shown (the rule's own pick, engine/b3-ops.js lowestPepAlly)
     case 'ally': return others().slice(0,1);
     case 'each_ally': return others();
     case 'family': return b3gAllies(ctx.src).concat([ctx.src]).filter(k=>B3.view.u[k]&&!B3.view.u[k].ko);   // cozyrosie3: everyone on the mover's side, the mover too
@@ -279,7 +281,7 @@ function b3gDo(a,ctx0,t0) {
       else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
       break;
     case 'dim': { const cur=b3gDimAt(now); B3G.dim={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.3),solo:a.solo?ctx.src:(B3G.dim.solo||null)}; break; }   // sundaestack1: `solo: true` puts the dim over the other family members too, so the mover stands alone in the light (b3gSoloKey)
-    case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='most_hurt'||a.on==='family'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
+    case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='most_hurt'||a.on==='lowest_pep'||a.on==='family'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
     // tts (kfttsx4, Tom 12-10 17:26): `sway` is a transform of the mover's own pictures about his feet, never a new picture: kind 'bob' (a gentle breath: `amp` percent of his height, `hz` times a second, for `dur`
     // seconds, eased in and out) or kind 'pitch' (a lean of `deg` degrees toward the monsters, in over `in`, held, out over `out`, ending at `dur`). b3gMemberTf answers b3DrawMember.
     case 'sway': B3G.tfs.push({key:ctx.src,t0:now,dur:a.dur||1,kind:a.kind==='pitch'?'pitch':'bob',amp:(a.amp==null?1.2:a.amp)/100,hz:a.hz||.8,deg:a.deg==null?4.5:a.deg,inn:a.in||.4,out:a.out||.5}); break;
@@ -338,7 +340,7 @@ function b3gDo(a,ctx0,t0) {
         const y=a.lane?b3gLane(a.lane,ctx):b3gPt(a.from,ctx).y; const f=b3gPt(a.from||'screen_right',ctx),tt=b3gPt(a.stop||a.to||'screen_left',ctx);
         from={x:f.x,y}; to={x:tt.x,y}; }
       else { from=fromP; to=toP; if(toName==='top') to={x:from.x,y:-60}; if(a.dx||a.dy) { to={x:to.x+(a.dx||0),y:to.y+(a.dy||0)}; from={x:from.x+(a.dx||0)*.2,y:from.y}; } }
-      const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz,a.scale),back:a.back||null,skid:a.skid||0,id:a.id,grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true};   // polishloop6f: `flip: true` on a fly or pop draws the picture mirrored (Konami's wave curls toward the monsters)
+      const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz,a.scale),back:a.back||null,skid:a.skid||0,id:a.id,grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,turns:a.turns||0};   // bbu1: `turns` (1 to 12) is how many half turns a card flips on its way (width 1 to 0 to 1, mirrored on the far side); polishloop6f: `flip: true` on a fly or pop draws the picture mirrored (Konami's wave curls toward the monsters)
       if(a.back===true) o.back={to:a.from||'self_front'}; else if(a.back&&a.back.to) o.back={to:a.back.to,at:a.back.at};
       if(a.hide&&ctx.el) ctx.el.hideUntil=now+(a.dur||.4)*(o.back?2:1)+.2;
       if(o.back) { o.backTo=b3gPt(o.back.to,ctx);
@@ -438,7 +440,7 @@ function b3gPlay(R,env) {
   B3G.pinkRun=b3gAssembling(R);   // movefile1: pictures not made yet are pink boxes, in the Battle Lab as in the Workbench
   const tg0=env.hits.length?env.hits[0].swing.tgts:head.tgts||[];
   B3G.guest=null; B3G.held=(env.held||[]).slice();   // candystagea: status beats the move shows itself
-  const ctx={R,CL,src,head,tgts:tg0.length?tg0:(head.tgts||[]),hitTgts:env.hits.map(h=>h.swing.tgts||[]),attacker:null,carrier:B3G.held.length&&B3G.held[0].tgt?B3G.held[0].tgt:null,O:0};
+  const ctx={R,CL,src,head,pepTo:env.pepTo||null,tgts:tg0.length?tg0:(head.tgts||[]),hitTgts:env.hits.map(h=>h.swing.tgts||[]),attacker:null,carrier:B3G.held.length&&B3G.held[0].tgt?B3G.held[0].tgt:null,O:0};
   // BODY: the clip plays where the fighter stands, on the clip's own clock.
   // stageapproach1: how he gets there. The spec's `approach` is 'run' (the member crosses to the monster before the video starts and back after it), 'stay' or 'auto'; auto on a staged move stays in place, exactly as every staged move always played. The video's marks, the stage steps and the hit are measured from the video's start, so they all come O seconds later.
   const TMv=msTiming(head),tgA=env.hits.length&&env.hits[0].swing.tgts[0],travel=!PL&&!fm&&!standIn&&TMv.approach==='run'&&!!tgA&&tgA[0]==='f',O=travel?TMv.approachSec:0,back0=travel?TMv.returnSec:0;
@@ -680,7 +682,8 @@ function b3gDrawIns(t,under) {   // polishloop7c: the back pass (under true) dra
       const out=e<i.dur,hd=i.hold||0,held=!out&&e<i.dur+hd; const q=out?b3gEase(e/i.dur):held?1:b3gEase((e-i.dur-hd)/i.dur);
       if(out) ({x,y}=b3gPosOf(i,q)); else if(held) { x=i.to.x; y=i.to.y; } else { const f=i.to,t2=i.backTo||i.from; x=f.x+(t2.x-f.x)*q; y=f.y+(t2.y-f.y)*q-Math.sin(Math.PI*q)*(i.arc||0); }
       rot=i.spin?i.spin*Math.PI*2*(e/total):0; if(i.flip) flip=true; }
-    let isz=i.size; if(i.grow){ const g=i.grow[0]+(i.grow[1]-i.grow[0])*b3gEase(Math.min(1,e/Math.max(.01,i.dur))); isz={w:i.size.w*g,h:i.size.h*g}; }
+    let isz=i.size; if(i.turns){ const c=Math.cos(Math.PI*i.turns*Math.min(1,e/Math.max(.01,total))); isz={w:isz.w*Math.max(.07,Math.abs(c)),h:isz.h}; if(c<0) flip=!flip; }
+    if(i.grow){ const g=i.grow[0]+(i.grow[1]-i.grow[0])*b3gEase(Math.min(1,e/Math.max(.01,i.dur))); isz={w:i.size.w*g,h:i.size.h*g}; }
     if(i.squish&&i.kind==='pop'){ const u=Math.min(1,e/Math.max(.01,i.dur)),K=[[0,1.0,1.0],[.12,1.5,.55],[.32,.85,1.25],[.55,1.08,.94],[.8,1,1],[1,1,1]]; let k=1; while(k<K.length-1&&u>K[k][0]) k++; const a0=K[k-1],b0=K[k],q=b0[0]>a0[0]?(u-a0[0])/(b0[0]-a0[0]):1,sx2=a0[1]+(b0[1]-a0[1])*q,sy2=a0[2]+(b0[2]-a0[2])*q; isz={w:isz.w*sx2,h:isz.h*sy2}; y+=(i.size.h-isz.h)/2; }   // nspfix1: the squash holds the picture's foot still
     if(!b3gDraw1(i.asset,x,y,isz,e*1000,{blend:i.blend,alpha,rot,sq,flip,tint:i.tint})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(Object.assign({},i,{size:isz}),x,y,rot,sq,alpha);
     keep.push(i);

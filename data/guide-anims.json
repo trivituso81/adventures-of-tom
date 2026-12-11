@@ -3678,8 +3678,30 @@
      "price": null
     },
     {
+     "id": "uncross",
+     "clip": "tom_fcx_settle",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "micup",
+     "clip": "tom_fc_micup",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
      "id": "talk",
-     "clip": "tom_fcx_talk",
+     "clip": "tom_fc_mic",
      "job": null,
      "made": true,
      "promptFile": null,
@@ -3690,7 +3712,8 @@
     },
     {
      "id": "settle",
-     "clip": "tom_fcx_settle",
+     "clip": "tom_fc_micup",
+     "reverse": true,
      "job": null,
      "made": true,
      "promptFile": null,
@@ -4898,6 +4921,76 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "lift",
+     "clip": "grace_csp_lift",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "punch",
+     "clip": "grace_csp_punch",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "hit",
+     "clip": "grace_csp_hit",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "pull",
+     "clip": "grace_csp_punch",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "grace_csp_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_csp_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -5463,13 +5556,13 @@
    "owner": "grace",
    "kind": "move",
    "name": "Mystery Blind-Box Unbox",
-   "clip": null,
+   "clip": "grace_bbu_rip",
    "video": false,
-   "newClip": "grace_mystery_blind_box_unbox",
+   "newClip": "grace_bbu_rip",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: MYSTERY BLIND-BOX UNBOX\nFrom her starting relaxed stance, she lunges forward once with one arm in one quick, clear motion, as if making the move \"Mystery Blind-Box Unbox\". Without repeating the motion, she steps back onto the same spot. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: MYSTERY BLIND-BOX UNBOX\nFrom her starting relaxed stance, she draws both open hands in to her chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, she lowers her arms. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -5478,6 +5571,85 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "lift",
+     "clip": "grace_bbu_lift",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "grace_bbu_held",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "rip",
+     "clip": "grace_bbu_rip",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "open",
+     "clip": "grace_bbu_open",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "hold",
+     "clip": "grace_bbu_hold",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lower",
+     "clip": "grace_bbu_lower",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "grace/bbu_holocard",
+     "name": "Grace's shiny holographic trading card",
+     "entry": "stage-grace-bbu_holocard",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -5491,7 +5663,7 @@
      "racket",
      "razzle"
     ],
-    "shape": "",
+    "shape": "cast",
     "target": "one row of monsters",
     "does": "Grace tears open a blind box: a Racket and Razzle hit on a row that cuts Speed by 15% for 2 turns and gives 1 Pep to the family member with the least. (1 hit)"
    },

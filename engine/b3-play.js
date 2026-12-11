@@ -422,7 +422,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   const shape=head.shape,foe=src[0]==='f',fl=B3_FLAVORS[head.flavor[0]]||B3_FLAVORS.support;
   // vfxfight1 (engine/b3-vfx.js): the move's library effects play from the moment its first hit lands; vfx(sec) arms them for `sec` seconds from now and says whether a library projectile will fly (then no default ball).
   const vfx=sec=>typeof b3vArm==='function'?b3vArm(head,own,sec,hits.length>0):false;   // hitstop1: a move with a hit also arms its hit stop for that moment
-  if(SR&&b3gReady(SR)) { b3gPlay(SR,{head,hits,late,reveal,finishNow,cue:vfx,held}); return; }   // movestage2: the row's body clip, stage steps and set piece (engine/b3-stage.js)
+  if(SR&&b3gReady(SR)) { b3gPlay(SR,{head,hits,late,reveal,finishNow,cue:vfx,held,pepTo:(beats.find(b=>b.t==='pep'&&b.n>0)||{}).tgt}); return; }   // bbu1: pepTo is the member the move's Pep goes to (the golden card's anchor lowest_pep); movestage2: the row's body clip, stage steps and set piece (engine/b3-stage.js)
   // A video clip plays the move (the move's or act's row says which, engine/b3-clips.js). It plays at the clock's own pace, not B3_TEMPO's:
   // the hit shows on the clip's impact frame (a clip with no impact lands at `at` of its length). A family member crosses to the monster first.
   let CL=cid&&b3cReady(cid)?b3cCut(BCLIPS[cid],cid===own?AN.cut:null):null;
