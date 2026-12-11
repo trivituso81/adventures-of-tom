@@ -7,7 +7,7 @@
   "slot": "basic",
   "length_s": 4.0,
   "endpoint": "minimax/h3-max/image-to-video",
-  "status": "Route changed 12-11 10:24: midpoint keyframes jhc-A and jhc-B2 (Tom's Gemini frames) split the inversion. Bridge 3 (t1) PASS and kept. Old bridges 1 and 2 FAILED QA and are replaced by 1a, 1b, 2a, 2b. $0.00 spent on the new four; waits on Tom's Go (t-jhcmid-go).",
+  "status": "Midpoint route: bridges 1a, 1b, 2a, 2b made once each on Tom's Go (12-11 10:32), seed 1, $0.2944 list. Raw only: no matte, no bake, no wiring. Bridge 3 t1 unchanged (PASS). Waits on Tom's QA (t-jhcmid-qa).",
   "blockers": [],
   "warnings": [
     "Bridge 1 is a real cartwheel: the model must plant both hands and swing the legs up into the V while staying side-on. If it rotates the wrong way, turns her to face the camera, drops a hand off the floor or adds a limb, stop and report, no second seed on my own.",
@@ -193,9 +193,11 @@
       "out": "art/raw/clips/jhc-bridge1a-stand-A-t1.mp4",
       "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She tilts sideways at the hips and one hand plants flat on the floor under her shoulder while both legs lift off the floor into a wide open scissor, torso sideways and low, a quarter turn of a sideways cartwheel.",
       "seed": 1,
-      "request_id": null,
-      "status": "quoted, not run",
-      "tom_qa": "not made"
+      "request_id": "01a26662-3528-76d3-b74d-c95aea570e89",
+      "status": "made once",
+      "tom_qa": "waiting",
+      "url": "https://v3b.fal.media/files/b/0ab6069c/i_MKRC54qHznoCJW52Ez9_minimax-h3.mp4",
+      "claude_look": "22 frames. Frames 1 to 6 she turns side-on and crouches; 7 to 14 eyes shut, head tipped down, hair streams flat (a little smear of hair at frames 12 to 14), one hand reaches the floor; 15 onward she matches jhc-A and the far leg rises slowly into the scissor, ending on jhc-A. No fused limb, no extra limb seen. Eyes shut frames 7 to 14 (not asked)."
     },
     {
       "id": "jhc1b",
@@ -205,9 +207,11 @@
       "out": "art/raw/clips/jhc-bridge1b-A-B-t1.mp4",
       "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The second hand plants flat on the floor beside the first as both legs swing up and together into a straight upside-down wide V, the body turning another quarter turn sideways, ending in a handstand with both hands flat on the floor.",
       "seed": 1,
-      "request_id": null,
-      "status": "quoted, not run",
-      "tom_qa": "not made"
+      "request_id": "01a26662-34f0-76b1-b0c7-f2338c504e3e",
+      "status": "made once",
+      "tom_qa": "waiting",
+      "url": "https://v3b.fal.media/files/b/0ab6069c/JAgTBH_P_WrpK5z8YtfpX_minimax-h3.mp4",
+      "claude_look": "22 frames. Clean. Frames 1 to 8 she turns over through the sideways wheel, handstand by frame 9, then holds the inverted V frames 12 to 22 (half the clip is a hold). Face stays readable, no smear, no fused limb. Ends on jhc-B."
     },
     {
       "id": "jhc2a",
@@ -217,9 +221,11 @@
       "out": "art/raw/clips/jhc-bridge2a-B-B2-t1.mp4",
       "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. From the upside-down V, both legs rotate down sideways so one foot lands flat on the floor while one hand stays planted flat and the other arm lifts up, torso sideways, a quarter turn of a sideways cartwheel.",
       "seed": 1,
-      "request_id": null,
-      "status": "quoted, not run",
-      "tom_qa": "not made"
+      "request_id": "01a26662-352c-75d1-bcd1-dfde48f8005f",
+      "status": "made once",
+      "tom_qa": "waiting",
+      "url": "https://v3b.fal.media/files/b/0ab6069c/A4mQlDi9oB4wG090zHqZx_minimax-h3.mp4",
+      "claude_look": "22 frames. Possible fail: frames 6 to 14 the legs open into a flat horizontal split that runs past both frame edges (feet cut off at frames 11 to 13). Frames 16 to 18 the near arm sweeps across the legs and in frame 17 the hand touches the ankle (possible fuse). Face stays clear. Frames 19 to 22 she comes down to jhc-B2 and frame 22 is close to it."
     },
     {
       "id": "jhc2b",
@@ -229,9 +235,11 @@
       "out": "art/raw/clips/jhc-bridge2b-B2-C-t1.mp4",
       "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The planted hand pushes off the floor, the trailing foot lands beside the leading foot, the torso rises upright, and both hands lift to shoulder height with fingers spread, ending standing.",
       "seed": 1,
-      "request_id": null,
-      "status": "quoted, not run",
-      "tom_qa": "not made"
+      "request_id": "01a26662-34f0-7450-b915-4ab71717e101",
+      "status": "made once",
+      "tom_qa": "waiting",
+      "url": "https://v3b.fal.media/files/b/0ab6069c/mGGboPntb2itvcRdCmqMO_minimax-h3.mp4",
+      "claude_look": "22 frames. Clean. Frames 1 to 6 she plants the foot and hand, frames 7 to 12 deep crouch then rise, hands to shoulder height from frame 16, ends on jhc-C from frame 17. Two legs throughout (zoom frame 6). Eyes shut frames 5 to 16 (not asked)."
     }
   ],
   "replacement_price": {

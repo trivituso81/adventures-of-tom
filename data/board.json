@@ -28937,15 +28937,15 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-jhcmid-go. Plan changed: bridge 3 t1 kept; bridges 1a, 1b, 2a, 2b replace the failed 1 and 2 (prompts in jhc-bridges.json, replacement_bridges).",
+   "next": "Waits on t-jhcmid-qa (Tom looks at the four raw midpoint bridges; bridge 3 is already passed).",
    "prompt": {
     "what": "Takes Grace's Jazz-Hands Cartwheel (jhc) from QA-approved raw bridges to the matted, baked and wired 4.0 s move.",
     "before": [
-     "Answer t-jhcmid-go (Go on the 4 new bridges, $0.2944), then t-jhcmid-qa (look at the 4 raw bridges and give Go on the matte number)."
+     "Answer t-jhcmid-qa (and give Go on the matte number)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps follow ovs_wire.py and the ovs plan, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/jhc-bridges-plan.md and claude/studio/jhc-bridges.json, then claude/studio/ovs-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-jhcbridge-qa answer. Your first push is the commit board: start c-jhckf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed, at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add jazz_hands_cartwheel ..., retry one bridge once only if his note says so. Wire the move from the timeline in jhc-bridges.json (cartwheel to the monster, hit at 0.5 s with the game-drawn burst and Airborne, hold jhc-C with the mouth swap jhc-C / jhc-Copen from 1.0 s for 1.6 s ending closed, hands down, run home 3.3 to 3.7 s) and add the line Ta-Ta, are you WATCHING? to data/lines.js with its say step. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), claude/studio/jhc-bridges-plan.md and claude/studio/jhc-bridges.json, then claude/studio/ovs-bridges-plan.md with tools/polish/ovs_wire.py (the pattern for matting, baking and wiring), and read the card t-jhcbridge-qa answer. Your first push is the commit board: start c-jhckf3. Spend nothing beyond what Tom's answer allows: matte only the bridges he passed, at the full 720x1280 frame, book each cost with python3 tools/polish/spend.py add jazz_hands_cartwheel ..., retry one bridge once only if his note says so. Wire the move from the timeline in jhc-bridges.json (five bridges: 1a, 1b, 2a, 2b, 3 per jhc-bridges.json replacement_bridges; cartwheel to the monster, hit at 0.5 s with the game-drawn burst and Airborne, hold jhc-C with the mouth swap jhc-C / jhc-Copen from 1.0 s for 1.6 s ending closed, hands down, run home 3.3 to 3.7 s) and add the line Ta-Ta, are you WATCHING? to data/lines.js with its say step. Then run the move test and the recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -29447,7 +29447,7 @@
    "id": "c-jhcmid2",
    "tag": "jhcmid2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Jazz-Hands Cartwheel: make the 4 midpoint bridges",
@@ -29456,7 +29456,7 @@
    "thread": "anim-grace-1",
    "blocks": [],
    "after": "t-jhcmid-qa",
-   "next": "In progress: head-size check on jhc-A and jhc-B2, then the four bridges once each.",
+   "next": "Shipped as jhcmid2: four midpoint bridges made once each ($0.2944 list, move total $0.49). Waits on t-jhcmid-qa.",
    "prompt": {
     "what": "Runs the four replacement Jazz-Hands Cartwheel bridges (1a, 1b, 2a, 2b) once each and sends them to Tom raw.",
     "before": [
@@ -29474,8 +29474,13 @@
     {
      "d": "2026-12-11",
      "t": "board: start c-jhcmid2. Tom's Go received."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "jhcmid2: ran 1a, 1b, 2a, 2b once each on Tom's Go (seed 1, $0.0736 each). Head check: face area 0.88 and 0.97 of the idle's, no rescale. My look: 1b and 2b clean; 1a small hair smear; 2a legs run off both frame edges at frames 11 to 13 and the hand touches the ankle at frame 17. No retry, no Bria."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-jhcmid-go",
@@ -29523,7 +29528,7 @@
    "col": "up",
    "ask": "decide",
    "thread": "anim-grace-1",
-   "next": "Waits for c-jhcmid2 to make and send the four bridges (1a, 1b, 2a, 2b). Then you play them and choose: matte all four plus bridge 3 and three stills (about $0.25), retry one, or something else. Claude's card c-jhckf3 waits on this card.",
+   "next": "Claude made the four midpoint bridges once each ($0.2944 list, move total $0.49) and sent them in the chat (jhc-bridge1a-stand-A-t1.mp4, jhc-bridge1b-A-B-t1.mp4, jhc-bridge2a-B-B2-t1.mp4, jhc-bridge2b-B2-C-t1.mp4, also in art/raw/clips/ on main; strips in claude/studio/). Bridge 3 is unchanged. 1b and 2b look clean to Claude. 1a has a small hair smear at frames 12 to 14. 2a may fail: the legs run past both frame edges at frames 11 to 13 and the near hand touches the ankle at frame 17 (zoom: claude/studio/jhc-bridges-t1b-zoom.jpg). Bria matte quote, not run: bridges 1a, 1b, 2a, 2b, 3 about $0.2292 plus stills about $0.054 (A, B, B2, C, Copen would be about $0.09), carried from the ovs quote, not re-priced. A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-jhckf3 waits on this card.",
    "choices": [
     "Bridges OK: matte all, up to $0.30 (Recommended)",
     "Retry one bridge once: my note says which and what to change (up to $0.10)",
@@ -29547,6 +29552,10 @@
     {
      "d": "2026-12-11",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "c-jhcmid2 made the four bridges; Tom looks."
     }
    ]
   },

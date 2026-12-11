@@ -81,3 +81,14 @@ All four: minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, fir
 Timing: 1a, 1b, 2a, 2b share the old 0.5 s and 0.9 to 2.9 s windows, so each clip plays at about 2x to 3.7x in the game (parts[].speed, under the 4x limit); the 0.5 s hit now falls at the end of 1b. Wiring is decided after QA.
 
 Risks: (1) head size: the new frames' heads look slightly larger than the idle's, since Gemini drew the head closer (scale was set by the idle factor, not measured on the head). (2) jhc-A has her head on the far side from jhc-B2's, so 1b and 2a must turn her over the top of the handstand; that is the thing to watch.
+
+## Midpoint run result (jhckf3 / c-jhcmid2, 12-11 10:40)
+
+Tom's Go on t-jhcmid-go (10:32). Head check first: face area (skin blob, neck and arms separated by erosion) of jhc-A and jhc-B2 measured 0.88 and 0.97 of the idle's, while eye size was bigger and eye distance about 1.05x, so the measures disagree and none shows oversize; I did not rescale (a rescale to match face area would have been UP by 3 to 10 percent). piccheck unchanged: both PASS. Four H3 Max passes, seed 1, 0.92 s, 768x1344, 22 frames, no retry, no Bria. List price $0.2944; ledger $0.07 each, move total $0.49, no ALERT. Files `art/raw/clips/jhc-bridge1a-stand-A-t1.mp4`, `jhc-bridge1b-A-B-t1.mp4`, `jhc-bridge2a-B-B2-t1.mp4`, `jhc-bridge2b-B2-C-t1.mp4`; strips `jhc-bridge1a-t1-strip.jpg` to `jhc-bridge2b-t1-strip.jpg`; zoom `jhc-bridges-t1b-zoom.jpg`.
+
+| Bridge | What I saw (Tom's eye decides) |
+| --- | --- |
+| 1a idle to A | Reaches jhc-A by frame 15 and holds. Hair smears a little at frames 12 to 14, eyes shut 7 to 14. No fused or extra limb. |
+| 1b A to B | Clean. Turns over, handstand by frame 9, then a long hold of the V (frames 12 to 22). |
+| 2a B to B2 | **Possible fail:** legs open into a flat split past both frame edges at frames 11 to 13 (feet cut off); near arm crosses the legs and the hand touches the ankle at frame 17. Face stays clear. |
+| 2b B2 to C | Clean. Two legs throughout, crouch then spring up, jazz hands from frame 16, ends on jhc-C. Eyes shut frames 5 to 16. |

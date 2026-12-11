@@ -3,6 +3,10 @@
 
 Card c-fsekf2. Tom (10:27) said Go on t-fsebridge-go. minimax/h3-max/image-to-video, 768P, seed 1, 0.92 s, four requests once each, gpf-idle.png as the standing endpoint of bridges 1 and 4. Delivered 768x1344, 22 frames at 24 fps. No retry, no second seed, no Bria. Bridge 2: the clap does not fill the clip (palms meet at 0.21 s), so the free bake trim is frames 0 to 5. Files and the frame-by-frame look: claude/studio/fse-bridges-plan.md "Run 1 result". Raw clips in art/raw/clips/. Docs, art/raw and the board only; the full game test was skipped under the Battle Guide rule.
 
+## jhcmid2 (2026-12-11): Grace's Jazz-Hands Cartwheel four midpoint bridges made once each, $0.2944, waiting on Tom's look
+
+Card c-jhcmid2, Tom's Go on t-jhcmid-go. 1b and 2b look clean; 1a has a little hair smear; 2a has legs past both frame edges at frames 11 to 13 and a hand touching the ankle at frame 17. No Bria, no retry, bridge 3 untouched. Docs, art and board only: full game test skipped under the 11-28 rule.
+
 ## board-stdnext (2026-12-11): Bria v3 is the matting default for standard sets, $0.00 spent
 
 Card c-stdanim2. Tom (10:27). tools/polish/spend.py has the v3 price ($0.05 a second); the standard brief now quotes cut-outs at $1.29 a set (was $3.61 on v1). No session works on a next standard set; no stale Cozy card was open.
