@@ -27185,8 +27185,8 @@
    "col": "up",
    "theme": "Battle Animations",
    "ask": "animations",
-   "title": "Look at the four Sticker-Book Bomb bridge clips (raw, not matted)",
-   "next": "Open the four clips in art/raw/clips on main: scb-bridge1-stand-A-t1.mp4 (standing to open book), scb-bridge2-A-B-t1.mp4 (book thrust out), scb-bridge3-B-C-t1.mp4 (book snaps shut to chest), scb-bridge4-C-stand-t1.mp4 (book behind her back to standing). Claude sent them in chat with a contact sheet each. Look at: does the book ever pop in, drop in or double, do her hands do what the name says, does she end on the right picture. Tap All good to have Claude quote the Bria matte for the four clips (nothing is spent before you OK the quote), or Something is wrong and say which bridge and what you saw.",
+   "title": "Look at the four Sticker-Book Bomb bridge clips",
+   "next": "Open the four clips in art/raw/clips on main: scb-bridge1-stand-A-t1.mp4 (standing to open book), scb-bridge2-A-B-t1.mp4 (book thrust out), scb-bridge3-B-C-t1.mp4 (book snaps shut to chest), scb-bridge4-C-stand-t1.mp4 (book behind her back to standing). Claude sent them in chat with a contact sheet each. Look at: does the book ever pop in, drop in or double, do her hands do what the name says, does she end on the right picture. Tap All good to have Claude's card c-scbkf3 quote the Bria matte for the four clips (nothing is spent before you OK the quote), or Something is wrong and say which bridge and what you saw.",
    "blocks": [
     "c-scbkf3"
    ],
