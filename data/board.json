@@ -33592,7 +33592,7 @@
    "title": "Rose Lamby Bop (lbp): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-rose-1",
    "tag": "lbpfinish1",
    "created": "2026-12-11",
@@ -33616,8 +33616,13 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as lbpfinish1: slide approach (approachSec 0.3, returnSec 0.5) replaces the fixed 200 px stepout, bop parts at target, unused holda clip purged, lbp_test.py L6 added, recorded round 4 at 951x648, smoke clean. Spend $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lbpfinish1: Lamby Bop's Rose now glides to the targeted monster's edge and ground line, so Lamby touches it in the big fish and the trio, waiting on Tom's final sign-off"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-assemblyfix1",
@@ -37755,8 +37760,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "4ce2e4050d5aabe8d2667bc679970dbece8f1c0b",
- "synced_at": "2026-12-11T20:56:28+00:00",
+ "synced": "a1504e4cc3401c7c1da035b1e8f8b7a52e2cb1ca",
+ "synced_at": "2026-12-11T21:01:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
