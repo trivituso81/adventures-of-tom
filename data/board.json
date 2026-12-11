@@ -27788,6 +27788,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48836118356",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -27795,7 +27818,7 @@
    "url": "this conversation",
    "title": "Rose: prep lwh keyframes, quote the bridges",
    "first": "2026-12-10T23:15:09-08:00",
-   "last": "2026-12-11T09:25:36-08:00",
+   "last": "2026-12-11T09:25:58-08:00",
    "tags": [
     "rosekf7"
    ],
@@ -31742,8 +31765,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "6304fb1d277514a01195d8bdc7ece809f6371a47",
- "synced_at": "2026-12-11T17:25:46+00:00",
+ "synced": "76c415cdaf37e2742031d1ccf3085e5f025a83c0",
+ "synced_at": "2026-12-11T17:26:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
