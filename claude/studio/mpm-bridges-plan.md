@@ -88,3 +88,34 @@ What the frames show (Tom's eye decides): both clips still contain the same deto
 | 2b | mid2 to B | new, two clips | Starts out at chest height, then rises beside her cheek 4 to 9, eyes shut, returns. | Waits on Tom. |
 
 Pattern across all four: the model inserts the same lift of the brush to her face with the eyes shut about a third of the way in, whatever the prompt says and whatever the pictures are. It does not look like a prompt problem or a picture problem alone.
+
+## Bria quote for the matte (mpmkf3, 12-11): priced, NOT run, $0.00 spent
+
+Tom (10:18, answer on t-mpmb2split-qa: "Use only the held part"). Locked audit verdicts:
+
+| Bridge | File | Verdict |
+| --- | --- | --- |
+| 1 stand to A | `mpm-bridge1-stand-A-t1.mp4` | PASS (matte) |
+| 3 B to C | `mpm-bridge3-B-C-t1.mp4` | PASS (matte) |
+| 4 C to stand | `mpm-bridge4-C-stand-t1.mp4` | PASS (matte) |
+| 2 t1, 2 t2, 2a, 2b | all four bridge 2 clips | FAILED, retired, never video-matted, no further spend |
+
+Engineering call (Tom): the painting window 2.9 to 5.0 s has no video. Battle 3 draws the four dabs from the matted stills `mpm-mid2` and `mpm-B` (a forward dab between them, game-drawn canvas strokes and sparkles) and lands on `mpm-B` at 5.0 s, where bridge 3 begins. Spend so far on the move: $0.53 (bridges 1 to 4 t1, bridge 2 t2, 2a, 2b).
+
+Prices read from fal (`get_pricing`, 12-11; the estimator does not cover these two endpoints, so list price times exact length):
+
+* `bria/video/background-removal/v3`: $0.05 per second, output webm_vp9, transparent background.
+* `fal-ai/bria/background/remove`: $0.018 per picture.
+
+| Item | Quantity | Price | Subtotal |
+| --- | --- | --- | --- |
+| Video matte bridge 1 (0.917 s, 22 pictures) | 1 | 0.917 s x $0.05 | $0.0459 |
+| Video matte bridge 3 (0.917 s, 22 pictures) | 1 | 0.917 s x $0.05 | $0.0459 |
+| Video matte bridge 4 (1.625 s, 39 pictures) | 1 | 1.625 s x $0.05 | $0.0813 |
+| Still cut-outs: mpm-A, mpm-Aopen, mpm-mid2, mpm-B, mpm-C, mpm-prop-easel, mpm-prop-portrait, mpm-prop-glitterblast | 8 | $0.018 | $0.1440 |
+| gca-idle | 0 | already matted (`art/raw/keyframes/grace-craft-artist/bridges/gca-idle-cut.png`, 720x1280 with transparency) | $0.0000 |
+| **Total** | | | **$0.3169** (about $0.32) |
+
+Worst case if each clip is billed as whole seconds (1 + 1 + 2 s): $0.2000 + $0.1440 = $0.3440. Cap to approve: $0.35. Move total after the matte: $0.53 + $0.32 = about $0.85 (at most $0.88), under the $2 alert. One pass each, no retry; a matte that fails its check is a Tom card, not a second try.
+
+Not bought: any bridge 2 matte, any retry, any image generation (Gemini made every picture). After a Go: matte, bake, wire (banner 1.5 s, easel from 0.3 s, line with the A/Aopen swap 0.8 to 2.8 s, painting 2.9 to 5.0 s from the stills, canvas swap to the portrait at 5.4 s, "Ta-da!" at 5.5 s, glitterblast at 5.8 s, easel gone by 9.0 s), then test and record.

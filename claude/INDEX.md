@@ -1130,7 +1130,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | File | First line | Date |
 |---|---|---|
 | studio/bas-bridges.json | { | 2026-12-11 |
-| studio/bas-keyframes-prep.md | Backup-Lamby Bait & Switch (turn 1) keyframes: prep record (2026-12-11) | 2026-12-11 |
+| studio/bas-keyframes-prep.md | bas keyframes prep (Rose, Prankster Skill 4, Backup-Lamby Bait & Switch, turn 1, 7.0 s) | 2026-12-11 |
 | studio/bas-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bas-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/batch-00-mouthtrack.json | {"brace7": [16.7, "anc", 0, 1], "brace8": [16.7, "anc", 0, 1], "brace9": [16.7, "anc", 0, 1], "brace10": [16.5 | 2026-12-11 |
@@ -1311,7 +1311,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/idle-breath/frames-1-8-16-24.png | �PNG | 2026-12-11 |
 | studio/idle-breath/frames-32-40-48-56.png | �PNG | 2026-12-11 |
 | studio/idle-breath/keyframes-idle-breath-diff.png | �PNG | 2026-12-11 |
+| studio/jhc-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/jhc-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/jhc-bridge3-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-bridges-plan.md | Jazz-Hands Cartwheel: bridge plan and quote (jhckf1, 2026-12-11) | 2026-12-11 |
+| studio/jhc-bridges-t1-zoom-mid.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/jhc-bridges.json | { | 2026-12-11 |
 | studio/jhc-keyframes-prep.md | Jazz-Hands Cartwheel keyframes: prep record (jhckf1, 2026-12-11) | 2026-12-11 |
 | studio/jhc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1327,8 +1331,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/mpm-bridge1-t1-zoom-f5-14.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/mpm-bridge2-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/mpm-bridge2-t2-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
-| studio/mpm-bridge2a-t1-strip.jpg | ���� JFIF      �� C 				 |  |
-| studio/mpm-bridge2b-t1-strip.jpg | ���� JFIF      �� C 				 |  |
+| studio/mpm-bridge2a-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/mpm-bridge2b-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/mpm-bridge3-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/mpm-bridge4-t1-strip.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/mpm-bridge4-t1-zoom-f15-39.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
@@ -1480,8 +1484,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/snb-bridge2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/snb-bridge2-t2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/snb-bridges.json | { | 2026-12-11 |
-| studio/snb-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	moov   lmvhd              �                                          | 2026-12-11 |
-| studio/snb-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	moov   lmvhd              �                                          | 2026-12-11 |
+| studio/snb-fight-big-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	Bmoov   lmvhd              �  P                                       | 2026-12-11 |
+| studio/snb-fight-trio-951x648.mp4 |     ftypisom   isomiso2avc1mp41  	*moov   lmvhd              �  x                                       | 2026-12-11 |
 | studio/snb-keyframes-prep.md | Sneaky Nose Boop keyframes: prep record (2026-12-11) | 2026-12-11 |
 | studio/snb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/spb-bridges-plan.md | Sheet-Pan Bribe bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfspb2); no matte yet. | 2026-12-10 |

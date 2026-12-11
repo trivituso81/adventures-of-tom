@@ -62,6 +62,10 @@ Board only. Card c-stdanim2. Tom's GO (09:23) for the Bria matte of the 15 raw C
 
 Card c-scbkf4. Tom (12-11 09:22, t-scbwatch): All good on scbkf3. Marked the move finished (`finished.build` scbkf3), ledger row locked. It is already on Grace's Craft Artist REEL (the reel lists the Vibe's moves from the kit). No critic was run: the session that built a move never scores it. The Ivy voice take of the line waits for the next voice batch; nothing is spent. Full game test skipped (studio-only rule).
 
+## mpmkf3b (2026-12-11): Portrait Makeover Bria matte priced at $0.3169, nothing run
+
+Card c-mpmkf3. Tom (12-11 10:18, t-mpmb2split-qa): Use only the held part; bridges 1, 3 and 4 passed, all four bridge 2 clips retired, no video matte of them. Read-only quote (fal list prices: video $0.05 a second, stills $0.018): bridges 1, 3, 4 (3.459 s) $0.1731 plus eight stills $0.1440 (gca-idle already matted) = $0.3169, worst case $0.344, cap $0.35. $0.00 spent this run; move total stays $0.53. The painting window is drawn by Battle 3 from the stills. Full game test skipped (docs, board only). Tom's next step is the card t-mpmbria-go.
+
 ## mpmkf3 (2026-12-11): Portrait Makeover: Gemini middle picture prepped, bridge 2 split into two clips and made once each, $0.1472
 
 Card c-mpmkf3. Tom (12-11 10:02, t-mpmb2-look): middle picture approved, bridges 1, 3, 4 stay passed. Prepped `mpm-mid2.png` for free (shift +6, -5 px, piccheck PASS, `tools/polish/mpm_mid_prep.py`). Made bridge 2a (A to mid2) and 2b (mid2 to B) once each with minimax/h3-max/image-to-video (768P, seed 1, 0.92 s, expansion off), $0.0736 each booked, move total $0.53. `art/raw/clips/mpm-bridge2a-A-mid2-t1.mp4`, `mpm-bridge2b-mid2-B-t1.mp4`. Both still show the brush rising beside her cheek with her eyes shut in the middle; Tom's QA decides. No matte, no wiring. Full game test skipped (no file the game loads changed).
