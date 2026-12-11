@@ -23530,6 +23530,27 @@
    "changed": "2026-12-10"
   },
   {
+   "id": "t-gbp-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-rose-1",
+   "title": "Rose's gbp bridges: attach the candy standing picture, GO",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf1"
+   ],
+   "next": "In a new Claude chat in this Project (this unblocks c-rosekf1), attach the candy-outfit standing picture of Rose (the file named studio-rose-candy-idle-grey.png: lavender lollipop t-shirt, rainbow leggings, ponytail, on flat grey, same canvas as gbp-C) and write: GO on gbp bridges, up to $0.30. The plan and prompts are claude/studio/gbp-bridges-plan.md. Fact: the file is not on main and was not in your zip; Rose's other standing picture is a different outfit.",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by rosekf1a: gbp keyframes prepped, 4 bridges quoted $0.2944 (worst case $0.52), nothing spent."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -23551,27 +23572,6 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
-  },
-  {
-   "id": "t-gbp-go",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "setup",
-   "thread": "anim-rose-1",
-   "title": "Rose's gbp bridges: attach the candy standing picture, GO",
-   "created": "2026-12-10",
-   "changed": "2026-12-10",
-   "blocks": [
-    "c-rosekf1"
-   ],
-   "next": "In a new Claude chat in this Project (this unblocks c-rosekf1), attach the candy-outfit standing picture of Rose (the file named studio-rose-candy-idle-grey.png: lavender lollipop t-shirt, rainbow leggings, ponytail, on flat grey, same canvas as gbp-C) and write: GO on gbp bridges, up to $0.30. The plan and prompts are claude/studio/gbp-bridges-plan.md. Fact: the file is not on main and was not in your zip; Rose's other standing picture is a different outfit.",
-   "history": [
-    {
-     "d": "2026-12-10",
-     "t": "Made by rosekf1a: gbp keyframes prepped, 4 bridges quoted $0.2944 (worst case $0.52), nothing spent."
-    }
-   ]
   }
  ],
  "sessions": [
