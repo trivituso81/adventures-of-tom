@@ -32481,7 +32481,7 @@
    "id": "c-gracekftte1",
    "tag": "gracekftte1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -32493,7 +32493,7 @@
     "url": "https://claude.ai (Little Elsewhere project, 2026-12-11)",
     "opening": "\"i approve repo access for: Keyframes and props for Grace Stage Performer Move 6\""
    },
-   "next": "Four raw bridges run ($0.2944 spent) and pushed with frame strips. Waits on t-ttebridge-qa: pass the raw clips to matting, or redo bridge 3. No matting or retry is spent until Tom says so.",
+   "next": "Matting done and normalized: art/raw/clips/tte-bridge{1..4}-norm.mov (720x1280, feet row 1095 on bridges 1, 2 and 4, 1096 on bridge 3). Still to do: wire Grace Stage Performer Move 6 (tte, Capstone) in Battle 3 with the timings in claude/studio/grace-keyframe-brief.md, tests, Battle Lab check, 951x648 recording, critic check, Tom sign-off card.",
    "prompt": {
     "what": "Runs Grace's Triple-Threat Encore Finale (tte, Capstone) four bridge clips on fal.ai after Tom's GO, one pass each, then checks the frames.",
     "before": [
@@ -32527,10 +32527,12 @@
     {
      "d": "2026-12-11",
      "t": "Keyframes rescaled by the fixed factors (tte-A 0.9869, tte-C 0.9599, tte-B unscaled), piccheck PASS on all four. Four bridges run once each on minimax/h3-max/image-to-video, $0.2944 spent. Strips in claude/studio/tte-bridge-strips/. Bridge 3 drifts; QA card t-ttebridge-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Matting ran on Tom GO (12-11 12:17): four Bria v3 runs, $0.184 list. Mattes checked and normalized. Wiring into Battle 3 not started in this session; card moved to Up next."
     }
-   ],
-   "after": "t-ttebridge-qa",
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "t-ttealign",
@@ -33002,7 +33004,7 @@
    "title": "Triple-Threat raw bridges: pass to matting?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Card c-gracekftte1 has four raw bridge clips with frame strips (claude/studio/tte-bridge-strips/). Bridges 1, 2 and 4 read as planned. Bridge 3 (B to C) drifts: the arms move around and the curtsy does not settle on the tte-C pose. Tap one answer. Nothing else is spent until you say so.",
    "choices": [
@@ -33024,8 +33026,13 @@
     {
      "d": "2026-12-11",
      "t": "Made by c-gracekftte1 after the four bridges ran ($0.2944 spent)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 12:17, in chat): PASS on the Bridge 3 retry and GO on Bria v3 matting for all four bridges, $0.184 cap. Matting ran once each ($0.184 list); mattes checked on magenta, no halos or lost slippers or hair. Normalized to 720x1280 anchor space (art/raw/clips/tte-bridge{1..4}-norm.mov)."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-gspbridge-qa",
