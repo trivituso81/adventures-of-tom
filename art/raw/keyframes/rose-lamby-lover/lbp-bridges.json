@@ -7,7 +7,7 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RUN 12-11 (rosekf17), one pass each, both delivered. Waits on Tom's visual QA (t-lbp-bridges-qa). Notes: claude/studio/lbp-bridges-run1.md",
+ "status": "RUN 12-11 (rosekf17), one pass each, both delivered and passed by Tom. Matted, baked and wired 12-11 (rosekf20, notes claude/studio/lbp-bake-notes.md); waits on Tom's watch (t-lbpwatch).",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",

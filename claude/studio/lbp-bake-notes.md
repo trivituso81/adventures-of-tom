@@ -1,0 +1,62 @@
+# Lamby Bop (lbp): matte, bake, wire run (rosekf20, card c-rosekf20, 2026-12-11)
+
+Tom's GO (12:08): matte all six requests once each, cap $0.18, ledger id pocket_pretzel_and_pat, replace the old Lamby Bop build and purge it, line unbaked, stop for his watch.
+
+## Spend (claude/studio/fal-spend.json, move pocket_pretzel_and_pat)
+
+| Request | What | USD |
+|---|---|---|
+| 01a266b9-981a-76e2-828b-df89ac722b48 | Bria video matte, Bridge 1 trimmed to 19 pictures (0.792 s, at $0.05 a second) | 0.0396 |
+| 01a266b9-981a-7d53-a040-047a8b8247e0 | Bria video matte, Bridge 2 trimmed to 18 pictures (0.75 s) | 0.0375 |
+| 01a266b9-9818-7942-a490-30836d155b59 | Bria still, lbp-A | 0.018 |
+| 01a266b9-9818-7463-805f-decbf74e3f8d | Bria still, lbp-Aopen | 0.018 |
+| 01a266b9-9819-7b41-95d7-88f4326a128b | Bria still, lbp-B | 0.018 |
+| 01a266b9-9819-7be3-a035-98e150ca5933 | Bria still, heart | 0.018 |
+| Matte total | all six succeeded on the first read, no retry | 0.1491 |
+
+The earlier two bridges ($0.1472, rosekf17) bring the move to $0.2963 (the ledger rounds each row to cents and shows $0.30). Under the $2 alert. fal has no cost estimate for Bria, so every figure is the list rate times my own lengths.
+
+## The free trim
+
+Both raw clips end with a long still tail, so each was cut to the pictures it needs and the cut files were matted instead of the whole clips (which is why the matte cost less than a whole-clip quote). Bridge 1 keeps pictures 1 to 19 (it is still from picture 18), Bridge 2 keeps 1 to 18 (still from 16). Re-encoded at crf 10; first and last picture differ from the raw clips by under 0.4 of a mean pixel value. The whole raw clips stay on file. Tom's f3 handoff in Bridge 2 is untouched.
+
+## What the matte gave
+
+Both mattes are 768x1344, 24 fps, 19 and 18 pictures. Holes inside the figure were filled by studio_matte (B1 0 pixels, B2 222). One connected piece per picture except Bridge 2 pictures 8 and 16, which keep a stray piece of 2 and 8 pixels (not visible). The four stills are 720x1280 cut-outs; lbp-Aopen takes lbp-A's outline (they differ by 23 pixels), so the mouth swap cannot shift her. Joins by outline overlap: Bridge 1 end to held A 0.990, held A to Bridge 2 start 0.990, Bridge 2 end to held B 0.987.
+
+## Wired move
+
+data/moves/move-pocket-pretzel-and-pat.json (id move:pocket_pretzel_and_pat, rev 7), written by tools/polish/lbp_wire.py. The whole old build is replaced (the one-part clip rose_lamby_bop, the body clip rose_pretzel, the code-drawn heart and the run in). Rose stays home; the game slides her. Seven parts, 4.0 s, every bridge within 0.25 to 4x:
+
+| At | What |
+|---|---|
+| 0.0 to 0.5 | Bridge 1 forward at 1.58x: Lamby comes round to her belly (A) |
+| 0.5 to 1.8 | A held, A and A open swapped for the line from 0.6 s for 0.8 s, ending closed (synth speech; no voice baked) |
+| 1.5 to 1.8 | the game slides Rose out toward the monsters (stepout 200 px) |
+| 1.8 to 2.1 | Bridge 2 forward at 2.5x: the lean, the lunge, Lamby swung out (B) |
+| 2.1 | the bop: bonk sound, 70 ms freeze, small shake, the monster squashes; the damage (Clobber, light) |
+| 2.1 to 2.7 | B held |
+| 2.25 to 2.95 | the heart (Tom's picture, drawn by the game) flies from the monster in a high arc over everyone to the most hurt family member |
+| 2.4 | PAT PAT in storybook lettering, 30 px above the usual spot |
+| 2.7 to 3.0 | Bridge 2 backward at 2.5x |
+| 2.95 and 3.0 | heal sound; pink glow on the member 3.0 to 4.0 (the 5 percent heal) |
+| 3.0 to 3.5 | A held; Rose slides home 3.1 to 3.5 |
+| 3.5 to 4.0 | Bridge 1 backward at 1.58x |
+
+## Purged in the same push
+
+Old clip data data/clips/rose_lamby_bop.js and its picture art/clips/rose_lamby_bop.webp, the raw video art/raw/clips/own-rose-lamby-bop-t1.mp4, its script tag in index.html, the Wan job rose-pretzel in tools/art-library/wangen-jobs.json, its prompt tools/art-library/prompts/wan-rose-pretzel-v2.txt, and the Battle Guide's entry (rebuilt with node tools/guidegen/build_map.js). Kept on purpose: data/video-history.json and art/video-history/rose-pretzel-*.webp are the record of the paid tries made on that old job.
+
+## Frames looked at (3 rounds; 951x648, the big fish alone and the trio)
+
+Round 1: Rose slid 110 px, stopped well short of the monster, and PAT PAT covered Grace's and Tom's faces. Round 2: slide 225 px and PAT PAT 30 px higher; the schema allows at most 200 px out of the line, so round 3 (the one sent) is the slide at 200 and PAT PAT higher. Rose now reaches the front of the big fish; in the trio she stops about 80 px short of the front Mudling (the slide is one fixed distance for every monster). The damage shows 11 on the fish and 12 on a Mudling; the heart lands on Grace in both. Two recording attempts failed the real time check from machine load (frames lost), not from the move; the sent films passed.
+
+## For Tom's eye (measurements flag, his eye decides)
+
+- Eyes closed on 8 pictures of Bridge 1 (about 0.21 s on screen) and 3 or 4 of Bridge 2 (about 0.07 s).
+- In B the lamb swings low, near her hip. It lands at the monster's front edge on the big fish, but not on a monster whose body is further away.
+- The monster squashes and flashes at 2.1 s; the first picture of the fish's reaction is the white flash.
+- PAT PAT sits in the sky above the lake, clear of the faces; the heart arrives on the most hurt member (Grace in the recordings).
+- The slide out is a fixed 200 px; it does not aim at the monster.
+
+Tests: python3 -I tools/movebench/lbp_test.py passes (L1 to L5); fil_test.py, purge_test.py and build_map.js --check still pass.

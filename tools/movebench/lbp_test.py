@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""movebench/lbp_test.py (rosekf20, card c-rosekf20): Rose's Lamby Bop (Lamby Lover Basic, 4.0 s, id move:pocket_pretzel_and_pat) as a studio assembly on Tom's keyframe bridges
+(tools/clip-bake/lbp_bake.py, tools/polish/lbp_wire.py). The old one-part build (clip rose_lamby_bop, body clip rose_pretzel) is gone.
+  L1 the seven parts in order with their clips; budgets add to 4.0 s; every bridge within 0.25 to 4x and 8 pictures a second; each part lasts its plan; the schema passes
+  L2 the engine's own play (B3BENCH.golden): one hit at 2.1 s, the squash, the heart from the monster to the most hurt member, PAT PAT, the heal sound, the pink glow, the slide out and home, the line said at 0.6 s; no fault
+  L3 the five clips and the heart picture are loaded in the game
+  L4 the line is Rose's in data/lines.js and played by the say step; no voice is baked for it
+  L5 index.html loads the five clips and the heart script; the old clip and Wan job are gone
+Usage (repo root): python3 -I tools/movebench/lbp_test.py. Prints FAILS: [] when all pass."""
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import golden, schema
+from playwright.sync_api import sync_playwright
+fails = []
+def check(m, c, extra=''):
+    print(('ok   ' if c else 'FAIL ') + m + ('' if c else '  ' + str(extra)[:400]), flush=True)
+    if not c: fails.append(m)
+ID = 'move:pocket_pretzel_and_pat'; TICK = .017
+CLIPS = ('in', 'bop', 'helda', 'holda', 'heldb')
+spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-pocket-pretzel-and-pat.json'), encoding='utf-8'))
+A = spec['live']['assembly']; parts = A['parts']; T = A['timing']
+check('L1 the parts in order', [p['id'] for p in parts] == ['in', 'talk', 'bop', 'heldb', 'back', 'holda', 'out'], [p['id'] for p in parts])
+check('L1 each part plays its clip', [p['clip'] for p in parts] == ['rose_lbp_in', 'rose_lbp_helda', 'rose_lbp_bop', 'rose_lbp_heldb', 'rose_lbp_bop', 'rose_lbp_holda', 'rose_lbp_in'], [p['clip'] for p in parts])
+check('L1 Rose stays home (the game slides her)', T.get('approach') == 'stay', T)
+check('L1 the old body clip is gone', 'body' not in spec['live'], list(spec['live']))
+check('L1 the budgets add to 4.0 s', abs(sum(p['budget'] for p in parts) - 4.0) <= .001, sum(p['budget'] for p in parts))
+E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
+check('L1 the assembly passes the move file schema', not E, E)
+with sync_playwright() as pw:
+    srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
+    g = pg.evaluate('(id)=>B3BENCH.golden(id)', ID)
+    JS = """(id)=>{ const R=msStageRow0(id).alt,out=[];
+        for(const p of R.parts){ const base=BCLIPS[p.clip]; let V;
+          if(p.lipsync) V=b3cLip(base,p.lipsync,null); else { const cv=b3cCut(base,p.cut||null),rv=p.reverse?b3cRev(cv):cv; V=b3cSpeed(rv,p.speed); }
+          out.push({id:p.id,dur:V.dur/1000,pad:typeof p.pad==='number'?p.pad:.12,n:V.n,pps:V.n/(V.dur/1000)}); }
+        return {parts:out}; }"""
+    P = pg.evaluate(JS, ID)
+    ok_clips = pg.evaluate("(k)=>k.every(x=>!!BCLIPS['rose_lbp_'+x])", list(CLIPS))
+    held = pg.evaluate("()=>({a:BCLIPS['rose_lbp_helda'].n,b:BCLIPS['rose_lbp_holda'].n,c:BCLIPS['rose_lbp_heldb'].n})")
+    heart = pg.evaluate("()=>typeof b3gHaveStage==='function'?b3gHaveStage('rose/lambybop-heart'):true")
+    br.close(); srv.shutdown()
+t = sum(p['dur'] + p['pad'] for p in P['parts'])
+print('parts total %.3f s' % t)
+check('L1 the parts add to 4.0 s on screen (is %.3f)' % t, abs(t - 4.0) <= .1, t)
+for p in parts:
+    pp = [q for q in P['parts'] if q['id'] == p['id']][0]
+    if 'lipsync' in p or p['clip'] in ('rose_lbp_holda', 'rose_lbp_heldb'): continue
+    check('L1 %s at %.2fx, within 0.25 to 4, shows %.0f pictures a second' % (p['id'], p['speed'], pp['pps']), .25 <= p['speed'] <= 4.0 and pp['pps'] >= 8, (p['speed'], pp['pps']))
+    check('L1 %s lasts its planned %.2f s (is %.3f)' % (p['id'], p['budget'], pp['dur'] + pp['pad']), abs((pp['dur'] + pp['pad']) - p['budget']) <= .06, pp)
+check('L3 the five clips are loaded; the mouth clip is two pictures, the held ones two copies', ok_clips and held == {'a': 2, 'b': 2, 'c': 2}, held)
+check('L3 the heart picture is loaded', bool(heart), heart)
+hits = sorted(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'); print('hits', hits)
+check('L2 the hit lands at 2.1 s', len(hits) >= 1 and len(set(hits)) == 1 and abs(hits[0] - 2.1) <= .1, hits)
+SS = [(s['do'], s.get('sfx'), round(s['t'] - TICK, 2)) for s in g['stage']]; print(SS)
+near = lambda do, at, sfx=None: any(d == do and (sfx is None or sf == sfx) and abs(b - at) <= .1 for d, sf, b in SS)
+check('L2 Rose slides out at 1.5 s and home at 3.1 s', near('stepout', 1.5) and near('stepout', 3.1), SS)
+check('L2 at 2.1 s: bonk, freeze, shake, squash', near('sfx', 2.1, 'bonk') and all(near(x, 2.1) for x in ('freeze', 'shake', 'foe')), SS)
+check('L2 the heart flies at 2.25 s and PAT PAT shows at 2.4 s', near('fly', 2.25) and near('words', 2.4), SS)
+check('L2 the heal sound at 2.95 s and the pink glow at 3.0 s', near('sfx', 2.95, 'heal') and near('glow', 3.0), SS)
+check('L2 the line is said at 0.6 s', near('say', 0.6), SS)
+check('L2 no fault in the play', not g.get('faults'), g.get('faults'))
+lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
+check('L4 the line is in data/lines.js word for word', 'Lamby bop!' in lines and 'lamby_bop' in lines, '')
+check('L4 the say step plays it', any(s.get('do') == 'say' and s.get('kind') == 'lamby_bop' for s in A['stage']['steps']))
+check('L4 no voice clip is baked for the line (it stays unbaked)', not os.path.exists(os.path.join(ROOT, 'data', 'voice', 'lamby_bop.js')))
+idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+check('L5 index.html loads the five clips and the heart script', all(('data/clips/rose_lbp_%s.js' % k) in idx for k in CLIPS) and 'data/stage/rose-lambybop-heart.js' in idx)
+check('L5 the old clip, its picture and its Wan job are gone', 'rose_lamby_bop' not in idx and not os.path.exists(os.path.join(ROOT, 'data', 'clips', 'rose_lamby_bop.js')) and not os.path.exists(os.path.join(ROOT, 'art', 'clips', 'rose_lamby_bop.webp')) and 'rose-pretzel' not in open(os.path.join(ROOT, 'tools', 'art-library', 'wangen-jobs.json'), encoding='utf-8').read())
+print('FAILS:', fails); sys.exit(1 if fails else 0)

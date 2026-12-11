@@ -3729,6 +3729,54 @@
    "what": "matte srb3 trim 13-38 (1.083 s)",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T20:09Z",
+   "move": "pocket_pretzel_and_pat",
+   "usd": 0.04,
+   "what": "Bria video matte, bridge 1 trimmed to 19 pictures 0.792 s (req 01a266b9-981a-76e2-828b-df89ac722b48)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:09Z",
+   "move": "pocket_pretzel_and_pat",
+   "usd": 0.04,
+   "what": "Bria video matte, bridge 2 trimmed to 18 pictures 0.75 s (req 01a266b9-981a-7d53-a040-047a8b8247e0)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:09Z",
+   "move": "pocket_pretzel_and_pat",
+   "usd": 0.02,
+   "what": "Bria still cut-out lbp-A (req 01a266b9-9818-7942-a490-30836d155b59)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:09Z",
+   "move": "pocket_pretzel_and_pat",
+   "usd": 0.02,
+   "what": "Bria still cut-out lbp-Aopen (req 01a266b9-9818-7463-805f-decbf74e3f8d)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:09Z",
+   "move": "pocket_pretzel_and_pat",
+   "usd": 0.02,
+   "what": "Bria still cut-out lbp-B (req 01a266b9-9819-7b41-95d7-88f4326a128b)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T20:09Z",
+   "move": "pocket_pretzel_and_pat",
+   "usd": 0.02,
+   "what": "Bria still cut-out lbp-heart (req 01a266b9-9819-7be3-a035-98e150ca5933)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }

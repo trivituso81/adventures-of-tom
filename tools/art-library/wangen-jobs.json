@@ -1733,47 +1733,6 @@
    "seed": 81
   }
  },
- "rose-pretzel": {
-  "rev": 2,
-  "kind": "video",
-  "endpoint": "alibaba/wan-3.0/image-to-video",
-  "est_per_s": {
-   "480p": 0.05,
-   "720p": 0.1,
-   "1080p": 0.15
-  },
-  "prompt_file": "tools/art-library/prompts/wan-rose-pretzel-v2.txt",
-  "frame": "art/clips/start/rose-hero.png",
-  "fit": "720x1280",
-  "frame_fields": [
-   "start_image_url",
-   "end_image_url"
-  ],
-  "input": {
-   "resolution": "720p",
-   "aspect_ratio": "9:16",
-   "duration": 5,
-   "audio": false,
-   "enable_prompt_expansion": true,
-   "seed": 81
-  },
-  "pad": 0.8,
-  "why": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high. rev 2 (wanstop r1): both tries moved her feet (up to 1.7 percent) and put her on the left edge, from the sentence she darts one quick step forward; the one change is that sentence (now she leans forward from the waist with her feet planted); the bonk, the pretzel pat, pad, seed, frame and model are kept.",
-  "bake": {
-   "id": "rose-pretzel",
-   "owner": "rose",
-   "kind": "strike",
-   "fps": 24,
-   "step": 4,
-   "speed": 2,
-   "fig_rows": 83
-  },
-  "wire": {
-   "stage": {
-    "move": "pocket_pretzel_and_pat"
-   }
-  }
- },
  "rose-boomerang": {
   "rev": 2,
   "kind": "video",
