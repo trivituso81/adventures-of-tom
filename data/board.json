@@ -20841,10 +20841,14 @@
     {
      "d": "2026-12-10",
      "t": "gracekf1w: bbu prepped free (no shift needed, feet row 1095 on both poses; mouth-and-jaw composite 3,807 px, rest byte-identical; piccheck PASS), three bridges planned at $0.0736, $0.0736 and $0.112 = $0.2592, worst case $0.4272. Nothing spent."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf1w: Grace's Mystery Blind-Box Unbox keyframes prepped and three bridges priced, nothing spent"
     }
    ],
    "chat": {
-    "url": "",
+    "url": "n/a",
     "opening": "\"Keyframes for bbp attached (Grace, Squishy Collector, Move 1: Bao-Bun Squishy Pop\""
    },
    "after": "t-cspmatte-go"
@@ -23109,6 +23113,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "n/a",
+   "title": "Grace: prep her keyframes, quote and make the bridges",
+   "first": "2026-12-10T20:54:51-08:00",
+   "last": "2026-12-10T20:55:27-08:00",
+   "tags": [
+    "gracekf1w"
+   ],
+   "cards": [
+    "c-gracekf1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/cse_01RXeukG3PeuC7iaE4TUwSYQ",
    "title": "Pick-Me-Up: animatic and staging for the pilot",
@@ -27130,8 +27146,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "b5c457de1087af2b0863ec2ab4af41572e7cacb8",
- "synced_at": "2026-12-11T04:54:15+00:00",
+ "synced": "4b9c4bfbd65c8c1e7dc6b3f5ea0a998d2890adab",
+ "synced_at": "2026-12-11T04:55:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
