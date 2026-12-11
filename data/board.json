@@ -25545,6 +25545,25 @@
    "fyi": true
   },
   {
+   "id": "t-lwh-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Watch Rose's Lollipop Whack in a real fight",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Costs nothing. Open lwh-solo-test-r1-big.mp4 (one big monster) and lwh-solo-test-r1-trio.mp4 (three small ones) from the chat attachments or art/raw/clips/ on the repo, 951 x 648 real time, 4.15 s. What to look for: she pulls the lollipop out, licks it, runs in, whacks twice (hits at 1.9 s and 2.7 s on the move clock), says Lollipop WHACK! on the second and runs home. My flags: during the two runs she shows in her pink hoodie (the game's run video has no candy outfit, the move's own clips are in the candy outfit); the bursts are small. Press All good, or Something is wrong with your words. Not a block: nothing waits on this.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by rosekf4c: Lollipop Whack matted, baked, wired and recorded."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -25566,25 +25585,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-lwh-watch",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "fyi": true,
-   "title": "Watch Rose's Lollipop Whack in a real fight",
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "next": "Costs nothing. Open lwh-solo-test-r1-big.mp4 (one big monster) and lwh-solo-test-r1-trio.mp4 (three small ones) from the chat attachments or art/raw/clips/ on the repo, 951 x 648 real time, 4.15 s. What to look for: she pulls the lollipop out, licks it, runs in, whacks twice (hits at 1.9 s and 2.7 s on the move clock), says Lollipop WHACK! on the second and runs home. My flags: during the two runs she shows in her pink hoodie (the game's run video has no candy outfit, the move's own clips are in the candy outfit); the bursts are small. Press All good, or Something is wrong with your words. Not a block: nothing waits on this.",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Made by rosekf4c: Lollipop Whack matted, baked, wired and recorded."
-    }
-   ]
   }
  ],
  "sessions": [
