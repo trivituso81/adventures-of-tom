@@ -444,6 +444,8 @@ Props: **bhe-prop-hill** (a steep sunny residential street in Echo Park, Los Ang
 
 ## Pizza King
 
+**DO NOT PAINT THIS SECTION (2026-12-11).** Pizza King is being replaced by a skill games Vibe (card c-tnbgames1, proposal claude/tnb-skill-games-proposal.md). Skip fcs, ygf, pwc, ccp, bpt and cot. Ceramicist and Longboarder are not affected.
+
 TNB and pizza: the cold slice from the fridge at 2 AM, the New York fold, the pizza wheel, the Chicago cheese pull, the brick-oven peel, and a fancy pie served with Michelin manners. The only Vibe with food. Every move is about the pizza itself. Six moves, 24 keyframes, 13 prop pictures.
 
 ### Fridge-Light Cold Slice (fcs), Basic, 4.0 s

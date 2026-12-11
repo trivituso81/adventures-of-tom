@@ -9988,6 +9988,10 @@
     {
      "d": "2026-12-10",
      "t": "Stuck twice: The rescue started 2:03 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-bobby-kit)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "tnbgames1: TNB's proposed third Vibe, Frisbee Golfer, has one golf move with a club, Fore! (claude/tnb-skill-games-proposal.md). Bobby's Weekend Golfer should not reuse that move or a frisbee."
     }
    ],
    "prompt": {
@@ -22660,15 +22664,19 @@
    "thread": "anim-tnb-1",
    "title": "Make TNB's keyframes, one move at a time",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [
     "c-tnbkf1"
    ],
-   "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/tnb-keyframe-brief.md (the file TNB keyframe brief.md), attaching TNB's anchor art/raw/stage/studio-tnb-idle-grey.png. Zip that move's approved pictures and attach the zip in a Claude chat with the words Keyframes for wtl attached (use that move's code). Start with Wheel-Thrown Lump (wtl), the Basic of Ceramicist, the Vibe he has when he joins in chapter 2. That starts c-tnbkf1.",
+   "next": "In Gemini, make one move's keyframes and props from the brief claude/studio/tnb-keyframe-brief.md (the file TNB keyframe brief.md), attaching TNB's anchor art/raw/stage/studio-tnb-idle-grey.png. Zip that move's approved pictures and attach the zip in a Claude chat with the words Keyframes for wtl attached (use that move's code). Start with Wheel-Thrown Lump (wtl), the Basic of Ceramicist, the Vibe he has when he joins in chapter 2. That starts c-tnbkf1. Skip the six Pizza King moves (fcs, ygf, pwc, ccp, bpt, cot): Pizza King is being replaced by a skill games Vibe (card c-tnbgames1) and their section of the brief is marked do not paint.",
    "history": [
     {
      "d": "2026-12-10",
      "t": "Made by tnbbrief1: the brief and the anchor are on main. All 18 moves are briefed (none kept): Ceramicist wtl, bss, ctb, sss, tak, scp; Longboarder lpc, ebt, mth, cks, wtr, bhe; Pizza King fcs, ygf, pwc, ccp, bpt, cot."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "tnbgames1: Tom (12-11 09:21) is replacing TNB's pizza Vibe with a skill games Vibe, so the six Pizza King moves are not to be painted. Ceramicist and Longboarder are unchanged."
     }
    ]
   },
@@ -27874,7 +27882,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Design session running: read TNB's three Vibes in spec v12.1 and the live kit, write the proposal for the third Vibe (frisbee golf first, golf, cribbage) and any change the other two need. Nothing is built in game code until Tom says go.",
+   "next": "Proposal written, nothing built: claude/tnb-skill-games-proposal.md. The third Vibe becomes Frisbee Golfer (Striker): frisbee golf in 4 of 6 moves, one golf move (Fore!), one cribbage move (Fifteen-Two), a cribbage board counter (Pegs) as the Trait, and the Capstone Round with Jojo. Ceramicist and Longboarder keep every rule and number. Waits for Tom's go or notes on t-tnbgames-go; the build is c-tnbgames2.",
    "chat": {
     "url": "",
     "opening": "\"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets. pottery and long board should remain but the third vibe pizza should be replaced with something skill games related\""
@@ -27883,9 +27891,13 @@
     {
      "d": "2026-12-11",
      "t": "New card from Tom's request (12-11 09:21): \"pottery and long board should remain but the third vibe pizza should be replaced with something skill games related - mainly frisbee golf, but also regular gold, and also highlight cribbage. the archetype can shift from one move set to another if you feel that his skill games vibe doesnt transpose cleanly from the pizza vibe\". Started by this session; no session link in context, so the chat url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as tnbgames1 (docs and board only, no game file). Calls made: the Striker Lean stays on the third Vibe; Pizza King's debuff job does not carry over (the new job is line up, keep score, finish); flavors Clobber and Racket; numbers at or below Pizza King's because Racket and Clobber are the most common Pet Peeves in chapters 12 to 20 (17 and 16 of 28 entries); Vibe id tnb_scream kept. The six Pizza King moves in TNB's keyframe brief are marked do not paint."
     }
    ],
-   "after": "nothing for Tom: end",
+   "after": "t-tnbgames-go",
    "prompt": {
     "what": "Designs TNB's third Vibe as a skill games Vibe (frisbee golf first, golf, cribbage) in place of Pizza King, and says what his other two Vibes need. Design only: no game code.",
     "before": [
@@ -27939,6 +27951,60 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-tnbgames-go",
+   "title": "TNB's new third Vibe, Frisbee Golfer: go or notes?",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "rules-vibes",
+   "next": "Read the Frisbee Golfer proposal in the chat that starts \"i need your help reconfiguring and rebalancing as necessary TNB's vibe sets\" (the same text is the repo file claude/tnb-skill-games-proposal.md). It replaces Pizza King with six moves: Chain-Rattle Putt, Frisbee Tee-Off, Fifteen-Two, Fore!, Frisbee Roller and Round with Jojo. Pottery and longboard do not change. Tap Go to have it built as written, or Change it and write your notes move by move. Your answer starts card c-tnbgames2 (the build).",
+   "choices": [
+    "Go: build Frisbee Golfer as written (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude replaces Pizza King with Frisbee Golfer in the game and the spec. Nothing is spent; animations come later on their own cards.",
+    "Nothing is built. Claude changes the proposal from your note and shows it to you again."
+   ],
+   "blocks": [
+    "c-tnbgames2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by tnbgames1."
+    }
+   ]
+  },
+  {
+   "id": "c-tnbgames2",
+   "tag": "tnbgames2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle System",
+   "night": false,
+   "thread": "rules-vibes",
+   "title": "TNB: build Frisbee Golfer in place of Pizza King",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's answer on t-tnbgames-go. On Go: replace Pizza King with Frisbee Golfer in the kit, the rules, the spec and the Battle Guide, exactly as claude/tnb-skill-games-proposal.md says. On Change it: apply his note to the proposal first and show him.",
+   "prompt": {
+    "what": "Replaces TNB's Pizza King with the approved Frisbee Golfer Vibe in the game's rules, the kit, the locked spec and the Battle Guide. No animation, no voice, nothing paid.",
+    "before": [
+     "Answer card t-tnbgames-go first (Go, or Change it with your notes).",
+     "Open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5, set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is written, but the new rule pieces across the engine files are not)",
+    "effort": "high (a stage of a written spec across several files; no save format changes because the ids stay)",
+    "text": "Read CLAUDE.md (Designing a move, Battle animations are out of scope for the battle system, Purge replaced files completely, No unused voice), claude/handoff-rules.md, cards c-tnbgames2 and t-tnbgames-go in data/board.json, claude/tnb-skill-games-proposal.md, docs/BATTLE3.md and docs/handoff/v12kitsc.md. Your first push is the commit board: start c-tnbgames2. Tom's answer and note are on t-tnbgames-go: if he chose Change it, apply his note to the proposal, show him the changed rows in chat and stop for his go. On Go, build TNB's third Vibe as Frisbee Golfer exactly as sections 2 and 5 of the proposal say. Keep the Vibe id tnb_scream. Rewrite the Pizza King block of data/b3-kit-tnb.js and its rows in data/b3-forks.js, data/b3-overpep.js, data/b3-status.js, data/move-specs.js, data/moves/ and the Battle Guide lists and pictures. Add the counter pegs, the statuses lined_up and heads_up and the Muggins listener. Delete Greased, Strung Up, Eight Even Slices and every rule only they used, then grep for zero references. In claude/battle-spec-v12.1.md replace Vibe 3 of section 4.5 and the Pizza King rows of sections 1.2, 2.4, 2.6, 5.2a and 7. Update the tools/b3-check files and tests that name the old moves. Replace the six Pizza King entries of claude/studio/tnb-keyframe-brief.md with six Frisbee Golfer entries and change the TNB rows of the ledger in claude/animation-studio.md. Add an Art Library entry for the Frisbee Golfer Vibe icon with a Tom pictures card. Add one dated line to claude/canon-addendum.md in the repo and in the Project. Kit rows keep line:null. Do not touch Ceramicist, Longboarder, any animation, or the old battle's round_with_jojo. Run node tools/b3-sim.js check, the python3 tools/b3_test.py stages that cover TNB, node tools/guidegen/build_map.js --check, python3 tools/battle_guide_test.py and python3 tools/smoke.py, look at TNB's Vibes page and one Battle Lab fight with Frisbee Golfer as Main, then python3 tools/ship.py tnbgames2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

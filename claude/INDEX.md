@@ -902,6 +902,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | status.md | Status (The Adventures of Tom, first town Long Island; formerly Little Elsewhere) | 2026-12-11 |
 | test-waivers-11-12.md | Test waivers (Tom, 2026-11-12 19:58) | 2026-11-12 |
 | tnb-custom-art-needed.md | TNB moves: custom art status (updated 2026-10-31, night 18) | 2026-10-31 |
+| tnb-skill-games-proposal.md | TNB's third Vibe: Frisbee Golfer in place of Pizza King (proposal, 2026-12-11) | 2026-12-11 |
 | tnb-tone-review.md | Tom and TNB tone review (26 Oct 2026) | 2026-12-11 |
 | tone-audition-pick.md | Tone audition: Tom's pick (2026-11-12 23:07) | 2026-11-12 |
 | tone-audition.md | Tone audition (step 2 of claude/dialogue-overhaul-brief.md, 2026-11-12 23:00) | 2026-11-12 |
@@ -1436,6 +1437,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
 | studio/rose-keyframe-brief-silly.md | Rose, Silly outfit: anchor and notes for the Silly moves | 2026-12-11 |
 | studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-11 |
+| studio/rst-bridges.json | { | 2026-12-11 |
+| studio/rst-keyframes-prep.md | Rubber-Snake Toss keyframes: prep record (2026-12-11) | 2026-12-11 |
+| studio/rst-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/scb-bridges-plan.md | Sticker-Book Collage Bomb: bridge plan and quote (scbkf1, 2026-12-11) | 2026-12-11 |
 | studio/scb-bridges.json | { | 2026-12-11 |
 | studio/scb-keyframes-prep.md | Sticker-Book Collage Bomb keyframes: prep record (2026-12-11, corrected by scbkf1b) | 2026-12-11 |
