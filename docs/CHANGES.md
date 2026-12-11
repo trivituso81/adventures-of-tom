@@ -1,3 +1,10 @@
+## 2026-12-11 (8): Art Library bake, stage-tom-caramelshards, stage-tom-sparklerburst (`artbake1951`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-tom-caramelshards: stage object `tom/caramelshards` baked from art/raw/props/stage-tom-caramelshards-v1.png. tom/caramelshards prop pictures 1 box px 374 384 sheet (376, 386) in memory mb 0.58 kb 71
+- stage-tom-sparklerburst: stage object `tom/sparklerburst` baked from art/raw/props/stage-tom-sparklerburst-v1.png. tom/sparklerburst prop pictures 1 box px 318 384 sheet (320, 386) in memory mb 0.49 kb 43
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## tomanswers2 (2026-12-10): the shards and the sparkler starburst are made, baked and live (Caramelized Crust, Sparklers)
 
 Card c-tomanswers1. Tom (20:59): bypass the browser Art Library while svc-art-bake is broken. `stage-tom-caramelshards` and `stage-tom-sparklerburst` made on fal (`fal-ai/nano-banana`, one picture each, about $0.08, rows in `claude/studio/fal-spend.json`), baked with `bake_stage.py` (flatkey), kept in `art/raw/props/` and recorded approved in `data/art-prompts.json`, script tags added in `index.html`. Filmed at 951 x 648 with the real art: the shards burst at the shield's owner, arc to the monster and land; the starburst was small and brief, so it is now `h` 1.5 and holds 1.2 s, and the landing pop holds 0.5 s (budgets 1.4 and 1.4). Beat sheets updated.
