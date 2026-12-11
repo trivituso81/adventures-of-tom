@@ -31392,7 +31392,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "In progress (gspkf1 resumed): prepping the four PNGs with gsp-B x untouched, piccheck, commit, then gsp-bridges.json and the three-bridge quote. Nothing spent.",
+   "next": "gspkf1 shipped: gsp-A, gsp-Aopen, gsp-B, gsp-Bopen prepped free (piccheck PASS on all four, gsp-B x left as drawn per t-gspb-x, mouth-only composites with 0 pixels changed outside the hull), three bridges quoted at $0.2656. Nothing spent. Waits on t-gspbridge-go.",
    "history": [
     {
      "d": "2026-12-11",
@@ -31405,6 +31405,14 @@
     {
      "d": "2026-12-11",
      "t": "Resumed by gspkf1 after Tom's answer on t-gspb-x (keep gsp-B as drawn). Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "gspkf1: prep finished after Tom's option 1. Four PNGs committed to art/raw/keyframes/grace-stage-performer/ (feet row 1095 on all; gsp-B feet x 343.5 as drawn). Aopen onto A: 1,222 px hull, 1,194 changed, 0 outside. Bopen onto B: 1,346 px hull, 1,325 changed, 0 outside. piccheck PASS on all four. Three bridges on minimax/h3-max/image-to-video quoted exact: B1 0.92 s $0.0736, B2 1.0 s $0.08, B3 1.4 s $0.112, total $0.2656 (worst case $0.4336). $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gspkf1: Grace's Good-Scrunchie Pirouette keyframes prepped and three bridges quoted, nothing spent"
     }
    ],
    "chat": {
@@ -31414,14 +31422,13 @@
    "prompt": {
     "what": "Preps Grace's Good-Scrunchie Pirouette (gsp, Stage Performer Skill 4, 7.0 s) keyframes free and writes the three-bridge plan with a fal quote; no spend.",
     "before": [
-     "Answer t-gspb-x (keeping gsp-B as drawn is the recommended answer).",
-     "Attach the zip 520ef495-gsp.zip and studio-grace-performer-idle-grey.jpeg again if this is a new conversation; in the original conversation nothing to attach."
+     "Nothing to do first."
     ],
     "model": "Claude Sonnet 5.5 (row B: scripted prep with checks, the steps are written in srb_prep.py)",
     "effort": "medium (the steps are known)",
-    "text": "Grace's Good-Scrunchie Pirouette (gsp, Stage Performer Skill 4, 7.0 s) keyframes stopped at the 6 px alignment rule: read claude/studio/gsp-keyframes-prep.md first, it has the mapping of the four Gemini files, the anchor transform and the measured offsets. Tom's answer on t-gspb-x decides gsp-B's feet x. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/srb-keyframes-prep.md (the pattern). The four files are in the chat: 520ef495-gsp.zip (iljwegiljwegiljw.jpeg is gsp-A, iljwegiljwegiljw(1).jpeg is gsp-B, v29bl7v29bl7v29b.jpeg is gsp-Aopen, v29bl7v29bl7v29b(1).jpeg is gsp-Bopen) and the attached studio-grace-performer-idle-grey.jpeg. Copy tools/polish/srb_prep.py to tools/polish/gsp_prep.py with a second mouth-only paste for Bopen onto B, apply the anchor transform (scale 0.9869 about the feet row, then +7, +9), keep B's x as drawn if Tom chose that, run piccheck on all four, write claude/studio/gsp-keyframes-prep.md and commit the four PNGs to art/raw/keyframes/grace-stage-performer/. Then write claude/studio/gsp-bridges.json for three bridges on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion disabled, first and last frame locked, physical motion words only, no left or right words, no emotion words): B1 standing to gsp-A (0.0 to 0.6 s), B2 gsp-A to gsp-B (1.9 to 2.9 s, one full 360 degree spin in place ending in gsp-B's facing direction, arms opening to shoulder height as the feet come together), B3 gsp-B to standing (5.6 to 7.0 s). Quote them with fal estimate_cost, spend nothing, and create the Tom card for the Go. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/studio/gsp-keyframes-prep.md and claude/studio/gsp-bridges.json. Your first push is the commit board: start c-gspkf1. The four prepped PNGs are committed in art/raw/keyframes/grace-stage-performer/; after Tom's Go on the bridge quote (t-gspbridge-go), run the three bridges in gsp-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add good_scrunchie_pirouette, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-gspb-x"
+   "after": "t-gspbridge-go"
   },
   {
    "id": "t-gspb-x",
@@ -31891,6 +31898,65 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "thread": "anim-rose-1"
+  },
+  {
+   "id": "t-gspbridge-go",
+   "title": "Good-Scrunchie Pirouette: spend $0.27 on 3 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet (claude/studio/gsp-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/gsp-A.png, gsp-Aopen.png, gsp-B.png, gsp-Bopen.png) and the two mouth zooms (claude/studio/gsp-mouth-zoom-A.jpg, gsp-mouth-zoom-B.jpg). Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): B1 $0.0736 + B2 $0.08 + B3 $0.112 (1.4 s so it plays at normal speed) = $0.2656 (worst case $0.4336 if billed on delivered length). Flags: B2 asks for one full 360 degree turn in 1.0 s with the scrunchie kept in the far hand, which is the most likely miss (partial turn, two turns, lost scrunchie); gsp-B was kept as drawn, so her feet move 26 px sideways as they come together; Aopen and Bopen change only the mouth. Nothing is spent until you tap Go. Claude's card c-gspkf2 waits on this card. Plan: claude/studio/gsp-bridges.json.",
+   "choices": [
+    "Go: 3 bridges, up to $0.45 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the three bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-gspkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gspkf1."
+    }
+   ]
+  },
+  {
+   "id": "c-gspkf2",
+   "tag": "gspkf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Good-Scrunchie Pirouette bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Starts after Tom's Go on t-gspbridge-go. Runs the three priced bridges once each and sends Tom the raw clips.",
+   "prompt": {
+    "what": "Takes Grace's Good-Scrunchie Pirouette (gsp, Skill 4) from the priced bridges to the made raw bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-gspbridge-go (up to $0.45), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/gsp-bridges.json and the srb, fse and jhc runs, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Good-Scrunchie Pirouette (gsp) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ (gsp-A, gsp-Aopen, gsp-B, gsp-Bopen, gpf-idle) and its three bridges are quoted in claude/studio/gsp-bridges.json and claude/studio/gsp-keyframes-prep.md; read both, then continue from Tom's Go on t-gspbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/fse-bridges-plan.md (the pattern for the run). Your first push is the commit board: start c-gspkf2. Run the three bridges once each on minimax/h3-max/image-to-video with the exact inputs in gsp-bridges.json, book each cost with python3 tools/polish/spend.py add good_scrunchie_pirouette ..., stop with no retry and no second seed if bridge 1 shows a second scrunchie or bridge 2 turns less or more than one full circle or loses the scrunchie, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by gspkf1. Waits on t-gspbridge-go."
+    }
+   ]
   }
  ],
  "sessions": [

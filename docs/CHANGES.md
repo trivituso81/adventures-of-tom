@@ -1,3 +1,8 @@
+## gspkf1 (2026-12-11): Grace's Good-Scrunchie Pirouette keyframes prepped and three bridges quoted at $0.2656, nothing spent
+
+Cards c-gspkf1, t-gspbridge-go, c-gspkf2. After Tom's option 1 on t-gspb-x (keep gsp-B's x as drawn, align the feet row only), the four Gemini keyframes were fitted to the performer idle (anchor scale 0.9869, +7, +9; A residual 0, 0; B residual 0, 0 with its feet x left at 343.5), gsp-Aopen and gsp-Bopen were pasted mouth only onto gsp-A and gsp-B (0 pixels changed outside the mouth hull in both), and piccheck passes on all four. `tools/polish/gsp_prep.py` is the script; `art/raw/keyframes/grace-stage-performer/gsp-A.png`, `gsp-Aopen.png`, `gsp-B.png`, `gsp-Bopen.png` are the files. `claude/studio/gsp-bridges.json` has the three bridges on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off), quoted exact by fal: $0.0736 + $0.08 + $0.112 = $0.2656. Nothing uploaded, nothing run, $0.00 spent; waits on Tom's Go (t-gspbridge-go). Full game test skipped (Battle Guide, art, docs and board only).
+
+## board-gspkf1 (2026-12-11): Grace's Good-Scrunchie Pirouette keyframes stopped at the 6 px alignment limit, nothing spent, waiting on Tom
 ## fsekf4 (2026-12-11): Grace's Five-Six-Seven-Eight! burst moved to her slipper, EIGHT opens at 1.95 s, stand-off 20 px back, critic round 1
 
 Card c-fsekf4. Tom (11:20, t-fsewatch Something is wrong): "Hit burst placement (required): ... Anchor the painted burst directly at Grace's kicked-foot contact height", "shift Grace's melee stand-off ~20 px back", and "Pull the final EIGHT open-mouth cue earlier from ~2.1 s to 1.95 s", ElevenLabs $0, then a critic round. Done, all free ($0 spent, no ledger row):

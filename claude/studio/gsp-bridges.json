@@ -1,0 +1,229 @@
+{
+ "move": "good_scrunchie_pirouette",
+ "move_code": "gsp",
+ "name": "Good-Scrunchie Pirouette",
+ "who": "grace",
+ "vibe": "stage_performer",
+ "slot": "s4",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "keyframes prepped free 2026-12-11 (gspkf1, piccheck PASS on A, Aopen, B, Bopen); three bridges quoted, $0.00 spent, waits on Tom's GO (t-gspbridge-go). Nothing has been uploaded or run on fal.",
+ "blockers": [],
+ "warnings": [
+  "Bridge 2 is the risk: one full 360 degree pirouette in 1.0 s of video, ending in gsp-B's facing direction. Image-to-video models often turn less than a full circle, turn twice, or lose the scrunchie during the spin. If the clip shows a partial turn, two turns, a second scrunchie, or a lost scrunchie, stop and report; no second seed on my own.",
+  "gsp-B was left where Gemini drew it (Tom, t-gspb-x, 12-11): feet row aligned to 1095, x untouched. Her feet are together, so their middle is x 343.5, 26 px left of the standing anchor's 369.5 (the standing feet are apart); her torso and head sit within 1 to 2 px of gsp-A. Bridge 2 therefore moves the feet 26 px sideways as they come together, and bridges 1 and 3 join the standing idle (369.5) at the feet.",
+  "gsp-A and gsp-B stand 751 px tall against the anchor's 752 (1 px, from the anchor scale 0.9869 rounding). gsp-Bopen was 1 px lower than gsp-B before the mouth paste; only the mouth was pasted, so the saved file's feet row is 1095.",
+  "Bridge 1 starts from the standing idle with empty hands and must bring the scrunchie out from behind her back. The last frame (gsp-A) locks the end, but the model has to invent the scrunchie appearing. If it shows a second scrunchie or the bangle arm moves, stop and report.",
+  "Bridge 3 is requested at 1.4 s (price $0.112) so it plays at 1.0x; the model may deliver up to 0.7 s longer, so the bake trims to the window. Bridge 2 is requested at 1.0 s, not the 0.92 s minimum, because its window is exactly 1.0 s and it plays at 1.0x. Bridge 1 is requested at the 0.92 s minimum and sped to 0.6 s in the game (parts[].speed, free).",
+  "Matte rule (Tom 12-10 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure. gsp-A spans x 147 to 568 (margins 147 and 151 px); gsp-B spans x 97 to 629 (margins 97 and 90 px) with both arms open, so nothing is cropped.",
+  "gsp-Aopen and gsp-Bopen are gsp-A and gsp-B with only the mouth and lips replaced (A: 1,222 px hull, 1,194 pixels changed; B: 1,346 px hull, 1,325 pixels changed; 0 changed outside the hull in both). The chin and jaw outline stay the closed picture's. The prompts end with her mouth closed, which is what the closed pictures show.",
+  "No prop video and no standalone prop picture: the game draws the golden Poise shimmer 2.9 to 5.4 s and her turn icon."
+ ],
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "durations_s": {
+   "gsp1": 0.92,
+   "gsp2": 1.0,
+   "gsp3": 1.4
+  },
+  "duration_note": "0.92 s is the model's minimum. Bridge 2 is requested at 1.0 s and bridge 3 at 1.4 s to match their windows; the output can run up to 0.7 s longer than requested."
+ },
+ "price": {
+  "per_bridge_usd": {
+   "gsp1": 0.0736,
+   "gsp2": 0.08,
+   "gsp3": 0.112
+  },
+  "total_usd": 0.2656,
+  "basis": "fal estimate_cost on 2026-12-11, minimax/h3-max/image-to-video, 768P: 0.92 s x $0.08 = $0.0736 (bridge 1), 1.0 s x $0.08 = $0.08 (bridge 2), 1.4 s x $0.08 = $0.112 (bridge 3), confidence exact, list price before account discounts",
+  "suggested_cap_usd": 0.45,
+  "worst_case_usd": 0.4336,
+  "worst_case_basis": "if billed on delivered length (up to 0.7 s over requested: 1.62 s, 1.7 s and 2.1 s = 5.42 s at $0.08 a second)",
+  "alternative_total_usd": 0.2272,
+  "alternative_basis": "bridge 2 and bridge 3 at the 0.92 s minimum ($0.0736 each plus $0.0736), played at 1.09x and 0.66x",
+  "spent_on_this_move_usd": 0.0,
+  "log_each_with": "python3 tools/polish/spend.py add good_scrunchie_pirouette <usd> \"bridge gspN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "spent_usd": 0.0,
+ "hands": "Hands are named by position and feature, never left or right: the far hand holds the fluffy lavender velvet scrunchie in every picture of this move (it is the hand away from the viewer); the bangle hand (gold bangles) is the near hand to the viewer and stays relaxed at her side in the closed-pose frames. The scrunchie is the one held prop.",
+ "line": {
+  "text": "My good scrunchie.",
+  "voice": "ElevenLabs Ivy",
+  "from_s": 0.7,
+  "length_s": 1.1,
+  "second": {
+   "text": "Never fails.",
+   "from_s": 3.4,
+   "length_s": 0.9
+  },
+  "frames": [
+   "gsp-A",
+   "gsp-Aopen",
+   "gsp-B",
+   "gsp-Bopen"
+  ],
+  "note": "The engine swaps gsp-A / gsp-Aopen on the syllables of the first line (0.7 to 1.8 s) and gsp-B / gsp-Bopen on the second (3.4 to 4.3 s), each ending closed. New entries in data/lines.js with their say steps when wired. No Ivy recording until Tom asks to batch-record Grace's lines."
+ },
+ "props": [],
+ "keyframes": {
+  "A": "art/raw/keyframes/grace-stage-performer/gsp-A.png",
+  "Aopen": "art/raw/keyframes/grace-stage-performer/gsp-Aopen.png",
+  "B": "art/raw/keyframes/grace-stage-performer/gsp-B.png",
+  "Bopen": "art/raw/keyframes/grace-stage-performer/gsp-Bopen.png",
+  "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png"
+ },
+ "standing_endpoint": "gpf-idle.png (the performer idle, pixel-identical to the attached studio-grace-performer-idle-grey.jpeg after the standard prep; reproduced again here with 0 differing pixels) is the first frame of bridge 1 and the last frame of bridge 3, as in srb, jhc and fse.",
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.6
+   ],
+   "part": "bridge gsp1 standing to gsp-A (far hand rises from behind her back holding the scrunchie to chest height)"
+  },
+  {
+   "s": [
+    0.6,
+    0.7
+   ],
+   "part": "hold gsp-A, mouth closed"
+  },
+  {
+   "s": [
+    0.7,
+    1.8
+   ],
+   "part": "hold gsp-A / gsp-Aopen: 'My good scrunchie.' (mouth swap on the syllables, ends closed)"
+  },
+  {
+   "s": [
+    1.8,
+    1.9
+   ],
+   "part": "hold gsp-A"
+  },
+  {
+   "s": [
+    1.9,
+    2.9
+   ],
+   "part": "bridge gsp2 gsp-A to gsp-B (rises onto one foot, one full 360 degree pirouette in place, feet together, arms open to shoulder height)"
+  },
+  {
+   "s": [
+    2.9,
+    3.4
+   ],
+   "part": "hold gsp-B, mouth closed; the game starts the golden Poise shimmer at 2.9 s"
+  },
+  {
+   "s": [
+    3.4,
+    4.3
+   ],
+   "part": "hold gsp-B / gsp-Bopen: 'Never fails.' (mouth swap, ends closed)"
+  },
+  {
+   "s": [
+    4.3,
+    5.4
+   ],
+   "part": "hold gsp-B; the game fades the shimmer at 5.4 s"
+  },
+  {
+   "s": [
+    5.4,
+    5.6
+   ],
+   "part": "hold gsp-B; her turn icon jumps forward"
+  },
+  {
+   "s": [
+    5.6,
+    7.0
+   ],
+   "part": "bridge gsp3 gsp-B to standing (far hand moves behind her back, both arms lower to her sides)"
+  }
+ ],
+ "bridges": [
+  {
+   "name": "gsp1-stand-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gsp-A.png",
+   "out": "art/raw/clips/gsp-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail, gold bangles on one wrist. She starts standing on both feet with both arms hanging at her sides and her mouth closed. The far hand rises from behind her back holding a fluffy lavender velvet scrunchie, fingers curled through it, up to chest height in front of her. The bangle hand stays relaxed at her side. Her eyes look down at the scrunchie. Her feet stay planted in place. The motion ends held still in that pose.",
+   "plays": "played once at its window (0.6 s, about 1.5x).",
+   "speed_note": "0.92 s clip into 0.6 s = 1.53x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail, gold bangles on one wrist. She starts standing on both feet with both arms hanging at her sides and her mouth closed. The far hand rises from behind her back holding a fluffy lavender velvet scrunchie, fingers curled through it, up to chest height in front of her. The bangle hand stays relaxed at her side. Her eyes look down at the scrunchie. Her feet stay planted in place. The motion ends held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gsp-A.png>"
+   },
+   "est_usd": 0.0736,
+   "tom_qa": "not run"
+  },
+  {
+   "name": "gsp2-A-B",
+   "window_s": [
+    1.9,
+    2.9
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gsp-A.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gsp-B.png",
+   "out": "art/raw/clips/gsp-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail, gold bangles on one wrist. She starts standing on both feet with the far hand holding a fluffy lavender velvet scrunchie at chest height and the bangle hand relaxed at her side. She rises onto one foot and completes one full 360-degree pirouette, spinning once around her own vertical axis on the same spot, her ponytail swinging out. As the spin ends her feet come together, her torso stands tall with her chin up, and both arms open out to her sides at shoulder height, the scrunchie hanging from the far hand. Her mouth stays closed. She ends facing the same direction as she started, held still in that pose.",
+   "plays": "played once at its window (1.0 s, 1.0x).",
+   "speed_note": "1.0 s clip into 1.0 s = 1.0x",
+   "input": {
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail, gold bangles on one wrist. She starts standing on both feet with the far hand holding a fluffy lavender velvet scrunchie at chest height and the bangle hand relaxed at her side. She rises onto one foot and completes one full 360-degree pirouette, spinning once around her own vertical axis on the same spot, her ponytail swinging out. As the spin ends her feet come together, her torso stands tall with her chin up, and both arms open out to her sides at shoulder height, the scrunchie hanging from the far hand. Her mouth stays closed. She ends facing the same direction as she started, held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gsp-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gsp-B.png>"
+   },
+   "est_usd": 0.08,
+   "tom_qa": "not run"
+  },
+  {
+   "name": "gsp3-B-stand",
+   "window_s": [
+    5.6,
+    7.0
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gsp-B.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "out": "art/raw/clips/gsp-bridge3-B-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail, gold bangles on one wrist. She starts standing tall with her feet together, her chin up, and both arms open out to her sides at shoulder height, the far hand holding a fluffy lavender velvet scrunchie. The far hand moves behind her back, taking the scrunchie out of view, and both arms lower smoothly to her sides. Her mouth stays closed and her feet stay planted in place. The motion ends standing with both arms hanging at her sides and nothing in her hands.",
+   "plays": "played once at its window (1.4 s, 1.0x).",
+   "speed_note": "1.4 s clip into 1.4 s = 1.0x",
+   "input": {
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail, gold bangles on one wrist. She starts standing tall with her feet together, her chin up, and both arms open out to her sides at shoulder height, the far hand holding a fluffy lavender velvet scrunchie. The far hand moves behind her back, taking the scrunchie out of view, and both arms lower smoothly to her sides. Her mouth stays closed and her feet stay planted in place. The motion ends standing with both arms hanging at her sides and nothing in her hands.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gsp-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>"
+   },
+   "est_usd": 0.112,
+   "tom_qa": "not run"
+  }
+ ],
+ "after_bridges": "Raw clips go to Tom first. Then one Bria matte quote, then the assembly with the engine-drawn shimmer. No Bria and no second seed without Tom's paste."
+}

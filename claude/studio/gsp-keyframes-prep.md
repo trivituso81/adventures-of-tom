@@ -1,46 +1,65 @@
-# gsp keyframes prep: STOPPED at the alignment limit (Grace, Stage Performer Skill 4, Good-Scrunchie Pirouette, 7.0 s)
+# gsp keyframes prep (Grace, Stage Performer Skill 4, Good-Scrunchie Pirouette, 7.0 s)
 
-Zip `520ef495-gsp.zip`, 2026-12-11 (card c-gspkf1). **Stopped by Tom's rule: a pose frame more than 6 px off the anchor means stop and report the exact offsets, no redraw.** Nothing was committed to art/raw/keyframes/, nothing was run on fal, spend $0.00. Draft fits were made in a temporary folder only.
+Zip `520ef495-gsp.zip`, 2026-12-11 (card c-gspkf1). Free prep only. Script: `tools/polish/gsp_prep.py` (same method as srb, fse and jhc, with a mouth-only paste for both pairs). Nothing paid, nothing uploaded or run on fal or Bria.
+
+History: the first pass stopped at the 6 px alignment rule because gsp-B's feet x-centre read 26 px off (card t-gspb-x). Tom chose option 1 on 12-11 11:35: keep gsp-B's x as Gemini drew it, align the feet row to 1095 only, as in fse-C and hip-C. This record is the finished prep.
 
 ## Mapping (by eye; the zip had Gemini names, 1440x2560 each, exact 2x to 720x1280)
 
 | Keyframe | Gemini file | What it shows |
 |---|---|---|
-| gsp-A | `Gemini_Generated_Image_iljwegiljwegiljw.jpeg` | standing, raised hand holds the lavender scrunchie in a fist at chest height, bangle hand at her side, serious look at the scrunchie, mouth closed |
+| gsp-A | `Gemini_Generated_Image_iljwegiljwegiljw.jpeg` | standing, far hand holds the lavender scrunchie in a fist at chest height, bangle hand at her side, serious look at the scrunchie, mouth closed |
 | gsp-Aopen | `Gemini_Generated_Image_v29bl7v29bl7v29b.jpeg` | same pose, mouth open speaking |
-| gsp-B | `Gemini_Generated_Image_iljwegiljwegiljw(1).jpeg` | ballet finish, feet together, tall, both arms open at shoulder height, scrunchie hanging from the far hand, warm closed smile |
+| gsp-B | `Gemini_Generated_Image_iljwegiljwegiljw(1).jpeg` | ballet finish, feet together, tall, chin up, both arms open at shoulder height, scrunchie in the far hand, warm closed smile |
 | gsp-Bopen | `Gemini_Generated_Image_v29bl7v29bl7v29b(1).jpeg` | same finish, mouth open |
 
-## Anchor and the transform
+Border grey (median about 118 to 129, not 128) snapped to exact #808080 by the median-of-border rule used by earlier moves (the "within 14 levels of #808080" wording would have snapped almost nothing). All four corners are exactly (128,128,128).
 
-Anchor `studio-grace-performer-idle-grey.jpeg` (1530x2720), raw after resize: top 325, feet row 1086, height 762, feet x-centre 362.5. The repo's `gpf-idle.png` is that picture after one uniform scale 0.9869 about its feet row and a shift of +7 x, +9 y (top 344, feet 1095, height 752, x 369.5). Every raw frame below sits where the raw anchor sits, so that same transform was applied first (as in jhc, fse, hip and srb), then the residual shift was measured.
+## Anchor and alignment
 
-| Frame | Raw: top / feet row / height / feet x | After the anchor transform: top / feet row / height / feet x | Residual needed (dx, dy) | Within 6 px |
+Anchor `studio-grace-performer-idle-grey.jpeg` (1530x2720), read only. Raw after resize: top 325, feet row 1086, height 762, feet x-centre 362.5. The repo's `gpf-idle.png` is that picture after one uniform scale 0.9869 about its feet row and a shift of +7 x, +9 y; the script reproduces it with 0 differing pixels. Every frame got that same transform first, then the residual shift (at most 6 px).
+
+| Frame | Raw (top / feet / h / foot x) | After anchor transform | Residual applied | Final (top / feet / h / foot x) |
 |---|---|---|---|---|
-| gsp-A | 326 / 1086 / 761 / 362.5 | 345 / 1095 / 751 / 369.5 | 0, 0 | yes |
-| gsp-Aopen | 326 / 1086 / 761 / 362.5 | 345 / 1095 / 751 / 369.5 | 0, 0 | yes |
-| gsp-B | 326 / 1086 / 761 / 336.0 | 345 / 1095 / 751 / 343.5 | **+26.0, 0** | **no** |
-| gsp-Bopen | 326 / 1087 / 762 / 336.0 | 345 / 1096 / 751 / 343.5 | **+26.0, -1** | **no** |
+| gsp-A | 326 / 1086 / 761 / 362.5 | 345 / 1095 / 751 / 369.5 | dx 0, dy 0 | 345 / 1095 / 751 / 369.5 |
+| gsp-B | 326 / 1086 / 761 / 336.0 | 345 / 1095 / 751 / 343.5 | dx 0 (left as drawn, would need +26), dy 0 | 345 / 1095 / 751 / 343.5 |
+| gsp-Aopen, gsp-Bopen | same as A and B | same | none: the open pictures only donate a mouth | feet row 1095 (the closed picture's) |
 
-Against the raw anchor, B is 26.5 px left in feet x-centre; A is 0. Without the anchor transform the raw offsets to the stated targets are 9 px down and 7 px right for A and B alike, plus a 1.2 percent scale (761 against 752).
+Nothing exceeded 6 px on the feet row. B's feet x-centre is 26 px left of the anchor's because her feet are together and the standing anchor's are apart; her head and shorts sit within 1 to 2 px of gsp-A (shorts 351.5 against 353.5, eyes 390.5 against 391.5). Height is 751 against 752 (1 px, anchor scale rounding). Figure extents: gsp-A x 147 to 568, gsp-B x 97 to 629 (margins 97 and 90 px); nothing is cropped.
 
-## Why B reads 26 px off (the diagnosis)
+## Mouth only: Aopen onto A, Bopen onto B
 
-The feet x-centre is the middle of the lowest 40 rows. In A the two shoes are apart (x 283 to 357 and 404 to 456, centre 369.5). In B they are together (x 288 to 399, centre 343.5), under the body. The body itself has not moved:
+Each open picture got the anchor transform, was registered on its closed picture over the upper face (rows 430 to 540: dx 0, dy 0 for both; mean abs diff 3.76 and 3.87), and only the mouth and jaw region was pasted: convex hull of the changes inside the box x 292-383, y 552-607 (chin limit row 608), clipped 6 px inside the closed picture's silhouette, alpha 0 outside the hull (hard outer edge) and a 4 px inner feather.
 
-| Measure (after the anchor transform) | gsp-A | gsp-B | gsp-Bopen |
-|---|---|---|---|
-| shorts, centre x | 353.5 | 351.5 | 351.5 |
-| eyes and brows, centre x | 391.5 | 390.5 | 391.0 |
-| slippers, centre x | 369.5 | 343.5 | 343.5 |
-| feet row | 1095 | 1095 | 1096 |
+| Pair | Hull (x, y) | Hull px | Pixels changed | Changed outside hull | Checked outside | Differing px, saved open vs closed |
+|---|---|---|---|---|---|---|
+| gsp-Aopen on gsp-A | 306-357, 564-597 | 1,222 | 1,194 | 0 | 920,378 identical | 1,194 (bbox 306,564 to 357,597) |
+| gsp-Bopen on gsp-B | 305-359, 562-596 | 1,346 | 1,325 | 0 | 920,254 identical | 1,325 (bbox 305,562 to 359,596) |
 
-So B's head and hips are within 2 px of A's, and only the feet pair is at a different x because the stance narrows. Forcing the feet centre to 369.5 (a +26 px shift) would put her head 26 px right of A's. Same situation as hip-C and fse-C in earlier moves, where x was not forced. Not redrawn, not shifted.
+Looked at on the zooms (`claude/studio/gsp-mouth-zoom-A.jpg`, `gsp-mouth-zoom-B.jpg`; columns: closed, composite, open as registered, hull outline): both hulls sit inside the box and touch no edge, the cheek and jaw outline are the closed picture's with no kink, and the pasted mouth reads as the open picture's mouth (A: open oval with teeth, B: wide open grin with teeth). Eyes, brows, nose, scrunchie, hands, ponytail and body are byte-identical to the closed picture.
 
-Draft piccheck on the four temporary fits (`--anchor gpf-idle.png --feet 1095`): A PASS, Aopen PASS, B PASS, Bopen PASS (feet row 1096). Mouth composites were NOT run. Comparison sheet: `claude/studio/gsp-keyframes-sheet.jpg` (anchor, gsp-A, gsp-B as drawn, gsp-B shifted +26 px; magenta line row 1095, cyan line x 369.5).
+## piccheck (`--anchor gpf-idle.png --feet 1095`)
 
-## What happens on Tom's answer (card t-gspb-x)
+| Frame | ghost | bg | feet | feet row | verdict |
+|---|---|---|---|---|---|
+| gsp-A | PASS | PASS | PASS | 1095 | PASS |
+| gsp-Aopen | PASS | PASS | PASS | 1095 | PASS |
+| gsp-B | PASS | PASS | PASS | 1095 | PASS |
+| gsp-Bopen | PASS | PASS | PASS | 1095 | PASS |
 
-Recommended: keep gsp-B as drawn (no x shift, feet row aligned). Then: copy `tools/polish/srb_prep.py` to `gsp_prep.py` (anchor transform, residual shift, mouth-only composite for both Aopen and Bopen with the same asserts), commit the four PNGs to `art/raw/keyframes/grace-stage-performer/`, then write `gsp-bridges.json` and quote the three bridges (B1 standing to A 0.0 to 0.6 s, B2 A to B 1.9 to 2.9 s, B3 B to standing 5.6 to 7.0 s) with no spend.
+No stray specks outside the figure in any of the four. Sheet: `claude/studio/gsp-keyframes-sheet.jpg` (anchor, A, Aopen, B, Bopen; magenta line row 1095, cyan line x 369.5).
 
-Spent: $0.00.
+## Bridges and cost
+
+`claude/studio/gsp-bridges.json`: minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion disabled, first and last frame locked, one pass each. Prompts script-checked: zero "left" or "right" words, zero emotion words; hands named far hand and bangle hand.
+
+| Bridge | First to last | Window | Request | Played at | fal estimate (exact) |
+|---|---|---|---|---|---|
+| gsp1 | gpf-idle to gsp-A | 0.0 to 0.6 s | 0.92 s | 1.5x | $0.0736 |
+| gsp2 | gsp-A to gsp-B | 1.9 to 2.9 s | 1.0 s | 1.0x | $0.08 |
+| gsp3 | gsp-B to gpf-idle | 5.6 to 7.0 s | 1.4 s | 1.0x | $0.112 |
+| Total | | | | | $0.2656 (worst case $0.4336 if billed on delivered length) |
+
+Biggest risk is gsp2: one full 360 degree turn in 1.0 s with the scrunchie kept in the far hand and the feet moving 26 px sideways as they come together. A partial turn, two turns or a lost scrunchie is a stop with no second seed on my own.
+
+Spent: $0.00. Waits on Tom's Go (t-gspbridge-go).
