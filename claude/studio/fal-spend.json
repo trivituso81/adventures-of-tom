@@ -1249,6 +1249,22 @@
    "what": "gss bridge 4 correction: fal delivered 1.625 s against 1.4 s asked, booked at delivered length (0.08 x 1.625 = 0.13)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T05:52Z",
+   "move": "gate_podium_mic_change",
+   "usd": 0.23,
+   "what": "Bria matte clip 16, Tom's go 12-10 21:30",
+   "endpoint": "bria/video/background-removal",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T05:52Z",
+   "move": "tarmac_porsche_transfer",
+   "usd": 0.13,
+   "what": "H3 Max clip 18 retry take B, Tom's go 12-10 21:30",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
