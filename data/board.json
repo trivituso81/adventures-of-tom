@@ -22357,15 +22357,15 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-rose-1",
-   "next": "gbp (Giant Bubble-Gum POP!) is DONE: Tom signed off as first pass 12-10 23:19 (build rosekf1g, a8978ed; spend about $0.51, $0.00 on the polish pass). Open and tracked separately: the pink-hoodie idle swap (shared Candy Crusher idle loop) and Tom's recording of 'It was just ONE piece!'. This card now waits for the next Rose move: Tom sends a zip on t-keyframes-rose (lwh, lbp, snb and the rest).",
+   "next": "chs (Chocolate Sharesies, Skill 4) keyframes are prepped (rosekf1h) and 2 bridges quoted at $0.1472; nothing spent. Waits for Tom's GO on t-chs-bridges-go. Then: run the 2 bridges once each, show frames, stop for his QA, quote Bria, bake and wire over the live sharesiesbake stage.",
    "prompt": {
-    "what": "Takes one Rose move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
+    "what": "Runs Rose's two Chocolate Sharesies bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
-     "Attach the zip of that move's keyframes and props (named as in the brief) to the chat."
+     "Tap GO on the card t-chs-bridges-go (Board > For you)."
     ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and in Grace's prep scripts, checks catch mistakes)",
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/chs-bridges-plan.md, checks catch mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Keyframes for one of Rose's moves are attached as a zip (card c-rosekf1, brief claude/studio/rose-keyframe-brief.md, anchor art/raw/stage/studio-rose-candy-idle-grey.png: feet row 1097, feet x-centre 357.0, 758 px tall). Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal), the brief's Delivery section and claude/studio/nsp-keyframes-prep.md with tools/polish/nsp_prep.py (the pattern to copy for a rose prep script). Your first push is the commit board: start c-rosekf1. Prep the zip free: resize to 720 x 1280 PNG, snap border grey within 14 levels to #808080, auto-shift each figure to the anchor by at most 6 px (feet row only for crouches, lunges, hops and one-foot poses; more than 6 px goes back to Tom), paste only the mouth and jaw of each open picture onto its closed twin and assert every other pixel is identical, run python3 -I tools/polish/piccheck.py --anchor art/raw/stage/studio-rose-candy-idle-grey.png --feet 1097 on each figure, look at the set, commit to the Vibe's folder in the brief (art/raw/keyframes/rose-candy-crusher, rose-lamby-lover or rose-prankster), and write a keyframes-prep record in claude/studio/ named after the move code. Then write the move's bridges JSON in claude/studio/ (named after the move code) and a plan priced with fal's estimate (minimax/h3-max/image-to-video, 768P, seed 1, expansion off, first and last frame locked, one pass per bridge, motion words only, no left or right; bridges the brief plays backward are not paid for) and stop for Tom's OK; log every paid request with python3 tools/polish/spend.py add. No Bria matte before Tom has looked at the raw bridges. Update Rose's ledger rows in claude/animation-studio.md section 8, write a docs/CHANGES.md heading per build (rosekf1a and so on), then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-rosekf1 and t-chs-bridges-go in data/board.json, claude/studio/chs-bridges-plan.md, claude/studio/chs-bridges.json and claude/studio/chs-keyframes-prep.md. Your first push is the commit board: start c-rosekf1. Tom has said GO on the two Chocolate Sharesies bridges (his note is on t-chs-bridges-go; if the card has no GO or a changed cap, stop and write ended without shipping). 1. Run the two bridges once each on minimax/h3-max/image-to-video with the settings and the prompt fields (not prompt_as_ordered unless his note says to use his wording) of claude/studio/chs-bridges.json, first and last frame locked, no retry and no second seed. Log each with python3 tools/polish/spend.py add giddyup_tata_launch 0.0736 \"bridge chs1\" --endpoint minimax/h3-max/image-to-video --n 1. Save the clips as art/raw/clips/chs-bridge1-stand-A-t1.mp4 and chs-bridge2-A-B-t1.mp4. 2. Extract every frame, check the first and last against the pictures, look at a contact sheet, and describe what the frames show (closed eyes, a hand swap, the bar changing colour, the back foot lifting). Verdict only after looking. 3. Do not run Bria. Write the result into the plan, claude/animation-studio.md section 8 and the card, create the Tom card for his visual QA, ship with python3 tools/ship.py rosekf1i. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -22435,12 +22435,20 @@
     {
      "d": "2026-12-10",
      "t": "Tom (23:19) signed off gbp as first pass; no remake, 0.55 s pop kept. gbp complete; card stays open for Rose's other moves."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: Tom's zip for Chocolate Sharesies (chs) arrived. No session link in context."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as rosekf1h: Rose's Chocolate Sharesies keyframes prepped (piccheck PASS), brief updated, two bridges quoted at $0.1472, nothing spent"
     }
    ],
    "chat": {
     "opening": "\"Keyframes for gbp attached. Run Move 1 of Rose's Candy Crusher kit\""
    },
-   "after": "t-keyframes-rose"
+   "after": "t-chs-bridges-go"
   },
   {
    "id": "c-tomanswers1",
@@ -25196,6 +25204,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-chs-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "title": "Chocolate Sharesies: spend $0.1472 on two bridges?",
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "blocks": [
+    "c-rosekf1"
+   ],
+   "next": "Your three chs keyframes are prepped and pass the checks. Two paid bridges (stand to A, A to B) on fal H3 Max 768P cost $0.1472 (worst case about $0.26); nothing is spent until you tap. Two changes to your prompts, both in claude/studio/chs-bridges-plan.md: the three left words are replaced by the way her nose points (your order said no left or right), and the plan keeps Ms. Cathy but drops only her second bar's flight, because Rose already holds a bar in chs-A (that one is decided at wiring, not now). Tap one answer. This unblocks c-rosekf1.",
+   "choices": [
+    "GO: spend up to $0.15 on the two bridges (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Added by rosekf1h (card c-rosekf1)."
+    }
+   ]
   }
  ],
  "sessions": [

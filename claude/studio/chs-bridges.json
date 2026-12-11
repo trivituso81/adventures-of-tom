@@ -1,0 +1,66 @@
+{
+ "move": "giddyup_tata_launch",
+ "move_code": "chs",
+ "name": "Chocolate Sharesies",
+ "who": "rose",
+ "vibe": "candy_crusher",
+ "slot": "skill4",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Keyframes prepped (rosekf1h). Two paid bridges quoted at $0.1472; nothing spent, waits for Tom's GO. Bria not quoted yet.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; each window is shorter, so each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, confidence exact (2026-12-10, count 2): 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.1472,
+  "worst_case_usd": 0.26,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, about $0.13)",
+  "log_each_with": "python3 tools/polish/spend.py add giddyup_tata_launch <usd> \"bridge chs1 ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Near hand is the one closest to the viewer (ear-side), far hand the other (nose-side). In chs-A and chs-B the far hand holds the half-unwrapped red-wrapped chocolate bar; the near hand is loose (A) or on her hip (B).",
+ "bridges": [
+  {
+   "name": "chs1-stand-A",
+   "window_s": [
+    0.0,
+    0.55
+   ],
+   "first": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/chs-A.png",
+   "out": "art/raw/clips/chs-bridge1-stand-A-t1.mp4",
+   "plays": "forward once at 0.0 to 0.55 s (sped about 1.7x) and again just before the smack; reversed after the ask line and at the end (free)",
+   "prompt": "Rose is standing in three-quarter view. Her nose-side (far) hand moves out from behind her back to bring a half-unwrapped chocolate bar in a red wrapper forward, holding it out at chest height in the direction her nose points. Her ear-side (near) hand remains loose at her side. Her head and torso remain steady.",
+   "prompt_as_ordered": "Rose is standing three-quarters facing left. Her nose-side (far) hand moves out from behind her back to bring a half-unwrapped chocolate bar in a red wrapper forward, holding it out at chest height toward the viewer's left. Her ear-side (near) hand remains loose at her side. Her head and torso remain steady.",
+   "prompt_note": "The work order says zero left/right words but its pasted text has three. Only those were replaced (facing left, toward the viewer's left), by the way her nose points; every other word is Tom's."
+  },
+  {
+   "name": "chs2-A-B",
+   "window_s": [
+    4.55,
+    5.14
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/chs-A.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/chs-B.png",
+   "out": "art/raw/clips/chs-bridge2-A-B-t1.mp4",
+   "plays": "forward once, ending on the hit at 5.14 s (sped about 1.6x); reversed after the hit (free)",
+   "prompt": "Rose leans forward in the direction her nose points into a forward lunge, bending her front knee. Her nose-side (far) arm swings straight forward at shoulder height in a forward follow-through, firmly holding the half-unwrapped red-wrapped chocolate bar forward. Her ear-side (near) hand moves to rest on her hip. Her body moves smoothly into the lunge.",
+   "prompt_as_ordered": "Rose leans forward toward the viewer's left into a forward lunge, bending her front knee. Her nose-side (far) arm swings straight forward at shoulder height in a forward follow-through, firmly holding the half-unwrapped red-wrapped chocolate bar toward the left. Her ear-side (near) hand moves to rest on her hip. Her body moves smoothly into the lunge.",
+   "prompt_note": "Same replacement: the work order's toward the viewer's left (twice) and toward the left are replaced by the way her nose points and forward.",
+   "note": "chs-B is a wide lunge (shoe span x 263 to 574); aligned on the feet row only, as ordered."
+  }
+ ],
+ "free_plays": [
+  "chs-B back to chs-A (bridge 2 reversed): pull back from the smack",
+  "Bridge 1 reversed to the standing picture: the bar goes behind her back",
+  "Bridge 1 forward again before the smack, so she comes out of the Cathy beat with the bar in hand",
+  "No repeat smack: sharesiesbake is a single hit (timing.hits: smack.hit)"
+ ],
+ "inputs_note": "Each input is the settings above plus prompt, image_url (the first picture uploaded) and end_image_url (the last picture uploaded)."
+}

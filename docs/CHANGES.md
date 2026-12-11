@@ -1,3 +1,11 @@
+## rosekf1h (2026-12-10): Rose's Chocolate Sharesies keyframes prepped, two bridges quoted at $0.1472, nothing spent
+
+Card c-rosekf1. Tom sent a zip of five Gemini-named JPEGs for chs. Matched by eye to the order: chs-A (red wrapper, standing), chs-Aopen (same, mouth open) and chs-B (lunge, near hand on hip); the two pink-wrapper variants were not used. `tools/polish/chs_prep.py` (from phc_prep.py): 720x1280 PNG, grey snapped to #808080, A shifted dy -1, B shifted dy -2 and no dx (a lunge, feet row only), Aopen's mouth and jaw pasted onto A with every other pixel identical. piccheck PASS on all three. Files in `art/raw/keyframes/rose-candy-crusher/`, record in `claude/studio/chs-keyframes-prep.md`.
+- Brief: Chocolate Sharesies moved from the kept table to the briefed table, entry added with the reused non-Rose asset paths of sharesiesbake, master table and totals updated.
+- Quote: 2 paid bridges on minimax/h3-max/image-to-video, 768P, seed 1, expansion off, $0.1472 (fal estimate, exact). Config `claude/studio/chs-bridges.json`, plan `claude/studio/chs-bridges-plan.md`. Spent $0.00; waits for Tom's GO (t-chs-bridges-go).
+- Two things for Tom at GO: the pasted prompts had three left words against the order's no-left-or-right rule (replaced by the way her nose points); Rose already holds a bar from chs-A, so the second Cathy bar would give her two (recommendation in the plan, not touched).
+- Not done yet: bridges, Bria, wiring into Battle 3. The full game test was not run (no game file changed).
+
 ## gracekf4e (2026-12-10): Grace's Glitter-Brush Flick bridges 1 and 3 retried once each, prompt only, $0.1472, no matte
 
 Card c-gracekf4. Tom (23:37) asked for one prompt-only retry each of bridges 1 and 3 (bridge 2 kept, Bria held). Same endpoint and settings as gracekf4d, prompts with body geometry only. Raw clips art/raw/clips/gbf-bridge1-stand-A-t2.mp4 and gbf-bridge3-B-stand-t2.mp4, sheet claude/studio/gbf-bridges-retry-sheet.jpg. Result: eyes still close for part of both clips; bridge 1 brush still swings wide and low. Booked in claude/studio/fal-spend.json. No game file changed.

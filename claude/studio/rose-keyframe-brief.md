@@ -28,12 +28,11 @@ This brief lists every keyframe and prop picture still needed for Rose's battle 
 
 ## Kept and briefed: the split
 
-Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade). The three Basics that were in this table until 12-10 moved to the briefed table below; their old builds stay in the game until the new ones are wired:
+Kept (built 12-01 and 12-02 from Tom's own clips; not in this brief, not remade). The three Basics that were in this table until 12-10, and Chocolate Sharesies from 12-10 (rosekf1h), moved to the briefed table below; their old builds stay in the game until the new ones are wired:
 
 | Vibe | Slot | Move (id) | Tom's clips it plays | Build |
 | --- | --- | --- | --- | --- |
 | Candy Crusher | Skill 2 | Nerds Toss (`the_floor_is_lava`) | nerds-take, nerds-toss | nerdstoss5 |
-| Candy Crusher | Skill 4 | Chocolate Sharesies (`giddyup_tata_launch`) | share-ask, share-smack | sharesiesbake |
 | Candy Crusher | Capstone | Ice Cream Fling (`double_lamby_return_cart_blitz`) | ic-take, ic-fling | icfbanner1 |
 | Lamby Lover | Skill 1 | Lamby Launch (`tattered_lamby_boomerang`) | lamby-throw, lamby-tackle | cozyrosie2 |
 | Lamby Lover | Skill 4 | Fort Lamby (`sofa_cushion_citadel`) | lamby-fort | cozyrosie3 |
@@ -49,6 +48,7 @@ Briefed here (no clip of Tom's):
 | Candy Crusher | Basic | Lollipop Whack (`lamb_tuck_ankle_tackle`) | lwh | Remade from keyframes 12-10; old build is Tom's jol-pull, jol-lick, jol-whack (movefile1) |
 | Candy Crusher | Skill 1 | Giant Bubble-Gum POP! (`giant_bubble_gum_pop`) | gbp | New in spec v12.1, never animated |
 | Candy Crusher | Skill 3 | Piping-Hot Cocoa Splash (`piping_hot_cocoa_splash`) | phc | New in spec v12.1, never animated |
+| Candy Crusher | Skill 4 | Chocolate Sharesies (`giddyup_tata_launch`) | chs | Remade from keyframes 12-10 (Tom's zip); old build sharesiesbake plays Tom's share-ask and share-smack clips until the new one is wired |
 | Lamby Lover | Basic | Lamby Bop (`pocket_pretzel_and_pat`) | lbp | Remade from keyframes 12-10; old build is Tom's lamby-bop (cozyrosie2) |
 | Lamby Lover | Skill 2 | Backup-Lamby Snuggle Tuck (`backup_lamby_snuggle_tuck`) | bst | New in spec v12.1, never animated |
 | Lamby Lover | Skill 3 | The Floor Is Lava! (`lamby_floor_is_lava`) | fil | New in spec v12.1, never animated |
@@ -185,6 +185,7 @@ Rough cost: 30 paid bridges at $0.0736 ($2.21), plus a Bria cut-out each at abou
 | Candy Crusher | Lollipop Whack | lwh | Basic | 4.0 s |
 | Candy Crusher | Giant Bubble-Gum POP! | gbp | Skill 1 | 5.0 s |
 | Candy Crusher | Piping-Hot Cocoa Splash | phc | Skill 3 | 7.0 s |
+| Candy Crusher | Chocolate Sharesies | chs | Skill 4 | 7.0 s |
 | Lamby Lover | Lamby Bop | lbp | Basic | 4.0 s |
 | Lamby Lover | Backup-Lamby Snuggle Tuck | bst | Skill 2 | 5.0 s |
 | Lamby Lover | The Floor Is Lava! | fil | Skill 3 | 7.0 s |
@@ -195,11 +196,11 @@ Rough cost: 30 paid bridges at $0.0736 ($2.21), plus a Bria cut-out each at abou
 
 The slot lengths: Basic 4.0 s, Skills 1 and 2 5.0 s, Skills 3 and 4 7.0 s, Capstone 10.0 s after the 1.5 s banner. A move that spans two turns gets the length per turn. Rose's three Basics are in this brief; her Capstones are not.
 
-Totals: 35 keyframes and 15 prop pictures (Candy Crusher 12 and 6, Lamby Lover 9 and 6, Prankster 14 and 3), and 30 paid bridges (the three Basics add 10 keyframes, 2 prop pictures and 7 paid bridges: lwh 4, 0 and 3, lbp 3, 1 and 2, snb 3, 1 and 2).
+Totals: 38 keyframes and 15 prop pictures (Candy Crusher 15 and 6, Lamby Lover 9 and 6, Prankster 14 and 3), and 32 paid bridges (the three Basics add 10 keyframes, 2 prop pictures and 7 paid bridges: lwh 4, 0 and 3, lbp 3, 1 and 2, snb 3, 1 and 2; Chocolate Sharesies adds 3 keyframes, no prop pictures and 2 paid bridges).
 
 ## Candy Crusher
 
-Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Three moves, 12 keyframes, 6 prop pictures (the Basic's sugar burst already exists).
+Rose's "Mom said one" Vibe: every move is her with a treat, and the amount always grows past one. Four moves, 15 keyframes, 6 prop pictures (the Basic's sugar burst already exists).
 
 ### Lollipop Whack (lwh), Basic, 4.0 s
 
@@ -269,6 +270,38 @@ Rose shows off a giant mug of cocoa heaped with marshmallows, takes one big slur
 | phc-A to standing (bridge 1 played backward) | The mug goes behind her back and her hands come together at her waist | 6.4 to 7.0 s |
 
 Props: **phc-prop-steam** (soft white steam curls rising), **phc-prop-wave** (a low, long wave of brown cocoa with small marshmallows bobbing in it, side view) and **phc-prop-splash** (a painted burst of cocoa drops and marshmallows). The game rises the steam from the mug 0.6 to 2.3 s; at 2.6 s a splash leaves the rim, lands on the grass in front of her and rolls as the wave across the monster row's floor; it hits every monster in the row at 3.3 s (the hit, the splash bursts and a puff of steam at each, Toasty), then sinks away by 4.4 s; Cocoa Rush shows on Rose at 5.0 s (her turn icon jumps forward). Skip: nothing exists for this move. Staging: she stays at her spot (no step forward); the wave travels on the ground line, never over a body.
+
+### Chocolate Sharesies (chs), Skill 4, 7.0 s
+
+Rose holds out a bar of chocolate with one bite gone and asks Ms. Cathy for a snack, Ms. Cathy appears and tosses bars (one to the next ally, who glows IN ON IT), and Rose runs in and smacks the monster with her bar, so it covers it in melty chocolate. Line (the game's own, kept): "Miss Cathy, can I have a snack?" at 0.05 s, and "You get one too!" as the smack comes in. Keyframes made by Tom 12-10 and prepped (rosekf1h, `claude/studio/chs-keyframes-prep.md`); bridges quoted in `claude/studio/chs-bridges-plan.md`.
+
+| File | Pose | Hands and prop | Face | Mouth |
+| --- | --- | --- | --- | --- |
+| chs-A | Standing | Nose-side (far) hand holds a half-unwrapped chocolate bar in a red wrapper, one bite gone, out at chest height (the one held prop, held the same way in every keyframe); ear-side hand loose at her side | Sweet, innocent asking face, eyes open | Closed |
+| chs-Aopen | Same as chs-A | Same | Same | Open, speaking the line (a mouth-only edit; Claude composites it) |
+| chs-B | The smack: leaning into a forward lunge, front knee bent | Nose-side arm swung straight forward at shoulder height holding the bar; ear-side hand on her hip | Playful, fierce, a little mischievous | Closed |
+
+| Bridge | The one action | On screen |
+| --- | --- | --- |
+| standing to chs-A | The nose-side hand brings the bar out from behind her back to chest height | 0.0 to 0.55 s, and again 3.62 to 4.15 s |
+| chs-A to chs-B | She leans into the lunge and swings the bar forward | 4.55 to 5.14 s (hit at 5.14) |
+| chs-B to chs-A (bridge 2 played backward) | She pulls back from the smack | 5.60 to 6.20 s |
+| chs-A to standing (bridge 1 played backward) | The bar goes behind her back | 1.65 to 2.20 s and 6.20 to 7.00 s |
+
+Props: none new. **Reused verbatim from the live build (sharesiesbake, spec `data/moves/move-giddyup-tata-launch.json`, mirrored in `data/move-specs.js`), none of them Rose's body:**
+
+| Asset | Used for | Files |
+| --- | --- | --- |
+| Ms. Cathy's toss video (guest clip `cathy_share`) | She arrives in a puff, offers, tosses twice | `art/raw/clips/own-cathy-share-t1.mp4`; baked `data/clips/cathy-share.js` and `art/clips/cathy-share.webp` |
+| `cathy/bar`, the chocolate bar she tosses | Two flights, one to the next ally, one to Rose | `art/raw/stage/cathy-bar.png` (cut from video frame 76), `art/stage/cathy-bar.webp`, `data/stage/cathy-bar.js` |
+| `cathy/puff`, the puff of smoke | Her arrival and exit | `art/raw/stage/cathy-puff.png`, `art/stage/cathy-puff.webp`, `data/stage/cathy-puff.js` (Art Library entry `stage-cathy-puff`, prompt `tools/art-library/prompts/stage-cathy-puff-v1.txt`) |
+| `rose/sugarburst`, the gold pop | Each catch and landing | `art/raw/stage/rose-sugarburst.png`, `art/stage/rose-sugarburst.webp`, `data/stage/rose-sugarburst.js` |
+| `rose/chocosplat`, the melty chocolate splat with steam | On the smack | `art/raw/stage/rose-chocosplat.png`, `art/stage/rose-chocosplat.webp`, `data/stage/rose-chocosplat.js` (entry `stage-rose-chocosplat`, prompt `tools/art-library/prompts/stage-rose-chocosplat-v1.txt`) |
+| Lines | Rose's two and Ms. Cathy's one (speech synthesis, she has no ElevenLabs voice) | `data/lines.js`: `share_ask`, `share_smack`, and `cathy: share_offer` ("Who wants chocolate?") |
+
+Replaced (Rose's own body clips): `rose_share_ask` and `rose_share_smack` (`data/clips/rose-share-ask.js`, `data/clips/rose-share-smack.js`, `art/clips/rose-share-ask.webp`, `art/clips/rose-share-smack.webp`, from `art/raw/clips/own-rose-share-ask-t1.mp4` and `own-rose-share-smack-t1.mp4`). They are purged only when the new move plays.
+
+Skip: everything in the table above. Keep verbatim: the timing (approach 0.3 s, return 0.3 s, hit `smack.hit` at 5.14 s), the glows, IN ON IT, POWER UP!, the sounds (whoosh, ding, pickup, stun), the shake and the knock-back. Staging: one decision at wiring, because Rose already holds a bar from chs-A, the second bar's flight into her hands and its catch pop would give her two (recommendation in `chs-bridges-plan.md`); the chocolate splat anchor is re-measured on chs-B.
 
 ## Lamby Lover
 
