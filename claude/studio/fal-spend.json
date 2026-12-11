@@ -2321,6 +2321,14 @@
    "what": "bridge snb2 retry t2, prompt-only, seed 1, req 01a265f5-1246-7531-8b74-af3f424fa372",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T16:51Z",
+   "move": "sticker_book_collage_bomb",
+   "usd": 0.35,
+   "what": "bridges scb1 to scb4, one pass each, delivered 0.92+0.92+0.92+1.62 s at 0.08/s (list; bridge 4 came back 0.4 s over)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 4
   }
  ]
 }
