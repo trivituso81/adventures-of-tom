@@ -24845,11 +24845,15 @@
     {
      "d": "2026-12-10",
      "t": "Started: Tom's work order for lwh (Lollipop Whack, Basic, 4.0 s): prep keyframes, bridges, Battle 3 wiring. Keyframes arrived as 1440x2560 JPEGs on #787878."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
-    "opening": "\"WORK ORDER: Rose Keyframe & Bridge Production for Lollipop Whack (lwh)\"",
-    "url": ""
+    "url": "this conversation",
+    "opening": "\"WORK ORDER: Rose Keyframe & Bridge Production for Lollipop Whack (lwh)\""
    },
    "after": "t-lwh-go",
    "prompt": {
@@ -24893,6 +24897,16 @@
    "tags": [],
    "cards": [
     "c-rosekf3"
+   ]
+  },
+  {
+   "url": "this conversation",
+   "title": "Rose: prep lwh keyframes, quote the bridges",
+   "first": "2026-12-10T23:15:09-08:00",
+   "last": "2026-12-10T23:15:09-08:00",
+   "tags": [],
+   "cards": [
+    "c-rosekf4"
    ]
   },
   {
@@ -28931,8 +28945,8 @@
    "takes/20261210T213506-poa/state.json"
   ]
  },
- "synced": "a8978ed49ecefdd28fefc9617e9572f538626da3",
- "synced_at": "2026-12-11T07:14:09+00:00",
+ "synced": "98ab97ce67a944975e2803e00f7c7b3b6dc9c4a7",
+ "synced_at": "2026-12-11T07:15:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
