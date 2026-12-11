@@ -28731,6 +28731,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as jhckf2: Grace's Jazz-Hands Cartwheel three raw bridge clips made once, $0.2208, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom QA (10:14): bridge 3 PASS, bridges 1 and 2 FAIL. Spend on jhc paused ($0.21 booked, no matte)."
     }
    ],
    "after": "t-jhcbridge-qa",
@@ -28813,7 +28817,7 @@
    "title": "Jazz-Hands Cartwheel: look at 3 raw bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the three Jazz-Hands Cartwheel bridges once each ($0.2208 list, $0.21 booked) and sent them in the chat (jhc-bridge1-stand-B-t1.mp4, jhc-bridge2-B-C-t1.mp4, jhc-bridge3-C-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/jhc-bridge1-t1-strip.jpg, jhc-bridge2-t1-strip.jpg, jhc-bridge3-t1-strip.jpg). All are 768x1344, 22 pictures. Bridge 3 looks clean to Claude. Bridge 1 does the cartwheel the right way but the head smears at picture 8 (zoom: claude/studio/jhc-bridges-t1-zoom-mid.jpg). Bridge 2 has a large mass of hair over her body and face in pictures 9 to 12. Bria matte quote, not run: three video mattes about $0.1375 plus three stills (jhc-B, C, Copen) about $0.054, about $0.19 in all, carried from the ovs quote. A retry of one bridge is $0.0736. Nothing more is spent until you say Go. Claude's card c-jhckf3 waits on this card.",
@@ -28836,8 +28840,15 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhckf2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (10:14): hold all Bria matting and retries. Bridge 3 PASS. Bridge 1 FAIL (egg face 0.29 s, far arm fuses with far leg 0.38 to 0.46 s). Bridge 2 FAIL (hair-curtain somersault 0.30 to 0.40 s, melted face 0.50 s). Pausing jhc bridge spend while deciding: two 90-degree midpoint keyframes (jhc-A, jhc-B2) or sideways-wheel prompt retries."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Hold all Bria matting ($0.00) and no retries yet. Bridge 3 PASS (keep). Bridge 1 FAIL, Bridge 2 FAIL. Deciding between two sideways 90-degree midpoint keyframes (jhc-A, jhc-B2) and targeted sideways-wheel prompt retries.",
+   "note": "Bridge 1: smeared blank egg face around 0.29 s; far arm fuses with far leg/slipper 0.38 to 0.46 s. Bridge 2: collapses into a somersault hair curtain at 0.30 to 0.40 s and rises with a melted featureless face at 0.50 s."
   },
   {
    "id": "c-jhckf3",
@@ -28852,7 +28863,7 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Waits on t-jhcbridge-qa (Tom looks at the three raw bridges).",
+   "next": "On hold. Tom (12-11 10:14) failed bridges 1 and 2 and kept bridge 3 (t1). No matte and no retry until he decides: midpoint keyframes jhc-A and jhc-B2, or sideways-wheel prompt retries. Do not start.",
    "prompt": {
     "what": "Takes Grace's Jazz-Hands Cartwheel (jhc) from QA-approved raw bridges to the matted, baked and wired 4.0 s move.",
     "before": [
@@ -28866,6 +28877,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by jhckf2. Waits on t-jhcbridge-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Held by Tom at 10:14: no matte, no retries. Bridge 3 t1 is kept; bridges 1 and 2 failed QA."
     }
    ]
   },
