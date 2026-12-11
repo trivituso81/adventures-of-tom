@@ -30560,19 +30560,6 @@
    "cards": [
     "c-movebench-14"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDPakuV4EMmLKJKdoF",
-   "title": "Design the Move Workbench in the Battle Guide",
-   "first": "2026-11-26T17:35:33-08:00",
-   "last": "2026-11-27T16:26:20-08:00",
-   "tags": [
-    "movebench-design"
-   ],
-   "cards": [
-    "c-movebench-design",
-    "c-movebench-14"
-   ]
   }
  ],
  "seen": {
@@ -30734,8 +30721,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "bf64741a69e594530c3120fa85a419d854b80361",
- "synced_at": "2026-12-11T16:25:17+00:00",
+ "synced": "3a8539b5a6e8564bb2c6861add5d4b5d0316e195",
+ "synced_at": "2026-12-11T16:26:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
