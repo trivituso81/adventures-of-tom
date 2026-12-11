@@ -27246,7 +27246,7 @@
    "id": "c-scbkf3",
    "tag": "scbkf3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Sticker-Book Bomb (scb): quote the matte, then wire",
@@ -27289,8 +27289,13 @@
     {
      "d": "2026-12-11",
      "t": "scbkf3: Bria mattes and stills run once ($0.24, move total $0.59), checked (margins, halo, Copen locked to C), baked and wired; test passes, recorded at 951x648 in a big and a trio fight. Hands to Tom's look (t-scbwatch)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as scbkf3: Grace's Sticker-Book Collage Bomb: matted, baked and wired into Battle 3, $0.24 more"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-scbmatte-go",
@@ -31551,8 +31556,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "ab1d2808e860c41d466c1898037499b9d72a543a",
- "synced_at": "2026-12-11T17:14:41+00:00",
+ "synced": "802184bbfda386743a7f87123b67ba84c9b7ea62",
+ "synced_at": "2026-12-11T17:17:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
