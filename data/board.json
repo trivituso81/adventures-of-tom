@@ -27434,7 +27434,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Tom said GO (cap $0.26) but fal refused both bridges: balance_exhausted (403), nothing submitted, $0.00 spent. Waits on Tom adding fal credits, then a session runs the two bridges once each from claude/studio/njb-bridges.json (fal uploads of the three pictures already exist but may expire; re-upload if needed).",
+   "next": "Both bridges made once each ($0.1472), raw clips and every-frame sheets committed. Waits on Tom's visual QA (t-njb-qa). No retries, Bria and the lines on hold.",
    "chat": {
     "url": "this conversation",
     "opening": "\"Keyframes for njb attached.\""
@@ -27455,9 +27455,13 @@
     {
      "d": "2026-12-11",
      "t": "ended without shipping: Tom's GO (12-11 09:24, cap $0.26) reached fal, which refused both bridge submissions with balance_exhausted. Nothing was spent or retried. Waits on fal credits."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom refilled fal. Part shipped as rosekf7b: both njb bridges run once each, $0.1472 spent, waits for Tom's QA."
     }
    ],
-   "after": "t-njb-bridges-go",
+   "after": "t-njb-qa",
    "prompt": {
     "what": "Runs Rose's two paid Nana's Joy-Buzzer High-Five bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
     "before": [
@@ -27914,6 +27918,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-njb-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "title": "Watch Rose's two raw Joy-Buzzer High-Five bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf7"
+   ],
+   "next": "Costs nothing. Watch art/raw/clips/njb-bridge1-stand-A-t1.mp4 and njb-bridge2-A-B-t1.mp4 with claude/studio/njb-bridge1-sheet.jpg and njb-bridge2-sheet.jpg. My read: feet stay planted and flat and the end frames match the pictures; both clips have the eyes closed for 4 to 6 frames; bridge 1 has the buzzer drop in from above her head and a yellow glow on it; bridge 2 lifts the hand to her ear before the arm sweeps out. Reply in chat: pass, fail, or one retry with a change. This unblocks c-rosekf7.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf7b (card c-rosekf7)."
+    }
+   ]
   }
  ],
  "sessions": [

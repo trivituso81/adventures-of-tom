@@ -7,7 +7,7 @@
  "slot": "skill-2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "DRAFT. Nothing submitted, nothing spent. Waiting for Tom's go on the quote and on the two draft lines.",
+ "status": "Both paid bridges run once each (Tom GO 12-11 09:24, cap $0.26; first attempt refused by fal for balance_exhausted, $0, second accepted). Raw clips wait for Tom's QA. No retries, Bria on hold at $0.00, lines held.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -48,7 +48,23 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/njb-A.png>"
    },
    "plays": "played once at 0.45 to 0.95 s, after Rose's existing run video brings her to the monster 0.0 to 0.45 s; the game then holds njb-A (and njb-Aopen while she says Up top!) 0.95 to 1.5 s",
-   "reversed_free": "bridge 4: this clip played backward at 3.6 to 4.1 s, then her run video takes her home 4.1 to 4.5 s"
+   "reversed_free": "bridge 4: this clip played backward at 3.6 to 4.1 s, then her run video takes her home 4.1 to 4.5 s",
+   "request_id": "01a26629-a023-76a3-b632-4b0ba6e63d52",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60529/pg4EKOVV_vCN6uLajIje7_minimax-h3.mp4",
+   "frames_seen": "22 frames, 24 fps, 768x1344. Frames 0 to 2: hands together at her waist. Frames 3 to 5: a red buzzer enters from above her head and drops toward her hands while her hands open. Frames 5 (half) to 10: eyes closed. Frames 9 to 13: a yellow glow and sparks on the buzzer. Frames 12 to 21: held, buzzer in the cupped hands at chest height, closed smile, eyes open. Feet on one row (1159) and the same x all frames, both soles flat.",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ]
+   },
+   "first_last_outline_overlap_vs_pictures": {
+    "first": 0.948,
+    "last": 0.946
+   }
   },
   {
    "name": "njb2-A-B",
@@ -72,7 +88,23 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/njb-B.png>"
    },
    "plays": "played once at 1.5 to 1.85 s; palm contact at 1.85 s (zap prop, short stop, shake)",
-   "reversed_free": "bridge 3: this clip played backward at 2.0 to 2.4 s, the arm comes back from njb-B to njb-A"
+   "reversed_free": "bridge 3: this clip played backward at 2.0 to 2.4 s, the arm comes back from njb-B to njb-A",
+   "request_id": "01a26629-9f87-7140-98c1-89632a53caee",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60529/r2JEXVIlWwYmgbc2UJTCQ_minimax-h3.mp4",
+   "frames_seen": "22 frames. Frames 0 to 1: A pose, eyes open. Frames 2 to 5: eyes closed or winking while the stance widens. Frames 5 to 7: the hand with the buzzer rises to her cheek and ear, a grey blur at the ear. Frame 8: the buzzer is gone, the arm lifts and swings out. Frames 9 to 21: held, arm out with open palm, other hand on hip, rear leg stretched back, closed smile, eyes open. Feet row 1159 to 1160 all frames, both soles flat.",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ]
+   },
+   "first_last_outline_overlap_vs_pictures": {
+    "first": 0.945,
+    "last": 0.946
+   }
   }
  ],
  "free_bridges": [
@@ -118,6 +150,11 @@
   "wiring": "Battle 3, 5.0 s: game-drawn njb-prop-zap at her palm at 1.85 s with a short stop and a shake; the stolen buff pops off the monster and arcs high over the family 2.0 to 2.9 s"
  },
  "spent": {
-  "usd": 0.0
- }
+  "usd": 0.1472,
+  "ledger": "2 rows of $0.07 in claude/studio/fal-spend.json (rounds to $0.14 in spend.py report)"
+ },
+ "sheets": [
+  "claude/studio/njb-bridge1-sheet.jpg",
+  "claude/studio/njb-bridge2-sheet.jpg"
+ ]
 }
