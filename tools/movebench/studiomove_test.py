@@ -99,6 +99,16 @@ MOVES = {
         'clips': [('grace_csp_lift', 14, 583), ('grace_csp_punch', 11, 458), ('grace_csp_hit', 9, 375), ('grace_csp_held', 2, 83), ('grace_csp_lower', 31, 1292)],
         'lip': ['grace_csp_held'], 'idle_loop': True,
     },
+    'giant_bubble_gum_pop': {   # rosekf1f: Rose's Giant Bubble-Gum POP! (Candy Crusher Skill 1, 5.0 s), Tom's keyframe bridges gbp1 to gbp4 (still tails cut) and the stills gbp-C, gbp-Copen; A and B are held as 4 and 14 copies of a bridge's last picture (a pad stops at 0.5 s)
+        'file': 'move-giant-bubble-gum-pop.json', 'sec': 5.0, 'who': 'rose', 'idle': 'rose_idle', 'line': ('giant_bubble_gum_pop', 'It was just ONE piece!', 3.5),
+        'order': [('b1', 'rose_gbp_b1'), ('holda', 'rose_gbp_holda'), ('b2', 'rose_gbp_b2'), ('holdb', 'rose_gbp_holdb'), ('b3', 'rose_gbp_b3'), ('talk', 'rose_gbp_held'), ('b4', 'rose_gbp_b4')],
+        'starts': [('gbp b1', 0.0), ('gbp holda', 0.6), ('gbp b2', 0.9), ('gbp holdb', 1.3), ('gbp b3', 3.0), ('gbp held', 3.4), ('gbp b4', 4.5)],
+        'hits': [3.2], 'flashes': [], 'stepouts': [], 'fly': [1.3, 2.5],
+        'seams': [('b1 end to the A hold', 'rose_gbp_b1', -1, 'rose_gbp_holda', 0), ('the A hold to the b2 start', 'rose_gbp_holda', -1, 'rose_gbp_b2', 0), ('b2 end to the B hold', 'rose_gbp_b2', -1, 'rose_gbp_holdb', 0),
+                  ('the B hold to the b3 start', 'rose_gbp_holdb', -1, 'rose_gbp_b3', 0), ('b3 end to the held C', 'rose_gbp_b3', -1, 'rose_gbp_held', 0), ('held C to the b4 start', 'rose_gbp_held', 0, 'rose_gbp_b4', 0)],
+        'clips': [('rose_gbp_b1', 17, 708), ('rose_gbp_holda', 4, 167), ('rose_gbp_b2', 13, 542), ('rose_gbp_holdb', 14, 583), ('rose_gbp_b3', 18, 750), ('rose_gbp_held', 2, 83), ('rose_gbp_b4', 16, 667)],
+        'lip': ['rose_gbp_held'], 'idle_loop': True, 'idle_open': 'her battle idle video is still the pink hoodie, the candy outfit changes at the move start and end (Tom decides)',
+    },
     'sheet_pan_bribe': {
         'file': 'move-sheet-pan-bribe.json', 'sec': 5.0, 'line': ('sheet_pan_bribe', "Don\\'t tell the others.", 1.57),
         'order': [('panout', 'tom_spb_panout'), ('launch', 'tom_spb_launch'), ('toss', 'tom_spb_toss'), ('whisper', 'tom_spb_hold'), ('stand', 'tom_spb_stand')],
@@ -191,7 +201,8 @@ if M.get('end_flash'):   # the last part ends holding the prop; a white flash at
 if M.get('idle_loop') and not M.get('end_flash'):   # gracekf1c: the join to the idle loop at any of its pictures
     c = PIC[M['idle']]; PIC[M['idle']] = c; last = mask(pics(parts[-1]['clip'])[-1]); vs = sorted(iou(last, mask(x)) for x in pics(M['idle']))
     med = vs[len(vs) // 2]; print('idle loop join: worst %.3f, median %.3f, best %.3f over %d pictures' % (vs[0], med, vs[-1], len(vs)))
-    check('S5 seam no pop: the last part to the standing idle loop  median overlap %.3f (0.90 or more; worst %.3f)' % (med, vs[0]), med >= .9, (vs[0], med, vs[-1]))
+    if M.get('idle_open'): print('NOTE S5 the join to the standing idle loop is OPEN, not checked (%s): median overlap %.3f' % (M['idle_open'], med))   # rosekf1f: Rose's battle idle video is still the pink hoodie, the move starts and ends on the candy outfit (Tom decides: claude/studio/rose-keyframe-brief.md)
+    else: check('S5 seam no pop: the last part to the standing idle loop  median overlap %.3f (0.90 or more; worst %.3f)' % (med, vs[0]), med >= .9, (vs[0], med, vs[-1]))
 for lab, a, ia, b, ib in M['seams'] + ([] if M.get('end_flash') or M.get('idle_loop') else [('the last part to the standing idle', parts[-1]['clip'], -1, M.get('idle', 'tom_idle'), 0)]):
     v = iou(mask(pics(a)[ia]), mask(pics(b)[ib])); need = .9 if b == M.get('idle', 'tom_idle') else .95
     check('S5 seam no pop: %s  overlap %.3f (%.2f or more)' % (lab, v, need), v >= need, v)
