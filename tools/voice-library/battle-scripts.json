@@ -206,6 +206,8 @@
 "rose|win|Yay!": "[squealing] Yay!",
 "rose|win|Yay, Ta-Ta!": "[cheering] Yay, Tah Tah!",
 "rose|boop|Boop!": "[giggling, playful] Boop!",
+"rose|snake_shout|SNAAAKE!": "[six-year-old, bubbly, animated] SNAAAKE!",
+"rose|snake_fake|It's FAKE!": "[six-year-old, bubbly, animated] It's [emphasized] FAAAKE!",
 "rose|giant_bubble_gum_pop|It was just ONE piece!": "[six-year-old, bubbly, animated] It was just [emphasized] OOONE piece!",
 "rose|raspberry_blow|Pbbbbbt!": "[six-year-old, bubbly, animated] Pbbbbbt!",
 "rose|bait_lob|Shh, stay put, Lamby!": "[six-year-old, bubbly, animated] Shh, stay put, Lamby!",
