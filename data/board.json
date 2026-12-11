@@ -31323,7 +31323,7 @@
    "id": "c-rosekf16",
    "tag": "rosekf16",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -31358,8 +31358,13 @@
     {
      "d": "2026-12-11",
      "t": "Mattes once each ($0.1934), baked and wired lamby_floor_is_lava, recorded at 951x648; no retry, line unbaked. Shipped by rosekf16; Tom's watch is t-filwatch."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf16: Rose's The Floor Is Lava! matted once each, baked, wired (7.0 s) and recorded, waiting on Tom's watch"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf17",
@@ -36838,8 +36843,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "1b472353500a2c1a5dbced0264271c7c3b93a0d8",
- "synced_at": "2026-12-11T20:05:53+00:00",
+ "synced": "ed330e780cdfe21462bdcc613f21c41de25096ab",
+ "synced_at": "2026-12-11T20:07:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
