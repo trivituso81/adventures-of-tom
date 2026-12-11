@@ -29324,6 +29324,29 @@
     "effort": "medium (two small test-file edits)",
     "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder. Read card c-smokered1 in data/board.json. Your first push is the commit board: start c-smokered1.\n\nFull smoke (python3 tools/smoke.py) is red on main for two reasons unrelated to any one build. Fix both with the smallest change, and touch no Rose Cozy clip and spend no fal credit.\n1. tools/night/tests.json: group g2 declares 182 minutes, over the 180 budget. Move ONE row of 1 to 2 minutes (a movebench_*_test row) from g2 to g7 (120 minutes declared, room left), or the group that has the most room. Keep the id and cmd unchanged. Run python3 tools/night/manifest_check.py if it exists (smoke prints 'night manifest FAIL').\n2. tools/learnup_test.py line 35: the test names Grace's new Rank 2 Skill as B3_SKILLS[V.skills[1]], but data/b3-rules.js rankUnlock is {s1:1,s2:1,s3:2,...}, so Rank 2 opens skills[2] (Crunchy Sugar-Cube Pop), which is what the game announces. The game is right and the test is stale. Change the index to the skill whose slot opens at rankVp[1]'s Rank (rankUnlock s3, skills[2]); better, derive it from B3_RULES.rankUnlock so it cannot go stale again. Run python3 tools/learnup_test.py until it prints no FAIL.\n\nThis push touches only tools/, so the full smoke test is the check: run python3 tools/smoke.py and push only on green. Write the build heading in docs/CHANGES.md first, then python3 tools/ship.py smokered1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "b-board-smokered",
+   "tag": "board-smokered",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Tools",
+   "title": "board only, card c-smokered1 for the red full smoke test on main (night budget g2 182 of 180, stale learnup_test); nothing else changed",
+   "next": "Done: board only, card c-smokered1 for the red full smoke test on main (night budget g2 182 of 180, stale learnup_test); nothing else changed",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-smokered. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -33268,8 +33291,8 @@
    "takes/20261211T084600-a17/state.json"
   ]
  },
- "synced": "2f0fb7bff0af5384a884bdbeb9e6b8d9952be82a",
- "synced_at": "2026-12-11T18:23:06+00:00",
+ "synced": "a797f3dc8ddd1469cfd6e3a2581c2aaa1b0ba45a",
+ "synced_at": "2026-12-11T18:26:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
