@@ -22587,7 +22587,7 @@
    "night": false,
    "title": "Deedee: prep her keyframes, quote and make the bridges",
    "created": "2026-12-10",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-deedee-1",
    "next": "Waits for Tom's first zip (t-keyframes-deedee). Then prep that move free, write its bridges JSON and a priced plan, and stop for his Go.",
@@ -22604,6 +22604,10 @@
     {
      "d": "2026-12-10",
      "t": "Made by deedeebrief1; waits on Tom's first zip (t-keyframes-deedee)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Lines changed by Tom (c-ddlines1): read the brief's lines table again before writing a move's bridges; tmb-Bopen is dropped (68 keyframes)."
     }
    ]
   },
@@ -33511,6 +33515,36 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-ddlines1",
+   "tag": "ddlines1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Deedee: four move lines changed by Tom",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "thread": "anim-deedee-1",
+   "next": "Write Tom's four line changes into claude/studio/deedee-keyframe-brief.md (move sections and the lines table), drop tmb-Bopen, ship.",
+   "prompt": {
+    "what": "Puts Tom's 2026-12-11 line changes for Deedee's moves into her keyframe brief.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: a known doc edit)",
+    "effort": "medium (the steps are known)",
+    "text": "Card c-ddlines1. Your first push is the commit board: start c-ddlines1. In claude/studio/deedee-keyframe-brief.md set Deedee's lines (Tom 2026-12-11): Little Pinch Syringe Poke \"Just a little pinch!\"; Warm-Blanket Triage Ward \"Bundle up!\"; To the Moon & Back \"I love you to the moon and back!\" in one piece in tmb-A (drop tmb-Bopen); Power-Washer Suds Tsunami \"Stand back, everybody!\" then \"All clean!!\". Write a docs/CHANGES.md heading ddlines1 and run python3 tools/ship.py ddlines1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: c-deedeekf1",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom: \"change lines to: rn: Basic - just a little pinch! skill 4 - bundle up! capstone: I love you to the moon and back! neat: capstone: Stand back, everybody! / All clean!!\""
+    }
+   ]
   }
  ],
  "sessions": [
