@@ -1,3 +1,7 @@
+## gracekf4e (2026-12-10): Grace's Glitter-Brush Flick bridges 1 and 3 retried once each, prompt only, $0.1472, no matte
+
+Card c-gracekf4. Tom (23:37) asked for one prompt-only retry each of bridges 1 and 3 (bridge 2 kept, Bria held). Same endpoint and settings as gracekf4d, prompts with body geometry only. Raw clips art/raw/clips/gbf-bridge1-stand-A-t2.mp4 and gbf-bridge3-B-stand-t2.mp4, sheet claude/studio/gbf-bridges-retry-sheet.jpg. Result: eyes still close for part of both clips; bridge 1 brush still swings wide and low. Booked in claude/studio/fal-spend.json. No game file changed.
+
 ## rosekf4a (2026-12-10): Rose's Lollipop Whack: A and B remade, three bridges run once each, waits for Tom's QA
 
 Card c-rosekf4. Tom (23:28): "Remade lwh-A and lwh-B attached, GO on lwh bridges, up to $0.30." He sent four JPEGs; A and B were used (far hand holds the lollipop, matching lwh-C), the rosekf4 C and Copen kept. Prepped free (feet row 1097, x-centre 357.0, piccheck PASS). Three bridges on minimax/h3-max/image-to-video (768P, seed 1, prompt expansion off, 0.92 s), one pass each, $0.2208 logged in claude/studio/fal-spend.json. First and last frames match the pictures in all three, no hand swap. Flags: bridge 1 closes her eyes for about 5 frames; bridge 3 hides the lollipop behind her head for frames 6 to 9 and lifts her back foot; lwh-A's lollipop is paler than B and C. Clips in art/raw/clips/, sheet claude/studio/lwh-bridges-t1-sheet.jpg. No Bria, no wiring, no game change.

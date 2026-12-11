@@ -1577,6 +1577,22 @@
    "what": "bridge lwh3 (rosekf4a)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-11T07:37Z",
+   "move": "glitter_brush_flick",
+   "usd": 0.07,
+   "what": "bridge gbf1 retry t2 prompt-only, seed 1, 0.92 s, 12-10 23:37",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-11T07:37Z",
+   "move": "glitter_brush_flick",
+   "usd": 0.07,
+   "what": "bridge gbf3 retry t2 prompt-only, seed 1, 0.92 s, 12-10 23:37",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

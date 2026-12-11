@@ -24739,7 +24739,7 @@
    "changed": "2026-12-10",
    "blocks": [],
    "thread": "anim-grace-1",
-   "next": "gracekf4d shipped: three raw gbf bridges made once each ($0.2208 booked, move total $0.22) and sent for Tom's visual QA. No Bria, no wiring. Waits on t-gbfbridge-look; approving starts the Bria matte (about $0.21, quoted on the card), then bake and wire.",
+   "next": "gracekf4e shipped: bridge 1 and 3 retried once each ($0.1472 booked, move total $0.37), bridge 2 kept. No Bria. Waits on t-gbfretry-look.",
    "prompt": {
     "what": "Takes Grace's Glitter-Brush Flick (gbf, Basic) from priced bridges to the made, matted, baked and wired 4.0 s move after Tom's Go.",
     "before": [
@@ -24773,13 +24773,17 @@
     {
      "d": "2026-12-10",
      "t": "Part shipped as gracekf4d: three raw Glitter-Brush Flick bridges made for Tom to look at, $0.2208"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Part shipped as gracekf4e: prompt-only retries of bridges 1 and 3, raw only"
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for Extract and process the attached gbf keyframe and prop archive for Craft Artist Move 1: Glitter-Brush Flick\""
    },
-   "after": "t-gbfbridge-look"
+   "after": "t-gbfretry-look"
   },
   {
    "id": "t-gbfbridge-go",
@@ -25089,7 +25093,7 @@
    "title": "Glitter-Brush Flick: look at 3 raw bridges, then matte?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-grace-1",
    "next": "Claude made the three Glitter-Brush Flick bridges once each ($0.2208 booked, move total $0.22) and sent them in the chat (gbf-bridge1-stand-A-t1.mp4, gbf-bridge2-A-B-t1.mp4, gbf-bridge3-B-stand-t1.mp4, also in art/raw/clips/ on main; frames in claude/studio/gbf-bridges-raw-sheet.jpg). All three are 768x1344, 22 pictures. Bridge 1: the brush appears in her far hand low at her side, swings up to the wind-up and holds; she winks in the second picture; in picture 8 the brush touches the left edge of the video, so one picture is cut at the frame (no matte can fix that). Bridge 2: the flick lands on gbf-B, but the brush is hidden for about two fifths of the clip while the arm is behind her head and hair, and she winks once. Bridge 3: the brush comes down and is gone by picture 14 without clearly going behind her back, she leans forward with her head dipped, then stands on the gca-idle picture. Feet row moves up to 8 px (bridge 1), 4 px (bridge 2) and 2 px (bridge 3) at the video's size. Bria matte quote, not run: bria/video/background-removal/v3 at $0.05 a second on three 0.92 s clips is $0.138 plus four stills (gca-idle, gbf-A, gbf-B, gbf-Bopen) at $0.018 is $0.072, about $0.21 total, kept at the full frame. Approving starts the matte only after your Go on that number. Claude's card c-gracekf4 waits on this card.",
@@ -25110,8 +25114,15 @@
     {
      "d": "2026-12-10",
      "t": "Made by gracekf4d after the three raw bridges."
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Tom (23:37): Something is off, retry bridges 1 and 3 only, bridge 2 PASS, hold Bria. Resolved by gracekf4e."
     }
-   ]
+   ],
+   "done": "2026-12-10",
+   "answer": "Something is off: retry Bridge 1 and Bridge 3 only, keep Bridge 2 as PASS",
+   "note": "Retry Bridge 1 and Bridge 3 only (one prompt-only try each, cap $0.26), keep Bridge 2 as PASS, hold all Bria matting."
   },
   {
    "id": "t-lwh-qa1",
@@ -25156,6 +25167,35 @@
    "blocks": [],
    "created": "2026-12-10",
    "changed": "2026-12-10"
+  },
+  {
+   "id": "t-gbfretry-look",
+   "title": "Glitter-Brush Flick: look at retried bridges 1 and 3",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Claude retried bridges 1 and 3 once each with prompts that name only body geometry ($0.1472 booked, move total $0.37) and sent them in the chat (gbf-bridge1-stand-A-t2.mp4, gbf-bridge3-B-stand-t2.mp4; sheet claude/studio/gbf-bridges-retry-sheet.jpg). Bridge 2 is kept. Bridge 1: the brush still swings out wide and low toward the frame edge in the middle, not up from behind her waist, and she winks about a third of the way in. Bridge 3: the brush stays extended and low at the edge, eyes closed for the middle third, no forward bow now, ends standing on gca-idle with the brush gone. Eyes closing came back in both although the prompt said open. No Bria run; the quote stays about $0.21. Claude's card c-gracekf4 waits on this card.",
+   "choices": [
+    "Matte bridges 1 and 3 as they are, about $0.21 (Recommended)",
+    "Retry again: my note says what to change"
+   ],
+   "leads": [
+    "Claude waits for your Go on the Bria matte, then bakes and wires Glitter-Brush Flick.",
+    "Nothing more is spent until your note; Claude plans one different change (for example a different start picture) per the three-fails rule."
+   ],
+   "blocks": [
+    "c-gracekf4"
+   ],
+   "created": "2026-12-10",
+   "changed": "2026-12-10",
+   "history": [
+    {
+     "d": "2026-12-10",
+     "t": "Made by gracekf4e after the bridge 1 and 3 retries."
+    }
+   ]
   }
  ],
  "sessions": [
