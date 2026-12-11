@@ -7,7 +7,7 @@
  "slot": "skill-3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "MATTED, BAKED, WIRED 12-11 (rosekf16): both bridges and six stills matted once each ($0.1934), baked, wired as lamby_floor_is_lava (7.0 s), recorded at 951x648; waits on Tom's watch. No voice, no retry.",
+ "status": "SIGNED OFF by Tom 12-11 12:27 and LOCKED (filfinish1). Matted, baked and wired (rosekf16), free fixes filfix1; move total $0.3406; spoken line unbaked.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",

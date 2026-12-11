@@ -32925,7 +32925,7 @@
    "title": "The Floor Is Lava!: watch the wired move and sign off?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-rose-1",
    "next": "Fixed (free, filfix1): (1) the third trio monster was in the back row; the move is a one-row hit, so the row picked decides who is hit, and Overpep widens it to all monsters; both are filmed. (2) The gold shield glow is now a soft pool behind Rose and Lamby (they stay crisp). (3) The splash is bigger on the big fish. Watch the four 951x648 recordings sent in the chat (big fish, trio front row, trio Overpepped all monsters) or BATTLE LAB > SOLO > Rose, The Floor Is Lava!, and tap one answer. Claude's card c-filfinish1 waits on this card.",
@@ -32950,20 +32950,27 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12:11): \"art, bridges, cushion landing, blink, and Bridge 2 join all PASS ... Fix two free wiring defects before locking lamby_floor_is_lava: trio 3rd enemy got no lava ... cushion shield glow washes her out ... Optional: scale up the lava splash on large boss targets ... STOP for my final watch check before running c-filfinish1.\" Fixed by filfix1 (card c-filfix1)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered All good (12:27). Run by filfinish1."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: finish and lock it (Recommended)",
+   "note": "Tom (12:27): \"Approved on t-filwatch (build filfix1, commit 017c501): All good, finish and lock ... Front-row targeting vs Overpep all-monsters behavior is verified. Keep the cushion gold glow at under: true and alpha 0.45 as-is. Big fish splash scale (tboost 1.7) is approved. Proceed with c-filfinish1 ... spend $0.00 on fal/Bria, and report the final commit and build tag.\""
   },
   {
    "id": "c-filfinish1",
    "title": "Rose The Floor Is Lava! (fil): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "thread": "anim-rose-1",
    "tag": "filfinish1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Waits on t-filwatch. Then mark the move finished (ledger row in claude/animation-studio.md section 8, claude/studio/fil-bridges.json), or apply Tom's free fix note.",
+   "next": "Done by filfinish1: the move file is marked finished by Tom at rev 6, the ledger row and fil-bridges.json updated; no old body clip, job or prompt existed to purge; $0.00. Nothing for Tom.",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Finishes Rose's The Floor Is Lava! (fil) after Tom's sign-off, or fixes it with free changes from his note.",
@@ -32974,7 +32981,13 @@
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/fil-matte-run1.md, tools/polish/fil_wire.py and the answer and note on t-filwatch in data/board.json, then the jhc finish (card c-jhckf4) for the pattern. Your first push is the commit board: start c-filfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/fil-bridges.json, run python3 -I tools/movebench/fil_test.py; the spoken line stays unbaked unless Tom says to record it. If Something is wrong: make only the free wiring change his note names (tools/polish/fil_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py lamby_floor_is_lava --round 3 --sizes 951x648, send the film. Spend nothing. Never edit data/moves/move-the-floor-is-lava.json (that is Nerds Toss). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom"
+   "waiting_on": "tom",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "filfinish1: Tom (12:27) All good, finish and lock it. Move file marked finished at rev 6, ledger row updated, no old body clip to purge, spoken line stays unbaked."
+    }
+   ]
   },
   {
    "id": "t-bgtsignoff",

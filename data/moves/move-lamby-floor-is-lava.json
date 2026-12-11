@@ -332,7 +332,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 6,
+  "at": "2026-12-11T12:27:00-08:00",
+  "by": "tom",
+  "build": "filfinish1"
+ },
  "log": [
   {
    "rev": 1,
@@ -369,6 +374,12 @@
    "at": "2026-12-11T19:55:00Z",
    "by": "claude",
    "what": "rosekf16: The Floor Is Lava! (Skill 3, 7.0 s) on Tom's keyframe bridges fil1 (19 pictures) and fil2 (22) and the stills fil-A, fil-Aopen, fil-B, with the lava floor, cushion and splash drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.5 s, the floor turns to lava at 1.0 s, the cushion at 2.4 s, the hop 2.6 to 3.0 onto the cushion, the splash and the hit at 3.4 s, the cushion glows 3.6 to 4.4, the hop back 5.2 to 5.6, bridge 1 backward 6.4 to 7.0). The spoken line is not baked."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T12:30:00-08:00",
+   "by": "claude",
+   "what": "fil approved by Tom 12-11 12:27 (build filfix1, commit 017c501) at 7.0 s with the gold shield glow under at alpha 0.45 and the splash tboost 1.7; no old body clip, job or prompt is played or kept; the assembly is the move; the spoken line is not baked"
   }
  ]
 }

@@ -71,6 +71,7 @@ check('F4 the line is in data/lines.js word for word', 'The floor is LAVA! Get o
 check('F4 the say step plays it', any(s.get('do') == 'say' and s.get('kind') == 'floor_is_lava' for s in A['stage']['steps']))
 check('F4 no voice clip is baked for the line (it stays unbaked)', not os.path.exists(os.path.join(ROOT, 'data', 'voice', 'floor_is_lava.js')))
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+check('F6 the move is marked finished by Tom (filfinish1) at the file\'s own revision', (spec.get('finished') or {}).get('by') == 'tom' and spec['finished'].get('rev') == spec['rev'], spec.get('finished'))
 check('F5 index.html loads the five clips and the three stage scripts', all(('data/clips/rose_fil_%s.js' % k) in idx for k in CLIPS) and all(('data/stage/rose-floorlava-%s.js' % k) in idx for k in STAGE))
 check('F5 the Nerds Toss file is a different move', json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-the-floor-is-lava.json'), encoding='utf-8'))['id'] == 'move:the_floor_is_lava')
 print('FAILS:', fails); sys.exit(1 if fails else 0)
