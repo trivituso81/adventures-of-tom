@@ -30928,7 +30928,7 @@
    "id": "c-srbkf1",
    "tag": "srbkf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Grace Showstopper Ringmaster Belt keyframes and bridge quote",
@@ -30936,17 +30936,95 @@
    "changed": "2026-12-11",
    "thread": "anim-grace-1",
    "blocks": [],
-   "next": "Prepping srb-A, srb-Aopen, srb-B and the spotlight prop free, quoting three bridges, nothing spent.",
+   "next": "srbkf1 shipped: srb-A, srb-Aopen, srb-B and srb-prop-spotlight prepped free (piccheck PASS on A, Aopen, B), mouth-only Aopen composite, three bridges quoted at $0.2592. Nothing spent. Waits on t-srbbridge-go.",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Started by srbkf1: Tom sent srb.zip (three Gemini keyframes and the spotlight prop), approved repo access, asked for free prep, a mouth-only Aopen composite, piccheck, and a three-bridge fal quote with no spend. Chat link not in context, so no session link on this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "srbkf1: the four Gemini files were matched by what they show (A closed smile, Aopen same pose open, B leaning back open wide, a golden cone). The raw files match the raw anchor to within 1 px, so each gets the anchor's own scale 0.987 and shift +7, +9, residual 0 (B is 13 px shorter because she leans back); no stop. Aopen pasted mouth only (1,750 px hull, 1,732 changed, 0 outside): the chin stays srb-A's because pasting the open picture's chin left a 2 px kink. piccheck PASS on A, Aopen, B; the spotlight passes ghost and background and fails only the figure feet-row check, which does not apply. Spotlight snap leaves a hard edge up to 20 levels (flagged). Quote $0.2592 exact (B1 $0.0736, B2 $0.0736, B3 at 1.4 s $0.112; worst case $0.4272). $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as srbkf1: Grace's Showstopper Ringmaster Belt keyframes prepped and three bridges quoted, nothing spent"
     }
    ],
    "chat": {
     "url": "",
     "opening": "\"i approve repo access for: Keyframes and prop for srb (Grace Stage Performer Skill 3: Showstopper Ringmaster Belt, 7.0 s)\""
-   }
+   },
+   "prompt": {
+    "what": "Preps Grace's Showstopper Ringmaster Belt (srb, Stage Performer Skill 3, 7.0 s) keyframes and spotlight prop and writes the bridge plan with a cost quote; no fal spend.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: scripted prep with checks)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/studio/srb-keyframes-prep.md and claude/studio/srb-bridges.json. Your first push is the commit board: start c-srbkf1. Continue from the committed prepped PNGs in art/raw/keyframes/grace-stage-performer/ and, after Tom's Go on the bridge quote, run the three bridges in srb-bridges.json once each (no retry, no second seed), book each with python3 tools/polish/spend.py add showstopper_ringmaster_belt, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-srbbridge-go",
+   "done": "2026-12-11"
+  },
+  {
+   "id": "t-srbbridge-go",
+   "title": "Showstopper Ringmaster Belt: spend $0.26 on 3 bridges?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "next": "Look at the sheet (claude/studio/srb-keyframes-sheet.jpg; files art/raw/keyframes/grace-stage-performer/srb-A.png, srb-Aopen.png, srb-B.png, srb-prop-spotlight.png) and check that each file is the picture you meant: the zip had Gemini names, so Claude matched them by what they show. Exact fal quote (minimax/h3-max/image-to-video, 768P, seed 1, one pass each): B1 $0.0736 + B2 $0.0736 + B3 $0.112 (1.4 s so it plays at normal speed) = $0.2592 (worst case $0.4272 if billed on delivered length; $0.2208 if B3 stays at the 0.92 s minimum and plays in slow motion). Flags: srb-Aopen changes only the mouth, the chin stays srb-A's; in srb-B the brush top sits about level with her chin, not clearly below it (not redrawn); the spotlight now has a hard edge with a step of up to 20 levels where your snap rule flattened its soft fade, and the same file is reused for the Capstone. Nothing is spent until you tap Go. Claude's card c-srbkf2 waits on this card. Plan: claude/studio/srb-bridges.json.",
+   "choices": [
+    "Go: 3 bridges, up to $0.43 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs the three bridges once each, books the real cost and sends you the raw clips before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-srbkf2"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by srbkf1."
+    }
+   ]
+  },
+  {
+   "id": "c-srbkf2",
+   "tag": "srbkf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Grace Showstopper Ringmaster Belt bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-grace-1",
+   "blocks": [],
+   "next": "Starts after Tom's Go on t-srbbridge-go. Runs the three priced bridges once each and sends Tom the raw clips.",
+   "prompt": {
+    "what": "Takes Grace's Showstopper Ringmaster Belt (srb, Skill 3) from the priced bridges to the made raw bridges, after Tom's Go.",
+    "before": [
+     "Tap Go on t-srbbridge-go (up to $0.43), or say what to change."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/srb-bridges.json and the fse and jhc runs, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Grace's Showstopper Ringmaster Belt (srb) keyframes are prepped in art/raw/keyframes/grace-stage-performer/ (srb-A, srb-Aopen, srb-B, srb-prop-spotlight, gpf-idle) and its three bridges are quoted in claude/studio/srb-bridges.json and claude/studio/srb-keyframes-prep.md; read both, then continue from Tom's Go on t-srbbridge-go. Read CLAUDE.md (The Animation Studio, The polish loop, Pictures on fal) and claude/studio/fse-bridges-plan.md (the pattern for the run). Your first push is the commit board: start c-srbkf2. Run the three bridges once each on minimax/h3-max/image-to-video with the exact inputs in srb-bridges.json, book each cost with python3 tools/polish/spend.py add showstopper_ringmaster_belt ..., stop with no retry and no second seed if bridge 1 shows a second brush or bridge 2 lifts the brush into her mouth, and send Tom the raw clips before any Bria quote. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by srbkf1. Waits on t-srbbridge-go."
+    }
+   ]
   }
  ],
  "sessions": [
