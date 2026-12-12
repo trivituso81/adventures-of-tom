@@ -39030,7 +39030,7 @@
    "title": "Rose no longer shrinks a few seconds into a fight",
    "theme": "Battle System",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-rose-1",
    "tag": "rosesize2",
    "created": "2026-12-11",
@@ -39057,9 +39057,14 @@
     {
      "d": "2026-12-11",
      "t": "rosesize2: cause was the painted idle (88 rows) being used for sizing until the idle video loaded (100 rows); Rose jumped 0.739 to 0.651 about 5 s in, Deedee, Grace and Tom jumped too. Fixed in b3StoryIdleVis; scales now constant from the first frame."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosesize2: the family no longer changes size a few seconds into a fight"
     }
    ],
-   "after": "t-rosesize2-watch"
+   "after": "t-rosesize2-watch",
+   "done": "2026-12-11"
   },
   {
    "id": "t-rosesize2-watch",
@@ -43073,8 +43078,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "00885d3ba87ca788821b0be21bbc1c4d1a8ae1ad",
- "synced_at": "2026-12-12T05:13:40+00:00",
+ "synced": "80827b030575e099d193816b7ef4806f3124c886",
+ "synced_at": "2026-12-12T05:14:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
