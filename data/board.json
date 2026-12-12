@@ -35483,7 +35483,7 @@
    "id": "c-rosekf27",
    "tag": "rosekf27",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35514,8 +35514,13 @@
     {
      "d": "2026-12-11",
      "t": "rosekf27: ran B1 (01a26801-71c4-7f50-a28e-d555bd986160) and B2 (01a26801-71c4-7641-93db-48fcf462bc3e) once each, 22 frames at 24 fps each, 0.1472 spent, claude/studio/flb-bridges-run1.md. Timeline in flb-bridges.json updated to Tom's locked times. Adds t-flb-bridges-qa and c-rosekf28."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf27: Rose's Fort Lamby bridges made once each on fal, raw clips ready for Tom's look"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-flb-bridges-qa",
@@ -39597,8 +39602,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "eb4c992e481b3b7cc52e0dcd811351ae52155007",
- "synced_at": "2026-12-12T02:10:14+00:00",
+ "synced": "87ef27e81da28c9093205beabe7df394dd6b9bad",
+ "synced_at": "2026-12-12T02:11:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
