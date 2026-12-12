@@ -38862,7 +38862,7 @@
    "id": "c-oldlist1",
    "tag": "oldlist1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "thread": "scr-deck",
    "title": "Battle screen: remove the old ability list on wide screens",
@@ -38897,9 +38897,14 @@
      "d": "2026-12-11",
      "at": "2026-12-12T06:40:48Z",
      "t": "Built oldlist1: free Skill turns, fights without cfg.radial and the aot-b3-radial switch all go to the radial menu on wide screens; the wide-only list code (detail scroll, pointer, slide, wide placing, turn title) and about 45 CSS rules deleted; tests changed to match and pass (radial, radialstory, doubleteam, itemspanel, battlecmd). The list stays for upright and short screens: asked Tom on t-oldlist-upright."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as oldlist1: the old storybook ability list is gone from wide screens: free Skill turns (Grace's Capstone) now use the radial menu"
     }
    ],
-   "after": "t-oldlist-upright"
+   "after": "t-oldlist-upright",
+   "done": "2026-12-11"
   },
   {
    "id": "t-pipev2-bakeoff-go",
@@ -43695,8 +43700,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "1b657c40c2ccaf9b1287edaf8d3a09b27f5e30f4",
- "synced_at": "2026-12-12T06:30:45+00:00",
+ "synced": "d00a3485ce4adf5ed31db94a04d75cf10113982e",
+ "synced_at": "2026-12-12T06:41:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
