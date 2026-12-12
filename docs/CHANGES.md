@@ -1,3 +1,9 @@
+## 2026-12-12 (9): Art Library bake, stage-rose-lambylunge (`artbake2127`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-lambylunge: stage object `rose/lambylunge` baked from art/raw/props/stage-rose-lambylunge-v1.png. rose/lambylunge prop pictures 1 box px 384 369 sheet (386, 371) in memory mb 0.57 kb 55
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## stdanimdeedeew (2026-12-11): Deedee's Home Cook, Neat Freak and School Nurse standard battle states baked and wired
 
 Baked 12 clips per Vibe (11 wired: idle, hit, dodge, ko, guard, guardidle, run, give, cast, levelup, victory; runstart and tired baked, not wired) from the Bria v3 cut-outs with `tools/clip-bake/std_deedee_bake.py` (Grace recipe, fig-rows 99). Home Cook's ko2 is scaled about its feet by the measured ko1/ko2 height ratio (0.930) and eased back to full size over 12 pictures, so the kneel-to-lie join has no pop (Neat Freak and Nurse measure 1.00 and are untouched). Wired in `B3C_VIBE_STATE` for deedee_cook, deedee_neat, deedee_nurse; test `tools/stddeedee_test.py`. Nurse and Cook Bria v3: $1.50 each; fal totals per Vibe are in claude/studio/fal-spend.json.
