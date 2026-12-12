@@ -22651,6 +22651,10 @@
     {
      "d": "2026-12-11",
      "t": "dmb: Tom GO 18:54. dmb-M prepped free, two half-bridges 2a and 2b made once each ($0.1472, dmb $0.4416), raw clips and strips pushed, no Bria (deedeekf1d). Tom looks on t-dmb-bridges2ab-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as deedeekf1d: Deedee dmb middle keyframe prepped, two half-bridges made once each, $0.1472, no Bria"
     }
    ],
    "chat": {
@@ -40849,8 +40853,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "d8feee0d9cf8c7a9f0f9d35bdee04b9e3d122fd9",
- "synced_at": "2026-12-12T02:53:19+00:00",
+ "synced": "99f803a888691e2809b104c5f70bffad329e7eb3",
+ "synced_at": "2026-12-12T02:57:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
