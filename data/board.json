@@ -40349,7 +40349,7 @@
    "id": "c-tier0fix1",
    "tag": "tier0fix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "thread": "std-shared",
    "fix": true,
@@ -40388,9 +40388,14 @@
     {
      "d": "2026-12-12",
      "t": "Shipped as tier0fix1: 33 of 33 in a real fight (one opaque sprite of her on every frame of the dodge; knock-out pictures 0 to 13 then 20 to 38, none up longer than 100 ms before she is down; no stars). Found on the look at the nine kits' joins: Deedee Home Cook's figure is 15% taller on the first picture of her fall than on the last of her kneel, in her baked clip from before this build; card c-cookkopop1."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as tier0fix1: after Tom's watch, Tier 0 keeps only the dodge and the guard lowering; the dodge is one crisp picture with hard cuts (no cross-fade, no ghosts); the hit, the knock-out and the level up are video again; a knock-out no longer freezes between the kneel and the floor. $0.00, no fal call"
     }
    ],
-   "after": "t-tier0-watch"
+   "after": "t-tier0-watch",
+   "done": "2026-12-12"
   },
   {
    "id": "c-route3lock1",
@@ -44552,8 +44557,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "472e9d477f31b02013bd791780b4c3380e3d90ae",
- "synced_at": "2026-12-12T08:49:08+00:00",
+ "synced": "f679812f3b9490bd8964a8d3d9b48f1f25796221",
+ "synced_at": "2026-12-12T09:33:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
