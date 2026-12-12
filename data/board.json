@@ -34955,7 +34955,7 @@
    "id": "c-lgh1",
    "tag": "lghprep1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -34973,6 +34973,10 @@
     {
      "d": "2026-12-11",
      "t": "lghprep1: five keyframes mapped by eye (the zip held 7; B is the zip's 6th image), prepped, piccheck PASS on all five; lgh-Copen is not a clean twin of lgh-C so only its mouth was taken; no separate giant Lamby cutout exists; Rose's lamby_hug is a duplicate key whose baked winner is 3.63 s against a 1.3 s window. Quote $0.2208, nothing spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lghprep1: Rose's Lamby Group Hug keyframes prepped, three bridges quoted at $0.2208, nothing paid"
     }
    ],
    "prompt": {
@@ -34987,12 +34991,13 @@
    "chat": {
     "url": "",
     "opening": "\"Keyframes for lgh (Rose's Lamby Group Hug, move id: kingdom_of_ten_thousand_blankets, Lamby Lover Capstone, 10.0 s after 1.5 s banner, remade 12-11) are attached as-is in raw Gemini filenames.\""
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-lgh-bridges-go",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-2",
@@ -35016,9 +35021,12 @@
     {
      "d": "2026-12-11",
      "t": "Added by lghprep1 (card c-lgh1)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: nothing was left for it to wait on."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-lgh2",
@@ -38907,8 +38915,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "8a246d738bf8aa2919d248315b037eac653b2970",
- "synced_at": "2026-12-12T01:46:33+00:00",
+ "synced": "cc80993345eda1a01eab5ba643c28e0e3c5ce7b1",
+ "synced_at": "2026-12-12T01:53:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
