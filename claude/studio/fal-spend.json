@@ -5200,6 +5200,22 @@
    "what": "Rose Prankster 15 Bria v3 cut-outs (Transparent, webm_vp9), 30.04 s delivered at 0.05 a second, one pass",
    "endpoint": "bria/video/background-removal/v3",
    "n": 15
+  },
+  {
+   "at": "2026-12-12T02:42Z",
+   "move": "little_pinch_syringe_poke",
+   "usd": 0.07,
+   "what": "bridge lps1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:42Z",
+   "move": "little_pinch_syringe_poke",
+   "usd": 0.07,
+   "what": "bridge lps2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

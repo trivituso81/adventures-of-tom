@@ -1,3 +1,6 @@
+## deedeekf2 (2026-12-11): Deedee Little Pinch: both raw bridges made once ($0.1472), clips and notes saved, waiting on Tom's look
+
+Tom's GO in chat (12-11 18:41) ran the two H3 Max bridges once each. Clips: art/raw/clips/lps-bridge1-stand-A-t1.mp4, lps-bridge2-A-B-t1.mp4; record claude/studio/lps-bridges-run1.md. No Bria, no retry. handoff-rules.md now says a chat GO is the board answer.
 ## wctmatte1 (2026-12-11): Rose's Whoopee-Cushion Trap: all five bridges passed, Bria matte quoted $0.2292, nothing paid
 
 Tom passed all five raw bridges. `claude/studio/wct-bridges.json` marks them PASSED and holds the matte quote (bria v3, $0.05 per second, 5 x 0.917 s = $0.2292, cap $0.24) and the four bake and wire locks. Waits on the Tom card t-wct-matte-go.

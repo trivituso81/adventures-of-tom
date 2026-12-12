@@ -36462,7 +36462,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits on Tom: t-lps-bridges-go (GO to spend $0.1472 on two H3 Max bridges). Then run each bridge once, look at the frames, add his QA card. No Bria, no retry.",
+   "next": "Ran both lps bridges once each ($0.1472, Tom GO in chat); clips in art/raw/clips, record claude/studio/lps-bridges-run1.md. Waits on Tom QA card t-lps-bridges-qa. No Bria, no retry.",
    "prompt": {
     "what": "Runs Deedee's two Little Pinch (lps) H3 Max bridges once each and stops for Tom's look at the raw clips.",
     "before": [
@@ -36492,8 +36492,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom GO in chat; running the two bridges once each."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Ran lps1 and lps2 once each (fal 01a26821-4f9d-75a0-a13c-5770ad9f7f5e and 01a26821-4f9d-7fe2-b765-70248bc70675), $0.1472. B1: syringe swings up from low at her side to shoulder height, finger on barrel, feet planted. B2: deep lunge, level syringe, near hand on hip, feet slide about 50 px right (lps-B stands 72 px right of lps-A), brief eye closes in both. Nothing else spent."
     }
-   ]
+   ],
+   "after": "t-lps-bridges-qa"
   },
   {
    "id": "c-wctmatte1",
@@ -36717,6 +36722,66 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lps-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Little Pinch: look at 2 raw bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-deedeekf3"
+   ],
+   "fyi": false,
+   "next": "Claude made the two Little Pinch bridges once each ($0.1472, under your $0.15 cap) and sent both clips in chat (art/raw/clips/lps-bridge1-stand-A-t1.mp4 and lps-bridge2-A-B-t1.mp4; frames in claude/studio/lps-bridge1-t1-strip.jpg and lps-bridge2-t1-strip.jpg). Both 768x1344, 22 pictures, no doubled pictures. B1: syringe comes up from low at her side (not from behind her back) to shoulder height, needle up, finger on the barrel; feet planted. B2: near hand to hip, deep lunge, syringe thrust level with the needle forward; the feet slide about 50 px right because the lunge picture stands 72 px right of the standing one; eyes close briefly in both. Nothing more is spent. A retry of one bridge is $0.0736; the Bria matte for the two clips plus 3 stills is about $0.146, quoted again before anything is paid. Say your answer in chat; it is recorded here. This unblocks c-deedeekf3.",
+   "choices": [
+    "Bridges OK as they are: quote the matte (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude quotes the Bria v3 matte first, then stops for your GO before matting, baking or wiring.",
+    "Claude changes only what your note names and retries that bridge once, then shows you the frames.",
+    "Claude reads your note and changes that bridge only."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf2 (card c-deedeekf2)."
+    }
+   ]
+  },
+  {
+   "id": "c-deedeekf3",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "title": "Deedee Little Pinch: act on Tom's bridge QA",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "waiting_on": "tom",
+   "thread": "anim-deedee-1",
+   "tag": "deedeekf3",
+   "next": "Waits on Tom: t-lps-bridges-qa. Then quote the matte, or retry one bridge once, or change what his note names.",
+   "prompt": {
+    "what": "Acts on Tom's QA of the two lps bridges: quotes the Bria matte, or retries one bridge once, as his answer says.",
+    "before": [
+     "Tom answers t-lps-bridges-qa in chat; the session records it on the card."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/lps-bridges-run1.md, claude/studio/lps-bridges.json, card c-deedeekf3 and t-lps-bridges-qa in data/board.json. First push: board: start c-deedeekf3, recording Tom's chat answer on t-lps-bridges-qa. Do what his answer says: matte quote first (no paid matte before his GO), or one retry of the bridge he names with only the change he names (up to $0.10). Log any spend with tools/polish/spend.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf2 (card c-deedeekf2)."
+    }
+   ]
   }
  ],
  "sessions": [
