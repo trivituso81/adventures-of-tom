@@ -35237,7 +35237,7 @@
    "id": "c-bas2kf1",
    "tag": "bas2kf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -35264,6 +35264,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as bas2kf1: keyframes prepped and committed, bridge plan and quote written, spend $0.00. Not this card: bst-prop-backuplambysit.png is in art/raw/keyframes/rose-lamby-lover/, not art/raw/stage/ (c-basswap1 expects the stage folder)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as bas2kf1: Rose's Backup-Lamby Bait & Switch turn 2: three keyframes prepped, three bridges quoted $0.2208, nothing paid"
     }
    ],
    "prompt": {
@@ -35275,7 +35279,8 @@
     "effort": "medium (the steps are known and free)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-bas2kf1 in data/board.json and claude/studio/bas-turn2-bridges.json. Your first push is the commit board: start c-bas2kf1. Spend nothing on fal or Bria unless Tom's GO is on card t-bas2-bridges-go; otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-bas2-bridges-go"
+   "after": "t-bas2-bridges-go",
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf26",
@@ -35357,42 +35362,6 @@
    "changed": "2026-12-11"
   },
   {
-   "id": "svc-art-bake",
-   "tag": "svc-art-bake-fix",
-   "service": "art-bake",
-   "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
-   "theme": "Tools",
-   "title": "art-bake failed",
-   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48916356251",
-   "prompt": {
-    "what": "Finds why the art-bake run failed and fixes it.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
-    "effort": "medium (steps are known)",
-    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/48916356251, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "art-bake failed: finished as cancelled"
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "reruns": 1,
-   "rerun_at": "2026-12-12T02:00:03+00:00"
-  },
-  {
    "id": "t-bas2-bridges-go",
    "lane": "tom",
    "col": "up",
@@ -35458,6 +35427,23 @@
  ],
  "sessions": [
   {
+   "url": "none in context",
+   "title": "Rose lbp: run the two Bop bridges once, show the clips",
+   "first": "2026-12-11T11:31:48-08:00",
+   "last": "2026-12-11T18:02:57-08:00",
+   "tags": [
+    "rosekf17a",
+    "rosekf15",
+    "bas2kf1"
+   ],
+   "cards": [
+    "c-rosekf17",
+    "c-rosekf15",
+    "t-lbp-bridges-go",
+    "c-bas2kf1"
+   ]
+  },
+  {
    "url": "wct GO, 2026-12-11",
    "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
    "first": "2026-12-11T18:00:49-08:00",
@@ -35465,22 +35451,6 @@
    "tags": [],
    "cards": [
     "c-rosekf24"
-   ]
-  },
-  {
-   "url": "none in context",
-   "title": "Rose lbp: run the two Bop bridges once, show the clips",
-   "first": "2026-12-11T11:31:48-08:00",
-   "last": "2026-12-11T17:56:24-08:00",
-   "tags": [
-    "rosekf17a",
-    "rosekf15"
-   ],
-   "cards": [
-    "c-rosekf17",
-    "c-rosekf15",
-    "t-lbp-bridges-go",
-    "c-bas2kf1"
    ]
   },
   {
@@ -39334,8 +39304,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "6ab7e17bf626b039cb17975468cb054c2b7b50e7",
- "synced_at": "2026-12-12T02:01:02+00:00",
+ "synced": "8c943e266562df0dbad12e5e5b136e0e207910f3",
+ "synced_at": "2026-12-12T02:03:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
