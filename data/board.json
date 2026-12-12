@@ -10458,7 +10458,7 @@
    "id": "c-nt-movebench-build-test",
    "tag": "ntfix-movebench-build-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:movebench_build_test",
    "theme": "Tools",
@@ -10467,7 +10467,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-12",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukFKJbGoK5B22AxGNA2",
     "opening": "not started"
    },
    "history": [
@@ -10498,6 +10498,14 @@
     {
      "d": "2026-12-12",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -10510,7 +10518,8 @@
     "text": "Read CLAUDE.md and the card c-nt-movebench-build-test in data/board.json with its history. Your first push is the commit board: start c-nt-movebench-build-test.\n\nThe night test run (tools/night/tests.json) found that the test movebench_build_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/movebench/build_test.py\n\nLast lines of its output:\nble: not needed, there is only one part.']]\nFAIL B1 phone: steps 2 to 4 are locked and say what they will do  [['1 Plan', True, False, ''], ['2 Pictures', True, False, 'Pictures: go to the pictures this move needs'], ['3 Videos', True, False, 'Videos: go to the video of each part'], ['4 Assemble Not needed', False, True, 'Assemble: not needed, there is only one part.']]\nPASS B1 phone: no page text sideways\nFAIL B2 phone: a first draft says Not approved yet  \nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/build_test.py\", line 131, in (module)\n    ln = txt(pg, '#bldlen')\n         ^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/build_test.py\", line 93, in txt\n    def txt(pg, sel): return pg.inner_text(sel)\n                             ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18720, in inner_text\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1357, in inner_text\n    return await self._main_frame.inner_text(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 903, in inner_text\n    await self._channel.innerText(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#bldlen\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-movebench-build-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "thread": "tool-night"
+   "thread": "tool-night",
+   "started_at": "2026-12-12T10:16:48+00:00"
   },
   {
    "id": "c-nt-movebench-timing-test",
@@ -33978,7 +33987,7 @@
    "id": "c-stdanim4",
    "tag": "stdanim4",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
@@ -34018,6 +34027,10 @@
     {
      "d": "2026-12-12",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Stuck twice: The rescue started 12:07 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-stdanim4)."
     }
    ],
    "rescue": {
@@ -34031,7 +34044,8 @@
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukGwC7RPCjhHAPyCsBN",
     "opening": "rescue"
-   }
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "t-stdanim-grace-go",
@@ -39615,7 +39629,7 @@
    "id": "c-animpace1",
    "tag": "animpace1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39677,6 +39691,14 @@
     {
      "d": "2026-12-12",
      "t": "Part animpace1d shipped, the talk-over-action pilot on ONE move, Hold On, It's Paused! (rev 5): the Game Boy comes up at its own speed (0.9 s) while he says Hold on!, every still talking hold is 0.30 s, and between them he glances up at the monsters and back twice, hand on START. Free: two open-mouth copies of his moving parts (tom_ho_in_talk, tom_ho_slam_talk; tools/clip-bake/gg_bake.py ho_talk, mouthpaste.py paste_mouth_locked). Measured on the first try: 32 of 32 pictures registered within 0.62 of a game pixel (limit 1), no seam in the 4x strip (claude/studio/animpace-pilot-strip.jpg), the mouth follows the line; active character animation 25.6% to 46.2%, longest still stretch while talking 1.85 s to 0.30 s. Also fixed: a hit stop flashed the mover's idle video when the next part began during it (Tom stood with empty hands for 0.3 s at the press). NOT done on purpose: the batch of the other moves with an open-mouth keyframe; it waits for Tom's eye on the pilot."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Part shipped as animpace1d: talk over action, the pilot: Tom now says \"Hold on! It's paused!\" while he moves, with free open-mouth copies of his two moving parts; and a hit stop no longer flashes the mover's empty-handed idle. Part 4 of 5 of the battle pacing card, $0.00"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Stuck twice: The rescue started 12:07 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-animpace1)."
     }
    ],
    "after": "nothing for Tom: end",
@@ -39687,7 +39709,8 @@
     "url": "https://claude.ai/code/cse_01RXeukGVbzU9Kd1Mbb3pnpC",
     "prev": ""
    },
-   "started_at": "2026-12-12T08:07:04+00:00"
+   "started_at": "2026-12-12T08:07:04+00:00",
+   "waiting_on": "tom"
   },
   {
    "id": "t-pipev2-turbo-verdict",
@@ -40682,6 +40705,62 @@
     }
    ],
    "blocks": [],
+   "created": "2026-12-12",
+   "changed": "2026-12-12"
+  },
+  {
+   "id": "t-stuck-animpace1",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "unstick",
+   "unstick": {
+    "card": "c-animpace1",
+    "kind": "stuck"
+   },
+   "title": "Stuck twice: Battle pacing: talk over action, live holds, ti",
+   "next": "Card c-animpace1 (Battle pacing: talk over action, live holds, tiered effects) stalled again after its one automatic rescue. The rescue started 12:07 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
+   "blocks": [
+    "c-animpace1"
+   ],
+   "chat": {
+    "url": "",
+    "opening": "board"
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by board-sync: card c-animpace1 stalled after its rescue"
+    }
+   ],
+   "created": "2026-12-12",
+   "changed": "2026-12-12"
+  },
+  {
+   "id": "t-stuck-stdanim4",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "unstick",
+   "unstick": {
+    "card": "c-stdanim4",
+    "kind": "stuck"
+   },
+   "title": "Stuck twice: Grace Squishy standard animations: prep, quote",
+   "next": "Card c-stdanim4 (Grace Squishy standard animations: prep, quote 15 clips) stalled again after its one automatic rescue. The rescue started 12:07 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
+   "blocks": [
+    "c-stdanim4"
+   ],
+   "chat": {
+    "url": "",
+    "opening": "board"
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by board-sync: card c-stdanim4 stalled after its rescue"
+    }
+   ],
    "created": "2026-12-12",
    "changed": "2026-12-12"
   }
@@ -44590,8 +44669,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "22dfb55147affedfe350aac60f92d5c4c49621be",
- "synced_at": "2026-12-12T09:56:33+00:00",
+ "synced": "f669df6dea63756df3743c48abc9fd245678f614",
+ "synced_at": "2026-12-12T10:16:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -44813,6 +44892,11 @@
     {
      "id": "c-nt-movebench-build-test",
      "at": "2026-12-12T07:51:15+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-movebench-build-test",
+     "at": "2026-12-12T10:16:48+00:00",
      "kind": "fix"
     }
    ]
