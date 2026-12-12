@@ -37200,7 +37200,7 @@
    "id": "c-bas2fix1",
    "tag": "bas2fix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -37218,6 +37218,10 @@
     {
      "d": "2026-12-11",
      "t": "bas2fix1: ghost 0.45 hard until the puff, stand-off 48 px so she stops behind Backup Lamby, lamb arcs high (130 px) home, return run video removed for a hop-slide on the same outfit, puff held 0.6 s, BOOOOO! closer, punch and shake on the 2.0 s hit. Zero spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as bas2fix1: Rose's Bait & Switch turn 2 fixed after Tom's watch"
     }
    ],
    "prompt": {
@@ -37229,7 +37233,8 @@
     "effort": "medium",
     "text": "See the card history: five wiring fixes in tools/polish/bas2_wire.py, no spend. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-bas2-play2"
+   "after": "t-bas2-play2",
+   "done": "2026-12-11"
   },
   {
    "id": "t-bas2-play2",
@@ -41143,8 +41148,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "9e6fa311b7066645f3fd2ceccced3b486c096a19",
- "synced_at": "2026-12-12T03:06:41+00:00",
+ "synced": "ce525135f083d2fc553597dcb85c90a24accabc6",
+ "synced_at": "2026-12-12T03:08:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
