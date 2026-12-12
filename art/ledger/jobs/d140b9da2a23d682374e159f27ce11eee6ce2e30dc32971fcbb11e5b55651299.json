@@ -19,9 +19,16 @@
   "seed": 1
  },
  "request_id": "01a268e8-94e1-7b71-bb2f-b9161587cedd",
+ "result": {
+  "completed_at": "2026-12-12T06:21:33Z",
+  "cost_usd": 0.0736,
+  "out_path": "art/raw/clips/pipev2-bakeoff/pair1-tom-max.mp4",
+  "out_sha256": "f602299c5e0fbf435075c54876312c38be278e5b9ce620f6bce25d20dfeb7c21",
+  "video_url": "https://v3b.fal.media/files/b/0ab61728/x84Hhw3mkZQeEFEtwDGfE_minimax-h3.mp4"
+ },
  "runs": 1,
  "sent_at": "2026-12-12T06:20:12Z",
  "session_id": "bake-20261211-2215",
- "state": "IN_FLIGHT",
+ "state": "COMPLETED",
  "tier": 2
 }
