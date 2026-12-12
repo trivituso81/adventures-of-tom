@@ -4665,6 +4665,14 @@
    "what": "bridge wct5 REFUSED by fal content filter (content_policy_violation), no video made; counted 0, charge not confirmed",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:08Z",
+   "move": "backup_lamby_bait_and_switch",
+   "usd": 0.22,
+   "what": "bas turn 2 bridges bas6 C-D, bas7 D-E, bas8 E-stand, one pass each, 0.92 s (reqs 01a26802-10f5, 10f7, 110a), Tom GO 12-11 18:06",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 3
   }
  ]
 }
