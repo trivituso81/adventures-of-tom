@@ -39687,7 +39687,7 @@
    "id": "c-bakeoffsbs",
    "tag": "bakeoffsbs",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39695,7 +39695,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "In progress: one 6 s side-by-side MP4 of the six bake-off clips, labelled, made by local ffmpeg. $0.00, no fal.",
+   "next": "Shipped as bakeoffsbs, $0.00. art/raw/clips/pipev2-bakeoff/bakeoff-sidebyside.mp4, 1152x1008, 66 frames at 11 fps = 6.0 s, labels and F01/22 to F22/22 counters burned in.",
    "prompt": {
     "what": "Builds the labelled side-by-side review video from the six bake-off clips. Spends nothing.",
     "before": [

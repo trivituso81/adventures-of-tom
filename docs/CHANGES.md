@@ -1,3 +1,15 @@
+## bakeoffsbs (2026-12-11): one labelled side-by-side review video of the six bake-off clips, $0.00
+
+Card c-bakeoffsbs, Tom (12-11 22:36): "build ONE single side-by-side comparison MP4 named bakeoff-sidebyside.mp4 for mobile review and frame-by-frame audit". Local ffmpeg only, no fal.
+
+| Fact | Value |
+|---|---|
+| File | `art/raw/clips/pipev2-bakeoff/bakeoff-sidebyside.mp4` |
+| Format | H.264, yuv420p, 1152 x 1008, 66 pictures at 11 fps = 6.000 s, faststart |
+| Layout | each pair stacked horizontally, H3 Max left, Turbo right; Tom 0 to 2 s, Rose 2 to 4 s, Deedee 4 to 6 s |
+| Speed | 11 fps, 2.0 s per 22-picture pair, no picture dropped or repeated |
+| Labels | pair name and H3 MAX or TURBO at top left of each half, F01/22 to F22/22 at top right |
+
 ## pipev2bake (2026-12-11): the Turbo A/B bake-off ran: six 0.92 s clips, once each through the dispatcher, booked $0.3312, no matte spend
 
 Card c-pipev2bake, Tom's APPROVE on t-pipev2-bakeoff-go (12-11 22:07): "$0.3312 exact hard ceiling ... MAX_SAME_PAIR_RUNS = 1, zero retries, zero Bria/matting spend".
