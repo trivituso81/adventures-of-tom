@@ -35916,7 +35916,7 @@
   {
    "id": "t-lgh-matte-go",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-2",
@@ -35936,7 +35936,12 @@
     "c-lgh4 waits until your note says what to change."
    ],
    "fyi": true,
-   "waiting_on": "tom"
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: nothing was left for it to wait on."
+    }
+   ]
   },
   {
    "id": "c-lgh4",
@@ -39845,8 +39850,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "3b6dff3b1fc74a1d07e8fea3442103982f89ccc3",
- "synced_at": "2026-12-12T02:17:11+00:00",
+ "synced": "142b4f21ce31879ceea985c388ba75e58b4f5f4f",
+ "synced_at": "2026-12-12T02:18:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
