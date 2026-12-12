@@ -39173,7 +39173,7 @@
    "id": "c-pipev2fix1",
    "tag": "pipev2fix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39214,6 +39214,10 @@
     {
      "d": "2026-12-11",
      "t": "Not proven: no hosted BiRefNet request was sent, so its real cost and mask are unknown ($0.002 a clip is the planning figure; fal bills it by compute second and gives no estimate). Found and NOT changed (Tom said to keep the gate's calibration): the halo check takes the larger of its two swatch readings, and on stored clips that is the light swatch alone (Deedee Registered Nut guard t2: 2.46% decides, 0.10% grey on both); stored accepted Bria mattes read 2.66% to 7.53% the same way. Card t-halofix-go asks Tom; c-halofix1 holds the change."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as pipev2fix1: the cut-out is now a three-stage ladder (free local, then hosted BiRefNet, then Bria v3 only if that fails too), the 2.0 rules are mandatory in CLAUDE.md, and Tier 0 is approved by Tom's ruling. $0.00 spent, nothing sent to fal"
     }
    ],
    "prompt": {
@@ -39225,7 +39229,8 @@
     "effort": "xhigh (rules that touch each other across three tools, the brief and CLAUDE.md; Tom's prompt names xhigh)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/standard-animations-brief.md and card c-pipev2fix1 in data/board.json. Your first push is the commit board: start c-pipev2fix1. Spend nothing on fal. (1) Lock a three-stage cut-out ladder across tools/studio/local_matte_v2.py, tools/studio/preexec_gate_v2.py and tools/studio/fal_dispatch.py: Stage 0 free (frame hash dedup, four-corner flood fill within Delta-E 8 with interior grey locked, despill over alpha 0.08 to 0.95); Stage 1 the hosted fal-ai/birefnet/v2/video at about $0.002 a clip, sent through the dispatcher with the same locks, lease and spend shards, whenever Stage 0 fails the gate's matte checks or neural refinement is asked for, then the interior-grey protection, despill and the gate again; Stage 2 Bria v3 at $0.05 a second only when Stage 1 also fails. Never Bria RMBG 3.0 weights. Add offline mocked tests that prove a clean Stage 0 passes at $0.00, a Stage 0 halo failure goes to the hosted BiRefNet first, and Bria v3 fires only after Stage 1 also fails. (2) Tom authorised it: write the 2.0 rules into CLAUDE.md as mandatory (every fal video and matting call of a session through tools/studio/fal_dispatch.py, the local cut-out and the QA gate on every clip, the brief, the ladder, the work-in-progress cap), and make the publish workflow ignore art/ledger. (3) Record Tom's ruling on t-tier0-rule (Tier 0 approved; the ban on painted portraits and illustrations stays), close it and unblock c-tier0std1 without building it. (4) Keep the 12% area jump for the seven fast codes and 4.0% for the rest, and read the fal balance again against the $0.3643 the bake-off needs. Run the tests, ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-pipev2-bakeoff-go"
+   "after": "t-pipev2-bakeoff-go",
+   "done": "2026-12-11"
   },
   {
    "id": "c-gracefix1",
@@ -43352,8 +43357,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "3b3f0d5a3a0b7c04ab439064daefecbbf43465a7",
- "synced_at": "2026-12-12T05:55:06+00:00",
+ "synced": "bce08c79bc3a7c3bdb4ebcaf4a0ed08256513be9",
+ "synced_at": "2026-12-12T05:56:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
