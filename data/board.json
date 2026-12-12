@@ -34675,6 +34675,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeeneata: 12 keyframes unpacked, matched by eye, scaled by one factor to the anchor size and aligned on #808080; 15 H3 Max clip inputs written (zero direction words); GO card posted; $0.00 spent. Open: the Vibe idle picture is missing."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeeneatb: Deedee's three Vibe idle anchors saved, scaled and aligned"
     }
    ]
   },
@@ -39143,8 +39147,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "66b95281419d61e1d50d62d886af931aa8cd4ab6",
- "synced_at": "2026-12-12T01:56:37+00:00",
+ "synced": "d94f3aa18d9ff0fe910c1fb3c208fbf179812e76",
+ "synced_at": "2026-12-12T01:58:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
