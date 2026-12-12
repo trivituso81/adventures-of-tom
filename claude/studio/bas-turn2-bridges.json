@@ -1,0 +1,237 @@
+{
+ "move": "backup_lamby_bait_and_switch",
+ "move_code": "bas",
+ "name": "Backup-Lamby Bait & Switch (turn 2, the leap-out)",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "skill-4",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT 12-11 (card c-bas2kf1). Turn 2 keyframes bas-D, bas-Dopen, bas-E prepped, piccheck PASS. Three paid bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's explicit GO (card t-bas2-bridges-go).",
+ "turn_1_untouched": "bas-A.png, bas-Aopen.png, bas-B.png, bas-C.png and every Turn 1 bridge, clip and move-file part are read only here: no overwrite, no regenerate.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words; zero emotion metaphors (script-checked on all three prompts when this file was written); hands named by what they do, never left or right",
+  "scheduling_rule": "Tom 12-11: every paid bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip into its window. Trim only fal overrun past the frame that reaches the locked last picture.",
+  "prompt_wording": "The three prompts are Tom's wording from the 12-11 work order, kept verbatim. The Turn 1 bridges added a locked-camera and character sentence in front of the motion; that was not added here because the order gave exact prompt text."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "paid_bridges": 3,
+  "total_usd": 0.2208,
+  "basis": "0.92 s x $0.08 per second at 768P, the ledger convention every earlier bridge used (get_pricing lists $0.05 per second, which would be $0.046 per bridge and $0.138 in all)",
+  "suggested_cap_usd": 0.23,
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 3); earlier bridges delivered 0.917 s with no overrun",
+  "log_each_with": "python3 tools/polish/spend.py add backup_lamby_bait_and_switch 0.0736 \"bas turn 2 bridge bas5\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "keyframes": {
+  "bas-C": "EXISTING Turn 1 picture, reused as bridge 1's first frame: deep crouch, nose-side index finger at closed lips, ear-side hand on knee (feet row 1098, 1 px low, accepted by Tom 12-11)",
+  "bas-D": "leap-out: up on toes, knees bent, leaning forward, both claw hands raised beside the face at shoulder height, angled brows, wide eyes, closed-lip grin, empty-handed",
+  "bas-Dopen": "bas-D with the mouth open wide in a round shout; mouth and jaw only pasted onto bas-D, every other pixel identical (8,708 pixels differ, all inside the mask)",
+  "bas-E": "giggle: flat feet, shoulders slightly raised, leaning slightly back, eyes gently shut, both hands over the mouth, empty-handed"
+ },
+ "held_states_and_dialog": {
+  "lines": [
+   {
+    "line": "BOOOOO!",
+    "key": "bait_boo",
+    "start_s": 2.0,
+    "len_s": 1.0,
+    "status": "existing line in data/lines.js and the Voice Library index; no baked clip yet (bake list)"
+   }
+  ],
+  "mouth": "alternate bas-D and bas-Dopen while BOOOOO! plays (2.0 to 3.0 s), ending closed; bas-Dopen is not a bridge end frame"
+ },
+ "props_reused_no_new_cutouts": {
+  "puff": "art/raw/stage/cathy-puff.png (exists; cathy/puff in the move file)",
+  "flight_lamb": "art/raw/stage/rose-backuplamby.png (exists)",
+  "sitting_lamb": "art/raw/keyframes/rose-lamby-lover/bst-prop-backuplambysit.png and matted/bst-prop-backuplambysit.png (exist on main; NOT in art/raw/stage/, which card c-basswap1 expects)",
+  "turn_1_bridge_reused_free": "art/raw/keyframes/rose-prankster/bas-C.png plus Turn 1's C to standing bridge (art/raw/clips/bas-bridge4-C-stand-t1.mp4, baked as rose_bas_b4, matte art/clips/bas4-C-stand-matte.webm)"
+ },
+ "bridges": [
+  {
+   "name": "bas5-stand-C-free",
+   "paid": false,
+   "cost_usd": 0.0,
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/bas-C.png",
+   "how": "Turn 1's bas4 C to standing bridge (baked clip rose_bas_b4) played backward: a part with clip rose_bas_b4 and reverse true (docs/MOVE_FILES.md, ownclips1; revbug1 fixed the backward speed cache). Native length about 0.542 s (0.6 s budget at speed 0.9033), so about speed 1.084 into the 0.5 s window; confirm at wiring. Plays while she is see-through (Turn 1's ghost still holds).",
+   "plays": "standing to bas-C, then bas-C is held 0.5 to 1.5 s (baked hold rose_bas_holdc)"
+  },
+  {
+   "name": "bas6-C-D",
+   "paid": true,
+   "window_s": [
+    1.5,
+    1.9
+   ],
+   "first": "art/raw/keyframes/rose-prankster/bas-C.png",
+   "last": "art/raw/keyframes/rose-prankster/bas-D.png",
+   "out": "art/raw/clips/bas-bridge5-C-D-t1.mp4",
+   "prompt": "She springs upward out of the low crouch onto her toes with slightly bent knees, leaning forward, lifting both hands up beside her face at shoulder height with fingers spread and curled like little claws, palms facing forward.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "She springs upward out of the low crouch onto her toes with slightly bent knees, leaning forward, lifting both hands up beside her face at shoulder height with fingers spread and curled like little claws, palms facing forward.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/bas-C.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/bas-D.png>"
+   },
+   "plays": "spring out of the crouch onto her toes with the claw hands up (1.5 to 1.9 s); the puff clears at 1.5 s; held bas-D, with bas-Dopen swapped in for BOOOOO! 2.0 to 3.0 s",
+   "risks": "a big pose change in 0.92 s; the hands must reach shoulder height beside the face, empty; no lamb may appear"
+  },
+  {
+   "name": "bas7-D-E",
+   "paid": true,
+   "window_s": [
+    3.2,
+    3.6
+   ],
+   "first": "art/raw/keyframes/rose-prankster/bas-D.png",
+   "last": "art/raw/keyframes/rose-prankster/bas-E.png",
+   "out": "art/raw/clips/bas-bridge6-D-E-t1.mp4",
+   "prompt": "She settles down onto flat feet, leans slightly back with shoulders raised, squeezes her eyes gently shut, and brings both hands in to cover her mouth.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "She settles down onto flat feet, leans slightly back with shoulders raised, squeezes her eyes gently shut, and brings both hands in to cover her mouth.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/bas-D.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/bas-E.png>"
+   },
+   "plays": "settle to flat feet, lean back, eyes shut, hands over the mouth (3.2 to 3.6 s); held bas-E 3.6 to 4.8 s",
+   "risks": "the hands travel from beside the face to over the mouth; they must not cover the eyes"
+  },
+  {
+   "name": "bas8-E-stand",
+   "paid": true,
+   "window_s": [
+    4.8,
+    5.3
+   ],
+   "first": "art/raw/keyframes/rose-prankster/bas-E.png",
+   "last": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "out": "art/raw/clips/bas-bridge7-E-stand-t1.mp4",
+   "prompt": "She lowers both hands from her mouth to clasp together in front of her waist, opens her eyes, and straightens upright to the standing anchor pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "She lowers both hands from her mouth to clasp together in front of her waist, opens her eyes, and straightens upright to the standing anchor pose.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/bas-E.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>"
+   },
+   "plays": "hands down and clasped at the waist, eyes open, upright on the standing anchor pose (4.8 to 5.3 s); the existing run video takes her home 5.4 to 5.9 s; standing at home 5.9 to 7.0 s",
+   "risks": "must end with both hands clasped at the waist like the anchor; large pose change"
+  }
+ ],
+ "timeline_holds_for_wiring": [
+  {
+   "s": [
+    0.0,
+    0.5
+   ],
+   "what": "bridge 0 (free): standing to bas-C, Turn 1 bas4 played backward, see-through"
+  },
+  {
+   "s": [
+    0.5,
+    1.5
+   ],
+   "what": "bas-C held; the game slides her behind Backup Lamby 0.5 to 1.3 s; the puff clears see-through at 1.5 s"
+  },
+  {
+   "s": [
+    1.5,
+    1.9
+   ],
+   "what": "bridge 1: bas-C to bas-D"
+  },
+  {
+   "s": [
+    1.9,
+    3.2
+   ],
+   "what": "bas-D held, bas-Dopen mouth swap for the kept BOOOOO! line 2.0 to 3.0 s; the hit and the monster jump at 2.0 s"
+  },
+  {
+   "s": [
+    3.2,
+    3.6
+   ],
+   "what": "bridge 2: bas-D to bas-E"
+  },
+  {
+   "s": [
+    3.6,
+    4.8
+   ],
+   "what": "bas-E held with a small vertical giggle jiggle of the held picture; Backup Lamby arcs home 3.6 to 4.4 s"
+  },
+  {
+   "s": [
+    4.8,
+    5.3
+   ],
+   "what": "bridge 3: bas-E to standing"
+  },
+  {
+   "s": [
+    5.4,
+    5.9
+   ],
+   "what": "existing run video takes her home"
+  },
+  {
+   "s": [
+    5.9,
+    7.0
+   ],
+   "what": "standing at home"
+  }
+ ],
+ "audit": {
+  "turn_1_reuse": "PASS: bas-C.png, the C to standing raw bridge (bas-bridge4-C-stand-t1.mp4), its matte and its baked clip rose_bas_b4 plus the hold clips rose_bas_holdc and rose_bas_stand are all on main. The engine plays a part backward (reverse true), so bridge 0 is free.",
+  "kept_prankster2b_assets": {
+   "puff": "PASS: art/raw/stage/cathy-puff.png and the cathy/puff object (two pops in the old turn 2 steps, a painted picture, not drawn in code)",
+   "BOOOOO_words_and_sound": "words PASS (step exists, line key bait_boo in data/lines.js and voice-index, no baked clip yet); sounds pickup and thud are audio only",
+   "monster_jump_and_status": "PASS: kit row effects status lamby_hide on self, then later BOOOOO! heavy racket damage and push 35 on the target; the old steps jump the monster with foe react knock px 18 and a freeze at the hit",
+   "bst_prop_backuplambysit": "FOUND, but in art/raw/keyframes/rose-lamby-lover/ (and matted/), not art/raw/stage/; card c-basswap1 still expects the stage folder",
+   "rose_backuplamby": "PASS: art/raw/stage/rose-backuplamby.png exists"
+  },
+  "E12_rings": "PASS for drawn sound rings: neither turn of data/moves/move-backup-lamby-bait-and-switch.json has a rings step (none of rings, poof, ribbon or heart). Nothing to strip. Two other findings on the old turn 2 steps: (1) its BOOOOO! words step has no style story, so loop.py facts counts it as pixel words drawn in code, a fault under E12; (2) it sits where over:target, above the monster. Both are fixed at wiring: where foes_front (the point beside the monster the puffs already use; a words where without over: is the anchor itself) with style story, shown 2.0 to 3.2 s (line 2.0 to 3.0 s), so the turn ribbon cannot hide it. Not this move, for the record: move-supersonic-raspberry.json and move-mega-whoopee-cushion-trap.json still carry rings steps.",
+  "callout_placement": "The old step is above the monster (over:target). The plan is beside it (foes_front, style story). Not yet changed: Turn 2 is untouched until the GO and the wiring card."
+ },
+ "quote": {
+  "bridges_usd": 0.2208,
+  "bridges_detail": "3 x $0.0736 (0.92 s x $0.08 per second); the free bridge 0 costs $0.00",
+  "bria_video_mattes_usd": 0.39,
+  "bria_video_detail": "3 clips at about $0.13 each (about 0.917 s at the ledger rate of $0.14 per second, the rate bas Turn 1 was booked at). At the list rate of $0.05 per second it is about $0.046 each and $0.1375 in all, which is what Snuggle Tuck was booked at.",
+  "bria_stills_usd": 0.054,
+  "bria_stills_detail": "3 cut-outs (bas-D, bas-Dopen, bas-E) at $0.018 each, list rate; not in the order's $0.61",
+  "headline_total_usd": 0.61,
+  "headline_basis": "$0.2208 bridges plus about $0.39 Bria video mattes, at the ledger rate, as the order asked",
+  "list_rate_total_usd": 0.4123,
+  "list_rate_basis": "$0.2208 + $0.1375 + $0.054",
+  "move_total_after": "bas is at $0.94 in the ledger now; $1.16 after the bridges; about $1.55 to $1.61 after mattes at the ledger rate. No $2 alert at any step.",
+  "go_structure": "The GO card covers the three H3 Max bridges only (cap $0.23). The Bria matte is a separate GO after Tom has looked at the raw clips, as on bst and fil."
+ },
+ "spent_usd": 0.0,
+ "after_bridges": "Tom's visual QA on the three raw clips (frames in claude/studio/bas-bridge5-t1-strip.jpg and so on), then a Bria quote, then matte, bake and wire (the old two-turn test c-bas2turn follows)."
+}
