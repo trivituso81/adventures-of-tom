@@ -35576,7 +35576,7 @@
   {
    "id": "t-flb-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-2",
@@ -35601,14 +35601,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf27 (card c-rosekf27)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered: B1 passes as is, retry B2 once with flb-B shifted to line up with flb-A, up to $0.10, Bria held, then quote the matte. Run by rosekf29."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Retry one bridge once: my note says which and what to change (up to $0.10)",
+   "note": "Tom (18:16): \"Pass B1 as-is. Fail and retry B2 once (up to $0.10 cap; hold Bria matting at $0.00). Before running the B2 retry, shift flb-B.png horizontally on flat #808080 so Rose's center aligns with flb-A.png (eliminating the 70 px horizontal slide) and re-run piccheck.py. Retry B2 on H3 Max 768p with a pure physical motion prompt (zero left/right words, zero emotion metaphors): continuous smooth downward motion with eyes kept open throughout as she bends her knees straight down into the cross-legged seated pose on the ground line, ear-side arm keeping the plush lamb hugged against her chest, nose-side hand lowering smoothly onto her knee. After the retry lands, report frame smoothness, eye state, and horizontal alignment, then quote Bria matting for B1 + B2 retry.\""
   },
   {
    "id": "c-rosekf28",
    "tag": "rosekf28",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35617,7 +35624,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "after": "nothing for Tom: end",
-   "next": "Waits on t-flb-bridges-qa. Then quote the Bria v3 matte for both bridges and the 3 stills, spend nothing, add Tom's GO card.",
+   "next": "Retired: Tom's answer asked for a B2 retry first, so the matte quote moved into c-rosekf29.",
    "chat": {
     "url": "none in context",
     "opening": "created by c-rosekf27"
@@ -35635,8 +35642,13 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-rosekf27 as the follow-on to Tom's bridge QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Retired by rosekf29: the quote now follows the B2 retry (c-rosekf29)."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-stdanim-rose-prankster",
@@ -35853,6 +35865,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf29",
+   "tag": "rosekf29",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose flb: retry bridge 2 once, then quote the Bria matte",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "none in context",
+    "opening": "\"Pass B1 as-is. Fail and retry B2 once (up to $0.10 cap; hold Bria matting at $0.00).\""
+   },
+   "next": "Shifting flb-B to line up with flb-A, retrying bridge 2 once (cap $0.10), then quoting the Bria matte. No Bria spend.",
+   "prompt": {
+    "what": "Retry Rose's Fort Lamby bridge 2 once and quote the Bria matte.",
+    "before": [
+     "Answer is already given on t-flb-bridges-qa."
+    ],
+    "model": "Claude Sonnet 5.5 (steps written in claude/studio/flb-bridges-run1.md)",
+    "effort": "medium",
+    "text": "Done in this session: see claude/studio/flb-bridges-run2.md."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (18:16) passed B1, failed B2, asked for one retry with flb-B shifted to line up with flb-A (cap $0.10), Bria held at $0.00, then a matte quote."
+    }
+   ]
   }
  ],
  "sessions": [
