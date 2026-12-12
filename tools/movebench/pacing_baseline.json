@@ -1,5 +1,5 @@
 {
- "about": "tools/movebench/pacing_test.py: each assembled move's pacing numbers. Written only by --write-baseline. waits fix4: the move needs paid bridges (card Fix 4, on hold) and is not failed for missing the targets.",
+ "about": "tools/movebench/pacing_test.py: each assembled move's pacing numbers. Written only by --write-baseline. waits fix4: the move needs paid bridges (card Fix 4, on hold) and is not failed for missing the targets. waits talkover: it is short only of the talk rule and waits for the free talk-over-action batches.",
  "targets": {
   "active_pct": {
    "T1": 60,
@@ -83,6 +83,22 @@
     "under_layer_minimum": 3,
     "meet_targets": 2
    }
+  },
+  {
+   "at": "2026-12-12T02:26:40-08:00",
+   "why": "animpace1 (closing): every move measured again after parts a to d; what each short move waits for is now read from what it is short of (fix4: new bridges; talkover: the free talk-over-action batches)",
+   "summary": {
+    "moves": 61,
+    "seconds": 379.1,
+    "held_seconds": 210.8,
+    "median_active_pct": 45.1,
+    "median_dead_ms": 0,
+    "median_talk_ms": 1300,
+    "talk_freeze_moves": 54,
+    "capstones_under_6_5": "9 of 10",
+    "under_layer_minimum": 3,
+    "meet_targets": 2
+   }
   }
  ],
  "moves": {
@@ -95,7 +111,7 @@
    "dead_ms": 0,
    "talk_ms": 1500,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "talkover",
    "short": [
     "talk freeze 1500 ms over 300"
    ]
@@ -109,7 +125,7 @@
    "dead_ms": 0,
    "talk_ms": 1400,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 29.1% under 65%",
     "talk freeze 1400 ms over 300"
@@ -124,7 +140,7 @@
    "dead_ms": 0,
    "talk_ms": 1275,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 32.5% under 65%",
     "talk freeze 1275 ms over 300"
@@ -139,7 +155,7 @@
    "dead_ms": 0,
    "talk_ms": 1500,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 62.9% under 65%",
     "talk freeze 1500 ms over 300"
@@ -154,7 +170,7 @@
    "dead_ms": 0,
    "talk_ms": 1900,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 22.8% under 65%",
     "talk freeze 1900 ms over 300"
@@ -169,7 +185,7 @@
    "dead_ms": 137,
    "talk_ms": 1200,
    "layers": 6,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 57.8% under 65%",
     "talk freeze 1200 ms over 300"
@@ -184,7 +200,7 @@
    "dead_ms": 0,
    "talk_ms": 2200,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 25.2% under 65%",
     "talk freeze 2200 ms over 300"
@@ -199,7 +215,7 @@
    "dead_ms": 28,
    "talk_ms": 2400,
    "layers": 7,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 30.4% under 65%",
     "active 3.04 s under 6.5 s",
@@ -215,7 +231,7 @@
    "dead_ms": 0,
    "talk_ms": 1000,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 53.5% under 60%",
     "talk freeze 1000 ms over 300"
@@ -230,7 +246,7 @@
    "dead_ms": 0,
    "talk_ms": 1600,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 51.4% under 65%",
     "talk freeze 1600 ms over 300"
@@ -245,7 +261,7 @@
    "dead_ms": 150,
    "talk_ms": 2550,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 25.2% under 65%",
     "talk freeze 2550 ms over 300"
@@ -260,7 +276,7 @@
    "dead_ms": 0,
    "talk_ms": 2800,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 31.3% under 65%",
     "active 2.38 s under 6.5 s",
@@ -277,7 +293,7 @@
    "dead_ms": 0,
    "talk_ms": 1400,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 34.3% under 65%",
     "talk freeze 1400 ms over 300"
@@ -292,7 +308,7 @@
    "dead_ms": 234,
    "talk_ms": 234,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 49.1% under 65%"
    ]
@@ -306,7 +322,7 @@
    "dead_ms": 42,
    "talk_ms": 1100,
    "layers": 8,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 45.1% under 65%",
     "talk freeze 1100 ms over 300"
@@ -321,7 +337,7 @@
    "dead_ms": 100,
    "talk_ms": 3500,
    "layers": 6,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 33.0% under 65%",
     "talk freeze 3500 ms over 300"
@@ -336,7 +352,7 @@
    "dead_ms": 0,
    "talk_ms": 1000,
    "layers": 7,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 38.0% under 65%",
     "talk freeze 1000 ms over 300"
@@ -351,7 +367,7 @@
    "dead_ms": 0,
    "talk_ms": 2430,
    "layers": 8,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 50.6% under 65%",
     "talk freeze 2430 ms over 300"
@@ -366,7 +382,7 @@
    "dead_ms": 0,
    "talk_ms": 2200,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 45.0% under 60%",
     "talk freeze 2200 ms over 300"
@@ -381,7 +397,7 @@
    "dead_ms": 0,
    "talk_ms": 1100,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 45.0% under 65%",
     "talk freeze 1100 ms over 300"
@@ -396,7 +412,7 @@
    "dead_ms": 0,
    "talk_ms": 1800,
    "layers": 8,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 40.8% under 65%",
     "active 4.00 s under 6.5 s",
@@ -412,7 +428,7 @@
    "dead_ms": 200,
    "talk_ms": 83,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 52.8% under 65%"
    ]
@@ -426,7 +442,7 @@
    "dead_ms": 0,
    "talk_ms": 1500,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 42.6% under 60%",
     "talk freeze 1500 ms over 300"
@@ -441,7 +457,7 @@
    "dead_ms": 0,
    "talk_ms": 1400,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 28.0% under 65%",
     "active 2.80 s under 6.5 s",
@@ -468,7 +484,7 @@
    "dead_ms": 150,
    "talk_ms": 700,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "talkover",
    "short": [
     "talk freeze 700 ms over 300"
    ]
@@ -482,7 +498,7 @@
    "dead_ms": 0,
    "talk_ms": 2000,
    "layers": 7,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 58.6% under 65%",
     "talk freeze 2000 ms over 300"
@@ -497,7 +513,7 @@
    "dead_ms": 0,
    "talk_ms": 2350,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 32.0% under 60%",
     "talk freeze 2350 ms over 300"
@@ -512,7 +528,7 @@
    "dead_ms": 0,
    "talk_ms": 1175,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "talkover",
    "short": [
     "talk freeze 1175 ms over 300"
    ]
@@ -526,7 +542,7 @@
    "dead_ms": 0,
    "talk_ms": 2100,
    "layers": 8,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 46.0% under 65%",
     "active 4.60 s under 6.5 s",
@@ -542,7 +558,7 @@
    "dead_ms": 0,
    "talk_ms": 1000,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 33.5% under 65%",
     "active 3.40 s under 6.5 s",
@@ -559,7 +575,7 @@
    "dead_ms": 0,
    "talk_ms": 1300,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 34.9% under 65%",
     "talk freeze 1300 ms over 300"
@@ -574,7 +590,7 @@
    "dead_ms": 0,
    "talk_ms": 0,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 55.5% under 65%"
    ]
@@ -588,7 +604,7 @@
    "dead_ms": 0,
    "talk_ms": 975,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "talkover",
    "short": [
     "talk freeze 975 ms over 300"
    ]
@@ -602,7 +618,7 @@
    "dead_ms": 0,
    "talk_ms": 1600,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 51.1% under 65%",
     "talk freeze 1600 ms over 300"
@@ -617,7 +633,7 @@
    "dead_ms": 247,
    "talk_ms": 845,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 34.5% under 65%",
     "talk freeze 845 ms over 300"
@@ -632,7 +648,7 @@
    "dead_ms": 0,
    "talk_ms": 1200,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 33.6% under 65%",
     "talk freeze 1200 ms over 300"
@@ -647,7 +663,7 @@
    "dead_ms": 0,
    "talk_ms": 1000,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 58.4% under 65%",
     "talk freeze 1000 ms over 300"
@@ -662,7 +678,7 @@
    "dead_ms": 0,
    "talk_ms": 1200,
    "layers": 6,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 35.7% under 65%",
     "talk freeze 1200 ms over 300"
@@ -677,7 +693,7 @@
    "dead_ms": 0,
    "talk_ms": 800,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "talkover",
    "short": [
     "talk freeze 800 ms over 300"
    ]
@@ -691,7 +707,7 @@
    "dead_ms": 0,
    "talk_ms": 800,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 48.1% under 65%",
     "talk freeze 800 ms over 300"
@@ -706,7 +722,7 @@
    "dead_ms": 17,
    "talk_ms": 800,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 49.8% under 65%",
     "talk freeze 800 ms over 300"
@@ -721,7 +737,7 @@
    "dead_ms": 0,
    "talk_ms": 1447,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 39.4% under 65%",
     "talk freeze 1447 ms over 300"
@@ -736,7 +752,7 @@
    "dead_ms": 0,
    "talk_ms": 1300,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 47.4% under 65%",
     "talk freeze 1300 ms over 300"
@@ -751,7 +767,7 @@
    "dead_ms": 0,
    "talk_ms": 2000,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 35.7% under 65%",
     "talk freeze 2000 ms over 300"
@@ -766,7 +782,7 @@
    "dead_ms": 150,
    "talk_ms": 450,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "talkover",
    "short": [
     "talk freeze 450 ms over 300"
    ]
@@ -780,7 +796,7 @@
    "dead_ms": 150,
    "talk_ms": 2355,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 31.1% under 65%",
     "talk freeze 2355 ms over 300"
@@ -795,7 +811,7 @@
    "dead_ms": 0,
    "talk_ms": 1000,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "talkover",
    "short": [
     "talk freeze 1000 ms over 300"
    ]
@@ -809,7 +825,7 @@
    "dead_ms": 0,
    "talk_ms": 1400,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 33.8% under 65%",
     "talk freeze 1400 ms over 300"
@@ -824,7 +840,7 @@
    "dead_ms": 0,
    "talk_ms": 1600,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 56.2% under 60%",
     "talk freeze 1600 ms over 300"
@@ -839,7 +855,7 @@
    "dead_ms": 0,
    "talk_ms": 1475,
    "layers": 4,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 42.5% under 65%",
     "talk freeze 1475 ms over 300"
@@ -854,7 +870,7 @@
    "dead_ms": 0,
    "talk_ms": 1700,
    "layers": 7,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 51.7% under 65%",
     "talk freeze 1700 ms over 300"
@@ -869,7 +885,7 @@
    "dead_ms": 0,
    "talk_ms": 1200,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 51.5% under 65%",
     "talk freeze 1200 ms over 300"
@@ -884,7 +900,7 @@
    "dead_ms": 0,
    "talk_ms": 800,
    "layers": 7,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 46.0% under 65%",
     "talk freeze 800 ms over 300"
@@ -899,7 +915,7 @@
    "dead_ms": 27,
    "talk_ms": 2000,
    "layers": 7,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 12.4% under 65%",
     "active 1.21 s under 6.5 s",
@@ -925,7 +941,7 @@
    "dead_ms": 111,
    "talk_ms": 970,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 32.3% under 65%",
     "talk freeze 970 ms over 300"
@@ -940,7 +956,7 @@
    "dead_ms": 0,
    "talk_ms": 100,
    "layers": 6,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 53.0% under 65%",
     "active 5.30 s under 6.5 s"
@@ -955,7 +971,7 @@
    "dead_ms": 0,
    "talk_ms": 1600,
    "layers": 6,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 19.0% under 65%",
     "active 1.90 s under 6.5 s",
@@ -971,7 +987,7 @@
    "dead_ms": 0,
    "talk_ms": 300,
    "layers": 5,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 46.2% under 65%"
    ]
@@ -985,7 +1001,7 @@
    "dead_ms": 0,
    "talk_ms": 2080,
    "layers": 3,
-   "waits": "animpace1",
+   "waits": "fix4",
    "short": [
     "active 30.4% under 65%",
     "talk freeze 2080 ms over 300"

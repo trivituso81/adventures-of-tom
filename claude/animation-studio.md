@@ -243,6 +243,30 @@ Left over from before this process, so the thread is not lost:
 | Boppy | All 18 moves of his three Vibes: The Dep (wnr, bkj, ngp, rcw, xcs, wig), Pepper Boss (sot, nif, cff, pjb, bsd, gpl), Boat Angler (cwc, lsb, cbw, tsh, tsw, lsl) | Keyframe brief written 12-10 (boppybrief1): claude/studio/boppy-keyframe-brief.md, anchor art/raw/stage/studio-boppy-idle-grey.png (feet row 1097, feet x-centre 346.5, 766 px tall). None kept: Tom has no Boppy move clips of his own (his own videos are standard poses and a guard rise only). His old Battle 2 icons in art/props/boppy and the code-drawn set piece setpiece_cattail_pier_leviathan (tsh, lsl) are retired by this set; the painted iron-gates and ghost-pepper pictures stay (E50). Near hand: the hand beside the zipped vest pocket on the near side. No Vibe outfits. Wnr, bkj and lsb run in on his own run video; lsl reuses tsh's six pictures and four bridges, so tsh comes before lsl; food only in Pepper Boss, rods and boat gear only in Boat Angler (the Canon Lock). 84 keyframes, 21 prop pictures, 73 paid bridges, about $14.60 with cut-outs. Tom makes the keyframes on t-keyframes-boppy (start with wnr); c-boppykf1 preps and prices each move. Nothing made or paid yet. |
 | Grace, TNB | Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl: a thing leaves the hand inside the old video | Remade by this process, not patched. Was card c-throwstage2. Center the Bowl is briefed 12-10 as ctb (tnbbrief1): no held prop, the wheel and clay wall are game pictures. |
 
+animpace1 (2026-12-12, card c-animpace1, free, no new picture or clip): the moves its parts changed. Every assembled move also got the automatic life of held parts and painted hits from the engine with no change to its file. Numbers are the pacing test's (`python3 -I tools/movebench/pacing_test.py --report`); "fix4" waits for new bridges (paid, on hold), "talkover" for the free talk-over-action batches (c-talkover1 onward).
+
+| Move (id) | File rev | What animpace1 changed | Measured now | Waits for |
+|---|---|---|---|---|
+| `backup_lamby_bait_and_switch` | 18 | painted effect layers added at the payoff to reach the tier minimum | 29% active, talk 1.40 s, 4 layers | fix4 |
+| `backup_lamby_snuggle_tuck` | 12 | painted effect layers added at the payoff to reach the tier minimum | 32% active, talk 1.27 s, 3 layers | fix4 |
+| `bring_a_jacket_ward` | 5 | painted effect layers added at the payoff to reach the tier minimum | 23% active, talk 1.90 s, 4 layers | fix4 |
+| `cartridge_blow` | 8 | its pixel letters kept on purpose and marked retro: true | 58% active, talk 1.20 s, 6 layers | fix4 |
+| `cherry_cup_liquid_medicine` | 3 | painted effect layers added at the payoff to reach the tier minimum | 25% active, talk 2.20 s, 4 layers | fix4 |
+| `colossal_diamond_gold_dumpling` | 11 | painted effect layers added at the payoff to reach the tier minimum | 30% active, talk 2.40 s, 7 layers | fix4 |
+| `deedee_makes_it_better` | 7 | painted effect layers added at the payoff to reach the tier minimum | 25% active, talk 2.55 s, 3 layers | fix4 |
+| `gate_podium_mic_change` | 7 | pixel words became storybook lettering | 33% active, talk 3.50 s, 6 layers | fix4 |
+| `good_scrunchie_pirouette` | 6 | painted effect layers added at the payoff to reach the tier minimum | 45% active, talk 1.10 s, 4 layers | fix4 |
+| `konami_code` | 8 | its pixel letters kept on purpose and marked retro: true | 73% active, talk 0.00 s, 8 layers | meets every minimum |
+| `lamb_tuck_ankle_tackle` | 15 | pixel words became storybook lettering | 70% active, talk 0.70 s, 5 layers | talkover |
+| `pick_me_up` | 11 | painted effect layers added at the payoff to reach the tier minimum | 58% active, talk 1.00 s, 3 layers | fix4 |
+| `sneaky_nose_boop` | 7 | pixel words became storybook lettering | 64% active, talk 0.45 s, 3 layers | talkover |
+| `sofa_cushion_citadel` | 9 | painted effect layers added at the payoff to reach the tier minimum; pixel words became storybook lettering | 31% active, talk 2.35 s, 4 layers | fix4 |
+| `suite_door_slide` | 10 | painted effect layers added at the payoff to reach the tier minimum; pixel words became storybook lettering | 52% active, talk 1.20 s, 5 layers | fix4 |
+| `three_tier_showstopper` | 18 | painted effect layers added at the payoff to reach the tier minimum | 53% active, talk 0.10 s, 6 layers | fix4 |
+| `to_the_moon_and_back` | 5 | painted effect layers added at the payoff to reach the tier minimum | 19% active, talk 1.60 s, 6 layers | fix4 |
+| `winged_shell_lock_on` | 5 | talk over action, the pilot: the line starts while he moves, every still talking hold 0.30 s, two glances under the line; open-mouth copies tom_ho_in_talk and tom_ho_slam_talk | 46% active, talk 0.30 s, 5 layers | fix4 |
+| `zone_one_blockade` | 13 | painted effect layers added at the payoff to reach the tier minimum; pixel words became storybook lettering | 30% active, talk 2.08 s, 3 layers | fix4 |
+
 ## 9. What is fact, and what is not known yet
 
 Checked by this session on 12-04:

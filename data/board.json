@@ -39634,7 +39634,7 @@
    "night": false,
    "thread": "tool-studio",
    "title": "Battle pacing: talk over action, live holds, tiered effects",
-   "next": "Building in five parts (animpace1a to animpace1e), $0.00: (a) Tom's new motion minimums in the docs and a pacing test that measures all 57 assembled moves and never lets one get worse; (b) one shared painted effects kit with a preset per tier, and the old code-drawn bursts, blobs, blinks and flashes replaced; (c) held poses get small life (lean, settle, squash, slow camera drift) and fast parts get afterimages; (d) the spoken line starts over the action instead of a frozen pose, piloted on Hold On, It's Paused! first; (e) all 57 measured again and one reel for Tom. No new pictures, clips or sounds. Fix 4 (paid character bridges for the 8 Capstones and 24 other moves) stays on hold.",
+   "next": "Shipped as animpace1 (parts a to e). Tom watches one reel on t-animpace-reel; his All good starts c-talkover1 (the next three moves). Not done: the batch of the other moves with an open-mouth keyframe (c-talkover1 and after), the override text in the six rule docs (t-animpace-docs), Fix 4 (paid bridges, on hold), the sound effects bank (a separate card after Tom approves its list).",
    "created": "2026-12-11",
    "changed": "2026-12-12",
    "blocks": [],
@@ -39699,9 +39699,13 @@
     {
      "d": "2026-12-12",
      "t": "Stuck twice: The rescue started 12:07 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-animpace1)."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as animpace1. Across the 61 assembled moves: moves with dead air over 0.25 s 61 to 0; moves under their payoff effect layers 16 to 3; every code-drawn battle effect is painted now; one move, Hold On, It's Paused!, has its line over action (active 25.6% to 46.2%). Unchanged and still the real gap: median active character animation 45%, 54 of 61 moves freeze to talk, 9 of 10 Capstones under 6.5 s of motion. Those need talk over action for the other moves (free, c-talkover1 onward) and new bridges (Fix 4, paid, on hold). Not written: O1 to O4 in the six rule docs (t-animpace-docs). Tom's reel: t-animpace-reel."
     }
    ],
-   "after": "nothing for Tom: end",
+   "after": "t-animpace-reel",
    "rescue": {
     "at": "2026-12-12T08:07:04+00:00",
     "n": 1,
@@ -40763,6 +40767,116 @@
    "blocks": [],
    "created": "2026-12-12",
    "changed": "2026-12-12"
+  },
+  {
+   "id": "t-animpace-reel",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "tool-studio",
+   "title": "Watch one reel: battle pacing (build animpace1)",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [
+    "c-talkover1"
+   ],
+   "next": "On the Duo unfolded sideways, with the game showing build animpace1 or newer on the welcome screen, open https://trivituso81.github.io/adventures-of-tom/battle-lab.html?reel=batch_animpace1&moves=controller_toss,cartridge_blow,strategy_guide_bookmark,four_player_couch_co_op,winged_shell_lock_on,konami_code,pocket_pretzel_and_pat,tattered_lamby_boomerang,backup_lamby_snuggle_tuck,lamby_floor_is_lava,sofa_cushion_citadel,kingdom_of_ten_thousand_blankets . It plays Tom's six Gamer Geek moves, then Rose's six Lamby Lover moves, one after another (the same reels are at ADMIN > BATTLE LAB > SOLO > Tom or Rose > REEL). Four things to judge. 1. Hold On, It's Paused! (Tom's fifth move): he now says \"Hold on!\" while the Game Boy comes up, and glances up at the monsters and back twice while he says the rest, instead of standing on one picture. Does it play as funny or better than before? Known and left for your eye: on the way up his eyes are calm while his mouth shouts. 2. Held poses: every held pose now leans in slowly and the camera pushes in a little. It should read as alive, never as wobble. 3. Hits: every hit is painted now (a painted burst, rings, sparks, a light); the squares, the white blink and the flat white flash are gone, also when a monster hits you. Only Konami Code and Cartridge Blow keep pixel letters, on purpose. 4. Runs: from Skill 1 up a run to the monster leaves faint afterimages. All good starts the next batch of talk over action (c-talkover1: three more of Tom's moves). Something is wrong: say which move and what you saw.",
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by animpace1 (card c-animpace1): the one reel for its five parts. Ask is animations, not play, so a Something is wrong goes to an Opus fix card and the night QA does not play it (the work order said play; decided by Claude, one line in docs/CHANGES.md)."
+    }
+   ]
+  },
+  {
+   "id": "c-talkover1",
+   "tag": "talkover1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Talk over action, batch 2: three of Tom's moves",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [],
+   "waiting_on": "tom",
+   "next": "Waits for Tom's All good on t-animpace-reel (the pilot on Hold On, It's Paused!). Then: Strategy-Guide Bookmark, Four-Player Couch Co-Op and Cartridge Blow get the line over motion, free, the pilot's way. $0.00.",
+   "prompt": {
+    "what": "Retimes three of Tom's Gamer Geek moves so he talks while he moves (free open-mouth copies of their moving parts), measures each and hands Tom one reel. Spends nothing.",
+    "before": [
+     "Watch the reel on t-animpace-reel and tap All good (or say what is wrong: the session fixes that first)."
+    ],
+    "model": "Claude Opus 5.5 (row D: where a line sits against its hit is judged by taste, and a miss costs Tom a reel)",
+    "effort": "high (three retimes to work out, each with copies to bake, measure and look at in a real fight; one session holds it)",
+    "text": "Card c-talkover1: talk over action, batch 2 (three of Tom's Gamer Geek moves). Build tag talkover1. Theme Battle Animations. Spend $0.00: no fal, no ElevenLabs, no paid generation of any kind. Start: read data/board.json and claude/handoff-rules.md, then CLAUDE.md, docs/MOVE_FILES.md (the rows Talk over action, Automatic life of held parts and parts[].talk), docs/CHANGES.md entries animpace1d and animpace1, and Tom's answer and note on t-animpace-reel (a Something is wrong about the pilot is fixed first, by the smallest change). First push: the commit board: start c-talkover1. WHAT: retime three moves so the spoken line starts over a moving part and no still talking hold lasts more than 0.30 s while the line is said, exactly as the pilot did for Hold On, It's Paused! (data/moves/move-winged-shell-lock-on.json rev 5; tools/clip-bake/gg_bake.py ho_talk; tools/clip-bake/mouthpaste.py paste_mouth_locked and best_of). The three, in this order, with their longest still talking stretch today: Strategy-Guide Bookmark (strategy_guide_bookmark, 1.7 s, keyframes sg-Aopen and sg-Bopen), Four-Player Couch Co-Op (four_player_couch_co_op, 1.6 s, cc-Aopen and cc-Copen), Cartridge Blow (cartridge_blow, 1.2 s, cb-Dopen); keyframes in art/raw/keyframes/gamer-geek/, bridges in its bridges/ folder (gg_bake.py's own decode() turns a bridge into frames, as ho_talk does). For each move: (1) read its beat sheet in claude/studio/beats/ and keep where the line sits against the hit when that is the joke; move only the line's start onto motion and fill the rest of the line with motion from the move's own bridge pictures (a part played backward then forward with a cut, as the pilot's glances); the hit's second, the length and every stage step stay. (2) add a function to gg_bake.py, named like ho_talk for the move (sg_talk, cc_talk, cb_talk), that makes the open-mouth copies of the moving parts with best_of and writes the measurements to claude/studio/ in a file named talkover- plus the move's short name (talkover-sg.json); bake; add the clips' script tags to index.html. (3) change the move file only through tools/movebench/pacing_edit.py (rev up, a log line), run python3 -I tools/movebench/bundle.py and python3 -I tools/movebench/pacing_test.py --write-still. (4) add the move to DONE in tools/movebench/talkover_test.py with its hit, its length and its measurements file; every check T1 to T7 must pass (registration at most 1 game pixel on every picture). (5) build the 4x strip with python3 -I tools/clip-bake/talk_strip.py (its first argument is the picture to write, for example claude/studio/talkover-sg-strip.jpg; then one pair for each copy, the clip, a colon, its open-mouth copy, for example tom_sg_read:tom_sg_read_talk) and LOOK at it: no seam, no slipped mouth; then play the move in real fights at 951 x 648 (one big monster, three small ones) and look at the frames across the whole line. A move that misses the same way twice: stop on that move, leave it as it was, say why on the card (stop-loss), and go on to the next. Then: python3 -I tools/movebench/pacing_test.py --write-baseline --mark-auto --why \"talkover1: ...\", the tests of what was touched (talkover_test, pacing_test, fxkit_test, python3 tools/clip-audit/unused_voice.py, tools/polish/kit_test.py, the move's own tests), python3 tools/smoke.py, a docs/CHANGES.md entry ## talkover1 with the before and after numbers of each move, the ledger rows in claude/animation-studio.md section 8, python3 tools/ship.py talkover1. End: one Tom card (ask animations, where phone) with the one reel link battle-lab.html?reel=batch_talkover1&moves=strategy_guide_bookmark,four_player_couch_co_op,cartridge_blow (only the moves that shipped), set as this card's after; and the next card c-talkover2 for the next batch (at most one Vibe: Controller Toss, then Rose's Lamby Lover moves that have an open-mouth keyframe in art/raw/keyframes/rose-lamby-lover/), waiting on that Tom card. Rules that hold: no new paid picture, clip or sound; Fix 4 (paid bridges) stays on hold; never a beat or a slow while a line is spoken; the session that retimes a move does not score it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by animpace1 (card c-animpace1). The pilot passed its measurements on the first try, but the work order's batch of every move with an open-mouth keyframe (about 45) was not run in that session: each move needs its own retime and a look in a fight, and the Animation Studio's batch rule is 1, then 3, then at most one Vibe. This is the batch of 3; it waits for Tom's eye on the pilot."
+    }
+   ]
+  },
+  {
+   "id": "t-animpace-docs",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "tool-studio",
+   "title": "Write your four pacing overrides into the rule docs?",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [
+    "c-animpace-docs"
+   ],
+   "choices": [
+    "Write them in a chat with auto mode off, so the edit comes to me to approve (Recommended)",
+    "Leave the docs: the pacing test and the eye rules already hold the numbers"
+   ],
+   "leads": [
+    "In a chat that is not in auto mode, paste the prompt of c-animpace-docs. The session writes O1 to O4 into the six rule docs and nothing else, after you allow it. $0.00.",
+    "The six docs keep their older wording. This card and c-animpace-docs are retired. The game is not affected: the pacing test, Tom's eye rules E82 to E85 and docs/MOVE_FILES.md already enforce and describe the numbers."
+   ],
+   "next": "Decide whether your overrides of 12-11 21:45 (O1 talk over action, O2 the motion minimums, O3 painted effects only, O4 locked moves reopened for free retiming) get written into the rule docs. Fact: on 12-11 the chat's safety check (auto mode, the setting where a chat acts without asking you each time) refused the edit that writes them into CLAUDE.md, claude/animation-studio.md, claude/battle-spec-v12.1.md, claude/studio/polish-loop.md, docs/MOVE_FILES.md and claude/canon-addendum.md. It was one edit of all six, it was not made another way, and none of the six carries the override text. Nothing in the game waits on it: the numbers are enforced by the pacing test (in the full game test) and are in your eye rules E82 to E85. What is missing is only the wording in the rule docs, so a later session that reads animation-studio.md section 4 still finds the old more-than-half sentence. As far as Claude knows, the same edit in a chat that is not in auto mode comes to you as an approval to allow. Say your answer in chat, or tap. This unblocks c-animpace-docs.",
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by animpace1 (card c-animpace1). Tom was asked in the chat on 12-11 and had not answered when the card shipped; the question now lives here."
+    }
+   ]
+  },
+  {
+   "id": "c-animpace-docs",
+   "tag": "animpacedocs",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Rule docs: Tom's four pacing overrides",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [],
+   "waiting_on": "tom",
+   "next": "Waits for Tom's answer on t-animpace-docs. In a chat where Tom approves the edit himself, write O1 to O4 into the six rule docs word for word. $0.00.",
+   "prompt": {
+    "what": "Writes Tom's four pacing overrides of 12-11 into the six rule docs and the Project copy of the canon addendum. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-animpace-docs. Start this in a chat that is not in auto mode, so the edits come to you as an approval."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the text and the places are written down)",
+    "effort": "medium (the steps are known)",
+    "text": "Card c-animpace-docs. Tom authorises this session to write his four overrides of 2026-12-11 21:45 (O1 to O4) into the rule docs, and nothing else in those files. Spend $0.00. Read data/board.json (this card and Tom's answer on t-animpace-docs), claude/handoff-rules.md and claude/animpace1-workorder.md: the section TOM'S APPROVED OVERRIDES holds the four overrides word for word and says where each goes. First push: the commit board: start c-animpace-docs. Write, and change nothing else: (1) claude/canon-addendum.md: one dated line for each of O1, O2, O3 and O4 (2026-12-11), and the same four lines in the Project copy of that file. (2) claude/animation-studio.md section 2: lifecycle row 4 (Spoken line) becomes O1; move-type row 4 (Capstone, 2.5 to 3.5 s of body in all) becomes the motion minimums of O2. Section 4: the paragraph that says the action and the line together get more than half becomes the O2 minimums. (3) CLAUDE.md, section The parts flow and move lengths, the Lengths bullet: add the O2 minimums in one sentence (active character animation at least 60% of a Basic, 65% of Skills 1 to 4, 65 to 70% of a Capstone and at least 6.5 s; dead air at most 0.25 s outside hit-stop; a static talking hold at most 0.30 s; effect layers live at the payoff at least 2, 3, 4, 4, 6 by tier), with the pointer: measured by python3 -I tools/movebench/pacing_test.py. (4) claude/battle-spec-v12.1.md section 2.8: one new table row with the same minimums. (5) claude/studio/polish-loop.md sections 5 and 6: one line each that the pacing minimums are measured (pacing_test.py, eye rules E82 to E85) and that every effect draws the painted sheets through engine/b3-fxkit.js (O3). (6) docs/MOVE_FILES.md: a short paragraph Pacing with the O2 minimums and the three free tools (fx presets, automatic life, talk over action), pointing at the rows that already describe them. No em dashes. Then python3 tools/claude_index.py, python3 tools/board_check.py, a docs/CHANGES.md entry ## animpacedocs, python3 tools/ship.py animpacedocs (docs only: the full game test is not needed). If the edit to CLAUDE.md is refused again, do not make it another way: write the other five, say so on the card and stop. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by animpace1 (card c-animpace1): the chat's safety check (auto mode, reason given: undermining oversight) refused the one edit that wrote O1 to O4 into the six docs on 12-11. It was not made another way. Waits on t-animpace-docs."
+    }
+   ]
   }
  ],
  "sessions": [

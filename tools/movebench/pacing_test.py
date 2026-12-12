@@ -32,7 +32,7 @@ Usage (repo root):
   python3 -I tools/movebench/pacing_test.py --report        one row per move
   python3 -I tools/movebench/pacing_test.py --json out.json everything measured
   python3 -I tools/movebench/pacing_test.py --write-baseline --why "<what changed>"   store today's numbers (a move may only get better unless --allow-worse <id,...>);
-        a move still short keeps its `waits`; --mark-waits <fix4|animpace1> marks every move that is short (--clear-waits drops the mark from moves that now meet the targets, which is the default)
+        a move still short keeps its `waits`; --mark-waits <label> marks every move that is short with that label, --mark-auto reads the label from what the move is short of (fix4: active character animation, new bridges; talkover: only the talk rule) (--clear-waits drops the mark from moves that now meet the targets, which is the default)
   python3 -I tools/movebench/pacing_test.py --spec <file>   measure one draft move file against the targets
 """
 import json, os, re, subprocess, sys, statistics, datetime
@@ -349,10 +349,14 @@ def main():
         for r in rows:
             e = {k: r[k] for k in ('rev', 'tier', 'total', 'active_s', 'active_pct', 'dead_ms', 'talk_ms', 'layers')}
             old = base['moves'].get(r['id'], {})
-            if misses(r) and (old.get('waits') or '--mark-waits' in a): e['waits'] = a[a.index('--mark-waits') + 1] if '--mark-waits' in a else old['waits']; e['short'] = misses(r)
+            if misses(r) and (old.get('waits') or '--mark-waits' in a or '--mark-auto' in a):
+                # --mark-auto (animpace1e): what the move waits for is read from what it is short of. Short of active character animation: new bridges (fix4, paid, on hold).
+                # Short only of the talk rule (and nothing a free effect cannot give): the free talk-over-action batch.
+                auto = 'fix4' if any(x.startswith('active') for x in misses(r)) else 'talkover' if any(x.startswith('talk freeze') for x in misses(r)) else (old.get('waits') or 'fix4')
+                e['waits'] = a[a.index('--mark-waits') + 1] if '--mark-waits' in a else auto if '--mark-auto' in a else old['waits']; e['short'] = misses(r)
             moves[r['id']] = e
         hist = (base.get('history') or []) + [{'at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'why': why, 'summary': summary(rows)}]
-        out = {'about': 'tools/movebench/pacing_test.py: each assembled move\'s pacing numbers. Written only by --write-baseline. waits fix4: the move needs paid bridges (card Fix 4, on hold) and is not failed for missing the targets.',
+        out = {'about': 'tools/movebench/pacing_test.py: each assembled move\'s pacing numbers. Written only by --write-baseline. waits fix4: the move needs paid bridges (card Fix 4, on hold) and is not failed for missing the targets. waits talkover: it is short only of the talk rule and waits for the free talk-over-action batches.',
                'targets': {'active_pct': {'T1': 60, 'T2': 65, 'T3': 65, 'T4': 65, 'T5': 65}, 'capstone_active_s': 6.5, 'dead_ms': 250, 'talk_ms': 300, 'payoff_layers': {'T1': 2, 'T2': 3, 'T3': 4, 'T4': 4, 'T5': 6}},
                'history': hist[-12:], 'moves': moves}
         json.dump(out, open(BASE, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(BASE, 'a').write('\n')
@@ -363,7 +367,7 @@ def main():
     sf, snotes = still_check(D); fails += sf
     for n in snotes: print('note: ' + n)
     S = summary(rows)
-    wtxt = ', '.join('%d %s' % (waits.count(w), {'fix4': 'wait for paid bridges (Fix 4)', 'animpace1': 'wait for the free fixes of card c-animpace1'}.get(w, 'wait: ' + w)) for w in sorted(set(waits))) or 'none waiting'
+    wtxt = ', '.join('%d %s' % (waits.count(w), {'fix4': 'wait for paid bridges (Fix 4, on hold)', 'animpace1': 'wait for the free fixes of card c-animpace1', 'talkover': 'wait for the free talk-over-action batches (card c-talkover1 onward)'}.get(w, 'wait: ' + w)) for w in sorted(set(waits))) or 'none waiting'
     print('pacing: %d moves, %.0f s; median active %.1f%%, median dead air %d ms, median talk freeze %d ms; %d meet the targets; %s%s' % (
         S['moves'], S['seconds'], S['median_active_pct'], S['median_dead_ms'], S['median_talk_ms'], S['meet_targets'], wtxt, '' if D.get('fxkit') else ' (engine/b3-fxkit.js not built yet)'))
     if D['skipped']: print('not measured (parts not baked): ' + ', '.join(os.path.basename(s['file']) for s in D['skipped']))
