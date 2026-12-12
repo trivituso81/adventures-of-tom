@@ -40223,13 +40223,13 @@
   {
    "id": "t-guardcross",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "tool-studio",
    "title": "Guard clips cover the mouth on the way up: change what?",
    "created": "2026-12-11",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "blocks": [
     "c-guardfix1"
    ],
@@ -40250,23 +40250,29 @@
     {
      "d": "2026-12-11",
      "t": "Added by gatefind1 (card c-gatefind1). Evidence: the replay table in docs/CHANGES.md gatefind1 and the brief, section 3."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Tom answered in the chat (12-12 00:35): rewrite the guard bridge prompt, with his own geometry (the forearms fold in low across the lower sternum, the hands below collarbone height), and keep the gate's two numbers strict."
     }
-   ]
+   ],
+   "done": "2026-12-12",
+   "answer": "Rewrite the guard bridge prompt: the forearms rise in front of the chest and the X forms under the chin (Recommended)",
+   "note": "Tom (12-12 00:35, in chat): \"Resolve t-guardcross upstream without weakening the gate\". \"Keep preexec_gate_v2.py mouth/nose occlusion thresholds STRICT (0.50 match, 0.65 step) for all new v2.0 clips; previously approved clips on main remain grandfathered.\" \"Rewrite the guard bridge prompt across claude/studio/standard-animations-brief.md, std-prompts/, and prompts.json (<= 40 words, positive physical geometry only, zero left/right words, preserving commit 0368478 runb polarity untouched) to stop the upward forearm overshoot: elbows stay tucked low at rib level as both forearms fold horizontally straight inward from the waist across the lower sternum, keeping both hands strictly below collarbone height throughout the entire motion while chin tucks slightly and knees bend.\""
   },
   {
    "id": "c-guardfix1",
    "tag": "guardfix1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
    "title": "Guard clips: make the change Tom picks",
    "created": "2026-12-11",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "blocks": [],
-   "next": "Waits for Tom's answer on t-guardcross. Then make the one change he picks so a new kit's guard clip keeps the mouth in view. $0.00.",
+   "next": "In progress: the guard bridge prompt is rewritten to Tom's geometry in the prompt file, prompts.json and the brief; the gate's numbers are not touched. $0.00.",
    "prompt": {
     "what": "Makes the one change Tom picked on t-guardcross so a new guard clip does not cover the mouth on the way up. Spends nothing.",
     "before": [
@@ -40280,6 +40286,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by gatefind1 (card c-gatefind1). Waits for Tom's answer on t-guardcross."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Note from Tom: Tom (12-12 00:35, in chat): \"Resolve t-guardcross upstream without weakening the gate\". \"Keep preexec_gate_v2.py mouth/nose occlusion thresholds STRICT (0.50 match, 0.65 step) for all new v2.0 clips; previously approved clips on main remain grandfathered.\" \"Rewrite the guard bridge prompt across claude/studio/standard-animations-brief.md, std-prompts/, and prompts.json (<= 40 words, positive physical geometry only, zero left/right words, preserving commit 0368478 runb polarity untouched) to stop the upward forearm overshoot: elbows stay tucked low at rib level as both forearms fold horizontally straight inward from the waist across the lower sternum, keeping both hands strictly below collarbone height throughout the entire motion while chin tucks slightly and knees bend.\""
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:35)."
     }
    ]
   },
@@ -40341,24 +40355,24 @@
   {
    "id": "t-claudemd-v2lock",
    "lane": "tom",
-   "col": "done",
+   "col": "up",
    "theme": "Tools",
    "ask": "decide",
    "thread": "tool-studio",
-   "title": "Let Claude bring CLAUDE.md up to date for pipeline 2.0?",
+   "title": "CLAUDE.md edit refused twice: try it with auto mode off?",
    "created": "2026-12-12",
    "changed": "2026-12-12",
    "blocks": [
     "c-claudemd-v2lock"
    ],
-   "next": "Decide whether a session may change two sentences of CLAUDE.md, the working agreement every session reads. Fact: you asked for the Turbo verdict to be locked in CLAUDE.md too (12-11 22:46), and the Tier 0 card says to change its Not built yet line. The session's safety check refused both edits to that file, so the file still says Tier 1 is used only after the bake-off passes, and that Tier 0 is not built. Nothing depends on it today: rule 5 sends a session to the brief, which has the locked routing, and the dispatcher refuses a wrong route. The two new sentences are written out in the prompt of c-claudemd-v2lock. Say Yes or No in chat, or tap. This unblocks c-claudemd-v2lock.",
+   "next": "Decide how the two sentences of CLAUDE.md get changed. Fact: you authorised the edit in chat on 12-12 00:35, and the chat's safety check refused it again (the first time was 12-11). The check belongs to auto mode, the setting where a chat acts without asking you each time: it treats CLAUDE.md as the session's own rulebook and does not let a session rewrite it, and your words in chat did not clear it. Nothing in CLAUDE.md changed. As far as Claude knows, the same edit in a chat that is not in auto mode comes to you as an approval to allow. Nothing depends on the edit today: rule 5 sends a session to the brief, which has the locked routing, and the dispatcher refuses a wrong route. The two replacements, in your wording of 12-12 00:35, are written out in the prompt of c-claudemd-v2lock. Say your answer in chat, or tap. This unblocks c-claudemd-v2lock.",
    "choices": [
-    "Yes: make the two edits to CLAUDE.md (Recommended)",
-    "No: leave CLAUDE.md as it is"
+    "Try again with auto mode off, so the edit comes to me to approve (Recommended)",
+    "Leave CLAUDE.md as it is"
    ],
    "leads": [
-    "A session replaces the two sentences word for word as written on c-claudemd-v2lock and changes nothing else in the file. $0.00.",
-    "CLAUDE.md keeps its older wording. The brief and the dispatcher carry the routing; the card is retired."
+    "In a chat that is not in auto mode, paste the prompt of c-claudemd-v2lock. The session replaces the two sentences and nothing else, after you allow it. If that chat refuses too, the card comes back to you. $0.00.",
+    "CLAUDE.md keeps its two older sentences. The brief and the dispatcher carry the routing; this card and c-claudemd-v2lock are retired."
    ],
    "history": [
     {
@@ -40368,17 +40382,19 @@
     {
      "d": "2026-12-12",
      "t": "Tom answered in the chat (12-12 00:35): \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\". His wording puts runstop (runstart played backward) on the $0.00 line."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Reopened the same night: the safety check refused the edit again, with Tom's authorisation in the message. Nothing in CLAUDE.md changed. The question is now how the edit is made."
     }
    ],
-   "done": "2026-12-12",
-   "answer": "Yes: make the two edits to CLAUDE.md (Recommended)",
    "note": "Tom (12-12 00:35, in chat): \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\". Rule 5: replace \"Tier 1 only after the bake-off passes\" with the locked routing: \"Tier 0 ($0.00): hit, dodge, ko2, guard_out, levelup, plus runstop (runstart played backward). Tier 1 Turbo ($0.04/s): guard, guardidle, victory, give, cast, tired, and a custom bridge's first pass. Tier 2 H3 Max ($0.08/s): ko1, runstart, runab, runba, idle, and one fallback (separate quote + GO).\" No painted poses in battle: replace \"Not built yet (card c-tier0std1...)\" with \"Built (tier0std1): engine/b3-tier0.js plays them for a Vibe listed in B3C_TIER0; a review row plays only with the switch on.\""
   },
   {
    "id": "c-claudemd-v2lock",
    "tag": "claudemdv2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Tools",
    "night": false,
    "thread": "tool-studio",
@@ -40386,15 +40402,15 @@
    "created": "2026-12-12",
    "changed": "2026-12-12",
    "blocks": [],
-   "next": "In progress: the two sentences of CLAUDE.md are replaced with the routing Tom worded on 12-12 00:35, and the dispatcher and the brief move runstop to the $0.00 line to match. $0.00.",
+   "next": "Waits for Tom's answer on t-claudemd-v2lock. The safety check of the chat (auto mode) refused the edit to CLAUDE.md twice; in a chat where Tom approves the edit himself, replace the two sentences word for word. $0.00.",
    "prompt": {
     "what": "Replaces two sentences of CLAUDE.md with the wording Tom approved on t-claudemd-v2lock. Spends nothing.",
     "before": [
-     "Answer the Tom card t-claudemd-v2lock, or say Yes in chat."
+     "Answer the Tom card t-claudemd-v2lock. Start this in a chat that is not in auto mode, so the edit to CLAUDE.md comes to you as an approval."
     ],
     "model": "Claude Sonnet 5.5 (row A: the exact text is written here)",
     "effort": "medium (two replacements and a check)",
-    "text": "Tom authorises this session to edit CLAUDE.md for exactly the two replacements below and nothing else in that file. Read card c-claudemd-v2lock with the answer on t-claudemd-v2lock in data/board.json. Your first push is the commit board: start c-claudemd-v2lock. Spend nothing. (1) In CLAUDE.md, section Animation pipeline 2.0, rule 5, replace the words from `three tiers (Tier 0 $0.00,` up to and including `Tier 2 `minimax/h3-max/image-to-video`)` with: three tiers, locked by Tom on 2026-12-11 22:46 after the bake-off passed his eye and enforced by the dispatcher (Tier 0, $0.00 stills and Battle 3 Canvas: hit, dodge, ko2, guard_out, levelup. Tier 1, `minimax/h3-max-turbo/image-to-video` at $0.04 a second: the standard guard, guardidle, victory, give, cast and tired, and the first pass of every 0.92 s custom move bridge. Tier 2, `minimax/h3-max/image-to-video` at $0.08 a second: ko1, runstart, runab, runba and idle, and ONE fallback for a custom bridge whose Tier 1 clip of the same picture pair failed QA, quoted on its own) (2) In CLAUDE.md, section No painted poses in battle, in the bullet that begins Tom's ruling on Tier 0, replace the sentence that begins `Not built yet (card c-tier0std1` and ends `guards until then.` with: Built (tier0std1, 2026-12-11): `engine/b3-tier0.js` plays them for a Vibe listed in `B3C_TIER0` (data/b3-clips.js) from the five pictures `tools/studio/bake_tier0.py` bakes; a row with `review: true` plays only with the review switch on, so a kit's videos stay until Tom says swap. `python3 -I tools/tier0_test.py` and check V5 of `tools/video_only_test.py` guard it. Then check that python3 -I tools/studio/std_prompts_test.py and python3 tools/board_check.py pass, write the heading in docs/CHANGES.md and ship with tools/ship.py claudemdv2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Tom authorises this session to edit CLAUDE.md for exactly the two replacements below and nothing else in that file (his words, 12-12 00:35: \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\"). Read card c-claudemd-v2lock with the answer on t-claudemd-v2lock in data/board.json. Your first push is the commit board: start c-claudemd-v2lock. Spend nothing. If the edit to CLAUDE.md is refused, do not make it another way: write a history line that says ended without shipping and why, and stop. (1) In CLAUDE.md, section Animation pipeline 2.0, rule 5, replace the words `three tiers (Tier 0 $0.00, Tier 1 `minimax/h3-max-turbo/image-to-video` only after the bake-off passes, Tier 2 `minimax/h3-max/image-to-video`)` with: three tiers, the routing locked by Tom on 2026-12-12 (Tier 0, $0.00: hit, dodge, ko2, guard_out, levelup, plus runstop, which is runstart played backward. Tier 1 Turbo, `minimax/h3-max-turbo/image-to-video` at $0.04 a second: guard, guardidle, victory, give, cast, tired, and a custom bridge's first pass. Tier 2 H3 Max, `minimax/h3-max/image-to-video` at $0.08 a second: ko1, runstart, runab, runba, idle, and one fallback on a separate quote and go) (2) In CLAUDE.md, section No painted poses in battle, in the bullet that begins Tom's ruling on Tier 0, replace the sentence that begins `Not built yet (card c-tier0std1` and ends `guards until then.` with: Built (tier0std1): `engine/b3-tier0.js` plays them for a Vibe listed in `B3C_TIER0`; a review row plays only with the switch on. Then check that python3 -I tools/studio/std_prompts_test.py and python3 tools/board_check.py pass, write the heading in docs/CHANGES.md and ship with tools/ship.py claudemdv2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -40408,8 +40424,13 @@
     {
      "d": "2026-12-12",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:35)."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "This session ended without shipping this card: the chat's safety check (auto mode, reason given: undermining oversight) refused the edit to CLAUDE.md a second time, with Tom's authorisation of 12-12 00:35 in the message. The edit was not made by any other route and nothing in CLAUDE.md changed. Waits on t-claudemd-v2lock."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "c-ssarch1",
