@@ -7,7 +7,7 @@
  "slot": "skill-4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "GO 12-11 18:06 (cap $0.23). Three paid bridges run once each; Bria matting and stills held until after raw QA.",
+ "status": "Raw bridges passed Tom's QA 12-11 18:15. Bria quoted $0.192, waiting for GO (t-bas2-bria-go). Nothing spent.",
  "turn_1_untouched": "bas-A.png, bas-Aopen.png, bas-B.png, bas-C.png and every Turn 1 bridge, clip and move-file part are read only here: no overwrite, no regenerate.",
  "settings": {
   "duration": 0.92,
@@ -236,5 +236,32 @@
   "go_structure": "The GO card covers the three H3 Max bridges only (cap $0.23). The Bria matte is a separate GO after Tom has looked at the raw clips, as on bst and fil."
  },
  "spent_usd": 0.0,
- "after_bridges": "Tom's visual QA on the three raw clips (frames in claude/studio/bas-bridge5-t1-strip.jpg and so on), then a Bria quote, then matte, bake and wire (the old two-turn test c-bas2turn follows)."
+ "after_bridges": "Tom's visual QA on the three raw clips (frames in claude/studio/bas-bridge5-t1-strip.jpg and so on), then a Bria quote, then matte, bake and wire (the old two-turn test c-bas2turn follows).",
+ "bria_quote": {
+  "date": "2026-12-11",
+  "rates": "fal get_pricing 12-11: bria/video/background-removal/v3 $0.05 per second; fal-ai/bria/background/remove $0.018 per picture",
+  "video_mattes": {
+   "clips": 3,
+   "seconds_each": 0.917,
+   "usd_each": 0.0458,
+   "total_usd": 0.138,
+   "worst_case_if_billed_1s_each": 0.15
+  },
+  "stills": {
+   "files": [
+    "bas-D.png",
+    "bas-Dopen.png",
+    "bas-E.png"
+   ],
+   "usd_each": 0.018,
+   "total_usd": 0.054
+  },
+  "total_usd": 0.192,
+  "cap_usd": 0.21,
+  "ledger_now_usd": 1.16,
+  "ledger_projection_usd": 1.352,
+  "ledger_projection_worst_usd": 1.364,
+  "alert_at_usd": 2.0,
+  "note": "Not a fal quote: the video endpoint has no estimate. The v1 rate ($0.14 per second) is not used. Nothing spent."
+ }
 }

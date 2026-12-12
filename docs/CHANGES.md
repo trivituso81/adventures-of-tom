@@ -1,3 +1,6 @@
+## bas2kf3 (2026-12-11): Rose's Backup-Lamby Bait & Switch turn 2: bridges passed QA, Bria matte quoted $0.192, nothing spent
+
+Card c-bas2kf3. Tom (12-11 18:15): all three raw bridges PASS, zero retries. Quote at fal list rates (get_pricing 12-11): three video mattes on bria/video/background-removal/v3 at $0.05 per second, 0.917 s each, $0.138 (worst case $0.15 if billed as a full second each), plus three stills (bas-D, bas-Dopen, bas-E) on fal-ai/bria/background/remove at $0.018, $0.054: $0.192 in all, cap $0.21. The bas ledger goes from $1.16 to about $1.352 (worst case $1.364), under the $2 alert. Written in the `bria_quote` section of `claude/studio/bas-turn2-bridges.json`. Still queued for wiring: BOOOOO! beside the monster in storybook lettering (2.0 to 3.2 s) and the bst-prop-backuplambysit.png path check. Full game test skipped (board and notes only).
 ## lghmatte1 (2026-12-11): Lamby Group Hug: matte quote $0.1375 (cap $0.15) and fit plan, nothing run
 
 Card c-lgh3. Tom passed the three raw bridges (build lghrun1). Wrote claude/studio/lgh-matte-plan.md: three Bria video mattes $0.1375 (cap $0.15), the giant Lamby prop cut free locally, and the fit of the 768x1344 clips to the 720x1280 canvas (uniform 0.9375, 10 rows pad), measured within 3 px at all six endpoints. Nothing paid, no game files changed.
