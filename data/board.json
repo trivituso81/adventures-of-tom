@@ -39705,6 +39705,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-bakeoffsbs",
+   "tag": "bakeoffsbs",
+   "lane": "claude",
+   "col": "progress",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Bake-off side-by-side review video",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "In progress: one 6 s side-by-side MP4 of the six bake-off clips, labelled, made by local ffmpeg. $0.00, no fal.",
+   "prompt": {
+    "what": "Builds the labelled side-by-side review video from the six bake-off clips. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-halofix-go, or say Yes or No in chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the change and its checks are written here; the tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (Animation pipeline 2.0), claude/studio/standard-animations-brief.md (section 3 and the halo finding under The ladder, replayed at $0.00), tools/studio/preexec_gate_v2.py (halo_swatches, halo_dual, run_checks) and card c-halofix1 with the answer on t-halofix-go in data/board.json. Your first push is the commit board: start c-halofix1. Spend nothing and send nothing to fal. If the answer is No, write one history line on this card, close it, push the board and stop. If the answer is Yes: make the halo share that decides (max_pct of d_halo) the both figure of halo_swatches, the share of outer 3 px pixels that read as backdrop grey over BOTH swatches; keep the 1.5% limit and every other number in LIMITS; keep reporting the dark, light and either readings. Before you push, replay it: run the gate on every stored clip under art/raw/clips that has a stored matte (at least the 24 in the brief's replay table) and write a table of the old reading, the new reading and the verdict of each. Confirm that the drawn faults still fail (the 2 px grey fringe and the fringe clip in tools/studio/preexec_gate_test.py) and that a matte made 2 px too wide on three stored clips still reads over 1.5%. Look at the Stage 0 cut-out of Deedee Registered Nut guard t2 and of Tom Flannel guard t1 over the dark swatch at full size; if either shows a grey rim to your eye, do not ship: show Tom the frame on a card instead. Update the tests, check d in the brief and the replay table, and docs/CHANGES.md with the table. Run the four tests in tools/studio (set PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers for the gate test). Ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 22:36): \"build ONE single side-by-side comparison MP4 named bakeoff-sidebyside.mp4 for mobile review and frame-by-frame audit\". $0.00, no fal."
+    }
+   ],
+   "after": "nothing for Tom: t-pipev2-turbo-verdict",
+   "done": "2026-12-11"
   }
  ],
  "sessions": [
