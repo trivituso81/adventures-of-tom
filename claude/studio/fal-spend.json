@@ -4931,6 +4931,14 @@
    "n": 3
   },
   {
+   "at": "2026-12-12T02:15Z",
+   "move": "std_rose_prankster",
+   "usd": 2.06,
+   "what": "Rose Prankster 15 H3 Max 768P clips, 25.8 s requested, one pass each",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
    "at": "2026-12-12T02:16Z",
    "move": "supersonic_raspberry",
    "usd": 0.05,
@@ -4963,10 +4971,18 @@
    "n": 2
   },
   {
-   "at": "2026-12-12T02:15Z",
-   "move": "std_rose_prankster",
-   "usd": 2.06,
-   "what": "Rose Prankster 15 H3 Max 768P clips, 25.8 s requested, one pass each",
+   "at": "2026-12-12T02:24Z",
+   "move": "std_deedee_cook",
+   "usd": 0.11,
+   "what": "H3 Max 768P ko1 t3 (seed 42, fitted end frame)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:24Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.08,
+   "what": "H3 Max 768P guard t2 (seed 42)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
   },
@@ -4976,6 +4992,126 @@
    "usd": 0.07,
    "what": "bridge flb2 retry t2 (shifted flb-B)",
    "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.22,
+   "what": "Bria v3 cutout neat idle t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.08,
+   "what": "Bria v3 cutout neat guard t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.22,
+   "what": "Bria v3 cutout neat guardidle t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.05,
+   "what": "Bria v3 cutout neat hit t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.05,
+   "what": "Bria v3 cutout neat dodge t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.08,
+   "what": "Bria v3 cutout neat ko1 t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.08,
+   "what": "Bria v3 cutout neat ko2 t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.12,
+   "what": "Bria v3 cutout neat victory t1 (2.33s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.08,
+   "what": "Bria v3 cutout neat levelup t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.05,
+   "what": "Bria v3 cutout neat runstart t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.05,
+   "what": "Bria v3 cutout neat runab t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.05,
+   "what": "Bria v3 cutout neat runba t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.08,
+   "what": "Bria v3 cutout neat give t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.08,
+   "what": "Bria v3 cutout neat cast t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "std_deedee_neat",
+   "usd": 0.22,
+   "what": "Bria v3 cutout neat tired t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
    "n": 1
   }
  ]

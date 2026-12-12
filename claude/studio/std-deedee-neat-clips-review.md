@@ -12,3 +12,6 @@ Sheets: std-deedee-neat-qa-a.png, std-deedee-neat-qa-b.png.
 | cast | Both hands rise by frame 4 and end open at chest and side, matches cst.png. |
 | run clips | Real strides, ends on the next keyframe. Check in motion. |
 | all others | Face, outfit and hair held. |
+
+## Bria v3 cut-outs (2026-12-11, all 15, transparent webm vp9, art/raw/clips/cutout/)
+Alpha is in the file (decode with libvpx-vp9; the default ffmpeg decoder drops it). 768x1344, frame counts match the source clips. Outline overlap with the source 0.89 to 0.92 (idle-to-idle ceiling is 0.93). No specks. About 10 percent of subject pixels are soft edge. One small enclosed transparent patch (about 100 to 220 px) beside the hair at the ear in every frame, plus legitimate gaps between arm and torso. No grey fringe, no background rectangle. Bria cost $1.50 for 30.04 s.

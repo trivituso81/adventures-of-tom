@@ -34643,6 +34643,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecooke: Home Cook ko1 end frame rescaled to 0.93 (head was 11 px under idle, Neat Freak kneel is 61 px under), no spend"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecookf: ko1 try 3 (seed 42, end frame rescaled to 0.93, never-rise prompt) still rises 40 px (tries 1 and 2 rose 90 and 102 px). Three fails: all tries shown in claude/studio/std-deedee-cook-ko1-all-tries.png. Cook fal total $2.34, OVER $2.00. Bria v3 held ($0.00)."
     }
    ]
   },
@@ -34720,6 +34724,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecookd: 15 clips made, H3 Max 768P try 1, $2.064. Overlap 0.90 to 0.94. Flag: guard frame 3 throws arms wide. Bria v3 held, $0.00. Sheets std-deedee-neat-qa-a.png and -b.png."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecookf: Bria v3 cut-outs for all 15 clips ($1.50, art/raw/clips/cutout/), clean edges, no specks. Neat Freak fal total $3.55, OVER $2.00."
     }
    ]
   },
@@ -34792,6 +34800,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecookd: 15 clips made, H3 Max 768P try 1, $2.064. Overlap 0.94 to 0.96. Flags: guard frame 3 T-pose arms, ko2 sideways slump on frames 1 and 2. Bria v3 held, $0.00. Sheets std-deedee-nurse-qa-a.png and -b.png."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecookf: guard try 2 (seed 42) crosses forearms in front with no T-pose. Nurse fal total $2.12, OVER $2.00. Bria v3 held ($0.00) until Tom's visual QA of guard."
     }
    ]
   },

@@ -50,3 +50,7 @@ Measurements flag, Tom's eye decides. The reel for Tom's eye is the two labeled 
 
 Spend $0.192. cast: both hands now rise and end open, matches cst.png. PASS by eye.
 ko1: prompt now says hips sink straight down with no hop, but frame 3 still stands taller than frame 2 before the kneel. Second miss the same way on Home Cook ko1, so no third try. Sheet: std-deedee-cook-qa-rerun.png.
+
+## ko1 try 3 (2026-12-11, seed 42, end frame koa-ko1fit.png at 0.93, prompt adds "head and torso drop straight downward and never rise")
+Head-top row path (frame 0 is 332, lower is a bigger number): try 1 332, 280, 242, 348; try 2 332, 316, 230, 350; try 3 332, 292, 332, 404. Rise above standing height: 90 px, 102 px, 40 px. Try 3 is much better but still rises 40 px at one-sixth of the way, before the kneel. Outline overlap first 0.959, last 0.957. Per the three-fails rule all three tries are shown in claude/studio/std-deedee-cook-ko1-all-tries.png. No fourth try without Tom's word.
+Note: koa.png was 0.986 of idle height (Neat Freak's kneel is 0.92); koa-ko1fit.png (0.93) is the ko1 end frame only, so ko1's end and ko2's start now differ about 7% in scale.
