@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""pipev2 test of tools/studio/fal_dispatch.py and compile_ledger.py. No network, no fal, $0.00: a folder and two throwaway git clones stand in for main.
+"""pipev2 and pipev2fix1 test of tools/studio/fal_dispatch.py and compile_ledger.py, the matting ladder's `escalate` included. No network, no fal, $0.00:
+a folder and two throwaway git clones stand in for main, and the QA gate's reports are written by the test.
 Run (repo root): python3 -I tools/studio/fal_dispatch_test.py     prints FAILS: [] when all pass"""
 import contextlib, datetime, io, json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -38,25 +39,25 @@ S = FD.DirStore(os.path.join(T, 'main1'))
 BO = batch('bakeoff1', [job('p%d-%s' % (i, 'max' if ep == H3 else 'turbo'), A, e, ep, 'bakeoff') for i, e in enumerate((B_, C, D), 1) for ep in (H3, TURBO)], kind='bakeoff')
 rows, Sm, ref = FD.plan(S, BO)
 check('bake-off: six SEND rows, no refusal', [r['action'] for r in rows] == ['SEND'] * 6 and not ref, ref)
-check('bake-off: the quote is exactly $0.3312 and carries no Stage 2 allowance', Sm['bridges_usd'] == 0.3312 and Sm['stage2_allowance_usd'] == 0 and Sm['ceiling_usd'] == 0.3312, Sm)
+check('bake-off: the quote is exactly $0.3312 and carries no matte allowance (no Stage 1, no Stage 2)', Sm['bridges_usd'] == 0.3312 and Sm['stage1_allowance_usd'] == 0 and Sm['stage2_allowance_usd'] == 0 and Sm['ceiling_usd'] == 0.3312, Sm)
 check('bake-off: the balance needed free is the quote x 1.10 ($0.3643)', Sm['lease_needed_usd'] == 0.3643, Sm)
 
 # ---- reserve, sent, complete, reuse
 B1 = batch('b1', [job('c1', A, B_), job('c2', A, C)])
 rows, Sm, ref = FD.plan(S, B1)
-check('custom batch: 2 bridges $0.1472 plus a Stage 2 allowance of 1 clip (15% rounded up) at its worst length $0.081', Sm['bridges_usd'] == 0.1472 and Sm['stage2_allowance_clips'] == 1 and Sm['stage2_allowance_usd'] == 0.081 and Sm['ceiling_usd'] == 0.2282, Sm)
+check('custom batch: 2 bridges $0.1472 + Stage 1 on both clips $0.004 + Stage 2 on 1 clip (15% rounded up) at its worst length $0.081 = ceiling $0.2322', Sm['bridges_usd'] == 0.1472 and Sm['stage1_allowance_clips'] == 2 and Sm['stage1_allowance_usd'] == 0.004 and Sm['stage2_allowance_clips'] == 1 and Sm['stage2_allowance_usd'] == 0.081 and Sm['ceiling_usd'] == 0.2322, Sm)
 _, code, out = quiet(FD.cmd_reserve, S, B1, 'sess-A', 0.24)
-check('balance gate: $0.24 does not cover ceiling x 1.10 ($0.2510): refused, nothing locked', code == 2 and 'balance gate' in out and not S.ls('art/ledger/jobs'), out)
+check('balance gate: $0.24 does not cover ceiling x 1.10 ($0.2554): refused, nothing locked', code == 2 and 'balance gate' in out and not S.ls('art/ledger/jobs'), out)
 _, code, out = quiet(FD.cmd_reserve, S, B1, 'sess-A', 5.00)
 k1, k2 = B1['jobs'][0]['job_key'], B1['jobs'][1]['job_key']
 J = FD.jload(S, 'art/ledger/jobs/%s.json' % k1)
-check('reserve: both locks IN_FLIGHT and the lease on file', code is None and J['state'] == 'IN_FLIGHT' and J['session_id'] == 'sess-A' and FD.jload(S, 'art/ledger/leases/sess-A.json')['reserved_usd'] == 0.251, out)
+check('reserve: both locks IN_FLIGHT and the lease on file', code is None and J['state'] == 'IN_FLIGHT' and J['session_id'] == 'sess-A' and FD.jload(S, 'art/ledger/leases/sess-A.json')['reserved_usd'] == 0.2554, out)
 rows, _, ref = FD.plan(S, B1, 'sess-B')
 check('another session inside 15 minutes: BLOCKED, batch refused', all(r['action'] == 'BLOCKED' for r in rows) and len(ref) == 2, ref)
 _, code, out = quiet(FD.cmd_reserve, S, B1, 'sess-B', 5.00)
 check('another session cannot reserve the same pairs', code == 2)
 _, code, out = quiet(FD.cmd_reserve, S, batch('b2', [job('x1', B_, C)]), 'sess-B', 0.40)
-check('leases: $0.40 less the other session\'s $0.2510 lease is too little for a new $0.1701 need', code == 2 and 'other sessions' in out, out)
+check('leases: $0.40 less the other session\'s $0.2554 lease is too little for a new $0.1723 need', code == 2 and 'other sessions' in out, out)
 quiet(FD.cmd_sent, S, k1, 'sess-A', 'req-111')
 rows, _, _ = FD.plan(S, B1, 'sess-C', at=FD.now() + datetime.timedelta(minutes=40))
 check('a lock with a fal request id is RECOVERED, never sent again, even after 15 minutes', rows[0]['action'] == 'RECOVER' and rows[0]['request_id'] == 'req-111', rows[0])
@@ -64,6 +65,7 @@ check('a lock older than 15 minutes that never reached fal may be sent by the ne
 out1 = pic('c1.mp4', b'video-1')
 _, code, out = quiet(FD.cmd_complete, S, k1, 'sess-A', 0.0736, out1, 'req-111', 'https://v/1')
 J = FD.jload(S, 'art/ledger/jobs/%s.json' % k1); shards = S.ls('art/ledger/spend')
+check('complete books the spend in the shard only: nothing tells the session to write claude/studio/fal-spend.json (Tom 2026-12-11)', 'spend.py' not in out and 'booked' in out, out)
 check('complete: COMPLETED with the file hash, one run, one shard named <time>_<session>_<move>.jsonl', J['state'] == 'COMPLETED' and J['runs'] == 1 and J['result']['out_sha256'] == FD.sha_file(out1) and len(shards) == 1 and shards[0].endswith('_sess-A_move_one.jsonl'), shards)
 _, code, _ = quiet(FD.cmd_complete, S, k2, 'sess-B', 0.0736, out1)
 check('a session cannot complete a job another session holds', code not in (None, 0))
@@ -89,7 +91,7 @@ check('two jobs with one pair in one batch are refused', any('same picture pair'
 rows, Sm, ref = FD.plan(S2, batch('bq', [job('long', B_, C, s=1.84)]), 's2')
 check('a bridge that is not asked at 0.92 s is refused (quantum) and is over the $0.16 clip cap', any('quantum' in x for x in ref) and any('clip cap' in x for x in ref), ref)
 rows, Sm, ref = FD.plan(S2, batch('bm', [job('m%d' % i, pic('m%d.png' % i, b'm%d' % i), D, move='big_move') for i in range(6)]), 's2')
-check('six bridges on one custom move ($0.4416 + Stage 2 share) are over the $0.45 move cap', any('move cap' in x for x in ref), ref)
+check('six bridges on one custom move ($0.4416 + matte share) are over the $0.45 move cap', any('move cap' in x for x in ref), ref)
 rows, Sm, ref = FD.plan(S2, batch('bs', [job('s%d' % i, pic('s%d.png' % i, b's%d' % i), D, move='std_tom') for i in range(7)], kind='standard'), 's2')
 check('a standard kit has no move cap: 7 Tier 2 bridges $0.5152, allowance 2 clips', not ref and Sm['bridges_usd'] == 0.5152 and Sm['stage2_allowance_clips'] == 2, (ref, Sm))
 
@@ -119,7 +121,7 @@ check('one unsigned 3-Vibe standard kit: blocked, reel ?reel=std_tnb and the thr
 
 # ---- telemetry and the compiler
 rowsf = os.path.join(T, 'tel.jsonl'); row = {'batch_id': 'b1', 'clip_code': 'c1', 'tier': 2, 'duration_s': 0.917, 'cost_usd': 0.0736, 'max_joint_delta_px': 40.1, 'midline_crossover': 0, 'min_hand_face_px': 36.0, 'endpoint_rmse': 7.1,
-                                              'matte_stage_used': 'local', 'verdict': 'PASS', 'fault_layer': '', 'failure_code': '', 'resolution': '768x1344'}
+                                              'matte_stage_used': 'stage0_local', 'verdict': 'PASS', 'fault_layer': '', 'failure_code': '', 'resolution': '768x1344'}
 open(rowsf, 'w').write(json.dumps(row) + '\n' + json.dumps(dict(row, clip_code='c2', verdict='FAIL', fault_layer='bridge', failure_code='face_wipe')) + '\n')
 quiet(FD.cmd_telemetry, S, 'b1', rowsf)
 check('telemetry: art/ledger/telemetry/b1.jsonl holds the 14 fields per clip', sorted(json.loads(S.read('art/ledger/telemetry/b1.jsonl').decode().split('\n')[0]).keys()) == sorted(FD.TELEMETRY_FIELDS))
@@ -133,10 +135,95 @@ o = CL.compile_ledger(os.path.join(T, 'main1'), legacy=leg)
 check('compile: older fal-spend.json rows are added, and a move over $2.00 is an ALERT', o['moves']['move_one']['total_usd'] == 2.0972 and o['moves']['move_one']['alert'])
 json.dump({'rows': [{'move': 'move_one', 'usd': 1.95, 'what': 'older'}, {'move': 'move_one', 'usd': 0.07, 'what': 'c1 job %s' % k1[:12]}]}, open(leg, 'w'))
 o = CL.compile_ledger(os.path.join(T, 'main1'), legacy=leg)
-check('compile: a request logged by the standing rule too (its spend.py row carries the job key) counts once, at the shard figure', o['moves']['move_one']['total_usd'] == 2.0972 and o['legacy_rows_also_in_shards'] == 1, o['moves']['move_one'])
+check('compile: an older fal-spend.json row that carries a shard\'s job key counts once, at the shard figure', o['moves']['move_one']['total_usd'] == 2.0972 and o['legacy_rows_also_in_shards'] == 1, o['moves']['move_one'])
 p = S.ls('art/ledger/spend')[0]; S.commit({p: S.read(p) + b'{"at": "2026-12-12T00:00:00Z", "session_id": "x", "move": "ghost", "endpoint": "e", "job_key": "nope", "usd": 1}\n'}, 't')
 o = CL.compile_ledger(os.path.join(T, 'main1'), legacy=os.path.join(T, 'none.json'))
 check('compile: a spend row for a job that is not in the ledger is a PROBLEM', any('not in the ledger' in x for x in o['problems']), o['problems'])
+
+# ---- the matting ladder (pipev2fix1): Stage 1 the hosted BiRefNet, Stage 2 Bria v3 only after Stage 1 also failed the gate
+S4 = FD.DirStore(os.path.join(T, 'main4')); P1, P2, P3 = pic('l1.png', b'l1'), pic('l2.png', b'l2'), pic('l3.png', b'l3')
+BL = batch('lad', [job('la', P1, P2, move='std_tom'), job('lb', P1, P3, move='std_tom')], kind='standard'); rows, Sm, ref = FD.plan(S4, BL)
+check('ladder: the ceiling of 2 bridges carries Stage 1 for both clips ($0.004) and Stage 2 for one ($0.081): $0.2322; a clip at its worst is $0.1566, under the $0.16 cap',
+      not ref and Sm['ceiling_usd'] == 0.2322 and Sm['stage1_allowance_clips'] == 2 and Sm['stage2_allowance_clips'] == 1 and FD.money(0.0736 + FD.STAGE1_CLIP_USD + FD.stage2_worst(0.92)) == 0.1566, (ref, Sm))
+check('ladder: Stage 1 is fal-ai/birefnet/v2/video at $0.002 a clip, Stage 2 bria/video/background-removal/v3 at $0.05 a second; no Bria RMBG weights anywhere',
+      FD.STAGE1 == 'fal-ai/birefnet/v2/video' and FD.STAGE1_CLIP_USD == 0.002 and FD.quote(FD.STAGE1, '', 1.6) == 0.002 and FD.STAGE2 == 'bria/video/background-removal/v3' and FD.price(FD.STAGE2) == 0.05 and FD.MATTE == {1: FD.STAGE1, 2: FD.STAGE2}
+      and 'rmbg' not in json.dumps(FD.STAGE_INPUT).lower() and FD.STAGE_INPUT[1]['output_mask'] is True and FD.STAGE_INPUT[2]['background_color'] == 'Transparent')
+quiet(FD.cmd_reserve, S4, BL, 'lad-A', 5.0); LS = lambda: FD.jload(S4, 'art/ledger/leases/lad-A.json')
+check('ladder: the lease carries the matte allowance of the quote', LS()['matte_allowance'] == {'stage1': {'clips': 2, 'clip_usd': 0.002}, 'stage2': {'clips': 1, 'clip_usd': 0.081}} and LS()['matte_used'] == {'stage1': [], 'stage2': []}, LS())
+CA, CB = pic('la.mp4', b'raw-clip-a'), pic('lb.mp4', b'raw-clip-b')
+for j, c in zip(BL['jobs'], (CA, CB)): quiet(FD.cmd_sent, S4, j['job_key'], 'lad-A', 'req-' + j['clip_code']); quiet(FD.cmd_complete, S4, j['job_key'], 'lad-A', 0.0736, c)
+def gate(clip, stage, verdict, layer='matte', code='halo', dur=0.917, name=None):
+    p = os.path.join(T, name or ('gate_%s_%s.json' % (os.path.basename(clip), stage))); json.dump({'clip_sha256': FD.sha_file(clip), 'verdict': verdict, 'fault_layer': layer, 'failure_code': code,
+        'telemetry': {'matte_stage_used': stage, 'duration_s': dur, 'verdict': verdict}}, open(p, 'w')); return p
+esc = lambda stage, clip, code, **kw: quiet(FD.cmd_escalate, S4, stage, clip, kw.pop('session', 'lad-A'), kw.pop('batch', 'lad'), code, 'std_tom', **kw)
+g0 = gate(CA, 'stage0_local', 'ESCALATE_BIREFNET_V2'); kA1, kA2 = FD.job_key(FD.sha_file(CA), '', FD.STAGE1), FD.job_key(FD.sha_file(CA), '', FD.STAGE2)
+_, code, out = esc(2, CA, 'la', gate_report=g0)
+check('ladder: Bria v3 straight from a Stage 0 failure is REFUSED (no stage is skipped), nothing locked', code not in (None, 0) and 'No stage is skipped' in str(code) + out and S4.read('art/ledger/jobs/%s.json' % kA2) is None, (code, out))
+_, code, out = esc(2, CA, 'la', gate_report=gate(CA, 'stage1_birefnet_v2', 'ESCALATE_BRIA_V3', name='forged.json'))
+check('ladder: Bria v3 with a Stage 1 report but NO Stage 1 job in the ledger is REFUSED', code == 2 and 'no Stage 1 job for this clip' in out and S4.read('art/ledger/jobs/%s.json' % kA2) is None, out)
+_, code, out = esc(2, CA, 'la')
+check('ladder: Bria v3 without the gate\'s report is REFUSED', code not in (None, 0) and 'always needs --gate-report' in str(code))
+_, code, out = esc(1, CA, 'la')
+check('ladder: Stage 1 with neither a gate report nor an explicit request is REFUSED', code not in (None, 0) and '--requested' in str(code))
+_, code, out = esc(1, CA, 'la', gate_report=gate(CA, 'stage0_local', 'PASS', '', '', name='pass.json'))
+check('ladder: a clip whose Stage 0 cut-out PASSED is not sent to Stage 1 (it is done at $0.00)', code not in (None, 0) and S4.read('art/ledger/jobs/%s.json' % kA1) is None, code)
+_, code, out = esc(1, CA, 'la', gate_report=gate(CA, 'stage0_local', 'FAIL', 'bridge', 'mass+halo', name='bridge.json'))
+check('ladder: a fault of the video itself (bridge) is never sent up the ladder', code not in (None, 0) and 'never sent up the ladder' in str(code), code)
+_, code, out = esc(1, CA, 'la', gate_report=gate(CB, 'stage0_local', 'ESCALATE_BIREFNET_V2', name='other.json'))
+check('ladder: a gate report of another clip is REFUSED', code not in (None, 0) and 'another clip' in str(code))
+(act, key, q), code, out = esc(1, CA, 'la', gate_report=g0); J = FD.jload(S4, 'art/ledger/jobs/%s.json' % kA1)
+check('ladder: a Stage 0 halo failure is cleared for the hosted BiRefNet FIRST: SEND, $0.002, the same job lock as a bridge, the fal input on file',
+      code is None and act == 'SEND' and key == kA1 and q == 0.002 and J['state'] == 'IN_FLIGHT' and J['matte_stage'] == 1 and J['pair']['endpoint_id'] == FD.STAGE1 and J['pair']['start_sha256'] == FD.sha_file(CA)
+      and J['request']['input'] == FD.STAGE_INPUT[1] and J['gate']['why'] == 'halo' and 'fal-ai/birefnet/v2/video' in out and 'bria' not in out.lower(), (code, out))
+check('ladder: the step is counted against the allowance in the lease, and the lease is not shrunk', LS()['matte_used']['stage1'] == [kA1] and LS()['reserved_usd'] == 0.2554 and LS()['ceiling_usd'] == 0.2322, LS())
+_, code, out = esc(1, CA, 'la', gate_report=g0, session='lad-B')
+check('ladder: another session cannot take the same matte step (locked, and it holds no lease for the batch)', code == 2 and 'locked this matte step' in out and 'no active lease' in out, out)
+_, code, out = esc(2, CA, 'la', gate_report=gate(CA, 'stage1_birefnet_v2', 'ESCALATE_BRIA_V3'))
+check('ladder: Bria v3 while Stage 1 is still IN_FLIGHT is REFUSED', code == 2 and 'its Stage 1 job as IN_FLIGHT' in out, out)
+quiet(FD.cmd_sent, S4, kA1, 'lad-A', 'req-bn-a'); _, code, out = quiet(FD.cmd_complete, S4, kA1, 'lad-A', 0.0021, pic('la-mask.mp4', b'mask-a'), 'req-bn-a')
+rowsA = [json.loads(l) for l in S4.read(S4.ls('art/ledger/spend')[0]).decode().strip().split('\n')]
+check('ladder: Stage 1 is booked in the SAME spend shard as the bridges of that session and move, with its endpoint and stage', len(S4.ls('art/ledger/spend')) == 1 and len(rowsA) == 3 and rowsA[-1]['endpoint'] == FD.STAGE1 and rowsA[-1]['matte_stage'] == 1
+      and rowsA[-1]['usd'] == 0.0021 and FD.spent_on(S4, 'std_tom') == 0.1493 and 'WARNING' not in out, (rowsA[-1], out))
+(act, key, q), code, out = esc(1, CA, 'la', gate_report=g0)
+check('ladder: the same clip and stage again is REUSED at $0.00, never sent twice', code is None and act == 'REUSE' and q == 0.0, out)
+g1 = gate(CA, 'stage1_birefnet_v2', 'ESCALATE_BRIA_V3')
+_, code, out = esc(2, CA, 'la', gate_report=gate(CA, 'stage1_birefnet_v2', 'PASS', '', '', name='s1pass.json'))
+check('ladder: a clip whose Stage 1 cut-out PASSED the gate is never sent to Bria v3', code not in (None, 0) and S4.read('art/ledger/jobs/%s.json' % kA2) is None, code)
+_, code, out = esc(2, CA, 'la', gate_report=gate(CA, 'stage1_birefnet_v2', 'ESCALATE_BRIA_V3', dur=3.0, name='long.json'))
+check('ladder: a clip longer than the quote allowed for Bria v3 ($0.15 against $0.081) is REFUSED', code == 2 and 'over the $0.0810 a clip the quote allowed' in out, out)
+(act, key, q), code, out = esc(2, CA, 'la', gate_report=g1); J2 = FD.jload(S4, 'art/ledger/jobs/%s.json' % kA2)
+check('ladder: Bria v3 fires ONLY now, after Stage 1 completed AND the gate failed its cut-out: SEND, 0.917 s x $0.05 = $0.0459',
+      code is None and act == 'SEND' and key == kA2 and q == 0.0459 and J2['matte_stage'] == 2 and J2['pair']['endpoint_id'] == FD.STAGE2 and J2['request']['input'] == FD.STAGE_INPUT[2] and LS()['matte_used']['stage2'] == [kA2], (code, out))
+check('ladder: the Stage 1 job carries the gate\'s verdict that opened Stage 2', FD.jload(S4, 'art/ledger/jobs/%s.json' % kA1)['verdict'] == 'ESCALATE_BRIA_V3 (halo)')
+quiet(FD.cmd_sent, S4, kA2, 'lad-A', 'req-br-a'); quiet(FD.cmd_complete, S4, kA2, 'lad-A', 0.0459, pic('la-matte.webm', b'matte-a'), 'req-br-a')
+kB1, kB2 = FD.job_key(FD.sha_file(CB), '', FD.STAGE1), FD.job_key(FD.sha_file(CB), '', FD.STAGE2)
+(act, key, q), code, out = esc(1, CB, 'lb', requested='Tom 12-12: neural hair edges on this one')
+check('ladder: Stage 1 by explicit request (neural edge refinement asked for by name) is cleared without a gate failure', code is None and act == 'SEND' and key == kB1 and FD.jload(S4, 'art/ledger/jobs/%s.json' % kB1)['gate']['why'].startswith('neural_requested: Tom'), out)
+quiet(FD.cmd_sent, S4, kB1, 'lad-A', 'req-bn-b'); _, code, out = quiet(FD.cmd_complete, S4, kB1, 'lad-A', 0.0075, pic('lb-mask.mp4', b'mask-b'), 'req-bn-b')
+check('ladder: a Stage 1 run that cost over 3 times the $0.002 figure is booked at its real cost and prints a WARNING for Tom', 'WARNING' in out and '$0.0075' in out, out)
+_, code, out = esc(2, CB, 'lb', gate_report=gate(CB, 'stage1_birefnet_v2', 'ESCALATE_BRIA_V3'))
+check('ladder: the Stage 2 allowance of the quote (1 clip) is used up: a second Bria v3 is REFUSED as a new quote for Tom', code == 2 and 'allowance of this quote is used up (1 of 1 clips)' in out and S4.read('art/ledger/jobs/%s.json' % kB2) is None, out)
+rows, Sm, ref = FD.plan(S4, batch('labria', [{'clip_code': 'lb-bria', 'move': 'std_tom', 'endpoint': FD.STAGE2, 'start': CB, 'duration_s': 0.917}], kind='standard'), 'lad-A')
+check('ladder: a Bria v3 job written into a batch is refused too until the Stage 1 job of that clip carries the gate\'s ESCALATE_BRIA_V3', any('ALSO failed the QA gate' in x for x in ref), ref)
+quiet(FD.cmd_verdict, S4, kB1, 'ESCALATE_BRIA_V3 (webbing)')
+rows, Sm, ref = FD.plan(S4, batch('labria2', [{'clip_code': 'lb-bria', 'move': 'std_tom', 'endpoint': FD.STAGE2, 'start': CB, 'duration_s': 0.917}], kind='standard'), 'lad-A')
+check('ladder: with that verdict on file the Bria v3 job can be quoted for Tom ($0.0459, no allowance on a matte job)', not ref and rows[0]['action'] == 'SEND' and Sm['ceiling_usd'] == 0.0459 and Sm['stage1_allowance_clips'] == 0, (ref, Sm))
+_, code, out = quiet(FD.cmd_reserve, S4, BL, 'lad-A', 5.0)
+check('ladder: reserving the finished batch again changes nothing: the lease keeps its allowance and what was used', LS()['matte_used'] == {'stage1': sorted([kA1, kB1]), 'stage2': [kA2]} and LS()['reserved_usd'] == 0.2554, LS())
+o = CL.compile_ledger(os.path.join(T, 'main4'), legacy=os.path.join(T, 'none.json'))
+check('ladder: the compiled ledger is consistent: 5 jobs COMPLETED, $0.2027 in 5 shard rows on the move', o['jobs']['by_state'] == {'COMPLETED': 5} and o['shards_total_usd'] == 0.2027 and o['spend_rows'] == 5 and not o['problems'], (o['jobs'], o['shards_total_usd'], o['problems']))
+trow = dict(row, batch_id='lad', clip_code='la', matte_stage_used='stage2_bria_v3'); open(rowsf, 'w').write(json.dumps(trow) + '\n' + json.dumps(dict(trow, clip_code='lb', matte_stage_used='stage1_birefnet_v2')) + '\n'); quiet(FD.cmd_telemetry, S4, 'lad', rowsf)
+o = CL.compile_ledger(os.path.join(T, 'main4'), legacy=os.path.join(T, 'none.json'))
+check('ladder: telemetry counts the stage each clip ended on (1 on Stage 1, 1 on Stage 2) and 1 of 2 on Bria v3 is inside the allowance', o['telemetry']['stage1_clips'] == 1 and o['telemetry']['stage2_clips'] == 1 and not o['problems'], (o['telemetry'], o['problems']))
+S5 = FD.DirStore(os.path.join(T, 'main5')); os.makedirs(os.path.join(T, 'main5', 'art/ledger/jobs'))
+JX = dict(J2, job_key=FD.job_key('feed', '', FD.STAGE2), state='COMPLETED', pair=dict(J2['pair'], start_sha256='feed')); open(os.path.join(T, 'main5', 'art/ledger/jobs', JX['job_key'] + '.json'), 'w').write(json.dumps(JX))
+o = CL.compile_ledger(os.path.join(T, 'main5'), legacy=os.path.join(T, 'none.json'))
+check('ladder: a Bria v3 job in the ledger with no completed Stage 1 job of its clip is a PROBLEM (the ladder was skipped)', any('the ladder was skipped' in x for x in o['problems']), o['problems'])
+quiet(FD.cmd_release, S4, 'lad-A'); _, code, out = esc(1, pic('lc.mp4', b'raw-clip-c'), 'lc', requested='x')
+check('ladder: after the lease is released a matte step is REFUSED (it is paid only inside a reserved, approved quote)', code == 2 and 'no active lease' in out, out)
+S6 = FD.DirStore(os.path.join(T, 'main6')); quiet(FD.cmd_reserve, S6, BO, 'bo-A', 5.0)
+_, code, out = quiet(FD.cmd_escalate, S6, 1, CA, 'bo-A', 'bakeoff1', 'p1-max', 'bakeoff', g0)
+check('ladder: the bake-off quote has no matte allowance, so a matte step in it is REFUSED and reported, never sent ($0.3312 stays the ceiling)', code == 2 and 'used up (0 of 0 clips)' in out and FD.jload(S6, 'art/ledger/leases/bo-A.json')['ceiling_usd'] == 0.3312, out)
 
 # ---- the real thing: two clones of one git remote race for one lock; the working tree is never touched
 def sh(*a, cwd=None): return subprocess.run(a, cwd=cwd, capture_output=True, text=True)
