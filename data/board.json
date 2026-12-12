@@ -38438,7 +38438,7 @@
    "id": "c-deedeekf7",
    "tag": "deedeekf7",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-1",
@@ -38468,9 +38468,14 @@
     {
      "d": "2026-12-11",
      "t": "deedeekf7: 11 mattes $0.3168 (cap $0.56), 23 clips baked, ccm bump and wbt dip as free canvas, four move files wired, rn4_test and lps_test pass, smoke clean but for the stamp. Totals asw $0.3083, ccm $0.2875, wbt $0.2833, tmb $0.3945, all $1.2736."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as deedeekf7: Deedee's Alcohol-Swab Wipe, Cherry-Cup Liquid Medicine, Warm-Blanket Triage Ward and To the Moon & Back matted, baked and wired, live in BATTLE LAB ) SOLO ) REEL"
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-11"
   },
   {
    "id": "c-lghhug2",
@@ -43171,8 +43176,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "910bf3c932aeb3110f58d1de5a7fc814761d7884",
- "synced_at": "2026-12-12T05:16:49+00:00",
+ "synced": "9fa1d428072496e8e161e9ea244f931d4950373e",
+ "synced_at": "2026-12-12T05:23:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
