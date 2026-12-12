@@ -35987,7 +35987,7 @@
   {
    "id": "t-bas2-bria-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -36010,15 +36010,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by bas2kf3: Bria quote, nothing paid."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat: GO (Tom 12-11 18:20)."
     }
-   ]
+   ],
+   "answer": "GO: spend up to $0.21 on the Bria mattes and stills (Recommended)",
+   "note": "Tom (12-11 18:20): GO on t-bas2-bria-go and c-bas2kf4: up to $0.21 ($0.192 quoted) on Bria matting only, 1 pass each, zero retries (3 video mattes v3, 3 stills). Then log spend, bake, wire turn 2 on main (reverse bridge 0, bridges 1-3, holds, BOOOOO! storybook lettering beside the monster 2.0-3.2 s with no rings, bst-prop path fix), full test, real-fight recording at 951x648, separate critic check; return the clip and critic report.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-bas2kf4",
    "tag": "bas2kf4",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -36026,7 +36032,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "After Tom's GO on t-bas2-bria-go: matte each clip and still once, check edges, bake, wire turn 2.",
+   "next": "Running Bria mattes once each after Tom's GO (cap $0.21), then bake and wire turn 2.",
    "chat": {
     "url": "",
     "opening": ""
@@ -36035,6 +36041,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by bas2kf3."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 18:20): GO on t-bas2-bria-go and c-bas2kf4: up to $0.21 ($0.192 quoted) on Bria matting only, 1 pass each, zero retries (3 video mattes v3, 3 stills). Then log spend, bake, wire turn 2 on main (reverse bridge 0, bridges 1-3, holds, BOOOOO! storybook lettering beside the monster 2.0-3.2 s with no rings, bst-prop path fix), full test, real-fight recording at 951x648, separate critic check; return the clip and critic report."
     }
    ],
    "prompt": {
