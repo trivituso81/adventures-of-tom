@@ -10458,16 +10458,16 @@
    "id": "c-nt-movebench-build-test",
    "tag": "ntfix-movebench-build-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "fix": true,
    "fix_of": "night:movebench_build_test",
    "theme": "Tools",
    "title": "Fix the night test movebench_build_test",
    "next": "The night test run found that movebench_build_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukHHF8DiuDw7XzSozpv",
+    "url": "",
     "opening": "not started"
    },
    "history": [
@@ -10494,6 +10494,10 @@
     {
      "d": "2026-12-11",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
    "prompt": {
@@ -10506,8 +10510,7 @@
     "text": "Read CLAUDE.md and the card c-nt-movebench-build-test in data/board.json with its history. Your first push is the commit board: start c-nt-movebench-build-test.\n\nThe night test run (tools/night/tests.json) found that the test movebench_build_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/movebench/build_test.py\n\nLast lines of its output:\nble: not needed, there is only one part.']]\nFAIL B1 phone: steps 2 to 4 are locked and say what they will do  [['1 Plan', True, False, ''], ['2 Pictures', True, False, 'Pictures: go to the pictures this move needs'], ['3 Videos', True, False, 'Videos: go to the video of each part'], ['4 Assemble Not needed', False, True, 'Assemble: not needed, there is only one part.']]\nPASS B1 phone: no page text sideways\nFAIL B2 phone: a first draft says Not approved yet  \nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/build_test.py\", line 131, in (module)\n    ln = txt(pg, '#bldlen')\n         ^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/build_test.py\", line 93, in txt\n    def txt(pg, sel): return pg.inner_text(sel)\n                             ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18720, in inner_text\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1357, in inner_text\n    return await self._main_frame.inner_text(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 903, in inner_text\n    await self._channel.innerText(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#bldlen\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-movebench-build-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "thread": "tool-night",
-   "started_at": "2026-12-12T07:51:15+00:00"
+   "thread": "tool-night"
   },
   {
    "id": "c-nt-movebench-timing-test",
@@ -22714,7 +22717,8 @@
     "url": "none in context (chat link not available)",
     "opening": "unknown"
    },
-   "after": "t-rn4-bridges-go"
+   "after": "t-rn4-bridges-go",
+   "quiet": true
   },
   {
    "id": "c-tnbbrief1",
@@ -39653,6 +39657,10 @@
     {
      "d": "2026-12-12",
      "t": "Part animpace1b shipped: engine/b3-fxkit.js, one painted effects kit (aura, trail, light, cam, shockwave, emitter, hitstop; presets T1-tap to T5-limit at 2, 3, 4, 4, 6 layers). The eight-square burst, the code ball, the white blink, the flat flash, and the code glows, rings, poof, ribbon, heart and sprinkle bars now draw painted cells; pixel words are storybook lettering except the Gamer Geek retro steps (retro: true). 13 moves raised to their payoff layer minimum and looked at in real fights (16 under it before, 3 now: Ice Cream Fling, Lamby Group Hug, Mega Whoopee, bespoke shows left alone). Found: ten night tests already fail on main from earlier cards (fx_test, golden_test, timing_test, stage_test, assembly_test, zoneone_test, gsp_test, capbanner_test, realfight_test, spec_test); same failures before and after this build."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Part shipped as animpace1b: every battle effect is now drawn from the painted sheets by one shared kit, with a preset per tier; the square burst, the code ball, the white blink and the flat flash are gone. Part 2 of 5 of the battle pacing card, $0.00"
     }
    ],
    "after": "nothing for Tom: end",
@@ -44313,8 +44321,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "b47edc8e347565a38767c88a5223fd3647b86e86",
- "synced_at": "2026-12-12T08:07:07+00:00",
+ "synced": "a9c940e66aa3484f9d996d9553784d6af040c129",
+ "synced_at": "2026-12-12T08:23:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
