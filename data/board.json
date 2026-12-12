@@ -40409,7 +40409,7 @@
    "created": "2026-12-12",
    "changed": "2026-12-12",
    "blocks": [],
-   "next": "In progress: the post-watch routing goes into the dispatcher, the brief, prompts.json and the wiring template, with bridge prompts for the hit, ko2 and the level up, and the new ceilings. $0.00.",
+   "next": "Shipped as route3lock1: Tom's post-watch routing is in the dispatcher, the brief, prompts.json and the wiring template. Tier 0: guard_out, runstop, dodge. Tier 1 Turbo: guard, guardidle, hit, victory, levelup (not for Tom), give, cast, tired. Tier 2 H3 Max: ko1, ko2, runstart, runab, runba, idle. One Vibe is 14 bridges, ceiling $1.0070; a 3-Vibe kit is 42 bridges, ceiling $2.8590 (Tom's kit, with no level up: 39 bridges, $2.6616).",
    "prompt": {
     "what": "Locks the routing Tom gave after his Tier 0 watch in the dispatcher, the brief and the prompts. Spends nothing.",
     "before": [
@@ -40431,6 +40431,10 @@
     {
      "d": "2026-12-12",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:55)."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as route3lock1: 262 of 262 studio checks. New bridge prompts for hit, ko2 and levelup, from the v1.0 wording that made the clips in the game; no clip has been made with their v2.0 form yet. No dispatcher constant was raised."
     }
    ],
    "after": "nothing for Tom: c-tnbkf1"

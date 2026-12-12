@@ -1,5 +1,5 @@
 {
- "about": "Standard states of ONE Vibe (pipev2, brief v2.0; tiers as Tom locked them on 2026-12-11 22:46). Replace <owner> and <vibe>; a 3-Vibe kit is this template stamped three times into B3C_VIBE_STATE (data/b3-clips.js). Tier 0 states have no video of their own.",
+ "about": "Standard states of ONE Vibe (pipev2, brief v2.0; tiers as Tom locked them on 2026-12-12 00:55 after his watch). Replace <owner> and <vibe>; a 3-Vibe kit is this template stamped three times into B3C_VIBE_STATE (data/b3-clips.js). The dodge is Tier 0 (one picture); lowering the guard and stopping a run are clips played backward.",
  "clip_id": "<owner>_<vibe>_std_<state>",
  "bake": {
   "tool": "tools/clip-bake/bake_clip.py",
@@ -46,41 +46,33 @@
   },
   {
    "state": "hit",
-   "tier": 0,
-   "stills": [
-    "idle",
+   "tier": 1,
+   "from": [
     "hit"
    ],
-   "in_s": 0.12,
-   "hold_s": 0.35,
-   "out_s": 0.45
+   "kind": "state",
+   "speed": 1.0
   },
   {
    "state": "dodge",
    "tier": 0,
-   "stills": [
-    "idle",
-    "ddg"
-   ],
-   "slide": "b3Slide",
-   "total_s": 0.92
+   "still": "ddg",
+   "cut": "hard, in and out in one frame, no cross-fade",
+   "lunge_px": 26,
+   "out_s": 0.12,
+   "hold_s": 0.35,
+   "back_s": 0.45
   },
   {
    "state": "ko",
    "tier": 2,
    "from": [
-    "ko1"
+    "ko1",
+    "ko2"
    ],
    "kind": "state",
    "speed": 0.66,
-   "then": {
-    "tier": 0,
-    "stills": [
-     "koa",
-     "kob"
-    ],
-    "fade_s": 0.25
-   }
+   "join": "after the bake run python3 -I tools/studio/ko_join.py <owner>_<vibe>_std_ko and add its row to B3C_KO_JOIN (data/b3-clips.js): the game skips the pictures held where ko1 meets ko2"
   },
   {
    "state": "victory",
@@ -93,9 +85,15 @@
   },
   {
    "state": "levelup",
-   "tier": 0,
-   "reuse": "victory",
-   "accent_still": "lvl"
+   "tier": 1,
+   "from": [
+    "levelup"
+   ],
+   "kind": "state",
+   "speed": 0.55,
+   "skip_for": [
+    "tom"
+   ]
   },
   {
    "state": "run",
@@ -107,7 +105,12 @@
    "kind": "loop",
    "wrap": true,
    "speed": 1.0,
-   "start": "runstart"
+   "start": "runstart",
+   "stop": {
+    "tier": 0,
+    "reverse_of": "runstart",
+    "wired": false
+   }
   },
   {
    "state": "give",
@@ -140,16 +143,13 @@
   }
  ],
  "tier0": {
-  "built": "tier0std1 (2026-12-11): engine/b3-tier0.js plays hit, dodge, ko2, guard_out and levelup; the timings in the states above are B3T0 there",
-  "bake": "python3 -I tools/studio/bake_tier0.py <owner> <owner>_<vibe>_std_t0 --idle <grey idle anchor.png> --keys <folder with hit.png ddg.png kob.png lvl.png>",
+  "built": "tier0std1 (2026-12-11), narrowed by tier0fix1 (2026-12-12, Tom after his watch): engine/b3-tier0.js plays the dodge and guard_out; the dodge timings above are B3T0 there. runstop is runstart backward and plays nowhere until a kit wires its runstart",
+  "bake": "python3 -I tools/studio/bake_tier0.py <owner> <owner>_<vibe>_std_t0 --idle <grey idle anchor.png> --keys <folder with ddg.png>",
   "pictures": [
    "stand",
-   "hit",
-   "ddg",
-   "kob",
-   "lvl"
+   "ddg"
   ],
-  "row": "B3C_TIER0['<vibe id>']={clip:'<owner>_<vibe>_std_t0'} in data/b3-clips.js (add review:true to keep a kit's older videos in story fights until Tom says swap; ko1:<picture> only when the knock-out clip also holds an older ko2 video)",
+  "row": "B3C_TIER0['<vibe id>']={clip:'<owner>_<vibe>_std_t0'} in data/b3-clips.js (add review:true to keep a kit's dodge video and its own guard lowering in story fights until Tom says swap)",
   "test": "python3 -I tools/tier0_test.py"
  }
 }

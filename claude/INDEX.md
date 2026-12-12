@@ -954,10 +954,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-prompts/key-vic.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-11 |
 | studio/std-prompts/vid-cast.txt | Locked camera, flat grey background. The person steps into a wide stance, leans in and thrusts both arms strai | 2026-12-11 |
 | studio/std-prompts/vid-give.txt | Locked camera, flat grey background. The person leans forward a little and reaches out the arm nearer the view | 2026-12-11 |
-| studio/std-prompts/vid-guard.txt | Locked camera, flat grey background. Elbows stay tucked low at rib level as both forearms fold horizontally st | 2026-12-11 |
+| studio/std-prompts/vid-guard.txt | Locked camera, flat grey background. Elbows stay tucked low at rib level as both forearms fold horizontally st | 2026-12-12 |
 | studio/std-prompts/vid-guardidle.txt | Locked camera, flat grey background. The person holds the guard, forearms crossed in front of the chest, and t | 2026-12-11 |
+| studio/std-prompts/vid-hit.txt | Locked camera, flat grey background. The upper body snaps back in one quick jolt: the shoulders hunch, the hea |  |
 | studio/std-prompts/vid-idle.txt | Locked camera, flat grey background. The person stands relaxed, arms hanging, and takes one slow, deep breath: | 2026-12-11 |
 | studio/std-prompts/vid-ko1.txt | Locked camera, flat grey background. The knees fold and the person sinks straight down on the spot onto both k | 2026-12-11 |
+| studio/std-prompts/vid-ko2.txt | Locked camera, flat grey background. From kneeling, the person sits down onto the ground, the legs sliding out |  |
+| studio/std-prompts/vid-levelup.txt | Locked camera, flat grey background. The person throws both arms straight up above the head with the fists clo |  |
 | studio/std-prompts/vid-runab.txt | Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front l | 2026-12-11 |
 | studio/std-prompts/vid-runba.txt | Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front l | 2026-12-11 |
 | studio/std-prompts/vid-runstart.txt | Locked camera, flat grey background. The person leans forward and breaks into a run on the spot: the leg neare | 2026-12-11 |
@@ -1801,7 +1804,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-graceperformer-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/std-graceperformer-prep.json | { | 2026-12-11 |
 | studio/std-gracesq-clips.json | { | 2026-12-11 |
-| studio/std-prompts/prompts.json | { | 2026-12-11 |
+| studio/std-prompts/prompts.json | { | 2026-12-12 |
 | studio/std-prompts/wiring-template.json | { | 2026-12-11 |
 | studio/std-rose-clips-review.md | Rose standard clips: first pass (stdanim2b, 2026-12-11) | 2026-12-11 |
 | studio/std-rose-clips.json | { | 2026-12-11 |

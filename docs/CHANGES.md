@@ -1,3 +1,40 @@
+## route3lock1 (2026-12-12): the routing Tom gave after his Tier 0 watch is locked in the dispatcher, the brief and the prompts: the hit and the level up are Turbo bridges, ko2 is an H3 Max bridge, Tier 0 is the dodge and two clips played backward. A Vibe's ceiling is $1.0070, a kit's $2.8590. $0.00, no fal call
+
+Card c-route3lock1. Tom (12-12 00:55): "Lock the final post-watch 3-tier routing everywhere: Tier 0 ($0.00): guard_out (reversed guard), runstop (reversed runstart), ddg (crisp 1-frame cut still + lateral lunge, zero alpha crossfade). Tier 1 Turbo ($0.04/s h3-max-turbo 768P, 0.92s): guard, guardidle, hit, vic, lvl (levelup, skipped for Tom), giv, cst, trd, plus default first pass for 0.92s upper-body/prop custom bridges. Tier 2 H3 Max ($0.08/s h3-max 768P, 0.92s): ko1, ko2, runstart, runab, runba, idle, plus single-shot fallback for a failed custom bridge (separate quote + GO)."
+
+| Tier | Before (12-11 22:46) | Now |
+|---|---|---|
+| 0, $0.00 | hit, dodge, ko2, guard_out, levelup | guard_out, runstop, dodge |
+| 1, Turbo, $0.0368 a bridge | guard, guardidle, victory, give, cast, tired | the same and hit, levelup (not for Tom) |
+| 2, H3 Max, $0.0736 a bridge | idle, ko1, runstart, runab, runba | the same and ko2 |
+
+**The ceilings, from `tools/studio/fal_dispatch.py` (its plan of a batch written with no endpoints):**
+
+| | Bridges | Stage 1 allowance | Stage 2 allowance | Ceiling | Balance that must be free | Was |
+|---|---|---|---|---|---|---|
+| One Vibe | 14, $0.7360 | $0.0280 | 3 clips, $0.2430 | **$1.0070** | $1.1077 | $0.7728 |
+| 3-Vibe kit | 42, $2.2080 | $0.0840 | 7 clips, $0.5670 | **$2.8590** | $3.1449 | $2.2374 |
+| One Vibe of Tom (no level up) | 13, $0.6992 | $0.0260 | 2 clips, $0.1620 | $0.8872 | $0.9759 | |
+| Tom's 3-Vibe kit | 39, $2.0976 | $0.0780 | 6 clips, $0.4860 | $2.6616 | $2.9278 | |
+
+**The dispatcher.** `TIER0_STATES` is guard_out, runstop, dodge, each refused in a batch with its reason (`TIER0_WHY`); the separate runstop table of guardfix1 is folded into it. `STD_TIER` has hit and levelup on Tier 1 and ko2 on Tier 2. A level up whose clip code starts `tom_` is refused (`NO_LEVELUP`; Tom: "skipped for Tom", his own level-up video stays). No constant was raised: the caps, `MAX_SAME_PAIR_RUNS = 1`, the lease and the WIP cap are as they were.
+
+**Three new bridge prompts**, each the v1.0 motion that made the clips now in the game (commit 0368478), cut to the v2.0 form (camera opening, 40 words or fewer, positive geometry, no left or right). Files `vid-hit.txt` (37 words), `vid-ko2.txt` (34), `vid-levelup.txt` (34), the same text in `prompts.json` and the brief:
+
+```
+Locked camera, flat grey background. The upper body snaps back in one quick jolt: the shoulders hunch, the head ducks, the eyes squeeze shut and both hands come up in front of the chest. Shoes stay planted.
+Locked camera, flat grey background. From kneeling, the person sits down onto the ground, the legs sliding out in front, and leans back onto both hands, the head tipping to one side, eyes shut.
+Locked camera, flat grey background. The person throws both arms straight up above the head with the fists closed and cheers, mouth wide open, chest lifting. One throw of the arms. Shoes stay planted.
+```
+
+Kept: every motion word of the three v1.0 prompts. Cut: "Length", "silent", "The motion ends on the last picture, held still" (the last picture is locked by the request). No clip has been made with the v2.0 form of these three. In the game: hit at 1x (0.92 s), ko2 at 0.66x (1.4 s, baked after ko1 as one knock-out clip, then `ko_join.py`), levelup at 0.55x (1.67 s).
+
+**The brief, `prompts.json`, the wiring template.** The routing section quotes his words of 12-12 and keeps the 12-11 verdict as what it replaced; the 15-state table, the price table, the Tier 0 section (his narrowing, the dodge as one picture, the knock-out join), the kit steps, the watch groups (hit, ko2 and levelup are looked at first) and the batch size (42 bridges) are updated. The wiring template's knock-out is ko1 then ko2 with the join step, its level up is a video that skips Tom, its Tier 0 clip holds two pictures.
+
+**Calls made where his words leave room:** "skipped for Tom" is enforced by the clip code's owner; a whole-body custom bridge takes the same Turbo-first path as an upper-body one; runstop stays a line with nothing to play, since no kit has its runstart wired.
+
+Tests: `fal_dispatch_test.py` 107 of 107, `std_prompts_test.py` 35 of 35, `preexec_gate_test.py` 84 of 84, `local_matte_test.py` 36 of 36 (262 of 262). The full game test was not run for this push: it changes no file the game loads (the game side shipped as tier0fix1, with the full test).
+
 ## tier0fix1 (2026-12-12): after Tom's watch, Tier 0 keeps only the dodge and the guard lowering; the dodge is one crisp picture with hard cuts (no cross-fade, no ghosts); the hit, the knock-out and the level up are video again; a knock-out no longer freezes between the kneel and the floor. $0.00, no fal call
 
 Card c-tier0fix1, Tom's findings on t-tier0-watch (12-12 00:55): "Remove hit, ko2, and lvl (levelup) from Tier 0 playback so they always play real bridged video animations. Keep ONLY guard_out (reversed guard), runstop (reversed runstart), and ddg (dodge) in Tier 0."

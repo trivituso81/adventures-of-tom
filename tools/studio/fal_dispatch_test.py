@@ -98,36 +98,46 @@ rows, Sm, ref = FD.plan(S2, batch('bm', [job('m%d' % i, pic('m%d.png' % i, b'm%d
 check('six Tier 1 bridges on one custom move ($0.2208 + $0.012 + $0.081 matte share = $0.3138) are under the $0.45 move cap', not ref and Sm['ceiling_usd'] == 0.3138, (ref, Sm))
 rows, Sm, ref = FD.plan(S2, batch('bm2', [job('n%d' % i, pic('n%d.png' % i, b'n%d' % i), D, move='huge_move') for i in range(12)]), 's2')
 check('twelve bridges on one custom move ($0.4416 + matte share) are over the $0.45 move cap', any('move cap' in x for x in ref), ref)
-STD11 = ['idle', 'guard', 'guardidle', 'ko1', 'victory', 'runstart', 'runab', 'runba', 'give', 'cast', 'tired']
-def vibe(v, ep=None): return [job('tnb_%s_std_%s' % (v, st), pic('%s_%s_a.png' % (v, st), ('%s-%s-a' % (v, st)).encode()), pic('%s_%s_b.png' % (v, st), ('%s-%s-b' % (v, st)).encode()), ep, move='std_tnb') for st in STD11]
+STD14 = ['idle', 'guard', 'guardidle', 'hit', 'ko1', 'ko2', 'victory', 'levelup', 'runstart', 'runab', 'runba', 'give', 'cast', 'tired']     # one Vibe after Tom's watch (12-12 00:55): 8 on Turbo, 6 on H3 Max
+# what the dispatcher quotes for them (Stage 1 allowance, Stage 2 clips, Stage 2 allowance, ceiling, balance needed), pinned so a change of routing or price shows here
+S2V = 3; VIBE1 = (0.028, 3, 0.243, 1.007, 1.1077); KIT3 = (0.084, 7, 0.567, 2.859, 3.1449); TOMV = 0.8872
+def vibe(v, ep=None): return [job('tnb_%s_std_%s' % (v, st), pic('%s_%s_a.png' % (v, st), ('%s-%s-a' % (v, st)).encode()), pic('%s_%s_b.png' % (v, st), ('%s-%s-b' % (v, st)).encode()), ep, move='std_tnb') for st in STD14]
 rows, Sm, ref = FD.plan(S2, batch('bs', vibe('ceramicist'), kind='standard'), 's2')
-check('a standard kit has no move cap: one Vibe is 11 bridges, $0.5888, Stage 2 allowance 2 clips', not ref and len(rows) == 11 and Sm['bridges_usd'] == 0.5888 and Sm['stage2_allowance_clips'] == 2, (ref, Sm))
+check('a standard kit has no move cap: one Vibe is 14 bridges, $0.7360, Stage 2 allowance %d clips' % Sm['stage2_allowance_clips'], not ref and len(rows) == 14 and Sm['bridges_usd'] == 0.7360 and Sm['stage2_allowance_clips'] == S2V, (ref, Sm))
 
-# ---- Tom's tier routing (tier1turbo1, 2026-12-11 22:46: "Lock t-pipev2-turbo-verdict = YES")
-check('routing: Tier 0 is hit, dodge, ko2, guard_out and levelup; Tier 1 is Turbo at $0.04 a second, Tier 2 is H3 Max at $0.08',
-      FD.TIER0_STATES == ('hit', 'dodge', 'ko2', 'guard_out', 'levelup') and FD.TIER_ENDPOINT == {1: TURBO, 2: H3} and FD.price(TURBO, '768P') == 0.04 and FD.price(H3, '768P') == 0.08)
-check('routing: Tier 1 is the standard guard, guardidle, victory, give, cast, tired; Tier 2 is ko1, runstart, runab, runba and idle; runstop is on neither (Tom 12-12 00:35: $0.00, runstart played backward)',
-      sorted(k for k, v in FD.STD_TIER.items() if v == 1) == ['cast', 'give', 'guard', 'guardidle', 'tired', 'victory'] and sorted(k for k, v in FD.STD_TIER.items() if v == 2) == ['idle', 'ko1', 'runab', 'runba', 'runstart'] and FD.FREE_REVERSED == {'runstop': 'runstart'})
+# ---- Tom's tier routing (tier1turbo1, 2026-12-11 22:46; route3lock1, 2026-12-12 00:55 after his watch: "Lock the final post-watch 3-tier routing everywhere")
+check('routing: Tier 0 is guard_out, runstop and dodge, each with its reason; Tier 1 is Turbo at $0.04 a second, Tier 2 is H3 Max at $0.08',
+      FD.TIER0_STATES == ('guard_out', 'runstop', 'dodge') and set(FD.TIER0_WHY) == set(FD.TIER0_STATES) and FD.TIER_ENDPOINT == {1: TURBO, 2: H3} and FD.price(TURBO, '768P') == 0.04 and FD.price(H3, '768P') == 0.08)
+check('routing: Tier 1 is the standard guard, guardidle, hit, victory, levelup, give, cast, tired; Tier 2 is ko1, ko2, runstart, runab, runba and idle',
+      sorted(k for k, v in FD.STD_TIER.items() if v == 1) == ['cast', 'give', 'guard', 'guardidle', 'hit', 'levelup', 'tired', 'victory'] and sorted(k for k, v in FD.STD_TIER.items() if v == 2) == ['idle', 'ko1', 'ko2', 'runab', 'runba', 'runstart']
+      and not set(FD.TIER0_STATES) & set(FD.STD_TIER))
 S7 = FD.DirStore(os.path.join(T, 'main7')); V1 = batch('tnb1', vibe('ceramicist'), kind='standard'); rows, Sm, ref = FD.plan(S7, V1)
 ep = {r['clip_code'].split('_')[-1]: (r['tier'], r['endpoint'], r['quote_usd']) for r in rows}
-check('routing: a Vibe written with no endpoint is routed by the dispatcher: 6 on Turbo at $0.0368, 5 on H3 Max at $0.0736', not ref and all(ep[s] == (1, TURBO, 0.0368) for s in ('guard', 'guardidle', 'victory', 'give', 'cast', 'tired'))
-      and all(ep[s] == (2, H3, 0.0736) for s in ('idle', 'ko1', 'runstart', 'runab', 'runba')), (ref, ep))
-check('routing: one Vibe is bridges $0.5888 + Stage 1 $0.022 + Stage 2 $0.162 = ceiling $0.7728, balance needed $0.8501', Sm['bridges_usd'] == 0.5888 and Sm['stage1_allowance_usd'] == 0.022 and Sm['stage2_allowance_usd'] == 0.162 and Sm['ceiling_usd'] == 0.7728 and Sm['lease_needed_usd'] == 0.8501, Sm)
+check('routing: a Vibe written with no endpoint is routed by the dispatcher: 8 on Turbo at $0.0368, 6 on H3 Max at $0.0736', not ref and all(ep[s] == (1, TURBO, 0.0368) for s in ('guard', 'guardidle', 'hit', 'victory', 'levelup', 'give', 'cast', 'tired'))
+      and all(ep[s] == (2, H3, 0.0736) for s in ('idle', 'ko1', 'ko2', 'runstart', 'runab', 'runba')), (ref, ep))
+check('routing: one Vibe is 14 bridges $0.7360 + Stage 1 $%.4f + Stage 2 on %d clips $%.4f = ceiling $%.4f, balance needed $%.4f' % (Sm['stage1_allowance_usd'], Sm['stage2_allowance_clips'], Sm['stage2_allowance_usd'], Sm['ceiling_usd'], Sm['lease_needed_usd']),
+      Sm['bridges_usd'] == 0.7360 and (Sm['stage1_allowance_usd'], Sm['stage2_allowance_clips'], Sm['stage2_allowance_usd'], Sm['ceiling_usd'], Sm['lease_needed_usd']) == VIBE1, Sm)
 rows, Sm, ref = FD.plan(S7, batch('tnb3', vibe('ceramicist') + vibe('longboarder') + vibe('pizza'), kind='standard'))
-check('routing: a 3-Vibe kit is 33 bridges $1.7664 + Stage 1 $0.066 + Stage 2 on 5 clips $0.405 = ceiling $2.2374, balance needed $2.4611', not ref and len(rows) == 33 and Sm['bridges_usd'] == 1.7664 and Sm['stage1_allowance_usd'] == 0.066
-      and Sm['stage2_allowance_clips'] == 5 and Sm['stage2_allowance_usd'] == 0.405 and Sm['ceiling_usd'] == 2.2374 and Sm['lease_needed_usd'] == 2.4611, Sm)
+check('routing: a 3-Vibe kit is 42 bridges $2.2080 + Stage 1 $%.4f + Stage 2 on %d clips $%.4f = ceiling $%.4f, balance needed $%.4f' % (Sm['stage1_allowance_usd'], Sm['stage2_allowance_clips'], Sm['stage2_allowance_usd'], Sm['ceiling_usd'], Sm['lease_needed_usd']),
+      not ref and len(rows) == 42 and Sm['bridges_usd'] == 2.2080 and (Sm['stage1_allowance_usd'], Sm['stage2_allowance_clips'], Sm['stage2_allowance_usd'], Sm['ceiling_usd'], Sm['lease_needed_usd']) == KIT3, Sm)
+tomv = [j for j in [job('tom_ff_std_%s' % st, pic('tf_%s_a.png' % st, ('tf-%s-a' % st).encode()), pic('tf_%s_b.png' % st, ('tf-%s-b' % st).encode()), None, move='std_tom') for st in STD14] if not j['clip_code'].endswith('_levelup')]
+rows, Sm, ref = FD.plan(S7, batch('tomv', tomv, kind='standard'))
+check('routing: a Vibe of Tom has no level up: 13 bridges $0.6992, ceiling $%.4f' % Sm['ceiling_usd'], not ref and len(rows) == 13 and Sm['bridges_usd'] == 0.6992 and Sm['ceiling_usd'] == TOMV, Sm)
+_, code, _ = quiet(batch, 'tomlv', [job('tom_ff_std_levelup', A, B_, None, move='std_tom')], kind='standard')
+check('routing: a batch that asks to BUY a level up for Tom is refused (Tom: "lvl (levelup, skipped for Tom)"); the same state for TNB is routed to Turbo', 'skipped for Tom' in str(code) and FD.plan(S7, batch('tnblv', [job('tnb_pizza_std_levelup', A, B_, None, move='std_tnb')], kind='standard'))[0][0]['endpoint'] == TURBO, code)
 rows, Sm, ref = FD.plan(S7, batch('wr1', [job('tnb_pizza_std_guard', A, B_, H3, move='std_tnb')], kind='standard'))
 check('routing: the standard guard asked on H3 Max is REFUSED (it is Tier 1)', any('guard is Tier 1' in x for x in ref), ref)
 rows, Sm, ref = FD.plan(S7, batch('wr2', [job('tnb_pizza_std_ko1', A, B_, TURBO, move='std_tnb')], kind='standard'))
 check('routing: the standard ko1 asked on Turbo is REFUSED (it is Tier 2)', any('ko1 is Tier 2' in x for x in ref), ref)
 t0 = []
-for st in ('hit', 'dodge', 'ddg', 'ko2', 'guard_out', 'levelup', 'lvl'):
-    _, code, _ = quiet(batch, 't0_' + st, [job('tnb_pizza_std_' + st, A, B_, None, move='std_tnb')], kind='standard'); t0.append('Tier 0' in str(code))
-check('routing: a batch that asks to BUY a Tier 0 state (hit, dodge or ddg, ko2, guard_out, levelup or lvl) is refused: no video is bought for it', all(t0), t0)
-_, code, _ = quiet(batch, 't0_runstop', [job('tnb_pizza_std_runstop', A, B_, None, move='std_tnb')], kind='standard')
-check('routing: a batch that asks to BUY a runstop is refused: it is the runstart clip played backward, $0.00 (Tom 12-12 00:35)', 'runstart clip played backward' in str(code) and '$0.00' in str(code), code)
+for st in ('guard_out', 'runstop', 'dodge', 'ddg'):
+    _, code, _ = quiet(batch, 't0_' + st, [job('tnb_pizza_std_' + st, A, B_, None, move='std_tnb')], kind='standard'); t0.append('Tier 0' in str(code) and '$0.00' in str(code) and 'No video is bought for it' in str(code))
+check('routing: a batch that asks to BUY a Tier 0 state (guard_out, runstop, dodge or ddg) is refused: no video is bought for it', all(t0), t0)
 _, code, _ = quiet(batch, 't0_runstop_h3', [job('tnb_pizza_std_runstop', A, B_, H3, move='std_tnb')], kind='standard')
-check('routing: naming H3 Max for the runstop does not clear it either', 'No video is bought for it' in str(code), code)
+check('routing: naming H3 Max for the runstop does not clear it: it is the runstart clip played backward', 'runstart clip played backward' in str(code) and 'No video is bought for it' in str(code), code)
+rows, Sm, ref = FD.plan(S7, batch('back', [job('tnb_pizza_std_%s' % st, pic('bk_%s_a.png' % st, ('bk-%s-a' % st).encode()), pic('bk_%s_b.png' % st, ('bk-%s-b' % st).encode()), None, move='std_tnb') for st in ('hit', 'lvl', 'ko2')], kind='standard'))
+back = {r['clip_code'].split('_')[-1]: (r['tier'], r['endpoint']) for r in rows}
+check('routing: the three states Tom took back out of Tier 0 are bought as video: hit and lvl on Turbo, ko2 on H3 Max', not ref and back == {'hit': (1, TURBO), 'lvl': (1, TURBO), 'ko2': (2, H3)}, (ref, back))
 _, code, _ = quiet(batch, 'unk', [job('tnb_pizza_std_backflip', A, B_, None, move='std_tnb')], kind='standard')
 check('routing: a standard job that is no standard state is refused', 'not a standard state' in str(code), code)
 check('routing: Tom\'s short codes are read (vic, giv, cst, trd are victory, give, cast, tired) and "state" wins over the clip code',

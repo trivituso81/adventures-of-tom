@@ -27,13 +27,14 @@ and reports back with `sent` and `complete`. What it guarantees, each by a file 
                                A ceiling quote carries Stage 1 for every bridge and Stage 2 for at most 15% of them (none for a bake-off); `escalate`
                                spends only from that allowance of the session's own lease, so a matte step never needs a second go and never passes the ceiling.
 
-  8. TIER ROUTING              (tier1turbo1, card c-tier1turbo1, Tom 2026-12-11 22:46 after the bake-off passed his eye: "Lock t-pipev2-turbo-verdict = YES")
-                               Tier 0  hit, dodge, ko2, guard_out, levelup: stills and Canvas, $0.00. A batch that asks to buy one is refused.
-                                       runstop is on the same $0.00 line (Tom 2026-12-12 00:35: "plus runstop (runstart played backward)"): the game
-                                       plays the runstart clip backward, so a batch that asks to buy a runstop is refused too.
-                               Tier 1  minimax/h3-max-turbo/image-to-video, $0.04 a second: the standard guard, guardidle, victory, give, cast and tired,
-                                       and the FIRST pass of every custom move's bridge.
-                               Tier 2  minimax/h3-max/image-to-video, $0.08 a second: the standard ko1, runstart, runab, runba and idle;
+  8. TIER ROUTING              (tier1turbo1, Tom 2026-12-11 22:46 after the bake-off passed his eye; route3lock1, card c-route3lock1, Tom 2026-12-12 00:55 after his watch
+                               of the Tier 0 reel: "Lock the final post-watch 3-tier routing everywhere")
+                               Tier 0  $0.00, never a paid request; a batch that asks to buy one is refused:
+                                       guard_out (the guard clip played backward), runstop (the runstart clip played backward),
+                                       dodge (the person's dodge keyframe picture, cut in and out whole and moved sideways by the game, no cross-fade).
+                               Tier 1  minimax/h3-max-turbo/image-to-video, $0.04 a second: the standard guard, guardidle, hit, victory, levelup, give, cast and
+                                       tired, and the FIRST pass of every custom move's bridge. A levelup for Tom is refused ("skipped for Tom": his own stays).
+                               Tier 2  minimax/h3-max/image-to-video, $0.08 a second: the standard ko1, ko2, runstart, runab, runba and idle;
                                        and ONE fallback for a custom bridge, cleared only when the ledger holds the Tier 1 job of that
                                        very picture pair with its one run made and a FAIL from QA (`verdict <job_key> "FAIL (<why>)"`, or `fail`).
                                A standard or custom job may leave `endpoint` out: the dispatcher fills it. One that names the wrong endpoint is refused.
@@ -94,11 +95,12 @@ LEDGER = 'art/ledger'
 TIER1 = 'minimax/h3-max-turbo/image-to-video'    # $0.04 a second
 TIER2 = 'minimax/h3-max/image-to-video'          # $0.08 a second
 TIER_ENDPOINT = {1: TIER1, 2: TIER2}
-TIER0_STATES = ('hit', 'dodge', 'ko2', 'guard_out', 'levelup')      # stills and Canvas, $0.00: never a paid request
-FREE_REVERSED = {'runstop': 'runstart'}                             # $0.00 too: a bought clip the game plays backward (Tom 2026-12-12 00:35). Never a paid request
-STD_TIER = {'guard': 1, 'guardidle': 1, 'victory': 1, 'give': 1, 'cast': 1, 'tired': 1,       # Tom: "standard guard/guardidle, vic, giv, cst, trd"
-            'ko1': 2, 'runstart': 2, 'runab': 2, 'runba': 2,                                  # Tom 12-12 00:35: "ko1, runstart, runab, runba, idle"
-            'idle': 2}
+TIER0_STATES = ('guard_out', 'runstop', 'dodge')                    # $0.00: never a paid request (Tom 2026-12-12 00:55, after his watch)
+TIER0_WHY = {'guard_out': 'the guard clip played backward by the game', 'runstop': 'the runstart clip played backward by the game',
+             'dodge': 'the person\'s dodge keyframe picture moved by the game'}
+STD_TIER = {'guard': 1, 'guardidle': 1, 'hit': 1, 'victory': 1, 'levelup': 1, 'give': 1, 'cast': 1, 'tired': 1,   # Tom: "guard, guardidle, hit, vic, lvl (levelup, skipped for Tom), giv, cst, trd"
+            'ko1': 2, 'ko2': 2, 'runstart': 2, 'runab': 2, 'runba': 2, 'idle': 2}                                # Tom: "ko1, ko2, runstart, runab, runba, idle"
+NO_LEVELUP = ('tom',)                                                # Tom: "lvl (levelup, skipped for Tom)": his own level-up video stays, none is bought for a Vibe of his
 STATE_ALIAS = {'ddg': 'dodge', 'lvl': 'levelup', 'vic': 'victory', 'giv': 'give', 'cst': 'cast', 'trd': 'tired'}   # the keyframe codes Tom uses for them
 # fal list prices per second. Checked 2026-12-11 with the connector's estimate_cost and get_pricing; a new endpoint gets its row before its first paid use.
 PRICES = {('minimax/h3-max/image-to-video', '768P'): 0.08,
@@ -263,12 +265,12 @@ def route(B, j):
     if kind == 'bakeoff' or ep in (STAGE1, STAGE2): return
     if kind == 'standard':
         st = std_state(j); j['state'] = st
-        if st in TIER0_STATES: raise SystemExit('REFUSED job %s: %s is Tier 0 (the person\'s keyframe pictures moved by the game, $0.00). No video is bought for it' % (j.get('clip_code', '?'), st))
-        if st in FREE_REVERSED: raise SystemExit('REFUSED job %s: %s is the %s clip played backward by the game, $0.00 (Tom\'s routing, 2026-12-12). No video is bought for it' % (j.get('clip_code', '?'), st, FREE_REVERSED[st]))
+        if st in TIER0_STATES: raise SystemExit('REFUSED job %s: %s is Tier 0 (%s, $0.00). No video is bought for it (Tom\'s routing, 2026-12-12)' % (j.get('clip_code', '?'), st, TIER0_WHY[st]))
+        if st == 'levelup' and str(j.get('clip_code', '')).lower().split('_')[0] in NO_LEVELUP: raise SystemExit('REFUSED job %s: the level up is skipped for Tom (his own level-up video stays). No video is bought for it (Tom\'s routing, 2026-12-12)' % j.get('clip_code', '?'))
         if st not in STD_TIER: raise SystemExit('REFUSED job %s: "%s" is not a standard state. Give "state": one of %s' % (j.get('clip_code', '?'), st, ', '.join(sorted(STD_TIER))))
         t = STD_TIER[st]; j['tier'] = t
         if not ep: j['endpoint'] = TIER_ENDPOINT[t]
-        elif ep != TIER_ENDPOINT[t]: j['route_refusal'] = '%s: %s is Tier %d and goes to %s, not %s (Tom\'s routing, 2026-12-11)' % (j.get('clip_code', '?'), st, t, TIER_ENDPOINT[t], ep)
+        elif ep != TIER_ENDPOINT[t]: j['route_refusal'] = '%s: %s is Tier %d and goes to %s, not %s (Tom\'s routing, 2026-12-12)' % (j.get('clip_code', '?'), st, t, TIER_ENDPOINT[t], ep)
     elif kind == 'custom':
         if not ep: j['endpoint'] = ep = TIER1
         if ep == TIER1: j['tier'] = 1
