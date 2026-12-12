@@ -36892,7 +36892,7 @@
   {
    "id": "c-deedeekf4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Deedee Little Pinch: act on Tom's bridge 1 t2 QA",
    "created": "2026-12-11",
@@ -36917,9 +36917,14 @@
     {
      "d": "2026-12-11",
      "t": "Dropped bridge 1 per Tom; lps-bridges.json updated (flash entrance and exit, bridge 2 t1 locked); matte quoted $0.1178 (cap $0.13). Nothing spent this session."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as deedeekf4: Deedee Little Pinch: bridge 1 dropped for a 0.1 s flash, matte quoted $0.1178 for bridge 2 and four stills, nothing paid"
     }
    ],
-   "after": "t-lps-matte-go"
+   "after": "t-lps-matte-go",
+   "done": "2026-12-11"
   },
   {
    "id": "t-lps-matte-go",
@@ -40915,8 +40920,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "99f803a888691e2809b104c5f70bffad329e7eb3",
- "synced_at": "2026-12-12T02:57:56+00:00",
+ "synced": "b195530541806ecba22f850c97b75c4ec6cbda02",
+ "synced_at": "2026-12-12T02:59:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
