@@ -36733,7 +36733,7 @@
   {
    "id": "t-lps-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
@@ -36759,8 +36759,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf2 (card c-deedeekf2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 18:49): Bridge 2 passes as is; Bridge 1 retried once (t2) with his prompt, up to $0.10, Bria held. Run by deedeekf3."
     }
-   ]
+   ],
+   "answer": "Retry one bridge once: my note says which and what to change (up to $0.10)",
+   "note": "Tom in chat 12-11 18:49: Bridge 2 PASS (lock t1, no retry). Bridge 1 FAIL: syringe appears low beside her far thigh with a ghost smudge on frame 1 instead of from behind her back, eyes shut fully mid-swing. GO for 1 prompt-only retry of Bridge 1 (t2) at $0.0736 (cap $0.10), prompt given in his message. No Bria, no second retry before he inspects t2.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-deedeekf3",
@@ -36770,7 +36777,7 @@
    "title": "Deedee Little Pinch: act on Tom's bridge QA",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "waiting_on": "tom",
+   "waiting_on": null,
    "thread": "anim-deedee-1",
    "tag": "deedeekf3",
    "next": "Waits on Tom: t-lps-bridges-qa. Then quote the matte, or retry one bridge once, or change what his note names.",
