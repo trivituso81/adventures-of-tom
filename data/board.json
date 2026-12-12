@@ -37181,11 +37181,16 @@
     {
      "d": "2026-12-11",
      "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "The note was handed to Claude on card c-note-stdanim-deedeelook."
     }
    ],
    "answer": "All good",
    "note": "Live Battle Lab QA passed across Home Cook, Neat Freak and Registered Nut.",
-   "done": "2026-12-11"
+   "done": "2026-12-11",
+   "note_seen": true
   },
   {
    "id": "b-stdanimdeedeew",
@@ -37286,6 +37291,60 @@
     {
      "d": "2026-12-11",
      "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "b-board-deedeeclose",
+   "tag": "board-deedeeclose",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Battle Animations",
+   "title": "Deedee's three standard animation cards closed after Tom's live QA",
+   "next": "Done: Deedee's three standard animation cards closed after Tom's live QA",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as board-deedeeclose. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "c-note-stdanim-deedeelook",
+   "tag": "note-stdanim-deedeelook",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Your note on: Look at Deedee's three Vibes: battle states",
+   "next": "You left a note when you finished \"Look at Deedee's three Vibes: battle states\": Live Battle Lab QA passed across Home Cook, Neat Freak and Registered Nut.",
+   "prompt": {
+    "what": "Reads the note you left on a finished card and acts on it or answers it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are in the note and the card history)",
+    "effort": "medium (one small piece of work)",
+    "text": "Read claude/handoff-rules.md. Tom left a note on board card t-stdanim-deedeelook (Look at Deedee's three Vibes: battle states) when he finished it: Live Battle Lab QA passed across Home Cook, Neat Freak and Registered Nut.. Read that card's history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by board-sync: Tom finished \"Look at Deedee's three Vibes: battle states\" with a note and the card blocks nothing."
     }
    ],
    "blocks": [],
@@ -41185,8 +41244,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "ce525135f083d2fc553597dcb85c90a24accabc6",
- "synced_at": "2026-12-12T03:08:23+00:00",
+ "synced": "5933c42ef098b613f2d46b34b8ff88f6b121cd85",
+ "synced_at": "2026-12-12T03:16:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
