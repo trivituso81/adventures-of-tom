@@ -39731,52 +39731,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48942766295",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-oldlist-upright",
    "title": "The old ability list on the iPhone: keep it or replace it",
    "theme": "Battle System",
@@ -39806,6 +39760,29 @@
      "t": "Made by c-oldlist1 after Tom (12-11 20:43): \"why do these assets and code even exist in the repo still? remove them all\"."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
