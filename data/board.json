@@ -36954,7 +36954,7 @@
   {
    "id": "t-lps-matte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
@@ -36977,18 +36977,24 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf4 (card c-deedeekf4)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 19:03): GO for the matte, bake and wire. Run by deedeekf5."
     }
-   ]
+   ],
+   "answer": "GO: matte bridge 2 t1 and the 4 stills, then bake and wire, up to $0.13 (Recommended)",
+   "note": "Tom in chat 12-11 19:03: GO up to $0.13 ($0.1178 quoted), transparent Bria matte of bridge 2 t1 and lps-A, lps-Aopen, lps-B, lps-prop-pinch; corner checks; lps-Aopen reuses lps-A alpha; bake and wire on the locked timeline; record at 951x648.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-deedeekf5",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Deedee Little Pinch: matte, bake and wire",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "waiting_on": "tom",
    "thread": "anim-deedee-1",
    "tag": "deedeekf5",
    "next": "Waits on Tom: t-lps-matte-go. Then matte bridge 2 t1 and the 4 stills once each, check, bake, wire the move with the flash entrance and exit.",
