@@ -40341,7 +40341,7 @@
   {
    "id": "t-claudemd-v2lock",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Tools",
    "ask": "decide",
    "thread": "tool-studio",
@@ -40364,15 +40364,21 @@
     {
      "d": "2026-12-12",
      "t": "Added by reellink1 (the last build of the chat of 12-11 22:46): tier1turbo1 and tier0std1 shipped without their CLAUDE.md sentences."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Tom answered in the chat (12-12 00:35): \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\". His wording puts runstop (runstart played backward) on the $0.00 line."
     }
-   ]
+   ],
+   "done": "2026-12-12",
+   "answer": "Yes: make the two edits to CLAUDE.md (Recommended)",
+   "note": "Tom (12-12 00:35, in chat): \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\". Rule 5: replace \"Tier 1 only after the bake-off passes\" with the locked routing: \"Tier 0 ($0.00): hit, dodge, ko2, guard_out, levelup, plus runstop (runstart played backward). Tier 1 Turbo ($0.04/s): guard, guardidle, victory, give, cast, tired, and a custom bridge's first pass. Tier 2 H3 Max ($0.08/s): ko1, runstart, runab, runba, idle, and one fallback (separate quote + GO).\" No painted poses in battle: replace \"Not built yet (card c-tier0std1...)\" with \"Built (tier0std1): engine/b3-tier0.js plays them for a Vibe listed in B3C_TIER0; a review row plays only with the switch on.\""
   },
   {
    "id": "c-claudemd-v2lock",
    "tag": "claudemdv2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Tools",
    "night": false,
    "thread": "tool-studio",
@@ -40380,7 +40386,7 @@
    "created": "2026-12-12",
    "changed": "2026-12-12",
    "blocks": [],
-   "next": "Waits for Tom's answer on t-claudemd-v2lock. Then replace two sentences of CLAUDE.md word for word. $0.00.",
+   "next": "In progress: the two sentences of CLAUDE.md are replaced with the routing Tom worded on 12-12 00:35, and the dispatcher and the brief move runstop to the $0.00 line to match. $0.00.",
    "prompt": {
     "what": "Replaces two sentences of CLAUDE.md with the wording Tom approved on t-claudemd-v2lock. Spends nothing.",
     "before": [
@@ -40394,6 +40400,14 @@
     {
      "d": "2026-12-12",
      "t": "Added by reellink1. Waits for Tom's answer on t-claudemd-v2lock."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Note from Tom: Tom (12-12 00:35, in chat): \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\". Rule 5: replace \"Tier 1 only after the bake-off passes\" with the locked routing: \"Tier 0 ($0.00): hit, dodge, ko2, guard_out, levelup, plus runstop (runstart played backward). Tier 1 Turbo ($0.04/s): guard, guardidle, victory, give, cast, tired, and a custom bridge's first pass. Tier 2 H3 Max ($0.08/s): ko1, runstart, runab, runba, idle, and one fallback (separate quote + GO).\" No painted poses in battle: replace \"Not built yet (card c-tier0std1...)\" with \"Built (tier0std1): engine/b3-tier0.js plays them for a Vibe listed in B3C_TIER0; a review row plays only with the switch on.\""
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:35)."
     }
    ]
   },
