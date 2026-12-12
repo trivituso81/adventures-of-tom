@@ -1,3 +1,9 @@
+## 2026-12-12 (10): Art Library bake, stage-rose-tubaburst (`artbake2129`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-tubaburst: stage object `rose/tubaburst` baked from art/raw/props/stage-rose-tubaburst-v1.png. rose/tubaburst prop pictures 1 box px 384 261 sheet (386, 263) in memory mb 0.41 kb 43
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## lghfinish1 (2026-12-11): Lamby Group Hug staging fixes: Rose never covered, whole family in frame, damage number clear of the turn bar, $0 spent
 
 Card c-lghfinish1. Tom (19:05, t-lghwatch, build lghmatte2): the mattes pass, but the 951x648 staging failed three ways. (1) Backup Lamby buried Rose 3.5 to 8.25 s: both Lambies now hop in from and exit to the monster side (left), and Backup Lamby's stand is capped 30 px left of Rose's stepped-out spot (`b3hgGeo`, `b3hgDrawLambs` in engine/b3-hug.js). (2) "37 DAMAGE" clipped under the turn bar: a big burst's starburst is held below the bar (`b3RenderFx` in engine/b3-book.js). (3) Deedee cropped: the camera zooms were removed; it opens out to the whole field at 2.0 s and stays there to the end (tools/polish/lgh_wire.py). New checks in tools/lambyhug_test.py: neither Lamby over Rose, Backup left of Rose, all four inside the screen's view 3.6 to 9.0 s (landscape), burst clear of the turn bar and top edge. No baked asset, line or voice changed; no paid run. The Battle Lab check was a full-speed 951x648 recording.
