@@ -38893,7 +38893,7 @@
   {
    "id": "t-pipev2-bakeoff-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "tool-studio",
@@ -38920,15 +38920,21 @@
     {
      "d": "2026-12-11",
      "t": "Held by Tom (12-11 21:09) for the corrective pass pipev2fix1, which shipped at $0.00. Quote unchanged: $0.3312, balance needed $0.3643; fal balance read again at 2026-12-12 05:47 UTC: $32.61; fal estimate_cost still 3 x $0.0736 + 3 x $0.0368."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 22:07): \"APPROVE both t-halofix-go and t-pipev2-bakeoff-go (card c-pipev2bake) on main (building on bce08c7 / pipev2fix1).\""
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "APPROVE: spend $0.3312 on the six test clips (Recommended)",
+   "note": "Tom (12-11 22:07, in chat): $0.3312 exact hard ceiling; all 6 calls strictly through tools/studio/fal_dispatch.py with MAX_SAME_PAIR_RUNS = 1, zero retries, zero Bria/matting spend; save the clips as pair1-tom-max.mp4, pair1-tom-turbo.mp4, pair2-rose-max.mp4, pair2-rose-turbo.mp4, pair3-deedee-max.mp4, pair3-deedee-turbo.mp4; do NOT build c-tier0std1 yet; report endpoint RMSE, foot drift, face SSIM and occlusion, outline sharpness, Stage 0 halo, mass and max jump per clip, and package the six MP4s for his own frame-by-frame look in Gemini."
   },
   {
    "id": "c-pipev2bake",
    "tag": "pipev2bake",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -38954,6 +38960,22 @@
     {
      "d": "2026-12-11",
      "t": "Prompt updated by pipev2fix1: the gate's ladder command (Stage 0 only here, no matte allowance), spend in the ledger shard only, the three halo readings in the write-up. The quote and the six jobs are unchanged."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: \"Bake-off: spend $0.3312 on six test clips?\" is done."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answer from \"Bake-off: spend $0.3312 on six test clips?\": APPROVE: spend $0.3312 on the six test clips (Recommended)"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Note from Tom: at): $0.3312 exact hard ceiling; all 6 calls strictly through tools/studio/fal_dispatch.py with MAX_SAME_PAIR_RUNS = 1, zero retries, zero Bria/matting spend; save the clips as pair1-tom-max.mp4, pair1-tom-turbo.mp4, pair2-rose-max.mp4, pair2-rose-turbo.mp4, pair3-deedee-max.mp4, pair3-deedee-turbo.mp4; do NOT build c-tier0std1 yet; report endpoint RMSE, foot drift, face SSIM and occlusion, outline sharpness, Stage 0 halo, mass and max jump per clip, and package the six MP4s for his own frame-by-frame look in Gemini."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Runs after c-halofix1 in the same chat (Tom: apply t-halofix-go before running the bake-off)."
     }
    ]
   },
@@ -39385,7 +39407,7 @@
   {
    "id": "t-halofix-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "tool-studio",
@@ -39408,15 +39430,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2fix1 (card c-pipev2fix1). Evidence table: claude/studio/standard-animations-brief.md, The ladder, replayed at $0.00. The gate already reports the three readings on every clip; what decides is unchanged."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 22:07): \"APPROVE both t-halofix-go and t-pipev2-bakeoff-go (card c-pipev2bake) on main (building on bce08c7 / pipev2fix1).\" Yes, before the bake-off."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Yes: count a pixel only when it is grey on both swatches (Recommended)",
+   "note": "Tom (12-11 22:07, in chat): count a border pixel as residual #808080 grey halo ONLY when it reads as neutral grey on BOTH the dark swatch (#0a0a12) AND the light swatch (#f5f0e6); prove soft dark-clothing edges over #f5f0e6 do not trigger false grey halo readings while genuine residual #808080 halo fails; verify Deedee Registered Nut guard reads <= 0.15% halo."
   },
   {
    "id": "c-halofix1",
    "tag": "halofix1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39438,6 +39466,22 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2fix1 (card c-pipev2fix1). Waits for Tom's answer on t-halofix-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: \"Halo check: count only grey that shows on both swatches?\" is done."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answer from \"Halo check: count only grey that shows on both swatches?\": Yes: count a pixel only when it is grey on both swatches (Recommended)"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Note from Tom: at): count a border pixel as residual #808080 grey halo ONLY when it reads as neutral grey on BOTH the dark swatch (#0a0a12) AND the light swatch (#f5f0e6); prove soft dark-clothing edges over #f5f0e6 do not trigger false grey halo readings while genuine residual #808080 halo fails; verify Deedee Registered Nut guard reads <= 0.15% halo."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:07)."
     }
    ]
   },
