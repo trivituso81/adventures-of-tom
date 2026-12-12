@@ -6,24 +6,26 @@ Card c-stdanim1. Tom (12-10 23:51): "animation creation prompts for each of the 
 
 Tom (12-11 19:57): "upgrade our pipeline to v2.0 ... Replace the 45-clip Bria-default ($10.70/char) rule with v2.0 3-Tier routing". This file is Path B v2.0. Where it differs from Path B v1.0 (commit 0368478) it wins. The 12 keyframes, the opposite-stride runb wording and the five guardrails are unchanged.
 
+pipev2fix1 (card c-pipev2fix1, Tom 12-11 21:09): the cut-out is a three-stage ladder (section 5), Tier 0 is approved (his ruling is quoted under the routing table), and these rules are mandatory for every session (CLAUDE.md, "Animation pipeline 2.0").
+
 | What | v1.0 (0368478) | v2.0 |
 |---|---|---|
 | Videos per Vibe | 15 on H3 Max, 25.8 s asked | 11 bridges, each asked at exactly 0.92 s; 4 states cost nothing (Tier 0) |
 | Routing | one endpoint for everything | Tier 0 stills and Canvas, $0.00. Tier 1 H3 Max Turbo, $0.04 a second, only after the bake-off passes. Tier 2 H3 Max, $0.08 a second |
 | Length | 0.92 to 4 s asked | 0.92 s always (the least the endpoints make). The game slows a clip, never below 0.55x |
 | Bridge prompts | 40 to 70 words, with lists of what not to do | 40 words or fewer, positive geometry only, no left or right |
-| Cut-out | Bria v3 on every clip that passed, $0.05 a second | Stage 1 local, $0.00. Stage 2 Bria v3 only for a clip the QA gate sends there |
+| Cut-out | Bria v3 on every clip that passed, $0.05 a second | A three-stage ladder: Stage 0 local, $0.00. Stage 1 the hosted BiRefNet, about $0.002 a clip, only for a clip whose Stage 0 cut-out fails the QA gate. Stage 2 Bria v3 only for a clip whose Stage 1 cut-out fails too |
 | QA | outline overlap, anchor, bounds, drift, then the eye | six deterministic checks, then the eye |
-| Quote | one for clips, a second for Bria | ONE ceiling: bridges plus Stage 2 on at most 15% of the clips |
+| Quote | one for clips, a second for Bria | ONE ceiling: bridges, plus Stage 1 on every clip, plus Stage 2 on at most 15% of the clips |
 | Spend safety | balance read before a batch | one run per picture pair, caps, locks, balance leases, a sharded ledger, a WIP cap |
-| Price of a 3-Vibe kit | about $10.70 | ceiling $2.3922 with Turbo, $2.8338 until the bake-off passes |
+| Price of a 3-Vibe kit | about $10.70 | ceiling $2.4582 with Turbo, $2.8998 until the bake-off passes |
 
 The tools are in `tools/studio/`. Tom's prompt named `scripts/`; the repo test `tools/partsflow_purge_test.py` forbids that folder and the old art factory's QA file name, so the gate is `preexec_gate_v2.py` and nothing is in `scripts/`.
 
 | Tool | What it does | Test |
 |---|---|---|
-| `tools/studio/local_matte_v2.py` | Stage 1 cut-out, $0.00 | `python3 -I tools/studio/local_matte_test.py` |
-| `tools/studio/preexec_gate_v2.py` | the QA gate (six checks, the Stage 2 decision, one telemetry row a clip) | `python3 -I tools/studio/preexec_gate_test.py` |
+| `tools/studio/local_matte_v2.py` | the Stage 0 cut-out, $0.00, and the same protections again on a Stage 1 mask | `python3 -I tools/studio/local_matte_test.py` |
+| `tools/studio/preexec_gate_v2.py` | the QA gate (six checks, the decision at each step of the matting ladder, one telemetry row a clip) | `python3 -I tools/studio/preexec_gate_test.py` |
 | `tools/studio/fal_dispatch.py` | the one door for every paid fal request | `python3 -I tools/studio/fal_dispatch_test.py` |
 | `tools/studio/compile_ledger.py` | adds up the ledger under `art/ledger/` | the same test |
 | `tools/studio/std_prompts_test.py` | this file, `std-prompts/` and `prompts.json` say the same thing | itself |
@@ -35,7 +37,7 @@ The tools are in `tools/studio/`. Tom's prompt named `scripts/`; the repo test `
 | Keyframes | Tom (his own since 12-10, keyframe-brief.md) | Nano Banana 2.1 edit, attach the person's grey idle `art/raw/stage/studio-<who>-idle-grey.png` | 720 x 1280 PNG, flat #808080. Same prompts for every person; the attached picture carries who it is. |
 | Quote and locks | Claude | `tools/studio/fal_dispatch.py plan`, then `reserve` after Tom's go | One ceiling quote for the whole person. One run per picture pair. Section 2 of Path B. |
 | Videos | Claude after Tom's go | Tier 2 `minimax/h3-max/image-to-video`, Tier 1 `minimax/h3-max-turbo/image-to-video`; 768P, prompt expansion off, seed 1, first and last frame locked | One action per clip, asked at 0.92 s. |
-| Cut-out | Claude | Stage 1 `tools/studio/local_matte_v2.py`, $0.00 | Stage 2 `bria/video/background-removal/v3`, $0.05 a second, only for a clip the gate sends there. |
+| Cut-out | Claude | Stage 0 `tools/studio/local_matte_v2.py`, $0.00 | Stage 1 `fal-ai/birefnet/v2/video`, about $0.002 a clip, then Stage 2 `bria/video/background-removal/v3`, $0.05 a second, each only on the gate's say and only through the dispatcher. |
 | QA | Claude | `tools/studio/preexec_gate_v2.py` | Six checks on every clip before Tom sees anything. Section 3 of Path B. |
 | Bake and wire | Claude | `tools/clip-bake/bake_clip.py --key exact --step 1`, then `std-prompts/wiring-template.json` | Replaces the person's old clip for that state only after Tom says swap. |
 
@@ -50,7 +52,7 @@ The tools are in `tools/studio/`. Tom's prompt named `scripts/`; the repo test `
 | Slow-down floor | the game may play a clip at 0.55x at the slowest (1.67 s for one pass). A loop then holds its standing picture |
 | Bridge prompts | 40 words or fewer; positive geometry (say where things are, never a list of what must not happen); no "left" or "right" |
 | Directions | never "left" or "right" in any prompt: near (closest to the viewer) and far (farthest from the viewer), or foreground and background |
-| Matte | Stage 1 local and free on every clip; Stage 2 `bria/video/background-removal/v3` at $0.05 a second only on the QA gate's say, inside the 15% allowance of the quote |
+| Matte | Stage 0 local and free on every clip; Stage 1 the hosted `fal-ai/birefnet/v2/video` at about $0.002 a clip only when Stage 0 fails the gate's matte checks; Stage 2 `bria/video/background-removal/v3` at $0.05 a second only when Stage 1 fails them too, inside the 15% allowance of the quote |
 
 Upload keyframes to `art/raw/keyframes/standard/<who>/<code>.png` (for example `art/raw/keyframes/standard/tom/grd.png`). `idle` means the grey idle picture itself.
 
@@ -101,7 +103,7 @@ Per Vibe: 7 Tier 2 bridges ($0.5152) and 4 Tier 1 bridges ($0.1472 on Turbo, $0.
 
 **Tier 1 is gated on the bake-off.** `minimax/h3-max-turbo/image-to-video` is used for guardidle, victory, give and tired only after the 3-pair A/B bake-off against `minimax/h3-max/image-to-video` passes the gate and Tom's eye. Until then those four run on H3 Max.
 
-**Tier 0 conflicts with a standing rule and waits on Tom's word.** CLAUDE.md, "No painted poses in battle" (Tom 2026-11-20), says no still frame is moved by code in any battle state, and `tools/video_only_test.py` enforces it. Tom's v2.0 direction (12-11 19:57) names Tier 0 "Stills+Canvas for hit, ddg, ko2, guard_out (reversed at 1.25x), and lvl (vic reuse + accent frame)". This brief records the routing he asked for; pipev2 did NOT change CLAUDE.md and built nothing in the game. Lowering the guard by playing the guard clip backward is video and is free today. The four still-based states (hit, dodge, ko2, levelup) are not built, and no session builds them until Tom says in his own words that the 11-20 rule is lifted for them (card c-tier0std1 waits on that; CLAUDE.md and the test change in that card's push). Until then a new Vibe kit leaves those four on the person's existing clips, which the game already falls back to (`b3cOf`).
+**Tier 0 is approved (Tom, 2026-12-11 21:09, card t-tier0-rule).** His ruling: "The standing rule ('never use painted images for main party characters in battle') bans painterly portraits/illustrations, NOT matte-extracted studio-anchor Nano Banana keyframes on #808080. Tier 0 ($0.00 matte-extracted studio-anchor keyframes + Battle 3 Canvas procedural motion for hit, ddg, ko2, guard_out, and lvl) is APPROVED." So for hit, dodge, ko2, lowering the guard and levelup, and only those, the game may show the person's own keyframe pictures (edits of the studio grey idle anchor, cut out by `tools/studio/local_matte_v2.py`) moved by Canvas. The ban on painted portraits and illustrations in a fight stays, and so does everything else in CLAUDE.md "No painted poses in battle": every other state and every named move is video, no cutout rig, no sprite sheet, and a video that misses is never replaced by a still. Lowering the guard by playing the guard clip backward is video and is free today. The four still-based states (hit, dodge, ko2, levelup) are NOT built yet: card c-tier0std1 builds them, after the v2.0 rollout and the bake-off (Tom: "do not build c-tier0std1 yet; finish the v2.0 rollout and bake-off first"), and `tools/video_only_test.py` changes in that card's push. Until then a new Vibe kit leaves those four on the person's existing clips, which the game already falls back to (`b3cOf`).
 
 **Why 0.92 s.** It is the schema minimum of both endpoints, so it is the cheapest clip there is ($0.0736 on H3 Max, $0.0368 on Turbo), and `fal_dispatch.py` refuses a bridge asked at any other length. fal says a clip can come back up to about 0.7 s longer than asked; every 0.92 s request so far came back at 0.917 s (22 pictures). Longer on screen is the game's work: bake every picture (`--step 1`), then slow the clip. At the 0.55x floor a clip still shows 13 pictures a second, above the game's floor of 8 (`B3C_MINPPS`).
 
@@ -153,22 +155,23 @@ Every paid fal request goes through `tools/studio/fal_dispatch.py`. It sends not
 | Guarantee | Rule |
 |---|---|
 | One run per picture pair | `MAX_SAME_PAIR_RUNS = 1` for (sha256 of the start picture, sha256 of the end picture, endpoint id). A pair that ran is reused at $0.00, whatever its prompt. A new try needs a changed picture, which is a new pair, a new quote and a new go. No blind re-roll |
-| Hard caps | $0.16 a clip (its bridge plus its own Stage 2 allowance) and $0.45 a custom move (what the ledger already holds for the move plus the batch). A standard kit has the clip cap only |
+| Hard caps | $0.16 a clip (its bridge plus its own Stage 1 and Stage 2 matte allowance: $0.0736 + $0.002 + $0.081 = $0.1566 at the worst) and $0.45 a custom move (what the ledger already holds for the move plus the batch). A standard kit has the clip cap only |
 | Idempotent | `art/ledger/jobs/<job_key>.json` on origin/main is read before every send: COMPLETED is reused, IN_FLIGHT younger than 15 minutes stops the batch, otherwise an IN_FLIGHT lock is pushed first |
 | Balance leases | `art/ledger/leases/<session_id>.json` holds what a session reserved. A batch goes ahead only when live fal balance less the other sessions' active leases is at least the ceiling x 1.10 |
 | Sharded logs | spend only in `art/ledger/spend/<YYYYMMDD_HHMMSS>_<session_id>_<move_or_char>.jsonl`, telemetry in `art/ledger/telemetry/<batch_id>.jsonl` (14 fields a clip). Append-only, one file per session and move |
 | WIP cap | no new paid quote while 6 custom moves (one Vibe) or one full 3-Vibe standard kit are WIRED_UNSIGNED. The refusal prints the one reel Tom watches |
+| The matting ladder | the two paid matte steps are cleared by `escalate --stage 1` and `escalate --stage 2`, with the same job lock, lease and spend shard as a bridge, and paid only from the allowance of the session's own lease. Stage 2 is refused unless the ledger holds a COMPLETED Stage 1 job of the same clip and the gate's report of the Stage 1 cut-out says ESCALATE_BRIA_V3 |
 
 Facts a session needs:
 
 - **The balance.** The fal connector's `check_account_status` says only ready or blocked. The dollar figure comes from the `costs-sync` Action run by hand with `dry_run` true (it reads fal with the repo's admin key, prints it and writes nothing), or from the newest fal row of `balances` in `data/costs.json` less what was spent since.
-- **The $2 a move alert** (CLAUDE.md, "Pictures on fal") still holds, and so does its rule that every paid fal request is a row of `claude/studio/fal-spend.json`: after `complete`, run the `spend.py add` line it prints (the line carries the job key). `python3 -I tools/studio/compile_ledger.py` counts a request that is in both places once, at the shard's exact figure, and prints ALERT for a move over $2.00. Tom's v2.0 words are "write spend exclusively to" the shards; dropping the older file needs his word and a change to CLAUDE.md, which pipev2 did not make.
+- **Spend is in the shards only** (Tom 12-11: "write spend exclusively to art/ledger/spend/"; CLAUDE.md "Animation pipeline 2.0"). `complete` books a video or matting request in its shard and nowhere else; no `spend.py add` for it. Pictures keep `tools/polish/spend.py` and `claude/studio/fal-spend.json`. `python3 -I tools/studio/compile_ledger.py` adds both into one total per move and prints ALERT for a move over $2.00 (CLAUDE.md, "Pictures on fal": the reply says so).
 - **The WIP count starts with v2.0.** `art/ledger/wip/` is empty on 12-11; watch cards opened before v2.0 stay on the board and are not counted. A kit is counted from `fal_dispatch.py wip wire` to `wip sign --words "<Tom's words>"`. Only Tom's own words sign.
 - **The reel link.** The dispatcher prints `battle-lab.html?reel=std_<char>` (a kit) or `?reel=batch_<id>` (custom moves). The Battle Lab does not read `reel` yet (card c-reellink1); until then it also prints the links that work today, one per Vibe: `index.html?go=reel&i=<vibe id>`.
 
 ### 3. QA: the gate, then the watch groups
 
-`python3 -I tools/studio/preexec_gate_v2.py check <clip.mp4> --start <start.png> --end <end.png> --code <code> --batch <id> --cost <usd>` runs checks a to e on every clip and decides the matte stage. Check f runs after the bake, before the push (`smoke <manifest.json>`).
+`python3 -I tools/studio/preexec_gate_v2.py check <clip.mp4> --start <start.png> --end <end.png> --code <code> --batch <id> --cost <usd>` runs checks a to e on one cut-out of a clip. `python3 -I tools/studio/preexec_gate_v2.py ladder <clip.mp4> --start <start.png> --end <end.png> --code <code> [--mask <Stage 1 mask>] [--bria <Stage 2 matte.webm>]` runs the whole matting ladder as far as the results on hand allow and prints the dispatcher command that clears the next paid step. The gate sends nothing. Check f runs after the bake, before the push (`smoke <manifest.json>`).
 
 | Check | Pass | A failure is |
 |---|---|---|
@@ -182,9 +185,10 @@ Facts a session needs:
 | Verdict | When | What happens |
 |---|---|---|
 | PASS | no check failed | bake, wire |
-| ESCALATE_BRIA_V3 | Stage 1 failed ONLY matte measures: silhouette erosion above 3.5%, enclosed webbing above 0.15 alpha, boundary chatter above 2.2% or a flicker island under 64 px, halo above 1.5% | the clip's Stage 2 quote is printed (delivered seconds x $0.05). It is sent through the dispatcher when it fits the batch's 15% allowance; past the allowance Tom gets a new quote |
+| ESCALATE_BIREFNET_V2 (exit 3) | the Stage 0 cut-out failed ONLY matte measures: silhouette erosion above 3.5%, enclosed webbing above 0.15 alpha, boundary chatter above 2.2% or a flicker island under 64 px, halo above 1.5%, an island only the cut-out detached. Or it passed and neural edge refinement was asked for by name (`--request-neural`) | the Stage 1 quote is printed (about $0.002, `fal-ai/birefnet/v2/video`). `fal_dispatch.py escalate --stage 1 --gate-report <report>` clears it from the batch's allowance; the mask comes back, `local_matte_v2.py matte <clip> <outdir> --refine frames:<mask>` runs Stage 0's interior-grey protection and despill again, and the gate runs again on that folder |
+| ESCALATE_BRIA_V3 (exit 4) | the Stage 1 cut-out ALSO failed matte measures | the Stage 2 quote is printed (delivered seconds x $0.05). `fal_dispatch.py escalate --stage 2 --gate-report <report>` clears it when the ledger holds the completed Stage 1 job and the 15% allowance has room; past the allowance Tom gets a new quote. Bria v3 is never reached any other way |
 | FAIL (bridge) | a, b, debris or e failed | never re-rolled. A changed keyframe makes a new pair; the three-fails rule and the stop-loss count per clip |
-| FAIL (matte) | a Stage 2 matte failed the matte measures | Tom sees the clip with the measure that failed |
+| FAIL (matte) | a Stage 2 matte failed the matte measures (there is no Stage 3) | Tom sees the clip with the measure that failed |
 
 How the measures are taken (so a number can be checked by hand): the RMSE is over every pixel that is figure in either picture, 2 px along the outline left out, both blurred 1.2 px first (an H.264 frame is softer than its PNG; unblurred, a locked clip reads 10 to 12). A floating island counts when it is 3 px thick somewhere and lasts 2 frames or is 64 px or more; one that lives a single frame and is smaller is flicker. Chatter is the change of the cut-out between two frames that the figure's own outline did not make. The numbers are in one table, `LIMITS` in the tool; change one only on a replay, and say so in docs/CHANGES.md.
 
@@ -203,35 +207,43 @@ After the gate, Claude still looks at the real frames (7 or more a clip) in this
 |---|---|
 | Handoff | Tom sends all 3 Vibes' keyframes at once: raw images or 3 zips, unrenamed. Claude identifies each Vibe and code from the pictures. |
 | Prep | ONE combined prep commit: all three Vibes' keyframes checked, anchored (+/- 6 px), saved to `art/raw/keyframes/standard/<who>-<vibe>/`, the batch file written. |
-| Quote | ONE combined ceiling quote for the 33 bridges: bridges plus Stage 2 on at most 15% of the clips (5 of 33), through the dispatcher. ONE go from Tom. |
+| Quote | ONE combined ceiling quote for the 33 bridges: bridges, plus Stage 1 on every clip (33 x $0.002), plus Stage 2 on at most 15% of the clips (5 of 33), through the dispatcher. ONE go from Tom. |
 | Clips | one run, each bridge once. |
-| Cut-out and QA | Stage 1 on all 33, the gate on all 33, Stage 2 only on what the gate escalates, inside the allowance. |
+| Cut-out and QA | Stage 0 on all 33 and the gate on all 33; Stage 1 only on what the gate sends up, then the gate again; Stage 2 only on what fails again, inside the allowance. Release the lease after the last matte step, not before. |
 | Ship | ONE combined push to main: bake, the templated wiring of all three Vibes, check f, smoke test, one docs/CHANGES.md heading. `wip wire` the kit. ONE Tom watch card for the person (all three Vibes, one reel), no separate per-move or per-Vibe watch cards. |
 
 Nothing is paid without Tom's go; the stop-loss (two misses the same way) and the three-fails rule still hold per clip. A Vibe whose keyframes are missing from the handoff is named on the prep card and the other two go ahead.
 
-### 5. Matte: Stage 1 local, Stage 2 by exception
+### 5. Matte: the three-stage ladder
 
-Stage 1 (`python3 -I tools/studio/local_matte_v2.py matte <clip.mp4> <outdir> --keyed`), $0.00:
+| Stage | What | Cost | When |
+|---|---|---|---|
+| 0 `stage0_local` | `tools/studio/local_matte_v2.py --refine none`: frame hash dedup, four-corner flood fill of #808080 within Delta-E 8 (interior grey locked at alpha 1.0), despill over alpha 0.08 to 0.95 | $0.00 | every clip |
+| 1 `stage1_birefnet_v2` | the hosted `fal-ai/birefnet/v2/video` (MIT BiRefNet; model Portrait, mask output on) makes a mask. It goes back through `local_matte_v2.py --refine frames:<mask>`: the flood outline, the interior-grey protection and the despill are Stage 0's own, and the mask decides only the enclosed gaps Stage 0 could not call and the near-backdrop pixels of the 6 px band. Then the gate again | about $0.002 a clip (fal bills $0.000575 a compute second and gives no request estimate, so each run's real cost is what gets booked; a run over $0.006 prints a warning) | ONLY when the Stage 0 cut-out fails a matte check of the gate, or neural edge refinement is asked for by name |
+| 2 `stage2_bria_v3` | `bria/video/background-removal/v3` (Transparent, webm_vp9), judged by the same gate with `--matte <matte.webm>` | $0.05 a second delivered | ONLY when the Stage 1 cut-out ALSO fails a matte check. The dispatcher refuses it otherwise |
+
+Never Bria RMBG 3.0 weights (non-commercial). A fault of the video itself (endpoint lock, mass, debris, a covered face) is a FAIL at whatever stage it is seen and is never sent up the ladder. When the mask was only asked for (Stage 0 had passed) and its cut-out fails, the passing Stage 0 cut-out stands: Bria v3 is for a clip both stages failed.
+
+Stage 0 (`python3 -I tools/studio/local_matte_v2.py matte <clip.mp4> <outdir> --keyed`), $0.00:
 
 | Step | What it does |
 |---|---|
 | a) Dedup | every frame is keyed by the sha256 of its pixels; a frame seen before (a static hold, a `*open` mouth-swap still, a prop cut-out) is matted once and stored once as a single PNG. A lossy hold (codec noise only) reuses the last matted picture |
 | b) Flood | flood fill inward from all four corners through pixels within Delta-E 8 of the border median (#808080). Grey that no corner reaches (grey clothes, grey props) stays at alpha 1.0. One measured addition: a pixel whose lightness is the backdrop's and whose colour is only a bleed from the figure beside it (H.264 stores colour at half resolution) is backdrop |
-| c) Refine | a neural mask (MIT BiRefNet only; never Bria RMBG 3.0 weights, which are non-commercial) decides two things and nothing else: whether an enclosed grey area is a gap or part of the person, and the soft alpha of the 6 px band along the outline and hair |
+| c) Gaps and the band | Stage 0: an enclosed grey area is cut only when it is as flat and as light as the backdrop AND walled by clearly coloured figure; the 6 px band along the outline is solved from colour. With a Stage 1 mask (MIT BiRefNet only): Stage 0's gap cuts stand, the mask adds the gaps walled by grey (only when their lightness is the backdrop's: a shaded or textured grey area is never cut, whatever the mask says), and it decides the band pixels within Delta-E 20 of the backdrop that the backdrop can reach (a grey fringe, the haze round soft hair). Nothing deeper than the band is touched |
 | d) Despill | every pixel with alpha 0.08 to 0.95 is un-premultiplied against the backdrop, so no #808080 is left in an edge pixel to show as a halo over the dark Battle 3 backgrounds |
 
 Where the neural mask comes from (`--refine`):
 
 | Mode | Cost | When |
 |---|---|---|
-| `none` (what `auto` picks in an 8 GB container) | $0.00 | no mask: an enclosed gap is cut only when it is as flat and as light as the backdrop AND walled by clearly coloured figure; the band is solved from colour. Passed the benchmark below on all 6 clips |
-| `frames:<mask video or folder>` | about $0.002 a clip | a mask from the hosted `fal-ai/birefnet/v2/video` ($0.000575 a compute second), sent through the dispatcher. For a clip whose gaps are walled by grey (a grey sleeve against grey trousers), which `none` leaves closed |
-| `onnx` | $0.00 | a local BiRefNet ONNX on a machine with 16 GB or more. It refuses to start with less than 14 GB free |
+| `none` (Stage 0; what `auto` picks in an 8 GB container) | $0.00 | no mask. Passed the benchmark below on all 6 clips |
+| `frames:<mask video or folder>` (Stage 1) | about $0.002 a clip | the `mask_video` of the hosted `fal-ai/birefnet/v2/video`, cleared by `fal_dispatch.py escalate --stage 1` |
+| `onnx` (Stage 1 at no cost) | $0.00 | a local BiRefNet ONNX on a machine with 16 GB or more. It refuses to start with less than 14 GB free |
 
 Measured 12-11 in the 8 GB, 2 core session container: onnxruntime on CPU passed 6 GB on ONE 1024 x 1024 frame with BiRefNet_lite (214 MB of weights) and was stopped; the full BiRefNet-portrait (928 MB) cannot run there. The weights are `onnx-community/BiRefNet-portrait-ONNX` and `onnx-community/BiRefNet_lite-ONNX` (MIT), kept out of the repo in `~/.cache/aot/`.
 
-Stage 2 is `bria/video/background-removal/v3` at $0.05 a second of delivered video, and only the gate sends a clip there (section 3). A Stage 2 matte goes through the same gate with `--matte <matte.webm>`.
+Not yet run for real: no hosted BiRefNet request has been sent (pipev2fix1 spent $0.00). The ladder is proven with mocked sends in the three tool tests, and the Stage 1 code path was replayed on three stored clips with each clip's stored Bria matte standing in for the mask (replay evidence below). The first real Stage 1 run shows the real cost and the real mask.
 
 ### 6. Templated 3-Vibe wiring
 
@@ -261,18 +273,19 @@ Done: Tom Frequent Flier and Star Baker (9 states wired; victory and levelup not
 | 7 Tier 2 bridges, H3 Max, 0.92 s at $0.08 a second ($0.0736 each) | $0.5152 | $1.5456 |
 | 4 Tier 1 bridges, H3 Max Turbo, 0.92 s at $0.04 a second ($0.0368 each) | $0.1472 | $0.4416 |
 | 4 Tier 0 states | $0.00 | $0.00 |
-| Stage 1 cut-out, all 11 | $0.00 | $0.00 |
+| Stage 0 cut-out, all 11 | $0.00 | $0.00 |
+| Stage 1 allowance: the hosted BiRefNet on every clip at $0.002 (11, 33) | $0.0220 | $0.0660 |
 | Stage 2 allowance: Bria v3 on at most 15% of the clips (2 of 11, 5 of 33), each at its worst length 1.62 s ($0.081) | $0.1620 | $0.4050 |
-| **Claude's fal ceiling** | **$0.8244** | **$2.3922** |
-| Balance that must be free (ceiling x 1.10) | $0.9068 | $2.6314 |
+| **Claude's fal ceiling** | **$0.8464** | **$2.4582** |
+| Balance that must be free (ceiling x 1.10) | $0.9310 | $2.7040 |
 
-Until the bake-off passes, Tier 1 runs on H3 Max: bridges $0.8096 a Vibe and $2.4288 a kit, ceiling $0.9716 and $2.8338, balance needed $1.0688 and $3.1172. v1.0 was about $3.56 a Vibe and about $10.70 a kit.
+Until the bake-off passes, Tier 1 runs on H3 Max: bridges $0.8096 a Vibe and $2.4288 a kit, ceiling $0.9936 and $2.8998, balance needed $1.0930 and $3.1898. A kit whose every clip passes Stage 0 costs its bridges only ($1.9872 with Turbo). v1.0 was about $3.56 a Vibe and about $10.70 a kit.
 
 Existing clips (stdposes11, Tom's own uploads) stay in the game until a new one passes and Tom says swap.
 
 ## The bake-off that gates Tier 1 (quoted 12-11, not run)
 
-Three pairs, each made once on both endpoints at 0.92 s, 768P, seed 1, prompt expansion off, first and last frame locked: 3 x $0.0736 + 3 x $0.0368 = **$0.3312** (no Stage 2 allowance: the raw clips are cut out with Stage 1 and judged by the gate and by eye). Balance needed free: $0.3643.
+Three pairs, each made once on both endpoints at 0.92 s, 768P, seed 1, prompt expansion off, first and last frame locked: 3 x $0.0736 + 3 x $0.0368 = **$0.3312** (no matte allowance, `"matte_allowance": false`: the raw clips are cut out with the free Stage 0 and judged by the gate and by eye; a clip the gate would send up the ladder is reported, not sent). Balance needed free: $0.3643.
 
 | Pair | First | Last |
 |---|---|---|
@@ -284,7 +297,7 @@ The batch file is `claude/studio/pipev2-bakeoff.json`. Turbo passes when, on all
 
 ## Replay evidence (2026-12-11, $0.00)
 
-Stage 1 against the Bria matte of the same clip (`local_matte_v2.py bench`; refine none):
+Stage 0 against the Bria matte of the same clip (`local_matte_v2.py bench`; refine none):
 
 | Clip | Frames | Matted once | Outline IoU mean | IoU worst | Area vs Bria | Halo local % | Halo Bria % | Edge change local % | Edge change Bria % | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -297,16 +310,39 @@ Stage 1 against the Bria matte of the same clip (`local_matte_v2.py bench`; refi
 
 What the frames showed: on Rose the local cut-out keeps a few more fine hair strands than Bria and drops the same grey haze; on Tom it keeps his grey sweatpants whole (the first version of the gap rule punched holes in them, which is why a gap must be walled by coloured figure). The local outline is a touch more stepped than Bria's at full size; the game draws it at under half size.
 
-The gate on 24 stored clips with Stage 1 mattes (Rose Prankster's 15 accepted clips, and Deedee's ko1, guard, cast, run and idle takes):
+The gate on 24 stored clips with Stage 0 mattes (Rose Prankster's 15 accepted clips, and Deedee's ko1, guard, cast, run and idle takes):
 
 | Result | Clips | Which |
 |---|---|---|
 | PASS | 18 | 14 of Rose Prankster's 15, Deedee Home Cook ko1 t1, cast t1 and t2, runab |
-| ESCALATE (halo) | 2 | Deedee Registered Nut guard t2 (2.46%) and idle (1.93%): her ash hair leaves grey slivers at the edge |
+| ESCALATE (halo) | 2 | Deedee Registered Nut guard t2 (2.46%) and idle (1.93%). Looked at again on 12-11 (pipev2fix1): the pixels that are counted lie along her dark trousers, not her hair, and they are counted over the light swatch only (see the next table) |
 | FAIL (mass) | 4 | two takes that were rejected by eye: Deedee Home Cook ko1 t2 (rises to 121% before the kneel) and Deedee Registered Nut guard t1 (arms flung out, jump 4.55%). Two accepted clips just over Tom's limits: Rose Prankster ko1 (118.4% against 118%) and Deedee Home Cook guard t1 (jump 4.31% against 4.0%) |
 | Face corridor | 0 wipes | no stored clip has a covered face; the check is proven on a drawn clip in the test |
 
-Bria's own accepted mattes, put through the same gate, read halo 1.7% to 2.7% on the Rose Prankster clips (Stage 1: 0.9% to 1.3%).
+Bria's own accepted mattes, put through the same gate, read halo 1.7% to 2.7% on the Rose Prankster clips (Stage 0: 0.9% to 1.3%).
+
+### The ladder, replayed at $0.00 (pipev2fix1, 2026-12-11)
+
+No hosted BiRefNet mask exists yet, so each clip's stored Bria matte stood in for the Stage 1 mask. It shows what the Stage 1 code does with a real neural mask; it does not show what BiRefNet's own mask will be.
+
+| Clip | Stage 0 to Stage 1 outline IoU, mean and worst | Area change, mean and worst | Gaps cut, Stage 0 then Stage 1 | What the frames show |
+|---|---|---|---|---|
+| std-tom-ff-guard-t1 | 0.9985, 0.9969 | -0.07%, -0.25% | 0, 0 | no visible change; the grey sweatpants stay whole |
+| std-roseprankster-guard-t1 | 0.9935, 0.9890 | -0.63%, -1.05% | 54, 72 | the grey haze beside her hair that Stage 0 kept is gone; face, shirt, trousers and shoes untouched |
+| std-deedee-nurse-guard-t2 | 0.9906, 0.9838 | -0.89%, -1.57% | 11, 22 | a thin trim along hair, sleeve and shoe edges; nothing missing |
+
+**A finding about the halo check (not changed: Tom said to keep the gate's calibration).** The halo share is the larger of two readings, over the dark swatch and over the light one. On stored clips nearly all of it comes from the light swatch alone:
+
+| Cut-out | Decides today (either swatch) | Dark swatch | Light swatch | Grey on BOTH swatches |
+|---|---|---|---|---|
+| Deedee Registered Nut guard t2, Stage 0 | 2.46% | 0.18% | 2.46% | 0.10% |
+| Deedee Registered Nut idle t1, Stage 0 | 1.93% | 0.22% | 1.93% | 0.05% |
+| Rose Prankster guard t1, Stage 0 | 1.16% | 0.58% | 1.16% | 0.21% |
+| Tom Flannel guard t1, Stage 0 | 2.56% | 0.72% | 2.56% | 0.72% |
+| the stored Bria mattes of those four clips, accepted and in the game | 5.11%, 3.56%, 2.66%, 7.53% | 0.19% to 0.52% | 2.66% to 7.53% | 0.05% to 0.46% |
+| a matte made 2 px too wide on purpose (a real ring of backdrop grey), three clips | 38.7% to 70.6% | the same | the same | 38.7% to 70.6% |
+
+What it means: a semi-transparent edge pixel of dark clothing turns mid-grey over a light background, and the check counts that as backdrop grey. A real grey ring reads the same on both swatches and is caught either way. As the check stands, accepted Bria mattes read over the 1.5% limit, so a clip that climbs to Stage 2 would likely FAIL there on this reading. The gate now reports all three readings on every clip (`dark_swatch_max_pct`, `light_swatch_max_pct`, `both_swatches_max_pct`); what decides is unchanged. Card c-halofix1 holds the change (count a pixel only when it reads grey on both swatches) for Tom's word, and it should land before the first paid batch that carries a matte allowance.
 
 ## Full prompt text
 

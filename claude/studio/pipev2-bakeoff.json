@@ -2,7 +2,7 @@
  "batch_id": "pipev2-bakeoff",
  "kind": "bakeoff",
  "char": "bakeoff",
- "stage2_allowance": false,
+ "matte_allowance": false,
  "about": "pipev2 (Tom 2026-12-11): the 3-pair A/B bake-off that gates Tier 1. Each pair once on minimax/h3-max and once on minimax/h3-max-turbo, 0.92 s, 768P, seed 1, the same words. Quote $0.3312. NOT RUN: waits for Tom's APPROVE.",
  "pass_rule": "Turbo passes when, on all three pairs, its clip passes the QA gate wherever the H3 Max clip does and Tom's eye sees no loss. One pair worse: Tier 1 stays on H3 Max.",
  "jobs": [
