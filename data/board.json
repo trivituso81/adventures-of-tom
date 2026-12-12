@@ -40458,7 +40458,7 @@
    "id": "c-ssarch1",
    "tag": "ssarch1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Script Studio: Stage 0, BLOCKED vs WARNING, refine loop",
    "next": "Shipped as ssarch1. Tom: open ADMIN > Script Studio, pick Chapter 3, type a starter in Stage 0 and press Generate Spine + Stage 1 Beats.",
@@ -40482,6 +40482,10 @@
     {
      "d": "2026-12-12",
      "t": "Shipped as ssarch1: Stage 0 Chapter Architect, BLOCKED vs WARNING, beatId join sync and the Chapter 1 and 2 seed fix, Wipe Chapter Drafts, trait cooldown, scenePlan writer schema, 4-iteration refinement loop. No tests run (Tom: no testing for this change); the existing Script Studio tests were not updated."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as ssarch1: Script Studio gets Stage 0 Chapter Architect (starter to 5-Zone Pacing Spine), red BLOCKED only when a run cannot go and amber WARNING (Not Blocked) for everything else, beatId join sync with the Chapter 1 and 2 seed fix, Wipe Chapter Drafts, and a 4-iteration Stage 4 refinement loop with a trait cooldown"
     }
    ],
    "prompt": {
@@ -40493,7 +40497,8 @@
     "effort": "high",
     "text": "Read CLAUDE.md and the card c-ssarch1 in data/board.json. Your first push is the commit board: start c-ssarch1. In tools/script-studio: add Stage 0 Chapter Architect (chapter.pipeline.architect), the BLOCKED vs WARNING (Not Blocked) banner contract, beatId keyed join sync with the Chapter 1 and 2 seed migration, Wipe Chapter Drafts, the trait cooldown table in src/lib/context.js, the scenePlan writer schema and the bounded refinement loop in src/lib/stage4.js and runners.js. Rebuild with npm run build, ship as ssarch1, merge main into studio. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "thread": "tool-script"
+   "thread": "tool-script",
+   "done": "2026-12-12"
   },
   {
    "id": "t-svc-voice-gen",
@@ -44423,8 +44428,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "3a8f7f60c0d1d2c08e039b5375c85ca89c421cb4",
- "synced_at": "2026-12-12T08:46:48+00:00",
+ "synced": "472e9d477f31b02013bd791780b4c3380e3d90ae",
+ "synced_at": "2026-12-12T08:49:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
