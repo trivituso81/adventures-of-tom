@@ -9,7 +9,7 @@
  "banner_s": 1.5,
  "length_note": "10.0 s after the kept 1.5 s banner (Tom 12-11); the old build runs 6.8 s",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "GO 12-11 18:00 (rosekf24b). Bridge 1 prompt tightened. Running one pass of five bridges; no Bria, no retry.",
+ "status": "12-11 18:10 one pass run: bridges 2, 3, 4 delivered; bridges 1 and 5 refused by fal content filter, not retried, no Bria. Waits on t-wct-bridges-qa.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -32,7 +32,7 @@
   "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 5)",
   "log_each_with": "python3 tools/polish/spend.py add mega_whoopee_cushion_trap 0.0736 \"bridge wctN\" --endpoint minimax/h3-max/image-to-video --n 1"
  },
- "spent_usd": 0.0,
+ "spent_usd": 0.2208,
  "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
  "keyframes": {
   "wct-A": "crouched low, both hands hold a flat pink rubber whoopee cushion at knee height, neck of the cushion pointing to the viewer's left, closed-lip grin",
@@ -182,7 +182,8 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-A.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once",
-   "prompt_note": "Tightened by Tom 12-11 18:00 (replaces the first draft); aimed at the bas bridge 1 falling-object and starburst artifact"
+   "prompt_note": "Tightened by Tom 12-11 18:00 (replaces the first draft); aimed at the bas bridge 1 falling-object and starburst artifact",
+   "result": "REFUSED by fal content filter (content_policy_violation on prompt, image_url, end_image_url), no video; not retried per Tom"
   },
   {
    "name": "wct2-A-B",
@@ -206,7 +207,8 @@
     "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-B.png>"
    },
-   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once"
+   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
+   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s"
   },
   {
    "name": "wct3-B-C",
@@ -230,7 +232,8 @@
     "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-B.png>",
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-C.png>"
    },
-   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once"
+   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
+   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s"
   },
   {
    "name": "wct4-C-D",
@@ -254,7 +257,8 @@
     "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-C.png>",
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-D.png>"
    },
-   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once"
+   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
+   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s"
   },
   {
    "name": "wct5-D-stand",
@@ -278,7 +282,14 @@
     "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-D.png>",
     "end_image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>"
    },
-   "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once"
+   "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once",
+   "result": "REFUSED by fal content filter (content_policy_violation on prompt, image_url, end_image_url), no video; not retried per Tom"
   }
- ]
+ ],
+ "wiring_locks": {
+  "small_cushion_slide_1.9_to_2.6s": "art/raw/keyframes/rose-prankster/wct-prop-smallcushion.png (nozzle points to the viewer left; check B3WP_FLIP at wiring)",
+  "spoken_line": "wire kept line whoopee_sit (Everybody sit down!) to wct-A / wct-Aopen.png; keep wct-Dopen.png staged; Excuse YOU! stays unwired unless Tom approves",
+  "rings_step_2.4s": "drop completely at wiring (E12, zero drawn sound rings)",
+  "bridge2_release_erase_1.9s": "add a pink-rubber colour mask rule to erase_thing in tools/clip-bake/bake_clip.py at the bake step, after raw QA passes"
+ }
 }

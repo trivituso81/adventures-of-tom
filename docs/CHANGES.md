@@ -13,6 +13,10 @@ Card c-rosekf26. Tom's flm zip (six raw Gemini files, three of them an older wom
 cozyrosie3 read, nothing changed: the fort is drawn from separate game props (`art/stage/rose-cushionwall.webp`, `art/stage/rose-lambypillow.webp`) beside Tom's own clip `rose_lamby_fort`, so no new props are needed. The line `lamby_fort` ("Let's build a pillow fort, Lambys!") stays word for word; its baked clip is 2.51 s against a planned 1.4 s mouth window, flagged for the wiring.
 
 `claude/studio/flb-bridges.json`: two bridges (standing to A 0.0 to 0.5 s, A to B 2.4 to 2.9 s; the other two are the same clips played backward, free), minimax/h3-max/image-to-video 768P, seed 1, prompt expansion off, first and last frame locked, script-checked prompts. $0.0736 each, $0.1472 in all (fal estimate_cost, exact), about $0.146 more for the Bria matte, about $0.293 in all. Nothing was run on fal or Bria; spent $0.00. Waits on Tom's GO on t-flb-bridges-go.
+## rosekf24c (2026-12-11): Rose's Mega Whoopee-Cushion Trap: one pass of five bridges, 3 delivered, 2 refused by fal, no Bria
+
+Tom GO 18:00. Bridges 2, 3, 4 made on minimax/h3-max (22 frames each, `art/raw/clips/wct2-A-B-t1.mp4`, `wct3-B-C-t1.mp4`, `wct4-C-D-t1.mp4`); bridges 1 and 5 refused by the fal content filter, no video, not retried. Spend $0.2208 (3 x $0.0736), logged in `claude/studio/fal-spend.json`. Nothing wired, no matte. Wiring locks are in `claude/studio/wct-bridges.json`.
+
 ## rosekf24b (2026-12-11): wct-Aopen and the small whoopee cushion picture prepped and committed, bridge 1 prompt tightened, nothing paid yet
 
 Card c-rosekf24. Tom's two new images: `wct-Aopen.png` (wct-A with only the mouth and jaw pasted from the open-mouth picture, pixel-identical to wct-A outside the mask, 914,420 px checked, piccheck PASS) and `wct-prop-smallcushion.png` (the flat pink cushion alone, clean, centred, nozzle toward the viewer's left). Both at 720x1280 on exact #808080. Script `tools/polish/wct_micro_prep.py`. Bridge 1's prompt in `claude/studio/wct-bridges.json` is Tom's tightened text. Closes the two whoopee1 audit gaps (small cushion cutout, open mouth for "Everybody sit down!").

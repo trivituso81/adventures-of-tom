@@ -35098,13 +35098,13 @@
    "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "after": "t-wct-bridges-go",
+   "after": "t-wct-bridges-qa",
    "blocks": [],
    "chat": {
     "url": "wct GO, 2026-12-11",
     "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
    },
-   "next": "Keyframes prepped and committed, whoopee1 audited, five bridges quoted $0.368 (about $1.02 with the Bria matte). Nothing spent. Waits on Tom: t-wct-bridges-go.",
+   "next": "Bridges 2, 3, 4 made (one pass, $0.2208); bridges 1 and 5 refused by fal content filter, not retried. Waits on Tom: t-wct-bridges-qa. No Bria.",
    "prompt": {
     "what": "Run Rose's Mega Whoopee-Cushion Trap (wct) five H3 Max bridges once each and stop for Tom's look at the raw clips.",
     "before": [
@@ -35142,6 +35142,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf24b: wct-Aopen and the small whoopee cushion picture prepped and committed, bridge 1 prompt tightened, nothing paid yet"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf24c: one pass of five bridges. 2, 3, 4 delivered (22 frames each); 1 and 5 refused by fal content filter (both use the Rose idle anchor picture as first or last frame; unconfirmed cause). Spent $0.2208, no Bria. Wiring locks recorded in claude/studio/wct-bridges.json, nothing wired."
     }
    ]
   },
@@ -35758,6 +35762,35 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-12T02:11:53+00:00"
+  },
+  {
+   "id": "t-wct-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-3",
+   "title": "wct bridges 2, 3, 4 made; 1 and 5 refused. Watch, choose",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf24"
+   ],
+   "next": "Open art/raw/clips/wct2-A-B-t1.mp4, wct3-B-C-t1.mp4, wct4-C-D-t1.mp4 (sent in chat). Bridge 2: the cushion leaves her hands and slides away, arms end open and empty. Bridge 3: hands clamp ears, eyes shut. Bridge 4: hands drop to hips. Bridges 1 (stand to crouch with cushion) and 5 (hips to clasped hands) were refused by fal content filter with no video made; nothing retried, nothing matted. Choose one answer. This unblocks c-rosekf24.",
+   "choices": [
+    "Pass 2, 3, 4; plan a changed try for 1 and 5 (Recommended)",
+    "Something is wrong with 2, 3 or 4: my note says what"
+   ],
+   "leads": [
+    "A session writes a new quote for bridges 1 and 5 with a changed first or last picture and waits for your GO before spending.",
+    "Claude reads your note and quotes a fix before any spend."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by rosekf24c."
+    }
+   ]
   }
  ],
  "sessions": [

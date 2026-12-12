@@ -4625,6 +4625,46 @@
    "what": "bridge flb2 (flb-A to flb-B)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:05Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.0,
+   "what": "bridge wct1 REFUSED by fal content filter (content_policy_violation), no video made; counted 0, charge not confirmed",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:05Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.07,
+   "what": "bridge wct2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:05Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.07,
+   "what": "bridge wct3",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:05Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.07,
+   "what": "bridge wct4",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:05Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.0,
+   "what": "bridge wct5 REFUSED by fal content filter (content_policy_violation), no video made; counted 0, charge not confirmed",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
