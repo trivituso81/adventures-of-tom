@@ -35073,7 +35073,7 @@
    "after": "t-wct-bridges-go",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "wct keyframes zip, 2026-12-11",
     "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
    },
    "next": "Keyframes prepped and committed, whoopee1 audited, five bridges quoted $0.368 (about $1.02 with the Bria matte). Nothing spent. Waits on Tom: t-wct-bridges-go.",
@@ -35090,6 +35090,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (17:46) sent the wct keyframes zip and approved repo access. Free prep, bridges file and quote, then stop for his GO. No session link in context, so chat url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -35124,6 +35128,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "wct keyframes zip, 2026-12-11",
+   "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
+   "first": "2026-12-11T17:53:24-08:00",
+   "last": "2026-12-11T17:53:24-08:00",
+   "tags": [],
+   "cards": [
+    "c-rosekf24"
+   ]
+  },
   {
    "url": "https://claude.ai (Little Elsewhere project, 2026-12-11)",
    "title": "Grace Triple-Threat Finale (tte): prep her keyframes",
@@ -38978,8 +38992,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "cc80993345eda1a01eab5ba643c28e0e3c5ce7b1",
- "synced_at": "2026-12-12T01:53:17+00:00",
+ "synced": "0dac68d73a67299d0cd326cee51d80574fc7412b",
+ "synced_at": "2026-12-12T01:53:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
