@@ -38586,6 +38586,32 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf31",
+   "tag": "rosekf31",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Fort Lamby: bigger pillows, modern effects and lettering",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Shipped: Fort Lamby's pillows are medium, large and extra large; the pixel dust and flat glows are painted light; FORT! is storybook lettering. Live in Battle Lab.",
+   "chat": {
+    "url": "none in context",
+    "opening": "i dont like it - the pillows that fall from the sky are super duper teeny tiny"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom 20:29: \"the pillows that fall from the sky are super duper teeny tiny, they should be pillows of medium, large, and extra large sizes. replace the old school bit looking sfx with something more modern and high tech. same with the font - make it match other status effects of similar types\". Changed only the look of c-rosekf30's move, free."
+    }
+   ],
+   "done": "2026-12-11"
   }
  ],
  "sessions": [

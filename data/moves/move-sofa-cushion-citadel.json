@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sofa_cushion_citadel",
- "rev": 4,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "rose_citadel",
@@ -186,10 +186,13 @@
      },
      {
       "at": 2.1,
-      "do": "glow",
+      "do": "paint",
+      "fx": "heal-cleanse",
       "on": "family",
-      "color": "#ffe9b0",
-      "dur": 0.8
+      "h": 1.2,
+      "dur": 0.9,
+      "tint": "#ffe9b0",
+      "alpha": 0.85
      },
      {
       "at": 2.1,
@@ -200,9 +203,14 @@
       "at": 2.7,
       "do": "rain",
       "on": "allies",
-      "asset": "rose/lambypillow",
-      "n": 8,
-      "dur": 1.8
+      "n": 9,
+      "dur": 1.8,
+      "assets": [
+       "rose/lambypillow_l",
+       "rose/lambypillow",
+       "rose/lambypillow_xl"
+      ],
+      "nodust": true
      },
      {
       "at": 4.5,
@@ -219,16 +227,29 @@
      },
      {
       "at": 4.5,
+      "do": "paint",
+      "fx": "shield-ward",
+      "on": "family",
+      "h": 1.1,
+      "dur": 0.9,
+      "tint": "#bfe0ff",
+      "alpha": 0.9
+     },
+     {
+      "at": 4.5,
       "do": "shake",
       "amp": 3,
       "dur": 0.3
      },
      {
       "at": 5.2,
-      "do": "glow",
+      "do": "paint",
+      "fx": "heal-cleanse",
       "on": "family",
-      "color": "#bfe0ff",
-      "dur": 0.9
+      "h": 1.2,
+      "dur": 1.0,
+      "tint": "#bfe0ff",
+      "alpha": 0.85
      },
      {
       "at": 5.2,
@@ -239,25 +260,18 @@
       "at": 5.5,
       "do": "words",
       "text": "FORT!",
-      "where": "over:family",
+      "where": "over:carrier",
       "size": 2,
       "color": "#ffe9b0",
-      "hold": 0.8
+      "hold": 0.8,
+      "style": "story",
+      "dy": -34
      },
      {
       "at": 5.7,
       "do": "dim",
       "amount": 0,
       "out": 0.5
-     },
-     {
-      "at": 4.5,
-      "do": "words",
-      "text": "+25% MAX HP SHIELD",
-      "where": "over:family",
-      "size": 2,
-      "color": "#bfe0ff",
-      "hold": 1.0
      }
     ],
     "lasting": [
@@ -312,11 +326,39 @@
       "prompt": "tools/art-library/prompts/stage-rose-cushionwall-v1.txt"
      },
      "rose/lambypillow": {
-      "name": "Lamb pillow",
+      "name": "Lamb pillow (medium)",
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.22
+       "h": 0.4
+      },
+      "entry": "stage-rose-lambypillow",
+      "prompt": "tools/art-library/prompts/stage-rose-lambypillow-v1.txt",
+      "refs": [
+       "art/raw/stage/rose-backuplamby.png"
+      ],
+      "words": "A plump pillow shaped like a fluffy white lamb with a pink bow tie"
+     },
+     "rose/lambypillow_l": {
+      "name": "Lamb pillow (large)",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.62
+      },
+      "entry": "stage-rose-lambypillow",
+      "prompt": "tools/art-library/prompts/stage-rose-lambypillow-v1.txt",
+      "refs": [
+       "art/raw/stage/rose-backuplamby.png"
+      ],
+      "words": "A plump pillow shaped like a fluffy white lamb with a pink bow tie"
+     },
+     "rose/lambypillow_xl": {
+      "name": "Lamb pillow (extra large)",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
       },
       "entry": "stage-rose-lambypillow",
       "prompt": "tools/art-library/prompts/stage-rose-lambypillow-v1.txt",
@@ -359,6 +401,18 @@
    "at": "2026-12-11T18:50:00-08:00",
    "by": "claude",
    "what": "rosekf30: Fort Lamby (Skill 4, 7.0 s) on Tom's keyframe bridges flb1 (19 pictures) and the flb2 retry (16) and the stills flb-A, flb-Aopen, flb-B, on Tom's locked timeline: bridge 1 0.0 to 0.5, the line from 0.5 s for its whole 2.51 s with the mouth following the baked line, A held to 3.1, bridge 2 3.1 to 3.6, B held 3.6 to 5.4, bridge 2 backward 5.4 to 5.9, A held 5.9 to 6.4, bridge 1 backward 6.4 to 7.0. Replaces the one part on Tom's own clip rose_lamby_fort. The cozyrosie3 stage steps, wall and lookout pillow, effect and setpiece are unchanged; only the say step moved to 0.5 s."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T18:50:00-08:00",
+   "by": "claude",
+   "what": "rosekf30: Fort Lamby (Skill 4, 7.0 s) on Tom's keyframe bridges flb1 (19 pictures) and the flb2 retry (16) and the stills flb-A, flb-Aopen, flb-B, on Tom's locked timeline: bridge 1 0.0 to 0.5, the line from 0.5 s for its whole 2.51 s with the mouth following the baked line, A held to 3.1, bridge 2 3.1 to 3.6, B held 3.6 to 5.4, bridge 2 backward 5.4 to 5.9, A held 5.9 to 6.4, bridge 1 backward 6.4 to 7.0. Replaces the one part on Tom's own clip rose_lamby_fort. The cozyrosie3 stage steps, wall and lookout pillow, effect and setpiece are unchanged; only the say step moved to 0.5 s."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T20:45:00-08:00",
+   "by": "claude",
+   "what": "rosekf31 (Tom 12-11 20:29): the falling lamb pillows are medium, large and extra large (h .40, .62, .90 of Rose's height, nine drops, was .22 teeny); the pixel dust bursts and the two flat glows are replaced by the painted shield ward and heal cleanse; FORT! is storybook lettering over Rose (as Snuggle Tuck and Power Up), not pixel letters over each of the four; the +25% MAX HP SHIELD line is dropped, the fight's SHIELD pills say it. Timeline, clips, line, sounds, wall and status unchanged."
   }
  ]
 }

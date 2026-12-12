@@ -64,7 +64,7 @@
    "at": 4.5,
    "to": 5.4,
    "name": "The fort rises",
-   "sees": "The cushion wall rises behind her friends with a thud and a small shake, and the +25% MAX HP SHIELD tag shows.",
+   "sees": "The cushion wall rises behind her friends with a thud and a small shake,; the fight's own SHIELD pills show on each of them.",
    "face": "content, a closed smile",
    "body": "hold"
   },
@@ -115,7 +115,7 @@
    "layer": "front",
    "from": 2.7,
    "to": 7.0,
-   "where": "raining down on each ally from 2.7 s, then one lookout pillow hovering over the fort",
+   "where": "raining down on each ally from 2.7 s in nine drops of three sizes (medium 0.40, large 0.62 and extra large 0.90 of Rose's height), then one medium lookout pillow hovering over the fort",
    "enters": "falls from the top of the screen from 2.7 s",
    "leaves": "the lookout pillow stays with the fort"
   }

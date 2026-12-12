@@ -6,7 +6,7 @@
   B3 the five clips are loaded in the game; the lip sync part is two pictures, the held parts two copies
   B4 the line is Rose's, word for word, in data/lines.js, and its baked clip and mouth envelope are there (nothing was generated or baked for this card)
   B5 the backward parts really play backward: 'back' starts on B and ends on A, 'out' starts on A and ends on the standing picture
-  B6 the cozyrosie3 pieces are unchanged: the wall and lookout pillow with their objects, the effect, the setpiece, the body clip fallback and the timing
+  B6 the cozyrosie3 pieces that Tom did not change: the wall and lookout pillow, the effect, the setpiece, the body clip fallback and the timing; B8 (rosekf31) the new look: pillow sizes, no pixel dust, storybook words, painted light
   B7 index.html loads the five clips; Tom's old clip rose_lamby_fort is gone
 Usage (repo root): python3 -I tools/movebench/flb_test.py. Prints FAILS: [] when all pass."""
 import os, sys, json
@@ -59,13 +59,13 @@ SS = [(s['do'], s.get('sfx'), round(s['t'] - TICK, 2)) for s in g['stage']]; pri
 near = lambda do, at, sfx=None: any(d == do and (sfx is None or sf == sfx) and abs(b - at) <= .12 for d, sf, b in SS)
 check('B2 the line is said at 0.5 s', near('say', 0.5), SS)
 check('B2 the dim and the charge at 0', near('dim', 0.0) and near('sfx', 0.0, 'charge'), SS)
-check('B2 the ding and the family glow at 2.1 s', near('glow', 2.1) and near('sfx', 2.1, 'ding'), SS)
+check('B2 the ding and the painted gold light at 2.1 s', near('paint', 2.1) and near('sfx', 2.1, 'ding'), SS)
 check('B2 the lamb pillows rain at 2.7 s', near('rain', 2.7), SS)
-check('B2 the thud, the shield status and the shake at 4.5 s', near('sfx', 4.5, 'thud') and near('status', 4.5) and near('shake', 4.5), SS)
-check('B2 the heal glow at 5.2 s and the dim is lifted at 5.7 s', near('glow', 5.2) and near('sfx', 5.2, 'heal') and near('dim', 5.7), SS)
+check('B2 the thud, the shield status and the shake at 4.5 s', near('sfx', 4.5, 'thud') and near('status', 4.5) and near('shake', 4.5) and near('paint', 4.5), SS)
+check('B2 the painted blue light at 5.2 s and the dim is lifted at 5.7 s', near('paint', 5.2) and near('sfx', 5.2, 'heal') and near('dim', 5.7), SS)
 check('B2 no fault in the play', not g.get('faults'), g.get('faults'))
 WORDS = sorted(s['text'] for s in S['steps'] if s.get('do') == 'words')
-check('B2 the tags FORT! and +25% MAX HP SHIELD are still there', WORDS == ['+25% MAX HP SHIELD', 'FORT!'], WORDS)
+check('B2 the FORT! tag is there (the stat line was dropped in rosekf31, the SHIELD pills say it)', WORDS == ['FORT!'], WORDS)
 lines = open(os.path.join(ROOT, 'data', 'lines.js'), encoding='utf-8').read()
 check("B4 the line is in data/lines.js word for word as lamby_fort", 'lamby_fort:["%s"]' % LINE in lines, '')
 check('B4 the say step plays it', any(s.get('do') == 'say' and s.get('kind') == 'lamby_fort' and s.get('at') == 0.5 for s in S['steps']))
@@ -82,7 +82,11 @@ check('B6 the body clip fallback and the timing are as cozyrosie3 left them', L[
 check('B6 the effect and the setpiece are unchanged', L['effects'] == [{'fx': 'setpiece_sofa_cushion_fort'}] and S['setpiece'] == {'dur': 6.4, 'steps': []}, (L['effects'], S.get('setpiece')))
 LS = S['lasting']
 check('B6 the wall and the lookout pillow are lasting pieces of the pillow_fort', [(x['asset'], x['while']) for x in LS] == [('rose/cushionwall', 'pillow_fort'), ('rose/lambypillow', 'pillow_fort')], LS)
-check('B6 the two objects and their stage pictures are there', sorted(S['objects']) == ['rose/cushionwall', 'rose/lambypillow'] and all(os.path.exists(os.path.join(ROOT, 'art', 'stage', 'rose-%s.webp' % k)) for k in ('cushionwall', 'lambypillow')), list(S['objects']))
+RAIN = [x for x in S['steps'] if x.get('do') == 'rain'][0]; SZ = [S['objects'][k]['size']['h'] for k in RAIN['assets']]
+check('B8 (rosekf31, Tom 12-11) the falling pillows are medium, large and extra large (h %s of Rose, was .22), nine of them, no pixel dust' % SZ, sorted(SZ) == [.4, .62, .9] and RAIN['n'] == 9 and RAIN.get('nodust') is True, RAIN)
+check('B8 FORT! is storybook lettering over Rose, one set, as Snuggle Tuck', all(x.get('style') == 'story' and x.get('where') == 'over:carrier' for x in S['steps'] if x.get('do') == 'words'), [x for x in S['steps'] if x.get('do') == 'words'])
+check('B8 no flat glow step is left, the light is painted (shield ward, heal cleanse)', not [x for x in S['steps'] if x.get('do') == 'glow'] and sorted(x['fx'] for x in S['steps'] if x.get('do') == 'paint') == ['heal-cleanse', 'heal-cleanse', 'shield-ward'], '')
+check('B6 the stage objects and their stage pictures are there', sorted(S['objects']) == ['rose/cushionwall', 'rose/lambypillow', 'rose/lambypillow_l', 'rose/lambypillow_xl'] and all(os.path.exists(os.path.join(ROOT, 'art', 'stage', 'rose-%s.webp' % k)) for k in ('cushionwall', 'lambypillow')), list(S['objects']))
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('B7 index.html loads the five clips', all(('data/clips/rose_flb_%s.js' % k) in idx for k in CLIPS))
 check('B7 Tom\'s old clip rose_lamby_fort is gone from index.html and data/clips', 'rose_lamby_fort' not in idx and not os.path.exists(os.path.join(ROOT, 'data', 'clips', 'rose_lamby_fort.js')))
