@@ -3,10 +3,10 @@
 (tools/clip-bake/fil_bake.py, tools/polish/fil_wire.py). It never reads data/moves/move-the-floor-is-lava.json (that file is Nerds Toss).
   F1 the seven parts in order with their clips; budgets add to 7.0 s; every bridge within 0.25 to 4x and 8 pictures a second; each part lasts its plan; the schema passes
   F2 the engine's own play (B3BENCH.golden): one hit at 3.4 s, the lava, cushion and splash pops, the foe hop and buzz, glow, status, the line said at 0.5 s; no fault
-  F3 the five clips and three stage pictures are loaded in the game
+  F3 the four clips and three stage pictures are loaded in the game
   F4 the line is Rose's in data/lines.js and played by the say step; no voice is baked for it
   F2b (filfix1) the gold glow is under and soft, the splash has a tboost, lava follows the targets; the move is a one-row hit (target foe_row) and Overpep widens it to all monsters
-  F5 index.html loads the five clips and the three stage scripts; the Nerds Toss file is not this move
+  F5 index.html loads the four clips and the three stage scripts; the Nerds Toss file is not this move
 Usage (repo root): python3 -I tools/movebench/fil_test.py. Prints FAILS: [] when all pass."""
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -18,11 +18,11 @@ def check(m, c, extra=''):
     print(('ok   ' if c else 'FAIL ') + m + ('' if c else '  ' + str(extra)[:400]), flush=True)
     if not c: fails.append(m)
 ID = 'move:lamby_floor_is_lava'; TICK = .017
-CLIPS = ('in', 'hop', 'helda', 'holda', 'heldb'); STAGE = ('lava', 'cushion', 'splash')
+CLIPS = ('in', 'hop', 'helda', 'holda'); STAGE = ('lava', 'cushion', 'splash')
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-lamby-floor-is-lava.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']; T = A['timing']
-check('F1 the parts in order', [p['id'] for p in parts] == ['in', 'talk', 'hop', 'heldb', 'back', 'holda', 'out'], [p['id'] for p in parts])
-check('F1 each part plays its clip', [p['clip'] for p in parts] == ['rose_fil_in', 'rose_fil_helda', 'rose_fil_hop', 'rose_fil_heldb', 'rose_fil_hop', 'rose_fil_holda', 'rose_fil_in'], [p['clip'] for p in parts])
+check('F1 the parts in order', [p['id'] for p in parts] == ['in', 'talk', 'hop', 'bounce1', 'bounce2', 'bounce3', 'bounce4', 'back', 'holda', 'out'], [p['id'] for p in parts])
+check('F1 each part plays its clip', [p['clip'] for p in parts] == ['rose_fil_in', 'rose_fil_helda', 'rose_fil_hop', 'rose_fil_hop', 'rose_fil_hop', 'rose_fil_hop', 'rose_fil_hop', 'rose_fil_hop', 'rose_fil_holda', 'rose_fil_in'], [p['clip'] for p in parts])
 check('F1 Rose stays home (no run in)', T.get('approach') == 'stay', T)
 check('F1 the budgets add to 7.0 s', abs(sum(p['budget'] for p in parts) - 7.0) <= .001, sum(p['budget'] for p in parts))
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
@@ -37,17 +37,17 @@ with sync_playwright() as pw:
         return {parts:out}; }"""
     P = pg.evaluate(JS, ID)
     ok_clips = pg.evaluate("(k)=>k.every(x=>!!BCLIPS['rose_fil_'+x])", list(CLIPS))
-    held = pg.evaluate("()=>({a:BCLIPS['rose_fil_helda'].n,b:BCLIPS['rose_fil_holda'].n,c:BCLIPS['rose_fil_heldb'].n})")
+    held = pg.evaluate("()=>({a:BCLIPS['rose_fil_helda'].n,b:BCLIPS['rose_fil_holda'].n})")
     br.close(); srv.shutdown()
 t = sum(p['dur'] + p['pad'] for p in P['parts'])
 print('parts total %.3f s' % t)
 check('F1 the parts add to 7.0 s on screen (is %.3f)' % t, abs(t - 7.0) <= .1, t)
 for p in parts:
     pp = [q for q in P['parts'] if q['id'] == p['id']][0]
-    if 'lipsync' in p or p['clip'] in ('rose_fil_holda', 'rose_fil_heldb'): continue
+    if 'lipsync' in p or p['clip'] == 'rose_fil_holda': continue
     check('F1 %s at %.2fx, within 0.25 to 4, shows %.0f pictures a second' % (p['id'], p['speed'], pp['pps']), .25 <= p['speed'] <= 4.0 and pp['pps'] >= 8, (p['speed'], pp['pps']))
     check('F1 %s lasts its planned %.2f s (is %.3f)' % (p['id'], p['budget'], pp['dur'] + pp['pad']), abs((pp['dur'] + pp['pad']) - p['budget']) <= .06, pp)
-check('F3 the five clips are loaded; the mouth clip is two pictures, the held ones two copies', ok_clips and held == {'a': 2, 'b': 2, 'c': 2}, held)
+check('F3 the four clips are loaded; the mouth clip is two pictures, the held ones two copies', ok_clips and held == {'a': 2, 'b': 2}, held)
 hits = sorted(round(b['t'] - TICK, 2) for b in g['beats'] if b['b'] == 'hit'); print('hits', hits)
 check('F2 the hit lands at 3.4 s (one per monster, all at the same moment)', len(hits) >= 1 and len(set(hits)) == 1 and abs(hits[0] - 3.4) <= .1, hits)
 SS = [(s['do'], s.get('sfx'), round(s['t'] - TICK, 2)) for s in g['stage']]; print(SS)
@@ -74,11 +74,15 @@ idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('F6 the move was signed off by Tom (filfinish1, rev 6); a later revision waits for his next watch', (spec.get('finished') or {}).get('by') == 'tom' and spec['finished'].get('rev') <= spec['rev'], spec.get('finished'))
 OBJ = A['stage']['objects']; STP = A['stage']['steps']
 check('F7 filbig1: the lava is 50% bigger (h 0.93) and the cushion too (h 0.6)', abs(OBJ['rose/floorlava-lava']['size']['h'] - .93) < 1e-9 and abs(OBJ['rose/floorlava-cushion']['size']['h'] - .6) < 1e-9, (OBJ['rose/floorlava-lava']['size'], OBJ['rose/floorlava-cushion']['size']))
-HP = sorted(x['at'] for x in STP if x.get('do') == 'hop' and x.get('on') == 'self')
-check('F7 filbig1: Rose jumps four times on the cushion, from 3.0 s, every jump lands by 5.2 s', len(HP) == 4 and HP[0] >= 3.0 and all(x.get('dur', .3) <= .5 for x in STP if x.get('do') == 'hop' and x.get('on') == 'self') and HP[-1] + .5 <= 5.2 + 1e-9, HP)
+BP = [q for q in parts if q['id'].startswith('bounce')]; t0 = 0.0; BT = []
+for q in parts:
+    if q['id'].startswith('bounce'): BT.append((round(t0, 3), round(t0 + q['budget'], 3)))
+    t0 += q['budget'] + q.get('pad', 0)
+check('F7 filbig2 (Tom 12-11 20:57): Rose jumps four times on the cushion with her own hop video, played backward, forward, backward, forward, from 3.0 s to 5.2 s', len(BP) == 4 and all(q['clip'] == 'rose_fil_hop' for q in BP) and [bool(q.get('reverse')) for q in BP] == [True, False, True, False] and BT[0][0] == 3.0 and abs(BT[-1][1] - 5.2) < 1e-6, BT)
+check('F7 filbig2: the picture is never moved up and down by the game (no hop step on her)', not [x for x in STP if x.get('do') == 'hop' and x.get('on') in ('self', None)], '')
 CU = [x for x in STP if x.get('do') == 'pop' and x.get('asset') == 'rose/floorlava-cushion']
-check('F7 filbig1: the cushion squashes at every landing (squishAt), the last squash within its stay', len(CU) == 1 and len(CU[0].get('squishAt', [])) >= 4 and max(CU[0]['squishAt']) + .3 <= CU[0]['hold'], CU)
-check('F7 filbig1: a boing at every take-off', sorted(x['at'] for x in STP if x.get('do') == 'sfx' and x.get('sfx') == 'boing') == HP, '')
-check('F5 index.html loads the five clips and the three stage scripts', all(('data/clips/rose_fil_%s.js' % k) in idx for k in CLIPS) and all(('data/stage/rose-floorlava-%s.js' % k) in idx for k in STAGE))
+check('F7 filbig1: the cushion squashes at every landing (squishAt), the last squash within its stay', len(CU) == 1 and len(CU[0].get('squishAt', [])) == 4 and max(CU[0]['squishAt']) + .3 <= CU[0]['hold'], CU)
+check('F7 filbig2: a boing inside each bounce part', sorted(x['at'] for x in STP if x.get('do') == 'sfx' and x.get('sfx') == 'boing') != [] and all(sum(1 for x in STP if x.get('do') == 'sfx' and x.get('sfx') == 'boing' and a < x['at'] < b) == 1 for a, b in BT), BT)
+check('F5 index.html loads the four clips and the three stage scripts', all(('data/clips/rose_fil_%s.js' % k) in idx for k in CLIPS) and all(('data/stage/rose-floorlava-%s.js' % k) in idx for k in STAGE))
 check('F5 the Nerds Toss file is a different move', json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-the-floor-is-lava.json'), encoding='utf-8'))['id'] == 'move:the_floor_is_lava')
 print('FAILS:', fails); sys.exit(1 if fails else 0)

@@ -38617,6 +38617,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as filbig1: The Floor Is Lava!, lava and cushion 50% bigger, Rose jumps four times on the cushion"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (20:57): the jump must be her own hop animation, reversed, not the picture moving. Done by filbig2 (card c-filbig2)."
     }
    ],
    "done": "2026-12-11"
@@ -38825,7 +38829,7 @@
    "fyi": true,
    "thread": "anim-rose-1",
    "title": "The Floor Is Lava!: watch the bigger lava, cushion and jumps",
-   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, Lamby Lover, The Floor Is Lava!, or watch the three 951x648 films sent in chat. Look for: the lava floor under each monster is half as big again, the cushion is half as big again with Rose standing on it, then Rose jumps up and down four times (a boing each time, the cushion squashes a little each time she lands), then hops off. Tap All good, or Something is wrong and say what you saw. Nothing waits on this (card c-filbig1).",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, Lamby Lover, The Floor Is Lava!, or watch the three 951x648 films sent in chat. Look for: the lava floor under each monster is half as big again, the cushion is half as big again with Rose standing on it, then Rose jumps four times using her own hop animation, played forward and backward (crouch, spring, land; a boing each time, the cushion squashes a little each time she lands), then hops off. Tap All good, or Something is wrong and say what you saw. Nothing waits on this (card c-filbig1).",
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
@@ -38840,7 +38844,7 @@
    "title": "Battle screen: remove the old ability list on wide screens",
    "next": "Make every wide-screen fight (Duo sideways, desktop) use only the radial menu, free Skill turns included (Grace's Capstone hands a free turn and the old storybook list came back), and delete the storybook list's wide-screen code, styles and art.",
    "created": "2026-12-12T04:49:21Z",
-   "changed": "2026-12-12T04:49:21Z",
+   "changed": "2026-12-11",
    "blocks": [],
    "prompt": {
     "what": "Makes every wide-screen fight use only the radial menu (free Skill turns too) and deletes the old storybook list's wide-screen code, styles and art.",
@@ -39077,8 +39081,8 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Replacing the engine bobbing with four bounce parts made from her real hop video (backward, forward, backward, forward); the held-on-toes clip is purged. Zero spend.",
+   "after": "t-filwatch2",
+   "next": "Done by filbig2: four bounce parts of her own hop video replace the engine bobbing; waits on Tom's watch (t-filwatch2).",
    "prompt": {
     "what": "Tom (12-11 20:57): \"the bounce motion should not be the image moving up and down but the same animation she uses to jump on the cushion and then reversed or manipulated as necessary to do the jumping\".",
     "before": [
@@ -39092,6 +39096,10 @@
     {
      "d": "2026-12-11",
      "t": "Made from Tom's 20:57 note on c-filbig1: the jump must be her own hop animation, reversed or manipulated, not the picture moving."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as filbig2: her own hop video, backward and forward, four jumps on the cushion; held-on-toes clip purged; no spend."
     }
    ]
   }

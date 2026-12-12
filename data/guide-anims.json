@@ -9785,8 +9785,43 @@
      "price": null
     },
     {
-     "id": "heldb",
-     "clip": "rose_fil_heldb",
+     "id": "bounce1",
+     "clip": "rose_fil_hop",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "bounce2",
+     "clip": "rose_fil_hop",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "bounce3",
+     "clip": "rose_fil_hop",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "bounce4",
+     "clip": "rose_fil_hop",
      "job": null,
      "made": true,
      "promptFile": null,
