@@ -45,3 +45,8 @@ Face, hair, rose top, floral apron and tan pants hold in all 15. No clip leaves 
 | tired | slumped, two heavy breaths, one blink | none |
 
 Measurements flag, Tom's eye decides. The reel for Tom's eye is the two labeled sheets sent in the reply.
+
+## Re-run t2 (ko1 and cast, tightened prompts), 2026-12-11
+
+Spend $0.192. cast: both hands now rise and end open, matches cst.png. PASS by eye.
+ko1: prompt now says hips sink straight down with no hop, but frame 3 still stands taller than frame 2 before the kneel. Second miss the same way on Home Cook ko1, so no third try. Sheet: std-deedee-cook-qa-rerun.png.

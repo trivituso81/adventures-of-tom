@@ -34615,6 +34615,10 @@
     {
      "t": "Part shipped as stdanimdeedeecookc: Tom's GO (17:54): 15 raw H3 Max 768P clips made once, $2.064, all completed (30.04 s). Bria v3 held. Review: claude/studio/std-deedee-cook-clips-review.md. Neat Freak and School Nurse were stopped by fal balance exhausted (403) before submit.",
      "d": "2026-12-11"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecookd: ko1 and cast prompts tightened (no left or right words); re-run t2 $0.192. cast PASS by eye (both hands rise, match cst.png). ko1 still rises on frame 3, second miss the same way, no third try without Tom. Bria v3 held, $0.00."
     }
    ]
   },
@@ -34688,6 +34692,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom's GO (17:54) for 15 H3 Max clips not run: fal returned balance exhausted (403) at submit, nothing charged. Idle anchor is saved (stdanimdeedeeneatb). Resumes when fal credits are added: submit the 15 inputs in claude/studio/std-deedee-neat-clips.json once, then QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecookd: 15 clips made, H3 Max 768P try 1, $2.064. Overlap 0.90 to 0.94. Flag: guard frame 3 throws arms wide. Bria v3 held, $0.00. Sheets std-deedee-neat-qa-a.png and -b.png."
     }
    ]
   },
@@ -34756,6 +34764,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom's GO (17:54) for 15 H3 Max clips not run: fal returned balance exhausted (403) at submit, nothing charged. Idle anchor is saved (stdanimdeedeeneatb). Resumes when fal credits are added: submit the 15 inputs in claude/studio/std-deedee-nurse-clips.json once, then QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecookd: 15 clips made, H3 Max 768P try 1, $2.064. Overlap 0.94 to 0.96. Flags: guard frame 3 T-pose arms, ko2 sideways slump on frames 1 and 2. Bria v3 held, $0.00. Sheets std-deedee-nurse-qa-a.png and -b.png."
     }
    ]
   },
