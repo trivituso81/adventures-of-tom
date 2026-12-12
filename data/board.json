@@ -35712,7 +35712,7 @@
   {
    "id": "t-lgh-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-2",
@@ -35732,14 +35732,21 @@
     {
      "d": "2026-12-11",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "All good (18:12): bridges pass, no retries. Matte quote on c-lgh3."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "note": "Tom (18:12): all 3 raw lgh bridges from build lghrun1 PASS visual QA, no retries. B1 front scoop-up reads cleanly, B2 clean across f12 to f19 with both eyes shut, B3 tiptoe lift and forward Lamby hold are crisp.",
+   "answer": "All good"
   },
   {
    "id": "c-lgh3",
    "tag": "lghmatte1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35747,17 +35754,23 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Waits on t-lgh-bridges-qa. After All good: quote Bria matting for the passed bridges and ask Tom for GO. Never matte before his pass.",
-   "waiting_on": "tom",
-   "history": [],
+   "after": "t-lgh-matte-go",
+   "next": "Quote written: $0.1375, cap $0.15 (claude/studio/lgh-matte-plan.md). Waits on t-lgh-matte-go.",
+   "waiting_on": null,
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom's pass (18:12) received. Quoted three Bria video mattes at $0.1375 (cap $0.15), prop cut free locally, fit rule measured within 3 px at all six endpoints. Nothing run, nothing spent."
+    }
+   ],
    "prompt": {
     "what": "Quote and run Bria matting on the lgh bridges Tom passed",
     "before": "Read t-lgh-bridges-qa answer; matte only passed bridges; show fal quote and wait for Tom's GO",
     "model": "Sonnet 5.5",
     "effort": "medium",
     "text": "Read claude/studio/lgh-bridges.json and the answer on t-lgh-bridges-qa. Quote Bria matting for the passed bridges only, write the quote to the card, stop for Tom's GO. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11"
   },
   {
    "id": "t-wct-bridges-qa",
@@ -35899,6 +35912,55 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lgh-matte-go",
+   "lane": "tom",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-2",
+   "title": "Lamby Group Hug: spend $0.1375 on three mattes?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-lgh4"
+   ],
+   "next": "Three Bria video mattes of the passed bridges cost $0.1375 (cap $0.15); the giant Lamby prop is cut free on this machine. Plan: claude/studio/lgh-matte-plan.md. Nothing is spent until you answer. Pick one; c-lgh4 runs it.",
+   "choices": [
+    "GO: spend up to $0.15 on the three mattes, prop cut free (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "c-lgh4 mattes the three bridges once, fits them to the canvas and shows you the matted frames.",
+    "c-lgh4 waits until your note says what to change."
+   ],
+   "fyi": true,
+   "waiting_on": "tom"
+  },
+  {
+   "id": "c-lgh4",
+   "tag": "lghmatte2",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose lgh: run the three mattes once, show frames",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on t-lgh-matte-go. After GO follow claude/studio/lgh-matte-plan.md, section What the run does after Tom's GO.",
+   "waiting_on": "tom",
+   "prompt": {
+    "what": "Run the three Bria mattes once each, fit, cut the prop locally",
+    "before": "Read the answer on t-lgh-matte-go and claude/studio/lgh-matte-plan.md",
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read claude/studio/lgh-matte-plan.md and the answer on t-lgh-matte-go. If Tom said GO, run the three Bria video mattes once each (cap $0.15), log the spend, fit the clips by the plan, cut the prop locally, show Tom the matted frames and stop. No retries. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": []
   }
  ],
  "sessions": [
