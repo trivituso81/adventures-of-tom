@@ -34968,12 +34968,12 @@
    "id": "c-stdanim-gracewire",
    "tag": "stdanim5w",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
    "title": "Grace Performer and Artist standard states: bake and wire",
-   "next": "Claude: bake the 30 Bria cut-outs into Battle 3 standard states for Grace Performer and Grace Artist (std_grace_bake.py from std_rose_bake.py), wire them, test, and add one Tom look card. $0 spent.",
+   "next": "Shipped as stdanim5w: Grace's Stage Performer (11 states) and Craft Artist (10 states, her approved apron idle kept) are baked and wired in Battle 3. Tom looks in Battle Lab (t-stdanim-gracelook). $0 spent.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34986,7 +34986,22 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md (sections 4 and 13) and cards c-stdanim5, c-stdanim6 and c-stdanim-gracewire in data/board.json. Hard guardrails: $0.00 spent, no fal calls. The 30 Bria v3 cut-outs are art/raw/clips/std-graceperf-CODE-t1-matte.webm and std-graceart-CODE-t1-matte.webm (codes idle guard guardidle hit dodge ko1 ko2 victory levelup runstart runab runba give cast tired; 768x1344, 24 fps, WebM VP9 with alpha) next to their raw mp4s. Do this per vibe, using tools/clip-bake/std_rose_bake.py and std_tom_bake.py as the recipe and how stdanim2c and stdanim3 wired Rose and Tom: decode each WebM with ffmpeg -c:v libvpx-vp9, repair only enclosed see-through holes inside solid body parts (report pixels changed, keep the untouched matte), write lossless #FF00FF frames, bake with bake_clip.py --key exact and one --stand feet line from the guard clip, ko2 lowered to the floor line, run pictures grounded, then wire the clips as the Battle 3 standard states of each Vibe and run the pinhole test and the move tests. Look at the real frames at every state boundary in portrait and landscape. Write a new tools/clip-bake/std_grace_bake.py rather than editing Rose's. Then add one Tom look card (ask animations) that names BATTLE LAB > SOLO > Grace > the Vibe. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "t-stdanim-gracelook",
+   "done": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the stdanim5c session. Run by Tom (17:54, in chat): strictly $0 spend; bake and wire Performer and Artist now, and Squishy too only if its 15 Bria mattes were already on main."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Checked origin/main: Grace Squishy has only its 15 raw clips (no mattes; Tom's QA and GO for Bria are still pending on c-stdanim4), so Squishy was not baked and did not block this."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim5w: tools/clip-bake/std_grace_bake.py (Rose Cozy and Tom recipe, --fig-rows 90 like every Grace clip). Performer: grace_perf_std_* 11 wired (idle, hit, dodge, ko, guard, guardidle, run, give, cast, levelup, victory) on Vibe grace_stage; Artist: grace_art_std_* 10 wired on grace_craft, her approved apron idle grace_ca_idle kept (its first picture is the same standing picture, so no pop either way; swapping is one word in B3C_VIBE_STATE). runstart and tired baked, not wired, both Vibes. Test tools/stdgrace_test.py. No fal, no Bria."
+    }
+   ]
   },
   {
    "id": "c-lgh1",
@@ -36313,6 +36328,26 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-gracelook",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-grace-1",
+   "title": "Look at Grace Stage Performer and Craft Artist battle states",
+   "next": "Open Battle Lab > SOLO > Grace > Stage Performer, then again for Craft Artist (Squishy Collector keeps her old clips). In the fight watch: the idle, tap Guard (rise, hold, drop), take a hit, a dodge, run to a foe on a move, a give or cast ability, a knock-out (she should sit on her shadow), and win a fight for the victory and level-up. Look for size pops between the idle and the states, and grey blotches or halos around her. Tap All good, or Something is wrong and say what.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the stdanim5w session (card c-stdanim-gracewire)."
+    }
+   ]
   }
  ],
  "sessions": [
