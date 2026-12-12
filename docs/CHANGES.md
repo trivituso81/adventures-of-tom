@@ -1,3 +1,6 @@
+## stdanimdeedeecooke (2026-12-11): Home Cook ko1 end frame rescaled to 0.93 (head was 11 px under idle, Neat Freak kneel is 61 px under), no spend
+
+
 ## bas2kf3 (2026-12-11): Rose's Backup-Lamby Bait & Switch turn 2: bridges passed QA, Bria matte quoted $0.192, nothing spent
 
 Card c-bas2kf3. Tom (12-11 18:15): all three raw bridges PASS, zero retries. Quote at fal list rates (get_pricing 12-11): three video mattes on bria/video/background-removal/v3 at $0.05 per second, 0.917 s each, $0.138 (worst case $0.15 if billed as a full second each), plus three stills (bas-D, bas-Dopen, bas-E) on fal-ai/bria/background/remove at $0.018, $0.054: $0.192 in all, cap $0.21. The bas ledger goes from $1.16 to about $1.352 (worst case $1.364), under the $2 alert. Written in the `bria_quote` section of `claude/studio/bas-turn2-bridges.json`. Still queued for wiring: BOOOOO! beside the monster in storybook lettering (2.0 to 3.2 s) and the bst-prop-backuplambysit.png path check. Full game test skipped (board and notes only).
