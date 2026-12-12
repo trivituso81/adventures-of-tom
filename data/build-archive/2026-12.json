@@ -1,4 +1,8 @@
 [
+{"tag":"ntfix-board-ux1-test","at":"2026-12-05T07:45:08+00:00","what":"The Being built chip on the board is 12px again","card":"c-nt-board-ux1-test","theme":"Tools"},
+{"tag":"guardfresh1","at":"2026-12-04T23:43:48-08:00","what":"Tom's start pictures for a fresh guard are made, and the animator message is on a card","card":"c-guardfresh1","theme":"Battle Animations"},
+{"tag":"ntfix-board-newcard-test","at":"2026-12-05T07:42:45+00:00","what":"The New card test finds archived cards","card":"c-nt-board-newcard-test","theme":"Tools"},
+{"tag":"ntfix-b3-test","at":"2026-12-05T07:40:20+00:00","what":"The night run gives b3_test enough time","card":"c-nt-b3-test","theme":"Tools"},
 {"tag":"ntfix-art-library-keysecrets2-test","at":"2026-12-05T07:38:05+00:00","what":"The Art Library video-request test no longer fails by chance","card":"c-nt-art-library-keysecrets2-test","theme":"Tools"},
 {"tag":"board-talkjaw1","at":"2026-12-04T23:32:04-08:00","what":"Batch 1's three talk pictures no longer cut the chin flat","card":"b-board-talkjaw1","theme":"Areas","kind":"house"},
 {"tag":"guardtom2","at":"2026-12-04T23:26:18-08:00","what":"Tom's guard is his own upload again; the colour cleanup is undone","card":"b-guardtom2","theme":"Game Shell"},
