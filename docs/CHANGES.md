@@ -1,3 +1,7 @@
+## lghprep1a (2026-12-11): Lamby Group Hug prep fixes: lgh-A centred on the anchor, new lgh-Copen mouth, giant Lamby prop saved, nothing paid
+
+Card c-lgh1 (part a). Tom (17:55): lgh-A and lgh-Aopen now take the full shift dx -11, dy -1 (foot x-centre 356.5, the anchor's); lgh-Copen is composited mouth only from his new picture (the chin speck is gone, one faint dot is left, and the picture is still not a pixel-locked twin of lgh-C because its head is turned); art/raw/keyframes/rose-lamby-lover/lgh-prop-giantlamby.png saved at 720x1280 on #808080. piccheck PASS on all five. data/lines.js and tools/lambyhug_test.py untouched. No game files changed, so the full game test was skipped under the Battle Guide rule. Record: claude/studio/lgh-keyframes-prep.md.
+
 ## stdanimdeedeeneatb (2026-12-11): Deedee's three Vibe idle anchors saved, scaled and aligned
 
 Tom's deedee-3-vibe-idle-anchors.zip (cook, neat, nurse) matched by eye. The pictures are 1530 x 2720, so each was scaled by its measured height to the 762 px idle anchor (0.349 cook and neat, 0.356 nurse) onto 720 x 1280 #808080, feet on row 1097, foot centre 360.0 (cook, neat) and 360.5 (nurse) against 359.5 to 360.0 for giv, lvl and vic. Overlays against those three show head and shoes coinciding. Saved as art/raw/stage/studio-deedee-<cook|neat|nurse>-idle-grey.png. Spend $0.00 at this commit.

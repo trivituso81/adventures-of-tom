@@ -17,6 +17,22 @@ The zip holds 7 files, not 5, and their order is not A, B, C, Aopen, Copen, so e
 
 B choice: `(5)` is the only one where her chin sits on Lamby's head and Lamby's face is unchanged from lgh-A. `(1)` has Lamby's eyes shut (the prop changed). `(3)` has her chin beside Lamby's head, not on it. All seven are 1530x2720 (exact 2.125x to 720x1280), box filter, border grey within 14 levels snapped to exact #808080.
 
+## Update 12-11 17:55 (Tom's three free prep fixes, lghprep1a; this replaces the older notes where they differ)
+
+| Fix | What was done | Result |
+|---|---|---|
+| lgh-A centred | clamp removed for lgh-A only: full shift dx -11, dy -1 (lgh-Aopen follows it, registered at dx -11, dy -1). lgh-B and lgh-C unchanged (byte for byte). | lgh-A foot x-centre 356.5 = the anchor's (dx 0), feet row 1097. lgh-Aopen: mask 4543 px, 917,057 px outside it identical to lgh-A. |
+| lgh-Copen replaced | Tom's second attachment of 12-11 17:55 (`Gemini_Generated_Image_yzyjkbyzyjkbyzyj.jpeg`), resized, grey snapped, mouth only composited onto lgh-C (ellipse centre 306,581, semi-axes 50 x 19, 10 px inside the figure, 4 px feather, 2944 px; 918,656 px outside it identical to lgh-C). | The chin speck is gone; at 3x zoom one faint dot is still visible just left of the mouth (`lgh-mouth-zoom.jpg`). |
+| lgh-prop-giantlamby | Tom's first attachment (`..yzyj1.jpeg`): standalone worn grey-beige Lamby, arms open. 720x1280, border grey snapped to exact #808080, not shifted (rows 333 to 1070). | `art/raw/keyframes/rose-lamby-lover/lgh-prop-giantlamby.png`. Not run through Bria and not baked; it is the raw prop for the 2.0 to 4.0 s crowd. |
+
+Mapping note: Tom numbered the two pictures the other way round (Image 1 = Copen, Image 2 = giant Lamby); by content the first shown is the standalone Lamby and the second is Rose holding Lamby, so each went where it belongs.
+
+Flag, still true: the new Rose-with-Lamby picture is NOT a pixel-locked twin of lgh-C. It measures almost exactly like the old one (the same head turn and tilt, jaw, eyes and Lamby differ from lgh-C: 5,000 to 7,500 px differ per 30 rows below the nose against 0 for lgh-A and lgh-Aopen). Only its mouth is used, so lgh-Copen is lgh-C with a new mouth, and the head pose is lgh-C's.
+
+Disposition: `data/lines.js` and `tools/lambyhug_test.py` untouched (the 3.63 s `lamby_hug` clip and the 2 failing deck checks wait for the Battle 3 wiring pass). piccheck (`--anchor art/raw/stage/studio-rose-cozy-idle-grey.png --feet 1097`) PASS on all five: lgh-A 1097, lgh-B 1096, lgh-C 1096, lgh-Aopen 1097, lgh-Copen 1096.
+
+The giant-Lamby flag below is now partly answered: the raw standing prop exists, but it is unmatted and unbaked.
+
 ## Anchor
 
 `art/raw/stage/studio-rose-cozy-idle-grey.png` (pink bunny-and-lamb hoodie, cream floral skirt, pink leggings, velcro sneakers, bow headband). Tom's attached copy is byte-identical to the repo file (`cmp`). Top 334, feet row 1097, foot x-centre 356.5. It is the standing endpoint of bridge 1 and the piccheck anchor. Read only, never rewritten.
@@ -25,7 +41,7 @@ B choice: `(5)` is the only one where her chin sits on Lamby's head and Lamby's 
 
 | Frame | Before (top / feet / h / foot x) | Shift applied | After (feet row, foot x) |
 |---|---|---|---|
-| lgh-A | 333 / 1098 / 766 / 367.5 | dx -6, dy -1 | 1097, 361.5 |
+| lgh-A | 333 / 1098 / 766 / 367.5 | dx -11, dy -1 (12-11 17:55: clamp removed; was dx -6) | 1097, 356.5 |
 | lgh-B | 343 / 1098 / 756 / 357.0 | dx 0, dy -1 | 1097, 357.0 |
 | lgh-C | 333 / 1098 / 766 / 366.5 | dx 0, dy -1 (feet row only) | 1097, 366.5 |
 

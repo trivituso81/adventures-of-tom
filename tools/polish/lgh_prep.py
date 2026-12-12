@@ -22,16 +22,19 @@ from PIL import Image
 ANCHOR, Z, OUT = sys.argv[1], sys.argv[2].rstrip('/') + '/', sys.argv[3]
 REPORT = sys.argv[4] if len(sys.argv) > 4 else '/tmp/lgh-report.json'
 FEET, LIM = 1097, 6
+NOLIM = ('lgh-A',)   # 12-11 17:55 (Tom): lgh-A takes its full shift, no clamp, so its feet sit exactly on the anchor's x-centre; lgh-Aopen follows it by registration
 G = 'Gemini_Generated_Image_6bbp9z6bbp9z6bbp'
 MAP = {'lgh-A': G + '(4).jpeg', 'lgh-B': G + '(5).jpeg', 'lgh-C': G + '(2).jpeg',
-       'lgh-Aopen': G + '.jpeg', 'lgh-Copen': G + '(6).jpeg'}
+       'lgh-Aopen': G + '.jpeg',
+       'lgh-Copen': 'lgh-Copen-v2.jpg',            # Tom's second attachment of 12-11 17:55 (Gemini_Generated_Image_yzyjkbyzyjkbyzyj.jpeg), replaces the zip's (6)
+       'lgh-prop-giantlamby': 'lgh-giantlamby-raw.jpg'}   # Tom's first attachment of 12-11 17:55 (..yzyj1.jpeg): standalone worn grey-beige Lamby, arms open
 # mouth window below the nose, in 720x1280 coordinates (y0, y1, x0, x1)
 ROI = {'A': dict(roi=(560, 645, 250, 410), ell=None),
        # lgh-Copen is NOT a clean twin of lgh-C (its head is turned and tilted down: eyes, jaw line, lamb and body all differ), so a
        # hull of the differences would drag in the jaw. Instead one ellipse around the closed smile and the open mouth, chosen by
        # eye 2026-12-11: open picture shifted (dx, dy) so its mouth sits on the closed mouth, centre (cx, cy), semi-axes (ax, ay),
        # kept 10 px inside the closed figure's silhouette so the face outline is never touched.
-       'C': dict(roi=None, ell=dict(dx=5, dy=-5, cx=306, cy=583, ax=50, ay=21, inset=10))}
+       'C': dict(roi=None, ell=dict(dx=5, dy=-5, cx=306, cy=581, ax=50, ay=19, inset=10))}
 
 def load(p):
     im = Image.open(p).convert('RGB')
@@ -73,6 +76,7 @@ for k in ('lgh-A', 'lgh-B', 'lgh-C'):
     dy = FEET - b
     dx = int(round(ix - x)) if k in ('lgh-A', 'lgh-B') else 0
     if k == 'lgh-C': cdx, cdy = 0, dy
+    elif k in NOLIM: cdx, cdy = dx, dy
     else: cdx, cdy = max(-LIM, min(LIM, dx)), max(-LIM, min(LIM, dy))
     rep[k] = dict(before=dict(top=t, feet=b, h=b - t + 1, fx=x), want_shift=dict(dx=dx, dy=dy), applied=dict(dx=cdx, dy=cdy))
     a = shift(a, cdx, cdy); t2, b2, x2 = feet(a); imgs[k] = a
@@ -119,7 +123,9 @@ def mouth_only(closed_key, open_key, tag):
     return comp, r
 imgs['lgh-Aopen'], rep['lgh-Aopen'] = mouth_only('lgh-A', 'lgh-Aopen', 'A')
 imgs['lgh-Copen'], rep['lgh-Copen'] = mouth_only('lgh-C', 'lgh-Copen', 'C')
-for name in ('lgh-A', 'lgh-B', 'lgh-C', 'lgh-Aopen', 'lgh-Copen'):
+g = snap(load(Z + MAP['lgh-prop-giantlamby'])); imgs['lgh-prop-giantlamby'] = g   # prop: resized and grey-snapped only, no shift
+t, b, x = feet(g); rep['lgh-prop-giantlamby'] = dict(top=t, bottom=b, h=b - t + 1, note='resize 720x1280 (box), border grey within 14 levels snapped to exact 808080; not aligned to the anchor')
+for name in ('lgh-A', 'lgh-B', 'lgh-C', 'lgh-Aopen', 'lgh-Copen', 'lgh-prop-giantlamby'):
     arr = imgs[name]; Image.fromarray(arr).save(f'{OUT}/{name}.png')
     c = [tuple(int(v) for v in arr[y, x]) for y, x in ((0, 0), (0, 719), (1279, 0), (1279, 719))]
     assert all(v == (128, 128, 128) for v in c), (name, c)
