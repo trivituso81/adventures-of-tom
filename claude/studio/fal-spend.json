@@ -5592,6 +5592,14 @@
    "what": "still cutouts lps-A, lps-B, lps-prop-pinch",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 3
+  },
+  {
+   "at": "2026-12-12T03:13Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.02,
+   "what": "still cutout wct-prop-tootburst (bria background remove)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }

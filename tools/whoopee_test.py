@@ -24,8 +24,8 @@ class Srv(socketserver.ThreadingTCPServer):
     def handle_error(self,*a): pass
 srv=Srv(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); port=srv.server_address[1]
 threading.Thread(target=srv.serve_forever,daemon=True).start()
-if not all(os.path.exists(os.path.join(ROOT,'data','stage','rose-%s.js'%k)) for k in ('cushion3q','cushionflat','tubaburst')):
-    print('SKIP: the three cutouts (stage-rose-cushion3q, -cushionflat, -tubaburst) are not baked yet, so the move plays its plain video. Run again after the art-bake job (card c-whoopee2).'); sys.exit(0)
+if not all(os.path.exists(os.path.join(ROOT,'data','stage','rose-%s.js'%k)) for k in ('cushion3q','cushionflat','wct_tootburst')):
+    print('SKIP: the three cutouts (stage-rose-cushion3q, -cushionflat, -wct_tootburst) are not baked yet, so the move plays its plain video. Run again after the art-bake job (card c-whoopee2).'); sys.exit(0)
 fails=[]
 def need(ok,what):
     print(('ok   ' if ok else 'FAIL ')+what[:400])

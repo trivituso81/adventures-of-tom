@@ -9,6 +9,9 @@ Card c-deedeekf5. Tom's GO (19:03, cap $0.13): Bria v3 video matte of bridge 2 t
 ## board-deedeeclose (2026-12-11): Deedee's three standard animation cards closed after Tom's live QA
 
 Tom 12-11 19:12: All good on Home Cook, Neat Freak and Registered Nut in the Battle Lab. Full smoke on merged main (stdanimdeedeew, 9e6fa31) passed. Board only, $0.00 additional spend.
+## wctpolish1 (2026-12-11): Rose's Mega Whoopee-Cushion Trap: toy cushion handoff, mirrored mega cushion, ring-free toot puff, damage burst under the turn bar
+
+Tom's frame-by-frame QA. One Bria cutout ($0.018) of his toot puff, baked as rose/wct_tootburst; the legacy gold-rings burst (rose/tubaburst) is purged. The toy cushion starts at full opacity at her fingertips at 1.745 s at 0.2 of her height wide, slides in front of the ground and the boss, then grows into the mega cushion (nozzle left, both mega pictures drawn mirrored). The puff is clamped to the monsters' half. The fight-card damage burst (engine/b3-book.js) is kept under the turn bar for every move.
 
 ## bas2fix1 (2026-12-11): Rose's Bait & Switch turn 2 fixed after Tom's watch
 

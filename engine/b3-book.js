@@ -723,7 +723,7 @@ function b3RenderFx() {
   const pos=bcFoePos(g),placed=[]; let h='';
   for(const f of B3.F.foes.slice().sort((x,y)=>((BF.hits[x.key]||{}).c0||0)-((BF.hits[y.key]||{}).c0||0))) { const c=BF.hits[f.key],p=pos[f.key]; if(!c||!p) continue;
     const big=bcOnBody(p),kk=(big?1:Math.max(.5,Math.min(1,p.w/230)))*(c.k||1),id=(f.D&&f.D.art)||f.id,b=big&&BF_BURST_AT[id]||[.8,.05],ca=big&&BF_CHIPS_AT[id]||[.62,.62],tags=big?c.tags:c.tags.slice(0,1);
-    let bx=p.w*b[0],by=p.h*b[1]; if((c.k||1)>1) by=Math.max(by,g.y0+g.TB+10-p.y+56*kk);   /* lghfinish1: a big burst's starburst (56 px each way at size 1) stays under the turn bar */
+    let bx=p.w*b[0],by=p.h*b[1]; by=Math.max(by,g.y0+g.TB+10-p.y+56*kk);   /* lghfinish1: a burst's starburst (56 px each way at size 1) stays under the turn bar; wctpolish1: for every damage burst, not only a big one */
     if((c.k||1)>1) { const W=110*kk,H=84*kk; for(let n=0;n<6&&placed.some(r=>Math.abs(r.x-(p.x+bx))<W&&Math.abs(r.y-(p.y+by))<H);n++) by+=H*.55; placed.push({x:p.x+bx,y:p.y+by}); }   // lambyhug1: a big burst (BF.big) moves down clear of an earlier one
     h+='<div class="fcx land" data-foe="'+f.key+'" style="left:'+p.x+'px;top:'+p.y+'px">'+(c.dmg?'<div class="burst" style="--k:'+kk+';left:'+bx+'px;top:'+by+'px">'+BF_BURST+'<b>'+c.dmg+'</b><span>Damage</span></div>':'')
       +(tags.length?'<div class="chs" style="--k:'+kk+';left:'+(p.w*ca[0])+'px;top:'+(p.h*ca[1])+'px">'+tags.map(t=>'<span class="cp '+t[0]+'">'+BF_STAR+'<b>'+btEsc(t[1])+'!</b></span>').join('')+'</div>':'')+'</div>'; }
