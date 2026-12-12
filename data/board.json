@@ -22683,6 +22683,10 @@
     {
      "d": "2026-12-11",
      "t": "deedeekf1g: four zips processed one at a time (asw 5, ccm 4, wbt 5, tmb 8 pictures, mapped by eye). Every figure arrived 1.32x too tall and 110 px low (same as dmb): one scale 0.755 per move then a pure shift, flagged. Mouth twins pasted mouth-only, identity asserted. piccheck 15 of 15 PASS. Bridges drafted, $0.9568 quoted, fal account ready (dollar balance not readable from here). Nothing paid."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as deedeekf1g: Deedee asw, ccm, wbt and tmb keyframes prepped and committed, 13 bridges quoted $0.9568, nothing paid"
     }
    ],
    "chat": {
@@ -42256,8 +42260,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "55b8c4c47bbcd41fd78eee053fd696b1c1c82ae0",
- "synced_at": "2026-12-12T04:03:36+00:00",
+ "synced": "5f76ab2fafcdc1ed2bf25f402ec601112852a377",
+ "synced_at": "2026-12-12T04:14:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
