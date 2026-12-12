@@ -33974,12 +33974,12 @@
    "id": "c-stdanim4",
    "tag": "stdanim4",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
    "title": "Grace Squishy standard animations: prep, quote 15 clips",
-   "next": "Tom: open the 15 raw clips (art/raw/clips/std-gracesq-*-t1.mp4) and say which pass visual QA. Nothing is paid until he says GO for Bria v3 ($0.05/s). Failed clips are re-tried only after the Three-fails rule.",
+   "next": "Waiting on [t-stdanim-gracesq-matte]: Tom says GO to matte the 15 raw clips (about $1.29) or names clips to remake. Then bake and wire Grace Squishy.",
    "created": "2026-12-11",
    "changed": "2026-12-12",
    "blocks": [],
@@ -33992,7 +33992,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim4 in data/board.json. Hard guardrails: $0.00 spent until Tom taps GO on t-stdanim-grace-go; no fal.ai call (H3 Max) and no Bria call before that GO; Bria v3 only, held until raw H3 Max clip QA passes. Unpack the 12 zip images into art/raw/keyframes/standard/grace-squishy/, inspect each by eye, rename to codes (grd, hit, ddg, koa, kob, vic, lvl, runa, runb, giv, cst, trd), resize to 720x1280 on #808080 and align to studio-grace-squishy-idle-grey.png (feet row and centre), report every shift, commit raw and prepped frames. Draft the 15 H3 Max 768P inputs with physical motion words only, no left or right words, giv with the bare arm palm up. Then add the GO card and stop. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-grace-go",
+   "after": "t-stdanim-gracesq-matte",
    "history": [
     {
      "d": "2026-12-11",
@@ -34014,6 +34014,10 @@
     {
      "d": "2026-12-12",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Rescue outcome: BACK TO YOU. Work is done up to raw clip QA; contact sheet claude/studio/std-gracesq-raw-sheet.jpg added; Tom card t-stdanim-gracesq-matte asks for the matte GO. Nothing spent this session."
     }
    ],
    "rescue": {
@@ -34027,7 +34031,8 @@
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukGwC7RPCjhHAPyCsBN",
     "opening": "rescue"
-   }
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "t-stdanim-grace-go",
@@ -40399,6 +40404,35 @@
    "blocks": [],
    "created": "2026-12-12",
    "changed": "2026-12-12"
+  },
+  {
+   "id": "t-stdanim-gracesq-matte",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-grace-1",
+   "title": "Grace Squishy raw clips: matte all 15 for about $1.29?",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [
+    "c-stdanim4"
+   ],
+   "next": "15 raw Grace Squishy clips are made ($2.06 spent). Look at claude/studio/std-gracesq-raw-sheet.jpg (one row per clip, in order: idle, guard, guardidle, hit, dodge, ko1, ko2, victory, levelup, runstart, runab, runba, give, cast, tired); the real clips are art/raw/clips/std-gracesq-<code>-t1.mp4. Claude's look at the sheet found each clip starting and ending on its keyframe and no limb swaps. Matting all 15 on Bria v3 costs about $1.29 (cap $1.60); nothing is spent until you choose. Pick one answer. This unblocks c-stdanim4.",
+   "choices": [
+    "GO: matte all 15 clips, up to $1.60 (Recommended)",
+    "Remake some clips first: my note names which"
+   ],
+   "leads": [
+    "Claude mattes the 15 through the dispatcher, bakes and wires them like Rose Cozy and tests Battle 3.",
+    "Nothing is spent. Claude changes one thing in the named clips and runs each once."
+   ],
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by the rescue session of c-stdanim4."
+    }
+   ]
   }
  ],
  "sessions": [
