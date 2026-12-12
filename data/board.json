@@ -34549,6 +34549,186 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-stdanim-deedee-cook",
+   "tag": "stdanimdeedeecook",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-deedee-3",
+   "title": "Deedee Home Cook standard animations: prep, quote 15 clips",
+   "next": "Keyframes prepped and 15 H3 Max clip inputs written (claude/studio/std-deedee-cook-clips.json); $0.00 spent. Tom: tap GO on t-stdanim-deedee-cook-go and supply the Vibe idle picture art/raw/stage/studio-deedee-cook-idle-grey.png (not in the zip, not in the repo). Bria v3 stays held until raw clip QA.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "prompt": {
+    "what": "Deedee Home Cook standard battle set: run the 15 raw H3 Max clips once after Tom's GO; spends nothing before that.",
+    "before": [
+     "Attach the Home Cook idle picture (art/raw/stage/studio-deedee-cook-idle-grey.png: Deedee standing relaxed in the dusty-rose blouse, cream floral apron, 720x1280 on #808080), or say which stand-in to use.",
+     "Tap GO on t-stdanim-deedee-cook-go."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, frame checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim-deedee-cook in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-deedee-cook-go; Bria v3 only (bria/video/background-removal/v3, $0.05 a second), never v1, and held until raw H3 Max clip QA passes. The 12 prepped keyframes are in art/raw/keyframes/standard/deedee-cook/ and the 15 clip inputs are in claude/studio/std-deedee-cook-clips.json. Check the idle picture art/raw/stage/studio-deedee-cook-idle-grey.png first (720x1280, #808080, feet row 1097, figure 762 px tall, same outfit as the keyframes). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-stdanim-deedee-cook-go",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation from Tom's brief (12-11, Deedee Home Cook standard battle animations, zip of 12 keyframes). Requested under c-stdanim2, which stays Tom's own set and is untouched."
+    }
+   ]
+  },
+  {
+   "id": "t-stdanim-deedee-cook-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-3",
+   "title": "Deedee Home Cook standard clips: go for 15 clips, $2.06?",
+   "next": "Deedee Home Cook: 12 keyframes prepped (claude/studio/std-deedee-cook-keyframes-prep.md) and 15 clip inputs written (claude/studio/std-deedee-cook-clips.json). Quote: H3 Max 768P 25.8 s at $0.08 a second = $2.06; Bria v3 cut-outs 25.8 s at $0.05 a second = $1.29 (about $1.52 if clips run as long as Rose Cozy's did); combined $3.35. Bria stays held after H3 Max until the raw clip check passes. $0.00 is spent. One thing is missing: the idle picture art/raw/stage/studio-deedee-cook-idle-grey.png was not in the zip. Attach it with or before your tap. Tap one answer. This unblocks c-stdanim-deedee-cook.",
+   "choices": [
+    "GO: run the 15 raw clips once, up to $2.06 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs each clip once, logs every row, checks the real frames, makes one labeled QA reel, and stops before Bria.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-stdanim-deedee-cook"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation with c-stdanim-deedee-cook."
+    }
+   ]
+  },
+  {
+   "id": "c-stdanim-deedee-neat",
+   "tag": "stdanimdeedeeneat",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-deedee-2",
+   "title": "Deedee Neat Freak standard animations: prep, quote 15 clips",
+   "next": "Keyframes prepped and 15 H3 Max clip inputs written (claude/studio/std-deedee-neat-clips.json); $0.00 spent. Tom: tap GO on t-stdanim-deedee-neat-go and supply the Vibe idle picture art/raw/stage/studio-deedee-neat-idle-grey.png (not in the zip, not in the repo). Bria v3 stays held until raw clip QA.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "prompt": {
+    "what": "Deedee Neat Freak standard battle set: run the 15 raw H3 Max clips once after Tom's GO; spends nothing before that.",
+    "before": [
+     "Attach the Neat Freak idle picture (art/raw/stage/studio-deedee-neat-idle-grey.png: Deedee standing relaxed in the dusty-teal t-shirt, charcoal joggers, 720x1280 on #808080), or say which stand-in to use.",
+     "Tap GO on t-stdanim-deedee-neat-go."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, frame checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim-deedee-neat in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-deedee-neat-go; Bria v3 only (bria/video/background-removal/v3, $0.05 a second), never v1, and held until raw H3 Max clip QA passes. The 12 prepped keyframes are in art/raw/keyframes/standard/deedee-neat/ and the 15 clip inputs are in claude/studio/std-deedee-neat-clips.json. Check the idle picture art/raw/stage/studio-deedee-neat-idle-grey.png first (720x1280, #808080, feet row 1097, figure 762 px tall, same outfit as the keyframes). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-stdanim-deedee-neat-go",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation from Tom's brief (12-11, Deedee Neat Freak standard battle animations, zip of 12 keyframes). Requested under c-stdanim2, which stays Tom's own set and is untouched."
+    }
+   ]
+  },
+  {
+   "id": "t-stdanim-deedee-neat-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-2",
+   "title": "Deedee Neat Freak standard clips: go for 15 clips, $2.06?",
+   "next": "Deedee Neat Freak: 12 keyframes prepped (claude/studio/std-deedee-neat-keyframes-prep.md) and 15 clip inputs written (claude/studio/std-deedee-neat-clips.json). Quote: H3 Max 768P 25.8 s at $0.08 a second = $2.06; Bria v3 cut-outs 25.8 s at $0.05 a second = $1.29 (about $1.52 if clips run as long as Rose Cozy's did); combined $3.35. Bria stays held after H3 Max until the raw clip check passes. $0.00 is spent. One thing is missing: the idle picture art/raw/stage/studio-deedee-neat-idle-grey.png was not in the zip. Attach it with or before your tap. Tap one answer. This unblocks c-stdanim-deedee-neat.",
+   "choices": [
+    "GO: run the 15 raw clips once, up to $2.06 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs each clip once, logs every row, checks the real frames, makes one labeled QA reel, and stops before Bria.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-stdanim-deedee-neat"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation with c-stdanim-deedee-neat."
+    }
+   ]
+  },
+  {
+   "id": "c-stdanim-deedee-nurse",
+   "tag": "stdanimdeedeenurse",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-deedee-1",
+   "title": "Deedee School Nurse standard animations: prep, quote 15",
+   "next": "Keyframes prepped and 15 H3 Max clip inputs written (claude/studio/std-deedee-nurse-clips.json); $0.00 spent. Tom: tap GO on t-stdanim-deedee-nurse-go and supply the Vibe idle picture art/raw/stage/studio-deedee-nurse-idle-grey.png (not in the zip, not in the repo). Bria v3 stays held until raw clip QA.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "prompt": {
+    "what": "Deedee Registered Nut (School Nurse) standard battle set: run the 15 raw H3 Max clips once after Tom's GO; spends nothing before that.",
+    "before": [
+     "Attach the Registered Nut (School Nurse) idle picture (art/raw/stage/studio-deedee-nurse-idle-grey.png: Deedee standing relaxed in the white lab coat, slate-blue scrubs, SCHOOL NURSE badge, 720x1280 on #808080), or say which stand-in to use.",
+     "Tap GO on t-stdanim-deedee-nurse-go."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, frame checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim-deedee-nurse in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-deedee-nurse-go; Bria v3 only (bria/video/background-removal/v3, $0.05 a second), never v1, and held until raw H3 Max clip QA passes. The 12 prepped keyframes are in art/raw/keyframes/standard/deedee-nurse/ and the 15 clip inputs are in claude/studio/std-deedee-nurse-clips.json. Check the idle picture art/raw/stage/studio-deedee-nurse-idle-grey.png first (720x1280, #808080, feet row 1097, figure 762 px tall, same outfit as the keyframes). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-stdanim-deedee-nurse-go",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation from Tom's brief (12-11, Deedee Registered Nut (School Nurse) standard battle animations, zip of 12 keyframes). Requested under c-stdanim2, which stays Tom's own set and is untouched."
+    }
+   ]
+  },
+  {
+   "id": "t-stdanim-deedee-nurse-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Deedee School Nurse standard clips: go for 15, $2.06?",
+   "next": "Deedee Registered Nut (School Nurse): 12 keyframes prepped (claude/studio/std-deedee-nurse-keyframes-prep.md) and 15 clip inputs written (claude/studio/std-deedee-nurse-clips.json). Quote: H3 Max 768P 25.8 s at $0.08 a second = $2.06; Bria v3 cut-outs 25.8 s at $0.05 a second = $1.29 (about $1.52 if clips run as long as Rose Cozy's did); combined $3.35. Bria stays held after H3 Max until the raw clip check passes. $0.00 is spent. One thing is missing: the idle picture art/raw/stage/studio-deedee-nurse-idle-grey.png was not in the zip. Attach it with or before your tap. Tap one answer. This unblocks c-stdanim-deedee-nurse.",
+   "choices": [
+    "GO: run the 15 raw clips once, up to $2.06 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs each clip once, logs every row, checks the real frames, makes one labeled QA reel, and stops before Bria.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-stdanim-deedee-nurse"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by this conversation with c-stdanim-deedee-nurse."
+    }
+   ]
   }
  ],
  "sessions": [
