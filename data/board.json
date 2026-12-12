@@ -35058,6 +35058,69 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-lgh2 in data/board.json, claude/studio/lgh-bridges.json and claude/studio/lgh-keyframes-prep.md. Your first push is the commit board: start c-lgh2. Run the three paid bridges once each only if Tom has said GO (his words are on the card t-lgh-bridges-go); otherwise stop and write ended without shipping. Log each with tools/polish/spend.py, look at the real frames, no retry, no second seed, no Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-rosekf24",
+   "tag": "rosekf24",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-3",
+   "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "after": "t-wct-bridges-go",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
+   },
+   "next": "Keyframes prepped and committed, whoopee1 audited, five bridges quoted $0.368 (about $1.02 with the Bria matte). Nothing spent. Waits on Tom: t-wct-bridges-go.",
+   "prompt": {
+    "what": "Run Rose's Mega Whoopee-Cushion Trap (wct) five H3 Max bridges once each and stop for Tom's look at the raw clips.",
+    "before": [
+     "Answer GO on the Tom card t-wct-bridges-go (or Change it with a note)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/wct-bridges.json and the bas, rst and ssr precedents)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/wct-keyframes-prep.md, claude/studio/wct-bridges.json and card c-rosekf24 in data/board.json. If t-wct-bridges-go is answered GO, upload the keyframes in art/raw/keyframes/rose-prankster/ and the Silly anchor, run the five bridges once each on fal (minimax/h3-max/image-to-video, inputs exactly as in wct-bridges.json, one pass, no retry), log each with tools/polish/spend.py, download the clips to art/raw/clips/, extract frames and look at them against the risks listed in the prep file (B1 invented objects or glow, B2 cushion leaves her hands and the clip ends empty-handed, B3 and B5 reach the last picture), write what you saw into the card, and add the Tom QA card. Do not run Bria and do not retry a bridge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (17:46) sent the wct keyframes zip and approved repo access. Free prep, bridges file and quote, then stop for his GO. No session link in context, so chat url is blank."
+    }
+   ]
+  },
+  {
+   "id": "t-wct-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-3",
+   "title": "Mega Whoopee-Cushion Trap: spend $0.368 on five bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf24"
+   ],
+   "next": "Your five wct keyframes are prepped and pass the checks (feet row 1097, wct-Dopen identical to wct-D outside the mouth). Five paid bridges on fal H3 Max 768P cost $0.368 ($0.0736 each, worst case about $0.65); the Bria matte afterwards is about $0.65 more, about $1.02 in all. Nothing is spent until you answer. Two things to know: the small whoopee cushion has no cutout of its own (it exists only inside wct-A), and whoopee1 already has the line Everybody sit down!, so Excuse YOU! stays an unwired draft. Tap one answer. This unblocks c-rosekf24.",
+   "choices": [
+    "GO: spend up to $0.38 on the five bridges (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf24 (card c-rosekf24)."
+    }
+   ]
   }
  ],
  "sessions": [
