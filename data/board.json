@@ -34811,7 +34811,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/ssr-keyframes-prep.md, claude/studio/ssr-bridges.json and card c-rosekf23 in data/board.json. If t-ssr-bridges-qa passed, matte the two bridges with Bria v3 (bria/video/background-removal/v3, about $0.26 in all), log each spend with tools/polish/spend.py, bake and wire the 5.0 s Supersonic Raspberry timeline from the notes in ssr-keyframes-prep.md (no drawn rings: words, shake, punch, knock-back and the existing sounds only), test, and run a 951x648 recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "id": "c-rosekf23",
-   "col": "prog",
+   "col": "done",
    "tag": "rosekf23",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -34830,8 +34830,13 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf23: Rose's Supersonic Raspberry keyframes prepped and two raw bridges made once, $0.1472, waiting on Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf23: Rose's Supersonic Raspberry keyframes prepped and two raw bridges made once, $0.1472, waiting on Tom's look"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-ssr-bridges-qa",
@@ -34861,8 +34866,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf23 (card c-rosekf23)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "t-svc-voice-gen",
@@ -38743,8 +38753,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "01a990c5e1acdc16f135283c172094e7fdb0b4b9",
- "synced_at": "2026-12-12T01:45:32+00:00",
+ "synced": "8a246d738bf8aa2919d248315b037eac653b2970",
+ "synced_at": "2026-12-12T01:46:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
