@@ -1,3 +1,21 @@
+## pipev2bake (2026-12-11): the Turbo A/B bake-off ran: six 0.92 s clips, once each through the dispatcher, booked $0.3312, no matte spend
+
+Card c-pipev2bake, Tom's APPROVE on t-pipev2-bakeoff-go (12-11 22:07): "$0.3312 exact hard ceiling ... MAX_SAME_PAIR_RUNS = 1, zero retries, zero Bria/matting spend".
+
+| Fact | Value |
+|---|---|
+| Sent | 6 requests, each once: plan, reserve (commit cb8420b), sent, complete, telemetry, release, all through `tools/studio/fal_dispatch.py`. Session `bake-20261211-2215` |
+| Booked | 3 x $0.0736 (H3 Max) + 3 x $0.0368 (H3 Max Turbo) = $0.3312 at list price, in `art/ledger/spend/` only |
+| fal balance (costs-sync in dry-run mode, whole cents) | $32.61 before, $32.30 after (read twice): down $0.31, under the quote |
+| Files | `art/raw/clips/pipev2-bakeoff/pair1-tom-max.mp4`, `pair1-tom-turbo.mp4`, `pair2-rose-max.mp4`, `pair2-rose-turbo.mp4`, `pair3-deedee-max.mp4`, `pair3-deedee-turbo.mp4` (each 768 x 1344, 22 pictures, 0.917 s) |
+| Report | `claude/studio/pipev2-bakeoff-run1.md` (the six-row metrics table, what the frames show, the verdict by the written rule); contact sheets and `metrics.json` in `claude/studio/pipev2-bakeoff/` |
+| Gate (free Stage 0 cut-out, halofix1 count) | pair 1: both models not passed on halo (Max 2.10%, Turbo 1.69%); pairs 2 and 3: both PASS. Turbo passes the gate wherever H3 Max does |
+| Not done | nothing sent to BiRefNet or Bria; no retry; Tier 1 in the brief is unchanged until Tom judges the six clips (t-pipev2-turbo-verdict); c-tier0std1 not built |
+
+Two things the gate got wrong on these clips, reported and not changed (card t-gatefind-go): the halo count takes the grey glass rim of Tom's jar and his grey shoes for backdrop grey, and the face check says not covered while Deedee's forearms hide her mouth and nose for two to three pictures.
+
+Not run: `tools/smoke.py` (no file the game loads changed; the clips are under `art/raw/`, which the site does not publish).
+
 ## animpace1a (2026-12-11): a pacing test now measures every assembled battle move with no browser and never lets one get worse; Tom's four pacing rules are in his eye list. Part 1 of 5 of the battle pacing card, $0.00
 
 Card c-animpace1. Tom's work order of 12-11 22:04 (kept word for word in `claude/animpace1-workorder.md`), with his approved overrides of 21:45: the spoken line starts over action and a static talking hold is at most 0.30 s; active character animation at least 60% of a Basic, 65% of Skills 1 to 4, 65 to 70% of a Capstone and at least 6.5 s; dead air at most 0.25 s outside hit-stop; effect layers live at the payoff at least 2, 3, 4, 4, 6 by tier.

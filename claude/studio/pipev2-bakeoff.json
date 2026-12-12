@@ -3,7 +3,7 @@
  "kind": "bakeoff",
  "char": "bakeoff",
  "matte_allowance": false,
- "about": "pipev2 (Tom 2026-12-11): the 3-pair A/B bake-off that gates Tier 1. Each pair once on minimax/h3-max and once on minimax/h3-max-turbo, 0.92 s, 768P, seed 1, the same words. Quote $0.3312. NOT RUN: waits for Tom's APPROVE.",
+ "about": "pipev2 (Tom 2026-12-11): the 3-pair A/B bake-off that gates Tier 1. Each pair once on minimax/h3-max and once on minimax/h3-max-turbo, 0.92 s, 768P, seed 1, the same words. Quote $0.3312. Tom's APPROVE: 12-11 22:07, with the six file names (pair1-tom-max.mp4 and so on).",
  "pass_rule": "Turbo passes when, on all three pairs, its clip passes the QA gate wherever the H3 Max clip does and Tom's eye sees no loss. One pair worse: Tier 1 stays on H3 Max.",
  "jobs": [
   {
@@ -28,7 +28,8 @@
     "image_url": "<upload of start>",
     "end_image_url": "<upload of end>"
    },
-   "out": "art/raw/clips/pipev2-bakeoff-tom-sb-idle-ssA-max.mp4"
+   "out": "art/raw/clips/pipev2-bakeoff/pair1-tom-max.mp4",
+   "file": "pair1-tom-max.mp4"
   },
   {
    "clip_code": "tom-sb-idle-ssA-turbo",
@@ -52,7 +53,8 @@
     "image_url": "<upload of start>",
     "end_image_url": "<upload of end>"
    },
-   "out": "art/raw/clips/pipev2-bakeoff-tom-sb-idle-ssA-turbo.mp4"
+   "out": "art/raw/clips/pipev2-bakeoff/pair1-tom-turbo.mp4",
+   "file": "pair1-tom-turbo.mp4"
   },
   {
    "clip_code": "rose-njb-idle-A-max",
@@ -76,7 +78,8 @@
     "image_url": "<upload of start>",
     "end_image_url": "<upload of end>"
    },
-   "out": "art/raw/clips/pipev2-bakeoff-rose-njb-idle-A-max.mp4"
+   "out": "art/raw/clips/pipev2-bakeoff/pair2-rose-max.mp4",
+   "file": "pair2-rose-max.mp4"
   },
   {
    "clip_code": "rose-njb-idle-A-turbo",
@@ -100,7 +103,8 @@
     "image_url": "<upload of start>",
     "end_image_url": "<upload of end>"
    },
-   "out": "art/raw/clips/pipev2-bakeoff-rose-njb-idle-A-turbo.mp4"
+   "out": "art/raw/clips/pipev2-bakeoff/pair2-rose-turbo.mp4",
+   "file": "pair2-rose-turbo.mp4"
   },
   {
    "clip_code": "deedee-nurse-idle-grd-max",
@@ -124,7 +128,8 @@
     "image_url": "<upload of start>",
     "end_image_url": "<upload of end>"
    },
-   "out": "art/raw/clips/pipev2-bakeoff-deedee-nurse-idle-grd-max.mp4"
+   "out": "art/raw/clips/pipev2-bakeoff/pair3-deedee-max.mp4",
+   "file": "pair3-deedee-max.mp4"
   },
   {
    "clip_code": "deedee-nurse-idle-grd-turbo",
@@ -148,7 +153,8 @@
     "image_url": "<upload of start>",
     "end_image_url": "<upload of end>"
    },
-   "out": "art/raw/clips/pipev2-bakeoff-deedee-nurse-idle-grd-turbo.mp4"
+   "out": "art/raw/clips/pipev2-bakeoff/pair3-deedee-turbo.mp4",
+   "file": "pair3-deedee-turbo.mp4"
   }
  ]
 }

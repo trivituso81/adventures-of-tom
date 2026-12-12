@@ -38942,7 +38942,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits for Tom's APPROVE on t-pipev2-bakeoff-go. Then make the six test clips once each through the dispatcher ($0.3312), cut them out locally, run the QA gate on each, and show Tom the two models side by side with a verdict.",
+   "next": "Shipped as pipev2bake. Six 0.92 second clips made once each through the dispatcher, booked $0.3312 at list price (fal balance $32.61 before, $32.30 after), nothing sent to BiRefNet or Bria. At the gate Turbo passes wherever H3 Max does: pairs 2 and 3 pass on both models, pair 1 misses the halo check on both (the jar's grey glass). The six files are in art/raw/clips/pipev2-bakeoff/ and the table is in claude/studio/pipev2-bakeoff-run1.md. Tom judges the six clips by eye (t-pipev2-turbo-verdict); Tier 1 in the brief is unchanged until then.",
    "prompt": {
     "what": "Runs the six bake-off clips once each after Tom's APPROVE, checks them with the free tools and reports which model wins. Spends $0.3312 at most.",
     "before": [
@@ -38980,8 +38980,21 @@
     {
      "d": "2026-12-11",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's APPROVE of 12-11 22:07), after halofix1 shipped."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Ran: plan, reserve (ledger commit cb8420b, balance $32.61), six pictures uploaded and checked byte for byte, six requests sent once (fal request ids on the ledger jobs), complete at $0.0736 x 3 and $0.0368 x 3 = $0.3312, telemetry pushed, lease released. Every clip 768 x 1344, 22 pictures, 0.917 s. fal balance after: $32.30, read twice (whole cents), so down $0.31."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Measured at $0.00 with the free Stage 0 cut-out and the gate (halofix1 count): pair 1 Tom, Max halo 2.10% and Turbo 1.69% (both ESCALATE_BIREFNET_V2, reported and not sent); pair 2 Rose and pair 3 Deedee PASS on both. Endpoint RMSE 6.7 to 8.1 on all six (limit 9.0), foot drift 0 to 1 px, mass 99.7% to 109.4%, largest jump 2.38% to 3.98% (Turbo higher on all three pairs; pair 1 Turbo 3.98% against the 4.0% limit). Outline sharpness Turbo over Max: 1.001, 0.947, 0.999."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Frames looked at (three contact sheets, three zooms): both models show the same motion on every pair. Tom's jar fades in see-through at the hip; Rose's eyes are shut through the middle and Turbo smears the buzzer for one more picture; Deedee's forearms pass in front of her mouth and nose on pictures 10 and 11 in both models, which the gate's face check did not flag. Findings for Tom on t-gatefind-go."
     }
-   ]
+   ],
+   "after": "t-pipev2-turbo-verdict"
   },
   {
    "id": "t-tier0-rule",
@@ -39567,6 +39580,126 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-pipev2-turbo-verdict",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "tool-studio",
+   "title": "Bake-off: may Tier 1 use the half-price Turbo model?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-tier1turbo1"
+   ],
+   "next": "Look at the six bake-off clips (art/raw/clips/pipev2-bakeoff/: pair1-tom-max.mp4, pair1-tom-turbo.mp4, pair2-rose-max.mp4, pair2-rose-turbo.mp4, pair3-deedee-max.mp4, pair3-deedee-turbo.mp4; they were also sent in chat) and decide whether guardidle, victory, give and tired may be made on H3 Max Turbo at $0.0368 instead of $0.0736. Fact: at the QA gate Turbo passed wherever H3 Max passed (pairs 2 and 3 both pass; pair 1 misses the halo check on both). Turbo's largest picture-to-picture change is a little higher on all three pairs and its outline is 5% softer on the Rose pair. By eye both models move the same way; Turbo smears Rose's buzzer for one more picture. It saves $0.1472 a Vibe. Say Yes or No in chat, or tap. This unblocks c-tier1turbo1.",
+   "choices": [
+    "Yes: Turbo for guardidle, victory, give and tired (Recommended)",
+    "No: keep those four on H3 Max"
+   ],
+   "leads": [
+    "A session writes it into the brief and prompts.json; a Vibe's ceiling becomes $0.8464.",
+    "The four stay on H3 Max; a Vibe's ceiling stays $0.9936. The bake-off section records your reason."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2bake (card c-pipev2bake). Table and frames: claude/studio/pipev2-bakeoff-run1.md."
+    }
+   ]
+  },
+  {
+   "id": "c-tier1turbo1",
+   "tag": "tier1turbo1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Write the bake-off verdict into the brief",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's answer on t-pipev2-turbo-verdict. Then set Tier 1 in the brief, prompts.json and the price tables to his answer (Turbo, or H3 Max for good). $0.00.",
+   "prompt": {
+    "what": "Writes Tom's bake-off verdict into the standard animations brief and its prompt file. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-pipev2-turbo-verdict, or say Yes or No in chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written here; a test catches mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (Animation pipeline 2.0), claude/studio/standard-animations-brief.md (the routing table, the price tables and the bake-off section), claude/studio/pipev2-bakeoff-run1.md, claude/studio/std-prompts/prompts.json and card c-tier1turbo1 with the answer on t-pipev2-turbo-verdict in data/board.json. Your first push is the commit board: start c-tier1turbo1. Spend nothing. On Yes: say in the brief that the bake-off passed (with the date, the table's key numbers and Tom's words), make minimax/h3-max-turbo/image-to-video the Tier 1 endpoint now (remove the until-the-bake-off wording and the endpoint_until_bakeoff_passes field of prompts.json), keep the price tables' Turbo figures as the only ones, and change rule 5 of Animation pipeline 2.0 in CLAUDE.md the same way. On No: move guardidle, victory, give and tired to Tier 2 on H3 Max in the brief and prompts.json, keep the H3 Max price figures as the only ones, and record his reason. Update tools/studio/std_prompts_test.py to match and run the four tests in tools/studio. Ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2bake (card c-pipev2bake). Waits for Tom's answer on t-pipev2-turbo-verdict."
+    }
+   ]
+  },
+  {
+   "id": "t-gatefind-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "tool-studio",
+   "title": "QA gate: fix the two misses the bake-off showed?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-gatefind1"
+   ],
+   "next": "Decide whether the QA gate is corrected for two things it got wrong on the six bake-off clips. Fact 1, the face check: Deedee's forearms pass in front of her mouth and nose on pictures 10 and 11 of both guard clips, and the gate said her face was not covered, because it follows the whole face box and her eyes stayed in view. Fact 2, the halo check: both Tom clips read over the 1.5% limit (2.10% and 1.69%) because the grey glass rim of his jar and his grey shoes are counted as backdrop grey; the cut-out looks right over a dark background. Pictures: claude/studio/pipev2-bakeoff/zoom_pair3.jpg and zoom_pair1_halo.jpg. Neither changes the bake-off's result. Say your answer in chat, or tap. This unblocks c-gatefind1.",
+   "choices": [
+    "Yes: fix both, with a replay of the stored clips as proof (Recommended)",
+    "Only the face check",
+    "No: leave the gate as it is"
+   ],
+   "leads": [
+    "A session adds a nose-and-mouth measure to the face check and stops the halo count taking the picture's own grey things for backdrop, at $0.00, and shows the old and new verdict of every stored clip before it ships.",
+    "A session changes the face check only. A clip with a grey or glass prop keeps reading as halo and goes up the matting ladder.",
+    "Nothing changes. A forearm over the mouth can pass the gate, and you catch it by eye."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2bake (card c-pipev2bake). Evidence: claude/studio/pipev2-bakeoff-run1.md, Two things the gate got wrong."
+    }
+   ]
+  },
+  {
+   "id": "c-gatefind1",
+   "tag": "gatefind1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "QA gate: mouth cover and grey props",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's answer on t-gatefind-go. Then correct the face check (a forearm over mouth and nose must fail) and the halo count (a grey prop of the picture itself is not backdrop grey), each proven on the bake-off clips and replayed on the stored ones. $0.00.",
+   "prompt": {
+    "what": "Corrects two checks of the QA gate that the bake-off clips showed to be wrong, by Tom's answer on t-gatefind-go, with a replay as proof. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-gatefind-go, or say it in chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the two measures are not designed yet)",
+    "effort": "high (two measures to design and calibrate against stored clips without breaking the ones that pass)",
+    "text": "Read CLAUDE.md (Animation pipeline 2.0; a limit in LIMITS is Tom's number), claude/studio/pipev2-bakeoff-run1.md (Two things the gate got wrong), tools/studio/preexec_gate_v2.py (face_corridor, track, halo_swatches, run_checks) and card c-gatefind1 with the answer on t-gatefind-go in data/board.json. Your first push is the commit board: start c-gatefind1. Spend nothing and send nothing to fal. Do only the part his answer names. Face check: add a measure of the nose and mouth part of the face box so that a limb in front of mouth and nose for 2 pictures or more is a face_wipe (fault of the video); it must fail art/raw/clips/pipev2-bakeoff/pair3-deedee-max.mp4 and pair3-deedee-turbo.mp4, whose pictures 10 and 11 show it, and it must still pass pair1 and pair2 of that folder and the 15 accepted Rose Prankster clips, whose faces change expression and shut their eyes without being covered. Halo count: a border pixel that is the picture's own neutral grey (the glass rim of the jar and the grey shoes in pair1-tom-max.mp4 and pair1-tom-turbo.mp4) must not count as residual backdrop grey, so both pair 1 clips read 1.5% or less, while the drawn 2 px grey rim, the fringe clip of the test and a matte made 2 px too wide on three stored clips still fail. Keep every number in LIMITS. Before you push, replay the gate on the six bake-off clips and the 26 stored clips of halofix1 and put the old and new verdict of each in docs/CHANGES.md. If a measure cannot meet both sides, stop after two tries the same way and say so on the card. Update tools/studio/preexec_gate_test.py and the brief's check table, run the four tests in tools/studio (PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers for the gate test), and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2bake (card c-pipev2bake). Waits for Tom's answer on t-gatefind-go."
+    }
+   ]
   }
  ],
  "sessions": [
