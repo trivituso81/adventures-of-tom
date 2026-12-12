@@ -39033,6 +39033,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosesize2",
+   "title": "Family sized by the idle video from the first frame of a fight (Rose shrank at the start)",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "prog",
+   "thread": "anim-rose-1",
+   "tag": "rosesize2",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Claude sizes each family member by the idle video's row count from its definition while the picture loads, so nobody changes size a few seconds into a fight.",
+   "chat": {
+    "url": "",
+    "opening": "\"she still shrinks fown from when the battle starts to when she goes idle\""
+   },
+   "prompt": {
+    "what": "Stops the family changing size a few seconds into a fight.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: cause worked out from the code)",
+    "effort": "medium (one function, cause known)",
+    "text": "Read CLAUDE.md and card c-rosesize2 in data/board.json. First push: board: start c-rosesize2. In engine/b3-book.js b3StoryIdleVis, size the figure from the idle clip's definition (BCLIPS[b3cOf(id,'idle')].frames[0]) while its picture loads. Test, ship as rosesize2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (21:02): she still shrinks fown from when the battle starts to when she goes idle"
+    }
+   ]
   }
  ],
  "sessions": [
