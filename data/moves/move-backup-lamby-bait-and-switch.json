@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:backup_lamby_bait_and_switch",
- "rev": 12,
+ "rev": 13,
  "live": {
   "body": {
    "clip": "rose_bas_b3",
@@ -104,10 +104,10 @@
      {
       "id": "holde",
       "clip": "rose_bas_holde",
-      "budget": 1.2,
+      "budget": 0.9,
       "at": "target",
       "pad": 0,
-      "speed": 0.4517,
+      "speed": 0.6022,
       "action": "Held on E: giggling behind her hands (the game jiggles her a few pixels)."
      },
      {
@@ -115,24 +115,24 @@
       "clip": "rose_bas_b7",
       "budget": 0.5,
       "at": "target",
-      "pad": 0.1,
+      "pad": 0,
       "speed": 1.834,
       "action": "E to standing (bridge bas7, pictures 0 to 21): hands clasped at her waist."
      },
      {
       "id": "stand2",
       "clip": "rose_bas_stand2",
-      "budget": 1.1,
+      "budget": 1.35,
       "at": "home",
       "pad": 0,
-      "speed": 0.4927,
+      "speed": 0.4015,
       "action": "Standing held to the end of the move (bridge bas7, last picture held, 13 copies)."
      }
     ],
     "timing": {
      "approach": "slide",
      "approachSec": 0.8,
-     "returnSec": 0.5,
+     "returnSec": 0.65,
      "standoff": 48,
      "settle": 0,
      "tailSec": 0,
@@ -181,7 +181,7 @@
        "on": "foes_floor",
        "dx": 22,
        "sit": true,
-       "hold": 3.6,
+       "hold": 4.9,
        "fade": 0.1
       },
       {
@@ -250,15 +250,30 @@
        "hold": 1.2
       },
       {
-       "at": 3.6,
+       "at": 4.9,
        "do": "fly",
        "asset": "rose/backuplamby",
        "from": "foes_floor",
        "to": "self",
-       "dy": -35,
-       "dur": 0.8,
-       "arc": 130,
-       "spin": 0.15
+       "dx": -4,
+       "dy": -200,
+       "dur": 0.5,
+       "arc": 40,
+       "spin": 0.15,
+       "under": true
+      },
+      {
+       "at": 5.4,
+       "do": "fly",
+       "asset": "rose/backuplamby",
+       "from": "self",
+       "fdx": -4,
+       "fdy": -200,
+       "to": "self",
+       "dy": -30,
+       "dur": 0.25,
+       "arc": 0,
+       "under": true
       },
       {
        "at": 3.7,
@@ -303,28 +318,14 @@
        "dur": 0.12
       },
       {
-       "at": 4.6,
-       "do": "hop",
-       "on": "self",
-       "px": 4,
-       "dur": 0.12
-      },
-      {
-       "at": 4.75,
-       "do": "hop",
-       "on": "self",
-       "px": 4,
-       "dur": 0.12
-      },
-      {
-       "at": 5.4,
+       "at": 5.0,
        "do": "hop",
        "on": "self",
        "px": 10,
        "dur": 0.25
       },
       {
-       "at": 5.65,
+       "at": 5.3,
        "do": "hop",
        "on": "self",
        "px": 10,
@@ -591,6 +592,12 @@
   },
   {
    "rev": 12,
+   "at": "2026-12-11T22:00:00Z",
+   "by": "claude",
+   "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
+  },
+  {
+   "rev": 13,
    "at": "2026-12-11T22:00:00Z",
    "by": "claude",
    "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."

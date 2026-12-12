@@ -1,3 +1,6 @@
+## bas2fix2 (2026-12-11): Rose's Bait & Switch turn 2 back half retimed, lamb arc over Tom
+
+Tom (12-11 19:14): the lamb crossed Tom and vanished while Rose was mid-field. Parts now run giggle 3.6 to 4.5, bridge to 5.0, hop-slide home to 5.65, hold to 7.0; Backup Lamby sits to 4.9 then flies in two legs (up over Tom's head, then down behind Rose), drawn under the people. New fly options `fdx`, `fdy`. Move rev 13. Zero fal or Bria spend. Frames: tools/shots/polish/backup_lamby_bait_and_switch/r28.
 ## 2026-12-12 (10): Art Library bake, stage-rose-tubaburst (`artbake2129`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

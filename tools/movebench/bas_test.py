@@ -92,7 +92,7 @@ if L2:
         st2s[q['id']] = c; c += q['dur'] + q['pad']
         if q['id'] == 'b7': c += tm2['returnSec']
     check('B6 turn 2 adds to 7.000 s (is %.3f)' % c, abs(c - 7.0) <= .05, c)
-    want = (('b4r', 0), ('holdc', 1.3), ('b5', 1.5), ('holdd', 1.9), ('b6', 3.2), ('holde', 3.6), ('b7', 4.8), ('stand2', 5.9))
+    want = (('b4r', 0), ('holdc', 1.3), ('b5', 1.5), ('holdd', 1.9), ('b6', 3.2), ('holde', 3.6), ('b7', 4.5), ('stand2', 5.65))
     check('B6 turn 2 starts %s' % (st2s,), all(abs(st2s[k] - v) <= .05 for k, v in want), st2s)
     check('B6 holdd swaps two pictures', [q for q in L2['parts'] if q['id'] == 'holdd'][0]['n'] >= 2)
 words = [x for x in st2 if x['do'] == 'words'][0]
@@ -101,8 +101,8 @@ check('B6 no drawn sound rings (E12)', not any('ring' in json.dumps(x).lower() f
 gh = [x for x in st2 if x['do'] == 'ghost'][0]
 check('B6 see-through from 0 to 1.5 s, hard stop, the puff at 1.5 s', gh['at'] == 0 and gh.get('hard') is True and gh['dur'] == 1.5 and any(x['do'] == 'pop' and x['asset'] == 'cathy/puff' and x['at'] == 1.5 for x in st2))
 check('B6 the voice line at 2.0 s with the hit', any(x['do'] == 'say' and x['kind'] == 'bait_boo' and x['at'] == 2.0 for x in st2) and any(x['do'] == 'foe' and x['at'] == 2.0 for x in st2))
-check('B6 Backup Lamby arcs home 3.6 to 4.4 s', any(x['do'] == 'fly' and x['asset'] == 'rose/backuplamby' and x['at'] == 3.6 and abs(x['dur'] - 0.8) < .01 for x in st2))
-check('B6 the hop-slide home: two hops 5.4 to 5.9 s, the camera punch and shake at 2.0 s, the puff 0.6 s', sum(1 for x in st2 if x['do'] == 'hop' and 5.3 <= x['at'] < 5.9) == 2 and any(x['do'] == 'punch' and x['at'] == 2.0 for x in st2) and any(x['do'] == 'shake' and x['at'] == 2.0 and x['amp'] >= 5 for x in st2) and any(x['do'] == 'pop' and x['asset'] == 'cathy/puff' and x['hold'] >= 0.6 for x in st2))
+check('B6 Backup Lamby sits to 4.9 s, flies up behind (under) 4.9 to 5.4 s and drops 5.4 to 5.65 s', any(x['do'] == 'pop' and x.get('sit') and x['hold'] == 4.9 for x in st2) and any(x['do'] == 'fly' and x['asset'] == 'rose/backuplamby' and x['at'] == 4.9 and x.get('under') and x['dy'] <= -150 for x in st2) and any(x['do'] == 'fly' and x['asset'] == 'rose/backuplamby' and x['at'] == 5.4 and x.get('under') and x['dur'] == 0.25 for x in st2))
+check('B6 the hop-slide home: two hops 5.0 to 5.65 s, the camera punch and shake at 2.0 s, the puff 0.6 s', sum(1 for x in st2 if x['do'] == 'hop' and 5.0 <= x['at'] < 5.65) == 2 and any(x['do'] == 'punch' and x['at'] == 2.0 for x in st2) and any(x['do'] == 'shake' and x['at'] == 2.0 and x['amp'] >= 5 for x in st2) and any(x['do'] == 'pop' and x['asset'] == 'cathy/puff' and x['hold'] >= 0.6 for x in st2))
 check('B6 the giggle is small, vertical, 3.6 to 4.8 s', all(x['do'] == 'hop' and x['px'] <= 6 and 3.6 <= x['at'] < 4.8 for x in st2 if x['do'] == 'hop' and x['at'] < 5) and sum(1 for x in st2 if x['do'] == 'hop' and x['at'] < 5) >= 6)
 check('B6 index.html loads the six turn 2 clips', all(('data/clips/rose_bas_%s.js' % c) in idx for c in ('b5', 'b6', 'b7', 'holdd', 'holde', 'stand2')))
 check('B6 the line BOOOOO! is in data/lines.js', "bait_boo:['BOOOOO!']" in ln)

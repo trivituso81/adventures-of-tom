@@ -9124,9 +9124,8 @@
    "missing": "",
    "parts": [
     {
-     "id": "slide",
-     "clip": "rose_prank_slide",
-     "own": true,
+     "id": "b1",
+     "clip": "rose_wct_b1",
      "job": null,
      "made": true,
      "promptFile": null,
@@ -9136,9 +9135,85 @@
      "price": null
     },
     {
-     "id": "giggle",
-     "clip": "rose_prank_pose",
-     "own": true,
+     "id": "talk",
+     "clip": "rose_wct_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b2",
+     "clip": "rose_wct_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldb",
+     "clip": "rose_wct_heldb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3",
+     "clip": "rose_wct_b3",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldc",
+     "clip": "rose_wct_heldc",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b4",
+     "clip": "rose_wct_b4",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldd",
+     "clip": "rose_wct_heldd",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b5",
+     "clip": "rose_wct_b5",
      "job": null,
      "made": true,
      "promptFile": null,

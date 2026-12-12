@@ -351,7 +351,7 @@ function b3gDo(a,ctx0,t0) {
       else if(a.do==='cross') {
         const y=a.lane?b3gLane(a.lane,ctx):b3gPt(a.from,ctx).y; const f=b3gPt(a.from||'screen_right',ctx),tt=b3gPt(a.stop||a.to||'screen_left',ctx);
         from={x:f.x,y}; to={x:tt.x,y}; }
-      else { from=fromP; to=toP; if(toName==='top') to={x:from.x,y:-60}; if(a.dx||a.dy) { to={x:to.x+(a.dx||0),y:to.y+(a.dy||0)}; from={x:from.x+(a.dx||0)*.2,y:from.y}; } }
+      else { from=fromP; to=toP; if(toName==='top') to={x:from.x,y:-60}; if(a.dx||a.dy) { to={x:to.x+(a.dx||0),y:to.y+(a.dy||0)}; from={x:from.x+(a.dx||0)*.2,y:from.y}; } if(a.fdx||a.fdy) from={x:fromP.x+(a.fdx||0),y:fromP.y+(a.fdy||0)}; }   // bas2fix2: `fdx`, `fdy` start a fly that many pixels off its start point (a second leg of a flight begins where the first ended)
       if(a.sit&&a.do==='fly') to={x:to.x,y:to.y-sz.h*.5-2};   // bait2: the picture stands on the floor point (its foot, not its middle, rests there): the same spot as a `pop` with `sit`
       const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz,a.scale),back:a.back||null,skid:a.skid||0,id:a.id,grow:Array.isArray(a.grow)?a.grow:null,flip:a.flip===true,turns:a.turns||0};   // bbu1: `turns` (1 to 12) is how many half turns a card flips on its way (width 1 to 0 to 1, mirrored on the far side); polishloop6f: `flip: true` on a fly or pop draws the picture mirrored (Konami's wave curls toward the monsters)
       if(a.back===true) o.back={to:a.from||'self_front'}; else if(a.back&&a.back.to) o.back={to:a.back.to,at:a.back.at};

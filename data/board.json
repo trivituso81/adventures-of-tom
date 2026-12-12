@@ -37283,15 +37283,20 @@
    "thread": "anim-rose-1",
    "fyi": true,
    "title": "Rose bas turn 2: watch the fixed leap-out",
-   "next": "Open the clip sent in chat (Rose-bas-turn2-real-fight.mp4, 951 x 648) or play Rose's Backup-Lamby Bait & Switch to her next turn. Look for: she is see-through until the puff, stops behind Backup Lamby clear of the monster, BOOOOO! with a camera punch, Backup Lamby arcs high over Tom home, she hop-slides home in the same outfit. Tap All good, or Something is wrong and say what.",
+   "next": "Superseded by t-bas2-play3 (back half retimed in bas2fix2).",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Created by c-bas2fix1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 19:14): Something is wrong: lamb crossed Tom and vanished into him while Rose was mid-field; see c-bas2fix2."
     }
-   ]
+   ],
+   "note": "Tom (12-11 19:14): Something is wrong: lamb crossed Tom and vanished into him while Rose was mid-field; see c-bas2fix2."
   },
   {
    "id": "b-board-deedeeclose",
@@ -37611,6 +37616,61 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-bas2fix2",
+   "tag": "bas2fix2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "fix": true,
+   "title": "Rose bas turn 2: back half timing and lamb arc",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "t-bas2-play3",
+   "next": "Shipped bas2fix2: giggle 3.6 to 4.5, bridge to 5.0, hop-slide home to 5.65, hold to 7.0; lamb sits to 4.9, flies up over Tom and drops behind Rose. Tom watches t-bas2-play3.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 19:14): Something is wrong on t-bas2-play2 (bas2fix1). Zero spend. Keep the four fixes; retime 3.6 to 7.0 (giggle 3.6 to 4.5, bridge 4.5 to 5.0, hop-slide home 5.0 to 5.65, hold to 7.0) and sync the lamb (hide the sitting lamb at 4.9, high arc above Tom's head, arrive at Rose's home at 5.65, tucked behind Rose)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "bas2fix2: parts retimed to his schedule; lamb is two legs, both drawn under the people: up over Tom (4.9 to 5.4) then a drop to Rose waist height (5.4 to 5.65). New fly options fdx and fdy. Zero spend."
+    }
+   ],
+   "prompt": {
+    "what": "Retime the back half of Backup-Lamby Bait & Switch turn 2 and fix the lamb arc",
+    "before": [
+     "Read docs/CHANGES.md bas2fix1 and bas2fix2."
+    ],
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "See the card history: tools/polish/bas2_wire.py, no spend. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "done": "2026-12-11"
+  },
+  {
+   "id": "t-bas2-play3",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Rose bas turn 2: watch the retimed return",
+   "next": "Open the clip sent in chat (Rose-bas-turn2-real-fight.mp4, 951 x 648) or play Rose's Backup-Lamby Bait & Switch to her next turn. Look for: the lamb sits beside her through the giggle, then flies up over Tom's head and drops behind Rose as she lands home. Tap All good, or Something is wrong and say what.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-bas2fix2."
+    }
+   ]
   }
  ],
  "sessions": [
