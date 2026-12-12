@@ -34873,7 +34873,7 @@
    "title": "Supersonic Raspberry: look at 2 raw bridges",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "thread": "anim-rose-1",
    "created": "2026-12-11",
@@ -34900,9 +34900,16 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat (Tom 12-11 17:52): both bridges pass; matte approved; E12 call made."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "answer": "Both bridges OK: matte them (Recommended)",
+   "note": "Tom (12-11 17:52): both bridges PASSED. Bria v3 matting approved (about $0.26 cap). E12: drop the old rose/ripple concentric rings completely, add no new shockwave prop; carry both blasts with the PBBBBBT lettering, decaying shake, camera punch on the monster, knock-back and the existing raspberry and whoosh sounds. Handled by Claude in chat.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-stdanim-gracewire",
@@ -35125,6 +35132,62 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "lane": "claude",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "blocks": [],
+   "prompt": {
+    "what": "Finish Rose's Supersonic Raspberry: watch the recording, fix only what Tom names.",
+    "before": [
+     "Open ADMIN > BATTLE LAB > SOLO > Rose and play Supersonic Raspberry, or watch the recording sent in chat. Say in one line what looks wrong, if anything."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the wiring exists, a note changes one thing)",
+    "effort": "medium (smallest free change)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/ssr-bake-notes.md and card c-rosekf25 in data/board.json, then change only what Tom's note on t-ssr-play names in data/moves/move-supersonic-raspberry.json through tools/polish/ssr_wire.py, test, record at 951x648 and push. Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "id": "c-rosekf25",
+   "col": "prog",
+   "tag": "rosekf25",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "title": "Rose ssr: matte, bake and wire the 5.0 s move",
+   "after": "t-ssr-play",
+   "chat": {
+    "url": "",
+    "opening": "\"Both OK. t-ssr-bridges-qa PASSED on both bridges ... Bria v3 matting spend is approved.\""
+   },
+   "next": "Matting, baking and wiring the 5.0 s Supersonic Raspberry (no drawn rings). Next: Tom watches the recording (t-ssr-play).",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (17:52) passed both ssr bridges, approved the Bria v3 matte (about $0.26) and made the E12 call (no rings, no new prop). No session link in context, so chat url is blank."
+    }
+   ]
+  },
+  {
+   "id": "t-ssr-play",
+   "title": "Watch Rose's Supersonic Raspberry",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "thread": "anim-rose-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf25"
+   ],
+   "next": "Being wired by rosekf25; the recording and the steps come when it ships. This unblocks c-rosekf25.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf25 (card c-rosekf25)."
+    }
+   ]
   }
  ],
  "sessions": [
