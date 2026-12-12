@@ -5,7 +5,7 @@ Starts a Battle Lab fight with the move usable on the first turn, waits for Rose
   2. Rose steps out until she is at least 110 px from every ally, she is drawn after (in front of) every ally while out, and nobody else moves; Tom keeps drawing his live idle video;
   3. the shield pills of two members are 120 px apart side to side and 36 px apart up and down, the first at about 1.7 s and the next 0.25 s later;
   4. the two Lambies never come from the top of the screen: their feet stay within 30 px of the ground line in the hop in and out;
-  5. each Lamby is about 0.69 times the tallest monster (60 percent of the old size), the left one is at least 80 px inside the left edge of the screen's picture, both stand on the ground line;
+  5. each Lamby is about 0.69 times the tallest monster (60 percent of the old size), the left one may stand partly off the left edge (lghhug2), both stand on the ground line;
   6. 4.2 to 4.6 s: both Lambies do not move at all; the slam at 4.6 s changes x only; ONE fleece burst is drawn (never rings at the feet or three small ones);
   7. the dim stays at 0.40 from the cut-in to 5.65 s, no white flash, no brightening; at 6.0 s the dim, the spotlight and the camera zoom are all back to nothing, Rose is back on her own spot,
      and the next turn starts at 6.0 s (no hang).
@@ -46,7 +46,7 @@ REC = """()=>{ window.__R=window.__R||[]; window.__R.length=0; window.__RT0=null
         const L=B3HG.lambs,boss=B3.F.foes.filter(f=>B3P.foe[f.key]).map(f=>b3FoeBox(f.key).h);
         window.__R.push({t:r(t),pf:window.__PF.slice(),burst:window.__PM,tv:window.__TV,dim:r(b3gDimAt(pt)),spot:r(b3gSpotAt(pt)),cam:cam?r(cam.z):1,flash:!!(B3P.flash&&pt<B3P.flash.t0+B3P.flash.dur),
           at,home,step,pills,view:{l:r(V.l),r:r(V.r),k:r(V.k)},cut:B3HG.cut&&B3HG.cutBox?Object.assign({},B3HG.cutBox,{view:null}):null,
-          lambs:L?{h:r(L.h),ly:r(L.ly),lx:r(L.lx),rx:r(L.rx),wl:r(L.wl),wr:r(L.wr),pl:r(L.pl),pr:r(L.pr),H:r(Math.max.apply(null,boss.concat([0])))}:null,
+          lambs:L?{h:r(L.h),ly:r(L.ly),lx:r(L.lx),rx:r(L.rx),wl:r(L.wl),wr:r(L.wr),pl:r(L.pl),pr:r(L.pr),cx:r(L.cx),span:r(L.span),H:r(Math.max.apply(null,boss.concat([0])))}:null,
           cmd:window.__LE.battle.state==='command',
           fx:(()=>{ const e=[...document.querySelectorAll('#b3-fx .burst svg')].map(x=>x.getBoundingClientRect()),tb=document.getElementById('b3-turns'); const T=tb?tb.getBoundingClientRect():null; return e.length?{top:r(Math.min.apply(null,e.map(x=>x.top))),l:r(Math.min.apply(null,e.map(x=>x.left))),rt:r(Math.max.apply(null,e.map(x=>x.right))),tb:T?r(T.bottom):0,tl:T?r(T.left):0,tr:T?r(T.right):0,tt:T?r(T.top):0}:null; })()});
         window.__PF=[]; window.__PM=0;
@@ -158,15 +158,20 @@ def run(pg, fid, rot, label):
             need(len(sl) > 3 and all(abs(p['y'] - hs[0]['y']) < .6 for p in sl) and abs(sl[-1]['x'] - hs[0]['x']) > 4, '%s: %s slams sideways only (y never changes, x moves %s px)' % (label, key, round(sl[-1]['x'] - hs[0]['x'], 1) if sl and hs else None))
         lamby_rest = [p for t, p, q in PF if p['key'] == 'rose/lghlamby' and 4.94 <= t <= 7.46]
         v = next((q['view'] for t, p, q in PF if p['key'] == 'rose/lghlamby' and 3.0 <= t <= 4.5), None)
-        need(bool(lamby_rest) and v is not None and lamby_rest[0]['x'] >= v['l'] + 79, '%s: the left Lamby stands at least 80 px inside the left edge (x %s, edge %s)' % (label, lamby_rest[0]['x'] if lamby_rest else None, v['l'] if v else None))
         need(all(abs(p['y'] - ly) < 1.5 for t, p, q in PF if 4.69 <= t <= 8.8), '%s: both stand on the ground line from 4.7 s to 8.8 s' % label)
     # lghfinish1 (Tom, t-lghwatch): Rose is never covered, the family stays in frame, the damage number stays under the turn bar
     if PF:
         bad = [(q['t'], p['key'], p['x'], q['at']['rose']) for t, p, q in PF if q['at'].get(rose) is not None and 3.0 <= t <= 9.6 and p['key'] in ('rose/lghlamby', 'rose/backuplunge') and q['lambs']
                and abs(p['x'] - q['at'][rose]) < (q['lambs']['wr'] if p['key'] == 'rose/backuplunge' else q['lambs']['wl']) / 2 + 24]
         need(not bad, '%s: neither Lamby ever stands over Rose, 24 px clear of her at every frame from 3.0 to 9.6 s (first %s)' % (label, bad[:1]))
-        right = [(q['t'], p['x'], q['at']['rose']) for t, p, q in PF if p['key'] == 'rose/backuplunge' and q['at'].get(rose) is not None and 3.0 <= t <= 9.6 and p['x'] > q['at'][rose]]
-        need(not right, '%s: Backup Lamby stays on the monster side, left of Rose (first %s)' % (label, right[:1]))
+        L1 = next(q['lambs'] for q in R if q['lambs'])
+        pic = [(p['x'], q['lambs']) for t, p, q in PF if p['key'] == 'rose/lghlamby' and q['lambs']]
+        need(L1['lx'] + L1['wl'] / 2 <= L1['cx'] - L1['span'] / 2 + L1['wl'] * .8 and L1['rx'] - L1['wr'] / 2 >= L1['cx'] + L1['span'] / 2 - L1['wr'] * .2,
+             '%s: the two Lambies start on either side of the monsters, each overlapping them by no more than 0.8 of its width (more only when the monster itself is cut off by the screen) (left stands %s, right %s, monsters %s to %s)' % (label, L1['lx'], L1['rx'], round(L1['cx'] - L1['span'] / 2), round(L1['cx'] + L1['span'] / 2)))
+        need(L1['rx'] - L1['lx'] >= (L1['wl'] + L1['wr']) / 2 + 20, '%s: before the hug the two Lambies are clear of each other (centres %s px apart)' % (label, round(L1['rx'] - L1['lx'])))
+        need(L1['pl'] < L1['pr'], '%s: the squeeze never crosses the middle (left %s, right %s)' % (label, L1['pl'], L1['pr']))
+        vw = next(q['view'] for q in R if q['lambs'])
+        need(L1['lx'] - L1['wl'] / 2 >= vw['l'] - L1['wl'] * .31, '%s: the left Lamby is at most 30 percent off the left edge of the picture the screen shows (stands %s, edge %s)' % (label, L1['lx'], vw['l']))
     if label.endswith('landscape'):
         out = [(q['t'], o, q['at'][o], q['view']['l'], q['view']['r']) for q in R if 3.6 <= q['t'] <= 9.0 for o in ids if q['at'].get(o) is not None and not (q['view']['l'] + 12 <= q['at'][o] <= q['view']['r'] - 12)]
         need(not out, '%s: all four of the family stay inside the picture the screen shows from 3.6 to 9.0 s (first %s)' % (label, out[:1]))
