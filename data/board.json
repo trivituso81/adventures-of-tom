@@ -34589,6 +34589,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecooka: 12 keyframes unpacked, matched by eye, scaled by one factor to the anchor size and aligned on #808080; 15 H3 Max clip inputs written (zero direction words); GO card posted; $0.00 spent. Open: the Vibe idle picture is missing."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecookb: standard-animations-brief.md restored from the 2 MB board.json copy"
     }
    ]
   },
@@ -38735,8 +38739,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "cdf658b41288e31a99bd497e7e486a70171e1730",
- "synced_at": "2026-12-12T01:41:29+00:00",
+ "synced": "01a990c5e1acdc16f135283c172094e7fdb0b4b9",
+ "synced_at": "2026-12-12T01:45:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
