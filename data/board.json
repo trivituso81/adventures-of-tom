@@ -37900,7 +37900,7 @@
    "id": "c-bas2fix4",
    "tag": "bas2fix4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -37929,6 +37929,10 @@
     {
      "d": "2026-12-11",
      "t": "bas2fix4: lamb legs dy -200 to -150, arc 40 to 25, dx and fdx 18 to 0 (also the tuck-out pop). Nothing else changed. Zero spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as bas2fix4: Backup Lamby lands at Rose"
     }
    ]
   },
@@ -41844,8 +41848,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "72ca53b87d920ddf562323e900b58a14eed3cd15",
- "synced_at": "2026-12-12T03:42:48+00:00",
+ "synced": "f026e75f26604c16392bc9c6d5d67ad53947bc64",
+ "synced_at": "2026-12-12T03:54:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
