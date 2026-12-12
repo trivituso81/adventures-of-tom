@@ -5600,6 +5600,46 @@
    "what": "still cutout wct-prop-tootburst (bria background remove)",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T03:21Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.05,
+   "what": "matte bridge 1 (bria v3, 0.917 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:21Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.05,
+   "what": "matte bridge 2 (bria v3, 0.917 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:21Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.05,
+   "what": "matte bridge 3 (bria v3, 0.917 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:21Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.05,
+   "what": "matte bridge 4 (bria v3, 0.917 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:21Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.05,
+   "what": "matte bridge 5 (bria v3, 0.917 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

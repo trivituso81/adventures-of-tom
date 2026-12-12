@@ -37497,7 +37497,9 @@
    "next": "Shipped as wctpolish1. Waits on Tom: t-wct-play.",
    "prompt": {
     "what": "Fix the four wct staging bugs Tom found and bake the new toot puff.",
-    "before": [],
+    "before": [
+     "Tom QA of the wctmatte2 recordings (card t-wct-play)."
+    ],
     "model": "Claude Sonnet 5.5",
     "effort": "medium",
     "text": "Done in wctpolish1; see docs/CHANGES.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
