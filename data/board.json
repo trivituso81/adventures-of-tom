@@ -34401,12 +34401,12 @@
    "id": "c-stdanim5",
    "tag": "stdanim5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
    "title": "Grace Performer standard animations: prep, quote 15 clips",
-   "next": "Tom: open the Grace Performer raw clip reel (sent in chat) and reply with which clips pass. Claude then runs Bria v3 on the passing clips only ($0.05 a second, 30.04 s delivered for all 15 = $1.50) after his GO. Nothing is spent on matting before that.",
+   "next": "Shipped as stdanim5c: all 15 Grace Performer raw clips passed Tom's QA, 15 Bria v3 cut-outs made once (clean alpha, no halo, no clipped hands, slippers or ponytail), saved as art/raw/clips/std-graceperf-CODE-t1-matte.webm. Bake and wire for Battle 3 is c-stdanim-gracewire.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34419,7 +34419,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim5 in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-perf-go; no fal.ai call (H3 Max) and no Bria call before that GO; Bria v3 only, held until raw H3 Max clip QA passes. The 12 keyframes are in art/raw/keyframes/standard/performer/ with the standing anchor art/raw/stage/studio-grace-performer-idle-grey.png; the 15 H3 Max 768P inputs are in claude/studio/std-graceperformer-clips.json (physical motion words only, no left or right words, giv with the bare arm palm up). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-perf-qa",
+   "after": "nothing for Tom: c-stdanim-gracewire",
    "history": [
     {
      "d": "2026-12-11",
@@ -34444,19 +34444,28 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanim5b: Grace Performer and Grace Artist: 15 raw H3 Max clips each made once, $2.06 each, Bria held"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (17:45, in chat): all 30 of 30 raw clips PASS; GO on Bria v3 for both vibes, no tail trim, mark t-stdanim-perf-qa passed myself."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim5c: 15 Bria v3 (bria/video/background-removal/v3, webm_vp9, Transparent, no audio, no zoom) cut-outs made once each, none failed, no warnings, all real alpha (ALPHA_MODE 1, 768x1344, 24 fps, same frame counts as the raw clips, 30.04 s delivered). Spend $1.50 (30.042 s at $0.05); ledger total for the move $3.56, over the $2 alert."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-stdanim6",
    "tag": "stdanim6",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-grace-1",
    "title": "Grace Artist standard animations: prep, quote 15 clips",
-   "next": "Tom: open the Grace Artist raw clip reel (sent in chat) and reply with which clips pass. Claude then runs Bria v3 on the passing clips only ($0.05 a second, 30.04 s delivered for all 15 = $1.50) after his GO. Nothing is spent on matting before that.",
+   "next": "Shipped as stdanim5c: all 15 Grace Artist raw clips passed Tom's QA, 15 Bria v3 cut-outs made once (clean alpha, no halo, no clipped hands, slippers or ponytail), saved as art/raw/clips/std-graceart-CODE-t1-matte.webm. Bake and wire for Battle 3 is c-stdanim-gracewire.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34469,7 +34478,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim6 in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-artist-go; no fal.ai call (H3 Max) and no Bria call before that GO; Bria v3 only, held until raw H3 Max clip QA passes. The 12 keyframes are in art/raw/keyframes/standard/artist/ with the standing anchor art/raw/stage/studio-grace-artist-idle-grey.png; the 15 H3 Max 768P inputs are in claude/studio/std-graceartist-clips.json (physical motion words only, no left or right words, giv with the bare arm palm up). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-artist-qa",
+   "after": "nothing for Tom: c-stdanim-gracewire",
    "history": [
     {
      "d": "2026-12-11",
@@ -34486,8 +34495,17 @@
     {
      "d": "2026-12-11",
      "t": "stdanim5b: 15 raw H3 Max 768P clips made once each (seed 1, no retries, none failed), saved as art/raw/clips/std-graceart-<code>-t1.mp4; spend ledger grace-artist $2.06 (over the $2 alert by $0.06). Actual delivered length 30.04 s (fal returns 0.92 s as 0.917, 1 s and 1.4 s as 1.625, 2 s as 2.333, 4 s as 4.458), so Bria v3 is quoted at $1.502 for all 15. One labeled QA reel sent to Tom (not committed). Bria v3 held at $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (17:45, in chat): all 30 of 30 raw clips PASS; GO on Bria v3 for both vibes, no tail trim, mark t-stdanim-artist-qa passed myself."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim5c: 15 Bria v3 (bria/video/background-removal/v3, webm_vp9, Transparent, no audio, no zoom) cut-outs made once each, none failed, no warnings, all real alpha (ALPHA_MODE 1, 768x1344, 24 fps, same frame counts as the raw clips, 30.04 s delivered). Spend $1.50 (30.042 s at $0.05); ledger total for the move $3.56, over the $2 alert."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-perf-go",
@@ -34756,12 +34774,12 @@
   {
    "id": "t-stdanim-perf-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-grace-1",
    "title": "Grace Performer: say which of 15 raw clips pass",
-   "next": "Open std-graceperformer-qa-reel.mp4 (sent in the chat of 2026-12-11). Clips run in standard order, name and time burned in the top grey margin. Reply in chat with the clip names that pass and the ones to redo. Bria v3 matting for the passing clips costs $0.05 a second (30.04 s delivered for all 15, $1.50); nothing is spent on it until you say GO. This unblocks c-stdanim5.",
+   "next": "Answered: Grace Performer raw clips all pass (PASS, 15 of 15). Bria v3 cut-outs made and checked (stdanim5c).",
    "blocks": [
     "c-stdanim5"
    ],
@@ -34771,18 +34789,24 @@
     {
      "d": "2026-12-11",
      "t": "Added by the stdanim5b session: all 15 raw H3 Max clips made once, none failed, $2.06 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (17:45, in chat): PASS, all 30 of 30 raw clips pass frame-by-frame visual QA. GO on Stage B for both: run Bria v3 on all 30 passing clips with no tail trim, mark this card passed myself, no board tap. Marked passed by the stdanim5c session."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "PASS: all 15 of 15 raw clips pass. GO on Bria v3 with no tail trim."
   },
   {
    "id": "t-stdanim-artist-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-grace-1",
    "title": "Grace Artist: say which of 15 raw clips pass",
-   "next": "Open std-graceartist-qa-reel.mp4 (sent in the chat of 2026-12-11). Clips run in standard order, name and time burned in the top grey margin. Reply in chat with the clip names that pass and the ones to redo. Bria v3 matting for the passing clips costs $0.05 a second (30.04 s delivered for all 15, $1.50); nothing is spent on it until you say GO. This unblocks c-stdanim6.",
+   "next": "Answered: Grace Artist raw clips all pass (PASS, 15 of 15). Bria v3 cut-outs made and checked (stdanim5c).",
    "blocks": [
     "c-stdanim6"
    ],
@@ -34792,8 +34816,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by the stdanim5b session: all 15 raw H3 Max clips made once, none failed, $2.06 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (17:45, in chat): PASS, all 30 of 30 raw clips pass frame-by-frame visual QA. GO on Stage B for both: run Bria v3 on all 30 passing clips with no tail trim, mark this card passed myself, no board tap. Marked passed by the stdanim5c session."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "PASS: all 15 of 15 raw clips pass. GO on Bria v3 with no tail trim."
   },
   {
    "lane": "claude",
@@ -34896,6 +34926,30 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-stdanim-gracewire",
+   "tag": "stdanim5w",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-grace-1",
+   "title": "Grace Performer and Artist standard states: bake and wire",
+   "next": "Claude: bake the 30 Bria cut-outs into Battle 3 standard states for Grace Performer and Grace Artist (std_grace_bake.py from std_rose_bake.py), wire them, test, and add one Tom look card. $0 spent.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "prompt": {
+    "what": "Bake and wire Grace Performer's and Grace Artist's standard battle states from the 30 Bria cut-outs. Nothing is paid.",
+    "before": [
+     "Nothing: no pictures, taps or paid steps are needed."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the Rose and Tom bakes are the written recipe)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md (sections 4 and 13) and cards c-stdanim5, c-stdanim6 and c-stdanim-gracewire in data/board.json. Hard guardrails: $0.00 spent, no fal calls. The 30 Bria v3 cut-outs are art/raw/clips/std-graceperf-CODE-t1-matte.webm and std-graceart-CODE-t1-matte.webm (codes idle guard guardidle hit dodge ko1 ko2 victory levelup runstart runab runba give cast tired; 768x1344, 24 fps, WebM VP9 with alpha) next to their raw mp4s. Do this per vibe, using tools/clip-bake/std_rose_bake.py and std_tom_bake.py as the recipe and how stdanim2c and stdanim3 wired Rose and Tom: decode each WebM with ffmpeg -c:v libvpx-vp9, repair only enclosed see-through holes inside solid body parts (report pixels changed, keep the untouched matte), write lossless #FF00FF frames, bake with bake_clip.py --key exact and one --stand feet line from the guard clip, ko2 lowered to the floor line, run pictures grounded, then wire the clips as the Battle 3 standard states of each Vibe and run the pinhole test and the move tests. Look at the real frames at every state boundary in portrait and landscape. Write a new tools/clip-bake/std_grace_bake.py rather than editing Rose's. Then add one Tom look card (ask animations) that names BATTLE LAB > SOLO > Grace > the Vibe. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [

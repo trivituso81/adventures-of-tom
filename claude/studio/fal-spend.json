@@ -4209,6 +4209,262 @@
    "what": "bridge ssr2 A to B",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.22,
+   "what": "Bria v3 matte std clip 1 idle 4.458s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 2 guard 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.22,
+   "what": "Bria v3 matte std clip 3 guardidle 4.458s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 4 hit 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 5 dodge 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 6 ko1 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 7 ko2 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.12,
+   "what": "Bria v3 matte std clip 8 victory 2.333s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 9 levelup 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 10 runstart 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 11 runab 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 12 runba 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 13 give 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 14 cast 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": 0.22,
+   "what": "Bria v3 matte std clip 15 tired 4.458s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.22,
+   "what": "Bria v3 matte std clip 1 idle 4.458s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 2 guard 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.22,
+   "what": "Bria v3 matte std clip 3 guardidle 4.458s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 4 hit 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 5 dodge 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 6 ko1 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 7 ko2 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.12,
+   "what": "Bria v3 matte std clip 8 victory 2.333s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 9 levelup 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 10 runstart 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 11 runab 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.05,
+   "what": "Bria v3 matte std clip 12 runba 0.917s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 13 give 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.08,
+   "what": "Bria v3 matte std clip 14 cast 1.625s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": 0.22,
+   "what": "Bria v3 matte std clip 15 tired 4.458s",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-performer",
+   "usd": -0.01,
+   "what": "rounding correction: Bria v3 0.05 per second, 30.042 s = 1.502",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 15
+  },
+  {
+   "at": "2026-12-12T01:48Z",
+   "move": "grace-artist",
+   "usd": -0.01,
+   "what": "rounding correction: Bria v3 0.05 per second, 30.042 s = 1.502",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 15
   }
  ]
 }
