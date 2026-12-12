@@ -35217,13 +35217,17 @@
    "blocks": [],
    "next": "Prepping bas-D, bas-Dopen and bas-E from Tom's three Gemini images (free), auditing props and the E12 ring check, writing claude/studio/bas-turn2-bridges.json and quoting the three paid bridges and the Bria matte. Spends nothing; stops for Tom's GO.",
    "chat": {
-    "url": "",
+    "url": "none in context",
     "opening": "\"Keyframes for Rose Backup-Lamby Bait & Switch Turn 2 (code: bas, move id: backup_lamby_bait_and_switch, Prankster Skill 4, 7.0 s, remade 12-11) are attached as raw unrenamed Gemini images.\""
    },
    "history": [
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 17:50): keyframes for bas turn 2 (leap-out D, shout Dopen, giggle E) attached, free prep, quote the three paid bridges and the Bria matte, STOP before spending. No session link was in context, so chat.url is blank. Card id is c-bas2kf1 because another session had already used c-rosekf24 (wct)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -35238,6 +35242,22 @@
   }
  ],
  "sessions": [
+  {
+   "url": "none in context",
+   "title": "Rose lbp: run the two Bop bridges once, show the clips",
+   "first": "2026-12-11T11:31:48-08:00",
+   "last": "2026-12-11T17:56:24-08:00",
+   "tags": [
+    "rosekf17a",
+    "rosekf15"
+   ],
+   "cards": [
+    "c-rosekf17",
+    "c-rosekf15",
+    "t-lbp-bridges-go",
+    "c-bas2kf1"
+   ]
+  },
   {
    "url": "wct keyframes zip, 2026-12-11",
    "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
@@ -35258,21 +35278,6 @@
    "tags": [],
    "cards": [
     "c-gracekftte1"
-   ]
-  },
-  {
-   "url": "none in context",
-   "title": "Rose lbp: run the two Bop bridges once, show the clips",
-   "first": "2026-12-11T11:31:48-08:00",
-   "last": "2026-12-11T11:43:44-08:00",
-   "tags": [
-    "rosekf17a",
-    "rosekf15"
-   ],
-   "cards": [
-    "c-rosekf17",
-    "c-rosekf15",
-    "t-lbp-bridges-go"
    ]
   },
   {
@@ -39104,8 +39109,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "60340ccf603dc99f69b918d36666d080d7ec34fe",
- "synced_at": "2026-12-12T01:56:04+00:00",
+ "synced": "66b95281419d61e1d50d62d886af931aa8cd4ab6",
+ "synced_at": "2026-12-12T01:56:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
