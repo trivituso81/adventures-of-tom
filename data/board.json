@@ -3323,7 +3323,7 @@
    "created": "2026-11-21",
    "changed": "2026-12-11",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukFUffGbzXCzavHzebv",
+    "url": "https://claude.ai/code/session_01RXeukFUffGbzXCzavHzebv",
     "opening": "not started"
    },
    "nightly": true,
@@ -3377,6 +3377,10 @@
     {
      "d": "2026-12-11",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -40236,6 +40240,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukFUffGbzXCzavHzebv",
+   "title": "Night cleanup: one bucket of cleanup every night",
+   "first": "2026-12-12T07:42:09Z",
+   "last": "2026-12-12T07:42:09Z",
+   "tags": [],
+   "cards": [
+    "c-night-clean"
+   ]
+  },
+  {
    "url": "none in context (chat link not available)",
    "title": "Deedee: prep her keyframes, quote and make the bridges",
    "first": "2026-12-11T18:18:45-08:00",
@@ -44126,8 +44140,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "c305ba2204b2b926f8172eddcaa67b6bd77f481d",
- "synced_at": "2026-12-12T07:40:30+00:00",
+ "synced": "a2d9bbc850960a9ab5cc37045c1c17655922095a",
+ "synced_at": "2026-12-12T07:42:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
