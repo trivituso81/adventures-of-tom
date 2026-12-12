@@ -1,0 +1,143 @@
+{
+ "move": "to_the_moon_and_back",
+ "move_code": "tmb",
+ "name": "To the Moon & Back",
+ "who": "deedee",
+ "vibe": "deedee_nurse (Registered Nut)",
+ "slot": "cap",
+ "length_s": 10.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Drafted 2026-12-11 (c-deedeekf1). Quoted, nothing run, $0.00 spent. Waits on Tom's GO in chat.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model minimum; each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "words_rule": "Position words only (near hand, far hand, the side she faces): no left or right, no emotion words, hands kept below the chin. Regex-checked when written.",
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "feet_row": 1097,
+  "top": 337,
+  "height": 761,
+  "feet_x_centre_measured": 360.0,
+  "brief_value": 359.5
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "paid_bridges": 4,
+  "total_usd": 0.2944,
+  "basis": "fal estimate_cost 2026-12-11, confidence exact: 0.92 s x $0.08 per second at 768P",
+  "suggested_cap_usd": 0.32,
+  "worst_case_usd": 0.5184,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each); earlier bridges billed the asked 0.92 s",
+  "log_each_with": "python3 tools/polish/spend.py add to_the_moon_and_back 0.0736 \"bridge <name> t1\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "bria_after_qa": {
+  "rate_usd_per_s": 0.05,
+  "clips": 4,
+  "usd": 0.184,
+  "basis": "bria/video/background-removal/v3 list rate $0.05/s x 0.92 s per clip; a separate GO after Tom has seen the raw clips; only clips that pass"
+ },
+ "bridges": [
+  {
+   "name": "tmb1-idle-A",
+   "window_s": [
+    1.0,
+    1.6
+   ],
+   "first": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/tmb-A.png",
+   "out": "art/raw/clips/tmb1-idle-A-t1.mp4",
+   "speed": 1.53,
+   "plays": "played once",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts standing with both arms hanging at her sides. Both arms lift and open outward from her sides to chest height, elbows softly bent, palms turned up, open and empty. Her hands stay below her chin. The motion ends with both arms open and palms up, held still.",
+   "words": 101,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts standing with both arms hanging at her sides. Both arms lift and open outward from her sides to chest height, elbows softly bent, palms turned up, open and empty. Her hands stay below her chin. The motion ends with both arms open and palms up, held still.",
+    "image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/tmb-A.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   }
+  },
+  {
+   "name": "tmb2-A-B",
+   "window_s": [
+    3.9,
+    4.3
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/tmb-A.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/tmb-B.png",
+   "out": "art/raw/clips/tmb2-A-B-t1.mp4",
+   "speed": 2.3,
+   "plays": "played once",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts with both arms open at chest height, palms up. Both arms draw back toward her torso and both hands press flat over the middle of her chest, one hand over the other, well below her chin. Her hands and forearms stay below her jawline and clear of her mouth and nose. Her shoulders rise slightly and her eyelids close. The motion ends with both hands flat on her chest and her eyes closed, held still.",
+   "words": 129,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts with both arms open at chest height, palms up. Both arms draw back toward her torso and both hands press flat over the middle of her chest, one hand over the other, well below her chin. Her hands and forearms stay below her jawline and clear of her mouth and nose. Her shoulders rise slightly and her eyelids close. The motion ends with both hands flat on her chest and her eyes closed, held still.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/tmb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/tmb-B.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   }
+  },
+  {
+   "name": "tmb3-B-C",
+   "window_s": [
+    6.0,
+    6.4
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/tmb-B.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/tmb-C.png",
+   "out": "art/raw/clips/tmb3-B-C-t1.mp4",
+   "speed": 2.3,
+   "plays": "played once",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts with both hands flat on her chest and her eyes closed. Both hands slide a little lower and clasp together in front of her chest, well below her chin, as her head straightens and her eyes open toward the camera. The motion ends with both hands clasped at her chest, held still.",
+   "words": 106,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts with both hands flat on her chest and her eyes closed. Both hands slide a little lower and clasp together in front of her chest, well below her chin, as her head straightens and her eyes open toward the camera. The motion ends with both hands clasped at her chest, held still.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/tmb-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/tmb-C.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   }
+  },
+  {
+   "name": "tmb4-C-idle",
+   "window_s": [
+    9.3,
+    10.0
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/tmb-C.png",
+   "last": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "out": "art/raw/clips/tmb4-C-idle-t1.mp4",
+   "speed": 1.31,
+   "plays": "played once",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts with both hands clasped in front of her chest. Both hands unclasp and both arms lower to hang relaxed at her sides. The motion ends standing with both arms at her sides, held still.",
+   "words": 88,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts with both hands clasped in front of her chest. Both hands unclasp and both arms lower to hang relaxed at her sides. The motion ends standing with both arms at her sides, held still.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/tmb-C.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   }
+  }
+ ],
+ "banner": "skipped: the game builds the 1.5 s Capstone banner from art/stage/deedee-bust.webp (B3G_CAPBANNER)"
+}

@@ -1,0 +1,125 @@
+{
+ "move": "wbt",
+ "file_map": {
+  "wbt-A": "Gemini_Generated_Image_6ivspr6ivspr6ivs.jpeg",
+  "wbt-Aopen": "Gemini_Generated_Image_95en0995en0995en.jpeg",
+  "wbt-B": "Gemini_Generated_Image_6ivspr6ivspr6ivs(1).jpeg",
+  "wbt-prop-folded": "Gemini_Generated_Image_95en0995en0995en(1).jpeg",
+  "wbt-prop-wrap": "Gemini_Generated_Image_95en0995en0995en(2).jpeg"
+ },
+ "flags": [
+  "wbt-A: post-scale shift dx 13, dy -110 (over 6 px)",
+  "wbt-B: post-scale shift dx 13, dy -110 (over 6 px)"
+ ],
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "top": 337,
+  "feet": 1097,
+  "h": 761,
+  "fx": 360.0
+ },
+ "raw_offsets_before_scale": {
+  "wbt-A": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  },
+  "wbt-B": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  }
+ },
+ "scale": 0.755,
+ "wbt-A": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1207,
+   "h": 761,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -110
+  },
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "wbt-B": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1207,
+   "h": 761,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -110
+  },
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "wbt-Aopen": {
+  "source": "Gemini_Generated_Image_95en0995en0995en.jpeg",
+  "registration": {
+   "extra_dx": 0,
+   "extra_dy": 0,
+   "upper_face_mean_abs_diff": 1.617
+  },
+  "face_box": [
+   250,
+   507,
+   435,
+   602
+  ],
+  "mouth_mask": {
+   "px": 7044,
+   "bbox": [
+    300,
+    520,
+    414,
+    601
+   ]
+  },
+  "outside_mask_identical_to_closed": true,
+  "outside_px": 914556,
+  "open_vs_closed_change_over_18_outside_face_box_px": 1433,
+  "residual_vs_open_inside_mask_over_25_px": 2
+ },
+ "wbt-prop-folded": {
+  "source": "Gemini_Generated_Image_95en0995en0995en(1).jpeg",
+  "bbox": [
+   59,
+   411,
+   659,
+   874
+  ],
+  "resized_and_snapped_only": true
+ },
+ "wbt-prop-wrap": {
+  "source": "Gemini_Generated_Image_95en0995en0995en(2).jpeg",
+  "bbox": [
+   179,
+   361,
+   541,
+   991
+  ],
+  "resized_and_snapped_only": true
+ }
+}

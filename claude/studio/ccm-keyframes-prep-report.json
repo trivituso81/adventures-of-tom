@@ -1,0 +1,114 @@
+{
+ "move": "ccm",
+ "file_map": {
+  "ccm-A": "Gemini_Generated_Image_5d7y85d7y85d7y85.jpeg",
+  "ccm-Aopen": "Gemini_Generated_Image_lxpmuclxpmuclxpm.jpeg",
+  "ccm-B": "Gemini_Generated_Image_5d7y85d7y85d7y85(1).jpeg",
+  "ccm-prop-cup": "Gemini_Generated_Image_lxpmuclxpmuclxpm(1).jpeg"
+ },
+ "flags": [
+  "ccm-A: post-scale shift dx 13, dy -109 (over 6 px)",
+  "ccm-B: post-scale shift dx 13, dy -110 (over 6 px)"
+ ],
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "top": 337,
+  "feet": 1097,
+  "h": 761,
+  "fx": 360.0
+ },
+ "raw_offsets_before_scale": {
+  "ccm-A": {
+   "top": 201,
+   "feet": 1207,
+   "h": 1007,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  },
+  "ccm-B": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  }
+ },
+ "scale": 0.7553,
+ "ccm-A": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1206,
+   "h": 760,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -109
+  },
+  "after": {
+   "top": 338,
+   "feet": 1097,
+   "h": 760,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "ccm-B": {
+  "after_scale_before_shift": {
+   "top": 446,
+   "feet": 1207,
+   "h": 762,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -110
+  },
+  "after": {
+   "top": 336,
+   "feet": 1097,
+   "h": 762,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "ccm-Aopen": {
+  "source": "Gemini_Generated_Image_lxpmuclxpmuclxpm.jpeg",
+  "registration": {
+   "extra_dx": 0,
+   "extra_dy": 0,
+   "upper_face_mean_abs_diff": 1.699
+  },
+  "face_box": [
+   250,
+   508,
+   435,
+   603
+  ],
+  "mouth_mask": {
+   "px": 5084,
+   "bbox": [
+    301,
+    526,
+    393,
+    592
+   ]
+  },
+  "outside_mask_identical_to_closed": true,
+  "outside_px": 916516,
+  "open_vs_closed_change_over_18_outside_face_box_px": 371,
+  "residual_vs_open_inside_mask_over_25_px": 1
+ },
+ "ccm-prop-cup": {
+  "source": "Gemini_Generated_Image_lxpmuclxpmuclxpm(1).jpeg",
+  "bbox": [
+   139,
+   395,
+   579,
+   904
+  ],
+  "resized_and_snapped_only": true
+ }
+}

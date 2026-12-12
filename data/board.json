@@ -22593,7 +22593,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-deedee-1",
-   "next": "lps (Registered Nut Basic, Little Pinch Syringe Poke) prepped and quoted in build deedeekf1a: 3 keyframes and the burst prop on main, piccheck PASS, two bridges quoted $0.1472, nothing spent. Tom's GO on t-lps-bridges-go starts c-deedeekf2. For Deedee's other 17 moves this card still waits for Tom's next zip (t-keyframes-deedee).",
+   "next": "asw, ccm, wbt and tmb prepped and quoted in build deedeekf1g: 22 pictures on main (15 figures piccheck PASS, 7 props), 13 bridges quoted $0.9568 (asw 3, ccm 3, wbt 3, tmb 4; $1.05 with the 10% retake buffer), Bria about $0.60 after QA, $0.00 spent. Tom's GO on t-rn4-bridges-go starts c-deedeekf6. Deedee's Neat Freak and Home Cook moves still wait for Tom's zips (t-keyframes-deedee).",
    "prompt": {
     "what": "Takes one Deedee move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22679,13 +22679,17 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 20:04, in chat): four zips attached (tmb, ccm, wbt, asw) for one prep, commit and quote pass; stop before any paid fal job. No session link in context, chat url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "deedeekf1g: four zips processed one at a time (asw 5, ccm 4, wbt 5, tmb 8 pictures, mapped by eye). Every figure arrived 1.32x too tall and 110 px low (same as dmb): one scale 0.755 per move then a pure shift, flagged. Mouth twins pasted mouth-only, identity asserted. piccheck 15 of 15 PASS. Bridges drafted, $0.9568 quoted, fal account ready (dollar balance not readable from here). Nothing paid."
     }
    ],
    "chat": {
     "url": "none in context (chat link not available)",
     "opening": "unknown"
    },
-   "after": "t-dmb-watch2"
+   "after": "t-rn4-bridges-go"
   },
   {
    "id": "c-tnbbrief1",
@@ -38299,6 +38303,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-rn4-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Deedee asw, ccm, wbt, tmb: go for 13 bridges, $0.96?",
+   "next": "Registered Nut Skills 2 to 4 and the Capstone: 13 H3 Max 768P bridges at $0.0736 each = $0.9568 (asw 3 $0.2208, ccm 3 $0.2208, wbt 3 $0.2208, tmb 4 $0.2944), cap $1.05 with the 10% retake buffer. Bria v3 mattes (about $0.60 at $0.05 per second) are a separate GO after you see the raw clips. $0.00 spent. Answer in the chat or tap one answer. This unblocks c-deedeekf6.",
+   "choices": [
+    "GO: run all 13 bridges once each, up to $1.05 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs each bridge once, logs the spend per move, shows the raw clips and stops before Bria.",
+    "Nothing is spent. Claude reads your note and changes the plans first."
+   ],
+   "blocks": [
+    "c-deedeekf6"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by c-deedeekf1 (deedeekf1g)."
+    }
+   ]
+  },
+  {
+   "id": "c-deedeekf6",
+   "tag": "deedeekf6",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-deedee-1",
+   "title": "Deedee asw, ccm, wbt, tmb: run 13 bridges, show raw clips",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "waiting_on": "tom",
+   "next": "Waits on Tom's GO (t-rn4-bridges-go). Then run the 13 bridges once each, log spend per move, return the raw clips. No Bria, no retry.",
+   "prompt": {
+    "what": "Runs the 13 H3 Max bridges of Deedee's asw, ccm, wbt and tmb once each and stops for Tom's look at the raw clips.",
+    "before": [
+     "Answer GO on the Tom card t-rn4-bridges-go (or Change it with a note)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the inputs are written in the four bridges files and the lps and dmb runs are the pattern)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/asw-bridges.json, ccm-bridges.json, wbt-bridges.json, tmb-bridges.json, the four keyframes-prep notes (asw, ccm, wbt, tmb), claude/studio/lps-bridges-run1.md (the pattern) and cards c-deedeekf6 and t-rn4-bridges-go in data/board.json. Your first push is the commit board: start c-deedeekf6. If t-rn4-bridges-go is answered GO, upload art/raw/stage/studio-deedee-nurse-idle-grey.png and the keyframes in art/raw/keyframes/deedee-registered-nut/ each bridge names, run every bridge once on fal (minimax/h3-max/image-to-video, inputs exactly as in its bridges file, one pass, no retry, no second seed), log each with the spend.py line in its file, download the clips to art/raw/clips/, extract frames and look at them against each bridge's prompt (hands below the chin, the prop the same one throughout, the last frame reached), write a run note per move and add one Tom QA card for all four moves. Do not run Bria and do not retry a bridge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf1g (card c-deedeekf1); waits on t-rn4-bridges-go."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1,0 +1,118 @@
+{
+ "move": "cherry_cup_liquid_medicine",
+ "move_code": "ccm",
+ "name": "Cherry-Cup Liquid Medicine",
+ "who": "deedee",
+ "vibe": "deedee_nurse (Registered Nut)",
+ "slot": "s3",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Drafted 2026-12-11 (c-deedeekf1). Quoted, nothing run, $0.00 spent. Waits on Tom's GO in chat.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model minimum; each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "words_rule": "Position words only (near hand, far hand, the side she faces): no left or right, no emotion words, hands kept below the chin. Regex-checked when written.",
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "feet_row": 1097,
+  "top": 337,
+  "height": 761,
+  "feet_x_centre_measured": 360.0,
+  "brief_value": 359.5
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "paid_bridges": 3,
+  "total_usd": 0.2208,
+  "basis": "fal estimate_cost 2026-12-11, confidence exact: 0.92 s x $0.08 per second at 768P",
+  "suggested_cap_usd": 0.24,
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each); earlier bridges billed the asked 0.92 s",
+  "log_each_with": "python3 tools/polish/spend.py add cherry_cup_liquid_medicine 0.0736 \"bridge <name> t1\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "bria_after_qa": {
+  "rate_usd_per_s": 0.05,
+  "clips": 3,
+  "usd": 0.138,
+  "basis": "bria/video/background-removal/v3 list rate $0.05/s x 0.92 s per clip; a separate GO after Tom has seen the raw clips; only clips that pass"
+ },
+ "bridges": [
+  {
+   "name": "ccm1-idle-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/ccm-A.png",
+   "out": "art/raw/clips/ccm1-idle-A-t1.mp4",
+   "speed": 1.53,
+   "plays": "played once",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts standing with both arms hanging at her sides. Both hands bring a small flat white plastic tray out from behind her back to the front of her chest and hold it level, with four small clear cups of red syrup standing on it. Her hands stay below her chin. The motion ends with the tray held level at chest height, held still.",
+   "words": 116,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts standing with both arms hanging at her sides. Both hands bring a small flat white plastic tray out from behind her back to the front of her chest and hold it level, with four small clear cups of red syrup standing on it. Her hands stay below her chin. The motion ends with the tray held level at chest height, held still.",
+    "image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/ccm-A.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   }
+  },
+  {
+   "name": "ccm2-A-B",
+   "window_s": [
+    2.8,
+    3.2
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/ccm-A.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/ccm-B.png",
+   "out": "art/raw/clips/ccm2-A-B-t1.mp4",
+   "speed": 2.3,
+   "plays": "played once; the cups are erased from the release frame on (the game flies the four cups from 3.1 s)",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts holding the white tray level at chest height with four cups of red syrup on it. Both hands bounce the tray up once and stop it level a little higher at chest height. The four cups pop straight up off the tray and out of the top of the picture. The motion ends with the empty tray held level, held still.",
+   "words": 115,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts holding the white tray level at chest height with four cups of red syrup on it. Both hands bounce the tray up once and stop it level a little higher at chest height. The four cups pop straight up off the tray and out of the top of the picture. The motion ends with the empty tray held level, held still.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/ccm-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/ccm-B.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   }
+  },
+  {
+   "name": "ccm3-B-idle",
+   "window_s": [
+    5.6,
+    6.3
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/ccm-B.png",
+   "last": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "out": "art/raw/clips/ccm3-B-idle-t1.mp4",
+   "speed": 1.31,
+   "plays": "played once",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts holding the empty white tray level at chest height. Both hands carry the tray down and behind her back, and both arms settle hanging at her sides with nothing in her hands. The motion ends standing with both arms at her sides, held still.",
+   "words": 98,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts holding the empty white tray level at chest height. Both hands carry the tray down and behind her back, and both arms settle hanging at her sides with nothing in her hands. The motion ends standing with both arms at her sides, held still.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/ccm-B.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   }
+  }
+ ]
+}
