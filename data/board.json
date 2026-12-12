@@ -38226,89 +38226,6 @@
    "cards": [
     "c-idlewan"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCxxfQRSup37D9SVjV",
-   "title": "Wider video frame for moves with a reaching arm",
-   "first": "2026-11-27T22:56:18-08:00",
-   "last": "2026-11-28T00:39:06-08:00",
-   "tags": [
-    "wideframe1"
-   ],
-   "cards": [
-    "c-wideframe"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEf9f6b6LGnFVDAiBY",
-   "title": "Battle screen: mock it exactly as the mockup",
-   "first": "2026-11-27T23:32:47-08:00",
-   "last": "2026-11-28T00:28:17-08:00",
-   "tags": [
-    "b3storyx"
-   ],
-   "cards": [
-    "c-b3story-exact",
-    "c-b3story",
-    "c-b3story1",
-    "t-b3storyx-decide"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDCLLECEkf1Lk73xzy",
-   "title": "Make Runs to the monster work on moves with stage steps",
-   "first": "2026-11-27T23:13:01-08:00",
-   "last": "2026-11-28T00:15:38-08:00",
-   "tags": [
-    "stageapproach1"
-   ],
-   "cards": [
-    "c-stageapproach"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCgK3r6u7c5CU21MGw",
-   "title": "Battle screen: storybook look proposal, every case drawn",
-   "first": "2026-11-27T21:49:39-08:00",
-   "last": "2026-11-27T23:13:19-08:00",
-   "tags": [
-    "b3story"
-   ],
-   "cards": [
-    "c-b3story"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF5T9H671xWNXfKgbv",
-   "title": "Move Workbench 16: wide monitor layout and clean-up",
-   "first": "2026-11-27T19:33:32-08:00",
-   "last": "2026-11-27T23:08:03-08:00",
-   "tags": [
-    "movebench16",
-    "board-wideframe",
-    "board-stageapproach"
-   ],
-   "cards": [
-    "c-movebench-16",
-    "c-wideframe",
-    "c-stageapproach"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE21G668MNVQvNAKtP",
-   "title": "Battle screen: a lightweight prototype to try",
-   "first": "2026-11-27T20:10:13-08:00",
-   "last": "2026-11-27T22:46:56-08:00",
-   "tags": [
-    "b3proto",
-    "board-b3proto-fb",
-    "board-b3proto-fb2",
-    "board-b3proto-fb3"
-   ],
-   "cards": [
-    "c-b3proto",
-    "t-b3proto-try"
-   ]
   }
  ],
  "seen": {
@@ -38472,8 +38389,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "47770285b50695c64163e59b53b72c5bbbfc19fb",
- "synced_at": "2026-12-11T22:46:13+00:00",
+ "synced": "aedf4c509130a7c4cddbb714b66adb3194e2255e",
+ "synced_at": "2026-12-12T01:20:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
