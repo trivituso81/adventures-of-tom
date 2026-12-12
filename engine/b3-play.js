@@ -638,7 +638,7 @@ function b3DrawMember(u,t) {
     if(e<B.T0) { const s=ease(e/B.T0); cx=home.cx+(B.jx-home.cx)*s; base=home.base+(B.jy-home.base)*s; if(B.slide) CF=b3cOnce(B.C,0); else if(R) CF=bclipLoopFrame(R,e*1000); else fk=B3_BODY.dash; }   // polishloop3b (rule E37): a slide glides on the part's first picture
     else if(e<B.T0+cd+pd) { if(B.blend>0&&e>=B.T0+cd+pd-B.blend) { bFade=1-(e-(B.T0+cd+pd-B.blend))/B.blend; bFrame=b3cMemberFrame(u,vu,t,null); } cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy+(typeof b3sdStepDy==='function'&&!B.T0&&!B.back?b3sdStepDy(u.key,t):0);   // icfinisher1: a mover who stepped out of the line plays her clip there
       CF=b3cOnce(B.C,(e-B.T0)*1000); }
-    else { const s=ease((e-B.T0-cd-pd)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(B.slide&&!B.runBack) CF=b3cOnce(B.C,Math.max(0,cd*1000-1)); else if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
+    else { const s=ease((e-B.T0-cd-pd)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(B.slide) CF=b3cOnce(B.C,Math.max(0,cd*1000-1)); else if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
   } else if(B&&B.kind==='pose') fk=B.f;
   else if(B&&B.kind==='hit'&&B.guard) { const e=t-B.t0; cx+=Math.round(7*Math.sin(Math.min(1,e/B.dur)*Math.PI)*(1-e/B.dur)*2); flash=e<.08; }   // braced in the guard video: pushed back half a step, feet sliding home
   else if(B&&B.kind==='hit') { fk=B3_BODY.hit; const e=t-B.t0; if(e<.25) cx+=rand(-4,4); flash=e<.08; }

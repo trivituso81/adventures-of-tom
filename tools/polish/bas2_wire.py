@@ -9,7 +9,7 @@ Schedule (move seconds):
   1.90 to 3.20 holdd   D and Dopen: the mouth swap on BOOOOO! 2.0 to 3.0 s; the hit and the monster's jump at 2.0 s; the lettering beside the monster 2.0 to 3.2 s
   3.20 to 3.60 b6      D to E (flat feet, hands over her mouth)
   3.60 to 4.80 holde   E held with a small vertical giggle jiggle; Backup Lamby arcs home 3.6 to 4.4 s
-  4.80 to 5.30 b7      E to standing      5.30 to 5.40 pad     5.40 to 5.90 the run video takes her home (timing.returnRun)      5.90 to 7.00 stand2 standing"""
+  4.80 to 5.30 b7      E to standing      5.30 to 5.40 pad     5.40 to 5.90 a brisk hop-slide home on the standing picture (no run video: it is the pink-hoodie outfit)      5.90 to 7.00 stand2 standing"""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 p = os.path.join(ROOT, 'data', 'moves', 'move-backup-lamby-bait-and-switch.json')
@@ -29,24 +29,26 @@ parts = [part('b4r', 'rose_bas_b4', 0.5, 542, reverse=True, first='hero', action
          part('stand2', 'rose_bas_stand2', 1.1, 542, action='Standing held to the end of the move (bridge bas7, last picture held, 13 copies).')]
 puff = Lt['stage']['objects']['cathy/puff']; lamb = A['stage']['objects']['rose/backuplamby']
 steps = [
-  {'at': 0, 'do': 'ghost', 'a': 0.38, 'in': 0.05, 'dur': 1.5, 'hard': True},
+  {'at': 0, 'do': 'ghost', 'a': 0.45, 'in': 0.05, 'dur': 1.5, 'hard': True},
   {'at': 0, 'do': 'pop', 'asset': 'rose/backuplamby', 'on': 'foes_floor', 'dx': 22, 'sit': True, 'hold': 3.6, 'fade': 0.1},
-  {'at': 1.5, 'do': 'pop', 'asset': 'cathy/puff', 'on': 'stand_feet', 'hold': 0.5, 'fade': 0.3, 'scale': 0.8},
+  {'at': 1.5, 'do': 'pop', 'asset': 'cathy/puff', 'on': 'stand_feet', 'hold': 0.6, 'fade': 0.3, 'scale': 0.8},
   {'at': 1.5, 'do': 'sfx', 'sfx': 'pickup'},
   {'at': 2.0, 'do': 'say', 'kind': 'bait_boo'},
   {'at': 2.0, 'do': 'freeze', 'ms': 80, 'for_hit': 1},
   {'at': 2.0, 'do': 'sfx', 'sfx': 'thud'},
-  {'at': 2.0, 'do': 'shake', 'amp': 3, 'dur': 0.2},
+  {'at': 2.0, 'do': 'shake', 'amp': 5, 'dur': 0.25, 'curve': 'jolt'},
+  {'at': 2.0, 'do': 'punch', 'on': 'target', 'zoom': 1.12, 'in': 0.05, 'hold': 0.1, 'out': 0.2},
   {'at': 2.0, 'do': 'foe', 'react': 'knock', 'px': 18, 'for_hit': 1},
-  {'at': 2.0, 'do': 'words', 'text': 'BOOOOO!', 'style': 'story', 'where': 'foes_front', 'dx': 20, 'dy': -26, 'size': 2, 'color': '#fff1cb', 'hold': 1.2},
-  {'at': 3.6, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'foes_floor', 'to': 'self_feet', 'sit': True, 'dur': 0.8, 'arc': 50, 'spin': 0.15},
+  {'at': 2.0, 'do': 'words', 'text': 'BOOOOO!', 'style': 'story', 'where': 'foes_front', 'dx': 0, 'dy': -26, 'size': 2, 'color': '#fff1cb', 'hold': 1.2},
+  {'at': 3.6, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'foes_floor', 'to': 'self', 'dy': -35, 'dur': 0.8, 'arc': 130, 'spin': 0.15},
 ]
 for k in range(8):   # the giggle: eight small hops of her own picture while she is hunched behind her hands, 3.6 to 4.8 s
     steps.append({'at': round(3.7 + 0.15 * k, 2), 'do': 'hop', 'on': 'self', 'px': 4, 'dur': 0.12})
+for k, at in enumerate((5.4, 5.65)): steps.append({'at': at, 'do': 'hop', 'on': 'self', 'px': 10, 'dur': 0.25})   # the brisk playful hop-slide home, two hops while she glides 5.4 to 5.9 s
 Lt['assembling'] = False; Lt['budget'] = 7.0; Lt['parts'] = parts
-Lt['timing'] = {'approach': 'slide', 'approachSec': 0.8, 'returnSec': 0.5, 'returnRun': True, 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [2.0]}
+Lt['timing'] = {'approach': 'slide', 'approachSec': 0.8, 'returnSec': 0.5, 'standoff': 48, 'settle': 0, 'tailSec': 0, 'spark': False, 'hits': [2.0]}
 Lt['stage'] = {'objects': {'rose/backuplamby': lamb, 'cathy/puff': puff}, 'steps': steps}
 d['rev'] += 1
-d['log'].append({'rev': d['rev'], 'at': '2026-12-11T22:00:00Z', 'by': 'claude', 'what': "bas2kf4 (Tom 12-11 18:20): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, run video home 5.4 to 5.9 s, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."})
+d['log'].append({'rev': d['rev'], 'at': '2026-12-11T22:00:00Z', 'by': 'claude', 'what': "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."})
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
 print('turn 2 wired, rev', d['rev'])

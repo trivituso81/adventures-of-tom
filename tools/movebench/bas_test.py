@@ -81,7 +81,7 @@ check('B5 the lamb has its picture and object', 'rose/backuplamby' in objs and o
 LT = A['later']; lp2 = LT['parts']; st2 = LT['stage']['steps']; tm2 = LT['timing']
 check('B6 turn 2 parts in order', [q['id'] for q in lp2] == ['b4r', 'holdc', 'b5', 'holdd', 'b6', 'holde', 'b7', 'stand2'], [q['id'] for q in lp2])
 check('B6 turn 2 reuses turn 1 bridge 4 backward (free) and the C hold', lp2[0]['clip'] == 'rose_bas_b4' and lp2[0].get('reverse') is True and lp2[1]['clip'] == 'rose_bas_holdc')
-check('B6 turn 2 slides in and runs home, hit at 2.0 s', tm2['approach'] == 'slide' and tm2.get('returnRun') is True and tm2['hits'] == [2.0] and LT['budget'] == 7.0, tm2)
+check('B6 turn 2 slides in and home (no run video: the pink-hoodie outfit), stops clear of the monster, hit at 2.0 s', tm2['approach'] == 'slide' and 'returnRun' not in tm2 and tm2.get('standoff', 0) >= 30 and tm2['hits'] == [2.0] and LT['budget'] == 7.0, tm2)
 E2, W2 = [], []; schema.check_assembly(LT, 'assembly.later', schema.ctx(), E2, W2)
 check('B6 turn 2 passes the move file schema', not E2, E2)
 check('B6 the turn 2 row is playable in the game (every clip baked)', L2 is not None)
@@ -102,7 +102,8 @@ gh = [x for x in st2 if x['do'] == 'ghost'][0]
 check('B6 see-through from 0 to 1.5 s, hard stop, the puff at 1.5 s', gh['at'] == 0 and gh.get('hard') is True and gh['dur'] == 1.5 and any(x['do'] == 'pop' and x['asset'] == 'cathy/puff' and x['at'] == 1.5 for x in st2))
 check('B6 the voice line at 2.0 s with the hit', any(x['do'] == 'say' and x['kind'] == 'bait_boo' and x['at'] == 2.0 for x in st2) and any(x['do'] == 'foe' and x['at'] == 2.0 for x in st2))
 check('B6 Backup Lamby arcs home 3.6 to 4.4 s', any(x['do'] == 'fly' and x['asset'] == 'rose/backuplamby' and x['at'] == 3.6 and abs(x['dur'] - 0.8) < .01 for x in st2))
-check('B6 the giggle is small, vertical, 3.6 to 4.8 s', all(x['do'] == 'hop' and x['px'] <= 6 and 3.6 <= x['at'] < 4.8 for x in st2 if x['do'] == 'hop') and sum(x['do'] == 'hop' for x in st2) >= 6)
+check('B6 the hop-slide home: two hops 5.4 to 5.9 s, the camera punch and shake at 2.0 s, the puff 0.6 s', sum(1 for x in st2 if x['do'] == 'hop' and 5.3 <= x['at'] < 5.9) == 2 and any(x['do'] == 'punch' and x['at'] == 2.0 for x in st2) and any(x['do'] == 'shake' and x['at'] == 2.0 and x['amp'] >= 5 for x in st2) and any(x['do'] == 'pop' and x['asset'] == 'cathy/puff' and x['hold'] >= 0.6 for x in st2))
+check('B6 the giggle is small, vertical, 3.6 to 4.8 s', all(x['do'] == 'hop' and x['px'] <= 6 and 3.6 <= x['at'] < 4.8 for x in st2 if x['do'] == 'hop' and x['at'] < 5) and sum(1 for x in st2 if x['do'] == 'hop' and x['at'] < 5) >= 6)
 check('B6 index.html loads the six turn 2 clips', all(('data/clips/rose_bas_%s.js' % c) in idx for c in ('b5', 'b6', 'b7', 'holdd', 'holde', 'stand2')))
 check('B6 the line BOOOOO! is in data/lines.js', "bait_boo:['BOOOOO!']" in ln)
 check('B6 the sitting Backup Lamby picture is committed where the cards say', os.path.exists(os.path.join(ROOT, 'art', 'raw', 'keyframes', 'rose-lamby-lover', 'bst-prop-backuplambysit.png')))

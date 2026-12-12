@@ -429,7 +429,7 @@ function b3gPlan(R,head,env) {
     const travel=!fm&&!stand&&p.at==='target'&&(onFoe&&TM.approach!=='stay'||fwd>0);   // zoneone1: a move with no monster to run to (a ward on himself) runs fwd px toward the monsters when its timing says `forward`
     for(let pl=1;pl<=p.plays;pl++) {
       const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:(typeof p.pad==='number'?p.pad:.12);   // reservecard1: p.pad is the hold on the part's last picture, .12 s unless the move file says less (Reserve Card Flex: 0, so its seven states meet exactly)
-      let jx,jy; if(travel&&fwd>0) { jx=home.cx-fwd; jy=home.base; } else if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; const rt=TM.reachTall,fb=B3P.foe[tgA]?b3FoeBox(tgA):null; if(rt&&fb&&fb.h>=rt.minH) jx=Math.max(0,jx-Math.min(60,rt.px||0)); }   // snbpolish1: timing.reachTall {minH, px}: a monster at least minH tall is stood up to px closer, so a fingertip lands on it
+      let jx,jy; if(travel&&fwd>0) { jx=home.cx-fwd; jy=home.base; } else if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; const rt=TM.reachTall,fb=B3P.foe[tgA]?b3FoeBox(tgA):null; if(rt&&fb&&fb.h>=rt.minH) jx=Math.max(0,jx-Math.min(60,rt.px||0)); if(typeof TM.standoff==='number') jx+=TM.standoff; }   // bas2fix1: timing.standoff, pixels away from the monsters (plus) or toward them (minus) from where she would stand   // snbpolish1: timing.reachTall {minH, px}: a monster at least minH tall is stood up to px closer, so a fingertip lands on it
       if(jx===undefined&&!fm) { jx=home.cx; jy=home.base; }   // rosekf10: this stay-in-place branch had been swallowed by the comment above, so a move with timing.approach stay drew its mover at no place (NaN)
       plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel});
       for(const m in (p.marks||{})) { const ms=b3gMarkMs({body:{marks:p.marks}},CLp,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
@@ -443,7 +443,7 @@ function b3gPlan(R,head,env) {
       const go=()=>{ if(q.stand) return;
         if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
         if(q.travel) B3G.at={key:src,cx:q.jx,base:q.jy};
-        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,blend:q.blend||0,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide',runBack:TM.returnRun===true}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
+        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,blend:q.blend||0,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide'}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
       if(q.at<=.001) go(); else b3After(q.at,go);
     }
   }};

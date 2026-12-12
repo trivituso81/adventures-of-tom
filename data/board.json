@@ -36878,15 +36878,20 @@
    "thread": "anim-rose-1",
    "fyi": true,
    "title": "Rose bas turn 2: watch the leap-out",
-   "next": "Open the clip sent in chat (bas turn 2, real fight, 951 x 648) or play Rose's Backup-Lamby Bait & Switch: cast it, let the monsters take their turn, then Rose's next turn plays the leap-out. Look for: she slides to the monster behind Backup Lamby, the puff, the claws pose, BOOOOO! lettering beside the monster (not hidden by the turn bar), the giggle with Backup Lamby arcing home, then she runs home. Tap All good, or Something is wrong and say what.",
+   "next": "Superseded by t-bas2-play2 (fixes shipped in bas2fix1).",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Made by bas2kf4."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Something is wrong (Tom 12-11 18:56): fix card c-bas2fix1."
     }
-   ]
+   ],
+   "note": "Tom (12-11 18:56): Something is wrong: five Turn 2 wiring bugs, see c-bas2fix1."
   },
   {
    "id": "t-lps-b1t2-qa",
@@ -37190,6 +37195,60 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-bas2fix1",
+   "tag": "bas2fix1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "fix": true,
+   "title": "Rose bas turn 2: five wiring fixes from Tom's watch",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Shipped bas2fix1: all five Turn 2 fixes, zero spend. Tom watches the new clip on t-bas2-play2.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 18:56): Something is wrong on t-bas2-play (build bas2kf4). Zero new spend. Fix: 1) Rose visibly translucent (~0.40) 0 to 1.5 s then snap opaque at the puff; 2) stand on the family side of Backup Lamby, clear of the monster paddle; 3) Backup Lamby returns in a high arc clearing Tom's head and vanishes at her home spot; 4) no pink-hoodie run video on the return, same SILLY outfit, brisk hop-slide into rose_bas_stand2; 5) BOOOOO! closer (below the ribbon, off Rose's face), puff ~0.6 s, camera punch and brief shake on the 2.0 s hit. Re-test, re-record, critic scores Turn 2 frames only."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "bas2fix1: ghost 0.45 hard until the puff, stand-off 48 px so she stops behind Backup Lamby, lamb arcs high (130 px) home, return run video removed for a hop-slide on the same outfit, puff held 0.6 s, BOOOOO! closer, punch and shake on the 2.0 s hit. Zero spend."
+    }
+   ],
+   "prompt": {
+    "what": "Fix the five Turn 2 wiring bugs of Backup-Lamby Bait & Switch",
+    "before": [
+     "Read docs/CHANGES.md bas2kf4."
+    ],
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "See the card history: five wiring fixes in tools/polish/bas2_wire.py, no spend. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-bas2-play2"
+  },
+  {
+   "id": "t-bas2-play2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Rose bas turn 2: watch the fixed leap-out",
+   "next": "Open the clip sent in chat (Rose-bas-turn2-real-fight.mp4, 951 x 648) or play Rose's Backup-Lamby Bait & Switch to her next turn. Look for: she is see-through until the puff, stops behind Backup Lamby clear of the monster, BOOOOO! with a camera punch, Backup Lamby arcs high over Tom home, she hop-slides home in the same outfit. Tap All good, or Something is wrong and say what.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-bas2fix1."
+    }
+   ]
   }
  ],
  "sessions": [

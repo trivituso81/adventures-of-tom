@@ -1,3 +1,7 @@
+## bas2fix1 (2026-12-11): Rose's Bait & Switch turn 2 fixed after Tom's watch
+
+Tom (12-11 18:56): see-through crouch and slide, target X, high-arc lamb return, no pink-hoodie run video, puff and BOOOOO! weight. Engine: ghost `hard` (stays faint until the puff), timing `standoff`; the old `returnRun` is gone. Move rewired (rev 12). Zero fal or Bria spend. Frames: tools/shots/polish/backup_lamby_bait_and_switch/r27.
+
 ## 2026-12-12 (9): Art Library bake, stage-rose-lambylunge (`artbake2127`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
