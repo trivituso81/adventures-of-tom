@@ -1,0 +1,304 @@
+{
+ "v": 1,
+ "id": "move:alcohol_swab_wipe",
+ "rev": 1,
+ "draft": null,
+ "finished": null,
+ "live": {
+  "timing": {
+   "budget": 5.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 2800,
+   "hitStop": 2
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_asw_b1",
+     "budget": 0.55,
+     "pad": 0,
+     "speed": 1.2121,
+     "at": "target",
+     "first": "hero",
+     "action": "Standing to A: the near hand comes out of the coat pocket pinching the white swab pad, the far hand to her hip (bridge asw1, pictures 1 to 16)."
+    },
+    {
+     "id": "talk",
+     "clip": "deedee_asw_helda",
+     "budget": 1.5,
+     "pad": 0,
+     "at": "target",
+     "lipsync": {
+      "line": "deedee|Hold still. This'll be cold.",
+      "sec": 1.5,
+      "hold": 1.5,
+      "toggle": 0.1,
+      "skip": 0,
+      "windows": [
+       [
+        0,
+        0.13
+       ],
+       [
+        0.22,
+        0.35
+       ],
+       [
+        0.44,
+        0.57
+       ],
+       [
+        0.66,
+        0.79
+       ],
+       [
+        0.88,
+        1.01
+       ],
+       [
+        1.1,
+        1.23
+       ]
+      ]
+     },
+     "action": "A held, the mouth swapping with the line \"Hold still. This'll be cold.\" (1.0 to 2.3 s), ending closed."
+    },
+    {
+     "id": "swab",
+     "clip": "deedee_asw_b2",
+     "budget": 0.3,
+     "pad": 0,
+     "speed": 1.9444,
+     "at": "target",
+     "action": "A to B: the pad passes across her chest below the chin to the far hand, pressed out at the monster (bridge asw2, pictures 1 to 14)."
+    },
+    {
+     "id": "wipe1",
+     "clip": "deedee_asw_wipe",
+     "budget": 0.267,
+     "pad": 0,
+     "speed": 1.8727,
+     "at": "target",
+     "marks": {
+      "hit": {
+       "f": 0
+      }
+     },
+     "action": "B to B2: the first downward wipe; the hit lands as it starts (2.8 s)."
+    },
+    {
+     "id": "wipe2",
+     "clip": "deedee_asw_wipe",
+     "budget": 0.267,
+     "pad": 0,
+     "speed": 1.8727,
+     "at": "target",
+     "reuse": "wipe1",
+     "reverse": true,
+     "action": "B2 to B: the wipe played back up."
+    },
+    {
+     "id": "wipe3",
+     "clip": "deedee_asw_wipe",
+     "budget": 0.266,
+     "pad": 0,
+     "speed": 1.8797,
+     "at": "target",
+     "reuse": "wipe1",
+     "action": "B to B2: the third wipe."
+    },
+    {
+     "id": "lift",
+     "clip": "deedee_asw_wipe",
+     "budget": 0.1,
+     "pad": 0,
+     "speed": 5.0,
+     "at": "target",
+     "reuse": "wipe1",
+     "reverse": true,
+     "action": "B2 back to B, the arm up again (3.6 to 3.7 s)."
+    },
+    {
+     "id": "unswab",
+     "clip": "deedee_asw_b2",
+     "budget": 0.3,
+     "pad": 0,
+     "speed": 1.9444,
+     "at": "target",
+     "reuse": "swab",
+     "reverse": true,
+     "action": "B to A: bridge asw2 played backward (3.7 to 4.0 s)."
+    },
+    {
+     "id": "away",
+     "clip": "deedee_asw_b1",
+     "budget": 0.55,
+     "pad": 0,
+     "speed": 1.2121,
+     "at": "target",
+     "reuse": "b1",
+     "reverse": true,
+     "action": "A to standing: bridge asw1 played backward, the pad back in the pocket (4.0 to 4.55 s)."
+    }
+   ],
+   "timing": {
+    "approach": "run",
+    "approachSec": 0.45,
+    "returnSec": 0.38,
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     "wipe1.hit"
+    ],
+    "standoff": 40,
+    "plant": true
+   },
+   "stage": {
+    "anchors": {
+     "pad": [
+      30.0,
+      55.0
+     ]
+    },
+    "objects": {
+     "deedee/asw_swipe": {
+      "name": "Tom's asw-prop-swipe: a wet clear alcohol streak",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.55,
+       "ar": 0.281
+      },
+      "entry": "stage-deedee-asw_swipe",
+      "words": "Tom's asw-prop-swipe.png: a tall wet translucent wipe streak with droplets, cut out locally (no Bria)"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.2,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 1.0,
+      "do": "say",
+      "kind": "swab_cold"
+     },
+     {
+      "at": 2.5,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": "wipe1.hit",
+      "do": "pop",
+      "asset": "deedee/asw_swipe",
+      "on": "target",
+      "dx": 26,
+      "dy": 0,
+      "hold": 0.2,
+      "fade": 0.1,
+      "grow": [
+       0.85,
+       1.05
+      ],
+      "id": "hit"
+     },
+     {
+      "at": 3.067,
+      "do": "pop",
+      "asset": "deedee/asw_swipe",
+      "on": "target",
+      "dx": 26,
+      "dy": 0,
+      "hold": 0.2,
+      "fade": 0.1,
+      "grow": [
+       0.85,
+       1.05
+      ]
+     },
+     {
+      "at": 3.333,
+      "do": "pop",
+      "asset": "deedee/asw_swipe",
+      "on": "target",
+      "dx": 26,
+      "dy": 0,
+      "hold": 0.2,
+      "fade": 0.1,
+      "grow": [
+       0.85,
+       1.05
+      ]
+     },
+     {
+      "at": "wipe1.hit",
+      "do": "words",
+      "text": "Swabbed!",
+      "where": "target",
+      "dx": 0,
+      "dy": -80,
+      "size": 2.2,
+      "style": "story",
+      "hold": 0.6,
+      "color": "#bfefff"
+     },
+     {
+      "at": "wipe1.hit",
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.92,
+      "sx": 1.04,
+      "dy": 2,
+      "dur": 0.25
+     },
+     {
+      "at": "wipe1.hit",
+      "do": "freeze",
+      "ms": 60,
+      "for_hit": 1
+     },
+     {
+      "at": "wipe1.hit",
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 3.067,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 3.333,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 3.0,
+      "do": "status",
+      "all": true
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
+ },
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "deedeekf7: Alcohol-Swab Wipe on Tom's keyframes and three passed bridges (Bria v3): run in, the swab out of the pocket, the line on A, the pass across, three wipes (forward, back, forward) with the swipe streak in front of the monster for 0.3 s each, the hit at 2.8 s, back the same way and run home, 4.93 s."
+  }
+ ]
+}

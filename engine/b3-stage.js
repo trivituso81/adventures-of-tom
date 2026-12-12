@@ -120,6 +120,7 @@ function b3gPts(name,ctx) {
   if(fm) name={screen_left:'screen_right',screen_right:'screen_left'}[name]||name;   // movebench14: a monster crosses toward the family, the other way
   const sp=k=>b3Spot(k);
   { const mf=/^foe_(\d)$/.exec(name||''); if(mf) { const ks=b3gLiveFoes(); if(!ks.length) return one(220,200); const z=b3Spot(ks[(+mf[1])%ks.length]); return one(z.x,z.y); } }   // bbu2: foe_0, foe_1 ... the middle of the n-th live monster (wrapping), so a fan spreads over the whole row
+  { const mt=/^(fam|tgt)(head|feet)?_(\d)$/.exec(name||''); if(mt) { const ks=mt[1]==='fam'?b3gKeysOf('family',ctx):(ctx.tgts||[]); const k=ks[+mt[3]]; if(!k) return []; const z=b3Spot(k); return one(z.x,mt[2]==='head'?z.top-4:mt[2]==='feet'?z.base-3:z.y); } }   // deedeekf7: fam_0 to fam_3 (famhead_N just over the head, tgtfeet_N where the target stands) (each family member standing, the mover too: one cherry cup each) and tgt_0, tgt_1 (each target of a pair: one blanket each); a missing one is empty, so its step draws nothing
   const front=()=>{
     if(fm) { const ks=b3gOpponents(src); let l=1e9,y=0; for(const k of ks) { const z=b3Spot(k); l=Math.min(l,z.x); y+=z.base; } return {x:Math.max(156,(ks.length?l:360)-70),y:ks.length?y/ks.length-30:230}; }   // the family's front: its left edge, mirrored from the monsters' right edge
     const ks=b3gLiveFoes(); let r=0,y=0; for(const k of ks) { const b=b3FoeBox(k); r=Math.max(r,b.x+b.w*.5); y+=b.y; } return {x:Math.min(420,r+70),y:ks.length?y/ks.length-30:230}; };
@@ -346,6 +347,7 @@ function b3gDo(a,ctx0,t0) {
     case 'heart': { const f=b3gPt(a.from||'self',ctx); for(const t2 of (a.to==='family'?b3gPts('family',ctx):[b3gPt(a.to||'most_hurt',ctx)])) push({kind:'heart',from:f,to:t2,dur:a.dur||.7,arc:a.arc!=null?a.arc:40,color:a.color||'#ff7aa8',size:{h:a.h||14}}); break; }   // to: family sends one to everyone
     case 'fly': case 'drop': case 'cross': {
       const asset=a.asset||(ctx.el&&ctx.el.L.asset); if(!asset||!R.assets[asset]) break;
+      if(/^(fam|tgt)(head|feet)?_\d$/.test(a.to||'')&&!b3gPts(a.to,ctx).length) break;   // deedeekf7: no fourth family member, no fourth cup
       const fromP=a.do==='drop'?null:b3gPt(a.from||'self',ctx),toName=a.to||a.onto,toP=b3gPt(toName,ctx);
       const sz=b3gSize(asset,R.assets[asset].size,ctx);
       let from,to;

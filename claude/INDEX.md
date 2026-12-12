@@ -1125,6 +1125,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 
 | File | First line | Date |
 |---|---|---|
+| studio/alcohol_swab_wipe-rn4-reel-sheet.jpg | ���� JFIF      �� C  |  |
 | studio/asw-bridges.json | { | 2026-12-11 |
 | studio/asw-keyframes-prep-report.json | { | 2026-12-11 |
 | studio/asw-keyframes-prep.md | asw keyframes prep (Deedee, Registered Nut, Alcohol-Swab Wipe, Skill 2, 5.0 s) | 2026-12-11 |
@@ -1272,6 +1273,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bgt-keyframes-prep.md | Bedazzle-Gun Glue Trap keyframes: prep record (bgtkf1, 2026-12-11) | 2026-12-11 |
 | studio/bgt-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/boppy-keyframe-brief.md | Boppy keyframe brief | 2026-12-11 |
+| studio/bring_a_jacket_ward-rn4-reel-sheet.jpg | ���� JFIF      �� C  |  |
 | studio/bst-b2-erase-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/bst-bake-b2-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/bst-bake-notes.md | Backup-Lamby Snuggle Tuck (bst): matte, bake and wire notes (rosekf13, 2026-12-11) | 2026-12-11 |
@@ -1293,6 +1295,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bst-prop-blanket-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/bst-prop-lamb-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
 | studio/ccm-bridges.json | { | 2026-12-11 |
+| studio/ccm-canvas-bump-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C |  |
 | studio/ccm-keyframes-prep-report.json | { | 2026-12-11 |
 | studio/ccm-keyframes-prep.md | ccm keyframes prep (Deedee, Registered Nut, Cherry-Cup Liquid Medicine, Skill 3, 7.0 s) | 2026-12-11 |
 | studio/ccm-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1300,6 +1303,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/ccm1-idle-A-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/ccm2-A-B-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/ccm3-B-idle-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/cherry_cup_liquid_medicine-rn4-reel-sheet.jpg | ���� JFIF      �� C  |  |
 | studio/chs-bridges-plan.md | Chocolate Sharesies: bridge plan and quote (rosekf1h, 2026-12-10) | 2026-12-10 |
 | studio/chs-bridges.json | { | 2026-12-11 |
 | studio/chs-keyframes-prep.md | Chocolate Sharesies keyframes: prep record (2026-12-10) | 2026-12-10 |
@@ -1686,6 +1690,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
 | studio/rn4-bridges-run1.md | Registered Nut bridges, run 1 (asw, ccm, wbt, tmb; deedeekf6, 2026-12-11) | 2026-12-11 |
+| studio/rn4-matte-run1.md | Registered Nut asw, ccm, wbt, tmb: matte, bake and wire (deedeekf7, card c-deedeekf7, 2026-12-11) | 2026-12-11 |
+| studio/rn4-mouths.jpg | ���� JFIF      �� C 	!"$"$�� C |  |
 | studio/rose-keyframe-brief-silly.md | Rose, Silly outfit: anchor and notes for the Silly moves | 2026-12-11 |
 | studio/rose-keyframe-brief.md | Rose keyframe brief | 2026-12-11 |
 | studio/rst-bridges.json | { | 2026-12-11 |
@@ -1825,6 +1831,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/tmb3-B-C-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/tmb4-C-idle-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-11 |
+| studio/to_the_moon_and_back-rn4-reel-sheet.jpg | ���� JFIF      �� C  |  |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |
 | studio/tte-bridge-strips/tte-bridge1-stand-A-t1.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1843,6 +1850,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/tts-bridges.json | { | 2026-12-11 |
 | studio/tts-keyframes-prep.md | Three-Tier Showstopper Cake keyframes: prep record (2026-12-10) | 2026-12-10 |
 | studio/wbt-bridges.json | { | 2026-12-11 |
+| studio/wbt-canvas-flip-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C |  |
 | studio/wbt-keyframes-prep-report.json | { | 2026-12-11 |
 | studio/wbt-keyframes-prep.md | wbt keyframes prep (Deedee, Registered Nut, Warm-Blanket Triage Ward, Skill 4, 7.0 s) | 2026-12-11 |
 | studio/wbt-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |

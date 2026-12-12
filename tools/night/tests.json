@@ -704,6 +704,12 @@
       "minutes": 1
     },
     {
+      "id": "movebench_rn4_test",
+      "cmd": "python3 -I tools/movebench/rn4_test.py",
+      "group": "g7",
+      "minutes": 2
+    },
+    {
       "id": "movebench_lbp_test",
       "cmd": "python3 -I tools/movebench/lbp_test.py",
       "group": "g7",

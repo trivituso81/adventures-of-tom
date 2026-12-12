@@ -11049,9 +11049,9 @@
    "owner": "deedee",
    "kind": "move",
    "name": "Warm-Blanket Triage Ward",
-   "clip": null,
+   "clip": "deedee_wbt_heldb",
    "video": false,
-   "newClip": "deedee_bring_a_jacket_ward",
+   "newClip": "deedee_wbt_heldb",
    "route": "wan",
    "job": null,
    "entry": null,
@@ -11064,6 +11064,83 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_wbt_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "deedee_wbt_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "flip",
+     "clip": "deedee_wbt_flip",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldb",
+     "clip": "deedee_wbt_heldb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_wbt_b3",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "deedee/wbt_folded",
+     "name": "Tom's wbt-prop-folded: a folded white waffle blanket with a blue stripe",
+     "entry": "stage-deedee-wbt_folded",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "deedee/wbt_wrap",
+     "name": "Tom's wbt-prop-wrap: the blanket wrapped into an open soft tube",
+     "entry": "stage-deedee-wbt_wrap",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -11087,9 +11164,9 @@
    "owner": "deedee",
    "kind": "move",
    "name": "To the Moon & Back",
-   "clip": null,
+   "clip": "deedee_tmb_heldc",
    "video": false,
-   "newClip": "deedee_to_the_moon_and_back",
+   "newClip": "deedee_tmb_heldc",
    "route": "wan",
    "job": null,
    "entry": null,
@@ -11102,6 +11179,114 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_tmb_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talka",
+     "clip": "deedee_tmb_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b2",
+     "clip": "deedee_tmb_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talkb",
+     "clip": "deedee_tmb_heldb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_tmb_b3",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldc",
+     "clip": "deedee_tmb_heldc",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b4",
+     "clip": "deedee_tmb_b4",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "deedee/tmb_moon",
+     "name": "Tom's tmb-prop-moon: a glowing golden full moon",
+     "entry": "stage-deedee-tmb_moon",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "deedee/tmb_wave",
+     "name": "Tom's tmb-prop-wave: a rolling wave of golden moonlight",
+     "entry": "stage-deedee-tmb_wave",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "deedee/tmb_beam",
+     "name": "Tom's tmb-prop-beam: a column of warm white moonlight",
+     "entry": "stage-deedee-tmb_beam",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -11307,6 +11492,122 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_asw_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "deedee_asw_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "swab",
+     "clip": "deedee_asw_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "wipe1",
+     "clip": "deedee_asw_wipe",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "wipe2",
+     "clip": "deedee_asw_wipe",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "wipe3",
+     "clip": "deedee_asw_wipe",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "lift",
+     "clip": "deedee_asw_wipe",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "unswab",
+     "clip": "deedee_asw_b2",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "away",
+     "clip": "deedee_asw_b1",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "deedee/asw_swipe",
+     "name": "Tom's asw-prop-swipe: a wet clear alcohol streak",
+     "entry": "stage-deedee-asw_swipe",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -11330,13 +11631,13 @@
    "owner": "deedee",
    "kind": "move",
    "name": "Cherry-Cup Liquid Medicine",
-   "clip": null,
+   "clip": "deedee_ccm_heldb",
    "video": false,
-   "newClip": "deedee_cherry_cup_liquid_medicine",
+   "newClip": "deedee_ccm_heldb",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: CHERRY-CUP LIQUID MEDICINE\nFrom her starting relaxed stance, she lunges forward once with one arm in one quick, clear motion, as if making the move \"Cherry-Cup Liquid Medicine\". Without repeating the motion, she steps back onto the same spot. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: CHERRY-CUP LIQUID MEDICINE\nFrom her starting relaxed stance, she reaches one open hand out forward at chest height, palm up, once, as if handing something to a friend. Without repeating the gesture, she pulls her arm back. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -11345,6 +11646,74 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_ccm_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "deedee_ccm_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "bump",
+     "clip": "deedee_ccm_bump",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldb",
+     "clip": "deedee_ccm_heldb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_ccm_b3",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "deedee/ccm_cup",
+     "name": "Tom's ccm-prop-cup: a clear medicine cup of red cherry syrup",
+     "entry": "stage-deedee-ccm_cup",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -11357,7 +11726,7 @@
     "flavor": [
      "support"
     ],
-    "shape": "",
+    "shape": "give",
     "target": "themself",
     "does": "Deedee passes out little cups of cherry medicine: it heals the whole family by 15% and clears Slow, Fatigue and Bleed."
    },

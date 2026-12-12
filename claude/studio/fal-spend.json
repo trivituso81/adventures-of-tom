@@ -5784,6 +5784,94 @@
    "what": "bridge tmb4-C-idle t1 (fal 01a2687d-95d8-73d3-9fdf-f2c6226c2ae0)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "alcohol_swab_wipe",
+   "usd": 0.03,
+   "what": "Bria v3 matte asw1-idle-A t1, 16 pictures (0.667 s) (fal 01a2688f-1f9d-7e20)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "alcohol_swab_wipe",
+   "usd": 0.03,
+   "what": "Bria v3 matte asw2-A-B t1, 14 pictures (0.583 s) (fal 01a2688f-1fd5-7e13)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "alcohol_swab_wipe",
+   "usd": 0.03,
+   "what": "Bria v3 matte asw3-B-B2 t1, 12 pictures (0.500 s) (fal 01a2688f-1f9d-73b3)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "cherry_cup_liquid_medicine",
+   "usd": 0.03,
+   "what": "Bria v3 matte ccm1-idle-A t1, 14 pictures (0.583 s) (fal 01a2688f-1f9d-7c83)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "cherry_cup_liquid_medicine",
+   "usd": 0.04,
+   "what": "Bria v3 matte ccm3-B-idle t1, 18 pictures (0.750 s) (fal 01a2688f-1f9c-7412)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "bring_a_jacket_ward",
+   "usd": 0.03,
+   "what": "Bria v3 matte wbt1-idle-A t1, 14 pictures (0.583 s) (fal 01a2688f-1fd6-7ab0)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "bring_a_jacket_ward",
+   "usd": 0.03,
+   "what": "Bria v3 matte wbt3-B-idle t1, 16 pictures (0.667 s) (fal 01a2688f-1f9c-7141)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.03,
+   "what": "Bria v3 matte tmb1-idle-A t1, 13 pictures (0.542 s) (fal 01a2688f-1f9c-7993)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.02,
+   "what": "Bria v3 matte tmb2-A-B t1, 9 pictures (0.375 s) (fal 01a2688f-2257-7932)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.03,
+   "what": "Bria v3 matte tmb3-B-C t1, 12 pictures (0.500 s) (fal 01a2688f-226e-7140)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:42Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.03,
+   "what": "Bria v3 matte tmb4-C-idle t1, 14 pictures (0.583 s) (fal 01a2688f-22a7-7b52)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

@@ -438,7 +438,8 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','standoff','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec','reachTall','plant'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','standoff','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec','reachTall','plant','late'): E.append('%s: unknown field %s'%(p,k))
+            if 'late' in t and not(isinstance(t['late'],str) and t['late']): E.append(p+'.late: the id of a step (deedeekf7): a move whose hit is not a swing (a Capstone wave) shows its effects at that step')
             if 'forward' in t and not(isnum(t['forward']) and 4<=t['forward']<=120 and t.get('approach') in ('run','slide')): E.append(p+'.forward: 4 to 120 pixels, only with approach run or slide (how far toward the monsters a move with no monster to run to goes)')   # zoneone1; polishloop3b slide
             if 'settle' in t and not(isnum(t['settle']) and 0<=t['settle']<=.15): E.append(p+'.settle: 0 to 0.15 seconds kept after the move before it hands over (zoneone1)')
             if 'blendSec' in t and not(isnum(t['blendSec']) and 0<=t['blendSec']<=.5): E.append(p+'.blendSec: 0 to 0.5 seconds: the last picture dissolves into the idle video over that long (bbfix1)')

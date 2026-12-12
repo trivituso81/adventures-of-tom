@@ -89,7 +89,7 @@ B3_SKILLS.bring_a_jacket_ward={id:'bring_a_jacket_ward',vibe:'deedee_nurse',slot
 B3_SKILLS.to_the_moon_and_back={id:'to_the_moon_and_back',vibe:'deedee_nurse',slot:'cap',name:'To the Moon & Back',pep:6,flavor:['sizzle'],power:0,hits:0,
   target:'family_or_ko',tags:[],composure:2,
   effects:[{op:'revive',hp:.80,to:'target'},{op:'heal',pct:1,to:'target',when:'notRevived'},{op:'damage',flavor:['sizzle'],power:'heavy',aoe:true,to:'foes'}],
-  line:'moon_and_back',
+  line:'moonshot',
   short:'Revives or fully heals one, then hits every monster.',
   desc:'A full moon rises. A knocked-out family member gets back up with 80% of their HP; anyone else heals all the way. Then a heavy wave of Sizzle warmth hits every monster and knocks 2 Composure off each.'};
 
@@ -130,12 +130,12 @@ B3_QUIRKS.everything_gives_me_gas={id:'everything_gives_me_gas',vibe:'deedee_coo
 // v12.1 new moves (spec v12.1 section 4.4). Entered as SOON rows in v12kitsa; their rules are written in v12kitsb. Overpep (Stage B) is not built.
 // Alcohol-Swab Wipe: standard Drench (it leaves Drenched), 1 buff stripped (the heaviest), and Swabbed (15% less Attack, 2 turns).
 B3_SKILLS.alcohol_swab_wipe={id:'alcohol_swab_wipe',vibe:'deedee_nurse',slot:'s2',name:'Alcohol-Swab Wipe',pep:2,flavor:['drench'],power:'standard',hits:1,
-  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'status',id:'swabbed',to:'target'}],line:null,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'status',id:'swabbed',to:'target'}],line:'swab_cold',
   short:'Hit. Strips a buff and lowers Attack.',
   desc:'Deedee swabs the monster clean: a standard Drench hit that strips 1 buff and cuts its Attack by 15% for 2 turns.'};
 // Cherry-Cup Liquid Medicine: a party heal (15% each) for the whole family, and Slow, Fatigue and Bleed cleared from everyone (a party Skill like Warm Apple Muffins).
 B3_SKILLS.cherry_cup_liquid_medicine={id:'cherry_cup_liquid_medicine',vibe:'deedee_nurse',slot:'s3',name:'Cherry-Cup Liquid Medicine',pep:3,flavor:['support'],power:0,hits:0,
-  target:'self',tags:[],composure:0,party:true,effects:[{op:'heal',pct:'party',to:'allies'},{op:'cleanse',ids:['slow','fatigue','bleed'],to:'allies'}],line:null,
+  target:'self',tags:[],composure:0,party:true,effects:[{op:'heal',pct:'party',to:'allies'},{op:'cleanse',ids:['slow','fatigue','bleed'],to:'allies'}],line:'cherry_hatch',
   short:'Heals the family. Clears Slow, Fatigue, Bleed.',
   desc:'Deedee passes out little cups of cherry medicine: it heals the whole family by 15% and clears Slow, Fatigue and Bleed.'};
 // Twisted-Towel Laundry Snap: the snap takes 1 Evasion or Speed buff off first (strip kind buff, stat eva or spd), then a standard Clobber hit and Slow

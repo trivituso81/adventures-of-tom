@@ -38446,7 +38446,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits on Tom QA (t-rn4-bridges-qa). Then Bria v3 on the passed clips (about $0.046 each), bake, wire into Battle 3, tests, push.",
+   "next": "Shipped deedeekf7: asw, ccm, wbt, tmb matted (11 Bria v3 runs, $0.3168), baked (23 clips, ccm2 and wbt2 as free canvas transitions), wired, tests pass, live in BATTLE LAB > SOLO > Deedee > REEL. Four-move total $1.2736. No watch card (Tom 20:37).",
    "prompt": {
     "what": "Mattes the passed Registered Nut bridge clips with Bria v3, bakes and wires asw, ccm, wbt and tmb into Battle 3 and pushes.",
     "before": [
@@ -38464,8 +38464,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom QA in chat 20:37: 11 clips pass (Bria cap $0.56); ccm2 and wbt2 fail and become $0 canvas transitions. Starting."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "deedeekf7: 11 mattes $0.3168 (cap $0.56), 23 clips baked, ccm bump and wbt dip as free canvas, four move files wired, rn4_test and lps_test pass, smoke clean but for the stamp. Totals asw $0.3083, ccm $0.2875, wbt $0.2833, tmb $0.3945, all $1.2736."
     }
-   ]
+   ],
+   "after": "nothing for Tom: end"
   },
   {
    "id": "c-lghhug2",

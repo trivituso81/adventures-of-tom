@@ -1,21 +1,364 @@
 {
  "v": 1,
  "id": "move:to_the_moon_and_back",
- "rev": 2,
+ "rev": 3,
  "live": {
-  "body": {
-   "motion": "give"
-  },
   "timing": {
-   "noHit": true,
-   "impactMs": 3350,
-   "hitStop": 6
+   "budget": 10.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 5300,
+   "hitStop": 4
   },
-  "effects": [
-   {
-    "fx": "setpiece_rising_full_moon"
+  "effects": [],
+  "body": {
+   "clip": "deedee_tmb_heldc",
+   "motion": "give",
+   "hand": [
+    0.0,
+    50.0
+   ]
+  },
+  "assembly": {
+   "assembling": false,
+   "budget": 10.0,
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_tmb_b1",
+     "budget": 0.6,
+     "pad": 0,
+     "speed": 0.9028,
+     "at": "home",
+     "first": "hero",
+     "start": 1.0,
+     "action": "Standing to A: both arms open out to chest height, palms up (bridge tmb1, pictures 1 to 13), 1.0 to 1.6 s."
+    },
+    {
+     "id": "talka",
+     "clip": "deedee_tmb_helda",
+     "budget": 1.6,
+     "pad": 0,
+     "at": "home",
+     "lipsync": {
+      "line": "deedee|I love you to the moon... AND BACK!",
+      "sec": 1.6,
+      "hold": 1.6,
+      "toggle": 0.1,
+      "skip": 0.3,
+      "trim": true
+     },
+     "action": "A held: \"I love you to the moon...\" (1.7 to 3.1 s), ending closed."
+    },
+    {
+     "id": "b2",
+     "clip": "deedee_tmb_b2",
+     "budget": 0.6,
+     "pad": 0,
+     "speed": 0.625,
+     "at": "home",
+     "action": "A to B in the line's own pause: hands to the heart, eyes closing (bridge tmb2, pictures 1 to 9), 3.2 to 3.8 s."
+    },
+    {
+     "id": "talkb",
+     "clip": "deedee_tmb_heldb",
+     "budget": 1.8,
+     "pad": 0,
+     "at": "home",
+     "lipsync": {
+      "line": "deedee|I love you to the moon... AND BACK!",
+      "sec": 1.8,
+      "hold": 1.8,
+      "toggle": 0.1,
+      "skip": 2.5,
+      "trim": true
+     },
+     "action": "B held: \"AND BACK!\" (3.85 to 4.6 s), ending closed; the wave goes out at 5.0 s."
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_tmb_b3",
+     "budget": 0.5,
+     "pad": 0,
+     "speed": 1.0,
+     "at": "home",
+     "action": "B to C: hands clasp at the chest, eyes open (bridge tmb3, pictures 1 to 12), 5.6 to 6.1 s."
+    },
+    {
+     "id": "heldc",
+     "clip": "deedee_tmb_heldc",
+     "budget": 3.2,
+     "pad": 0,
+     "speed": 0.625,
+     "at": "home",
+     "action": "C held while the beam lifts the chosen one and the moon sets."
+    },
+    {
+     "id": "b4",
+     "clip": "deedee_tmb_b4",
+     "budget": 0.7,
+     "pad": 0,
+     "speed": 0.8333,
+     "at": "home",
+     "action": "C to standing (bridge tmb4, pictures 1 to 14), 9.3 to 10.0 s."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "late": "hit"
+   },
+   "stage": {
+    "anchors": {
+     "heart": [
+      2.0,
+      58.0
+     ]
+    },
+    "objects": {
+     "deedee/tmb_moon": {
+      "name": "Tom's tmb-prop-moon: a glowing golden full moon",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.8,
+       "ar": 0.995
+      },
+      "entry": "stage-deedee-tmb_moon",
+      "words": "Tom's tmb-prop-moon.png, its glow kept as transparency (cut out locally, no Bria)"
+     },
+     "deedee/tmb_wave": {
+      "name": "Tom's tmb-prop-wave: a rolling wave of golden moonlight",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.7,
+       "ar": 2.157
+      },
+      "entry": "stage-deedee-tmb_wave",
+      "words": "Tom's tmb-prop-wave.png, translucent (cut out locally, no Bria)"
+     },
+     "deedee/tmb_beam": {
+      "name": "Tom's tmb-prop-beam: a column of warm white moonlight",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 1.7,
+       "ar": 0.266
+      },
+      "entry": "stage-deedee-tmb_beam",
+      "words": "Tom's tmb-prop-beam.png, translucent (cut out locally, no Bria)"
+     }
+    },
+    "steps": [
+     {
+      "at": 0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.6
+     },
+     {
+      "at": 0,
+      "do": "dim",
+      "amount": 0.55,
+      "in": 1.0,
+      "solo": true
+     },
+     {
+      "at": 0.5,
+      "do": "sfx",
+      "sfx": "charge"
+     },
+     {
+      "at": 0.5,
+      "do": "roll",
+      "asset": "deedee/tmb_moon",
+      "on": "foes_floor",
+      "rest": [
+       0,
+       0
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": -60,
+        "a": 0
+       },
+       {
+        "t": 2.0,
+        "x": 0,
+        "y": 105,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 7.5,
+        "x": 0,
+        "y": 112,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 8.7,
+        "x": 0,
+        "y": -40,
+        "a": 0,
+        "ease": "in"
+       }
+      ]
+     },
+     {
+      "at": 1.3,
+      "do": "say",
+      "kind": "moonshot"
+     },
+     {
+      "at": 3.3,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "foes_body",
+      "dy": -130,
+      "h": 1.8,
+      "dur": 0.7,
+      "tint": "#fff2c4",
+      "alpha": 0.45,
+      "back": true
+     },
+     {
+      "at": 4.6,
+      "do": "flash",
+      "on": "anchor",
+      "anchor": "heart",
+      "r": 0.4,
+      "color": "#fff6d6",
+      "dur": 0.12
+     },
+     {
+      "at": 5.0,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "wave",
+      "at": 5.0,
+      "do": "fly",
+      "asset": "deedee/tmb_wave",
+      "from": "self_front",
+      "to": "screen_left",
+      "dy": -30,
+      "dur": 0.9,
+      "arc": 0,
+      "sizes": [
+       [
+        0,
+        0.7
+       ],
+       [
+        0.5,
+        1.15
+       ],
+       [
+        1,
+        1.25
+       ]
+      ],
+      "top": true
+     },
+     {
+      "id": "hit",
+      "at": 5.3,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 5.3,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.86,
+      "sx": 1.08,
+      "dy": 4,
+      "dur": 0.4
+     },
+     {
+      "at": 5.3,
+      "do": "shake",
+      "amp": 6,
+      "dur": 0.35
+     },
+     {
+      "at": 5.3,
+      "do": "slow",
+      "rate": 0.5,
+      "sec": 0.5
+     },
+     {
+      "at": 5.6,
+      "do": "pop",
+      "asset": "deedee/tmb_beam",
+      "on": "target_feet",
+      "sit": true,
+      "hold": 1.6,
+      "fade": 0.3,
+      "grow": [
+       0.6,
+       1.0
+      ],
+      "blend": "lighter",
+      "top": true
+     },
+     {
+      "id": "lift",
+      "at": 6.0,
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": 6.0,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "target",
+      "h": 1.3,
+      "dur": 1.0,
+      "tint": "#fff2c4",
+      "alpha": 0.4,
+      "back": true
+     },
+     {
+      "at": 6.0,
+      "do": "hop",
+      "on": "target",
+      "px": 10,
+      "dur": 0.35
+     },
+     {
+      "at": {
+       "step": "lift"
+      },
+      "do": "status",
+      "all": true
+     },
+     {
+      "at": 8.0,
+      "do": "dim",
+      "amount": 0,
+      "out": 1.2
+     },
+     {
+      "at": 9.2,
+      "do": "takeover",
+      "end": true,
+      "out": 0.4
+     }
+    ]
    }
-  ]
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": null,
@@ -31,6 +374,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "deedeekf7: To the Moon & Back on Tom's keyframes and four passed bridges (Bria v3), after the engine's 1.5 s banner: night and the takeover, the moon rising over the monsters, arms open with \"I love you to the moon...\", hands to the heart in the line's pause, \"AND BACK!\", a flare, the moonlight wave over every monster (the hit at 5.3 s, 0.5 s slow motion), the beam on the chosen one, the moon setting and the battle back, 10.0 s."
   }
  ]
 }
