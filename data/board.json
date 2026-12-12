@@ -35133,6 +35133,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf24b: wct-Aopen and the small whoopee cushion picture prepped and committed, bridge 1 prompt tightened, nothing paid yet"
     }
    ]
   },
@@ -35427,6 +35431,18 @@
  ],
  "sessions": [
   {
+   "url": "wct GO, 2026-12-11",
+   "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
+   "first": "2026-12-11T18:00:49-08:00",
+   "last": "2026-12-11T18:03:37-08:00",
+   "tags": [
+    "rosekf24b"
+   ],
+   "cards": [
+    "c-rosekf24"
+   ]
+  },
+  {
    "url": "none in context",
    "title": "Rose lbp: run the two Bop bridges once, show the clips",
    "first": "2026-12-11T11:31:48-08:00",
@@ -35441,16 +35457,6 @@
     "c-rosekf15",
     "t-lbp-bridges-go",
     "c-bas2kf1"
-   ]
-  },
-  {
-   "url": "wct GO, 2026-12-11",
-   "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
-   "first": "2026-12-11T18:00:49-08:00",
-   "last": "2026-12-11T18:00:49-08:00",
-   "tags": [],
-   "cards": [
-    "c-rosekf24"
    ]
   },
   {
@@ -39304,8 +39310,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "8c943e266562df0dbad12e5e5b136e0e207910f3",
- "synced_at": "2026-12-12T02:03:13+00:00",
+ "synced": "fa4fc84ed6153c243e36cc3f3c9e12b8cec9c21e",
+ "synced_at": "2026-12-12T02:04:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
