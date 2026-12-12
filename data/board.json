@@ -35013,8 +35013,14 @@
     {
      "d": "2026-12-11",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO (17:55), cap $0.23, after three free prep fixes. Run by c-lgh2."
     }
-   ]
+   ],
+   "answer": "GO: spend up to $0.23 on the three bridges (Recommended)",
+   "note": "Tom (17:55): \"GO on t-lgh-bridges-go ($0.2208 exact quote, $0.23 cap, worst-case $0.3888, zero Bria matting yet), AFTER applying the 3 free prep fixes\": lgh-A and lgh-Aopen shifted the full dx -11, dy -1; lgh-Copen replaced by his new picture and composited mouth only; new lgh-prop-giantlamby.png. Leave data/lines.js and tools/lambyhug_test.py untouched. One pass per bridge, no Bria, no retries, log spend, stop for his visual QA."
   },
   {
    "id": "c-lgh2",
@@ -35035,6 +35041,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by lghprep1 (card c-lgh1)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom said GO on t-lgh-bridges-go (17:55) with three free prep fixes first. No chat link in context, url left blank."
     }
    ],
    "prompt": {
