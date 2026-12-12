@@ -34645,12 +34645,12 @@
    "id": "c-stdanim-deedee-cook",
    "tag": "stdanimdeedeecook",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-3",
    "title": "Deedee Home Cook standard animations: prep, quote 15 clips",
-   "next": "Shipped as stdanimdeedeew: Home Cook is baked and wired; Tom looks in Battle Lab (t-stdanim-deedeelook). fal total $3.85.",
+   "next": "Done: shipped as stdanimdeedeew, Tom played all three Vibes live and tapped All good. No further work.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34697,6 +34697,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeew: Home Cook baked and wired in Battle 3 (11 states, runstart and tired baked not wired). ALERT: fal spend for std_deedee_cook is $3.85, over the $2 line. Tom 18:32 approved all 15 raw clips and the Bria v3 cut-outs. Ko1 to ko2 scale join fixed free in the bake (ratio 0.930, eased over 12 pictures)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
     }
    ]
   },
@@ -34734,12 +34738,12 @@
    "id": "c-stdanim-deedee-neat",
    "tag": "stdanimdeedeeneat",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-2",
    "title": "Deedee Neat Freak standard animations: prep, quote 15 clips",
-   "next": "Shipped as stdanimdeedeew: Neat Freak is baked and wired; Tom looks in Battle Lab (t-stdanim-deedeelook). fal total $3.55.",
+   "next": "Done: shipped as stdanimdeedeew, Tom played all three Vibes live and tapped All good. No further work.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34782,6 +34786,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeew: Neat Freak baked and wired in Battle 3 (11 states, runstart and tired baked not wired). ALERT: fal spend for std_deedee_neat is $3.55, over the $2 line. Tom 18:32 approved all 15 raw clips and the Bria v3 cut-outs."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
     }
    ]
   },
@@ -34818,12 +34826,12 @@
    "id": "c-stdanim-deedee-nurse",
    "tag": "stdanimdeedeenurse",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-1",
    "title": "Deedee School Nurse standard animations: prep, quote 15",
-   "next": "Shipped as stdanimdeedeew: School Nurse (Registered Nut) is baked and wired; Tom looks in Battle Lab (t-stdanim-deedeelook). fal total $3.63.",
+   "next": "Done: shipped as stdanimdeedeew, Tom played all three Vibes live and tapped All good. No further work.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34862,6 +34870,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeew: School Nurse (Registered Nut) baked and wired in Battle 3 (11 states, runstart and tired baked not wired). ALERT: fal spend for std_deedee_nurse is $3.63, over the $2 line. Tom 18:32 approved all 15 raw clips and the Bria v3 cut-outs."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
     }
    ]
   },
@@ -37133,7 +37145,7 @@
   {
    "id": "t-stdanim-deedeelook",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -37147,8 +37159,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by the stdanimdeedeew session (cards c-stdanim-deedee-cook, -neat, -nurse)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
     }
-   ]
+   ],
+   "answer": "All good",
+   "note": "Live Battle Lab QA passed across Home Cook, Neat Freak and Registered Nut."
   },
   {
    "id": "b-stdanimdeedeew",
