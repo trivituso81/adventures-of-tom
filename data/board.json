@@ -34813,6 +34813,71 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "lane": "claude",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "blocks": [],
+   "prompt": {
+    "what": "Matte and bake Rose's Supersonic Raspberry (ssr) bridges, wire the 5.0 s timeline with no sound rings.",
+    "before": [
+     "Look at the two bridge clips on the Tom card t-ssr-bridges-qa and press All good (or Something is wrong with what you saw)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/ssr-bridges.json and the bas, rst and snb precedents)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/ssr-keyframes-prep.md, claude/studio/ssr-bridges.json and card c-rosekf23 in data/board.json. If t-ssr-bridges-qa passed, matte the two bridges with Bria v3 (bria/video/background-removal/v3, about $0.26 in all), log each spend with tools/polish/spend.py, bake and wire the 5.0 s Supersonic Raspberry timeline from the notes in ssr-keyframes-prep.md (no drawn rings: words, shake, punch, knock-back and the existing sounds only), test, and run a 951x648 recording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "id": "c-rosekf23",
+   "col": "prog",
+   "tag": "rosekf23",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "title": "Rose ssr: keyframes and two bridges",
+   "after": "t-ssr-bridges-qa",
+   "chat": {
+    "url": "",
+    "opening": "\"i approve repo access for: Keyframes for ssr attached. Load aot-orchestrator and process Rose's Supersonic Raspberry\""
+   },
+   "next": "Keyframes prepped and piccheck PASS; two bridges being made on fal ($0.1472). Next: Tom's look at the clips (t-ssr-bridges-qa), then matte, bake and wire.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (17:37) sent the ssr keyframes and approved two paid bridges ($0.1472). No session link in context, so chat url is blank."
+    }
+   ]
+  },
+  {
+   "id": "t-ssr-bridges-qa",
+   "title": "Supersonic Raspberry: look at 2 raw bridges",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "thread": "anim-rose-1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf23"
+   ],
+   "next": "Claude is making the two ssr bridges once each (about $0.1472 list). The clips and frame strips will be in the chat reply and in art/raw/clips/ssr-bridge1-stand-A-t1.mp4 and ssr-bridge2-A-B-t1.mp4. Look at both, then tap one answer. This unblocks c-rosekf23.",
+   "choices": [
+    "Both bridges OK: matte them (Recommended)",
+    "Retry one bridge: my note says which",
+    "Something else is off: my note says what"
+   ],
+   "leads": [
+    "Claude mattes the two bridges with Bria v3 (about $0.26), bakes and wires the 5.0 s timeline.",
+    "Claude retries that bridge once (about $0.0736) with the smallest prompt change and shows you the frames before any Bria.",
+    "Claude reads your note and changes only what it names."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf23 (card c-rosekf23)."
+    }
+   ]
   }
  ],
  "sessions": [
