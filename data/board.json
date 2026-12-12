@@ -38383,7 +38383,7 @@
   {
    "id": "t-rn4-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-deedee-1",
@@ -38398,15 +38398,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by c-deedeekf6 (deedeekf6)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 20:37, in chat): Tom 20:37: 11 PASS (asw1, asw2, asw3, ccm1, ccm3, wbt1, wbt3, tmb1 to tmb4), Bria cap $0.56. FAIL ccm2 (cups cross eye, brow, nose bridge, forehead 0.38 to 0.50 s): replace with a $0 canvas tray-bump snap from ccm-A to ccm-B on the release peak while the game spawns the 4 cups. FAIL wbt2 (stack across cheek and mouth 0.38 s, near hand across chin and lower lip 0.44 to 0.50 s): replace with a $0 canvas low-waist dip on wbt-A snapping into wbt-B while the game launches wbt-prop-folded. No Bria, no re-roll on the two."
     }
-   ]
+   ],
+   "answer": "Something is wrong",
+   "done": "2026-12-11",
+   "note": "Tom 20:37: 11 PASS (asw1, asw2, asw3, ccm1, ccm3, wbt1, wbt3, tmb1 to tmb4), Bria cap $0.56. FAIL ccm2 (cups cross eye, brow, nose bridge, forehead 0.38 to 0.50 s): replace with a $0 canvas tray-bump snap from ccm-A to ccm-B on the release peak while the game spawns the 4 cups. FAIL wbt2 (stack across cheek and mouth 0.38 s, near hand across chin and lower lip 0.44 to 0.50 s): replace with a $0 canvas low-waist dip on wbt-A snapping into wbt-B while the game launches wbt-prop-folded. No Bria, no re-roll on the two."
   },
   {
    "id": "c-deedeekf7",
    "tag": "deedeekf7",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-1",
@@ -38428,6 +38434,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf6 (card c-deedeekf6); waits on t-rn4-bridges-qa."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom QA in chat 20:37: 11 clips pass (Bria cap $0.56); ccm2 and wbt2 fail and become $0 canvas transitions. Starting."
     }
    ]
   },
