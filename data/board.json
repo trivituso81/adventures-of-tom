@@ -37040,7 +37040,7 @@
    "title": "Lamby Group Hug: watch the wired move and sign off?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-rose-2",
    "created": "2026-12-11",
@@ -37056,22 +37056,24 @@
    "leads": [
     "Claude purges anything old that is left and marks the move finished.",
     "Nothing more is spent; Claude reads your note and plans the smallest free fix."
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Something is wrong: my note says what",
+   "note": "Tom (19:05): \"Something is wrong on t-lghwatch for build lghmatte2 (fff3b8d): all 3 Bria mattes and the local giant Lamby cutout PASS ... but the 951x648 Battle Lab staging FAILS visual QA on 3 pure Canvas layout defects.\" (1) Rose 100% occluded by Backup Lamby 3.5 to 8.25 s: keep Rose visible 0 to 10 s, lambs on the monster side behind her, badge above Rose. (2) \"37 DAMAGE\" clipped at the top and over the turn-order bar 8.5 to 9.75 s. (3) Deedee cropped off the right edge 6.5 to 8.0 s: adjust camera so Grace, Tom, Rose and Deedee all stay in frame, badges 36 px apart. Zero spend, data/lines.js unchanged, assets untouched, rerun lambyhug, rose_pace and smoke clean, return a new 951x648 recording and beats sheet."
   },
   {
    "id": "c-lghfinish1",
    "title": "Rose Lamby Group Hug (lgh): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "thread": "anim-rose-2",
    "tag": "lghfinish1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
    "after": "nothing for Tom: end",
-   "waiting_on": "tom",
-   "next": "Waits on t-lghwatch. If Tom says All good, mark lgh finished; if Something is wrong, make only the free change his note names.",
+   "next": "Fixing three staging defects named on t-lghwatch (Rose hidden by Backup Lamby, 37 DAMAGE clipped, Deedee cropped), zero spend.",
    "prompt": {
     "what": "Finishes Rose's Lamby Group Hug (lgh) after Tom's sign-off, or fixes it with free changes from his note.",
     "before": [
@@ -37080,7 +37082,13 @@
     "model": "Claude Sonnet 5.5",
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lgh-matte-plan.md, tools/polish/lgh_wire.py and the answer and note on t-lghwatch in data/board.json. Your first push is the commit board: start c-lghfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lgh-bridges.json, run python3 tools/lambyhug_test.py and python3 tools/rose_pace_test.py kingdom_of_ten_thousand_blankets; the spoken second line stays unwritten unless Tom says to add it. If Something is wrong: make only the free wiring change his note names (tools/polish/lgh_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py kingdom_of_ten_thousand_blankets --sizes 951x648, send the film. Spend nothing on fal or Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (19:05) Something is wrong on t-lghwatch, three layout defects, zero spend."
+    }
+   ]
   },
   {
    "id": "t-wct-play",
