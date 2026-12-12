@@ -29561,7 +29561,7 @@
    "theme": "Tools",
    "thread": "std-shared",
    "title": "Fix: smoke red on main (night budget, learnup_test)",
-   "next": "Move one test row out of night group g2 (182 of 180 minutes), and point learnup_test at the Skill that opens at Rank 2 (skills[2], not skills[1]). Tools only, no game change.",
+   "next": "Move one test row out of night group g2 (182 of 180 minutes) so the night manifest passes. The learnup_test half is done (rank1pep, 2026-12-11). Tools only, no game change.",
    "after": "nothing for Tom: end",
    "auto": true,
    "created": "2026-12-11",
@@ -29570,6 +29570,10 @@
     {
      "d": "2026-12-11",
      "t": "Made after Tom asked for a full smoke run on main (07bf321): smoke fails on night manifest g2 at 182 of 180 minutes (rows added by other sessions; not Rose Cozy), and learnup_test fails because it reads Grace's Skill at skills[1] while Rank 2 opens skills[2] (the game is right, the test is stale)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rank1pep fixed item 2: tools/learnup_test.py now finds the Rank 2 Skill with b3SkillRank (it passes). Item 1, the night manifest, is still open: smoke also lists four new tools/studio tests missing from tools/night/tests.json."
     }
    ],
    "prompt": {
@@ -39268,7 +39272,7 @@
    "theme": "Battle System",
    "thread": "rules-vibes",
    "title": "Rank 1 = Basic + one Skill; fights start at 0 Pep",
-   "next": "Building: the Rank ladder moves each Core Skill one Rank later, two kits reorder so the Rank 1 Skill is an attack, and every fight outside Rose Mode starts at 0 Pep.",
+   "next": "Shipped: Rank 1 is the Trait, the Basic and one Skill; Skill 2 at Rank 2, Skill 3 at 3, Skill 4 with the Capstone at 4. Frequent Flier opens Overweight Bag Bash first, Squishy Collector opens Mochi Bounce first and keeps Crunchy Sugar-Cube Pop at Rank 2. Fights start at 0 Pep, 4 in Rose Mode. Waiting on Tom's feel check t-rank1pep-play.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -39289,6 +39293,31 @@
     {
      "d": "2026-12-11",
      "t": "Tom (chat, 21:25): \"rank one should just be the basic move, and then one ability on that, unless you're in rose mode ... you start battle with no pep. I think this will teach the user and also create more gameplay fun by trying to build up the pep through the basic attacks ... the other abilities must be reshifted within the five ... I defer to you on really recommending a proposal on how we should shift these around\". No session link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rank1pep: rankUnlock s2 2, s3 3, s4 4; a Skill row's own rank (b3SkillRank) for the two reordered kits; b3StartPep (0, Rose Mode 4). Sim check 6468 checks pass; NEW 1 3.9 to 8.4 turns, NEW 4 10.3 to 13.8, The Big One 5.13 to 5.42 rounds, all won. Nothing retuned (balance stays deferred)."
+    }
+   ],
+   "after": "t-rank1pep-play"
+  },
+  {
+   "id": "t-rank1pep-play",
+   "title": "Play two fights that start with 0 Pep",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "thread": "rules-vibes",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "In OPTIONS pick Grace Mode. Open ADMIN > BATTLE LAB and start NEW 1: TWO MUDLINGS, then NEW 6: THE BIG ONE. Everyone starts with empty Pep, so each person's first move is the Basic; at the Lab's Rank 2 each person has two Skills (Tom: Overweight Bag Bash and Baggage Blockade, Grace: Mochi Bounce and Crunchy Sugar-Cube Pop). Tap All good if building Pep feels fun, or Something is wrong with what felt off.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by rank1pep."
     }
    ]
   },

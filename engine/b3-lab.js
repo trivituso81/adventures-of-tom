@@ -31,7 +31,7 @@ function b3LabFirst(cfg) {
   if(!V||!cfg.party.includes(V.owner)||!b3HasKit(V.owner)) { cfg.first=null; return; }
   const L=b3FixLoadout(V.owner,cfg.loadouts[V.owner]);
   if(S.slot==='basic'||(L.main!==V.id&&L.pocket!==V.id)) b3SetMain(V.owner,L,V.id);
-  const need=B3_RULES.rankUnlock[S.slot]||1;
+  const need=b3SkillRank(S);
   if(b3VibeRank(L,V.id)<need) { L.vp[V.id]=B3_RULES.rankVp[need-1]; if(L.pool) L.pool.total=Math.max(L.pool.total,b3VibeTotal(V.owner,L)); }
   cfg.loadouts[V.owner]=L; cfg.keepLoadout=(cfg.keepLoadout||[]).concat(V.owner);
 }

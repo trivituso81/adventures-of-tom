@@ -53,7 +53,7 @@ const B3_FORECAST={
   sameFour:'Same four!',
   repickTitle:'Pick your four',
   repickSub:'Phase {n} of 3. Tap one of your four to take them out, then tap who comes in.',
-  repickNew:'Anyone new arrives at full HP with 4 Pep.',
+  repickNew:'Anyone new arrives at full HP with {pep} Pep.',
   repickMore:'Pick {n} more',
   repickIn:'In now',
   repickBench:'Bench',

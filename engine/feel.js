@@ -7,12 +7,12 @@
 
 const B7_DIFF={
   rose:{id:'rose',name:'ROSE MODE',sub:'Story and kid assist',
-    text:'Monsters hit half as hard and have 25% less HP. High-Fives always land. A gold glow shows a good move each turn. If everyone gets knocked out, Deedee tosses in an Apple Muffin and everyone gets back up (once a fight).',
+    text:'Monsters hit half as hard and have 25% less HP. High-Fives always land. A gold glow shows a good move each turn. If everyone gets knocked out, Deedee tosses in an Apple Muffin and everyone gets back up (once a fight). Everyone starts a fight with 4 Pep.',
     taken:.5,foeHp:.75,autoHf:true,recommend:true,pie:true,pictures:true},
   grace:{id:'grace',name:'GRACE MODE',sub:'Classic, the standard game',
-    text:'The game as designed: monsters at full strength, boss shields as written, snacks whenever you like.'},
+    text:'The game as designed: monsters at full strength, boss shields as written, snacks whenever you like. Everyone starts a fight with no Pep: Basics build it.'},
   director:{id:'director',name:'DIRECTOR MODE',sub:'Tactical challenge',
-    text:'Monsters hit twice as hard, have 30% more HP and take turns 40% more often. Regular monsters level up to stay within 2 levels of Tom, so grinding never makes them easy. Boss shields need one more hit, and a Tombo counts as one hit instead of breaking them. One snack per round.',
+    text:'Monsters hit twice as hard, have 30% more HP and take turns 40% more often. Regular monsters level up to stay within 2 levels of Tom, so grinding never makes them easy. Boss shields need one more hit, and a Tombo counts as one hit instead of breaking them. One snack per round. Everyone starts a fight with no Pep.',
     taken:2,foeHp:1.3,foeSpeed:1.4,catchUp:2,shieldPlus:1,tomboHit:true,snackRound:true}
 };
 // Every mode multiplies the finished numbers (damage taken, monster HP, monster turn speed), so the gap between modes is

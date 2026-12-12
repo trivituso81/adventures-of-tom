@@ -25,12 +25,14 @@ module.exports=function(T) {
   ok(J([0,59,60,199,200,419,420,749,750,5000].map(rankOf))===J([1,1,2,2,3,3,4,4,5,5]),'Ranks from VP: '+J([0,59,60,199,200,419,420,749,750,5000].map(rankOf)));
 
   // 68. What each Rank unlocks, and the three Subtitles
-  { const V=VIBES.tom_flier,open=r=>ladder(V,r).filter(x=>x.open).map(x=>x.kind+(x.kind==='skill'?':'+x.slot:x.kind==='quirk'?':'+x.slot:'')).join();
-    ok(open(1)==='trait,basic,skill:s1,skill:s2','Rank 1 opens the Trait, the Basic, Skill 1 and Skill 2: '+open(1));
-    ok(open(2)==='trait,basic,skill:s1,skill:s2,skill:s3','Rank 2 adds Skill 3: '+open(2));
-    ok(open(3)==='trait,basic,skill:s1,skill:s2,skill:s3,skill:s4,quirk:a','Rank 3 adds Skill 4 and Quirk A: '+open(3));
-    ok(open(4)==='trait,basic,skill:s1,skill:s2,skill:s3,skill:s4,quirk:a,cap','Rank 4 adds the Grand Capstone: '+open(4));
-    ok(open(5)==='trait,basic,skill:s1,skill:s2,skill:s3,skill:s4,quirk:a,cap,quirk:b','Rank 5 adds Quirk B: '+open(5));
+  // rank1pep (2026-12-11): Rank 1 is the Trait, the Basic and Skill 1; each later Skill opens one Rank later. Read on Gamer Geek, a Vibe with no Skill `rank` of its own
+  // (Frequent Flier opens Overweight Bag Bash first: tools/b3-check-rank1pep.js).
+  { const V=VIBES.tom_flier,VG=VIBES.tom_gamer,open=r=>ladder(VG,r).filter(x=>x.open).map(x=>x.kind+(x.kind==='skill'?':'+x.slot:x.kind==='quirk'?':'+x.slot:'')).join();
+    ok(open(1)==='trait,basic,skill:s1','Rank 1 opens the Trait, the Basic and Skill 1: '+open(1));
+    ok(open(2)==='trait,basic,skill:s1,skill:s2','Rank 2 adds Skill 2: '+open(2));
+    ok(open(3)==='trait,basic,skill:s1,skill:s2,skill:s3,quirk:a','Rank 3 adds Skill 3 and Quirk A: '+open(3));
+    ok(open(4)==='trait,basic,skill:s1,skill:s2,skill:s3,quirk:a,skill:s4,cap','Rank 4 adds Skill 4 and the Grand Capstone: '+open(4));
+    ok(open(5)==='trait,basic,skill:s1,skill:s2,skill:s3,quirk:a,skill:s4,cap,quirk:b','Rank 5 adds Quirk B: '+open(5));
     ok(J([1,2,3,4,5].map(r=>subtitle(V,r)))===J(['Sky Club Applicant','Sky Club Applicant','Diamond Medallion','Diamond Medallion','Delta 360 VIP']),'Subtitles change at Ranks 3 and 5');
     // A Skill that is still only a name (stage 5a wrote Frequent Flier's Capstone, so this looks at Gamer Geek's until 5b writes it; then at none).
     const soonId=Object.keys(SOON).find(k=>VIBES.tom_gamer.skills.includes(k)),row=soonId&&ladder(VIBES.tom_gamer,5).find(x=>x.id===soonId);
@@ -113,16 +115,16 @@ module.exports=function(T) {
   { const B=book(1); B.michael={main:'x'}; const r=awardAll(B,10); ok(Object.keys(r).sort().join()==='deedee,grace,rose,tom'&&B.grace.vp.grace_squishy===10&&B.rose.vp.rose_cozy===5,'everyone with a kit earns after a fight; someone with no kit yet is skipped'); }
 
   // 77. What a loadout gives: Skills by Rank, Main first then Pocket; the Basic and the Trait from the Main Vibe only
-  { const L=newL('tom',1); ok(J(kit('tom',L).skills)===J(['zone_one_blockade','overhead_bin_bag_bash','cartridge_blow','strategy_guide_bookmark'])&&kit('tom',L).basic==='lounge_pass_flex','Rank 1: Skill 1 and Skill 2 of the Main Vibe (v12kitsb wrote Overhead-Bin Bag Bash), then Skill 1 and Skill 2 of the Pocket Vibe: '+J(kit('tom',L).skills));
-    setRank('tom',L,2); ok(J(kit('tom',L).skills)===J(['zone_one_blockade','overhead_bin_bag_bash','suite_door_slide','cartridge_blow','strategy_guide_bookmark']),'Rank 2 adds Skill 3, Suite Door Slide (the Pocket Vibe brings only its Skill 1 and Skill 2): '+J(kit('tom',L).skills));
-    setMain('tom',L,'tom_gamer'); const K=kit('tom',L); ok(K.basic==='controller_toss'&&J(K.skills)===J(['cartridge_blow','strategy_guide_bookmark','four_player_couch_co_op','zone_one_blockade','overhead_bin_bag_bash'])&&K.lean==='striker'&&K.trait==='gamers_intuition','trading Main and Pocket changes the Basic, the order of the Skills, the Lean and the Trait: '+J(K));
-    L.vp.tom_flier=0; ok(J(kit('tom',L).skills)===J(['cartridge_blow','strategy_guide_bookmark','four_player_couch_co_op','zone_one_blockade','overhead_bin_bag_bash']),'each Vibe unlocks by its own Rank: '+J(kit('tom',L).skills));
-    setPocket('tom',L,'t_v3'); ok(J(kit('tom',L).skills)===J(['cartridge_blow','strategy_guide_bookmark','four_player_couch_co_op','t_v3_s1','t_v3_s2']),'a third Vibe in the Pocket brings its own Skills: '+J(kit('tom',L).skills)); }
+  { const L=newL('tom',1); ok(J(kit('tom',L).skills)===J(['overhead_bin_bag_bash','cartridge_blow'])&&kit('tom',L).basic==='lounge_pass_flex','Rank 1 (rank1pep): the one Rank 1 Skill of the Main Vibe (Overweight Bag Bash), then that of the Pocket Vibe: '+J(kit('tom',L).skills));
+    setRank('tom',L,2); ok(J(kit('tom',L).skills)===J(['overhead_bin_bag_bash','zone_one_blockade','cartridge_blow','strategy_guide_bookmark']),'Rank 2 adds Baggage Blockade, and the Pocket Vibe its Skill 2: '+J(kit('tom',L).skills));
+    setMain('tom',L,'tom_gamer'); const K=kit('tom',L); ok(K.basic==='controller_toss'&&J(K.skills)===J(['cartridge_blow','strategy_guide_bookmark','overhead_bin_bag_bash','zone_one_blockade'])&&K.lean==='striker'&&K.trait==='gamers_intuition','trading Main and Pocket changes the Basic, the order of the Skills, the Lean and the Trait: '+J(K));
+    L.vp.tom_flier=0; ok(J(kit('tom',L).skills)===J(['cartridge_blow','strategy_guide_bookmark','overhead_bin_bag_bash']),'each Vibe unlocks by its own Rank: '+J(kit('tom',L).skills));
+    setPocket('tom',L,'t_v3'); ok(J(kit('tom',L).skills)===J(['cartridge_blow','strategy_guide_bookmark','t_v3_s1','t_v3_s2']),'a third Vibe in the Pocket brings its own Skills: '+J(kit('tom',L).skills)); }
   { const B=book(2),F=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B}),t=F.party[1];
-    ok(J(skillsOf(F,t).map(S=>S.id))===J(['lounge_pass_flex','zone_one_blockade','overhead_bin_bag_bash','suite_door_slide','cartridge_blow','strategy_guide_bookmark']),'in a fight the SKILLS list is the loadout\'s: '+J(skillsOf(F,t).map(S=>S.id)));
+    ok(J(skillsOf(F,t).map(S=>S.id))===J(['lounge_pass_flex','overhead_bin_bag_bash','zone_one_blockade','cartridge_blow','strategy_guide_bookmark']),'in a fight the SKILLS list is the loadout\'s: '+J(skillsOf(F,t).map(S=>S.id)));
     ok(t.vibe==='tom_flier'&&t.pocket==='tom_gamer'&&t.rank===2&&J(t.pocketSkills)==='["cartridge_blow","strategy_guide_bookmark"]','the unit knows its Main, Pocket and Rank');
-    const F1=NF({party:LAB,level:2,formation:'mudling',seed:5}); ok(J(F1.party[1].skills)===J(['zone_one_blockade','overhead_bin_bag_bash','cartridge_blow','strategy_guide_bookmark']),'a fight given no loadouts uses fresh ones at Rank 1: '+J(F1.party[1].skills));
-    const F3=NF({party:LAB,level:2,formation:'mudling',seed:5,rank:2}); ok(F3.party[1].skills.includes('suite_door_slide'),'cfg.rank sets the Rank of a fight given no loadouts'); }
+    const F1=NF({party:LAB,level:2,formation:'mudling',seed:5}); ok(J(F1.party[1].skills)===J(['overhead_bin_bag_bash','cartridge_blow']),'a fight given no loadouts uses fresh ones at Rank 1: '+J(F1.party[1].skills));
+    const F3=NF({party:LAB,level:2,formation:'mudling',seed:5,rank:3}); ok(F3.party[1].skills.includes('suite_door_slide'),'cfg.rank sets the Rank of a fight given no loadouts'); }
   // The Trait comes with the Main Vibe only; a Quirk comes with its slot whatever Vibe it is from; one whose rule is not written is left off.
   { const L=newL('tom',5); setPocket('tom',L,'t_v3'); setQuirk('tom',L,0,'t_v3_qa'); setQuirk('tom',L,1,'t_v3_qb');
     const F=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:{tom:L}}),t=F.party[1];
@@ -160,8 +162,8 @@ module.exports=function(T) {
     const Bq=run(mk('tom_flier','t_v3',{t_v3:60}));   // Rank 2 in the Pocket: Skill 2 (which reads the counter) is equipped
     ok(Bq.seen.join()==='1,2,3,3','as Pocket Vibe with the Skill that reads it equipped, the counter comes along: '+Bq.seen);
     ok(!Bq.u.st.guard_stance&&!Bq.u.passives.some(P=>P.id==='t_v3_trait'),'and the Trait\'s other bonus stays behind');
-    const C=run(mk('tom_flier','t_v3',{t_v3:0}));     // Rank 1 in the Pocket: Skill 2 is open at Rank 1 now (v12.1), so the counter comes along from the first Rank
-    ok(C.seen.join()==='1,2,3,3','as Pocket Vibe at Rank 1 its Skill 2 is open, so the counter comes along (the locked-Skill case returns with the Pocket picker, Stage C): '+C.seen);
+    const C=run(mk('tom_flier','t_v3',{t_v3:0}));     // Rank 1 in the Pocket: Skill 2 opens at Rank 2 again (rank1pep), so the counter stays behind
+    ok(C.seen.join()==='0,0,0,0','as Pocket Vibe at Rank 1 its Skill 2 is still locked, so the counter stays behind: '+C.seen);
     const D=run(mk('tom_flier','tom_gamer',{t_v3:750}));
     ok(D.seen.join()==='0,0,0,0','not equipped at all: no counter: '+D.seen);
     noCrit(()=>{ const {F,u,f0}=upTo({loadouts:{tom:mk('t_v3','tom_flier',{t_v3:60})}},'tom'); tough(F);

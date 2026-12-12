@@ -350,7 +350,7 @@ Facts: the live game has wearable gear only for chapters 1 to 10, so rows 08 and
 
 ### 4.0 Reading the kit tables
 
-- Slot ranks: Basic, Skill 1 and Skill 2 at Rank 1; Skill 3 at Rank 2; Skill 4 at Rank 3; Capstone at Rank 4.
+- Slot ranks: Basic, Skill 1 and Skill 2 at Rank 1; Skill 3 at Rank 2; Skill 4 at Rank 3; Capstone at Rank 4. **Replaced 2026-12-11 (rank1pep, Tom):** Basic and ONE Skill at Rank 1, then one Skill per Rank (Skill 2 at 2, Skill 3 at 3, Skill 4 with the Capstone at 4); fights start at 0 Pep, 4 in Rose Mode. docs/BATTLE3.md "Rank 1 is the Basic plus one Skill".
 - The Anim column is the length target of 2.8. It is not a build instruction for stages A to E.
 - "Live wins" (rule 2 of "How to read it"): section 7.2 shows which moves are live, which are renamed and which are new. For a live, unmarked move the live row's numbers stand.
 - Capstone tiers: table 2.4.
