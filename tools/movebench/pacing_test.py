@@ -157,7 +157,8 @@ def measure(m, P):
             prev = cur
         if q['back'] > 0: prev = None
         span = c1 - c0
-        if q['lipsync']: talk.append((c0, c1))
+        if q['lipsync']:   # animpace1d: a lip-sync hold is talking only while its line is being said; after the line it is a plain hold (the dead air rule, not the talk rule)
+            L = q.get('line'); talk.append((max(c0, L[0]), min(c1, L[1])) if L else (c0, c1))
         if span > 0 and moving / span < HELD: held.append((c0, c1))
         elif span > 0: char.append((c0, c0 + q['dur']))   # a moving part (30% or more of it is body motion) is character animation from its first picture to its last
     for s in m['steps']:

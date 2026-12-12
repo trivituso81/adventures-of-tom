@@ -1,3 +1,39 @@
+## animpace1d (2026-12-12): talk over action, the pilot: Tom now says "Hold on! It's paused!" while he moves, with free open-mouth copies of his two moving parts; and a hit stop no longer flashes the mover's empty-handed idle. Part 4 of 5 of the battle pacing card, $0.00
+
+Card c-animpace1. Tom's override O1 (12-11 21:45): the spoken line starts over active action, and a static talking hold is at most 0.30 s. ONE move was retimed, as the work order's pilot: **Hold On, It's Paused!** (`data/moves/move-winged-shell-lock-on.json`, rev 5).
+
+| | Before | Now |
+|---|---|---|
+| The Game Boy comes up | 0.4 s (played at 2.4x), mouth closed | 0.9 s (its own speed), saying "Hold on!" as it comes up |
+| Still talking holds | 0.8 s on the hover, then 4.45 s on the press | 0.30 s each (hover, press, and two more between the glances) |
+| While the line goes on after the press | one still picture | he glances up at the monsters and back down to the screen, twice, hand on START (the slam's own last three pictures, backward then forward) |
+| The hit, the PAUSED sign, every effect, the length | 1.25 s, 7.0 s | unchanged |
+| Active character animation | 25.6% | 46.2% |
+| Longest still stretch while the line is said | 1.85 s | 0.30 s |
+
+**How, for free.** No new picture or video. `tools/clip-bake/gg_bake.py ho_talk` makes two new clips from the same video frames as `tom_ho_in` and `tom_ho_slam`: `tom_ho_in_talk` (23 pictures) and `tom_ho_slam_talk` (9 pictures), each picture with the keyframe's open mouth pasted on (`tools/clip-bake/mouthpaste.py` `paste_mouth_locked`, new: placed by the face, then checked and moved onto the lips by a second match of the lips alone). The move file names them as `parts[].talk`, and the game swaps to the copy exactly when the line's mouth is open, the same timeline the still holds use.
+
+**Measured before it shipped** (`python3 -I tools/movebench/talkover_test.py`, new, T1 to T7; the numbers are in `claude/studio/animpace-pilot.json`):
+
+| Check | Result |
+|---|---|
+| Registration: the face match and the lip match on every picture | 32 of 32 pictures; worst 5.1 video pixels apart = 0.62 of a game pixel (limit 1); the lip match 0.83 to 0.95 sure |
+| Seam: looked at in the 4x strip `claude/studio/animpace-pilot-strip.jpg` (every picture, closed over open, the baked pixels themselves) | none seen; the copies differ from their clips only in a box of 14 by 10 and 19 by 12 game pixels around the mouth, the outline is the same pixel for pixel |
+| Mouth timeline (rule E15) | on the moving parts 17 of 44 pictures are the open copy, each exactly when the line's mouth is open; each hold picks the timeline up where the part before left it |
+| First try | passed; no second try was needed |
+
+Looked at in real fights at 951 x 648 (one big monster, three small ones): the rise, the hover, the press with the sign and the painted rings, the two glances, the hold, the way down. No page error, no game fault.
+
+**Three honest notes for Tom's eye.** (1) On the way up his eyes are calm and half closed (that is how the bridge video has them) while the pasted mouth shouts; the wide-eyed alarm only arrives at the hover. (2) The 0.4 s hit stop at the press, the PAUSED beat itself, still holds his picture while the line goes on; hit stop is not counted by the measure. (3) Active character animation is 46%, still under the 65% for a Skill 4: the rest needs new bridges (Fix 4, on hold).
+
+**A bug found on the way and fixed** (`engine/b3-vfx.js` `b3vUnit`): during a hit stop a unit is drawn at the held moment. When the move's next part began during the hold, that part "had not started yet" at the held moment, so the mover fell back to the idle video: at the press Tom stood with empty hands for about 0.3 s, right on the punchline, and any move of parts whose hit stop spans a part boundary did the same. The body a unit has on the hold's first frame is now kept and drawn until the hold ends (check K15).
+
+**The measure, refined.** A lip-sync hold now counts as talking only while its line is being said; after the line it is a plain hold under the dead air rule. With that, across the 61 moves: median talk freeze 1.30 s (1.70 s by the old count), 54 of 61 over 0.30 s.
+
+**Not done, on purpose: the batch.** The work order says to batch every move with an open-mouth keyframe once the pilot passes. It passes by measurement, but each of the roughly 45 moves needs its own retime (where the line sits against its hit is the joke), its own copies and a look in a real fight, and the Animation Studio's own batch rule is 1, then 3, then at most one Vibe. So the pilot goes to Tom's reel first; the next batch is a card of its own that starts on his All good.
+
+Tests: `python3 -I tools/movebench/talkover_test.py` (new), `fxkit_test.py` (K15 new), `pacing_test.py`, `python3 tools/clip-audit/unused_voice.py` (0 on all checks), `tools/polish/pause_test.py`, `tom_answers_test.py`, `kit_test.py`, `reel_test.py`, `tools/movebench/acts_test.py`, `tools/tier0_test.py`, `python3 tools/smoke.py`.
+
 ## animpace1c (2026-12-12): a held pose in a battle move is no longer dead still: the game adds a settle, a slow lean and a slow camera push-in by itself, and afterimages on runs. Part 3 of 5 of the battle pacing card, $0.00
 
 Card c-animpace1. Tom's override O2 (12-11 21:45): outside hit-stop, no stretch of a move longer than 0.25 s with no character or camera motion.

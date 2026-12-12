@@ -39673,6 +39673,10 @@
     {
      "d": "2026-12-12",
      "t": "Part shipped as animpace1c: a held pose in a battle move is no longer dead still: the game adds a settle, a slow lean and a slow camera push-in by itself, and afterimages on runs. Part 3 of 5 of the battle pacing card, $0.00"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Part animpace1d shipped, the talk-over-action pilot on ONE move, Hold On, It's Paused! (rev 5): the Game Boy comes up at its own speed (0.9 s) while he says Hold on!, every still talking hold is 0.30 s, and between them he glances up at the monsters and back twice, hand on START. Free: two open-mouth copies of his moving parts (tom_ho_in_talk, tom_ho_slam_talk; tools/clip-bake/gg_bake.py ho_talk, mouthpaste.py paste_mouth_locked). Measured on the first try: 32 of 32 pictures registered within 0.62 of a game pixel (limit 1), no seam in the 4x strip (claude/studio/animpace-pilot-strip.jpg), the mouth follows the line; active character animation 25.6% to 46.2%, longest still stretch while talking 1.85 s to 0.30 s. Also fixed: a hit stop flashed the mover's idle video when the next part began during it (Tom stood with empty hands for 0.3 s at the press). NOT done on purpose: the batch of the other moves with an open-mouth keyframe; it waits for Tom's eye on the pilot."
     }
    ],
    "after": "nothing for Tom: end",

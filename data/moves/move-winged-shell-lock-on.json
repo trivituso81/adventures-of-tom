@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:winged_shell_lock_on",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "motion": "cast"
@@ -25,27 +25,34 @@
     {
      "id": "in",
      "clip": "tom_ho_in",
-     "budget": 0.4,
+     "budget": 0.9,
      "at": "home",
      "pad": 0,
-     "speed": 2.3958,
-     "action": "A quick white flash and he holds a grey Game Boy at his side; it comes up turned three quarters toward him and his other hand goes up over the red START button (rule E58)."
+     "speed": 1.0648,
+     "action": "A quick white flash and he holds a grey Game Boy at his side; it comes up toward him at its own speed and his other hand goes up over START, saying Hold on! as it comes (rule E58).",
+     "talk": {
+      "clip": "tom_ho_in_talk",
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "at": 0.15,
+      "sec": 3.05,
+      "toggle": 0.1
+     }
     },
     {
      "id": "hold",
      "clip": "tom_ho_hold",
-     "budget": 0.8,
+     "budget": 0.3,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "tom|Hold on! It's paused! Nobody touch anything!",
       "sec": 3.05,
-      "hold": 0.8,
+      "hold": 0.3,
       "toggle": 0.1,
-      "skip": 0.25,
+      "skip": 0.75,
       "trim": true
      },
-     "action": "A held: alarmed, the hand hovering over START, Hold on! on the mouth swap."
+     "action": "A held for 0.30 s: alarmed, the hand hovering over START, the mouth still on the line."
     },
     {
      "id": "slam",
@@ -54,23 +61,180 @@
      "at": "home",
      "pad": 0,
      "speed": 2.5,
-     "action": "A to B in 0.15 s (1.2 to 1.35 s): the hand drops flat on START and he leans over the handheld; the raised-palm wind-up of the video is cut so it reads as one sharp slam (Tom 12-10)."
+     "action": "A to B in 0.15 s (1.2 to 1.35 s): the hand drops flat on START and he leans over the handheld; the raised-palm wind-up of the video is cut so it reads as one sharp slam (Tom 12-10).",
+     "talk": {
+      "clip": "tom_ho_slam_talk",
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "at": 0.15,
+      "sec": 3.05,
+      "toggle": 0.1
+     }
     },
     {
      "id": "guard",
      "clip": "tom_ho_guard",
-     "budget": 4.45,
+     "budget": 0.3,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "tom|Hold on! It's paused! Nobody touch anything!",
       "sec": 3.05,
-      "hold": 4.45,
+      "hold": 0.3,
       "toggle": 0.1,
       "skip": 1.2,
       "trim": true
      },
-     "action": "B held: It's paused! Nobody touch anything! on the mouth swap, then the watchful hold, his hand never leaving START."
+     "action": "B held for 0.30 s, his hand flat on START, the mouth on the line."
+    },
+    {
+     "id": "up1",
+     "clip": "tom_ho_slam",
+     "budget": 0.25,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5,
+     "cut": {
+      "n": 9,
+      "lo": 6,
+      "hi": 8,
+      "parts": [
+       {
+        "from": 0,
+        "to": 8,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "talk": {
+      "clip": "tom_ho_slam_talk",
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "at": 0.15,
+      "sec": 3.05,
+      "toggle": 0.1
+     },
+     "action": "He glances up from the screen at the monsters, hand still on START (the last three pictures of the slam, backward), saying It's paused!",
+     "reverse": true
+    },
+    {
+     "id": "down1",
+     "clip": "tom_ho_slam",
+     "budget": 0.25,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5,
+     "cut": {
+      "n": 9,
+      "lo": 6,
+      "hi": 8,
+      "parts": [
+       {
+        "from": 0,
+        "to": 8,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "talk": {
+      "clip": "tom_ho_slam_talk",
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "at": 0.15,
+      "sec": 3.05,
+      "toggle": 0.1
+     },
+     "action": "His eyes go back down to the screen (the same three pictures forward)."
+    },
+    {
+     "id": "guard2",
+     "clip": "tom_ho_guard",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "sec": 3.05,
+      "hold": 0.3,
+      "toggle": 0.1,
+      "skip": 2.0,
+      "trim": true
+     },
+     "action": "B held for 0.30 s, the mouth on the line."
+    },
+    {
+     "id": "up2",
+     "clip": "tom_ho_slam",
+     "budget": 0.25,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5,
+     "cut": {
+      "n": 9,
+      "lo": 6,
+      "hi": 8,
+      "parts": [
+       {
+        "from": 0,
+        "to": 8,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "talk": {
+      "clip": "tom_ho_slam_talk",
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "at": 0.15,
+      "sec": 3.05,
+      "toggle": 0.1
+     },
+     "action": "He glances up at them again: Nobody touch anything!",
+     "reverse": true
+    },
+    {
+     "id": "down2",
+     "clip": "tom_ho_slam",
+     "budget": 0.25,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5,
+     "cut": {
+      "n": 9,
+      "lo": 6,
+      "hi": 8,
+      "parts": [
+       {
+        "from": 0,
+        "to": 8,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "talk": {
+      "clip": "tom_ho_slam_talk",
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "at": 0.15,
+      "sec": 3.05,
+      "toggle": 0.1
+     },
+     "action": "Back down to the screen."
+    },
+    {
+     "id": "guard3",
+     "clip": "tom_ho_guard",
+     "budget": 2.85,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Hold on! It's paused! Nobody touch anything!",
+      "sec": 3.05,
+      "hold": 2.85,
+      "toggle": 0.1,
+      "skip": 2.8,
+      "trim": true
+     },
+     "action": "B held: the line ends at 3.2 s, then the watchful hold, his hand never leaving START."
     },
     {
      "id": "out",
@@ -482,6 +646,12 @@
    "at": "2026-12-10T23:30:00Z",
    "by": "claude",
    "what": "kfhoh3: Hold On wired from Tom's keyframe videos (5 parts, slam 0.15 s landing on START at 1.25 s, monster pause hold 1.25 to 5.2 s)"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T09:57:38Z",
+   "by": "claude",
+   "what": "animpace1d, the talk-over-action pilot (Tom's override O1 of 2026-12-11: the spoken line starts over active action, a static talking hold is at most 0.30 s). The Game Boy comes up at its own speed (0.9 s, was 0.4) and he says Hold on! while it does; each still talking hold is 0.30 s; between them he glances up at the monsters and back down twice, hand on START (the slam's last three pictures, backward and forward), so the line is never said over a still for more than 0.30 s. Free: no new picture or video, the two moving parts got open-mouth copies (tom_ho_in_talk, tom_ho_slam_talk, tools/clip-bake/gg_bake.py ho_talk). The hit (1.25 s), the PAUSED sign, the length (7.0 s) and every stage step are unchanged."
   }
  ]
 }

@@ -22,7 +22,7 @@ Frame picks (measured on the cut-outs, outline overlap against the picture the n
                    victory kc3-A-B 0 to 29 (the spring to the V, reached by 29; the pumps are a cut of it, frames 12 to 26)
                    lives   kc3-A-B frames 34 and 38 (the V hold, two pictures)
                    down    kc4-B-S 0 to 23 (the arms come down, the standing pose reached by 20)
-Usage (repo root): python3 -I tools/clip-bake/gg_bake.py <work dir> [ct|cb|sg|cc|ho|kc|all]   (writes art/clips/tom_ct_*.webp, tom_cb_*.webp, tom_sg_*, tom_cc_*, tom_ho_*, tom_kc_* and their data/clips/*.js)"""
+Usage (repo root): python3 -I tools/clip-bake/gg_bake.py <work dir> [ct|cb|sg|cc|ho|kc|ho_talk|all]   (writes art/clips/tom_ct_*.webp, tom_cb_*.webp, tom_sg_*, tom_cc_*, tom_ho_*, tom_kc_* and their data/clips/*.js)"""
 import sys, os, subprocess, glob, shutil
 import numpy as np
 from PIL import Image
@@ -35,6 +35,7 @@ TAG = 'kfclips1'
 if len(sys.argv) > 2 and sys.argv[2] in ('sg', 'cc'): TAG = 'kfsgcc2'
 if len(sys.argv) > 2 and sys.argv[2] == 'ho': TAG = 'kfhoh3'
 if len(sys.argv) > 2 and sys.argv[2] == 'kc': TAG = 'kfkc2'
+if len(sys.argv) > 2 and sys.argv[2] == 'ho_talk': TAG = 'animpace1d'
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def figure_only(a):
@@ -146,6 +147,29 @@ def ho(work):
                             ('guard', 'tom_ho_guard', 'ho2-A-B last frame (B, mouth closed) and ho-Bopen\'s mouth pasted (two pictures for the lip sync)'),
                             ('out', 'tom_ho_out', 'ho3-B-S video frames 0 to 38: the hand lifts off and the handheld comes down to his side')):
         bake(out, part, cid, stand, 'kfhoh3: %s (tools/clip-bake/gg_bake.py; Tom\'s keyframes, Bria cut-outs)' % what)
+def ho_talk(work):
+    """animpace1d (card c-animpace1, Tom's override O1 of 2026-12-11: the spoken line starts over active action, a static talking hold is at most 0.30 s). The pilot, on
+    Hold On, It's Paused!: open-mouth copies of its two MOVING parts, so the line can be said while he moves (parts[].talk in the move file). Free: the same video frames as
+    tom_ho_in and tom_ho_slam with a keyframe's open mouth pasted on each (mouthpaste.paste_mouth_locked: placed by the face, checked and corrected by the lips themselves).
+      in_talk    ho1-S-A 0 to 22, ho-Aopen's mouth
+      slam_talk  ho2-A-B 0, 1, 15, 16, 17, 20, 22, 24, 26: ho-Aopen's mouth where the face is still A's (0, 1), ho-Bopen's from the press on (the surer match is kept)
+    Writes the measurements of every picture to claude/studio/animpace-pilot.json (tools/movebench/talkover_test.py holds them to at most 1 game pixel)."""
+    import json
+    d1, d2 = decode(work, 'ho1-S-A'), decode(work, 'ho2-A-B'); out = os.path.join(work, 'ho'); fr = lambda d, i: load(f'{d}/k{i + 1:04d}.png')
+    A = (f'{KF}/ho-Aopen.png', f'{KF}/ho-A.png'); B = (f'{KF}/ho-Bopen.png', f'{KF}/ho-B.png'); rep = {}
+    put(out, 'in', [fr(d1, i) for i in range(0, 23)])   # the stand picture of every ho clip
+    fig = ~np.all(fr(d1, 0) == MAG, axis=2); rows_ = np.where(fig.any(1))[0]; vh = int(rows_.max() - rows_.min() + 1)
+    for part, cid, d, idx, pairs, what in (('in_talk', 'tom_ho_in_talk', d1, list(range(0, 23)), [A], 'ho1-S-A video frames 0 to 22 with ho-Aopen\'s mouth pasted on each (the talk copy of tom_ho_in)'),
+                                           ('slam_talk', 'tom_ho_slam_talk', d2, [0, 1, 15, 16, 17, 20, 22, 24, 26], [A, B], 'ho2-A-B video frames 0, 1, 15, 16, 17, 20, 22, 24, 26 with ho-Aopen\'s or ho-Bopen\'s mouth pasted on each (the talk copy of tom_ho_slam)')):
+        frames = []; rows = []
+        for i in idx:
+            op, info = mouthpaste.best_of(fr(d, i), pairs); info['frame'] = i; frames.append(op); rows.append(info)
+            print('%s frame %2d: %s scale %.3f, face %.3f, lips %.3f, the two matches %.1f px apart, seam %.1f' % (part, i, info['open'], info['scale'], info['score'], info['lock'], info['err'], info['seam']))
+        put(out, part, frames); rep[cid] = rows
+        bake(out, part, cid, f'{out}/in/k%04d.png:0', 'animpace1d: %s (tools/clip-bake/gg_bake.py ho_talk; Tom\'s keyframes, Bria cut-outs)' % what)
+    json.dump({'about': 'tools/clip-bake/gg_bake.py ho_talk (animpace1d): every picture of the two open-mouth copies of Hold On, It\'s Paused! err = video pixels between the face match and the lip match before the paste was moved onto the lips; the figure is video_figure_px tall in the video.',
+               'video_figure_px': vh, 'clips': rep}, open(os.path.join(ROOT, 'claude', 'studio', 'animpace-pilot.json'), 'w'), indent=1); open(os.path.join(ROOT, 'claude', 'studio', 'animpace-pilot.json'), 'a').write('\n')
+
 def kc(work):
     d1, d2, d3, d4 = (decode(work, n) for n in ('kc1-S-A', 'kc2-A-A2', 'kc3-A-B', 'kc4-B-S')); out = os.path.join(work, 'kc'); fr = lambda d, i: load(f'{d}/k{i + 1:04d}.png')
     put(out, 'hopon', [fr(d1, i) for i in range(0, 26)])
@@ -178,4 +202,5 @@ if __name__ == '__main__':
     if which in ('sg', 'all'): sg(work)
     if which in ('cc', 'all'): cc(work)
     if which in ('ho', 'all'): ho(work)
+    if which == 'ho_talk': ho_talk(work)
     if which in ('kc', 'all'): kc(work)

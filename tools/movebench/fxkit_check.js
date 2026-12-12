@@ -116,4 +116,15 @@ const PLAYS=()=>[{at:0,T0:0,dur:.5,pad:0,back:0,glide:false,life:null,clip:'mv',
   ok('K14 in the game the plan becomes transforms on the mover (a squash to settle, a lean, a squash on the hit), all marked life and timed from the move\'s start, one drift on the mover and a trail for the Skill\'s moving part; a fault or life false adds nothing and throws nothing',
     !!P&&tf.length===3&&tf.every(o=>o.life&&o.key==='p0'&&o.t0>=10)&&tf.filter(o=>o.kind==='squash').length===2&&tf.filter(o=>o.kind==='lean').length===1&&!!D&&D.key==='p0'&&D.t0===10&&S.afters.length===1&&!threw&&S.G('B3F').faults===f0+1&&S.B3G.tfs.length===3,
     JSON.stringify({tf:tf.map(o=>[o.kind,+(o.t0-10).toFixed(3)]),afters:S.afters.length,threw:String(threw),faults:S.G('B3F').faults-f0})); }
+// 15. animpace1d: a hit stop keeps the picture the unit had when it began, also when the move's next part starts during it (engine/b3-vfx.js b3vUnit)
+{ let err=null,seen=[];
+  try { const S={Math,JSON,Object,Array,String,Number,Error,isFinite,console:{log(){},error(){}},gameFault(){},B3:{F:{}},b3Unit:(F,k)=>({side:k[0]==='f'?'foe':'party'}),B3P:{t:0,body:{}}};
+    const ctx=vm.createContext(S); vm.runInContext(rd('engine/b3-vfx.js'),ctx,{filename:'engine/b3-vfx.js'}); const G=n=>vm.runInContext(n,ctx);
+    const A={id:'slam'},B={id:'guard'}; S.B3P.body.p0=A; G('b3vHold')({t:'act',src:'p0',tgts:[]},1,{hitStop:6});
+    const draw=t=>G('b3vUnit')('p0',t,tt=>{ seen.push([+tt.toFixed(2),S.B3P.body.p0?S.B3P.body.p0.id:null]); });
+    draw(1); S.B3P.body.p0=B; draw(1.1); const after=S.B3P.body.p0===B; draw(1.2); draw(1.3);
+    delete S.B3P.body.p0; G('b3vHold')({t:'act',src:'p0',tgts:[]},2,{hitStop:6}); draw(2); S.B3P.body.p0=B; draw(2.1); const after2=S.B3P.body.p0===B; draw(2.4);
+    ok('K15 during a hit stop the unit is drawn at the held moment with the body it had when the hold began, even when the next part has replaced it; the new part is untouched and shows once the hold ends; a unit with no body when the hold began shows none until it ends',
+      JSON.stringify(seen)===JSON.stringify([[1,'slam'],[1,'slam'],[1,'slam'],[1.3,'guard'],[2,null],[2,null],[2.4,'guard']])&&after&&after2,JSON.stringify(seen)); }
+  catch(e) { ok('K15 the hit stop check ran',false,String(e&&e.message||e)); } }
 process.stdout.write(JSON.stringify(out));

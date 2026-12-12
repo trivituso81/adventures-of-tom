@@ -82,11 +82,17 @@ function b3vTimeOf(key,t){
 }
 // Draw one unit with fn(time). While a hold is on, the unit's picture is that of the held moment and its shake stands still (Math.random answers one fixed number for the call). If the held draw
 // throws, the hold is dropped, the fault is logged, and the unit is drawn at the clock as it was before this existed.
+// animpace1d: the held picture is the one the unit showed when the hold began. A move of parts can start its next part while a hold is on; drawn at the held moment that part has not begun
+// yet, so the mover fell back to the idle video for the rest of the hit stop (Hold On, It's Paused!: about 0.3 s of Tom standing with empty hands right at the press). The body a unit has on
+// the hold's first frame is kept on the hold and drawn until the hold ends; the part that started meanwhile shows from then on, where the clock is.
 function b3vUnit(key,t,fn){
   let r; try { r=b3vTimeOf(key,t); } catch(e) { r=null; }
+  const B=typeof B3P!=='undefined'&&B3P.body?B3P.body:null;
+  if(r&&r.h&&B) { const s=r.h.bodies||(r.h.bodies={}); if(!(key in s)) s[key]=B[key]||null; }
   if(!r||!r.h||r.t===t) return fn(t);
-  const h=r.h,R=Math.random; let err=null;
-  try { Math.random=()=>h.r; fn(r.t); } catch(e) { err=e; } finally { Math.random=R; }
+  const h=r.h,R=Math.random; let err=null,cur=null,swap=false;
+  if(B) { cur=B[key]||null; const was=h.bodies[key]; if(cur!==was) { swap=true; if(was) B[key]=was; else delete B[key]; } }
+  try { Math.random=()=>h.r; fn(r.t); } catch(e) { err=e; } finally { Math.random=R; if(swap) { if(cur) B[key]=cur; else delete B[key]; } }
   if(err) { B3V.holds=B3V.holds.filter(q=>q!==h); B3V.fault++; try { gameFault('hit stop',err); } catch(e) {} return fn(t); }
 }
 // The screen shake of a move whose first hit shows at fight time t0: the whole field shakes side to side by `px` pixels and settles over B3V_SHAKE_MS. One shake at a time (a newer one replaces an older).

@@ -67,6 +67,22 @@
     "under_layer_minimum": 3,
     "meet_targets": 2
    }
+  },
+  {
+   "at": "2026-12-12T02:10:33-08:00",
+   "why": "animpace1d: the talk-over-action pilot on Hold On, It's Paused! (active 25.6% to 46.2%, still talking stretch to 0.30 s); a lip-sync hold now counts as talking only while its line is said",
+   "summary": {
+    "moves": 61,
+    "seconds": 379.1,
+    "held_seconds": 210.8,
+    "median_active_pct": 45.1,
+    "median_dead_ms": 0,
+    "median_talk_ms": 1300,
+    "talk_freeze_moves": 54,
+    "capstones_under_6_5": "9 of 10",
+    "under_layer_minimum": 3,
+    "meet_targets": 2
+   }
   }
  ],
  "moves": {
@@ -91,12 +107,12 @@
    "active_s": 2.04,
    "active_pct": 29.1,
    "dead_ms": 0,
-   "talk_ms": 1600,
+   "talk_ms": 1400,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 29.1% under 65%",
-    "talk freeze 1600 ms over 300"
+    "talk freeze 1400 ms over 300"
    ]
   },
   "move:backup_lamby_snuggle_tuck": {
@@ -106,12 +122,12 @@
    "active_s": 1.62,
    "active_pct": 32.5,
    "dead_ms": 0,
-   "talk_ms": 1375,
+   "talk_ms": 1275,
    "layers": 3,
    "waits": "animpace1",
    "short": [
     "active 32.5% under 65%",
-    "talk freeze 1375 ms over 300"
+    "talk freeze 1275 ms over 300"
    ]
   },
   "move:bedazzle_gun_glue_trap": {
@@ -121,12 +137,12 @@
    "active_s": 4.4,
    "active_pct": 62.9,
    "dead_ms": 0,
-   "talk_ms": 2600,
+   "talk_ms": 1500,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 62.9% under 65%",
-    "talk freeze 2600 ms over 300"
+    "talk freeze 1500 ms over 300"
    ]
   },
   "move:bring_a_jacket_ward": {
@@ -181,13 +197,13 @@
    "active_s": 3.04,
    "active_pct": 30.4,
    "dead_ms": 28,
-   "talk_ms": 2700,
+   "talk_ms": 2400,
    "layers": 7,
    "waits": "animpace1",
    "short": [
     "active 30.4% under 65%",
     "active 3.04 s under 6.5 s",
-    "talk freeze 2700 ms over 300"
+    "talk freeze 2400 ms over 300"
    ]
   },
   "move:controller_toss": {
@@ -212,12 +228,12 @@
    "active_s": 3.6,
    "active_pct": 51.4,
    "dead_ms": 0,
-   "talk_ms": 2300,
+   "talk_ms": 1600,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 51.4% under 65%",
-    "talk freeze 2300 ms over 300"
+    "talk freeze 1600 ms over 300"
    ]
   },
   "move:deedee_makes_it_better": {
@@ -259,12 +275,12 @@
    "active_s": 2.4,
    "active_pct": 34.3,
    "dead_ms": 0,
-   "talk_ms": 1550,
+   "talk_ms": 1400,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 34.3% under 65%",
-    "talk freeze 1550 ms over 300"
+    "talk freeze 1400 ms over 300"
    ]
   },
   "move:five_six_seven_eight": {
@@ -288,12 +304,12 @@
    "active_s": 3.17,
    "active_pct": 45.1,
    "dead_ms": 42,
-   "talk_ms": 1600,
+   "talk_ms": 1100,
    "layers": 8,
    "waits": "animpace1",
    "short": [
     "active 45.1% under 65%",
-    "talk freeze 1600 ms over 300"
+    "talk freeze 1100 ms over 300"
    ]
   },
   "move:gate_podium_mic_change": {
@@ -318,12 +334,12 @@
    "active_s": 1.9,
    "active_pct": 38.0,
    "dead_ms": 0,
-   "talk_ms": 1100,
+   "talk_ms": 1000,
    "layers": 7,
    "waits": "animpace1",
    "short": [
     "active 38.0% under 65%",
-    "talk freeze 1100 ms over 300"
+    "talk freeze 1000 ms over 300"
    ]
   },
   "move:giddyup_tata_launch": {
@@ -333,12 +349,12 @@
    "active_s": 3.79,
    "active_pct": 50.6,
    "dead_ms": 0,
-   "talk_ms": 2543,
+   "talk_ms": 2430,
    "layers": 8,
    "waits": "animpace1",
    "short": [
     "active 50.6% under 65%",
-    "talk freeze 2543 ms over 300"
+    "talk freeze 2430 ms over 300"
    ]
   },
   "move:glitter_brush_flick": {
@@ -363,12 +379,12 @@
    "active_s": 3.15,
    "active_pct": 45.0,
    "dead_ms": 0,
-   "talk_ms": 2700,
+   "talk_ms": 1100,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 45.0% under 65%",
-    "talk freeze 2700 ms over 300"
+    "talk freeze 1100 ms over 300"
    ]
   },
   "move:grand_jete_spotlight_finale": {
@@ -378,13 +394,13 @@
    "active_s": 4.0,
    "active_pct": 40.8,
    "dead_ms": 0,
-   "talk_ms": 2200,
+   "talk_ms": 1800,
    "layers": 8,
    "waits": "animpace1",
    "short": [
     "active 40.8% under 65%",
     "active 4.00 s under 6.5 s",
-    "talk freeze 2200 ms over 300"
+    "talk freeze 1800 ms over 300"
    ]
   },
   "move:hip_hop_isolation_pop": {
@@ -408,12 +424,12 @@
    "active_s": 1.46,
    "active_pct": 42.6,
    "dead_ms": 0,
-   "talk_ms": 1670,
+   "talk_ms": 1500,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 42.6% under 60%",
-    "talk freeze 1670 ms over 300"
+    "talk freeze 1500 ms over 300"
    ]
   },
   "move:kingdom_of_ten_thousand_blankets": {
@@ -423,13 +439,13 @@
    "active_s": 2.8,
    "active_pct": 28.0,
    "dead_ms": 0,
-   "talk_ms": 1700,
+   "talk_ms": 1400,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 28.0% under 65%",
     "active 2.80 s under 6.5 s",
-    "talk freeze 1700 ms over 300",
+    "talk freeze 1400 ms over 300",
     "payoff layers 4 under 6"
    ]
   },
@@ -464,12 +480,12 @@
    "active_s": 4.1,
    "active_pct": 58.6,
    "dead_ms": 0,
-   "talk_ms": 2100,
+   "talk_ms": 2000,
    "layers": 7,
    "waits": "animpace1",
    "short": [
     "active 58.6% under 65%",
-    "talk freeze 2100 ms over 300"
+    "talk freeze 2000 ms over 300"
    ]
   },
   "move:little_pinch_syringe_poke": {
@@ -508,13 +524,13 @@
    "active_s": 4.6,
    "active_pct": 46.0,
    "dead_ms": 0,
-   "talk_ms": 3100,
+   "talk_ms": 2100,
    "layers": 8,
    "waits": "animpace1",
    "short": [
     "active 46.0% under 65%",
     "active 4.60 s under 6.5 s",
-    "talk freeze 3100 ms over 300"
+    "talk freeze 2100 ms over 300"
    ]
   },
   "move:mega_whoopee_cushion_trap": {
@@ -541,12 +557,12 @@
    "active_s": 2.44,
    "active_pct": 34.9,
    "dead_ms": 0,
-   "talk_ms": 2350,
+   "talk_ms": 1300,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 34.9% under 65%",
-    "talk freeze 2350 ms over 300"
+    "talk freeze 1300 ms over 300"
    ]
   },
   "move:nanas_joy_buzzer_high_five": {
@@ -570,11 +586,11 @@
    "active_s": 3.35,
    "active_pct": 71.9,
    "dead_ms": 0,
-   "talk_ms": 1305,
+   "talk_ms": 975,
    "layers": 3,
    "waits": "animpace1",
    "short": [
-    "talk freeze 1305 ms over 300"
+    "talk freeze 975 ms over 300"
    ]
   },
   "move:open_string_violin_screech": {
@@ -584,12 +600,12 @@
    "active_s": 2.3,
    "active_pct": 51.1,
    "dead_ms": 0,
-   "talk_ms": 1700,
+   "talk_ms": 1600,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 51.1% under 65%",
-    "talk freeze 1700 ms over 300"
+    "talk freeze 1600 ms over 300"
    ]
   },
   "move:overhead_bin_bag_bash": {
@@ -614,12 +630,12 @@
    "active_s": 2.35,
    "active_pct": 33.6,
    "dead_ms": 0,
-   "talk_ms": 2100,
+   "talk_ms": 1200,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 33.6% under 65%",
-    "talk freeze 2100 ms over 300"
+    "talk freeze 1200 ms over 300"
    ]
   },
   "move:pick_me_up": {
@@ -629,12 +645,12 @@
    "active_s": 3.28,
    "active_pct": 58.4,
    "dead_ms": 0,
-   "talk_ms": 1200,
+   "talk_ms": 1000,
    "layers": 3,
    "waits": "animpace1",
    "short": [
     "active 58.4% under 65%",
-    "talk freeze 1200 ms over 300"
+    "talk freeze 1000 ms over 300"
    ]
   },
   "move:piping_hot_cocoa_splash": {
@@ -644,12 +660,12 @@
    "active_s": 2.5,
    "active_pct": 35.7,
    "dead_ms": 0,
-   "talk_ms": 1700,
+   "talk_ms": 1200,
    "layers": 6,
    "waits": "animpace1",
    "short": [
     "active 35.7% under 65%",
-    "talk freeze 1700 ms over 300"
+    "talk freeze 1200 ms over 300"
    ]
   },
   "move:pocket_pretzel_and_pat": {
@@ -659,11 +675,11 @@
    "active_s": 2.4,
    "active_pct": 60.0,
    "dead_ms": 0,
-   "talk_ms": 1000,
+   "talk_ms": 800,
    "layers": 4,
    "waits": "animpace1",
    "short": [
-    "talk freeze 1000 ms over 300"
+    "talk freeze 800 ms over 300"
    ]
   },
   "move:proofing_drawer_warmth": {
@@ -688,12 +704,12 @@
    "active_s": 3.48,
    "active_pct": 49.8,
    "dead_ms": 17,
-   "talk_ms": 2400,
+   "talk_ms": 800,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 49.8% under 65%",
-    "talk freeze 2400 ms over 300"
+    "talk freeze 800 ms over 300"
    ]
   },
   "move:safety_scissor_trim": {
@@ -718,12 +734,12 @@
    "active_s": 2.37,
    "active_pct": 47.4,
    "dead_ms": 0,
-   "talk_ms": 2630,
+   "talk_ms": 1300,
    "layers": 3,
    "waits": "animpace1",
    "short": [
     "active 47.4% under 65%",
-    "talk freeze 2630 ms over 300"
+    "talk freeze 1300 ms over 300"
    ]
   },
   "move:showstopper_ringmaster_belt": {
@@ -733,12 +749,12 @@
    "active_s": 2.5,
    "active_pct": 35.7,
    "dead_ms": 0,
-   "talk_ms": 2200,
+   "talk_ms": 2000,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 35.7% under 65%",
-    "talk freeze 2200 ms over 300"
+    "talk freeze 2000 ms over 300"
    ]
   },
   "move:sneaky_nose_boop": {
@@ -748,11 +764,11 @@
    "active_s": 2.66,
    "active_pct": 64.0,
    "dead_ms": 150,
-   "talk_ms": 750,
+   "talk_ms": 450,
    "layers": 3,
    "waits": "animpace1",
    "short": [
-    "talk freeze 750 ms over 300"
+    "talk freeze 450 ms over 300"
    ]
   },
   "move:sofa_cushion_citadel": {
@@ -762,12 +778,12 @@
    "active_s": 2.22,
    "active_pct": 31.1,
    "dead_ms": 150,
-   "talk_ms": 2475,
+   "talk_ms": 2355,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 31.1% under 65%",
-    "talk freeze 2475 ms over 300"
+    "talk freeze 2355 ms over 300"
    ]
   },
   "move:soup_dumpling_squeeze": {
@@ -777,11 +793,11 @@
    "active_s": 2.6,
    "active_pct": 65.0,
    "dead_ms": 0,
-   "talk_ms": 1400,
+   "talk_ms": 1000,
    "layers": 3,
    "waits": "animpace1",
    "short": [
-    "talk freeze 1400 ms over 300"
+    "talk freeze 1000 ms over 300"
    ]
   },
   "move:sparkle_gel_mochi_bounce": {
@@ -791,12 +807,12 @@
    "active_s": 1.69,
    "active_pct": 33.8,
    "dead_ms": 0,
-   "talk_ms": 2960,
+   "talk_ms": 1400,
    "layers": 3,
    "waits": "animpace1",
    "short": [
     "active 33.8% under 65%",
-    "talk freeze 2960 ms over 300"
+    "talk freeze 1400 ms over 300"
    ]
   },
   "move:starter_splash": {
@@ -806,12 +822,12 @@
    "active_s": 2.25,
    "active_pct": 56.2,
    "dead_ms": 0,
-   "talk_ms": 1650,
+   "talk_ms": 1600,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 56.2% under 60%",
-    "talk freeze 1650 ms over 300"
+    "talk freeze 1600 ms over 300"
    ]
   },
   "move:sticker_book_collage_bomb": {
@@ -821,12 +837,12 @@
    "active_s": 2.83,
    "active_pct": 42.5,
    "dead_ms": 0,
-   "talk_ms": 3275,
+   "talk_ms": 1475,
    "layers": 4,
    "waits": "animpace1",
    "short": [
     "active 42.5% under 65%",
-    "talk freeze 3275 ms over 300"
+    "talk freeze 1475 ms over 300"
    ]
   },
   "move:strategy_guide_bookmark": {
@@ -851,12 +867,12 @@
    "active_s": 3.47,
    "active_pct": 51.5,
    "dead_ms": 0,
-   "talk_ms": 1500,
+   "talk_ms": 1200,
    "layers": 5,
    "waits": "animpace1",
    "short": [
     "active 51.5% under 65%",
-    "talk freeze 1500 ms over 300"
+    "talk freeze 1200 ms over 300"
    ]
   },
   "move:supersonic_raspberry": {
@@ -866,12 +882,12 @@
    "active_s": 2.3,
    "active_pct": 46.0,
    "dead_ms": 0,
-   "talk_ms": 1100,
+   "talk_ms": 800,
    "layers": 7,
    "waits": "animpace1",
    "short": [
     "active 46.0% under 65%",
-    "talk freeze 1100 ms over 300"
+    "talk freeze 800 ms over 300"
    ]
   },
   "move:tarmac_porsche_transfer": {
@@ -881,13 +897,13 @@
    "active_s": 1.21,
    "active_pct": 12.4,
    "dead_ms": 27,
-   "talk_ms": 2900,
+   "talk_ms": 2000,
    "layers": 7,
    "waits": "animpace1",
    "short": [
     "active 12.4% under 65%",
     "active 1.21 s under 6.5 s",
-    "talk freeze 2900 ms over 300"
+    "talk freeze 2000 ms over 300"
    ]
   },
   "move:tattered_lamby_boomerang": {
@@ -937,28 +953,27 @@
    "active_s": 1.9,
    "active_pct": 19.0,
    "dead_ms": 0,
-   "talk_ms": 1800,
+   "talk_ms": 1600,
    "layers": 6,
    "waits": "animpace1",
    "short": [
     "active 19.0% under 65%",
     "active 1.90 s under 6.5 s",
-    "talk freeze 1800 ms over 300"
+    "talk freeze 1600 ms over 300"
    ]
   },
   "move:winged_shell_lock_on": {
-   "rev": 4,
+   "rev": 5,
    "tier": 4,
    "total": 7.03,
-   "active_s": 1.8,
-   "active_pct": 25.6,
+   "active_s": 3.25,
+   "active_pct": 46.2,
    "dead_ms": 0,
-   "talk_ms": 4450,
+   "talk_ms": 300,
    "layers": 5,
    "waits": "animpace1",
    "short": [
-    "active 25.6% under 65%",
-    "talk freeze 4450 ms over 300"
+    "active 46.2% under 65%"
    ]
   },
   "move:zone_one_blockade": {
