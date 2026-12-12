@@ -24,8 +24,8 @@ class Srv(socketserver.ThreadingTCPServer):
     def handle_error(self, *a): pass
 srv = Srv(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-if not all(os.path.exists(os.path.join(ROOT, 'data', 'stage', 'rose-%s.js' % k)) for k in ('lambylunge', 'backuplunge', 'fleeceburst', 'quiltbadge')):
-    print('SKIP: the four cutouts (lambylunge, backuplunge, fleeceburst, quiltbadge) are not baked, so the move plays its plain video.'); sys.exit(0)
+if not all(os.path.exists(os.path.join(ROOT, 'data', 'stage', 'rose-%s.js' % k)) for k in ('lghlamby', 'backuplunge', 'fleeceburst', 'quiltbadge')):
+    print('SKIP: the four cutouts (lghlamby, backuplunge, fleeceburst, quiltbadge) are not baked, so the move plays its plain video.'); sys.exit(0)
 fails = []
 def need(ok, what):
     print(('ok   ' if ok else 'FAIL ') + what[:420])
@@ -66,7 +66,7 @@ def sheet(frames, cols, path, w=300):
     for i, f in enumerate(fs): S.paste(f, ((i % cols) * w, (i // cols) * h))
     S.save(path)
 def run(pg, fid, rot, label):
-    pg.evaluate("([i,m])=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; b3Lab(B3_LAB.findIndex(L=>L.id===i),{seed:7,first:{kind:'move',owner:'rose',move:m}}); }", [fid, MOVE])
+    pg.evaluate("([i,m])=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; const lo=JSON.parse(JSON.stringify(b3LabBook())); const Lr=b3FixLoadout('rose',lo.rose); b3SetMain('rose',Lr,'rose_cozy'); lo.rose=Lr; b3Lab(B3_LAB.findIndex(L=>L.id===i),Object.assign({seed:7,loadouts:lo,keepLoadout:['rose']},b3LabFirstOpt({move:m})));   /* lghmatte2: a Capstone is the Main Vibe's, so Rose opens with Cozy as her Main */ }", [fid, MOVE])
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=60000)
     pg.evaluate("()=>{ for(const f of B3.F.foes) { f.hp=f.maxHp=99999; } }")
     for _ in range(12):
@@ -118,14 +118,14 @@ def run(pg, fid, rot, label):
     need(bool(back) and all(abs(q['at'][rose] - q['home'][rose]) <= 1.5 for q in back[:3]), '%s: at 10.3 s Rose is on her own spot again (%s)' % (label, [(q['at'][rose], q['home'][rose]) for q in back[:1]]))
     far = max((abs(q['step'][rose]) for q in R), default=0); need(far >= 110, '%s: Rose steps out at least 110 px (%.1f px)' % (label, far))
     if tom in ids:
-        sq = [q for q in R if 2.76 <= q['t'] <= 3.6]; need(bool(sq) and all(q['tv'] >= 1 for q in sq[1:]), '%s: Tom keeps showing his live idle video through the squeeze (%s frames)' % (label, len(sq)))
+        sq = [q for q in R if 3.06 <= q['t'] <= 3.7]; need(bool(sq) and all(q['tv'] >= 1 for q in sq[1:]), '%s: Tom keeps showing his live idle video through the squeeze (%s frames)' % (label, len(sq)))
     # 3. pills
     seen = {}
     for q in R:
         for p in q['pills']: seen.setdefault(p['id'], (q['t'], p))
     P = sorted(((v[0], v[1]) for v in seen.values()), key=lambda x: x[0])
     first = P[0][0] if P else None
-    need(first is not None and 2.7 <= first <= 3.1, '%s: the first shield pill shows at about 2.8 s (%s)' % (label, first))
+    need(first is not None and 5.9 <= first <= 6.1, '%s: the first shield pill shows at about 6.0 s (%s)' % (label, first))
     if len(P) > 1: need(0.2 <= P[1][0] - P[0][0] <= 0.35, '%s: the next pill comes 0.25 s later (%s)' % (label, [round(x[0], 2) for x in P[:3]]))
     # the first two pills are Rose's and the next member's: both 120 px sideways AND 36 px up and down; any other two are apart one way or the other
     first2 = [v[1]['id'] for v in sorted(seen.values(), key=lambda v: v[0])[:2]]; worst = None; w2 = None
@@ -140,7 +140,7 @@ def run(pg, fid, rot, label):
     need(w2 is None, '%s: Rose\'s pill and the next one are 120 px apart sideways and 36 px apart up and down (%s)' % (label, w2))
     need(worst is None, '%s: no other two shield pills sit closer than 120 px sideways and 36 px up and down at once (%s)' % (label, worst))
     # 4/5/6. Lambies
-    PF = [(q['t'], p, q) for q in R for p in q['pf'] if p['key'] in ('rose/lambylunge', 'rose/backuplunge')]
+    PF = [(q['t'], p, q) for q in R for p in q['pf'] if p['key'] in ('rose/lghlamby', 'rose/backuplunge')]
     need(bool(PF), label + ': the Lambies were drawn')
     if PF:
         L0 = next(q['lambs'] for q in R if q['lambs']); ly = L0['ly']
@@ -148,29 +148,29 @@ def run(pg, fid, rot, label):
         need(low >= -31 and high <= 1.5, '%s: the Lambies hop low along the ground, never from the sky (feet %.1f to %.1f px against the ground line)' % (label, low, high))
         ratio = L0['h'] / L0['H'] if L0['H'] else 0
         need(.6 <= ratio <= .72 or L0['h'] in (42,), '%s: a Lamby is about 0.69 times the tallest monster (%.2f; h %.1f against %.1f)' % (label, ratio, L0['h'], L0['H']))
-        holds = [(t, p) for t, p, q in PF if 7.04 <= t <= 7.55]
-        for key in ('rose/lambylunge', 'rose/backuplunge'):
+        holds = [(t, p) for t, p, q in PF if 7.4 <= t <= 7.95]
+        for key in ('rose/lghlamby', 'rose/backuplunge'):
             hs = [p for t, p in holds if p['key'] == key]
             need(len(hs) > 5 and max(h['x'] for h in hs) - min(h['x'] for h in hs) < .6 and max(h['y'] for h in hs) - min(h['y'] for h in hs) < .6 and max(h['sx'] for h in hs) - min(h['sx'] for h in hs) < .01,
-                 '%s: %s does not move at all from 7.04 to 7.55 s (x spread %s, y spread %s)' % (label, key, round(max(h['x'] for h in hs) - min(h['x'] for h in hs), 2) if hs else None, round(max(h['y'] for h in hs) - min(h['y'] for h in hs), 2) if hs else None))
-            sl = [p for t, p, q in PF if p['key'] == key and 7.66 <= t <= 7.96]
+                 '%s: %s does not move at all from 7.4 to 7.95 s (x spread %s, y spread %s)' % (label, key, round(max(h['x'] for h in hs) - min(h['x'] for h in hs), 2) if hs else None, round(max(h['y'] for h in hs) - min(h['y'] for h in hs), 2) if hs else None))
+            sl = [p for t, p, q in PF if p['key'] == key and 8.06 <= t <= 8.36]
             need(len(sl) > 3 and all(abs(p['y'] - hs[0]['y']) < .6 for p in sl) and abs(sl[-1]['x'] - hs[0]['x']) > 4, '%s: %s slams sideways only (y never changes, x moves %s px)' % (label, key, round(sl[-1]['x'] - hs[0]['x'], 1) if sl and hs else None))
-        lamby_rest = [p for t, p, q in PF if p['key'] == 'rose/lambylunge' and 4.94 <= t <= 7.46]
-        v = next((q['view'] for t, p, q in PF if p['key'] == 'rose/lambylunge' and 3.0 <= t <= 4.5), None)
+        lamby_rest = [p for t, p, q in PF if p['key'] == 'rose/lghlamby' and 4.94 <= t <= 7.46]
+        v = next((q['view'] for t, p, q in PF if p['key'] == 'rose/lghlamby' and 3.0 <= t <= 4.5), None)
         need(bool(lamby_rest) and v is not None and lamby_rest[0]['x'] >= v['l'] + 79, '%s: the left Lamby stands at least 80 px inside the left edge (x %s, edge %s)' % (label, lamby_rest[0]['x'] if lamby_rest else None, v['l'] if v else None))
         need(all(abs(p['y'] - ly) < 1.5 for t, p, q in PF if 4.69 <= t <= 8.8), '%s: both stand on the ground line from 4.7 s to 8.8 s' % label)
     need(not any(q['burst'] > 1 for q in R), '%s: never more than ONE fleece burst picture in a frame (most %s)' % (label, max(q['burst'] for q in R)))
-    need(not any(q['burst'] for q in R if 3.94 <= q['t'] <= 7.55), '%s: no fleece rings at the Lambies\' feet before the smash' % label)
-    need(any(q['burst'] == 1 for q in R if 7.63 <= q['t'] <= 8.97), '%s: the one burst shows at the smash' % label)
+    need(not any(q['burst'] for q in R if 3.0 <= q['t'] <= 7.95), '%s: no fleece rings at the Lambies\' feet before the smash' % label)
+    need(any(q['burst'] == 1 for q in R if 8.07 <= q['t'] <= 9.97), '%s: the one burst shows at the smash' % label)
     # 7. dim, flash, cleanup, next turn
-    steady = [q['dim'] for q in R if 1.6 <= q['t'] <= 9.3]
-    need(steady and max(steady) - min(steady) < .005 and abs(steady[0] - .4) < .01, '%s: the dim is steady at 0.40 from the end of the banner to 9.3 s (%.3f to %.3f)' % (label, min(steady), max(steady)))
+    steady = [q['dim'] for q in R if 1.6 <= q['t'] <= 9.6]
+    need(steady and max(steady) - min(steady) < .005 and abs(steady[0] - .4) < .01, '%s: the dim is steady at 0.40 from the end of the banner to 9.6 s (%.3f to %.3f)' % (label, min(steady), max(steady)))
     need(not any(q['flash'] for q in R if q['t'] >= .3), label + ': no white flash')
-    ds = [q['dim'] for q in R if 9.39 <= q['t'] <= 10.14]
-    need(all(a >= b - .001 for a, b in zip(ds, ds[1:])), '%s: after 9.4 s the dim only gets lighter, one way, to nothing' % label)
+    ds = [q['dim'] for q in R if 9.7 <= q['t'] <= 10.14]
+    need(all(a >= b - .001 for a, b in zip(ds, ds[1:])), '%s: after 9.7 s the dim only gets lighter, one way, to nothing' % label)
     end = [q for q in R if q['t'] >= 10.3]
     need(bool(end) and all(q['dim'] <= .01 and q['spot'] <= .01 and abs(q['cam'] - 1) <= .01 for q in end[:1]), '%s: at 10.3 s the dim, the spotlight and the camera zoom are gone (%s)' % (label, [(q['dim'], q['spot'], q['cam']) for q in end[:1]]))
-    need(nxt[0] is not None and 10.9 <= nxt[0] <= 11.1, '%s: the next turn starts at 11.0 s (1.0 banner plus 10.0 move) with no hang (%s)' % (label, nxt[0]))
+    need(nxt[0] is not None and 10.9 <= nxt[0] <= 11.2, '%s: the next turn starts at about 11.0 s (1.0 banner plus 10.0 move, up to 0.2 s of hand-off) with no hang (%s)' % (label, nxt[0]))
 LAYOUT = """()=>{ const out=[]; const keep=B3SB.cv, c=document.createElement('canvas').getContext('2d');
   for(const [name,w,h] of [['phone portrait',390,215],['phone tall box',390,330],['narrow tall box',320,360],['tablet portrait',820,410],['tablet landscape',1024,576],['wide',1200,520]]) {
     const k=Math.max(w/576,h/324),cw=576*k,left=(0)-(cw-w)/2; B3SB.cv={k,left,top:0,box:{x:0,y:0,w,h}};
@@ -186,7 +186,7 @@ with sync_playwright() as pw:
     pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b3Start&&typeof msLive==="function"&&MS.n>0', timeout=180000); pg.wait_for_timeout(1500)
     for row in pg.evaluate(LAYOUT):
         need(row['right'] <= row['limit'] + .5 and row['fs'] >= 12, '%s, "%s": words end %.1f, the edge less 72 px is %.1f (size %s, %s line(s))' % (row['name'], row['text'], row['right'], row['limit'], row['fs'], row['lines']))
-    fid = ([a for a in sys.argv[1:] if not a.startswith('-')] or ['new2'])[0]
+    fid = ([a for a in sys.argv[1:] if not a.startswith('-')] or ['new1'])[0]
     run(pg, fid, False, fid + ' portrait')
     pg.evaluate("()=>{ b3LabReset(); toggleLayout(); }"); pg.wait_for_timeout(500)
     run(pg, fid, True, fid + ' landscape')

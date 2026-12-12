@@ -8471,9 +8471,110 @@
    "missing": "",
    "parts": [
     {
-     "id": "squeeze",
-     "clip": "rose_lamby_hug",
-     "own": true,
+     "id": "b1",
+     "clip": "rose_lgh_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "talk",
+     "clip": "rose_lgh_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b2",
+     "clip": "rose_lgh_b2",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdb",
+     "clip": "rose_lgh_holdb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3",
+     "clip": "rose_lgh_b3",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holdc",
+     "clip": "rose_lgh_holdc",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3back",
+     "clip": "rose_lgh_b3",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b2back",
+     "clip": "rose_lgh_b2",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "holda",
+     "clip": "rose_lgh_holda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b1back",
+     "clip": "rose_lgh_b1",
+     "reverse": true,
      "job": null,
      "made": true,
      "promptFile": null,
@@ -8491,15 +8592,6 @@
      "made": true,
      "promptFile": null,
      "prompt": "",
-     "job": null
-    },
-    {
-     "key": "rose/lambylunge",
-     "name": "lamby_tattered_3q_lunge",
-     "entry": "stage-rose-lambylunge",
-     "made": true,
-     "promptFile": "tools/art-library/prompts/stage-rose-lambylunge-v1.txt",
-     "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the first picture is Lamby, the plush lamb (his look). The second picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture: LAMBY alone, the same old, well-loved plush lamb as in the first picture: tattered, patched, threadbare beige-grey wool, a faded square patch on the tummy, one ear worn thin and droopy. He leaps forward in a big heroic lunge, his body turned three-quarters toward the right side of the picture, seen from ground level like a fighter in a battle scene. One stubby leg pushes off behind him, the other reaches forward, and both stubby arms are flung wide open for a hug. A joyful, determined face with his eyes on something to the right.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the second picture. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered with a margin and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.",
      "job": null
     },
     {

@@ -270,5 +270,22 @@
    "spent_usd": 0.0736
   }
  ],
- "run_note": "12-11 18:0x: first two submissions were refused (fal balance, then stale keys); third accepted. One pass per bridge, 768x1344 22 frames 0.917 s, no Bria, no retry."
+ "run_note": "12-11 18:0x: first two submissions were refused (fal balance, then stale keys); third accepted. One pass per bridge, 768x1344 22 frames 0.917 s, no Bria, no retry.",
+ "matte": {
+  "model": "bria/video/background-removal/v3",
+  "requests": {
+   "bridge1": "01a2680d-b2bf-7e41-8031-ff451c17e4d6",
+   "bridge2": "01a2680d-b2bf-7661-8052-c00f7fc242d0",
+   "bridge3": "01a2680d-b320-7e92-8a73-b3e884cec21e"
+  },
+  "files": [
+   "art/raw/clips/lgh-bridge1-t1-matte.webm",
+   "art/raw/clips/lgh-bridge2-t1-matte.webm",
+   "art/raw/clips/lgh-bridge3-t1-matte.webm"
+  ],
+  "spend_usd": 0.1374,
+  "cap_usd": 0.15,
+  "fit": "claude/studio/lgh-fit-report.json",
+  "prop": "local cut, $0.00"
+ }
 }

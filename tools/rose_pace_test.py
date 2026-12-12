@@ -48,7 +48,7 @@ def canvas(pg):
     return Image.open(io.BytesIO(pg.screenshot())).convert('RGB')
 def run(pg, key, vp):
     name, tier, target, tol, ban = MOVES[key]; label = '%s (%s)' % (name, vp)
-    pg.evaluate("([i,m])=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; b3Lab(B3_LAB.findIndex(L=>L.id===i),{seed:7,first:{kind:'move',owner:'rose',move:m}}); }", [FIGHT, key])
+    pg.evaluate("([i,m])=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; const lo=JSON.parse(JSON.stringify(b3LabBook())); const Lr=b3FixLoadout('rose',lo.rose); b3SetMain('rose',Lr,'rose_cozy'); lo.rose=Lr; b3Lab(B3_LAB.findIndex(L=>L.id===i),Object.assign({seed:7,loadouts:lo,keepLoadout:['rose']},b3LabFirstOpt({move:m}))); }", [FIGHT, key])
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=60000)
     pg.evaluate("()=>{ for(const f of B3.F.foes) { f.hp=f.maxHp=99999; } }")
     for _ in range(12):

@@ -5264,6 +5264,30 @@
    "what": "H3 Max 768P bridge dmb2b M-B t1",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:21Z",
+   "move": "kingdom_of_ten_thousand_blankets",
+   "usd": 0.05,
+   "what": "Bria matte lgh bridge 1 (0.917 s at 0.05/s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:21Z",
+   "move": "kingdom_of_ten_thousand_blankets",
+   "usd": 0.05,
+   "what": "Bria matte lgh bridge 2 (0.917 s at 0.05/s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:21Z",
+   "move": "kingdom_of_ten_thousand_blankets",
+   "usd": 0.05,
+   "what": "Bria matte lgh bridge 3 (0.917 s at 0.05/s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
   }
  ]
 }

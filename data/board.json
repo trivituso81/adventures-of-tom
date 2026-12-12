@@ -36197,7 +36197,7 @@
    "id": "c-lgh4",
    "tag": "lghmatte2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -36205,8 +36205,8 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Waits on t-lgh-matte-go. After GO follow claude/studio/lgh-matte-plan.md, section What the run does after Tom's GO.",
+   "after": "t-lghwatch",
+   "next": "Done by lghmatte2: three Bria mattes once each ($0.1374 of the $0.15 cap), all six endpoints within 1 px, the giant Lamby cut locally and clean, baked, wired at 10.0 s (10.05 measured), recorded at 951x648. Waits on Tom's watch (t-lghwatch).",
    "prompt": {
     "what": "Run the three Bria mattes once each, fit, cut the prop locally",
     "before": "Read the answer on t-lgh-matte-go and claude/studio/lgh-matte-plan.md",
@@ -36218,8 +36218,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom said GO on t-lgh-matte-go (18:20), cap $0.15, prop cut free, then wire and record."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lghmatte2: Lamby Group Hug matted, fitted, baked and wired at 10.0 s; $0.1374 of matte."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-bas2-bria-go",
@@ -37026,6 +37031,53 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lghwatch",
+   "title": "Lamby Group Hug: watch the wired move and sign off?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-rose-2",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-lghfinish1"
+   ],
+   "next": "Watch the 951x648 recording sent in the chat (big fish) or BATTLE LAB > SOLO > Rose, Lamby Group Hug, and tap one answer. Look at: the standing Lamby crowd 2.0 to 8.0 s, the hearts, the care badges, the slam and the Sizzle hit, and the bridge joins (no jump at 0.5, 2.2, 5.3). Two things to know: the giant Lamby is standing, so the slam slides it sideways rather than lunging; and the line's mouth stops at 1.9 s while the baked voice runs 3.63 s, and the C hold has no mouth swap because the second line is not in data/lines.js. Claude's card c-lghfinish1 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude purges anything old that is left and marks the move finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ]
+  },
+  {
+   "id": "c-lghfinish1",
+   "title": "Rose Lamby Group Hug (lgh): finish and lock",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "wait",
+   "thread": "anim-rose-2",
+   "tag": "lghfinish1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "waiting_on": "tom",
+   "next": "Waits on t-lghwatch. If Tom says All good, mark lgh finished; if Something is wrong, make only the free change his note names.",
+   "prompt": {
+    "what": "Finishes Rose's Lamby Group Hug (lgh) after Tom's sign-off, or fixes it with free changes from his note.",
+    "before": [
+     "Answer t-lghwatch."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lgh-matte-plan.md, tools/polish/lgh_wire.py and the answer and note on t-lghwatch in data/board.json. Your first push is the commit board: start c-lghfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lgh-bridges.json, run python3 tools/lambyhug_test.py and python3 tools/rose_pace_test.py kingdom_of_ten_thousand_blankets; the spoken second line stays unwritten unless Tom says to add it. If Something is wrong: make only the free wiring change his note names (tools/polish/lgh_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py kingdom_of_ten_thousand_blankets --sizes 951x648, send the film. Spend nothing on fal or Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

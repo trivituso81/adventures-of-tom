@@ -1,6 +1,6 @@
 'use strict';
 // engine/b3-hug.js (lambyhug1, Tom's work order of 2026-12-01): the show of Rose's Lamby Group Hug, a 6.8 s three-act finisher.
-// Every prop and effect is a PICTURE from the Art Library (stage objects rose/lambylunge, rose/backuplunge, rose/fleeceburst, rose/quiltbadge and the cut-in bust
+// Every prop and effect is a PICTURE from the Art Library (stage objects rose/lghlamby (lghmatte2: the standing giant Lamby), rose/backuplunge, rose/fleeceburst, rose/quiltbadge and the cut-in bust
 // rose/proud, baked to art/stage/): nothing here draws confetti, hearts, glows or a white flash in code. The only shapes drawn in code are the cut-in ribbon Tom
 // asked for (warm dark-parchment band with a gold trim) and the dark-ink contact shadow under each Lamby. A picture that is not baked yet shows as the pink
 // NOT FINAL box in the Battle Lab and the Workbench, like every stage object. Rose's videos and voice line are played as they are, at 1.0x.
@@ -19,7 +19,7 @@
 //   exit     {dur}                     both Lambies hop back out along the ground (120 px, a 30 px hop) and fade
 // The damage itself is the move's hit (timing.hits) and is shown by the stage player (staggered by timing.stagger, the damage burst at timing.pop size).
 const B3HG={on:false,src:null,cut:null,lambs:null,burst:null,badges:[],pills:[],mtf:{},noSpark:false};
-const B3HG_PIC={lamby:'rose/lambylunge',backup:'rose/backuplunge',burst:'rose/fleeceburst',badge:'rose/quiltbadge'};
+const B3HG_PIC={lamby:'rose/lghlamby',backup:'rose/backuplunge',burst:'rose/fleeceburst',badge:'rose/quiltbadge'};
 const B3HG_FLIP={lamby:false,backup:false};   // set true if a picture comes back facing the other way (Lamby must face right, Backup Lamby left)
 const B3HG_INK='rgba(35,24,16,.40)';   // the crisp dark-brown ink oval under each Lamby
 function b3hgReset() { Object.assign(B3HG,{on:false,src:null,cut:null,lambs:null,burst:null,badges:[],pills:[],mtf:{},noSpark:false}); if(typeof BF!=='undefined') BF.big=1; }
