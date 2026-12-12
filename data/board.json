@@ -35921,7 +35921,7 @@
   {
    "id": "t-lgh-matte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-2",
@@ -35945,14 +35945,21 @@
     {
      "d": "2026-12-11",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "GO answered (18:20). Run by c-lgh4."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "GO: spend up to $0.15 on the three mattes, prop cut free (Recommended)",
+   "note": "Tom (18:20): GO, up to $0.15 cap ($0.1375 quote), zero Bria on the static prop; then wire lgh, update lambyhug_test, smoke, record a Battle Lab fight at 951x648 and return the QA sheet and recording."
   },
   {
    "id": "c-lgh4",
    "tag": "lghmatte2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35962,7 +35969,7 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "next": "Waits on t-lgh-matte-go. After GO follow claude/studio/lgh-matte-plan.md, section What the run does after Tom's GO.",
-   "waiting_on": "tom",
+   "waiting_on": null,
    "prompt": {
     "what": "Run the three Bria mattes once each, fit, cut the prop locally",
     "before": "Read the answer on t-lgh-matte-go and claude/studio/lgh-matte-plan.md",
@@ -35970,7 +35977,12 @@
     "effort": "medium",
     "text": "Read claude/studio/lgh-matte-plan.md and the answer on t-lgh-matte-go. If Tom said GO, run the three Bria video mattes once each (cap $0.15), log the spend, fit the clips by the plan, cut the prop locally, show Tom the matted frames and stop. No retries. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "history": []
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom said GO on t-lgh-matte-go (18:20), cap $0.15, prop cut free, then wire and record."
+    }
+   ]
   },
   {
    "id": "t-bas2-bria-go",
