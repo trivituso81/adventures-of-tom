@@ -9,7 +9,7 @@
  "banner_s": 1.5,
  "length_note": "10.0 s after the kept 1.5 s banner (Tom 12-11); the old build runs 6.8 s",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "12-11 18:20 retry of bridges 1 and 5 QUOTED $0.1472, NOT RUN. Bridges 2, 3, 4 PASSED and locked. Waits on t-wct-retry-go.",
+ "status": "12-11 18:35 all five bridges made: 2, 3, 4 PASSED (t1); 1 and 5 delivered as t2 (filter-safe prompts), raw, waits on t-wct-bridges-qa2. Spent $0.368 exact (ledger rounds to $0.35). No Bria.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -32,7 +32,7 @@
   "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 5)",
   "log_each_with": "python3 tools/polish/spend.py add mega_whoopee_cushion_trap 0.0736 \"bridge wctN\" --endpoint minimax/h3-max/image-to-video --n 1"
  },
- "spent_usd": 0.2208,
+ "spent_usd": 0.368,
  "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
  "keyframes": {
   "wct-A": "crouched low, both hands hold a flat pink rubber whoopee cushion at knee height, neck of the cushion pointing to the viewer's left, closed-lip grin",
@@ -161,7 +161,7 @@
  "bridges": [
   {
    "name": "wct1-stand-A",
-   "paid": false,
+   "paid": true,
    "window_s": [
     0.0,
     0.6
@@ -170,20 +170,20 @@
    "last": "art/raw/keyframes/rose-prankster/wct-A.png",
    "scheduled_action": "Stand, cushion out from behind her back, crouch at knee height",
    "out": "art/raw/clips/wct1-stand-A-t2.mp4",
-   "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character bends her knees into a squat while bringing a flat pink novelty toy forward to knee height with both hands, keeping her shoes planted on the same spot.",
+   "prompt": "2D storybook illustration animation on a flat solid grey background. The cartoon girl with golden-brown hair, a blue SILLY monster t-shirt, tan corduroy pants, and teal sneakers reaches behind her back with both hands, brings a flat pink toy cushion smoothly around to knee height in front of her, and bends her knees into a low crouch while keeping both sneakers planted on the same spot.",
    "input": {
     "duration": 0.92,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character bends her knees into a squat while bringing a flat pink novelty toy forward to knee height with both hands, keeping her shoes planted on the same spot.",
+    "prompt": "2D storybook illustration animation on a flat solid grey background. The cartoon girl with golden-brown hair, a blue SILLY monster t-shirt, tan corduroy pants, and teal sneakers reaches behind her back with both hands, brings a flat pink toy cushion smoothly around to knee height in front of her, and bends her knees into a low crouch while keeping both sneakers planted on the same spot.",
     "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-A.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once",
    "prompt_note": "Tightened by Tom 12-11 18:00 (replaces the first draft); aimed at the bas bridge 1 falling-object and starburst artifact",
-   "result": null,
+   "result": "delivered t2, 22 frames 768x1344 24fps 0.917 s, one pass, no retry",
    "tries": [
     {
      "try": 1,
@@ -192,7 +192,7 @@
     }
    ],
    "try": 2,
-   "status": "QUOTED retry t2 (filter-safe prompt by Tom 12-11 18:15), NOT RUN, waits on t-wct-retry-go"
+   "status": "t2 delivered 12-11 18:35, waits on Tom QA t-wct-bridges-qa2"
   },
   {
    "name": "wct2-A-B",
@@ -274,7 +274,7 @@
   },
   {
    "name": "wct5-D-stand",
-   "paid": false,
+   "paid": true,
    "window_s": [
     9.4,
     10.0
@@ -283,19 +283,19 @@
    "last": "art/raw/stage/studio-rose-silly-idle-grey.png",
    "scheduled_action": "Hands off hips and together at the waist, settle onto both feet",
    "out": "art/raw/clips/wct5-D-stand-t2.mp4",
-   "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character moves both hands smoothly from her sides to clasp neatly together in front of her shirt as she settles evenly onto both shoes.",
+   "prompt": "2D storybook illustration animation on a flat solid grey background. The cartoon girl with golden-brown hair, a blue SILLY monster t-shirt, tan corduroy pants, and teal sneakers lifts both hands smoothly off her hips and clasps them together in front of her waist as she settles evenly onto both sneakers.",
    "input": {
     "duration": 0.92,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character moves both hands smoothly from her sides to clasp neatly together in front of her shirt as she settles evenly onto both shoes.",
+    "prompt": "2D storybook illustration animation on a flat solid grey background. The cartoon girl with golden-brown hair, a blue SILLY monster t-shirt, tan corduroy pants, and teal sneakers lifts both hands smoothly off her hips and clasps them together in front of her waist as she settles evenly onto both sneakers.",
     "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-D.png>",
     "end_image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once",
-   "result": null,
+   "result": "delivered t2, 22 frames 768x1344 24fps 0.917 s, one pass, no retry",
    "tries": [
     {
      "try": 1,
@@ -304,7 +304,7 @@
     }
    ],
    "try": 2,
-   "status": "QUOTED retry t2 (filter-safe prompt by Tom 12-11 18:15), NOT RUN, waits on t-wct-retry-go"
+   "status": "t2 delivered 12-11 18:35, waits on Tom QA t-wct-bridges-qa2"
   }
  ],
  "wiring_locks": {
