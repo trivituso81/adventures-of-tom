@@ -35598,7 +35598,7 @@
   {
    "id": "t-lgh-bridges-qa",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-2",
@@ -35610,11 +35610,14 @@
    ],
    "next": "Open the three clips sent in chat (lgh-bridge1-t1, 2, 3). Look at: 1 she brings Lamby to her chest, 2 chin down on Lamby with eyes closing, 3 eyes open and up on tiptoes with Lamby held forward. Press All good or Something is wrong; c-lgh3 (matting) waits on you.",
    "fyi": false,
-   "waiting_on": "tom",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Three raw bridges made, $0.2208 spent, no Bria, no retries. Frames: B1 reaches lgh-A (Lamby appears low in front, not from behind her back); B2 ends eyes closed, chin on Lamby; B3 ends heels up, Lamby forward."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: nothing was left for it to wait on."
     }
    ]
   },
@@ -39525,8 +39528,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "02d3b1a553e2836ec3a2204da1060901846bc166",
- "synced_at": "2026-12-12T02:08:01+00:00",
+ "synced": "eb4c992e481b3b7cc52e0dcd811351ae52155007",
+ "synced_at": "2026-12-12T02:10:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
