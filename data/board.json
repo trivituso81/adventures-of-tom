@@ -35395,7 +35395,7 @@
   {
    "id": "t-bas2-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-1",
@@ -35418,15 +35418,21 @@
     {
      "d": "2026-12-11",
      "t": "Made by bas2kf1: keyframes prepped, bridges quoted, nothing paid."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat: GO (Tom 12-11 18:06)."
     }
-   ]
+   ],
+   "answer": "GO: spend up to $0.23 on the three bridges (Recommended)",
+   "note": "Tom (12-11 18:06): GO on c-bas2kf2 and t-bas2-bridges-go for the 3 paid H3 Max 768p bridges only, capped at $0.23 ($0.2208 quoted). No Bria video matting or stills until after raw bridge QA. Prepend the locked-camera sentence from the earlier Rose bridges to all 3 prompts (zero left/right, zero emotion words). Keep the BOOOOO! beside-the-monster fix and the bst-prop-backuplambysit.png path check queued for wiring after QA.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-bas2kf2",
    "tag": "bas2kf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -35434,7 +35440,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits on Tom's GO on t-bas2-bridges-go. Then runs the three paid bridges once each, shows the raw clips and frames, and stops for his look.",
+   "next": "Running the three paid bridges once each after Tom's GO (cap $0.23), then stops for his look at the raw clips. No Bria.",
    "chat": {
     "url": "",
     "opening": "not started"
@@ -35443,6 +35449,10 @@
     {
      "d": "2026-12-11",
      "t": "Made by bas2kf1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 18:06): GO on c-bas2kf2 and t-bas2-bridges-go for the 3 paid H3 Max 768p bridges only, capped at $0.23 ($0.2208 quoted). No Bria video matting or stills until after raw bridge QA. Prepend the locked-camera sentence from the earlier Rose bridges to all 3 prompts (zero left/right, zero emotion words). Keep the BOOOOO! beside-the-monster fix and the bst-prop-backuplambysit.png path check queued for wiring after QA."
     }
    ],
    "prompt": {
