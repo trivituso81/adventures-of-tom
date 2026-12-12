@@ -36808,6 +36808,25 @@
    ]
   },
   {
+   "id": "t-bas2-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Rose bas turn 2: watch the leap-out",
+   "next": "Open the clip sent in chat (bas turn 2, real fight, 951 x 648) or play Rose's Backup-Lamby Bait & Switch: cast it, let the monsters take their turn, then Rose's next turn plays the leap-out. Look for: she slides to the monster behind Backup Lamby, the puff, the claws pose, BOOOOO! lettering beside the monster (not hidden by the turn bar), the giggle with Backup Lamby arcing home, then she runs home. Tap All good, or Something is wrong and say what.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by bas2kf4."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -36829,25 +36848,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-bas2-play",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-rose-1",
-   "fyi": true,
-   "title": "Rose bas turn 2: watch the leap-out",
-   "next": "Open the clip sent in chat (bas turn 2, real fight, 951 x 648) or play Rose's Backup-Lamby Bait & Switch: cast it, let the monsters take their turn, then Rose's next turn plays the leap-out. Look for: she slides to the monster behind Backup Lamby, the puff, the claws pose, BOOOOO! lettering beside the monster (not hidden by the turn bar), the giggle with Backup Lamby arcing home, then she runs home. Tap All good, or Something is wrong and say what.",
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Made by bas2kf4."
-    }
-   ]
   }
  ],
  "sessions": [
