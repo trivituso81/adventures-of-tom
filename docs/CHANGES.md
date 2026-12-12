@@ -33,6 +33,10 @@ Card c-deedeekf5. Tom's GO (19:03, cap $0.13): Bria v3 video matte of bridge 2 t
 ## board-deedeeclose (2026-12-11): Deedee's three standard animation cards closed after Tom's live QA
 
 Tom 12-11 19:12: All good on Home Cook, Neat Freak and Registered Nut in the Battle Lab. Full smoke on merged main (stdanimdeedeew, 9e6fa31) passed. Board only, $0.00 additional spend.
+## wctpolish2 (2026-12-11): Rose's Mega Whoopee-Cushion Trap: the growing toy cushion is drawn under the monsters, toy width matches the held cushion
+
+Tom (19:24): at 2.9 s after the banner the growing cushion drew translucent pink over the mud monster's face and the boss's belly. Now the toy cushion is in front only while it slides (1.745 to 2.60 s); from 2.60 s it grows on the ground layer under every monster, from the spot where the slide ended (no jump), crossfading into the mega cushion. The toy starts at .39 of Rose's height (50 px visible at 951 wide; the held cushion measures 51). `tools/whoopee_test.py` (the 1.0 s banner test of the first version, superseded by `tools/polish/wct_test.py`) is deleted with its night row. No paid calls.
+
 ## wctpolish1 (2026-12-11): Rose's Mega Whoopee-Cushion Trap: toy cushion handoff, mirrored mega cushion, ring-free toot puff, damage burst under the turn bar
 
 Tom's frame-by-frame QA. One Bria cutout ($0.018) of his toot puff, baked as rose/wct_tootburst; the legacy gold-rings burst (rose/tubaburst) is purged. The toy cushion starts at full opacity at her fingertips at 1.745 s at 0.2 of her height wide, slides in front of the ground and the boss, then grows into the mega cushion (nozzle left, both mega pictures drawn mirrored). The puff is clamped to the monsters' half. The fight-card damage burst (engine/b3-book.js) is kept under the turn bar for every move.

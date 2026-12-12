@@ -37182,7 +37182,7 @@
     "c-wctmatte2"
    ],
    "fyi": true,
-   "next": "Watch the two new recordings sent in chat (wct-fight-big-951x648.mp4, wct-fight-trio-951x648.mp4). Check: the toy cushion appears at her fingertips at 1.745 s with no empty frame and no second cushion; it stays toy size while it slides, then grows into the mega cushion by 3.4 s with the nozzle pointing left throughout; at 4.2 s the cream toot puff (no rings, no notes) pops over the cushion on the monsters' side only; the 23 DAMAGE number sits fully below the turn-order bar.",
+   "next": "Watch the two new recordings sent in chat (wct-fight-big-951x648.mp4, wct-fight-trio-951x648.mp4). Check: the toy cushion slides in front of the ground at about 50 px wide (same as the held one); at 2.60 s it starts to grow and is then drawn UNDER the monsters (never over the mud monster's face or the boss's belly); by 3.4 s it is the mega cushion with the nozzle pointing left; the toot puff and the 23 DAMAGE number are as in the last pass.",
    "history": [
     {
      "d": "2026-12-11",
@@ -37191,6 +37191,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (19:12): bridges, mattes, alignment, mouth sync and return to idle pass; four staging bugs found. Fixed by wctpolish1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (19:24): 2.9 s frame showed the growing cushion over the monsters. Fixed by wctpolish2."
     }
    ]
   },
@@ -37776,6 +37780,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-wctpolish2",
+   "tag": "wctpolish2",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-3",
+   "title": "Rose wct: grow under the monsters, toy size",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "done": "2026-12-11",
+   "after": "t-wct-play",
+   "blocks": [],
+   "next": "Shipped as wctpolish2. Waits on Tom: t-wct-play.",
+   "prompt": {
+    "what": "Draw the growing toy cushion under the monsters from 2.60 s, widen the toy to match the held cushion, retire the stale whoopee_test.",
+    "before": [
+     "Tom QA of the wctmatte2 recordings (card t-wct-play)."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Done in wctpolish2; see docs/CHANGES.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "wctpolish2: from the end of the slide (2.60 s) the growing toy cushion is on the ground layer under every monster (no more pink over the mud monster face or the boss belly); toy width .39 of Rose height (about 50 px at 951, the held cushion measures 51); tools/whoopee_test.py (old 1.0 s banner test) retired with its night row."
+    }
+   ]
   }
  ],
  "sessions": [
