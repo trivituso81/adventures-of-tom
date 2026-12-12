@@ -39629,7 +39629,7 @@
    "id": "c-animpace1",
    "tag": "animpace1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39703,6 +39703,10 @@
     {
      "d": "2026-12-12",
      "t": "Shipped as animpace1. Across the 61 assembled moves: moves with dead air over 0.25 s 61 to 0; moves under their payoff effect layers 16 to 3; every code-drawn battle effect is painted now; one move, Hold On, It's Paused!, has its line over action (active 25.6% to 46.2%). Unchanged and still the real gap: median active character animation 45%, 54 of 61 moves freeze to talk, 9 of 10 Capstones under 6.5 s of motion. Those need talk over action for the other moves (free, c-talkover1 onward) and new bridges (Fix 4, paid, on hold). Not written: O1 to O4 in the six rule docs (t-animpace-docs). Tom's reel: t-animpace-reel."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as animpace1: battle pacing, closed: painted effects everywhere, held poses that live, the first move that talks while it moves, and a test that never lets a move get worse. Part 5 of 5, $0.00"
     }
    ],
    "after": "t-animpace-reel",
@@ -39714,7 +39718,7 @@
     "prev": ""
    },
    "started_at": "2026-12-12T08:07:04+00:00",
-   "waiting_on": "tom"
+   "done": "2026-12-12"
   },
   {
    "id": "t-pipev2-turbo-verdict",
@@ -40692,7 +40696,7 @@
   {
    "id": "t-stuck-animpace1",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "unstick",
    "unstick": {
@@ -40712,10 +40716,15 @@
     {
      "d": "2026-12-12",
      "t": "Added by board-sync: card c-animpace1 stalled after its rescue"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Done by the board: the card is being worked on again."
     }
    ],
    "created": "2026-12-12",
-   "changed": "2026-12-12"
+   "changed": "2026-12-12",
+   "done": "2026-12-12"
   },
   {
    "id": "t-stuck-stdanim4",
@@ -44783,8 +44792,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "f669df6dea63756df3743c48abc9fd245678f614",
- "synced_at": "2026-12-12T10:16:50+00:00",
+ "synced": "fd5b967835d51b77fb13fd3a85a63e4f0f6fd31a",
+ "synced_at": "2026-12-12T10:30:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
