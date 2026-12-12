@@ -425,7 +425,7 @@ def r8_quiet(B, now):
             if c.get('started_at'): last = max(last, parse_iso(c['started_at']))
             quiet = now - last >= datetime.timedelta(hours=hrs)
         elif c.get('started_at'): quiet = now - parse_iso(c['started_at']) >= datetime.timedelta(hours=hrs)
-        else: quiet = (datetime.date.fromisoformat(B.today) - datetime.date.fromisoformat(c['changed'])).days >= 1
+        else: quiet = (datetime.date.fromisoformat(B.today) - datetime.date.fromisoformat(str(c['changed'])[:10])).days >= 1
         if quiet and not c.get('quiet'): c['quiet'] = True; B.say('%s is quiet' % c['id'])
         elif not quiet and c.get('quiet'): c.pop('quiet'); B.say('%s no longer quiet' % c['id'])
 

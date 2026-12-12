@@ -171,11 +171,14 @@ function b3StoryFamilySpots() {
     B3SB.fam[u.key]={cx:w.x,base:w.y,fs:H?hPx/(B3SB.cv.k*H):1};
   });
 }
-// The height, in picture rows, of the standing figure as it is drawn when nobody moves: the idle video's picture when one is loaded (a video-only member is drawn from it),
+// The height, in picture rows, of the standing figure as it is drawn when nobody moves: the idle video's picture (loaded, or its size from its definition while it loads; rosesize2),
 // else the painted idle frame; the rows below the feet are not part of the figure's height.
 function b3StoryIdleVis(u) {
   const sp=BATTLE_SPRITES[u.id]; let fr=sp&&sp.idle;
-  if(typeof b3cGet==='function'&&typeof bclipLoopFrame==='function') { const I=b3cGet(u.id,'idle'); if(I&&typeof bclipReady==='function'&&bclipReady(I.id)) { const f=bclipLoopFrame(I,0); if(f&&f.length) fr=f; } }
+  if(typeof b3cGet==='function'&&typeof bclipLoopFrame==='function') { const I=b3cGet(u.id,'idle'); if(I&&typeof bclipReady==='function'&&bclipReady(I.id)) { const f=bclipLoopFrame(I,0); if(f&&f.length) fr=f; }
+    // rosesize2 (Tom 2026-12-11 21:02: "she still shrinks fown from when the battle starts to when she goes idle"): before the idle video's picture has loaded, its row count is
+    // already known from its definition (data/clips/<id>.js), so the figure is sized by the idle video from the first frame, not by the painted idle (88 rows for Rose, the video is 100).
+    else { const id=typeof b3cOf==='function'?b3cOf(u.id,'idle'):null,C=id&&typeof BCLIPS!=='undefined'&&BCLIPS[id]; if(C&&C.frames&&C.frames[0]&&C.frames[0].length) fr=C.frames[0]; } }
   return fr?fr.length-(fr._below||0):0;
 }
 // A family member's feet and centre in canvas units (null: the old spots, e.g. the Battle Guide's own stage).

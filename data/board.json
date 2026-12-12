@@ -39035,7 +39035,7 @@
    "tag": "rosesize2",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Claude sizes each family member by the idle video's row count from its definition while the picture loads, so nobody changes size a few seconds into a fight.",
+   "next": "Shipped as rosesize2: the family is drawn at its final size from the first frame of a fight. Tom checks on t-rosesize2-watch.",
    "chat": {
     "url": "",
     "opening": "\"she still shrinks fown from when the battle starts to when she goes idle\""
@@ -39053,6 +39053,31 @@
     {
      "d": "2026-12-11",
      "t": "Tom (21:02): she still shrinks fown from when the battle starts to when she goes idle"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosesize2: cause was the painted idle (88 rows) being used for sizing until the idle video loaded (100 rows); Rose jumped 0.739 to 0.651 about 5 s in, Deedee, Grace and Tom jumped too. Fixed in b3StoryIdleVis; scales now constant from the first frame."
+    }
+   ],
+   "after": "t-rosesize2-watch"
+  },
+  {
+   "id": "t-rosesize2-watch",
+   "title": "Start a fight: Rose keeps one size",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "thread": "anim-rose-1",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Open ADMIN > BATTLE LAB, start any fight with Rose in the party, and watch the first 10 seconds. Rose (and everyone else) should stay the same size from the first frame. Tap All good or Something is wrong.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by rosesize2."
     }
    ]
   },
