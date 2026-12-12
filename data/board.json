@@ -38622,6 +38622,41 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosesize1",
+   "title": "Rose: every move in all three Vibes at her idle size",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "thread": "anim-rose-1",
+   "tag": "rosesize1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Claude rebakes every Rose move clip that is smaller than her idle (Lamby Lover and Prankster moves baked at 83 or 90 rows; idle is 99), scales the move files' anchors to match, records them and reports which counters and next-turn attacks still use old videos.",
+   "chat": {
+    "url": "",
+    "opening": "\"there are similar issues for the other vibes for Rose\""
+   },
+   "prompt": {
+    "what": "Rebakes Rose's undersized move clips at her idle size and scales the move files to match.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: free rebakes across many moves, cause worked out from the files)",
+    "effort": "high (many moves, one session can hold it)",
+    "text": "Read CLAUDE.md and card c-rosesize1's history in data/board.json. Your first push is the commit board: start c-rosesize1. Rebake every Rose move clip whose figure is shorter than her Vibe's idle (99 rows) with its tools/clip-bake/*_bake.py at --fig-rows 99, scale each move file's anchors and hand points by the same factor, record each move at 951x648, ship as rosesize1. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (20:33): there are similar issues for the other vibes for Rose - scan through each move for each vibe and enesure each animation is scaled to the size of the idle animation. also make sure her candy crusher vibe is not using older animations - we should have the latest animations from today"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (20:36): alos there are some counters or delayed attacks that are using old animations - tell me what they are so i can generate new key frames"
+    }
+   ]
   }
  ],
  "sessions": [
