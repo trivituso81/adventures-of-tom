@@ -5193,6 +5193,13 @@
    "what": "Bria still flb-B",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "move": "std_rose_prankster",
+   "usd": 1.5,
+   "what": "Rose Prankster 15 Bria v3 cut-outs (Transparent, webm_vp9), 30.04 s delivered at 0.05 a second, one pass",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 15
   }
  ]
 }

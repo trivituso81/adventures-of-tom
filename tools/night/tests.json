@@ -2239,6 +2239,12 @@
       "minutes": 2
     },
     {
+      "id": "stdroseprankster_test",
+      "cmd": "python3 -I tools/stdroseprankster_test.py",
+      "group": "g6",
+      "minutes": 2
+    },
+    {
       "id": "levelupswap_test",
       "cmd": "python3 -I tools/levelupswap_test.py",
       "group": "g6",

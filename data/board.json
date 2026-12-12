@@ -25366,7 +25366,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Tom's standard animations: check keyframes, make 13 clips",
-   "next": "Rose Cozy shipped as stdanim3e (Tom watches it on t-stdanim-rosecozy-watch). Still open on this card: Tom's own 13 standard clips, which wait on his keyframes (t-stdanim-keys).",
+   "next": "Rose Cozy shipped as stdanim3e (Tom watches it on t-stdanim-rosecozy-watch); Rose Prankster shipped as stdanim3f (c-stdanim-rose-prankster). Still open on this card: Tom's own 13 standard clips, which wait on his keyframes (t-stdanim-keys).",
    "created": "2026-12-10",
    "changed": "2026-12-11",
    "blocks": [],
@@ -25463,6 +25463,10 @@
     {
      "d": "2026-12-11",
      "t": "board-cozydup: a second session also matted Rose Cozy after Tom's 09:32 refill (Bria v1, $4.206, 30.04 s). The first session's stdanim3e (Bria v3, $1.50, baked and wired as rose_cozy_std_*) was already on main, so this session's mattes, bake and wiring were discarded, not pushed. Only the spend is recorded: std_rose_cozy is now about $7.77 with the H3 clips."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Rose Prankster standard set shipped as stdanim3f (see c-stdanim-rose-prankster). Tom own set still waits on t-stdanim-keys."
     }
    ],
    "after": "t-stdanim-rosecozy-watch"
@@ -35746,12 +35750,12 @@
    "id": "c-stdanim-rose-prankster",
    "tag": "stdanimroseprankster",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
    "title": "Rose Prankster standard animations: prep, quote 15 clips",
-   "next": "Raw clips done and checked: 15 PASS, $2.064 spent (std_rose_prankster). Bria v3 cut-outs (about $1.50 on 30.04 s delivered) wait for Tom's answer on t-stdanim-rose-prankster-bria. Then: matte once, bake, wire as a Rose Prankster Vibe state like stdanim3e.",
+   "next": "Shipped as stdanim3f: Bria v3 cut-outs (15 of 15 passed matte QA, $1.502), 13 clips baked as rose_prank_std_*, 11 wired to Rose's Prankster Vibe (rose_prank) through B3C_VIBE_STATE. Total spend for the move $3.566 (H3 Max $2.064 + Bria $1.502). Cozy and Candy untouched.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -35764,7 +35768,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim-rose-prankster in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-rose-prankster-go; check git log and the board first so no other session already ran these clips; Bria v3 only (bria/video/background-removal/v3, $0.05 a second), never v1, and held until raw H3 Max clip QA passes. The 12 prepped keyframes are in art/raw/keyframes/standard/rose-prankster/ and the 15 clip inputs are in claude/studio/std-roseprankster-clips.json (idle anchor art/raw/stage/studio-rose-silly-idle-grey.png, feet row 1097). On GO: upload the pictures to fal, run each clip once, log every row with python3 tools/polish/spend.py add std_rose_prankster, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-rose-prankster-bria",
+   "after": "nothing for Tom: end",
    "history": [
     {
      "d": "2026-12-11",
@@ -35773,8 +35777,13 @@
     {
      "d": "2026-12-11",
      "t": "Raw H3 Max run (build stdanimrprawa): 15 of 15 clips, one pass, $2.064. QA sheets in claude/studio/std-roseprankster-qa/ (sheet1 to 3, measure.json, verdicts.json); all PASS. Bria not run, nothing baked or wired. Cozy and Candy untouched."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Bria v3 (build stdanim3f): 15 of 15 cut-outs, one pass, $1.502, logged under std_rose_prankster (move total $3.566). Matte QA by eye on contact sheets and 1:1 zooms (claude/studio/std-roseprankster-matte-qa/): no grey halo, fists, hair, SILLY lettering and sneakers intact, all PASS. Baked 13 clips (tools/clip-bake/std_roseprankster_bake.py, floor row 1159) and wired 11 to rose_prank. python3 tools/stdroseprankster_test.py passes in a live fight at 951 x 648."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-rose-prankster-go",
@@ -36256,7 +36265,7 @@
   {
    "id": "t-stdanim-rose-prankster-bria",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "std-shared",
@@ -36279,8 +36288,15 @@
     {
      "d": "2026-12-11",
      "t": "Added after the raw run passed."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO (18:23). Claude ran Bria v3 once per clip, 15 of 15, $1.502. All 15 mattes passed the alpha check."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Run Bria v3 on all 15, up to $1.60 (Recommended)",
+   "note": "Tom 12-11 18:23: GO on Bria v3 for all 15, hard cap $1.60, one pass, matte QA gate, then free bake and wiring if all pass."
   },
   {
    "id": "b-stdanimrprawa",
