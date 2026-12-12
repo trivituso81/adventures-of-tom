@@ -38570,7 +38570,7 @@
    "title": "Rose Lava: lava and cushion 50% bigger, Rose jumps",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-rose-1",
    "tag": "filbig1",
    "night": false,
@@ -38596,8 +38596,13 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as filbig1: lava and cushion 50% bigger, four jumps on the cushion, free; waiting on his watch."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as filbig1: The Floor Is Lava!, lava and cushion 50% bigger, Rose jumps four times on the cushion"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf31",
@@ -42680,8 +42685,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "b55f5134c29198699dcef0aee3d0358f395bd6c8",
- "synced_at": "2026-12-12T04:40:24+00:00",
+ "synced": "851d8b2be51a0723f65bc4d0f405474300bf7182",
+ "synced_at": "2026-12-12T04:45:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
