@@ -35919,29 +35919,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-lgh-matte-go",
    "lane": "tom",
    "col": "up",
@@ -36057,6 +36034,29 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, cards c-bas2kf4 and t-bas2-bria-go in data/board.json, claude/studio/bas-turn2-bridges.json (its bria_quote section) and bas-turn2-keyframes-prep.md. First push: board: start c-bas2kf4. Only if Tom has said GO (his words are on t-bas2-bria-go) run bria/video/background-removal/v3 once on art/raw/clips/bas-bridge5-C-D-t1.mp4, bas-bridge6-D-E-t1.mp4, bas-bridge7-E-stand-t1.mp4 and fal-ai/bria/background/remove once on bas-D.png, bas-Dopen.png, bas-E.png; cap $0.21; log each with tools/polish/spend.py; no retry. Then bake and wire in data/moves/move-backup-lamby-bait-and-switch.json turn 2: bridges at 1.5 to 1.9 s, 3.2 to 3.6 s, 4.8 to 5.3 s; bas-C 0.5 to 1.5 s; bas-D and bas-Dopen 1.9 to 3.2 s; bas-E 3.6 to 4.8 s; standing 5.9 to 7.0 s. Change the BOOOOO! words step to where foes_front with style story, shown 2.0 to 3.2 s (no rings, E12). bst-prop-backuplambysit.png is in art/raw/keyframes/rose-lamby-lover/, not art/raw/stage/: check the path card c-basswap1 expects. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
