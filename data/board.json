@@ -35047,7 +35047,7 @@
    "id": "c-rosekf24",
    "tag": "rosekf24",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-3",
@@ -35082,8 +35082,13 @@
     {
      "d": "2026-12-11",
      "t": "rosekf24: five Gemini files identified by eye (A, B, C, D, D open), prepped, piccheck PASS, claude/studio/wct-bridges.json written, 5 bridges quoted at $0.368 (about $1.02 with the Bria matte), nothing spent. Small whoopee cushion has no cutout; whoopee1 keeps its line Everybody sit down!. Waits on t-wct-bridges-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf24: Rose's Mega Whoopee-Cushion Trap remake: five keyframes prepped and committed, five bridges quoted $0.368, nothing paid"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-wct-bridges-go",
@@ -35111,8 +35116,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf24 (card c-rosekf24)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "lane": "claude",
@@ -35199,8 +35209,10 @@
    "url": "wct keyframes zip, 2026-12-11",
    "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
    "first": "2026-12-11T17:53:24-08:00",
-   "last": "2026-12-11T17:53:24-08:00",
-   "tags": [],
+   "last": "2026-12-11T17:55:41-08:00",
+   "tags": [
+    "rosekf24"
+   ],
    "cards": [
     "c-rosekf24"
    ]
@@ -39059,8 +39071,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "0dac68d73a67299d0cd326cee51d80574fc7412b",
- "synced_at": "2026-12-12T01:53:30+00:00",
+ "synced": "60340ccf603dc99f69b918d36666d080d7ec34fe",
+ "synced_at": "2026-12-12T01:56:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
