@@ -36307,6 +36307,26 @@
    ]
   },
   {
+   "id": "t-stdanim-gracelook",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-grace-1",
+   "title": "Look at Grace Stage Performer and Craft Artist battle states",
+   "next": "Open Battle Lab > SOLO > Grace > Stage Performer, then again for Craft Artist (Squishy Collector keeps her old clips). In the fight watch: the idle, tap Guard (rise, hold, drop), take a hit, a dodge, run to a foe on a move, a give or cast ability, a knock-out (she should sit on her shadow), and win a fight for the victory and level-up. Look for size pops between the idle and the states, and grey blotches or halos around her. Tap All good, or Something is wrong and say what.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the stdanim5w session (card c-stdanim-gracewire)."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -36328,26 +36348,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-stdanim-gracelook",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "fyi": true,
-   "thread": "anim-grace-1",
-   "title": "Look at Grace Stage Performer and Craft Artist battle states",
-   "next": "Open Battle Lab > SOLO > Grace > Stage Performer, then again for Craft Artist (Squishy Collector keeps her old clips). In the fight watch: the idle, tap Guard (rise, hold, drop), take a hit, a dodge, run to a foe on a move, a give or cast ability, a knock-out (she should sit on her shadow), and win a fight for the victory and level-up. Look for size pops between the idle and the states, and grey blotches or halos around her. Tap All good, or Something is wrong and say what.",
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Added by the stdanim5w session (card c-stdanim-gracewire)."
-    }
-   ]
   }
  ],
  "sessions": [
