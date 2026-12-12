@@ -178,7 +178,7 @@ Facts a session needs:
 | a) Endpoint lock | first frame against the start picture and last frame against the end picture: foreground RMSE 9.0 or less, foot baseline within 4 px | the video (bridge) |
 | b) Mass | opaque area of every frame within 82% to 118% of the straight line from first to last; no frame-to-frame jump of 4.0% or more | the video |
 | c) Debris and webbing | no floating opaque island of 20 to 400 px outside a named prop zone; every enclosed backdrop gap has mean alpha under 0.15 | debris: the video. Webbing: the matte |
-| d) Dual-swatch halo | over #0a0a12 and over #f5f0e6, at most 1.5% of the outer 3 px reads as neutral backdrop grey | the matte |
+| d) Dual-swatch halo | the cut-out over #0a0a12 and over #f5f0e6: at most 1.5% of the outer 3 px reads as neutral backdrop grey on BOTH swatches (halofix1: a border pixel is residual #808080 only when it is grey over the dark and over the light one) | the matte |
 | e) Face corridor | the eye-nose-mouth box of the start picture is followed through the clip and never covered for 2 frames or more | the video |
 | f) Battle 3 smoke | the game loads headless with 0 console errors and 0 missing files; each baked clip's length on screen within 0.15 s of plan; a talking mouth really swaps to its `*open` picture and ends closed | the wiring |
 
@@ -331,9 +331,9 @@ No hosted BiRefNet mask exists yet, so each clip's stored Bria matte stood in fo
 | std-roseprankster-guard-t1 | 0.9935, 0.9890 | -0.63%, -1.05% | 54, 72 | the grey haze beside her hair that Stage 0 kept is gone; face, shirt, trousers and shoes untouched |
 | std-deedee-nurse-guard-t2 | 0.9906, 0.9838 | -0.89%, -1.57% | 11, 22 | a thin trim along hair, sleeve and shoe edges; nothing missing |
 
-**A finding about the halo check (not changed: Tom said to keep the gate's calibration).** The halo share is the larger of two readings, over the dark swatch and over the light one. On stored clips nearly all of it comes from the light swatch alone:
+**The halo check, corrected by halofix1 (Tom 2026-12-11 22:07, card t-halofix-go: count a border pixel "ONLY when it reads as neutral grey on BOTH the dark swatch (#0a0a12) AND the light swatch (#f5f0e6)").** Until then the halo share was the larger of two readings, over the dark swatch and over the light one, and on stored clips nearly all of it came from the light swatch alone:
 
-| Cut-out | Decides today (either swatch) | Dark swatch | Light swatch | Grey on BOTH swatches |
+| Cut-out | Old count (either swatch) | Dark swatch | Light swatch | Decides now: grey on BOTH swatches |
 |---|---|---|---|---|
 | Deedee Registered Nut guard t2, Stage 0 | 2.46% | 0.18% | 2.46% | 0.10% |
 | Deedee Registered Nut idle t1, Stage 0 | 1.93% | 0.22% | 1.93% | 0.05% |
@@ -342,7 +342,7 @@ No hosted BiRefNet mask exists yet, so each clip's stored Bria matte stood in fo
 | the stored Bria mattes of those four clips, accepted and in the game | 5.11%, 3.56%, 2.66%, 7.53% | 0.19% to 0.52% | 2.66% to 7.53% | 0.05% to 0.46% |
 | a matte made 2 px too wide on purpose (a real ring of backdrop grey), three clips | 38.7% to 70.6% | the same | the same | 38.7% to 70.6% |
 
-What it means: a semi-transparent edge pixel of dark clothing turns mid-grey over a light background, and the check counts that as backdrop grey. A real grey ring reads the same on both swatches and is caught either way. As the check stands, accepted Bria mattes read over the 1.5% limit, so a clip that climbs to Stage 2 would likely FAIL there on this reading. The gate now reports all three readings on every clip (`dark_swatch_max_pct`, `light_swatch_max_pct`, `both_swatches_max_pct`); what decides is unchanged. Card c-halofix1 holds the change (count a pixel only when it reads grey on both swatches) for Tom's word, and it should land before the first paid batch that carries a matte allowance.
+What it means: a semi-transparent edge pixel of dark clothing turns mid-grey over a light background, and the old count took that for backdrop grey. A real grey ring reads the same on both swatches and is caught either way. The gate now decides by the both-swatches share (`max_pct` of check d); the 1.5% limit and every other number are unchanged, and the dark, light and either readings are still in every report. The replay of the old and new count on 26 stored clips is in docs/CHANGES.md, "halofix1".
 
 ## Full prompt text
 

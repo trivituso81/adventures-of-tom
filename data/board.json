@@ -39452,7 +39452,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits for Tom's answer on t-halofix-go. On Yes: make the halo share that decides the share of edge pixels that read as backdrop grey on both swatches, keep the 1.5% limit, replay the stored clips and show the old and new reading of each. $0.00.",
+   "next": "Shipped as halofix1, $0.00. The QA gate counts a halo pixel only when it is grey on both the dark and the light swatch; the 1.5% limit is unchanged. Deedee Registered Nut guard reads 0.10% (it read 2.46%). On 26 stored clips the old count failed 5 and the new count fails none, while a matte made 2 px too wide still reads 38.7% to 70.6%. Next in the same chat: the bake-off, c-pipev2bake.",
    "prompt": {
     "what": "Corrects how the QA gate counts halo pixels, by Tom's answer on t-halofix-go, with a replay of the stored clips as proof. Spends nothing.",
     "before": [
@@ -39482,8 +39482,17 @@
     {
      "d": "2026-12-11",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:07)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Built at $0.00: halo_dual and check d of tools/studio/preexec_gate_v2.py decide by the both-swatches share. Tests: gate 60 (soft dark edges read 0%, residual #808080 still fails, the stored Deedee Registered Nut guard clip reads 0.10%, under 0.15%), matte 36, dispatcher 78, prompts 20."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Replay on 26 stored clips: old count 5 fails (Deedee Registered Nut guard t1 2.82%, guard t2 2.46%, idle 1.93%, Tom Flannel guard 2.56%, Tom Star Baker cast 3.32%), new count 0 fails (highest 0.80%). Frames of two of them over the dark swatch at 3x show no grey rim."
     }
-   ]
+   ],
+   "after": "nothing for Tom: c-pipev2bake"
   },
   {
    "id": "c-animpace1",

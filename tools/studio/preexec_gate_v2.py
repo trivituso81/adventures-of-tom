@@ -8,7 +8,9 @@ Six deterministic checks, no vision model, no network, $0.00. Same input, same a
                      or more between two frames.
   c) DEBRIS, WEBBING no floating opaque island of 20 to 400 px outside a named prop zone; every enclosed backdrop gap (flat as the backdrop and walled by
                      figure, the rule of local_matte_v2.py) has mean alpha under 0.15.
-  d) HALO            the cut-out over #0a0a12 and over #f5f0e6: at most 1.5% of the outer 3 px still reads as neutral backdrop grey on either swatch.
+  d) HALO            the cut-out over #0a0a12 and over #f5f0e6: at most 1.5% of the outer 3 px still reads as neutral backdrop grey on BOTH swatches
+                     (halofix1, Tom 2026-12-11: a border pixel is residual #808080 only when it is grey over the dark AND over the light swatch. A
+                     soft edge of dark clothing turns mid-grey over the light swatch alone; that is anti-aliasing, not a halo).
   e) FACE CORRIDOR   the eye-nose-mouth box of the start picture is followed through the clip; a frame where it is covered (a sleeve or a hand wiped across
                      the face) for 2 frames or more fails. The same pass measures the nearest a bare limb comes to the face.
   f) BATTLE 3 SMOKE  (after the bake, before the push) the game is loaded headless: 0 console errors and 0 missing files, each baked clip's length on
@@ -120,8 +122,9 @@ def endpoint(frame, key):
 def halo_swatches(rgba):
     """Share (%) of the outer 3 px that reads as neutral backdrop grey after compositing, and is at least 10 Delta-E nearer to backdrop grey than to the
     figure colour further in (so grey clothes and grey hair are not a halo): over the dark swatch, over the light swatch, over EITHER (the larger of the
-    two: the figure the gate decides by) and over BOTH at once. `both` is information only (pipev2fix1): a solid ring of backdrop grey reads the same on
-    both swatches, while a semi-transparent edge pixel of dark clothing turns mid-grey over the light swatch alone."""
+    two) and over BOTH at once. BOTH is the figure the gate decides by (halofix1, Tom 2026-12-11, card t-halofix-go): residual #808080 in an edge pixel
+    reads the same grey whatever is behind it, while a semi-transparent edge pixel of dark clothing turns mid-grey over the light swatch alone (and one
+    of light clothing over the dark swatch alone). The other three are reported for information."""
     al = rgba[..., 3].astype(np.float32) / 255.0; op = al > 0.5; out = {'dark': 0.0, 'light': 0.0, 'either': 0.0, 'both': 0.0}
     if not op.any(): return out
     d = cv2.distanceTransform(op.astype(np.uint8), cv2.DIST_L2, 5); ring = op & (d <= 3.0); core = (op & (d > 5.0)).astype(np.uint8)
@@ -142,8 +145,8 @@ def halo_swatches(rgba):
 
 
 def halo_dual(rgba):
-    """The halo figure the gate decides by: the worst share over the two swatches (see halo_swatches)."""
-    return halo_swatches(rgba)['either']
+    """The halo figure the gate decides by: the share that reads as backdrop grey on BOTH swatches (see halo_swatches)."""
+    return halo_swatches(rgba)['both']
 
 
 # ---------- e) face corridor ----------
@@ -282,9 +285,9 @@ def run_checks(frames, rgbas, start, end, stage, prop_zones=(), face_box=None, c
     if any(not x['floats_in_raw'] for x in islands): fails.append(('matte_island', 'matte'))   # a piece only the cut-out detached
     if web_max >= LIMITS['webbing_alpha']: fails.append(('webbing', 'matte'))
     # d
-    hsw = [halo_swatches(r) for r in rgbas]; halo = [x['either'] for x in hsw]
+    hsw = [halo_swatches(r) for r in rgbas]; halo = [x['both'] for x in hsw]
     R['d_halo'] = {'pass': max(halo) <= LIMITS['halo_pct'], 'max_pct': round(max(halo), 3), 'mean_pct': round(float(np.mean(halo)), 3), 'worst_frame': int(np.argmax(halo)) + 1,
-                   'dark_swatch_max_pct': round(max(x['dark'] for x in hsw), 3), 'light_swatch_max_pct': round(max(x['light'] for x in hsw), 3), 'both_swatches_max_pct': round(max(x['both'] for x in hsw), 3)}   # the last three are information only: max_pct decides
+                   'dark_swatch_max_pct': round(max(x['dark'] for x in hsw), 3), 'light_swatch_max_pct': round(max(x['light'] for x in hsw), 3), 'both_swatches_max_pct': round(max(x['both'] for x in hsw), 3), 'either_swatch_max_pct': round(max(x['either'] for x in hsw), 3)}   # max_pct IS the both-swatches reading; dark, light and either are information
     if max(halo) > LIMITS['halo_pct']: fails.append(('halo', 'matte'))
     # e
     fb = face_box or auto_face_box(start, silhouette(start))

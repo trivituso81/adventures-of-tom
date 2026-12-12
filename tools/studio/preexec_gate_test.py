@@ -67,8 +67,32 @@ for x in halo:
 R, f, v = run(good, halo)
 check('d) a 2 px backdrop-grey fringe: halo over 1.5% on the swatches, up the ladder to Stage 1', 'halo' in codes(f) and v[0] == 'ESCALATE_BIREFNET_V2' and R['d_halo']['max_pct'] > 1.5, (v, R['d_halo']))
 
-check('d) the report also carries the reading per swatch and on both at once (information only): a solid grey fringe reads the same on all three', R['d_halo']['max_pct'] == max(R['d_halo']['dark_swatch_max_pct'], R['d_halo']['light_swatch_max_pct'])
-      and abs(R['d_halo']['both_swatches_max_pct'] - R['d_halo']['max_pct']) < 2.0 and G.halo_dual(halo[0]) == G.halo_swatches(halo[0])['either'], R['d_halo'])
+check('d) a solid ring of residual #808080 reads the same on the dark swatch, the light swatch and on both: it FAILS on the both-swatches count that decides', R['d_halo']['max_pct'] == R['d_halo']['both_swatches_max_pct'] > 1.5
+      and abs(R['d_halo']['dark_swatch_max_pct'] - R['d_halo']['light_swatch_max_pct']) < 2.0 and G.halo_dual(halo[0]) == G.halo_swatches(halo[0])['both'], R['d_halo'])
+# halofix1 (Tom 2026-12-11, card t-halofix-go): a border pixel is residual grey ONLY when it reads neutral grey on BOTH swatches
+sq = np.zeros((200, 200, 4), np.uint8); sq[40:160, 40:160] = (60, 56, 58, 255); rim = np.zeros((200, 200), bool); rim[40:160, 40:160] = True; rim[42:158, 42:158] = False
+soft = sq.copy(); soft[rim, 3] = 160; grey = sq.copy(); grey[rim, :3] = 128; hs, hg = G.halo_swatches(soft), G.halo_swatches(grey)
+check('halofix1: a soft (63%% alpha) edge of dark clothing turns mid-grey over #f5f0e6 alone (light %.0f%%, dark 0%%): the halo that decides is 0%%' % hs['light'], hs['light'] > 50 and hs['dark'] == 0 and hs['both'] == 0 and G.halo_dual(soft) == 0, hs)
+check('halofix1: the same edge painted residual #808080 is grey on the dark AND the light swatch: the halo that decides is over 50%', hg['both'] > 50 and hg['dark'] == hg['light'] == hg['both'] == G.halo_dual(grey), hg)
+lite = sq.copy(); lite[..., :3][lite[..., 3] > 0] = (236, 232, 234); lite[rim, 3] = 150; hl = G.halo_swatches(lite)
+check('halofix1: the mirror case, a soft edge of light clothing, turns mid-grey over #0a0a12 alone and is not a halo either', hl['dark'] > 50 and hl['light'] == 0 and hl['both'] == 0, hl)
+dk = FX.clip(8, dark=True); dkm = matte(dk, 'dark'); softm = [x.copy() for x in dkm]
+for x in softm:
+    op = x[..., 3] > 127; edge = op & (cv2.distanceTransform(op.astype(np.uint8), cv2.DIST_L2, 5) <= 1.5); x[edge, 3] = 150     # a matte with a soft outer edge, as a neural matte gives
+R, f, v = run(dk, softm)
+check('halofix1: a drawn figure in dark clothes with a soft-edged matte reads %.1f%% over the light swatch (the old count, over the 1.5%% limit) and %.2f%% on both: PASS' % (R['d_halo']['light_swatch_max_pct'], R['d_halo']['max_pct']),
+      R['d_halo']['light_swatch_max_pct'] > 1.5 and R['d_halo']['either_swatch_max_pct'] > 1.5 and R['d_halo']['max_pct'] <= 1.5 and R['d_halo']['pass'] and 'halo' not in codes(f) and v == ('PASS', '', ''), (v, R['d_halo']))
+gdk = [x.copy() for x in dkm]
+for x in gdk:
+    op = x[..., 3] > 127; edge = op & (cv2.distanceTransform(op.astype(np.uint8), cv2.DIST_L2, 5) <= 2.0); x[edge, :3] = 128
+R, f, v = run(dk, gdk)
+check('halofix1: the same dark figure with a genuine 2 px residual #808080 rim still FAILS the halo check (up the ladder)', 'halo' in codes(f) and R['d_halo']['max_pct'] > 1.5 and v[0] == 'ESCALATE_BIREFNET_V2', (v, R['d_halo']))
+DRN = os.path.join(ROOT, 'art/raw/clips/std-deedee-nurse-guard-t2.mp4')
+if os.path.exists(DRN):
+    fr_, fps_, lossy_ = LM.read_frames(DRN); rep_, rg_, use_, _, _ = LM.matte_frames(fr_, lossy_, os.path.join(T, 'drn'), fps_, refine='none', quiet=True); hh = [G.halo_swatches(rg_[j]) for j in use_]
+    drn_both, drn_light = max(x['both'] for x in hh), max(x['light'] for x in hh)
+    check('halofix1: the stored Deedee Registered Nut guard clip (Stage 0 cut-out) reads %.2f%% halo, 0.15%% or less; the old count read %.2f%%' % (drn_both, drn_light), drn_both <= 0.15 and drn_light > 1.5 and max(G.halo_dual(rg_[j]) for j in use_) == drn_both, (drn_both, drn_light))
+else: print('skip halofix1 real clip: art/raw/clips/std-deedee-nurse-guard-t2.mp4 is not in this checkout')
 
 # ---- e) face corridor
 wipe = [FX.figure(pose=i / 7, seed=i, wipe=(3 <= i <= 5)) for i in range(8)]; R, f, v = run(wipe)

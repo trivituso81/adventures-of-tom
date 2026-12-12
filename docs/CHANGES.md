@@ -1,3 +1,32 @@
+## halofix1 (2026-12-11): the QA gate counts a halo pixel only when it is grey on both the dark and the light swatch. $0.00
+
+Card c-halofix1, Tom's answer on t-halofix-go (12-11 22:07): "the dual-swatch halo check counts a border pixel as residual #808080 grey halo ONLY when it reads as neutral grey on BOTH the dark swatch (#0a0a12) AND the light swatch (#f5f0e6)."
+
+`tools/studio/preexec_gate_v2.py`: `halo_dual` and `max_pct` of check d are now the both-swatches share of `halo_swatches`. The 1.5% limit and every other number in `LIMITS` are unchanged. The dark, light and either readings stay in every report (`dark_swatch_max_pct`, `light_swatch_max_pct`, `either_swatch_max_pct`).
+
+| Proof (in `tools/studio/preexec_gate_test.py`, 60 checks, all pass) | Old count | Decides now |
+|---|---|---|
+| a soft (63% alpha) edge of dark clothing, hand-made | 67% over the light swatch | 0%: not a halo |
+| the mirror case, a soft edge of light clothing over the dark swatch | over 50% | 0%: not a halo |
+| a drawn figure in dark clothes with a soft-edged matte, through the whole gate | 27.0% (a fail) | 0.00%: PASS |
+| the same edge painted residual #808080; a drawn 2 px #808080 rim on the dark figure | over 50%; fails | the same: FAILS, up the ladder |
+| the stored Deedee Registered Nut guard clip (t2), Stage 0 cut-out | 2.46% | 0.10%, under Tom's 0.15% |
+
+Replay on 26 stored clips, Stage 0 cut-outs (Rose Prankster's 15, Deedee Home Cook 6, Deedee Registered Nut 3, Tom Flannel guard, Tom Star Baker cast):
+
+| Group | Old count | Old verdict on halo | New count | New verdict |
+|---|---|---|---|---|
+| Rose Prankster, 15 clips | 0.73% to 1.32% | pass | 0.15% to 0.38% | pass |
+| Deedee Home Cook, 6 clips | 0.19% to 0.43% | pass | 0.06% to 0.19% | pass |
+| Deedee Registered Nut guard t1, guard t2, idle t1 | 2.82%, 2.46%, 1.93% | fail | 0.13%, 0.10%, 0.05% | pass |
+| Tom Flannel guard t1 | 2.56% | fail | 0.72% | pass |
+| Tom Star Baker cast t1 | 3.32% | fail | 0.80% | pass |
+| a matte made 2 px too wide on three of them (a real grey ring) | 38.7% to 70.6% | fail | 38.7% to 70.6% | fail |
+
+What the frames show: the Deedee Registered Nut guard and Tom Flannel guard cut-outs, looked at over the dark swatch at 3x, have no grey rim; the old count's pixels lay along the soft outline of dark trousers and a dark backpack.
+
+Tests: gate 60, matte 36, dispatcher 78, prompts 20. `studio_fixtures.py` has a new `dark=True` figure. The brief's check d and its halo paragraph say the new count. Not run: `tools/smoke.py` (no file the game loads changed).
+
 ## pipev2fix1 (2026-12-11): the cut-out is now a three-stage ladder (free local, then hosted BiRefNet, then Bria v3 only if that fails too), the 2.0 rules are mandatory in CLAUDE.md, and Tier 0 is approved by Tom's ruling. $0.00 spent, nothing sent to fal
 
 Card c-pipev2fix1. Tom (12-11 21:09): "Hold t-pipev2-bakeoff-go ($0.3312) for one $0.00 corrective pass on main ... Do NOT spend on fal.ai in this turn."

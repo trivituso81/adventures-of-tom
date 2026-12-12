@@ -21,9 +21,14 @@ FRINGE = (154, 154, 154)             # the fringe colour: neutral, Delta-E 10 fr
 FRINGE_AT = (147, 400)               # a pixel inside the fringe along the body's side (fringe=True)
 
 
-def figure(pose=0.0, dx=0, dy=0, scale=1.0, grey=False, grey_gap=False, noise=0.8, seed=0, wipe=False, blob=None, fringe=False):
+DARK_BODY, DARK_LEG = (66, 60, 62), (58, 54, 56)   # dark, nearly neutral clothes (halofix1): their soft edge reads mid-grey over a light background
+
+
+def figure(pose=0.0, dx=0, dy=0, scale=1.0, grey=False, grey_gap=False, noise=0.8, seed=0, wipe=False, blob=None, fringe=False, dark=False):
     """One frame, BGR uint8. pose 0..1 lifts the arm. wipe paints a sleeve across the face. blob=(x, y, r) adds a strong floating red dot.
-    fringe draws a 5 px neutral grey rim along the outer side of the body and one leg (a wide backdrop-grey halo baked into the video)."""
+    fringe draws a 5 px neutral grey rim along the outer side of the body and one leg (a wide backdrop-grey halo baked into the video).
+    dark dresses the figure in dark, nearly neutral clothes."""
+    BODY, LEG = (DARK_BODY, DARK_LEG) if dark else (globals()['BODY'], globals()['LEG'])
     S = 3; im = np.empty((H * S, W * S, 3), np.uint8); im[...] = GREY
     def P(x, y): return (int(round((192 + (x - 192) * scale + dx) * S)), int(round((640 + (y - 640) * scale + dy) * S)))   # scale about the feet
     def rect(x0, y0, x1, y1, c): cv2.rectangle(im, P(x0, y0), P(x1, y1), c, -1, cv2.LINE_AA)
