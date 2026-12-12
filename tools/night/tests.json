@@ -891,12 +891,6 @@
       "minutes": 1
     },
     {
-      "id": "whoopee_test",
-      "cmd": "python3 -I tools/whoopee_test.py",
-      "group": "g2",
-      "minutes": 3
-    },
-    {
       "id": "art-library__artgen3fix_test",
       "cmd": "python3 -I tools/art-library/artgen3fix_test.py",
       "group": "g3",

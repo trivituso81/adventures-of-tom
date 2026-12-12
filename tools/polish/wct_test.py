@@ -35,5 +35,8 @@ check('W16 no legacy ring burst anywhere', 'tubaburst' not in eng and 'tubaburst
 check('W17 the toot puff is baked and loaded', os.path.exists(os.path.join(ROOT, 'data/stage/rose-wct_tootburst.js')) and 'data/stage/rose-wct_tootburst.js' in idx and "burst:'rose/wct_tootburst'" in eng)
 check('W18 the mega cushion is drawn mirrored (nozzle left)', 'const B3WP_FLIP=true' in eng)
 check('W19 the toy cushion is in front and full opacity from its first frame', 'C.sw' in eng and 'alpha:1-g' in eng)
+_front=eng[eng.index('function b3wpDrawFront'):]; _back=eng[eng.index('function b3wpDrawBack'):eng.index('function b3wpDrawFront')]
+check('W21 the toy cushion is in front only while it slides (e<C.dur); the grow is drawn on the ground layer under the monsters', 'e>=0&&e<C.dur) {' in _front and 'e>=C.dur&&g<.98' in _back and 'C.small,C.x,C.y,w' in _back)
+check('W22 the toy starts at .39 of Rose height (about 52 px wide at 951, measured on the recording)', 'sw:.39*H' in eng)
 check('W20 a damage number is kept under the turn bar', "by=Math.max(by,g.y0+g.TB+10-p.y+56*kk)" in R('engine/b3-book.js'))
 print('ALL PASS' if ok else 'FAILED'); sys.exit(0 if ok else 1)

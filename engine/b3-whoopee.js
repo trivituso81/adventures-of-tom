@@ -64,7 +64,7 @@ function b3wpDo(a,ctx,now) {
     case 'launch': {
       const G=b3wpGeo(); if(!G) break; let s; try { s=b3Spot(src); } catch(e) { s=null; }
       const H=s?Math.max(40,s.base-s.top):90,x0=s?s.x-.2*H:500,y0=s?s.base-.07*H:G.y;   // wctpolish1: from her fingertips (the cushion she holds in wct-A), a toy size 0.2 of her height wide
-      B3WP.cush=Object.assign(G,{t0:now,x0,y0,dur:a.dur||.85,small:a.small||null,rx:s?s.x:520,sw:.2*H,grow:a.small?(a.grow||.8):0,sit:null,blast:null,exit:null}); b3Sfx('whoosh');
+      B3WP.cush=Object.assign(G,{t0:now,x0,y0,dur:a.dur||.85,small:a.small||null,rx:s?s.x:520,sw:.39*H,grow:a.small?(a.grow||.8):0,sit:null,blast:null,exit:null}); b3Sfx('whoosh');
       b3After(a.dur||.85,()=>b3Sfx('bump'));
       break; }
     case 'callout': b3wpCallout(a.text||'Whoopee Trap!',a.ms||1050); break;
@@ -104,6 +104,7 @@ function b3wpDrawBack(t) {
       if(C.small&&e<C.dur+C.grow) {   // wctpolish1: the small cushion is drawn in front (b3wpDrawFront); here only the mega cushion fades in under the monsters
         const g=e<C.dur?0:b3wpEase((e-C.dur)/C.grow),w=C.sw+(C.w-C.sw)*g;
         if(g>0) { gfx.save(); gfx.globalAlpha=g; ellipse(C.x,C.y-2,w*.46,Math.max(3,w*.05),B3WP_INK); gfx.restore(); b3wpPicBottom(B3WP_PIC.full,C.x,C.y,w,{alpha:g}); }
+        if(e>=C.dur&&g<.98) { gfx.save(); gfx.globalAlpha=1-g; ellipse(C.x,C.y-2,w*.46,Math.max(3,w*.05),B3WP_INK); gfx.restore(); b3wpPicBottom(C.small,C.x,C.y,w,{alpha:1-g,flip:false}); }   // wctpolish2: from the end of the slide the growing toy cushion is on the ground layer, under every monster's feet, at the spot where the slide ended (no jump)
         return;
       }
       if(e<C.dur) { const q=b3wpOut(e/C.dur); x=C.x0+(C.x-C.x0)*q; y=C.y0+(C.y-C.y0)*q; al=Math.min(1,e/.08); sx=1+.08*(1-q); sy=1-.06*(1-q); }   // skimming along the ground, stretched a little by the speed
@@ -122,8 +123,8 @@ function b3wpDrawBack(t) {
 function b3wpDrawFront(t) {
   if(!B3WP.on) return;
   const C=B3WP.cush;
-  if(C&&C.small) { const e=t-C.t0; if(e>=0&&e<C.dur+C.grow) {   // wctpolish1: the toy cushion in front of the ground and the boss: from her fingertips along the ground line to the middle of the row, then it grows into the mega cushion (which fades in behind)
-    const q=e<C.dur?b3wpOut(e/C.dur):1,g=e<C.dur?0:b3wpEase((e-C.dur)/C.grow),w=C.sw+(C.w-C.sw)*g,x=C.x0+(C.x-C.x0)*q,y=C.y0+(C.y-C.y0)*q;
+  if(C&&C.small) { const e=t-C.t0; if(e>=0&&e<C.dur) {   // wctpolish2: the toy cushion in front of the ground and the boss only while it slides from her fingertips to the middle of the row; the grow is drawn behind the monsters (b3wpDrawBack)
+    const q=b3wpOut(e/C.dur),g=0,w=C.sw,x=C.x0+(C.x-C.x0)*q,y=C.y0+(C.y-C.y0)*q;
     if(g<.98) { gfx.save(); gfx.globalAlpha=1-g; ellipse(x,y-2,w*.46,Math.max(3,w*.05),B3WP_INK); gfx.restore(); b3wpPicBottom(C.small,x,y,w,{alpha:1-g,flip:false}); } } }
   const B=B3WP.burst; if(B) { const e=t-B.t0; if(e>1.2) B3WP.burst=null; else if(e>=0) {   // wctpolish1: the ring-free toot puff, over the mega cushion on the monsters' side, never past the middle between it and Rose
     const k=.5+.7*b3wpOut(e/.35),al=e<.55?1:Math.max(0,1-(e-.55)/.65),w=Math.min(B.w*1.1*k,2*Math.max(30,(B.rx-B.x)/2-8));   // half the width is at most halfway to Rose
