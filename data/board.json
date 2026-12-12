@@ -38325,7 +38325,7 @@
    "id": "c-deedeekf6",
    "tag": "deedeekf6",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-1",
@@ -38355,9 +38355,14 @@
     {
      "d": "2026-12-11",
      "t": "Ran 13 bridges once each, $0.9568 (13 x $0.0736), all completed, feet locked in every picture. wbt2 flagged: raises the stack to head height, hands pass chin and cheek for 2 pictures. Nothing else spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as deedeekf6: Deedee asw, ccm, wbt and tmb: 13 raw bridges made once each, $0.9568, no Bria"
     }
    ],
-   "after": "t-rn4-bridges-qa"
+   "after": "t-rn4-bridges-qa",
+   "done": "2026-12-11"
   },
   {
    "id": "t-svc-voice-gen",
@@ -42326,8 +42331,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "5f76ab2fafcdc1ed2bf25f402ec601112852a377",
- "synced_at": "2026-12-12T04:14:34+00:00",
+ "synced": "f2891fd6f7cff2aed92280126f735ed91c35fca8",
+ "synced_at": "2026-12-12T04:26:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
