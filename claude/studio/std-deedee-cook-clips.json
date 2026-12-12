@@ -1,0 +1,320 @@
+{
+ "who": "deedee-cook",
+ "vibe": "Home Cook",
+ "card": "c-stdanim-deedee-cook",
+ "requested_under": "c-stdanim2",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "matte": "bria/video/background-removal/v3 (never the older bria/video/background-removal, which bills $0.14 a second)",
+ "status": "Prepared 2026-12-11. Nothing run, nothing paid, $0.00 spent. Waits for Tom's GO AND for the Vibe idle anchor art/raw/stage/studio-deedee-cook-idle-grey.png, which was not in the zip and is not in the repo (idle, guard, hit, dodge, ko1, victory, levelup, runstart, give and cast start from it; idle also ends on it). image_url and end_image_url are repo paths; upload them to fal at GO and swap in the URLs.",
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "duration is the seconds in the table; the model may run up to about 0.7 s longer (Bria bills delivered length)."
+ },
+ "price": {
+  "clip_seconds": 25.8,
+  "h3_rate_per_s": 0.08,
+  "h3_usd": 2.064,
+  "h3_basis": "estimate_cost exact on a 4 s sample: 0.08 a second (get_pricing lists 0.05, the request bills 0.08)",
+  "bria_v3_rate_per_s": 0.05,
+  "bria_v3_usd": 1.29,
+  "bria_basis": "get_pricing bria/video/background-removal/v3 = 0.05 a second, 2026-12-11; billed on delivered seconds, so about 1.52 if clips run as long as the Rose Cozy ones (30.4 s)",
+  "total_usd": 3.354,
+  "log_each_with": "python3 tools/polish/spend.py add std_deedee_cook <usd> \"clip <code>\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "clips": [
+  {
+   "code": "idle",
+   "name": "Idle (loop)",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands relaxed in place, arms hanging loosely, and takes one slow, deep breath: the chest and shoulders rise gently, then fall. They blink once, halfway through. Nothing else moves. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-idle-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops."
+  },
+  {
+   "code": "guard",
+   "name": "Guard (raise)",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/grd.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both bare forearms and crosses them in an X in front of the upper chest and chin, hands in closed fists, brows drawn together, the knees bending slightly and the feet stepping a little wider apart. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/grd.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-guard-t1.mp4",
+   "price_usd": 0.08,
+   "game": "Lowering the guard is this clip played backward (free)."
+  },
+  {
+   "code": "guardidle",
+   "name": "Guard idle (loop)",
+   "first": "art/raw/keyframes/standard/deedee-cook/grd.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/grd.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds the guard, forearms crossed in front of the chest and chin, fists closed, and takes one slow breath: the shoulders rise gently, then fall. They blink once, halfway through. The arms stay crossed. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/deedee-cook/grd.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/grd.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-guardidle-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops while the guard is up."
+  },
+  {
+   "code": "hit",
+   "name": "Getting hit",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/hit.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body snaps back in one quick jolt: the knees buckle, the front heel lifts, the eyes squeeze shut, the mouth opens in a small gasp and both arms fling outward and down with the fingers spread. The motion ends on the last picture, held still.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/hit.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-hit-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Played forward, then backward to stand again (free)."
+  },
+  {
+   "code": "dodge",
+   "name": "Dodge",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/ddg.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick move the knees bend, the front shoe lifts onto its toe, both arms extending slightly outward with open fingers for balance, the eyebrows go up and the mouth closes in a small smile. The motion ends on the last picture, held still.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/ddg.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-dodge-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "The game slides the body back and plays the clip backward (free)."
+  },
+  {
+   "code": "ko1",
+   "name": "Knocked out, part 1",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/koa.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person lowers onto one knee, the front foot planted flat and the back knee on the ground with the rear sneaker tucked behind, the head bowing and the eyes closing, the front hand coming to rest on the raised front knee and thigh and the back arm hanging down alongside the apron hem. The motion ends on the last picture, held still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/koa.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-ko1-t1.mp4",
+   "price_usd": 0.112,
+   "game": "Then part 2."
+  },
+  {
+   "code": "ko2",
+   "name": "Knocked out, part 2",
+   "first": "art/raw/keyframes/standard/deedee-cook/koa.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/kob.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling, the person sits down onto the ground, both legs sliding out straight in front with the soles of both sneakers facing the viewer, the back slumping, both arms coming down at the sides with the hands near the ground, eyes shut, the mouth parting. The apron settles across the lap. The motion ends on the last picture, held still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/deedee-cook/koa.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/kob.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-ko2-t1.mp4",
+   "price_usd": 0.112,
+   "game": "The game holds the last picture and draws the stars."
+  },
+  {
+   "code": "victory",
+   "name": "Victory",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/vic.png",
+   "input": {
+    "prompt": "Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands tall and brings both hands together, clasped, in front of the upper chest below the chin, the mouth opening in a broad smile. They settle into the last picture by 1.2 seconds and hold still.",
+    "duration": 2.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/vic.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-victory-t1.mp4",
+   "price_usd": 0.16,
+   "game": "The game holds the last picture for the rest of the win."
+  },
+  {
+   "code": "levelup",
+   "name": "Level up",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/lvl.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Keeping both elbows bent low beside the ribs, the person lifts both closed fists from the waist to shoulder height in one compact motion, never raising the hands above the chin, the knees springing slightly and the mouth opening in a wide grin. The motion settles into the last picture and holds still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/lvl.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-levelup-t1.mp4",
+   "price_usd": 0.112,
+   "game": "The game holds it through the level-up jingle and draws the glow, then plays it backward (free)."
+  },
+  {
+   "code": "runstart",
+   "name": "Run, start",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/runa.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the far arm (nose / apron-pocket side) pumps high forward with a closed fist, the near arm swings back behind the hip with a closed fist, the leg nearer the viewer strides forward with the front sneaker lifted and the other leg extends back pushing off its toe. The apron tie trails behind the back hip. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/runa.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-runstart-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Stopping is this clip played backward (free)."
+  },
+  {
+   "code": "runab",
+   "name": "Run, stride A to B",
+   "first": "art/raw/keyframes/standard/deedee-cook/runa.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/runb.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the near arm bends sharply forward across the center of the chest with the fist up, the far arm (nose / apron-pocket side) drops low to the front hip, the leg farther from the viewer strides forward with the front sneaker lifted and the leg nearer the viewer bends back pushing off its toe. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/deedee-cook/runa.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/runb.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-runab-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "With the next clip, loops while the game moves the body in."
+  },
+  {
+   "code": "runba",
+   "name": "Run, stride B to A",
+   "first": "art/raw/keyframes/standard/deedee-cook/runb.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/runa.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the far arm (nose / apron-pocket side) pumps high forward with a closed fist, the near arm swings back behind the hip with a closed fist, the leg nearer the viewer strides forward with the front sneaker lifted and the leg farther from the viewer extends back pushing off its toe. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/deedee-cook/runb.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/runa.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-runba-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Escape is the same loop mirrored by the game (free)."
+  },
+  {
+   "code": "give",
+   "name": "Give",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/giv.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward a little and extends the far arm (nose / apron-pocket side) forward toward the side she faces at waist-to-chest height, opening the hand with the empty palm facing up, smiling, while the near arm bends gently with a relaxed hand resting at the front of the waist beside the apron bow and does not move. The hand stays empty. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/giv.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-give-t1.mp4",
+   "price_usd": 0.08,
+   "game": "The game draws the item. Played backward to stand again (free)."
+  },
+  {
+   "code": "cast",
+   "name": "Cast",
+   "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/cst.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one smooth motion the person raises both open hands in front of the chest, below the chin, fingers spread naturally, feet planted, the mouth closed in a calm smile. Nothing glows and no effect appears. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-deedee-cook-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/cst.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-cast-t1.mp4",
+   "price_usd": 0.08,
+   "game": "The game draws the effect. Played backward to stand again (free)."
+  },
+  {
+   "code": "tired",
+   "name": "Tired (loop, low health)",
+   "first": "art/raw/keyframes/standard/deedee-cook/trd.png",
+   "last": "art/raw/keyframes/standard/deedee-cook/trd.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Standing with the shoulders slumped and the knees softly bent, both arms hanging with the hands resting near the front of the thighs and the apron hem, the person takes two heavy breaths, the shoulders and chest rising and falling, the eyes half-lidded and the mouth parted. They blink once. The hands stay in place. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/deedee-cook/trd.png",
+    "end_image_url": "art/raw/keyframes/standard/deedee-cook/trd.png"
+   },
+   "out": "art/raw/clips/std-deedee-cook-tired-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops. Needs a low-health state wired."
+  }
+ ],
+ "notes": [
+  "Words: none of the two screen-direction words appears in any clip (checked by substring, zero hits); arms and legs are named by distance from the viewer (\"far\", \"near\") and by the side marks Tom gave.",
+  "give: the far arm (nose / apron-pocket side) extends forward with an open empty palm up; the near arm bends gently and rests near the waist (matches giv.png).",
+  "levelup: elbows low, fists to shoulder height, never above the chin (the same tight geometry that passed Rose on her retry); the lvl keyframe has the fists at shoulder height.",
+  "Bria v3 matting stays HELD after H3 Max until raw clip visual QA passes."
+ ]
+}

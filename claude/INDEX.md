@@ -1580,15 +1580,26 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/ptb-bridges-plan.md | Pastry-Torch Creme Brulee bridges: plan and price (2026-12-10). RUN ONCE EACH (kfptb2); no matte yet. | 2026-12-10 |
 | studio/ptb-bridges.json | { | 2026-12-11 |
 | studio/ptb-keyframes-prep.md | Pastry-Torch Creme Brulee keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/recordings/revbug1/five_six_seven_eight-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/konami_code-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/lamb_tuck_ankle_tackle-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/lamby_floor_is_lava-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/nanas_joy_buzzer_high_five-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/piping_hot_cocoa_splash-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/rubber_snake_toss-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/soup_dumpling_squeeze-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/revbug1/starter_splash-before-after.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/recordings/tte/951x648-big-beats-sheet-r3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/recordings/tte/951x648-big-beats-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/recordings/tte/951x648-big-r3.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/recordings/tte/951x648-big-r4.mp4 |     ftypisom   isomiso2avc1mp41  .moov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/recordings/tte/951x648-big-r5.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-big-r6.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/recordings/tte/951x648-big.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/recordings/tte/951x648-trio-r3.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/recordings/tte/951x648-trio-r4.mp4 |     ftypisom   isomiso2avc1mp41  Bmoov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/recordings/tte/951x648-trio-r5.mp4 |     ftypisom   isomiso2avc1mp41  Fmoov   lmvhd              �  /�                                       | 2026-12-11 |
+| studio/recordings/tte/951x648-trio-r6.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /0                                       | 2026-12-11 |
 | studio/recordings/tte/951x648-trio.mp4 |     ftypisom   isomiso2avc1mp41  �moov   lmvhd              �  /�                                       | 2026-12-11 |
 | studio/recordings/tte/critic-r2-card.json | { | 2026-12-11 |
 | studio/recordings/tte/critic-r3-card.json | { | 2026-12-11 |
@@ -1598,6 +1609,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/recordings/tte/facts-r3.md | Measured facts: grand_jete_spotlight_finale, round 3 | 2026-12-11 |
 | studio/recordings/tte/facts-r4.md | Measured facts: grand_jete_spotlight_finale, round 4 | 2026-12-11 |
 | studio/recordings/tte/facts-r5.md | Measured facts: grand_jete_spotlight_finale, round 5 | 2026-12-11 |
+| studio/recordings/tte/r6-checks.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/recordings/tte/report-r6.json | { | 2026-12-11 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/retro-batch-01.md | Postmortem: Tom's Frequent Flier Vibe, all six moves (card c-ffretro1) | 2026-12-11 |
 | studio/rose-keyframe-brief-silly.md | Rose, Silly outfit: anchor and notes for the Silly moves | 2026-12-11 |
@@ -1645,6 +1658,18 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-baker-bridges-sheet-3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-baker-clips.json | { | 2026-12-11 |
 | studio/std-baker-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-deedee-cook-clips.json | { |  |
+| studio/std-deedee-cook-keyframes-prep.md | Deedee Home Cook standard keyframes: prep (card c-stdanim-deedee-cook, 2026-12-11) | 2026-12-11 |
+| studio/std-deedee-cook-keyframes-sheet.jpg | ���� JFIF      �� C 				 |  |
+| studio/std-deedee-cook-prep-report.json | { |  |
+| studio/std-deedee-neat-clips.json | { |  |
+| studio/std-deedee-neat-keyframes-prep.md | Deedee Neat Freak standard keyframes: prep (card c-stdanim-deedee-neat, 2026-12-11) | 2026-12-11 |
+| studio/std-deedee-neat-keyframes-sheet.jpg | ���� JFIF      �� C 				 |  |
+| studio/std-deedee-neat-prep-report.json | { |  |
+| studio/std-deedee-nurse-clips.json | { |  |
+| studio/std-deedee-nurse-keyframes-prep.md | Deedee Registered Nut (School Nurse) standard keyframes: prep (card c-stdanim-deedee-nurse, 2026-12-11) | 2026-12-11 |
+| studio/std-deedee-nurse-keyframes-sheet.jpg | ���� JFIF      �� C 				 |  |
+| studio/std-deedee-nurse-prep-report.json | { |  |
 | studio/std-ff-baker-bridges-metrics.json | {"tom-ff-idle": {"n": 107, "d0": 5.8, "d1": 5.8, "first": [345, 1164, 242, 542], "kfa": [350, 1156, 241, 542], | 2026-12-11 |
 | studio/std-ff-baker-bridges-notes.md | Frequent Flier and Star Baker: raw bridge run (stdanim2f, 2026-12-11) | 2026-12-11 |
 | studio/std-ff-baker-keyframes-prep.md | Frequent Flier and Star Baker standard keyframes: prep record (2026-12-11) | 2026-12-11 |
@@ -1654,6 +1679,12 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-ff-clips.json | { | 2026-12-11 |
 | studio/std-ff-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-ff-sb-alpha-guard-ko2-cast.jpg | ���� JFIF      �� C 		 | 2026-12-11 |
+| studio/std-graceartist-clips.json | { | 2026-12-11 |
+| studio/std-graceartist-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/std-graceartist-prep.json | { | 2026-12-11 |
+| studio/std-graceperformer-clips.json | { | 2026-12-11 |
+| studio/std-graceperformer-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/std-graceperformer-prep.json | { | 2026-12-11 |
 | studio/std-gracesq-clips.json | { | 2026-12-11 |
 | studio/std-prompts/prompts.json | { | 2026-12-11 |
 | studio/std-rose-clips-review.md | Rose standard clips: first pass (stdanim2b, 2026-12-11) | 2026-12-11 |
