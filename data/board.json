@@ -37339,6 +37339,24 @@
    "changed": "2026-12-11"
   },
   {
+   "id": "t-lps-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch Deedee's Little Pinch Syringe Poke",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, open Little Pinch! Syringe Poke (Deedee, Registered Nut Basic), and press See it in a fight. You should see Deedee run to the monster, a white flash, her stand with the syringe and the line (mouth moving), a lunge at 2.8 s, a starburst and Pinched! at 3.05 s, her step back, a second flash and her run home by 4.0 s. Look at: the feet sliding about 50 px at the lunge, the brief eye closes, the burst size, the long pause in the line before Little pinch!. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-deedee-1",
+   "chat": {
+    "url": "none in context",
+    "opening": "created by c-deedeekf5"
+   }
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -37360,24 +37378,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-lps-watch",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "fyi": true,
-   "title": "Watch Deedee's Little Pinch Syringe Poke",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations, open Little Pinch! Syringe Poke (Deedee, Registered Nut Basic), and press See it in a fight. You should see Deedee run to the monster, a white flash, her stand with the syringe and the line (mouth moving), a lunge at 2.8 s, a starburst and Pinched! at 3.05 s, her step back, a second flash and her run home by 4.0 s. Look at: the feet sliding about 50 px at the lunge, the brief eye closes, the burst size, the long pause in the line before Little pinch!. Tap All good, or Something is wrong and say what you saw.",
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "thread": "anim-deedee-1",
-   "chat": {
-    "url": "none in context",
-    "opening": "created by c-deedeekf5"
-   }
   }
  ],
  "sessions": [
