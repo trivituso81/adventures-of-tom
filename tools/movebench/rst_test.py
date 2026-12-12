@@ -26,7 +26,7 @@ E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('R1 the assembly passes the move file schema', not E, E)
 St = {x.get('id') or x['do']: x for x in A['stage']['steps']}
 fl = [x for x in A['stage']['steps'] if x['do'] == 'fly'][0]; pp_ = [x for x in A['stage']['steps'] if x['do'] == 'pop' and x['asset'] == 'rose/rst_snake'][0]
-check('R6 the snake leaves the near hand tip at knee height (body.hand = %s) and flies low (arc %s px, at most 25)' % (spec['live']['body'].get('hand'), fl.get('arc')), fl['from'] == 'hand' and spec['live']['body']['hand'] == [38, 41] and 0 < fl['arc'] <= 25, fl)
+check('R6 the snake leaves the near hand tip at knee height (rosesize1: [38, 41] x99/83; body.hand = %s) and flies low (arc %s px, at most 25)' % (spec['live']['body'].get('hand'), fl.get('arc')), fl['from'] == 'hand' and spec['live']['body']['hand'] == [45.3, 48.9] and 0 < fl['arc'] <= 25, fl)
 check('R6 it lands on the grass in front of the monsters (foes_floor), never on a monster body (target or target_feet)', fl['to'] == 'foes_floor' and pp_['on'] == 'foes_floor', (fl['to'], pp_['on']))
 check('R6 it lies flat: turned 90 degrees, width squashed 0.55 to 0.65, held to the fade at 6.2 to 6.8 s', pp_.get('rot') == 90 and .55 <= pp_.get('flat', 0) <= .65 and abs(pp_['at'] + pp_['hold'] + pp_['fade'] - 6.8) <= .05 or abs(pp_['at'] + pp_['hold'] - 6.2) <= .05, pp_)
 sx = [x for x in A['stage']['steps'] if x['do'] == 'status']

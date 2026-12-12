@@ -9,7 +9,7 @@ Usage (repo root): python3 -I tools/clip-bake/bas2_bake.py <work dir>"""
 import sys, os, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bas_bake as B
-B.TAG = 'bas2kf4'
+B.TAG = 'rosesize1'
 ismag, put, keyed, cut_frame, bake, decode, biggest, load = B.ismag, B.put, B.keyed, B.cut_frame, B.bake, B.decode, B.biggest, B.load
 
 def iou(a, b):

@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'rose-lamby-lover'); CL = os.path.join(ROOT, 'art', 'raw', 'clips')
-TAG = 'rosekf30'; MAG = np.array([255, 0, 255])
+TAG = 'rosesize1'; MAG = np.array([255, 0, 255])
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 def decode(work, name):
@@ -38,7 +38,7 @@ def put(out, part, frames):
 def bake(out, part, cid, stand, what, fps=24):
     n = len(glob.glob(f'{out}/{part}/k*.png'))
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_clip.py'), f'{out}/{part}/k%04d.png', cid, 'rose', '--first', '0', '--last', str(n - 1), '--step', '1', '--fps', str(fps),
-                    '--kind', 'state', '--fig-rows', '90', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/flb_bake.py; Tom's keyframes, Bria cut-outs)"], check=True, cwd=ROOT)
+                    '--kind', 'state', '--fig-rows', '99', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/flb_bake.py; Tom's keyframes, Bria cut-outs)"], check=True, cwd=ROOT)
 
 if __name__ == '__main__':
     work = os.path.abspath(sys.argv[1]); os.makedirs(work, exist_ok=True); out = os.path.join(work, 'flb')

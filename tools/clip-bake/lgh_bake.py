@@ -19,7 +19,7 @@ from scipy import ndimage as nd
 from scipy.ndimage import gaussian_filter
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'rose-lamby-lover')
-TAG = 'lghmatte2'; MAG = np.array([255, 0, 255])
+TAG = 'rosesize1'; MAG = np.array([255, 0, 255])
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 BOX = {'A': (250, 525, 420, 645), 'C': (240, 545, 375, 620)}   # the mouth boxes in the 720 x 1280 picture (A: rows 543 to 633 differ; C: the ellipse of lgh_prep)
 
@@ -47,7 +47,7 @@ def put(out, part, frames):
 def bake(out, part, cid, stand, what, fps=24):
     n = len(glob.glob(f'{out}/{part}/k*.png'))
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_clip.py'), f'{out}/{part}/k%04d.png', cid, 'rose', '--first', '0', '--last', str(n - 1), '--step', '1', '--fps', str(fps),
-                    '--kind', 'state', '--fig-rows', '90', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/lgh_bake.py; Tom's keyframes, Bria matte)"], check=True, cwd=ROOT)
+                    '--kind', 'state', '--fig-rows', '99', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f"{TAG}: {what} (tools/clip-bake/lgh_bake.py; Tom's keyframes, Bria matte)"], check=True, cwd=ROOT)
 
 if __name__ == '__main__':
     fit = os.path.abspath(sys.argv[1]); work = os.path.abspath(sys.argv[2]); out = os.path.join(work, 'lgh'); os.makedirs(out, exist_ok=True)

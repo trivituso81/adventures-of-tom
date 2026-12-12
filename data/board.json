@@ -38640,7 +38640,7 @@
    "tag": "rosesize1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "next": "Claude rebakes every Rose move clip that is smaller than her idle (Lamby Lover and Prankster moves baked at 83 or 90 rows; idle is 99), scales the move files' anchors to match, records them and reports which counters and next-turn attacks still use old videos.",
+   "next": "Shipped as rosesize1: 12 Lamby Lover and Prankster moves rebaked at her idle size for $0. Tom watches them on t-rosesize-watch; the old videos he needs keyframes for are on t-rose-keyframes-needed.",
    "chat": {
     "url": "",
     "opening": "\"there are similar issues for the other vibes for Rose\""
@@ -38662,6 +38662,50 @@
     {
      "d": "2026-12-11",
      "t": "Tom (20:36): alos there are some counters or delayed attacks that are using old animations - tell me what they are so i can generate new key frames"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosesize1: scanned all 18 moves; 12 rebaked at 99 rows (6 were 90, 6 were 83), body points scaled in 5 move files, all 12 recorded at 951x648. Candy Crusher moves already current; its standard states are still the pink-hoodie set."
+    }
+   ],
+   "after": "t-rosesize-watch"
+  },
+  {
+   "id": "t-rosesize-watch",
+   "title": "Watch Rose's Lamby Lover and Prankster moves at full size",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "thread": "anim-rose-1",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, switch to Lamby Lover, then Prankster, and play each move. Rose should stay the same height as her idle in every move. Tap All good or Something is wrong.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made by rosesize1."
+    }
+   ]
+  },
+  {
+   "id": "t-rose-keyframes-needed",
+   "title": "Rose: animations still on old videos (keyframes needed)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "thread": "anim-rose-1",
+   "ask": "setup",
+   "fyi": true,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "next": "Make keyframes for: (1) Lamby Launch, the whole move (the throw and the next-turn tackle Give Lamby Back! are your early own videos in the pink hoodie); (2) Emergency Stuffy Swap, the Lamby Lover counter (Backup Lamby bonks a monster that breaks Rose's shield): it has no animation of its own and plays the generic answer; (3) Candy Crusher's standard states (hit, dodge, guard, guard idle, knocked out, run, victory, level up, give, cast) are still the pink hoodie. Then start a new chat with Claude to build them.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (20:36): alos there are some counters or delayed attacks that are using old animations - tell me what they are so i can generate new key frames. Listed by rosesize1."
     }
    ]
   },

@@ -1,14 +1,14 @@
 {
  "v": 1,
  "id": "move:backup_lamby_snuggle_tuck",
- "rev": 9,
+ "rev": 10,
  "live": {
   "body": {
    "clip": "rose_bst_b2",
    "motion": "give",
    "hand": [
-    12,
-    83
+    14.3,
+    99.0
    ]
   },
   "effects": [],
@@ -130,8 +130,8 @@
    "stage": {
     "anchors": {
      "release": [
-      11.9,
-      82.9
+      14.2,
+      98.9
      ]
     },
     "objects": {
@@ -308,6 +308,12 @@
    "at": "2026-12-11T20:30:00Z",
    "by": "claude",
    "what": "rosekf13 (Tom 12-11 11:14): Backup-Lamby Snuggle Tuck on Tom's keyframes: bridge 1 (the lamb from behind her back), A held with the mouth swap for the draft line (held, no voice, no say step) 0.6 to 2.1 s, bridge 2 (the lamb popped up, erased from picture 11, the game flies it from 2.33 s), B held, bridge 3 trimmed to 15 pictures back to standing; 5.0 s. Backup Lamby is the matted bst-prop-backuplambysit, the blanket the matted bst-prop-blanket; the lamb sits beside the ally's feet while Snuggle Tuck lasts."
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-12T04:45:00Z",
+   "by": "claude",
+   "what": "rosesize1: Tom 12-11 20:33: bst rebaked at her idle size (99 rows, was 83); hand and anchors release x99/83"
   }
  ]
 }
