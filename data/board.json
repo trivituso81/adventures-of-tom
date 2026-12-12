@@ -39036,7 +39036,7 @@
   },
   {
    "id": "c-rosesize2",
-   "title": "Family sized by the idle video from the first frame of a fight (Rose shrank at the start)",
+   "title": "Rose no longer shrinks a few seconds into a fight",
    "theme": "Battle System",
    "lane": "claude",
    "col": "prog",
