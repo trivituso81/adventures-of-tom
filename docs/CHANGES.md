@@ -1,3 +1,7 @@
+## bas2fix4 (2026-12-11): Backup Lamby lands at Rose
+
+Tom (12-11 19:51): the lamb skimmed the top of the screen and landed beside Deedee. Only two numbers changed: the flight peak is lower (dy -200 to -150, arc 40 to 25) and the +18 px right offset is gone (the drop and the tuck-out are at Rose's own X). Move rev 15. Zero spend. Frames: tools/shots/polish/backup_lamby_bait_and_switch/r30.
+
 ## bas2fix3 (2026-12-11): Backup Lamby's return flight stretched
 
 Tom (12-11 19:37): the lamb read as a 3-frame blink. Only the lamb changed: it sits to 4.5 s, flies over the gap between Tom and Deedee (4.5 to 5.25 s), drops behind Rose (5.25 to 5.75 s) and tucks out (to 6.0 s), all under the people. Rose's parts and timing are untouched. Move rev 14. Zero spend. Frames: tools/shots/polish/backup_lamby_bait_and_switch/r29.

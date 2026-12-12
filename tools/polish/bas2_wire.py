@@ -41,9 +41,9 @@ steps = [
   {'at': 2.0, 'do': 'punch', 'on': 'target', 'zoom': 1.12, 'in': 0.05, 'hold': 0.1, 'out': 0.2},
   {'at': 2.0, 'do': 'foe', 'react': 'knock', 'px': 18, 'for_hit': 1},
   {'at': 2.0, 'do': 'words', 'text': 'BOOOOO!', 'style': 'story', 'where': 'foes_front', 'dx': 0, 'dy': -26, 'size': 2, 'color': '#fff1cb', 'hold': 1.2},
-  {'at': 4.5, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'foes_floor', 'to': 'self', 'dx': 18, 'dy': -200, 'dur': 0.75, 'arc': 40, 'spin': 0.15, 'under': True},
-  {'at': 5.25, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'self', 'fdx': 18, 'fdy': -200, 'to': 'self', 'dx': 18, 'dy': -30, 'dur': 0.5, 'arc': 0, 'under': True},
-  {'at': 5.75, 'do': 'pop', 'asset': 'rose/backuplamby', 'on': 'self', 'dx': 18, 'dy': -30, 'hold': 0.25, 'fade': 0.2, 'under': True},
+  {'at': 4.5, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'foes_floor', 'to': 'self', 'dx': 0, 'dy': -150, 'dur': 0.75, 'arc': 25, 'spin': 0.15, 'under': True},
+  {'at': 5.25, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'self', 'fdx': 0, 'fdy': -150, 'to': 'self', 'dx': 0, 'dy': -30, 'dur': 0.5, 'arc': 0, 'under': True},
+  {'at': 5.75, 'do': 'pop', 'asset': 'rose/backuplamby', 'on': 'self', 'dx': 0, 'dy': -30, 'hold': 0.25, 'fade': 0.2, 'under': True},
 ]
 for k in range(6):   # the giggle: eight small hops of her own picture while she is hunched behind her hands, 3.6 to 4.8 s
     steps.append({'at': round(3.7 + 0.15 * k, 2), 'do': 'hop', 'on': 'self', 'px': 4, 'dur': 0.12})

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:backup_lamby_bait_and_switch",
- "rev": 14,
+ "rev": 15,
  "live": {
   "body": {
    "clip": "rose_bas_b3",
@@ -255,10 +255,10 @@
        "asset": "rose/backuplamby",
        "from": "foes_floor",
        "to": "self",
-       "dx": 18,
-       "dy": -200,
+       "dx": 0,
+       "dy": -150,
        "dur": 0.75,
-       "arc": 40,
+       "arc": 25,
        "spin": 0.15,
        "under": true
       },
@@ -267,10 +267,10 @@
        "do": "fly",
        "asset": "rose/backuplamby",
        "from": "self",
-       "fdx": 18,
-       "fdy": -200,
+       "fdx": 0,
+       "fdy": -150,
        "to": "self",
-       "dx": 18,
+       "dx": 0,
        "dy": -30,
        "dur": 0.5,
        "arc": 0,
@@ -281,7 +281,7 @@
        "do": "pop",
        "asset": "rose/backuplamby",
        "on": "self",
-       "dx": 18,
+       "dx": 0,
        "dy": -30,
        "hold": 0.25,
        "fade": 0.2,
@@ -616,6 +616,12 @@
   },
   {
    "rev": 14,
+   "at": "2026-12-11T22:00:00Z",
+   "by": "claude",
+   "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
+  },
+  {
+   "rev": 15,
    "at": "2026-12-11T22:00:00Z",
    "by": "claude",
    "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
