@@ -4929,6 +4929,38 @@
    "what": "bas turn 2 bridges bas6 C-D, bas7 D-E, bas8 E-stand, one pass each, 0.92 s (reqs 01a26802-10f5, 10f7, 110a), Tom GO 12-11 18:06",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 3
+  },
+  {
+   "at": "2026-12-12T02:16Z",
+   "move": "supersonic_raspberry",
+   "usd": 0.05,
+   "what": "Bria video matte, Bridge 1 whole (22 pictures, 0.917 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:16Z",
+   "move": "supersonic_raspberry",
+   "usd": 0.05,
+   "what": "Bria video matte, Bridge 2 whole (22 pictures, 0.917 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:16Z",
+   "move": "supersonic_raspberry",
+   "usd": 0.05,
+   "what": "Bria stills ssr-A, ssr-Aopen, ssr-B",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 3
+  },
+  {
+   "at": "2026-12-12T02:16Z",
+   "move": "supersonic_raspberry",
+   "usd": 0.09,
+   "what": "Bria video mattes redone with background_color Transparent (the first pair had the default black background, my omission): Bridge 1 and Bridge 2, 0.917 s each",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 2
   }
  ]
 }

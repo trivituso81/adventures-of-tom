@@ -1,86 +1,15 @@
 {
  "v": 1,
  "id": "move:supersonic_raspberry",
- "rev": 4,
+ "rev": 5,
  "live": {
-  "body": {
-   "clip": "rose_raspberry",
-   "motion": "cast",
-   "marks": {
-    "blow": {
-     "f": 0.44
-    }
-   }
-  },
   "timing": {
-   "contact": {
-    "mark": "blow"
-   },
-   "budget": 3.3,
-   "impactMs": 1450,
+   "budget": 5.0,
+   "impactMs": 1900,
    "hitStop": 4
   },
   "stage": {
-   "steps": [
-    {
-     "id": "blow",
-     "at": "blow",
-     "do": "fly",
-     "asset": "rose/ripple",
-     "from": "self_front",
-     "to": "target",
-     "dur": 0.4,
-     "blend": "add",
-     "hit": true
-    },
-    {
-     "at": "blow",
-     "do": "sfx",
-     "sfx": "whoosh"
-    },
-    {
-     "at": {
-      "step": "blow",
-      "plus": 0.4
-     },
-     "do": "words",
-     "text": "PBBBBBT!",
-     "where": "over:target",
-     "size": 3,
-     "color": "#ffb3d9",
-     "hold": 1
-    },
-    {
-     "at": {
-      "step": "blow",
-      "plus": 0.4
-     },
-     "do": "shake",
-     "amp": 4,
-     "dur": 0.3
-    },
-    {
-     "at": {
-      "step": "blow",
-      "plus": 0.4
-     },
-     "do": "foe",
-     "react": "knock",
-     "px": 14
-    }
-   ],
-   "objects": {
-    "rose/ripple": {
-     "name": "Ripple",
-     "kind": "prop",
-     "bg": "black",
-     "size": {
-      "h": 0.4
-     },
-     "entry": "stage-rose-ripple",
-     "prompt": "tools/art-library/prompts/stage-rose-ripple-v1.txt"
-    }
-   }
+   "steps": []
   },
   "effects": [],
   "assembly": {
@@ -88,132 +17,264 @@
    "budget": 5.0,
    "parts": [
     {
-     "id": "blow",
-     "clip": "rose_prank_raspberry",
-     "budget": 3.0,
+     "id": "in",
+     "clip": "rose_ssr_in",
+     "budget": 0.5,
      "at": "home",
+     "pad": 0,
+     "speed": 1.834,
+     "first": "hero",
+     "action": "Standing to A: both hands lift to her ears, thumbs at the ears, fingers spread wide (bridge ssr1, all 22 pictures)."
+    },
+    {
+     "id": "talk",
+     "clip": "rose_ssr_helda",
+     "budget": 1.1,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Nyah nyah!",
+      "sec": 0.8,
+      "hold": 1.1,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.2,
+        0.45
+       ],
+       [
+        0.55,
+        0.75
+       ],
+       [
+        0.85,
+        1.0
+       ]
+      ]
+     },
+     "action": "A held, thumbs at the ears: \"Nyah nyah!\" from 0.7 s for 0.8 s on the ssr-A / ssr-Aopen mouth swap, ending closed. The line is not baked yet."
+    },
+    {
+     "id": "lean",
+     "clip": "rose_ssr_lean",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
      "marks": {
-      "say": {
-       "f": 0.2
+      "start": {
+       "f": 0
       },
       "blow": {
-       "f": 0.37
+       "f": 1
       }
      },
-     "speed": 0.85
+     "action": "A to B: she leans in, cheeks puffed, tongue out (bridge ssr2, all 22 pictures)."
+    },
+    {
+     "id": "heldb",
+     "clip": "rose_ssr_heldb",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.8571,
+     "action": "B held, blowing the raspberry. Blast 1 at its start."
+    },
+    {
+     "id": "back",
+     "clip": "rose_ssr_lean",
+     "budget": 0.2998,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0587,
+     "reuse": "lean",
+     "reverse": true,
+     "action": "B to A: bridge ssr2 played backward."
+    },
+    {
+     "id": "lean2",
+     "clip": "rose_ssr_lean",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
+     "reuse": "lean",
+     "action": "A to B again: bridge ssr2 forward."
+    },
+    {
+     "id": "heldb2",
+     "clip": "rose_ssr_heldb",
+     "budget": 0.8,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.5,
+     "reuse": "heldb",
+     "action": "B held, a longer raspberry. Blast 2 at its start."
+    },
+    {
+     "id": "back2",
+     "clip": "rose_ssr_lean",
+     "budget": 0.2998,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0587,
+     "reuse": "lean",
+     "reverse": true,
+     "action": "B to A: bridge ssr2 played backward."
+    },
+    {
+     "id": "holda",
+     "clip": "rose_ssr_helda",
+     "budget": 0.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.83,
+     "action": "A held (mouth closed)."
+    },
+    {
+     "id": "out",
+     "clip": "rose_ssr_in",
+     "budget": 0.5998,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.5288,
+     "reuse": "in",
+     "reverse": true,
+     "action": "A to standing: bridge ssr1 played backward."
     }
    ],
    "timing": {
     "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
     "hits": [
      {
-      "step": "rings",
-      "plus": 0.4
+      "step": "blast1",
+      "plus": 0
      }
     ]
    },
    "stage": {
+    "anchors": {},
+    "objects": {},
     "steps": [
      {
-      "at": "blow.say",
+      "at": 0.7,
       "do": "say",
-      "kind": "raspberry_blow"
+      "kind": "ssr_tease"
      },
      {
-      "id": "rings",
-      "at": "blow.blow",
-      "do": "fly",
-      "asset": "rose/ripple",
-      "from": "self_front",
-      "to": "target",
-      "dur": 0.4,
-      "blend": "add",
-      "hit": true
+      "at": 0.7,
+      "do": "sway",
+      "kind": "bob",
+      "dur": 0.8,
+      "amp": 0.8,
+      "hz": 3,
+      "in": 0.1,
+      "out": 0.1
      },
      {
-      "at": "blow.blow",
+      "at": 1.65,
       "do": "sfx",
       "sfx": "whoosh"
      },
      {
-      "at": {
-       "step": "rings",
-       "plus": 0.4
-      },
+      "id": "blast1",
+      "at": 1.9,
+      "do": "say",
+      "kind": "raspberry_blow"
+     },
+     {
+      "at": 1.9,
+      "do": "impact",
+      "frames": 1,
+      "style": "white"
+     },
+     {
+      "at": 1.9,
       "do": "freeze",
       "ms": 70,
       "for_hit": 1
      },
      {
-      "at": {
-       "step": "rings",
-       "plus": 0.4
-      },
+      "at": 1.9,
       "do": "words",
       "text": "PBBBBBT!",
       "where": "over:target",
+      "style": "story",
       "size": 3,
       "color": "#ffb3d9",
-      "hold": 1
+      "hold": 0.9
      },
      {
-      "at": {
-       "step": "rings",
-       "plus": 0.4
-      },
+      "at": 1.9,
       "do": "shake",
-      "amp": 4,
-      "dur": 0.3
+      "amp": 5,
+      "dur": 0.5,
+      "curve": "jolt"
      },
      {
-      "at": {
-       "step": "rings",
-       "plus": 0.4
-      },
+      "at": 1.9,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "target",
+      "in": 0.05,
+      "hold": 0.15,
+      "out": 0.3
+     },
+     {
+      "at": 1.9,
       "do": "foe",
       "react": "knock",
       "px": 14,
       "for_hit": 1
+     },
+     {
+      "at": 2.95,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 3.2,
+      "do": "say",
+      "kind": "raspberry_blow"
+     },
+     {
+      "at": 3.2,
+      "do": "words",
+      "text": "PBBBBBT!",
+      "where": "over:target",
+      "style": "story",
+      "size": 4,
+      "color": "#ffb3d9",
+      "hold": 0.9,
+      "dy": -20
+     },
+     {
+      "at": 3.2,
+      "do": "shake",
+      "amp": 7,
+      "dur": 0.6,
+      "curve": "jolt"
+     },
+     {
+      "at": 3.2,
+      "do": "punch",
+      "zoom": 1.2,
+      "on": "target",
+      "in": 0.05,
+      "hold": 0.2,
+      "out": 0.35
+     },
+     {
+      "at": 3.2,
+      "do": "foe",
+      "react": "knock",
+      "px": 22
      }
-    ],
-    "objects": {
-     "rose/ripple": {
-      "name": "Ripple",
-      "kind": "prop",
-      "bg": "black",
-      "size": {
-       "h": 0.4
-      },
-      "entry": "stage-rose-ripple",
-      "prompt": "tools/art-library/prompts/stage-rose-ripple-v1.txt"
-     }
-    },
-    "setpiece": {
-     "dur": 4.35,
-     "steps": [
-      {
-       "at": "blow.blow",
-       "do": "rings",
-       "on": "self_front",
-       "n": 3,
-       "dur": 1.0,
-       "px": 170,
-       "color": "#ffb3d9"
-      },
-      {
-       "at": {
-        "step": "rings",
-        "plus": 0.45
-       },
-       "do": "rings",
-       "on": "target",
-       "n": 3,
-       "dur": 1.0,
-       "px": 120,
-       "color": "#fff0a8"
-      }
-     ]
-    }
+    ]
    }
   }
  },
@@ -243,6 +304,12 @@
    "at": "2026-12-01T21:00:00Z",
    "by": "claude",
    "what": "prankster2a: the move as parts: Tom's raspberry video played from where she stands, three rings drawn by the game (stand-in picture until the real rings arrive), PBBBBBT!, shake, knock-back."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T21:00:00Z",
+   "by": "claude",
+   "what": "rosekf25: Supersonic Raspberry (Skill 1, 5.0 s) on Tom's keyframe bridges ssr1 and ssr2 and the stills ssr-A, ssr-Aopen, ssr-B. Ten parts: in 0.0 to 0.5, the tease 0.5 to 1.6 (Nyah nyah!, mouth swap), the lean 1.6 to 1.9, blast 1 at 1.9 (the hit), back 2.6 to 2.9, the lean again 2.9 to 3.2, blast 2 at 3.2, back 4.0 to 4.3, A 4.3 to 4.4, bridge 1 backward 4.4 to 5.0. E12 (Tom 12-11 17:52): the ripple rings, the code-drawn rings of the set piece and the rose/ripple prop are gone; both blasts are PBBBBBT story lettering, a decaying shake, a camera punch, a knock-back, the existing raspberry and whoosh sounds. Replaces the old two-clip build. The line Nyah nyah! is not baked."
   }
  ]
 }

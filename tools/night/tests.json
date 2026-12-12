@@ -698,6 +698,12 @@
       "minutes": 1
     },
     {
+      "id": "movebench_ssr_test",
+      "cmd": "python3 -I tools/movebench/ssr_test.py",
+      "group": "g7",
+      "minutes": 1
+    },
+    {
       "id": "movebench_revcache_test",
       "cmd": "python3 -I tools/movebench/revcache_test.py",
       "group": "g7",

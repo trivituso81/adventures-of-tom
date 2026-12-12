@@ -1,3 +1,7 @@
+## rosekf25 (2026-12-11): Rose's Supersonic Raspberry matted, baked and wired, 5.0 s, no rings, $0.2373 of matte, waiting on Tom's watch
+
+Card c-rosekf25. Tom's GO (17:52): both bridges passed, Bria v3 matte approved, E12 call (no rings, no new prop). Matted both bridges and the three stills, baked four clips (rose_ssr_in, rose_ssr_lean, rose_ssr_helda, rose_ssr_heldb) and wired data/moves/move-supersonic-raspberry.json rev 5 (tools/polish/ssr_wire.py, ten parts, 5.0 s): the tease with the new line "Nyah nyah!", blast 1 at 1.9 s (the hit) and a bigger cosmetic blast 2 at 3.2 s, each with PBBBBBT lettering, a decaying shake, a camera punch and a knock-back; the old rings, set piece, rose/ripple prop, two old clips and two Wan jobs are purged. My miss: the first two video mattes came back black because I left out background_color Transparent; resent once ($0.0917 more), under Tom's $0.26. Recorded at 951x648 (claude/studio/ssr-fight-big-951x648.mp4, ssr-fight-trio-951x648.mp4). Notes: claude/studio/ssr-bake-notes.md. Test: python3 -I tools/movebench/ssr_test.py. Nothing else spent.
+
 ## stdanimdeedeecookd (2026-12-11): Deedee clips: Home Cook ko1 and cast re-run, Neat Freak and School Nurse first pass, Bria held
 
 ## bas2kf2 (2026-12-11): Rose's Backup-Lamby Bait & Switch turn 2: three raw bridges made once each, $0.2208, no Bria
