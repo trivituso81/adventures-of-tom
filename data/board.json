@@ -40268,7 +40268,7 @@
    "id": "c-guardfix1",
    "tag": "guardfix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -40302,9 +40302,14 @@
     {
      "d": "2026-12-12",
      "t": "Shipped as guardfix1: 256 of 256 studio checks. One call beside the prompt: runstop is on the $0.00 line in the dispatcher, the brief and prompts.json, as Tom's routing wording of 12-12 00:35 has it (a batch that asks to buy one is refused). If the first new guard clip still covers the mouth it is not re-rolled; the next smallest change is a grd keyframe with the X at chest height, Tom's call."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as guardfix1: the guard bridge prompt is rewritten to Tom's geometry so the forearms fold in low and stay off the mouth; the QA gate's numbers are not touched; runstop is on the $0.00 line in the dispatcher. $0.00, no fal call"
     }
    ],
-   "after": "nothing for Tom: c-tnbkf1"
+   "after": "nothing for Tom: c-tnbkf1",
+   "done": "2026-12-12"
   },
   {
    "id": "t-tier0-watch",
@@ -44409,8 +44414,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "d16828538f0a0b25d87e8e9fc996a579758699b7",
- "synced_at": "2026-12-12T08:43:32+00:00",
+ "synced": "3a8f7f60c0d1d2c08e039b5375c85ca89c421cb4",
+ "synced_at": "2026-12-12T08:46:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
