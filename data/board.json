@@ -22659,6 +22659,10 @@
     {
      "d": "2026-12-11",
      "t": "dmb: all four bridges passed raw QA (Tom 19:00). Trims locked (2a 1 to 12, 2b 1 to 11). Bria v3 quote written, $0 spent, waits for t-dmb-matte-go (deedeekf1e)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as deedeekf1e: Deedee dmb Bria matte quote, trims and bake and wiring plan written, $0 spent"
     }
    ],
    "chat": {
@@ -40976,8 +40980,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "b195530541806ecba22f850c97b75c4ec6cbda02",
- "synced_at": "2026-12-12T02:59:50+00:00",
+ "synced": "7ed290bc16afc3859fa9602827b6ffee07c642db",
+ "synced_at": "2026-12-12T03:02:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
