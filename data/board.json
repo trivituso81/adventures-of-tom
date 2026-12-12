@@ -35134,13 +35134,13 @@
    "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "after": "t-wct-bridges-qa",
+   "after": "t-wct-retry-go",
    "blocks": [],
    "chat": {
     "url": "wct GO, 2026-12-11",
     "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
    },
-   "next": "Bridges 2, 3, 4 made (one pass, $0.2208); bridges 1 and 5 refused by fal content filter, not retried. Waits on Tom: t-wct-bridges-qa. No Bria.",
+   "next": "Bridges 2, 3, 4 PASSED and locked. Bridges 1 and 5 retry quoted $0.1472 (filter-safe prompts), not run. Waits on Tom: t-wct-retry-go. No Bria.",
    "prompt": {
     "what": "Run Rose's Mega Whoopee-Cushion Trap (wct) five H3 Max bridges once each and stop for Tom's look at the raw clips.",
     "before": [
@@ -35186,6 +35186,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf24c: Rose's Mega Whoopee-Cushion Trap: one pass of five bridges, 3 delivered, 2 refused by fal, no Bria"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf24d: Tom passed bridges 2, 3, 4. Repo check: the Silly anchor passed H3 Max on rst, snb, ssr, njb; cause of the 1 and 5 refusal unconfirmed. Retry plan for 1 and 5 with Tom's two prompts quoted $0.1472, nothing spent."
     }
    ]
   },
@@ -35807,7 +35811,7 @@
   {
    "id": "t-wct-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-3",
@@ -35830,8 +35834,16 @@
     {
      "d": "2026-12-11",
      "t": "Created by rosekf24c."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat: pass 2, 3, 4 (Tom 12-11 18:15)"
     }
-   ]
+   ],
+   "fyi": true,
+   "answer": "Pass 2, 3, 4; plan a changed try for 1 and 5 (Recommended)",
+   "note": "Tom 18:15: bridges 2, 3, 4 pass visual QA; plan a filter-safe retry for 1 and 5 with his two prompts, wait for GO.",
+   "done": "2026-12-11"
   },
   {
    "id": "t-bas2-bridges-qa",
@@ -36268,6 +36280,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-wct-retry-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-3",
+   "title": "wct bridges 1 and 5 retry: spend $0.1472?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf25"
+   ],
+   "next": "Bridges 2, 3, 4 are locked as passed. Retry of bridges 1 and 5 only, on your two filter-safe prompts, fal minimax/h3-max/image-to-video 768P, seed 1, prompt expansion off, locked first and last pictures, one pass each: $0.0736 each, $0.1472 total, $0.00 Bria. Repo check: the Silly anchor passed H3 Max on rst, snb, ssr and njb (so it has not been refused before) and those prompts used the word waist; the cause of the refusal is not confirmed. If either is refused again I stop and spend nothing more. Two risks: bridge 1 must make the toy appear in her hands, and bridge 5 says from her sides while wct-D has hands on hips. Nothing is spent until you answer. This unblocks c-rosekf25.",
+   "choices": [
+    "GO: spend up to $0.15 on the two retries (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs bridges 1 and 5 once each, shows you the raw clips and stops for your QA; no Bria.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by rosekf24d."
+    }
+   ]
   }
  ],
  "sessions": [

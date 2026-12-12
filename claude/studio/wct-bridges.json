@@ -9,7 +9,7 @@
  "banner_s": 1.5,
  "length_note": "10.0 s after the kept 1.5 s banner (Tom 12-11); the old build runs 6.8 s",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "12-11 18:10 one pass run: bridges 2, 3, 4 delivered; bridges 1 and 5 refused by fal content filter, not retried, no Bria. Waits on t-wct-bridges-qa.",
+ "status": "12-11 18:20 retry of bridges 1 and 5 QUOTED $0.1472, NOT RUN. Bridges 2, 3, 4 PASSED and locked. Waits on t-wct-retry-go.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -161,7 +161,7 @@
  "bridges": [
   {
    "name": "wct1-stand-A",
-   "paid": true,
+   "paid": false,
    "window_s": [
     0.0,
     0.6
@@ -169,21 +169,30 @@
    "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
    "last": "art/raw/keyframes/rose-prankster/wct-A.png",
    "scheduled_action": "Stand, cushion out from behind her back, crouch at knee height",
-   "out": "art/raw/clips/wct1-stand-A-t1.mp4",
-   "prompt": "Both hands reach behind her waist, grip the flat pink rubber whoopee cushion, and draw it smoothly around her waist and down to knee height in front of her as she bends her knees into a deep low crouch while keeping her feet planted on the same spot.",
+   "out": "art/raw/clips/wct1-stand-A-t2.mp4",
+   "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character bends her knees into a squat while bringing a flat pink novelty toy forward to knee height with both hands, keeping her shoes planted on the same spot.",
    "input": {
     "duration": 0.92,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "prompt": "Both hands reach behind her waist, grip the flat pink rubber whoopee cushion, and draw it smoothly around her waist and down to knee height in front of her as she bends her knees into a deep low crouch while keeping her feet planted on the same spot.",
+    "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character bends her knees into a squat while bringing a flat pink novelty toy forward to knee height with both hands, keeping her shoes planted on the same spot.",
     "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-A.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once",
    "prompt_note": "Tightened by Tom 12-11 18:00 (replaces the first draft); aimed at the bas bridge 1 falling-object and starburst artifact",
-   "result": "REFUSED by fal content filter (content_policy_violation on prompt, image_url, end_image_url), no video; not retried per Tom"
+   "result": null,
+   "tries": [
+    {
+     "try": 1,
+     "prompt": "Both hands reach behind her waist, grip the flat pink rubber whoopee cushion, and draw it smoothly around her waist and down to knee height in front of her as she bends her knees into a deep low crouch while keeping her feet planted on the same spot.",
+     "result": "REFUSED by fal content filter (content_policy_violation on prompt, image_url, end_image_url), no video; not retried per Tom"
+    }
+   ],
+   "try": 2,
+   "status": "QUOTED retry t2 (filter-safe prompt by Tom 12-11 18:15), NOT RUN, waits on t-wct-retry-go"
   },
   {
    "name": "wct2-A-B",
@@ -208,7 +217,8 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-B.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
-   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s"
+   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s",
+   "locked": "PASSED Tom visual QA 12-11 18:15 (t1 kept, zero retries)"
   },
   {
    "name": "wct3-B-C",
@@ -233,7 +243,8 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-C.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
-   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s"
+   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s",
+   "locked": "PASSED Tom visual QA 12-11 18:15 (t1 kept, zero retries)"
   },
   {
    "name": "wct4-C-D",
@@ -258,11 +269,12 @@
     "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-D.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
-   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s"
+   "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s",
+   "locked": "PASSED Tom visual QA 12-11 18:15 (t1 kept, zero retries)"
   },
   {
    "name": "wct5-D-stand",
-   "paid": true,
+   "paid": false,
    "window_s": [
     9.4,
     10.0
@@ -270,20 +282,29 @@
    "first": "art/raw/keyframes/rose-prankster/wct-D.png",
    "last": "art/raw/stage/studio-rose-silly-idle-grey.png",
    "scheduled_action": "Hands off hips and together at the waist, settle onto both feet",
-   "out": "art/raw/clips/wct5-D-stand-t1.mp4",
-   "prompt": "Her hands lift off her hips and clasp together in front of her waist as she settles evenly onto both feet.",
+   "out": "art/raw/clips/wct5-D-stand-t2.mp4",
+   "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character moves both hands smoothly from her sides to clasp neatly together in front of her shirt as she settles evenly onto both shoes.",
    "input": {
     "duration": 0.92,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "prompt": "Her hands lift off her hips and clasp together in front of her waist as she settles evenly onto both feet.",
+    "prompt": "2D cartoon storybook game sprite animation on a flat solid grey background. The cartoon character moves both hands smoothly from her sides to clasp neatly together in front of her shirt as she settles evenly onto both shoes.",
     "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-D.png>",
     "end_image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>"
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once",
-   "result": "REFUSED by fal content filter (content_policy_violation on prompt, image_url, end_image_url), no video; not retried per Tom"
+   "result": null,
+   "tries": [
+    {
+     "try": 1,
+     "prompt": "Her hands lift off her hips and clasp together in front of her waist as she settles evenly onto both feet.",
+     "result": "REFUSED by fal content filter (content_policy_violation on prompt, image_url, end_image_url), no video; not retried per Tom"
+    }
+   ],
+   "try": 2,
+   "status": "QUOTED retry t2 (filter-safe prompt by Tom 12-11 18:15), NOT RUN, waits on t-wct-retry-go"
   }
  ],
  "wiring_locks": {
@@ -291,5 +312,25 @@
   "spoken_line": "wire kept line whoopee_sit (Everybody sit down!) to wct-A / wct-Aopen.png; keep wct-Dopen.png staged; Excuse YOU! stays unwired unless Tom approves",
   "rings_step_2.4s": "drop completely at wiring (E12, zero drawn sound rings)",
   "bridge2_release_erase_1.9s": "add a pink-rubber colour mask rule to erase_thing in tools/clip-bake/bake_clip.py at the bake step, after raw QA passes"
+ },
+ "retry_quote": {
+  "bridges": [
+   "wct1-stand-A",
+   "wct5-D-stand"
+  ],
+  "each_usd": 0.0736,
+  "total_usd": 0.1472,
+  "bria_usd": 0.0,
+  "settings": "minimax/h3-max/image-to-video, 768P, seed 1, prompt_expansion_mode disabled, locked first and last frames, duration 0.92, enable_safety_checker true, 1 pass each, no retry",
+  "stop_rule": "If either bridge is refused again, stop: no third try, no change of anchor or settings without Tom.",
+  "diagnosis": {
+   "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png, 720x1280 RGB PNG, sha1 28d9ff0aa470c2fc960dff400f92534728ddba90, unchanged on main; it has PASSED H3 Max on rst (rst1, rst4), snb1, ssr1 and njb1, so it has not been refused before.",
+   "prior_passing_prompts_with_anchor": "rst1, snb1, ssr1 say \"hands together in front of her waist\" and passed; so \"waist\" alone is not shown to be a trigger.",
+   "difference": "Those prompts open with a full character description (girl, hair, SILLY t-shirt); wct 1 and 5 used bare \"she\" and nothing else; bridges 2, 3, 4 (no anchor) also used bare \"she\" and passed. Cause not confirmed; fal reports the same code on the prompt and both pictures.",
+   "risks": [
+    "B1: the toy is not in the standing picture, so it must appear in her hands; may invent an object.",
+    "B5: wct-D has hands on hips, the prompt says \"from her sides\"."
+   ]
+  }
  }
 }
