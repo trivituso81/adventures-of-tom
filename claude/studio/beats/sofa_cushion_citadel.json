@@ -1,0 +1,142 @@
+{
+ "move": "sofa_cushion_citadel",
+ "name": "Fort Lamby",
+ "who": "rose",
+ "slot": "s4",
+ "seconds": 7.0,
+ "note": "Written by rosekf30 (card c-rosekf30) from Tom's locked timeline of 12-11 18:06 and 18:25 and his keyframe stills flb-A, flb-Aopen and flb-B. Rose stays home for the whole move; the game draws the cushion wall, the lamb pillows, the glows and the tags (cozyrosie3, unchanged).",
+ "idea": "Rose calls for a pillow fort and sits with Lamby while lamb pillows rain on her friends and the cushion wall rises and shields them.",
+ "beat": {
+  "kind": "joke",
+  "what": "A six year old announces a pillow fort, sits down to wait for it, and the fort builds itself around her friends and shields them all",
+  "setup_at": 0.5,
+  "payoff_at": 4.5,
+  "room": 0.8
+ },
+ "line": {
+  "text": "Let's build a pillow fort, Lambys!",
+  "whose": "tom",
+  "at": 0.5,
+  "seconds": 2.51,
+  "pose": "A: standing, Lamby hugged against her chest by the near hand, the far hand held out at chest height with the palm open and facing up",
+  "mouth": "mouth swaps between the flb-A and flb-Aopen pictures following the baked line, ending closed",
+  "late_why": "The first half second is the move's own opening: Lamby comes round from behind her back to her chest (bridge flb1), so the call starts as she finishes."
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.5,
+   "name": "Lamby comes round",
+   "sees": "Rose stands with Lamby behind her back; Lamby comes round to her chest and her far hand comes out palm up.",
+   "face": "calm, a small smile, eyes open",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 0.5,
+   "to": 3.1,
+   "name": "Let's build a pillow fort",
+   "sees": "She calls the line to her Lambys with the far hand out; at 2.1 s the family glows warm gold and at 2.7 s lamb pillows begin to rain down on her friends.",
+   "face": "bright and proud, mouth swapping with the call, ending closed",
+   "body": "hold"
+  },
+  {
+   "n": 3,
+   "at": 3.1,
+   "to": 3.6,
+   "name": "She sits",
+   "sees": "Her knees bend and she lowers straight down to sit cross-legged, Lamby hugged, the far hand settling on her knee.",
+   "face": "content, eyes open",
+   "body": "clip"
+  },
+  {
+   "n": 4,
+   "at": 3.6,
+   "to": 4.5,
+   "name": "She waits",
+   "sees": "She sits holding Lamby while the lamb pillows keep raining down on her friends.",
+   "face": "content, a closed smile",
+   "body": "hold"
+  },
+  {
+   "n": 5,
+   "at": 4.5,
+   "to": 5.4,
+   "name": "The fort rises",
+   "sees": "The cushion wall rises behind her friends with a thud and a small shake, and the +25% MAX HP SHIELD tag shows.",
+   "face": "content, a closed smile",
+   "body": "hold"
+  },
+  {
+   "n": 6,
+   "at": 5.4,
+   "to": 5.9,
+   "name": "She stands",
+   "sees": "She rises straight back up with the far hand out; the family glows blue at 5.2 s and FORT! shows at 5.5 s.",
+   "face": "pleased, eyes open",
+   "body": "clip"
+  },
+  {
+   "n": 7,
+   "at": 5.9,
+   "to": 6.4,
+   "name": "Ta da",
+   "sees": "She holds the standing pose with Lamby hugged and the far hand out, the dim lifting at 5.7 s.",
+   "face": "proud smile, mouth closed",
+   "body": "hold"
+  },
+  {
+   "n": 8,
+   "at": 6.4,
+   "to": 7.0,
+   "name": "Lamby goes behind",
+   "sees": "Lamby goes back behind her back and her hand comes down; the lookout pillow stays hovering over the fort.",
+   "face": "calm, a small smile",
+   "body": "clip"
+  }
+ ],
+ "things": [
+  {
+   "name": "cushion wall",
+   "made": "have",
+   "h": 0.5,
+   "layer": "back",
+   "from": 4.5,
+   "to": 7.0,
+   "where": "behind the family on the ground line, rising from behind them at 4.5 s and staying while the fort lasts",
+   "enters": "rises from behind the family at 4.5 s",
+   "leaves": "crosses off the screen to the right when the fort ends"
+  },
+  {
+   "name": "lamb pillow",
+   "made": "have",
+   "h": 0.22,
+   "layer": "front",
+   "from": 2.7,
+   "to": 7.0,
+   "where": "raining down on each ally from 2.7 s, then one lookout pillow hovering over the fort",
+   "enters": "falls from the top of the screen from 2.7 s",
+   "leaves": "the lookout pillow stays with the fort"
+  }
+ ],
+ "polish": [
+  {
+   "at": 4.5,
+   "do": "shake",
+   "why": "a small jolt as the cushion wall thuds into place"
+  },
+  {
+   "at": 0.0,
+   "do": "dim",
+   "why": "the fight dims for the call and lifts again at 5.7 s so the fort is the focus"
+  }
+ ],
+ "paid": [
+  {
+   "what": "the two bridge videos, the Bria video mattes and the three Bria still cut-outs, all made and logged in claude/studio/fal-spend.json",
+   "est": 0.35
+  }
+ ],
+ "status": "draft"
+}

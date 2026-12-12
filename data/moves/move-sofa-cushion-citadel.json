@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sofa_cushion_citadel",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_citadel",
@@ -84,21 +84,83 @@
    }
   ],
   "assembly": {
-   "assembling": true,
+   "assembling": false,
    "budget": 7.0,
    "parts": [
     {
-     "id": "call",
-     "clip": "rose_lamby_fort",
-     "budget": 2.4,
+     "id": "in",
+     "clip": "rose_flb_in",
+     "budget": 0.5,
      "at": "home",
-     "start": 0.4,
-     "speed": 1.25,
-     "marks": {
-      "raise": {
-       "f": 0.52
-      }
-     }
+     "pad": 0,
+     "speed": 1.584,
+     "first": "hero",
+     "action": "Standing to A: Lamby comes round from behind her back to her chest, hugged in the near arm, and the far hand is held out at chest height, palm up (bridge flb1, pictures 1 to 19)."
+    },
+    {
+     "id": "talk",
+     "clip": "rose_flb_helda",
+     "budget": 2.6,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Let's build a pillow fort, Lambys!",
+      "sec": 2.51,
+      "hold": 2.6,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true
+     },
+     "action": "A held, Lamby hugged, far hand out palm up: the line from 0.5 s for its whole 2.51 s on the flb-A and flb-Aopen mouth swap, ending closed, held to 3.1 s."
+    },
+    {
+     "id": "sit",
+     "clip": "rose_flb_sit",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.334,
+     "action": "A to B: her knees bend and she lowers straight down to sit cross-legged, Lamby hugged in the near arm, the far hand lowering onto her knee (bridge flb2 retry, pictures 1 to 16)."
+    },
+    {
+     "id": "heldb",
+     "clip": "rose_flb_heldb",
+     "budget": 1.8,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1111,
+     "action": "B held: seated cross-legged, Lamby hugged against her chest, far hand on her knee, a closed smile."
+    },
+    {
+     "id": "back",
+     "clip": "rose_flb_sit",
+     "reuse": "sit",
+     "reverse": true,
+     "budget": 0.4998,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.3345,
+     "action": "B to A: bridge 2 played backward, she rises straight up from sitting, far hand out again."
+    },
+    {
+     "id": "holda",
+     "clip": "rose_flb_holda",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 4.0,
+     "action": "A held, Lamby hugged, far hand out palm up, mouth closed."
+    },
+    {
+     "id": "out",
+     "clip": "rose_flb_in",
+     "reuse": "in",
+     "reverse": true,
+     "budget": 0.5998,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.3204,
+     "action": "A to standing: bridge 1 played backward, Lamby goes behind her back and her hand comes down."
     }
    ],
    "timing": {
@@ -118,10 +180,7 @@
       "sfx": "charge"
      },
      {
-      "at": {
-       "mark": "call.raise",
-       "plus": -0.9
-      },
+      "at": 0.5,
       "do": "say",
       "kind": "lamby_fort"
      },
@@ -294,6 +353,12 @@
    "at": "2026-12-01T19:50:00-08:00",
    "by": "claude",
    "what": "cozyrosie3: assembly from Tom's own fal clip (Rose raises both lambs): hush, call, glow, pillow rain on the family, wall and lookout pillows, shield glow, FORT! tag"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T18:50:00-08:00",
+   "by": "claude",
+   "what": "rosekf30: Fort Lamby (Skill 4, 7.0 s) on Tom's keyframe bridges flb1 (19 pictures) and the flb2 retry (16) and the stills flb-A, flb-Aopen, flb-B, on Tom's locked timeline: bridge 1 0.0 to 0.5, the line from 0.5 s for its whole 2.51 s with the mouth following the baked line, A held to 3.1, bridge 2 3.1 to 3.6, B held 3.6 to 5.4, bridge 2 backward 5.4 to 5.9, A held 5.9 to 6.4, bridge 1 backward 6.4 to 7.0. Replaces the one part on Tom's own clip rose_lamby_fort. The cozyrosie3 stage steps, wall and lookout pillow, effect and setpiece are unchanged; only the say step moved to 0.5 s."
   }
  ]
 }

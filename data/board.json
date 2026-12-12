@@ -36068,8 +36068,8 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Matting the trimmed B1 and B2 retry and the 3 stills once each (cap $0.16), then baking and wiring Fort Lamby on Tom's locked timeline.",
+   "after": "t-flb-watch",
+   "next": "Shipped: Fort Lamby baked and wired on Tom's locked 7.0 s timeline, recorded at 951 x 648; waits on Tom's watch (t-flb-watch).",
    "chat": {
     "url": "none in context",
     "opening": "created by c-rosekf29"
@@ -36091,6 +36091,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (18:25) GO on t-flb-matte-go, up to $0.16."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Matted once each on Tom's GO ($0.1269), baked five clips, wired Fort Lamby on his locked timeline, tests and full smoke run, recorded at 951 x 648. Flags for his eye are on t-flb-watch."
     }
    ]
   },
@@ -36572,6 +36576,24 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-flb-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch Rose's Fort Lamby (Skill 4)",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, open Fort Lamby (Rose, Lamby Lover Skill 4), and press See it in a fight. You should see Rose stand, Lamby come round to her chest, the line at 0.5 s with her mouth moving, her sit down at 3.1 s, the cushion wall rising at 4.5 s, her stand up, and Lamby going behind her by 7.0 s. Look at: her eyes closing during the sit, the steppy sit, the feet dipping below the ground line while she sits, and the join into the held sitting picture. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-rose-2",
+   "chat": {
+    "url": "none in context",
+    "opening": "created by c-rosekf30"
+   }
   }
  ],
  "sessions": [

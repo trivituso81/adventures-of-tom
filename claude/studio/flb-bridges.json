@@ -7,7 +7,7 @@
  "slot": "skill-4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RUN 2 12-11 (rosekf29): B1 passed by Tom; B2 retried once with flb-B shifted 34 px ($0.0736). Matte quoted $0.1269 (cap $0.16), nothing paid. Waits on Tom (t-flb-matte-go).",
+ "status": "wired rosekf30: mattes made ($0.1269), five clips baked, move wired, recorded at 951x648",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -198,5 +198,6 @@
   "change": "flb-B shifted 34 px toward the left edge; prompt adds continuous smooth motion and eyes open the entire time",
   "notes": "claude/studio/flb-bridges-run2.md",
   "quote": "claude/studio/flb-matte-quote.md"
- }
+ },
+ "spent_matte": 0.1269
 }

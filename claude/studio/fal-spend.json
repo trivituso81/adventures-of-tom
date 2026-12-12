@@ -5153,6 +5153,46 @@
    "what": "H3 Max 768P bridge dmb3 B-idle t1",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "sofa_cushion_citadel",
+   "usd": 0.04,
+   "what": "Bria video matte B1 trim19 (0.792 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "sofa_cushion_citadel",
+   "usd": 0.03,
+   "what": "Bria video matte B2 retry trim16 (0.667 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "sofa_cushion_citadel",
+   "usd": 0.02,
+   "what": "Bria still flb-A",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "sofa_cushion_citadel",
+   "usd": 0.02,
+   "what": "Bria still flb-Aopen",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:27Z",
+   "move": "sofa_cushion_citadel",
+   "usd": 0.02,
+   "what": "Bria still flb-B",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }

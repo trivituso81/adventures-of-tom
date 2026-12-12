@@ -692,6 +692,12 @@
       "minutes": 1
     },
     {
+      "id": "movebench_flb_test",
+      "cmd": "python3 -I tools/movebench/flb_test.py",
+      "group": "g7",
+      "minutes": 1
+    },
+    {
       "id": "movebench_lbp_test",
       "cmd": "python3 -I tools/movebench/lbp_test.py",
       "group": "g7",
