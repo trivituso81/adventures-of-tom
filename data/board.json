@@ -39097,6 +39097,10 @@
     {
      "d": "2026-12-11",
      "t": "Not started (pipev2fix1): Tom said to finish the v2.0 rollout and the bake-off first. The prompt was rewritten to his ruling: every kit, five states, no No branch."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 22:46, in chat): \"Build c-tier0std1 ($0.00 Battle 3 Canvas Tier 0 procedural motion)\". The bake-off is judged (t-pipev2-turbo-verdict is Done), so the hold is lifted. Runs in the same chat, after c-gatefind1."
     }
    ]
   },
@@ -39126,6 +39130,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2 (card c-pipev2): the dispatcher prints battle-lab.html?reel=..., which the Battle Lab does not read yet."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 22:46, in chat): \"Build c-reellink1 ($0.00 Battle Lab ?reel= routing) ... so fal_dispatch.py batch review links load the exact reel cleanly while keeping existing per-Vibe links working.\" Runs in the same chat, after c-tier0std1."
     }
    ]
   },
@@ -39582,7 +39590,7 @@
   {
    "id": "t-pipev2-turbo-verdict",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "tool-studio",
@@ -39605,15 +39613,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2bake (card c-pipev2bake). Table and frames: claude/studio/pipev2-bakeoff-run1.md."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 22:46): \"Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames).\" YES, and wider than the card asked: guard and cast move to Turbo too, and a custom move's bridge goes to Turbo first."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Yes: Turbo for guardidle, victory, give and tired (Recommended)",
+   "note": "Tom (12-11 22:46, in chat): \"Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames).\" Lock t-pipev2-turbo-verdict = YES across the brief, tools/studio/fal_dispatch.py and CLAUDE.md. Tier 0 ($0.00 stills + Battle 3 Canvas): hit, ddg, ko2, guard_out, lvl. Tier 1 ($0.04/s h3-max-turbo 768P, 0.92s): standard guard/guardidle, vic, giv, cst, trd, plus default first pass for 0.92s upper-body/prop custom move bridges. Tier 2 ($0.08/s h3-max 768P, 0.92s): runstart, runab, runba, runstop, ko1, plus single-shot fallback escalation only if a complex custom bridge fails Tier 1 QA."
   },
   {
    "id": "c-tier1turbo1",
    "tag": "tier1turbo1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39621,7 +39635,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits for Tom's answer on t-pipev2-turbo-verdict. Then set Tier 1 in the brief, prompts.json and the price tables to his answer (Turbo, or H3 Max for good). $0.00.",
+   "next": "In progress: Tom said YES (12-11 22:46). Tier 1 on Turbo is guard, guardidle, victory, give, cast and tired, and the first pass of a custom move's bridge; Tier 2 on H3 Max is ko1 and the three run clips (and idle, which he did not move), plus one fallback for a custom bridge that failed Tier 1 QA. Written into the brief, prompts.json, the dispatcher and CLAUDE.md. $0.00.",
    "prompt": {
     "what": "Writes Tom's bake-off verdict into the standard animations brief and its prompt file. Spends nothing.",
     "before": [
@@ -39635,13 +39649,29 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2bake (card c-pipev2bake). Waits for Tom's answer on t-pipev2-turbo-verdict."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: \"Bake-off: may Tier 1 use the half-price Turbo model?\" is done."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answer from \"Bake-off: may Tier 1 use the half-price Turbo model?\": Yes: Turbo for guardidle, victory, give and tired (Recommended)"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Note from Tom: \"Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames).\" Lock t-pipev2-turbo-verdict = YES across the brief, tools/studio/fal_dispatch.py and CLAUDE.md. Tier 0 ($0.00 stills + Battle 3 Canvas): hit, ddg, ko2, guard_out, lvl. Tier 1 ($0.04/s h3-max-turbo 768P, 0.92s): standard guard/guardidle, vic, giv, cst, trd, plus default first pass for 0.92s upper-body/prop custom move bridges. Tier 2 ($0.08/s h3-max 768P, 0.92s): runstart, runab, runba, runstop, ko1, plus single-shot fallback escalation only if a complex custom bridge fails Tier 1 QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
     }
    ]
   },
   {
    "id": "t-gatefind-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "tool-studio",
@@ -39666,15 +39696,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2bake (card c-pipev2bake). Evidence: claude/studio/pipev2-bakeoff-run1.md, Two things the gate got wrong."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 22:46): \"Fix BOTH misses on t-gatefind-go in tools/studio/preexec_gate_v2.py ($0.00)\"."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Yes: fix both, with a replay of the stored clips as proof (Recommended)",
+   "note": "Tom (12-11 22:46, in chat): \"Fix BOTH misses on t-gatefind-go in tools/studio/preexec_gate_v2.py ($0.00)\". Face: \"tighten mid-clip occlusion detection over the mouth/nose corridor so forearm/hand crossings like frames 10-11 of ... pair3-deedee-max.mp4 and pair3-deedee-turbo.mp4 reliably FAIL face-corridor occlusion. Add regression tests proving both clips flag occlusion while clean frames pass.\" Halo: \"stop counting neutral grey pixels that belong to the locked input keyframes' subject/prop matte (such as Tom's grey glass jar rim and grey shoes ...) as residual #808080 backdrop halo. Add regression tests proving Pair 1 Max and Turbo both pass halo <= 1.5% while 2px-too-wide mattes still fail decisively.\""
   },
   {
    "id": "c-gatefind1",
    "tag": "gatefind1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39682,7 +39718,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits for Tom's answer on t-gatefind-go. Then correct the face check (a forearm over mouth and nose must fail) and the halo count (a grey prop of the picture itself is not backdrop grey), each proven on the bake-off clips and replayed on the stored ones. $0.00.",
+   "next": "Unblocked: Tom said fix both (12-11 22:46). Runs in the same chat, after c-tier1turbo1.",
    "prompt": {
     "what": "Corrects two checks of the QA gate that the bake-off clips showed to be wrong, by Tom's answer on t-gatefind-go, with a replay as proof. Spends nothing.",
     "before": [
@@ -39696,6 +39732,18 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2bake (card c-pipev2bake). Waits for Tom's answer on t-gatefind-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: \"QA gate: fix the two misses the bake-off showed?\" is done."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answer from \"QA gate: fix the two misses the bake-off showed?\": Yes: fix both, with a replay of the stored clips as proof (Recommended)"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Note from Tom: \"Fix BOTH misses on t-gatefind-go in tools/studio/preexec_gate_v2.py ($0.00)\". Face: \"tighten mid-clip occlusion detection over the mouth/nose corridor so forearm/hand crossings like frames 10-11 of ... pair3-deedee-max.mp4 and pair3-deedee-turbo.mp4 reliably FAIL face-corridor occlusion. Add regression tests proving both clips flag occlusion while clean frames pass.\" Halo: \"stop counting neutral grey pixels that belong to the locked input keyframes' subject/prop matte (such as Tom's grey glass jar rim and grey shoes ...) as residual #808080 backdrop halo. Add regression tests proving Pair 1 Max and Turbo both pass halo <= 1.5% while 2px-too-wide mattes still fail decisively.\""
     }
    ]
   },
