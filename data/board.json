@@ -38258,6 +38258,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-pipev2",
+   "tag": "pipev2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Animation pipeline 2.0: free matte, QA gate, spend locks",
+   "next": "Build four free tools (a local cut-out with a benchmark against one Bria matte, a six-check QA gate, a fal dispatcher with locks and a sharded ledger) and upgrade the standard animations brief to 2.0 with three price tiers. Nothing is paid. Ends with one quote for a 3-pair Turbo A/B bake-off that waits for Tom's APPROVE.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"I approve full repo access for\" (with the attached prompt: Build on commit 0368478 (stdanimpathb) on main to upgrade our pipeline to v2.0)"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the pipev2 session from Tom's chat request (19:57): \"upgrade our pipeline to v2.0 ... Do NOT spend any fal.ai funds yet; complete all $0.00 scripts, tests, and docs first, commit them cleanly, and end with an exact spend quote for the $0.3312 Turbo A/B bake-off awaiting my APPROVE reply\". No session link in context, so chat.url is blank."
+    }
+   ],
+   "prompt": {
+    "what": "Builds the 2.0 animation pipeline tools at no cost (local cut-out, QA gate, fal dispatcher and ledger) and upgrades the standard animations brief to 2.0. Ends with a quote for the Turbo A/B bake-off; nothing is paid.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E, condition 3: Tom's prompt names Fable)",
+    "effort": "xhigh (many rules that touch each other across four tools and the brief; Tom's prompt names xhigh)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/standard-animations-brief.md and card c-pipev2 in data/board.json. Your first push is the commit board: start c-pipev2. Build on main, spending nothing on fal: (1) a local hybrid matte tool (frame dedup by content hash, flood fill from the four corners within Delta-E 8 of the border grey, BiRefNet refinement only for enclosed pockets and the 6 px edge band, un-premultiply despill over alpha 0.08 to 0.95) and benchmark it against one existing Bria matte; (2) a QA gate with six deterministic checks (endpoint lock, mass conservation, debris and webbing, dual-swatch halo, face corridor, headless Battle 3 smoke) that sends a clip to Bria v3 only on a named failure; (3) a fal dispatcher with one run per picture pair and endpoint, caps of $0.16 a clip and $0.45 a custom move, job files and balance leases under art/ledger/, sharded spend and telemetry logs, a compiler for them, and a work-in-progress cap; (4) the standard animations brief upgraded to 2.0 with three price tiers, keeping the opposite-stride runb wording in the brief, std-prompts and prompts.json. The repo test tools/partsflow_purge_test.py forbids a scripts/ folder, so the tools go in tools/studio/. Run their tests, ship with tools/ship.py, then read the fal balance and quote the 3-pair 0.92 s 768P bake-off of minimax/h3-max against minimax/h3-max-turbo; stop for Tom's APPROVE. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
