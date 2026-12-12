@@ -3317,13 +3317,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
-   "changed": "2026-12-10",
+   "changed": "2026-12-11",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukFUffGbzXCzavHzebv",
     "opening": "not started"
    },
    "nightly": true,
@@ -3369,6 +3369,14 @@
     {
      "d": "2026-12-10",
      "t": "Ran as nightclean-1208: night cleanup, bucket C: one-off story moved out of the working agreement"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -3384,7 +3392,8 @@
     "date": "2026-12-10",
     "build": "nightclean-1208"
    },
-   "thread": "tool-night"
+   "thread": "tool-night",
+   "started_at": "2026-12-12T07:40:30+00:00"
   },
   {
    "id": "c-night-qa",
@@ -39728,7 +39737,7 @@
    "id": "c-gatefind1",
    "tag": "gatefind1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39770,9 +39779,14 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as gatefind1: 84 of 84 gate checks, old and new verdict of 32 clips in docs/CHANGES.md. Two new numbers beside Tom's, set on the replay: 0.50 (match) and 0.65 (step). Hands Tom the card t-guardcross."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gatefind1: the QA gate now fails a hand or forearm over the mouth and nose, and no longer counts a picture's own grey (a glass rim, grey shoes) as leftover background. Both proven on the six bake-off clips and replayed on 26 stored ones. $0.00"
     }
    ],
-   "after": "t-guardcross"
+   "after": "t-guardcross",
+   "done": "2026-12-11"
   },
   {
    "id": "c-bakeoffsbs",
@@ -44112,8 +44126,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "bed8e4b70d6527e9ce678fd80b215e7110ac213a",
- "synced_at": "2026-12-12T06:56:58+00:00",
+ "synced": "c305ba2204b2b926f8172eddcaa67b6bd77f481d",
+ "synced_at": "2026-12-12T07:40:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -44147,33 +44161,6 @@
   "fixes_until": 7,
   "tz": "America/Los_Angeles",
   "log": {
-   "2026-11-26": [
-    {
-     "id": "c-night-clean",
-     "at": "2026-11-27T07:56:00+00:00",
-     "kind": "standing"
-    },
-    {
-     "id": "c-movebench-6",
-     "at": "2026-11-27T09:22:45+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movebench-7",
-     "at": "2026-11-27T09:58:25+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movebench-8",
-     "at": "2026-11-27T10:31:01+00:00",
-     "kind": "queued"
-    },
-    {
-     "id": "c-movebench-9",
-     "at": "2026-11-27T11:38:51+00:00",
-     "kind": "queued"
-    }
-   ],
    "2026-11-27": [
     {
      "id": "c-night-clean",
@@ -44351,6 +44338,13 @@
      "id": "c-nt-movebench-build-test",
      "at": "2026-12-11T08:12:20+00:00",
      "kind": "fix"
+    }
+   ],
+   "2026-12-11": [
+    {
+     "id": "c-night-clean",
+     "at": "2026-12-12T07:40:30+00:00",
+     "kind": "standing"
     }
    ]
   },
