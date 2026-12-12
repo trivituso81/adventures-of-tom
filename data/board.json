@@ -39063,7 +39063,7 @@
    "id": "c-tier0std1",
    "tag": "tier0std1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
@@ -39071,7 +39071,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Unblocked by Tom's ruling of 12-11 (Tier 0 approved). NOT started, on his word: \"do not build c-tier0std1 yet; finish the v2.0 rollout and bake-off first\". Start it only after the bake-off card c-pipev2bake has shipped and Tom has judged it. Then build hit, dodge, knock-out part 2, lowering the guard and level up for every kit from the person's keyframe pictures moved by the game, as the brief's routing table says. $0.00.",
+   "next": "In progress: the five Tier 0 states play from the person's keyframe pictures in the battle engine, shown on Deedee's Registered Nut behind a review switch; her kit's videos stay in story fights until Tom says swap. $0.00.",
    "prompt": {
     "what": "Builds the Tier 0 standard states (hit, dodge, knock-out part 2, lowering the guard, level up) from keyframe pictures in the battle engine, as Tom approved on 12-11. Spends nothing.",
     "before": [
@@ -39105,6 +39105,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 22:46, in chat): \"Build c-tier0std1 ($0.00 Battle 3 Canvas Tier 0 procedural motion)\". The bake-off is judged (t-pipev2-turbo-verdict is Done), so the hold is lifted. Runs in the same chat, after c-gatefind1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
     }
    ]
   },
