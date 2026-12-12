@@ -35442,7 +35442,7 @@
    "blocks": [],
    "next": "Running the three paid bridges once each after Tom's GO (cap $0.23), then stops for his look at the raw clips. No Bria.",
    "chat": {
-    "url": "",
+    "url": "none in context",
     "opening": "not started"
    },
    "history": [
@@ -35453,6 +35453,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 18:06): GO on c-bas2kf2 and t-bas2-bridges-go for the 3 paid H3 Max 768p bridges only, capped at $0.23 ($0.2208 quoted). No Bria video matting or stills until after raw bridge QA. Prepend the locked-camera sentence from the earlier Rose bridges to all 3 prompts (zero left/right, zero emotion words). Keep the BOOOOO! beside-the-monster fix and the bst-prop-backuplambysit.png path check queued for wiring after QA."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -35525,22 +35529,10 @@
  ],
  "sessions": [
   {
-   "url": "wct GO, 2026-12-11",
-   "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
-   "first": "2026-12-11T18:00:49-08:00",
-   "last": "2026-12-11T18:03:37-08:00",
-   "tags": [
-    "rosekf24b"
-   ],
-   "cards": [
-    "c-rosekf24"
-   ]
-  },
-  {
    "url": "none in context",
    "title": "Rose lbp: run the two Bop bridges once, show the clips",
    "first": "2026-12-11T11:31:48-08:00",
-   "last": "2026-12-11T18:02:57-08:00",
+   "last": "2026-12-11T18:07:46-08:00",
    "tags": [
     "rosekf17a",
     "rosekf15",
@@ -35550,7 +35542,20 @@
     "c-rosekf17",
     "c-rosekf15",
     "t-lbp-bridges-go",
-    "c-bas2kf1"
+    "c-bas2kf1",
+    "c-bas2kf2"
+   ]
+  },
+  {
+   "url": "wct GO, 2026-12-11",
+   "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
+   "first": "2026-12-11T18:00:49-08:00",
+   "last": "2026-12-11T18:03:37-08:00",
+   "tags": [
+    "rosekf24b"
+   ],
+   "cards": [
+    "c-rosekf24"
    ]
   },
   {
@@ -39404,8 +39409,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "a3242ddb526edaff432cedde35eace84da709bf3",
- "synced_at": "2026-12-12T02:05:30+00:00",
+ "synced": "02d3b1a553e2836ec3a2204da1060901846bc166",
+ "synced_at": "2026-12-12T02:08:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
