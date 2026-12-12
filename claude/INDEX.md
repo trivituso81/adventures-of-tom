@@ -1134,10 +1134,17 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/bas-bridge2-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/bas-bridge3-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/bas-bridge4-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/bas-bridge5-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/bas-bridge6-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/bas-bridge7-t1-strip.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/bas-bridges.json | { | 2026-12-11 |
 | studio/bas-keyframes-prep.md | bas keyframes prep (Rose, Prankster Skill 4, Backup-Lamby Bait & Switch, turn 1, 7.0 s) | 2026-12-11 |
 | studio/bas-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/bas-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bas-turn2-bridges.json | { | 2026-12-11 |
+| studio/bas-turn2-keyframes-prep.md | bas turn 2 keyframes prep (Rose, Prankster Skill 4, Backup-Lamby Bait & Switch, turn 2, 7.0 s) | 2026-12-11 |
+| studio/bas-turn2-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/bas-turn2-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/batch-00-mouthtrack.json | {"brace7": [16.7, "anc", 0, 1], "brace8": [16.7, "anc", 0, 1], "brace9": [16.7, "anc", 0, 1], "brace10": [16.5 | 2026-12-11 |
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-11 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-11 |
@@ -1319,6 +1326,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/fil-matte-quote.md | fil Bria matte quote (2026-12-11, card c-rosekf15). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
 | studio/fil-matte-run1.md | The Floor Is Lava! (fil): matte, bake, wire run (rosekf16, card c-rosekf16, 2026-12-11) | 2026-12-11 |
 | studio/fil-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/flb-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/flb-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/flb-bridges-run1.md | flb bridges, run 1 (2026-12-11, card c-rosekf27) | 2026-12-11 |
+| studio/flb-bridges.json | { | 2026-12-11 |
+| studio/flb-keyframes-prep.md | flb keyframes prep (Rose, Lamby Lover Skill 4, Fort Lamby, 7.0 s) | 2026-12-11 |
+| studio/flb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/flb-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-1-stand-A-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-2-A-B-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/fse-bridge-3-B-C-t1-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1418,6 +1432,15 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/lbp-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/lbp-matte-quote.md | lbp Bria matte quote (2026-12-11, card c-rosekf19). NOTHING PAID. Waits on Tom's GO. | 2026-12-11 |
 | studio/lbp-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/lgh-bridges.json | { | 2026-12-11 |
+| studio/lgh-keyframes-prep.md | lgh keyframes prep (Rose, Lamby Lover Capstone, Lamby Group Hug, move id kingdom_of_ten_thousand_blankets, 10. | 2026-12-11 |
+| studio/lgh-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/lgh-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/lps-bridges.json | { |  |
+| studio/lps-keyframes-prep-report.json | { |  |
+| studio/lps-keyframes-prep.md | lps keyframes prep (Deedee, Registered Nut Basic, "Little Pinch!" Syringe Poke, 4.0 s) |  |
+| studio/lps-keyframes-sheet.jpg | ���� JFIF      �� C  |  |
+| studio/lps-mouth-zoom.jpg | ���� JFIF      �� C  |  |
 | studio/lwh-bridges-plan.md | Lollipop Whack: bridge plan and quote (rosekf4, 2026-12-10) | 2026-12-10 |
 | studio/lwh-bridges-t1-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/lwh-bridges-t2-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
@@ -1647,29 +1670,48 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/srb-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/srb-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/ss-keyframes-prep.md | Starter Splash keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/ssr-bridge1-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/ssr-bridge2-t1-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/ssr-bridges.json | { | 2026-12-11 |
+| studio/ssr-keyframes-prep.md | ssr keyframes prep (Rose, Prankster Skill 1, Supersonic Raspberry, 5.0 s, remade 12-11) | 2026-12-11 |
+| studio/ssr-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/ssr-mouth-zoom.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/sst-bridge3-t2-strip.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/sst-bridges-plan.md | Safety-Scissor Trim bridges (sst), 2026-12-11 | 2026-12-11 |
 | studio/sst-bridges-raw-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/sst-bridges.json | { | 2026-12-11 |
 | studio/sst-keyframes-prep.md | Safety-Scissor Trim keyframes: Part 1 record (2026-12-11) | 2026-12-11 |
-| studio/standard-animations-brief.md | { | 2026-12-11 |
+| studio/standard-animations-brief.md | Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10) | 2026-12-10 |
 | studio/std-baker-bridges-sheet-1.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-baker-bridges-sheet-2.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-baker-bridges-sheet-3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-baker-clips.json | { | 2026-12-11 |
 | studio/std-baker-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
-| studio/std-deedee-cook-clips.json | { |  |
+| studio/std-deedee-cook-clips-review.md | Deedee Home Cook raw H3 Max clips: QA review (2026-12-11) | 2026-12-11 |
+| studio/std-deedee-cook-clips.json | { | 2026-12-11 |
+| studio/std-deedee-cook-jobs.json | { | 2026-12-11 |
 | studio/std-deedee-cook-keyframes-prep.md | Deedee Home Cook standard keyframes: prep (card c-stdanim-deedee-cook, 2026-12-11) | 2026-12-11 |
-| studio/std-deedee-cook-keyframes-sheet.jpg | ���� JFIF      �� C 				 |  |
-| studio/std-deedee-cook-prep-report.json | { |  |
-| studio/std-deedee-neat-clips.json | { |  |
+| studio/std-deedee-cook-keyframes-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/std-deedee-cook-prep-report.json | { | 2026-12-11 |
+| studio/std-deedee-cook-qa-a.png | �PNG | 2026-12-11 |
+| studio/std-deedee-cook-qa-b.png | �PNG | 2026-12-11 |
+| studio/std-deedee-cook-qa-rerun.png | �PNG | 2026-12-11 |
+| studio/std-deedee-neat-clips-review.md | Neat Freak raw clips, QA (H3 Max 768P, try 1, Bria held) | 2026-12-11 |
+| studio/std-deedee-neat-clips.json | { | 2026-12-11 |
+| studio/std-deedee-neat-jobs.json | { | 2026-12-11 |
 | studio/std-deedee-neat-keyframes-prep.md | Deedee Neat Freak standard keyframes: prep (card c-stdanim-deedee-neat, 2026-12-11) | 2026-12-11 |
-| studio/std-deedee-neat-keyframes-sheet.jpg | ���� JFIF      �� C 				 |  |
-| studio/std-deedee-neat-prep-report.json | { |  |
-| studio/std-deedee-nurse-clips.json | { |  |
+| studio/std-deedee-neat-keyframes-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/std-deedee-neat-prep-report.json | { | 2026-12-11 |
+| studio/std-deedee-neat-qa-a.png | �PNG | 2026-12-11 |
+| studio/std-deedee-neat-qa-b.png | �PNG | 2026-12-11 |
+| studio/std-deedee-nurse-clips-review.md | School Nurse raw clips, QA (H3 Max 768P, try 1, Bria held) | 2026-12-11 |
+| studio/std-deedee-nurse-clips.json | { | 2026-12-11 |
+| studio/std-deedee-nurse-jobs.json | { | 2026-12-11 |
 | studio/std-deedee-nurse-keyframes-prep.md | Deedee Registered Nut (School Nurse) standard keyframes: prep (card c-stdanim-deedee-nurse, 2026-12-11) | 2026-12-11 |
-| studio/std-deedee-nurse-keyframes-sheet.jpg | ���� JFIF      �� C 				 |  |
-| studio/std-deedee-nurse-prep-report.json | { |  |
+| studio/std-deedee-nurse-keyframes-sheet.jpg | ���� JFIF      �� C 				 | 2026-12-11 |
+| studio/std-deedee-nurse-prep-report.json | { | 2026-12-11 |
+| studio/std-deedee-nurse-qa-a.png | �PNG | 2026-12-11 |
+| studio/std-deedee-nurse-qa-b.png | �PNG | 2026-12-11 |
 | studio/std-ff-baker-bridges-metrics.json | {"tom-ff-idle": {"n": 107, "d0": 5.8, "d1": 5.8, "first": [345, 1164, 242, 542], "kfa": [350, 1156, 241, 542], | 2026-12-11 |
 | studio/std-ff-baker-bridges-notes.md | Frequent Flier and Star Baker: raw bridge run (stdanim2f, 2026-12-11) | 2026-12-11 |
 | studio/std-ff-baker-keyframes-prep.md | Frequent Flier and Star Baker standard keyframes: prep record (2026-12-11) | 2026-12-11 |
@@ -1701,6 +1743,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-rosecozy-raw-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
 | studio/std-rosecozy-runab-detail.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/std-rosecozy-runba-detail.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/std-roseprankster-clips.json | { | 2026-12-11 |
+| studio/std-roseprankster-keyframes-prep.md | Rose Prankster standard keyframes: prep (card c-stdanim-rose-prankster, 2026-12-11) | 2026-12-11 |
+| studio/std-roseprankster-keyframes-sheet.jpg | ���� JFIF      �� C 	!"$"$�� C | 2026-12-11 |
+| studio/std-roseprankster-prep-report.json | { | 2026-12-11 |
 | studio/tnb-keyframe-brief.md | TNB keyframe brief | 2026-12-11 |
 | studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-11 |
 | studio/tom-shared-keyframe-brief.md | Tom keyframe brief: Pick-Me-Up and Victory (3 pictures) | 2026-12-11 |
@@ -1719,6 +1765,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/tts-bridges-plan.md | Three-Tier Showstopper Cake bridges: plan, price and result (2026-12-10). RUN ONCE EACH (kfttsx2); no matte ye | 2026-12-10 |
 | studio/tts-bridges.json | { | 2026-12-11 |
 | studio/tts-keyframes-prep.md | Three-Tier Showstopper Cake keyframes: prep record (2026-12-10) | 2026-12-10 |
+| studio/wct-bridges.json | { | 2026-12-11 |
+| studio/wct-keyframes-prep.md | wct keyframes prep (Rose, Prankster Capstone, Mega Whoopee-Cushion Trap, remade, 10.0 s after the kept 1.5 s b | 2026-12-11 |
+| studio/wct-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/workflow-notes.md | Studio workflow notes | 2026-12-11 |
 
 ## tom

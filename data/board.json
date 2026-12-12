@@ -22593,7 +22593,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-deedee-1",
-   "next": "dmb prepped and quoted (deedeekf1a): keyframes in art/raw/keyframes/deedee-registered-nut/ (dmb-A, dmb-Aopen, dmb-B, dmb-prop-bandage), claude/studio/dmb-keyframes-prep.md, claude/studio/dmb-bridges.json (3 H3 Max 768P bridges, $0.2208, Bria v3 mattes about $0.39 held until the raw clips pass QA). Nothing spent. Waits for Tom's GO on t-dmb-bridges-go, then runs the 3 bridges once each, logs the spend and stops for his visual QA.",
+   "next": "lps (Registered Nut Basic, Little Pinch Syringe Poke) prepped and quoted in build deedeekf1a: 3 keyframes and the burst prop on main, piccheck PASS, two bridges quoted $0.1472, nothing spent. Tom's GO on t-lps-bridges-go starts c-deedeekf2. For Deedee's other 17 moves this card still waits for Tom's next zip (t-keyframes-deedee).",
    "prompt": {
     "what": "Takes one Deedee move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22627,13 +22627,17 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as deedeekf1a: Deedee Makes It Better: four pictures prepped, three bridges quoted $0.2208, nothing paid"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "deedeekf1a: Tom sent 6 pictures for lps (not 4); matched by eye: lps-A, lps-Aopen, lps-B, lps-prop-pinch; the grey-flange syringe pair (one standing, one lunge) left out. All figures came 32 percent too big (made from the raw nurse JPEG), so one scale of 0.755 was applied, then feet row 1097 and the anchor's centre (the same step the standard nurse poses used). Mouth-only composite verified, piccheck PASS, claude/studio/lps-bridges.json written, fal estimate $0.1472 exact. Nothing spent."
     }
    ],
    "chat": {
     "url": "none in context (chat link not available)",
     "opening": "unknown"
    },
-   "after": "t-dmb-bridges-go"
+   "after": "t-lps-bridges-go"
   },
   {
    "id": "c-tnbbrief1",
@@ -36360,6 +36364,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lps-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Little Pinch: spend $0.1472 on two bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-deedeekf2"
+   ],
+   "next": "Your lps pictures are prepped and pass the checks: Deedee standing with the syringe (closed and open mouth), Deedee lunging with the syringe, and the white burst. You sent six pictures, so the two with the grey-flange syringe (one standing, one lunge) are not used. All your pictures came out about a third bigger than her idle, so I shrank them once by the same amount to match it (the standard poses got the same step); nothing was redrawn. Two things to know: in the standing pose her forearm covers her ID badge (it is not removed), and the open-mouth picture was a different take of the pose, so only its mouth and jaw were used. Two paid bridges on fal H3 Max 768P (standing to A, A to the lunge) cost $0.1472 (worst case about $0.26). The other two moves are the same clips played backward, free. The Bria matte is about $0.13 per clip after your QA, quoted again first. Nothing is spent until you answer. Tap one answer. This unblocks c-deedeekf2.",
+   "choices": [
+    "GO: spend up to $0.15 on the two bridges (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf1a (card c-deedeekf1)."
+    }
+   ]
+  },
+  {
+   "id": "c-deedeekf2",
+   "tag": "deedeekf2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-deedee-1",
+   "title": "Deedee lps: run the two bridges once, show the raw clips",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits on Tom: t-lps-bridges-go (GO to spend $0.1472 on two H3 Max bridges). Then run each bridge once, look at the frames, add his QA card. No Bria, no retry.",
+   "prompt": {
+    "what": "Runs Deedee's two Little Pinch (lps) H3 Max bridges once each and stops for Tom's look at the raw clips.",
+    "before": [
+     "Answer GO on the Tom card t-lps-bridges-go (or Change it with a note)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lps-bridges.json and the flb precedent)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/lps-keyframes-prep.md, claude/studio/lps-bridges.json, claude/studio/flb-bridges-run1.md (the pattern) and card c-deedeekf2 in data/board.json. Your first push is the commit board: start c-deedeekf2. If t-lps-bridges-go is answered GO, upload art/raw/stage/studio-deedee-nurse-idle-grey.png and the keyframes in art/raw/keyframes/deedee-registered-nut/ (lps-A.png, lps-B.png), run the two bridges once each on fal (minimax/h3-max/image-to-video, inputs exactly as in lps-bridges.json, one pass, no retry, no second seed), log each with python3 tools/polish/spend.py add little_pinch_syringe_poke 0.0736 \"bridge lpsN\" --endpoint minimax/h3-max/image-to-video --n 1, download the clips to art/raw/clips/, extract frames and look at them against the risks in lps-bridges.json (bridge 1: the syringe must come out from behind her back, orange plunger, needle up, near-hand finger on the barrel; bridge 2: a deep lunge, the syringe level with the needle forward, the near hand ending on her hip, the syringe the same one throughout), write what you saw into the card and add the Tom QA card. Do not run Bria and do not retry a bridge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf1a (card c-deedeekf1); waits on t-lps-bridges-go."
+    }
+   ]
   }
  ],
  "sessions": [

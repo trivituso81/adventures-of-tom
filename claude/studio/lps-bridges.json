@@ -1,0 +1,119 @@
+{
+ "move": "little_pinch_syringe_poke",
+ "move_code": "lps",
+ "name": "\"Little Pinch!\" Syringe Poke",
+ "who": "deedee",
+ "vibe": "registered-nut",
+ "slot": "basic",
+ "length_s": 4.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT 12-11 (deedeekf1). Keyframes prepped on the nurse anchor, piccheck PASS. Two paid bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical joint and prop geometry words only; zero left/right words; zero emotion words (script-checked); hands named near hand (closest to the camera, the side of her ID badge) and far hand",
+  "scheduling_rule": "every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window (never faster than about 4 times)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 2,
+  "total_usd": 0.1472,
+  "basis": "fal estimate_cost, 2 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts). Same basis as every earlier bridge in claude/studio/fal-spend.json.",
+  "suggested_cap_usd": 0.15,
+  "worst_case_usd": 0.2592,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 2); earlier bridges delivered 0.917 s with no overrun",
+  "bria_matte_after_qa_usd": 0.13,
+  "bria_note": "about $0.13 per passed bridge, quoted again before anything is paid; the two reversed uses and the three stills need no extra bridge",
+  "log_each_with": "python3 tools/polish/spend.py add little_pinch_syringe_poke 0.0736 \"bridge lpsN\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "spent_usd": 0.0,
+ "anchor": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+ "anchor_note": "Nurse idle (off-white lab coat over navy scrubs, burgundy stethoscope, SCHOOL NURSE badge, gold hoops on both ears): 762 px tall, feet row 1097, feet x-centre 359.5. The three figure keyframes were scaled once by 0.755 (the Gemini pictures were made from the raw JPEG, whose figure is 1,008 px tall) and placed on this anchor's feet row and centre.",
+ "keyframes": {
+  "lps-A": "standing straight, far hand holds the syringe upright at shoulder height with the needle up, near-hand index finger touches the barrel, eyes on the syringe, lips closed in a small smile",
+  "lps-Aopen": "lps-A with the mouth open (mouth and jaw only composite)",
+  "lps-B": "the poke: wide lunge, front knee bent, far arm thrust straight forward at chest height, syringe level with the needle forward, near hand on her hip, brows down, lips closed",
+  "lps-prop-pinch": "a small painted burst of white light with pointed rays, centred, on flat #808080 (the game draws it at the needle tip on the monster's front at 3.05 s)"
+ },
+ "held_states_and_dialog": {
+  "lines": [
+   {
+    "line": "Retired registered nurse! Little pinch!",
+    "key": "nurse",
+    "start_s": 0.95,
+    "len_s": 1.8,
+    "status": "Deedee's own line (data/lines.js), word for word"
+   }
+  ],
+  "mouth": "alternate lps-A and lps-Aopen while the line plays (0.95 to 2.75 s), ending closed; the line ends before the jab; nothing is held in front of her mouth"
+ },
+ "props": {
+  "pinch": "art/raw/keyframes/deedee-registered-nut/lps-prop-pinch.png (prepped, the only prop for this move)",
+  "needle_note": "if the video model refuses the needle, the syringe is drawn with its orange cap on (brief)"
+ },
+ "timeline": [
+  {"s": [0.0, 0.45], "what": "her run video takes her to the monster (exists, not paid)"},
+  {"s": [0.45, 0.95], "what": "bridge 1 (standing to lps-A), speed 1.84x"},
+  {"s": [0.95, 2.8], "what": "hold lps-A / lps-Aopen, line 0.95 to 2.75 s"},
+  {"s": [2.8, 3.05], "what": "bridge 2 (lps-A to lps-B), speed 3.68x; the hit lands at 3.05 s with lps-prop-pinch at the needle tip on the monster's front (a punch, Pinched)"},
+  {"s": [3.05, 3.1], "what": "hold lps-B"},
+  {"s": [3.1, 3.35], "what": "bridge 2 played backward, free"},
+  {"s": [3.35, 3.62], "what": "bridge 1 played backward, free (syringe goes behind her back, arms hang down)"},
+  {"s": [3.62, 4.0], "what": "her run video takes her home (exists, not paid)"}
+ ],
+ "bridges": [
+  {
+   "name": "lps1-stand-A",
+   "paid": true,
+   "window_s": [0.45, 0.95],
+   "first": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/lps-A.png",
+   "out": "art/raw/clips/lps-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She starts standing with both arms hanging at her sides. Her far hand comes out from behind her back holding a clear plastic syringe with a bright orange plunger and a short silver needle, and lifts it to shoulder height with the barrel vertical and the needle pointing up. At the same time her near hand rises in front of her chest and its index finger touches the side of the barrel. Her feet stay planted in the same place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She starts standing with both arms hanging at her sides. Her far hand comes out from behind her back holding a clear plastic syringe with a bright orange plunger and a short silver needle, and lifts it to shoulder height with the barrel vertical and the needle pointing up. At the same time her near hand rises in front of her chest and its index finger touches the side of the barrel. Her feet stay planted in the same place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/lps-A.png>"
+   },
+   "plays": "Syringe comes out from behind her back to shoulder height. Also played backward, free, at 3.35 to 3.62 s. Risks: the syringe must come out from behind her back and not appear from nowhere; the badge is covered by the near forearm at the end (lps-A hides it, as drawn).",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  },
+  {
+   "name": "lps2-A-B",
+   "paid": true,
+   "window_s": [2.8, 3.05],
+   "first": "art/raw/keyframes/deedee-registered-nut/lps-A.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/lps-B.png",
+   "out": "art/raw/clips/lps-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She stands holding a clear plastic syringe with a bright orange plunger upright at shoulder height in her far hand, needle pointing up, with the index finger of her near hand touching the barrel. Her near hand leaves the barrel and drops to her hip. Her front knee bends into a forward lunge and her feet slide apart into a wide stance, both soles flat on the ground, and her upper body leans forward. Her far arm swings the syringe down and thrusts it straight forward, ending with the arm extended horizontally at chest height and the syringe level with the needle pointing forward. Her eyebrows lower and her lips press together, and her eyes stay open on the needle tip with no blinking. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She stands holding a clear plastic syringe with a bright orange plunger upright at shoulder height in her far hand, needle pointing up, with the index finger of her near hand touching the barrel. Her near hand leaves the barrel and drops to her hip. Her front knee bends into a forward lunge and her feet slide apart into a wide stance, both soles flat on the ground, and her upper body leans forward. Her far arm swings the syringe down and thrusts it straight forward, ending with the arm extended horizontally at chest height and the syringe level with the needle pointing forward. Her eyebrows lower and her lips press together, and her eyes stay open on the needle tip with no blinking. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/lps-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/lps-B.png>"
+   },
+   "plays": "The lunge and the jab; the game fires the hit at 3.05 s with lps-prop-pinch at the needle tip. Also played backward, free, at 3.1 to 3.35 s. Risks: the big pose change in 0.92 s (feet slide apart and a deep lunge); the syringe must stay the same one (clear barrel, orange plunger) and end level with the needle forward; the near hand must end on her hip.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  }
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's go; then Tom's visual QA of the 2 raw clips",
+  "not_done": "no Bria, no lines baked, no retry, no second seed without Tom"
+ }
+}
