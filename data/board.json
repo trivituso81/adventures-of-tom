@@ -37421,29 +37421,6 @@
    "waiting_on": "tom"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-stdanimpathb",
    "tag": "stdanimpathb",
    "lane": "claude",
@@ -37475,6 +37452,29 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md and claude/studio/standard-animations-brief.md. Add Tom's Path B 3-Vibe Mega-Batch sections (12-11): hardened prompt guardrails for runb, trd, ko1, guard and cast; the pre-flight fal balance gate (100% of the quote plus 10% retake buffer); risk-tiered QA (Tier 1 manual watch: ko1, cast, guard, runstart, runab, runba and any clip failing the automated checks; Tier 2 auto-cleared: hit, ddg, giv, trd, vic, lvl); and the one-handoff rule for all 3 Vibes of a person. Keep every existing spec. Push to main with a docs/CHANGES.md heading. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
