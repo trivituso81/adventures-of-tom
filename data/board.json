@@ -40755,29 +40755,6 @@
    "changed": "2026-12-12"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-12",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-12",
-   "changed": "2026-12-12"
-  },
-  {
    "id": "t-animpace-reel",
    "lane": "tom",
    "col": "up",
@@ -40886,6 +40863,29 @@
      "t": "Added by animpace1 (card c-animpace1): the chat's safety check (auto mode, reason given: undermining oversight) refused the one edit that wrote O1 to O4 into the six docs on 12-11. It was not made another way. Waits on t-animpace-docs."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-12",
+   "changed": "2026-12-12"
   }
  ],
  "sessions": [
