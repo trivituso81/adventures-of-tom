@@ -35903,7 +35903,7 @@
    "id": "c-rosekf29",
    "tag": "rosekf29",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35934,8 +35934,13 @@
     {
      "d": "2026-12-11",
      "t": "rosekf29: flb-B shifted 34 px (piccheck PASS), B2 retried once, request 01a2680b-5336-7ed0-873d-eea2b0d762cd, $0.0736. Alignment fixed (box centre 320 to 326 all frames); eyes closed about 4 to 5 pictures mid-clip; ten of 21 steps are near-duplicates. Matte quote $0.1269, cap $0.16, claude/studio/flb-matte-quote.md. Adds t-flb-matte-go and c-rosekf30."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf29: Rose's Fort Lamby bridge 2 retried once with flb-B lined up, Bria matte quoted"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-flb-matte-go",
@@ -40131,8 +40136,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "fb7ad327341e623d3b56633802efded5e622e5fb",
- "synced_at": "2026-12-12T02:23:44+00:00",
+ "synced": "c31c715cb83d8490ace68fe026a784ed010fd51b",
+ "synced_at": "2026-12-12T02:24:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
