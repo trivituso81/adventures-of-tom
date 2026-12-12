@@ -34428,6 +34428,10 @@
     {
      "d": "2026-12-11",
      "t": "stdanim5a: Tom's Performer zip unpacked (12 Gemini images, filenames ignored), each looked at by eye and renamed to its code, resized 1530x2720 to 720x1280 on flat #808080 (the raw grey sat near 119, so the level was measured and the background set to exactly #808080), aligned to studio-grace-performer-idle-grey.png (feet row 1095, feet x-centre 369.5): every frame moved by whole pixels only, nothing rescaled (figure heights within 1.5 percent of the anchor): standing frames 8 to 12 px down and 7 to 65 px across to the anchor feet row and x-centre, koa 8 px down, kob was floating 124 px above the ground and was dropped onto the baseline, runa and runb left airborne as drawn (35 and 11 px above the ground line) with the same 16 px x shift for both. 15 H3 Max 768P clip inputs written in claude/studio/std-graceperformer-clips.json (25.8 s, no left or right word in any prompt, numeric lengths). $0.00 spent, no fal.ai or Bria call."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanim5a: Grace Performer and Grace Artist standard keyframes prepped and 15 clip inputs written for each, $0.00 spent"
     }
    ]
   },
@@ -38402,8 +38406,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "aedf4c509130a7c4cddbb714b66adb3194e2255e",
- "synced_at": "2026-12-12T01:20:32+00:00",
+ "synced": "28ee7da6b27daca2f5cad63cb4087fe9f30ae156",
+ "synced_at": "2026-12-12T01:29:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
