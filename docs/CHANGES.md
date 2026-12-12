@@ -23,6 +23,11 @@ Audit: Turn 1's bas-C and its C to standing bridge are on main, so standing to b
 ## stdanimdeedeecookc (2026-12-11): Deedee Home Cook 15 raw H3 Max clips made once, $2.064, Bria held; Neat Freak and School Nurse blocked by fal balance
 
 Tom's GO (17:54) on t-stdanim-deedee-cook-go, -neat-go, -nurse-go for H3 Max 768P only. Home Cook: 15 requests (768P, seed 1, expansion off, first and last frame locked, one pass) all completed, saved as art/raw/clips/std-deedee-cook-<code>-t1.mp4 (768x1344), 30.04 s delivered. Every clip's first and last frame overlaps its keyframe 0.95 to 0.96. Review and two labeled sheets: claude/studio/std-deedee-cook-clips-review.md, std-deedee-cook-qa-a.png, -b.png; job ids std-deedee-cook-jobs.json. Spend ledger: std_deedee_cook $2.064 (over the $2 alert). Neat Freak and School Nurse: fal returned balance_exhausted (403) on submit, 0 requests accepted, nothing charged, so no clips exist for them. Bria v3 not called.
+
+## lghrun1 (2026-12-11): Lamby Group Hug: three raw bridge clips made once, $0.2208, no matting
+
+Card c-lgh2. Tom said GO ($0.23 cap). fal minimax/h3-max/image-to-video, 768P, seed 1, prompt expansion off, one pass each: art/raw/clips/lgh-bridge1-t1.mp4 (standing to lgh-A), lgh-bridge2-t1.mp4 (A to B), lgh-bridge3-t1.mp4 (B to C). No Bria, no retry. Logged in claude/studio/fal-spend.json (move total $0.21). Nothing in the game changed; Tom watches them on t-lgh-bridges-qa.
+
 ## lghprep1a (2026-12-11): Lamby Group Hug prep fixes: lgh-A centred on the anchor, new lgh-Copen mouth, giant Lamby prop saved, nothing paid
 
 Card c-lgh1 (part a). Tom (17:55): lgh-A and lgh-Aopen now take the full shift dx -11, dy -1 (foot x-centre 356.5, the anchor's); lgh-Copen is composited mouth only from his new picture (the chin speck is gone, one faint dot is left, and the picture is still not a pixel-locked twin of lgh-C because its head is turned); art/raw/keyframes/rose-lamby-lover/lgh-prop-giantlamby.png saved at 720x1280 on #808080. piccheck PASS on all five. data/lines.js and tools/lambyhug_test.py untouched. No game files changed, so the full game test was skipped under the Battle Guide rule. Record: claude/studio/lgh-keyframes-prep.md.

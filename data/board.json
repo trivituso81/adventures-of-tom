@@ -35043,7 +35043,7 @@
    "id": "c-lgh2",
    "tag": "lghrun1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35051,7 +35051,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-lgh-bridges-qa",
    "next": "Blocked on t-lgh-falcredits. Keyframes are prepped and uploaded; re-run: upload anchor, lgh-A, lgh-B, lgh-C to fal, submit the 3 bridges once each (prompts in claude/studio/lgh-bridges.json), log spend, look at the frames, add the QA card.",
    "history": [
     {
@@ -35069,6 +35069,10 @@
     {
      "d": "2026-12-11",
      "t": "ended without shipping: fal account out of credits (403 balance_exhausted on all 3 submissions). Nothing spent ($0.00). Waits on t-lgh-falcredits; no retry, no other model without Tom's word."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Ran after Tom added funds: 3 bridges once each, $0.2208 logged, clips in art/raw/clips/lgh-bridge{1,2,3}-t1.mp4. QA card t-lgh-bridges-qa."
     }
    ],
    "prompt": {
@@ -35080,7 +35084,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-lgh2 in data/board.json, claude/studio/lgh-bridges.json and claude/studio/lgh-keyframes-prep.md. Your first push is the commit board: start c-lgh2. Run the three paid bridges once each only if Tom has said GO (his words are on the card t-lgh-bridges-go); otherwise stop and write ended without shipping. Log each with tools/polish/spend.py, look at the real frames, no retry, no second seed, no Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom"
+   "waiting_on": null,
+   "done": "2026-12-11"
   },
   {
    "id": "c-rosekf24",
@@ -35373,7 +35378,7 @@
   {
    "id": "t-lgh-falcredits",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "thread": "anim-rose-2",
@@ -35389,8 +35394,13 @@
     {
      "d": "2026-12-11",
      "t": "fal refused all 3 bridge requests: balance exhausted (403). Nothing was submitted or spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom added funds; bridges ran. Done."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-bas2-bridges-go",
@@ -35584,6 +35594,53 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lgh-bridges-qa",
+   "lane": "tom",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-2",
+   "title": "Watch the 3 raw lgh bridge clips",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-lgh3"
+   ],
+   "next": "Open the three clips sent in chat (lgh-bridge1-t1, 2, 3). Look at: 1 she brings Lamby to her chest, 2 chin down on Lamby with eyes closing, 3 eyes open and up on tiptoes with Lamby held forward. Press All good or Something is wrong; c-lgh3 (matting) waits on you.",
+   "fyi": false,
+   "waiting_on": "tom",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Three raw bridges made, $0.2208 spent, no Bria, no retries. Frames: B1 reaches lgh-A (Lamby appears low in front, not from behind her back); B2 ends eyes closed, chin on Lamby; B3 ends heels up, Lamby forward."
+    }
+   ]
+  },
+  {
+   "id": "c-lgh3",
+   "tag": "lghmatte1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose lgh: matte the passed bridges (needs Tom QA)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on t-lgh-bridges-qa. After All good: quote Bria matting for the passed bridges and ask Tom for GO. Never matte before his pass.",
+   "waiting_on": "tom",
+   "history": [],
+   "prompt": {
+    "what": "Quote and run Bria matting on the lgh bridges Tom passed",
+    "before": "Read t-lgh-bridges-qa answer; matte only passed bridges; show fal quote and wait for Tom's GO",
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read claude/studio/lgh-bridges.json and the answer on t-lgh-bridges-qa. Quote Bria matting for the passed bridges only, write the quote to the card, stop for Tom's GO. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

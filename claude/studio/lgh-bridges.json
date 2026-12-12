@@ -1,270 +1,274 @@
 {
-    "move": "kingdom_of_ten_thousand_blankets",
-    "move_code": "lgh",
-    "name": "Lamby Group Hug (Lamby Lover Capstone, 12-11 remake)",
-    "who": "rose",
-    "vibe": "lamby_lover",
-    "slot": "capstone",
-    "length_s": 10.0,
-    "banner_s": 1.5,
-    "endpoint": "minimax/h3-max/image-to-video",
-    "status": "DRAFT 12-11 (lghprep1). Keyframes prepped on the Cozy anchor, piccheck PASS. Three bridges quoted, NOTHING RUN, nothing spent. Waits on Tom's GO.",
-    "settings": {
-        "duration": 0.92,
-        "resolution": "768P",
-        "prompt_expansion_mode": "disabled",
-        "seed": 1,
-        "enable_safety_checker": true,
-        "rules": "physical motion words only; zero left/right words (arms and hands named ear-side and nose-side, Tom's own wording); zero emotion words; script-checked (prompt_check on each bridge)",
-        "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window (B1 0.5 s, B2 and B3 0.4 s). Trim only fal overrun past the frame that reaches the locked last picture."
-    },
-    "price": {
-        "per_bridge_usd": 0.0736,
-        "bridges": 3,
-        "total_usd": 0.2208,
-        "basis": "fal estimate_cost (mcp Fal_ai, 3 requests, confidence exact): 0.92 s x $0.08 per second at 768P, list price before account discounts. Same per-bridge figure as every earlier bridge in the ledger.",
-        "bria_matte": "NOT included and NOT quoted: no Bria matting until the raw bridges pass Tom's visual QA",
-        "suggested_cap_usd": 0.23,
-        "worst_case_usd": 0.3888,
-        "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 3); earlier bridges delivered 0.917 s with no overrun",
-        "log_each_with": "python3 tools/polish/spend.py add kingdom_of_ten_thousand_blankets 0.0736 \"bridge lghN\" --endpoint minimax/h3-max/image-to-video --n 1"
-    },
-    "spent_usd": 0.0,
-    "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
-    "standing_endpoint": "art/raw/stage/studio-rose-cozy-idle-grey.png (bridge 1 start, bridge 1 played backward ends here, piccheck anchor)",
-    "keyframes": {
-        "lgh-A": "standing flat-footed, hugging the worn grey-beige plush Lamby against her chest below her chin, eyes open, mouth closed in a big warm smile",
-        "lgh-Aopen": "lgh-A with the mouth open in a speaking smile (mouth-and-jaw-only composite)",
-        "lgh-B": "flat-footed, squeezing Lamby tight with her chin on Lamby's head, eyes shut, closed-mouth smile",
-        "lgh-C": "up on tiptoes, Lamby held slightly forward in front of her chest in both hands, eyes open, closed-mouth smile",
-        "lgh-Copen": "lgh-C with the mouth open in a speaking smile (mouth-only composite; the raw picture is not a clean twin, see lgh-keyframes-prep.md)"
-    },
-    "timeline": [
-        {
-            "s": [
-                0.0,
-                0.5
-            ],
-            "what": "Bridge 1 forward (standing to lgh-A)"
-        },
-        {
-            "s": [
-                0.5,
-                2.2
-            ],
-            "what": "Hold lgh-A, lgh-Aopen swapped in for the line",
-            "line": {
-                "window_s": [
-                    0.6,
-                    1.9
-                ],
-                "key": "lamby_hug",
-                "note": "kept lambyhug1 line, see lines below"
-            }
-        },
-        {
-            "s": [
-                2.2,
-                2.6
-            ],
-            "what": "Bridge 2 forward (lgh-A to lgh-B)"
-        },
-        {
-            "s": [
-                2.6,
-                5.3
-            ],
-            "what": "Hold lgh-B",
-            "game_drawn": [
-                "giant lambs crowd in 2.0 to 4.0 s",
-                "hearts arc to all family members 4.0 to 5.5 s",
-                "heal, cleanse and shield 5.0 to 7.0 s"
-            ]
-        },
-        {
-            "s": [
-                5.3,
-                5.7
-            ],
-            "what": "Bridge 3 forward (lgh-B to lgh-C)"
-        },
-        {
-            "s": [
-                5.7,
-                7.6
-            ],
-            "what": "Hold lgh-C, lgh-Copen swapped in for the line",
-            "line": {
-                "window_s": [
-                    6.0,
-                    7.1
-                ],
-                "text": "Lamby loves you!",
-                "status": "DRAFT: no kept second line exists in data/lines.js; not added to lines.js (No unused voice rule), not baked"
-            }
-        },
-        {
-            "s": [
-                7.6,
-                8.0
-            ],
-            "what": "Bridge 3 backward, free (lgh-C to lgh-B)"
-        },
-        {
-            "s": [
-                8.1,
-                8.5
-            ],
-            "what": "Bridge 2 backward, free (lgh-B to lgh-A)"
-        },
-        {
-            "s": [
-                8.5,
-                9.4
-            ],
-            "what": "Hold lgh-A",
-            "game_drawn": [
-                "giant lambs fade out 8.0 to 9.0 s"
-            ]
-        },
-        {
-            "s": [
-                9.4,
-                10.0
-            ],
-            "what": "Bridge 1 backward, free (lgh-A to standing)"
-        }
+ "move": "kingdom_of_ten_thousand_blankets",
+ "move_code": "lgh",
+ "name": "Lamby Group Hug (Lamby Lover Capstone, 12-11 remake)",
+ "who": "rose",
+ "vibe": "lamby_lover",
+ "slot": "capstone",
+ "length_s": 10.0,
+ "banner_s": 1.5,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT 12-11 (lghprep1). Keyframes prepped on the Cozy anchor, piccheck PASS. Three bridges quoted, NOTHING RUN, nothing spent. Waits on Tom's GO.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words (arms and hands named ear-side and nose-side, Tom's own wording); zero emotion words; script-checked (prompt_check on each bridge)",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window (B1 0.5 s, B2 and B3 0.4 s). Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 3,
+  "total_usd": 0.2208,
+  "basis": "fal estimate_cost (mcp Fal_ai, 3 requests, confidence exact): 0.92 s x $0.08 per second at 768P, list price before account discounts. Same per-bridge figure as every earlier bridge in the ledger.",
+  "bria_matte": "NOT included and NOT quoted: no Bria matting until the raw bridges pass Tom's visual QA",
+  "suggested_cap_usd": 0.23,
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 3); earlier bridges delivered 0.917 s with no overrun",
+  "log_each_with": "python3 tools/polish/spend.py add kingdom_of_ten_thousand_blankets 0.0736 \"bridge lghN\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "spent_usd": 0.2208,
+ "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+ "standing_endpoint": "art/raw/stage/studio-rose-cozy-idle-grey.png (bridge 1 start, bridge 1 played backward ends here, piccheck anchor)",
+ "keyframes": {
+  "lgh-A": "standing flat-footed, hugging the worn grey-beige plush Lamby against her chest below her chin, eyes open, mouth closed in a big warm smile",
+  "lgh-Aopen": "lgh-A with the mouth open in a speaking smile (mouth-and-jaw-only composite)",
+  "lgh-B": "flat-footed, squeezing Lamby tight with her chin on Lamby's head, eyes shut, closed-mouth smile",
+  "lgh-C": "up on tiptoes, Lamby held slightly forward in front of her chest in both hands, eyes open, closed-mouth smile",
+  "lgh-Copen": "lgh-C with the mouth open in a speaking smile (mouth-only composite; the raw picture is not a clean twin, see lgh-keyframes-prep.md)"
+ },
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.5
+   ],
+   "what": "Bridge 1 forward (standing to lgh-A)"
+  },
+  {
+   "s": [
+    0.5,
+    2.2
+   ],
+   "what": "Hold lgh-A, lgh-Aopen swapped in for the line",
+   "line": {
+    "window_s": [
+     0.6,
+     1.9
     ],
-    "lines": {
-        "first": {
-            "window_s": [
-                0.6,
-                1.9
-            ],
-            "key": "lamby_hug",
-            "in_lines_js": true,
-            "effective_text": "A hug from Lamby AND Backup Lamby!",
-            "baked": true,
-            "baked_duration_s": 3.63,
-            "flag": "Rose's group in data/lines.js has lamby_hug twice (line 50 'Group hug, Lambys!', line 51 'A hug from Lamby AND Backup Lamby!'); the later one wins and is the baked clip, 3.63 s. The window is 1.3 s, so the baked line cannot fit. Nothing changed. The wiring session picks: drop the baked line into the longer 0.6 to 4.2 s span, or write one new short key (never edit a baked line).",
-            "draft_not_used": "Group hug, everybody!"
-        },
-        "second": {
-            "window_s": [
-                6.0,
-                7.1
-            ],
-            "text": "Lamby loves you!",
-            "in_lines_js": false,
-            "status": "draft only"
-        }
-    },
-    "kept_from_lambyhug1": {
-        "banner": "1.5 s Capstone banner (B3G_CAPBANNER, rose/proud bust) and its sound",
-        "giant_lambs": "rose/lambylunge and rose/backuplunge stage cutouts (art/raw/stage, baked art/stage, data/stage)",
-        "hearts": "engine heart step",
-        "vfx": "rose/fleeceburst, rose/quiltbadge shield badge, storybook pills for heal, cleanse and shield",
-        "missing": "a separate giant Lamby cutout (see lgh-keyframes-prep.md)"
-    },
-    "bridges": [
-        {
-            "name": "lgh1-stand-A",
-            "paid": true,
-            "window_s": [
-                0.0,
-                0.5
-            ],
-            "speed_scale": 1.84,
-            "first": "art/raw/stage/studio-rose-cozy-idle-grey.png",
-            "last": "art/raw/keyframes/rose-lamby-lover/lgh-A.png",
-            "out": "art/raw/clips/lgh-bridge1-t1.mp4",
-            "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. The ear-side arm brings the worn plush lamb smoothly out from behind her back and wraps it securely against her chest below her chin while the nose-side hand comes up to rest gently on the plush lamb. Her feet stay flat on the ground in the same place. Her eyes stay open and her lips stay closed. The motion ends with her held still in that pose.",
-            "input": {
-                "duration": 0.92,
-                "resolution": "768P",
-                "prompt_expansion_mode": "disabled",
-                "seed": 1,
-                "enable_safety_checker": true,
-                "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. The ear-side arm brings the worn plush lamb smoothly out from behind her back and wraps it securely against her chest below her chin while the nose-side hand comes up to rest gently on the plush lamb. Her feet stay flat on the ground in the same place. Her eyes stay open and her lips stay closed. The motion ends with her held still in that pose.",
-                "image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>",
-                "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-A.png>"
-            },
-            "prompt_check": {
-                "left_right": [],
-                "emotion": [],
-                "negations": [],
-                "words": 126
-            },
-            "plays": "0.0 to 0.5 s forward; played backward free 9.4 to 10.0 s (A to standing)",
-            "request_id": null,
-            "fal_url": null,
-            "status": "NOT RUN (waiting on Tom's GO)"
-        },
-        {
-            "name": "lgh2-A-B",
-            "paid": true,
-            "window_s": [
-                2.2,
-                2.6
-            ],
-            "speed_scale": 2.3,
-            "first": "art/raw/keyframes/rose-lamby-lover/lgh-A.png",
-            "last": "art/raw/keyframes/rose-lamby-lover/lgh-B.png",
-            "out": "art/raw/clips/lgh-bridge2-t1.mp4",
-            "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest below her chin, eyes open and lips closed. Both arms draw the plush lamb tighter against her chest while her shoulders lift slightly, her chin tucks smoothly down onto the top of the plush lamb's head, and both eyelids close gently. Her feet stay flat on the ground in the same place. The motion ends with her held still in that pose.",
-            "input": {
-                "duration": 0.92,
-                "resolution": "768P",
-                "prompt_expansion_mode": "disabled",
-                "seed": 1,
-                "enable_safety_checker": true,
-                "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest below her chin, eyes open and lips closed. Both arms draw the plush lamb tighter against her chest while her shoulders lift slightly, her chin tucks smoothly down onto the top of the plush lamb's head, and both eyelids close gently. Her feet stay flat on the ground in the same place. The motion ends with her held still in that pose.",
-                "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-A.png>",
-                "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-B.png>"
-            },
-            "prompt_check": {
-                "left_right": [],
-                "emotion": [],
-                "negations": [],
-                "words": 125
-            },
-            "plays": "2.2 to 2.6 s forward; played backward free 8.1 to 8.5 s (B to A)",
-            "request_id": null,
-            "fal_url": null,
-            "status": "NOT RUN (waiting on Tom's GO)"
-        },
-        {
-            "name": "lgh3-B-C",
-            "paid": true,
-            "window_s": [
-                5.3,
-                5.7
-            ],
-            "speed_scale": 2.3,
-            "first": "art/raw/keyframes/rose-lamby-lover/lgh-B.png",
-            "last": "art/raw/keyframes/rose-lamby-lover/lgh-C.png",
-            "out": "art/raw/clips/lgh-bridge3-t1.mp4",
-            "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest with her chin on its head and her eyes closed. Both eyelids open smoothly as her chin lifts up, both heels rise cleanly up onto her tiptoes, and both hands extend the plush lamb slightly forward in front of her chest at chest height with elbows slightly bent. Her lips stay closed. The motion ends with her held still on her tiptoes.",
-            "input": {
-                "duration": 0.92,
-                "resolution": "768P",
-                "prompt_expansion_mode": "disabled",
-                "seed": 1,
-                "enable_safety_checker": true,
-                "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest with her chin on its head and her eyes closed. Both eyelids open smoothly as her chin lifts up, both heels rise cleanly up onto her tiptoes, and both hands extend the plush lamb slightly forward in front of her chest at chest height with elbows slightly bent. Her lips stay closed. The motion ends with her held still on her tiptoes.",
-                "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-B.png>",
-                "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-C.png>"
-            },
-            "prompt_check": {
-                "left_right": [],
-                "emotion": [],
-                "negations": [],
-                "words": 125
-            },
-            "plays": "5.3 to 5.7 s forward; played backward free 7.6 to 8.0 s (C to B)",
-            "request_id": null,
-            "fal_url": null,
-            "status": "NOT RUN (waiting on Tom's GO)"
-        }
-    ]
+    "key": "lamby_hug",
+    "note": "kept lambyhug1 line, see lines below"
+   }
+  },
+  {
+   "s": [
+    2.2,
+    2.6
+   ],
+   "what": "Bridge 2 forward (lgh-A to lgh-B)"
+  },
+  {
+   "s": [
+    2.6,
+    5.3
+   ],
+   "what": "Hold lgh-B",
+   "game_drawn": [
+    "giant lambs crowd in 2.0 to 4.0 s",
+    "hearts arc to all family members 4.0 to 5.5 s",
+    "heal, cleanse and shield 5.0 to 7.0 s"
+   ]
+  },
+  {
+   "s": [
+    5.3,
+    5.7
+   ],
+   "what": "Bridge 3 forward (lgh-B to lgh-C)"
+  },
+  {
+   "s": [
+    5.7,
+    7.6
+   ],
+   "what": "Hold lgh-C, lgh-Copen swapped in for the line",
+   "line": {
+    "window_s": [
+     6.0,
+     7.1
+    ],
+    "text": "Lamby loves you!",
+    "status": "DRAFT: no kept second line exists in data/lines.js; not added to lines.js (No unused voice rule), not baked"
+   }
+  },
+  {
+   "s": [
+    7.6,
+    8.0
+   ],
+   "what": "Bridge 3 backward, free (lgh-C to lgh-B)"
+  },
+  {
+   "s": [
+    8.1,
+    8.5
+   ],
+   "what": "Bridge 2 backward, free (lgh-B to lgh-A)"
+  },
+  {
+   "s": [
+    8.5,
+    9.4
+   ],
+   "what": "Hold lgh-A",
+   "game_drawn": [
+    "giant lambs fade out 8.0 to 9.0 s"
+   ]
+  },
+  {
+   "s": [
+    9.4,
+    10.0
+   ],
+   "what": "Bridge 1 backward, free (lgh-A to standing)"
+  }
+ ],
+ "lines": {
+  "first": {
+   "window_s": [
+    0.6,
+    1.9
+   ],
+   "key": "lamby_hug",
+   "in_lines_js": true,
+   "effective_text": "A hug from Lamby AND Backup Lamby!",
+   "baked": true,
+   "baked_duration_s": 3.63,
+   "flag": "Rose's group in data/lines.js has lamby_hug twice (line 50 'Group hug, Lambys!', line 51 'A hug from Lamby AND Backup Lamby!'); the later one wins and is the baked clip, 3.63 s. The window is 1.3 s, so the baked line cannot fit. Nothing changed. The wiring session picks: drop the baked line into the longer 0.6 to 4.2 s span, or write one new short key (never edit a baked line).",
+   "draft_not_used": "Group hug, everybody!"
+  },
+  "second": {
+   "window_s": [
+    6.0,
+    7.1
+   ],
+   "text": "Lamby loves you!",
+   "in_lines_js": false,
+   "status": "draft only"
+  }
+ },
+ "kept_from_lambyhug1": {
+  "banner": "1.5 s Capstone banner (B3G_CAPBANNER, rose/proud bust) and its sound",
+  "giant_lambs": "rose/lambylunge and rose/backuplunge stage cutouts (art/raw/stage, baked art/stage, data/stage)",
+  "hearts": "engine heart step",
+  "vfx": "rose/fleeceburst, rose/quiltbadge shield badge, storybook pills for heal, cleanse and shield",
+  "missing": "a separate giant Lamby cutout (see lgh-keyframes-prep.md)"
+ },
+ "bridges": [
+  {
+   "name": "lgh1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "speed_scale": 1.84,
+   "first": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/lgh-A.png",
+   "out": "art/raw/clips/lgh-bridge1-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. The ear-side arm brings the worn plush lamb smoothly out from behind her back and wraps it securely against her chest below her chin while the nose-side hand comes up to rest gently on the plush lamb. Her feet stay flat on the ground in the same place. Her eyes stay open and her lips stay closed. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. The ear-side arm brings the worn plush lamb smoothly out from behind her back and wraps it securely against her chest below her chin while the nose-side hand comes up to rest gently on the plush lamb. Her feet stay flat on the ground in the same place. Her eyes stay open and her lips stay closed. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-A.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 126
+   },
+   "plays": "0.0 to 0.5 s forward; played backward free 9.4 to 10.0 s (A to standing)",
+   "request_id": "01a267fe-8386-76d3-a085-b238fb1dbff2",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6112a/Ztzb3LXyK-A8ZhIl6r85f_minimax-h3.mp4",
+   "status": "RAN ONCE (raw, unmatted, not retried)",
+   "spent_usd": 0.0736
+  },
+  {
+   "name": "lgh2-A-B",
+   "paid": true,
+   "window_s": [
+    2.2,
+    2.6
+   ],
+   "speed_scale": 2.3,
+   "first": "art/raw/keyframes/rose-lamby-lover/lgh-A.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/lgh-B.png",
+   "out": "art/raw/clips/lgh-bridge2-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest below her chin, eyes open and lips closed. Both arms draw the plush lamb tighter against her chest while her shoulders lift slightly, her chin tucks smoothly down onto the top of the plush lamb's head, and both eyelids close gently. Her feet stay flat on the ground in the same place. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest below her chin, eyes open and lips closed. Both arms draw the plush lamb tighter against her chest while her shoulders lift slightly, her chin tucks smoothly down onto the top of the plush lamb's head, and both eyelids close gently. Her feet stay flat on the ground in the same place. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-B.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 125
+   },
+   "plays": "2.2 to 2.6 s forward; played backward free 8.1 to 8.5 s (B to A)",
+   "request_id": "01a267fe-8385-7762-8161-f4fda79b34fd",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6112a/CgDsNkRZxVLABi25zT3pJ_minimax-h3.mp4",
+   "status": "RAN ONCE (raw, unmatted, not retried)",
+   "spent_usd": 0.0736
+  },
+  {
+   "name": "lgh3-B-C",
+   "paid": true,
+   "window_s": [
+    5.3,
+    5.7
+   ],
+   "speed_scale": 2.3,
+   "first": "art/raw/keyframes/rose-lamby-lover/lgh-B.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/lgh-C.png",
+   "out": "art/raw/clips/lgh-bridge3-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest with her chin on its head and her eyes closed. Both eyelids open smoothly as her chin lifts up, both heels rise cleanly up onto her tiptoes, and both hands extend the plush lamb slightly forward in front of her chest at chest height with elbows slightly bent. Her lips stay closed. The motion ends with her held still on her tiptoes.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing with her feet flat, holding a worn grey-beige plush toy lamb against her chest with her chin on its head and her eyes closed. Both eyelids open smoothly as her chin lifts up, both heels rise cleanly up onto her tiptoes, and both hands extend the plush lamb slightly forward in front of her chest at chest height with elbows slightly bent. Her lips stay closed. The motion ends with her held still on her tiptoes.",
+    "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/lgh-C.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 125
+   },
+   "plays": "5.3 to 5.7 s forward; played backward free 7.6 to 8.0 s (C to B)",
+   "request_id": "01a267fe-8388-7e42-bba2-8a2cbfb32b99",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6112a/BDkYAuoc5f8pTlwNH8-KX_minimax-h3.mp4",
+   "status": "RAN ONCE (raw, unmatted, not retried)",
+   "spent_usd": 0.0736
+  }
+ ],
+ "run_note": "12-11 18:0x: first two submissions were refused (fal balance, then stale keys); third accepted. One pass per bridge, 768x1344 22 frames 0.917 s, no Bria, no retry."
 }

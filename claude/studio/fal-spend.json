@@ -4585,6 +4585,30 @@
    "what": "H3 Max 768P tired t1",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:04Z",
+   "move": "kingdom_of_ten_thousand_blankets",
+   "usd": 0.07,
+   "what": "bridge lgh1 (seed 1, 768P, 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:04Z",
+   "move": "kingdom_of_ten_thousand_blankets",
+   "usd": 0.07,
+   "what": "bridge lgh2 (seed 1, 768P, 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:04Z",
+   "move": "kingdom_of_ten_thousand_blankets",
+   "usd": 0.07,
+   "what": "bridge lgh3 (seed 1, 768P, 0.92 s)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
