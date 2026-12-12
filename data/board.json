@@ -35083,7 +35083,7 @@
    "after": "t-wct-bridges-go",
    "blocks": [],
    "chat": {
-    "url": "wct keyframes zip, 2026-12-11",
+    "url": "wct GO, 2026-12-11",
     "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
    },
    "next": "Keyframes prepped and committed, whoopee1 audited, five bridges quoted $0.368 (about $1.02 with the Bria matte). Nothing spent. Waits on Tom: t-wct-bridges-go.",
@@ -35116,6 +35116,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom GO 18:00 on t-wct-bridges-go ($0.368, five bridges, one pass, no Bria). Also sent wct-Aopen and the small cushion picture. Bridge 1 prompt tightened by Tom. Session started; no session link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -35288,29 +35292,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "svc-art-bake",
    "tag": "svc-art-bake-fix",
    "service": "art-bake",
@@ -35371,9 +35352,42 @@
      "t": "fal refused all 3 bridge requests: balance exhausted (403). Nothing was submitted or spent."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
+  {
+   "url": "wct GO, 2026-12-11",
+   "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
+   "first": "2026-12-11T18:00:49-08:00",
+   "last": "2026-12-11T18:00:49-08:00",
+   "tags": [],
+   "cards": [
+    "c-rosekf24"
+   ]
+  },
   {
    "url": "none in context",
    "title": "Rose lbp: run the two Bop bridges once, show the clips",
@@ -39241,8 +39255,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "ceb1999a834d60cb76367fb56bd9aaac9d6ace2d",
- "synced_at": "2026-12-12T02:00:04+00:00",
+ "synced": "6ab7e17bf626b039cb17975468cb054c2b7b50e7",
+ "synced_at": "2026-12-12T02:01:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
