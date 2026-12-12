@@ -35239,6 +35239,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf26",
+   "tag": "rosekf26",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose flb: Fort Lamby keyframes and two bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "flb keyframes zip, 2026-12-11",
+    "opening": "\"Continue the flb prep (Rose Fort Lamby). I approve repo access for trivituso81/adventures-of-tom.\""
+   },
+   "next": "Free prep of Fort Lamby keyframes in progress (flb-A, flb-Aopen, flb-B), then bridges file and quote. Nothing paid.",
+   "prompt": {
+    "what": "Run Rose's Fort Lamby (flb) two H3 Max bridges once each and stop for Tom's look at the raw clips.",
+    "before": [
+     "Answer GO on the Tom card t-flb-bridges-go (or Change it with a note)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/flb-bridges.json and the fil, lbp and bst precedents)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/flb-keyframes-prep.md, claude/studio/flb-bridges.json and card c-rosekf26 in data/board.json. If t-flb-bridges-go is answered GO, upload art/raw/stage/studio-rose-cozy-idle-grey.png and the keyframes in art/raw/keyframes/rose-lamby-lover/ (flb-A.png, flb-B.png), run the two bridges once each on fal (minimax/h3-max/image-to-video, inputs exactly as in flb-bridges.json, one pass, no retry, no second seed), log each with python3 tools/polish/spend.py add (the move id as in the ledger of claude/animation-studio.md, $0.0736 each, endpoint minimax/h3-max/image-to-video, n 1), download the clips to art/raw/clips/, extract frames and look at them against the risks listed in the prep file (B1 the plush must come from behind her back and not appear, the open palm must end at chest height; B2 she must sit straight down with the plush still hugged, and her face may turn toward the camera), write what you saw into the card, and add the Tom QA card. Do not run Bria and do not retry a bridge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (17:19) sent the Fort Lamby keyframes zip (six files, three of them not Rose); (17:54) sent the missing closed-lip standing frame, mapped the files, approved a 16 px shift for flb-B and confirmed the lamby_fort line. Free prep, bridges file and quote, then stop for his GO. No session link in context, so chat url is blank."
+    }
+   ]
   }
  ],
  "sessions": [
