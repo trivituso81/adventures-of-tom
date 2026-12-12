@@ -22643,6 +22643,10 @@
     {
      "d": "2026-12-11",
      "t": "dmb bridge 2 t2 made once ($0.0736, dmb $0.2944), same failure as t1, stopped at two misses; no Bria (deedeekf1c). Tom decides on t-dmb-bridge2-t2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as deedeekf1c: Deedee dmb bridge 2 retried once with Tom's revised prompt, same failure, stopped, $0.0736"
     }
    ],
    "chat": {
@@ -40733,8 +40737,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "3c32a5f34b62e5ef85acb4a7e70fba966294b12f",
- "synced_at": "2026-12-12T02:44:23+00:00",
+ "synced": "6b8dec459b34ff99077d7c9e873ec62eda519982",
+ "synced_at": "2026-12-12T02:45:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
