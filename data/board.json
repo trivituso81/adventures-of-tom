@@ -39444,7 +39444,7 @@
    "id": "c-halofix1",
    "tag": "halofix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39490,9 +39490,14 @@
     {
      "d": "2026-12-11",
      "t": "Replay on 26 stored clips: old count 5 fails (Deedee Registered Nut guard t1 2.82%, guard t2 2.46%, idle 1.93%, Tom Flannel guard 2.56%, Tom Star Baker cast 3.32%), new count 0 fails (highest 0.80%). Frames of two of them over the dark swatch at 3x show no grey rim."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as halofix1: the QA gate counts a halo pixel only when it is grey on both the dark and the light swatch. $0.00"
     }
    ],
-   "after": "nothing for Tom: c-pipev2bake"
+   "after": "nothing for Tom: c-pipev2bake",
+   "done": "2026-12-11"
   },
   {
    "id": "c-animpace1",
@@ -43443,8 +43448,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "bce08c79bc3a7c3bdb4ebcaf4a0ed08256513be9",
- "synced_at": "2026-12-12T05:56:45+00:00",
+ "synced": "5622dfaf94109f1b5ca4dcf1d20e1c74aa1cbf39",
+ "synced_at": "2026-12-12T06:18:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
