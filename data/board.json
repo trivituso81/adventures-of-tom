@@ -40408,7 +40408,7 @@
    "id": "c-claudemd-v2lock",
    "tag": "claudemdv2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Tools",
    "night": false,
    "thread": "tool-studio",
@@ -40446,8 +40446,13 @@
     {
      "d": "2026-12-12",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Back to waiting: this chat ended without shipping this card (the edit to CLAUDE.md was refused by the chat's safety check and not made another way). It waits on Tom's answer on t-claudemd-v2lock."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "c-ssarch1",
