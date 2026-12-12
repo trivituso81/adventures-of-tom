@@ -36530,6 +36530,27 @@
    ]
   },
   {
+   "id": "t-dmb-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-deedee-1",
+   "title": "Deedee Makes It Better: look at the 3 raw bridge clips",
+   "next": "Watch the three raw clips of Deedee Makes It Better (art/raw/clips/dmb-bridge1-idle-A-t1.mp4, dmb-bridge2-A-B-t1.mp4, dmb-bridge3-B-idle-t1.mp4; strips next to them in claude/studio/). Claude's own look: all three land on their keyframes; bridge 2's palm kiss reads as a hand over the mouth for about a third of a second. Tap All good to authorize the Bria v3 mattes (about $0.39 at the ledger rate, quoted before it runs), or Something is wrong and say which bridge and what. This unblocks c-deedeekf1. (Card c-deedeekf1 also carries the lps move; this look is for dmb only.)",
+   "blocks": [
+    "c-deedeekf1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by c-deedeekf1 (deedeekf1b)."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -36551,27 +36572,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-dmb-bridges-qa",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "thread": "anim-deedee-1",
-   "title": "Deedee Makes It Better: look at the 3 raw bridge clips",
-   "next": "Watch the three raw clips of Deedee Makes It Better (art/raw/clips/dmb-bridge1-idle-A-t1.mp4, dmb-bridge2-A-B-t1.mp4, dmb-bridge3-B-idle-t1.mp4; strips next to them in claude/studio/). Claude's own look: all three land on their keyframes; bridge 2's palm kiss reads as a hand over the mouth for about a third of a second. Tap All good to authorize the Bria v3 mattes (about $0.39 at the ledger rate, quoted before it runs), or Something is wrong and say which bridge and what. This unblocks c-deedeekf1. (Card c-deedeekf1 also carries the lps move; this look is for dmb only.)",
-   "blocks": [
-    "c-deedeekf1"
-   ],
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Added by c-deedeekf1 (deedeekf1b)."
-    }
-   ]
   }
  ],
  "sessions": [
