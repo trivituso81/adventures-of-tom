@@ -35146,6 +35146,10 @@
     {
      "d": "2026-12-11",
      "t": "rosekf24c: one pass of five bridges. 2, 3, 4 delivered (22 frames each); 1 and 5 refused by fal content filter (both use the Rose idle anchor picture as first or last frame; unconfirmed cause). Spent $0.2208, no Bria. Wiring locks recorded in claude/studio/wct-bridges.json, nothing wired."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf24c: Rose's Mega Whoopee-Cushion Trap: one pass of five bridges, 3 delivered, 2 refused by fal, no Bria"
     }
    ]
   },
@@ -39675,8 +39679,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "08da01fb84eac05085b60b232eff45c9f3708a1c",
- "synced_at": "2026-12-12T02:11:53+00:00",
+ "synced": "6c7971e25c4603a9abda82a5df871e291bbfdcac",
+ "synced_at": "2026-12-12T02:12:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
