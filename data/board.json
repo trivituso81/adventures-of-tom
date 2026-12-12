@@ -36454,7 +36454,7 @@
    "id": "c-deedeekf2",
    "tag": "deedeekf2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-1",
@@ -36496,9 +36496,14 @@
     {
      "d": "2026-12-11",
      "t": "Ran lps1 and lps2 once each (fal 01a26821-4f9d-75a0-a13c-5770ad9f7f5e and 01a26821-4f9d-7fe2-b765-70248bc70675), $0.1472. B1: syringe swings up from low at her side to shoulder height, finger on barrel, feet planted. B2: deep lunge, level syringe, near hand on hip, feet slide about 50 px right (lps-B stands 72 px right of lps-A), brief eye closes in both. Nothing else spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as deedeekf2: Deedee Little Pinch: both raw bridges made once ($0.1472), clips and notes saved, waiting on Tom's look"
     }
    ],
-   "after": "t-lps-bridges-qa"
+   "after": "t-lps-bridges-qa",
+   "done": "2026-12-11"
   },
   {
    "id": "c-wctmatte1",
@@ -40676,8 +40681,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "34cccf2dd854d7fe2f873eee834f5aaf5ec12580",
- "synced_at": "2026-12-12T02:43:06+00:00",
+ "synced": "3c32a5f34b62e5ef85acb4a7e70fba966294b12f",
+ "synced_at": "2026-12-12T02:44:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
