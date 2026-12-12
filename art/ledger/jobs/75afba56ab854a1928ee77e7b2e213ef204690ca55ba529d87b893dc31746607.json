@@ -18,7 +18,9 @@
   "resolution": "768P",
   "seed": 1
  },
- "runs": 0,
+ "request_id": "01a268e8-951c-77c1-8b1d-696b15220c93",
+ "runs": 1,
+ "sent_at": "2026-12-12T06:20:20Z",
  "session_id": "bake-20261211-2215",
  "state": "IN_FLIGHT",
  "tier": 1
