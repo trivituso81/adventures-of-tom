@@ -1,0 +1,282 @@
+{
+ "move": "mega_whoopee_cushion_trap",
+ "move_code": "wct",
+ "name": "Mega Whoopee-Cushion Trap (Capstone, remade with bridges)",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "capstone",
+ "length_s": 10.0,
+ "banner_s": 1.5,
+ "length_note": "10.0 s after the kept 1.5 s banner (Tom 12-11); the old build runs 6.8 s",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT 12-11 (rosekf24). Keyframes prepped on the Silly anchor, piccheck PASS on all five. Five bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words; zero emotion words (script-checked on all five prompts); the prompts are Tom's exact text, with no camera or outfit prefix added",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 5,
+  "total_usd": 0.368,
+  "basis": "0.92 s x $0.08 per second at 768P, list price before account discounts: the figure every earlier bridge and the spend ledger use. fal estimate_cost was not re-run for this quote.",
+  "bria_matte_estimate_usd": 0.65,
+  "bria_basis": "Tom's estimate, after raw bridge QA; not run, not priced by a tool",
+  "total_with_matte_usd": 1.018,
+  "suggested_cap_usd": 0.38,
+  "worst_case_usd": 0.648,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 5)",
+  "log_each_with": "python3 tools/polish/spend.py add mega_whoopee_cushion_trap 0.0736 \"bridge wctN\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "spent_usd": 0.0,
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "keyframes": {
+  "wct-A": "crouched low, both hands hold a flat pink rubber whoopee cushion at knee height, neck of the cushion pointing to the viewer's left, closed-lip grin",
+  "wct-B": "still crouched, leaning further forward, both arms pushed forward low, hands open and empty (no cushion), excited grin looking down ahead",
+  "wct-C": "standing, knees slightly bent, shoulders slightly raised, both hands pressed over her ears beside her head, eyes shut tight, huge grin",
+  "wct-D": "standing tall, both hands on hips, chin slightly up, eyes open, closed-lip cheeky grin",
+  "wct-Dopen": "wct-D with only the mouth and jaw replaced by the open mouth (mouth-only composite)"
+ },
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.6
+   ],
+   "what": "bridge 1: stand to wct-A (paid)"
+  },
+  {
+   "s": [
+    0.6,
+    1.6
+   ],
+   "what": "hold wct-A"
+  },
+  {
+   "s": [
+    1.6,
+    2.0
+   ],
+   "what": "bridge 2: wct-A to wct-B (paid); cushion released at 1.9 s and erased from the clip at release"
+  },
+  {
+   "s": [
+    2.0,
+    3.4
+   ],
+   "what": "hold wct-B; game slides the small cushion along the floor 1.9 to 2.6 s, grows the mega cushion flat under the whole monster row 2.6 to 3.4 s"
+  },
+  {
+   "s": [
+    3.4,
+    3.8
+   ],
+   "what": "bridge 3: wct-B to wct-C (paid)"
+  },
+  {
+   "s": [
+    3.8,
+    6.8
+   ],
+   "what": "hold wct-C; small shake on the held picture at 4.2 s (giant toot); monsters drop onto the mega cushion 4.2 to 6.0 s for hit, camera punch and shake; cushion fades by 8.0 s"
+  },
+  {
+   "s": [
+    6.8,
+    7.2
+   ],
+   "what": "bridge 4: wct-C to wct-D (paid)"
+  },
+  {
+   "s": [
+    7.2,
+    9.4
+   ],
+   "what": "hold wct-D / wct-Dopen"
+  },
+  {
+   "s": [
+    9.4,
+    10.0
+   ],
+   "what": "bridge 5: wct-D to stand (paid)"
+  }
+ ],
+ "held_states_and_dialog": {
+  "existing_line": {
+   "key": "whoopee_sit",
+   "line": "Everybody sit down!",
+   "status": "EXISTS in data/lines.js and data/voice-index.json (move-mega-whoopee-cushion-trap.json plays it at slide.say). Kept word for word.",
+   "proposed_s": [
+    0.7,
+    1.6
+   ],
+   "note": "wct-A has no open-mouth picture, so the line plays on the closed-lip picture unless Tom wants a wct-Aopen made"
+  },
+  "draft_line": {
+   "line": "Excuse YOU!",
+   "window_s": [
+    7.3,
+    8.2
+   ],
+   "status": "NOT WIRED. Draft, pending Tom's approval: whoopee1 already has an existing line, so Tom's rule keeps that one. wct-Dopen is ready if he approves it."
+  },
+  "mouth": "alternate wct-D and wct-Dopen on a line in the D hold, ending closed"
+ },
+ "props": {
+  "mega_cushion": {
+   "status": "EXISTS",
+   "files": "art/raw/stage/rose-cushion3q.png (inflated), rose-cushionflat.png (burst), rose-tubaburst.png (blast rings and notes), baked as data/stage/rose-cushion3q.js, rose-cushionflat.js, rose-tubaburst.js; game code engine/b3-whoopee.js"
+  },
+  "small_cushion": {
+   "status": "MISSING",
+   "note": "No separate cutout of the small flat pink whoopee cushion in wct-A exists. art/raw/stage/rose-whoopee.png is a different, older raw picture (top-down, not baked to data/stage). It must be made before the game can slide it along the floor 1.9 to 2.6 s.",
+   "cheapest_route": "cut it from wct-A.png itself (a free matte of the held prop, the way the rst snake and the throw stage objects were cut from their own frames)"
+  }
+ },
+ "kept_from_whoopee1": [
+  "1.5 s Capstone banner (B3G_CAPBANNER, rose/proud bust)",
+  "whoopee fart sound (whoopeeFart in data/sfx-clips.js)",
+  "toot burst picture (rose/tubaburst)",
+  "monsters' sit-pancake bounce",
+  "callout \"Whoopee Trap!\"",
+  "hit (Racket, all foes) and the Embarrassed / Shamed status and composure rows"
+ ],
+ "risks": [
+  "B1: the cushion must appear from behind her back although the first picture shows hands clasped at her waist; the bas bridge 1 produced a falling object and a starburst, so watch for invented objects and glow",
+  "B2: the cushion must leave her hands and the clip must end empty-handed; its pink body is a colour tools/clip-bake/bake_clip.py --erase does not know yet (lime, white and lamby only), so the erase at release needs a new rule or a manual cutout at the matte step",
+  "B3: large pose change (crouch to standing with both hands to the ears) in 0.92 s",
+  "B5: ends on the anchor with hands clasped; wct-D has hands on hips, so the hands must travel to the waist"
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's visual QA of the five raw clips",
+  "bria": "not run, about $0.65 estimated, after raw bridge QA",
+  "retries": "none until Tom says"
+ },
+ "bridges": [
+  {
+   "name": "wct1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/wct-A.png",
+   "scheduled_action": "Stand, cushion out from behind her back, crouch at knee height",
+   "out": "art/raw/clips/wct1-stand-A-t1.mp4",
+   "prompt": "Both hands bring the flat rubber whoopee cushion out from behind her back as she bends her knees into a low crouch and holds it low at knee height in front of her.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Both hands bring the flat rubber whoopee cushion out from behind her back as she bends her knees into a low crouch and holds it low at knee height in front of her.",
+    "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-A.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once"
+  },
+  {
+   "name": "wct2-A-B",
+   "paid": true,
+   "window_s": [
+    1.6,
+    2.0
+   ],
+   "first": "art/raw/keyframes/rose-prankster/wct-A.png",
+   "last": "art/raw/keyframes/rose-prankster/wct-B.png",
+   "scheduled_action": "Push cushion forward low along the ground (release at 1.9 s; erase the cushion from the clip at release)",
+   "out": "art/raw/clips/wct2-A-B-t1.mp4",
+   "prompt": "Staying crouched low, she pushes the flat whoopee cushion forward low along the ground with both hands until her arms extend forward with open empty palms.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Staying crouched low, she pushes the flat whoopee cushion forward low along the ground with both hands until her arms extend forward with open empty palms.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-B.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once"
+  },
+  {
+   "name": "wct3-B-C",
+   "paid": true,
+   "window_s": [
+    3.4,
+    3.8
+   ],
+   "first": "art/raw/keyframes/rose-prankster/wct-B.png",
+   "last": "art/raw/keyframes/rose-prankster/wct-C.png",
+   "scheduled_action": "Straighten up, hands over ears, eyes shut",
+   "out": "art/raw/clips/wct3-B-C-t1.mp4",
+   "prompt": "She straightens up from the low crouch onto slightly bent knees, raises her shoulders, clamps both hands over her ears beside her head, and shuts her eyes tightly.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "She straightens up from the low crouch onto slightly bent knees, raises her shoulders, clamps both hands over her ears beside her head, and shuts her eyes tightly.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-C.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once"
+  },
+  {
+   "name": "wct4-C-D",
+   "paid": true,
+   "window_s": [
+    6.8,
+    7.2
+   ],
+   "first": "art/raw/keyframes/rose-prankster/wct-C.png",
+   "last": "art/raw/keyframes/rose-prankster/wct-D.png",
+   "scheduled_action": "Hands drop to hips, stand tall, eyes open, chin up",
+   "out": "art/raw/clips/wct4-C-D-t1.mp4",
+   "prompt": "Her hands drop from her ears onto her hips as she stands tall, opens her eyes, lifts her chin slightly, and shifts her weight onto one leg.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Her hands drop from her ears onto her hips as she stands tall, opens her eyes, lifts her chin slightly, and shifts her weight onto one leg.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-C.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/wct-D.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once"
+  },
+  {
+   "name": "wct5-D-stand",
+   "paid": true,
+   "window_s": [
+    9.4,
+    10.0
+   ],
+   "first": "art/raw/keyframes/rose-prankster/wct-D.png",
+   "last": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "scheduled_action": "Hands off hips and together at the waist, settle onto both feet",
+   "out": "art/raw/clips/wct5-D-stand-t1.mp4",
+   "prompt": "Her hands lift off her hips and clasp together in front of her waist as she settles evenly onto both feet.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Her hands lift off her hips and clasp together in front of her waist as she settles evenly onto both feet.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/wct-D.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once"
+  }
+ ]
+}
