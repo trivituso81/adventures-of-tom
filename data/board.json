@@ -34630,6 +34630,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecookd: ko1 and cast prompts tightened (no left or right words); re-run t2 $0.192. cast PASS by eye (both hands rise, match cst.png). ko1 still rises on frame 3, second miss the same way, no third try without Tom. Bria v3 held, $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeecooke: Home Cook ko1 end frame rescaled to 0.93 (head was 11 px under idle, Neat Freak kneel is 61 px under), no spend"
     }
    ]
   },
@@ -40035,8 +40039,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "d631bfc3203182132a28440d831d7ab4762a2f6a",
- "synced_at": "2026-12-12T02:22:31+00:00",
+ "synced": "fb7ad327341e623d3b56633802efded5e622e5fb",
+ "synced_at": "2026-12-12T02:23:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
