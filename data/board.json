@@ -38756,6 +38756,20 @@
    "waiting_on": "tom"
   },
   {
+   "id": "t-filwatch2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-rose-1",
+   "title": "The Floor Is Lava!: watch the bigger lava, cushion and jumps",
+   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, Lamby Lover, The Floor Is Lava!, or watch the three 951x648 films sent in chat. Look for: the lava floor under each monster is half as big again, the cushion is half as big again with Rose standing on it, then Rose jumps up and down four times (a boing each time, the cushion squashes a little each time she lands), then hops off. Tap All good, or Something is wrong and say what you saw. Nothing waits on this (card c-filbig1).",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -38774,20 +38788,6 @@
      "t": "voice-gen asked for a person."
     }
    ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
-   "id": "t-filwatch2",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "fyi": true,
-   "thread": "anim-rose-1",
-   "title": "The Floor Is Lava!: watch the bigger lava, cushion and jumps",
-   "next": "Open ADMIN > BATTLE LAB > SOLO > Rose, Lamby Lover, The Floor Is Lava!, or watch the three 951x648 films sent in chat. Look for: the lava floor under each monster is half as big again, the cushion is half as big again with Rose standing on it, then Rose jumps up and down four times (a boing each time, the cushion squashes a little each time she lands), then hops off. Tap All good, or Something is wrong and say what you saw. Nothing waits on this (card c-filbig1).",
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
