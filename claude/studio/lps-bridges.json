@@ -7,7 +7,7 @@
  "slot": "basic",
  "length_s": 4.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "DRAFT 12-11 (deedeekf1). Keyframes prepped on the nurse anchor, piccheck PASS. Two paid bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "status": "12-11 deedeekf4: bridge 1 DROPPED after two misses (t1, t2, Tom QA 18:49 and 18:55); bridge 2 t1 locked and is the only bridge to matte. Entrance and exit are a 0.1 s flash. Matte quoted, not paid, waits on t-lps-matte-go.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -60,28 +60,28 @@
     0.0,
     0.45
    ],
-   "what": "her run video takes her to the monster (exists, not paid)"
+   "what": "her run video takes her to the monster (exists)"
   },
   {
    "s": [
     0.45,
-    0.95
+    0.55
    ],
-   "what": "bridge 1 (standing to lps-A), speed 1.84x"
+   "what": "0.1 s white flash (game-drawn) covering the cut from the run video to lps-A"
   },
   {
    "s": [
-    0.95,
+    0.55,
     2.8
    ],
-   "what": "hold lps-A / lps-Aopen, line 0.95 to 2.75 s"
+   "what": "hold lps-A / lps-Aopen; line 'Retired registered nurse! Little pinch!' 0.95 to 2.75 s unchanged, mouth alternates lps-A and lps-Aopen, ends closed"
   },
   {
    "s": [
     2.8,
     3.05
    ],
-   "what": "bridge 2 (lps-A to lps-B), speed 3.68x; the hit lands at 3.05 s with lps-prop-pinch at the needle tip on the monster's front (a punch, Pinched)"
+   "what": "bridge 2 t1 forward (lps-A to lps-B), speed 3.68x; the hit lands at 3.05 s with lps-prop-pinch at the needle tip (a punch, Pinched)"
   },
   {
    "s": [
@@ -95,27 +95,34 @@
     3.1,
     3.35
    ],
-   "what": "bridge 2 played backward, free"
+   "what": "bridge 2 t1 played backward, free (back to lps-A)"
   },
   {
    "s": [
     3.35,
+    3.52
+   ],
+   "what": "hold lps-A"
+  },
+  {
+   "s": [
+    3.52,
     3.62
    ],
-   "what": "bridge 1 played backward, free (syringe goes behind her back, arms hang down)"
+   "what": "0.1 s white flash covering the cut from lps-A to the run video home"
   },
   {
    "s": [
     3.62,
     4.0
    ],
-   "what": "her run video takes her home (exists, not paid)"
+   "what": "her run video takes her home (exists)"
   }
  ],
  "bridges": [
   {
    "name": "lps1-stand-A",
-   "paid": true,
+   "paid": false,
    "window_s": [
     0.45,
     0.95
@@ -139,7 +146,8 @@
    "fal_url": null,
    "frames_seen": null,
    "prompt_t1_failed": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She starts standing with both arms hanging at her sides. Her far hand comes out from behind her back holding a clear plastic syringe with a bright orange plunger and a short silver needle, and lifts it to shoulder height with the barrel vertical and the needle pointing up. At the same time her near hand rises in front of her chest and its index finger touches the side of the barrel. Her feet stay planted in the same place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
-   "t1_note": "t1 (art/raw/clips/lps-bridge1-stand-A-t1.mp4, request 01a26821-4f9d-75a0-a13c-5770ad9f7f5e) FAILED Tom QA 12-11 18:49: syringe appeared low at her far thigh with a ghost smudge on frame 1, eyes shut mid-swing. t2 is the one prompt-only retry Tom approved ($0.0736, cap $0.10). Bridge 2 t1 PASSED and is locked."
+   "t1_note": "t1 (art/raw/clips/lps-bridge1-stand-A-t1.mp4, request 01a26821-4f9d-75a0-a13c-5770ad9f7f5e) FAILED Tom QA 12-11 18:49: syringe appeared low at her far thigh with a ghost smudge on frame 1, eyes shut mid-swing. t2 is the one prompt-only retry Tom approved ($0.0736, cap $0.10). Bridge 2 t1 PASSED and is locked.",
+   "status": "DROPPED (Tom 12-11 18:55): t1 and t2 both failed (syringe appeared from nothing, eyes shut for about half the clip). No third try, no matte. Files kept as raw evidence: art/raw/clips/lps-bridge1-stand-A-t1.mp4, -t2.mp4."
   },
   {
    "name": "lps2-A-B",
@@ -166,11 +174,22 @@
    "request_id": null,
    "fal_url": null,
    "frames_seen": null,
-   "status": "PASS (Tom 12-11 18:49), locked as lps-bridge2-A-B-t1.mp4, no retry"
+   "status": "LOCKED (Tom 12-11 18:49 PASS): lps-bridge2-A-B-t1.mp4, played forward for the lunge and reversed back to lps-A, no retry"
   }
  ],
  "after_bridges": {
-  "wait_for": "Tom's go; then Tom's visual QA of the 2 raw clips",
-  "not_done": "no Bria, no lines baked, no retry, no second seed without Tom"
+  "wait_for": "Tom's GO on t-lps-matte-go",
+  "not_done": "no Bria run, no bake, no retry"
+ },
+ "matte_plan": {
+  "quote": "claude/studio/lps-matte-quote.md",
+  "items": [
+   "bridge 2 t1 whole clip (0.917 s)",
+   "stills lps-A, lps-Aopen, lps-B, lps-prop-pinch"
+  ],
+  "total_usd": 0.1178,
+  "cap_usd": 0.13,
+  "settings": "bria/video/background-removal/v3 and fal-ai/bria/background/remove, background Transparent, video WebM VP9 with alpha",
+  "spent_usd_matte": 0.0
  }
 }

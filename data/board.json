@@ -36899,7 +36899,7 @@
    "changed": "2026-12-11",
    "thread": "anim-deedee-1",
    "tag": "deedeekf4",
-   "next": "Waits on Tom: t-lps-b1t2-qa. Then quote the matte, or retry bridge 1 once, as his answer says.",
+   "next": "Bridge 1 dropped on Tom QA (two misses); 0.1 s flash plan and matte quote for bridge 2 t1 plus 4 stills ($0.1178, cap $0.13) written (claude/studio/lps-matte-quote.md). Waits on t-lps-matte-go. Nothing paid for Bria.",
    "prompt": {
     "what": "Acts on Tom's QA of bridge 1 t2: quotes the Bria matte or retries bridge 1 once.",
     "before": [
@@ -36913,6 +36913,68 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf3 (card c-deedeekf3)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Dropped bridge 1 per Tom; lps-bridges.json updated (flash entrance and exit, bridge 2 t1 locked); matte quoted $0.1178 (cap $0.13). Nothing spent this session."
+    }
+   ],
+   "after": "t-lps-matte-go"
+  },
+  {
+   "id": "t-lps-matte-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Little Pinch: spend up to $0.13 on the Bria matte?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-deedeekf5"
+   ],
+   "next": "Bridge 1 is dropped. The move now runs: her run video, a 0.1 s white flash, lps-A held for the line, bridge 2 forward for the lunge and poke, back to lps-A, a 0.1 s flash, run home. Quote for the only paid step left: Bria matte (transparent background, so no black boxes) of bridge 2 t1 whole clip $0.0458 plus four stills (lps-A, lps-Aopen, lps-B, lps-prop-pinch) $0.072 = $0.1178 at list price, cap $0.13 (claude/studio/lps-matte-quote.md). Nothing is spent until you answer in chat. This unblocks c-deedeekf5.",
+   "choices": [
+    "GO: matte bridge 2 t1 and the 4 stills, then bake and wire, up to $0.13 (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "Claude mattes once each, checks the corners and edges, bakes and wires the move, and stops for your watch.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf4 (card c-deedeekf4)."
+    }
+   ]
+  },
+  {
+   "id": "c-deedeekf5",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "title": "Deedee Little Pinch: matte, bake and wire",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "waiting_on": "tom",
+   "thread": "anim-deedee-1",
+   "tag": "deedeekf5",
+   "next": "Waits on Tom: t-lps-matte-go. Then matte bridge 2 t1 and the 4 stills once each, check, bake, wire the move with the flash entrance and exit.",
+   "prompt": {
+    "what": "Mattes bridge 2 t1 and four stills of Little Pinch, bakes and wires the move.",
+    "before": [
+     "Tom answers t-lps-matte-go in chat; the session records it on the card."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/lps-bridges.json, claude/studio/lps-matte-quote.md, claude/studio/flb-bridges-run2.md (the pattern) and card c-deedeekf5 in data/board.json. First push: board: start c-deedeekf5, recording Tom's chat answer on t-lps-matte-go. If GO: matte bridge 2 t1 (whole clip, Transparent, WebM VP9 alpha) and lps-A, lps-Aopen, lps-B, lps-prop-pinch once each (cap $0.13), log spend with tools/polish/spend.py, check all four corners transparent, bake the clip and stills, wire the move on the timeline in lps-bridges.json (0.1 s flashes, bridge 2 forward and reversed, line 0.95 to 2.75 s), record at 951x648, no retry, stop for Tom's watch card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf4 (card c-deedeekf4)."
     }
    ]
   },
