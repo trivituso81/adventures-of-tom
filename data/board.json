@@ -35301,7 +35301,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/ssr-bake-notes.md and card c-rosekf25 in data/board.json, then change only what Tom's note on t-ssr-play names in data/moves/move-supersonic-raspberry.json through tools/polish/ssr_wire.py, test, record at 951x648 and push. Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "id": "c-rosekf25",
-   "col": "prog",
+   "col": "done",
    "tag": "rosekf25",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -35311,7 +35311,7 @@
     "url": "",
     "opening": "\"Both OK. t-ssr-bridges-qa PASSED on both bridges ... Bria v3 matting spend is approved.\""
    },
-   "next": "Fix for t-ssr-play's fail shipped as rosekf25a: lettering moved clear of the damage number, recordings trimmed to the move's first frame. Next: Tom watches again on t-ssr-play.",
+   "next": "Signed off by Tom 12-11 18:44. $0.00 additional spend.",
    "history": [
     {
      "d": "2026-12-11",
@@ -35340,6 +35340,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf25a: Rose's Supersonic Raspberry fix: PBBBBBT no longer sits on the damage number, recordings start at the move"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (18:44): t-ssr-play passed; Supersonic Raspberry signed off. Closed as passed, $0.00 additional spend."
     }
    ],
    "done": "2026-12-11"
@@ -35349,7 +35353,7 @@
    "title": "Watch Rose's Supersonic Raspberry",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "thread": "anim-rose-1",
@@ -35375,9 +35379,14 @@
     {
      "d": "2026-12-11",
      "t": "Reopened by rosekf25a: Tom reported a fail on the first recordings; the fix is in the new ones."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (18:44): All good. Passed visual QA on both rosekf25a recordings."
     }
    ],
-   "note": "Tom (12-11 18:19): failed visual QA on both recordings; Rose in the pink idle, PBBBBBT over the damage number, hit about 0.1 s late. Zero more fal spend."
+   "note": "Tom (12-11 18:19): failed visual QA on both recordings; Rose in the pink idle, PBBBBBT over the damage number, hit about 0.1 s late. Zero more fal spend.",
+   "answer": "All good"
   },
   {
    "id": "c-bas2kf1",
