@@ -35250,7 +35250,7 @@
    "id": "c-rosekf24",
    "tag": "rosekf24",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-3",
@@ -35263,7 +35263,7 @@
     "url": "wct GO, 2026-12-11",
     "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
    },
-   "next": "All five bridges PASSED. Bria matte quoted $0.2292, not run. Waits on Tom: t-wct-matte-go.",
+   "next": "Signed off by Tom (19:48). Mega Whoopee-Cushion Trap is locked in Rose's Prankster reel; total move spend $0.705 exact, $0.74 in the ledger.",
    "prompt": {
     "what": "Run Rose's Mega Whoopee-Cushion Trap (wct) five H3 Max bridges once each and stop for Tom's look at the raw clips.",
     "before": [
@@ -35321,8 +35321,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom GO 18:29: bridges 1 and 5 run once each with his full-opener prompts, both delivered, $0.1472, no retry, no Bria. Waits on t-wct-bridges-qa2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (19:48): signed off. wct (build wctpolish2, commit afeb303) is locked in Rose's Prankster reel; move spend $0.705 exact, about $0.74 rounded in the ledger."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-wct-bridges-go",
@@ -37172,7 +37177,7 @@
    "title": "Watch Rose's Mega Whoopee-Cushion Trap",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "thread": "anim-rose-3",
@@ -37182,7 +37187,7 @@
     "c-wctmatte2"
    ],
    "fyi": true,
-   "next": "Watch the two new recordings sent in chat (wct-fight-big-951x648.mp4, wct-fight-trio-951x648.mp4). Check: the toy cushion slides in front of the ground at about 50 px wide (same as the held one); at 2.60 s it starts to grow and is then drawn UNDER the monsters (never over the mud monster's face or the boss's belly); by 3.4 s it is the mega cushion with the nozzle pointing left; the toot puff and the 23 DAMAGE number are as in the last pass.",
+   "next": "Signed off by Tom (19:48): both 951x648 recordings of build wctpolish2 pass. Nothing needed from you.",
    "history": [
     {
      "d": "2026-12-11",
@@ -37195,8 +37200,14 @@
     {
      "d": "2026-12-11",
      "t": "Tom (19:24): 2.9 s frame showed the growing cushion over the monsters. Fixed by wctpolish2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (19:48): All good. Both 951x648 recordings of wctpolish2 (commit afeb303) pass final QA."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good"
   },
   {
    "id": "t-stdanim-deedeelook",
@@ -37836,7 +37847,7 @@
    "done": "2026-12-11",
    "after": "t-wct-play",
    "blocks": [],
-   "next": "Shipped as wctpolish2. Waits on Tom: t-wct-play.",
+   "next": "Shipped as wctpolish2 and signed off by Tom (19:48).",
    "prompt": {
     "what": "Draw the growing toy cushion under the monsters from 2.60 s, widen the toy to match the held cushion, retire the stale whoopee_test.",
     "before": [
@@ -37850,6 +37861,10 @@
     {
      "d": "2026-12-11",
      "t": "wctpolish2: from the end of the slide (2.60 s) the growing toy cushion is on the ground layer under every monster (no more pink over the mud monster face or the boss belly); toy width .39 of Rose height (about 50 px at 951, the held cushion measures 51); tools/whoopee_test.py (old 1.0 s banner test) retired with its night row."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (19:48): signed off."
     }
    ]
   },
