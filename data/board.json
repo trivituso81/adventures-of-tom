@@ -39715,7 +39715,7 @@
    "id": "c-gatefind1",
    "tag": "gatefind1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39723,7 +39723,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Unblocked: Tom said fix both (12-11 22:46). Runs in the same chat, after c-tier1turbo1.",
+   "next": "In progress: the face check gets a nose-and-mouth measure and the halo count stops taking the picture's own grey things for backdrop, each proven on the six bake-off clips and replayed on the stored ones. $0.00.",
    "prompt": {
     "what": "Corrects two checks of the QA gate that the bake-off clips showed to be wrong, by Tom's answer on t-gatefind-go, with a replay as proof. Spends nothing.",
     "before": [
@@ -39749,6 +39749,10 @@
     {
      "d": "2026-12-11",
      "t": "Note from Tom: \"Fix BOTH misses on t-gatefind-go in tools/studio/preexec_gate_v2.py ($0.00)\". Face: \"tighten mid-clip occlusion detection over the mouth/nose corridor so forearm/hand crossings like frames 10-11 of ... pair3-deedee-max.mp4 and pair3-deedee-turbo.mp4 reliably FAIL face-corridor occlusion. Add regression tests proving both clips flag occlusion while clean frames pass.\" Halo: \"stop counting neutral grey pixels that belong to the locked input keyframes' subject/prop matte (such as Tom's grey glass jar rim and grey shoes ...) as residual #808080 backdrop halo. Add regression tests proving Pair 1 Max and Turbo both pass halo <= 1.5% while 2px-too-wide mattes still fail decisively.\""
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
     }
    ]
   },
