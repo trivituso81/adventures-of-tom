@@ -35332,7 +35332,7 @@
   {
    "id": "t-flb-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-2",
@@ -35359,9 +35359,16 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO with a $0.15 cap and locked the wiring timeline (line 0.5 s, hold A 0.5 to 3.05, bridge 2 at 3.1 to 3.6, hold B 3.6 to 5.4, B2 reversed 5.4 to 5.9, hold A 5.9 to 6.4, B1 reversed 6.4 to 7.0). Run by rosekf27."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-11",
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom (18:06): \"GO approved on t-flb-bridges-go ($0.1472 cap for the 2 H3 Max 768p bridges; hold Bria matting until raw bridge QA passes). Locked decisions for wiring (no changes to the 2 bridges): widen the flb-A / flb-Aopen mouth window to fit the full 2.51 s lamby_fort line cleanly: start the line at 0.5 s, hold flb-A / flb-Aopen 0.5 to 3.05 s, shift Bridge 2 (flb-A -> flb-B) to 3.1 to 3.6 s, hold flb-B 3.6 to 5.4 s, reverse Bridge 2 5.4 to 5.9 s, hold flb-A 5.9 to 6.4 s, reverse Bridge 1 6.4 to 7.0 s. Keep flb-B face angle as-is; we will QA the head turn in raw Bridge 2 before matting. anim-rose-2 thread label approved.\""
   },
   {
    "id": "t-lgh-falcredits",
@@ -35470,6 +35477,40 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rosekf27",
+   "tag": "rosekf27",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose flb: run the two bridges once, show the raw clips",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "",
+    "opening": "\"GO approved on t-flb-bridges-go ($0.1472 cap for the 2 H3 Max 768p bridges; hold Bria matting until raw bridge QA passes).\""
+   },
+   "next": "Running the two flb bridges once each on fal, then looking at the frames. No Bria, no retry.",
+   "prompt": {
+    "what": "Quote the Bria matte for Rose's two Fort Lamby bridges and stop for Tom's GO.",
+    "before": [
+     "Answer the Tom card t-flb-bridges-qa on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/fil-matte-quote.md and the fil, lbp and bst precedents)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/flb-keyframes-prep.md, claude/studio/flb-bridges.json, claude/studio/flb-bridges-run1.md, the card t-flb-bridges-qa (Tom's answer and note) and card c-rosekf27 in data/board.json, then claude/studio/fil-matte-quote.md as the model. Your first push is the commit board: start c-rosekf27's follow-on card named in Tom's answer. Quote only: measure where each raw clip stops moving, decide each trim, price the Bria mattes (bria/video/background-removal/v3 at $0.05 a second, fal-ai/bria/background/remove at $0.018 a picture, for flb-A, flb-Aopen and flb-B, no prop stills) and write claude/studio/flb-matte-quote.md, then add the Tom GO card and stop. Spend nothing, no retry, no second seed. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (18:06) answered GO on t-flb-bridges-go with a $0.15 cap, locked the wiring timeline and held Bria matting until the raw bridges pass his QA. Run both bridges once each, no retry, no second seed, look at the frames. No session link in context, so chat url is blank."
+    }
+   ]
   }
  ],
  "sessions": [
