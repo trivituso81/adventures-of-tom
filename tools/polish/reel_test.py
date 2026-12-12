@@ -48,7 +48,7 @@ with sync_playwright() as pw:
         seen = pg.evaluate("()=>({drawn:Object.assign({},B3T0S.drawn),log:B3.log.slice(-40),plays:B3.log.filter(t=>/ plays /.test(t)).length,ui:B3.ui})")
         if seen['plays'] >= 1 and all(seen['drawn'].get(k, 0) > 0 for k in ('hit', 'dodge', 'ko2', 'levelup')): break
         pg.wait_for_timeout(700)
-    said = [t for t in seen.get('log', []) if t.startswith('Deedee: ')]
+    import re as _re; said = [t for t in seen.get('log', []) if _re.fullmatch(r'Deedee: [a-z ]+\.', t)]   # the eight state names; her own spoken move line (Deedee: "..." <move>.) is not one of them
     check('R6 the reel first shows the standard states, each named (guard, hit, dodge, give, cast, knocked out, victory, level up)', [t.replace('Deedee: ', '').rstrip('.') for t in said] == ['guard', 'hit', 'dodge', 'give', 'cast', 'knocked out', 'victory', 'level up'], said)
     check('R6 with &tier0=1 the four Tier 0 pictures were drawn during it, and then she plays her first move', all(seen['drawn'].get(k, 0) > 0 for k in ('hit', 'dodge', 'ko2', 'levelup')) and seen['plays'] >= 1, seen.get('drawn'))
     pg.goto(base + '/battle-lab.html?reel=std_deedee'); pg.wait_for_function(live, timeout=120000)

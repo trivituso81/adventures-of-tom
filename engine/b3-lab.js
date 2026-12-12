@@ -128,6 +128,7 @@ function b3StdShow(u,done) {
   for(const st of ['guard','guardidle','hit','dodge','give','cast','ko','victory','levelup']) b3cWant(b3cOf(u.id,st),30000);
   const T0=typeof b3t0Begin==='function'?b3t0Begin:()=>0,E=typeof b3t0Of==='function'?b3t0Of(u):null,ko=E&&E.ko1!=null&&BCLIPS[b3cOf(u.id,'ko')]?BCLIPS[b3cOf(u.id,'ko')].ms[E.ko1]/1000+1.6:dur('ko',2)+1.2,vic=dur('victory',1.2)+.6;
   let t=.5; const at=(d,fn)=>{ b3After(t,()=>{ if(live()) fn(); }); t+=d; };
+  const b3Say=txt=>{ window.b3Say(txt); const m=/: (.+)\.$/.exec(txt); if(m&&typeof b3Pop==='function') b3Pop(k,m[1].toUpperCase(),'#e8ecf4'); };   // reellink1a: the state's name also pops over the fighter, where every screen size shows it
   at(2.0,()=>{ b3Say(u.name+': guard.'); u._sh=vu().sh; vu().sh=Math.max(1,vu().sh||0); });
   at(1.6,()=>{ vu().sh=u._sh||0; });
   at(1.4,()=>{ b3Say(u.name+': hit.'); if(!T0(k,'hit')) b3cBodyClip(k,'hit'); });

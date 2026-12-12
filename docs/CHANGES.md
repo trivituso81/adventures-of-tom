@@ -1,3 +1,7 @@
+## reellink1a (2026-12-12): in a kit's review reel each standard state's name now pops over the fighter (the wide screen showed no message line for it); one check of the reel test reads only the eight state names
+
+Part of card c-reellink1, found on the look at the reel at 951 x 648 after reellink1 shipped. `b3StdShow` (engine/b3-lab.js) pops GUARD, HIT, DODGE, GIVE, CAST, KNOCKED OUT, VICTORY and LEVEL UP over the fighter as each one starts, with the same pop a real DODGE uses. `tools/polish/reel_test.py` R6 took Deedee's own spoken move line for a ninth state name once the reel had played far enough; it now reads the eight names only. Tests: `reel_test.py` 13 of 13 (run twice), `tools/smoke.py` passes.
+
 ## animpace1b (2026-12-12): every battle effect is now drawn from the painted sheets by one shared kit, with a preset per tier; the square burst, the code ball, the white blink and the flat flash are gone. Part 2 of 5 of the battle pacing card, $0.00
 
 Card c-animpace1. Tom's override O3 (12-11 21:45): rule E12 stays, every effect draws the baked painted sheets of `data/vfx-paint.js`, no ring, puff, ribbon, heart, confetti bar or pixel word drawn in code, except the Gamer Geek retro steps.
