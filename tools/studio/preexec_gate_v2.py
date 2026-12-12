@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""tools/studio/preexec_gate_v2.py (pipev2, card c-pipev2, Tom 2026-12-11): the automated QA gate every Animation Studio clip passes BEFORE Tom (the executive) sees it.
+Six deterministic checks, no vision model, no network, $0.00. Same input, same answer.
+
+  a) ENDPOINT LOCK   the clip's first frame against the start picture and its last frame against the end picture: foreground RMSE 9.0 or less (0..255, over
+                     the pixels that are figure in either, edges 2 px in ignored) and the foot baseline (lowest figure row) within 4 px.
+  b) MASS            the opaque area of every frame within 82% to 118% of the straight line from the first frame's area to the last frame's; no jump of 4.0%
+                     or more between two frames.
+  c) DEBRIS, WEBBING no floating opaque island of 20 to 400 px outside a named prop zone; every enclosed backdrop gap (flat as the backdrop and walled by
+                     figure, the rule of local_matte_v2.py) has mean alpha under 0.15.
+  d) HALO            the cut-out over #0a0a12 and over #f5f0e6: at most 1.5% of the outer 3 px still reads as neutral backdrop grey on either swatch.
+  e) FACE CORRIDOR   the eye-nose-mouth box of the start picture is followed through the clip; a frame where it is covered (a sleeve or a hand wiped across
+                     the face) for 2 frames or more fails. The same pass measures the nearest a bare limb comes to the face.
+  f) BATTLE 3 SMOKE  (after the bake, before the push) the game is loaded headless: 0 console errors and 0 missing files, each baked clip's length on
+                     screen within 0.15 s of the planned length, and a clip with a talking mouth really swaps to its *open picture and ends closed.
+
+Routing (claude/studio/standard-animations-brief.md v2.0): the Stage 1 cut-out is free (tools/studio/local_matte_v2.py). A clip goes to the paid Stage 2
+(bria/video/background-removal/v3, $0.05 a second) ONLY when Stage 1 fails one of the four matte checks: silhouette erosion above 3.5%, enclosed webbing
+above 0.15 alpha, boundary chatter above 2.2% or a flicker island under 64 px, or halo above 1.5%. A failure of a, b, the debris half of c, or e is a fault
+of the VIDEO (fault_layer bridge): no cut-out can fix it and it is never re-rolled blind (tools/studio/fal_dispatch.py allows one run per picture pair).
+
+Usage (repo root):
+  python3 -I tools/studio/preexec_gate_v2.py check <clip.mp4> --start <start.png> --end <end.png> --code guard [--matte <local_matte_v2 outdir | matte.webm>]
+        [--tier 2] [--batch <id>] [--cost 0.0736] [--face-box x0,y0,x1,y1] [--prop-zone x0,y0,x1,y1 ...] [--out report.json] [--telemetry-dir art/ledger/telemetry]
+  python3 -I tools/studio/preexec_gate_v2.py smoke <manifest.json>     {"clips":[{"id":"rose_prank_std_guard","expect_s":1.6,"lipsync":{...}|null}]}
+Exit code: 0 PASS, 3 ESCALATE (Stage 2 quote printed, nothing is sent), 1 FAIL.
+Test: python3 -I tools/studio/preexec_gate_test.py"""
+import argparse, functools, glob, http.server, json, os, socketserver, subprocess, sys, tempfile, threading, time
+import numpy as np
+import cv2
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import local_matte_v2 as LM
+
+LIMITS = {'endpoint_rmse': 9.0, 'foot_drift_px': 4, 'mass_lo': 0.82, 'mass_hi': 1.18, 'mass_jump': 0.04, 'island_lo': 20, 'island_hi': 400, 'webbing_alpha': 0.15,
+          'halo_pct': 1.5, 'erosion_pct': 3.5, 'chatter_pct': 2.2, 'flicker_px': 64, 'face_ncc': 0.30, 'face_frames': 2, 'smoke_s': 0.15}
+# b) The 4.0% frame-to-frame limit is Tom's (2026-12-11). Replay of 21 accepted clips (Rose Prankster's 15, Deedee's ko1 and guard takes, 2026-12-11): the codes
+# below jump 4.9% to 10.1% in their accepted takes, because an arm or leg leaving the body adds outline area in one frame with no change of mass. They get 12%;
+# every other code keeps 4.0%. Change a number here only on a replay, and say so in docs/CHANGES.md.
+MASS_JUMP_FAST = {'hit': 0.12, 'dodge': 0.12, 'ddg': 0.12, 'ko1': 0.12, 'ko2': 0.12, 'runstart': 0.12, 'runab': 0.12, 'runba': 0.12}
+SWATCHES = {'dark #0a0a12': (0x12, 0x0a, 0x0a), 'light #f5f0e6': (0xe6, 0xf0, 0xf5)}   # BGR
+BRIA_V3 = ('bria/video/background-removal/v3', 0.05)
+
+
+# ---------- inputs ----------
+def fit_key(path, w, h):
+    """A 720 x 1280 start or end picture in the clip's frame, the way H3 Max follows its first picture: scaled to the clip's width, centre-cropped (or padded
+    with the picture's own border colour) to the clip's height."""
+    a = cv2.imread(path, cv2.IMREAD_COLOR)
+    if a is None: sys.exit('cannot read ' + path)
+    s = w / a.shape[1]; hh = int(round(a.shape[0] * s)); a = cv2.resize(a, (w, hh), interpolation=cv2.INTER_LANCZOS4 if s > 1 else cv2.INTER_AREA)
+    if hh >= h: y0 = (hh - h) // 2; return a[y0:y0 + h]
+    pad = np.empty((h, w, 3), np.uint8); pad[...] = np.median(LM.border_px(a), axis=0).round().astype(np.uint8); y0 = (h - hh) // 2; pad[y0:y0 + hh] = a; return pad
+
+
+def read_matte(src, frames):
+    """Returns (RGBA per clip frame, stage name)."""
+    if src is None:
+        d = tempfile.mkdtemp(prefix='gate_'); rep, rgbas, use, _, _ = LM.matte_frames(frames, True, d, quiet=True); return [rgbas[j] for j in use], 'local', rep
+    if os.path.isdir(src):
+        rep = json.load(open(os.path.join(src, 'frames.json'))); pics = {}
+        for j in set(rep['map']): pics[j] = cv2.imread(os.path.join(src, 'a%04d.png' % j), cv2.IMREAD_UNCHANGED)
+        if len(rep['map']) != len(frames): sys.exit('the matte has %d frames, the clip %d' % (len(rep['map']), len(frames)))
+        return [pics[j] for j in rep['map']], rep.get('stage', 'local'), rep
+    d = tempfile.mkdtemp(prefix='gatem_'); subprocess.run(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', src, '-pix_fmt', 'rgba', os.path.join(d, 'm%05d.png')], check=True)
+    fs = sorted(glob.glob(os.path.join(d, 'm*.png')))
+    if len(fs) != len(frames): sys.exit('the matte has %d frames, the clip %d' % (len(fs), len(frames)))
+    out = []
+    for f in fs:
+        m = cv2.imread(f, cv2.IMREAD_UNCHANGED); out.append(m); os.remove(f)
+    os.rmdir(d); return out, 'bria_v3', {'stage': 'bria_v3'}
+
+
+def silhouette(a):
+    """The flood silhouette of a frame or picture on the backdrop (figure True), by the Stage 1 rule."""
+    try: return ~LM.flood(a)[0]
+    except ValueError: return np.ones(a.shape[:2], bool)
+
+
+def y_max(m):
+    r = np.nonzero(m.any(1))[0]; return int(r.max()) if len(r) else -1
+
+
+# ---------- a) endpoint lock ----------
+def endpoint(frame, key):
+    """RMSE (0..255) between a clip frame and its picture over every pixel that is figure in either, the 2 px along the outline left out. Both are blurred by
+    1.2 px first: an H.264 frame is softer than the PNG it was made from, and the unblurred RMSE of a clip that IS locked measures only that softness
+    (10 to 12 on the accepted Rose Prankster set, kept in the report as rmse_raw). The blurred figure is what moves when the pose or the place moves."""
+    sf, sk = silhouette(frame), silhouette(key); u = sf | sk
+    edge = cv2.dilate((sf ^ cv2.erode(sf.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)   # 2 px each side of the outline
+    m = u & ~edge
+    def rm(x, y):
+        d = x[m].astype(np.float32) - y[m].astype(np.float32); return float(np.sqrt((d * d).mean())) if d.size else 0.0
+    return {'rmse': round(rm(cv2.GaussianBlur(frame, (0, 0), 1.2), cv2.GaussianBlur(key, (0, 0), 1.2)), 2), 'rmse_raw': round(rm(frame, key), 2), 'foot_drift_px': abs(y_max(sf) - y_max(sk)),
+            'iou': round(float((sf & sk).sum()) / max(1.0, float(u.sum())), 4)}
+
+
+# ---------- d) halo on two swatches ----------
+def halo_dual(rgba):
+    """Worst share (%) over the two swatches of outer-3-px pixels that read as neutral backdrop grey after compositing, and are at least 10 Delta-E nearer to
+    backdrop grey than to the figure colour further in (so grey clothes and grey hair are not a halo)."""
+    al = rgba[..., 3].astype(np.float32) / 255.0; op = al > 0.5
+    if not op.any(): return 0.0
+    d = cv2.distanceTransform(op.astype(np.uint8), cv2.DIST_L2, 5); ring = op & (d <= 3.0); core = (op & (d > 5.0)).astype(np.uint8)
+    grey = LM.to_lab(np.uint8([[(128, 128, 128)]]))[0, 0]; worst = 0.0
+    lab_f = LM.to_lab(rgba[..., :3])
+    if core.any():
+        _, idx = cv2.distanceTransformWithLabels(1 - core, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); ys, xs = np.nonzero(core)
+        lut = np.zeros((idx.max() + 1, 3), np.float32); lut[idx[ys, xs]] = lab_f[ys, xs]; inner = lut[idx]
+    else: inner = None
+    for bgr in SWATCHES.values():
+        comp = (rgba[..., :3].astype(np.float32) * al[..., None] + np.float32(bgr) * (1 - al[..., None])).round().astype(np.uint8); lab = LM.to_lab(comp)
+        de_g = np.sqrt(((lab - grey) ** 2).sum(-1)); chroma = np.sqrt((lab[..., 1] - grey[1]) ** 2 + (lab[..., 2] - grey[2]) ** 2)
+        h = ring & (chroma < 6.0) & (np.abs(lab[..., 0] - grey[0]) < 12.0)
+        if inner is not None: h &= (np.sqrt(((lab - inner) ** 2).sum(-1)) - de_g) >= 10.0
+        worst = max(worst, 100.0 * float(h.sum()) / float(max(1, ring.sum())))
+    return worst
+
+
+# ---------- e) face corridor ----------
+def skin_mask(a, fig):
+    y = cv2.cvtColor(a, cv2.COLOR_BGR2YCrCb); return fig & (y[..., 1] >= 135) & (y[..., 1] <= 180) & (y[..., 2] >= 85) & (y[..., 2] <= 135) & (y[..., 0] >= 60)
+
+
+def auto_face_box(a, fig):
+    """The eye-nose-mouth box of a standing picture: the middle of the biggest skin area in the top half of the figure. Returns (x0, y0, x1, y1, how)."""
+    rows = np.nonzero(fig.any(1))[0]
+    if not len(rows): return None
+    top, bot = int(rows.min()), int(rows.max()); half = top + (bot - top) // 2
+    sk = skin_mask(a, fig); sk[half:] = False
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(sk.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), connectivity=8)
+    if n > 1:
+        k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); x, y, w, h, area = [int(v) for v in st[k]]
+        if area >= 0.004 * fig.sum() and w >= 24 and h >= 24:
+            return (x + int(0.12 * w), y + int(0.22 * h), x + int(0.88 * w), y + int(0.95 * h), 'skin')
+    cols = np.nonzero(fig[top:top + max(8, (bot - top) // 4)].any(0))[0]
+    if not len(cols): return None
+    x0, x1 = int(cols.min()), int(cols.max()); hh = (bot - top) * 0.28; w = x1 - x0
+    return (x0 + int(0.2 * w), top + int(0.38 * hh), x1 - int(0.2 * w), top + int(0.92 * hh), 'outline')
+
+
+def track(frames, box, order):
+    """Follows the grey patch of `box` (taken from the first frame of `order`) through the frames in that order. Returns {frame: (score, x, y)}."""
+    x0, y0, x1, y1 = box; g0 = cv2.cvtColor(frames[order[0]], cv2.COLOR_BGR2GRAY); tpl = g0[y0:y1, x0:x1]; out = {}; px, py = x0, y0; H, W = g0.shape; th, tw = tpl.shape
+    for i in order:
+        g = cv2.cvtColor(frames[i], cv2.COLOR_BGR2GRAY); r = 40
+        sx0, sy0, sx1, sy1 = max(0, px - r), max(0, py - r), min(W, px + tw + r), min(H, py + th + r)
+        res = cv2.matchTemplate(g[sy0:sy1, sx0:sx1], tpl, cv2.TM_CCOEFF_NORMED); _, mx, _, loc = cv2.minMaxLoc(res)
+        if mx >= 0.5: px, py = sx0 + loc[0], sy0 + loc[1]      # follow only a confident match; a covered face keeps its last place
+        out[i] = (float(mx), px, py)
+    return out
+
+
+def face_corridor(frames, figs, box):
+    n = len(frames); x0, y0, x1, y1 = box[:4]; fw = track(frames, (x0, y0, x1, y1), list(range(n)))
+    # the end picture's own face, found where the forward track ended, followed backward (a face that legitimately changes, eyes shut or head bowed, matches this one)
+    _, ex, ey = fw[n - 1]; bw = track(frames, (ex, ey, ex + (x1 - x0), ey + (y1 - y0)), list(range(n - 1, -1, -1)))
+    score = [max(fw[i][0], bw[i][0]) for i in range(n)]; pos = [(fw[i][1], fw[i][2]) if fw[i][0] >= bw[i][0] else (bw[i][1], bw[i][2]) for i in range(n)]
+    run = worst_run = 0; first_bad = None
+    for i, s in enumerate(score):
+        run = run + 1 if s < LIMITS['face_ncc'] else 0
+        if run > worst_run: worst_run = run
+        if run >= LIMITS['face_frames'] and first_bad is None: first_bad = i - run + 2
+    # nearest bare limb: skin outside the face box (grown by 15%) of at least 80 px, distance to the box
+    mind = None; bwid, bhei = x1 - x0, y1 - y0; gx, gy = int(0.15 * bwid), int(0.15 * bhei)
+    for i in range(n):
+        px, py = pos[i]; sk = skin_mask(frames[i], figs[i]).astype(np.uint8); sk[max(0, py - gy - int(0.6 * bhei)):py + bhei + gy, max(0, px - gx):px + bwid + gx] = 0   # the face itself and the forehead above it
+        k, lbl, st, _ = cv2.connectedComponentsWithStats(sk, connectivity=8); limb = np.isin(lbl, [j for j in range(1, k) if st[j, cv2.CC_STAT_AREA] >= 80])
+        if not limb.any(): continue
+        ys, xs = np.nonzero(limb); dx = np.maximum(np.maximum(px - xs, xs - (px + bwid)), 0); dy = np.maximum(np.maximum(py - ys, ys - (py + bhei)), 0)
+        d = float(np.sqrt(dx * dx + dy * dy).min()); mind = d if mind is None else min(mind, d)
+    return {'min_face_match': round(min(score), 3), 'covered_run_frames': worst_run, 'first_covered_frame': first_bad, 'min_hand_face_px': None if mind is None else round(mind, 1), 'box': list(box[:4]), 'box_from': box[4] if len(box) > 4 else 'given'}
+
+
+# ---------- telemetry measures ----------
+def motion(frames, figs):
+    """max_joint_delta_px: the fastest any part of the figure moves between two frames (99.5th percentile of dense optical flow on the figure; a joint tracker
+    is not needed for a ceiling). midline_crossover: frames in which the two feet, apart in the first frame, read as one blob in the lowest 8% of the figure."""
+    mx = 0.0; prev = None
+    for a, f in zip(frames, figs):
+        g = cv2.cvtColor(cv2.resize(a, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+        if prev is not None:
+            fl = cv2.calcOpticalFlowFarneback(prev, g, None, 0.5, 3, 21, 3, 5, 1.1, 0); mag = np.sqrt((fl ** 2).sum(-1)) * 2.0
+            m = cv2.resize(f.astype(np.uint8), (g.shape[1], g.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+            if m.any(): mx = max(mx, float(np.percentile(mag[m], 99.5)))
+        prev = g
+    def feet(f):
+        rows = np.nonzero(f.any(1))[0]
+        if not len(rows): return 0
+        top, bot = int(rows.min()), int(rows.max()); band = f[bot - max(6, int(0.08 * (bot - top))):bot + 1].any(0).astype(np.uint8)
+        return int(cv2.connectedComponents(band[None, :], connectivity=4)[0] - 1)
+    f0 = feet(figs[0]); cross = sum(1 for f in figs if f0 >= 2 and feet(f) < 2)
+    return round(mx, 1), cross
+
+
+# ---------- the checks ----------
+def run_checks(frames, rgbas, start, end, stage, prop_zones=(), face_box=None, code=''):
+    n = len(frames); h, w = frames[0].shape[:2]; R = {}; fails = []
+    M = [r[..., 3] > 127 for r in rgbas]; figs = [silhouette(a) for a in frames]
+    # a
+    e0, e1 = endpoint(frames[0], start), endpoint(frames[-1], end); ok = max(e0['rmse'], e1['rmse']) <= LIMITS['endpoint_rmse'] and max(e0['foot_drift_px'], e1['foot_drift_px']) <= LIMITS['foot_drift_px']
+    R['a_endpoint_lock'] = {'pass': ok, 'start': e0, 'end': e1}
+    if not ok: fails.append(('endpoint_lock', 'bridge'))
+    # b
+    area = [float(m.sum()) for m in M]; lin = [area[0] + (area[-1] - area[0]) * (i / max(1, n - 1)) for i in range(n)]; ratio = [a / max(1.0, l) for a, l in zip(area, lin)]
+    jumps = [abs(area[i] - area[i - 1]) / max(1.0, area[i - 1]) for i in range(1, n)]; jl = MASS_JUMP_FAST.get(code, LIMITS['mass_jump']); ok = min(ratio) >= LIMITS['mass_lo'] and max(ratio) <= LIMITS['mass_hi'] and (max(jumps) if jumps else 0) < jl
+    R['b_mass'] = {'pass': ok, 'ratio_min': round(min(ratio), 3), 'ratio_max': round(max(ratio), 3), 'max_jump_pct': round(100 * (max(jumps) if jumps else 0), 2), 'jump_limit_pct': round(100 * jl, 1), 'worst_jump_frame': (int(np.argmax(jumps)) + 2) if jumps else None}
+    if not ok: fails.append(('mass', 'bridge'))
+    # c
+    web_max = 0.0; web_n = 0; eros = []
+    # floating islands per frame: (mask, area, box, floats in the raw frame too)
+    FL = []
+    for i, m in enumerate(M):
+        k, lbl, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=8); row = []
+        if k > 2:
+            main = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); fl = cv2.connectedComponents(figs[i].astype(np.uint8), connectivity=8)[1]; ys2, xs2 = np.nonzero(lbl == main)
+            for j in range(1, k):
+                ar = int(st[j, cv2.CC_STAT_AREA])
+                if j == main or ar > LIMITS['island_hi']: continue
+                x, y, ww, hh = [int(v) for v in st[j, :4]]; cx, cy = x + ww / 2, y + hh / 2
+                if any(z[0] <= cx <= z[2] and z[1] <= cy <= z[3] for z in prop_zones): continue
+                if not cv2.erode(cv2.copyMakeBorder((lbl[y:y + hh, x:x + ww] == j).astype(np.uint8), 2, 2, 2, 2, cv2.BORDER_CONSTANT), np.ones((3, 3), np.uint8)).any(): continue   # a hair wisp 1 or 2 px thick is not an island
+                yy, xx = np.argwhere(lbl == j)[0]; floats = bool(fl[yy, xx] != fl[ys2[0], xs2[0]])
+                if floats:   # a faint fragment (a pale stray hair the cut-out should have dropped) is the matte's fault, not a thing floating in the video
+                    lab = LM.to_lab(frames[i][y:y + hh, x:x + ww]); bl = np.median(LM.border_px(LM.to_lab(frames[i][:8])), axis=0); pm = lbl[y:y + hh, x:x + ww] == j
+                    if float(np.median(np.sqrt(((lab - bl) ** 2).sum(-1))[pm])) < LM.FAINT_DE: floats = False
+                row.append((lbl == j, ar, [x, y, x + ww, y + hh], floats))
+        FL.append(row)
+    islands = []; flick = 0
+    for i, row in enumerate(FL):
+        if not row: continue
+        near = np.zeros(M[0].shape, np.uint8)
+        for q in (i - 1, i + 1):
+            if 0 <= q < n:
+                for mm, _, _, _ in FL[q]: near |= mm.astype(np.uint8)
+        near = cv2.dilate(near, np.ones((7, 7), np.uint8)) > 0
+        for mm, ar, box, raw in row:
+            lasts = bool((near & mm).any())
+            if not lasts and ar < LIMITS['flicker_px']: flick += 1; continue          # a one-frame island under 64 px: flicker (matte)
+            if ar >= LIMITS['island_lo']: islands.append({'frame': i + 1, 'area': ar, 'box': box, 'floats_in_raw': raw, 'lasts': lasts})
+    for i, (a, m, r) in enumerate(zip(frames, M, rgbas)):
+        try:
+            outside, like, de, bb, bl, _, dl, ch = LM.flood(a); bstd = float(LM.border_px(dl[..., None]).std()); lb, comps = LM.enclosed(like, outside); al = r[..., 3].astype(np.float32) / 255.0
+            for c, ar in comps:
+                mm = lb == c
+                if ar >= 40 and LM.flat_like_backdrop(dl, de, mm, bstd, 'strict'): web_n += 1; web_max = max(web_max, float(al[mm].mean()))
+            # silhouette erosion: figure pixels more than 2 px inside the flood outline, clearly not backdrop, that the matte cut
+            sure = (~outside) & ~like & (cv2.distanceTransform((~outside).astype(np.uint8), cv2.DIST_L2, 3) > 2.0)
+            if sure.any(): eros.append(100.0 * float((sure & ~m).sum()) / float(sure.sum()))
+        except ValueError: pass
+    R['c_debris_webbing'] = {'pass': not islands and web_max < LIMITS['webbing_alpha'], 'islands': islands[:12], 'island_count': len(islands), 'enclosed_gaps': web_n, 'webbing_alpha_max': round(web_max, 3)}
+    if any(x['floats_in_raw'] for x in islands): fails.append(('debris', 'bridge'))     # a piece that floats in the video itself
+    if any(not x['floats_in_raw'] for x in islands): fails.append(('matte_island', 'matte'))   # a piece only the cut-out detached
+    if web_max >= LIMITS['webbing_alpha']: fails.append(('webbing', 'matte'))
+    # d
+    halo = [halo_dual(r) for r in rgbas]; R['d_halo'] = {'pass': max(halo) <= LIMITS['halo_pct'], 'max_pct': round(max(halo), 3), 'mean_pct': round(float(np.mean(halo)), 3), 'worst_frame': int(np.argmax(halo)) + 1}
+    if max(halo) > LIMITS['halo_pct']: fails.append(('halo', 'matte'))
+    # e
+    fb = face_box or auto_face_box(start, silhouette(start))
+    if fb is None: R['e_face_corridor'] = {'pass': False, 'why': 'no face found in the start picture; give --face-box'}; fails.append(('face_box', 'bridge'))
+    else:
+        fc = face_corridor(frames, figs, fb); fc['pass'] = fc['covered_run_frames'] < LIMITS['face_frames']; R['e_face_corridor'] = fc
+        if not fc['pass']: fails.append(('face_wipe', 'bridge'))
+    # the matte-only measures that decide Stage 2
+    er = max(eros) if eros else 0.0; chat = 0.0
+    for i in range(1, n):
+        xm = M[i] ^ M[i - 1]; xs = figs[i] ^ figs[i - 1]; un = float((M[i] | M[i - 1]).sum())
+        chat = max(chat, 100.0 * float((xm & ~cv2.dilate(xs.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)).sum()) / max(1.0, un))   # a change of the matte the figure's own outline did not make
+    R['matte'] = {'stage': stage, 'erosion_pct': round(er, 3), 'chatter_pct': round(chat, 3), 'flicker_islands': flick,
+                  'pass': er <= LIMITS['erosion_pct'] and chat <= LIMITS['chatter_pct'] and flick == 0}
+    if er > LIMITS['erosion_pct']: fails.append(('silhouette_erosion', 'matte'))
+    if chat > LIMITS['chatter_pct'] or flick: fails.append(('chatter', 'matte'))
+    mj, cross = motion(frames, figs)
+    R['measures'] = {'max_joint_delta_px': mj, 'midline_crossover': cross, 'min_hand_face_px': R['e_face_corridor'].get('min_hand_face_px'), 'endpoint_rmse': max(e0['rmse'], e1['rmse'])}
+    return R, fails
+
+
+def verdict_of(fails, stage):
+    """(verdict, fault_layer, failure_code). A matte-only failure of the free Stage 1 is an ESCALATE to Stage 2, never a re-roll of the video."""
+    if not fails: return 'PASS', '', ''
+    layers = {l for _, l in fails}; codes = '+'.join(c for c, _ in fails)
+    if 'bridge' in layers: return 'FAIL', 'bridge', codes
+    if stage == 'local': return 'ESCALATE_BRIA_V3', 'matte', codes
+    return 'FAIL', 'matte', codes
+
+
+def check(clip, start, end, code, matte=None, tier=2, batch='', cost=0.0, face_box=None, prop_zones=(), out=None, telemetry_dir=None, quiet=False):
+    frames, fps, lossy = LM.read_frames(clip); h, w = frames[0].shape[:2]; fps = fps or 24.0
+    rgbas, stage, mrep = read_matte(matte, frames); ks, ke = fit_key(start, w, h), fit_key(end, w, h)
+    R, fails = run_checks(frames, rgbas, ks, ke, stage, prop_zones, face_box, code); v, layer, fcode = verdict_of(fails, stage); dur = round(len(frames) / fps, 3)
+    row = {'batch_id': batch, 'clip_code': code, 'tier': tier, 'duration_s': dur, 'cost_usd': round(float(cost), 4), 'max_joint_delta_px': R['measures']['max_joint_delta_px'], 'midline_crossover': R['measures']['midline_crossover'],
+           'min_hand_face_px': R['measures']['min_hand_face_px'], 'endpoint_rmse': R['measures']['endpoint_rmse'], 'matte_stage_used': stage, 'verdict': v, 'fault_layer': layer, 'failure_code': fcode, 'resolution': '%dx%d' % (w, h)}
+    rep = {'clip': os.path.basename(clip), 'frames': len(frames), 'fps': fps, 'checks': R, 'verdict': v, 'fault_layer': layer, 'failure_code': fcode, 'telemetry': row, 'limits': LIMITS,
+           'matte_refine': mrep.get('refine'), 'matted_unique': mrep.get('unique')}
+    if v == 'ESCALATE_BRIA_V3': rep['stage2_quote'] = {'endpoint': BRIA_V3[0], 'usd': round(dur * BRIA_V3[1], 4), 'basis': '%.3f s delivered x $%.2f a second' % (dur, BRIA_V3[1]), 'sent': False}
+    if out: json.dump(rep, open(out, 'w'), indent=1)
+    if telemetry_dir and batch:
+        os.makedirs(telemetry_dir, exist_ok=True)
+        with open(os.path.join(telemetry_dir, batch + '.jsonl'), 'a') as f: f.write(json.dumps(row, sort_keys=True) + '\n')
+    if not quiet:
+        for k in ('a_endpoint_lock', 'b_mass', 'c_debris_webbing', 'd_halo', 'e_face_corridor', 'matte'):
+            c = dict(R[k]); p = c.pop('pass'); print(('ok   ' if p else 'FAIL ') + k + ' ' + json.dumps(c))
+        print('gate: %s%s %s' % (v, (' (' + layer + ': ' + fcode + ')') if fcode else '', json.dumps(row)))
+        if 'stage2_quote' in rep: print('Stage 2 quote (not sent): %s $%.4f, %s' % (BRIA_V3[0], rep['stage2_quote']['usd'], rep['stage2_quote']['basis']))
+    return rep
+
+
+# ---------- f) headless Battle 3 smoke ----------
+def find_chrome():
+    for k in ('CHROME', 'CHROMIUM'):
+        if os.environ.get(k) and os.path.exists(os.environ[k]): return os.environ[k]
+    c = sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome')) + ['/usr/bin/google-chrome', '/usr/bin/chromium']
+    for p in c:
+        if os.path.exists(p): return p
+    return None
+
+
+SMOKE_JS = """([clips])=>clips.map(c=>{ const C=BCLIPS[c.id]; if(!C) return {id:c.id,defined:false};
+  const o={id:c.id,defined:true,ready:bclipReady(c.id),n:C.n,dur_s:C.dur/1000,kind:C.kind};
+  if(c.lipsync){ try{ const L=b3cLip(C,c.lipsync,typeof b3gLipLine==='function'?b3gLipLine(c.lipsync):null); o.lip={n:L.n,dur_s:L.dur/1000,opens:L.seq.filter(i=>i===1).length,swaps:L.seq.filter((v,k)=>k>0&&v!==L.seq[k-1]).length,ends_closed:L.seq[L.seq.length-1]===0,frames_differ:C.frames[0]!==C.frames[1],line_found:typeof b3gLipLine==='function'&&!!b3gLipLine(c.lipsync)}; }catch(e){ o.lip={error:String(e)}; } }
+  return o; })"""
+
+
+def smoke(manifest, root=ROOT, quiet=False):
+    """f) Loads index.html headless, waits for the clips, and reads what the engine would play. Returns the report dict."""
+    from playwright.sync_api import sync_playwright
+    clips = manifest['clips']; chrome = find_chrome()
+    if not chrome: return {'pass': False, 'why': 'no Chromium found (set CHROME, or PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers)'}
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    class Srv(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True; daemon_threads = True
+        def handle_error(self, *a): pass
+    srv = Srv(('127.0.0.1', 0), functools.partial(Q, directory=root)); port = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start()
+    errs, missing = [], []
+    with sync_playwright() as p:
+        br = p.chromium.launch(executable_path=chrome, args=['--headless=new', '--no-proxy-server', '--no-sandbox']); pg = br.new_page(viewport={'width': 951, 'height': 648})
+        pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('console', lambda m: errs.append(m.text[:200]) if m.type == 'error' else None)
+        pg.on('response', lambda r: missing.append(r.url.split('/', 3)[-1][:120]) if r.status == 404 else None)
+        pg.goto('http://127.0.0.1:%d/index.html' % port); pg.wait_for_function("()=>typeof BCLIPS!=='undefined'&&typeof b3cLip==='function'&&typeof b3cWant==='function'", timeout=180000)
+        pg.evaluate("([ids])=>{ paintedPin(ids.filter(i=>BCLIPS[i]).map(i=>'clip_'+i)); }", [[c['id'] for c in clips]])   # load the clips' pictures the way a fight does
+        t0 = time.time()
+        while time.time() - t0 < 30:
+            if pg.evaluate("([ids])=>ids.every(i=>!BCLIPS[i]||bclipReady(i))", [[c['id'] for c in clips]]): break
+            pg.wait_for_timeout(250)
+        got = pg.evaluate(SMOKE_JS, [clips]); br.close()
+    srv.shutdown(); rows = []; ok = not errs and not missing
+    for c, g in zip(clips, got):
+        r = dict(g); r['expect_s'] = c.get('expect_s')
+        if not g.get('defined'): r['pass'] = False; r['why'] = 'clip is not defined in the game'
+        else:
+            play = g['lip']['dur_s'] if g.get('lip') and 'dur_s' in g['lip'] else g['dur_s']; r['played_s'] = round(play, 3)
+            r['pass'] = (c.get('expect_s') is None or abs(play - c['expect_s']) <= LIMITS['smoke_s']) and (not c.get('lipsync') or (g.get('lip') and not g['lip'].get('error') and g['lip']['opens'] > 0 and g['lip']['ends_closed'] and g['lip']['frames_differ']))
+        ok = ok and r['pass']; rows.append(r)
+    rep = {'pass': ok, 'console_errors': errs[:10], 'missing_files': missing[:10], 'clips': rows}
+    if not quiet:
+        print(('ok   ' if not errs else 'FAIL ') + 'console errors: %d %s' % (len(errs), errs[:3])); print(('ok   ' if not missing else 'FAIL ') + 'missing files (404): %d %s' % (len(missing), missing[:3]))
+        for r in rows: print(('ok   ' if r['pass'] else 'FAIL ') + json.dumps(r))
+        print('smoke: ' + ('PASS' if ok else 'FAIL'))
+    return rep
+
+
+def boxes(v): return [tuple(int(x) for x in b.split(',')) for b in (v or [])]
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); sub = ap.add_subparsers(dest='cmd', required=True)
+    c = sub.add_parser('check'); c.add_argument('clip'); c.add_argument('--start', required=True); c.add_argument('--end', required=True); c.add_argument('--code', required=True); c.add_argument('--matte', default=None)
+    c.add_argument('--tier', type=int, default=2); c.add_argument('--batch', default=''); c.add_argument('--cost', type=float, default=0.0); c.add_argument('--face-box', default=None)
+    c.add_argument('--prop-zone', action='append'); c.add_argument('--out', default=None); c.add_argument('--telemetry-dir', default=None)
+    s = sub.add_parser('smoke'); s.add_argument('manifest')
+    A = ap.parse_args()
+    if A.cmd == 'check':
+        rep = check(A.clip, A.start, A.end, A.code, A.matte, A.tier, A.batch, A.cost, boxes([A.face_box])[0] if A.face_box else None, boxes(A.prop_zone), A.out, A.telemetry_dir)
+        sys.exit({'PASS': 0, 'ESCALATE_BRIA_V3': 3}.get(rep['verdict'], 1))
+    else:
+        sys.exit(0 if smoke(json.load(open(A.manifest)))['pass'] else 1)
