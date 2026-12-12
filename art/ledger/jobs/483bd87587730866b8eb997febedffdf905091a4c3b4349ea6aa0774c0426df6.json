@@ -1,0 +1,25 @@
+{
+ "batch_id": "pipev2-bakeoff",
+ "clip_code": "tom-sb-idle-ssA-turbo",
+ "job_key": "483bd87587730866b8eb997febedffdf905091a4c3b4349ea6aa0774c0426df6",
+ "locked_at": "2026-12-12T06:19:04Z",
+ "move": "pipev2_bakeoff",
+ "pair": {
+  "end": "art/raw/keyframes/star-baker/ss-A.png",
+  "end_sha256": "6edfd904b11194be1cb2b36fc0637b36b6d597d8aaaf879fc95ce42169faa999",
+  "endpoint_id": "minimax/h3-max-turbo/image-to-video",
+  "start": "art/raw/keyframes/star-baker/sb-idle.png",
+  "start_sha256": "21fd4637a4598645d3796f0957222d9675802e51de852637989ebda551dd4ddf"
+ },
+ "quote_usd": 0.0368,
+ "request": {
+  "duration_s": 0.92,
+  "prompt_sha256": "4b5accc921ff8c51cbdfc8223413bddd107cf63b20dd0b04fddf20e2df5e7c78",
+  "resolution": "768P",
+  "seed": 1
+ },
+ "runs": 0,
+ "session_id": "bake-20261211-2215",
+ "state": "IN_FLIGHT",
+ "tier": 1
+}

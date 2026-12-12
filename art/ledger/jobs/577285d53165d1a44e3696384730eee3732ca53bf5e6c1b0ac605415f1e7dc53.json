@@ -1,0 +1,25 @@
+{
+ "batch_id": "pipev2-bakeoff",
+ "clip_code": "rose-njb-idle-A-max",
+ "job_key": "577285d53165d1a44e3696384730eee3732ca53bf5e6c1b0ac605415f1e7dc53",
+ "locked_at": "2026-12-12T06:19:04Z",
+ "move": "pipev2_bakeoff",
+ "pair": {
+  "end": "art/raw/keyframes/rose-prankster/njb-A.png",
+  "end_sha256": "8328c1e1edf5529503d023766e2487ce16d0cff40aa14e98dc431c8eb434b21b",
+  "endpoint_id": "minimax/h3-max/image-to-video",
+  "start": "art/raw/stage/studio-rose-silly-idle-grey.png",
+  "start_sha256": "b36b6e0b60c1fdfa0faa246be536ead39d107503ee522f5ed6c0a5b23d41127a"
+ },
+ "quote_usd": 0.0736,
+ "request": {
+  "duration_s": 0.92,
+  "prompt_sha256": "970cbb49e3129ffbb4d962fd43bbf119d919ce37821d12fd7bdd66e7a2230c5d",
+  "resolution": "768P",
+  "seed": 1
+ },
+ "runs": 0,
+ "session_id": "bake-20261211-2215",
+ "state": "IN_FLIGHT",
+ "tier": 2
+}
