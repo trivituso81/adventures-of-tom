@@ -39710,7 +39710,7 @@
    "id": "c-bakeoffsbs",
    "tag": "bakeoffsbs",
    "lane": "claude",
-   "col": "progress",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39734,7 +39734,7 @@
      "t": "Tom (12-11 22:36): \"build ONE single side-by-side comparison MP4 named bakeoff-sidebyside.mp4 for mobile review and frame-by-frame audit\". $0.00, no fal."
     }
    ],
-   "after": "nothing for Tom: t-pipev2-turbo-verdict",
+   "after": "nothing for Tom: end",
    "done": "2026-12-11"
   }
  ],
