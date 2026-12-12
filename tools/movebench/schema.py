@@ -204,6 +204,7 @@ def check_stage(st,path,C,E,W):
             if 'curve' in s and not(s.get('do')=='shake' and s['curve'] in ('jolt','rumble','even')): E.append(q+'.curve: jolt, rumble or even, on a shake')
             if 'freq' in s and not(s.get('do')=='shake' and isnum(s['freq']) and 4<=s['freq']<=40): E.append(q+'.freq: 4 to 40 shakes a second, on a shake')
             if 'style' in s and s.get('do')=='words' and s['style'] not in ('story','pill'): E.append(q+'.style: story (storybook lettering) or pill (the status pill over a head, polishloop3a), on a words step')
+            if 'hard' in s and not(s.get('do')=='ghost' and isinstance(s['hard'],bool)): E.append(q+'.hard: true or false, on a ghost step (bas2kf4: the see-through ends at dur even while the hiding status is on)')
             if s.get('do')=='ghost' and not((s.get('a') is None or (isnum(s['a']) and .1<=s['a']<=.9)) and (s.get('in') is None or (isnum(s['in']) and .05<=s['in']<=2)) and (s.get('dur') is None or (isnum(s['dur']) and .1<=s['dur']<=30))): E.append(q+': a ghost step takes a (0.1 to 0.9, how solid), in (0.05 to 2 s) and dur (0.1 to 30 s)')
             if s.get('do')=='sway':   # kfttsx4: a transform of the mover about his feet: bob (amp percent, hz) or pitch (deg toward the monsters)
                 if s.get('kind') not in ('bob','pitch'): E.append(q+'.kind: bob or pitch')
@@ -431,7 +432,7 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec','reachTall'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','returnRun','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec','reachTall'): E.append('%s: unknown field %s'%(p,k))
             if 'forward' in t and not(isnum(t['forward']) and 4<=t['forward']<=120 and t.get('approach') in ('run','slide')): E.append(p+'.forward: 4 to 120 pixels, only with approach run or slide (how far toward the monsters a move with no monster to run to goes)')   # zoneone1; polishloop3b slide
             if 'settle' in t and not(isnum(t['settle']) and 0<=t['settle']<=.15): E.append(p+'.settle: 0 to 0.15 seconds kept after the move before it hands over (zoneone1)')
             if 'blendSec' in t and not(isnum(t['blendSec']) and 0<=t['blendSec']<=.5): E.append(p+'.blendSec: 0 to 0.5 seconds: the last picture dissolves into the idle video over that long (bbfix1)')
@@ -442,6 +443,7 @@ def check_assembly(A,path,C,E,W):
             if 'pills' in t and not(isinstance(t['pills'],list) and len(t['pills'])==2 and all(isnum(x) and 0<=x<=1 for x in t['pills'])): E.append(p+'.pills: [after, each], seconds from 0 to 1')
             if 'spark' in t and t['spark'] is not False: E.append(p+'.spark: false (the move draws its own splat: no orange damage burst, no white flash) or absent')   # sundaestack1
             if 'popScale' in t and not(isinstance(t['popScale'],list) and 2<=len(t['popScale'])<=12 and all(isnum(x) and .5<=x<=2 for x in t['popScale'])): E.append(p+'.popScale: [first, last], or one size per hit, the size of the damage number, 0.5 to 2')
+            if 'returnRun' in t and not(t['returnRun'] is True and t.get('approach')=='slide'): E.append(p+'.returnRun: true, only with approach slide (bas2kf4: she slides in on the part\'s first picture and the run video takes her home)')
             if 'approach' in t and t['approach'] not in APPROACH+['slide']: E.append(p+'.approach: auto, stay, run or slide')   # polishloop3b (rule E37): slide glides on the part's first picture, no run video
             for k,lo,hi in (('approachSec',.15,1.2),('returnSec',.15,1.2),('gap',.15,.8)):
                 if k in t: _rng(t[k],lo,hi,p+'.'+k,E)

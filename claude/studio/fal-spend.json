@@ -5224,6 +5224,22 @@
    "what": "H3 Max 768P bridge dmb2 A-B t2 (prompt-only retry)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:22Z",
+   "move": "backup_lamby_bait_and_switch",
+   "usd": 0.14,
+   "what": "bas turn 2 Bria video mattes x3 (0.917 s each, v3 list rate), Tom GO 12-11 18:20",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 3
+  },
+  {
+   "at": "2026-12-12T02:22Z",
+   "move": "backup_lamby_bait_and_switch",
+   "usd": 0.05,
+   "what": "bas turn 2 Bria stills bas-D, bas-Dopen, bas-E",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 3
   }
  ]
 }

@@ -295,7 +295,7 @@ function b3gDo(a,ctx0,t0) {
     // seconds, eased in and out) or kind 'pitch' (a lean of `deg` degrees toward the monsters, in over `in`, held, out over `out`, ending at `dur`). b3gMemberTf answers b3DrawMember.
     case 'sway': B3G.tfs.push({key:ctx.src,t0:now,dur:a.dur||1,kind:a.kind==='pitch'?'pitch':'bob',amp:(a.amp==null?1.2:a.amp)/100,hz:a.hz||.8,deg:a.deg==null?4.5:a.deg,inn:a.in||.4,out:a.out||.5}); break;
     // bait1 (rosekf11): `ghost` draws the mover see-through from this moment (alpha `a`, 0.1 to 0.9, fading in over `in` seconds): Backup-Lamby Bait & Switch's stealth. It stays while the mover is untargetable (the lamby_hide status), or for `dur` seconds when there is no status (the Workbench).
-    case 'ghost': B3G.ghosts[ctx.src]={t0:now,a:a.a==null?.4:a.a,inn:Math.max(.05,a.in==null?.3:a.in),dur:a.dur||3}; break;
+    case 'ghost': B3G.ghosts[ctx.src]={t0:now,a:a.a==null?.4:a.a,inn:Math.max(.05,a.in==null?.3:a.in),dur:a.dur||3,hard:a.hard===true}; break;   // bas2kf4: `hard: true` ends the see-through at `dur` even while the hiding status is still on (Bait & Switch's leap-out clears at its puff)
     case 'hop': { const ks=a.on==='carrier'&&ctx.carrier?[ctx.carrier]:a.on==='target'||a.on==='each_target'?b3gKeysOf(a.on,ctx):[ctx.src]; for(const k of ks) B3G.hops.push({key:k,t0:now,dur:a.dur||.3,px:a.px||14}); break; }   // sharesiesback2: a family member hops straight up px pixels (Tom's order, 14 px for the one the buff lands on)
     case 'words': {
       if(a.style==='pill') {   // polishloop3a (rule E35, Tom 12-05 16:37: ""not on the list" and any other attribute like that needs to appear in the same pill style as when one is applied to a party member (eg eyes on me)"): the words are the status pill the fight hangs over a head (engine/b3-book.js coPill), on each unit the `where` names
@@ -443,7 +443,7 @@ function b3gPlan(R,head,env) {
       const go=()=>{ if(q.stand) return;
         if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
         if(q.travel) B3G.at={key:src,cx:q.jx,base:q.jy};
-        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,blend:q.blend||0,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide'}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
+        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,blend:q.blend||0,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide',runBack:TM.returnRun===true}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
       if(q.at<=.001) go(); else b3After(q.at,go);
     }
   }};
@@ -862,7 +862,7 @@ function b3gMemberTf(key,t) {
 }
 // bait1: the see-through of a hidden mover (the `ghost` step): 1 is solid. Dropped once the status is gone and the step's own time is up.
 function b3gHidden(u) { const vu=B3.view&&B3.view.u&&B3.view.u[u.key]; return vu&&vu.st?vu.st.some(id=>B3_STATUS[id]&&B3_STATUS[id].flags.includes('untargetable')):b3HasFlag(u,'untargetable'); }   // bait2: what the screen shows (the view), not the rules' state that is already a turn ahead
-function b3gGhostA(u,t) { const g=B3G.ghosts[u.key]; if(!g) return 1; if(t<g.t0) return 1; if(!b3gHidden(u)&&t>g.t0+g.dur) { delete B3G.ghosts[u.key]; return 1; } return 1-(1-g.a)*Math.min(1,(t-g.t0)/g.inn); }
+function b3gGhostA(u,t) { const g=B3G.ghosts[u.key]; if(!g) return 1; if(t<g.t0) return 1; if((g.hard||!b3gHidden(u))&&t>g.t0+g.dur) { delete B3G.ghosts[u.key]; return 1; } return 1-(1-g.a)*Math.min(1,(t-g.t0)/g.inn); }
 function b3gHopOf(key,t) { let h=0; for(const o of B3G.hops) if(o.key===key&&t>=o.t0&&t<o.t0+o.dur) h+=o.px*Math.sin(Math.PI*(t-o.t0)/o.dur); return h; }
 function b3gDrawGlows(t,under) {   // filfix1: the front pass (under falsy) draws the glows over the people; the back pass (under true) draws only the `under` ones, a pool on the ground behind them
   if(!under) { B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur); B3G.hops=B3G.hops.filter(o=>t-o.t0<o.dur); }

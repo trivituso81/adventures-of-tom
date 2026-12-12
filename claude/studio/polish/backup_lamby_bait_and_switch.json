@@ -1,0 +1,135 @@
+{
+ "move": "backup_lamby_bait_and_switch",
+ "rounds": [
+  {
+   "round": 24,
+   "when": "2026-12-11 18:44",
+   "changed": "turn 2 (the leap-out) wired on Tom's keyframes",
+   "saw": "Rose hides behind Tom's leg holding a tiny toy lamb, tosses it out onto the grass, crouches and says SHHHH, vanishes in a cotton puff and is left as a faint ghost behind Tom while the lamb sits alone; later in the fight she pops out beside the monster and BOOs it. Poses: hiding hugging lamb; reaching lamb out; crouching hands down; puff ghost standing.",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 4,
+    "L4": 3,
+    "L5": 4,
+    "L6": 4,
+    "L7": 2,
+    "L8": 5,
+    "L9": 6,
+    "L10": 4,
+    "L11": 5,
+    "L12": 3,
+    "L13": 3
+   },
+   "lowest": 2,
+   "verdict": "STOP",
+   "why_stop": "round 24 of 4 is used up and L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13 is still under the bar. Stop and say why.",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.0,
+     "why": "A stranger sees a girl hiding behind a man's leg, a small lamb on the grass and SHHHH; it reads as a decoy trick only weakly because the lamb is tiny and nothing links it to the monster.",
+     "fix": "Make the lamb larger and have the monster react to it."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-later-strip-5.jpg",
+     "second": 3.4,
+     "why": "The payoff (BOOOOO and 80 damage) is in a later fight moment; within the move itself there is no payoff, only SHHHH and a fade. Setup and payoff are far apart.",
+     "fix": "Put a clear monster reaction (look at the lamb) inside the move."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.5,
+     "why": "Rose stays hidden or crouching from 0.5 s to 4.5 s with little change, then vanishes at about 5.0 s; the last second shows only a ghost, so the move does not fill its 7 s with action.",
+     "fix": "Start the lamb toss earlier and hold the SHHHH only briefly."
+    },
+    {
+     "id": "L4",
+     "score": 3,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.5,
+     "why": "SHHHH appears at 4.0 s as lettering while Rose is crouched with the lamb already tossed; no mouth moving is visible from the first word, and the line comes after the gesture.",
+     "fix": "Say the line in the hiding pose before the toss."
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.99,
+     "why": "Rose's face is mostly hidden behind Tom or small; in the 2.5 s to 3.5 s frames her face is barely readable at this size.",
+     "fix": "Show her face turned toward the viewer when she tosses the lamb."
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 3.5,
+     "why": "Rose's crouch at 3.5 s reads as crouching; the hug-the-lamb pose at 0.5 s is half behind Tom; the ghost at 5.5 s is a faint transparent figure, not a pose.",
+     "fix": "Keep her fully drawn and in clear poses."
+    },
+    {
+     "id": "L7",
+     "score": 2,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "The lamb is 34 px tall (0.30 of Rose), a small white speck on the grass that is hard to find at 951 x 648.",
+     "fix": "Make the lamb about 0.6 of Rose's height."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.5,
+     "why": "At 2.5 s the lamb is at Rose's feet next to Tom's leg, then lands in the open field at 3.0 s; no flight is seen and the monster ignores it.",
+     "fix": "Show the lamb tossed in an arc to a spot near the monster."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.49,
+     "why": "Rose stands in front of Tom's leg at the bottom; no visible layering fault, though the HIDING chip sits over her and Tom.",
+     "fix": "None needed beyond moving the chip."
+    },
+    {
+     "id": "L10",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "The lamb stays on screen to the end; the puff on Rose lasts about 0.5 s and the ghost is barely visible; a HIDING chip sits over Tom and Rose.",
+     "fix": "Keep the puff longer and drop or move the chip."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.5,
+     "why": "SHHHH is storybook lettering but overlaps Tom's leg and Rose; the cotton puff is painted but the faint ghost of Rose at 5.5 s to 6.5 s looks like a rendering glitch.",
+     "fix": "Remove the ghost; put SHHHH clear of the figures."
+    },
+    {
+     "id": "L12",
+     "score": 3,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "The move does not end on the standing idle: Rose is only a faint transparent figure behind Tom's leg at 6.0 s and 6.5 s, and her pose snaps from crouch to puff.",
+     "fix": "Return Rose to the standing idle by the end."
+    },
+    {
+     "id": "L13",
+     "score": 3,
+     "frame": "951x648-big-later-strip-5.jpg",
+     "second": 3.4,
+     "why": "In the later moment the 80 number and BOOOOO sit in the middle of the field with the monster barely reacting; in the move itself there is no hit at all.",
+     "fix": "Add a painted burst and a small camera punch on the BOO."
+    }
+   ]
+  }
+ ]
+}

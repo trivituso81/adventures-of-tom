@@ -50,6 +50,7 @@ START = """([move,foes,party,spec,later])=>{
   if(later) {   // polishloop2: after the move, one monster turn that sets off the move's later moment (b3AfterAct is looked up when the move commits, so this takes its place once)
     const oa=window.b3AfterAct,ob=window.b3gBeat;
     window.b3gBeat=function(b){ if(!P.trig&&b&&(b.t==='react'||b.t==='intercept')) P.trig={clock:B3P.t,real:Date.now()/1000,kind:b.t}; return ob.apply(this,arguments); };
+    if(typeof b3PlayMove==='function'&&!window.__pmL) { window.__pmL=1; const opm=window.b3PlayMove; window.b3PlayMove=function(beats){ try { if(!P.trig&&(beats||[]).some(b=>b&&b.t==='act'&&b.later)) P.trig={clock:B3P.t,real:Date.now()/1000,kind:'turnstart'}; } catch(e) {} return opm.apply(this,arguments); }; }   // bas2kf4: a move whose later part plays when the mover's own next turn begins (Backup-Lamby Bait & Switch): the later part's `act` beat is the trigger
     const oans=window.b3AnswerPlay; if(oans) window.b3AnswerPlay=function(g){ const b=g&&g[0]; if(!P.trig&&b&&b.t==='react') P.trig={clock:B3P.t,real:Date.now()/1000,kind:'react'}; return oans.apply(this,arguments); };   // tomanswers1: a staged answer (assembly.on) plays through b3AnswerPlay, not b3gBeat
     window.b3AfterAct=function(){ window.b3AfterAct=oa;
       try { const F=B3.F,e=F.foes.find(f=>!f.ko),A=e&&e.D.acts.find(a=>a.hits==='one'&&(a.tags||[]).includes('melee')&&!a.then&&!(a.tags||[]).includes('charge_up'));
@@ -118,11 +119,17 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
         errs.append('the move did not play to its end: ' + str(e)[:120])
     if later:   # the monster's turn that sets off the later moment, filmed until the moment has played (its seconds after the trigger, and a little more)
         try:
-            await pg.wait_for_function("()=>window.__pol.trig||window.__pol.laterDone", timeout=30000)
-            await pg.wait_for_function("(s)=>window.__pol.laterDone||(window.__pol.trig&&B3P.t-window.__pol.trig.clock>=s)", arg=later + .8, timeout=30000)
+            if os.environ.get('KC_TURNSTART'):   # bas2kf4: the later part starts at the mover's next turn, after the monster's turn: film until it has played
+                await pg.evaluate("()=>{ if(window.__pAuto) return; window.__pAuto=setInterval(()=>{ try { const a=B3.actor; if(!window.__pol.trig&&B3.ui==='deck'&&a&&a.id!==window.__pol.owner) { const r=b3Auto(B3.F,a); if(r) b3Commit(r.skill,r.target); } } catch(e) { window.__pol.err.push('auto: '+e.message); } },400); }")   # the others' turns before hers are played by the game's own auto player
+                await pg.wait_for_function("()=>window.__pol.trig", timeout=120000)
+                await pg.wait_for_function("(s)=>window.__pol.trig&&B3P.t-window.__pol.trig.clock>=s", arg=later + .8, timeout=60000)
+            else:
+                await pg.wait_for_function("()=>window.__pol.trig||window.__pol.laterDone", timeout=30000)
+                await pg.wait_for_function("(s)=>window.__pol.laterDone||(window.__pol.trig&&B3P.t-window.__pol.trig.clock>=s)", arg=later + .8, timeout=30000)
             await pg.wait_for_timeout(500)
         except Exception as e:
             errs.append('the later moment did not play: ' + str(e)[:120])
+            if os.environ.get('KC_TURNSTART'): print('TURNSTART debug:', await pg.evaluate("()=>JSON.stringify({actor:B3.actor&&B3.actor.key,ui:B3.ui,state:battle.state,later:(B3.F.later||[]).map(l=>l.key),party:B3.F.party.map(u=>[u.key,u.ko,Object.keys(u.st||{})]),trig:window.__pol.trig,done:window.__pol.laterDone})"))
     if os.environ.get('KC_ASSET'): print('ASSET', await pg.evaluate("(k)=>{const A=B3G.A[k];return JSON.stringify({have:!!A,ready:A&&A.atlas.ready,img:A&&!!A.atlas.img,pink:b3gPink(),run:B3G.run&&Object.keys(B3G.run.R&&B3G.run.R.assets||{})})}", os.environ['KC_ASSET']))
     await cdp.send('Page.stopScreencast')
     facts = await pg.evaluate(FACTS)
@@ -266,6 +273,13 @@ def build_later(cap, tag, out, sheet):
     w0 = T['real']; pics = [(ts, ts - w0, jpg) for ts, jpg in frames]; pics = [p for p in pics if -.45 <= p[1] <= secs + .45]
     if len(pics) < 8: res['played'] = False; return res
     span = pics[-1][0] - pics[0][0]; fps = len(pics) / max(.01, span)
+    tmp2 = tempfile.mkdtemp(prefix='polrec-'); lst2 = []   # bas2kf4: the later moment as a film of its own (<size>-<fight>-later.mp4), from the trigger's -0.45 s
+    for i, (ts, mt, jpg) in enumerate(pics):
+        fn = os.path.join(tmp2, '%05d.jpg' % i); open(fn, 'wb').write(jpg); d = (pics[i + 1][0] - ts) if i + 1 < len(pics) else 1 / 30; lst2.append("file '%s'\nduration %.5f\n" % (fn, max(.001, d)))
+    lst2.append("file '%s'\n" % os.path.join(tmp2, '%05d.jpg' % (len(pics) - 1))); open(os.path.join(tmp2, 'list.txt'), 'w').write(''.join(lst2))
+    mp4l = os.path.join(out, tag + '.mp4'); r2 = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp2, 'list.txt'), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-fps_mode', 'vfr', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '20', mp4l], capture_output=True, text=True)
+    shutil.rmtree(tmp2, ignore_errors=True)
+    if not r2.returncode: res['film'] = os.path.relpath(mp4l, ROOT)
     res.update(played=True, trigger=T['kind'], on_screen_seconds=round(secs, 3), frames_a_second=round(fps, 1), filmed_frames=len(pics), real_time=fps >= 24, kit=[k for k in F['kit'] if k.get('t', 0) >= T['clock'] - .05])
     def near(mt): return min(pics, key=lambda p: abs(p[1] - mt))
     def img(p): return Image.open(io.BytesIO(p[2])).convert('RGB')
