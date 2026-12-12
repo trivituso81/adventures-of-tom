@@ -33322,9 +33322,9 @@
    "title": "Triple-Threat Encore Finale: sign off the wired move?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
-   "next": "Round 6 is shipped (ttepolish6): holds the curtsy 6.4 to 8.4 s, lands the feet clear of monster 2, roses land at her feet. Ready for Tom's live Battle Lab check on the phone. Booked spend $0.552 (no new fal.ai spend in round 6).",
+   "next": "Signed off by Tom on build ttepolish6 (e252ab9). Final live phone sign-off for Grace Stage Performer Move 6, Triple-Threat Encore Finale. Total booked spend $0.552: $0.368 fal.ai, $0.184 Bria. Nothing further is needed for this move.",
    "choices": [
     "Hold the move as it is (Recommended)",
     "Stop the move",
@@ -33346,9 +33346,14 @@
     {
      "d": "2026-12-11",
      "t": "Round 6 shipped (ttepolish6). Ready for the live Battle Lab check: open the move in Battle Lab, play Triple-Threat Encore Finale on the phone and say hold, stop, or one more round."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom approved and signed off on build ttepolish6 (e252ab9). Closed as Done. Booked spend $0.552 ($0.368 fal.ai, $0.184 Bria); no new spend."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-11"
   },
   {
    "id": "c-ttewire1",
