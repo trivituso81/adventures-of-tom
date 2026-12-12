@@ -39122,7 +39122,7 @@
    "id": "c-pipev2fix1",
    "tag": "pipev2fix1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39139,6 +39139,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by the pipev2 session from Tom's chat request (21:09): \"Hold t-pipev2-bakeoff-go ($0.3312) for one $0.00 corrective pass on main ... Do NOT spend on fal.ai in this turn.\" No session link in context, so chat.url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -43044,8 +43048,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "14863cbd4c394c6c7989b3ef29165af9735acba4",
- "synced_at": "2026-12-12T05:12:30+00:00",
+ "synced": "00885d3ba87ca788821b0be21bbc1c4d1a8ae1ad",
+ "synced_at": "2026-12-12T05:13:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
