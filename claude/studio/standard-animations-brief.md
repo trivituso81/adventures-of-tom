@@ -1,4 +1,4 @@
-# Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10)
+# Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10; Path B 3-Vibe Mega-Batch, stdanimpathb, 2026-12-11)
 
 Card c-stdanim1. Tom (12-10 23:51): "animation creation prompts for each of the following idle, guard, guard idle, getting hit, dodge, knocked out, battle victory, level up, running in, give, cast and any other common animations i missed".
 
@@ -8,8 +8,18 @@ Card c-stdanim1. Tom (12-10 23:51): "animation creation prompts for each of the 
 |---|---|---|---|
 | Keyframes | Tom (his own since 12-10, keyframe-brief.md) | Nano Banana 2.1 edit, attach the person's grey idle `art/raw/stage/studio-<who>-idle-grey.png` | 720 x 1280 PNG, flat #808080. Same prompts for every person; the attached picture carries who it is. |
 | Videos | Claude after Tom's go | `minimax/h3-max/image-to-video`, 768P, prompt expansion off, seed 1, first and last frame locked | One action per clip. Length is in the prompt and in `duration`. |
-| Cut-out | Claude, only after a clip passes | `bria/video/background-removal/v3` | |
+| Cut-out | Claude, only after a clip passes | `bria/video/background-removal/v3`, $0.05 a second | |
 | Bake | Claude | `tools/clip-bake/bake_clip.py --key exact` | Replaces the person's old clip for that state only after Tom says swap. |
+
+## Fixed specs (every set, every Vibe)
+
+| Spec | Value |
+|---|---|
+| Frame | 9:16, 720 x 1280 PNG keyframes, flat mid-grey #808080 to every edge |
+| Standing anchor | every keyframe's feet row and feet x-centre within +/- 6 px of the person's (or Vibe's) grey idle anchor; a picture outside is shifted whole (never redrawn) before any clip is paid |
+| Bridges | `minimax/h3-max/image-to-video`, 768P, seed 1, prompt expansion off, first and last frame locked on the two keyframes, one action per clip, length in the prompt and in `duration` |
+| Directions | never "left" or "right" in any prompt: near (closest to the viewer) and far (farthest from the viewer), or foreground and background |
+| Matte | `bria/video/background-removal/v3` at $0.05 a second, the default for every standard set, only after a clip passes QA |
 
 Upload keyframes to `art/raw/keyframes/standard/<who>/<code>.png` (for example `art/raw/keyframes/standard/tom/grd.png`). `idle` means the grey idle picture itself.
 
@@ -66,14 +76,89 @@ Grey idle pictures exist for Tom, Grace, Rose, Deedee, Boppy, TNB and Olivia. Am
 
 Not in this set on purpose: a generic attack (every named move gets its own clips, CLAUDE.md), status poses (asleep, dizzy), talking mouths.
 
+## Path B: the 3-Vibe Mega-Batch (stdanimpathb, Tom 2026-12-11)
+
+Tom (12-11 19:16): lock in "our Path B 3-Vibe Mega-Batch workflow for all remaining standard battle animation sets". Path B is the default for every person and Vibe still without a set (list at the end). The fixed specs above, the 15-clip table and the free-from-existing table do not change.
+
+### 1. Prompt guardrails for the five codes that failed most
+
+Already written into the prompt files in `std-prompts/` and the full text below (12-11). A session that edits one of these prompts keeps its guardrail.
+
+| Code | Where | Guardrail |
+|---|---|---|
+| runb | keyframe, and the run bridges runstart, runab, runba | Limbs named only by body side and depth (near leg, far leg, near arm, far arm), never left or right. Stride B is the opposite phase of stride A: near leg extended behind with toes down, far leg driven forward with knee bent and foot flat, near arm bent across the front of the torso, far arm bent behind the torso. A clear grey gap between the knees and between the feet; the legs never touch, overlap or cross. Each run bridge adds: the knees and feet stay clearly apart. |
+| trd | keyframe | Mild comic exhaustion only: slumped shoulders, heavy-lidded tired eyes, a small sighing frown, natural skin tone. Forbidden: horror or zombie face, hollow or dark eyes, stretched or distorted features. |
+| ko1 | bridge | A straight vertical collapse on the spot into the kneel, the head above the hips on the same centre line (upright to slumped). Forbidden: spinning, turning, cartwheeling, falling to the side, arms sweeping across the face. |
+| guard | keyframe and bridge | Forearms crossed at chest and chin level with a clear grey gap between the hands and the face; nose, mouth and both eyes stay visible; the hands never clip through or cover the face. |
+| cast | keyframe and bridge | Channeling hands held forward and out from the torso, below the jawline and clear of the face; fingers never merge into the face. |
+
+Decision (stdanimpathb): Tom's runb sample line ("near leg driven forward, far leg extended behind, near arm bent behind torso, far arm swung forward past chest") is the same limb layout as stride A (`key-runa.txt`: near arm back, far arm forward, near leg forward). Written as given, runb would copy runa and the runab and runba bridges would have nothing to move between, the failure stdanim2 fixed. So runb keeps the swapped phase proven on Rose Cozy, in Tom's body-side wording with his knee and foot separation.
+
+### 2. Pre-flight fal balance gate (before every batch)
+
+1. Before job 1 of any H3 Max 768P or Bria v3 batch, add up the exact quote for every clip of every Vibe in the handoff (`python3 tools/polish/spend.py price <endpoint> <n>`; H3 Max at $0.08 a second of requested length, Bria v3 at $0.05 a second of delivered length).
+2. Read the fal balance (fal connector `check_account_status`, or `show_credits`).
+3. The balance must cover 100% of the quote plus a 10% retake buffer (quote x 1.10).
+4. Short: stop before job 1, launch nothing, and report the quote, the buffer, the balance and the shortfall in dollars on one Tom card (ask setup: add fal credits). Nothing is half-run.
+5. Write the quote, buffer and balance read in the batch record next to the job ids.
+
+### 3. Risk-tiered QA for a 3-Vibe batch
+
+Automated checks on every raw clip, before any eye check:
+
+| Check | Pass |
+|---|---|
+| Start and end anchor parity | outline overlap of the clip's first frame against its first keyframe and its last frame against its last keyframe, 0.95 or more (as in std-deedee-cook-clips-review.md) |
+| Standing anchor | feet row and feet x-centre of the first and last frame within +/- 6 px of the anchor (seated and kneeling ends: the ko keyframe's own feet line) |
+| Pixel bounds | no figure pixel touches the frame edge in any frame; the whole body, hands included, stays inside the frame with a margin |
+| Drift | the feet do not wander off the anchor mid-clip (run clips: the planted foot) |
+
+The report has two tiers:
+
+| Tier | Clips | What happens |
+|---|---|---|
+| Tier 1: Manual watch required | ko1, cast, guard, runstart, runab, runba, plus any clip of any code that fails an automated check above | Claude extracts and looks at the real frames of every Tier 1 clip (7 or more per clip) and writes a verdict per clip; these are the clips Tom's single watch should look at first. |
+| Tier 2: Auto-cleared low risk | hit, dodge (ddg), give (giv), tired (trd), victory (vic), levelup (lvl) | Cleared by the automated checks alone; spot-checked by eye only if a check flagged it (then it moves to Tier 1). |
+
+idle, guardidle and ko2 are not named by Tom: they follow the automated checks, and a flag moves them to Tier 1.
+
+### 4. The Mega-Batch: one handoff per person (default)
+
+| Step | One of each for the whole person |
+|---|---|
+| Handoff | Tom sends all 3 Vibes' keyframes at once: raw images or 3 zips, unrenamed. Claude identifies each Vibe and code from the pictures. |
+| Prep | ONE combined prep commit: all three Vibes' keyframes checked, anchored (+/- 6 px), saved to `art/raw/keyframes/standard/<who>-<vibe>/`, clip inputs written. |
+| Clips | ONE consolidated H3 Max 768P quote for all 45 clips, through the balance gate, ONE go from Tom, one run. |
+| QA | ONE risk-tiered QA pass across all 45 clips (section 3). |
+| Matte | ONE consolidated Bria v3 quote ($0.05 a second) for every clip that passed, through the balance gate, ONE go. |
+| Ship | ONE combined push to main: bake, wire each Vibe's states in `B3C_VIBE_STATE`, smoke test, one docs/CHANGES.md heading. ONE Tom watch card for the person (all three Vibes), no separate per-move or per-Vibe watch cards. |
+
+Nothing is paid without Tom's go; the stop-loss (two misses the same way) and the three-fails rule still hold per clip. A Vibe whose keyframes are missing from the handoff is named on the prep card and the other two go ahead.
+
+### Who still needs a set (12-11)
+
+| Person | Vibes with no standard set | Before keyframes |
+|---|---|---|
+| Tom | Gamer Geek (his own 13 clips wait on his keyframes, t-stdanim-keys) | nothing |
+| Grace | Squishy Collector (15 raw clips made, waiting on Tom's QA and Bria, c-stdanim4) | nothing |
+| Rose | Candy Crusher has no Vibe set of its own: it plays her base standard clips (stdanim2c) | nothing |
+| Amy | Fitness Queen, Classroom Boss, SuperMom | a grey idle anchor |
+| Justin | Basement Boss, Live Wire, Armchair Ref | a grey idle anchor |
+| TNB | Ceramicist, Longboarder, Pizza King | anchor exists (studio-tnb-idle-grey.png) |
+| Boppy | The Dep, Pepper Boss, Boat Angler | anchor exists (studio-boppy-idle-grey.png) |
+| Olivia | Rope Champ, Working Mom, News Anchor | anchor exists (studio-olivia-idle-grey.png) |
+| Nara | Attached Pup, Guard Dog, Picky Princess | these prompts are for people; a dog set needs its own prompts |
+
+Done: Tom Frequent Flier and Star Baker (9 states wired; victory and levelup not wired), Grace Stage Performer and Craft Artist, Rose Lamby Lover and Prankster, Deedee Home Cook, Neat Freak and Registered Nut. Bobby and Ilan are not installed yet.
+
 ## Price per person (booked rates, docs/STUDIO_API.md)
 
 | Line | Cost |
 |---|---|
 | 12 keyframes (Tom's, Nano Banana at about $0.04) | about $0.48 |
 | 15 clips, 25.8 s at $0.08 a second | $2.06 |
-| 15 cut-outs at $0.14 a second | $3.61 |
-| **Claude's fal total** | **$5.67**, at most about $7.30 if clips run long |
+| 15 cut-outs, Bria v3 at $0.05 a second (delivered length, about 30 s) | about $1.50 |
+| **Claude's fal total** | **about $3.56** per Vibe, about $10.70 for a 3-Vibe Mega-Batch, plus the 10% retake buffer the balance gate holds |
 
 Existing clips (stdposes11, Tom's own uploads) stay in the game until a new one passes and Tom says swap. Pilot: Tom (the height baseline), then the rest.
 
@@ -82,7 +167,7 @@ Existing clips (stdposes11, Tom's own uploads) stay in the game until a new one 
 ### Keyframe grd: Guard
 
 ```
-Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both forearms raised and crossed in an X in front of the chest and chin, hands in loose fists, elbows tucked in, chin lowered, knees slightly bent with the feet a little wider apart, eyes open and alert looking ahead, mouth closed in a firm line.
+Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both forearms raised and crossed in an X in front of the chest at chin level, hands in loose fists, with a clear gap of grey between the hands and the face so the nose, mouth and both eyes stay fully visible, elbows tucked in, chin lowered, knees slightly bent with the feet a little wider apart, eyes open and alert looking ahead, mouth closed in a firm line.
 ```
 
 ### Keyframe hit: Getting hit
@@ -130,7 +215,7 @@ Edit the attached picture of a person on a flat grey background. Keep the person
 ### Keyframe runb: Run, stride B
 
 ```
-Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: a mid-stride run with the shoulders counter-rotated against the hips, so it reads as a different pose from the other stride. The arm closest to the viewer is bent and swung across the front of the torso with the fist at the zipper or shirt-front line, covering part of the chest. The arm farthest from the viewer is tucked behind the back, out of sight. The leg closest to the viewer is kicked back, with only its toes on the ground. The leg farthest from the viewer strides forward with its foot flat on the ground. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed.
+Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: a mid-stride run with the shoulders counter-rotated against the hips, so it reads as a different pose from the other stride. The near arm (closest to the viewer) is bent and swung across the front of the torso with the fist at the zipper or shirt-front line, covering part of the chest. The far arm (farthest from the viewer) is bent behind the torso, out of sight. The near leg is extended behind, with only its toes on the ground. The far leg is driven forward, its knee bent and its foot flat on the ground. A clear gap of grey shows between the two knees and between the two feet: the legs do not touch, overlap or cross. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed.
 ```
 
 ### Keyframe giv: Give
@@ -142,13 +227,13 @@ Edit the attached picture of a person on a flat grey background. Keep the person
 ### Keyframe cst: Cast
 
 ```
-Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both arms stretched straight forward toward the direction the person faces at chest height, palms facing outward with the fingers spread, feet set wide with the front knee bent, the upper body leaning in, eyes looking straight ahead, eyebrows lowered in concentration, mouth closed.
+Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both arms stretched straight forward toward the direction the person faces at chest height, palms facing outward with the fingers spread, both hands held out in front of the body, below the jawline and clear of the face, feet set wide with the front knee bent, the upper body leaning in, eyes looking straight ahead, eyebrows lowered in concentration, mouth closed.
 ```
 
 ### Keyframe trd: Tired (low health)
 
 ```
-Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: the upper body bent forward with both hands resting on the knees, shoulders slumped, head lowered with the eyes still looking ahead, mouth open, catching breath.
+Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: mild, comic tiredness. The upper body bent forward a little with both hands resting on the knees, shoulders slumped, head lowered a little with the eyes still looking ahead, heavy-lidded tired eyes, a small sighing frown, natural skin tone. The face keeps its normal shape and colour: not a horror or zombie face, no hollow or dark eyes, no stretched or distorted features.
 ```
 
 ### Video idle: Idle (loop) (first idle, last idle)
@@ -160,7 +245,7 @@ Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on th
 ### Video guard: Guard (raise) (first idle, last grd)
 
 ```
-Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.
+Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest at chin level, the hands staying clear of the face so the nose and eyes stay visible, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.
 ```
 
 ### Video guardidle: Guard idle (loop) (first grd, last grd)
@@ -184,7 +269,7 @@ Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on
 ### Video ko1: Knocked out, part 1 (first idle, last koa)
 
 ```
-Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down onto both knees, sitting back on the heels, the shoulders slumping and the head bowing as the eyes close. The motion ends on the last picture, held still.
+Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down on the spot onto both knees, sitting back on the heels, the head staying above the hips on the same upright centre line while the shoulders slump and the head bows as the eyes close. No spin, no turn, no fall to the side; the arms stay low and never sweep across the face. The motion ends on the last picture, held still.
 ```
 
 ### Video ko2: Knocked out, part 2 (first koa, last kob)
@@ -208,19 +293,19 @@ Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on 
 ### Video runstart: Run, start (first idle, last runa)
 
 ```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the leg closer to the viewer steps forward and the arms swing into a running stride. The motion ends on the last picture.
+Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the leg closer to the viewer steps forward and the arms swing into a running stride. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.
 ```
 
 ### Video runab: Run, stride A to B (first runa, last runb)
 
 ```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The motion ends on the last picture.
+Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.
 ```
 
 ### Video runba: Run, stride B to A (first runb, last runa)
 
 ```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The motion ends on the last picture.
+Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.
 ```
 
 ### Video give: Give (first idle, last giv)
@@ -232,7 +317,7 @@ Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on th
 ### Video cast: Cast (first idle, last cst)
 
 ```
-Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out and fingers spread, eyes fixed ahead. The motion ends on the last picture, held still.
+Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out and fingers spread, the hands staying below the jawline and away from the face, eyes fixed ahead. The motion ends on the last picture, held still.
 ```
 
 ### Video tired: Tired (loop, low health) (first trd, last trd)

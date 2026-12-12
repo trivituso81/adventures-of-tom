@@ -37447,7 +37447,7 @@
    "night": false,
    "thread": "std-shared",
    "title": "Lock Path B 3-Vibe Mega-Batch into the standard brief",
-   "next": "In progress: add prompt guardrails (runb, trd, ko1, guard, cast), the fal balance gate, risk-tiered QA and the 3-Vibe Mega-Batch rule to claude/studio/standard-animations-brief.md.",
+   "next": "Shipped as stdanimpathb: claude/studio/standard-animations-brief.md now holds Path B (fixed specs, five prompt guardrails in the prompt files, fal balance gate at quote plus 10%, risk-tiered QA, one-handoff 3-Vibe Mega-Batch) and the list of who still needs a set. Next: the first Mega-Batch starts when Tom sends one person's three Vibes of keyframes.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -37459,6 +37459,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by the stdanimpathb session from Tom's chat request (19:16): \"lock in our Path B 3-Vibe Mega-Batch workflow for all remaining standard battle animation sets\". No session link in context, so chat.url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped stdanimpathb, $0.00. runb kept the opposite stride phase: Tom's sample line matched runa's layout, which would make the two strides one pose."
     }
    ],
    "prompt": {
@@ -37469,7 +37473,8 @@
     "model": "Claude Sonnet 5.5 (row B: Tom wrote the rules; this is writing them into a doc)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md and claude/studio/standard-animations-brief.md. Add Tom's Path B 3-Vibe Mega-Batch sections (12-11): hardened prompt guardrails for runb, trd, ko1, guard and cast; the pre-flight fal balance gate (100% of the quote plus 10% retake buffer); risk-tiered QA (Tier 1 manual watch: ko1, cast, guard, runstart, runab, runba and any clip failing the automated checks; Tier 2 auto-cleared: hit, ddg, giv, trd, vic, lvl); and the one-handoff rule for all 3 Vibes of a person. Keep every existing spec. Push to main with a docs/CHANGES.md heading. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "nothing for Tom: end"
   },
   {
    "id": "c-wctpolish1",

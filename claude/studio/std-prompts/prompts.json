@@ -4,7 +4,7 @@
    "code": "grd",
    "name": "Guard",
    "file": "<who>/grd.png",
-   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both forearms raised and crossed in an X in front of the chest and chin, hands in loose fists, elbows tucked in, chin lowered, knees slightly bent with the feet a little wider apart, eyes open and alert looking ahead, mouth closed in a firm line."
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both forearms raised and crossed in an X in front of the chest at chin level, hands in loose fists, with a clear gap of grey between the hands and the face so the nose, mouth and both eyes stay fully visible, elbows tucked in, chin lowered, knees slightly bent with the feet a little wider apart, eyes open and alert looking ahead, mouth closed in a firm line."
   },
   {
    "code": "hit",
@@ -52,7 +52,7 @@
    "code": "runb",
    "name": "Run, stride B",
    "file": "<who>/runb.png",
-   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: a mid-stride run with the shoulders counter-rotated against the hips, so it reads as a different pose from the other stride. The arm closest to the viewer is bent and swung across the front of the torso with the fist at the zipper or shirt-front line, covering part of the chest. The arm farthest from the viewer is tucked behind the back, out of sight. The leg closest to the viewer is kicked back, with only its toes on the ground. The leg farthest from the viewer strides forward with its foot flat on the ground. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed."
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: a mid-stride run with the shoulders counter-rotated against the hips, so it reads as a different pose from the other stride. The near arm (closest to the viewer) is bent and swung across the front of the torso with the fist at the zipper or shirt-front line, covering part of the chest. The far arm (farthest from the viewer) is bent behind the torso, out of sight. The near leg is extended behind, with only its toes on the ground. The far leg is driven forward, its knee bent and its foot flat on the ground. A clear gap of grey shows between the two knees and between the two feet: the legs do not touch, overlap or cross. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed."
   },
   {
    "code": "giv",
@@ -64,13 +64,13 @@
    "code": "cst",
    "name": "Cast",
    "file": "<who>/cst.png",
-   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both arms stretched straight forward toward the direction the person faces at chest height, palms facing outward with the fingers spread, feet set wide with the front knee bent, the upper body leaning in, eyes looking straight ahead, eyebrows lowered in concentration, mouth closed."
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both arms stretched straight forward toward the direction the person faces at chest height, palms facing outward with the fingers spread, both hands held out in front of the body, below the jawline and clear of the face, feet set wide with the front knee bent, the upper body leaning in, eyes looking straight ahead, eyebrows lowered in concentration, mouth closed."
   },
   {
    "code": "trd",
    "name": "Tired (low health)",
    "file": "<who>/trd.png",
-   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: the upper body bent forward with both hands resting on the knees, shoulders slumped, head lowered with the eyes still looking ahead, mouth open, catching breath."
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: mild, comic tiredness. The upper body bent forward a little with both hands resting on the knees, shoulders slumped, head lowered a little with the eyes still looking ahead, heavy-lidded tired eyes, a small sighing frown, natural skin tone. The face keeps its normal shape and colour: not a horror or zombie face, no hollow or dark eyes, no stretched or distorted features."
   }
  ],
  "videos": [
@@ -89,7 +89,7 @@
    "first": "idle",
    "last": "grd",
    "seconds": 1.0,
-   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.",
+   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest at chin level, the hands staying clear of the face so the nose and eyes stay visible, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.",
    "game": "Lowering the guard is this clip played backward (free)."
   },
   {
@@ -125,7 +125,7 @@
    "first": "idle",
    "last": "koa",
    "seconds": 1.4,
-   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down onto both knees, sitting back on the heels, the shoulders slumping and the head bowing as the eyes close. The motion ends on the last picture, held still.",
+   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down on the spot onto both knees, sitting back on the heels, the head staying above the hips on the same upright centre line while the shoulders slump and the head bows as the eyes close. No spin, no turn, no fall to the side; the arms stay low and never sweep across the face. The motion ends on the last picture, held still.",
    "game": "Then part 2."
   },
   {
@@ -161,7 +161,7 @@
    "first": "idle",
    "last": "runa",
    "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the leg closer to the viewer steps forward and the arms swing into a running stride. The motion ends on the last picture.",
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the leg closer to the viewer steps forward and the arms swing into a running stride. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.",
    "game": "Stopping is this clip played backward (free)."
   },
   {
@@ -170,7 +170,7 @@
    "first": "runa",
    "last": "runb",
    "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The motion ends on the last picture.",
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.",
    "game": "With the next clip, loops while the game moves the body in."
   },
   {
@@ -179,7 +179,7 @@
    "first": "runb",
    "last": "runa",
    "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The motion ends on the last picture.",
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.",
    "game": "Escape is the same loop mirrored by the game (free)."
   },
   {
@@ -197,7 +197,7 @@
    "first": "idle",
    "last": "cst",
    "seconds": 1.0,
-   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out and fingers spread, eyes fixed ahead. The motion ends on the last picture, held still.",
+   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out and fingers spread, the hands staying below the jawline and away from the face, eyes fixed ahead. The motion ends on the last picture, held still.",
    "game": "The game draws the effect. Played backward to stand again (free)."
   },
   {
