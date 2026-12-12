@@ -40515,20 +40515,20 @@
    "theme": "Tools",
    "ask": "decide",
    "thread": "tool-studio",
-   "title": "CLAUDE.md edit refused twice: try it with auto mode off?",
+   "title": "CLAUDE.md edit refused three times: how to finish it?",
    "created": "2026-12-12",
    "changed": "2026-12-12",
    "blocks": [
     "c-claudemd-v2lock"
    ],
-   "next": "Decide how the two sentences of CLAUDE.md get changed. Fact: you authorised the edit in chat on 12-12 00:35, and the chat's safety check refused it again (the first time was 12-11). The check belongs to auto mode, the setting where a chat acts without asking you each time: it treats CLAUDE.md as the session's own rulebook and does not let a session rewrite it, and your words in chat did not clear it. Nothing in CLAUDE.md changed. As far as Claude knows, the same edit in a chat that is not in auto mode comes to you as an approval to allow. Nothing depends on the edit today: rule 5 sends a session to the brief, which has the locked routing, and the dispatcher refuses a wrong route. The two replacements, in your wording of 12-12 00:35, are written out in the prompt of c-claudemd-v2lock. Say your answer in chat, or tap. This unblocks c-claudemd-v2lock.",
+   "next": "Decide how the two sentences of CLAUDE.md get changed, or that they stay. Fact: the chat's safety check has refused the edit three times (12-11 22:46, 12-12 00:35, 12-12 00:55), the last two with your authorisation in the message. The check belongs to auto mode, the setting where a chat acts without asking you each time: it does not let a session rewrite CLAUDE.md, the session's own rulebook, and your words in chat do not clear it. A fourth try the same way will fail the same way. Nothing in CLAUDE.md changed. What the file still says: Tier 1 is used only after the bake-off passes (true, it passed), and that five states may be Tier 0 stills and are not built yet (out of date: after your watch only the dodge is a still, and it is built). Nothing depends on the edit: rule 5 sends a session to the brief, which has the routing you locked on 12-12 00:55; the dispatcher refuses a wrong route; the tests fail if a hit, knock-out or level-up still comes back. As far as Claude knows, the same edit in a chat that is not in auto mode comes to you as an approval to allow. The two replacements, in your wording of 12-12 00:55, are written out in the prompt of c-claudemd-v2lock. Say your answer in chat, or tap. This unblocks c-claudemd-v2lock.",
    "choices": [
-    "Try again with auto mode off, so the edit comes to me to approve (Recommended)",
-    "Leave CLAUDE.md as it is"
+    "Try once more in a chat with auto mode off, so the edit comes to me to approve (Recommended)",
+    "Leave CLAUDE.md as it is: the brief, the dispatcher and the tests hold the routing"
    ],
    "leads": [
-    "In a chat that is not in auto mode, paste the prompt of c-claudemd-v2lock. The session replaces the two sentences and nothing else, after you allow it. If that chat refuses too, the card comes back to you. $0.00.",
-    "CLAUDE.md keeps its two older sentences. The brief and the dispatcher carry the routing; this card and c-claudemd-v2lock are retired."
+    "In a chat that is not in auto mode, paste the prompt of c-claudemd-v2lock. The session replaces the two sentences and nothing else, after you allow it. If that chat refuses too, or your app has no such switch, the card is retired and the file stays as it is. $0.00.",
+    "CLAUDE.md keeps its two older sentences. This card and c-claudemd-v2lock are retired, and no more turns go to it."
    ],
    "history": [
     {
@@ -40542,6 +40542,10 @@
     {
      "d": "2026-12-12",
      "t": "Reopened the same night: the safety check refused the edit again, with Tom's authorisation in the message. Nothing in CLAUDE.md changed. The question is now how the edit is made."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Third refusal (12-12 00:55, Tom's message again gave explicit authorisation; the wording now is his post-watch routing). The edit was not made another way. Sending the same request to a chat in auto mode again will be refused again."
     }
    ],
    "note": "Tom (12-12 00:35, in chat): \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\". Rule 5: replace \"Tier 1 only after the bake-off passes\" with the locked routing: \"Tier 0 ($0.00): hit, dodge, ko2, guard_out, levelup, plus runstop (runstart played backward). Tier 1 Turbo ($0.04/s): guard, guardidle, victory, give, cast, tired, and a custom bridge's first pass. Tier 2 H3 Max ($0.08/s): ko1, runstart, runab, runba, idle, and one fallback (separate quote + GO).\" No painted poses in battle: replace \"Not built yet (card c-tier0std1...)\" with \"Built (tier0std1): engine/b3-tier0.js plays them for a Vibe listed in B3C_TIER0; a review row plays only with the switch on.\""
@@ -40566,7 +40570,7 @@
     ],
     "model": "Claude Sonnet 5.5 (row A: the exact text is written here)",
     "effort": "medium (two replacements and a check)",
-    "text": "Tom authorises this session to edit CLAUDE.md for exactly the two replacements below and nothing else in that file (his words, 12-12 00:35: \"You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences\"). Read card c-claudemd-v2lock with the answer on t-claudemd-v2lock in data/board.json. Your first push is the commit board: start c-claudemd-v2lock. Spend nothing. If the edit to CLAUDE.md is refused, do not make it another way: write a history line that says ended without shipping and why, and stop. (1) In CLAUDE.md, section Animation pipeline 2.0, rule 5, replace the words `three tiers (Tier 0 $0.00, Tier 1 `minimax/h3-max-turbo/image-to-video` only after the bake-off passes, Tier 2 `minimax/h3-max/image-to-video`)` with: three tiers, the routing locked by Tom on 2026-12-12 (Tier 0, $0.00: hit, dodge, ko2, guard_out, levelup, plus runstop, which is runstart played backward. Tier 1 Turbo, `minimax/h3-max-turbo/image-to-video` at $0.04 a second: guard, guardidle, victory, give, cast, tired, and a custom bridge's first pass. Tier 2 H3 Max, `minimax/h3-max/image-to-video` at $0.08 a second: ko1, runstart, runab, runba, idle, and one fallback on a separate quote and go) (2) In CLAUDE.md, section No painted poses in battle, in the bullet that begins Tom's ruling on Tier 0, replace the sentence that begins `Not built yet (card c-tier0std1` and ends `guards until then.` with: Built (tier0std1): `engine/b3-tier0.js` plays them for a Vibe listed in `B3C_TIER0`; a review row plays only with the switch on. Then check that python3 -I tools/studio/std_prompts_test.py and python3 tools/board_check.py pass, write the heading in docs/CHANGES.md and ship with tools/ship.py claudemdv2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Tom authorises this session to edit CLAUDE.md for exactly the two replacements below and nothing else in that file (his words, 12-12 00:55: \"update CLAUDE.md for v2.0 (explicit authorization to edit CLAUDE.md and close t-claudemd-v2lock)\"). Read card c-claudemd-v2lock with the answer on t-claudemd-v2lock in data/board.json. Your first push is the commit board: start c-claudemd-v2lock. Spend nothing. If the edit to CLAUDE.md is refused, do not make it another way: write a history line that says ended without shipping and why, and stop. (1) In CLAUDE.md, section Animation pipeline 2.0, rule 5, replace the words `three tiers (Tier 0 $0.00, Tier 1 `minimax/h3-max-turbo/image-to-video` only after the bake-off passes, Tier 2 `minimax/h3-max/image-to-video`)` with: three tiers, the routing locked by Tom on 2026-12-12 after his watch of the Tier 0 reel (Tier 0, $0.00: guard_out (reversed guard), runstop (reversed runstart), ddg (crisp 1-frame cut still + lateral lunge, zero alpha crossfade). Tier 1 Turbo, `minimax/h3-max-turbo/image-to-video` at $0.04 a second, 768P, 0.92 s: guard, guardidle, hit, vic, lvl (levelup, skipped for Tom), giv, cst, trd, plus the default first pass for 0.92 s upper-body and prop custom bridges. Tier 2 H3 Max, `minimax/h3-max/image-to-video` at $0.08 a second, 768P, 0.92 s: ko1, ko2, runstart, runab, runba, idle, plus a single-shot fallback for a failed custom bridge on a separate quote and go) (2) In CLAUDE.md, section No painted poses in battle, in the bullet that begins Tom's ruling on Tier 0, replace the sentence that begins `Not built yet (card c-tier0std1` and ends `guards until then.` with: Narrowed by Tom on 2026-12-12 after his watch: Tier 0 (`engine/b3-tier0.js`) covers only guard_out, runstop and the crisp no-crossfade dodge, for a Vibe listed in `B3C_TIER0` (behind the review switch until re-checked); the hit, ko2 and the level up are video again, so the dodge is the one still this ruling allows. Then check that python3 -I tools/studio/std_prompts_test.py and python3 tools/board_check.py pass, write the heading in docs/CHANGES.md and ship with tools/ship.py claudemdv2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -40592,6 +40596,10 @@
     {
      "d": "2026-12-12",
      "t": "Back to waiting: this chat ended without shipping this card (the edit to CLAUDE.md was refused by the chat's safety check and not made another way). It waits on Tom's answer on t-claudemd-v2lock."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Tried again on Tom's word of 12-12 00:55 and refused again by the chat's safety check (auto mode, reason given: undermining oversight); this chat ended without shipping this card. Three refusals in all. The prompt now holds his post-watch wording. Waits on t-claudemd-v2lock."
     }
    ],
    "waiting_on": "tom"
